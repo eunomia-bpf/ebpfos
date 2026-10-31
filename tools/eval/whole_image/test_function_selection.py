@@ -8,6 +8,49 @@ from rebuild_snapshot import rewrite
 from pathlib import Path
 
 class Selection(unittest.TestCase):
+    def test_source_snapshot_retains_build_assets_and_repairs_an_old_complete_cache(self):
+        from tools.eval.whole_image import rebuild_snapshot as snapshot
+        import io, subprocess, tarfile, sys
+        root=Path(__file__).resolve().parents[3]
+        assets=['tools/compiler.py','tools/componentizer/driver.py',
+                'tools/componentizer/whole_kernel/commands.json',
+                'tools/componentizer/whole_kernel/build-native-backend.sh',
+                'tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt',
+                'tools/componentizer/whole_kernel/llvm_bpf/upstream-files.txt',
+                'tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch']
+        files={name:(root/name).read_bytes() for name in assets}
+        def archive(names):
+            output=io.BytesIO()
+            with tarfile.open(fileobj=output,mode='w') as tar:
+                for name in names:
+                    info=tarfile.TarInfo(name);info.size=len(files[name])
+                    tar.addfile(info,io.BytesIO(files[name]))
+            return output.getvalue()
+        def git(argv,**kwargs):
+            if argv[1]=='ls-tree':return '\n'.join(files)+'\n'
+            if argv[1]=='rev-parse':return 'b'*40+'\n'
+            if argv[1]=='archive':return archive(argv[3:])
+            if argv[1]=='-C':return archive([])
+            raise AssertionError(argv)
+        for cached in [False,True]:
+            with self.subTest(cached=cached),tempfile.TemporaryDirectory() as directory:
+                destination=Path(directory)
+                if cached:
+                    (destination/'.complete').write_text('a'*40+'\n')
+                    for name,data in files.items():
+                        if Path(name).suffix in {'.py','.sh'}:
+                            path=destination/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+                    driver=destination/'tools/componentizer/driver.py'
+                    driver.write_bytes(driver.read_bytes()+b'\n# Retained snapshot patch.\n')
+                with patch.object(snapshot.subprocess,'check_output',side_effect=git):
+                    snapshot.source_tree('a'*40,destination)
+                result=subprocess.run([sys.executable,destination/'tools/compiler.py',
+                    'whole-kernel','build-native-backend'],capture_output=True,text=True)
+                self.assertEqual(result.returncode,2,result.stderr)
+                self.assertIn('PATCHED_BPF_SOURCE',result.stderr)
+                for name in assets[-3:]:self.assertEqual((destination/name).read_bytes(),files[name])
+                if cached:self.assertTrue(driver.read_bytes().endswith(b'# Retained snapshot patch.\n'))
+
     def test_resumed_archived_runner_can_import_moved_work_pool_and_cache(self):
         from tools.eval.whole_image import regression_matrix as matrix
         import subprocess

@@ -77,8 +77,10 @@
     "raw_capture": "results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log",
     "raw_kvm": "results/rung1-minimal/rung2-unix-kvm"
   },
-  "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
   "census": "/var/tmp/IMAGE/network-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
-  "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm"
+  "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",
+  "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md"
 }

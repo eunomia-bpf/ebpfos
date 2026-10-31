@@ -1,0 +1,22 @@
+{
+  "question": "Can a frozen shared compiler retain its non-C++ build assets, repair older incomplete caches and expose the published source repairs to the matching rung inputs?",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
+  "compiler_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+  "kernel_sdk_revision": "086f2c82f5ed5ef144445a77261cb7c98c8136ba",
+  "libbpf": "/workspaces/IMAGE-inputs/compiler-20261031/libbpf.a",
+  "original_libbpf": "/workspaces/rung1-inputs/build/tools/bpf/resolve_btfids/libbpf/libbpf.a",
+  "llvm_sdk_version": "18.1.3",
+  "upstream_bpf_target": "llvmorg-18.1.3",
+  "backend_sha256": "aba99e6020d58560473c2cd844b2691ab2c5d9d53fdd0dfae5701cda6726b7c3",
+  "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "supplied_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "guest_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "guest_note": "Saved native32 Linux7.1.8 retained-source capture with cd88892a5, not a clean pinned tree; no kernel image rebuilt.",
+  "driver": "/workspaces/IMAGE-inputs/exporter/image_export",
+  "scope": "Compiler artifact build and focused source-class KVM controls only; no full source batch or measurement.",
+  "raw_before": "results/rung1-minimal/current-source-producer-build.log",
+  "raw_build": "results/rung1-minimal/current-source-producer-fixed-build",
+  "raw_aot_tools": "results/rung1-minimal/current-source-aot-tools-build.log",
+  "raw_unit": "results/rung1-minimal/source-snapshot-focused-unit.log",
+  "raw_kvm": "results/rung1-minimal/source-snapshot-focused-kvm"
+}

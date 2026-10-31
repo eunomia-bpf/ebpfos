@@ -21,6 +21,13 @@ configure metadata when switching its source directory; retain downloaded LLVM
 sources. Focused host controls and the matching native/JIT KVM value comparisons
 pass. The minimal guest still cannot unload modules; that cleanup limit remains
 explicit in the report.
+The same omission recurred in `rebuild_snapshot.source_tree`: its extension
+filter dropped command registries, CMake files and upstream patches, and its
+completion marker preserved the incomplete cache. Keep every tracked tool
+asset and repair missing cached inputs without replacing retained source
+patches. The [rung-1 compiler snapshot control](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+retains the actual frozen CLI failure, cache-repair units and source/JIT KVM
+controls. This host preparation failure is not a backend refusal of a function.
 
 The [P callx experiment and CSVs](../../experiments/p-callx-20261027/analysis.md) repeats the mixed-source trap in a kernel build: copying the current verifier into the older frozen image source introduces a helper absent from that image's headers. Restore the frozen file and apply only the measured callx patch; do not copy unrelated current source into the export. The same build and fixture modules require the image's pahole 1.31, not the host's 1.25. The mixed-header and pahole failures remain raw and precede the corrected KVM runs.
 

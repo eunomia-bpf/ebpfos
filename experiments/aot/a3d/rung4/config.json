@@ -75,7 +75,7 @@
   "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
   "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "scope": "Cumulative native cgroup/namespace input control only; all complete compilation/verification remains with MEASURE; no AOT4 boot before full1 accepted.",
@@ -91,5 +91,7 @@
   "raw_capture": "results/rung4-isolation/native-capture.log",
   "unit": "results/rung4-isolation/focused-unit.log",
   "raw_kvm": "results/rung4-isolation/native-control-kvm",
-  "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together."
+  "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
+  "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md"
 }

@@ -1,0 +1,9 @@
+check,verdict,raw
+original frozen compiler dispatch,failed: missing command registry,results/rung1-minimal/current-source-snapshot-command-before.log
+original upstream target build,failed: host command unavailable; no function verdict,results/rung1-minimal/current-source-producer-build.log
+snapshot unit before,failed: fresh and completed-cache command registry absent,results/rung1-minimal/source-snapshot-build-assets-before-unit.log
+snapshot focused unit after,pass: real command dispatch and retained patch preservation,results/rung1-minimal/source-snapshot-focused-unit.log
+shared compiler rebuild,pass: complete shared modules and upstream BPF target,results/rung1-minimal/current-source-producer-fixed-build
+shared AOT helpers,pass: built from same committed snapshot,results/rung1-minimal/current-source-aot-tools-build.log
+optional native guards KVM,pass: source/JIT export and linked native values,results/rung1-minimal/source-snapshot-focused-kvm
+original IRQ source KVM,pass: original instructions and init section exported,results/rung1-minimal/source-snapshot-focused-kvm/native-irq-region

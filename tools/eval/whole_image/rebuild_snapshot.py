@@ -47,21 +47,31 @@ def rewrite(argv, sources, build, library):
 
 
 def source_tree(revision, destination):
-    if (destination / '.complete').exists():
-        return
-    destination.mkdir(parents=True, exist_ok=True)
+    complete = (destination / '.complete').exists()
     names = subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--',
         'tools','experiments/wk-whole-kernel','experiments/rt-live'],text=True).splitlines()
-    names = [name for name in names if Path(name).suffix in {'.h','.c','.cpp','.py','.def','.inc','.sh'}]
+    # Command registries, CMake inputs and upstream patches are compiler
+    # sources too. Keep every tracked tool asset, including future formats.
+    names = [name for name in names if name.startswith('tools/') or
+             Path(name).suffix in {'.h','.c','.cpp','.py','.def','.inc','.sh'}]
+    if complete:
+        # Fill omitted assets without replacing frozen or locally patched
+        # sources in an otherwise completed historical snapshot.
+        names = [name for name in names if not (
+            (destination/name).exists() or (destination/name).is_symlink())]
+    if complete and not names:
+        return
+    destination.mkdir(parents=True, exist_ok=True)
     data = subprocess.check_output(['git', 'archive', revision, *names])
     with tarfile.open(fileobj=io.BytesIO(data)) as archive:
         archive.extractall(destination, filter='data')
-    kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
-    data = subprocess.check_output(['git', '-C', str(ROOT / 'kernel'), 'archive', kernel,
-                                   'tools/include', 'tools/lib/bpf', 'tools/arch'])
-    target = destination / 'kernel'; target.mkdir(exist_ok=True)
-    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
-        archive.extractall(target, filter='data')
+    if not complete:
+        kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
+        data = subprocess.check_output(['git', '-C', str(ROOT / 'kernel'), 'archive', kernel,
+                                       'tools/include', 'tools/lib/bpf', 'tools/arch'])
+        target = destination / 'kernel'; target.mkdir(exist_ok=True)
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            archive.extractall(target, filter='data')
     (destination / '.complete').write_text(revision + '\n')
 
 

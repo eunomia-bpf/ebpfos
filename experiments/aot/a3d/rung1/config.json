@@ -42,7 +42,7 @@
   ],
   "exporter_sdk": "/workspaces/repository/kernel",
   "exporter_sdk_note": "Current production loader requires the per-program libbpf prepare callback; this is a userspace SDK dependency. The guest is built from the retained source tree.",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
   "source_ir": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/linked-ir.bc",
   "source_kernel_commit": "ea90a38f04a0c4ba64b53e93e6501d4cf06a4474",
   "coverage_owner": "MEASURE; this recipe records only mechanism and workload results",
@@ -55,7 +55,7 @@
   "kernel_source_note": "Previously recorded retained source base and published repairs, now including cd88892a5 dynamic native-callee storage. Native image, native object, optimized IR and non-LTO source inputs are newly captured together; not a clean pinned kernel snapshot.",
   "trusted_descriptor_kernel_commit": "144c4299d070f54707fdc2e19041ca7a67c30684",
   "pic_aot_jit_kernel_commit": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
-  "compiler_note": "Existing frozen compiler snapshot plus the tested native assembly binding backend, retained at compiler-dynamic-matched. Focused fresh source inputs compile and JIT/export on the matching native image. MEASURE owns the next complete source compilation and build-time verification; full AOT link and boot remain pending.",
+  "compiler_note": "Frozen shared compiler modules and upstream BPF target from committed 75a1683bcb4655f59545630919b5336064022bdb; includes published optional-native-import and original IRQ-source repairs. Focused source compile/JIT/export and linked native values pass. Older control receipts retain their original compiler; complete source compilation/verification remains with MEASURE.",
   "export_kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
   "export_kernel_config": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
   "export_kernel_btf": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.vmlinux",
@@ -150,5 +150,7 @@
     "manifest": "/var/tmp/IMAGE/early-pic-control/compound-manifest.json",
     "raw": "results/rung1-minimal/early-pic-aot-kvm",
     "scope": "All captured non-LTO early PIC C modules plus focused dispatcher; first C entry runs compiled code, not a complete rung1 image"
-  }
+  },
+  "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md"
 }

@@ -25,9 +25,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -43,7 +43,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/01-minimal-bindings.log",
           "--jobs",
@@ -91,7 +91,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031"
     },
     {
       "name": "02-network",
@@ -114,9 +114,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -132,7 +132,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/02-network-bindings.log",
           "--jobs",
@@ -180,7 +180,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031"
     },
     {
       "name": "03-filesystems",
@@ -203,9 +203,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -221,7 +221,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/03-filesystems-bindings.log",
           "--jobs",
@@ -269,7 +269,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031"
     },
     {
       "name": "04-isolation",
@@ -292,9 +292,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -310,7 +310,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/04-isolation-bindings.log",
           "--jobs",
@@ -358,7 +358,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031"
     }
   ],
   "staged": true

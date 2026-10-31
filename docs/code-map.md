@@ -2707,7 +2707,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | reachability.py | [tools/eval/whole_image/reachability.py](../tools/eval/whole_image/reachability.py) | Reuse source-graph closures across mutually recursive functions. |
 | read_call_free_closure.py | [tools/eval/whole_image/read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) | Replay closure claims from captured LLVM views, without cache or ELF parser. |
 | read_helper_closure.py | [tools/eval/whole_image/read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. |
-| rebuild_snapshot.py | [tools/eval/whole_image/rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) | Rebuild a retired compiler from its actual per-tool build commands. |
+| rebuild_snapshot.py | [tools/eval/whole_image/rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) | Rebuild retained compilers from their recorded commands; capture every tracked tool asset and repair incomplete source caches while preserving retained patches. |
 | regression_matrix.py | [tools/eval/whole_image/regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) | Cross retained compiler snapshots with the historical and current recipes. Uses rebuild_snapshot.py for compressed JSON writing. |
 | regression_sources.py | [tools/eval/whole_image/regression_sources.py](../tools/eval/whole_image/regression_sources.py) | Retain actual typed inputs for regressions before generated-unit retirement. |
 | report.py | [tools/eval/whole_image/report.py](../tools/eval/whole_image/report.py) | Reports only: join M2 idiom candidates and derive current-batch closures. |
@@ -2802,7 +2802,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | test_field_metadata.py | [tools/eval/whole_image/test_field_metadata.py](../tools/eval/whole_image/test_field_metadata.py) | Retain complete generated records and preserve frozen tool interfaces. |
 | test_frontier_phases.py | [tools/eval/whole_image/test_frontier_phases.py](../tools/eval/whole_image/test_frontier_phases.py) | The same measured first stop belongs to exactly one compilation phase. |
 | test_frozen_source_tiers.py | [tools/eval/whole_image/test_frozen_source_tiers.py](../tools/eval/whole_image/test_frozen_source_tiers.py) | Check frozen source tiers in whole image. |
-| test_function_selection.py | [tools/eval/whole_image/test_function_selection.py](../tools/eval/whole_image/test_function_selection.py) | Check function selection in whole image. |
+| test_function_selection.py | [tools/eval/whole_image/test_function_selection.py](../tools/eval/whole_image/test_function_selection.py) | Check whole-image function selection, frozen command dispatch and incomplete-cache asset repair. |
 | test_guest_fields.py | [tools/eval/whole_image/test_guest_fields.py](../tools/eval/whole_image/test_guest_fields.py) | Exercise the real guest shell transport with distinct linked authorities. |
 | test_headline_changes.py | [tools/eval/whole_image/test_headline_changes.py](../tools/eval/whole_image/test_headline_changes.py) | Named transitions preserve the observed withdrawal and concurrent gains. |
 | test_hint_triage.py | [tools/eval/whole_image/test_hint_triage.py](../tools/eval/whole_image/test_hint_triage.py) | Host controls for observed stop scope and censored hint ceilings. |
