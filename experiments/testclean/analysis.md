@@ -9,7 +9,7 @@ file. The initial function-check pass has the failures below. Host-test
 deletion remains pending coordinator approval of `TESTCLEAN-KEEP` in
 `/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`. The proposed
 `keep.csv` and `candidates.csv` are in that same review directory. The
-270-test keep proposal is not an achieved reduction.
+269-test keep proposal is not an achieved reduction.
 
 **Setup.** The existing `make kvm-test` selects `function_check` tests. No
 measurement command runs and no kernel coverage totals are reported. The
@@ -71,7 +71,7 @@ threshold, confidence interval or general speed claim.
 | Saved central run before cleanup, October 31 09:38 UTC | 2,419 selected | 557 discovered | 2,976 | About 42 minutes, ending 10:20 UTC; log has minute-resolution start/end. Run failed with three pytest failures. |
 | Current pre-deletion collection | 2,466 selected | 557 existing cases | 3,023 | No full run by TESTCLEAN. Collection itself took 29.61 seconds. |
 | Standing TEST pre-cleanup run, October 31 19:21 UTC | 2,464 selected | 557 discovered | 3,021 | 2,546.83 seconds (42 minutes 26.83 seconds); Make exit 2, nine pytest failures; no lit failures. |
-| Proposed keep set | 206 | 64 | 270 | Pending deletion and the central full run; no speedup claimed. |
+| Proposed keep set | 205 | 64 | 269 | Pending deletion and the central full run; no speedup claimed. |
 | After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
 
 The saved baseline's pytest work took 1416.69 seconds and lit took 1107.85
@@ -100,7 +100,7 @@ assigned infrastructure status is 125, with actual exit status unknown.
 IMAGE's matching production compilation was already active, so TEST did not
 start another copy. The unit cleanup and its after-time remain unfinished
 until coordinator approval and central validation. The proposed keep set
-remains 270 tests: two redundant nonzero-return-code variants were replaced
+now has 269 tests: two redundant nonzero-return-code variants were replaced
 by the new named-word-width and native-input-permission controls, which pass
 their focused host and KVM checks. A redundant ordinary section-name variant
 was also replaced by the regression check that requires a recipe to consume
@@ -213,9 +213,26 @@ for these focused repairs, and the keep-set approval is still absent.
 The repaired record-argument/backend step is now committed as `da38f6b137`
 (kernel `c546466bd9`). Its code is the already-tested repaired state above;
 TEST does not repeat that KVM run solely because the drafts were committed.
-The 270-test keep proposal now includes the ordinary outgoing by-value frame
+The 269-test keep proposal now includes the ordinary outgoing by-value frame
 regression and its volatile-read control, both passed in `20261031T202656Z`.
 They replace the retired `legacy-empty` input case and the duplicate default-
 fieldnames CSV retirement case. The current source-empty input test and the
 explicit-fieldnames retirement test retain those active behaviors. This
 changes only the proposal; no unapproved unit test is deleted.
+
+A collection-only review of the proposed keep nodes (`20261031T203542Z`)
+finds one obsolete identifier: the old mocked tinyconfig-order test was
+removed by IMAGE `976cfd69e1` when the production recipe regression was
+added. This is a stale TEST proposal entry, not a compiler/KVM failure. The
+retained real Kconfig checks already cover the configuration behavior, and
+the fresh-output recipe check is already retained. Removing only that
+proposal row gives 205 pytest items plus 64 lit cases, or 269 proposed tests.
+Actual unit-test deletion remains unapproved and has not started.
+
+The corrected keep proposal validates in collection-only run
+`20261031T203715Z`: every retained pytest ID collects and lit lists exactly
+the selected 64 cases. This checks the proposed selection, not execution or
+an achieved suite reduction. The collected map, current TODO row and review
+candidate now consistently name 269 proposed host tests. The failed
+collection and corrected rerun are both retained under their timestamped
+`results/test-*` directories and in the central log/exit-status directory.

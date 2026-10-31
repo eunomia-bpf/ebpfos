@@ -82,3 +82,5 @@ test-20261031T202213Z,record ABI KVM including existing split-int128 paths,fail;
 test-20261031T202519Z,production source verification KVM,pass,18.64,results/test-20261031T202519Z/junit.xml,
 test-20261031T202656Z,aligned native frame transfer checks,4 passed,2.05,results/test-20261031T202656Z/junit.xml,
 test-20261031T202822Z,requested ABI rerun executed by PCTX after backend repair,pass,41.64,results/test-20261031T202822Z/run.log,Complete native calling-convention producer restored
+test-20261031T203542Z,proposed keep pytest collection,fail; retired mocked-rung node,,results/test-20261031T203542Z/run.log,TEST proposal stale after IMAGE 976cfd69e1 replaced old mocked case
+test-20261031T203715Z,corrected keep pytest and lit collection,pass; 205 pytest plus 64 lit; no tests executed,,results/test-20261031T203715Z/run.log,

@@ -138,7 +138,6 @@ tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[1
 tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[2],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
 tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[3],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
 tools/aot/test_rung.py::test_rung_enables_requested_features_in_kernel_kconfig[4],compile/AOT boot: rung configuration and workload clock,rung enables requested features in kernel kconfig
-tools/aot/test_rung.py::test_rung_configures_tiny_before_ordered_fragments,compile/AOT boot: rung configuration and workload clock,rung configures tiny before ordered fragments
 tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload[False],compile/AOT boot: rung configuration and workload clock,clock requirement follows actual workload
 tools/aot/test_rung.py::test_clock_requirement_follows_actual_workload[True],compile/AOT boot: rung configuration and workload clock,clock requirement follows actual workload
 tools/aot/test_sections.py::test_source_init_and_direct_caller_lifetime[False],full-configuration AOT link: source section lifetimes,source init and direct caller lifetime
