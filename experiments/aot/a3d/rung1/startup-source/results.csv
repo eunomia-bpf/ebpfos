@@ -114,3 +114,6 @@ dynamic matched PIC compile,pass: every captured non-LTO early PIC source module
 dynamic matched PIC JIT export,pass: actual matching-image verifier and trusted JIT export,results/rung1-minimal/early-pic-export-kvm
 dynamic matched PIC compound AOT link,pass: normal Kbuild with early C and dispatcher,results/rung1-minimal/early-pic-aot-build.log
 dynamic matched PIC native AOT KVM,pass: first C and dispatcher in compiled form; BusyBox and virtio stdout/stderr match,results/rung1-minimal/early-pic-aot-kvm
+refreshed early PIC source JIT export,pass: complete captured non-LTO source class,results/rung1-minimal/refreshed-startup-export-kvm
+refreshed startup retained-object link,pass: normal Kbuild with matching native32 input,results/rung1-minimal/refreshed-startup-persistent-build-status.json
+refreshed startup native AOT boot,pass: BusyBox and virtio match on both streams,results/rung1-minimal/refreshed-startup-aot-kvm/comparison.csv

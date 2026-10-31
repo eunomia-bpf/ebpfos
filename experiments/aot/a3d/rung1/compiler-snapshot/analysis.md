@@ -26,6 +26,17 @@ The existing source KVM tests use the saved matching native32 Linux 7.1.8 image,
 | Shared compiler and AOT helper rebuild | Complete | `results/rung1-minimal/current-source-producer-fixed-build`, `current-source-aot-tools-build.log` |
 | Optional native import guards in KVM | Actual source/JIT export, link and native/JIT execution pass | `results/rung1-minimal/source-snapshot-focused-kvm/weak-global`, `weak-function` |
 | Original IRQ instructions in KVM | Actual source/JIT export passes and retains the init section | `results/rung1-minimal/source-snapshot-focused-kvm/native-irq-region` |
+| Refreshed early PIC source and actual AOT boot | Shared compile/package/JIT export, normal Kbuild and both output streams pass | `results/rung1-minimal/refreshed-startup-aot-kvm` |
+
+The refreshed producer also passes a real kernel startup control. Every
+captured non-LTO early PIC source module is compiled, packaged and JIT-exported
+through the existing shared tools on the matching native32 guest. The ordinary
+Kbuild link installs those bodies alongside the earlier same-native32
+dispatcher companions. Separate native/AOT boots match BusyBox and virtio
+stdout and stderr. The image and BTF are frozen separately from the earlier
+controls; the companion bodies retain their original producer. This extends
+the focused validation to the first C entry, while the complete configured
+source image remains pending.
 
 ## Limits
 

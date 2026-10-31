@@ -18,5 +18,18 @@
   "raw_build": "results/rung1-minimal/current-source-producer-fixed-build",
   "raw_aot_tools": "results/rung1-minimal/current-source-aot-tools-build.log",
   "raw_unit": "results/rung1-minimal/source-snapshot-focused-unit.log",
-  "raw_kvm": "results/rung1-minimal/source-snapshot-focused-kvm"
+  "raw_kvm": "results/rung1-minimal/source-snapshot-focused-kvm",
+  "refreshed_startup_control": {
+    "native_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
+    "compile_command": "results/rung1-minimal/refreshed-startup-compile-command.json",
+    "manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/refreshed-startup-export/manifest.json",
+    "image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/refreshed-startup-aot.bzImage",
+    "btf": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/refreshed-startup-aot.vmlinux",
+    "export_raw": "results/rung1-minimal/refreshed-startup-export-kvm",
+    "build": "results/rung1-minimal/refreshed-startup-persistent-build-status.json",
+    "kvm": "results/rung1-minimal/refreshed-startup-aot-kvm",
+    "boot_status": "results/rung1-minimal/refreshed-startup-persistent-boot-status.json",
+    "scope": "Complete captured non-LTO early PIC source class refreshed with the new producer; earlier same-native32 dispatcher companions retain their original producer. Focused control only, not complete configured AOT image."
+  }
 }

@@ -7,3 +7,6 @@ shared compiler rebuild,pass: complete shared modules and upstream BPF target,re
 shared AOT helpers,pass: built from same committed snapshot,results/rung1-minimal/current-source-aot-tools-build.log
 optional native guards KVM,pass: source/JIT export and linked native values,results/rung1-minimal/source-snapshot-focused-kvm
 original IRQ source KVM,pass: original instructions and init section exported,results/rung1-minimal/source-snapshot-focused-kvm/native-irq-region
+refreshed early PIC source JIT export,pass: complete captured non-LTO source class,results/rung1-minimal/refreshed-startup-export-kvm
+refreshed startup retained-object link,pass: normal Kbuild with matching native32 input,results/rung1-minimal/refreshed-startup-persistent-build-status.json
+refreshed startup native AOT boot,pass: BusyBox and virtio match on both streams,results/rung1-minimal/refreshed-startup-aot-kvm/comparison.csv

@@ -468,3 +468,16 @@ as `01-minimal-dynamic-control/early-pic-aot.bzImage`; the earlier dispatcher-on
 image is retained separately. This establishes the focused early-boot and
 syscall paths, not the complete configured image. Full source compilation and
 build-time verification remain with MEASURE through the updated supplied recipe.
+
+The refreshed frozen producer (`compiler-20261031`) also compiles and JIT-exports
+the complete captured non-LTO early PIC class from this same native32 source
+capture. The ordinary retained-object Kbuild link and separate native/AOT KVM
+boots pass BusyBox and virtio on both streams
+(`results/rung1-minimal/refreshed-startup-aot-kvm/comparison.csv`). Its compound
+control retains the earlier dispatcher companions from their original producer;
+only the early PIC class is refreshed. The new image and BTF are frozen as
+`01-minimal-dynamic-control/refreshed-startup-aot.*`, alongside the previous
+controls. The saved build and boot exit receipts are both successful. This
+checks the refreshed producer at the first C entry without establishing
+complete configured-image execution. Complete source compilation and
+build-time verification remain with MEASURE.
