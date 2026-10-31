@@ -33,6 +33,7 @@ def build_library(work, *, kernel_source=None):
                         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
                         ROOT/'runtime/link/state_contract.c',
                         ROOT/'runtime/link/context_contract.c',
+                        ROOT/'runtime/link/entry_bpf.c',
                         archive, '-lelf', '-lz', '-lzstd', '-lpthread', '-o', temporary], check=True)
         os.replace(temporary, library)
     return library

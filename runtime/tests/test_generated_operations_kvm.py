@@ -13,12 +13,20 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'private_holders', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
+    private_holders=mode=='private_holders'
+    if private_holders:
+        catalog=json.loads((inputs/'catalog.json').read_text())
+        entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_step')
+        assert entry['entry_kind']=='ftrace' and entry['private_to_holders']
+        holder=next(c for c in catalog['components'] if 'v_ops_step' in c['members'])
+        assert holder['id']=='operations:v_ops_callbacks' and holder['entry_bindings']==[]
+        mode='image'
     selected_values=inputs/'selected-values.json'
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
                                   if selected_values.exists() else (337,449))
@@ -184,6 +192,7 @@ done
     if mode=='nulls':
         command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
         command='export RT_NULL_METHODS=1\n'+command
+    if private_holders:command='export RT_PRIVATE_HOLDER_CONTROLS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
     if deferred:command='export RT_DEFERRED_HOLDER=1\n'+command
     if initializer:command='export RT_INITIALIZER_TABLE=1\n'+command

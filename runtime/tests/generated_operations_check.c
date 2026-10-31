@@ -773,7 +773,8 @@ int main(int argc,char **argv) {
   if(getenv("RT_FUNCTION_VIEW_CONTROLS")) {
    check("function_stock_entry",ioctl(fd,0x403,0)==1);
    observe("function_image_direct",fd,strtol(argv[2],NULL,10),strtol(argv[3],NULL,10));
-  } else check("original_has_no_entry",ioctl(fd,0x403,0)==0);
+  } else if(!getenv("RT_PRIVATE_HOLDER_CONTROLS"))
+   check("original_has_no_entry",ioctl(fd,0x403,0)==0);
   check("original_table_address",ioctl(fd,0x402,0)==1);
   close(fd);fclose(checks);return 0;
  }

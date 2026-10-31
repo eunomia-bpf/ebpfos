@@ -169,3 +169,12 @@ unused parameter and changes the calling convention. The machine function
 consumes the surviving value in the first argument register. Blanket acceptance
 of private symbols would not supply that ABI information and was not landed.
 Use actual Native ABI facts or private-holder replacement when extending it.
+
+The [private module-holder continuation](../../experiments/v-linking/l9/private-holders/analysis.md)
+uses the existing partitioner instead of weakening Native ABI lookup. Keep the
+physical entry record, mark a module-local definition private to its holders,
+and compile it into each caller/table component. The actual compiler still
+decides whether those components can be emitted; this does not make the body
+Native or reject it before compilation. A stock ftrace entry alone cannot make
+a specialized private ABI a public callable ABI. Focused discovery and verified
+KVM table publication/rollback exercise that route.

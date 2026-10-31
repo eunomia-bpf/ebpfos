@@ -1,0 +1,7 @@
+control,result,evidence
+Private module caller and table ownership,pass,results/autobind-l9/private-holders/unit-final.log
+Existing component object and binding shape,pass after shared C library link repair,results/autobind-l9/private-holders/component-object-unit.log
+Private callback load,verified eBPF,results/autobind-l9/private-holders/kvm/image/run/controller.stdout.gz
+Selected holder through original table address,pass; changed method and unchanged peer,results/autobind-l9/private-holders/kvm/image/run/selected-checks.csv.gz
+Detach and Native restoration,pass,results/autobind-l9/private-holders/kvm/image/run/restored-checks.csv.gz
+Missing field and conflicting objects,rejected; no workload; Native behavior preserved,results/autobind-l9/private-holders/kvm.log

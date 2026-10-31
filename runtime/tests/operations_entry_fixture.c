@@ -78,7 +78,9 @@ long v_ops_other(long value) __asm__("v_ops_native_other");
 #define ORIGINAL_STEP 30
 #define ORIGINAL_OTHER 40
 #endif
-#ifdef V_OPS_WEAK_STEP
+#ifdef V_OPS_PRIVATE_STEP
+#define STEP_BODY static __attribute__((__noinline__,optnone))
+#elif defined(V_OPS_WEAK_STEP)
 #define STEP_BODY __attribute__((__weak__)) BODY
 #else
 #define STEP_BODY BODY
@@ -332,6 +334,9 @@ static const struct v_linux_work_operations v_linux_work_factory
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_PRIVATE_STEP
+ if (number == 0x402) return object->methods == ORIGINAL_METHODS;
+#endif
 #ifdef V_OPS_FUNCTION_VIEW_TEST
  if (number == 0x402) return object->methods == ORIGINAL_METHODS;
  if (number == 0x403) return !!ebpfos_ptview_entry((unsigned long)v_ops_step);

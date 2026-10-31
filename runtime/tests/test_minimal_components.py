@@ -10,6 +10,42 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_private_module_entries_republish_their_holders(tmp_path):
+    source=tmp_path/'private.c'
+    source.write_text('''
+    __attribute__((no_instrument_function)) void __fentry__(void) {}
+    const char __this_module[]="module discovery context";
+    static __attribute__((noinline)) long private_method(long unused,long value)
+    {return value+7;}
+    __attribute__((noinline)) long public_caller(long value)
+    {return private_method(value+100,value);}
+    __attribute__((noinline)) long public_peer(long value)
+    {return private_method(value+200,value)+1;}
+    static __attribute__((noinline)) long callback(long value) {return value+3;}
+    struct operations {long (*run)(long);};
+    const struct operations methods={callback};
+    ''')
+    subprocess.run(['gcc','-O1','-g','-pg','-mfentry','-mrecord-mcount','-fno-pie',
+                    '-c',source,'-o',tmp_path/'native.o'],check=True)
+    subprocess.run(['ld.lld','-e','public_caller',tmp_path/'native.o','-o',tmp_path/'native'],check=True)
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    entries={row['symbol']:row for row in catalog['entries']}
+    assert entries['private_method']['entry_kind']=='ftrace'
+    assert entries['private_method']['private_to_holders']
+    components={row['id']:row for row in catalog['components']}
+    assert 'function:private_method' not in components
+    assert 'function:callback' not in components
+    for name in ('public_caller','public_peer'):
+        caller=components['function:'+name]
+        assert set(caller['members'])=={'private_method',name}
+        assert caller['entry_bindings']==[dict(function=name,target=name)]
+    holder=components['operations:methods']
+    assert holder['members']==['callback'] and holder['entry_bindings']==[]
+    assert holder['bindings'][0]['function']=='callback'
+
+
 def test_module_ftrace_records_need_no_core_linker_bounds(tmp_path):
     source = tmp_path/'module.c'
     source.write_text('''

@@ -69,7 +69,7 @@ static json::Array ownerSources(const std::set<Owner> &owners) {
   {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}});
  return out;
 }
-struct Native {std::string name,section;uint64_t address,size;};
+struct Native {std::string name,section;uint64_t address,size;unsigned binding;};
 #define EBPFOS_OPERATIONS_TABLES_LIBRARY
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
@@ -110,7 +110,7 @@ int main(int argc,char **argv) {
   uint64_t size=ELFSymbolRef(symbol).getSize();
   globals[name->str()].push_back({*address,size});
   if(*type==SymbolRef::ST_Function && (*section)->isText())
-   natives.push_back({name->str(),sectionName->str(),*address,size});
+   natives.push_back({name->str(),sectionName->str(),*address,size,ELFSymbolRef(symbol).getBinding()});
  }
  bool freedInitText=false;
  if(afterInitmem) {
@@ -455,6 +455,12 @@ int main(int argc,char **argv) {
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
   json::Object entry{{"symbol",n.name},{"address",int64_t(n.address)},
    {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
+  // Module lookup can establish the public ABI of global/weak definitions.
+  // A private definition can have specialized arguments despite source BTF.
+  // Keep its physical entry record, but compile it inside its holders instead
+  // of creating a standalone target which the live linker cannot bind.
+  if(globals.count("__this_module") && n.binding!=ELF::STB_GLOBAL && n.binding!=ELF::STB_WEAK)
+   entry["private_to_holders"]=true;
   if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
   Function *target=nullptr;std::string aliasKind;
   if(auto *alias=module->getNamedAlias(n.name)) {
