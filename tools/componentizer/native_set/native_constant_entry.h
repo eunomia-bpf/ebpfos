@@ -2,6 +2,8 @@
 #pragma once
 #include "native_entry_convention.h"
 #include <llvm/IR/IntrinsicInst.h>
+#include <llvm/IR/InstIterator.h>
+#include <set>
 #include <llvm/Passes/PassBuilder.h>
 #include <llvm/Transforms/Utils/Cloning.h>
 namespace ebpfos::native_set {
@@ -41,10 +43,22 @@ inline bool inspectSimplifiedNativeBody(llvm::Function &source,Inspect inspect) 
 }
 // LLVM can replace a call result with a constant or an incoming argument,
 // even when the call was never inlined or has disappeared completely.
-inline bool copiedNativeResult(llvm::Function &function) {
+inline bool copiedNativeResult(llvm::Function &function,
+ std::set<const llvm::Function *> *targets=nullptr) {
  using namespace llvm;
- if(function.isDeclaration()||!function.hasExactDefinition()||function.getReturnType()->isVoidTy())return false;
- auto known=[](const Function &body) {
+ if(function.isDeclaration())return false;
+ auto collect=[&](const Function &body) {
+  bool indirect=false;
+  for(auto &instruction:instructions(body))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+   auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+   if(!callee) {indirect=true;continue;}
+   if(targets&&!callee->isDeclaration())
+    targets->insert(callee==&body?&function:callee);
+  }
+  return indirect;
+ };
+ auto known=[&](const Function &body) {
+  if(!function.hasExactDefinition()||body.getReturnType()->isVoidTy())return false;
   const Value *value=nullptr;bool returned=false;
   for(auto &block:body)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator())) {
    auto *candidate=ret->getReturnValue();
@@ -55,7 +69,13 @@ inline bool copiedNativeResult(llvm::Function &function) {
   }
   return returned;
  };
- return known(function)||inspectSimplifiedNativeBody(function,known);
+ // Retain raw edges even if simplification erases a call. Conversely, a
+ // constant-table load may become a direct call only in the temporary body.
+ bool indirect=collect(function),result=known(function);
+ if(!indirect&&(result||!function.hasExactDefinition()||function.getReturnType()->isVoidTy()))return result;
+ return inspectSimplifiedNativeBody(function,[&](const Function &copy) {
+  collect(copy);return result||known(copy);
+ });
 }
 inline bool constantSignature(llvm::Function &function) {
  using namespace llvm;

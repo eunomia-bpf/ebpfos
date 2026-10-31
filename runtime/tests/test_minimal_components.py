@@ -17,7 +17,7 @@ def test_native_constant_results_republish_their_callers(tmp_path,shared_header,
     objtool=os.environ.get('RT_NATIVE_OBJTOOL')
     if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')
     base=tmp_path
-    cases=(result,'argument') if result=='scalar' else (result,)
+    cases=(result,'argument','table_argument') if result=='scalar' else (result,)
     for behavior in cases:
         tmp_path=base/behavior;tmp_path.mkdir()
         factory = ('typedef long (*method)(long);\n'
@@ -32,14 +32,26 @@ def test_native_constant_results_republish_their_callers(tmp_path,shared_header,
         for name in (['left','right'] if shared_header else ['left']):
             source=tmp_path/(name+'.c')
             header.write_text(factory)
-            bridge=('static __attribute__((noinline,optnone)) '+
-                    ('method' if behavior=='pointer' else 'long')+
-                    (' bridge(long value) {return factory(value);}\n' if behavior=='argument' else
-                     ' bridge(void) {return factory();}\n')) if via_bridge else ''
+            argument=behavior in ('argument','table_argument')
+            table=('struct forwarding {long (*run)(long);};\n'
+                   'static const struct forwarding forwarded __attribute__((used))={factory};\n'
+                   if behavior=='table_argument' else '')
+            target='forwarded.run' if table else 'factory'
+            if table and via_bridge:
+                # A void-return caller can also contain the substituted result.
+                bridge='static __attribute__((noinline)) void bridge(long x) {saved='+target+'(x);}\n'
+                operation='bridge(x);'
+            else:
+                bridge=('static __attribute__((noinline,optnone)) '+
+                        ('method' if behavior=='pointer' else 'long')+
+                        (' bridge(long value) {return '+target+'(value);}\n' if argument else
+                         ' bridge(void) {return factory();}\n')) if via_bridge else ''
+                call=('bridge(x)' if via_bridge else target+'(x)') if argument else ('bridge()' if via_bridge else 'factory()')
+                operation='saved=(long)'+call+';'
             source.write_text(('#define FACTORY static\n#include "factory.h"\n' if shared_header else
-                               factory.replace('FACTORY',''))+bridge+
-                              'static long saved;\n__attribute__((noinline)) long '+name+
-                              '(long x) {saved=(long)'+(('bridge(x)' if via_bridge else 'factory(x)') if behavior=='argument' else ('bridge()' if via_bridge else 'factory()'))+';return '+
+                               factory.replace('FACTORY',''))+table+'static long saved;\n'+bridge+
+                              '__attribute__((noinline)) long '+name+
+                              '(long x) {'+operation+'return '+
                               ('((method)saved)(x);}' if behavior=='pointer' else 'saved+x;}')+'\n')
             native=tmp_path/(name+'.o');original=tmp_path/(name+'-original.bc')
             record=tmp_path/(name+'.yaml');record.write_text('')

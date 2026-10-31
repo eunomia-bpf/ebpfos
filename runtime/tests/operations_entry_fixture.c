@@ -105,8 +105,11 @@ __attribute__((__noinline__)) __visible long v_ops_constant_result(long value)
  return value;
 #endif
 }
+static const struct {long (*run)(long);} v_ops_result_methods __attribute__((used)) = {
+ .run=v_ops_constant_result,
+};
 __attribute__((__noinline__)) __visible long v_ops_step(long value)
-{ return v_ops_constant_result(value)+30; }
+{ return v_ops_result_methods.run(value)+30; }
 #elif defined(V_OPS_CONSTANT_RESULT)
 BODY long v_ops_constant_result(void) { return ORIGINAL_STEP; }
 __attribute__((__noinline__)) __visible long v_ops_step(long value)

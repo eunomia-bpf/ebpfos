@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+retained-direct-reader-versus-pending-table-case,missing-caller,,results/test-20261031T195107Z/host-failures/
+current-reader-original-table-dependencies,pass,7.97,results/autobind-l9/indirect-results/current-reader-unit.log
+unoptimized-Source-caller-only-KVM,failed-observed-value,10.97,results/autobind-l9/indirect-results/kvm.log
+all-holder-preparation,failed-x86-assembly-lowering,,/workspaces/link-inputs/indirect-results/all-holders-image/component-1/component-0.codegen.log
+optimized-Source-focused-holder-KVM,verified-and-restored,9.05,results/autobind-l9/indirect-results/optimized-kvm.log

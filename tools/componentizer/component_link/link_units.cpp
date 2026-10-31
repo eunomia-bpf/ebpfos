@@ -343,8 +343,9 @@ int main(int argc,char **argv) {
    auto inputModule=parseIRFile(input,inputDiagnostic,inputContext);
    if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
    std::set<const Function *> knownResults;
+   std::map<const Function *,std::set<const Function *>> inputCalls;
    for(auto &function:*inputModule)if(!function.isDeclaration()) {
-    if(ebpfos::native_set::copiedNativeResult(function))knownResults.insert(&function);
+    if(ebpfos::native_set::copiedNativeResult(function,&inputCalls[&function]))knownResults.insert(&function);
     Source declaration=source(function.getSubprogram());
     if(known(declaration)) {
      inputDeclarations[function.getName().str()].insert(declaration);
@@ -361,9 +362,7 @@ int main(int argc,char **argv) {
    for(auto &caller:*inputModule)if(!caller.isDeclaration()) {
     Origin parent{source(caller.getSubprogram()),sourceUnitPath(caller.getSubprogram())};
     if(!known(parent.first)||parent.second.empty())continue;
-    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallBase>(&instruction)) {
-     auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-     if(!callee||callee->isDeclaration())continue;
+    for(auto *callee:inputCalls[&caller]) {
      Origin child{source(callee->getSubprogram()),sourceUnitPath(callee->getSubprogram())};
      if(!known(child.first)||child.second.empty())continue;
      inputInto[child].insert(parent);
