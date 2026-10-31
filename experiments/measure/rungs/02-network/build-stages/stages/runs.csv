@@ -1,2 +1,2 @@
 run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
-definitions,definitions,28299,,,,,,3.7838108679279685,/workspaces/repository/results/measure-staged-ladder-20261030/02-network-measurement
+compilation,compiled,28299,28299,,,,,7.858065505512059,/workspaces/repository/results/measure-staged-ladder-20261030/02-network-measurement

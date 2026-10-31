@@ -205,8 +205,15 @@ at `/workspaces/UNITS-inputs/compiler`, 16 workers from this host's CPU
 affinity, and the source command's default shared cache at
 `/var/tmp/ebpfos-source-cache`. Each command still consumes its own native
 ELF and every configured LTO and startup module. Completed raw reports keep
-their original compiler identities. The active network command has roughly
-94% of extracted work items recorded, so it is retained under the operator's
+their original compiler identities. At the handoff the network command had roughly
+94% of extracted work items recorded, so it was retained under the operator's
 near-completion exception. Its controller cached the old recipe; the updated
 remaining-rung recipe requires replacing that controller at the network
 boundary before proceeding, rather than claiming the active process loaded it.
+
+The [fresh network compilation stage](../rungs/02-network/build-stages/stages/compilation/analysis.md)
+completed at 10:20 UTC on October 31. The existing command published its six
+fields and per-definition rows: definitions and compiled are both 28299;
+the four later fields remain unknown. The old controller is packaging
+network inputs. Its terminal boundary still requires replacement before
+rung 3 so the updated UNITS recipe takes effect.

@@ -643,3 +643,33 @@ modules exist. Raw validation is retained under
 `units-handoff-recipe-unit.log`. No compiler mechanism changed and no new
 KVM or source pipeline was started for this recipe publication. The UNITS
 mechanism's focused KVM evidence remains in its own cited report.
+
+The same controller completed the [fresh network compilation stage](../rungs/02-network/build-stages/stages/compilation/analysis.md)
+on October 31 at 10:20 UTC; the existing measurement command published its
+rows at 10:21 UTC. It consumed the fresh network ELF, full-LTO source and
+both configured non-LTO startup modules with frozen `compiler-matched` tools
+and two workers. Source compilation returned zero after
+25901.941072067246 seconds; the native definition reader took
+7.858065505512059 seconds. The six fields from that command are:
+
+| Measure | Definitions |
+| --- | ---: |
+| Definitions | 28299 |
+| Compiled | 28299 |
+| Running as eBPF from boot | unknown |
+| Verified | unknown |
+| Live-replaceable | unknown |
+| Native | unknown |
+
+The compilation snapshot and per-definition CSV shards retain the earlier
+definition snapshot. Raw commands and exit records remain under
+`results/measure-staged-ladder-20261030/`; the reader output is
+`02-network-measurement/`. This is host source compilation only, without an
+upstream admission, JIT or guest execution verdict. IMAGE's supplied network35
+and UNITS' cache diagnostic remain separate cohorts; their results are not
+transferred here. The old controller has moved into network packaging with
+its cached terminal producer and exporter-directory argument. Those active
+inputs remain required. At the published terminal network boundary, replace
+the cached controller before rung 3 so the remaining recipe selects UNITS,
+16 workers and the shared cache. No extra pipeline or guest was started for
+this completed-stage publication.

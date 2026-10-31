@@ -1,6 +1,6 @@
 # Kernel measurement
 
-Path: build. Stage: definitions.
+Path: build. Stage: compilation.
 
 Scope: Configured C definitions; missing stage evidence remains unknown.
 
@@ -13,7 +13,7 @@ Definition image: `/workspaces/measure-inputs/staged-rungs/02-network/native.vml
 | Measure | Definitions |
 |---|---:|
 | definitions | 28299 |
-| compiled | unknown |
+| compiled | 28299 |
 | running_ebpf_from_boot | unknown |
 | verified | unknown |
 | live_replaceable | unknown |
