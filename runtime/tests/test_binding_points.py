@@ -86,7 +86,7 @@ long actual(long v) { return v + 1; }
 
     flexible, = source_records['flexible']['slots']
     assert flexible['path'] == 'callbacks[]'
-    assert flexible['arrays'] == [dict(elements=None, stride_bits=64)]
+    assert flexible['arrays'] == [dict(elements=None, stride_bits=64, storage_tail=True)]
     source_storage = {s['name']: s for s in facts['source_storage']}
     assert source_storage['source_root']['slots'][0]['kind'] == 'callback'
     assert source_storage['global_callback']['slots'][0]['path'] == ''

@@ -48,6 +48,7 @@ static DIType *unqualified(DIType *type) {
 struct Table {
  GlobalVariable *global;
  StructType *type;
+ uint64_t bits;
  Names methods, barriers;
  std::map<uint64_t,Function *> callbacks;
  json::Array shapes;
@@ -312,7 +313,7 @@ public:
    auto *record = dyn_cast<StructType>(global.getValueType());
    if (!global.hasInitializer() || !global.getValueType()->isSized() ||
        (!types.empty() && !types.count(typeName(record)))) continue;
-   Table table{&global, record, {}, {}, {}, {}};
+   Table table{&global, record, layout.getTypeAllocSize(global.getValueType()).getFixedValue()*8, {}, {}, {}, {}};
    // Reuse the declared callback cells for both initializer interpretation
    // and the final bindings. An integer address without a callable field is
    // ordinary data and must retain its original caller propagation.
@@ -330,7 +331,7 @@ public:
     if(auto *expression=dyn_cast<ConstantExpr>(value))
      if(expression->getOpcode()==Instruction::PtrToInt &&
         value->getType()->getIntegerBitWidth()==layout.getPointerTypeSizeInBits(expression->getOperand(0)->getType()) &&
-        !ebpfos::SourceBindings::callbackPaths(table.shapes,offset).empty())
+        !ebpfos::SourceBindings::callbackPaths(table.shapes,offset,table.bits).empty())
       address=expression->getOperand(0);
     if (auto *function = dyn_cast<Function>(address->stripPointerCastsAndAliases())) {
      table.callbacks[offset] = function;table.methods.insert(function->getName().str());return;
@@ -388,7 +389,7 @@ public:
    json::Array bindings,exactDefinitions;bool complete = true;
    for (auto &[offset,function] : table.callbacks) {
     if(function->hasExactDefinition())exactDefinitions.push_back(function->getName().str());
-    auto paths = ebpfos::SourceBindings::callbackPaths(table.shapes,offset);
+    auto paths = ebpfos::SourceBindings::callbackPaths(table.shapes,offset,table.bits);
     if (paths.empty()) complete = false;
     for (auto &path : paths)
      bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()},{"bit_offset",offset}});
@@ -398,7 +399,7 @@ public:
     {"source",module.getSourceFileName()},{"internal",table.global->hasLocalLinkage()},
     {"constant",table.global->isConstant()},{"exact_definition",table.global->hasExactDefinition()},
     {"address_space",table.global->getAddressSpace()},
-    {"bits",layout.getTypeAllocSize(table.global->getValueType()).getFixedValue()*8},
+    {"bits",table.bits},
     {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
    if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
     if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();

@@ -144,12 +144,25 @@ static unsigned long native_initializer;
 #else
 #define TABLE_CONST const
 #endif
-#ifdef V_OPS_NESTED_TABLE
 #ifdef V_OPS_NULL_METHODS
 #define ORIGINAL_PAIR {0,0}
 #else
 #define ORIGINAL_PAIR {v_ops_step,v_ops_other}
 #endif
+#ifdef V_OPS_FLEXIBLE_TABLE
+struct callback_holder {
+ unsigned long tag;
+ struct v_operations methods[
+#ifndef V_OPS_FLEXIBLE_SOURCE
+  2
+#endif
+ ];
+};
+static TABLE_CONST struct callback_holder v_ops_callbacks TABLE_NAME = {
+ .tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}
+};
+#define ORIGINAL_METHODS (&v_ops_callbacks.methods[1])
+#elif defined(V_OPS_NESTED_TABLE)
 struct callback_holder {
  unsigned long tag;
 #ifdef V_OPS_UNION_TABLE

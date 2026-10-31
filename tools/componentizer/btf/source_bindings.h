@@ -9,6 +9,7 @@
 #include <bpf/btf.h>
 #endif
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -44,7 +45,7 @@ class SourceBindings {
   return false;
  }
  static void fields(DIType *type, std::string path, uint64_t bits, std::set<DIType *> seen,
-                    json::Array arrays, json::Array &out) {
+                    json::Array arrays, json::Array &out, bool storageTail = true) {
   type = resolve(type);
   if (!type || !seen.insert(type).second) return;
   auto *p = dyn_cast<DIDerivedType>(type);
@@ -76,18 +77,25 @@ class SourceBindings {
     json::Value elements = count && !count->isNegative() ?
      json::Value(count->getZExtValue()) : json::Value(nullptr);
     json::Value strideBits = stride ? json::Value(stride) : json::Value(nullptr);
-    arrays.push_back(json::Object{{"elements", std::move(elements)}, {"stride_bits", std::move(strideBits)}});
+    json::Object dimension{{"elements", std::move(elements)}, {"stride_bits", std::move(strideBits)}};
+    if(!count || count->isNegative())dimension["storage_tail"]=storageTail;
+    arrays.push_back(std::move(dimension));
     path += "[]";
    }
-   fields(r->getBaseType(), path, bits, seen, std::move(arrays), out);return;
+   // Array elements have their own fixed stride, not an allocation tail.
+   fields(r->getBaseType(), path, bits, seen, std::move(arrays), out, false);return;
   }
+  DIDerivedType *last=nullptr;
+  for(auto *n:r->getElements())if(auto *d=dyn_cast<DIDerivedType>(n))
+   if(d->getTag()==dwarf::DW_TAG_member)last=d;
   unsigned index = 0;
   for (auto *n : r->getElements()) {
    auto *d = dyn_cast<DIDerivedType>(n);
    if (!d || d->getTag() != dwarf::DW_TAG_member) continue;
    std::string name = d->getName().str();if (name.empty()) name = "@" + std::to_string(index);
    fields(d->getBaseType(), path.empty() ? name : path + "." + name,
-    bits + d->getOffsetInBits(), seen, json::Array(arrays), out);++index;
+    bits + d->getOffsetInBits(), seen, json::Array(arrays), out,
+    storageTail && (r->getTag()==dwarf::DW_TAG_union_type || d==last));++index;
   }
  }
 public:
@@ -109,8 +117,10 @@ public:
  static json::Array slots(DIType *type) {
   json::Array out;fields(type, "", 0, {}, {}, out);return out;
  }
- static std::set<std::string> callbackPaths(const json::Array &slots, uint64_t bits) {
+ static std::set<std::string> callbackPaths(const json::Array &slots, uint64_t bits,
+                                          std::optional<uint64_t> storageBits = {}) {
   std::set<std::string> result;
+  if(storageBits && bits>=*storageBits)return result;
   for (auto &value : slots) {
    auto *slot = value.getAsObject();
    if (slot->getString("kind") != "callback") continue;
@@ -121,10 +131,14 @@ public:
    for (auto &item : *slot->getArray("arrays")) {
     auto *array = item.getAsObject();
     auto stride = array->getInteger("stride_bits"), count = array->getInteger("elements");
-    if (!stride || *stride <= 0 || !count || *count < 0) {valid = false;break;}
+    // A flexible declaration omits its count, but a concrete initializer
+    // still supplies an allocated cell. Never infer such an index without
+    // that storage extent; fixed dimensions keep their declared bounds.
+    if (!stride || *stride <= 0 || (count ? *count < 0 :
+        !storageBits || !array->getBoolean("storage_tail").value_or(false))) {valid = false;break;}
     uint64_t index = remaining / *stride;remaining %= *stride;
     position = path.find("[]", position);
-    if (index >= uint64_t(*count) || position == std::string::npos) {valid = false;break;}
+    if ((count && index >= uint64_t(*count)) || position == std::string::npos) {valid = false;break;}
     std::string replacement = "[" + std::to_string(index) + "]";
     path.replace(position, 2, replacement);position += replacement.size();
    }

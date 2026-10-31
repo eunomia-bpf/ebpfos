@@ -1,0 +1,12 @@
+control,result,evidence
+Previous fixed/flexible initializer controls,fixed passes; flexible holder missing,results/autobind-l9/flexible-initializers/before-unit.log
+Initial extent-only embedded member,incorrect neighboring field binding,results/autobind-l9/flexible-initializers/intermediate-unit.log
+Final focused discovery and caller controls,pass,results/autobind-l9/flexible-initializers/final-unit.log
+Initial module fixture macro,setup failure; corrected build passes,results/autobind-l9/flexible-initializers/module-build.log
+Stale Native module input,coordinate mismatch before publication,results/autobind-l9/flexible-initializers/preparation.log
+Missing negative inputs,host setup failure before guest,results/autobind-l9/flexible-initializers/missing-inputs-kvm.log
+Final actual-module Source preparation,emitted,results/autobind-l9/flexible-initializers/final-preparation.log
+Selected Source callback and Native other method,verified; pass,results/autobind-l9/flexible-initializers/image-kvm/image/run/controller.stdout.gz
+Original table address and rollback,pass,results/autobind-l9/flexible-initializers/image-kvm/image/run/restored-checks.csv.gz
+Absent field,ENOENT; no workload; Native retained,results/autobind-l9/flexible-initializers/image-kvm/image/run/bad-image.stderr.gz
+Conflicting loaded program targets,ENOTUNIQ; no workload; Native retained,results/autobind-l9/flexible-initializers/image-kvm/image/run/conflict-image.stderr.gz

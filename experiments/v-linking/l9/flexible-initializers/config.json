@@ -1,0 +1,24 @@
+{
+  "question": "Recover initialized flexible-array callback holders without crossing embedded-member bounds",
+  "source": "runtime/tests/operations_entry_fixture.c",
+  "inputs": "/workspaces/link-inputs/flexible-initializers",
+  "reader": "/workspaces/link-inputs/tools/link-units-flexible-initializers",
+  "reader_command": "results/autobind-l9/flexible-initializers/reader-command.json",
+  "source_commands": "results/autobind-l9/flexible-initializers/module-source-commands.json",
+  "module_makefile": "results/autobind-l9/flexible-initializers/module-Makefile",
+  "kernel": "/workspaces/link-inputs/linux-dispatch/bzImage",
+  "compiler": "Clang/LLVM 18.1.3 and existing modified upstream LLVM BPF backend",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "retained_compiler_inputs": "/workspaces/link-inputs/reader-inputs",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-flexible-initializers /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py runtime/tests/test_binding_points.py runtime/tests/test_source_names.py tools/componentizer/tests/test_operations_tables.py",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/flexible-initializers /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/flexible-initializers/image-kvm",
+  "native_btf": "bounded array with same initialized physical storage as Source flexible declaration",
+  "negative_inputs": "copy emitted image; absent field or separate identical object instances targeting one valid field",
+  "status": "focused unit and real KVM pass",
+  "limits": [
+    "Native zero-length BTF array publication untested",
+    "L9 mutable holders and deferred inheritance remain open",
+    "L5 follows L9"
+  ]
+}

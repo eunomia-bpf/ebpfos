@@ -78,3 +78,14 @@ withheld. This is C++ source evidence, not a source execution, new allocation
 proof or admission result; the report's CSV and compressed raw retain it.
 
 [callable storage derived pointers](callable-storage-derived-pointers.md), [nested table modular addresses](nested-table-modular-addresses.md), [indirect callx](indirect-callx.md).
+
+The [initialized flexible-array holder repair](../../experiments/v-linking/l9/flexible-initializers/analysis.md)
+finds the reverse discovery mistake: an unknown Source array bound hid exact
+callback cells in a complete initializer. The global's actual allocated extent
+recovers those cells, but extent alone also assigns a later callback field to
+an embedded flexible member. The shared Source type walk now preserves whether
+the incomplete dimension can occupy the allocation tail; non-tail members and
+array elements cannot consume their containing allocation. Final focused tests
+and per-view KVM publication pass. The Native guest type remains bounded, so
+this establishes neither zero-length Native BTF publication nor general dynamic
+array capacity or access authority.
