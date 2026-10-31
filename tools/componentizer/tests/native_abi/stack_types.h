@@ -26,6 +26,12 @@ word compiled_va_unused(word,...);
 word compiled_va_gp(word,...);
 word compiled_named32(int,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int,unsigned,int,unsigned,int,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295"))));
 int compiled_int_result(int);
+signed char compiled_s8_result(int);
+unsigned char compiled_u8_result(int);
+short compiled_s16_result(int);
+unsigned short compiled_u16_result(int);
+_Bool compiled_bool_result(int);
+
 word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h);
 word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295"))));
 word compiled_va_narrow(word,...);
@@ -66,6 +72,12 @@ struct stack_operations {
  __typeof__(compiled_named32_forward) *named32_forward;
  __typeof__(compiled_subword) *subword;
  __typeof__(compiled_int_result) *int_result;
+ __typeof__(compiled_s8_result) *s8_result;
+ __typeof__(compiled_u8_result) *u8_result;
+ __typeof__(compiled_s16_result) *s16_result;
+ __typeof__(compiled_u16_result) *u16_result;
+ __typeof__(compiled_bool_result) *bool_result;
+
 };
 const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U

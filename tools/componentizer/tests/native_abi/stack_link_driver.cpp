@@ -35,8 +35,15 @@ static int prepare_native_frames(bpf_program *program,bpf_prog_load_opts *opts,l
  }
  opts->trusted_stack_sizes=trusted_sizes.data();opts->trusted_stack_size_cnt=trusted_sizes.size();return 0;
 }
+static word native_result_upper(unsigned kind)
+{ return kind<27?0:kind==29||kind==30?0x123456789abcUL:0x123456789abcdeUL; }
 static word expected(unsigned kind,word x)
 {
+ if(kind==27)return (word)(long)(signed char)x;
+ if(kind==28)return (word)(long)(unsigned char)x;
+ if(kind==29)return (word)(long)(short)x;
+ if(kind==30)return (word)(long)(unsigned short)x;
+ if(kind==31)return (word)(long)bool(x&1);
  if(kind==26)return (word)(long)(int)(x^0x80000000UL);
  if(kind==25)return (word)(long)(signed char)(x+0x80)*3+(word)(unsigned char)(x+0x81)*5+(word)(long)(short)(x+0x8002)*7+(word)(unsigned short)(x+0x8003)*11+(word)bool(x&1)*13+(word)(unsigned char)(x+5)*17+(word)(long)(signed char)(x+0x86)*19+(word)(unsigned short)(x+0x8007)*23;
  if(kind==23)return (word)(long)(int)(x^0x80000000UL)*3+(word)(unsigned)(x+0x80000001UL)*5+(word)(long)(-(int)x-2)*7+(word)(unsigned)(x+3)*11+(word)(long)(int)(x+4)*13+(word)(unsigned)(x+5)*17+(word)(long)(-(int)x-6)*19+(word)(unsigned)(x+0x80000007UL)*23;
@@ -305,8 +312,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result","s8_result","u8_result","s16_result","u16_result","bool_result"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result","compiled_s8_result","compiled_u8_result","compiled_s16_result","compiled_u16_result","compiled_bool_result"};
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
  for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {
@@ -339,7 +346,7 @@ int main(int argc,char **argv)
   if(!loaded) {
    unsigned fd=bpf_program__fd(selected);
    stack_request before{fd,0,17,0,0,0};
-   if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&before)||before.result||before.result2||before.result3)return 10;
+   if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&before)||before.result||before.result2||before.result3!=native_result_upper(n))return 10;
    __u32 target=btf__find_by_name_kind(native,targets[n],BTF_KIND_FUNC);
    union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;
    attr.link_create.target_fd=btffd;attr.link_create.entry.count=1;
@@ -388,6 +395,7 @@ int main(int argc,char **argv)
      word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7||n==16)?request.result*19+request.result2*23:request.result;
      failures+=result!=expected(n,x)||request.tier!=trusted;
      if(n==26)failures+=request.result2!=0x12345678;
+     if(n>=27)failures+=request.result3!=native_result_upper(n);
      calls++;
      for(auto *call_entry:call_entries) {
       word context[38]{};context[0]=x;
@@ -399,7 +407,7 @@ int main(int argc,char **argv)
     for(auto *caller:callers)bpf_object__close(caller);
     close(link);
     stack_request after{fd,0,17,0,0,0};
-    if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&after)||after.result||after.result2||after.result3)return 12;
+    if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&after)||after.result||after.result2||after.result3!=native_result_upper(n))return 12;
    }
   }
   bool passed=!loaded&&!linked&&!failures;errors+=!passed;

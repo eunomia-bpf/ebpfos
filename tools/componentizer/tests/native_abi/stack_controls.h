@@ -545,5 +545,45 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[kind],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ if(native_entries)for(unsigned type=0;type<5;type++)for(unsigned kind=0;kind<13;kind++) {
+  if(kind>=11&&type!=4)continue;
+  const char *types_names[]={"s8","u8","s16","u16","bool"};
+  const char *kinds[]={"forward","wide","word_copy","mask","signed","spill_padding",
+   "spill_low","wide_mask","shift","wide_signed","short_shift","invalid_bool","upper_bool"};
+  std::string name=std::string("small_result_")+types_names[type]+"_"+kinds[kind];
+  unsigned bytes=type==2||type==3?2:1,bits=bytes*8;
+  bool expected=kind==0||kind==3||kind==4||kind==6||kind==8||kind==12;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0);
+  int small=btf__add_int(types,types_names[type],bytes,type==4?BTF_INT_BOOL:type==0||type==2?BTF_INT_SIGNED:0);
+  int rp=btf__add_func_proto(types,kind==0||kind>=11?small:word);
+  int root=btf__add_func(types,"small_result_root",BTF_FUNC_GLOBAL,rp);
+  btf__add_decl_tag(types,kind==5||kind==6?"bpf:stack-args:0:0:8:8":"bpf:stack-args:0:0:0:8",root,-1);
+  int tp=btf__add_func_proto(types,small),target=btf__add_func(types,"small_result_target",BTF_FUNC_GLOBAL,tp);
+  btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",target,-1);
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code={stack_insn(0x85,0,1)};
+  if(kind==2)code.push_back(stack_insn(0xbc,0,0));
+  if(kind==3||kind==7)code.push_back(stack_insn(kind==3?0x57:0x54,0,0,0,kind==3?(type==4?1:(1U<<bits)-1):bytes==1?0xffff:-1));
+  if(kind==4||kind==9)code.push_back(stack_insn(0xbf,0,0,kind==4?bits:32));
+  if(kind==5||kind==6)code.insert(code.end(),{stack_insn(bytes==1?0x73:0x6b,10,0,-8),stack_insn(kind==5?0x79:bytes==1?0x71:0x69,0,10,-8)});
+  if(kind==8||kind==10)code.insert(code.end(),{stack_insn(0x67,0,0,0,64-bits-(kind==10)),stack_insn(0xc7,0,0,0,64-bits-(kind==10))});
+  code.push_back(stack_insn(0x95));unsigned target_start=code.size();code[0].imm=target_start-1;
+  code.insert(code.end(),{stack_insn(0xb7,0,0,0,kind==11?2:kind==12?257:type==4?1:7),stack_insn(0x95)});
+  bpf_func_info info[2]{};info[0].type_id=root;info[1].type_id=target;info[1].insn_off=target_start;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;options.func_info_cnt=2;
+  options.func_info_rec_size=sizeof(info[0]);options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"small_result","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  if(kind==1||kind==2||kind==7||kind==9||kind==10)passed=passed&&std::strstr(log.data(),"native input has only its low");
+  if(kind==5)passed=passed&&std::strstr(log.data(),"invalid read from stack");
+  if(kind==11)passed=passed&&std::strstr(log.data(),"Boolean result is not zero or one");
+  FILE *file=std::fopen((std::string(directory)+"/"+name+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",name.c_str(),rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

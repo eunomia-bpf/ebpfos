@@ -415,5 +415,38 @@
       ]
     },
     "kernel_commit": "6a81a24f924efb75edfced376e9be26fd0d2d1c8"
+  },
+  "small_scalar_results": {
+    "kernel_release": "Linux 7.1.8+ #39",
+    "kernel_image_sha256": "33a1435fe219e1f983fe20abfbf39cbe8cf22a5472c89e07d3bab36483c3d9b8",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-small-results",
+    "inputs": "/workspaces/VERIFIER-inputs/build/small-results-inputs",
+    "baseline": "before-final/small-results-baseline/controls.csv.gz",
+    "build": "build-kernel.log",
+    "unit": "unit-final.log",
+    "kvm": "kvm-checked.log",
+    "intermediate": [
+      "kvm.log: Native probe field/fallback guard mismatch",
+      "kvm-matched.log: Boolean negative control reached wrong earlier caller check"
+    ],
+    "permission": "BTF byte/halfword/word native scalar result widths, real mask/shift normalization and checked Boolean exits",
+    "open": "general partial copies, non-byte and partial-record returns, anonymous non-scalars, provider and pointer-result contracts",
+    "guest_case": {
+      "tools/componentizer/tests/native_abi": [
+        "--work",
+        "/workspaces/VERIFIER-inputs/build/small-results-inputs/checked",
+        "--image",
+        "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+        "--kernel-build",
+        "/workspaces/VERIFIER-inputs/build",
+        "--codegen",
+        "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+        "--pahole",
+        "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+        "--direct-entry"
+      ]
+    },
+    "kernel_commit": "1ad6350c20417bb650c95493a55a892bb088e4a2"
   }
 }

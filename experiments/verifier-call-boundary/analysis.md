@@ -1584,6 +1584,96 @@ promise across the call boundary, including direct forwarding; wider use
 requires an executed conversion. The full call-boundary task remains open.
 
 
+## Byte and halfword return permissions, 2026-10-31
+
+Question: do native char, short and Boolean results promise only AL/AX, and
+can original C consumers normalize those values without granting unused bits
+or accepting an invalid Boolean result contract?
+
+Setup: the shared production C/BTF/LLVM ABI fixture uses Linux 7.1.8+ #39,
+image SHA256 `33a1435fe219e1f983fe20abfbf39cbe8cf22a5472c89e07d3bab36483c3d9b8`.
+The upstream codegen is unchanged, SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`;
+Kernel commit `1ad6350c20417bb650c95493a55a892bb088e4a2` was pushed before the parent gitlink.
+Clang18 and the configured v1.31 Native BTF producer remain in use. Reusable
+inputs are under `/workspaces/VERIFIER-inputs/build/small-results-inputs`, raw
+output under `results/verifier-small-results`. The #38 baseline is retained
+under `before/bzImage`, SHA256
+`cc1f2d60b88e64239784c60f50d76426cee5086df8fcf164ae93fd6ddc9ed6a5`.
+
+The existing scalar-result decoder now derives byte, halfword and word return
+permissions from resolved BTF types, independently of promoted argument
+conventions. Native-frame global, Native/kfunc and callback results retain
+only those low bits. The existing read checker uses actual store, MOVSX,
+byte-swap and explicitly typed call/exit widths. Unknown upper bits remain
+unavailable even if the abstract low value is bounded. Partial spills retain
+unavailable padding and actual narrow loads define their destination normally.
+State comparison, widening and linked-value permission handling remain shared.
+
+Two ordinary operations can discard all unproved bits: an immediate AND whose
+mask fits the defined portion, and an immediate left shift that discards the
+entire unproved portion. One predicate proves that property for the read
+check and the existing ALU transfer. Permission clears only after the executed
+operation's transfer, not while checking its read or refining its value.
+Existing numerical/tnum evaluation is reused; no arithmetic interpreter is
+added. Oversized masks, insufficient shifts, plain wider moves and wider
+sign extensions still reject.
+
+A Native Boolean result carries its C zero/one guarantee for the defined byte.
+A compiled Boolean callee must independently establish that guarantee at each
+exit. The checker projects a temporary value to its declared byte for that
+proof without initializing unused bits of the original register. A synthetic
+return of 2 rejects; a valid low byte with unrelated initialized upper bits
+accepts. Pointer, record, wider and non-byte scalar results and non-native-frame
+program modes retain their prior handling.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Corrected baseline load-only KVM | admits wider/masked-too-wide/padding reads and an invalid Boolean result | `before-final/small-results-baseline/controls.csv.gz` |
+| Kernel build | pass | `build-kernel.log` |
+| Existing read/normalization, decoder, linked-permission and context host checks | pass | `unit-final.log` |
+| Final Native C, component and callx source execution | pass, new entries and callers normally verified | `kvm-checked.log`, `checked/native-entry-stack/results.csv.gz` |
+| Width, normalization, spill and Boolean contract controls | pass | `checked/native-entry-stack/controls.csv.gz` |
+
+Signed/unsigned byte and halfword plus Boolean source functions forward
+ordinary Native results and execute with their real C prototypes. Native
+fixture providers intentionally retain unrelated upper RAX bits; separate
+Native probes validate those bits, while original C consumers check only the
+returned type's value. Existing compiler byte/halfword normalization remains
+unchanged and visible in generated BPF. Native, direct component and field
+callx consumers all match expected signed/unsigned/Boolean conversions. Earlier
+argument, return, record, variadic, sleepability and context controls remain in
+the same guest. The existing host items were extended; none was added.
+
+Intermediate `kvm.log` stopped at a fixture fallback assertion because the new
+independent provider probe fills a previously unused result field even before
+publication. The guard now checks the probe's expected Native value while
+retaining zero fallback results. `kvm-matched.log` then executed the source
+forms, but one control checked a wide caller exit before reaching its intended
+invalid-Boolean callee. Its caller now has the actual Boolean return type;
+`before-final.log` reruns that corrected control on the retained old image,
+and `kvm-checked.log` is final evidence. The product kernel is unchanged across
+these fixture corrections. Unsafe synthetic bodies never execute, and baseline
+admissions are not an executed leak claim. All raw results remain.
+
+Limits: scalar byte/halfword/word results in native frames are covered. General
+raw partial-register copies, arbitrary register masks, non-byte integer and
+partially occupied record returns remain outside this rule. Native prototypes
+and their actual C bodies remain mixed-tier premises; no pointer ownership,
+lifetime, caller context or anonymous-tail facts follow from these bits.
+Packed-enum classification remains a host control rather than new enum source
+execution. The fixture's zero-return fallback remains a publication detector,
+not a same-source differential oracle. LLVM, JIT and loader implementation code
+are unchanged, and no runtime wrapper/check, gate, limit, new module or parallel
+pipeline is introduced. No formal theorem, whole-image gain, coverage, ranking,
+performance, full test, measurement, readback, audit or F8 work is claimed.
+
+Conclusion: ordinary small C results now keep only their native AL/AX promise,
+original value conversions establish wider initialized values, and Boolean
+callee guarantees are checked rather than assumed from a declaration alone.
+The broader call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

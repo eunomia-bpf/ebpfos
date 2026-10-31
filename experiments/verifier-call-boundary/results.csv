@@ -124,3 +124,10 @@ word32_results_kernel_build,pass,results/verifier-result32/build-kernel.log
 word32_results_units,pass,results/verifier-result32/unit.log
 word32_results_execution,pass,results/verifier-result32/kvm.log
 word32_results_controls,pass,results/verifier-result32/final/native-entry-stack/controls.csv.gz
+small_scalar_results_baseline,counterexample,results/verifier-small-results/before-final/small-results-baseline/controls.csv.gz
+small_scalar_results_kernel_build,pass,results/verifier-small-results/build-kernel.log
+small_scalar_results_units,pass,results/verifier-small-results/unit-final.log
+small_scalar_results_fixture_probe,corrected,results/verifier-small-results/kvm.log
+small_scalar_results_boolean_control,corrected,results/verifier-small-results/kvm-matched.log
+small_scalar_results_execution,pass,results/verifier-small-results/kvm-checked.log
+small_scalar_results_controls,pass,results/verifier-small-results/checked/native-entry-stack/controls.csv.gz

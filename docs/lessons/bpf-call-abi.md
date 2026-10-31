@@ -35,6 +35,17 @@ The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.
 
+Byte and halfword results promise AL/AX, unlike promoted subword arguments.
+Carry their actual initialized bits through the existing register and spill
+permissions. Read real opcode widths; only an executed fitting mask or a shift
+discarding all unproved bits can initialize a wider value. Share that predicate
+with the ALU transfer, and clear permission there rather than during read checks
+or value refinement. A compiled Boolean callee must prove its low byte is zero
+or one before callers inherit that promise. The small-results guest retains
+Native upper-bit probes, typed source execution and the old wider-read, padding
+and invalid-Boolean admissions. Probe outputs must remain distinct from fallback
+outputs, and a negative control must reach its intended callee obligation.
+
 A native C int/enum result promises only its low return word. Keep that
 permission across Native/kfunc, global and callback calls in native frames,
 and let a typed int exit forward it without inventing initialization or a

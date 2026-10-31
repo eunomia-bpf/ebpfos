@@ -18,6 +18,12 @@ extern word compiled_va_gp(word,...) __ksym;
 extern word compiled_named32(int,unsigned,int,unsigned,int,unsigned,int,unsigned) __ksym;
 extern word compiled_named32_forward(int) __ksym;
 extern int compiled_int_result(int) __ksym;
+extern signed char compiled_s8_result(int) __ksym;
+extern unsigned char compiled_u8_result(int) __ksym;
+extern short compiled_s16_result(int) __ksym;
+extern unsigned short compiled_u16_result(int) __ksym;
+extern _Bool compiled_bool_result(int) __ksym;
+
 extern word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) __ksym;
 extern word compiled_va_narrow(word,...) __ksym;
 extern word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...) __ksym;
@@ -72,6 +78,17 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
 extern int native_int_result(int) __ksym;
 __attribute__((noinline)) int compiled_int_result(int x) {return native_int_result(x);}
+extern signed char native_s8_result(int) __ksym;
+__attribute__((noinline)) signed char compiled_s8_result(int x) {return native_s8_result(x);}
+extern unsigned char native_u8_result(int) __ksym;
+__attribute__((noinline)) unsigned char compiled_u8_result(int x) {return native_u8_result(x);}
+extern short native_s16_result(int) __ksym;
+__attribute__((noinline)) short compiled_s16_result(int x) {return native_s16_result(x);}
+extern unsigned short native_u16_result(int) __ksym;
+__attribute__((noinline)) unsigned short compiled_u16_result(int x) {return native_u16_result(x);}
+extern _Bool native_bool_result(int) __ksym;
+__attribute__((noinline)) _Bool compiled_bool_result(int x) {return native_bool_result(x);}
+
 __attribute__((noinline)) word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) {return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)e*13+(word)f*17+(word)(long)g*19+(word)h*23;}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
@@ -144,6 +161,12 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
 #define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
+#define compiled_s8_result(...) STACK_CALL(s8_result,__VA_ARGS__)
+#define compiled_u8_result(...) STACK_CALL(u8_result,__VA_ARGS__)
+#define compiled_s16_result(...) STACK_CALL(s16_result,__VA_ARGS__)
+#define compiled_u16_result(...) STACK_CALL(u16_result,__VA_ARGS__)
+#define compiled_bool_result(...) STACK_CALL(bool_result,__VA_ARGS__)
+
 #define compiled_va_stack(...) STACK_CALL(va_stack,__VA_ARGS__)
 #define compiled_va_narrow(...) STACK_CALL(va_narrow,__VA_ARGS__)
 #define compiled_va_narrow_stack(...) STACK_CALL(va_narrow_stack,__VA_ARGS__)
@@ -274,6 +297,26 @@ SEC(P_STACK_SECTION) int named32(void *ctx) {
 SEC(P_STACK_SECTION) int named32_forward(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_named32_forward((int)(x^0x80000000UL)));
+}
+SEC(P_STACK_SECTION) int s8_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_s8_result((int)x));
+}
+SEC(P_STACK_SECTION) int u8_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_u8_result((int)x));
+}
+SEC(P_STACK_SECTION) int s16_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_s16_result((int)x));
+}
+SEC(P_STACK_SECTION) int u16_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_u16_result((int)x));
+}
+SEC(P_STACK_SECTION) int bool_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,(word)(long)compiled_bool_result((int)x));
 }
 SEC(P_STACK_SECTION) int int_result(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
