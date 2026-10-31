@@ -1,0 +1,6 @@
+control,verdict,seconds,evidence
+previous-reader-promoted-header,expected-failure,1.93,results/autobind-l9/promoted-holders/before-unit.log
+function-only-promoted-table,expected-failure,9.10,results/autobind-l9/promoted-holders/before-table-unit.log
+function-only-kvm,loader-ENOENT-before-publication,12.83,results/autobind-l9/promoted-holders/kvm.log
+complete-reader-focused-units,pass,17.80,results/autobind-l9/promoted-holders/final-unit.log
+complete-reader-kvm,verified-callbacks-and-rollback-pass,12.21,results/autobind-l9/promoted-holders/kvm-storage.log

@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize("shared_header",[False,True])
-def test_ambiguous_native_names_stay_in_distinct_holders(tmp_path,shared_header):
+@pytest.mark.parametrize("promoted",[False,True])
+def test_ambiguous_native_names_stay_in_distinct_holders(tmp_path,shared_header,promoted):
     units=[];objects=[]
     header=tmp_path/'method.h'
     header.write_text('static __attribute__((noinline)) long method(long value) {return value+METHOD_DELTA;}\n')
@@ -35,6 +36,12 @@ def test_ambiguous_native_names_stay_in_distinct_holders(tmp_path,shared_header)
     subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
     subprocess.run(['ld.lld','-e','left',*objects,tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
     subprocess.run(['llvm-link-18',*units,'-o',tmp_path/'source.bc'],check=True)
+    if promoted:
+        # LLVM extraction gives private definitions external linkage while
+        # retaining their source-local debug identity and owning C unit.
+        subprocess.run(['llvm-extract-18','--rfunc=.*','--rglob=.*',tmp_path/'source.bc',
+                        '-o',tmp_path/'extracted.bc'],check=True)
+        (tmp_path/'extracted.bc').replace(tmp_path/'source.bc')
     catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
         tmp_path/'source.bc',tmp_path/'native','--components']))
     entries=[row for row in catalog['entries'] if row['symbol']=='method']
@@ -440,7 +447,8 @@ def test_static_table_bindings_follow_native_source_storage(tmp_path,native_flag
 
 
 @pytest.mark.parametrize('debug_flags', [[], ['-gdwarf-4']])
-def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug_flags):
+@pytest.mark.parametrize('promoted', [False, True])
+def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug_flags, promoted):
     sources=[]
     for suffix in ('left','right'):
         source=tmp_path/(suffix+'.c')
@@ -459,6 +467,10 @@ def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug
                     '-o',tmp_path/'native'],check=True)
     subprocess.run(['llvm-link-18',tmp_path/'left.bc',tmp_path/'right.bc',
                     '-o',tmp_path/'source.bc'],check=True)
+    if promoted:
+        subprocess.run(['llvm-extract-18','--rfunc=.*','--rglob=.*',tmp_path/'source.bc',
+                        '-o',tmp_path/'extracted.bc'],check=True)
+        (tmp_path/'extracted.bc').replace(tmp_path/'source.bc')
     catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
         tmp_path/'source.bc',tmp_path/'native','--components']))
     holders=[c for c in catalog['components'] if c['kind']=='operations']

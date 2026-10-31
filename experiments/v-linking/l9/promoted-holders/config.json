@@ -1,0 +1,37 @@
+{
+  "question": "Do LLVM-promoted private bodies and tables retain configured holder ownership and Native storage coordinates?",
+  "inputs": "/workspaces/link-inputs/promoted-holders",
+  "source_input": "/workspaces/link-inputs/ambiguous-entries/source.bc",
+  "source_command": "results/autobind-l9/promoted-holders/source-command.json",
+  "reader": "/workspaces/link-inputs/tools/link-units-promoted-storage",
+  "reader_command": "results/autobind-l9/promoted-holders/storage-reader-command.json",
+  "reader_scope": "Current link_units.cpp; retained native_entry_slots.h excludes inherited uncommitted reservation work",
+  "pipeline": "Existing Components.discover and image_source.compile_components; shared extractor, lowering, storage resolver and packager",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_envelope": "Retained compatible /workspaces/link-inputs/reader-inputs/image.py",
+  "kernel": "/workspaces/link-inputs/rule-scopes/bzImage",
+  "kernel_identity": "Linux 7.1.8 #61, Ubuntu Clang/LLD 18.1.3; unchanged matched prepared kernel, not clean-current-HEAD",
+  "guest_memory_mib": 2048,
+  "fixture": "Unchanged ambiguous-entries/fixture.ko, header-defined private callbacks and tables in separate configured units",
+  "controller": "Unchanged ambiguous-entries/controller, product section-image path; retained compatible component_version.c",
+  "image_loader": "Unchanged matched rule-scopes/image-link",
+  "discovery_scope": "Read-only Native ELF omits only __this_module symbol; actual guest module is unchanged",
+  "unit_reader_env": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-promoted-storage",
+  "unit_cases": [
+    "test_ambiguous_native_names_stay_in_distinct_holders",
+    "test_same_named_native_tables_keep_their_storage_coordinates",
+    "test_native_private_convention_republishes_core_style_callers",
+    "test_private_module_entries_republish_their_holders",
+    "test_configured_callers_keep_same_named_native_owners_in_their_units",
+    "test_static_table_bindings_follow_native_source_storage"
+  ],
+  "unit_file": "runtime/tests/test_minimal_components.py",
+  "kvm_command": "RT_AMBIGUOUS_HOLDER_INPUTS=/workspaces/link-inputs/promoted-holders /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[ambiguous_holders]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/promoted-holders/kvm-storage",
+  "status": "Focused units and corrected-image KVM pass; initial missing-table-coordinates KVM fails before publication",
+  "limits": [
+    "Requires retained source-local debug identity",
+    "Module execution control, not Core-private execution",
+    "No queued-origin inheritance, general Native escape retirement or complete L9 acceptance"
+  ]
+}

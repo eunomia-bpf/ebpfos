@@ -211,3 +211,5 @@ configured results and verified KVM image publication/rollback exercise the
 fix. The old manual probe's named contract is not a substitute for the actual
 private callback contexts; that separate original storage regression still
 passes. No Native code-escape or queue-origin proof follows from this test.
+
+The [promotion continuation](../../experiments/v-linking/l9/promoted-holders/analysis.md) uses LLVM extraction to reproduce the same loss after internal definitions acquire external IR linkage. Retained source-local debug records still identify each owning C unit and static table. Use those records in the existing holder join and static-storage resolver; external IR linkage alone neither makes a private body global nor supplies a Native table symbol. The first KVM input lost table section offsets and failed before publication; the corrected reader retains the original storage coordinates.

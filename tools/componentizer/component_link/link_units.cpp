@@ -504,12 +504,13 @@ int main(int argc,char **argv) {
  // Header statics can have one declaration location and distinct configured
  // bodies. Keep complete records for missing-unit intake; once another unit's
  // actual IR definition is present, that body belongs to its own instance.
+ // Extraction may promote LLVM linkage without changing that source identity.
  std::map<std::string,std::string> localUnits;
  std::map<Source,std::set<std::string>> representedUnits;
  for(auto &[name,key]:roots) {
   auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
   auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
-  if(!function||!function->hasLocalLinkage()||!file)continue;
+  if(!function||!file||!(function->hasLocalLinkage()||scope->isLocalToUnit()))continue;
   auto owner=path(file->getDirectory(),file->getFilename());
   localUnits[name]=owner;representedUnits[key].insert(owner);
  }
@@ -569,7 +570,9 @@ int main(int argc,char **argv) {
   catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
    [&](GlobalVariable &global)->std::optional<json::Object> {
     std::optional<ebpfos::native_set::StaticAllocation> object;
-    if(global.hasLocalLinkage()) {
+    // Promoted table definitions still need their source-local coordinates.
+    if(global.hasLocalLinkage()||
+       ebpfos::native_set::SourceStaticVariables::sourceKey(global,true,true)) {
      storage.find(global,/*matchExtent=*/false,&object);
      if(!object) {
       if(auto name=storage.find(global,/*matchExtent=*/false))return json::Object{{"native_symbol",*name}};
