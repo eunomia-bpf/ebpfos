@@ -39,10 +39,13 @@ def test_stack_link(guest_arguments):
                   '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
     if args.direct_entry:
         from runtime.link.image import compile_trusted
+        registry=work/'native-contexts.def'
+        registry.write_text('NATIVE_FUNCTION(native_sleep_value, native_sleep_value, KF_SLEEPABLE)\n')
         direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
             for name in ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
                          'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack', '__x64_sys_getpgid']], work/'component',
-            driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve())
+            driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve(),
+            environment={'EBPFOS_NATIVE_SET':str(registry)})
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
     else:
         run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])

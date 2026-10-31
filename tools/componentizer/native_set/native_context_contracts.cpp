@@ -3,6 +3,7 @@
 // never a proof of atomic safety, locking, RCU protection or reference ownership.
 #include "declarations.h"
 #include "call_witness.h"
+#include "native_context_contracts.h"
 #include "../btf_image.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
@@ -126,7 +127,7 @@ int main(int argc,char **argv) {
      sourceFunctions[row.arguments[1]].push_back(source);
    }
   for(auto &[name,row]:catalog.entries) {
-   if(StringRef(row.arguments.back()).contains("KF_SLEEPABLE"))sleepBindings.insert(name);
+   if(sleepableRegistration(row))sleepBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED"))rcuBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RELEASE"))releaseBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_ACQUIRE"))acquireBindings.insert(name);
@@ -198,7 +199,7 @@ int main(int argc,char **argv) {
   if(!ready && (!beforeExport || !f || f->isDeclaration()))continue;
   if(!ready)pending.push_back(json::Object{{"function",name},
       {"registration_permitted",false},{"reason","actual C interface still required"}});
-  bool existing=StringRef(row.arguments.back()).contains("KF_SLEEPABLE");
+  bool existing=sleepableRegistration(row);
   bool rcu=(f && requiresRcu.count(f)) || sourceRcu;
   bool existingRcu=StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED");
   bool newSleep=(declaredSleep.count(name) || (inferSleep && positive)) && !existing;
@@ -236,21 +237,8 @@ int main(int argc,char **argv) {
  // This is program-context selection, not a second verifier. The resulting
  // registration flags are independently enforced by the kernel at every
  // call. Report which complete compiled bodies need a sleepable program;
- // a non-sleepable entry framework must withhold those complete closures.
- std::map<Function *,std::set<std::string>> required;
- for(Function &f:*compiled)for(auto &block:f)for(auto &i:block)
-  if(auto *call=dyn_cast<CallInst>(&i);call && checkedNativeCall(*call)) {
-   auto *record=call->getMetadata("ebpfos.native.entry");
-   auto name=cast<MDString>(record->getOperand(1))->getString().str();
-   if(sleepableNames.count(name))required[&f].insert(name);
-  }
- changed=true;
- while(changed) {
-  changed=false;
-  for(Function &f:*compiled)for(auto &block:f)for(auto &i:block)
-   if(auto *call=dyn_cast<CallBase>(&i))if(auto *callee=call->getCalledFunction();callee && required.count(callee))
-    for(auto &name:required[callee])changed |= required[&f].insert(name).second;
- }
+ // the loader supplies the recorded context before normal verification.
+ auto required=compiledSleepableContexts(*compiled,sleepableNames);
  json::Array compiledContexts;
  for(auto &[function,names]:required)if(!names.empty()) {
   json::Array boundaries;for(auto &name:names)boundaries.push_back(name);

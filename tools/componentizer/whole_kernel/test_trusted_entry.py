@@ -48,3 +48,35 @@ def test_component_has_one_program_per_entry(tmp_path, sleepable):
     sections = subprocess.check_output(['llvm-readelf-18', '-S', compiled[0]['object']], text=True)
     assert ('component.s/first' if sleepable else 'component/first') in sections
     assert 'component/second' in sections
+
+
+@pytest.mark.parametrize('flag,task', [('KF_SLEEPABLE', True), ('0x20', True),
+                                     ('0', False), ('OTHER_KF_SLEEPABLE_ALIAS', False)])
+def test_original_native_context_reaches_compiled_entries(tmp_path, flag, task):
+    source=tmp_path/'contexts.c'
+    source.write_text('''struct pair {long lo,hi;};
+extern long native_sleep(long) __attribute__((section(".ksyms")));
+extern struct pair native_wide(long,long,long,long,long,long,long) __attribute__((section(".ksyms")));
+long leaf(long x){return native_sleep(x);}
+long nested(long x){return leaf(x);}
+struct pair records(long x){return native_wide(x,x,x,x,x,x,x);}
+long original_context(long x){return x;}
+__attribute__((btf_decl_tag("component.target/original_context"))) long renamed(long x){return x;}
+long atomic_body(long x){return x+3;}
+''')
+    before,after=tmp_path/'before.bc',tmp_path/'after.bc'
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',before],check=True)
+    registry=tmp_path/'native.def'
+    registry.write_text(''.join(f'NATIVE_FUNCTION({name}, {name}, {flag})\n'
+        for name in ['native_sleep','native_wide','original_context']))
+    entries=tmp_path/'entries'
+    entries.write_text('leaf\nnested\nrecords\noriginal_context\nrenamed\natomic_body\n')
+    import os
+    subprocess.run([build('whole_kernel/batch_driver.cpp'),'--input',before,
+        '--entry-list',entries,'--trusted-entry','--out',after],
+        env={**os.environ,'EBPFOS_NATIVE_SET':str(registry)},check=True)
+    text=subprocess.check_output(['llvm-dis-18',after,'-o','-'],text=True)
+    for name in ['leaf','nested','records','original_context','renamed']:
+        assert f'section "component{ ".s" if task else "" }/{name}"' in text
+    assert 'section "component/atomic_body"' in text
+    assert '__wk_load_test' not in text

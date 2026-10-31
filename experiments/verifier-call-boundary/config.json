@@ -65,5 +65,14 @@
     "original_source_context": "recorded component.s/ preserved, no inference from names",
     "open": "automatic propagation of existing native context records and broader native caller scope matching",
     "kernel_commit": "db869aeddce1916f9ccfd5eb955515df7237b437"
+  },
+  "automatic_native_contexts": {
+    "registration_input": "existing EBPFOS_NATIVE_SET",
+    "shared_implementation": "tools/componentizer/native_set/native_context_contracts.h",
+    "raw": "results/verifier-native-context-propagation",
+    "inputs": "/workspaces/VERIFIER-inputs/build/native-context-inputs",
+    "kernel_image_sha256": "fe9a9b889d39fd264219db3bc385d3157caf265067712ddee6f892c466bd803f",
+    "kvm": "kvm-final.log",
+    "caller_scope": "positive requirements do not supply caller authority; cold checks retained"
   }
 }

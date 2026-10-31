@@ -18,6 +18,14 @@ preemption observations. An unused root pointer also exposed the default-zero
 exception-callback index: use the subprogram's callback property, retaining
 the existing unread-argument proof and no pointee capability.
 
+Native registration sleepability is an entry requirement, not proof that an
+arbitrary native caller is in task context. The existing native-context
+closure now supplies component entry selection directly, including original
+export aliases and wide call interfaces. Keep that computation shared, retain
+call-witness operand restrictions, and leave actual caller authority with cold
+binding checks. The same report records a KVM source entry with its manual
+sleepable marker removed; the existing registration record selects it.
+
 The same [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 separates a BTF ellipsis from the named ABI prefix. Ordinary function-entry
 verification now accepts the prefix without initializing untyped tail values.

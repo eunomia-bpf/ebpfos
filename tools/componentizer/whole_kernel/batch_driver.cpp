@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Never executed: a stock-load test entry that makes a compiled global reachable.
-// The verifier checks its body independently using the emitted BTF prototype.
+// Expose native C entries with their original prototypes and contexts; retain
+// the separate diagnostic load-entry interface for compiler controls.
 #include "../btf_image.h"
 #include "../program_storage.h"
 #include "../native_sections.h"
@@ -21,6 +21,7 @@
 #include "../idioms/container_argument_contracts.h"
 #include "../idioms/object_writes.h"
 #include "../native_set/forwarded_trusted_arguments.h"
+#include "../native_set/native_context_contracts.h"
 #include <linux/bpf.h>
 #include <cstdlib>
 #include "../idioms/writable_source_record_arguments.h"
@@ -873,6 +874,14 @@ int main(int argc, char **argv) {
   // place subprograms in .text and let the BPF backend place ordinary state in
   // .data/.rodata/.bss so libbpf can resolve their relocations.
   SmallPtrSet<Function *,16> sleepableEntries;
+  if(TrustedEntry)if(const char *path=std::getenv("EBPFOS_NATIVE_SET");path && *path) {
+    auto registry=ebpfos::native_set::read(path);
+    std::set<std::string> names;
+    for(const auto &[name,row]:registry.entries)
+      if(ebpfos::native_set::sleepableRegistration(row))names.insert(name);
+    for(const auto &[function,requirements]:ebpfos::native_set::compiledSleepableContexts(*m,names))
+      if(!requirements.empty())sleepableEntries.insert(function);
+  }
   for (Function &function : *m) {
     if (function.getSection().starts_with("component.s/"))
       sleepableEntries.insert(&function);

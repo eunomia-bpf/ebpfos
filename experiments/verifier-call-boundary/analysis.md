@@ -229,16 +229,56 @@ predates the native callee's explicit task/IRQ/preemption observations; final
 execution evidence is `kvm-context-observed.log`. No unsafe negative body runs.
 
 This step carries a recorded context; it does not infer sleepability from a
-name or create new source context facts. Connecting the existing native context
-records to entry production and matching broader native caller scopes remain
-part of the same call-boundary task. Typed/bounded variadic tails still need
+name or create new source context facts. The following shared producer step connects existing native context records
+to entry production. Matching broader native caller scopes remains part of
+the same call-boundary task. Typed/bounded variadic tails still need
 contracts; their real normal rejections and trusted executions remain above.
+
+## Automatic propagation from existing native records
+
+The existing native-context computation is now shared by its producer and the
+component entry compiler. It consumes the existing `EBPFOS_NATIVE_SET`
+registration records, carries positive sleepability requirements through direct
+compiled calls, and retains original native entry requirements and existing
+export aliases. Both clients use one closure implementation; there is no
+second classifier or report pipeline. Named and numeric sleepable bits are
+recognized; an unknown alias is not a proof of sleepability.
+
+Native import identity is separated from the older register-only call-summary
+interface. Entry context selection therefore covers wide argument lists,
+record interfaces and variadic declarations without granting them argument,
+result, memory, reference or RCU facts. Existing call-witness consumers keep
+their previous physical-interface checks. A registered `.ksyms` import can
+require a calling context before source-call body evidence exists; the kernel
+still resolves and checks the actual callee and operands.
+
+The focused source fixture no longer marks its syscall entry `.s` by hand.
+Its existing native registration record alone causes the production compiler
+to emit the sleepable function entry. The same #14 image and unchanged BPF
+backend above execute it through the actual syscall task binding. Inputs are
+under `/workspaces/VERIFIER-inputs/build/native-context-inputs`; raw output is
+`results/verifier-native-context-propagation/`.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Original/native-aliased entries, nested calls, wide record interfaces and flag controls | Pass | `unit-entry-final.log` |
+| Existing native-context module through its actual configured entry | Pass | `unit-native-context-module.log` |
+| Existing call-witness consistency controls | Pass | `unit-call-witness.log` |
+| Automatic entry selection, native task/IRQ/preemption observations and prior native/component/callx ABI controls | Real KVM pass | `kvm-final.log`, `final/native-entry-stack/` |
+
+No new source context fact is inferred from a function's spelling or from the
+absence of an effect. A sleepable registration supplies a required entry
+context, not evidence that every native C caller has that context. Publication
+therefore retains its actual caller-scope checks; the known task binding still
+comes from a real syscall-table root, and private-member escapes still reject.
+Broader caller-context evidence and untyped variadic-tail proofs remain open.
 
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
-single call-boundary task. Typed variadic-tail contracts and automatic propagation of recorded native
-caller contexts remain open; explicit sleepable task entries are now supported. Pointer results retain existing
+single call-boundary task. Typed variadic-tail contracts and broader native caller-context evidence
+remain open. Recorded native sleepability now propagates automatically; actual
+sleepable task entries are supported. Pointer results retain existing
 NULL/permanent-read-only contracts; there is no general ownership, writable
 result or lifetime inference. Unsupported source/machine contracts still
 reach the existing compiler/verifier/JIT decisions. No checks are weakened.

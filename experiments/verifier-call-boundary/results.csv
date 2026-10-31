@@ -20,3 +20,7 @@ original_entry_context_units,pass,results/verifier-call-sleepable/unit-host-fina
 source_sleepable_sections_and_btf,pass,results/verifier-call-sleepable/unit-compiler.log
 named_source_context_load,pass,results/verifier-call-sleepable/observed/native-entry-stack/sleepable-bound.verifier.gz
 unsafe_sleepable_bindings,reject_as_expected,results/verifier-call-sleepable/observed/native-entry-stack/sleepable.csv.gz
+automatic_native_context_entry_units,pass,results/verifier-native-context-propagation/unit-entry-final.log
+shared_native_context_module,pass,results/verifier-native-context-propagation/unit-native-context-module.log
+native_call_witness_controls,pass,results/verifier-native-context-propagation/unit-call-witness.log
+automatic_native_context_kvm,pass,results/verifier-native-context-propagation/kvm-final.log
