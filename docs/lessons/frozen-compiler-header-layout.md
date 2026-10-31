@@ -1445,3 +1445,14 @@ actual rejected retained input JITs and exports in KVM with the rebuilt driver.
 The original guest and compiled source inputs are unchanged; no verifier rule
 or native exception was added. The [exporter integration PoC](../../experiments/aot/a3d/rung1/current-exporter/analysis.md)
 keeps the earlier driver and its raw failure. Full-rung boot remains pending.
+
+Rung 1's dynamic native-callee storage integration repeats the image-cohort problem
+with generated private names. A separate tool guest has the same configuration
+but names the old target's read-only string differently, so complete export
+stops at an unresolved strong symbol. Rebuild the native image and capture its
+object, optimized IR and non-LTO modules together through the existing builder;
+use that image as verifier/JIT guest and native oracle. Fresh actual failure
+inputs then JIT/export in KVM, and native BusyBox/virtio output matches the prior
+reference. This is a matching-input control, not a full AOT boot result. The
+[matching-capture PoC](../../experiments/aot/a3d/rung1/dynamic-callees/analysis.md)
+retains both failed exports and their original source archive.

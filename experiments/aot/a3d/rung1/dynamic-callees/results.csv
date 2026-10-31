@@ -1,8 +1,9 @@
 check,verdict,raw
-whole-export-before,failed: actual dispatcher exceeds fixed native-callee descriptor storage,results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm
-published-kernel-integration,applied published generic storage rule to retained tool source,results/rung1-minimal/dynamic-callee-kernel-integration.log
-tool-guest-build,pass,results/rung1-minimal/dynamic-callee-guest-build.log
-focused-unit,pass,results/rung1-minimal/dynamic-callee-focused-unit.log
-focused-KVM-export,pass: actual dispatcher and prior assembly binding control JIT and export,results/rung1-minimal/dynamic-callee-control-kvm
-retained-link-regression,pass,results/rung1-minimal/retained-archive-regression-20261031.log
-supplied-recipe-unit,pass,results/rung1-minimal/dynamic-callee-recipe-unit.log
+whole-export-before,failed: fixed native-callee storage,results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm
+separate-tool-focused-KVM,pass: actual source inputs JIT/export,results/rung1-minimal/dynamic-callee-control-kvm
+separate-tool-whole-export,failed: private symbol name differs from target capture,results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm
+private-symbol-diagnostic,same string bytes; different generated name,results/rung1-minimal/dynamic-callee-private-symbol-diagnostic.json
+matching-native-build,pass,results/rung1-minimal/dynamic-matched-native-build.log
+focused-unit,pass,results/rung1-minimal/dynamic-matched-focused-unit.log
+matching-source-KVM-export,pass: fresh actual dispatcher and private string input JIT/export,results/rung1-minimal/dynamic-matched-control-kvm
+matching-native-reference-KVM,pass: both native images match BusyBox and virtio stdout/stderr,results/rung1-minimal/dynamic-matched-native-control-kvm

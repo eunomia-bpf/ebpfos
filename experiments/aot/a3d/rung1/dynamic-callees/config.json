@@ -13,5 +13,20 @@
   "focused_inputs": "/var/tmp/IMAGE/dynamic-callee-control",
   "focused_output": "/var/tmp/IMAGE/dynamic-callee-control-export",
   "full_output": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees",
-  "scope": "Published verifier descriptor storage fix integrated into separate build-time guest; original configured target and native/source capture unchanged"
+  "scope": "Earlier separate tool guest remains diagnostic; current native image/object/IR captured together with the published callee fix. Full source compilation and verification are pending with MEASURE.",
+  "matching_capture": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
+  "matching_source_modules": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/source-modules.json",
+  "matching_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
+  "matching_control": "/var/tmp/IMAGE/dynamic-matched-control",
+  "matching_kvm": "results/rung1-minimal/dynamic-matched-control-kvm",
+  "native_control": "results/rung1-minimal/dynamic-matched-native-control-kvm",
+  "whole_source_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "focus_functions": [
+    "btf_prepare_func_arg_info",
+    "x64_sys_call"
+  ],
+  "focus_extraction": "/var/tmp/IMAGE/dynamic-matched-control/extracted",
+  "focus_compile_resume": "Existing compile-source --resume-extracted uses the focused extractor outputs; complete supplied recipe has no selection.",
+  "matching_native_control_config": "results/rung1-minimal/dynamic-matched-native-control-config.json",
+  "source_capture_note": "The current matching capture supplies target native object, source IR, oracle and build-time guest. Earlier tool_guest/target_* fields record the failed separate-guest route."
 }
