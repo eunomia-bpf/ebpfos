@@ -782,7 +782,8 @@
       "raw": "results/section/matched-assembly-export",
       "status": "Real KVM export completed without transport errors. Original unsupported native register entries retain their actual JIT verdict."
     },
-    "image_copy_retirement": "results/section/matched-image-copy-retirement.log"
+    "image_copy_retirement": "results/section/matched-image-copy-retirement.log",
+    "completed_source_copy_retirement": "results/section/completed-source-copy-retirement.json"
   },
   "derived_helper_sections": {
     "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
