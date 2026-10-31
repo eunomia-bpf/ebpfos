@@ -52,5 +52,18 @@
       "additional_provider_field_fixture": "LINK b526e3b651 renamed type to root"
     },
     "kvm_image_sha256": "6c90cb019197e572d9e9f6c79b54e0944b4139619251c5eb449f05512f7719b9"
+  },
+  "recorded_sleepable_entries": {
+    "image_release": "Linux 7.1.8+ #14",
+    "image_sha256": "fe9a9b889d39fd264219db3bc385d3157caf265067712ddee6f892c466bd803f",
+    "raw": "results/verifier-call-sleepable",
+    "inputs": "/workspaces/VERIFIER-inputs/build/call-sleepable-inputs",
+    "kvm_final": "kvm-context-observed.log",
+    "unit_compiler": "unit-compiler.log",
+    "unit_host": "unit-host-final.log",
+    "publication_scope": "actual native syscall-table roots only; private members get no task grant",
+    "original_source_context": "recorded component.s/ preserved, no inference from names",
+    "open": "automatic propagation of existing native context records and broader native caller scope matching",
+    "kernel_commit": "db869aeddce1916f9ccfd5eb955515df7237b437"
   }
 }

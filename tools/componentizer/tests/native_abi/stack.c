@@ -6,6 +6,11 @@
 extern word native_stack_alignment(void) __ksym;
 #ifndef P_STACK_IMPORTS
 const char hex_asc[17]="0123456789abcdef";
+struct pt_regs;
+extern word native_sleep_value(word) __ksym;
+__attribute__((btf_decl_tag("component.target/native_sleep_context_callback")))
+SEC("component.s/__x64_sys_getpgid") long __x64_sys_getpgid(const struct pt_regs *regs)
+{ return native_sleep_value(100001); }
 #endif
 #ifdef P_STACK_IMPORTS
 extern word compiled_va_unused(word,...) __ksym;

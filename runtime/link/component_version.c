@@ -53,10 +53,7 @@ static pthread_once_t handlers_once = PTHREAD_ONCE_INIT;
 static int handler_error;
 static void handlers(void)
 {
- int id = libbpf_register_prog_handler("component/", BPF_PROG_TYPE_TRACING,
-                                       BPF_TRACE_REPLACE, NULL);
- if (id < 0) {handler_error = id;return;}
- id = libbpf_register_prog_handler("component.native/", BPF_PROG_TYPE_NATIVE,
+ int id = libbpf_register_prog_handler("component.native/", BPF_PROG_TYPE_NATIVE,
                                    BPF_TRACE_ENTRY, NULL);
  handler_error = id < 0 ? id : 0;
 }
@@ -182,8 +179,10 @@ int rt_component_version_open(const char *path, const char *const *members, size
    if (!name) {error = -ENOMEM;goto fail;}
    member = find_member(v,name);free(name);target = split+1;
   } else {
-   if (strncmp(section,"component/",10)) {error = -EPROTO;goto fail;}
-   member = find_member(v,section+10);target = section+10;
+   target = !strncmp(section,"component/",10) ? section+10 :
+            !strncmp(section,"component.s/",12) ? section+12 : NULL;
+   if (!target) {error = -EPROTO;goto fail;}
+   member = find_member(v,target);
   }
   if (!member) {error = -E2BIG;goto fail;}
   if (!member->entry) {error = -E2BIG;goto fail;}

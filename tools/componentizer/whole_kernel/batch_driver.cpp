@@ -872,10 +872,14 @@ int main(int argc, char **argv) {
   // program or map sections. Keep the actual bodies and initializers, but
   // place subprograms in .text and let the BPF backend place ordinary state in
   // .data/.rodata/.bss so libbpf can resolve their relocations.
-  for (Function &function : *m)
+  SmallPtrSet<Function *,16> sleepableEntries;
+  for (Function &function : *m) {
+    if (function.getSection().starts_with("component.s/"))
+      sleepableEntries.insert(&function);
     // Explicit .text also prevents cold exports from being emitted into an
     // unrecognized .text.unlikely section. Their cold attribute remains.
     if (!function.isDeclaration()) function.setSection(".text");
+  }
   for (GlobalVariable &global : m->globals())
     if (!global.isDeclaration() && !global.hasAppendingLinkage() && global.hasSection() &&
         global.getSection() != "license" && global.getSection() != ".maps" &&
@@ -901,7 +905,8 @@ int main(int argc, char **argv) {
       }
       Function *caller=nullptr;
       if (appendLoadEntry(m,c,selected,Btf,"_"+std::to_string(ordinal++),&caller))return 1;
-      if (TrustedEntry) caller->setSection("component/"+selected.str());
+      if (TrustedEntry) caller->setSection(
+          (sleepableEntries.contains(caller) ? "component.s/" : "component/")+selected.str());
       else {caller->setSection(".text");caller->setLinkage(GlobalValue::InternalLinkage);}
       callers.push_back(caller);
     }

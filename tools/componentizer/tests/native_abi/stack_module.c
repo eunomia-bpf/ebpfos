@@ -5,6 +5,9 @@
 #include <linux/btf_ids.h>
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
+#include <linux/delay.h>
+#include <linux/interrupt.h>
+#include <asm/ptrace.h>
 #include "stack_types.h"
 /* Separate native bodies make an unchanged/fallback entry observable. */
 noinline __used word compiled7(word a,word b,word c,word d,word e,word f,word g) { return 0; }
@@ -15,6 +18,13 @@ noinline __used struct abi_wide compiled_sret(word input) { return (struct abi_w
 noinline __used word compiled_pairarg(struct abi_pair value,word input) { return 0; }
 noinline __used struct abi_packed compiled_packed(word input) { return (struct abi_packed){}; }
 noinline __used word native_stack_alignment(void) {return (word)__builtin_frame_address(0)&15;}
+noinline __used word native_sleep_value(word x) {
+ word wrong_context=!in_task()||irqs_disabled()||in_atomic();
+ msleep(1);return x+wrong_context;
+}
+EXPORT_SYMBOL_GPL(native_sleep_value);
+noinline __used long native_sleep_context_callback(const struct pt_regs *regs) {return 0;}
+EXPORT_SYMBOL_GPL(native_sleep_context_callback);
 noinline __used word compiled_alignment(word x) {return 0;}
 noinline __used const char *compiled_pointer(word x) {return NULL;}
 EXPORT_SYMBOL_GPL(compiled_pointer);
@@ -162,6 +172,7 @@ BTF_ID_FLAGS(func,compiled_va_unused)
 BTF_ID_FLAGS(func,compiled_va_gp)
 BTF_ID_FLAGS(func,compiled_va_stack)
 BTF_ID_FLAGS(func,native_stack_alignment)
+BTF_ID_FLAGS(func,native_sleep_value,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,stack_operations_get)
 BTF_KFUNCS_END(stack_ids)
 static const struct btf_kfunc_id_set stack_set={.owner=THIS_MODULE,.set=&stack_ids};

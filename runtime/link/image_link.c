@@ -29,8 +29,6 @@ struct object {
  struct bpf_object *bpf;
  struct frame *frames;
  size_t nframes;
- int *handlers;
- size_t nhandlers;
  struct entry *loading;
  char *log;
  int load_error;
@@ -102,9 +100,8 @@ static int prepare_program(struct bpf_program *program,
  }
  object->loading = entry;
  if (entry->automatic) object->log[0] = 0;
- /* Component roots only make the source globals reachable for compilation.
-  * Trusted source needs no tracing attachment ABI for this unused caller.
-  * Publication independently checks every actual target through L1/L6. */
+ /* Trusted function entries need no tracing trampoline. Publication still
+  * checks the actual native prototype and execution context through L1/L6. */
  if (entry->tier == BPF_PROG_TIER_TRUSTED &&
      bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
      bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
@@ -346,24 +343,10 @@ static int populate_image_tables(int **out, size_t *out_count)
 static int load_object_attempt(struct object *object)
 {
  int rc = 0;
- struct bpf_object *probe = bpf_object__open_file(object->path, NULL);
- if (libbpf_get_error(probe)) return object->load_error = libbpf_get_error(probe);
+ /* Libbpf owns both native function section variants and all ordinary
+  * program contexts. In particular its standard preparation retains .s.
+  */
  struct bpf_program *program;
- bpf_object__for_each_program(program, probe) {
-  const char *section = bpf_program__section_name(program);
-  /* Only the compiler's native entry section needs a custom handler.
-   * Keep libbpf's own program type, arguments and preparation for all other
-   * sections, including sleepable syscall/tracing and packet contexts. */
-  if (strncmp(section, "component/", 10)) continue;
-  int id = libbpf_register_prog_handler(section, BPF_PROG_TYPE_TRACING,
-                                       BPF_TRACE_REPLACE, NULL);
-  if (id < 0) {rc = id;break;}
-  int *ids = reallocarray(object->handlers, object->nhandlers + 1, sizeof(*ids));
-  if (!ids) {libbpf_unregister_prog_handler(id);rc = -ENOMEM;break;}
-  object->handlers = ids;object->handlers[object->nhandlers++] = id;
- }
- bpf_object__close(probe);
- if (rc) return rc;
  object->bpf = bpf_object__open_file(object->path, NULL);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
@@ -441,11 +424,6 @@ static int load_object_attempt(struct object *object)
  object->loading = NULL;
  object->log[0] = 0;
  object->load_error = rc = bpf_object__load(object->bpf);
- /* A loaded object will only be closed, never auto-attached or reloaded.
-  * Drop these handlers before opening the next object with the same sections.
-  */
- for (size_t i = 0; i < object->nhandlers; ++i) libbpf_unregister_prog_handler(object->handlers[i]);
- object->nhandlers = 0;
  if (rc) return rc;
  if (object->loading && object->loading->automatic) {
   free(object->loading->verification);
@@ -684,10 +662,9 @@ done:
  free_function_members();
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);
-  for (size_t i = 0; i < object->nhandlers; ++i) libbpf_unregister_prog_handler(object->handlers[i]);
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
   free(object->native_rejection);
-  free(object->frames);free(object->handlers);free(object->path);free(object->frames_path);free(object);
+  free(object->frames);free(object->path);free(object->frames_path);free(object);
  }
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd_owned) close(entries[i].fd);

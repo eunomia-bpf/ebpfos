@@ -176,11 +176,69 @@ The first locally launched retention rerun waited in shared helper preparation
 and executed after the fixture repair; its `before` filename is not a claim
 of another reproduced SIGSEGV. The original central log retains that failure.
 
+## Recorded sleepable native entries
+
+The compiler retains an existing `component.s/` function-entry context while
+placing all selected functions in their final sections. Libbpf's common section
+preparation owns both native entry variants and applies the standard sleepable
+flag. The image and component loaders use that shared definition instead of
+registering parallel handlers that can lose the flag. The original C prototype
+and body remain the entry.
+
+The kernel accepts a sleepable native function program under its own BTF entry
+contract. The standard sleepable-kfunc checks still reject the same body in an
+atomic load context. Cold entry publication requires a task binding; task views
+establish that scope only for actual native syscall-table roots. A private
+member retained with a task view can escape into an asynchronous callback, so
+it receives no task-context grant merely by membership. General native entry
+and tracing-trampoline publication remain unavailable for these `.s` entries.
+
+An unused pointer at root zero was also mistaken for the default exception
+callback index. Using the subprogram's actual exception-callback property
+allows the existing unread-argument proof to apply. The source pointer remains
+unreadable; neither a forward declaration nor a pointee name grants storage.
+
+A named-target load reproduced another distinction: its body verified, then an
+unscoped post-load publication check rejected it before the actual task caller
+could supply context. Sleepable function programs now defer that caller-context
+check to publication. Both bound and unbound loads pass, and all real binding
+paths retain the full callable/context checks.
+
+The final Linux 7.1.8+ #14 image is the same canonical lane image, SHA256
+`fe9a9b889d39fd264219db3bc385d3157caf265067712ddee6f892c466bd803f`.
+The compiler binary above is unchanged. Reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/call-sleepable-inputs`, and raw results are
+`results/verifier-call-sleepable/`.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Compiler retains mixed recorded sleepable/non-sleepable roots and original variadic prototypes | Pass | `unit-compiler.log` |
+| Image/component contexts, original source identities and retention controls | Pass | `unit-host-final.log` |
+| Actual native syscall invokes the verified compiled sleeping body and restores Native afterward | Real KVM pass | `kvm-context-observed.log`, `observed/native-entry-stack/sleepable.csv.gz` |
+| Native sleep callee observes task context, enabled IRQs and non-atomic state | Pass | Same KVM fixture; its result records these observations |
+| Unbound and named-source normal loads | Accept | Final `sleepable.verifier.gz`, `sleepable-bound.verifier.gz` |
+| Atomic load, general entry, general trampoline and escaped private member | Reject as expected | Final `atomic-sleep.verifier.gz`, `sleepable.csv.gz` |
+| Earlier INTEGER/MEMORY, pointer/record/void and variadic native/direct-component/callx controls | Pass with their recorded tiers | Final `results.csv.gz`, `controls.csv.gz` |
+
+`kvm-first.log` is a host setup failure: the fixture lacked the task-rule UAPI
+include path. The #12 guest (`second/`) retains the root-pointer and early
+sleepable-flag failures. The #13 guest (`central/`) passes the unbound context
+controls. `bound-before/` then reproduces the named-source post-load rejection
+with a successful body-verification log; #14 fixes that path. `kvm-final.log`
+predates the native callee's explicit task/IRQ/preemption observations; final
+execution evidence is `kvm-context-observed.log`. No unsafe negative body runs.
+
+This step carries a recorded context; it does not infer sleepability from a
+name or create new source context facts. Connecting the existing native context
+records to entry production and matching broader native caller scopes remain
+part of the same call-boundary task. Typed/bounded variadic tails still need
+contracts; their real normal rejections and trusted executions remain above.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
-single call-boundary task. Variadic tail contracts and selection of original
-sleepable function contexts remain open. Pointer results retain existing
+single call-boundary task. Typed variadic-tail contracts and automatic propagation of recorded native
+caller contexts remain open; explicit sleepable task entries are now supported. Pointer results retain existing
 NULL/permanent-read-only contracts; there is no general ownership, writable
 result or lifetime inference. Unsupported source/machine contracts still
 reach the existing compiler/verifier/JIT decisions. No checks are weakened.
@@ -196,4 +254,5 @@ F8 work was run for this step.
 The original C function can be the checked and directly published component
 entry. The focused executions establish the tested argument/result forms and
 call routes while preserving rejection of unproved return and storage facts.
-The same call-boundary task continues with variadic tails and sleepability.
+The same call-boundary task continues with native context-record propagation
+and typed variadic-tail contracts.

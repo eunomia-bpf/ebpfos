@@ -8,6 +8,16 @@ supply actual source BTF when testing Core/module target resolution. The
 records the assigned isolated reruns and real KVM regression, plus the
 provider-root field rename caught by the focused retention-file controls.
 
+Recorded sleepable native entries use libbpf's common section preparation;
+a custom section handler can silently lose its standard sleepable bit. Loading
+a function under its own BTF contract does not yet supply its eventual caller
+context. Keep context matching at actual publication, and distinguish native
+syscall-table roots from private members that can escape as callbacks. The
+same report records bound/unbound KVM controls and actual native task/IRQ/
+preemption observations. An unused root pointer also exposed the default-zero
+exception-callback index: use the subprogram's callback property, retaining
+the existing unread-argument proof and no pointee capability.
+
 The same [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 separates a BTF ellipsis from the named ABI prefix. Ordinary function-entry
 verification now accepts the prefix without initializing untyped tail values.

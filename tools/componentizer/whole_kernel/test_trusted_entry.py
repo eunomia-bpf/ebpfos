@@ -31,9 +31,11 @@ def test_trusted_reachability_preserves_body(tmp_path, body):
     assert '.bss' not in sections and '.data' not in sections and '.maps' not in sections
 
 
-def test_component_has_one_program_per_entry(tmp_path):
+@pytest.mark.parametrize('sleepable', [False, True])
+def test_component_has_one_program_per_entry(tmp_path, sleepable):
     source = tmp_path/'component.c'
-    source.write_text('long first(long *p){return *p;} long second(long *p){return p[1];}')
+    source.write_text(('__attribute__((section("component.s/first"))) ' if sleepable else '') +
+                      'long first(long *p){return *p;} long second(long *p){return p[1];}')
     ir = tmp_path/'component.bc'
     subprocess.run(['clang-18', '-target', 'bpf', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
     entries = [dict(ir=str(ir), function=n, target=n, tier=t)
@@ -44,4 +46,5 @@ def test_component_has_one_program_per_entry(tmp_path):
     assert len({e['program'] for e in compiled}) == 2
     prepare(compiled, tmp_path/'out')
     sections = subprocess.check_output(['llvm-readelf-18', '-S', compiled[0]['object']], text=True)
-    assert 'component/first' in sections and 'component/second' in sections
+    assert ('component.s/first' if sleepable else 'component/first') in sections
+    assert 'component/second' in sections

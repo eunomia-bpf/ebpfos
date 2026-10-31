@@ -43,6 +43,7 @@ int main(int argc, char **argv) {
   {"raw_entry",BPF_PROG_TYPE_RAW_TRACEPOINT,0},
   {"typed_entry",BPF_PROG_TYPE_TRACING,BPF_TRACE_FENTRY},
   {"native_entry",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE},
+  {"native_sleepable",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE},
   {"sleepable_modify",BPF_PROG_TYPE_TRACING,BPF_MODIFY_RETURN},
   {"sleepable_session",BPF_PROG_TYPE_TRACING,BPF_TRACE_FSESSION},
   {"packet_entry",BPF_PROG_TYPE_XDP,BPF_XDP},

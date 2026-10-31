@@ -26,6 +26,8 @@ SEC("component/nr_running") int native_entry(unsigned long *arguments)
 {
  return nr_running();
 }
+SEC("component.s/native_sleepable") long native_sleepable(void)
+{ return 7; }
 /* This helper is verifier-eligible only in a sleepable context. The
  * tracing programs are load/clone/export controls and are never attached. */
 static __always_inline int sleepable_context(unsigned long *arguments)

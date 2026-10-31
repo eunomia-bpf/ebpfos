@@ -41,7 +41,7 @@ def test_stack_link(guest_arguments):
         from runtime.link.image import compile_trusted
         direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
             for name in ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
-                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack']], work/'component',
+                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack', '__x64_sys_getpgid']], work/'component',
             driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve())
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
     else:
@@ -75,8 +75,12 @@ def test_stack_link(guest_arguments):
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
+    run('task-linker', ['clang-18', '-O2', '-I'+str(WORK/'uapi'),
+        '-I'+str(ROOT/'kernel/include/uapi'), '-c',
+        ROOT/'runtime/link/kernel_rule.c', '-o', work/'kernel_rule.o'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'stack_link_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+                   '-I'+str(ROOT/'kernel/include/uapi'), '-I'+str(ROOT/'runtime/link'),
+                   here / 'stack_link_driver.cpp', work/'kernel_rule.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     module = work / 'module'
     module.mkdir(exist_ok=True)
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
@@ -108,6 +112,8 @@ def test_stack_link(guest_arguments):
     if args.direct_entry:
         controls = list(csv.DictReader(io.StringIO(gzip.decompress((data/'controls.csv.gz').read_bytes()).decode())))
         assert controls and all(row['passed'] == '1' for row in controls)
+        contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
+        assert contexts and all(row['passed'] == '1' for row in contexts)
 
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

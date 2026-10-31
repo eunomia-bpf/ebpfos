@@ -15,6 +15,9 @@
 #include <unistd.h>
 #include "stack_types.h"
 #include "stack_controls.h"
+extern "C" {
+#include "kernel_rule.h"
+}
 static std::map<std::string,__u32> frames;
 static std::vector<__u32> trusted_sizes;
 static bpf_object *loading_object;
@@ -59,6 +62,74 @@ static int module_btf()
   close(fd);
  }
  return -1;
+}
+static int atomic_load(bpf_program *,bpf_prog_load_opts *opts,long) {
+ opts->prog_flags&=~BPF_F_SLEEPABLE;return 0;
+}
+static unsigned task_context_check(const char *path,const char *directory,btf *native,
+ btf *callbacks,int callback_fd) {
+ FILE *csv=std::fopen((std::string(directory)+"/sleepable.csv").c_str(),"w");if(!csv)return 1;
+ std::fputs("check,passed\n",csv);unsigned errors=0;
+ auto check=[&](const char *name,bool passed){std::fprintf(csv,"%s,%u\n",name,passed);errors+=!passed;};
+ bpf_object *object=nullptr;bpf_program *entry=nullptr;int fd=-1;
+ for(unsigned mode=0;mode<3;++mode) {
+  object=bpf_object__open_file(path,nullptr);if(libbpf_get_error(object))return 1;
+  bpf_program *program;
+  bpf_object__for_each_program(program,object) {
+   bool selected=!std::strcmp(bpf_program__name(program),"__x64_sys_getpgid");
+   bpf_program__set_autoload(program,selected);if(selected)entry=program;
+  }
+  if(!entry)return 1;
+  check("original_function_program",bpf_program__type(entry)==BPF_PROG_TYPE_TRACING&&
+        bpf_program__expected_attach_type(entry)==BPF_TRACE_REPLACE&&
+        !std::strcmp(bpf_program__section_name(entry),"component.s/__x64_sys_getpgid"));
+  bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT);
+  if(!mode)bpf_program__set_prepare_load_fn(entry,atomic_load,0);
+  if(mode==2&&bpf_program__set_attach_target(entry,0,"__x64_sys_getpgid"))return 1;
+  std::vector<char> log(4<<20);bpf_program__set_log_buf(entry,log.data(),log.size());bpf_program__set_log_level(entry,2);
+  int rc=bpf_object__load(object);
+  FILE *file=std::fopen((std::string(directory)+(mode==2?"/sleepable-bound.verifier":mode?"/sleepable.verifier":"/atomic-sleep.verifier")).c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  check(mode==2?"named_source_entry_verified":mode?"sleepable_entry_verified":"atomic_sleep_rejected",mode?!rc:rc&&std::strstr(log.data(),"sleepable"));
+  if(mode&&rc){std::fclose(csv);bpf_object__close(object);return errors;}
+  if(mode<2){bpf_object__close(object);object=nullptr;}
+ }
+ fd=bpf_program__fd(entry);__u32 target=btf__find_by_name_kind(native,"__x64_sys_getpgid",BTF_KIND_FUNC);
+ if(!target)return 1;
+ union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;
+ attr.link_create.entry.count=1;attr.link_create.entry.target_btf_ids=reinterpret_cast<unsigned long>(&target);
+ attr.link_create.entry.prog_fds=reinterpret_cast<unsigned long>(&fd);
+ int ordinary=syscall(__NR_bpf,BPF_LINK_CREATE,&attr,sizeof(attr));
+ check("general_context_binding_rejected",ordinary<0&&errno==EOPNOTSUPP);if(ordinary>=0)close(ordinary);
+ bpf_link_create_opts direct{};direct.sz=sizeof(direct);direct.target_btf_id=target;
+ int trampoline=bpf_link_create(fd,0,BPF_TRACE_REPLACE,&direct);
+ check("general_trampoline_binding_rejected",trampoline<0);if(trampoline>=0)close(trampoline);
+ bpf_insn rule_code[]={stack_insn(0xb7,0,0,0,1),stack_insn(0x95)};
+ std::vector<char> log(65536);int rule=rt_kernel_rule_load(rule_code,2,log.data(),log.size(),"sleep_task");
+ check("task_rule_verified",rule>=0);
+ if(rule>=0) {
+  bpf_kernel_rule_function members[2]{};
+  members[0].btf_id=target;members[0].prog_fd=fd;
+  members[1].btf_obj_fd=callback_fd;members[1].prog_fd=fd;
+  members[1].btf_id=btf__find_by_name_kind(callbacks,"native_sleep_context_callback",BTF_KIND_FUNC);
+  if(!members[1].btf_id)return 1;
+  bpf_kernel_rule_version escaped{};escaped.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+  escaped.function_count=2;escaped.function_btf_ids=reinterpret_cast<unsigned long>(members);
+  int unsafe=rt_kernel_rule_link(rule,&escaped,1);
+  check("private_member_gets_no_task_context",unsafe<0&&errno==EOPNOTSUPP);if(unsafe>=0)close(unsafe);
+  bpf_kernel_rule_version version{};version.function_count=1;
+  version.function_btf_ids=reinterpret_cast<unsigned long>(&target);
+  version.function_prog_fds=reinterpret_cast<unsigned long>(&fd);
+  long before=syscall(SYS_getpgid,0);
+  int link=rt_kernel_rule_link(rule,&version,1);check("task_context_bound",link>=0);
+  if(link>=0) {
+   check("native_syscall_calls_sleepable_body",syscall(SYS_getpgid,0)==100001);
+   check("task_binding_removed",!bpf_link_detach(link));close(link);
+   check("native_syscall_restored",syscall(SYS_getpgid,0)==before);
+  }
+  close(rule);
+ }
+ bpf_object__close(object);std::fclose(csv);return errors;
 }
 int main(int argc,char **argv)
 {
@@ -177,5 +248,6 @@ int main(int argc,char **argv)
    caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
+ if(direct)errors+=task_context_check(argv[1],argv[2],base,native,btffd);
  btf__free(native);btf__free(base);close(btffd);close(device);if(direct)errors+=stack_controls(argv[2],true);return errors?13:0;
 }
