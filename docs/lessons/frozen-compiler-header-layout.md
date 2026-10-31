@@ -1,5 +1,20 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+TEST's [October31 function checks](../../experiments/testclean/analysis.md)
+repeat the input-coherence problem in the ABI fixture. Run
+`results/test-20261031T213017Z/` ends with guest status 7 at selected-program
+lookup: its saved driver has empty-union root labels without their matching
+target literals, while the BPF object contains the new functions. Shared
+fixture edits overlapped compilation; all completed outputs pass, but the
+remaining controls never run. This is not an established semantic ABI
+regression. PCTX keeps later callx drafts separate and reruns committed
+fixture `96f1abbe86` under the requested Make lock; every check passes in
+49.52 seconds. TEST retains that actual execution at
+`results/test-20261031T215004Z/` without running a duplicate guest. The failed
+driver/objects remain preserved; no missing-program or case assertion is
+removed. A complete input closure matters for fixture source and controller
+as well as compiler headers.
+
 The [shared binding-header repair](../../experiments/formal-f8-shared-header-dependency/analysis.md)
 caught a dependency introduced by moving the BTF reader into a source-shape header.
 The standalone operations-table build had never needed libbpf and could no longer

@@ -92,3 +92,8 @@ test-20261031T210540Z,current default-stage and production source controls,12 pa
 test-20261031T210540Z,fresh shared assembly native versus trusted JIT KVM,pass; load compare rejection-control unload status 0,,results/test-20261031T210540Z/native-sequence/run,Bounded fixture; no per-rung completion claim
 test-20261031T212020Z,Source CPU getter and descriptor binding host controls,pass,,results/test-20261031T212020Z/run.log,
 test-20261031T212020Z,complete supplied Source holder graph publication and restoration KVM,pass,19.30,results/test-20261031T212020Z/kvm.xml,Retained matching #62 guest; honest verified and trusted tiers
+test-20261031T213017Z,read-only assembly diagnostic host controls,2 passed,0.61,results/test-20261031T213017Z/diagnostics.xml,
+test-20261031T213017Z,INTEGER record bitfield lit control,pass,0.20,results/test-20261031T213017Z/run.log,
+test-20261031T213017Z,complete diagnostic bitcode and exact KVM-executed ELF equality,pass,,results/test-20261031T213017Z/run.log,Reuses actual KVM object from 20261031T210540Z; no duplicate guest
+test-20261031T213017Z,native ABI check during empty-union fixture edits,fail; guest exit 7,45.36,results/test-20261031T213017Z/abi.xml,PCTX incomplete fixture build; committed semantic regression not established
+test-20261031T215004Z,requested coherent bitfield and empty-union ABI KVM rerun by PCTX,pass,49.52,results/test-20261031T215004Z/run.log,Committed fixture 96f1abbe86; later callx drafts separated

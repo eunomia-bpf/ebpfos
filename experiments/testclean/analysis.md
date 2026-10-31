@@ -305,3 +305,30 @@ workload and updates the runtime function row; it does not establish all
 Linux definitions or replace the still-incomplete rung compile/boot checks.
 No new test tool or parallel implementation is added. The standing agent
 continues to watch main; keep-set deletion still requires approval.
+
+The next follow-up `20261031T213017Z` passes both assembly-diagnostic
+controls (0.61 seconds), the INTEGER-record-result lit control, and exact
+complete bitcode/ELF equality. The diagnostic output ELF is identical to
+TEST's actual native/JIT KVM object from `20261031T210540Z`, so no duplicate
+assembly guest is run for that unchanged program.
+
+Its ABI KVM attempt fails in 45.36 seconds with guest exit 7 at the driver's
+selected-program lookup. All completed output rows pass, but the saved
+driver contains newly added empty-union root labels without their matching
+compiled-target literals; the BPF object contains those new symbols. The
+fixture was being edited during this build, before `96f1abbe86` published
+matched arrays and its static assertion. Actual generated objects and driver
+are saved under `results/test-20261031T213017Z/failed-inputs/`; later source
+is explicitly labelled separately. This does not establish an isolated
+bitfield or empty-union implementation regression. TEST sends PCTX the exact
+failure and locked rerun command and resumes it.
+
+PCTX reruns the committed `96f1abbe86` fixture while keeping its later callx
+drafts separate. The requested real KVM run exits 0 in 49.52 seconds, with
+all positive outputs and negative controls passing. New bitfield and empty-
+union entry/caller/callx routes normally verify and execute. All case checks
+and the missing-program assertion remain. TEST retains that actual owner
+execution and terminal status in `results/test-20261031T215004Z/` and the central
+log directory; it does not run a competing duplicate guest. The verification
+function row records this coherent pass and preserves the failed mixed
+build. Per-rung compile/boot and unit cleanup remain incomplete.
