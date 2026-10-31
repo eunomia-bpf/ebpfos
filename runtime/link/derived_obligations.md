@@ -115,7 +115,11 @@ the same path as `if`, loops and logical short-circuit operators. The existing
 scalar facts filter an edge only when the condition is proved and its edge
 binding covers the actual successors. Unknown conditions retain all paths.
 Selected-arm calls, IRQ effects and later scalar mutations keep their source
-positions; this adds no evaluation of a conditional expression's result.
+positions. Integer conditional results use the same KnownBits transfer: a proved
+condition selects its arm, and an unknown condition retains only bits common
+to both arms after conversion to the actual result type. Captured reads keep
+condition values independent of later mutations. Unsupported selected values
+remain unknown; this supplies no new ownership or lifetime fact.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates

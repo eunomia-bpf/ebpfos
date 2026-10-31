@@ -50,6 +50,17 @@ inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnviro
   return result;
  };
  if(root=="cast")if(auto value=operand("operand"))return ScalarBits{scalarConvert(*value,type),type.sign};
+ if(root=="conditional") {
+  auto condition=operand("condition");
+  auto truth=condition?scalarTruth(condition->bits):std::nullopt;
+  if(truth) {
+   auto selected=operand(*truth?"true_value":"false_value");
+   return selected?ScalarBits{scalarConvert(*selected,type),type.sign}:unknown;
+  }
+  auto yes=operand("true_value"),no=operand("false_value");
+  if(!yes || !no)return unknown;
+  return ScalarBits{scalarConvert(*yes,type).intersectWith(scalarConvert(*no,type)),type.sign};
+ }
  auto op=o->getString("operation");
  if(root=="unary")if(auto value=operand("operand")) {
   if(op=="!"){auto truth=scalarTruth(value->bits);return boolean(truth?std::optional<bool>(!*truth):std::nullopt);}

@@ -1445,6 +1445,19 @@ void ternary_wrong_mask(void) { unsigned long flags=saved_off(); (flags & 1024) 
 void ternary_toggle(void) { unsigned long flags=saved_off(); (flags & 512) ? (void)0 : ternary_enable(); }
 int disabled_flags(unsigned long flags) { return !(flags & 512); }
 void restore_value(unsigned long flags) { if(!disabled_flags(flags)) asm volatile("sti" ::: "memory"); }
+unsigned long select_flag_value(unsigned long flags) { return (flags & 512) ? 512UL : 0UL; }
+void ternary_value_restore(void) { restore_value(select_flag_value(saved_off())); }
+void ternary_value_local(void) { unsigned long flags=saved_off(); unsigned long selected=(flags & 512) ? 512UL : 0UL; restore_value(selected); }
+void ternary_value_sequenced(void) { unsigned long flags=saved_off(); unsigned long selected=(flags & 512) ? (flags=0,512UL) : 0UL; restore_value(selected); }
+void select_flag_store(unsigned long *slot, unsigned long flags) { *slot=(flags & 512) ? 512UL : 0UL; }
+void ternary_value_private(void) { unsigned long flags=saved_off(); select_flag_store(&flags,flags); restore_value(flags); }
+void ternary_value_precision(void) { unsigned long flags=saved_off(); unsigned _BitInt(10) selected=(flags & 512) ? (unsigned _BitInt(10))512 : (unsigned _BitInt(10))0; restore_value(selected); }
+void ternary_value_boolean(void) { unsigned long flags=saved_off(); _Bool selected=(flags & 512) ? 1 : 0; if(selected) ternary_enable(); }
+void ternary_value_common(void) { unsigned long flags=saved_off(); unsigned long selected=(flags & 512) ? (loop_condition ? 512UL : 1536UL) : 0UL; restore_value(selected); }
+void ternary_value_unknown(void) { saved_off(); unsigned long selected=loop_condition ? 512UL : 0UL; restore_value(selected); }
+void ternary_value_narrowed(void) { unsigned long flags=saved_off(); unsigned char selected=(flags & 512) ? 512UL : 0UL; restore_value(selected); lockdep_assert_irqs_enabled(); }
+void ternary_value_signed_conversion(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? (signed _BitInt(7))-1 : (unsigned _BitInt(7))0; restore_value(selected); lockdep_assert_irqs_enabled(); }
+void ternary_value_unsupported(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? (long)flags+0 : 0; restore_value(selected); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
 void atomic_store_restore(void) { unsigned long flags=saved_off(); __atomic_store_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
 void atomic_fetch_restore(void) { unsigned long flags=saved_off(); __atomic_fetch_and(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
@@ -1620,6 +1633,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations ternary_value_operations = { .a=ternary_value_restore, .b=ternary_value_local, .c=ternary_value_sequenced, .d=ternary_value_private, .f=ternary_value_precision, .g=ternary_value_boolean, .h=ternary_value_common, .i=ternary_value_unknown, .j=ternary_value_narrowed, .k=ternary_value_signed_conversion, .l=ternary_value_unsupported };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
  .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
 ''')
@@ -1645,6 +1659,9 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
+              'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common', 'ternary_value_unknown',
+              'ternary_value_narrowed', 'ternary_value_signed_conversion', 'ternary_value_unsupported']
     names += ['post_increment_restore', 'post_decrement_restore', 'pre_increment_restore', 'pre_decrement_restore',
               'post_helper_restore', 'post_memory_restore', 'post_sequenced_restore', 'increment_store_restore',
               'increment_wrap_enabled', 'decrement_wrap_enabled', 'increment_carry_unknown', 'decrement_borrow_unknown',
@@ -1677,6 +1694,10 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label.startswith('ternary_value_unknown-') or label == 'ternary_value_unsupported-on':
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('ternary_value_narrowed-', 'ternary_value_signed_conversion-')):
+            rejected[label] = 'interrupts must be enabled'
         elif label.startswith(('increment_carry_unknown-', 'decrement_borrow_unknown-', 'signed_prefix_unknown-', 'bitint_prefix_unknown-', 'increment_loop_unknown-')):
             rejected[label] = 'return obligations differ'
         elif label.startswith('post_narrowed-') or label in ['increment_wrap_enabled-on', 'decrement_wrap_enabled-on']:
@@ -1774,7 +1795,9 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
-                 'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop']:
+                 'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop',
+                 'ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
+                 'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)

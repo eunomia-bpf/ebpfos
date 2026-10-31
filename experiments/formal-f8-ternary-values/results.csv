@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline-ternary-result,expected-return-obligations-differ,2.63,results/verifier-f8-ternary-values/before.log
+production-effects-build,pass,,results/verifier-f8-ternary-values/build-effects.log
+final-focused-unit,pass,22.10,results/verifier-f8-ternary-values/unit.log
+final-focused-kvm-metadata,pass,14.79,results/verifier-f8-ternary-values/kvm.log
