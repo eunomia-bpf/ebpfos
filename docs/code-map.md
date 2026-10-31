@@ -1668,6 +1668,7 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_function_lifter.h | [tools/componentizer/plan/asm_function_lifter.h](../tools/componentizer/plan/asm_function_lifter.h) | Shared asm function lifter definitions for plan. |
 | asm_immediate_constraints.h | [tools/componentizer/plan/asm_immediate_constraints.h](../tools/componentizer/plan/asm_immediate_constraints.h) | Shared asm immediate constraints definitions for plan. |
 | asm_indirect_outputs.h | [tools/componentizer/plan/asm_indirect_outputs.h](../tools/componentizer/plan/asm_indirect_outputs.h) | Shared asm indirect outputs definitions for plan. |
+| asm_barrier.h | [tools/componentizer/plan/asm_barrier.h](../tools/componentizer/plan/asm_barrier.h) | Share empty-assembly template recognition across source and IR analyses; consumers retain operand, branch and clobber policy. |
 | asm_inline_constraints.h | [tools/componentizer/plan/asm_inline_constraints.h](../tools/componentizer/plan/asm_inline_constraints.h) | Shared asm inline constraints definitions for plan. |
 | asm_inline_inventory.h | [tools/componentizer/plan/asm_inline_inventory.h](../tools/componentizer/plan/asm_inline_inventory.h) | Shared asm inline inventory definitions for plan. |
 | asm_inline_lifter.h | [tools/componentizer/plan/asm_inline_lifter.h](../tools/componentizer/plan/asm_inline_lifter.h) | Shared asm inline lifter definitions for plan. |

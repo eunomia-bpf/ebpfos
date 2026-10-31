@@ -2,6 +2,7 @@
 #pragma once
 // Retain source operations before inlining, including operations compiled out
 // by a Linux configuration. This produces facts; it admits no executable code.
+#include "../plan/asm_barrier.h"
 #include <clang/AST/RecursiveASTVisitor.h>
 #include <clang/Analysis/CFG.h>
 #include <clang/Analysis/Analyses/Dominators.h>
@@ -275,7 +276,7 @@ inline J::Array assemblyEvents(ASTContext &c,const AsmStmt *assembly,const Funct
  // output, input, branch or other clobber still needs its own contract.
  if(auto *gnu=dyn_cast<GCCAsmStmt>(assembly)) {
   J::Array clobbers;
-  bool preserved=gnu->getAsmString()->getString().trim().empty() &&
+  bool preserved=ebpfos::emptyAssemblyTemplate(gnu->getAsmString()->getString()) &&
    !gnu->getNumInputs() && !gnu->getNumOutputs() && !gnu->isAsmGoto();
   for(unsigned i=0;i<gnu->getNumClobbers();i++) {
    auto clobber=gnu->getClobber(i);clobbers.push_back(clobber.str());

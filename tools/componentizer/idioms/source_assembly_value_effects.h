@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "../plan/asm_inline_constraints.h"
 #include "llvm/ADT/DenseSet.h"
 #include "../plan/mc_instruction_stream.h"
@@ -93,7 +94,7 @@ inline bool sourceAssemblyPreservesValues(llvm::CallBase &call) {
       assembly->getDialect()!=InlineAsm::AD_ATT)return false;
   // Empty source barriers emit no instruction on any target. Operand escapes
   // still need the consumer's ordinary use graph; clobbers retain ordering.
-  if(StringRef(assembly->getAsmString()).trim().empty())return true;
+  if(ebpfos::emptyAssemblyTemplate(assembly->getAsmString()))return true;
   if(Triple(call.getModule()->getTargetTriple()).getArch()!=Triple::x86_64)return false;
   for(const auto &constraint:assembly->ParseConstraints()) {
     if(constraint.isMultipleAlternative || constraint.Type==InlineAsm::isLabel)return false;

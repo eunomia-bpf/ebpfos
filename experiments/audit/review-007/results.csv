@@ -1,0 +1,5 @@
+check,result,evidence
+preemption summaries including whitespace,passed; input IR unchanged,results/review-007/entry-context-final.log
+native query scope controls,passed,results/review-007/query-scopes.log
+source barrier/resource fixture,1 passed,results/review-007/source-facts.log
+actual source and query controls in KVM,passed; unusual clobbers/operands remain obligations,results/review-007/kvm.log

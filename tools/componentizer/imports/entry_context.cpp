@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Analyze compiled component preemption effects; never manufacture a native caller.
+#include "../plan/asm_barrier.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Intrinsics.h"
@@ -72,7 +73,7 @@ public:
           // Other assembly, numeric helper IDs and callbacks have no known
           // effect contract in this analysis.
           auto *assembly = dyn_cast<InlineAsm>(call->getCalledOperand());
-          if (assembly && assembly->getAsmString().empty()) continue;
+          if (assembly && ebpfos::emptyAssemblyTemplate(assembly->getAsmString())) continue;
           return std::nullopt;
         }
         auto next = this->function(callee);

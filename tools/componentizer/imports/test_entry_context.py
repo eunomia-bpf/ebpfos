@@ -58,6 +58,12 @@ define void @entry() {
  call void @bpf_preempt_enable()
  ret void
 }''', 'delta=0 minimum=0'),
+        ('whitespace_compiler_barrier', declarations + """define void @entry() {
+ call void @bpf_preempt_disable()
+ call void asm sideeffect "   ", "~{memory},~{cc}"()
+ call void @bpf_preempt_enable()
+ ret void
+}""", 'delta=0 minimum=0'),
         ('numeric_helper', '''define void @entry() {
  call void inttoptr (i64 5 to ptr)()
  ret void

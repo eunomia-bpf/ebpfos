@@ -1,0 +1,17 @@
+{
+  "review": "REVIEW-007",
+  "question": "Share empty assembly template recognition across source and IR analyses",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "inputs": "/workspaces/AUDIT-inputs/build/review007",
+  "guest": {
+    "cpus": 4,
+    "memory_mib": 2048
+  },
+  "raw": "results/review-007",
+  "controls": [
+    "preemption summary with whitespace barrier and unchanged IR",
+    "native query scope controls",
+    "source resource barrier obligations",
+    "actual source/plugin and query controls in KVM"
+  ]
+}

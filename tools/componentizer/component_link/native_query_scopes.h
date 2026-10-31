@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "../btf_image.h"
 #include "../plan/koperation_binding.h"
 #include "llvm/IR/DIBuilder.h"
@@ -63,7 +64,7 @@ inline bool protectNativeReadQuery(llvm::Function &function,const ebpfos::BTF &i
   if(auto *call=dyn_cast<CallBase>(&instruction)) {
    if(!isa<CallInst>(call) || call->hasOperandBundles())return false;
    if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand())) {
-    if(assembly->getAsmString().empty())continue; // register/ordering barrier
+    if(ebpfos::emptyAssemblyTemplate(assembly->getAsmString()))continue; // register/ordering barrier
     auto *marker=call->getMetadata("ebpfos.koperation.func");
     auto *id=marker && marker->getNumOperands()==1 ? mdconst::dyn_extract<ConstantInt>(marker->getOperand(0)):nullptr;
     if(!id || !id->getZExtValue())return false;
