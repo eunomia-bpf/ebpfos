@@ -817,3 +817,17 @@ result follows. All unfinished filesystem, isolation and BPF inputs, partial
 outcomes, inventory, raw diagnostics and the stable objtool remain retained.
 No restart, retry, new pipeline, test or cleanup was performed. The remaining
 ladder and ordered boot comparisons are unfinished.
+
+The operator's subsequent disk-pressure cleanup removed the remaining four
+native-preparation helper binaries (`lto-sections.so` and
+`namespace-private-bodies`) from the already-retired minimal/network rungs.
+Their retirement markers remain, and no active command referenced these
+helpers. Each file had one link: removed allocation and the immediate
+filesystem free-space increase were both 573440 bytes (560 KiB). Concurrent
+writers limit wider filesystem attribution. The deletion receipt is
+`results/measure-development/superseded-retired-helpers-cleanup-20261031.json`.
+The single physical build directory was already empty and the large
+superseded minimal/network trees already retired. The remaining large trees
+hold the cited unfinished03/04/05 inputs and partial outcomes; these, pending06
+capture, historical cited inputs, all raw/receipts/inventory and the stable
+objtool remain. No compiler, guest, retry or measurement was launched.
