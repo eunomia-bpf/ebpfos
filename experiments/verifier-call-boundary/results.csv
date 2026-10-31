@@ -73,3 +73,10 @@ unused_variadic_tail_default_encoder_diagnostic,Native_VAR_missing,results/verif
 unused_variadic_tail_production_encoder,Native_VAR_present,results/verifier-unused-tail/native-encoder-check.log
 unused_variadic_tail_kernel,pass,results/verifier-unused-tail/build-kernel-encoder-final.log
 unused_variadic_tail_direct_caller_and_bindings,pass_callback_live_tails_still_trusted,results/verifier-unused-tail/kvm-confirmed.log
+native_symbol_callx_baseline,expected_rejection,results/verifier-callx-symbol/before-complete/native-entry-stack/variadic_unused_symbol.verifier.gz
+native_symbol_callx_unit,pass,results/verifier-callx-symbol/unit-final.log
+native_symbol_callx_declarations,pass,results/verifier-callx-symbol/unit-declarations.log
+native_symbol_callx_compiler,pass,results/verifier-callx-symbol/compiler-final.log
+native_symbol_callx_build,pass,results/verifier-callx-symbol/build-final.log
+native_symbol_callx_execution,pass,results/verifier-callx-symbol/kvm-final.log
+native_symbol_callx_negative_controls,pass,results/verifier-callx-symbol/final/native-entry-stack/symbol-callx.csv.gz

@@ -36,6 +36,8 @@ extern unsigned callback_decl(struct flexible *) __asm__("native_callback");
 extern unsigned callback_tagged(struct flexible *) __attribute__((btf_decl_tag("callback_obligation")));
 extern unsigned dispatch(unsigned (*)(struct flexible *), struct flexible *);
 unsigned (*callbacks[])(struct flexible *) = { callback_decl, callback_tagged };
+extern unsigned long variadic_callback_decl(struct flexible *, ...);
+unsigned long (*variadic_callbacks[])(struct flexible *, ...) = { variadic_callback_decl };
 unsigned long f(void) {
  return record.count + counter + tagged + alias + unknown + defined +
   format_decl(&record,"%u",counter) + annotated("%u",counter) +
@@ -75,6 +77,8 @@ unsigned long f(void) {
             assert 'DISubprogram(name: "fixed_decl", linkageName: "native_fixed"' in refreshed
             assert '!DISubrange(count: -1)' in refreshed
             declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@native_callback(' in x)
+            assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
+            declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@variadic_callback_decl(' in x)
             assert '!dbg ' in declaration and '!ebpfos.source.value-abi ' in declaration
             for name in ['annotated', 'annotated_parameter', 'fixed_tagged', 'fixed_parameter', 'callback_tagged']:
                 declaration = next(x for x in refreshed.splitlines() if x.startswith('declare ') and '@'+name+'(' in x)

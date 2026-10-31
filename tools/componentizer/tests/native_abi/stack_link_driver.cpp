@@ -122,13 +122,13 @@ static unsigned task_context_check(const char *path,const char *directory,btf *n
   if(!members[1].btf_id)return 1;
   bpf_kernel_rule_version escaped{};escaped.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
   escaped.function_count=2;escaped.function_btf_ids=reinterpret_cast<unsigned long>(members);
-  int unsafe=rt_kernel_rule_link(rule,&escaped,1);
+  int unsafe=rt_kernel_rule_link(rule,&escaped,1,0);
   check("private_member_gets_no_task_context",unsafe<0&&errno==EOPNOTSUPP);if(unsafe>=0)close(unsafe);
   bpf_kernel_rule_version version{};version.function_count=1;
   version.function_btf_ids=reinterpret_cast<unsigned long>(&target);
   version.function_prog_fds=reinterpret_cast<unsigned long>(&fd);
   long before=syscall(SYS_getpgid,0);
-  int link=rt_kernel_rule_link(rule,&version,1);check("task_context_bound",link>=0);
+  int link=rt_kernel_rule_link(rule,&version,1,0);check("task_context_bound",link>=0);
   if(link>=0) {
    check("native_syscall_calls_sleepable_body",syscall(SYS_getpgid,0)==100001);
    check("task_binding_removed",!bpf_link_detach(link));close(link);
@@ -187,6 +187,43 @@ static unsigned unused_tail_binding_check(const char *path,const char *directory
  }
  std::fclose(csv);return errors;
 }
+static unsigned symbol_callx_check(const char *path,const char *directory,bool compiled=false)
+{
+ const char *names[]={"variadic_unused_symbol","variadic_live_symbol","variadic_mixed_symbol"};
+ FILE *csv=std::fopen((std::string(directory)+(compiled?"/symbol-callx-compiled.csv":"/symbol-callx.csv")).c_str(),"w");
+ if(!csv)return 1;
+ std::fputs("control,load_rc,expected_admission,passed\n",csv);
+ unsigned errors=0;
+ for(const char *name:names) {
+  if(compiled&&std::strcmp(name,names[0]))continue;
+  bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
+  if(libbpf_get_error(object)){std::fclose(csv);return 1;}
+  loading_object=object;
+  bpf_object__for_each_program(program,object) {
+   bool match=!std::strcmp(bpf_program__name(program),name);
+   bpf_program__set_autoload(program,match);if(match)entry=program;
+  }
+  if(!entry){bpf_object__close(object);std::fclose(csv);return 1;}
+  bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT);
+  std::vector<char> log(4<<20);bpf_program__set_log_buf(entry,log.data(),log.size());
+  bpf_program__set_log_level(entry,2);
+  int rc=bpf_object__load(object);bool expected=!std::strcmp(name,names[0]);
+  FILE *file=std::fopen((std::string(directory)+"/"+name+(compiled?".compiled.verifier":".verifier")).c_str(),"w");
+  if(!file){bpf_object__close(object);std::fclose(csv);return 1;}
+  std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  bool passed=(!rc)==expected;
+  if(!rc&&expected) {
+   /* Native baseline and linked compiled body must remain distinguishable. */
+   word context[38]{};context[0]=31;
+   bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=context;run.ctx_size_in=sizeof(context);
+   passed=!bpf_prog_test_run_opts(bpf_program__fd(entry),&run)&&!run.retval&&context[22]==(compiled?48UL:0UL);
+  }
+  std::fprintf(csv,"%s,%d,%d,%d\n",name,rc,expected,passed);errors+=!passed;
+  bpf_object__close(object);
+ }
+ std::fclose(csv);return errors;
+}
+
 int main(int argc,char **argv)
 {
  bool direct=argc>=4&&!std::strcmp(argv[3],"--direct-entry");
@@ -279,6 +316,7 @@ int main(int argc,char **argv)
      if(rc)return 17;
      callers.push_back(caller);call_entries.push_back(call_entry);
     }
+    if(direct&&n==11)failures+=symbol_callx_check(argv[5],argv[2],true);
     for(unsigned i=0;i<512;i++) {
      word x=i*0x9e3779b97f4a7c15UL^((i+1UL)<<47);
      stack_request request{fd,0,x,0,0,0};
@@ -304,6 +342,7 @@ int main(int argc,char **argv)
    caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
+ if(direct)errors+=symbol_callx_check(argv[5],argv[2]);
  if(direct)errors+=task_context_check(argv[1],argv[2],base,native,btffd);
  if(direct)errors+=unused_tail_binding_check(argv[1],argv[2],native,btffd);
  btf__free(native);btf__free(base);close(btffd);close(device);if(direct)errors+=stack_controls(argv[2],true);return errors?13:0;

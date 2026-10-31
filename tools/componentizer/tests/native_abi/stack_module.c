@@ -214,7 +214,7 @@ BTF_ID_FLAGS(func,compiled_pair)
 BTF_ID_FLAGS(func,compiled_void)
 BTF_ID_FLAGS(func,compiled_alignment)
 BTF_ID_FLAGS(func,compiled_pointer)
-BTF_ID_FLAGS(func,compiled_va_unused)
+/* This ordinary Native global deliberately has no registered kfunc protocol. */
 BTF_ID_FLAGS(func,compiled_va_gp)
 BTF_ID_FLAGS(func,compiled_va_stack)
 BTF_ID_FLAGS(func,compiled_empty_argument)

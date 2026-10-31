@@ -210,6 +210,24 @@ SEC(P_STACK_SECTION) int variadic_unused(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_unused(x,x+1,x+2,x+3,x+4,x+5,x+6));
 }
+#ifdef P_STACK_INDIRECT
+/* Volatile source storage keeps a real function-address load and callx. */
+SEC(P_STACK_SECTION) int variadic_unused_symbol(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ __typeof__(&compiled_va_unused) volatile target=&compiled_va_unused;
+ return fixture_result(state,target(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+SEC(P_STACK_SECTION) int variadic_live_symbol(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ __typeof__(&compiled_va_gp) volatile target=&compiled_va_gp;
+ return fixture_result(state,target(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+SEC(P_STACK_SECTION) int variadic_mixed_symbol(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ __typeof__(&compiled_va_unused) volatile target=x&1?&compiled_va_unused:&compiled_va_gp;
+ return fixture_result(state,target(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+#endif
 SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_gp(x,x+1,x+2,x+3,x+4,x+5,x+6));

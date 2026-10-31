@@ -31,6 +31,7 @@ def test_stack_link(guest_arguments):
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
     memory_contracts = build('native_set/native_memory_contracts.cpp', plugin=True)
+    boundaries = build('native_set/source_boundaries.cpp', plugin=True)
     declarations = build('native_set/source_declarations.cpp', plugin=True)
     # The native object and compiled source carry the same actual C type facts.
     # This is the existing source frontend, with no runtime witness objects.
@@ -80,7 +81,10 @@ def test_stack_link(guest_arguments):
         run('caller-codegen', [args.codegen.resolve(), '-stack-size-section', work/'caller.bc',
             '-o', work/'callers.o'])
     if args.direct_entry:
-        run('callx-source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
+        # Function addresses need the same source declaration witnesses as
+        # production source capture; ABI-only metadata omits extern FUNCs.
+        callx_frontend = [*frontend[:-4], '-fpass-plugin='+str(boundaries)]
+        run('callx-source', ['clang-18', *callx_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'callx-source.bc'])
         run('callx-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
@@ -146,6 +150,10 @@ def test_stack_link(guest_arguments):
         assert controls and all(row['passed'] == '1' for row in controls)
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
         assert contexts and all(row['passed'] == '1' for row in contexts)
+        linked_symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx-compiled.csv.gz').read_bytes()).decode())))
+        assert linked_symbols and all(row['passed']=='1' for row in linked_symbols)
+        symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx.csv.gz').read_bytes()).decode())))
+        assert symbols and all(row['passed']=='1' for row in symbols)
         tails=list(csv.DictReader(io.StringIO(gzip.decompress((data/'unused-tail.csv.gz').read_bytes()).decode())))
         assert tails and all(row['passed']=='1'for row in tails)
 

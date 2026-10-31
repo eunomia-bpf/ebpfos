@@ -12,6 +12,15 @@ version does not regenerate an already current image. The call-boundary raw
 encoder check and final guest retain this distinction; no pointer check is
 relaxed.
 
+An actual Native function address and a callback field have different
+provider evidence. Retain the actual kernel BTF FUNC ID through registers and
+spills, resolve the address in that BTF's owning resident image with the shared
+cold resolver, and reuse direct Native resource/type checks at callx. Keep a
+field-loaded value at FUNC_PROTO: shared function-pointer types do not justify
+a provider's ignored-tail promise. Registered effects keep their kfunc protocol;
+source-owned BTF does not become another provider's proof. The existing
+call-boundary report retains exact-symbol and mixed-provider controls.
+
 An unused anonymous list is a provider-body guarantee, not a property a
 caller can attach to a prototype. Reuse the complete Native input-footprint
 proof, including its opaque/frame/call exclusions, to emit the ignored-tail

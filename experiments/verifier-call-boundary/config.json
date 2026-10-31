@@ -238,5 +238,24 @@
     "native_var_diagnostic": "native-encoder-check.log",
     "intermediate": "kvm-encoder-final.log executes supported forms correctly; new rejection control first expected EOPNOTSUPP, actual cold type mismatch is EPROTOTYPE",
     "kernel_commit": "aab756317e33542a2e8744af14bff5d1c48d8977"
+  },
+  "native_symbol_callx": {
+    "kernel_release": "Linux 7.1.8+ #26",
+    "kernel_image_sha256": "85ffecf1c5aec4818f769e8d47eee976f80e70722e496679a8cac8cd21349a85",
+    "baseline_image_sha256": "5027c7efc13f22c3acd8b0b3b11a4dac423a006049d3b01932bee433ef640eb8",
+    "codegen_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
+    "raw": "results/verifier-callx-symbol",
+    "inputs": "/workspaces/VERIFIER-inputs/build/callx-symbol-inputs",
+    "unit": [
+      "unit-final.log",
+      "unit-declarations.log",
+      "compiler-final.log"
+    ],
+    "kvm": "kvm-final.log",
+    "baseline": "before-complete.log (expected normal rejection)",
+    "authority": "actual resident kernel BTF FUNC; shared owning-image symbol resolver and direct Native checks",
+    "frontend": "existing source-declarations frontend and source-boundaries consumer for addressed extern FUNC types",
+    "open": "prototype-only callback provider evidence, typed live tails and registered callx effect protocols",
+    "kernel_commit": "c690843ec904ef5109e98a8401d19212e36aecac"
   }
 }

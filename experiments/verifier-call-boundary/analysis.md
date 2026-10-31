@@ -859,6 +859,106 @@ anonymous-argument obligations. The ordinary checker then verifies its fixed
 prefix without inventing tail capabilities. Typed live tails and callback
 provider guarantees remain open in the same call-boundary task.
 
+
+## Exact Native function addresses at callx
+
+Question: can an indirect call through an actual Native function address retain
+its provider's unused-tail contract, without assigning that contract to every
+callback sharing its prototype?
+
+The existing verifier now retains the resolved kernel BTF FUNC ID for a
+component's typed function-symbol load. The same register and stack-spill
+state carries that identity; state comparison keeps different FUNC IDs distinct.
+Field loads retain their FUNC_PROTO and acquire no provider identity. A shared
+prototype decoder handles both representations, including function-pointer
+arguments. The existing cold resident-function resolver identifies the provider in its
+owning BTF image, rejecting ambiguous core names and private/nonresident
+module definitions. The existing used-BTF/module-reference path retains
+symbol lifetime.
+Caller-owned source BTF continues through its previous trusted address path.
+The function value supplies no data-memory view or dereference permission;
+existing address-only arguments retain their representation check.
+
+An exact-symbol callx requires the same actual Native provider memory contract
+as an ordinary direct Native call. Registered kfuncs still require their
+registered effect protocol and are rejected by this new symbol route. The
+existing direct Native reference/lock/IRQ/RCU exclusions, argument/result
+checker and transitive resource summary are now shared with this route.
+Administrator and JIT requirements remain. The JIT, LLVM, emitted executable
+call path and cold replacement-guarantee checks are unchanged. No runtime
+adapter, target dispatch, symbol whitelist or prototype-wide tail assertion
+is introduced.
+
+Setup: the existing native-ABI source/module/loader guest fixture now retains
+actual function addresses through volatile local storage and emits callx.
+Its address-using source compile uses the existing production source-declaration
+frontend and boundary pass, consuming compile-time witnesses into exact extern
+FUNC debug types before optimization. ABI-only fixture compilation had omitted
+these extern FUNCs; the shared declaration fixture now also covers an addressed
+variadic function that has no direct source call. Its
+ignored-tail provider is an ordinary exported Native function, rather than a
+registered kfunc. The positive program runs against the linked compiled body
+and again against the restored Native body, with distinct expected results.
+Live-tail and mixed-provider function values must reject normally; their bodies
+never execute in these controls. The previous field-loaded callback remains
+prototype-only and requires trusted loading. Existing native C, independent
+component, field-callx, ABI, sleepability and publication controls run in the
+same guest.
+
+Kernel change: `c690843ec904ef5109e98a8401d19212e36aecac`. The focused
+unit and KVM checks completed before this commit. The tested source retained
+the shared tree's contemporaneous LINK changes and unrelated linker-script
+draft; only the owned verifier patch is committed here.
+
+The corrected Linux 7.1.8+ #26 image is
+`/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`, SHA-256
+`85ffecf1c5aec4818f769e8d47eee976f80e70722e496679a8cac8cd21349a85`.
+It uses the retained Native pahole v1.31 encoder and Clang 18.1.3. The BPF
+backend is unchanged at SHA-256
+`e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465`.
+The baseline is the retained #25 image, SHA-256
+`5027c7efc13f22c3acd8b0b3b11a4dac423a006049d3b01932bee433ef640eb8`.
+Both runs use the same completed fixture and production declaration path.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline exact symbol, before/after compiled publication | Normal load rejects with address-only `rdonly_mem(sz=0)` at callx | `results/verifier-callx-symbol/before-complete.log`, `before-complete/native-entry-stack/variadic_unused_symbol.verifier.gz`, `variadic_unused_symbol.compiled.verifier.gz` |
+| Actual verifier prototype decoder and shared resident-symbol/Native-footprint controls | Pass | `results/verifier-callx-symbol/unit-final.log` |
+| Shared source declarations, variadic address witness and unchanged Native machine body controls | Pass | `results/verifier-callx-symbol/unit-declarations.log` |
+| Exact source symbols retained as relocations and indirect calls | Pass | `results/verifier-callx-symbol/compiler-final.log` |
+| Final upstream kernel build | Pass | `results/verifier-callx-symbol/build-final.log`, `identity.log` |
+| Exact-symbol callx to linked compiled body and restored Native body | Verified; distinct expected results match in real KVM | `results/verifier-callx-symbol/kvm-final.log`, `final/native-entry-stack/symbol-callx-compiled.csv.gz`, `symbol-callx.csv.gz` |
+| Registered live-tail and mixed-provider symbol controls | Normal load rejects the missing ordinary Native function contract; no bad body executes | `results/verifier-callx-symbol/final/native-entry-stack/variadic_live_symbol.verifier.gz`, `variadic_mixed_symbol.verifier.gz` |
+| Existing Native/component/field-callx ABI, context and replacement-guarantee controls | Real KVM pass; prototype-only variadic field remains trusted | `results/verifier-callx-symbol/final/native-entry-stack/` |
+
+The first build caught an obsolete fixed-offset field reference; the current
+verifier represents that offset in `var_off`. `build-first.log` records the
+compile error and the interrupted remaining build; only `build-final.log`
+provides successful build evidence. An initial compiler diagnostic split a
+function at a local label; the complete-function diagnostic passes. The first
+guest preparation used the old fixture call to `rt_kernel_rule_link` and did
+not boot: LINK `0e40214aad` added an explicit cgroup scope, so the fixture now
+passes zero for its original global rule. The next baseline boot stopped at
+object opening because ABI-only fixture compilation omitted addressed extern
+FUNC BTF. That is not call-admission evidence. The completed baseline and final
+runs use the production source-declaration frontend/boundary consumer. These
+intermediates remain in `before.log`, `before-kvm.log` and their raw directories.
+
+Reusable final source, Native module, BTF, LLVM, BPF objects and driver remain
+under `/workspaces/VERIFIER-inputs/build/callx-symbol-inputs/final`; the complete
+baseline inputs are under `before-complete`, and `before/bzImage` retains #25.
+There is still one VERIFIER build directory. No raw results were deleted.
+
+Conclusion: exact resident Native function values can retain their actual
+provider contract across an indirect call without assigning that contract to
+prototype-only callback fields. Both call routes share the existing checks;
+no new live-tail or registered-effect permission is inferred.
+
+This step does not infer callback targets from const storage or a pointee type,
+verify live anonymous arguments, or transfer registered reference effects into
+callx. The Native BTF/body/symbol and compiler correspondence remain premises.
+The single call-boundary task remains open.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
