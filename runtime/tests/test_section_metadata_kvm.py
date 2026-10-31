@@ -98,17 +98,24 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     assert Path(versions[1][1]['file']).name == 'layout.h'
     native, lowered, load, obj = (tmp_path/name for name in
         ('native.o', 'lowered.bc', 'load.bc', 'program.o'))
-    subprocess.run([*flags, '-c', source, '-o', native], check=True)
+    other=tmp_path/'other.c'
+    other.write_text('#include "layout.h"\n'
+        'unsigned long section_header_other(struct header_record *p){return p->first;}\n')
+    subprocess.run([*flags,'-emit-llvm','-c',other,'-o',tmp_path/'other.bc'],check=True)
+    subprocess.run([*flags,'-c',source,'-o',tmp_path/'main-native.o'],check=True)
+    subprocess.run([*flags,'-c',other,'-o',tmp_path/'other-native.o'],check=True)
+    subprocess.run(['ld','-r',tmp_path/'main-native.o',tmp_path/'other-native.o','-o',native],check=True)
     subprocess.run([os.environ.get('RT_NATIVE_PAHOLE', 'pahole'), '-J', native], check=True)
     from tools.componentizer.whole_kernel.compile_source import compile_source
     compiled = tmp_path/'compiled'
-    rows = compile_source(tmp_path/'current.bc', compiler, native, compiled, jobs=1)
+    modules=[tmp_path/'current.bc',tmp_path/'other.bc']
+    rows = compile_source(modules, compiler, native, compiled, jobs=1)
     assert all(row['stage'] == 'compiled' for row in rows)
     checkpoint = [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()]
     assert {row['id']: row for row in checkpoint} == {row['id']: row for row in rows}
-    unit = compiled/rows[0]['id']
-    extracted = (unit/'source.bc').resolve().parent
-    rows = compile_source(tmp_path/'current.bc', compiler, native, compiled,
+    unit = compiled/next(row['id'] for row in rows if row['function']=='section_header_layout')
+    extracted = (unit/'source.bc').resolve().parent.parent
+    rows = compile_source(modules, compiler, native, compiled,
                           jobs=1, resume_extracted=extracted)
     assert all(row['stage'] == 'compiled' for row in rows)
     subprocess.run([build('../aot/census_unit.cpp'), unit/'lowered.bc', 'section_header_layout', load], check=True)

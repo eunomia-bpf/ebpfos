@@ -547,6 +547,12 @@
         "unit": "results/section/streamed-checkpoint-unit.log",
         "kvm": "results/section/streamed-checkpoint-kvm",
         "active_run": "The already-running full producer keeps its loaded implementation and unchanged compiler/input snapshot."
+      },
+      "multiple_modules": {
+        "mechanism": "Resume each original extracted module directory and retain the same module-prefixed unit IDs as fresh compilation. The same compiler path handles every source module.",
+        "unit": "results/section/multi-module-continuation-unit.log",
+        "kvm": "results/section/multi-module-continuation-kvm",
+        "kvm_scope": "Actual source modules compile and continue from retained units; a current-header body is JIT exported, linked and executed against native."
       }
     },
     "compile_result": "Complete: final actual outcome class compiled. No coverage claim.",

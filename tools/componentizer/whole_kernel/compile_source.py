@@ -45,11 +45,15 @@ def compile_source(source, compiler, native, output, jobs=2, reemit_codegen=Fals
         if resume_extracted:
             # Resume the retained inputs of this fixed compiler/native/source
             # cohort. Completed lowering inputs still reach the backend again.
-            extracted = Path(resume_extracted).resolve()
-            with (extracted/'functions-0.tsv').open() as stream:
-                for row in csv.DictReader(stream, delimiter='\t'):
-                    row['input'] = extracted/(row['id']+'.bc')
-                    yield row
+            extracted_root = Path(resume_extracted).resolve()
+            for index, source in enumerate(sources):
+                extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
+                with (extracted/'functions-0.tsv').open() as stream:
+                    for row in csv.DictReader(stream, delimiter='\t'):
+                        row['input'] = extracted/(row['id']+'.bc')
+                        if len(sources) != 1:
+                            row['id'] = f'{index}_{row["id"]}'
+                        yield row
             return
         # The canonical configured modules stay with the image inputs. Their
         # per-function copies are regenerable scratch, not another workspace

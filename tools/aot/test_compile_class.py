@@ -7,10 +7,13 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 from tests.toolchain import build
 
 
-def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path, monkeypatch):
+@pytest.mark.parametrize('multiple_modules', [False, True])
+def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path, monkeypatch, multiple_modules):
     """Controller diagnostic: a blocked first job cannot hide a finished job."""
     from concurrent.futures import ThreadPoolExecutor
     import threading
@@ -21,23 +24,30 @@ def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path,
     import run as runner
     units, output = tmp_path/'units', tmp_path/'compiled'
     units.mkdir()
-    (units/'functions-0.tsv').write_text('id\tfunction\n0\tfirst\n1\tsecond\n')
-    for index in ('0', '1'):
-        (units/(index+'.bc')).write_bytes(b'retained unit fixture')
+    if multiple_modules:
+        for index, name in enumerate(('first','second')):
+            folder=units/str(index);folder.mkdir()
+            (folder/'functions-0.tsv').write_text('id\tfunction\n0\t'+name+'\n')
+            (folder/'0.bc').write_bytes(b'retained module fixture')
+    else:
+        (units/'functions-0.tsv').write_text('id\tfunction\n0\tfirst\n1\tsecond\n')
+        for index in ('0', '1'):
+            (units/(index+'.bc')).write_bytes(b'retained unit fixture')
     source, native = tmp_path/'source.bc', tmp_path/'native'
     source.write_bytes(b'source fixture');native.write_bytes(b'native fixture')
+    sources=[source, source] if multiple_modules else source
     release = threading.Event()
     monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
     def lower(compiler, source, folder, logs, stages):
-        if folder.name == '0':
+        if folder.name in ('0', '0_0'):
             assert release.wait(10), 'test fixture was not released'
         obj = folder/'program.o'
         obj.write_bytes(b'controller fixture, not executable code')
         return 'compiled', '', obj
     monkeypatch.setattr(runner, 'lower', lower)
     with ThreadPoolExecutor(max_workers=1) as host:
-        future = host.submit(producer.compile_source, source, tmp_path, native,
+        future = host.submit(producer.compile_source, sources, tmp_path, native,
                              output, jobs=2, resume_extracted=units)
         try:
             deadline = time.monotonic()+5  # Fixture deadline, never a compiler limit.
