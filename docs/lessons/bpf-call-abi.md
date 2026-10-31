@@ -35,6 +35,14 @@ The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.
 
+Subword C parameters carry their promoted signed/unsigned or Boolean low-word
+range, not arbitrary machine-register bits. Decode precision and signedness
+once across entries, globals, Native/kfunc calls and callbacks. Retain the
+same upper-word and stack-padding exclusions as 32-bit parameters, and check
+actual promotion at every matching call. The subword ABI guest retains the old
+wide-read/invalid-promotion admissions, missing entry range and stack forwarding
+failures, followed by normal verified Native/component/callx source execution.
+
 Plain named 32-bit scalar parameters need the same low-word permission as
 variadic inputs. Derive that width from the actual BTF type, including aliases
 and enums, and share it across independent entries, caller checks and stack

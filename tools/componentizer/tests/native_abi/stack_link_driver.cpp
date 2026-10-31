@@ -37,6 +37,7 @@ static int prepare_native_frames(bpf_program *program,bpf_prog_load_opts *opts,l
 }
 static word expected(unsigned kind,word x)
 {
+ if(kind==25)return (word)(long)(signed char)(x+0x80)*3+(word)(unsigned char)(x+0x81)*5+(word)(long)(short)(x+0x8002)*7+(word)(unsigned short)(x+0x8003)*11+(word)bool(x&1)*13+(word)(unsigned char)(x+5)*17+(word)(long)(signed char)(x+0x86)*19+(word)(unsigned short)(x+0x8007)*23;
  if(kind==23)return (word)(long)(int)(x^0x80000000UL)*3+(word)(unsigned)(x+0x80000001UL)*5+(word)(long)(-(int)x-2)*7+(word)(unsigned)(x+3)*11+(word)(long)(int)(x+4)*13+(word)(unsigned)(x+5)*17+(word)(long)(-(int)x-6)*19+(word)(unsigned)(x+0x80000007UL)*23;
  if(kind==24)return (word)(long)(int)(x^0x80000000UL)*3+7;
  if(kind==21)return x*3+(word)(long)(int)(x^0x80000000UL)*5+(word)(unsigned)(x+0x80000001UL)*7+(x+3)*11+(word)(long)(-(int)x-4)*13+(word)(unsigned)(x+0x80000005UL)*17+(word)(long)(int)(x+6)*19;
@@ -303,8 +304,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword"};
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
  for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {

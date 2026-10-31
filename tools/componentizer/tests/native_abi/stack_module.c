@@ -65,6 +65,8 @@ noinline __used word compiled_named32(int a,unsigned b __attribute__((btf_decl_t
 noinline __used word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_named32);
 EXPORT_SYMBOL_GPL(compiled_named32_forward);
+noinline __used word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_subword);
 noinline __used word compiled_va_gp(word x,...) {
  va_list ap;va_start(ap,x);
  volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
@@ -96,7 +98,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -109,7 +111,7 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
  (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
- (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -233,6 +235,9 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   word (*fn)(int,unsigned,int,unsigned,int,unsigned,int,unsigned)=(void *)entry;
   request.result=fn((int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),-(int)x-2,(unsigned)(x+3),(int)(x+4),(unsigned)(x+5),-(int)x-6,(unsigned)(x+0x80000007UL));break;
  }
+ case 25: {
+  word (*fn)(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h)=(void *)entry;request.result=fn((signed char)(x+0x80),(unsigned char)(x+0x81),(short)(x+0x8002),(unsigned short)(x+0x8003),(_Bool)(x&1),(unsigned char)(x+5),(signed char)(x+0x86),(unsigned short)(x+0x8007));break;
+ }
  case 24: {
   /* Test-only native invocation: upper RDI bits are intentionally unrelated
    * to the int argument. The source C ABI supplies only its low word. */
@@ -269,6 +274,7 @@ BTF_ID_FLAGS(func,compiled_va_gp)
 BTF_ID_FLAGS(func,native_word32_echo)
 BTF_ID_FLAGS(func,compiled_named32)
 BTF_ID_FLAGS(func,compiled_named32_forward)
+BTF_ID_FLAGS(func,compiled_subword)
 BTF_ID_FLAGS(func,compiled_va_narrow)
 BTF_ID_FLAGS(func,compiled_va_narrow_stack)
 BTF_ID_FLAGS(func,compiled_va_stack)

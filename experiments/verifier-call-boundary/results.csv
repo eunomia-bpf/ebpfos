@@ -114,3 +114,8 @@ bounded_word32_units,pass,results/verifier-bounded32/unit-final.log
 bounded_word32_fixture_contracts,mismatch_corrected,results/verifier-bounded32/kvm.log
 bounded_word32_execution,pass,results/verifier-bounded32/kvm-matched.log
 bounded_word32_controls,pass,results/verifier-bounded32/matched/native-entry-stack/controls.csv.gz
+subword_arguments_baseline,counterexample,results/verifier-subword/before/subword-baseline/controls.csv.gz
+subword_arguments_kernel_build,pass,results/verifier-subword/build-kernel-final.log
+subword_arguments_units,pass,results/verifier-subword/unit-final.log
+subword_arguments_execution,pass,results/verifier-subword/kvm.log
+subword_arguments_controls,pass,results/verifier-subword/final/native-entry-stack/controls.csv.gz

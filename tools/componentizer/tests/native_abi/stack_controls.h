@@ -449,5 +449,68 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ if(native_entries)for(unsigned type=0;type<5;type++)for(unsigned kind=0;kind<7;kind++) {
+  const char *type_names[]={"s8","u8","s16","u16","bool"};
+  const char *kinds[]={"low","wide","bounds","bad_call","good_call","stack_padding","stack_call"};
+  std::string name=std::string("subword_")+type_names[type]+"_"+kinds[kind];
+  bool sign=type==0||type==2,stacked=kind>=5,call=kind==3||kind==4||kind==6;
+  unsigned bits=type<2?8:type<4?16:1;
+  unsigned hi=sign?(1U<<(bits-1))-1:(1U<<bits)-1;
+  int lo=sign?-(1<<(bits-1)):0;
+  bool expected=kind==0||kind==2||kind==4||kind==6;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0);
+  int small=btf__add_int(types,type_names[type],type<2||type==4?1:2,
+   type==4?BTF_INT_BOOL:sign?BTF_INT_SIGNED:0);
+  int proto=btf__add_func_proto(types,word);
+  if(!call) {
+   if(stacked)for(unsigned i=0;i<6;i++)btf__add_func_param(types,"prefix",word);
+   btf__add_func_param(types,"value",small);
+  }
+  int root=btf__add_func(types,"subword_root",BTF_FUNC_GLOBAL,proto),target=0;
+  btf__add_decl_tag(types,kind==5?"bpf:stack-args:8:0:0:8":kind==6?
+   "bpf:stack-args:0:8:0:8":"bpf:stack-args:0:0:0:8",root,-1);
+  if(call) {
+   int tp=btf__add_func_proto(types,word);
+   if(stacked)for(unsigned i=0;i<6;i++)btf__add_func_param(types,"prefix",word);
+   btf__add_func_param(types,"value",small);
+   target=btf__add_func(types,"subword_target",BTF_FUNC_GLOBAL,tp);
+   btf__add_decl_tag(types,stacked?"bpf:stack-args:8:0:0:8":"bpf:stack-args:0:0:0:8",target,-1);
+  }
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  unsigned target_start=0;
+  if(call) {
+   int value=kind==3?hi+1:sign?lo:hi;
+   if(stacked) {
+    for(unsigned i=0;i<6;i++)code.push_back(stack_insn(0xb7,i==5?12:1+i));
+    code.push_back(stack_insn(0x62,11,0,0,value));
+   } else {
+    code.push_back(stack_insn(0x18,1,0,0,value));
+    code.push_back(stack_insn(0,0,0,0,0x12345678));
+   }
+   code.insert(code.end(),{stack_insn(0x85,0,1,0,1),stack_insn(0x95)});
+   target_start=code.size();
+   code.push_back(stacked?stack_insn(0x61,0,14,16):stack_insn(0xbc,0,1));
+  } else if(kind==2) {
+   if(sign)code.push_back(stack_insn(0xc6,1,0,3,lo));
+   code.insert(code.end(),{stack_insn(sign?0x66:0x26,1,0,2,hi),stack_insn(0xbc,0,1),stack_insn(0x95),stack_insn(0x79,0,1)});
+  } else code.push_back(kind==5?stack_insn(0x79,0,14,16):stack_insn(kind==0?0xbc:0xbf,0,1));
+  code.push_back(stack_insn(0x95));
+  bpf_func_info info[2]{};info[0].type_id=root;info[1].type_id=target;info[1].insn_off=target_start;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;options.func_info_cnt=call?2:1;
+  options.func_info_rec_size=sizeof(info[0]);options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"subword_contract","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  if(kind==1)passed=passed&&std::strstr(log.data(),"native input has only its low 32 bits initialized");
+  if(kind==3)passed=passed&&std::strstr(log.data(),"lacks its native scalar extension");
+  if(kind==5)passed=passed&&std::strstr(log.data(),"invalid read from stack");
+  FILE *file=std::fopen((std::string(directory)+"/"+name+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",name.c_str(),rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

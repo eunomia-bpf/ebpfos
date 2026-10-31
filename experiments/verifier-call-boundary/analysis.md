@@ -1436,6 +1436,81 @@ same entry and matching-call permissions; broader call-boundary contracts
 remain open.
 
 
+## Native subword argument contracts, 2026-10-31
+
+Question: do signed/unsigned char, short and Boolean parameters retain the
+same promoted C values at independent entries, matching calls and typed Native
+boundaries, without granting unused upper bits or stack padding?
+
+Setup: the existing production source/BTF/LLVM and native-entry fixture runs
+Linux 7.1.8+ #37, image SHA256
+`d96d6857abd064df9197affb88a85cb58116d0b869a348e018362dee4861b66d`.
+The upstream BPF target is unchanged, SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`;
+Clang18 and the configured Native BTF v1.31 encoder remain the producers.
+Kernel commit `52b8003020322cea78cb2bed75fc436efe24cf26` was pushed before the parent gitlink.
+Inputs are under `/workspaces/VERIFIER-inputs/build/subword-inputs`; raw output
+is under `results/verifier-subword`. The old #35 image is retained under
+`before/bzImage` with SHA256
+`6a287e94ce299d20c8b505d1d638863208246a2c855ebdd9bdf60383a47e6446`.
+
+The existing verifier module now decodes scalar precision and signedness once
+for native entry initialization, globals, ordinary Native calls, registered
+kfuncs and typed callbacks. This replaces the separate Native/callback range
+readers. Ordinary byte/halfword integer and enum parameters use the native C
+ABI's promoted low word; Boolean values retain their logical zero/one range.
+Independent entries retain signed or unsigned subword ranges while marking
+the upper physical word unavailable. Incoming stack parameters retain their
+canonical low word and unavailable upper slot bytes. Callers must supply that
+same promoted value; initialized low-word stack arguments do not need padding.
+Unknown or incorrect promotion rejects. Explicit 32-bit bounds and all prior
+width/padding restrictions remain. Non-byte-width integer permissions retain
+their previous handling, independently of the logical precision decoder.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline load-only KVM | admits unproved wide/padding reads and invalid promoted globals; misses entry ranges and rejects low-word-only stack forwarding | `before/subword-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel-final.log` |
+| Existing BTF-width, read-permission, linked-value and context host checks | pass | `unit-final.log` |
+| Actual Native C, component and callx execution | pass, subword entry and callers normally verified | `kvm.log`, `final/native-entry-stack/results.csv.gz` |
+| Signed/unsigned/Boolean promotion, range, width and stack controls | pass | `final/native-entry-stack/controls.csv.gz` |
+
+The actual source function mixes signed/unsigned char and short, Boolean and
+register/stack parameters in a weighted scalar result. Its Native C invocation,
+direct component caller and field-loaded callx all execute the compiled body
+and match the expected C conversions. Existing record, split integer, void,
+pointer, variadic, bounded-word, context and sleepability controls remain in
+that same guest. The existing host width test now includes subword/Boolean,
+packed-enum and non-byte precision controls; no new host test item is added.
+The existing KVM function check remains listed in `docs/testing.md`.
+
+Synthetic entry range controls use invalid scalar dereferences only on paths
+that are impossible under the declared promoted type. These bodies are loaded,
+never executed; the old verifier correctly refused those bodies without the
+missing type facts. Separate invalid-promotion, full-word and padding bodies
+also never execute. The baseline's unsafe admissions are load evidence, not an
+executed leak. The source fixture's deliberately distinct zero-return Native
+fallback remains a publication detector, not a same-source differential oracle.
+
+Limits: the native C ABI and producer/type correspondence remain premises;
+this does not prove arbitrary Native assembly callers obey their prototypes.
+Packed-enum decoding is a host control, not a newly executed enum source body.
+Non-byte integer, anonymous pointer/record/dynamic-tail, field-provider and
+pointer-result lifetime contracts remain open. No source bounds, pointer
+ownership or write authority is inferred from scalar bits. LLVM and JIT code
+are unchanged: their existing native transport and scalar operations execute
+these forms. No runtime wrapper, added operation, gate, budget, new module or
+parallel checker is introduced. No formal theorem, whole-image gain, coverage,
+ranking, performance, full test, measurement, readback, audit or F8 work is
+claimed. Intermediate `build-kernel.log` precedes the Boolean producer-shape
+follow-up; final evidence is `build-kernel-final.log` and `kvm.log`. All raw
+results are retained.
+
+Conclusion: subword named inputs now receive their real promoted C range and
+only their defined low word, using the same decoder and checks at entry and
+call boundaries. The broader call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

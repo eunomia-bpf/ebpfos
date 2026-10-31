@@ -357,5 +357,34 @@
       ]
     },
     "kernel_commit": "ffe3016aee4211ac2a84f990ee80087b9de4cc53"
+  },
+  "subword_arguments": {
+    "kernel_release": "Linux 7.1.8+ #37",
+    "kernel_image_sha256": "d96d6857abd064df9197affb88a85cb58116d0b869a348e018362dee4861b66d",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-subword",
+    "inputs": "/workspaces/VERIFIER-inputs/build/subword-inputs",
+    "baseline": "before/subword-baseline/controls.csv.gz",
+    "build": "build-kernel-final.log",
+    "unit": "unit-final.log",
+    "kvm": "kvm.log",
+    "permission": "native C canonical low-word values for ordinary subword integers/enums and Boolean; upper bits/padding unavailable",
+    "open": "non-byte inputs, anonymous non-scalars, field provider and pointer-result contracts",
+    "guest_case": {
+      "tools/componentizer/tests/native_abi": [
+        "--work",
+        "/workspaces/VERIFIER-inputs/build/subword-inputs/final",
+        "--image",
+        "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+        "--kernel-build",
+        "/workspaces/VERIFIER-inputs/build",
+        "--codegen",
+        "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+        "--pahole",
+        "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+        "--direct-entry"
+      ]
+    },
+    "kernel_commit": "52b8003020322cea78cb2bed75fc436efe24cf26"
   }
 }

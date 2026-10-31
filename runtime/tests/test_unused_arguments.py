@@ -183,7 +183,7 @@ def test_native_named_word_width(tmp_path):
     header=(ROOT/'kernel/include/linux/bpf_native_abi.h').read_text()
     arg=header[header.index('struct bpf_native_arg {'):header.index('struct bpf_native_abi {')]
     scalar=definition((ROOT/'kernel/include/linux/btf.h').read_text(),'static inline bool btf_type_is_scalar(')
-    helper=definition(text,'static u32 native_named_input_bytes(')
+    helper=definition(text,'static u32 native_scalar_bits(')+definition(text,'static u32 native_named_input_bytes(')
     source=tmp_path/'named.c'
     source.write_text(r'''
 #include <bpf/btf.h>
@@ -193,6 +193,7 @@ def test_native_named_word_width(tmp_path):
 typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;
 #define btf_type_is_int btf_is_int
 #define btf_type_is_enum btf_is_any_enum
+#define btf_type_kflag btf_kflag
 static const struct btf_type *btf_type_skip_modifiers(const struct btf *b,u32 id,void *unused) {
  int resolved=btf__resolve_type(b,id);return resolved>0?btf__type_by_id(b,resolved):0;
 }
@@ -202,8 +203,11 @@ int main(void) {
  int word=btf__add_int(b,"unsigned long",8,0);
  int integer=btf__add_int(b,"int",4,BTF_INT_SIGNED);
  int tiny=btf__add_int(b,"short",2,BTF_INT_SIGNED);
+ int byte=btf__add_int(b,"signed char",1,BTF_INT_SIGNED),boolean=btf__add_int(b,"_Bool",1,BTF_INT_BOOL);
+ int packed_enum=btf__add_enum(b,"packed_tag",1);btf__add_enum_value(b,"one",1);
  int alias=btf__add_typedef(b,"alias",integer),qualified=btf__add_const(b,alias);
  int enumeration=btf__add_enum(b,"tag",4);btf__add_enum_value(b,"value",1);
+ int bit7=btf__add_int(b,"bit7",1,BTF_INT_SIGNED);
  int pointer=btf__add_ptr(b,integer),record=btf__add_struct(b,"record",4);
  btf__add_field(b,"field",integer,0,0);
  struct bpf_native_arg arg={.type_id=integer};
@@ -211,9 +215,16 @@ int main(void) {
  arg.type_id=qualified;assert(native_named_input_bytes(b,&arg)==4);
  arg.type_id=enumeration;assert(native_named_input_bytes(b,&arg)==4);
  arg.type_id=word;assert(native_named_input_bytes(b,&arg)==8);
- arg.type_id=tiny;assert(native_named_input_bytes(b,&arg)==8);
+ arg.type_id=tiny;assert(native_named_input_bytes(b,&arg)==4);
+ arg.type_id=byte;assert(native_named_input_bytes(b,&arg)==4);
+ arg.type_id=boolean;assert(native_named_input_bytes(b,&arg)==4);
+ arg.type_id=packed_enum;assert(native_named_input_bytes(b,&arg)==4);
+ bool sign;assert(native_scalar_bits(btf__type_by_id(b,byte),&sign)==8&&sign);
+ assert(native_scalar_bits(btf__type_by_id(b,boolean),&sign)==1&&!sign);
  arg.type_id=pointer;assert(native_named_input_bytes(b,&arg)==8);
  arg.type_id=record;assert(native_named_input_bytes(b,&arg)==8);
+ *(__u32 *)(btf__type_by_id(b,bit7)+1)=(BTF_INT_SIGNED<<24)|7;
+ arg.type_id=bit7;assert(native_named_input_bytes(b,&arg)==8);
  btf__free(b);return 0;
 }
 ''')
