@@ -439,7 +439,7 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
             pytest.skip('set SECTION_KERNEL_CONFIG and SECTION_OBJTOOL for the canonical export CLI')
         files = prepare_inputs(tmp_path, entries)
         (tmp_path/'files.json').write_text(json.dumps({k: str(v) for k, v in files.items()}))
-        subprocess.run([sys.executable, '-m', 'tools.aot.export', '--files', tmp_path/'files.json',
+        subprocess.run([sys.executable, '-m', 'tools.aot.census_export', '--files', tmp_path/'files.json',
             '--driver', supplied, '--kernel-image', kernel, '--run', output/'export',
             '--output', tmp_path/'objects', '--native', native, '--objtool', objtool,
             '--config', config, '--source-config', config, '--memory-mib', '2048'], check=True)

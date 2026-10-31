@@ -11,11 +11,15 @@ from tools.aot.prepare import pool_labels
 
 
 def run(args):
+    args.output.mkdir(parents=True, exist_ok=True)
+    # A previous or partially successful run is not a complete image input.
+    # Individual batch manifests remain available for collection and resume.
+    manifest = args.output/'manifest.json'
+    manifest.unlink(missing_ok=True)
+    args.run.mkdir(parents=True, exist_ok=True)
     files = json.loads(args.files.read_text())
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     plan = Path(files['image.tsv']).read_text().splitlines()
-    args.output.mkdir(parents=True, exist_ok=True)
-    args.run.mkdir(parents=True, exist_ok=True)
     native = ELF(args.native)
     bodies = {}
     for _, name, section, offset, _ in native.functions():
@@ -73,15 +77,13 @@ def run(args):
                 old = manifests.get(key)
                 if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
                     manifests[key] = entry
-        # Save the current build input after each completed guest. No failed
-        # transport is relabelled as a compiler or verifier rejection.
-        temporary = args.output/'manifest.json.new'
-        temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
-        temporary.replace(args.output/'manifest.json')
         (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
         print(label, 'complete' if not rc else 'transport failed', flush=True)
     if failures:
         raise RuntimeError('incomplete export guests; see transport-failures.json')
+    temporary = args.output/'manifest.json.new'
+    temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
+    temporary.replace(manifest)
 
 
 def main():

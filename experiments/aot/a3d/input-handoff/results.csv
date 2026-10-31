@@ -3,3 +3,5 @@ export survives sidecar retirement,pass,results/rung1-minimal/constant-handoff-u
 source pool JIT export and execution after preparation retirement,pass,results/rung1-minimal/constant-handoff-kvm-backend.log
 full production link and saved native/AOT boot,pass,results/rung1-minimal/constant-handoff-full-kvm.log
 TEST fresh production full-image build and native/AOT BusyBox boot,pass,results/test-20261031T184149Z/aot/full-configuration
+aggregate export publication and fresh build/load handoff unit,pass,results/rung1-minimal/complete-export-publication-unit.log
+production batch export and linked native/JIT address execution KVM,pass,results/rung1-minimal/complete-export-publication-kvm.log

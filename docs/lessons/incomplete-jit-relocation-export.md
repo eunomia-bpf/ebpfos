@@ -2,6 +2,8 @@
 
 An optional recorder can fail while compilation succeeds. If its export represents a missing or partial relocation inventory as a complete one, a later consumer can mistake undisclosed machine-code dependencies for their absence. A valid verifier result for the original loaded program does not make an incompletely described copy safe to move. [September 19 recorder repair](https://github.com/eunomia-bpf/ebpfos-linux/commit/03944351886b961aad8fcc37b6bf0e812987566f).
 
+The October31 [AOT input handoff](../../experiments/aot/a3d/input-handoff/analysis.md) repeats this at the aggregate boundary: the batch exporter published successful objects as the final image manifest while other guests failed. The existing producer now invalidates the old aggregate and publishes it atomically only after complete success, retaining individual batches for resume. A focused unit exercises failure after a successful prefix; real KVM covers the production batch exporter and linked native/JIT fixture execution. Complete rung 1 export and boot remain open.
+
 ## What happened
 
 On 2026-09-19 at 14:53 UTC, kernel [039443518](https://github.com/eunomia-bpf/ebpfos-linux/commit/03944351886b961aad8fcc37b6bf0e812987566f) corrected two missing-record paths. Before the repair, jit_note_reloc returned when its table was absent or full. Allocation failure could leave zero records; overflow could leave a partial positive count. Neither carried a completion status. The repair records jit_reloc_incomplete and exports an additional BPF_JIT_RELOC_UNDESCRIBED record for each incomplete function, including functions with no other records. This is an observed source/review defect; the commit identifies no injected allocation-failure run or raw overflow witness.

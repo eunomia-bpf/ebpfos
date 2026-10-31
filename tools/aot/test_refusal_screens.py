@@ -133,10 +133,26 @@ ret
     config = tmp_path/'config'
     config.write_text('')
     joined = tmp_path/'joined'
-    run(argparse.Namespace(files=files, constant_pools=None, output=joined,
+    options = argparse.Namespace(files=files, constant_pools=None, output=joined,
         run=batches, native=native, batch_size=1, driver=body, kernel_image=native,
         objtool=body, config=config, source_config=config, memory_mib=4096,
-        timeout_seconds=1200, collect_only=True, resume=False))
+        timeout_seconds=1200, collect_only=True, resume=False)
+    run(options)
+    assert {e['function'] for e in json.loads((joined/'manifest.json').read_text())} == {'first', 'second'}
+    # A later failed guest must remove the old aggregate input and must not
+    # publish its successful prefix as a complete image. Preserve batch output
+    # so collect-only can finish after the actual failure is repaired.
+    plan.write_text(plan.read_text()*2)
+    shutil.copytree(raw, batches/'batch-001')
+    export_status = batches/'batch-001/run/export.rc.gz'
+    export_status.write_bytes(gzip.compress(b'1'))
+    with pytest.raises(RuntimeError, match='incomplete export guests'):
+        run(options)
+    assert not (joined/'manifest.json').exists()
+    assert (joined/'batch-000/objects/manifest.json').exists()
+    assert json.loads((joined/'transport-failures.json').read_text()) == [dict(batch='batch-001', rc=1)]
+    export_status.write_bytes(gzip.compress(b'0'))
+    run(options)
     assert {e['function'] for e in json.loads((joined/'manifest.json').read_text())} == {'first', 'second'}
     # Independent bodies sharing one native section use the same replacement
     # path. Neither the collector nor linker keeps either body native.

@@ -38,5 +38,27 @@
     },
     "manifest": "/workspaces/IMAGE-inputs/section-handoff/manifest.json",
     "scope": "New production link, Kbuild/objtool/BTF/compression and paired BusyBox KVM; distinct SECTION cohort, not an ordered IMAGE rung."
+  },
+  "aggregate_publication": {
+    "question": "Publish a complete manifest only after the production batch export succeeds",
+    "unit": "tools/aot/test_refusal_screens.py::test_collector_retains_bodies_until_the_real_image_link",
+    "unit_raw": "results/rung1-minimal/complete-export-publication-unit.log",
+    "kvm": "runtime/tests/test_section_metadata_kvm.py::test_native_function_addresses_keep_symbol_relocations[address-True]",
+    "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "kernel_config": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+    "objtool": "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
+    "kvm_raw": "results/rung1-minimal/complete-export-publication-kvm",
+    "kvm_log": "results/rung1-minimal/complete-export-publication-kvm.log",
+    "scope": "Real production batch export and linked native/JIT fixture execution; failed-batch publication is a host control; no complete rung boot claim",
+    "unit_command": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "tools/aot/test_refusal_screens.py::test_collector_retains_bodies_until_the_real_image_link",
+      "tools/aot/test_rung.py::test_compile_to_load_recipe_consumes_current_outputs"
+    ]
   }
 }
