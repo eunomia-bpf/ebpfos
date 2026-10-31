@@ -669,6 +669,53 @@ Conclusion: the assigned regression is repaired by making producers agree,
 while keeping the original exact type and ABI checks. The call-boundary task
 continues with safe contracts for the remaining variadic/caller cases.
 
+## Retained variadic C prototypes
+
+Question: can retained original C declarations and homogeneous callback tables
+supply a missing variadic FUNC type without changing the native instructions
+or inventing anonymous-argument capabilities?
+
+The existing data-only witness producer already compares source C types,
+nominal identity, physical LLVM types and parameter/return attributes exactly.
+Those comparisons include the C ellipsis and LLVM variadic bit. Its blanket
+variadic refusal prevented that evidence from being retained. Remove that
+refusal while preserving the comparisons. The existing table completer now
+shares one decoder between its source-pointer and table paths: the unnamed
+trailing BTF type-zero parameter denotes ellipsis, and never a physical input.
+The table path compares the fixed parameters, return and variadic bit; used
+pointer and hidden-argument restrictions remain. The source-pointer path
+keeps its exact declaration association and checks the ellipsis. Existing
+native symbol, live pointer and append-only BTF checks remain.
+
+Setup: focused tests use real Clang C declarations, original native machine
+objects, data-only witness objects, actual linked C function-pointer tables
+and the native BTF encoder. The variadic source/table fixture invokes native C
+with both register and stack tail values. Changing the C ellipsis or physical
+LLVM variadic type retains its exact rejection; a fixed table cast to the
+variadic body rejects. The companion existing call-boundary guest uses the
+same Linux 7.1.8+ #22 image and compiler recorded in the record-alignment setup,
+with reusable inputs under
+`/workspaces/VERIFIER-inputs/build/variadic-prototype-inputs`.
+
+| Focused check | Result | Raw under `results/verifier-variadic-prototypes/` |
+| --- | --- | --- |
+| Original variadic data-only/source/table readers | Baseline refuses unchanged declarations | `before.log` |
+| Exact witness comparisons and source/table completion | Pass, including mismatched ellipsis and physical-type controls | `unit-final.log` |
+| Actual native, separate component and typed callx bodies | Real KVM pass | `kvm.log`, `guest/` |
+
+Limits: metadata reconstruction is a host compiler diagnostic. The companion
+guest executes actual ABI bodies, rather than the reconstructed data-only
+object. The fixed prefix and unused-tail entry still verify; the live register
+and stack anonymous-tail bodies retain normal rejection and matching trusted
+execution. Retaining an ellipsis supplies no anonymous value type, memory
+extent, caller authority or lifetime. No verifier/JIT check, executable body,
+call path, kernel or tier policy changes in this step. No whole-image result
+or full call-boundary completion is claimed.
+
+Conclusion: original variadic C prototypes can survive the existing retained
+Native metadata path with exact fixed/variadic mismatch rejection. Typed live
+tail contracts remain part of the same open call-boundary task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

@@ -31,10 +31,23 @@ static bool physical(const btf *b,unsigned id,Type *t){
  if(btf_is_int(x)||btf_is_enum(x)||btf_is_enum64(x))return t->isIntegerTy(x->size*8);
  return btf_is_ptr(x)&&t->isPointerTy();
 }
+static bool parameters(const btf_type *p,unsigned &fixed,bool &variadic){
+ if(!p||!btf_is_func_proto(p))return false;
+ fixed=btf_vlen(p);variadic=false;
+ for(unsigned i=0;i<btf_vlen(p);++i)if(!btf_params(p)[i].type){
+  // BTF's unnamed, trailing type-zero parameter is the C ellipsis, not a
+  // physical argument or a contract for any of the caller's anonymous values.
+  if(i+1!=btf_vlen(p)||btf_params(p)[i].name_off)return false;
+  --fixed;variadic=true;
+ }
+ return true;
+}
 static std::string callable(const btf *b,unsigned proto,Function *f){
  auto *p=btf__type_by_id(b,proto);auto *ft=f->getFunctionType();
- if(f->isDeclaration()||ft->isVarArg()||f->getCallingConv()!=CallingConv::C)return "non_definition_or_C_ABI";
- if(ft->getNumParams()!=btf_vlen(p)||!physical(b,p->type,ft->getReturnType()))return "physical_signature";
+ if(f->isDeclaration()||f->getCallingConv()!=CallingConv::C)return "non_definition_or_C_ABI";
+ unsigned fixed=0;bool variadic=false;
+ if(!parameters(p,fixed,variadic)||ft->isVarArg()!=variadic||ft->getNumParams()!=fixed||
+    !physical(b,p->type,ft->getReturnType()))return "physical_signature";
  unsigned result=peel(b,p->type);if(result&&btf_is_ptr(btf__type_by_id(b,result)))return "pointer_result_obligations";
  for(unsigned i=0;i<f->arg_size();++i){auto &a=*f->getArg(i);
   if(!physical(b,btf_params(p)[i].type,a.getType()))return "physical_argument";
@@ -97,11 +110,13 @@ int main(int argc,char **argv)try{
     if(t&&btf_is_ptr(t))prototype=peel(b,t->type);
    }
    std::string refusal;auto symbol=symbols.find(name),storage=symbols.find(g.getName().str());
+   unsigned fixed=0;bool variadic=false;
    auto *p=btf__type_by_id(b,prototype);
    if(!g.isConstant()||!g.getValueType()->isPointerTy()||f->isDeclaration()||
-       f->isVarArg()||f->getCallingConv()!=CallingConv::C)refusal="not_constant_source_C_function_pointer";
+       f->getCallingConv()!=CallingConv::C)refusal="not_constant_source_C_function_pointer";
    else if(!sourceDeclaration(g,*f))refusal="source_declaration_type_differs";
    else if(!p||!btf_is_func_proto(p))refusal="missing_source_pointer_prototype";
+   else if(!parameters(p,fixed,variadic)||variadic!=f->isVarArg())refusal="source_pointer_variadic_signature";
    else if(symbol==symbols.end()||!symbol->second.section.isText()||storage==symbols.end())refusal="missing_live_symbol";
    else {
     auto data=storage->second.section.getContents();if(!data)throw std::runtime_error(toString(data.takeError()));

@@ -3,6 +3,16 @@
 
 
 
+The original C ellipsis is prototype metadata, not an anonymous-argument
+capability. Retained declaration witnesses must compare and keep it, just as
+they keep fixed parameters and return attributes. BTF encodes it as an unnamed
+trailing type-zero parameter; exclude that marker from physical arity while
+requiring the LLVM variadic bit to match. Fixed and variadic function pointers
+are not interchangeable. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+records exact declaration/table controls and the remaining live-tail verifier
+rejections; preserving this metadata alone establishes no tail memory or
+lifetime contract.
+
 A split 128-bit integer must keep the original native compiler's stack
 alignment and register-slot convention. The pinned LLVM 18 x86 rules shadow
 the sixth slot on a spill; a GCC-like candidate disagreed with the real Clang

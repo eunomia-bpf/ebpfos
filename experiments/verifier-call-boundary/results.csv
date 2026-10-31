@@ -59,3 +59,6 @@ native_type_witness_central_regression,pass,results/verifier-type-witness-alignm
 native_type_witness_related_types,pass,results/verifier-type-witness-alignment/unit-source-types.log
 native_type_witness_frontend,pass,results/verifier-type-witness-alignment/unit-frontend.log
 native_type_witness_ABI_execution,pass,results/verifier-type-witness-alignment/kvm.log
+retained_variadic_baseline,original_metadata_refuses,results/verifier-variadic-prototypes/before.log
+retained_variadic_exact_prototypes,pass,results/verifier-variadic-prototypes/unit-final.log
+retained_variadic_companion_ABI_execution,pass_live_tails_still_trusted,results/verifier-variadic-prototypes/kvm.log

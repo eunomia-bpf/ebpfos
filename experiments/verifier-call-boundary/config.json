@@ -185,5 +185,16 @@
     ],
     "kvm": "kvm.log",
     "comparison": "strict nominal, C type and physical ABI checks unchanged; witness inherits retained native compile-job metadata"
+  },
+  "retained_variadic_prototypes": {
+    "raw": "results/verifier-variadic-prototypes",
+    "inputs": "/workspaces/VERIFIER-inputs/build/variadic-prototype-inputs",
+    "baseline": "before.log; original C variadic witnesses and table contracts refused",
+    "unit": "unit-final.log",
+    "kvm": "kvm.log",
+    "kernel": "Linux 7.1.8+ #22",
+    "kernel_sha256": "b6e1065ee0e7c898262c8096045b29f9520edfbd4dabcd5907073c609d35d5d7",
+    "contract": "exact fixed parameters, return ABI and C ellipsis retained; existing pointer/hidden-argument obligations unchanged",
+    "limit": "metadata retention is a host diagnostic; guest checks actual native/component/callx execution; live anonymous tails still normal-reject and execute trusted"
   }
 }

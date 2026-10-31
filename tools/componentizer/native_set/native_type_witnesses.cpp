@@ -172,7 +172,7 @@ int main(int argc,char **argv)try {
   std::string reason;
   if(!function||!original||function->isDeclaration()||original->isDeclaration())reason="missing_source_definition";
   else if(function->getCallingConv()!=CallingConv::C||original->getCallingConv()!=CallingConv::C||
-      function->getAddressSpace()||original->getAddressSpace()||function->isVarArg()||
+      function->getAddressSpace()||original->getAddressSpace()||
       function->hasFnAttribute(Attribute::Naked)||original->hasFnAttribute(Attribute::Naked)||
       function->hasFnAttribute(Attribute::NoCfCheck)||original->hasFnAttribute(Attribute::NoCfCheck))reason="not_complete_C_ABI";
   else if(!declaration(*function,*original))reason="source_declaration_type_differs";

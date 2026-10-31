@@ -97,6 +97,28 @@ int main(int argc,char **argv){
         self.assertIn('@__ebpfos_source_decl_peer',text)
         self.assertNotIn('@__ebpfos_source_function_type_',text)
 
+    def test_variadic_source_and_table_keep_ellipsis_and_reject_a_fixed_table(self):
+        for route in ['source','variadic_table','fixed_table']:
+            with self.subTest(route=route):
+                table=('long(*const callbacks[])(long'+(',...'if route=='variadic_table'else'')+')={(void*)entry};'
+                       if route!='source'else'')
+                self.compile('#include <stdarg.h>\n'
+                    'long entry(long n,...){va_list ap;va_start(ap,n);long result=n;'
+                    'for(long i=0;i<n;++i)result+=va_arg(ap,long);va_end(ap);return result;}'+table,
+                    ['entry']if route=='source'else[])
+                r=self.root
+                (r/'main.c').write_text('long entry(long,...);int main(void)'
+                    '{return entry(7L,1L,2L,3L,4L,5L,6L,7L)!=35L;}')
+                self.run_command('clang-18','-g','-no-pie',r/'source.bc',r/'main.c','-o',r/'image')
+                self.run_command(r/'image')
+                self.run_command(self.pahole,'-J','--btf_features=var,global_var',r/'image')
+                image=self.omit_function_record(r/'image','entry')
+                self.run_command(self.complete,r/'source.bc',image,r/'completed.btf',r/'report.json')
+                report=json.loads((r/'report.json').read_text());row,=report['rows']
+                self.assertEqual(row['function'],'entry')
+                self.assertEqual(row['status'],'refused'if route=='fixed_table'else'retained')
+                self.assertEqual(row['reason'],'physical_signature'if route=='fixed_table'else'')
+
     def test_missing_versions_keep_the_source_aggregate_ABI(self):
         names=['RT_NATIVE_ENTRY_RESERVER','RT_NATIVE_IMAGE_VERSIONS','RT_NATIVE_VERSION_BTF']
         if any(not os.environ.get(name)for name in names):self.skipTest('set native version compiler tools')
