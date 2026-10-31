@@ -4,6 +4,11 @@
 #include "types.h"
 typedef unsigned __int128 abi_u128;
 struct abi_empty {};
+struct abi_record3 {unsigned char bytes[3];};
+struct abi_record4 {unsigned char bytes[4];};
+struct abi_record11 {unsigned char bytes[11];};
+struct abi_record12 {unsigned char bytes[12];};
+
 struct abi_aligned_pair {word lo,hi;} __attribute__((aligned(16)));
 struct abi_wide { word a, b, c; };
 struct __attribute__((packed)) abi_packed { unsigned char tag; word value; };
@@ -26,6 +31,11 @@ word compiled_va_unused(word,...);
 word compiled_va_gp(word,...);
 word compiled_named32(int,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int,unsigned,int,unsigned,int,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295"))));
 int compiled_int_result(int);
+struct abi_record3 compiled_record3(word);
+struct abi_record4 compiled_record4(word);
+struct abi_record11 compiled_record11(word);
+struct abi_record12 compiled_record12(word);
+
 signed char compiled_s8_result(int);
 unsigned char compiled_u8_result(int);
 short compiled_s16_result(int);
@@ -77,6 +87,11 @@ struct stack_operations {
  __typeof__(compiled_s16_result) *s16_result;
  __typeof__(compiled_u16_result) *u16_result;
  __typeof__(compiled_bool_result) *bool_result;
+ __typeof__(compiled_record3) *record3;
+ __typeof__(compiled_record4) *record4;
+ __typeof__(compiled_record11) *record11;
+ __typeof__(compiled_record12) *record12;
+
 
 };
 const struct stack_operations *stack_operations_get(void);

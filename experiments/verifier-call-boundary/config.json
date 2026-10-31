@@ -448,5 +448,36 @@
       ]
     },
     "kernel_commit": "1ad6350c20417bb650c95493a55a892bb088e4a2"
+  },
+  "record_results": {
+    "kernel_release": "Linux 7.1.8+ #41",
+    "kernel_image_sha256": "af49c461e0a807fecf8996c99ba1a4faa15a1a9fa43225a3b2d02d06900b2f02",
+    "baseline_image_sha256": "33a1435fe219e1f983fe20abfbf39cbe8cf22a5472c89e07d3bab36483c3d9b8",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-record-results",
+    "inputs": "/workspaces/VERIFIER-inputs/build/record-results-inputs",
+    "baseline": "before-final/record-results-baseline/controls.csv.gz",
+    "build": "build-kernel-transport.log",
+    "unit": "unit-handoff.log",
+    "kvm": "kvm-checked.log",
+    "intermediate": "kvm-first.log: correct source execution but partial MOV32 consumers trusted; kvm-transport.log: initial controls pass before final fixture expansion",
+    "permission": "existing ABI physical result word extent; copies and right shifts retain low-bit permission; typed exits use same extent",
+    "limits": "complete object extent only, not internal padding; record arguments/non-byte scalar values/provider and pointer-result contracts remain open",
+    "guest_case": {
+      "tools/componentizer/tests/native_abi": [
+        "--work",
+        "/workspaces/VERIFIER-inputs/build/record-results-inputs/checked",
+        "--image",
+        "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+        "--kernel-build",
+        "/workspaces/VERIFIER-inputs/build",
+        "--codegen",
+        "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+        "--pahole",
+        "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+        "--direct-entry"
+      ]
+    },
+    "kernel_commit": "c85cbab5fc14cac8bc9a515f1ee8dea784974a94"
   }
 }

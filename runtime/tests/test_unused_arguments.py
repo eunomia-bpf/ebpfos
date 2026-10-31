@@ -66,6 +66,7 @@ def test_native_scalar_tail_layout(tmp_path):
     source=(ROOT/'kernel/kernel/bpf/native_abi.h').read_text()
     functions=definition(source,'struct bpf_native_arg bpf_native_tail_arg(')
     functions+=definition(source,'int bpf_native_abi_tail(')
+    functions+=definition(source,'u32 bpf_native_result_bytes(')
     test=tmp_path/'tail.c'
     test.write_text(r'''
 #include <bpf/btf.h>
@@ -77,6 +78,8 @@ typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;
 #define MAX_BPF_FUNC_ARGS 12
 #define MAX_BPF_NATIVE_REG_ARGS 6
 #define MAX_BPF_STACK 32768
+#define BIT(n) (1U << (n))
+#define min(a,b) ((a)<(b)?(a):(b))
 #include "kernel/kernel/ebpfos/function_layout.h"
 '''+types+functions+r'''
 int main(void) {
@@ -105,6 +108,16 @@ int main(void) {
  assert(!bpf_native_abi_tail(btf,btf__type_by_id(btf,narrow),&abi));
  arg=bpf_native_tail_arg(&abi,0);assert(arg.reg==5&&arg.size==4);
  arg=bpf_native_tail_arg(&abi,1);assert(arg.reg==-1&&arg.size==8&&arg.stack_offset==0);
+ abi=(struct bpf_native_abi){.result_words=2,.result_word_mask=3};
+ assert(bpf_native_result_bytes(&abi,11,0)==8);
+ assert(bpf_native_result_bytes(&abi,11,1)==3);
+ assert(!bpf_native_result_bytes(&abi,11,2));
+ abi=(struct bpf_native_abi){.result_words=1,.result_word_mask=2};
+ assert(bpf_native_result_bytes(&abi,12,0)==4);
+ abi=(struct bpf_native_abi){.result_words=1,.result_word_mask=1};
+ assert(bpf_native_result_bytes(&abi,3,0)==3);
+ abi.result_buffer=true;assert(!bpf_native_result_bytes(&abi,24,0));
+ abi=(struct bpf_native_abi){};assert(!bpf_native_result_bytes(&abi,0,0));
  btf__free(btf);return 0;
 }
 ''')
@@ -120,7 +133,7 @@ def test_native_input_read_width(tmp_path):
     text=(ROOT/'kernel/kernel/bpf/verifier.c').read_text()
     filter_header=(ROOT/'kernel/include/linux/filter.h').read_text()
     size_macro=filter_header[filter_header.index('#define bpf_size_to_bytes('):filter_header.index('#define BPF_SIZEOF(')]
-    helpers=size_macro+definition(text,'bool bpf_is_reg64(')+definition(text,'static bool native_input_normalizes(')+definition(text,'static int __check_reg_arg(')
+    helpers=size_macro+definition(text,'bool bpf_is_reg64(')+definition(text,'static bool native_input_normalizes(')+definition(text,'static u32 native_input_transport_bits(')+definition(text,'static int __check_reg_arg(')
     source=tmp_path/'width.c'
     source.write_text(r'''
 #include <linux/bpf.h>
@@ -151,7 +164,9 @@ int main(void) {
  struct bpf_reg_state regs[16]={[2]={.type=SCALAR_VALUE,.native_input_bits=32}};
  assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
  insn.code=BPF_ALU64|BPF_MOV|BPF_X;
- assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+ assert(regs[2].native_input_bits==32);
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,8)==-EACCES);
  insn.off=32;assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
  insn.off=16;assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
  insn.off=0;insn.code=BPF_STX|BPF_MEM|BPF_W;
@@ -169,7 +184,9 @@ int main(void) {
  for(unsigned bits=8;bits<=16;bits*=2) {
   regs[2].native_input_bits=bits;
   insn=(struct bpf_insn){.code=BPF_ALU|BPF_MOV|BPF_X,.src_reg=2};
-  assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+  assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+  assert(regs[2].native_input_bits==bits);
+  assert(native_input_transport_bits(&insn,2,bits)==bits);
   insn.code=BPF_ALU64|BPF_MOV|BPF_X;insn.off=bits;
   assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
   insn.off=32;assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
@@ -193,6 +210,11 @@ int main(void) {
   insn.imm--;assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
   insn.imm=-1;assert(!native_input_normalizes(&insn,2,bits));
   insn.imm=64;assert(!native_input_normalizes(&insn,2,bits));
+  insn=(struct bpf_insn){.code=BPF_ALU|BPF_RSH|BPF_K,.dst_reg=2,.imm=bits-1};
+  assert(native_input_transport_bits(&insn,2,bits)==1);
+  assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+  insn.imm=bits;assert(!native_input_transport_bits(&insn,2,bits));
+  assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
   insn=(struct bpf_insn){.code=BPF_ALU|BPF_END|BPF_TO_LE,.dst_reg=2,.imm=bits};
   assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
   assert(!__check_reg_arg(&env,regs,2,SRC_OP,bits/8));

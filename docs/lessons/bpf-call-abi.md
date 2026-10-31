@@ -1305,3 +1305,16 @@ probe exports all 115 functions after the repair, versus 61 successful and
 54 `ENOENT` exports before it. Raw: `results/aotall-a3/jit-call-lifetime/`;
 [control extract](../../experiments/aot/a3/controls.csv). Regenerate earlier
 exports as well, since dangling descriptors could affect successful output.
+
+2026-10-31: partially occupied record returns must use the shared native ABI
+planner's physical INTEGER word map, including NO_CLASS holes, to retain only
+the complete object's result extent. A raw MOV can carry a partial value but
+cannot initialize its unavailable upper bits; a right shift reduces the known
+prefix. Preserve that permission through existing numerical transfers until an
+actual normalization defines the wider value. Reject wide observations and
+padding loads, while checking typed forwarding exits at the same ABI extent.
+The [call-boundary record-result PoC](../../experiments/verifier-call-boundary/analysis.md#partially-occupied-integer-record-results-2026-10-31)
+retains the baseline counterexamples, an intermediate trusted-consumer result,
+and final normally verified Native/component/callx execution. This does not
+prove internal record padding or field-definedness. Raw:
+`results/verifier-record-results/`.

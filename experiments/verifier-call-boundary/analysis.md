@@ -1674,6 +1674,84 @@ callee guarantees are checked rather than assumed from a declaration alone.
 The broader call-boundary task remains open.
 
 
+## Partially occupied INTEGER record results, 2026-10-31
+
+Kernel implementation: `c85cbab5fc14cac8bc9a515f1ee8dea784974a94` (pushed before the parent gitlink).
+
+Question: does a native-frame record result promise only the bytes occupied by
+its complete C object, while ordinary typed C consumers and direct forwarding
+still verify and execute?
+
+Setup: extend the existing native ABI guest and host items, with inputs under
+`/workspaces/VERIFIER-inputs/build/record-results-inputs` and raw output under
+`results/verifier-record-results`. The final Linux 7.1.8+ #41 image has SHA256
+`af49c461e0a807fecf8996c99ba1a4faa15a1a9fa43225a3b2d02d06900b2f02`;
+the unchanged codegen has SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`.
+The retained #39 baseline image under `before/bzImage` has SHA256
+`33a1435fe219e1f983fe20abfbf39cbe8cf22a5472c89e07d3bab36483c3d9b8`.
+
+The existing INTEGER/MEMORY planner now supplies the byte extent of each
+physical result register, skipping NO_CLASS words. Native/kfunc/callback and
+compiled global calls retain that prefix for scalar record words; independent
+typed callee exits check the same extent. Pointer words keep their pointer
+contracts and MEMORY results keep their original hidden buffer. This uses one
+ABI classifier, rather than inferring register placement from record size.
+
+Raw register copies can carry a partial value without making its upper bits
+available. Immediate right shifts preserve only the remaining low-bit prefix.
+The existing numerical and KnownBits transfers remain in use; the physical
+permission survives their value projections. Real fitting masks, discarding
+left shifts and fully defined low-word moves still establish initialized wider
+values. Explicit typed reads, wide stores, exhausted shifts and wider exits
+continue to reject unproved bits. No private wide-spill exception is added.
+
+The fixture forwards real C records of sizes 3, 4, 11 and 12 bytes from Native
+providers. Those test-only providers deliberately retain unrelated upper RAX
+or RDX bits, checked by a separate Native probe. Original typed Native,
+component and field-callx consumers check weighted byte sums. Publication and
+restoration retain zero-result native fallbacks as execution detectors; those
+fallbacks are not same-source differential oracles. Existing scalar, pointer,
+MEMORY/NO_CLASS, stack, variadic, sleepability and context guest controls remain.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Retained baseline load-only controls | admits wide result/padding reads and unsafe widened transports | `before-final.log`, `before-final/record-results-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel-transport.log` |
+| Requested locked host fixture rerun | pass | `unit-handoff.log` |
+| Final Native C, component and field-callx execution | pass; record entries and consumers normally verified | `kvm-checked.log`, `checked/native-entry-stack/results.csv.gz` |
+| Typed forwarding, normalization, spill and transport controls | pass | `checked/native-entry-stack/controls.csv.gz` |
+
+The first #40 guest executed correct C results but its 24-bit-tail consumers
+remained trusted: their ordinary MOV32 copies were rejected before subsequent
+byte extraction. `kvm-first.log` and `first/` retain that intermediate result;
+it is not final verification evidence. The shared copy/shift permission
+transfer fixes that refusal in #41. `kvm-transport.log` passes the initial
+controls, and `kvm-checked.log` reruns the final expanded controls on the same
+product image. Unsafe synthetic bodies are load-only and never execute.
+
+The requested host rerun ran alone under the Makefile lock after the central
+suite released it. It passes with the current helper dependencies and fixture.
+The central 20261031T192121Z handoff describes an old-collected fixture against
+new kernel source, not a reproduced failure of completed commit 3b015b3dc5.
+
+Limits: the new restriction covers bytes beyond the complete returned object,
+not internal padding or general field-definedness. Sparse NO_CLASS physical
+mapping is a host planner control, not a newly executed sparse-record case.
+Record argument extents, non-byte scalar results, arbitrary partial arithmetic,
+wide private spills, pointer ownership/lifetime and broader provider/context
+contracts remain open. Native bodies and their real BTF prototypes remain
+premises. LLVM, JIT and loader code are unchanged in this step; no runtime
+adapter/check, parallel implementation, gate or budget change is introduced.
+No whole-image result, coverage, ranking, measurement, full test, readback,
+audit, F8 progress or formal theorem is claimed.
+
+Conclusion: record forwarding retains the x86 register result extent, original
+C consumers execute normally verified, and unproved upper result bits cannot
+be promoted to an observable wider value by a copy or extraction shift. The
+single call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

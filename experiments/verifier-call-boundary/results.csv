@@ -131,3 +131,9 @@ small_scalar_results_fixture_probe,corrected,results/verifier-small-results/kvm.
 small_scalar_results_boolean_control,corrected,results/verifier-small-results/kvm-matched.log
 small_scalar_results_execution,pass,results/verifier-small-results/kvm-checked.log
 small_scalar_results_controls,pass,results/verifier-small-results/checked/native-entry-stack/controls.csv.gz
+record_results_baseline,counterexample,results/verifier-record-results/before-final/record-results-baseline/controls.csv.gz
+record_results_kernel_build,pass,results/verifier-record-results/build-kernel-transport.log
+record_results_units,pass,results/verifier-record-results/unit-handoff.log
+record_results_initial_consumers,trusted,results/verifier-record-results/kvm-first.log
+record_results_execution,pass,results/verifier-record-results/kvm-checked.log
+record_results_controls,pass,results/verifier-record-results/checked/native-entry-stack/controls.csv.gz
