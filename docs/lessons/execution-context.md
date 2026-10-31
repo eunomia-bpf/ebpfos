@@ -564,7 +564,14 @@ binding is missing. Retain Clang's ternary true/false successors in the
 existing CFG path; the existing KnownBits check decides feasibility. Reversed
 arms and a deliberate IRQ toggle test successor direction, while unknown
 masks and unbound helper arguments retain both paths. A mutation in the
-selected arm must not replace the earlier captured condition read. The
+selected arm must not replace the earlier captured condition read. Switch
+[case/default controls](../../experiments/formal-f8-switch-edges/analysis.md)
+reuse the same edge-predicate transfer with actual converted case values and
+ranges. Bind every source case and successor before filtering. A default is
+the complement of covered case predicates, not the selector's Boolean truth;
+missing predicates stay unknown. Scope copied predicates with source calls,
+and keep fallthrough/goto edges independent of dispatch selection. Balance
+the default disjunction instead of adding a case limit. The
 [conditional-result controls](../../experiments/formal-f8-ternary-values/analysis.md)
 extend the existing KnownBits transfer: select an arm only when truth is
 proved, otherwise intersect both converted arm facts. Preserve actual C

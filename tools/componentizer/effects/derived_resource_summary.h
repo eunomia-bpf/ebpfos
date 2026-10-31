@@ -303,12 +303,12 @@ inline bool opaquePointerValue(const J::Value &v) {
 struct ScalarAssignment {
  unsigned block;size_t action;std::string target;J::Value value;
 };
+struct SourceConditionEdge {unsigned successor;bool truth;J::Value predicate;};
 struct ResourceSummary {
  unsigned entry=0;
  std::map<std::string,ScalarType> scalarTypes;
  std::vector<ScalarAssignment> scalarAssignments;
- std::map<unsigned,J::Value> predicates;
- std::map<unsigned,std::vector<std::pair<unsigned,bool>>> conditionEdges;
+ std::map<unsigned,std::vector<SourceConditionEdge>> conditionEdges;
  std::vector<std::string> parameters;
  std::map<unsigned,std::string> memoryParameters;
  std::string returned;
@@ -553,10 +553,8 @@ class SourceResources {
     if(!callee.parameters[i].empty())assign(prefix+callee.parameters[i],scalarExpression((*scalarActuals)[i],functions[owner].id));
    for(auto &a:callee.scalarAssignments)if(ids.count(a.block))
     s.scalarAssignments.push_back({ids.at(a.block),a.action,renamed(a.target),scalarExpression(a.value,prefix,true,&aliases)});
-   for(auto &[id,predicate]:callee.predicates)if(ids.count(id))
-    s.predicates.emplace(ids.at(id),scalarExpression(predicate,prefix,true,&aliases));
-   for(auto &[id,edges]:callee.conditionEdges)if(ids.count(id))for(auto [next,truth]:edges)
-    s.conditionEdges[ids.at(id)].push_back({ids.at(next),truth});
+   for(auto &[id,edges]:callee.conditionEdges)if(ids.count(id))for(auto &edge:edges)
+    s.conditionEdges[ids.at(id)].push_back({ids.at(edge.successor),edge.truth,scalarExpression(edge.predicate,prefix,true,&aliases)});
    auto successors=std::move(block.successors);
    block.successors={ids.at(callee.entry)};s.blocks.push_back(std::move(block));
    for(auto &b:callee.blocks)if(ids.count(b.id)) {
@@ -779,10 +777,19 @@ public:
       block.actions.push_back({ResourceAction::Unknown,{},{}});
     }
    }
-   if(auto *predicate=b->get("condition"))if(auto *edges=b->getArray("condition_edges")) {
-    s.predicates.emplace(block.id,scalarExpression(*predicate,f.id));
+   if(auto *edges=b->getArray("condition_edges")) {
+    bool positive=false,negative=false;
+    for(auto &v:*edges)if(auto *edge=v.getAsObject())if(auto truth=edge->getBoolean("truth")) {
+     positive |= *truth;negative |= !*truth;
+    }
     for(auto &v:*edges)if(auto *edge=v.getAsObject())if(auto next=edge->getInteger("successor"))
-     if(auto truth=edge->getBoolean("truth"))s.conditionEdges[block.id].push_back({unsigned(*next),*truth});
+     if(auto truth=edge->getBoolean("truth")) {
+      auto *predicate=edge->get("predicate");
+      // Legacy binary edges share complementary condition polarities.
+      // Missing multiway predicates are unknown, not the selector's truth.
+      if(!predicate && positive && negative)predicate=b->get("condition");
+      s.conditionEdges[block.id].push_back({unsigned(*next),*truth,predicate?scalarExpression(*predicate,f.id):J::Value(nullptr)});
+     }
    }
    s.blocks.push_back(std::move(block));
   }

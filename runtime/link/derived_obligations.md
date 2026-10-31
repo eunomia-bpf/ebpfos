@@ -120,6 +120,11 @@ Ternary CFG terminators retain Clang's true/false successor labels through
 the same path as `if`, loops and logical short-circuit operators. The existing
 scalar facts filter an edge only when the condition is proved and its edge
 binding covers the actual successors. Unknown conditions retain all paths.
+Switch case equalities/ranges and the complement for its default reuse the
+same edge-predicate transfer. Every source case and actual successor must be
+bound; uncertain or missing predicates retain paths. Predicates copy through
+source calls with the existing scalar scopes. Fallthrough and gotos keep
+their ordinary CFG edges, independently of switch-dispatch predicates.
 Selected-arm calls, IRQ effects and later scalar mutations keep their source
 positions. Integer conditional results use the same KnownBits transfer: a proved
 condition selects its arm, and an unknown condition retains only bits common

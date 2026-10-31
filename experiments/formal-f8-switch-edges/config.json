@@ -1,0 +1,37 @@
+{
+  "question": "Can source switch case/range/default decisions reuse the existing scoped edge-predicate and KnownBits transfer while preserving fallthrough, goto, unknown and incomplete paths?",
+  "raw": "results/verifier-f8-switch-edges",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-switch-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5 Oct31 00:21:30 UTC; shared-source/configuration limits in verifier-context-domains remain. No kernel rebuild or gitlink change.",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_tool": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "scope": "Existing C metadata checker executes in KVM. No source/native/BPF IRQ/lock bodies, physical flags/CLI/STI, AOT execution or new eBPF verifier endpoint.",
+  "final_evidence": [
+    "build-source-final.log",
+    "build-effects-final.log",
+    "unit.log",
+    "kvm.log",
+    "kvm/",
+    "final-edge-facts.json"
+  ],
+  "baseline_limit": "before.log stops at first new switch_helper_restore return-obligation failure, not all later controls.",
+  "measure_handoff": "No assigned VERIFIER failure or ranked class; MEASURE compiler descendants remain active, consuming completed stages separately for native32/network35.",
+  "host_only_control": "Remove a switch edge binding or all case predicates from copied source facts; regenerated caller certificates retain conflicting returns under the host C checker. These altered artifacts are not KVM body/verifier executions.",
+  "intermediate_evidence": {
+    "build-source.log": "First compile pass before final default-tree/absence handling edits; not final test evidence.",
+    "build-effects.log": "First compile pass before final missing-predicate fallback adjustment; not final test evidence."
+  }
+}

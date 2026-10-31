@@ -637,6 +637,47 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
     }
     row["condition_edges"]=std::move(edges);
    }
+   if(auto *sw=dyn_cast_or_null<SwitchStmt>(terminator)) {
+    std::set<const CaseStmt *> cases,seen;
+    for(auto *label=sw->getSwitchCaseList();label;label=label->getNextSwitchCase())
+     if(auto *branch=dyn_cast<CaseStmt>(label))cases.insert(branch);
+    auto binary=[&](llvm::StringRef op,J::Value left,J::Value right) {
+     return J::Object{{"root","binary"},{"operation",op.str()},{"type",type(c,c.IntTy)},
+      {"left",std::move(left)},{"right",std::move(right)}};
+    };
+    J::Array edges;std::vector<J::Value> covered;std::optional<unsigned> fallback;bool complete=true;
+    for(auto edge:block->succs())if(auto *next=edge.getReachableBlock()) {
+     auto *branch=dyn_cast_or_null<CaseStmt>(next->getLabel());
+     if(branch && cases.count(branch)) {
+      complete &= seen.insert(branch).second;
+      J::Object predicate=branch->getRHS()?
+       binary("&&",binary(">=",value(c,condition,f),value(c,branch->getLHS(),f)),
+                   binary("<=",value(c,condition,f),value(c,branch->getRHS(),f))):
+       binary("==",value(c,condition,f),value(c,branch->getLHS(),f));
+      covered.emplace_back(J::Object(predicate));
+      edges.push_back(J::Object{{"successor",next->getBlockID()},{"truth",true},{"predicate",std::move(predicate)}});
+     } else {
+      complete &= !fallback.has_value();fallback=next->getBlockID();
+     }
+    }
+    // Bind every source case, not just every numeric destination. Shared
+    // labels or incomplete case bindings must not fabricate a default path.
+    if(complete && seen==cases) {
+     if(fallback) {
+      // Balance the disjunction instead of nesting once per case.
+      while(covered.size()>1) {
+       std::vector<J::Value> next;
+       for(size_t i=0;i<covered.size();i+=2)
+        next.push_back(i+1<covered.size()?J::Value(binary("||",std::move(covered[i]),std::move(covered[i+1]))):std::move(covered[i]));
+       covered=std::move(next);
+      }
+      J::Value predicate=covered.empty()?J::Value(J::Object{{"root","constant"},{"constant","1"},{"type",type(c,c.IntTy)}}):
+       J::Value(J::Object{{"root","unary"},{"operation","!"},{"type",type(c,c.IntTy)},{"operand",std::move(covered.front())}});
+      edges.push_back(J::Object{{"successor",*fallback},{"truth",true},{"predicate",std::move(predicate)}});
+     }
+     row["condition_edges"]=std::move(edges);
+    }
+   }
   }
   if(auto *terminator=block->getTerminatorStmt())row["terminator"]=terminator->getStmtClassName();
   if(auto *label=dyn_cast_or_null<CaseStmt>(block->getLabel()))row["case_value"]=value(c,label->getLHS(),f);

@@ -1,0 +1,35 @@
+# Source switch decisions through existing edge predicates
+
+Question: can source switch case/range/default decisions retain proved scalar facts through the existing context graph, without dropping fallthrough, goto, unknown or incompletely bound paths?
+
+The source CFG already records a switch condition and case labels, but its consumer has only binary truth-edge bindings. `before.log` reproduces `switch_helper_restore` rejecting with `return obligations differ` when a masked saved IF bit selects the restore case. That first new positive stops the baseline; it does not validate every later control.
+
+The existing `derived_source_cfg.h` binds actual switch successors to their owning Clang `CaseStmt` objects. It emits equality predicates for individual cases, converted lower/upper comparisons for GNU ranges, and the complement of all covered cases for the explicit or implicit default. Every source case must appear once and at most one successor can be the fallback before predicates are emitted. This avoids inventing a default from an incomplete or shared-label binding. Case values retain Clang's actual integral conversions. The default disjunction is balanced over the actual cases, with no case cap or value enumeration.
+
+The existing source summary and certificate consumer now share one edge-predicate/polarity representation for binary and multiway decisions. The obsolete separate per-block predicate map is removed. Existing complementary binary truth labels retain their shared condition; switch predicates are scoped through source-call composition with the existing scalar alias/capture rules. Missing multiway predicates become unknown, never the selector's Boolean truth. The consumer still requires edge bindings to cover actual successors, then removes only edges whose predicates are proved to have the opposite truth. Unknown predicates retain paths. Multiple source edges to a destination retain that destination if any corresponding edge remains feasible. Fallthrough and goto edges keep their independent ordinary CFG meaning.
+
+This reuses the existing KnownBits Boolean/equality/relational transfer and existing C checker format. It adds no parallel analysis pipeline, executable interpreter, module, tool, runtime operation, KOperation, wrapper or ordinary executable call. Resource-flow feasibility remains its existing independent analysis.
+
+The existing IRQ fixture covers source-helper binding, explicit and implicit defaults, grouped cases, unsigned and signed ranges, negative values converted to unsigned case types, nested switches, partially known selector bits, one source selector effect and a selector captured before cleanup changes local storage/IRQ state. Valid cases preserve original IRQ. Uncertain masks retain incompatible returns; a full-width unknown selector rejects when matching versus default outcomes differ. Narrowing still fails the enabled assertion. Fallthrough still reaches its later IRQ transition, and goto entry still reaches the default block's assertion independently of dispatch filtering. A sleep in a selected atomic default rejects while the proved non-sleeping case succeeds. Unknown selector callbacks remain unresolved with no certificate.
+
+Focused host controls remove an edge binding or all switch predicates from copied facts. Regenerated caller certificates retain conflicting returns under the unchanged C checker. These altered artifacts test incomplete-fact conservatism; they do not execute source/BPF bodies or a new verifier endpoint. Existing comparison, alias, private memory, cleanup, atomic and resource lifetime controls remain in the focused checks.
+
+Setup: LLVM/Clang 18 with the existing production source-package and effects build commands, using one `/workspaces/VERIFIER-inputs/build` and replacing tools in place. Real x86-64 KVM uses the existing 2048 MiB guest package and retained Linux 7.1.8+ #5 `/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`, SHA256 `0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306`. Shared-source/configuration limits remain those of the context-domain report. Fixture kind and sleepability remain explicit assumptions.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline source-helper switch restore | Expected return-obligation rejection, 3.97 s | `before.log` |
+| Final production source package | Pass | `build-source-final.log` |
+| Final production effects consumer | Pass | `build-effects-final.log` |
+| Final focused source/context units | Pass, 29.80 s | `unit.log` |
+| Final real KVM IRQ/resource metadata checks | Pass, 38.36 s | `kvm.log`, `kvm/` |
+
+Raw output remains under `results/verifier-f8-switch-edges`. Initial `build-source.log` and `build-effects.log` precede the final balanced-default and missing-predicate handling; they are intermediate compile diagnostics. Final builds completed before final units/KVM. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, incomplete-switch artifacts and guest checker sources/binaries remain under `/workspaces/VERIFIER-inputs/build/f8-switch-inputs`. `final-edge-facts.json` extracts source bindings for helper, grouped-case and cleanup-selector controls. Ordinary/observed LLVM equality passes. There were no superseded extra lane build directories to remove and no raw output was deleted. All focused checks completed before commit.
+
+KVM executes the unchanged C metadata checker only. No source/native/BPF switch, cleanup, selector-update, IRQ or lock body, physical flags instruction, privileged CLI/STI, AOT execution or new eBPF verifier endpoint executes here. Unknown-callback absence of a certificate is a host source assertion, not unsafe guest-body execution. There is no kernel/gitlink, runtime checker, verifier/JIT, tier, budget or compiler-lowering change.
+
+Limits: faithful Clang case ownership/converted values/CFG completeness, scalar read/call/update capture, complete source/Native effects, private storage/alias binding and MC/codegen correspondence remain premises. The existing immediate-STI model does not prove instruction-shadow behavior. Missing/uncertain predicates preserve paths; this adds no general entry constraints, relational resource solver, reference/token ownership, complete lifetime/write-authority derivation, full F8 proof or whole-image gain. Graph cost is unmeasured. The producer schema adds edge predicates; source protocol comparisons must use consistently regenerated producer outputs. No Lean run/new theorem, full suite, census, readback, audit or coverage measurement is claimed.
+
+Priority check: no new verifier class or central regression is assigned to VERIFIER. MEASURE compiler descendants remain active and consume completed stages through the existing route, with native32/network35 kept separate. Whole-image program-context parity remains MEASURE-owned.
+
+Conclusion: supported switch decisions now reuse the existing scoped predicate mechanism. Valid restores retain their IRQ relation while fallthrough, goto, unknown and incomplete cases remain visible to the unchanged checker.

@@ -181,18 +181,20 @@ inline J::Array contextCertificates(const ResourceSummary &s,unsigned entry,cons
     }
     successors[i].clear();
     if(b->successors.empty() && !exitIRQ)exitIRQ=point.disabled;
-    std::optional<bool> truth;
-    if(auto p=s.predicates.find(b->id);p!=s.predicates.end())
-     if(auto bits=scalarBits(p->second,point.values,s.scalarTypes,point.disabled))truth=scalarTruth(bits->bits);
     auto edges=s.conditionEdges.find(b->id);bool bound=edges!=s.conditionEdges.end();
     if(bound) {
      std::vector<unsigned> expected=b->successors,actual;
-     for(auto [next,t]:edges->second)actual.push_back(next);
+     for(auto &edge:edges->second)actual.push_back(edge.successor);
      std::sort(expected.begin(),expected.end());std::sort(actual.begin(),actual.end());bound=expected==actual;
     }
     for(auto next:b->successors) {
-     if(truth && bound) {
-      bool feasible=false;for(auto [target,t]:edges->second)if(target==next && t==*truth)feasible=true;
+     if(bound) {
+      bool feasible=false;
+      for(auto &edge:edges->second)if(edge.successor==next) {
+       auto bits=scalarBits(edge.predicate,point.values,s.scalarTypes,point.disabled);
+       auto truth=bits?scalarTruth(bits->bits):std::nullopt;
+       feasible |= !truth || *truth==edge.truth;
+      }
       if(!feasible)continue;
      }
      Point reached{next,point.disabled,point.values};auto identity=key(reached);
