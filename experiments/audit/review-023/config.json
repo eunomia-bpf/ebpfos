@@ -1,0 +1,7 @@
+{
+  "id": "REVIEW-023",
+  "unit": "tools.componentizer.native_set.test_extracted_declarations.main",
+  "tools": ["whole_kernel/batch_units.cpp", "whole_kernel/split.cpp"],
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "raw": ["results/review-asm/extracted.log", "results/review-shared"]
+}

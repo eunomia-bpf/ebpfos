@@ -1,0 +1,4 @@
+check,result,evidence
+both extractors retain typed native imports and distinguish cut definitions,pass,results/review-asm/extracted.log
+actual per-function extractor in KVM,pass,results/review-shared/kvm/run3/units.ll.gz
+actual split extractor in KVM,pass,results/review-shared/kvm/run3/split.ll.gz

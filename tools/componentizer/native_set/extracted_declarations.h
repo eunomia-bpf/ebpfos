@@ -8,11 +8,14 @@ namespace ebpfos::native_set {
 // An existing ksym declaration is already a typed external boundary. Cutting
 // an eBPF body must retain its section, debug prototype and contract metadata.
 // Definitions cut from the closure remain ordinary unresolved eBPF callees.
+inline bool isExtractedNativeDeclaration(const llvm::Function &source) {
+  return source.isDeclaration() && source.getSection() == ".ksyms";
+}
 inline bool preserveExtractedDeclaration(const llvm::Function &source,
                                          llvm::Function &target,
                                          llvm::ValueToValueMapTy &mapping,
                                          llvm::ValueMaterializer *materializer = nullptr) {
-  if (!source.isDeclaration() || source.getSection() != ".ksyms")
+  if (!isExtractedNativeDeclaration(source))
     return false;
   target.setSection(source.getSection());
   llvm::SmallVector<std::pair<unsigned, llvm::MDNode *>, 8> metadata;

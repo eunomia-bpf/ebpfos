@@ -135,8 +135,7 @@ public:
       copy->copyAttributesFrom(f); copy->setLinkage(f->hasExternalWeakLinkage() ?
           GlobalValue::ExternalWeakLinkage : GlobalValue::ExternalLinkage);
       copy->setComdat(nullptr); copy->setSection("");
-      if (f->isDeclaration() && f->getSection() == ".ksyms") {
-        copy->setSection(f->getSection());
+      if (ebpfos::native_set::isExtractedNativeDeclaration(*f)) {
         nativeDeclarations.emplace_back(f, copy);
         return copy;
       }
