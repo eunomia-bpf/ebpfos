@@ -1,0 +1,12 @@
+id,status,owner,commit or authority,evidence or next action
+AUDIT-001,delivered by owner,COMPILER/IMAGE,71a2b57d61; 7207ee085c,experiments/p-compiler/koperation-image-binding/analysis.md
+AUDIT-002,delivered by owner,COMPILER/IMAGE,c3866fa6f0; d31f554d8d,experiments/p-compiler/constant-pool-btf/analysis.md
+AUDIT-003,delivered,AUDIT,0df5da6f19,experiments/audit/2026-10-31/audit-003/analysis.md
+AUDIT-004,assigned; no duplicate change,UNITS,review/rejected.csv,Compile split and cache remain UNITS work
+AUDIT-005,delivered,AUDIT,d0f43dfea1,experiments/audit/2026-10-31/audit-005/analysis.md
+AUDIT-006,external prompt corrected,coordinator,current MEASURE/prompt.md,Stale branch task and no-measure prohibition removed
+AUDIT-007,delivered,AUDIT,430f4300e7,experiments/audit/2026-10-31/audit-007/analysis.md
+AUDIT-008,reserved-area handoff; not repaired by AUDIT,SECTION,review/approved.txt,Retained-initcall interpretation and section placement
+AUDIT-009,assigned; no duplicate change,UNITS,review/rejected.csv,Reuse durable source inputs through existing unit compiler
+AUDIT-010,owner handoff; not repaired by AUDIT,LINK,review/approved.txt,Default mapping integration with actual paging/PCID constraints
+AUDIT-011,blocked: integration source unidentified,coordinator/AUDIT,results/audit-closeout/integration-evidence.log,Source location requested; no destructive Git workaround or speculative gate added

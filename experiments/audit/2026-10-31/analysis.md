@@ -1,5 +1,7 @@
 # AUDIT design and procedure review — 2026-10-31
 
+This is the initial inspection, before approvals. Subsequent repairs and remaining work are in the [current disposition](disposition.csv) and [handoff](handoff.md).
+
 ## Question
 
 Which current product paths and lane procedures conflict with the approved design and lead to failures, repeated work or confusion? Findings are proposals for coordinator review, not permission to change code.
