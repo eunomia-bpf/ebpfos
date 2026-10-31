@@ -4,7 +4,7 @@
   "error": "",
   "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/04-isolation-measurement",
   "definition_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
-  "step_seconds": 4.216413174755871,
+  "step_seconds": 4.2026890758425,
   "completed_items": [],
-  "timestamp": "2026-10-30T20:30:07.379047+00:00"
+  "timestamp": "2026-10-31T12:30:38.793402+00:00"
 }

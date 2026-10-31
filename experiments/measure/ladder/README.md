@@ -231,3 +231,11 @@ checked archives retain compiler diagnostics and the interrupted old-path
 filesystem inputs. The new normal controller 1597875 skips retired rungs
 and resumes filesystem inputs with the UNITS recipe. Native captures are
 reused through their exact saved commands.
+
+The resumed filesystem source attempt ended with rc1 at 12:29 UTC on
+October 31: its UNITS extractor was killed by SIGKILL. No final compilation
+manifest or numerical compilation stage exists. The cause remains unknown;
+cumulative OOM counters do not identify this process. All partial outcomes,
+source inputs and raw diagnostics remain retained, with no cleanup or retry.
+The existing controller continued to isolation with its declared UNITS recipe.
+The completed-attempt evidence and UNITS handoff are in [analysis.md](analysis.md).

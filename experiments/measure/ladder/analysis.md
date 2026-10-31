@@ -745,3 +745,34 @@ confirms the handoff is running, without a filesystem completion or cache-hit
 claim. The existing command also republished the same retained filesystem
 definition stage while preparing those inputs; its earlier snapshot remains
 within the same source/native cohort.
+
+The resumed filesystem source attempt ended at 12:29 UTC on October 31
+with return code 1 after 6350.90893812757 seconds. The recorded traceback
+identifies the UNITS extractor for the first, linked-IR module as killed by
+SIGKILL (9). No final `compilation.json` was published, and the producer
+metrics record `complete=false`. This is an interrupted host extraction
+attempt, without a compiler rejection, verifier decision or completed
+numerical compilation stage. The earlier filesystem definition snapshot
+remains unchanged; partial completed records supply no new coverage totals.
+
+| Finished attempt evidence | Result |
+| --- | --- |
+| Filesystem source command | rc1; extractor killed by SIGKILL |
+| Producer completion marker | false; final compilation manifest absent |
+| Producer wall time / sampled peak process-tree RSS sum | 6346.692854219116 s / 26713739264 bytes |
+| OOM attribution | unknown; cumulative cgroup oom_kill=1 has no starting counter or per-PID event |
+| Packaging, admission and guest execution | not reached for this attempt |
+
+The raw command, exit status and traceback remain in
+`results/measure-staged-ladder-20261030/03-filesystems-compile-*`; producer
+metrics, partial outcomes and extracted source inputs remain under the
+filesystem `compiled/` directory. The bounded observation is retained in
+`results/measure-development/filesystem-units-interruption.json`. The
+interruption is handed to UNITS through this report; no source mechanism or
+worker limit was changed. All unfinished filesystem inputs are retained,
+with no retirement or retry. The same controller automatically continued
+to the retained isolation capture with UNITS and 16 workers. Its normal
+preparation republished that same cohort's definition snapshot; those
+metadata/CSV updates establish no new compilation or admission stage.
+No additional pipeline, test or guest was launched for this evidence-only
+publication. Remaining source completion and ordered boot comparisons stay open.
