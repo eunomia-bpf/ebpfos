@@ -16,6 +16,8 @@ long __x64_sys_getpgid(const struct pt_regs *regs)
 extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
 extern word compiled_va_stack(word,word,word,word,word,word,word,word,...) __ksym;
+extern word compiled_empty_argument(struct abi_empty,word) __ksym;
+extern struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 extern word compiled7(word,word,word,word,word,word,word) __ksym;
 extern word compiled10(word,word,word,word,word,word,word,word,word,word) __ksym;
 extern word compiled_byval(struct abi_wide,word) __ksym;
@@ -28,6 +30,9 @@ extern word compiled_alignment(word) __ksym;
 extern const char *compiled_pointer(word) __ksym;
 extern void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 #else
+__attribute__((noinline)) word compiled_empty_argument(struct abi_empty empty,word x) {return x*7+11;}
+__attribute__((noinline)) struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
+{*out=x*7+11;return (struct abi_empty){};}
 __attribute__((noinline)) word compiled_va_unused(word x,...) {return x+17;}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
@@ -76,6 +81,8 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define STACK_CALL(member,...) ({ \
  __typeof__(stack_operations_get()->member) fn=stack_operations_get()->member; \
  if(!fn)return 1;fn(__VA_ARGS__); })
+#define compiled_empty_argument(...) STACK_CALL(empty_argument,__VA_ARGS__)
+#define compiled_empty_result(...) STACK_CALL(empty_result,__VA_ARGS__)
 #define compiled7(...) STACK_CALL(seven,__VA_ARGS__)
 #define compiled10(...) STACK_CALL(ten,__VA_ARGS__)
 #define compiled_byval(...) STACK_CALL(byval,__VA_ARGS__)
@@ -191,5 +198,14 @@ SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
 SEC(P_STACK_SECTION) int variadic_stack(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10));
+}
+SEC(P_STACK_SECTION) int empty_argument(void *ctx) {
+ struct fixture_context *state=ctx;
+ return fixture_result(state,compiled_empty_argument((struct abi_empty){},fixture_input(state)));
+}
+SEC(P_STACK_SECTION) int empty_result(void *ctx) {
+ struct fixture_context *state=ctx;word value=0;
+ compiled_empty_result(&value,fixture_input(state));
+ return fixture_result(state,value);
 }
 char _license[] SEC("license")="GPL";

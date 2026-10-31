@@ -74,5 +74,17 @@
     "kernel_image_sha256": "fe9a9b889d39fd264219db3bc385d3157caf265067712ddee6f892c466bd803f",
     "kvm": "kvm-final.log",
     "caller_scope": "positive requirements do not supply caller authority; cold checks retained"
+  },
+  "native_no_class": {
+    "image_release": "Linux 7.1.8+ #16",
+    "image_sha256": "4d8ad667b44e30f57492bd86870779ed430a2b6b430394ef8ce0c1bbec2a984b",
+    "raw": "results/verifier-empty-abi",
+    "inputs": "/workspaces/VERIFIER-inputs/build/empty-abi-inputs",
+    "unit": "unit-compiler.log",
+    "kvm": "kvm-second.log",
+    "baseline": "before/native-entry-stack",
+    "execution": "native C, direct component and typed callx; empty argument/result bodies and callers verified",
+    "invalid_register_controls": "load-only, never executed",
+    "kernel_commit": "de76c6c4e8796fc4a21b2a1ad9e014119ef82263"
   }
 }

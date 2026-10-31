@@ -1,5 +1,16 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+
+GNU empty records retain logical BTF parameters/results but have native
+NO_CLASS storage. Do not initialize an argument register merely because a
+logical parameter exists, or invent R0 after an empty result. Reuse the
+native ABI plan for entry, call and return checking. The existing kfunc
+model also needs to distinguish a classified empty record from malformed
+void arguments and keep it out of fixed tracing adapters. The
+[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+records actual before/after KVM rejection controls and native/component/callx
+execution; unsafe register-read bodies never execute.
+
 Central run `20261031T0346Z` catches stale fixtures at this boundary. Native
 function parameters must not inherit tracing-slot alignment; the existing lit
 control now checks both native section variants. A mocked loader must also

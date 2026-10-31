@@ -24,3 +24,8 @@ automatic_native_context_entry_units,pass,results/verifier-native-context-propag
 shared_native_context_module,pass,results/verifier-native-context-propagation/unit-native-context-module.log
 native_call_witness_controls,pass,results/verifier-native-context-propagation/unit-call-witness.log
 automatic_native_context_kvm,pass,results/verifier-native-context-propagation/kvm-final.log
+empty_record_compiler_btf,pass,results/verifier-empty-abi/unit-compiler.log
+empty_argument_absent_register,reject_as_expected,results/verifier-empty-abi/second/native-entry-stack/entry_empty_untyped_register.verifier.gz
+empty_result_absent_register,pass,results/verifier-empty-abi/second/native-entry-stack/entry_empty_result.verifier.gz
+empty_call_register_controls,pass,results/verifier-empty-abi/second/native-entry-stack/controls.csv.gz
+empty_record_native_component_callx,pass,results/verifier-empty-abi/kvm-second.log

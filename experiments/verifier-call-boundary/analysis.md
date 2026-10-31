@@ -273,6 +273,53 @@ therefore retains its actual caller-scope checks; the known task binding still
 comes from a real syscall-table root, and private-member escapes still reject.
 Broader caller-context evidence and untyped variadic-tail proofs remain open.
 
+
+## NO_CLASS arguments and results
+
+Can a GNU empty record keep its logical C prototype while consuming no native
+argument or result register? The existing ABI classifier already returns no
+INTEGER words for this case. The verifier nevertheless initialized a register
+for the logical argument and rejected the non-void result type.
+
+The existing stack fixture, module and production compiler run in KVM using
+Linux 7.1.8+ #16 at the canonical build path, SHA256
+`4d8ad667b44e30f57492bd86870779ed430a2b6b430394ef8ce0c1bbec2a984b`.
+The LLVM BPF backend binary is unchanged from the setup above. Inputs are
+`/workspaces/VERIFIER-inputs/build/empty-abi-inputs`; raw evidence is
+`results/verifier-empty-abi/`. Baseline `before/` used the preceding #14 image.
+An initial host probe omitted production x86 lowering and stopped at the
+backend's target/data-layout check; that setup failure is not an ABI defect.
+With production lowering, actual emitted BTF retains the empty argument and
+empty result types.
+
+The kernel now uses the existing native ABI plan to omit nonexistent argument
+registers from initialization and call checking. A result with no ABI words
+requires no return register and grants none to a caller. The native kfunc
+model accepts a classified empty record while marking the model unsuitable
+for fixed tracing adapters. Logical BTF types remain intact; there is no new
+classifier, code generation adapter, runtime check or verifier exemption.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Empty-only argument reads an absent R1 | Baseline wrongly accepts; corrected image rejects | `before/native-entry-stack/entry_empty_untyped_register.verifier.gz`, `second/native-entry-stack/entry_empty_untyped_register.verifier.gz` |
+| Empty result with no R0 value | Baseline rejects; corrected image accepts | `before/native-entry-stack/entry_empty_result.verifier.gz`, `second/native-entry-stack/entry_empty_result.verifier.gz` |
+| Logical BTF arguments/results and existing compiler entry controls | Pass | `unit-compiler.log` |
+| Empty argument followed by an actual word, omitted empty argument at a global call, and ignored empty result | Pass | `second/native-entry-stack/controls.csv.gz` |
+| Read of R0 after an empty result, or missing input register in the callee | Reject | `second/native-entry-stack/controls.csv.gz` |
+| Native C, direct component and typed callx execute empty-argument/result bodies, restore native fallback, and retain earlier ABI/context controls | Real KVM pass; new bodies and both caller routes verified | `kvm-second.log`, `second/native-entry-stack/` |
+
+The first candidate image #15 passed the direct empty-argument entry but
+stopped at the native kfunc model's `malformed void argument` diagnostic before
+reaching the empty-result execution. Its raw output remains in `first/` and
+`kvm-first.log`; it is not final execution evidence. Invalid register-read
+controls are load-only and never execute. Empty-result execution is observed
+through its real output-pointer write; the native fallback performs no write.
+
+This fixes NO_CLASS register initialization and result checking, using the
+existing x86 INTEGER/MEMORY implementation. It establishes neither arbitrary
+pointer-result ownership nor typed variadic-tail storage, and adds no source
+lifetime or whole-image proof. The single call-boundary task remains open.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
@@ -294,5 +341,5 @@ F8 work was run for this step.
 The original C function can be the checked and directly published component
 entry. The focused executions establish the tested argument/result forms and
 call routes while preserving rejection of unproved return and storage facts.
-The same call-boundary task continues with native context-record propagation
-and typed variadic-tail contracts.
+The same call-boundary task continues with broader actual native caller-context
+evidence, pointer-result contracts and typed variadic-tail contracts.

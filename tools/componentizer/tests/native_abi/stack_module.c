@@ -47,10 +47,14 @@ noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f
 EXPORT_SYMBOL_GPL(compiled_va_unused);
 EXPORT_SYMBOL_GPL(compiled_va_gp);
 EXPORT_SYMBOL_GPL(compiled_va_stack);
+noinline __used word compiled_empty_argument(struct abi_empty empty,word x) {return 0;}
+noinline __used struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x) {return (struct abi_empty){};}
+EXPORT_SYMBOL_GPL(compiled_empty_argument);
+EXPORT_SYMBOL_GPL(compiled_empty_result);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_empty_argument,compiled_empty_result
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -59,7 +63,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_rollback,(unsigned long)compiled_sret,
  (unsigned long)compiled_pairarg,(unsigned long)compiled_packed,
  (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer,
- (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack
+ (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack,
+ (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -149,6 +154,12 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   word (*fn)(word,word,word,word,word,word,word,word,...)=(void *)entry;
   request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10);break;
  }
+ case 14: {
+  word (*fn)(struct abi_empty,word)=(void *)entry;request.result=fn((struct abi_empty){},x);break;
+ }
+ case 15: {
+  struct abi_empty (*fn)(word *,word)=(void *)entry;word value=0;fn(&value,x);request.result=value;break;
+ }
  }
  error = copy_to_user((void __user *)address, &request, sizeof(request)) ? -EFAULT : 0;
 out:
@@ -171,6 +182,8 @@ BTF_ID_FLAGS(func,compiled_pointer)
 BTF_ID_FLAGS(func,compiled_va_unused)
 BTF_ID_FLAGS(func,compiled_va_gp)
 BTF_ID_FLAGS(func,compiled_va_stack)
+BTF_ID_FLAGS(func,compiled_empty_argument)
+BTF_ID_FLAGS(func,compiled_empty_result)
 BTF_ID_FLAGS(func,native_stack_alignment)
 BTF_ID_FLAGS(func,native_sleep_value,KF_SLEEPABLE)
 BTF_ID_FLAGS(func,stack_operations_get)

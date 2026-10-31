@@ -51,7 +51,7 @@ def test_native_varargs_backend(tmp_path, native):
         from tests.toolchain import ROOT, WORK, libbpf
         compiled = compile_trusted([dict(ir=str(lowered), function=name,
             target=name, tier='auto') for name in ['native_va_sum', 'native_va_six',
-            'native_va_eight', 'native_va_unused', 'native_va_mixed']], tmp_path/'entries',
+            'native_va_eight', 'native_va_unused', 'native_va_mixed', 'native_empty_argument', 'native_empty_result']], tmp_path/'entries',
             driver=build('whole_kernel/batch_driver.cpp'), codegen=codegen)
         check = tmp_path/'prototype.c'
         check.write_text('''#include <assert.h>
@@ -70,6 +70,15 @@ int main(int argc,char **argv) {
   for(unsigned j=0;j<named[i];j++)assert(args[j].type);
   assert(btf_kind(btf__type_by_id(btf,args[0].type))==(i==4?BTF_KIND_PTR:BTF_KIND_INT));
  }
+ int arg=btf__find_by_name_kind(btf,"native_empty_argument",BTF_KIND_FUNC);
+ int ret=btf__find_by_name_kind(btf,"native_empty_result",BTF_KIND_FUNC);assert(arg>0&&ret>0);
+ const struct btf_type *ap=btf__type_by_id(btf,btf__type_by_id(btf,arg)->type);
+ const struct btf_type *rp=btf__type_by_id(btf,btf__type_by_id(btf,ret)->type);
+ assert(btf_vlen(ap)==2&&btf_vlen(rp)==2);
+ const struct btf_type *empty=btf__type_by_id(btf,btf_params(ap)[0].type);
+ assert(btf_kind(empty)==BTF_KIND_STRUCT&&empty->size==0&&btf_vlen(empty)==0);
+ empty=btf__type_by_id(btf,rp->type);
+ assert(btf_kind(empty)==BTF_KIND_STRUCT&&empty->size==0&&btf_vlen(empty)==0);
  btf__free(btf);return 0;
 }
 ''')
