@@ -88,10 +88,9 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK, MEASURE and TEST. Tempor
 | CLEANUP | Delivered the shared compiler/image pipeline and approved removals; focused unit and KVM controls pass. [PoC](../experiments/cleanup/analysis.md). Historical archives await the operator's proposal decision. |
 | LINK | Automatic late binding from BTF with per-view mappings and holder publication, without added entries; then L5 layout changes from derived users, populations and lifetimes |
 | MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
-| TEST (standing) | Tests continuously: one KVM function check per needed function, run when changes affect it; the full make test when needed; the function table in /workspaces/.agent-state/full-test/functions.md; unit tests at most 300 |
+| TEST (standing) | Runs affected KVM function and focused checks after pushed changes, and the full make test when needed under the shared lock. Maintains /workspaces/.agent-state/full-test/functions.md and sends failures to their owning lanes. The 270-test host keep proposal awaits TESTCLEAN-KEEP approval in TEST/review/. Function-check evidence is in experiments/testclean/. |
 | AOTDEMO | On a booting AOT image, two containers over shared data run different versions of one component at once, then switch and roll back; the KVM test goes to TEST |
 | UNITS | Per-function compilation units from the LTO IR, parallel workers within the memory rule, and a content cache reused across runs and rungs (P9); extends the existing driver |
 | AUDIT | Code, tools and procedures that do not match the design and cause failures, slowdowns or confusion: candidates approved by the coordinator, then fixed |
 | REVIEW (dir OM1, contributor, local-small) | Reviews each pushed commit against the design and AGENTS.md; writes candidates for the coordinator; never commits |
 | TRIAGE (dir OM2, contributor, local-large) | Triages each failed central full test to the commit that caused it; never commits |
-| TESTCLEAN | Real KVM function checks and the proposed 270-item host keep set; unit deletion awaits TESTCLEAN-KEEP approval. IMAGE owns missing rung compile/load recipes and AOT images; SECTION owns stale full-link constant-pool inputs. Current evidence is in experiments/testclean/. |

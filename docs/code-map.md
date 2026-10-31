@@ -6,6 +6,20 @@ The compiler exposes one driver; evaluation exposes one command with subcommands
 
 The data flow is: configured Linux source → compiler driver and LLVM passes → component objects → libbpf load and upstream verifier/JIT → live entry link or AOT image. Evaluation calls these same modules, boots through the guest package and compares workload outputs.
 
+The standing TEST agent selects affected checks from this mapping. Exact test
+names and the shared `function_check` marker are in [testing.md](testing.md).
+
+| Needed function | Modules whose changes affect its function check |
+|---|---|
+| Compile per rung | `tools/compiler.py`, `tools/componentizer/driver.py`, `tools/componentizer/whole_kernel/compile_source.py`, source extraction and lowering passes, `runtime/link/pipeline.py` |
+| Verification | Upstream verifier/JIT and libbpf in `kernel/`, source contract passes in `tools/componentizer/scope/`, `runtime/link/context_contract.py`, component preparation |
+| AOT boot per rung | `tools/aot/build.py`, `tools/aot/rung.py`, rung configuration files, `tools/eval/whole_image/image_workloads.py`, `tools/kvm_guest/` |
+| Full-configuration AOT link and boot | `tools/aot/link.py`, `tools/aot/ld.py`, `tools/aot/place_sections.py`, `tools/aot/native_sections.py`, source section metadata and the normal Kbuild link |
+| Runtime path | `runtime/link/image.py`, `runtime/link/pipeline.py`, the shared runtime component library, upstream entry-replacement links |
+| Live replacement and rollback | `runtime/link/components.py`, the shared runtime component library, epoch and migration modules, upstream publication/restoration and code retirement |
+| Per-scope versions | `tools/componentizer/binding_domains.cpp`, binding discovery, `runtime/link/` binding clients, upstream rule/view mappings and object/task binding points |
+| Performance baseline | `tools/eval/whole_image/image_workloads.py`, guest workload timing and low-level workload controls, `tools/kvm_guest/` |
+
 The per-file [inventory](../experiments/onecode/modules.csv) also records interfaces, direct static callers and duplicate candidates. Tables include source files, headers, scripts, test controls, registries and fixtures under tools/, runtime/, kernel/kernel/ebpfos/ and tests/, plus the root test/build entry points. Generated headers and fixture copies are labelled as inputs. A shared include or a distinct analysis stage is not itself a duplicate implementation. Static caller discovery does not establish that a retained command is still used.
 
 Each area has a short description followed by its module table. Tables are collapsed to keep the relationships visible.

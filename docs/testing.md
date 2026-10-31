@@ -58,7 +58,7 @@ milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 ## Function checks
 
 Select the real-image checks with the `function_check` marker through the
-existing runner. The TESTCLEAN input configuration is
+existing runner. The shared function-check input configuration is
 [experiments/testclean/config.json](../experiments/testclean/config.json).
 Missing compile-to-load recipes and missing AOT images are failures to complete
 the requested function check; a fixture or a saved receipt cannot replace them.
@@ -70,7 +70,7 @@ EBPFOS_PTVIEW_INPUTS=/workspaces/ptview-inputs \
 EBPFOS_PTVIEW_IMAGE=/workspaces/ptview-inputs/bzImage \
 make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
   KERNEL_IMAGE=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage \
-  GUEST_CONFIG=/workspaces/TESTCLEAN-inputs/guest-cases.json
+  GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
 ```
 
 The guest configuration maps `tools/aot` to
@@ -91,5 +91,15 @@ do not replace a missing rung with another configuration.
 
 The proposed host keep set maps every pytest item and lit case to its mechanism
 in [experiments/testclean/keep.csv](../experiments/testclean/keep.csv).
-Removal requires coordinator approval of `TESTCLEAN-KEEP` in the lane review
-file. All KVM function tests and helper code used by retained tests remain.
+Removal requires coordinator approval of `TESTCLEAN-KEEP` in
+`/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`; the proposed
+`keep.csv` and `candidates.csv` are beside it. All KVM function tests and
+helper code used by retained tests remain.
+
+TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
+and its exit status in `<UTC timestamp>.rc`. The latest result of each function
+is in `/workspaces/.agent-state/full-test/functions.md`, including the tested
+commit, time, failing case and evidence limits. Focused host checks do not
+replace a function's last KVM result. The existing Makefile lock serializes
+TEST's function checks, focused checks and full suite. A full suite runs when
+a change affects many modules or a schedule item finishes.

@@ -4,10 +4,12 @@
 workloads, and which host tests are needed to guard their mechanisms within
 the operator's limit of 300 pytest items plus lit cases?
 
-**State.** The function-check pass is complete, with the failures below.
-Host-test deletion remains pending coordinator approval of `TESTCLEAN-KEEP`.
-The 270-test keep proposal is not an achieved reduction. No STOP file has been
-written while that work remains.
+**State.** TEST is now the standing test agent; it continues without a STOP
+file. The initial function-check pass has the failures below. Host-test
+deletion remains pending coordinator approval of `TESTCLEAN-KEEP` in
+`/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`. The proposed
+`keep.csv` and `candidates.csv` are in that same review directory. The
+270-test keep proposal is not an achieved reduction.
 
 **Setup.** The existing `make kvm-test` selects `function_check` tests. No
 measurement command runs and no kernel coverage totals are reported. The
@@ -84,3 +86,29 @@ the stated scope. Per-rung compile/load and boot checks remain incomplete,
 and the full configured relink fails on retired scratch inputs. IMAGE and
 SECTION have concrete failure evidence. The unit cleanup and its after-time
 remain unfinished until coordinator approval and central validation.
+
+Standing TEST reran the function checks at HEAD `a8fa35d5ac` with shared drafts
+present. The same missing-input failures remain, and a newly added AOTDEMO
+scope test skips without its supplied inputs; no AOT container result is
+claimed for that skip. The fresh log and exit status are
+`/workspaces/.agent-state/full-test/20261031T182344Z.log` and `.rc`.
+The eight-function status table is
+`/workspaces/.agent-state/full-test/functions.md`. IMAGE/RUNG1 received the
+missing recipe/image and retired full-link-input failures with rerun commands,
+and its existing `resume.sh` entry point was invoked. A causative production
+commit for missing artifacts was not established; introducing a check in
+`4481122551` does not establish a compiler regression.
+
+Focused publication checks for the new upstream-integration change found
+`PublicationGitTests::test_dirty_divergence_keeps_pending_receipt_and_remote`
+expecting a refusal for non-overlapping dirty histories. The pre-`258f63913f`
+implementation already fails that assertion; loading the pre-`ea3520f674`
+implementation makes it pass. The intervening AUDIT integration change
+permits this merge while preserving drafts. This is a stale expectation,
+without evidence of an unsafe merge. The active COMPILER/ASM lane received
+the failure, attribution and rerun command; TEST did not change its code.
+Raw focused and attribution logs are retained under
+`results/test-standing-setup/` and the central timestamp log directory. KVM
+function verdicts are unchanged by these host diagnostics. A broad suite
+remains for the repaired shared checkout, rather than repeating a full suite
+while this known assertion is still unresolved.

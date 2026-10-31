@@ -27,3 +27,28 @@ testclean-live-continuous,runtime.tests.test_aot_live_kvm::test_source_live_repl
 central-before,make test,failed: 3 pytest failures; lit passed,approximately 2520 (09:38–10:20 UTC; minute-resolution log),/workspaces/.agent-state/full-test/20261031T0938Z.log,
 testclean-functions,"focused host: test_rung, test_build_scripts, test_image_workloads",13 passed; guest items deselected,61.77,results/testclean-functions/focused-host.log,
 testclean-functions,final focused rung host checks,7 passed; guest items deselected,55.86,results/testclean-functions/final-rung-host.log,
+test-20261031T182344Z,runtime.tests.test_aot_live_kvm::test_source_live_replace[native],pass,6.066,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_aot_live_kvm::test_source_live_replace[runtime-view],pass,4.220,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-entry],pass,4.149,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_aot_live_kvm::test_source_live_replace[aot-view],pass,4.177,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_default_scope_compiler_kvm::test_default_scope_compiler,pass,4.045,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_image_canary_kvm::test_per_scope_versions_on_aot_image,skipped,0.001,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_ptview_kvm::test_ptview[native],pass,4.017,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,runtime.tests.test_ptview_kvm::test_ptview[views],pass,4.360,results/test-20261031T182344Z/junit.xml,
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[1],fail,0.002,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[2],fail,0.002,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[3],fail,0.001,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[4],fail,0.001,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[5],fail,0.002,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_source_compiles_and_loads[6],fail,0.001,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[1],fail,2.628,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[2],fail,4.635,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[3],fail,4.642,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[4],fail,4.644,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[5],fail,4.692,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_rung_aot_boot_matches_native[6],fail,2.695,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_full_configuration_aot_boot,fail,1.437,results/test-20261031T182344Z/junit.xml,IMAGE
+test-20261031T182344Z,tools.aot.test_rung::test_native_aot_performance_baseline,pass,10.647,results/test-20261031T182344Z/junit.xml,
+test-20261031T182613Z,focused publication and owned-row controls,1 failed; 26 passed,8.73,/workspaces/.agent-state/full-test/20261031T182613Z.log,COMPILER: attribution under investigation
+test-20261031T182710Z,publication dirty-divergence assertion with pre-258f63913f implementation,fail,2.46,results/test-standing-setup/20261031T182710Z.log,COMPILER (original change AUDIT ea3520f674)
+test-20261031T182732Z,publication dirty-divergence assertion with pre-ea3520f674 implementation,pass,2.34,results/test-standing-setup/20261031T182732Z.log,
