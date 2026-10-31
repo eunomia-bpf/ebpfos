@@ -50,12 +50,20 @@ def test_native_entry_context_keeps_trust_and_helper_restrictions(tmp_path):
     """Exercise the real cold checker; the companion KVM test runs source code."""
     from tests.toolchain import ROOT, WORK, libbpf
     libbpf()
+    # Keep the cold checker and native-entry predicate on their real headers.
+    include = tmp_path/'linux'
+    include.mkdir()
+    (include/'bpf_native_abi.h').symlink_to(ROOT/'kernel/include/linux/bpf_native_abi.h')
     source = tmp_path/'context.c'
     source.write_text(r'''
 #include <linux/bpf.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <assert.h>
+typedef __u32 u32;
+typedef __u8 u8;
+typedef __s8 s8;
+#define MAX_BPF_FUNC_ARGS 12
 #define GFP_KERNEL 0
 #define BPF_TAIL_CALL 0xf0
 #define ARRAY_SIZE(a) (sizeof(a)/sizeof((a)[0]))
@@ -67,10 +75,12 @@ struct bpf_prog;
 struct bpf_prog_aux {
  struct bpf_prog **func; unsigned int func_cnt,real_func_cnt;
  bool exception_boundary,requires_rcu,tail_call_reachable,exception_cb,trusted_kernel;
+ bool ebpfos_component,native_frame;
  void *priv_stack_ptr;
 };
 struct bpf_prog {struct bpf_prog_aux *aux; struct bpf_insn *insnsi;
- unsigned int len; bool jited; void (*bpf_func)(void);};
+ unsigned int len; bool jited; void (*bpf_func)(void);
+ enum bpf_prog_type type; enum bpf_attach_type expected_attach_type;};
 struct bpf_func_proto {void (*func)(void);};
 static const struct bpf_func_proto *bpf_base_func_proto(enum bpf_func_id id, struct bpf_prog *p) {return NULL;}
 static bool bpf_pseudo_func(const struct bpf_insn *p) {
@@ -93,10 +103,19 @@ int main(void) {
  assert(!entry_context(&parent,(unsigned long)body));source_aux.requires_rcu=false;
  source.len=2;assert(!entry_context(&parent,(unsigned long)body));source.len=1;
  insns[0].src_reg=15;assert(!entry_context(&parent,(unsigned long)body));
+ insns[0].src_reg=BPF_PSEUDO_NATIVE_SEQ;
+ /* A native component is itself func_info[0], with no diagnostic caller. */
+ struct bpf_prog *direct[]={&source};
+ source_aux=(struct bpf_prog_aux){.func=direct,.func_cnt=1,.real_func_cnt=1,
+  .trusted_kernel=true,.ebpfos_component=true,.native_frame=true};
+ source.type=BPF_PROG_TYPE_TRACING;source.expected_attach_type=BPF_TRACE_REPLACE;
+ assert(entry_context(&source,(unsigned long)body));
+ assert(!entry_context_pure(&source,(unsigned long)body));
+ source_aux.trusted_kernel=false;assert(!entry_context(&source,(unsigned long)body));
  return 0;
 }
 ''')
     binary = tmp_path/'context'
-    subprocess.run(['clang-18','-O2','-I'+str(WORK/'uapi'),'-I'+str(ROOT),
+    subprocess.run(['clang-18','-O2','-I'+str(tmp_path),'-I'+str(WORK/'uapi'),'-I'+str(ROOT),
                     source,'-o',binary],check=True)
     subprocess.run([binary],check=True)

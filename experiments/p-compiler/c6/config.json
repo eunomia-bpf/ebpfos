@@ -242,5 +242,16 @@
     "result": "Complete KVM admission/JIT export; actual load outcome classes trusted and verified, no native JIT refusal or transport failure.",
     "limits": "Full link subsequently fails on unresolved __aot_pool_configured_* symbols. No completed AOT image, full workload parity or coverage claim.",
     "link_raw": "results/section/full-link-dynamic-callee.log"
+  },
+  "native_entry_context_fixture": {
+    "problem": "Central native-context fixture omits the real native ABI header after direct-entry integration.",
+    "before": "/workspaces/.agent-state/full-test/20261031T0538Z.log",
+    "unit_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_native_sequence_format.py",
+    "unit_raw": "results/asm/native-entry-context-fixture-unit.log",
+    "kvm_command": "python3 -m tools.aot.native_sequence_probe --inputs /workspaces/asm-inputs/transport --image /workspaces/asm-inputs/transport/alignstack.bzImage --output results/asm/native-entry-context-fixture-kvm --compiler /workspaces/asm-inputs/build/bpf-codegen",
+    "kvm_raw": "results/asm/native-entry-context-fixture-kvm",
+    "kernel_identity": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026",
+    "compiler_identity": "Existing modified upstream LLVM18.1.3 BPF target built in /workspaces/asm-inputs/build; current shared prepared producer, not a clean source snapshot.",
+    "limits": "Production code unchanged. Direct-entry trust checking is a host unit; the KVM run exercises the retained legacy native-sequence control, not a new direct-entry KVM proof."
   }
 }

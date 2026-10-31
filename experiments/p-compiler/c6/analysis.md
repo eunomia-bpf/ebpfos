@@ -676,3 +676,29 @@ the native comparison in `results/asm/aligned-frame-goto-kvm/`.
 Explicit `alignstack` statements now also match native with the existing frame
 contract in `results/asm/alignstack-contract-kvm/`; omitting the contract still
 reaches the intended JIT rejection.
+
+The October 31 central run exposed a regression in the native-context unit
+fixture: the real cold checker now includes `linux/bpf_native_abi.h`, but the
+fixture supplied neither that header nor the fields its predicate reads.
+Can this fixture exercise the current checker and both entry forms while
+retaining the trusted-only restriction? The fixture now includes the real ABI
+header through a temporary include link, supplies its existing kernel type
+stubs, and exercises both the legacy subprogram and direct `func_info[0]`
+entry. Native assembly still fails the pure-binding and untrusted checks.
+No production compiler, checker or kernel behavior changes.
+
+| Control | Result | Raw evidence |
+|---|---|---|
+| Central native-context fixture before repair | Compile failure: native ABI header missing | `/workspaces/.agent-state/full-test/20261031T0538Z.log` |
+| Object format and real cold-checker fixture after repair | Pass, including direct trusted entry and untrusted/pure rejection | `results/asm/native-entry-context-fixture-unit.log` |
+| Existing KVM native-sequence differential control | Native effects match trusted JIT; object loading, module execution and unload succeed | `results/asm/native-entry-context-fixture-kvm/` |
+
+The KVM run reuses the retained #10 control guest (Linux 7.1.8+, October 30
+14:56:54 UTC), native fixture module and loader. The existing modified LLVM
+18.1.3 backend emits its assembly inputs. This is the legacy trusted sequence
+execution control; the newly exercised direct-entry cold checker is a host
+unit and is not promoted to a new direct-entry KVM proof. These prepared inputs
+are not a clean source snapshot. The repair restores the central fixture's
+real-header dependency and preserves its trust checks; it makes no coverage
+or whole-image claim. Commands are in `config.json`, with verdicts in
+`driver-results.csv`.

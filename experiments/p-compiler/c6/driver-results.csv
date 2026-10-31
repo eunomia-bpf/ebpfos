@@ -2049,3 +2049,5 @@ utc,test,observation,raw
 2026-10-31T01:46:14.067995+00:00,missing native frame,processed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0,results/asm/jump-table-integration-aot-kvm
 2026-10-31T01:46:14.068000+00:00,missing native frame,,results/asm/jump-table-integration-aot-kvm
 2026-10-31T03:16:33+00:00,supplied matching-source KVM export,SECTION 1acab26b2b: complete actual KVM admission/JIT export; trusted/verified outcomes and no native JIT refusal. Full link separately fails on unresolved constant-pool symbols; no full-image boot or coverage claim.,results/section/dynamic-callee-source-export;results/section/dynamic-callee-export-outcomes.log;results/section/full-link-dynamic-callee.log
+2026-10-31T07:02:22.504808+00:00,native context fixture,focused units pass; real native-entry header and both entry forms; pure/untrusted rejection retained,results/asm/native-entry-context-fixture-unit.log
+2026-10-31T07:02:22.504808+00:00,native sequence KVM,trusted JIT/native effects agree; object loader and module/check/unload statuses successful,results/asm/native-entry-context-fixture-kvm
