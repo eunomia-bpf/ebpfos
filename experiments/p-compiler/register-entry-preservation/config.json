@@ -18,5 +18,11 @@
     "ASM_FILE_LIFTER=/workspaces/asm-inputs/build/register-entry/lift python3 -m unittest tools.componentizer.plan.test_asm_files",
     "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_census.py::test_register_entry_and_callable_view_keep_distinct_contracts"
   ],
-  "baseline_reproduce": "ASM_FILE_BATCH_BUILD=/workspaces/asm-inputs/build/register-entry/baseline python3 -m unittest tools.componentizer.plan.test_asm_file_batch.AssemblyBatch.test_sectioned_register_calls_and_unchanged_result_projection"
+  "baseline_reproduce": "ASM_FILE_BATCH_BUILD=/workspaces/asm-inputs/build/register-entry/baseline python3 -m unittest tools.componentizer.plan.test_asm_file_batch.AssemblyBatch.test_sectioned_register_calls_and_unchanged_result_projection",
+  "staging_retirement": "results/asm/register-entry-preservation-staging-retirement.json",
+  "retired_staging": [
+    "/workspaces/asm-inputs/build/register-entry/kvm",
+    "/workspaces/asm-inputs/build/register-entry/kvm-final"
+  ],
+  "retained_fixture": "/workspaces/asm-inputs/build/register-entry/kvm-checked"
 }

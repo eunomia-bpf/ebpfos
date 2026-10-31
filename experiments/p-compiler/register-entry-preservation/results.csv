@@ -7,3 +7,4 @@ aot-package,pass,results/asm/register-entry-preservation-package-unit.log,Existi
 old-exporter-kvm,setup mismatch,results/asm/register-entry-preservation-kvm.log,Older detached exporter treats expected JIT refusal as fatal
 matching-export-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/export/run/objects/objects.csv.gz,Trusted C caller/view; original entry actual JIT errno 95 remains
 linked-execution-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/execution/run/,Native and linked JIT caller compare all fixture bytes and returns
+superseded-staging,retired,results/asm/register-entry-preservation-staging-retirement.json,"After report/extract publication; final fixture, pinned tools and all raw results retained"

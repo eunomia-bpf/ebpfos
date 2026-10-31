@@ -77,3 +77,9 @@ its C-callable view. Both lifter entry points share that rule, and the finite
 KVM comparison preserves the existing compiled-call behavior and genuine JIT
 refusal. The next step is upstream JIT support for the retained original
 register convention, with its complete machine-state obligations.
+
+After the source change and this report/extract were pushed in `2ceb0948a2`,
+the superseded `register-entry/kvm` and `register-entry/kvm-final` test staging
+was retired. The checked fixture inputs, current pinned tools, negative-control
+plugin reference and every raw result remain retained. Receipt:
+`results/asm/register-entry-preservation-staging-retirement.json`.
