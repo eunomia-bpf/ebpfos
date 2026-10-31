@@ -124,6 +124,11 @@ GNU integer `common ?: fallback` binds the condition and selected true value to 
 read/call/update result cells retain its one evaluation; true-arm conversions
 remain explicit. The same common value binds its CFG condition. Pointer-valued
 and other opaque expressions retain their previous unresolved treatment.
+Integer GNU statement expressions forward Clang's selected final prvalue,
+including its trailing-null-statement rules, through the existing conversion
+and captured scalar cells. Cleanup calls and lifetime ends keep their CFG
+positions after capture; no post-cleanup storage reread substitutes for the
+result. Pointer-valued statement expressions remain unresolved.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates

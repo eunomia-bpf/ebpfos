@@ -69,6 +69,12 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
    return J::Object{{"root","cast"},{"type",type(c,cast->getType())},{"operand",value(c,cast->getSubExpr(),owner)}};
   }
  const Expr *e=expression->IgnoreParenImpCasts();
+ if(auto *statement=dyn_cast<StmtExpr>(e);statement && e->isPRValue() && e->getType()->isIntegerType())
+  if(auto *result=dyn_cast_or_null<Expr>(statement->getSubStmt()->getStmtExprResult());
+     result && result->isPRValue() && result->getType()->isIntegerType())
+   // The CFG already captures the final read/call/update before scope-exit
+   // cleanup and lifetime ends. Reuse that value, never reread its storage.
+   return J::Object{{"root","cast"},{"type",type(c,e->getType())},{"operand",value(c,result,owner)}};
  J::Object out{{"type",type(c,e->getType())}};
  Expr::EvalResult evaluated;
  if(e->getType()->isIntegerType() && e->EvaluateAsInt(evaluated,c)) {

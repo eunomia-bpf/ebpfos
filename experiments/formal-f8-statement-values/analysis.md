@@ -1,0 +1,28 @@
+# Integer statement expression results through scope exit
+
+Question: can a GNU integer statement expression retain its final value through cleanup and local lifetime end, without rereading storage that cleanup changed or ended?
+
+The source CFG already records the final integer load before cleanup and lifetime end, but the statement expression itself remains an unknown value. `before.log` reproduces `stmt_value_restore` rejecting with `return obligations differ`. Its first new positive stops the baseline; it does not check every later control. `before-cause.json` extracts the retained baseline's final load, cleanup call, local lifetime end and outer restore argument for the cleanup case. The outer argument is an unbound `StmtExpr` despite the earlier captured load.
+
+The existing `derived_source_cfg.h::value` now uses Clang's `getStmtExprResult()` for integer prvalue statement expressions whose selected result is also an integer prvalue. The existing cast representation retains the statement result's actual type. Final loads, calls and updates already identify captured scalar cells; cleanup calls and lifetime ends remain in their actual CFG positions. No local storage is reread after cleanup and no effect is composed again. Clang's API also preserves its treatment of trailing null statements. Pointer-valued expressions and unsupported final expressions retain their existing unresolved treatment. No new evaluator, interpreter, module, tool, pipeline, KOperation, runtime wrapper or ordinary executable call is added.
+
+The existing IRQ fixture covers local values, trailing null statements, repeated macro invocations, helper returns, postfix results and `_BitInt(10)` precision. A cleanup helper clears the local and restores IRQ-off after its final read; the outer restore still receives the captured pre-cleanup value and preserves original IRQ. A final zero after an earlier assignment rejects the enabled assertion, as does narrowing away the IF bit. Unknown arithmetic retains incompatible returns. Sleep in the statement body still rejects in atomic context. An unavailable cleanup callback remains unresolved with no certificate, and a pointer-valued statement expression gains no resource certificate. Existing aliases, atomic effects, cleanup ordering, recorded entry contexts and resource lifetime invalidations remain in the focused checks.
+
+Setup: LLVM/Clang 18, the existing production source-package build command and retained derived-obligations consumer from the preceding production build. One lane build directory is `/workspaces/VERIFIER-inputs/build`; tools are replaced in place. Real x86-64 KVM uses the existing 2048 MiB guest package and retained Linux 7.1.8+ #5 `/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`, SHA256 `0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306`. Existing shared-source/configuration limitations remain those of the context-domain report. Fixture kind and sleepability remain explicit assumptions.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline statement expression restore | Expected return-obligation rejection, 2.67 s | `before.log`, `before-cause.json` |
+| Existing production source package | Pass | `build-source.log` |
+| Final focused source/context units | Pass, 22.39 s | `unit.log` |
+| Final real KVM IRQ/resource metadata checks | Pass, 19.52 s | `kvm.log`, `kvm/` |
+
+Raw output remains under `results/verifier-f8-statement-values`. Initial `setup-old-fixture.log` ran unchanged fixtures after a preparation assertion stopped the edit; it is not evidence for the new baseline. The corrected fixture then produced `before.log`. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, plus guest checker sources/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-statement-value-inputs`. Ordinary/observed LLVM equality passes. There were no superseded extra lane build directories to remove and no raw results were deleted. Final focused units and KVM checks completed before commit.
+
+KVM executes the unchanged C metadata checker only. No source/native/BPF IRQ, cleanup, lock or scalar-update body, physical flags instruction, privileged CLI/STI, AOT execution or new eBPF verifier endpoint executes here. Absence of a certificate for unknown cleanup and pointer results is a host source assertion, not unsafe guest-body execution. There is no kernel/gitlink, runtime checker, verifier/JIT, tier, budget or compiler-lowering change.
+
+Limits: faithful Clang final-value/CFG binding, captured-read correspondence, complete source/Native effects, private scalar storage and alias proofs, and MC/codegen correspondence remain premises. The existing immediate-STI model does not prove instruction-shadow behavior. Pointer results, C++ object destruction, unsupported values and independent resource-flow feasibility remain conservative. Retaining a copied scalar past local lifetime end supplies no object lifetime, reference/token ownership, write authority, general relational entry contract, full F8 proof or whole-image gain. Graph cost is unmeasured. Producer comparisons require consistent regeneration. No Lean run/new theorem, full suite, census, readback, audit or coverage measurement is claimed.
+
+Priority check: no new verifier class or assigned central failure is available. MEASURE's matrix compilation remains active with retained native32 inputs; whole-image program-context parity remains MEASURE-owned.
+
+Conclusion: supported integer statement expressions now retain the actual final captured value through scope exit. Cleanup mutations, sleep effects, unknown callbacks and pointer results remain visible under the unchanged checker.

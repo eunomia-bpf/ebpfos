@@ -940,6 +940,7 @@ void conditional_global(struct owner *unused) { hold(condition ? &global_guard :
 struct raw_spinlock *return_conditional(struct owner *p) { return condition ? &p->guard : &(*p).guard; }
 void conditional_return(struct owner *p) { hold(return_conditional(p)); drop(&p->guard); }
 void conditional_owner(struct owner *p) { hold(&(condition ? p : p)->guard); drop(&p->guard); }
+void statement_pointer(struct owner *p) { hold(({ &p->guard; })); drop(&p->guard); }
 void conditional_gnu_pointer(struct owner *p) { hold(&p->guard ?: &p->guard); drop(&p->guard); }
 void conditional_ambiguous(struct owner *p) { hold(condition ? &p->guard : &p->other); drop(&p->guard); }
 extern int conditional_opaque(void);
@@ -955,7 +956,7 @@ struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); v
 const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap, readonly_slot_pair, readonly_slot_cleanup, readonly_slot_forward, mutable_slot_cleanup, volatile_slot_cleanup, escaping_slot_cleanup, cast_slot, loaded_pointer, assumed_loaded, readonly_slot_alias, readonly_slot_assumption, missing_slot_assumption, readonly_slot_loop, readonly_slot_early, skipped_slot, changed_slot_cleanup, global_read_slot, copied_pointer_slot, readonly_slot_same_object, readonly_slot_different, readonly_slot_second, conditional_slot_cleanup, atomic_slot_cleanup };
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
-const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .global_f=conditional_gnu_pointer, .member_loaded=conditional_unbound_member };
+const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .global_f=conditional_gnu_pointer, .global_g=statement_pointer, .member_loaded=conditional_unbound_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -1063,7 +1064,7 @@ def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contr
                  'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
                  'return_incomplete', 'return_unavailable', 'return_unknown_effect', 'return_unbound_member',
                  'return_parameter_storage_caller', 'return_pointer_storage_caller',
-                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied', 'conditional_gnu_pointer']:
+                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied', 'conditional_gnu_pointer', 'statement_pointer']:
         assert not rows[name]['certificates'], name
     library = tmp_path/'return-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
@@ -1635,6 +1636,21 @@ void cleanup_clear(unsigned long *slot) { *slot=0; restore_value(*slot); }
 unsigned long cleanup_return_changed(void) { unsigned long flags __attribute__((cleanup(cleanup_clear)))=saved_off(); return flags; }
 void cleanup_changed_return_caller(void) { unsigned long flags=cleanup_return_changed(); asm volatile("cli" ::: "memory"); restore_value(flags); }
 void cleanup_clobber(void) { unsigned long flags __attribute__((cleanup(cleanup_clear)))=saved_off(); }
+#define STMT_FLAGS() ({ unsigned long flags=saved_off(); flags; })
+void stmt_value_restore(void) { restore_value(({ unsigned long flags=saved_off(); flags; })); }
+void stmt_value_null_tail(void) { restore_value(({ unsigned long flags=saved_off(); flags;;; })); }
+void stmt_value_macro(void) { restore_value(STMT_FLAGS()); restore_value(STMT_FLAGS()); }
+unsigned long stmt_flags(void) { return ({ unsigned long flags=saved_off(); flags; }); }
+void stmt_value_return(void) { restore_value(stmt_flags()); }
+void stmt_value_cleanup(void) { restore_value(({ unsigned long flags __attribute__((cleanup(cleanup_clear)))=saved_off(); flags; })); }
+void stmt_value_postfix(void) { unsigned long flags=saved_off() & 512; restore_value(({ flags++; })); }
+void stmt_value_precision(void) { restore_value(({ unsigned _BitInt(10) flags=saved_off(); flags; })); }
+void stmt_value_sleep(void) { saved_off(); restore_value(({ might_sleep(); 0UL; })); }
+void stmt_value_unknown(void) { saved_off(); restore_value(({ long flags=loop_condition; flags+0; })); }
+void stmt_value_narrowed(void) { restore_value(({ unsigned char flags=saved_off(); flags; })); lockdep_assert_irqs_enabled(); }
+void stmt_value_last(void) { unsigned long flags=saved_off(); restore_value(({ flags=512; flags=0; flags; })); lockdep_assert_irqs_enabled(); }
+void stmt_value_opaque(void) { restore_value(({ unsigned slot __attribute__((cleanup(cleanup_opaque)))=0; saved_off(); })); }
+
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
 struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
@@ -1647,6 +1663,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations stmt_value_operations = { .a=stmt_value_restore, .b=stmt_value_null_tail, .c=stmt_value_macro, .d=stmt_value_return, .f=stmt_value_cleanup, .g=stmt_value_postfix, .h=stmt_value_precision, .i=stmt_value_sleep, .j=stmt_value_unknown, .k=stmt_value_narrowed, .l=stmt_value_opaque, .m=stmt_value_last };
 const struct file_operations gnu_value_operations = { .a=gnu_value_restore, .b=gnu_value_local, .c=gnu_value_postfix, .d=gnu_value_once, .f=gnu_value_false_mutation, .g=gnu_value_precision, .h=gnu_value_unknown, .i=gnu_value_narrowed, .j=gnu_value_unsupported, .k=gnu_value_sleep };
 const struct file_operations ternary_value_operations = { .a=ternary_value_restore, .b=ternary_value_local, .c=ternary_value_sequenced, .d=ternary_value_private, .f=ternary_value_precision, .g=ternary_value_boolean, .h=ternary_value_common, .i=ternary_value_unknown, .j=ternary_value_narrowed, .k=ternary_value_signed_conversion, .l=ternary_value_unsupported };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
@@ -1674,6 +1691,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'stmt_value_sleep', 'stmt_value_unknown', 'stmt_value_narrowed', 'stmt_value_last']
     names += ['gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision', 'gnu_value_unknown', 'gnu_value_narrowed', 'gnu_value_unsupported', 'gnu_value_sleep']
     names += ['ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
               'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common', 'ternary_value_unknown',
@@ -1710,6 +1728,12 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label.startswith('stmt_value_sleep-'):
+            rejected[label] = 'sleep in atomic context'
+        elif label.startswith('stmt_value_unknown-'):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('stmt_value_narrowed-', 'stmt_value_last-')):
+            rejected[label] = 'interrupts must be enabled'
         elif label == 'gnu_value_sleep-off':
             rejected[label] = 'sleep in atomic context'
         elif label.startswith(('gnu_value_unknown-', 'gnu_value_unsupported-')):
@@ -1820,7 +1844,8 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
                  'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop',
                  'ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
                  'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common',
-                 'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision']:
+                 'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision',
+                 'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)
@@ -2087,6 +2112,7 @@ def test_source_cleanup_calls_preserve_scope_exit_order(source_irq_flag_reads, t
             admit(library, c)
             assert c['functions'][0]['after']['irq_disabled'] is True, name
     assert not rows['cleanup_unknown']['complete'] and not rows['cleanup_unknown']['certificates']
+    assert not rows['stmt_value_opaque']['certificates']
 
 
 def test_source_capability_objects_and_addresses_share_identity(source_alias_contracts, tmp_path):

@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline-statement-result,expected-return-obligations-differ,2.67,results/verifier-f8-statement-values/before.log
+production-source-build,pass,,results/verifier-f8-statement-values/build-source.log
+final-focused-unit,pass,22.39,results/verifier-f8-statement-values/unit.log
+final-focused-kvm-metadata,pass,19.52,results/verifier-f8-statement-values/kvm.log

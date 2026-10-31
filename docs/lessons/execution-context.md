@@ -572,7 +572,14 @@ the CFG condition through that same relation. The
 [GNU conditional controls](../../experiments/formal-f8-gnu-conditionals/analysis.md)
 check a side-effecting call, postfix result, fallback mutation and sleep;
 pointer-valued opaque operands remain unresolved. Serializing a common fact
-must neither compose another call nor repeat a source update.
+must neither compose another call nor repeat a source update. Integer statement
+expressions have a separate final-value binding: use Clang's
+`getStmtExprResult()` and the existing captured read/call/update cell, including
+trailing null statements. Cleanup can mutate or end the local storage after
+that value is captured; forwarding the local cell would lose or change the
+result. The [statement-result controls](../../experiments/formal-f8-statement-values/analysis.md)
+retain that order and keep unknown cleanup, sleep effects and pointer results
+unresolved or rejected under the existing checker.
 
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage
