@@ -22,4 +22,4 @@ The existing IRQ driver also checks raw/braced pseudo-clobbers, architectural-re
 The compiler control does not execute privileged CLI/STI instructions. The certificate controls establish the runtime metadata check, not a new kernel verifier proof. An early editing error matched a forward declaration and was corrected before validation; an initial adapter read the already-retargeted triple and was corrected to describe the actual decoder mode. Neither failed version was committed. No runtime instruction or coverage measurement was added.
 
 ## Conclusion
-The three approved duplicate predicates are replaced by shared implementations, alongside the existing empty-template predicate.
+The host/source predicates are replaced by shared implementations, alongside the existing empty-template predicate. The remaining pseudo-clobber caller inside native-sequences.patch is handed to COMPILER with its register/backend work; see ../review-handoff/handoff.csv. REVIEW-015 is not claimed fully fixed until that caller is migrated.

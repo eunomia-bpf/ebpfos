@@ -14,3 +14,22 @@ REVIEW-006,delivered,AUDIT,3a2ea8c344,experiments/audit/review-006/analysis.md
 REVIEW-007,delivered,AUDIT,06a10f54ee,experiments/audit/review-007/analysis.md
 REVIEW-010,delivered,AUDIT,6728977455,experiments/audit/review-010/analysis.md
 REVIEW-008,withdrawn; no change,coordinator,operator message; OM1/review/rejected.csv,Finished experiment inventory remains unchanged
+REVIEW-013,delivered,AUDIT,77744267a1,experiments/audit/review-013/analysis.md
+REVIEW-014,handed over; not fixed,COMPILER,operator permits handover,experiments/audit/review-handoff/handoff.csv
+REVIEW-015,host/source delivered; backend caller handed over,AUDIT/COMPILER,81f812260e,experiments/audit/review-asm/analysis.md; experiments/audit/review-handoff/handoff.csv
+REVIEW-016,handed over; not fixed,LINK,shared source-identity/static-root work remains uncommitted,experiments/audit/review-handoff/handoff.csv
+REVIEW-018,handed over; not fixed,COMPILER,shared backend register-description group,experiments/audit/review-handoff/handoff.csv
+REVIEW-019,handed over; not fixed,VERIFIER,cold export/call-boundary identity,experiments/audit/review-handoff/handoff.csv
+REVIEW-020,delivered,AUDIT,7b4722088b,experiments/audit/review-source/analysis.md
+REVIEW-021,delivered,AUDIT,cb97997473,experiments/audit/review-loaders/analysis.md
+REVIEW-022,handed over; not fixed,COMPILER,same register-description group as REVIEW-018,experiments/audit/review-handoff/handoff.csv
+REVIEW-023,delivered,AUDIT,3f69762421,experiments/audit/review-023/analysis.md
+REVIEW-024,handed over; not fixed,VERIFIER,existing call-boundary module,experiments/audit/review-handoff/handoff.csv
+REVIEW-026,delivered,AUDIT,81f812260e,experiments/audit/review-asm/analysis.md
+REVIEW-027,delivered,AUDIT,cb97997473,experiments/audit/review-loaders/analysis.md
+REVIEW-028,delivered,AUDIT,81f812260e,experiments/audit/review-asm/analysis.md
+REVIEW-029,delivered,AUDIT,7b4722088b,experiments/audit/review-source/analysis.md
+REVIEW-030,delivered,AUDIT,768e4ff2e2,experiments/audit/review-030/analysis.md
+REVIEW-031,assigned by operator,VERIFIER,latest operator message,experiments/audit/review-handoff/handoff.csv
+REVIEW-032,assigned by operator,VERIFIER,latest operator message,experiments/audit/review-handoff/handoff.csv
+REVIEW-033,delivered,AUDIT,99c86c5aac,experiments/audit/review-033/analysis.md

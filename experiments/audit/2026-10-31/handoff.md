@@ -15,3 +15,21 @@ AUDIT-011 is now fixed. The coordinator clarified that its own commits leave thi
 The newly assigned REVIEW-006, REVIEW-007 and REVIEW-010 are fixed, with focused unit and KVM evidence in their linked disposition rows. REVIEW-008 is withdrawn; no inventory change was made.
 
 UNITS retains AUDIT-004 and AUDIT-009 under the explicit review disposition. No additional confirmed design mismatch was established by the follow-up inspection. Current coverage remains exclusively MEASURE's responsibility.
+
+
+The later approved duplicate-implementation batch is recorded in disposition.csv.
+Shared compiler-input selection, schedule completion intake, host/source assembly
+predicates, source context/value predicates, loader section/view decisions,
+extracted native declarations and pool labels are pushed with focused unit and
+real KVM evidence in their linked PoC reports. Existing host tests were extended;
+no new host test item or coverage command was added.
+
+The remaining approved work is handed over in
+[review-handoff/handoff.csv](../review-handoff/handoff.csv), with named owners,
+concrete paths and focused validation. COMPILER owns the register map/description
+changes and the final pseudo-clobber caller inside its LLVM patch. LINK owns the
+source identity consolidation alongside its uncommitted source/static-root files.
+VERIFIER owns cold export identity and the repeated operations publication
+check, plus REVIEW-031/032 as explicitly assigned. REVIEW-015 is only partly
+fixed until that LLVM caller is migrated; the handover does not claim it fixed.
+These handovers leave no unassigned approved AUDIT item.
