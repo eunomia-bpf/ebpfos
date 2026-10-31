@@ -1358,3 +1358,7 @@ Recorded 2026-10-31.
 
 Recorded 2026-10-31 in docs/paper-milestones.md: the five criteria for a paper claim, and milestones M1 to M7. M2's verified-share threshold is still for the operator to set.
 
+> (four proposed use cases) 你要让 assistant 给出反例. 这些都不够有趣 也不 novel
+
+Recorded 2026-10-31. The USECASE temporary agent looks for counterexamples to the four proposed use cases and proposes new ones that survive them, in experiments/usecases/analysis.md.
+
