@@ -700,3 +700,5 @@ guest launcher now enables JIT symbols in the initial namespace before the
 Native, Source and peer workloads create their contexts. The original failure
 is retained separately; the final worker trace and rollback pass in KVM. This
 repairs test setup and supplies no verifier context proof.
+
+The [Native result lifetime control](../../experiments/v-linking/l9/native-return-lifetime/analysis.md) shows why an empty Native descriptor is not evidence that no code address escaped. A typed function-pointer result can remain in an object after the returning frame drains; the old descriptor retired and its provider unloaded. Reuse the existing BTF function-pointer resolver during code retirement. The corrected control keeps the private callback callable after rollback while its scalar peer retires. This conservative result-type rule supplies neither complete Native escape analysis nor automatic release on object close.

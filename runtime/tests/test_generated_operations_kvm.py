@@ -13,6 +13,35 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
+def test_native_return_lifetime(request,tmp_path):
+    supplied=os.environ.get('RT_NATIVE_RETURN_INPUTS')
+    if not supplied:pytest.skip('set RT_NATIVE_RETURN_INPUTS to Native return-lifetime controls')
+    inputs=Path(supplied);image=request.config.getoption('--kernel-image')
+    output=request.config.getoption('--guest-results');assert image and output
+    before=os.environ.get('RT_NATIVE_RETURN_EXPECT_RETIRED')=='1'
+    launch='''/bin/busybox insmod /fixture.ko
+/bin/busybox insmod /provider.ko
+'''+('export RT_NATIVE_RETURN_EXPECT_RETIRED=1\n' if before else '')+'''/controller --native-returns > /output/controller.stdout 2> /output/controller.stderr
+rc=$?; echo "$rc" > /output/controller.rc
+/bin/busybox rmmod operations_entry_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+echo "$?" > /output/rmmod.rc
+exit "$rc"
+'''
+    memory=subprocess.check_output(['free','-g'],text=True)
+    assert int(memory.splitlines()[1].split()[-1])>=6
+    guest(tmp_path,output,image,{name:inputs/name for name in ['fixture.ko','provider.ko','controller']},
+          launch,'native_returns',memory_mib=2048,timeout_seconds=120,retire_staging=True)
+    def read(name):return gzip.decompress((output/'native_returns'/(name+'.gz')).read_bytes()).decode()
+    assert read('controller.rc').strip()=='0',read('controller.stderr')
+    assert read('rmmod.rc').strip()=='0',read('rmmod.stderr')
+    rows=list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert rows and all(r['passed']=='1' for r in rows)
+    assert {'return_selected_callback','return_scalar_retired','return_pointer_still_stored','return_new_native',
+            'return_before_provider_unloaded' if before else 'return_provider_retained'} <= {r['check'] for r in rows}
+    if not before:assert 'return_after_detach_callable' in {r['check'] for r in rows}
+
+
+@pytest.mark.guest
 @pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'ambiguous_holders', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
     variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'ambiguous_holders':'RT_AMBIGUOUS_HOLDER_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')

@@ -78,6 +78,17 @@ long v_ops_other(long value) __asm__("v_ops_native_other");
 #define ORIGINAL_STEP 30
 #define ORIGINAL_OTHER 40
 #endif
+#ifdef V_OPS_NATIVE_RETURN
+typedef long (*v_returned_method)(long);
+static __attribute__((__noinline__,optnone)) long returned_method(long value)
+{ return value+ORIGINAL_STEP; }
+BODY v_returned_method v_ops_make_callback(void)
+{
+ v_returned_method method=returned_method;
+ asm volatile("" : "+r"(method));
+ return method;
+}
+#endif
 #ifdef V_OPS_PRIVATE_STEP
 #define STEP_BODY static __attribute__((__noinline__,optnone))
 #elif defined(V_OPS_WEAK_STEP)
@@ -236,6 +247,9 @@ static TABLE_CONST struct v_operations v_ops_callbacks TABLE_NAME = {.step=v_ops
 BTF_ID_LIST_SINGLE(v_ops_type, struct, v_operations)
 static u32 live_type;
 struct object {
+#ifdef V_OPS_NATIVE_RETURN
+ v_returned_method returned;
+#endif
 #if defined(V_OPS_NO_OWNER)
 #elif defined(V_OPS_RESERVE)
  struct ebpfos_operations_owner *owner;
@@ -344,6 +358,11 @@ static const struct v_linux_work_operations v_linux_work_factory
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_NATIVE_RETURN
+ if(number==0x419) {object->returned=v_ops_make_callback();return object->returned(7);}
+ if(number==0x41a)return (long)object->returned;
+ if(number==0x41b)return object->returned?object->returned(7):-ENOENT;
+#endif
 #ifdef V_OPS_PRIVATE_STEP
  if (number == 0x402) return object->methods == ORIGINAL_METHODS;
 #endif

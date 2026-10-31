@@ -329,3 +329,58 @@ int main(void)
     subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',
                     '-I'+str(root/'kernel/tools/include'),source,'-o',tmp_path/'text-ownership'],check=True)
     subprocess.run([tmp_path/'text-ownership'],check=True)
+
+
+def test_native_code_results_outlive_the_returning_frame(tmp_path):
+    root=Path(__file__).resolve().parents[2]
+    lifetime=(root/'kernel/kernel/ebpfos/function_lifetime.h').read_text()
+    start=lifetime.index('static inline bool ebpfos_program_addresses(')
+    implementation=lifetime[start:lifetime.index('static inline int ebpfos_code_quiescent(',start)]
+    btf=(root/'kernel/kernel/bpf/btf.c').read_text()
+    start=btf.index('const struct btf_type *btf_type_skip_modifiers(')
+    helpers=btf[start:btf.index('/* Types that act only as a source',start)]
+    source=r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+typedef unsigned u32;
+enum {VOID,FUNC,PROTO,PTR,TYPEDEF,CONST,INT};
+struct btf_type {unsigned kind,type;};
+struct btf {struct btf_type types[9];};
+static const struct btf_type *btf_type_by_id(const struct btf *b,u32 id)
+{return id<9?&b->types[id]:NULL;}
+static bool btf_type_is_modifier(const struct btf_type *t)
+{return t&&(t->kind==TYPEDEF||t->kind==CONST);}
+static bool btf_type_is_func(const struct btf_type *t) {return t&&t->kind==FUNC;}
+static bool btf_type_is_func_proto(const struct btf_type *t) {return t&&t->kind==PROTO;}
+static bool btf_type_is_ptr(const struct btf_type *t) {return t&&t->kind==PTR;}
+#define BPF_PROG_TYPE_NATIVE 1
+struct bpf_insn {bool pseudo;};
+struct bpf_prog;
+struct bpf_prog_aux {void *mod;struct btf *attach_btf;u32 attach_btf_id,func_cnt;struct bpf_prog **func;};
+struct bpf_prog {unsigned type,len;struct bpf_prog_aux *aux;struct bpf_insn insnsi[2];};
+static bool bpf_pseudo_func(const struct bpf_insn *i) {return i->pseudo;}
+'''+helpers+implementation+r'''
+int main(void)
+{
+ struct btf b={.types={{VOID,0},{FUNC,2},{PROTO,3},{TYPEDEF,4},
+  {CONST,5},{PTR,6},{PROTO,7},{INT,0},{PTR,7}}};
+ struct bpf_prog_aux aux={.mod=&b,.attach_btf=&b,.attach_btf_id=1};
+ struct bpf_prog p={.type=BPF_PROG_TYPE_NATIVE,.aux=&aux};
+ assert(ebpfos_program_addresses(&p));
+ b.types[2].type=7;assert(!ebpfos_program_addresses(&p));
+ b.types[2].type=8;assert(!ebpfos_program_addresses(&p));
+ b.types[2].type=0;assert(!ebpfos_program_addresses(&p));
+ b.types[2].type=3;aux.mod=NULL;assert(!ebpfos_program_addresses(&p));
+ aux.mod=&b;p.type=2;assert(!ebpfos_program_addresses(&p));
+ p.len=1;p.insnsi[0].pseudo=true;assert(ebpfos_program_addresses(&p));
+ p.len=0;struct bpf_prog child={.aux=&aux,.len=1,.insnsi={{true}}};
+ struct bpf_prog *functions[]={&child};aux.func=functions;aux.func_cnt=1;
+ assert(ebpfos_program_addresses(&p));
+ assert(!ebpfos_program_addresses(NULL));
+}
+'''
+    control=tmp_path/'code-results.c';control.write_text(source)
+    subprocess.run(['clang-18','-O2','-std=gnu11','-Wall','-Wextra','-Werror',control,'-o',tmp_path/'code-results'],check=True)
+    subprocess.run([tmp_path/'code-results'],check=True)

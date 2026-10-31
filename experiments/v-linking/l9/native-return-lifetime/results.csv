@@ -1,0 +1,6 @@
+control,verdict,seconds,evidence
+native-caller-constant-folded-input,invalid-lifetime-input,10.29,results/autobind-l9/native-return-lifetime/before-kvm.log
+old-kernel-typed-callback,premature-descriptor-retirement-and-provider-unload,10.40,results/autobind-l9/native-return-lifetime/before-opaque-kvm.log
+lifetime-and-upstream-BTF-unit,pass,0.25,results/autobind-l9/native-return-lifetime/unit.log
+patched-kernel-stored-callback,retained-and-callable-after-detach,9.97,results/autobind-l9/native-return-lifetime/final-kvm.log
+real-subsystem-regression,pass,12.93,results/autobind-l9/native-return-lifetime/real-path-regression.log

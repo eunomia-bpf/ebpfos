@@ -296,6 +296,58 @@ static void linux_work(void)
   int status;check("linux_work_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
  }
 }
+static void native_returns(void)
+{
+ struct btf *base=btf__load_vmlinux_btf(),*source=NULL,*provider=NULL;
+ check("return_base",!libbpf_get_error(base));
+ int target_source=rt_btf_source_open("operations_entry_fixture",base,&source);
+ int version_source=rt_btf_source_open("operations_peer_fixture",base,&provider);
+ check("return_providers",target_source>=0&&version_source>=0);
+ const char *names[]={"v_ops_make_callback","v_ops_step"};
+ uint32_t targets[2],ids[2];int programs[2];
+ for(unsigned i=0;i<2;++i) {
+  int target=btf__find_by_name_kind(source,names[i],BTF_KIND_FUNC);
+  int version=btf__find_by_name_kind(provider,names[i],BTF_KIND_FUNC);
+  check("return_function",target>0&&version>0);targets[i]=target;
+  programs[i]=rt_native_program_load(version_source,version,"return_version");
+  check("return_native_load",programs[i]>=0);
+  struct bpf_prog_info info={};uint32_t size=sizeof(info);
+  check("return_native_info",!bpf_prog_get_info_by_fd(programs[i],&info,&size));ids[i]=info.id;
+ }
+ close(version_source);btf__free(provider);btf__free(source);btf__free(base);
+ int object_fd=object();check("return_native_baseline",ioctl(object_fd,0x419,0)==37);
+ long original=ioctl(object_fd,0x41a,0);check("return_original_address",original!=0);
+ int links[2];
+ for(unsigned i=0;i<2;++i) {
+  links[i]=rt_entry_link_create(target_source,&targets[i],&programs[i],1);
+  check("return_publication",links[i]>=0);
+ }
+ close(target_source);
+ check("return_selected_callback",ioctl(object_fd,0x419,0)==337);
+ long escaped=ioctl(object_fd,0x41a,0);check("return_private_address",escaped&&escaped!=original);
+ for(unsigned i=0;i<2;++i) {check("return_detach",!bpf_link_detach(links[i]));close(links[i]);}
+ close(programs[0]);close(programs[1]);
+ int scalar=-1;
+ for(unsigned attempt=0;attempt<200;++attempt) {
+  scalar=bpf_prog_get_fd_by_id(ids[1]);
+  if(scalar<0&&errno==ENOENT)break;
+  if(scalar>=0)close(scalar);
+  usleep(10000);
+ }
+ check("return_scalar_retired",scalar<0&&errno==ENOENT);
+ int retained=bpf_prog_get_fd_by_id(ids[0]);
+ int before=getenv("RT_NATIVE_RETURN_EXPECT_RETIRED")!=NULL;
+ check(before?"return_before_retired":"return_callback_retained",before?retained<0:retained>=0);
+ if(!before)check("return_after_detach_callable",ioctl(object_fd,0x41b,0)==337);
+ if(retained>=0)close(retained);
+ check("return_pointer_still_stored",ioctl(object_fd,0x41a,0)==escaped);
+ int fresh=object();check("return_new_native",ioctl(fresh,0x419,0)==37);close(fresh);
+ int removed=syscall(SYS_delete_module,"operations_peer_fixture",O_NONBLOCK);
+ check(before?"return_before_provider_unloaded":"return_provider_retained",
+  before?removed==0:removed<0&&(errno==EWOULDBLOCK||errno==EBUSY));
+ /* Never invoke that pointer after the old kernel may have freed its code. */
+ close(object_fd);
+}
 static void section_observe(int fd,long left,long right)
 {
  long observed_left=ioctl(fd,0x410,0),observed_right=ioctl(fd,0x411,0);
@@ -667,6 +719,7 @@ int main(int argc,char **argv) {
   fclose(checks);return 0;
  }
  if(argc==2&&!strcmp(argv[1],"--linux-work")) {linux_work();fclose(checks);return 0;}
+ if(argc==2&&!strcmp(argv[1],"--native-returns")) {native_returns();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--section-observe")) {
   int fd=object();
 #ifdef V_STORAGE_PRIVATE_METHOD
