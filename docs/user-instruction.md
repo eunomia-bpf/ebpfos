@@ -1303,3 +1303,11 @@ Recorded 2026-10-31 in shared-data.md, AGENTS.md and changes.md.
 Operator, 2026-10-31 (workspace disk pressure):
 
 > Workspace disk is at 86% (limit 85%) and node will is near its trim threshold. Remove superseded build outputs and caches in your own directories now: keep only what the current run uses and what committed analyses cite. UNITS: the unit cache should replace per-rung builds, not add to them. Then continue.
+
+> 算了别用 contributor local large 了先
+
+Recorded 2026-10-31. The REVIEW contributor lane on local-large is stopped. TRIAGE stays on local-small.
+
+> 让 REVIEW 换成 local-small 接着跑
+
+Recorded 2026-10-31. REVIEW resumed on local-small from its last reviewed commit.
