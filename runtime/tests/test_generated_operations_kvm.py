@@ -19,6 +19,9 @@ def test_generated_operations(request,tmp_path,mode):
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
+    selected_values=inputs/'selected-values.json'
+    selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
+                                  if selected_values.exists() else (337,449))
     assert image and raw
     if mode!='objects':raw=raw/mode
     raw.mkdir(parents=True,exist_ok=True)
@@ -30,7 +33,10 @@ def test_generated_operations(request,tmp_path,mode):
     inherited_provider=mode=='inherited_table_views'
     syscall_table=mode in ('syscall_table_views','inherited_table_views')
     initializer_view=mode in ('initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views')
-    data_mapping=mode in ('mapping','storage_identity','section_storage','linux_work_view') or initializer_view or syscall_holder
+    # Image publication also uses the default per-view data mapping. Every
+    # cgroup table case needs the same CPU and PTI setup as explicit mappings.
+    scoped_image=mode in ('image','callbacks','contexts','prototypes','unions','nulls','preparation')
+    data_mapping=mode in ('mapping','storage_identity','section_storage','linux_work_view') or initializer_view or syscall_holder or scoped_image
     initializer=mode in ('initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views')
     deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views','syscall_holders')
     if deferred:
@@ -213,6 +219,7 @@ echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','linux_work':'','linux_work_view':'','section_storage':'--section-storage','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+    launch=launch.replace('--observe 337 449 ',f'--observe {selected_step} {selected_other} ')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True,
           extra_qemu_args=('-cpu','host,pcid=off,la57=off') if data_mapping else (),
@@ -351,10 +358,10 @@ exit "$module_rc"
             assert 'loaded\t' in read(attempt+'.stdout') and 'linked\t' not in read(attempt+'.stdout')
             assert not (raw/'run'/(attempt+'-workload.gz')).exists()
         log=read('controller.stdout')
-        assert 'loaded\tv_ops_step\tverified\t' in log
-        assert 'loaded\tv_ops_other\tverified\t' in log
+        for target in {line.split('\t')[2] for line in (inputs/'image/image.tsv').read_text().splitlines()}:
+            assert f'loaded\t{target}\tverified\t' in log
         assert 'linked\t0\n' in log and 'restored\t0\n' in log
-        assert 'observed,337,449\n' in log
+        assert f'observed,{selected_step},{selected_other}\n' in log
         return
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))));assert checks and all(c['passed']=='1'for c in checks)
     if writable:

@@ -163,9 +163,15 @@ struct callback_holder {
  struct v_operations methods[2];
 #endif
 };
+#ifdef V_OPS_INTEGER_INITIALIZER
+#define HOLDER_METHODS .words={(unsigned long)v_ops_step,(unsigned long)v_ops_other, \
+                              (unsigned long)v_ops_step,(unsigned long)v_ops_other}
+#else
+#define HOLDER_METHODS .methods={ORIGINAL_PAIR,ORIGINAL_PAIR}
+#endif
 static TABLE_CONST struct callback_holder v_ops_callbacks[2] TABLE_NAME = {
- {.tag=11,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}},
- {.tag=22,.methods={ORIGINAL_PAIR,ORIGINAL_PAIR}}
+ {.tag=11,HOLDER_METHODS},
+ {.tag=22,HOLDER_METHODS}
 };
 #define ORIGINAL_METHODS (&v_ops_callbacks[1].methods[1])
 #else

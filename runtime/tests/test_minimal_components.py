@@ -414,3 +414,62 @@ def test_configured_callers_keep_same_named_native_owners_in_their_units(tmp_pat
     assert holders==({'operations:first_ops','operations:second_ops'} if inline_change else {'operations:first_ops'})
     ir=subprocess.check_output(['llvm-dis-18',catalog['source_ir'],'-o','-'],text=True)
     assert (', 99' in ir)==inline_change
+
+
+@pytest.mark.parametrize('integer_initializer', [False, True])
+def test_union_integer_callback_initializers_keep_the_same_holders(tmp_path, integer_initializer):
+    source=tmp_path/'callbacks.c'
+    source.write_text('''
+    typedef long (*method)(long);
+    __attribute__((noinline)) long first(long x) {return x+7;}
+    __attribute__((noinline)) long second(long x) {return x+9;}
+    union methods {struct {method first,second;} callbacks;unsigned long words[2];};
+    const union methods methods __attribute__((used))={
+    #ifdef INTEGER_INITIALIZER
+      .words={(unsigned long)first,(unsigned long)second}
+    #else
+      .callbacks={first,second}
+    #endif
+    };
+    #ifndef SOURCE_IR
+    int main(void) {return methods.callbacks.first(7)!=14 || methods.callbacks.second(7)!=16;}
+    #endif
+    ''')
+    flags=['clang-18','-O1','-g',*(['-DINTEGER_INITIALIZER'] if integer_initializer else [])]
+    subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    ir=subprocess.check_output(['llvm-dis-18',tmp_path/'source.bc','-o','-'],text=True)
+    assert ('ptrtoint (ptr @first to i64)' in ir)==integer_initializer
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components','--per-view-change','first']))
+    holder=next(c for c in catalog['components'] if c['id']=='operations:methods')
+    assert holder['members']==holder['entry_points']==['first']
+    assert not holder['entry_bindings'] and holder['replaceable']
+    assert [{key:binding[key] for key in ('table','slot','function','bit_offset')}
+            for binding in holder['bindings']]==[
+        dict(table='methods',slot='callbacks.first',function='first',bit_offset=0)]
+
+
+def test_untyped_integer_addresses_keep_their_original_caller_holders(tmp_path):
+    source=tmp_path/'addresses.c'
+    source.write_text('''
+    typedef long (*method)(long);
+    __attribute__((noinline)) static long member(long x) {return x+7;}
+    static const unsigned long address __attribute__((used))=(unsigned long)member;
+    __attribute__((noinline)) long caller(long x) {
+      return ((method)*(volatile const unsigned long *)&address)(x);
+    }
+    #ifndef SOURCE_IR
+    int main(void) {return caller(7)!=14;}
+    #endif
+    ''')
+    flags=['clang-18','-O1','-g']
+    subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components','--per-view-change','member']))
+    assert not any(c['kind']=='operations' for c in catalog['components'])
+    caller=next(c for c in catalog['components'] if c['id']=='function:caller')
+    assert caller['private_members']==['member']

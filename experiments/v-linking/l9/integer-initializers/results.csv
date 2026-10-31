@@ -1,0 +1,12 @@
+control,result,evidence
+Previous reader pointer initializer,pass,results/autobind-l9/integer-initializers/before-unit.log
+Previous reader integer initializer,missing operations holder,results/autobind-l9/integer-initializers/before-unit.log
+Typed initializer ordinary integer callers and existing table controls,pass,results/autobind-l9/integer-initializers/final-module-unit.log
+Readonly mapping safety host control,pass,results/autobind-l9/integer-initializers/mapping-unit.log
+Initial standalone Native coordinates,lookup failure before publication,results/autobind-l9/integer-initializers/image-kvm
+Initial shared packaging attempt,metadata assertion retained,results/autobind-l9/integer-initializers/module-package-failure-inputs.zip
+Uncommitted direct-root convention with retained kernel,load/publication mismatch; no successful publication,results/autobind-l9/integer-initializers/module-image-kvm
+Compatible actual-module preparation,emitted,results/autobind-l9/integer-initializers/compatible-final-preparation.log
+Source field update Native peer method and rollback,verified; pass,results/autobind-l9/integer-initializers/compatible-image-kvm/image/run
+Invalid and conflicting field publication,no workload; Native retained,results/autobind-l9/integer-initializers/compatible-image-kvm/image/run
+Existing default selected-result fixture,pass,results/autobind-l9/integer-initializers/default-image-kvm/image/run

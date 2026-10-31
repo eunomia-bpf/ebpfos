@@ -50,6 +50,7 @@ struct Table {
  StructType *type;
  Names methods, barriers;
  std::map<uint64_t,Function *> callbacks;
+ json::Array shapes;
 };
 
 class Tables {
@@ -311,9 +312,27 @@ public:
    auto *record = dyn_cast<StructType>(global.getValueType());
    if (!global.hasInitializer() || !global.getValueType()->isSized() ||
        (!types.empty() && !types.count(typeName(record)))) continue;
-   Table table{&global, record, {}, {}, {}};
+   Table table{&global, record, {}, {}, {}, {}};
+   // Reuse the declared callback cells for both initializer interpretation
+   // and the final bindings. An integer address without a callable field is
+   // ordinary data and must retain its original caller propagation.
+   SmallVector<DIGlobalVariableExpression *,2> debug;
+   global.getDebugInfo(debug);
+   for(auto *expression:debug) {
+    auto slots=ebpfos::SourceBindings::slots(expression->getVariable()->getType());
+    for(auto &slot:slots)table.shapes.push_back(std::move(slot));
+   }
    std::function<void(Constant *,uint64_t)> visit = [&](Constant *value,uint64_t offset) {
-    if (auto *function = dyn_cast<Function>(value->stripPointerCastsAndAliases())) {
+    Value *address=value;
+    // A C union can initialize a callback's bytes through an integer member.
+    // Keep a complete pointer-width conversion, not numeric address guesses
+    // or arithmetic. Source/BTF field paths still supply the callable type.
+    if(auto *expression=dyn_cast<ConstantExpr>(value))
+     if(expression->getOpcode()==Instruction::PtrToInt &&
+        value->getType()->getIntegerBitWidth()==layout.getPointerTypeSizeInBits(expression->getOperand(0)->getType()) &&
+        !ebpfos::SourceBindings::callbackPaths(table.shapes,offset).empty())
+      address=expression->getOperand(0);
+    if (auto *function = dyn_cast<Function>(address->stripPointerCastsAndAliases())) {
      table.callbacks[offset] = function;table.methods.insert(function->getName().str());return;
     }
     if (auto *aggregate = dyn_cast<ConstantStruct>(value)) {
@@ -366,17 +385,10 @@ public:
    for (auto &barrier : table.barriers) barriers.push_back(barrier);
    // Source debug paths identify callback cells. LLVM's physical aggregate
    // indices are not C/BTF field names, particularly for arrays and unions.
-   SmallVector<DIGlobalVariableExpression *,2> debug;
-   table.global->getDebugInfo(debug);
-   json::Array shapes;
-   for (auto *expression : debug) {
-    auto slots = ebpfos::SourceBindings::slots(expression->getVariable()->getType());
-    for (auto &slot : slots) shapes.push_back(std::move(slot));
-   }
    json::Array bindings,exactDefinitions;bool complete = true;
    for (auto &[offset,function] : table.callbacks) {
     if(function->hasExactDefinition())exactDefinitions.push_back(function->getName().str());
-    auto paths = ebpfos::SourceBindings::callbackPaths(shapes,offset);
+    auto paths = ebpfos::SourceBindings::callbackPaths(table.shapes,offset);
     if (paths.empty()) complete = false;
     for (auto &path : paths)
      bindings.push_back(json::Object{{"slot",path},{"function",function->getName().str()},{"bit_offset",offset}});

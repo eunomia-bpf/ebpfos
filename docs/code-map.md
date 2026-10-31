@@ -60,7 +60,7 @@ tools/compiler.py enters componentizer/driver.py. Each area registers its comman
 | native_linkage_metadata.h | [tools/componentizer/native_linkage_metadata.h](../tools/componentizer/native_linkage_metadata.h) | Shared native linkage metadata definitions for componentizer. |
 | native_sections.h | [tools/componentizer/native_sections.h](../tools/componentizer/native_sections.h) | Shared native sections definitions for componentizer. |
 | operations_owners.cpp | [tools/componentizer/operations_owners.cpp](../tools/componentizer/operations_owners.cpp) | Shared immutable table objects keep their address. Entry binding is local to that object only when no other owner or caller can reach the function. |
-| operations_tables.cpp | [tools/componentizer/operations_tables.cpp](../tools/componentizer/operations_tables.cpp) | Derive callback paths, physical bit offsets and immutable storage/exact-definition facts through shared source types; retain optional table-copy analysis. |
+| operations_tables.cpp | [tools/componentizer/operations_tables.cpp](../tools/componentizer/operations_tables.cpp) | Derive callback paths and physical bit offsets through shared source types, including pointer-width integer union initializers at declared callable fields; retain storage and optional table-copy analysis. |
 | program_storage.h | [tools/componentizer/program_storage.h](../tools/componentizer/program_storage.h) | Shared program storage definitions for componentizer. |
 | scalar_storage_expression.h | [tools/componentizer/scalar_storage_expression.h](../tools/componentizer/scalar_storage_expression.h) | Shared scalar storage expression definitions for componentizer. |
 | side_storage.h | [tools/componentizer/side_storage.h](../tools/componentizer/side_storage.h) | Shared side storage definitions for componentizer. |
@@ -3167,7 +3167,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | object_side_fixture.c | [runtime/tests/object_side_fixture.c](../runtime/tests/object_side_fixture.c) | Test input for tests: object side fixture. |
 | operations_composition_check.c | [runtime/tests/operations_composition_check.c](../runtime/tests/operations_composition_check.c) | Implement operations composition check in tests. |
 | operations_entry_check.c | [runtime/tests/operations_entry_check.c](../runtime/tests/operations_entry_check.c) | Implement operations entry check in tests. |
-| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Test input for tests: operations entry fixture. |
+| operations_entry_fixture.c | [runtime/tests/operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) | Source-built object and callback-holder controls, including equivalent integer union initializers; not Linux-source admissions. |
 | operations_storage_fixture.h | [runtime/tests/operations_storage_fixture.h](../runtime/tests/operations_storage_fixture.h) | Shared callback-storage input with identical local ELF names in separate source units. |
 | operations_storage_left.c | [runtime/tests/operations_storage_left.c](../runtime/tests/operations_storage_left.c) | Instantiate the left storage fixture through the shared header. |
 | operations_storage_right.c | [runtime/tests/operations_storage_right.c](../runtime/tests/operations_storage_right.c) | Instantiate the right storage fixture through the shared header. |
@@ -3270,7 +3270,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_field_range_compiler_kvm.py | [runtime/tests/test_field_range_compiler_kvm.py](../runtime/tests/test_field_range_compiler_kvm.py) | Check whole-source range emission before adding its verifier consumer. |
 | test_field_range_kvm.py | [runtime/tests/test_field_range_kvm.py](../runtime/tests/test_field_range_kvm.py) | Check range reads and preservation at scalar, nested and opaque writes. |
 | test_field_range_native_kvm.py | [runtime/tests/test_field_range_native_kvm.py](../runtime/tests/test_field_range_native_kvm.py) | Use a production-emitted field fact on an actual native module object. |
-| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise generated table bindings, retained objects and original Source work callbacks with namespace peers; prepare global JIT tracing before namespace creation. |
+| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise generated tables and original Source work callbacks; share per-view setup across cgroup images and check configured selected values and emitted targets. |
 | test_global_scalar_layout.py | [runtime/tests/test_global_scalar_layout.py](../runtime/tests/test_global_scalar_layout.py) | Native byte stores cannot erase record field or pointer obligations. |
 | test_global_writes_kvm.py | [runtime/tests/test_global_writes_kvm.py](../runtime/tests/test_global_writes_kvm.py) | Verified source stores retain native storage, bounds and function authority. |
 | test_guest_consumers.py | [runtime/tests/test_guest_consumers.py](../runtime/tests/test_guest_consumers.py) | Exercise consumer completion after a guest exits before the first poll. |
@@ -3314,7 +3314,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_mandatory_readonly_kvm.py | [runtime/tests/test_mandatory_readonly_kvm.py](../runtime/tests/test_mandatory_readonly_kvm.py) | Unannotated mandatory source reads impose checked read-only entry regions. |
 | test_memory_move_kvm.py | [runtime/tests/test_memory_move_kvm.py](../runtime/tests/test_memory_move_kvm.py) | Compare the shared constant/dynamic overlap lowering with native memmove. |
 | test_migration_program.py | [runtime/tests/test_migration_program.py](../runtime/tests/test_migration_program.py) | The public builder compiles generated conversion IR through the BPF backend. |
-| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Test private membership, needed missing Native inline holders and scoped configured caller intake, including equal static names across units. |
+| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Test private membership, scoped configured callers and typed callback holders, including equal static names and integer union initializers. |
 | test_minimal_components_kvm.py | [runtime/tests/test_minimal_components_kvm.py](../runtime/tests/test_minimal_components_kvm.py) | A discovered component replaces its unpatchable internal chain together. |
 | test_mixed_entry_kvm.py | [runtime/tests/test_mixed_entry_kvm.py](../runtime/tests/test_mixed_entry_kvm.py) | Global publication of direct entries and operations tables in real KVM. |
 | test_module_arguments_kvm.py | [runtime/tests/test_module_arguments_kvm.py](../runtime/tests/test_module_arguments_kvm.py) | Module type contracts retain namespaces and hold the type provider alive. |
