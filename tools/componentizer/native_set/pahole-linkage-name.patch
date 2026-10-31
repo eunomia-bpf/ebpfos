@@ -147,3 +147,58 @@
  			if (!func) {
  				if (encoder->verbose)
  					printf("could not find function '%s' in the ELF functions table\n", name);
+--- a/dwarves.h
++++ b/dwarves.h
+@@ -862,6 +862,7 @@
+ struct variable {
+ 	struct ip_tag	 ip;
+ 	const char	 *name;
++	const char	 *linkage_name;
+ 	uint8_t		 external:1;
+ 	uint8_t		 declaration:1;
+ 	uint8_t		 has_specification:1;
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -746,6 +746,9 @@
+ 	if (var != NULL) {
+ 		tag__init(&var->ip.tag, cu, die);
+ 		var->name = attr_string(die, DW_AT_name, conf);
++		var->linkage_name = attr_string(die, DW_AT_linkage_name, conf);
++		if (!var->linkage_name)
++			var->linkage_name = attr_string(die, DW_AT_MIPS_linkage_name, conf);
+ 		/* variable is visible outside of its enclosing cu */
+ 		var->external = dwarf_hasattr(die, DW_AT_external);
+ 		/* non-defining declaration of an object */
+@@ -2856,6 +2859,8 @@
+ 				continue;
+ 			}
+ 			var->name = tag__variable(dtag__tag(dtype))->name;
++			if (!var->linkage_name)
++				var->linkage_name = tag__variable(dtag__tag(dtype))->linkage_name;
+ 			pos->type = dtag__tag(dtype)->type;
+ 			continue;
+ 
+--- a/btf_encoder.c
++++ b/btf_encoder.c
+@@ -2475,7 +2475,7 @@
+ 	cu__for_each_variable(cu, core_id, pos) {
+ 		struct variable *var = tag__variable(pos);
+ 		uint32_t type, linkage;
+-		const char *name;
++		const char *name, *linkage_name = var->linkage_name;
+ 		struct llvm_annotation *annot;
+ 		const struct tag *tag;
+ 		size_t shndx, size;
+@@ -2529,7 +2529,11 @@
+ 		if (var->spec)
+ 			var = var->spec;
+ 
+-		name = variable__name(var);
++		/* A source identifier need not be its linker symbol. Preserve the
++		 * defining DIE before following a separate specification. */
++		if (!linkage_name)
++			linkage_name = var->linkage_name;
++		name = linkage_name ? linkage_name : variable__name(var);
+ 		if (!name)
+ 			continue;
+ 

@@ -82,3 +82,48 @@ def test_local_table_native_names_in_each_elf_form(tmp_path,linked,aliased):
     for name,(header,data) in original.items():
         if header[2]&2 and header[1]!=8:
             assert data==encoded[name][1],name
+
+
+@pytest.mark.parametrize('linked',[False,True])
+@pytest.mark.parametrize('flexible',[False,True])
+@pytest.mark.parametrize('language',['c','cpp'])
+def test_global_table_linkage_names_survive_nominal_prefixes(tmp_path,linked,flexible,language):
+    encoder=os.environ.get('WK_NATIVE_PAHOLE')
+    if not encoder:
+        pytest.skip('set WK_NATIVE_PAHOLE to the native encoder under test')
+    source=tmp_path/('table.'+language)
+    definition=('namespace owner {extern const callbacks storage __asm__("native_callbacks");}\n'
+                'const callbacks owner::storage __attribute__((used))={11,{first,second}};\n'
+                'extern "C" long execute(long x){return owner::storage.entries[1](x);}\n'
+                if language=='cpp' else
+                'const struct callbacks storage __asm__("native_callbacks") '
+                '__attribute__((used))={11,{first,second}};\n'
+                'long execute(long x){return storage.entries[1](x);}\n')
+    source.write_text('typedef long(*method)(long);\n'
+                      'struct callbacks {unsigned long tag;method entries['+
+                      ('' if flexible else '2')+'];};\n'
+                      'long first(long x){return x+7;}\n'
+                      'long second(long x){return x+9;}\n'
+                      +definition)
+    obj=tmp_path/'table.o'
+    subprocess.run(['clang++-18' if language=='cpp' else 'clang-18',
+                    '-O1','-g','-gdwarf-4','-ffreestanding','-fno-pie',
+                    '-c',source,'-o',obj],check=True)
+    image=tmp_path/'image'
+    if linked:
+        subprocess.run(['ld.lld-18','-e','execute',obj,'-o',image],check=True)
+    else:
+        image.write_bytes(obj.read_bytes())
+    from tools.componentizer.tests.test_elf_types import sections
+    _,original=sections(image.read_bytes())
+    subprocess.run([encoder,'-J','-j1','--btf_features=var,global_var',image],check=True)
+    reader=build('native_set/test_static_storage_vars.cpp')
+    rows=[line.split('\t') for line in subprocess.check_output([reader,image],text=True).splitlines()]
+    row=next(r for r in rows if r[0]=='native_callbacks')
+    prefix='8' if flexible else '24'
+    assert row[2]=='.rodata' and row[4]==prefix and row[6]==prefix
+    assert not any(r[0]=='storage' for r in rows)
+    _,encoded=sections(image.read_bytes())
+    for name,(header,data) in original.items():
+        if header[2]&2 and header[1]!=8:
+            assert data==encoded[name][1],name

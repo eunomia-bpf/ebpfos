@@ -5,12 +5,15 @@ Apply `pahole-static-storage.patch` to upstream dwarves/pahole v1.31
 static storage and matches file statics by their actual ELF allocations too. Use this encoder through the normal image builder's `--pahole`
 argument. Also apply `pahole-linkage-name.patch` when DWARF source names differ
 from native symbol names. It reads standard DW_AT_linkage_name with the MIPS
-fallback and matches an actual ELF symbol. Suffixed functions keep separate
+fallback for functions and variables. Variable encoding retains the defining
+linkage name across a separate specification; ordinary source names remain the
+fallback when no linkage name exists. External linkage determines global
+storage even inside a namespace. Suffixed functions keep separate
 entries rather than sharing a source-name prefix; each retains its own prototype
 and address checks. If objcopy has renamed a definition, a unique function
 entry address in a linked image also supplies its actual ELF name. Section-relative
 objects and ambiguous aliases cannot supply this fallback. Repeated descriptions of the same exact symbol still have
-to agree. The change describes functions; it adds no pointer authority.
+to agree. The change preserves symbol identities; it adds no pointer authority.
 Apply `pahole-native-abi.patch` before the linkage-name patch when compiling the native x86 value ABI.
 It maps expected entry registers from the source type layout, including hidden
 result pointers, multiword records and whole-record stack placement. Logical
@@ -32,7 +35,8 @@ ELF inputs, DWFL's relocated section base is subtracted before
 comparing against the section-relative symbol value. Linked images retain
 absolute addresses. The existing
 native DWARF type and all its annotations supply the VAR value type. External
-variable emission is unchanged. Encoding a VAR establishes no pointer trust,
+variable types, annotations and allocation checks stay unchanged; their BTF
+names use the declared linkage names where available. Encoding a VAR establishes no pointer trust,
 nullability, write authority or persistent lifetime; the source importer and
 verifier continue checking those separately.
 

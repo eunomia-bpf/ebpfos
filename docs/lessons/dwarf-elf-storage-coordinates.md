@@ -31,3 +31,15 @@ as its own anchor, rather than deriving it from an earlier allocation across
 that growth. Focused tests retain local-name ambiguity and reproduce an
 incorrect earlier-anchor result; the real KVM transaction exercises the
 original Source socket and scheduler methods with ext4 peers and rollback.
+
+The [variable linkage-name repair](../../experiments/v-linking/l9/variable-linkage/analysis.md)
+finds another identity loss in that same producer: the encoder used a global
+variable's C spelling while DWARF already supplied its actual linker name. The
+existing linkage patch now retains standard and MIPS variable linkage names,
+including a defining DIE followed by a separate specification. External linkage
+also distinguishes namespace globals from local storage; lexical depth does
+not determine ELF binding. Native layout, allocation and local alias checks
+remain separate. A stale explicit name is omitted when only a differently named
+symbol remains at the same address. Focused controls preserve allocated bytes,
+and the renamed holder publishes verified eBPF in KVM with rollback. No address-
+based rename, hand-written BTF declaration or owner adoption repairs the input.

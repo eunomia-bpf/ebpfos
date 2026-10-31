@@ -46,28 +46,30 @@ def cells(path):
     return result
 
 
-@pytest.mark.parametrize('case', ['ordinary', 'alias', 'stride', 'fixed'])
+@pytest.mark.parametrize('case', ['ordinary', 'alias', 'stride', 'fixed', 'linkage', 'stale-linkage'])
 def test_kernel_flexible_storage(tmp_path, case):
     encoder = os.environ.get('WK_NATIVE_PAHOLE')
     resolver = os.environ.get('WK_NATIVE_RESOLVE_BTFIDS')
     if not encoder or not resolver:
         pytest.skip('set WK_NATIVE_PAHOLE and WK_NATIVE_RESOLVE_BTFIDS')
     source = tmp_path / 'storage.c'
+    renamed=case in ('linkage','stale-linkage')
+    name='native_payload' if renamed else 'payload'
     source.write_text('''
 struct flexible { unsigned long count; unsigned long tail[]; };
-struct flexible payload={7,{11,13}};
+struct flexible payload NAME={7,{11,13}};
 struct cell { unsigned long value; const char *name; };
 struct records { unsigned long count; struct cell tail[]; };
 struct records pointers={2,{{17,"a"},{19,"b"}}};
 int main(void){return payload.count+pointers.count;}
-''' + ('\nextern struct flexible alias __attribute__((alias("payload")));\n'
+'''.replace('NAME','__asm__("native_payload")' if renamed else '') + ('\nextern struct flexible alias __attribute__((alias("payload")));\n'
        if case == 'alias' else ''))
     image, raw = tmp_path / 'image', tmp_path / 'raw.btf'
     subprocess.run(['clang-18', '-g', '-O0', '-no-pie', source, '-o', image], check=True)
     subprocess.run([encoder, '-j1', '--btf_features=var,global_var',
         '--btf_encode_detached=' + str(raw), image], check=True)
     # Native DWARF reports sizeof(record), not the initialized tail's size.
-    assert cells(raw)['payload'] == (8, 8)
+    assert cells(raw)[name] == (8, 8)
     if case == 'stride':
         elf = ELF(image, relocatable=False)
         data = bytearray(image.read_bytes())
@@ -95,16 +97,21 @@ int main(void){return payload.count+pointers.count;}
                     record[5+offset*3] = 16
         size = c.c_uint(); data = lib.btf__raw_data(btf, c.byref(size))
         raw.write_bytes(c.string_at(data, size.value)); lib.btf__free(btf)
+    if case=='stale-linkage':
+        # A different name at the same address does not replace an explicit
+        # declaration's symbol identity. The ordinary resolver must omit it.
+        subprocess.run(['llvm-objcopy-18','--redefine-sym',
+                        'native_payload=another_payload',image],check=True)
     subprocess.run(['llvm-objcopy-18', '--add-section=.BTF=' + str(raw), image], check=True)
     before = ELF(image, relocatable=False)
     subprocess.run([resolver, image], check=True)
     subprocess.run(['llvm-objcopy-18', '--update-section=.BTF=' + str(image) + '.BTF', image], check=True)
     after = ELF(image, relocatable=False)
     assert cells(image)['pointers'] == (8, 40)
-    if case == 'ordinary':
-        assert cells(image)['payload'] == (8, 24)
+    if case in ('ordinary','linkage'):
+        assert cells(image)[name] == (8, 24)
     else:
-        assert 'payload' not in cells(image)
+        assert name not in cells(image)
     for left, right in zip(before.sections, after.sections):
         if left.header[2] & 2 and left.name != '.BTF':
             assert left.name == right.name and left.data == right.data

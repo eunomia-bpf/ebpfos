@@ -1,0 +1,35 @@
+{
+  "question": "Preserve explicit Native variable linkage names through BTF callback-holder publication",
+  "encoder": "/workspaces/link-inputs/variable-linkage/pahole",
+  "before_encoder": "/workspaces/link-inputs/variable-linkage/before-pahole",
+  "upstream": "dwarves/pahole v1.31 (1f2805b6)",
+  "libbpf_source": "374f7807e197ff35b5c234478e89fddd03e6d0ef",
+  "patches": [
+    "tools/componentizer/native_set/pahole-native-abi.patch",
+    "tools/componentizer/native_set/pahole-linkage-name.patch",
+    "tools/componentizer/native_set/pahole-static-storage.patch"
+  ],
+  "build_directory": "/workspaces/link-inputs/build/native-encoder",
+  "kernel": "/workspaces/link-inputs/native-flexible-initializers/bzImage",
+  "kernel_scope": "Retained LINK Linux 7.1.8 Native-flexible image; no new kernel change or clean-current-HEAD claim",
+  "inputs": "/workspaces/link-inputs/variable-linkage",
+  "native_source": "runtime/tests/operations_entry_fixture.c",
+  "module_makefile": "results/autobind-l9/variable-linkage/module-Makefile",
+  "source_commands": "results/autobind-l9/variable-linkage/module-source-commands.json",
+  "compiler": "Clang/LLVM 18.1.3; existing modified upstream LLVM BPF backend",
+  "reader": "/workspaces/link-inputs/tools/link-units-flexible-initializers",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "retained_compiler_convention": "/workspaces/link-inputs/reader-inputs",
+  "unit_commands": [
+    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_encoder.py",
+    "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole WK_NATIVE_RESOLVE_BTFIDS=/workspaces/link-inputs/build/tools/bpf/resolve_btfids/resolve_btfids /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q tools/componentizer/native_set/test_kernel_flexible_storage.py"
+  ],
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/variable-linkage /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/variable-linkage/image-kvm",
+  "status": "focused unit and real KVM pass",
+  "limits": [
+    "Static class-member specification form unresolved",
+    "Static flexible metadata and arbitrary missing declarations not completed",
+    "L9 deferred inheritance and L5 remain open"
+  ]
+}

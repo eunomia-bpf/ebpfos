@@ -70,7 +70,7 @@
  		size_t shndx, size;
  		uint64_t addr;
  		int id;
-+		bool local = !var->top_level || !(var->spec ? var->spec : var)->external;
++		bool local = !(var->spec ? var->spec : var)->external;
  
  		/* Skip incomplete (non-defining) declarations */
  		if (var->declaration && !var->spec)

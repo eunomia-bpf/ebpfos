@@ -1,0 +1,14 @@
+control,result,evidence
+Old encoder renamed globals,Native name missing,results/autobind-l9/variable-linkage/before-unit.log
+Initial static member specification,allocated declaration absent; outside final scope,results/autobind-l9/variable-linkage/member-specification
+Initial namespace specification,lexical-local classification failure,results/autobind-l9/variable-linkage/final-unit.log
+Final global names and namespace specifications,pass,results/autobind-l9/variable-linkage/scope-unit.log
+Existing local allocations and distinct function names,pass,results/autobind-l9/variable-linkage/scope-unit.log
+Flexible storage extents and aliases,pass,results/autobind-l9/variable-linkage/storage-unit.log
+Stale explicit linkage identity,declaration omitted,results/autobind-l9/variable-linkage/storage-unit.log
+Combined patch source,matches built inputs,results/autobind-l9/variable-linkage/final-patch-application.log
+Actual Native module declaration,retained,results/autobind-l9/variable-linkage/native-bindings.json
+Shared Source preparation,emitted,results/autobind-l9/variable-linkage/preparation.log
+Renamed holder selected callback,verified; pass,results/autobind-l9/variable-linkage/image-kvm/image/run/controller.stdout.gz
+Native other method original address and rollback,pass,results/autobind-l9/variable-linkage/image-kvm/image/run/restored-checks.csv.gz
+Invalid and conflicting publication,no workload; Native retained,results/autobind-l9/variable-linkage/image-kvm/image/run
