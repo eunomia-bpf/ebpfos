@@ -31,9 +31,16 @@ EXPORT_SYMBOL_GPL(compiled10);
 EXPORT_SYMBOL_GPL(compiled_byval);
 EXPORT_SYMBOL_GPL(compiled_rollback);
 EXPORT_SYMBOL_GPL(compiled_sret);
+noinline __used word compiled_va_unused(word x,...) {return 0;}
+noinline __used word compiled_va_gp(word x,...) {return 0;}
+noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {return 0;}
+EXPORT_SYMBOL_GPL(compiled_va_unused);
+EXPORT_SYMBOL_GPL(compiled_va_gp);
+EXPORT_SYMBOL_GPL(compiled_va_stack);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
- compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer
+ compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
+ compiled_va_unused,compiled_va_gp,compiled_va_stack
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -41,7 +48,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled7,(unsigned long)compiled10,(unsigned long)compiled_byval,
  (unsigned long)compiled_rollback,(unsigned long)compiled_sret,
  (unsigned long)compiled_pairarg,(unsigned long)compiled_packed,
- (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer
+ (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer,
+ (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -121,6 +129,16 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   const char *(*fn)(word)=(void *)entry;const char *p=fn(x);
   request.result=p?(unsigned char)*p:0;break;
  }
+ case 11: {
+  word (*fn)(word,...)=(void *)entry;request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6);break;
+ }
+ case 12: {
+  word (*fn)(word,...)=(void *)entry;request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6);break;
+ }
+ case 13: {
+  word (*fn)(word,word,word,word,word,word,word,word,...)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10);break;
+ }
  }
  error = copy_to_user((void __user *)address, &request, sizeof(request)) ? -EFAULT : 0;
 out:
@@ -140,6 +158,9 @@ BTF_ID_FLAGS(func,compiled_pair)
 BTF_ID_FLAGS(func,compiled_void)
 BTF_ID_FLAGS(func,compiled_alignment)
 BTF_ID_FLAGS(func,compiled_pointer)
+BTF_ID_FLAGS(func,compiled_va_unused)
+BTF_ID_FLAGS(func,compiled_va_gp)
+BTF_ID_FLAGS(func,compiled_va_stack)
 BTF_ID_FLAGS(func,native_stack_alignment)
 BTF_ID_FLAGS(func,stack_operations_get)
 BTF_KFUNCS_END(stack_ids)

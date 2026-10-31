@@ -102,6 +102,46 @@ other native-ABI drivers. `kvm-final.log` records the direct fixture passing
 before that host driver failure; the separately completed legacy run is
 `kvm-legacy-final.log`.
 
+## Variadic named prefix
+
+The same function-entry path now distinguishes the final BTF ellipsis from
+named arguments. The native ABI planner and ordinary global argument checker
+use only the named prefix; the original prototype remains variadic in BTF.
+The fixed tracing model cannot represent such an entry. Cold publication
+compares the complete logical prototype without treating the ellipsis as a
+record or a pointer capability. No tail register or additional stack byte is
+initialized by this rule.
+
+The extended existing native-stack fixture runs in Linux 7.1.8+ #11,
+SHA256 `31a098778bdc7581e162713e05465e1e5cfba6fdad2b1142e709d63bb471ddb7`,
+with the same compiler above. Inputs remain in the single lane build under
+`call-varargs-inputs`; raw output is `results/verifier-call-varargs/`.
+The earlier direct-entry and legacy receipts above used image #9.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Production compiler retains named parameters, pointer types and ellipsis in actual entry BTF | Pass | `unit.log` |
+| Unused variadic tail and named incoming stack parameters | Normal verification accepts | Final `variadic_unused.verifier.gz`, `entry_variadic_prefix.verifier.gz`, `entry_variadic_stack_prefix.verifier.gz` |
+| Live register/overflow argument-list reads | Normal verification rejects; actual ABI executes in trusted tier | Final `variadic_gp.verifier.gz`, `variadic_stack.verifier.gz`, corresponding `.trusted.gz` and `results.csv.gz` |
+| Native C, direct component and typed callx routes, including earlier argument/result controls | Pass | `kvm-final.log`, `final/native-entry-stack/` |
+| Untyped tail register, unnamed stack storage and access beyond the named prefix | Reject as expected | Final `controls.csv.gz` and `entry_variadic_*.verifier.gz` |
+
+The old image reproduces `-EOPNOTSUPP` before instruction verification for the
+unused-tail entry and named-prefix controls (`before-prefix/`). The same
+baseline already executes the live-tail cases in the trusted tier; this step
+does not claim a new variadic machine-code rule. The initial `before.log`
+failed to import pytest, and `before-valid.log` stopped earlier because the
+fixture's custom load hook omitted the syscall sleepable bit. Both setup
+failures are retained; `before-prefix.log` uses the corrected hook.
+
+The unused-tail entry itself is verified. Its callers through variadic native
+imports and callx still require the trusted tier because a bare ellipsis
+supplies no tail contracts for an arbitrary native callee. Live-tail entries
+also remain trusted: a register read fails `R2 !read_ok`, and overflow reads
+fail the existing native argument/local boundary check. These rejections are
+retained rather than granting capabilities to untyped values. Typed or bounded
+variadic-tail contracts remain open.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

@@ -32,5 +32,13 @@
   "kvm_logs": [
     "kvm-final.log (direct fixture completion before legacy driver setup error)",
     "kvm-legacy-final.log"
-  ]
+  ],
+  "variadic_named_prefix": {
+    "image_release": "Linux 7.1.8+ #11",
+    "image_sha256": "31a098778bdc7581e162713e05465e1e5cfba6fdad2b1142e709d63bb471ddb7",
+    "raw": "results/verifier-call-varargs",
+    "inputs": "/workspaces/VERIFIER-inputs/build/call-varargs-inputs",
+    "normal": "named-prefix entries only; untyped tails still rejected",
+    "execution": "native C, direct component and callx; live tails and variadic callers retain trusted tier"
+  }
 }

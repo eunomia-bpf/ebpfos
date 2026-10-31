@@ -2,11 +2,15 @@
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 #include "stack_types.h"
+#include <stdarg.h>
 extern word native_stack_alignment(void) __ksym;
 #ifndef P_STACK_IMPORTS
 const char hex_asc[17]="0123456789abcdef";
 #endif
 #ifdef P_STACK_IMPORTS
+extern word compiled_va_unused(word,...) __ksym;
+extern word compiled_va_gp(word,...) __ksym;
+extern word compiled_va_stack(word,word,word,word,word,word,word,word,...) __ksym;
 extern word compiled7(word,word,word,word,word,word,word) __ksym;
 extern word compiled10(word,word,word,word,word,word,word,word,word,word) __ksym;
 extern word compiled_byval(struct abi_wide,word) __ksym;
@@ -19,6 +23,18 @@ extern word compiled_alignment(word) __ksym;
 extern const char *compiled_pointer(word) __ksym;
 extern void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 #else
+__attribute__((noinline)) word compiled_va_unused(word x,...) {return x+17;}
+__attribute__((noinline)) word compiled_va_gp(word x,...) {
+ va_list args;va_start(args,x);
+ word a=va_arg(args,word),b=va_arg(args,word),c=va_arg(args,word);
+ word d=va_arg(args,word),e=va_arg(args,word),f=va_arg(args,word);
+ va_end(args);return x*3+a*5+b*7+c*11+d*13+e*17+f*19;
+}
+__attribute__((noinline)) word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {
+ va_list args;va_start(args,h);
+ word i=va_arg(args,word),j=va_arg(args,word),k=va_arg(args,word);
+ va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+i*29+j*31+k*37;
+}
 __attribute__((noinline)) word compiled7(word a,word b,word c,word d,word e,word f,word g)
 { return a*3+b*5+c*7+d*11+e*13+f*17+g*19; }
 __attribute__((noinline)) word compiled10(word a,word b,word c,word d,word e,
@@ -66,6 +82,9 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_void(...) STACK_CALL(write,__VA_ARGS__)
 #define compiled_alignment(...) STACK_CALL(alignment,__VA_ARGS__)
 #define compiled_pointer(...) STACK_CALL(pointer,__VA_ARGS__)
+#define compiled_va_unused(...) STACK_CALL(va_unused,__VA_ARGS__)
+#define compiled_va_gp(...) STACK_CALL(va_gp,__VA_ARGS__)
+#define compiled_va_stack(...) STACK_CALL(va_stack,__VA_ARGS__)
 #endif
 #ifdef P_STACK_LINK
 #define P_STACK_SECTION "socket"
@@ -155,5 +174,17 @@ SEC(P_STACK_SECTION) int result_pointer(void *ctx)
  struct fixture_context *state=ctx;const char *p=compiled_pointer(fixture_input(state));
  if(!p)return 1;
  return fixture_result(state,(unsigned char)*p);
+}
+SEC(P_STACK_SECTION) int variadic_unused(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_va_unused(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_va_gp(x,x+1,x+2,x+3,x+4,x+5,x+6));
+}
+SEC(P_STACK_SECTION) int variadic_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_va_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10));
 }
 char _license[] SEC("license")="GPL";

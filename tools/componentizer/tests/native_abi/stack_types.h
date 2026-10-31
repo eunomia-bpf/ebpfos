@@ -19,6 +19,9 @@ word compiled_alignment(word);
 const char *compiled_pointer(word);
 struct abi_pair compiled_pair(word);
 void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
+word compiled_va_unused(word,...);
+word compiled_va_gp(word,...);
+word compiled_va_stack(word,word,word,word,word,word,word,word,...);
 struct stack_operations {
  __typeof__(compiled7) *seven;
  __typeof__(compiled10) *ten;
@@ -31,6 +34,9 @@ struct stack_operations {
  __typeof__(compiled_void) *write;
  __typeof__(compiled_alignment) *alignment;
  __typeof__(compiled_pointer) *pointer;
+ __typeof__(compiled_va_unused) *va_unused;
+ __typeof__(compiled_va_gp) *va_gp;
+ __typeof__(compiled_va_stack) *va_stack;
 };
 const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U

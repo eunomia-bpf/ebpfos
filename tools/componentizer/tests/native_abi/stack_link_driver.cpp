@@ -7,12 +7,30 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <map>
 #include <fcntl.h>
 #include <sys/ioctl.h>
 #include <sys/syscall.h>
 #include <unistd.h>
 #include "stack_types.h"
 #include "stack_controls.h"
+static std::map<std::string,__u32> frames;
+static std::vector<__u32> trusted_sizes;
+static bpf_object *loading_object;
+static int prepare_native_frames(bpf_program *program,bpf_prog_load_opts *opts,long) {
+ if(bpf_program__type(program)==BPF_PROG_TYPE_SYSCALL)opts->prog_flags|=BPF_F_SLEEPABLE;
+ if(!(opts->prog_flags&BPF_F_TRUSTED_KERNEL))return 0;
+ trusted_sizes.clear();auto *btf=bpf_object__btf(loading_object);
+ for(unsigned i=0;i<opts->func_info_cnt;++i) {
+  auto *info=reinterpret_cast<const bpf_func_info *>(static_cast<const char *>(opts->func_info)+i*opts->func_info_rec_size);
+  auto *type=btf__type_by_id(btf,info->type_id);
+  if(!type||btf_kind(type)!=BTF_KIND_FUNC)return -EINVAL;
+  auto *name=btf__name_by_offset(btf,type->name_off);auto found=frames.find(name?name:"");
+  if(found==frames.end())return -EINVAL;trusted_sizes.push_back(found->second);
+ }
+ opts->trusted_stack_sizes=trusted_sizes.data();opts->trusted_stack_size_cnt=trusted_sizes.size();return 0;
+}
 static word expected(unsigned kind,word x)
 {
  if(kind==0)return x*3+(x+1)*5+(x+2)*7+(x+3)*11+(x+4)*13+(x+5)*17+(x+6)*19;
@@ -24,6 +42,9 @@ static word expected(unsigned kind,word x)
  if(kind==8)return x*7+11;
  if(kind==9)return x;
  if(kind==10)return '4';
+ if(kind==11)return x+17;
+ if(kind==12)return expected(0,x);
+ if(kind==13)return expected(1,x)+(x+10)*37;
  if(kind==6)return (unsigned char)x*19+(x*7+11)*23;
  return (x*3+7)*19+(x*5+11)*23+(x*13+17)*29;
 }
@@ -42,35 +63,50 @@ static int module_btf()
 int main(int argc,char **argv)
 {
  bool direct=argc>=4&&!std::strcmp(argv[3],"--direct-entry");
- if(argc!=3&&!(direct&&argc==6))return 2;
+ if(argc!=3&&!(direct&&argc==7))return 2;
+ if(direct) {
+  std::ifstream input(argv[6]);std::string name;__u32 bytes;
+  while(input>>name>>bytes)frames[name]=bytes;
+  libbpf_prog_handler_opts handler{};handler.sz=sizeof(handler);handler.prog_prepare_load_fn=prepare_native_frames;
+  if(libbpf_register_prog_handler("component/",BPF_PROG_TYPE_TRACING,BPF_TRACE_REPLACE,&handler)<0||
+     libbpf_register_prog_handler("syscall",BPF_PROG_TYPE_SYSCALL,static_cast<bpf_attach_type>(0),&handler)<0)return 19;
+ }
  int device=open("/dev/p_native_stack",O_RDWR),btffd=module_btf();
  if(device<0||btffd<0)return 3;
  btf *base=btf__parse("/sys/kernel/btf/vmlinux",nullptr);
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack"};
  unsigned errors=0;
- std::puts("program,load_rc,link_rc,native_linked_calls,errors,passed");
- for(unsigned n=0;n<sizeof(roots)/sizeof(roots[0]);n++) {
-  bpf_object *object=bpf_object__open_file(argv[1],nullptr);
-  if(libbpf_get_error(object))return 6;
-  bpf_program *program,*selected=nullptr;
-  bpf_object__for_each_program(program,object) {
-   bool match=!std::strcmp(bpf_program__name(program),direct?targets[n]:roots[n]);
-   bpf_program__set_autoload(program,match);if(match)selected=program;
+ std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
+ for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {
+  bool trusted=false;
+  bpf_object *object=nullptr;bpf_program *program,*selected=nullptr;
+  std::vector<char> log(4<<20);FILE *file;int loaded=-1,normal=-1,linked=-1,link=-1;
+  bool caller_trusted[2]={};
+  for(unsigned attempt=0;attempt<(n>=12?2U:1U);++attempt) {
+   object=bpf_object__open_file(argv[1],nullptr);if(libbpf_get_error(object))return 6;
+   loading_object=object;
+   bpf_object__for_each_program(program,object) {
+    bool match=!std::strcmp(bpf_program__name(program),direct?targets[n]:roots[n]);
+    bpf_program__set_autoload(program,match);if(match)selected=program;
+   }
+   if(!selected)return 7;
+   bpf_program__set_type(selected,BPF_PROG_TYPE_TRACING);
+   bpf_program__set_expected_attach_type(selected,BPF_TRACE_REPLACE);
+   bpf_program__set_flags(selected,BPF_F_EBPFOS_COMPONENT|(attempt?BPF_F_TRUSTED_KERNEL:0));
+   if(bpf_program__set_attach_target(selected,0,targets[n]))return 8;
+   std::fill(log.begin(),log.end(),0);bpf_program__set_log_buf(selected,log.data(),log.size());
+   bpf_program__set_log_level(selected,2);
+   loaded=bpf_object__load(object);
+   if(!attempt)normal=loaded;
+   file=std::fopen((std::string(argv[2])+"/"+roots[n]+(attempt?".trusted":".verifier")).c_str(),"w");
+   if(!file)return 9;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+   if(!loaded){trusted=attempt;break;}
+   if(attempt==0&&n>=12){bpf_object__close(object);object=nullptr;}
   }
-  if(!selected)return 7;
-  bpf_program__set_type(selected,BPF_PROG_TYPE_TRACING);
-  bpf_program__set_expected_attach_type(selected,BPF_TRACE_REPLACE);
-  bpf_program__set_flags(selected,BPF_F_EBPFOS_COMPONENT);
-  if(bpf_program__set_attach_target(selected,0,targets[n]))return 8;
-  std::vector<char> log(4<<20);bpf_program__set_log_buf(selected,log.data(),log.size());
-  bpf_program__set_log_level(selected,2);
-  int loaded=bpf_object__load(object),linked=-1,link=-1;
-  FILE *file=std::fopen((std::string(argv[2])+"/"+roots[n]+".verifier").c_str(),"w");
-  if(!file)return 9;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
   unsigned calls=0,failures=0;
   if(!loaded) {
    unsigned fd=bpf_program__fd(selected);
@@ -95,9 +131,24 @@ int main(int argc,char **argv)
      bpf_program__set_flags(call_entry,BPF_F_EBPFOS_COMPONENT);
      std::fill(log.begin(),log.end(),0);
      bpf_program__set_log_buf(call_entry,log.data(),log.size());bpf_program__set_log_level(call_entry,2);
+     loading_object=caller;
      int rc=bpf_object__load(caller);
      file=std::fopen((std::string(argv[2])+(mode?"/callx-":"/caller-")+roots[n]+".verifier").c_str(),"w");
      if(!file)return 16;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+     if(rc&&n>=11) {
+      caller_trusted[mode]=true;
+      bpf_object__close(caller);caller=bpf_object__open_file(argv[4+mode],nullptr);
+      if(libbpf_get_error(caller))return 14;loading_object=caller;
+      bpf_object__for_each_program(program,caller) {
+       bool match=!std::strcmp(bpf_program__name(program),roots[n]);
+       bpf_program__set_autoload(program,match);if(match)call_entry=program;
+      }
+      bpf_program__set_flags(call_entry,BPF_F_EBPFOS_COMPONENT|BPF_F_TRUSTED_KERNEL);
+      std::fill(log.begin(),log.end(),0);bpf_program__set_log_buf(call_entry,log.data(),log.size());bpf_program__set_log_level(call_entry,2);
+      rc=bpf_object__load(caller);
+      file=std::fopen((std::string(argv[2])+(mode?"/callx-":"/caller-")+roots[n]+".trusted").c_str(),"w");
+      if(!file)return 16;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+     }
      if(rc)return 17;
      callers.push_back(caller);call_entries.push_back(call_entry);
     }
@@ -106,7 +157,7 @@ int main(int argc,char **argv)
      stack_request request{fd,0,x,0,0,0};
      if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&request))return 11;
      word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7)?request.result*19+request.result2*23:request.result;
-     failures+=result!=expected(n,x)||request.tier!=0;calls++;
+     failures+=result!=expected(n,x)||request.tier!=trusted;calls++;
      for(auto *call_entry:call_entries) {
       word context[38]{};context[0]=x;
       bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=context;run.ctx_size_in=sizeof(context);
@@ -121,7 +172,9 @@ int main(int argc,char **argv)
    }
   }
   bool passed=!loaded&&!linked&&!failures;errors+=!passed;
-  std::printf("%s,%d,%d,%u,%u,%u\n",roots[n],loaded,linked,calls,failures,passed);
+  std::printf("%s,%d,%d,%d,%s,%s,%s,%u,%u,%u\n",roots[n],normal,loaded,linked,
+   trusted?"trusted":"verified",caller_trusted[0]?"trusted":"verified",
+   caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
  btf__free(native);btf__free(base);close(btffd);close(device);if(direct)errors+=stack_controls(argv[2],true);return errors?13:0;

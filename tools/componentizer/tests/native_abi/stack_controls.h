@@ -78,21 +78,33 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
- if(native_entries)for(unsigned variant=0;variant<7;variant++) {
+ if(native_entries)for(unsigned variant=0;variant<12;variant++) {
   const char *names[]={"entry_pair_valid","entry_pair_missing_word","entry_pair_pointer_word",
-                       "entry_void","entry_scalar_pointer","entry_null_pointer","entry_forged_pointer"};
-  bool expected=variant==0||variant==3||variant==5;
+                       "entry_void","entry_scalar_pointer","entry_null_pointer","entry_forged_pointer",
+                       "entry_variadic_prefix","entry_variadic_stack_prefix","entry_variadic_untyped_register",
+                       "entry_variadic_untyped_stack","entry_variadic_beyond_prefix"};
+  bool variadic=variant>=7;
+  bool expected=variant==0||variant==3||variant==5||variant==7||variant==8;
   btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
   int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
   int pair=btf__add_struct(types,"abi_pair",16);
   btf__add_field(types,"lo",word,0,0);btf__add_field(types,"hi",word,64,0);
-  int proto=btf__add_func_proto(types,variant<3?pair:variant==3?0:variant>=5?pointer:word);
+  int proto=btf__add_func_proto(types,variant<3?pair:variant==3?0:variant==5||variant==6?pointer:word);
+  if(variadic) {
+   for(unsigned i=0;i<(variant==8||variant==11?8U:variant==10?6U:1U);i++)
+    btf__add_func_param(types,"named",word);
+   btf__add_func_param(types,nullptr,0);
+  }
   int function=btf__add_func(types,"entry_contract",BTF_FUNC_GLOBAL,proto);
-  btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",function,-1);
-  if(variant>=5)btf__add_decl_tag(types,"ret:null",function,-1);
+  btf__add_decl_tag(types,variant==8||variant==11?"bpf:stack-args:16:0:0:8":"bpf:stack-args:0:0:0:8",function,-1);
+  if(variant==5||variant==6)btf__add_decl_tag(types,"ret:null",function,-1);
   if(btf__load_into_kernel(types)){btf__free(types);return 1;}
   std::vector<bpf_insn> code;
-  if(variant<3) {
+  if(variadic) {
+   if(variant==7)code.push_back(stack_insn(0xbf,0,1));
+   else if(variant==9)code.push_back(stack_insn(0xbf,0,2));
+   else code.push_back(stack_insn(0x79,0,14,variant==8?24:variant==10?16:32));
+  } else if(variant<3) {
    code.push_back(stack_insn(0xb7,0,0,0,7));
    if(variant==0)code.push_back(stack_insn(0xb7,3,0,0,11));
    if(variant==2)code.push_back(stack_insn(0xbf,3,10));

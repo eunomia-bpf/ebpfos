@@ -45,6 +45,38 @@ def test_native_varargs_backend(tmp_path, native):
         symbols = subprocess.check_output(['llvm-nm-18', obj], text=True)
         assert all(name in symbols for name in ['native_va_sum', 'native_va_six',
             'native_va_eight', 'native_va_unused', 'native_va_mixed'])
+        # The production entry preparation must preserve the logical C
+        # prototype, including its ellipsis, rather than a load-only caller.
+        from runtime.link.image import compile_trusted
+        from tests.toolchain import ROOT, WORK, libbpf
+        compiled = compile_trusted([dict(ir=str(lowered), function=name,
+            target=name, tier='auto') for name in ['native_va_sum', 'native_va_six',
+            'native_va_eight', 'native_va_unused', 'native_va_mixed']], tmp_path/'entries',
+            driver=build('whole_kernel/batch_driver.cpp'), codegen=codegen)
+        check = tmp_path/'prototype.c'
+        check.write_text('''#include <assert.h>
+#include <string.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+int main(int argc,char **argv) {
+ struct btf *btf=btf__parse(argv[1],NULL);assert(!libbpf_get_error(btf));
+ const char *names[]={"native_va_sum","native_va_six","native_va_eight","native_va_unused","native_va_mixed"};
+ unsigned named[]={1,6,8,1,1};
+ for(unsigned i=0;i<5;i++) {
+  int id=btf__find_by_name_kind(btf,names[i],BTF_KIND_FUNC);assert(id>0);
+  const struct btf_type *fn=btf__type_by_id(btf,id),*proto=btf__type_by_id(btf,fn->type);
+  assert(btf_kind(proto)==BTF_KIND_FUNC_PROTO&&btf_vlen(proto)==named[i]+1);
+  const struct btf_param *args=btf_params(proto);assert(!args[named[i]].type);
+  for(unsigned j=0;j<named[i];j++)assert(args[j].type);
+  assert(btf_kind(btf__type_by_id(btf,args[0].type))==(i==4?BTF_KIND_PTR:BTF_KIND_INT));
+ }
+ btf__free(btf);return 0;
+}
+''')
+        subprocess.run(['clang-18', '-O2', '-I'+str(WORK/'uapi'),
+            '-I'+str(ROOT/'kernel/tools/lib'), check, libbpf(), '-lelf', '-lz', '-lzstd',
+            '-o', tmp_path/'prototype'], check=True)
+        subprocess.run([tmp_path/'prototype', compiled[0]['object']], check=True)
     else:
         assert result.returncode and b'variadic argument list requires a supported source ABI' in result.stderr
         assert not obj.exists()

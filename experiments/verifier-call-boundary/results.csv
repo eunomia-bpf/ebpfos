@@ -7,3 +7,7 @@ existing_global_calls,pass,results/verifier-call-boundary/legacy-final/native-st
 invalid_return_and_storage_controls,reject_as_expected,results/verifier-call-boundary/final/native-entry-stack/controls.csv.gz
 variadic_tails,open,experiments/verifier-call-boundary/analysis.md
 sleepable_function_entry_context,open,experiments/verifier-call-boundary/analysis.md
+variadic_named_prefix,pass,results/verifier-call-varargs/kvm-final.log
+variadic_original_entry_btf,pass,results/verifier-call-varargs/unit.log
+variadic_untyped_tail_reads,reject_as_expected,results/verifier-call-varargs/final/native-entry-stack/controls.csv.gz
+variadic_live_abi_native_component_callx,trusted_execution_pass,results/verifier-call-varargs/final/native-entry-stack/results.csv.gz

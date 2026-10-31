@@ -1,5 +1,15 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+The same [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+separates a BTF ellipsis from the named ABI prefix. Ordinary function-entry
+verification now accepts the prefix without initializing untyped tail values.
+Actual register/overflow tail reads retain normal verifier rejections and
+execute through the trusted tier in native/component/callx controls. Variadic
+native-import and callx callers also retain their real rejection: a prototype
+ellipsis alone does not describe the tail or the native callee's memory use.
+The fixture's custom syscall load handler initially lost the sleepable bit;
+restoring the standard syscall contract fixed the test setup before final KVM.
+
 The October 31 [direct function-entry experiment](../../experiments/verifier-call-boundary/analysis.md)
 finds that a synthetic context-reading load caller does not establish the C
 entry contract. The actual compiled function is now the program root, with
