@@ -471,6 +471,27 @@ replacement; the resident startup helper is published and restored but not
 called after boot to replace the hardware IDT. Trusted source still has no
 verifier safety proof. Incomplete whole-source compiler receipts stay unknown.
 
+The completed external native24 whole-export attempt with the rebuilt production
+exporter failed before producing its full manifest or `functions.csv`. The
+canonical verification receipt records exit1 after2281.3233463251963seconds.
+The retained stderr ends with `x64_sys_call` rejected by both the verified
+attempt and trusted retry: `-E2BIG`, `too many different kernel function calls`.
+This is an upstream load-budget failure for VERIFIER to address generically;
+it is not the earlier unresolved native-address JIT defect or the stale
+exporter's tracing-target rejection. Evidence is retained under
+`results/measure-supplied-minimal-matched-20261030/01-minimal-current-exporter-verification-kvm/`
+and the canonical `01-minimal-verification-{command,status}.json` and log.
+The earlier native-bindings attempt remains in its separate raw directory.
+The input recipe and exporter integration are documented in IMAGE's
+[current-exporter report](../../aot/a3d/rung1/current-exporter/analysis.md).
+
+No completed whole-source admission table is available to the measurement
+reader. No coverage totals are inferred from partial exported objects or
+stderr, and the published original source-compilation report remains unchanged.
+This handoff reads completed producer records only: it launches no measurement,
+compiler, package, verifier or guest pipeline. The independent fresh matrix
+compiler remains active with its originally cached recipe and producer.
+
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
 fresh native/source captures are complete for all ladder recipes. All-module
