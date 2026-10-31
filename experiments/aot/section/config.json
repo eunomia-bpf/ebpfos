@@ -620,6 +620,13 @@
     "current_cut_modules": "/workspaces/SECTION-inputs/changed-source/cut-modules.json",
     "source_extraction": "results/section/dynamic-callee-source-extraction.log",
     "source_compile": "results/section/dynamic-callee-source-compile.log",
-    "cohort_rule": "Every current configured native source module is regenerated after the internal descriptor layout changes; main LTO and standalone C modules retain their own compilation model."
+    "cohort_rule": "Every current configured native source module is regenerated after the internal descriptor layout changes; main LTO and standalone C modules retain their own compilation model.",
+    "compile_result": "Complete. Actual terminal outcome class compiled for every attempted configured source module.",
+    "compile_outcomes": "results/section/dynamic-callee-compile-outcomes.log",
+    "extraction_records": "results/section/dynamic-callee-extraction-records.tar.gz",
+    "source_retirement": "results/section/dynamic-callee-source-retirement.log",
+    "package": "results/section/dynamic-callee-source-package.log",
+    "prepared_scratch": "/var/tmp/section-dynamic-callee-prepared",
+    "historical_archive_location": "Canonical results path links to /var/tmp/section-retired-cohort/cohort-before-dynamic-callees.tar.gz; retained intact after workspace disk pressure."
   }
 }
