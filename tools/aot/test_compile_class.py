@@ -141,9 +141,10 @@ no:
     assert all({p.name for p in (output/row['id']).glob('*.bc')} ==
                {'source.bc', 'lowered.bc'} for row in completed)
     sources = [output/row['id']/'source.bc' for row in rows]
-    assert all(path.is_symlink() and path.resolve().is_relative_to(scratch)
-               for path in sources)
-    originals = {path.resolve(): path.read_bytes() for path in sources}
+    assert all(path.is_file() and not path.is_symlink() for path in sources)
+    originals = {path: path.read_bytes() for path in sources}
+    snapshot = tmp_path/'retained-source.bc'
+    snapshot.hardlink_to(sources[0])
     def checkpoint_rows():
         return {row['id']: row for row in map(json.loads,
             (output/'compilation.partial.jsonl').read_text().splitlines())}
@@ -175,7 +176,7 @@ no:
     # An interrupted producer may have no final manifest. Continue its real
     # extracted units, retaining completed lowering and redoing its backend;
     # unfinished inputs still run the complete compiler pipeline.
-    extracted = sources[0].resolve().parent
+    extracted = next(scratch.glob('compiler-source-*'))
     lowered = output/completed[0]['id']/'lowered.bc'
     retained = lowered.read_bytes()
     source_receipt = output/completed[0]['id']/'logs/source-control.gz'
@@ -204,7 +205,21 @@ no:
     metrics = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
     assert metrics['operations']['lower/codegen_reused'] == len(completed)
     assert all(path.read_bytes() == data for path, data in originals.items())
-    assert all(path.resolve() not in originals for path in sources)
+    assert not snapshot.samefile(sources[0])
+    assert snapshot.read_bytes() == originals[sources[0]]
+    # AUDIT-009: cleaning regenerable extraction must leave every reusable
+    # source and backend input readable in the requested output directory.
+    import shutil
+    for extraction in scratch.glob('compiler-source-*'):
+        shutil.rmtree(extraction)
+    assert all(path.read_bytes() == data for path, data in originals.items())
+    for row in completed:
+        subprocess.run(['opt-18', '-passes=verify', output/row['id']/'source.bc',
+                        '-disable-output'], check=True)
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output, '--reemit-codegen'],
+                   cwd=root, check=True, timeout=45)
 
 
 def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):
@@ -257,3 +272,53 @@ int main(void) {
     executable = tmp_path/'compare'
     subprocess.run(['clang-18', main, native, *objects, '-o', executable], check=True)
     subprocess.run([executable], check=True)
+
+
+def test_ir_only_unit_cache_tracks_ir_compiler_options_and_not_unused_btf(tmp_path, monkeypatch):
+    """Real opt runs distinguish reusable source checks from changed inputs."""
+    import shutil
+    from tools.componentizer.whole_kernel import compile_source as producer
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'eval/whole_image'))
+    import run as runner
+    from cache import Cache
+
+    plugin = tmp_path/'source-control.so'
+    shutil.copyfile(build('whole_kernel/source_control.cpp', plugin=True), plugin)
+    ir = tmp_path/'unit.ll'
+    original = 'define i64 @entry(i64 %x) { %y = add i64 %x, 7\n ret i64 %y }\n'
+    ir.write_text(original)
+    first, second = tmp_path/'rung-one.btf', tmp_path/'rung-two.btf'
+    first.write_bytes(b'first layout');second.write_bytes(b'second layout')
+    native = [first]
+    monkeypatch.setattr(runner, 'environment', lambda: dict(os.environ,
+        EBPFOS_TYPE_BTF=str(native[0]), EBPFOS_STATIC_CALL_BTF=str(first)))
+    cache = Cache(tmp_path/'cache', tmp_path/'run')
+    cache.context = {}
+    monkeypatch.setattr(runner, 'CACHE', cache)
+    passes = 'ebpfos-source-control,verify'
+
+    def check(number, options=passes):
+        output, log = tmp_path/f'{number}.bc', tmp_path/f'{number}.gz'
+        rc, _ = runner.cached_command('lower/source-control',
+            ['opt-18', '-load-pass-plugin='+str(plugin), '-passes='+options,
+             ir, '-o', output], log, {'unit':ir}, {'unit':output},
+            runner.lowering_environment(tmp_path, options))
+        assert rc == 0
+        return output.read_bytes()
+    try:
+        expected = check(0)
+        native[0] = second
+        assert check(1) == expected
+        assert cache.counts['lower/source-control_reused'] == 1
+        ir.write_text(original.replace(', 7', ', 9'))
+        assert check(2) != expected
+        assert cache.counts['lower/source-control_executed'] == 2
+        # Appending an ELF byte preserves this plugin's behavior while changing
+        # its build content, so a stale result cannot satisfy this invocation.
+        plugin.write_bytes(plugin.read_bytes()+b'\0')
+        check(3)
+        assert cache.counts['lower/source-control_executed'] == 3
+        check(4, options='ebpfos-source-control,verify,verify')
+        assert cache.counts['lower/source-control_executed'] == 4
+    finally:
+        cache.close()

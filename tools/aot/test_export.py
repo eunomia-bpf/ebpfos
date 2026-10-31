@@ -187,12 +187,11 @@ def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monke
     (tmp_path/'files.json').write_text(json.dumps(files))
     config = tmp_path/'config'; config.write_text(drivers)
     seen = []
-    def guest(work, out, image, inputs, launch, label, **kwargs):
+    def export_units(inputs, args, block_inputs):
         assert inputs['source.o'] == obj and inputs['image.tsv'] == plan
-        assert inputs['image_export'] == tmp_path/'driver'
-        assert '/image_export /image.tsv' in launch
-        seen.append(kwargs['block_inputs'])
-    monkeypatch.setattr(export, 'guest', guest)
+        assert args.driver == tmp_path/'driver'
+        seen.append(block_inputs)
+    monkeypatch.setattr(export, 'export_units', export_units)
     monkeypatch.setattr(export, 'wait_for_guest_memory', lambda: None)
     monkeypatch.setattr(export, 'collect', lambda *args, **kwargs: [])
     argv = ['export', '--files', str(tmp_path/'files.json')]
@@ -204,3 +203,110 @@ def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monke
     monkeypatch.setattr(sys, 'argv', argv)
     export.main()
     assert seen == [block]
+
+
+def test_cached_aot_verdicts_track_objects_settings_and_plan_positions(tmp_path, monkeypatch):
+    import csv
+    import gzip
+    import io
+    import json
+    from types import SimpleNamespace
+    from tools.aot import export
+    args = SimpleNamespace(cache=tmp_path/'cache', run=tmp_path/'first', memory_mib=1024,
+                           timeout_seconds=120, kernel_image=tmp_path/'image',
+                           native=tmp_path/'native', driver=tmp_path/'driver', config=tmp_path/'config')
+    for name in ('image','native','driver','config','a.o','b.o','a.frames','b.frames'):
+        (tmp_path/name).write_text(name)
+    plan = tmp_path/'image.tsv'
+    lines = ['a.o\tfirst\tfirst\tauto\ta.frames', 'b.o\tsecond\tsecond\tauto\tb.frames']
+    plan.write_text('\n'.join(lines)+'\n')
+    files = {name:tmp_path/name for name in ('a.o','b.o','a.frames','b.frames','image.tsv')}
+    calls = []
+    def guest(work, out, image, inputs, launch, label, **settings):
+        rows = [line.split('\t') for line in inputs['image.tsv'].read_text().splitlines()]
+        calls.append([row[2] for row in rows])
+        raw = out/'run';(raw/'objects').mkdir(parents=True)
+        objects, loads = [], []
+        for index, row in enumerate(rows):
+            name = f'entry-{index}-0.o'
+            data = b'host cache fixture, not executable: '+inputs[row[0]].read_bytes()
+            (raw/'objects'/(name+'.gz')).write_bytes(gzip.compress(data))
+            objects.append(dict(program=f'entry-{index}',index='0',function=row[2],tier='0',error='0',file=name,bytes=str(len(data)),jit_error='0'))
+            loads.append(dict(function=row[2],tier='verified',load_error='0',verified_error='0'))
+        for name, records in [('objects', objects), ('loads', loads)]:
+            stream = io.StringIO();writer = csv.DictWriter(stream, records[0]);writer.writeheader();writer.writerows(records)
+            (raw/'objects'/(name+'.csv.gz')).write_bytes(gzip.compress(stream.getvalue().encode()))
+        (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+        (raw/'export.stderr.gz').write_bytes(gzip.compress(b'host fixture verdict log'))
+    monkeypatch.setattr(export, 'guest', guest)
+    def run(name):
+        args.run = tmp_path/name;args.run.mkdir()
+        export.export_units(files, args, False)
+        return json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))['operations']
+    assert run('first')['aot_verdict_executed'] == 2
+    plan.write_text('\n'.join(reversed(lines))+'\n')
+    assert run('reordered')['aot_verdict_reused'] == 2
+    assert len(calls) == 1
+    assert gzip.decompress((args.run/'run/objects/entry-0-0.o.gz').read_bytes()).endswith(b'b.o')
+    (tmp_path/'a.o').write_text('changed bytecode')
+    stats = run('changed-object')
+    assert stats['aot_verdict_reused'] == stats['aot_verdict_executed'] == 1
+    assert calls[-1] == ['first']
+    assert len(list((args.run/'run').glob('cached-*-export.stderr.gz'))) == 1
+    (tmp_path/'b.frames').write_text('changed stack contract')
+    assert run('changed-frames')['aot_verdict_executed'] == 1
+    (tmp_path/'image').write_text('changed verifier build')
+    assert run('changed-image')['aot_verdict_executed'] == 2
+
+
+@pytest.mark.guest
+def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
+    """A warm export preserves actual verifier/JIT output without another boot."""
+    import gzip
+    import json
+    import os
+    from pathlib import Path
+    from types import SimpleNamespace
+    from tools.aot import export
+    supplied = os.environ.get('EBPFOS_AOT_EXPORT')
+    if not supplied:
+        pytest.skip('set EBPFOS_AOT_EXPORT to the production image_export driver')
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')/'aot-cache'
+    output.mkdir(parents=True, exist_ok=True)
+    plan = tmp_path/'image.tsv'
+    files = {'image.tsv':plan}
+    for name in ('units_first', 'units_second'):
+        source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
+        source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{return 9;}}\n'
+                          'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+        files[obj.name] = obj
+    rows = [f'{name}.o\t{name}\t{name}\tauto\t-' for name in ('units_first', 'units_second')]
+    plan.write_text('\n'.join(rows)+'\n')
+    config = tmp_path/'config';config.write_text('generic syscall control\n')
+    args = SimpleNamespace(cache=tmp_path/'cache', run=output/'cold', memory_mib=1024,
+                           timeout_seconds=180, kernel_image=image, native=image,
+                           driver=Path(supplied), config=config)
+    boots = []
+    launch = export.guest
+    def observed(*arguments, **options):
+        boots.append(True)
+        return launch(*arguments, **options)
+    monkeypatch.setattr(export, 'guest', observed)
+    args.run.mkdir()
+    export.export_units(files, args, False)
+    assert gzip.decompress((args.run/'run/export.rc.gz').read_bytes()).strip() == b'0'
+    cold = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
+    assert cold
+    for data in cold.values():
+        assert list(ELF(data).functions())
+    plan.write_text('\n'.join(reversed(rows))+'\n')
+    args.run = output/'warm';args.run.mkdir()
+    export.export_units(files, args, False)
+    assert len(boots) == 1
+    warm = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
+    assert sorted(cold.values()) == sorted(warm.values())
+    metrics = json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))
+    assert metrics['operations']['aot_verdict_reused'] == 2
+    assert list((args.run/'run').glob('cached-*-export.stderr.gz'))

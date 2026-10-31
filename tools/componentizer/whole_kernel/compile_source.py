@@ -9,6 +9,7 @@ from contextlib import ExitStack
 import csv
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -124,11 +125,12 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                     log.rename(log.with_name('before-'+stamp+'-'+name))
             planned = []
         else:
-            # Keep the immutable scratch input through its existing name.
-            # Replacing a producer must not alter an earlier input snapshot.
+            # The requested output is the durable workspace input for later
+            # preparation/retries. Scratch extraction may be collected at any
+            # time after compilation: retain bytes here, never a scratch link.
+            # Atomic replacement also preserves earlier hard-linked snapshots.
             source = folder/'source.bc'
-            source.unlink(missing_ok=True)
-            source.symlink_to(row['input'])
+            cache.atomic(source, lambda temporary: shutil.copyfile(row['input'], temporary))
         try:
             stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
         except PipelineBug as error:
@@ -207,8 +209,10 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('compiler', 'native', 'output'):
+    for name in ('compiler', 'native'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True,
+                        help='durable compilation directory under /workspaces, reused by preparation and retries')
     parser.add_argument('--source', type=Path, action='append', required=True,
                         help='configured compiler module; repeat for non-LTO C inputs')
     parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')

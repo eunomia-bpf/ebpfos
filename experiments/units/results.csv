@@ -2,3 +2,7 @@ run,check,result,seconds,raw
 20261031,source-cache-focused,pass,10.60,results/units-20261031/unit-tests.log
 20261031,lazy-eager-asm-static-percpu,pass,,results/units-20261031/lazy-tests.log
 20261031,split-backend-and-native-kvm,pass,9.41,results/units-20261031/guest
+20261031,ir-compiler-options-cache-invalidation,pass,5.00,results/units-20261031/cache-invalidation-tests.log
+20261031,split-asm-static-percpu-and-native-kvm,pass,7.65,results/units-20261031/guest-forms
+20261031,aot-verdict-cold-warm-kvm,pass,6.47,results/units-20261031/aot-cache-kvm-syscall
+20261031,durable-source-after-scratch-removal,pass,10.60,results/units-20261031/durable-input-tests.log

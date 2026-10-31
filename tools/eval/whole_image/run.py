@@ -729,6 +729,12 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
 def lowering_environment(build, passes):
     """Give source-frame import passes their real retained inline bodies."""
     env = environment()
+    if passes == 'ebpfos-source-control,verify':
+        # This pass reads IR only. Do not make its unchanged unit depend on
+        # another rung's BTF or assembly tables, which it never consumes.
+        for name in ('EBPFOS_STATIC_CALL_BTF', 'EBPFOS_TYPE_BTF',
+                     'EBPFOS_ASM_FILES_FEATURES', 'P_X86_TABLE'):
+            env.pop(name, None)
     if 'ebpfos-native-set' in passes.split(',') and 'EBPFOS_NATIVE_INLINE_IR' not in env:
         inline = native_inline_ir(build)
         if inline is not None:

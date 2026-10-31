@@ -53,6 +53,39 @@ def test_bit_counts_guest(guest_arguments):
         run(label+'-text', ['llvm-objcopy-18', '--dump-section',
                            '.text='+str(work/(label+'.text')), work/(label+'.o')])
     assert (work/'lowered.text').read_bytes() == (work/'split.text').read_bytes()
+    # Include storage and trusted source instruction forms in the byte
+    # comparison without executing a synthetic per-CPU address in the guest.
+    (work/'forms.c').write_text(r"""
+static volatile unsigned long state = 7;
+__attribute__((noinline)) unsigned long statics(unsigned long x) {
+    state += x; return state;
+}
+__attribute__((noinline)) unsigned long assembly(unsigned long x) {
+    asm volatile("addq $3, %0" : "+r"(x) : : "cc"); return x;
+}
+__attribute__((noinline)) unsigned long percpu(void) {
+    unsigned long x; asm volatile("movq %%gs:0, %0" : "=r"(x)); return x;
+}
+""")
+    run('forms-source', [*flags, '-emit-llvm', '-c', work/'forms.c', '-o', work/'forms.bc'])
+    run('forms-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+                       '-passes=p-x86-lower,verify', work/'forms.bc', '-o', work/'forms-lowered.bc'])
+    forms = work/'forms-units'
+    run('forms-split', [build('whole_kernel/batch_units.cpp'), '--input', work/'forms.bc',
+                        '--out', forms])
+    with (forms/'functions-0.tsv').open() as stream:
+        forms_rows = list(csv.DictReader(stream, delimiter='\t'))
+    run('forms-join', ['llvm-link-18', *[forms/(row['id']+'.bc') for row in forms_rows],
+                       '-o', work/'forms-split.bc'])
+    run('forms-split-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+                             '-passes=p-x86-lower,verify', work/'forms-split.bc',
+                             '-o', work/'forms-split-lowered.bc'])
+    for label in ['forms-lowered', 'forms-split-lowered']:
+        run(label+'-codegen', [args.codegen.resolve(), '-mcpu=v4', work/(label+'.bc'),
+                              '-o', work/(label+'.o')])
+        run(label+'-text', ['llvm-objcopy-18', '--dump-section',
+                           '.text='+str(work/(label+'.text')), work/(label+'.o')])
+    assert (work/'forms-lowered.text').read_bytes() == (work/'forms-split-lowered.text').read_bytes()
     if args.before:
         previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], failed=True)
         assert previous.returncode != 0 and any(message in previous.stderr for message in

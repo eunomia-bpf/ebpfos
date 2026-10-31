@@ -1,0 +1,1 @@
+{"issue":"AUDIT-009","driver":"tools/componentizer/whole_kernel/compile_source.py","output_policy":"Retain reusable output under /workspaces; source.bc is a regular atomic copy","focused_tests":"tools/aot/test_compile_class.py tools/aot/test_export.py","raw":"results/units-20261031/durable-input-tests.log","kvm_raw":"results/units-20261031/aot-cache-kvm-syscall"}
