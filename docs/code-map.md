@@ -2605,7 +2605,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |
-| test_source_imports.py | [tools/aot/test_source_imports.py](../tools/aot/test_source_imports.py) | Test native source closure, callable import names and constant-table function addresses without callable debug prototypes. |
+| test_source_imports.py | [tools/aot/test_source_imports.py](../tools/aot/test_source_imports.py) | Test native source closure, callable import names and constant-table function addresses without callable debug prototypes.; retain valid libbpf extern bookkeeping and address-only roles when the source has no 32-bit integer. |
 | test_storage_symbols.py | [tools/aot/test_storage_symbols.py](../tools/aot/test_storage_symbols.py) | The AOT producer keeps original local allocation names after full LTO. |
 | test_symbol_driver.cpp | [tools/aot/test_symbol_driver.cpp](../tools/aot/test_symbol_driver.cpp) | Check symbol driver in aot. |
 | test_symbols.py | [tools/aot/test_symbols.py](../tools/aot/test_symbols.py) | Native callers receive pointers after real census finite-result lowering. |

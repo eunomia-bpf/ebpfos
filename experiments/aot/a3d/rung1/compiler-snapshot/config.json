@@ -63,5 +63,38 @@
       "kvm_status": "results/rung1-minimal/pinned-tool-kvm-status.json",
       "note": "Earlier KVM executed node build binary; final focused KVM executes the repaired workspace profile. Bytes unchanged; generic cross-device fallback now preserves executable mode."
     }
+  },
+  "pool_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-pools",
+    "frontend_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "backend_and_packager_source_revision": "c3866fa6f078d3d03b67b5f604171c5ede4e029e",
+    "backend_sha256": "e7b36dbd75eead728325df511bfbe9fb7429fab95776525b37995818b4d63398",
+    "census_helper": "/workspaces/IMAGE-inputs/compiler-20261031-pools/census-unit",
+    "constant_names_helper": "/workspaces/IMAGE-inputs/compiler-20261031-pools/constant-names",
+    "build_inputs": "results/rung1-minimal/pool-producer-build-inputs.json",
+    "build": "results/rung1-minimal/pool-producer-build.log",
+    "helper_build": "results/rung1-minimal/pool-producer-helper-build-fixed.log",
+    "before_unit": "results/rung1-minimal/pool-producer-before-api-unit.log",
+    "unit": "results/rung1-minimal/pool-producer-unit.log",
+    "kvm": "results/rung1-minimal/pool-producer-kvm",
+    "kvm_status": "results/rung1-minimal/pool-producer-kvm-status.json",
+    "fixture_guest": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "exporter": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "exporter_sdk_base": "db869aeddce1916f9ccfd5eb955515df7237b437",
+    "ksym_int_kernel_commit": "be7e483419ca2f32aee07177e87910338c4e1981",
+    "ksym_int_before_unit": "results/rung1-minimal/ksym-int-before-unit.log",
+    "ksym_int_unit": "results/rung1-minimal/ksym-int-unit.log",
+    "exporter_build": "results/rung1-minimal/ksym-int-exporter-build.log",
+    "startup_before": "results/rung1-minimal/pool-startup-export-kvm",
+    "startup_before_note": "Valid const-void extern BTF becomes invalid in libbpf DATASEC preparation when no source 32-bit integer exists; host input failure, not native tier.",
+    "startup_export": "results/rung1-minimal/pool-startup-export-fixed-kvm",
+    "startup_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/pool-startup-export/manifest.json",
+    "startup_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/pool-startup-aot.bzImage",
+    "startup_btf": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control/pool-startup-aot.vmlinux",
+    "startup_build_status": "results/rung1-minimal/pool-startup-build-status.json",
+    "startup_boot_status": "results/rung1-minimal/pool-startup-boot-status.json",
+    "startup_boot": "results/rung1-minimal/pool-startup-boot-kvm",
+    "build_retirement": "results/rung1-minimal/pool-startup-build-retirement.json",
+    "scope": "Existing early PIC source class repackaged from retained compiled inputs; earlier same-native32 dispatcher companions unchanged. Source compiler remains 75a; LLVM backend and packaging helpers are c386. New userspace libbpf only; native32 image/source/oracle unchanged. Not complete rung 1; MEASURE owns full configured source stages."
   }
 }

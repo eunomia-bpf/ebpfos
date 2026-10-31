@@ -18,3 +18,13 @@ composite producer binding KVM,pass: trusted JIT export and linked native/AOT sc
 cross-device tool pin before,failed: retained executable lost execute permission,results/rung1-minimal/pinned-tool-before-unit.log
 cross-device tool pin after,pass: retained tool executes after producer retirement,results/rung1-minimal/pinned-tool-unit.log
 retained workspace backend KVM,pass: actual workspace backend and linked native/AOT fixture,results/rung1-minimal/pinned-tool-kvm
+old backend pool API,failed: unsupported --aot-pool-namespace; host interface mismatch,results/rung1-minimal/pool-producer-before-api-unit.log
+LLVM pool backend and packaging helpers,pass: existing compiler/helper builders from committed c386,results/rung1-minimal/pool-producer-build.log
+LLVM pool object controls,pass: source permissions and native data relocations; BPF/BTF bytes unchanged by Python linker,results/rung1-minimal/pool-producer-unit.log
+LLVM pool and binding KVM,pass: actual workspace profile; trusted JIT exports and linked native/AOT values,results/rung1-minimal/pool-producer-kvm
+startup class before libbpf repair,failed: DATASEC preparation used zero type ID; no native tier verdict,results/rung1-minimal/pool-startup-export-kvm
+ksym metadata before unit,failed: missing bookkeeping type for address/typed/function externs,results/rung1-minimal/ksym-int-before-unit.log
+ksym metadata after unit,pass: valid bookkeeping type and original address-only role retained,results/rung1-minimal/ksym-int-unit.log
+refreshed pool startup class export,pass: trusted upstream JIT export on matching minimal native guest,results/rung1-minimal/pool-startup-export-fixed-kvm
+refreshed pool startup image link,pass: ordinary Kbuild,results/rung1-minimal/pool-startup-build-status.json
+refreshed pool startup image boot,pass: native/AOT BusyBox block fixture and console bytes match,results/rung1-minimal/pool-startup-boot-kvm/comparison.csv

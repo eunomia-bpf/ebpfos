@@ -25,9 +25,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -43,7 +43,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/01-minimal-bindings.log",
           "--jobs",
@@ -56,7 +56,7 @@
           "--kernel-source",
           "/workspaces/repository/kernel",
           "--output",
-          "/workspaces/IMAGE-inputs/exporter"
+          "/workspaces/IMAGE-inputs/exporter-pools"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -65,7 +65,7 @@
           "--files",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared/export/files.json",
           "--driver",
-          "/workspaces/IMAGE-inputs/exporter/image_export",
+          "/workspaces/IMAGE-inputs/exporter-pools/image_export",
           "--kernel-image",
           "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
           "--run",
@@ -91,7 +91,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-pools"
     },
     {
       "name": "02-network",
@@ -114,9 +114,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -132,7 +132,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/02-network-bindings.log",
           "--jobs",
@@ -145,7 +145,7 @@
           "--kernel-source",
           "/workspaces/repository/kernel",
           "--output",
-          "/workspaces/IMAGE-inputs/exporter"
+          "/workspaces/IMAGE-inputs/exporter-pools"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -154,7 +154,7 @@
           "--files",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared/export/files.json",
           "--driver",
-          "/workspaces/IMAGE-inputs/exporter/image_export",
+          "/workspaces/IMAGE-inputs/exporter-pools/image_export",
           "--kernel-image",
           "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.bzImage",
           "--run",
@@ -180,7 +180,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-pools"
     },
     {
       "name": "03-filesystems",
@@ -203,9 +203,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -221,7 +221,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/03-filesystems-bindings.log",
           "--jobs",
@@ -234,7 +234,7 @@
           "--kernel-source",
           "/workspaces/repository/kernel",
           "--output",
-          "/workspaces/IMAGE-inputs/exporter"
+          "/workspaces/IMAGE-inputs/exporter-pools"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -243,7 +243,7 @@
           "--files",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-prepared/export/files.json",
           "--driver",
-          "/workspaces/IMAGE-inputs/exporter/image_export",
+          "/workspaces/IMAGE-inputs/exporter-pools/image_export",
           "--kernel-image",
           "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.bzImage",
           "--run",
@@ -269,7 +269,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-pools"
     },
     {
       "name": "04-isolation",
@@ -292,9 +292,9 @@
           "--output",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-prepared",
           "--compiler",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/census-unit",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/census-unit",
           "--codegen",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/bpf-codegen",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/bpf-codegen",
           "--jobs",
           "2"
         ],
@@ -310,7 +310,7 @@
           "--inputs",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-prepared",
           "--names-tool",
-          "/workspaces/IMAGE-inputs/compiler-20261031-koperations/constant-names",
+          "/workspaces/IMAGE-inputs/compiler-20261031-pools/constant-names",
           "--bindings",
           "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/04-isolation-bindings.log",
           "--jobs",
@@ -323,7 +323,7 @@
           "--kernel-source",
           "/workspaces/repository/kernel",
           "--output",
-          "/workspaces/IMAGE-inputs/exporter"
+          "/workspaces/IMAGE-inputs/exporter-pools"
         ],
         "verification": [
           "/workspaces/measure-inputs/test-python/bin/python",
@@ -332,7 +332,7 @@
           "--files",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-prepared/export/files.json",
           "--driver",
-          "/workspaces/IMAGE-inputs/exporter/image_export",
+          "/workspaces/IMAGE-inputs/exporter-pools/image_export",
           "--kernel-image",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.bzImage",
           "--run",
@@ -358,7 +358,7 @@
       "verification_records": [
         "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/full-export/functions.csv"
       ],
-      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-koperations"
+      "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-pools"
     }
   ],
   "staged": true

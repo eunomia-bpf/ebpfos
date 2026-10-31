@@ -6,6 +6,7 @@
 
 - [Lean indexed state projections](lessons/lean-indexed-state-projections.md) and [natural aliases](lessons/lean-natural-aliases.md) — Formal: lift indexed steps over plain states and prove address arithmetic over plain Nat helpers.
 - [Split BTF shared a borrowed string](lessons/btf-shared-base-string-copy.md) — A cold libbpf copy must retain a base name before building its destination string index.
+- [Extern DATASEC preparation lacked an integer](lessons/ksym-datasec-bookkeeping-int.md) — Direct entries need not have a source 32-bit type; libbpf must supply its bookkeeping type while preserving extern roles.
 
 - [Private map ownership and userspace mappings](lessons/component-map-mmap-ownership.md) — libbpf's implicit writable mapping blocked the first component program from owning its workspace.
 

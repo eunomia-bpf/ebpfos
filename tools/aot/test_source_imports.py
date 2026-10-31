@@ -236,3 +236,55 @@ def test_native_direct_declaration_reaches_backend_without_source_di(tmp_path, p
         result.check_returncode()
         names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
         assert 'native_assembly' in names
+
+
+@pytest.mark.parametrize('kind', ['address', 'typed', 'function'])
+def test_extern_bookkeeping_without_a_source_int_type(tmp_path, kind):
+    from pathlib import Path
+    from tests.toolchain import ROOT, libbpf
+    from tools.componentizer.tests.test_abi_frame_types import btf_types
+    source, obj = tmp_path/'source.c', tmp_path/'source.o'
+    declarations = {
+        'address': ('extern const void native_symbol __attribute__((section(".ksyms")));',
+                    '(unsigned long)&native_symbol'),
+        'typed': ('extern unsigned long native_symbol __attribute__((section(".ksyms")));',
+                  'native_symbol'),
+        'function': ('extern unsigned long native_symbol(unsigned long) __attribute__((section(".ksyms")));',
+                     'native_symbol(9UL)'),
+    }
+    declaration, expression = declarations[kind]
+    source.write_text(declaration+'\n__attribute__((section("component/root"))) '
+        'unsigned long root(void){return '+expression+';}\n')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+    assert not any(t['kind']==1 and t['target']==4 for t in btf_types(obj).values())
+    check = tmp_path/'check.c'
+    check.write_text(r'''#include <assert.h>
+#include <string.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+int main(int argc,char **argv) {
+ struct bpf_object *object=bpf_object__open_file(argv[1],NULL);
+ assert(!libbpf_get_error(object));
+ const struct btf *types=bpf_object__btf(object);
+ int function=!strcmp(argv[2],"function"), scalar=0;
+ int id=btf__find_by_name_kind(types,function?"dummy_ksym":"native_symbol",BTF_KIND_VAR);
+ assert(id>0);
+ const struct btf_type *variable=btf__type_by_id(types,id);
+ assert(variable->type);
+ const struct btf_type *type=btf__type_by_id(types,variable->type);
+ assert(btf_is_int(type) && type->size==4 && btf_int_bits(type)==32);
+ int symbol=btf__find_by_name_kind(types,"native_symbol",function?BTF_KIND_FUNC:BTF_KIND_VAR);
+ assert(symbol>0);
+ for(unsigned i=1;i<btf__type_cnt(types);++i) {
+  const struct btf_type *tag=btf__type_by_id(types,i);
+  if(btf_is_decl_tag(tag) && tag->type==(unsigned)symbol &&
+     !strcmp(btf__name_by_offset(types,tag->name_off),"ksym:scalar"))scalar=1;
+ }
+ assert(scalar==!strcmp(argv[2],"address"));
+ bpf_object__close(object);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'check'
+    subprocess.run(['clang-18','-O2','-I'+str(ROOT/'kernel/tools/lib'),
+        '-I'+str(ROOT/'kernel/tools/include/uapi'),check,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary,obj,kind],check=True)

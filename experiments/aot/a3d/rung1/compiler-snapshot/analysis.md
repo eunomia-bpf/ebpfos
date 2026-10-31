@@ -48,6 +48,41 @@ the repaired workspace backend itself. Its bytes are unchanged; the repair
 record retains the earlier and corrected modes. This was a host input failure,
 not a compiler, verifier or native-tier decision.
 
+The next published compiler change, `c3866fa6f0`, moves constant-pool BTF
+construction into LLVM. The prior binding-capable backend fails its new
+`--aot-pool-namespace` option. IMAGE builds the existing upstream target and
+packaging helpers from that committed source and retains them under
+`compiler-20261031-pools`. Source compiler frontends still come from `75a`;
+this is a composite producer. Object controls retain source copy permissions,
+allocation extents, data relocations and distinct allocations. Python's data
+linker leaves the emitted BPF and BTF bytes unchanged. Actual workspace
+binaries pass constant-table and target-binding native/AOT KVM execution on
+the separately recorded compiler guest.
+
+Repackaging the retained early PIC source class exposes a loader defect.
+LLVM emits valid address-only extern descriptions, but these direct native
+entries need no source 32-bit integer type. libbpf's DATASEC compatibility
+rewrite uses a missing integer type ID, producing invalid variable BTF before
+JIT export completes. The original failed KVM output is retained. This is
+neither a compiler failure nor a reason to keep the function native.
+
+The existing libbpf extern preparation now supplies its bookkeeping integer
+when absent, before borrowing BTF pointers. It preserves original extern
+types during collection and the existing address-only role; it adds no
+memory permission or call-path operation. Focused real-object units reproduce
+the defect for address, typed-variable and function externs and then pass,
+including the scalar-role distinction. A new frozen exporter uses this
+userspace fix; the matching native32 kernel and oracle remain unchanged.
+
+With that exporter, the entire captured startup class passes trusted JIT
+export, an ordinary Kbuild link and a real first-C AOT boot. The refreshed
+class is combined with the earlier same-native32 dispatcher companions,
+whose producers remain unchanged. BusyBox, block-device and configured
+file/setup streams match native, and the production runner also compares the
+exact host console bytes. New image, BTF and exported objects are retained
+separately. Only packaging and backend emission are repeated for this
+existing source class; no full configured compilation or measurement runs.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -66,6 +101,13 @@ not a compiler, verifier or native-tier decision.
 | Workspace compiler before copy repair | Cannot execute retained backend; cross-device unit reproduces permission failure | `results/rung1-minimal/pool-producer-before-unit.log`, `pinned-tool-before-unit.log` |
 | Shared retained-input copy unit | Pass; copied executable survives producer retirement | `results/rung1-minimal/pinned-tool-unit.log` |
 | Repaired workspace compiler in KVM | Actual workspace backend emits BPF and native/AOT linked results agree | `results/rung1-minimal/pinned-tool-kvm` |
+| Prior backend with LLVM pool API | Host unit fails on unsupported option | `results/rung1-minimal/pool-producer-before-api-unit.log` |
+| LLVM pool producer and object controls | Backend/helper build and focused units pass | `results/rung1-minimal/pool-producer-build.log`, `pool-producer-unit.log` |
+| Frozen pool producer in KVM | Constant-pool and binding JIT export/link/native-AOT results pass | `results/rung1-minimal/pool-producer-kvm` |
+| Startup class before extern metadata repair | Guest records invalid BTF variable type ID; no native verdict | `results/rung1-minimal/pool-startup-export-kvm` |
+| Missing bookkeeping type units | Fail before repair; pass afterward with scalar-role distinction intact | `results/rung1-minimal/ksym-int-before-unit.log`, `ksym-int-unit.log` |
+| Startup class with repaired exporter | Actual trusted JIT export succeeds on matching native guest | `results/rung1-minimal/pool-startup-export-fixed-kvm` |
+| Refreshed startup image | Ordinary Kbuild and native/AOT workload/host-console comparison pass | `results/rung1-minimal/pool-startup-boot-kvm/comparison.csv` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported
@@ -81,8 +123,8 @@ source image remains pending.
 
 The KVM controls cover the observed source classes. Optional-function coverage is limited to its absent-address guard. The privileged IRQ fixture is emitted and exported but is not executed in userspace. Trusted-tier output has no verifier safety proof. The operation-binding execution control is trusted: ordinary verification returns `-22`, followed by successful privileged JIT export. It checks a fixed scalar operation and unchanged literal; other payload layouts have object-level controls. It does not establish a complete minimal-rung boot.
 
-The supplied future rung recipes now name the composite producer with the new binding-capable backend; older control receipts retain their original compiler. The tested preparation API comes from committed `71a2b57d61`; later uncommitted constant-pool compiler changes are outside this result and require their own producer integration. No completed source compilation or measurement result is reassigned. Complete source compilation and build-time verification remain with MEASURE. The complete matching rung 1 export, AOT link and native/AOT boot comparison are still pending; these focused controls do not finish the rung.
+The supplied future rung recipes now name the composite producer with the new binding-capable backend; older control receipts retain their original compiler. The earlier binding control uses committed `71a2b57d61`; the subsequent pool controls use committed `c3866fa6f0` backend/packaging helpers and the repaired exporter. Source frontends remain `75a`. Each receipt retains its actual producer. No completed source compilation or measurement result is reassigned. Complete source compilation and build-time verification remain with MEASURE. The complete matching rung 1 export, AOT link and native/AOT boot comparison are still pending; these focused controls do not finish the rung.
 
 ## Conclusion
 
-The shared snapshot retains the compiler's build assets and can repair an older incomplete cache without replacing retained source. The resulting producer builds and passes focused source/JIT KVM controls. The supplied ladder inputs can use the already published repairs through the existing pipeline. Target-image KOperation binding is now available in the frozen backend and passes native/AOT KVM execution without a Python instruction editor.
+The shared snapshot retains the compiler's build assets and can repair an older incomplete cache without replacing retained source. The resulting producer builds and passes focused source/JIT KVM controls. The supplied ladder inputs can use the already published repairs through the existing pipeline. Target-image KOperation binding and constant-pool BTF emission now run in the frozen LLVM backend. The generic libbpf metadata fix also lets the refreshed startup class JIT, link and boot with matching native workload and console output. These focused results leave the complete configured rung open.
