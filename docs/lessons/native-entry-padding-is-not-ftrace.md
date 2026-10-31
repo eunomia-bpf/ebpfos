@@ -143,3 +143,17 @@ The focused host test models such an interruption; real debugger concurrency
 is not claimed. The stock text_poke_set primitive acquires text_mutex itself;
 a fixture must not hold that mutex across the call. The interrupted guest's
 raw serial output is retained with the corrected KVM controls.
+
+The [ordinary function-view continuation](../../experiments/v-linking/l9/function-views/analysis.md)
+found another real discovery mismatch: a linked module has the stock
+`__mcount_loc` section without the core linker boundary symbols. Read that
+section through the existing ftrace decoder instead of classifying its
+functions as unpatchable or manufacturing bounds/padding. The existing default
+component catalog then supplies the ordinary entry binding. Task-owned
+publication does not give that entry syscall-only sleepable authority.
+The focused guest loads complete component table maps but publishes function
+roots alone, then checks direct calls as well as the original callback object.
+A reused staged Native alternative and an observer assuming every callback had
+no entry were test-input errors; matched compiler-produced eBPF alternatives
+and the real stock-entry control pass. A saved syscall controller also needed
+its current deferred-result diagnostics before its assertions could pass.

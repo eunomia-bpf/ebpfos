@@ -13,6 +13,11 @@
 #include <asm/ptrace.h>
 #endif
 #include <linux/ebpfos_operations.h>
+#ifdef V_OPS_FUNCTION_VIEW_TEST
+#include <linux/ebpfos_ptview.h>
+#include <asm/pgtable_types.h>
+static u8 native_function_entry[5];
+#endif
 #ifdef V_OPS_TEXT_UPDATE_TEST
 #include <linux/ftrace.h>
 #include <linux/memory.h>
@@ -65,7 +70,9 @@ long v_ops_other(long value) __asm__("v_ops_native_other");
 #endif
 #endif
 #ifdef V_OPS_SELECTED_SOURCE
+#ifndef ORIGINAL_STEP
 #define ORIGINAL_STEP 330
+#endif
 #define ORIGINAL_OTHER 440
 #else
 #define ORIGINAL_STEP 30
@@ -320,6 +327,18 @@ static const struct v_linux_work_operations v_linux_work_factory
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_FUNCTION_VIEW_TEST
+ if (number == 0x402) return object->methods == ORIGINAL_METHODS;
+ if (number == 0x403) return !!ebpfos_ptview_entry((unsigned long)v_ops_step);
+ if (number == 0x413) return !!((ebpfos_ptview_leaf(current->mm, (unsigned long)v_ops_step) ^
+  ebpfos_ptview_leaf(NULL, (unsigned long)v_ops_step)) & PTE_PFN_MASK);
+ if (number == 0x415) return v_ops_step(7);
+ if (number == 0x414) {
+  u8 bytes[sizeof(native_function_entry)];
+  int error = ebpfos_ptview_read_native(bytes, (void *)ebpfos_ptview_entry((unsigned long)v_ops_step), sizeof(bytes));
+  return error ? error : !memcmp(bytes, native_function_entry, sizeof(bytes));
+ }
+#endif
 #ifdef V_OPS_LINUX_WORK
  if (number == 0x412) {
   long value=7;
@@ -545,6 +564,11 @@ out:
 #endif
 static int __init start(void)
 {
+#ifdef V_OPS_FUNCTION_VIEW_TEST
+ int entry_error = ebpfos_ptview_read_native(native_function_entry,
+  (void *)ebpfos_ptview_entry((unsigned long)v_ops_step), sizeof(native_function_entry));
+ if (entry_error) return entry_error;
+#endif
 #ifdef V_OPS_TEXT_UPDATE_TEST
  int text_error = text_update_check();
  if (text_error) {pr_err("view text updates failed: %d\n", text_error);return text_error;}

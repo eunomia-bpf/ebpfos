@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -36,7 +36,7 @@ def test_generated_operations(request,tmp_path,mode):
     # Image publication also uses the default per-view data mapping. Every
     # cgroup table case needs the same CPU and PTI setup as explicit mappings.
     scoped_image=mode in ('image','callbacks','contexts','prototypes','unions','nulls','preparation')
-    data_mapping=mode in ('mapping','storage_identity','section_storage','linux_work_view') or initializer_view or syscall_holder or scoped_image
+    data_mapping=mode in ('mapping','storage_identity','section_storage','linux_work_view','function_views') or initializer_view or syscall_holder or scoped_image
     initializer=mode in ('initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views')
     deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views','syscall_holders')
     if deferred:
@@ -59,6 +59,12 @@ def test_generated_operations(request,tmp_path,mode):
     assert int(memory.splitlines()[1].split()[-1])>=6
     files={name:inputs/source for name,source in dict(controller='controller',
         **{'fixture.ko':'fixture.ko','first.o':'v_ops_step-330.o','next.o':'v_ops_step-3330.o','other.o':'v_ops_other-330.o'}).items()}
+    if mode=='function_views':
+        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
+               'first.o':inputs/'v_ops_step-330.o','next.o':inputs/'v_ops_step-3330.o',
+               'image-link':inputs/'image-link'}
+        for path in (inputs/'image').iterdir():
+            if path.is_file():files['image/'+path.name]=path
     if mode=='storage_identity':
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
                'profile.o':inputs/'profile.o','lower.img':inputs/'lower.img','image-link':inputs/'image-link',
@@ -218,7 +224,7 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','linux_work':'','linux_work_view':'','section_storage':'--section-storage','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+'''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','linux_work':'','linux_work_view':'','section_storage':'--section-storage','function_views':'--function-views','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     launch=launch.replace('--observe 337 449 ',f'--observe {selected_step} {selected_other} ')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True,
@@ -238,6 +244,19 @@ exit "$module_rc"
             assert {'linux_core_function_context','linux_work_peer_exit'} <= {c['check'] for c in selected}
         receipt=json.loads(read('linux-work.json'))
         assert all(f['tier'] in ('verified','trusted') for f in receipt['functions'])
+        return
+    if mode=='function_views':
+        checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
+        assert checks and all(c['passed']=='1' for c in checks)
+        assert {'function_stock_entry','function_program_verified','function_publication',
+                'function_first_view','function_second_view','function_policy_update',
+                'function_updated_first','function_updated_second','function_original_bytes',
+                'function_unchanged_holder','function_mapping_restored','function_image_publication',
+                'function_image_rollback'} <= {c['check'] for c in checks}
+        image_checks=list(csv.DictReader(io.StringIO(read('function-image-checks.csv'))))
+        assert image_checks and all(c['passed']=='1' for c in image_checks)
+        receipt=json.loads(read('function-image.json'))
+        assert all(f['tier']=='verified' for f in receipt['functions'])
         return
     if mode=='section_storage':
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
@@ -503,7 +522,8 @@ def test_syscall_views_keep_callback_code_independent_of_rule_storage(tmp_path):
     source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/views.c').read_text()
     bodies=[]
     for signature in ('static void task_view_free(', 'static inline int task_view_slot(',
-                      'static struct ebpfos_task_view_request *task_view_prepare('):
+                      'static struct ebpfos_task_view_request *task_view_prepare(',
+                      'int ebpfos_rule_task_visit_changes('):
         start=source.index(signature);bodies.append(source[start:source.index('\n}\n',start)+3])
     harness=r'''
 #include <assert.h>
@@ -519,6 +539,9 @@ typedef __u8 u8;
 #define MAX_BPF_FUNC_ARGS 12
 typedef unsigned long long u64;
 typedef long (*sys_call_ptr_t)(const void *);
+#define MCOUNT_INSN_SIZE 5
+#include "entry_slot_instruction.h"
+typedef int (*ebpfos_ptview_visit)(unsigned long,const void *,size_t,void *);
 #define NR_syscalls 8
 #define __NR_bpf 3
 #define GFP_KERNEL 0
@@ -537,22 +560,30 @@ struct bpf_prog {int references,type;struct bpf_prog_aux *aux;
 struct bpf_operations_set {};
 struct ebpfos_function_binding {struct bpf_prog *program;unsigned long address,native_address;void *module,*source_module;};
 struct entry_set {struct bpf_prog *program;};
+struct ftrace_text_reservation {int owned;};
+struct task_text_entry {unsigned long ip;u8 bytes[5];};
 struct task_view {
  u64 generation;u32 count;bool revocable;unsigned long selected[1];
  struct bpf_operations_set *operations;struct entry_set *code;int release_work;
+ struct ftrace_text_reservation *text_owner;struct task_text_entry *text;u32 text_count;
  sys_call_ptr_t table[NR_syscalls];struct ebpfos_function_binding bindings[];
 };
-struct file {struct task_view *view;};
+struct file {union {struct task_view *view,*private_data;};};
 struct ebpfos_task_view_request {int references;struct file *next;};
 struct bpf_entry_target {void *native,*source_module;struct bpf_prog *program;unsigned long native_address,address;};
 static sys_call_ptr_t sys_call_table[NR_syscalls];
 static const int task_view_ops=0;
-static int failure,leases,retired;
+static int failure,leases,retired,text_readers;
+static unsigned long ebpfos_ftrace_entry(unsigned long address) {return address==0x1000?0x1004:0;}
+static struct ftrace_text_reservation *ftrace_text_reserve(const unsigned long *ips,unsigned count,bool shared)
+{assert(count==1&&ips[0]==0x1004&&shared);if(failure==4)return ERR_PTR(-EBUSY);++text_readers;return calloc(1,sizeof(struct ftrace_text_reservation));}
+static void ftrace_text_release(struct ftrace_text_reservation *owner) {if(owner){--text_readers;free(owner);}}
 static struct entry_set *journal;
 static void *kvzalloc(size_t size,int flags) {(void)flags;return calloc(1,size);}
 static void *kzalloc(size_t size,int flags) {return kvzalloc(size,flags);}
 static void *kvmalloc_array(size_t count,size_t size,int flags)
 {(void)flags;return failure==1?NULL:calloc(count,size);}
+#define kvcalloc(count,size,flags) kvzalloc((count)*(size),(flags))
 #define kvfree free
 #define kfree free
 static int ebpfos_ptview_read_native(void *out,const void *in,size_t size) {memcpy(out,in,size);return 0;}
@@ -583,6 +614,10 @@ static struct file *anon_inode_getfile(const char *name,const void *ops,struct t
 }
 static void refcount_set(int *count,int value) {*count=value;}
 '''+''.join(bodies)+r'''
+static int visit_text(unsigned long ip,const void *bytes,size_t size,void *opaque)
+{
+ unsigned *seen=opaque;assert(ip==0x1004&&size==5&&((const u8 *)bytes)[0]==0xe9);++*seen;return failure==5?-EIO:0;
+}
 int main(void)
 {
  for(unsigned i=0;i<NR_syscalls;++i)sys_call_table[i]=(sys_call_ptr_t)(uintptr_t)(i+1);
@@ -617,12 +652,31 @@ int main(void)
  assert(!IS_ERR(request)&&program.references==3);
  task_view_free(request->next->view);free(request->next);free(request);
  assert(program.references==2);reclaim();assert(program.references==1);
+ target.native_address=0x1000;
+ request=task_view_prepare(&target,1,12,NULL);
+ assert(!IS_ERR(request)&&request->next->view->text_count==1&&text_readers==1);
+ unsigned seen=0;
+ assert(!ebpfos_rule_task_visit_changes(request,visit_text,&seen)&&seen==1);
+ assert(!ebpfos_rule_task_visit_changes(NULL,visit_text,&seen)&&seen==1);
+ failure=5;assert(ebpfos_rule_task_visit_changes(request,visit_text,&seen)==-EIO&&seen==2);failure=0;
+ struct ebpfos_task_view_request *second=task_view_prepare(&target,1,13,NULL);
+ assert(!IS_ERR(second)&&text_readers==2);
+ task_view_free(request->next->view);free(request->next);free(request);reclaim();assert(text_readers==1);
+ task_view_free(second->next->view);free(second->next);free(second);reclaim();assert(text_readers==0&&program.references==1);
+ failure=4;request=task_view_prepare(&target,1,14,NULL);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-EBUSY&&program.references==1&&!text_readers);failure=0;
+ struct bpf_entry_target duplicate[]={target,target};
+ request=task_view_prepare(duplicate,2,15,NULL);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-ENOTUNIQ&&program.references==1&&!text_readers);
+ program.sleepable=true;request=task_view_prepare(&target,1,16,NULL);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-EOPNOTSUPP&&program.references==1);
  return 0;
 }
 '''
     path=tmp_path/'syscall-code.c';path.write_text(harness);binary=tmp_path/'syscall-code'
     subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',
-                    '-I'+str(include),'-I'+str(WORK/'uapi'),path,'-o',binary],check=True)
+                    '-I'+str(include),'-I'+str(WORK/'uapi'),
+                    '-I'+str(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos'),path,'-o',binary],check=True)
     subprocess.run([binary],check=True)
 
 

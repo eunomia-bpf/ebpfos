@@ -1,0 +1,12 @@
+control,result,evidence
+Task-view preparation and release,pass,results/autobind-l9/function-views/unit.log
+Section-only ftrace and existing path/text controls,pass,results/autobind-l9/function-views/unit-final.log
+Shared helper first build,missing required BPF header; corrected,results/autobind-l9/function-views/kernel-build.log
+New guest staging,missing input file; no guest execution,results/autobind-l9/function-views/kvm.log
+Reused alternative version,wrong staged Native input; rejected before publication,results/autobind-l9/function-views/kvm-inputs.log
+Complete component load,missing table-map configuration; corrected,results/autobind-l9/function-views/kvm-compiled.log
+Function-only publication and policy update,pass; image observer assumption failed,results/autobind-l9/function-views/kvm-maps.log
+Final function mappings and automatic image,verified eBPF; publish/update/rollback pass,results/autobind-l9/function-views/kvm-final.log
+Existing read-only table mapping,pass,results/autobind-l9/function-views/table-regression.log
+Saved syscall controller,workload completed; missing current diagnostics,results/autobind-l9/function-views/syscall-regression.log
+Current syscall control,pass; private constructor trusted,results/autobind-l9/function-views/syscall-regression-current.log

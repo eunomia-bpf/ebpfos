@@ -34,6 +34,11 @@ static int object(void) {return object_with_flags(0);}
 static void observe(const char *phase,int fd,long expected,long expected_other) {
  long step=ioctl(fd,0x400,0),other=ioctl(fd,0x401,0);
  printf("%s,%ld,%ld\n",phase,step,other);check(phase,step==expected&&other==expected_other);
+ if(getenv("RT_FUNCTION_VIEW_CONTROLS")) {
+  check("function_direct_call",ioctl(fd,0x415,0)==expected);
+  check("function_observed_mapping",ioctl(fd,0x413,0)==(expected!=37));
+  check("function_observed_native_bytes",ioctl(fd,0x414,0)==1);
+ }
  if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(expected==337?3:0));
 }
 static struct rt_component_version *version(const char *path,const char *member,const char *field,const char *module) {
@@ -486,6 +491,97 @@ static void storage_identity(void)
  profile_event("/sys/kernel/tracing/kprobe_events","-:l9_kernel\n");
  profile_event("/sys/kernel/tracing/uprobe_events","-:l9_user\n");
 }
+static void function_views(void)
+{
+ check("function_controls",!setenv("RT_FUNCTION_VIEW_CONTROLS","1",1));
+ const char *paths[]={"/sys/fs/cgroup/function-first","/sys/fs/cgroup/function-second"};
+ int saved_table_only=table_only;table_only=0;
+ /* Load each complete component's table map too. These rules publish only
+  * function roots; their operations_count remains zero. */
+ struct rt_component_version *versions[]={version("/first.o","v_ops_step","step",NULL),
+  version("/next.o","v_ops_step","step",NULL)};
+ table_only=saved_table_only;
+ struct btf *base=btf__load_vmlinux_btf(),*types=NULL;
+ check("function_base_btf",!libbpf_get_error(base));
+ int source=rt_btf_source_open("operations_entry_fixture",base,&types);
+ check("function_source_btf",source>=0);
+ int id=btf__find_by_name_kind(types,"v_ops_step",BTF_KIND_FUNC);
+ int query=btf__find_by_name_kind(base,"bpf_kernel_rule_cgroup_under",BTF_KIND_FUNC);
+ check("function_btf_entries",id>0&&query>0);
+ check("function_cgroup_mount",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
+ struct stat groups[2];
+ struct bpf_kernel_rule_function targets[2];
+ struct bpf_kernel_rule_version choices[2]={};
+ for(unsigned i=0;i<2;++i) {
+  check("function_group",!mkdir(paths[i],0755)&&!stat(paths[i],&groups[i]));
+  struct bpf_prog_info info={};unsigned size=sizeof(info);
+  int program=rt_component_version_program(versions[i],0);
+  check("function_program_verified",!bpf_prog_get_info_by_fd(program,&info,&size)&&info.tier==BPF_PROG_TIER_VERIFIED);
+  targets[i]=(struct bpf_kernel_rule_function){.btf_obj_fd=source,.btf_id=id,.prog_fd=program};
+  choices[i]=(struct bpf_kernel_rule_version){.function_count=1,.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
+   .function_btf_ids=(uintptr_t)&targets[i]};
+ }
+ int original=object();observe("function_native",original,37,49);
+ check("function_stock_entry",ioctl(original,0x403,0)==1);
+ check("function_original_mapping",ioctl(original,0x413,0)==0);
+ group("/sys/fs/cgroup/function-first/cgroup.procs");
+ int link=-1,previous=-1;
+ for(unsigned phase=0;phase<2;++phase) {
+  struct bpf_insn policy[]={
+   {.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_6,.src_reg=BPF_REG_1},
+   {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_2,.imm=(uint32_t)groups[0].st_ino},
+   {.imm=(uint64_t)groups[0].st_ino>>32},
+   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=query},
+   {.code=BPF_JMP|BPF_JEQ|BPF_K,.dst_reg=BPF_REG_0,.off=2},
+   {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=phase?2:1},
+   {.code=BPF_JMP|BPF_EXIT},
+   {.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_1,.src_reg=BPF_REG_6},
+   {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_2,.imm=(uint32_t)groups[1].st_ino},
+   {.imm=(uint64_t)groups[1].st_ino>>32},
+   {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_KFUNC_CALL,.imm=query},
+   {.code=BPF_ALU64|BPF_MUL|BPF_K,.dst_reg=BPF_REG_0,.imm=phase?1:2},
+   {.code=BPF_JMP|BPF_EXIT},
+  };
+  char log[65536]={};
+  int program=rt_kernel_rule_load(policy,sizeof(policy)/sizeof(policy[0]),log,sizeof(log),"function_views");
+  if(program<0)fprintf(stderr,"%s",log);
+  check("function_policy_verified",program>=0);
+  if(!phase) {
+   link=rt_kernel_rule_link(program,choices,2);check("function_publication",link>=0);
+   for(unsigned i=0;i<2;++i)rt_component_version_close(versions[i]);
+  } else {
+   check("function_policy_update",!rt_kernel_rule_update(link,program,previous));close(previous);
+  }
+  previous=program;
+  observe(phase?"function_updated_first":"function_first_view",original,phase?3337:337,49);
+  check("function_private_mapping",ioctl(original,0x413,0)==1);
+  check("function_original_bytes",ioctl(original,0x414,0)==1);
+  check("function_unchanged_holder",ioctl(original,0x402,0)==1);
+  fflush(checks);pid_t peer=fork();check("function_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/function-second/cgroup.procs");
+   observe(phase?"function_updated_second":"function_second_view",original,phase?337:3337,49);
+   check("function_peer_private_mapping",ioctl(original,0x413,0)==1);
+   check("function_peer_original_bytes",ioctl(original,0x414,0)==1);
+   fclose(checks);_exit(0);
+  }
+  int status;check("function_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ }
+ check("function_detach",!bpf_link_detach(link));close(link);close(previous);
+ observe("function_restored",original,37,49);
+ check("function_mapping_restored",ioctl(original,0x413,0)==0);
+ check("function_bytes_restored",ioctl(original,0x414,0)==1);
+ close(source);btf__free(types);btf__free(base);
+ pid_t publisher=fork();check("function_image_fork",publisher>=0);
+ if(!publisher) {
+  execl("/image-link","/image-link","--result","/output/function-image.json","--module","operations_entry_fixture",
+   "--cgroup",paths[0],"/image/image.tsv","--","/controller","--observe","337","49","function-image-checks.csv",NULL);
+  _exit(127);
+ }
+ int status;check("function_image_publication",waitpid(publisher,&status,0)==publisher&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ observe("function_image_rollback",original,37,49);close(original);
+}
+
 int main(int argc,char **argv) {
  setvbuf(stdout,NULL,_IOLBF,0);
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
@@ -505,6 +601,7 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
+ if(argc==2&&!strcmp(argv[1],"--function-views")) {function_views();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--profile-observe")) {
   check("image_profiles_selected",profile_read("kprobe_profile")==-EACCES&&profile_read("uprobe_profile")==-EACCES);
   pid_t peer=fork();check("image_profile_peer",peer>=0);
@@ -673,7 +770,10 @@ int main(int argc,char **argv) {
   check("observed_step",step==strtol(argv[2],NULL,10));
   check("observed_other",other==strtol(argv[3],NULL,10));
   if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(step==337?3:0));
-  check("original_has_no_entry",ioctl(fd,0x403,0)==0);
+  if(getenv("RT_FUNCTION_VIEW_CONTROLS")) {
+   check("function_stock_entry",ioctl(fd,0x403,0)==1);
+   observe("function_image_direct",fd,strtol(argv[2],NULL,10),strtol(argv[3],NULL,10));
+  } else check("original_has_no_entry",ioctl(fd,0x403,0)==0);
   check("original_table_address",ioctl(fd,0x402,0)==1);
   close(fd);fclose(checks);return 0;
  }

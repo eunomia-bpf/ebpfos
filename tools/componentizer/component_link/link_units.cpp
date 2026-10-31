@@ -140,9 +140,17 @@ int main(int argc,char **argv) {
  try{reservations=reservedNativeEntries(globals,read);}
  catch(const std::exception &e){errs()<<e.what()<<'\n';return 1;}
  std::set<uint64_t> ftrace;
+ std::vector<std::pair<uint64_t,uint64_t>> ftraceExtents;
  auto begin=globals.find("__start_mcount_loc"),end=globals.find("__stop_mcount_loc");
  if(begin!=globals.end()&&end!=globals.end()&&begin->second.size()==1&&end->second.size()==1){
-  uint64_t first=begin->second[0].address,last=end->second[0].address;
+  ftraceExtents.emplace_back(begin->second[0].address,end->second[0].address);
+ } else for(auto &section:image.sections()) {
+  auto name=section.getName();if(!name){errs()<<toString(name.takeError());return 1;}
+  // Modules retain the stock compiler records without the core linker bounds.
+  if(*name=="__mcount_loc")
+   ftraceExtents.emplace_back(section.getAddress(),section.getAddress()+section.getSize());
+ }
+ for(auto [first,last]:ftraceExtents) {
   if(last<first||(last-first)%8){errs()<<"invalid ftrace extent\n";return 1;}
   for(uint64_t at=first;at<last;at+=8){uint64_t value;
    if(!read(at,&value,8,NativeEntryRegion::Constant))return 1;ftrace.insert(value);}

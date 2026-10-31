@@ -10,6 +10,35 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def test_module_ftrace_records_need_no_core_linker_bounds(tmp_path):
+    source = tmp_path/'module.c'
+    source.write_text('''
+    __attribute__((no_instrument_function)) void __fentry__(void) {}
+    __attribute__((noinline)) long method(long x) {return x+7;}
+    struct operations {long (*run)(long);};
+    const struct operations methods={method};
+    ''')
+    subprocess.run(['gcc','-O1','-g','-pg','-mfentry','-mrecord-mcount','-fno-pie',
+                    '-c',source,'-o',tmp_path/'native.o'],check=True)
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,
+                    '-o',tmp_path/'source.bc'],check=True)
+    catalogs=[]
+    for name,flags in [('module',[]),('core',[
+            '--defsym=__start_mcount_loc=__start___mcount_loc',
+            '--defsym=__stop_mcount_loc=__stop___mcount_loc'])]:
+        native=tmp_path/name
+        subprocess.run(['ld.lld','-e','method',*flags,tmp_path/'native.o','-o',native],check=True)
+        catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+            tmp_path/'source.bc',native,'--components']))
+        entries={row['symbol']:row['entry_kind'] for row in catalog['entries']}
+        assert entries['method']=='ftrace'
+        component=next(c for c in catalog['components'] if c['id']=='function:method')
+        assert component['members']==['method']
+        assert component['entry_bindings']==[dict(function='method',target='method')]
+        catalogs.append(entries)
+    assert catalogs[0]==catalogs[1]
+
+
 def test_per_view_change_keeps_only_needed_caller_paths(tmp_path):
     source=tmp_path/'paths.c'
     source.write_text("""
