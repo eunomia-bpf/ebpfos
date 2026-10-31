@@ -88,5 +88,6 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 | LINK | Automatic late binding from BTF with per-view mappings and holder publication, without added entries; then L5 layout changes from derived users, populations and lifetimes |
 | MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
 | UNITS | Per-function compilation units from the LTO IR, parallel workers within the memory rule, and a content cache reused across runs and rungs (P9); extends the existing driver |
+| AUDIT | Code, tools and procedures that do not match the design and cause failures, slowdowns or confusion: candidates approved by the coordinator, then fixed |
 | REVIEW (dir OM1, contributor, local-large) | Reviews each pushed commit against the design and AGENTS.md; writes candidates for the coordinator; never commits |
 | TRIAGE (dir OM2, contributor, local-large) | Triages each failed central full test to the commit that caused it; never commits |

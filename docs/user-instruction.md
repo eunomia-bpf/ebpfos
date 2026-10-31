@@ -1289,3 +1289,7 @@ Recorded 2026-10-31. This corrects MEASURE's earlier per-rung build request. The
 > 整个 LTO 模块??? 编译按单元切开，降低内存峰值 ... 复用编译结果 ... 快做啊
 
 Recorded 2026-10-31. The UNITS temporary agent splits the source compile into per-function units with parallel workers and a content cache reused across runs and rungs (design.md P9, scale.md), extending the existing driver.
+
+> 还有没有和 设计不匹配的地方导致的问题, 或者混乱的? 审计?
+
+Recorded 2026-10-31. The AUDIT temporary agent compares code, tools and procedures with the design documents. Each mismatch that causes failures, slowdowns or confusion becomes a candidate; the coordinator approves it, and AUDIT fixes it.
