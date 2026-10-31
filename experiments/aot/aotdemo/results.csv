@@ -1,11 +1,26 @@
-run,kind,result,raw,note
-focused-unit,host,pass,results/aotdemo/focused-unit.log,Existing image preparation controls
-supplied-section,KVM,fail,results/aotdemo/supplied-section,Supplied image boots; missing loop/block support stops setup before component loading
-native-container-control,KVM,fail,results/aotdemo/native-container-control,Historical runtime image and newer source records; loader reports incompatible callable
-native-container-control-02,KVM,fail,results/aotdemo/native-container-control-02,Preserved leaf call reaches verifier; incomplete file type refuses; no publication
-native-container-control-03,KVM,fail,results/aotdemo/native-container-control-03,Real file BTF closure; historical verifier rejects synthetic caller argument authority; no publication
-native-container-control-04,KVM,fail,results/aotdemo/native-container-control-04,Production packager exposes real function entry; historical image rejects current callable records; no publication
-focused-unit-02,host,fail,results/aotdemo/focused-unit-02.log,Existing retention harness link failures: undefined rt_operations_map_create; demo source is not involved
-matched-native-control,KVM,fail,results/aotdemo/matched-native-control,Historical matched runtime pair loads trusted body but publication rejects; not AOT evidence
-current-native-control,host,fail,results/aotdemo/current-native-control.log,Premature invocation before native image capture completed; no KVM execution
-current-native-control-02,KVM,pass,results/aotdemo/current-native-control-02,"Matching current native image: all phases, shared PFNs, namespace separation, verified component, publication/restoration and BPF-object retirement pass"
+run,kind,result,operation,control_ns,settled_ns,raw,note
+focused-unit,host,pass,,,,results/aotdemo/focused-unit.log,Existing image preparation controls
+supplied-section,KVM,fail,,,,results/aotdemo/supplied-section,Supplied image boots; missing loop/block support stops setup before component loading
+native-container-control,KVM,fail,,,,results/aotdemo/native-container-control,Historical runtime image and newer source records; loader reports incompatible callable
+native-container-control-02,KVM,fail,,,,results/aotdemo/native-container-control-02,Preserved leaf call reaches verifier; incomplete file type refuses; no publication
+native-container-control-03,KVM,fail,,,,results/aotdemo/native-container-control-03,Real file BTF closure; historical verifier rejects synthetic caller argument authority; no publication
+native-container-control-04,KVM,fail,,,,results/aotdemo/native-container-control-04,Production packager exposes real function entry; historical image rejects current callable records; no publication
+focused-unit-02,host,fail,,,,results/aotdemo/focused-unit-02.log,Existing retention harness link failures: undefined rt_operations_map_create; demo source is not involved
+matched-native-control,KVM,fail,,,,results/aotdemo/matched-native-control,Historical matched runtime pair loads trusted body but publication rejects; not AOT evidence
+current-native-control,host,fail,,,,results/aotdemo/current-native-control.log,Premature invocation before native image capture completed; no KVM execution
+current-native-control-02,KVM,pass,,,,results/aotdemo/current-native-control-02,"Matching current native image: all phases, shared PFNs, namespace separation, verified component, publication/restoration and BPF-object retirement pass"
+extended-native-build,host,interrupted,,,,results/aotdemo/extended-native-build.log,Stopped own build to enable storage and network prerequisites with the requested namespaces
+extended-native-build-02,host,pass,,,,results/aotdemo/extended-native-build-02.log,Matching object/IR/image captured from one extended configuration and one build directory
+startup-compile,host,pass,,,,results/aotdemo/startup-compile.log,Configured non-LTO PIC startup source class compiled through the shared pipeline
+startup-prepare,host,pass,,,,results/aotdemo/startup-prepare.log,Production source packaging completed
+startup-export,KVM,pass,,,,results/aotdemo/startup-export,Actual privileged source load and upstream JIT export; real verdicts retained
+startup-aot-link,host,pass,,,,results/aotdemo/startup-aot-link.log,Normal Kbuild links configured startup AOT bodies; separate immutable startup image retained
+startup-aot-demo,KVM,pass,,,,results/aotdemo/startup-aot-demo,All container phases pass on the startup-class AOT image; not the full source image
+current-native-control-02,KVM,pass,b-selected,73859712,74237141,results/aotdemo/current-native-control-02/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+current-native-control-02,KVM,pass,both-selected,55722459,56064457,results/aotdemo/current-native-control-02/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+current-native-control-02,KVM,pass,b-rollback,682086,962292,results/aotdemo/current-native-control-02/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+current-native-control-02,KVM,pass,all-restored,678616,939002,results/aotdemo/current-native-control-02/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+startup-aot-demo,KVM,pass,b-selected,158950752,159193917,results/aotdemo/startup-aot-demo/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+startup-aot-demo,KVM,pass,both-selected,59849787,60073822,results/aotdemo/startup-aot-demo/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+startup-aot-demo,KVM,pass,b-rollback,738716,929120,results/aotdemo/startup-aot-demo/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches
+startup-aot-demo,KVM,pass,all-restored,596343,828228,results/aotdemo/startup-aot-demo/scope-aot/switches.csv.gz,Control time includes load/publication or detach; settled time includes both worker validation batches

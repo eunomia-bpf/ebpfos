@@ -9,7 +9,7 @@
   "raw": "results/aotdemo",
   "coverage": "No coverage measurement; MEASURE owns coverage.",
   "function_check": "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image",
-  "status": "native_demo_passed_aot_preparation_in_progress",
+  "status": "native_and_startup_aot_demo_passed_full_source_preparation_active",
   "commands": {
     "native_build": "python3 -m tools.aot.build --kernel-source kernel --work /workspaces/AOTDEMO-inputs/build --inputs /workspaces/AOTDEMO-inputs --config /workspaces/AOTDEMO-inputs/kernel.config --native-ir /workspaces/AOTDEMO-inputs/native-opt.bc --native-only --pahole /workspaces/IMAGE-inputs/pahole --jobs 6",
     "kvm": "EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs python3 -m pytest --guest --guest-results=results/aotdemo/final -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"
@@ -17,5 +17,9 @@
   "native_image": "/workspaces/AOTDEMO-inputs/native.bzImage",
   "native_btf": "/workspaces/AOTDEMO-inputs/native.vmlinux",
   "source_modules": "/workspaces/AOTDEMO-inputs/source-modules.json",
-  "native_raw": "results/aotdemo/current-native-control-02"
+  "native_raw": "results/aotdemo/current-native-control-02",
+  "startup_aot_image": "/workspaces/AOTDEMO-inputs/startup-aot.bzImage",
+  "startup_aot_btf": "/workspaces/AOTDEMO-inputs/startup-aot.vmlinux",
+  "startup_manifest": "/workspaces/AOTDEMO-inputs/startup-export/manifest.json",
+  "startup_aot_raw": "results/aotdemo/startup-aot-demo"
 }
