@@ -7,7 +7,7 @@ from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
 
 
-@pytest.mark.parametrize('level', [1, 2, 3])
+@pytest.mark.parametrize('level', [1, 2, 3, 4])
 def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
     # tinyconfig disables the enclosing menu. Requesting only VIRTIO_PCI
     # silently loses the transport while the leaf drivers remain enabled.
@@ -17,6 +17,8 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
         fragments.append(rung.ROOT/'configs/aot-network.config')
     if level >= 3:
         fragments.append(rung.ROOT/'configs/aot-filesystems.config')
+    if level >= 4:
+        fragments.append(rung.ROOT/'configs/aot-isolation.config')
     config = rung.configure(rung.ROOT/'kernel', tmp_path/'build', fragments)
     resolved = set(config.read_text().splitlines())
     for name in ('64BIT', 'LTO_CLANG_FULL', 'KALLSYMS', 'KALLSYMS_ALL', 'BINFMT_ELF', 'BLK_DEV_INITRD',
@@ -31,6 +33,9 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
         assert ('CONFIG_'+name+'=y' in resolved) == (level >= 2), name
     for name in ('EXT4_FS', 'OVERLAY_FS'):
         assert ('CONFIG_'+name+'=y' in resolved) == (level >= 3), name
+    for name in ('CGROUPS', 'NAMESPACES', 'UTS_NS', 'SYSVIPC', 'IPC_NS',
+                 'USER_NS', 'PID_NS', 'NET_NS'):
+        assert ('CONFIG_'+name+'=y' in resolved) == (level >= 4), name
     assert {'CONFIG_PROC_FS=y', 'CONFIG_SYSFS=y', 'CONFIG_TMPFS=y'} <= resolved
 
 

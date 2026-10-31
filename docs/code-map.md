@@ -2563,7 +2563,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
 | replace.py | [tools/aot/replace.py](../tools/aot/replace.py) | Replace native extents, preserve patch ownership and retire anonymous jump tables read only by displaced code; retain JIT entry metadata without inserting instructions. |
-| rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Configure tinyconfig and ordered shared fragments in one Kbuild directory, including the [filesystem additions](../configs/aot-filesystems.config) after networking. |
+| rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Configure tinyconfig with ordered shared feature fragments in one KBuild directory, including [filesystems](../configs/aot-filesystems.config) and [cgroups/namespaces](../configs/aot-isolation.config). |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read the source section records carried through the LLVM BPF backend. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
 | source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |
@@ -2600,7 +2600,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_report.py | [tools/aot/test_report.py](../tools/aot/test_report.py) | An intermediate tracing-model refusal must not hide the actual load error. |
 | test_result_driver.cpp | [tools/aot/test_result_driver.cpp](../tools/aot/test_result_driver.cpp) | Check result driver in aot. |
 | test_results.py | [tools/aot/test_results.py](../tools/aot/test_results.py) | Native callers and compiled callers share the original aggregate result ABI. |
-| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check cumulative boot/network/filesystem features through real Kconfig and retain the workload clock contract. |
+| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check cumulative boot/network/filesystem/isolation features and their dependencies through real Kconfig; retain the workload clock contract. |
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |

@@ -1,0 +1,6 @@
+check,verdict,raw
+earlier native isolation,failed: IPC namespace unavailable,results/rung4-isolation/before-kvm
+cumulative Kconfig unit,pass: IPC dependency and preceding features preserved,results/rung4-isolation/focused-unit.log
+matching native source capture,pass: image/object/IR/modules retained together,results/rung4-isolation/native-capture.log
+native cgroup namespace control,pass: membership and namespace isolation; parent unchanged,results/rung4-isolation/native-control-kvm
+native inherited workload control,pass: both streams match preceding reference,results/rung4-isolation/native-control-kvm/comparison.csv
