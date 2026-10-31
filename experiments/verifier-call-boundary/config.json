@@ -196,5 +196,26 @@
     "kernel_sha256": "b6e1065ee0e7c898262c8096045b29f9520edfbd4dabcd5907073c609d35d5d7",
     "contract": "exact fixed parameters, return ABI and C ellipsis retained; existing pointer/hidden-argument obligations unchanged",
     "limit": "metadata retention is a host diagnostic; guest checks actual native/component/callx execution; live anonymous tails still normal-reject and execute trusted"
+  },
+  "native_value_variadic_prefixes": {
+    "raw": "results/verifier-variadic-prefix",
+    "inputs": "/workspaces/VERIFIER-inputs/build/variadic-prefix-inputs",
+    "baseline": "before.log; shared entry ABI reader refuses unchanged named prefixes",
+    "units": [
+      "unit-complete-final.log",
+      "unit-native-set.log"
+    ],
+    "intermediate": [
+      "unit-import-cause.log; record-attribute blanket refusal",
+      "kvm-first.log; variadic-only import setup",
+      "kvm-final.log; before all fixture imports",
+      "kvm-all-imports.log; producer refuses Clang split int128 before guest"
+    ],
+    "kvm": "kvm-complete-imports.log",
+    "kernel": "Linux 7.1.8+ #22",
+    "kernel_sha256": "b6e1065ee0e7c898262c8096045b29f9520edfbd4dabcd5907073c609d35d5d7",
+    "backend_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
+    "implementation": "one BTF fixed/ellipsis decoder; shared native value matcher in strict/preparation imports; exact byval/sret call-site attributes; no ellipsis parameter variable; existing word matcher handles split scalar128 and no-word records",
+    "limits": "no anonymous-tail permissions or verifier/JIT changes; supported fixed forms execute verified; live anonymous tails still normal-reject and execute trusted"
   }
 }

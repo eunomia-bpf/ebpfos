@@ -62,3 +62,8 @@ native_type_witness_ABI_execution,pass,results/verifier-type-witness-alignment/k
 retained_variadic_baseline,original_metadata_refuses,results/verifier-variadic-prototypes/before.log
 retained_variadic_exact_prototypes,pass,results/verifier-variadic-prototypes/unit-final.log
 retained_variadic_companion_ABI_execution,pass_live_tails_still_trusted,results/verifier-variadic-prototypes/kvm.log
+native_variadic_prefix_baseline,matching_prefix_refuses,results/verifier-variadic-prefix/before.log
+native_variadic_record_attribute_diagnostic,blanket_refusal,results/verifier-variadic-prefix/unit-import-cause.log
+native_value_prefixes_and_call_attributes,pass,results/verifier-variadic-prefix/unit-complete-final.log
+native_value_existing_import_controls,pass,results/verifier-variadic-prefix/unit-native-set.log
+native_value_production_import_ABI_execution,pass_live_tails_still_trusted,results/verifier-variadic-prefix/kvm-complete-imports.log

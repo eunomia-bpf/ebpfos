@@ -3,6 +3,7 @@ import argparse
 import csv
 import gzip
 import io
+import os
 from pathlib import Path
 import subprocess
 import pytest
@@ -23,8 +24,8 @@ def test_stack_link(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
 
-    def run(name, argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
+    def run(name, argv, *, env=None):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
         (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
 
@@ -45,11 +46,16 @@ def test_stack_link(guest_arguments):
                   '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
     if args.direct_entry:
         from runtime.link.image import compile_trusted
+        native_names = ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
+                        'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair',
+                        'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused',
+                        'compiled_va_gp', 'compiled_va_stack', 'compiled_empty_argument',
+                        'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack',
+                        'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback']
         registry=work/'native-contexts.def'
         registry.write_text('NATIVE_FUNCTION(native_sleep_value, native_sleep_value, KF_SLEEPABLE)\n')
         direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
-            for name in ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
-                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused', 'compiled_va_gp', 'compiled_va_stack', 'compiled_empty_argument', 'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack', 'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback', '__x64_sys_getpgid']], work/'component',
+            for name in [*native_names, '__x64_sys_getpgid']], work/'component',
             driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve(),
             environment={'EBPFOS_NATIVE_SET':str(registry)})
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
@@ -59,8 +65,16 @@ def test_stack_link(guest_arguments):
         run('caller-source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'caller-source.bc'])
+        native_imports = build('btf_type_pass.cpp', plugin=True)
+        (work/'native-imports.def').write_text(''.join(
+            f'NATIVE_FUNCTION({name}, {name}, 0)\n' for name in native_names))
+        run('caller-import', ['opt-18', '-load-pass-plugin='+str(native_imports),
+            '-passes=ebpfos-native-set,verify', work/'caller-source.bc',
+            '-o', work/'caller-import.bc'],
+            env={**os.environ, 'EBPFOS_TYPE_BTF':str(work/'program.o'),
+                 'EBPFOS_NATIVE_SET':str(work/'native-imports.def')})
         run('caller-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'caller-source.bc',
+            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'caller-import.bc',
             '-o', work/'caller.bc'])
         run('caller-codegen', [args.codegen.resolve(), '-stack-size-section', work/'caller.bc',
             '-o', work/'callers.o'])
@@ -81,6 +95,9 @@ def test_stack_link(guest_arguments):
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name,size in frame_values.items()))
     entries = work / 'entries'
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\ncompiled_pair\ncompiled_void\ncompiled_alignment\ncompiled_pointer\n')
+    if args.direct_entry:
+        with entries.open('a') as stream:
+            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])

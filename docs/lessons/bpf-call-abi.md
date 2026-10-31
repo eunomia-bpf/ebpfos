@@ -13,6 +13,18 @@ records exact declaration/table controls and the remaining live-tail verifier
 rejections; preserving this metadata alone establishes no tail memory or
 lifetime contract.
 
+The shared Native value matcher must compare the named prefix and result
+before transporting variadic declarations. Preparation and strict imports use
+that same proof; a narrow register-only preparation filter can otherwise keep
+rejecting an ABI already supported by the backend. Keep `byval` and `sret` only
+after the record-layout proof, and compare their type and alignment at fixed
+call sites. The ellipsis stays in the subroutine type, never a debug parameter
+variable or an argument-contract target. Clang
+split scalar128 values retain their two native words; an empty record consumes
+no physical argument, and a no-word result has the void return convention.
+These compiler facts add no anonymous-tail
+permission to the verifier.
+
 A split 128-bit integer must keep the original native compiler's stack
 alignment and register-slot convention. The pinned LLVM 18 x86 rules shadow
 the sixth slot on a spill; a GCC-like candidate disagreed with the real Clang

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "native_record_words.h"
+#include "../btf_image.h"
 #include <llvm/IR/Function.h>
 
 namespace ebpfos::native_set {
@@ -11,7 +12,8 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
                            const btf_type *prototype, Scalar scalar,
                            Storage storage) {
   using namespace llvm;
-  if (!prototype || !btf_is_func_proto(prototype) || function.isVarArg())return false;
+  unsigned fixed=0;bool variadic=false;
+  if (!functionParameters(prototype,fixed,variadic) || function.isVarArg()!=variadic)return false;
   unsigned physical = 0, registers = 0;
   auto *result = component_link::scalarRecordType(types, prototype->type);
   bool hidden = function.arg_size() && function.getArg(0)->hasStructRetAttr();
@@ -24,10 +26,16 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
   } else if (!scalar(function.getReturnType(), prototype->type) &&
              !integerRecordResult(types, function.getReturnType(), prototype->type) &&
              !nativeRecordResult(types, function.getReturnType(), prototype->type))return false;
-  for (unsigned logical = 0; logical < btf_vlen(prototype); ++logical) {
+  for (unsigned logical = 0; logical < fixed; ++logical) {
     unsigned id = btf_params(prototype)[logical].type;
     auto *type = component_link::scalarRecordType(types, id);
-    if (!type || physical == function.arg_size())return false;
+    if (!type)return false;
+    if(btf_is_struct(type) && !type->size) {
+      std::array<NativeWord,2> occupied{};
+      if(!nativeRecordWords(types,id,0,occupied) || occupied[0].bits || occupied[1].bits)return false;
+      continue;
+    }
+    if(physical==function.arg_size())return false;
     auto &argument = *function.getArg(physical);
     if (argument.hasByValAttr()) {
       if ((!btf_is_struct(type) && !btf_is_union(type)) ||
@@ -45,11 +53,15 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
       ++physical;
       continue;
     }
-    if (btf_is_struct(type) || btf_is_union(type)) {
+    bool wideScalar=btf_is_int(type) && type->size==16;
+    if (btf_is_struct(type) || btf_is_union(type) || wideScalar) {
       std::array<NativeWord,2> occupied{};
       if(!nativeRecordWords(types,id,0,occupied))return false;
       unsigned words=(occupied[0].bits!=0)+(occupied[1].bits!=0);
-      if(registers+words>6)return false;
+      if(registers+words>6 && !wideScalar)return false;
+      if(wideScalar && scalar(argument.getType(),id)) {
+        ++physical;registers=std::min(6u,registers+words);continue;
+      }
       for(auto &part:occupied) {
         if(!part.bits)continue;
         if(physical==function.arg_size())return false;
@@ -57,7 +69,7 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
         if(word.hasByValAttr() || word.hasStructRetAttr() ||
            !nativeWordMatches(word.getType(),part))return false;
       }
-      registers += words;
+      registers=std::min(6u,registers+words);
     } else {
       if (argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
           argument.hasPreallocatedAttr() || !scalar(argument.getType(), id))return false;

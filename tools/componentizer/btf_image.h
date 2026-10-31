@@ -11,6 +11,17 @@
 #include <tuple>
 #include <vector>
 namespace ebpfos {
+// A C ellipsis is an unnamed trailing BTF type-zero parameter. It carries no
+// physical argument and supplies no type or extent for anonymous values.
+inline bool functionParameters(const btf_type *prototype,unsigned &fixed,bool &variadic) {
+  if(!prototype || !btf_is_func_proto(prototype))return false;
+  fixed=btf_vlen(prototype);variadic=false;
+  for(unsigned i=0;i<btf_vlen(prototype);++i)if(!btf_params(prototype)[i].type) {
+    if(i+1!=btf_vlen(prototype) || btf_params(prototype)[i].name_off)return false;
+    --fixed;variadic=true;
+  }
+  return true;
+}
 struct BTF {
   struct btf *data = nullptr;
   std::string error;

@@ -716,6 +716,68 @@ Conclusion: original variadic C prototypes can survive the existing retained
 Native metadata path with exact fixed/variadic mismatch rejection. Typed live
 tail contracts remain part of the same open call-boundary task.
 
+## Shared native value matching at variadic boundaries
+
+Question: can the existing compiler ABI matcher preserve a variadic function's
+named parameters and result through both Native preparation and strict import,
+including record storage attributes, without assuming any anonymous tail type?
+
+The baseline shared entry reader rejects unchanged unused-tail and live-tail
+functions with `needs_register_abi_lowering`. The shared native value matcher
+now consumes the fixed prefix and requires its variadic bit to match the C/BTF
+ellipsis. The existing BTF lookup header owns the ellipsis decoder, also used
+by the retained-type completer and Native import reader. All ordinary fixed
+parameter and return layout comparisons remain. Clang split scalar128 arguments/results use the existing occupied-word
+matcher. An empty record consumes no physical argument slot, and a record
+result with no occupied native words matches its actual void physical return.
+
+Native preparation uses that same matched ABI instead of its separate narrow
+register-form filter. Strict imports accept `byval` and `sret` only after the
+shared record-layout proof, preserve those attributes, and compare their types
+and alignment at each fixed call site. Other unmodeled convention attributes
+remain rejected. Parameter annotations must name a real named parameter; the
+ellipsis cannot receive an argument contract or a debug parameter variable.
+The imported subroutine type still includes the original C ellipsis. These are
+compiler metadata and ABI checks, with no executable adapter or call-body copy.
+
+Setup: Clang 18.1.3, real native ELF/BTF and the existing data-only/source-type
+fixtures exercise scalar and pointer prefixes, wide signatures, register and
+memory record inputs, register/memory/empty record results and void. Both
+strict import and preparation are exercised. Removing a call's `byval`/`sret`,
+changing its record alignment, changing a fixed signature to ellipsis or trying
+to attach a contract to ellipsis rejects. The existing Native import unit entry
+runs its real checks. The existing KVM fixture now sends its Native direct
+imports through the production import pass, then calls the published entries
+from native C, independent components and typed callx. The guest and backend
+are the unchanged #22 image and LLVM backend identified in the record-alignment
+setup; new reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/variadic-prefix-inputs`.
+
+| Focused check | Result | Raw under `results/verifier-variadic-prefix/` |
+| --- | --- | --- |
+| Original shared variadic ABI reader | Rejects matching named prefixes | `before.log` |
+| Record ABI importer after first prefix change | Exposes preexisting blanket record-attribute refusal | `unit-import-cause.log` |
+| Exact C/BTF prefix, result and call-site attribute controls | Pass | `unit-complete-final.log` |
+| Existing Native import regression entry | Pass | `unit-native-set.log` |
+| Production imports plus native/component/callx body execution | Real KVM pass | `kvm-complete-imports.log`, `guest-complete-imports/` |
+
+Limits: the new aggregate variadic prefix/result comparisons are host compiler
+diagnostics. The guest executes the existing fixed and variadic ABI bodies;
+its supported fixed forms keep verified loading, while live anonymous-tail
+entry bodies still reject normal loading and execute trusted. The earlier
+`kvm-first.log` and `kvm-final.log` predate the complete fixture import setup.
+`kvm-all-imports.log` stops at a producer refusal for Clang split int128 and
+does not start a guest; that matcher omission is fixed before the final run.
+The ellipsis supplies no anonymous value type, extent, reference lifetime or
+native caller authority. No verifier rule, JIT instruction, runtime check,
+kernel/gitlink, scope option or tier policy changes. No whole-image admission,
+coverage, count or full call-boundary completion is claimed.
+
+Conclusion: the shared compiler import path now carries the already supported
+native value ABI, including variadic named prefixes and proved record storage
+attributes, to the existing verifier/JIT decisions. Typed anonymous-tail
+contracts remain open within the same call-boundary task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

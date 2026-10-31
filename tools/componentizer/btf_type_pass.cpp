@@ -770,19 +770,20 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     auto supportedConvention=[](CallingConv::ID convention) {
       return convention==CallingConv::C || convention==CallingConv::Fast;
     };
-    auto nativeAttributes=[](AttributeList attributes) {
+    auto valueABI=[&](Function &function,const btf_type *prototype) {
+      return ebpfos::native_set::nativeValueABI(function,types.image.data,prototype,
+          [&](Type *type,unsigned id){return matches(types,type,id);},
+          [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
+    };
+    auto nativeAttributes=[](AttributeList attributes,bool values=false) {
       for(unsigned index:attributes.indexes())for(Attribute attribute:attributes.getAttributes(index))
-        if(attribute.hasAttribute(Attribute::ByVal) || attribute.hasAttribute(Attribute::ByRef) ||
+        if((!values && (attribute.hasAttribute(Attribute::ByVal) || attribute.hasAttribute(Attribute::StructRet))) ||
+            attribute.hasAttribute(Attribute::ByRef) ||
             attribute.hasAttribute(Attribute::InAlloca) || attribute.hasAttribute(Attribute::Preallocated) ||
-            attribute.hasAttribute(Attribute::StructRet) || attribute.hasAttribute(Attribute::InReg) ||
+            attribute.hasAttribute(Attribute::InReg) ||
             attribute.hasAttribute(Attribute::Nest) || attribute.hasAttribute(Attribute::SwiftSelf) ||
             attribute.hasAttribute(Attribute::SwiftError))return false;
       return true;
-    };
-    auto registerValue=[](Type *type,bool result=false) {
-      return (result && type->isVoidTy()) ||
-          (type->isPointerTy() && !type->getPointerAddressSpace()) ||
-          (type->isIntegerTy() && type->getIntegerBitWidth()<=64);
     };
     auto aliasTargets=ebpfos::native_set::definitionAliasTargets(module);
     if(preparation)for(auto at=list.sources.begin();at!=list.sources.end();) {
@@ -798,12 +799,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       }
       auto ids=types.image.find(BTF_KIND_FUNC,at->second);
       auto *proto=ids.size()==1?types.image.type(types.image.type(ids[0])->type):nullptr;
-      bool compatible=proto && btf_is_func_proto(proto) && !source->isVarArg() &&
-          source->arg_size()<=5 && registerValue(source->getReturnType(),true) &&
-          llvm::all_of(source->args(),[&](Argument &arg){return registerValue(arg.getType());}) &&
+      bool compatible=proto && btf_is_func_proto(proto) &&
           matches(types,*source,proto,true) &&
           !source->getAddressSpace() && supportedConvention(source->getCallingConv()) &&
-          nativeAttributes(source->getAttributes());
+          nativeAttributes(source->getAttributes(),valueABI(*source,proto));
       if(compatible || source->getMetadata("ebpfos.native.entry")){++at;continue;}
       // No binding or permission is granted. Preserve this source and its
       // calls for normal lowering; the strict per-unit import and module-cut
@@ -846,6 +845,9 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       auto ids=types.image.find(BTF_KIND_FUNC,mapping.second);
       if(ids.size()!=1)fail(mapping.second,"missing or ambiguous matching-image FUNC");
       auto *native=types.image.type(ids[0]);auto *proto=types.image.type(native->type);
+      unsigned named=0;bool variadic=false;
+      if(!ebpfos::functionParameters(proto,named,variadic))
+        fail(mapping.second,"invalid matching-image FUNC_PROTO parameters");
       // Source preparation can encode a single argument/NULL pointer result.
       // Its scalar decoder is for compiled globals, not the registered C ABI.
       // Restore that exact result only with unchanged matching arguments;
@@ -862,7 +864,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       }
       if(!proto || !btf_is_func_proto(proto) || !matches(types,*source,proto,true) ||
           source->getAddressSpace()!=0 || !supportedConvention(source->getCallingConv()) ||
-          !nativeAttributes(source->getAttributes()))
+          !nativeAttributes(source->getAttributes(),valueABI(*source,proto)))
         fail(mapping.first,"source ABI differs from matching-image FUNC_PROTO");
       // LLVM can assign fastcc to an optimized internal C function. A checked
       // native import has the original FUNC's C boundary: normalize only its
@@ -873,22 +875,34 @@ struct NativeSet : PassInfoMixin<NativeSet> {
         fail(mapping.first,"fastcc import has address-taken uses");
       auto nativeTags=types.image.storageDeclTags.find(ids[0]);
       if(nativeTags!=types.image.storageDeclTags.end())for(auto &tag:nativeTags->second)
-        if(std::get<0>(tag) || std::get<1>(tag)<-1 || std::get<1>(tag)>=int32_t(btf_vlen(proto)))
+        if(std::get<0>(tag) || std::get<1>(tag)<-1 || std::get<1>(tag)>=int32_t(named))
           fail(mapping.second,"image function DECL_TAG cannot be represented");
       if(auto *existing=module.getFunction(mapping.second);existing &&
           (existing->getFunctionType()!=source->getFunctionType() ||
            !supportedConvention(existing->getCallingConv()) || existing->getAddressSpace()!=0 ||
-           !nativeAttributes(existing->getAttributes())))
+           !nativeAttributes(existing->getAttributes(),valueABI(*existing,proto))))
         fail(mapping.second,"native symbol already has an incompatible LLVM ABI");
-      for(auto *call:ebpfos::native_set::directCallSites(*source))
+      for(auto *call:ebpfos::native_set::directCallSites(*source)) {
+        bool valueAttributes=valueABI(*source,proto);
+        bool sameValueAttributes=true;
+        for(unsigned i=0;i<call->arg_size();++i) {
+          auto actual=call->getAttributes().getParamAttrs(i);
+          auto expected=i<source->arg_size()?source->getAttributes().getParamAttrs(i):AttributeSet();
+          if(actual.hasAttribute(Attribute::ByVal) || expected.hasAttribute(Attribute::ByVal) ||
+              actual.hasAttribute(Attribute::StructRet) || expected.hasAttribute(Attribute::StructRet))
+            for(auto kind:{Attribute::ByVal,Attribute::StructRet,Attribute::Alignment})
+              sameValueAttributes &= actual.getAttribute(kind)==expected.getAttribute(kind);
+        }
         if(call->getFunctionType()!=source->getFunctionType() ||
-             call->getCallingConv()!=source->getCallingConv() || !nativeAttributes(call->getAttributes()) ||
+             call->getCallingConv()!=source->getCallingConv() || !sameValueAttributes ||
+             !nativeAttributes(call->getAttributes(),valueAttributes) ||
              (source->getCallingConv()==CallingConv::Fast && isa<CallInst>(call) && cast<CallInst>(call)->isMustTailCall()))
           fail(mapping.first,"callsite ABI differs from matching-image FUNC_PROTO");
+      }
       for(auto &contract:list.contracts) {
         auto &args=contract.arguments;if(args[0]!=mapping.second)continue;
         unsigned index=0;
-        if(StringRef(args[1]).getAsInteger(10,index) || index>=btf_vlen(proto))
+        if(StringRef(args[1]).getAsInteger(10,index) || index>=named)
           fail(mapping.second,"contract argument index is invalid");
         if(contract.macro=="NATIVE_POINTEE_TAG") {
           auto *pointer=types.image.type(types.image.strip(btf_params(proto)[index].type,false));
@@ -1072,7 +1086,10 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       SmallVector<Metadata *,8> parameters;
       auto *proto=types.image.type(entry.prototype);
       auto signature=entry.signature->getTypeArray();
-      for(unsigned index=0;index<btf_vlen(proto);++index) {
+      unsigned named=0;bool variadic=false;
+      if(!ebpfos::functionParameters(proto,named,variadic))
+        fail(entry.native,"invalid imported FUNC_PROTO parameters");
+      for(unsigned index=0;index<named;++index) {
         SmallVector<Metadata *,4> argumentTags;
         if(tags!=types.image.storageDeclTags.end())for(auto &tag:tags->second)
           if(std::get<1>(tag)==int32_t(index)) {

@@ -43,9 +43,10 @@ inline bool nativeWordMatches(llvm::Type *type,const NativeWord &word) {
 }
 inline bool nativeRecordResult(const btf *bt,llvm::Type *physical,unsigned id) {
  auto *t=component_link::scalarRecordType(bt,id);
- if(!t || !btf_is_struct(t) || !t->size || t->size>16)return false;
+ if(!t || (!btf_is_struct(t) && !(btf_is_int(t) && t->size==16)) || t->size>16)return false;
  std::array<NativeWord,2> fields{};if(!nativeRecordWords(bt,id,0,fields))return false;
  std::vector<NativeWord> used;for(auto &w:fields)if(w.bits)used.push_back(w);
+ if(used.empty())return physical->isVoidTy();
  if(used.size()==1)return nativeWordMatches(physical,used[0]);
  auto *record=llvm::dyn_cast<llvm::StructType>(physical);
  return used.size()==2 && record && record->getNumElements()==2 &&

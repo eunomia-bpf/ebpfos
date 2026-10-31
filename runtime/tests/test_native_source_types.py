@@ -151,3 +151,70 @@ int main(int argc,char **argv){
         bad=subprocess.run(list(map(str,[contracts,r/'bad.ll',r/'source-types.btf',r/'manifest',
             r/'bad.btf',r/'bad.json','--native-image',image])),capture_output=True)
         self.assertNotEqual(bad.returncode,0);self.assertFalse((r/'bad.btf').exists())
+
+    def test_variadic_fixed_prefix_and_results_keep_the_native_value_ABI(self):
+        from tests.toolchain import build
+        tool=build('component_link/entry_abi.cpp');r=self.root
+        source='''
+struct pair {long a,b;};struct big {long a,b,c;};struct empty {};
+#define API __attribute__((noinline))
+API long scalar(long a,...){return a;}
+API long wide(long a,long b,long c,long d,long e,long f,long g,...){return a+b+c+d+e+f+g;}
+API long pointer(const long*p,...){return *p;}
+API long record_argument(struct pair p,...){return p.a+p.b;}
+API long memory_argument(struct big p,...){return p.a+p.b+p.c;}
+API struct pair record_result(long a,...){return(struct pair){a,a+1};}
+API struct big memory_result(long a,...){return(struct big){a,a+1,a+2};}
+API void nothing(long a,...){(void)a;}
+API struct empty empty_result(long a,...){(void)a;return(struct empty){};}
+API long last_empty(long a,struct empty e,...){(void)e;return a;}
+API unsigned __int128 wide_result(unsigned __int128 a,...){return a;}
+long caller(struct big*p,long x){struct big r=memory_result(x,x+1);return memory_argument(*p,x)+r.a;}
+'''
+        self.compile(source,[])
+        self.run_command('clang-18','-c',r/'source.bc','-o',r/'native.o')
+        self.run_command(self.pahole,'-J',r/'native.o')
+        (r/'entries').write_text('scalar\nwide\npointer\nrecord_argument\nmemory_argument\nrecord_result\nmemory_result\nnothing\nempty_result\nlast_empty\nwide_result\n')
+        self.run_command(tool,r/'source.bc',r/'native.o',r/'entries',r/'abi.json')
+        report=json.loads((r/'abi.json').read_text())
+        self.assertTrue(all(row['status']=='compatible'for row in report['functions']))
+        # The production importer must retain the ellipsis in the subroutine
+        # type, without inventing a DILocalVariable for its type-zero marker.
+        plugin=build('btf_type_pass.cpp',plugin=True)
+        (r/'imports.def').write_text(''.join('NATIVE_FUNCTION('+name+','+name+',0)\n'
+            for name in (r/'entries').read_text().splitlines()))
+        env={**os.environ,'EBPFOS_NATIVE_SET':str(r/'imports.def'),'EBPFOS_TYPE_BTF':str(r/'native.o')}
+        for pipeline in ['ebpfos-native-set','ebpfos-native-preparation']:
+            imported=subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),'-passes='+pipeline+',verify',
+                str(r/'source.bc'),'-o',str(r/'imported.bc')],env=env,capture_output=True)
+            self.assertEqual(imported.returncode,0,(imported.stdout+imported.stderr).decode())
+            text=self.run_command('llvm-dis-18',r/'imported.bc','-o','-').stdout.decode()
+            for name in (r/'entries').read_text().splitlines():
+                self.assertRegex(text,r'declare[^\n]*@'+name+r'\([^\n]*\.\.\.\)')
+                self.assertNotRegex(text,r'define[^\n]*@'+name+r'\(')
+        original=self.run_command('llvm-dis-18',r/'source.bc','-o','-').stdout.decode()
+        for target,attribute,change in [('memory_argument','byval','remove'),
+                                      ('memory_argument','byval','alignment'),
+                                      ('memory_result','sret','remove')]:
+            with self.subTest(target=target,change=change):
+                lines=original.splitlines()
+                index=next(i for i,line in enumerate(lines)if 'call 'in line and '@'+target+'('in line)
+                self.assertIn(attribute+'(',lines[index])
+                if change=='alignment':
+                    self.assertIn('align 8',lines[index]);lines[index]=lines[index].replace('align 8','align 16')
+                else:lines[index]=re.sub(attribute+r'\([^)]*\)\s*','',lines[index],count=1)
+                (r/'bad-call.ll').write_text('\n'.join(lines)+'\n')
+                bad=subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-set,verify',
+                    str(r/'bad-call.ll'),'-disable-output'],env=env,capture_output=True)
+                self.assertNotEqual(bad.returncode,0)
+                self.assertIn(b'callsite ABI differs',bad.stderr)
+        with (r/'imports.def').open('a')as stream:
+            stream.write('NATIVE_ARG(scalar,1,"arg:trusted")\n')
+        bad=subprocess.run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-set,verify',
+            str(r/'source.bc'),'-disable-output'],env=env,capture_output=True)
+        self.assertNotEqual(bad.returncode,0)
+        self.assertIn(b'contract argument index is invalid',bad.stderr)
+        # A same-register fixed function is still incompatible with ellipsis.
+        self.compile(source.replace('long scalar(long a,...)','long scalar(long a)'),[])
+        bad=subprocess.run(list(map(str,[tool,r/'source.bc',r/'native.o',r/'entries',r/'bad.json'])),capture_output=True)
+        self.assertNotEqual(bad.returncode,0)
