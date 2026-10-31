@@ -1342,3 +1342,7 @@ Recorded 2026-10-31.
 - It keeps the function table and sends failures to the lanes.
 - The coordinator no longer starts test runs.
 
+> "AOT 镜像上的在线替换和容器多版本演示 直接现在派人去临时做?
+
+Recorded 2026-10-31. The AOTDEMO temporary agent builds the demo on the AOT image: two containers share data, run different versions of one component, then switch and roll back. LINK keeps its own queue, automatic binding and then L5, so nothing was stopped.
+
