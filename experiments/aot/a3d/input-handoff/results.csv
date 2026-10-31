@@ -2,3 +2,4 @@ check,result,raw
 export survives sidecar retirement,pass,results/rung1-minimal/constant-handoff-unit.log
 source pool JIT export and execution after preparation retirement,pass,results/rung1-minimal/constant-handoff-kvm-backend.log
 full production link and saved native/AOT boot,pass,results/rung1-minimal/constant-handoff-full-kvm.log
+TEST fresh production full-image build and native/AOT BusyBox boot,pass,results/test-20261031T184149Z/aot/full-configuration

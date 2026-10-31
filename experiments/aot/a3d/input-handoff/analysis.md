@@ -12,10 +12,13 @@ Setup: the saved SECTION relocatable full-image object still held the original c
 | --- | --- |
 | Existing collector/linker unit, repeated collection then producer-sidecar removal | Pass; linked executable returns the pool value |
 | Existing real KVM source-pool check on SECTION export guest | Pass; upstream JIT export, preparation-directory removal, native/JIT linked execution agree |
-| Reported full-configuration function check | Pass; actual full production relink and saved native/AOT BusyBox boot comparison |
+| Initial IMAGE full-configuration function check | Pass; actual full production relink and saved native/AOT BusyBox boot comparison |
+| TEST strengthened full-configuration function check | Pass; fresh production relink, Kbuild/objtool/BTF/compression and newly packaged AOT boot match native BusyBox |
 
 The KVM fixture uses `/workspaces/SECTION-inputs/export-guest.bzImage`, the retained IMAGE upstream backend and exporter. The full check uses SECTION's original native object, BTF and decoder and its saved native/AOT images. [Results](results.csv) and config identify raw logs and guest outputs. An initial fixture attempt skipped for an unset backend variable; `constant-handoff-kvm.log` preserves that non-result, and the configured retry supplies execution evidence.
 
-Limits: the full function check boots already packaged images; it does not package its newly linked object. This repairs durable linker input availability and proves the generic retention mechanism with an actual JIT execution fixture. It does not establish a newly rebuilt full-image boot, complete source regeneration, coverage, or any ordered A3d rung completion. Per-rung compile/load recipes and matching AOT images remain separate pending work.
+TEST subsequently strengthened the full-configuration check to run the production image builder and boot that invocation's output. Its `20261031T184149Z` run at `57186069ca5a` with shared drafts performs the actual `LD vmlinux.o`, objtool, modpost, BTF and compression stages. The resulting TEST image #282 passes paired BusyBox comparison against SECTION's native image using this durable manifest. [Config](config.json) retains the build inputs and raw output references. This result comes from TEST's real KVM run; IMAGE did not replay it.
 
-Conclusion: exported sidecars now survive producer retirement, and the reported full-configuration missing-sidecar link failure is repaired from retained compiler output.
+Limits: the initial IMAGE check used saved images; the later TEST run supplies the newly packaged full-image evidence. These runs prove the sidecar recovery and retention mechanism and finite BusyBox parity for SECTION's existing full-configuration cohort. They do not establish complete source regeneration, coverage, or any ordered A3d rung completion. The per-rung production recipes are now wired in `976cfd69e1`; the actual matching rung 1 source compilation is running separately, with export and boot still pending.
+
+Conclusion: exported sidecars now survive producer retirement, and the reported full-configuration missing-sidecar failure is repaired from retained compiler output through a fresh production build and real boot comparison.

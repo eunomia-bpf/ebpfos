@@ -17,5 +17,26 @@
   "kvm_raw": "results/rung1-minimal/constant-handoff-kvm",
   "full_check": "results/rung1-minimal/constant-handoff-full-kvm.log",
   "full_raw": "results/test-image-function-rerun/aot/full-configuration",
-  "scope": "Full link plus existing saved-image boot; not repackaging this new link or an ordered A3d rung claim."
+  "scope": "Initial IMAGE full link/saved-image comparison plus subsequent TEST fresh full production build and boot. Per-rung full-source pipeline remains pending; no ordered A3d claim.",
+  "fresh_full_configuration": {
+    "runner": "TEST",
+    "tested_head": "57186069ca5a",
+    "run": "20261031T184149Z",
+    "raw": "results/test-20261031T184149Z/aot/full-configuration",
+    "build_log": "results/test-20261031T184149Z/aot/full-configuration/build.log",
+    "comparison": "results/test-20261031T184149Z/aot/full-configuration/comparison.csv",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "aot_image": "/workspaces/TEST-inputs/full-configuration/aot.bzImage",
+    "aot_build": "282",
+    "build": {
+      "kernel_source": "/workspaces/aotall-inputs/source",
+      "work": "/workspaces/TEST-inputs/build",
+      "inputs": "/workspaces/TEST-inputs/full-configuration",
+      "config": "/workspaces/SECTION-inputs/kernel.config",
+      "pahole": "/workspaces/IMAGE-inputs/pahole",
+      "jobs": 2
+    },
+    "manifest": "/workspaces/IMAGE-inputs/section-handoff/manifest.json",
+    "scope": "New production link, Kbuild/objtool/BTF/compression and paired BusyBox KVM; distinct SECTION cohort, not an ordered IMAGE rung."
+  }
 }
