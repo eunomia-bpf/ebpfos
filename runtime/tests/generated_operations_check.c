@@ -312,13 +312,20 @@ static void linux_work(void)
 }
 static void section_observe(int fd,long left,long right)
 {
- check("section_left",ioctl(fd,0x410,0)==left);
- check("section_right",ioctl(fd,0x411,0)==right);
+ long observed_left=ioctl(fd,0x410,0),observed_right=ioctl(fd,0x411,0);
+ printf("section_values,%ld,%ld\n",observed_left,observed_right);
+ check("section_left",observed_left==left);
+ check("section_right",observed_right==right);
 }
-static void section_storage(void)
+static void section_storage(int automatic_only)
 {
  int original=object();section_observe(original,37,37);
  check("section_no_patchable_entry",ioctl(original,0x403,0)==0);
+ check("section_cgroups",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
+ check("section_group",!mkdir("/sys/fs/cgroup/sections",0755));
+ check("section_peer_group",!mkdir("/sys/fs/cgroup/section-peer",0755));
+ group("/sys/fs/cgroup/sections/cgroup.procs");
+ if(!automatic_only) {
  struct rt_component_version *v=version("/first.o","v_ops_step",NULL,"operations_entry_fixture");
  int program=rt_component_version_program(v,0);
  struct bpf_prog_info info={};unsigned length=sizeof(info);
@@ -328,10 +335,6 @@ static void section_storage(void)
  check("section_base_btf",!libbpf_get_error(base));
  int source=rt_btf_source_open("operations_entry_fixture",base,&types);
  check("section_module_btf",source>0&&types);
- check("section_cgroups",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
- check("section_group",!mkdir("/sys/fs/cgroup/sections",0755));
- check("section_peer_group",!mkdir("/sys/fs/cgroup/section-peer",0755));
- group("/sys/fs/cgroup/sections/cgroup.procs");
  int scope=open("/sys/fs/cgroup/sections",O_RDONLY|O_DIRECTORY);check("section_scope",scope>=0);
  int left_seen=0,right_seen=0;
  struct section_choice {int fd;bool left;};
@@ -391,6 +394,8 @@ static void section_storage(void)
  }
  check("section_peer_detach",!bpf_link_detach(right_link));close(right_link);close(peer_scope);
  for(size_t i=0;i<choice_count;++i)close(choices[i].fd);free(choices);
+ close(scope);close(source);btf__free(types);btf__free(base);rt_component_version_close(v);
+ }
  pid_t publisher=fork();check("section_image_fork",publisher>=0);
  if(!publisher) {
   execl("/image-link","/image-link","--result","/output/section-image.json","--module","operations_entry_fixture",
@@ -399,7 +404,7 @@ static void section_storage(void)
  }
  int status;check("section_image_publication",waitpid(publisher,&status,0)==publisher&&WIFEXITED(status)&&!WEXITSTATUS(status));
  check("section_image_rollback",ioctl(original,0x410,0)==37&&ioctl(original,0x411,0)==37);
- close(scope);close(source);btf__free(types);btf__free(base);rt_component_version_close(v);close(original);
+ close(original);
 }
 static void storage_identity(void)
 {
@@ -677,9 +682,16 @@ int main(int argc,char **argv) {
  }
  if(argc==2&&!strcmp(argv[1],"--linux-work")) {linux_work();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--section-observe")) {
-  int fd=object();section_observe(fd,337,337);close(fd);fclose(checks);return 0;
+  int fd=object();
+#ifdef V_STORAGE_PRIVATE_METHOD
+  section_observe(fd,337,3337);
+#else
+  section_observe(fd,337,337);
+#endif
+  close(fd);fclose(checks);return 0;
  }
- if(argc==2&&!strcmp(argv[1],"--section-storage")) {section_storage();fclose(checks);return 0;}
+ if(argc==2&&!strcmp(argv[1],"--section-image")) {section_storage(1);fclose(checks);return 0;}
+ if(argc==2&&!strcmp(argv[1],"--section-storage")) {section_storage(0);fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--storage-identity")) {storage_identity();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--module-rules")) {
   const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};

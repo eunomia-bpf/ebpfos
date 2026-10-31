@@ -10,6 +10,49 @@ from runtime.link.component_version import ComponentVersion
 ROOT = Path(__file__).resolve().parents[2]
 
 
+@pytest.mark.parametrize("shared_header",[False,True])
+def test_ambiguous_native_names_stay_in_distinct_holders(tmp_path,shared_header):
+    units=[];objects=[]
+    header=tmp_path/'method.h'
+    header.write_text('static __attribute__((noinline)) long method(long value) {return value+METHOD_DELTA;}\n')
+    for name,delta in [('left',7),('right',11)]:
+        source=tmp_path/(name+'.c')
+        source.write_text(f'''
+        static __attribute__((noinline)) long method(long value) {{return value+{delta};}}
+        __attribute__((noinline)) long {name}(long value) {{return method(value);}}
+        struct operations {{long (*run)(long);}};
+        const struct operations {name}_methods={{method}};
+        ''')
+        if shared_header:
+            body=f'static __attribute__((noinline)) long method(long value) {{return value+{delta};}}'
+            source.write_text(source.read_text().replace(body,f'#define METHOD_DELTA {delta}\n#include \"method.h\"'))
+        native=tmp_path/(name+'.o');unit=tmp_path/(name+'.bc')
+        subprocess.run(['gcc','-O1','-g','-pg','-mfentry','-mrecord-mcount','-fno-pie',
+                        '-c',source,'-o',native],check=True)
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',unit],check=True)
+        units.append(unit);objects.append(native)
+    stub=tmp_path/'entry.c';stub.write_text('void __fentry__(void) {}\n')
+    subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
+    subprocess.run(['ld.lld','-e','left',*objects,tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
+    subprocess.run(['llvm-link-18',*units,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components']))
+    entries=[row for row in catalog['entries'] if row['symbol']=='method']
+    assert len({row['address'] for row in entries})==2
+    assert all(row['entry_kind']=='ftrace' and row['private_to_holders'] for row in entries)
+    components={row['id']:row for row in catalog['components']}
+    assert not any(key.startswith('function:method') for key in components)
+    private=[]
+    for name in ('left','right'):
+        caller=components['function:'+name]
+        assert caller['entry_bindings']==[dict(function=name,target=name)]
+        member,=set(caller['members'])-{name};private.append(member)
+        table=components['operations:'+name+'_methods']
+        assert table['members']==[member] and table['entry_bindings']==[]
+        assert table['bindings'][0]['function']==member
+    assert private[0]!=private[1]
+
+
 def test_native_private_convention_republishes_core_style_callers(tmp_path):
     objtool=os.environ.get('RT_NATIVE_OBJTOOL')
     if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')

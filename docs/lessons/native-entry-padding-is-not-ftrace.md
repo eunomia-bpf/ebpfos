@@ -199,3 +199,15 @@ equal, ancestor/descendant and global scopes keep their conflict checks. The
 shared C API now takes the optional scope FD, and existing callers explicitly
 pass zero for global rules. KVM composes function/table views and checks scope
 closure, updates and independent rollback; no per-call selection is added.
+
+The [ambiguous-entry continuation](../../experiments/v-linking/l9/ambiguous-entries/analysis.md)
+keeps repeated resident spellings private to their holders even when every
+physical definition has a stock entry. Configured header instances need their
+unit identity too: one declaration location can denote distinct IR bodies.
+Separate represented physical definitions while retaining true inline copies
+and missing-unit intake records. Otherwise the holder graph forms cross-unit
+cycles and can hide a wrong body behind equal fixture constants. Distinct
+configured results and verified KVM image publication/rollback exercise the
+fix. The old manual probe's named contract is not a substitute for the actual
+private callback contexts; that separate original storage regression still
+passes. No Native code-escape or queue-origin proof follows from this test.

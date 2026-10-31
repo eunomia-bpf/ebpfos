@@ -1,0 +1,42 @@
+{
+  "question": "Can distinct Native entries with the same name be replaced through automatically derived holders, while configured header bodies remain separate?",
+  "kernel_image": "/workspaces/link-inputs/rule-scopes/bzImage",
+  "kernel_elf": "/workspaces/link-inputs/rule-scopes/vmlinux",
+  "kernel_config": "/workspaces/link-inputs/rule-scopes/kernel.config",
+  "kernel_identity": "Retained Linux 7.1.8 #61, Ubuntu Clang/LLD 18.1.3",
+  "kernel_scope": "Unchanged matched prepared kernel from rule-scopes; not a clean-current-HEAD build",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": "/workspaces/link-inputs/ambiguous-entries",
+  "reader": "/workspaces/link-inputs/tools/link-units-ambiguous-holders",
+  "reader_command": "results/autobind-l9/ambiguous-entries/scoped-reader-command.json",
+  "reader_scope": "Product reader with durable native_entry_slots.h excluding inherited uncommitted reservation work",
+  "fixture": [
+    "runtime/tests/operations_entry_fixture.c",
+    "runtime/tests/operations_storage_fixture.h",
+    "runtime/tests/operations_storage_left.c",
+    "runtime/tests/operations_storage_right.c"
+  ],
+  "fixture_flags": "V_OPS_NO_OWNER, V_OPS_NO_ENTRY, V_OPS_STORAGE_SECTION, V_STORAGE_PRIVATE_METHOD; Source also V_OPS_SELECTED_SOURCE",
+  "source_commands": "results/autobind-l9/ambiguous-entries/source-commands.json",
+  "discovery_input": "The read-only linked module ELF omits only __this_module to exercise physical-name ambiguity independently of the existing module-local rule. Actual guest module code is unchanged by that diagnostic stripping.",
+  "native_symbols": "results/autobind-l9/ambiguous-entries/native-symbols.log",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_convention": "/workspaces/link-inputs/reader-inputs/image.py; matched retained loader envelope",
+  "controller_command": "results/autobind-l9/ambiguous-entries/controller-command.json",
+  "controller_scope": "Product controller compiled with V_STORAGE_PRIVATE_METHOD to expect distinct configured bodies; compatible frozen component_version.c and current shared rule/entry implementations",
+  "image_loader": "/workspaces/link-inputs/rule-scopes/image-link; unchanged matched loader",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-ambiguous-holders RT_NATIVE_OBJTOOL=/workspaces/link-inputs/build/tools/objtool/objtool /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py::test_ambiguous_native_names_stay_in_distinct_holders runtime/tests/test_minimal_components.py::test_native_private_convention_republishes_core_style_callers runtime/tests/test_minimal_components.py::test_private_module_entries_republish_their_holders runtime/tests/test_minimal_components.py::test_configured_callers_keep_same_named_native_owners_in_their_units",
+  "kvm_command": "RT_AMBIGUOUS_HOLDER_INPUTS=/workspaces/link-inputs/ambiguous-entries /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[ambiguous_holders]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/ambiguous-entries/kvm",
+  "regular_kvm_command": "RT_SECTION_STORAGE_INPUTS=/workspaces/link-inputs/ambiguous-entries/regular-control /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[section_storage]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/ambiguous-entries/regular-kvm",
+  "guest_memory_mib": 2048,
+  "status": "Focused discovery, automatic private-holder KVM and original manual-storage regression pass",
+  "limits": [
+    "Core-style discovery is host tested; KVM executes a module with an independently stripped read-only discovery marker",
+    "Represented local header definitions are separated by their configured unit; inline and missing-unit records remain for existing intake",
+    "No queued-origin inheritance, general Native escape proof, full retirement or complete subsystem/container acceptance",
+    "No coverage or performance measurement"
+  ],
+  "regular_controller_command": "results/autobind-l9/ambiguous-entries/regular-controller-command.json",
+  "regular_fixture": "/workspaces/link-inputs/section-storage; existing scalar probe and matching table-context baseline"
+}

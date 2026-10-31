@@ -1,0 +1,8 @@
+control,result,evidence
+Previous reader on repeated physical names,fails holder classification,results/autobind-l9/ambiguous-entries/before-unit.log
+Ambiguity-only reader on header statics,fails; configured private bodies coalesce,results/autobind-l9/ambiguous-entries/before-unit-header.log
+Scoped holders and configured intake,pass,results/autobind-l9/ambiguous-entries/unit-final.log
+Automatic private holder image in KVM,verified eBPF; distinct configured results,results/autobind-l9/ambiguous-entries/kvm/ambiguous_holders/run/controller.stdout.gz
+Rollback and module release,pass,results/autobind-l9/ambiguous-entries/kvm.log
+Earlier manual probe inputs,load failure or incompatible named context; no publication,results/autobind-l9/ambiguous-entries/wrong-probe-kvm.log; wrong-context-kvm.log
+Original manual storage arm,pass,results/autobind-l9/ambiguous-entries/regular-kvm.log

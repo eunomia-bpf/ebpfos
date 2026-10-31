@@ -13,12 +13,21 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'ambiguous_holders', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'ambiguous_holders':'RT_AMBIGUOUS_HOLDER_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
+    ambiguous_holders=mode=='ambiguous_holders'
+    if ambiguous_holders:
+        catalog=json.loads((inputs/'catalog.json').read_text())
+        entries=[e for e in catalog['entries'] if e['symbol']=='v_storage_method']
+        assert len({e['address'] for e in entries})>1 and all(e['private_to_holders'] for e in entries)
+        methods={f['function'] for f in catalog['functions'] if f['source_name']=='v_storage_method'}
+        holders=[set(c['members'])&methods for c in catalog['components'] if set(c['members'])&methods]
+        assert methods and all(len(h)==1 for h in holders) and set.union(*holders)==methods
+        mode='section_storage'
     independent_functions=mode=='independent_functions'
     if independent_functions:mode='function_views'
     private_callers=mode=='private_callers'
@@ -40,7 +49,7 @@ def test_generated_operations(request,tmp_path,mode):
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
                                   if selected_values.exists() else (337,449))
     assert image and raw
-    if mode!='objects':raw=raw/('independent_functions' if independent_functions else mode)
+    if mode!='objects':raw=raw/('ambiguous_holders' if ambiguous_holders else 'independent_functions' if independent_functions else mode)
     raw.mkdir(parents=True,exist_ok=True)
     writable=mode=='writable_mapping'
     if writable:mode='mapping'
@@ -244,6 +253,7 @@ echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','linux_work':'','linux_work_view':'','section_storage':'--section-storage','function_views':'--function-views','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+    if ambiguous_holders:launch=launch.replace('--section-storage','--section-image')
     if independent_functions:launch=launch.replace('--function-views','--independent-functions')
     launch=launch.replace('--observe 337 449 ',f'--observe {selected_step} {selected_other} ')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
@@ -290,13 +300,18 @@ exit "$module_rc"
     if mode=='section_storage':
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)
-        assert {'section_program_verified','section_no_patchable_entry','section_without_symbol_anchor','section_independent_storage',
-                'section_distinct_variables','section_simultaneous_rules','section_other_rule_survives',
-                'section_independent_detach','section_image_publication','section_image_rollback'} <= {c['check'] for c in checks}
+        assert {'section_no_patchable_entry','section_image_publication','section_image_rollback'} <= {c['check'] for c in checks}
+        if not ambiguous_holders:
+            assert {'section_program_verified','section_without_symbol_anchor','section_independent_storage',
+                    'section_distinct_variables','section_simultaneous_rules','section_other_rule_survives',
+                    'section_independent_detach'} <= {c['check'] for c in checks}
+        else:
+            assert 'section_values,337,3337\n' in read('controller.stdout')
         image_checks=list(csv.DictReader(io.StringIO(read('section-image-checks.csv'))))
         assert image_checks and all(c['passed']=='1' for c in image_checks)
         receipt=json.loads(read('section-image.json'))
-        assert all(c['load']['tier']=='verified' for f in receipt['functions'] for c in f['copies'])
+        loads=[c['load'] for f in receipt['functions'] for c in f['copies']]
+        assert loads and all(c['tier']=='verified' for c in loads)
         return
     if mode=='storage_identity':
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))

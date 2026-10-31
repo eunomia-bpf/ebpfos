@@ -159,9 +159,13 @@ int main(int argc,char **argv) {
  std::map<Source,std::set<Owner>> copySources,definitionSources;
  std::map<Source,uint64_t> unresolved;
  std::map<std::string,std::set<std::string>> symbols;
+ std::map<std::string,std::set<uint64_t>> residentAddresses;
  std::map<uint64_t,std::set<std::string>> addresses;
  std::set<std::string> privateConventions;
- for(auto &n:natives){symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);}
+ for(auto &n:natives){
+  symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);
+  if(n.section!=".init.text"&&n.section!=".exit.text")residentAddresses[n.name].insert(n.address);
+ }
  uint64_t inlineDies=0,unresolvedRanges=0;
  auto dwarf=DWARFContext::create(image);
  std::string compilationUnit;
@@ -466,7 +470,9 @@ int main(int argc,char **argv) {
   // A private definition can have specialized arguments despite source BTF.
   // Keep its physical entry record, but compile it inside its holders instead
   // of creating a standalone target which the live linker cannot bind.
-  if(privateConventions.count(n.name) ||
+  // Distinct resident entries with one spelling also need their source-scoped
+  // holders: a name-only target cannot identify either physical body.
+  if(residentAddresses[n.name].size()>1 || privateConventions.count(n.name) ||
      (globals.count("__this_module") && n.binding!=ELF::STB_GLOBAL && n.binding!=ELF::STB_WEAK))
    entry["private_to_holders"]=true;
   if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
@@ -495,16 +501,47 @@ int main(int argc,char **argv) {
  }
  json::Array functions;
  std::set<Source> represented;
+ // Header statics can have one declaration location and distinct configured
+ // bodies. Keep complete records for missing-unit intake; once another unit's
+ // actual IR definition is present, that body belongs to its own instance.
+ std::map<std::string,std::string> localUnits;
+ std::map<Source,std::set<std::string>> representedUnits;
+ for(auto &[name,key]:roots) {
+  auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
+  auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
+  if(!function||!function->hasLocalLinkage()||!file)continue;
+  auto owner=path(file->getDirectory(),file->getFilename());
+  localUnits[name]=owner;representedUnits[key].insert(owner);
+ }
  for(auto &[name,key]:roots){
   represented.insert(key);
+  auto scopedDefinitions=definitionSources[key],scopedCopies=copySources[key];
+  auto defined=definitions[key],copied=copies[key];
+  if(auto unit=localUnits.find(name);unit!=localUnits.end()) {
+   const auto &units=representedUnits[key];
+   auto foreign=[&](const Owner &owner) {
+    return std::get<1>(owner)!=unit->second&&units.count(std::get<1>(owner));
+   };
+   for(auto i=scopedDefinitions.begin();i!=scopedDefinitions.end();)
+    if(foreign(*i))i=scopedDefinitions.erase(i);else ++i;
+   for(auto i=scopedCopies.begin();i!=scopedCopies.end();)
+    if(foreign(*i)&&definitionSources[key].count(*i))i=scopedCopies.erase(i);else ++i;
+   // Unscoped identities remain obligations. Remove only names whose known
+   // physical owners all belong to another represented source instance.
+   auto namesIn=[](const std::set<Owner> &owners){std::set<std::string> names;
+    for(auto &owner:owners)names.insert(std::get<0>(owner));return names;};
+   auto ownDefinitions=namesIn(scopedDefinitions),ownCopies=namesIn(scopedCopies);
+   for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner)))defined.erase(std::get<0>(owner));
+   for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner)))copied.erase(std::get<0>(owner));
+  }
   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin","llvm_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])},
-   {"native_copy_sources",ownerSources(copySources[key])},
-   {"native_definition_sources",ownerSources(definitionSources[key])}});
+   {"native_definitions",strings(defined)},{"native_copies",strings(copied)},
+   {"native_copy_sources",ownerSources(scopedCopies)},
+   {"native_definition_sources",ownerSources(scopedDefinitions)}});
  }
  // Optimized IR has already erased many always-inline/static definitions.
  // Their final DWARF ranges still identify every surviving containing body.
