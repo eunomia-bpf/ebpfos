@@ -52,3 +52,11 @@ test-20261031T182344Z,tools.aot.test_rung::test_native_aot_performance_baseline,
 test-20261031T182613Z,focused publication and owned-row controls,1 failed; 26 passed,8.73,/workspaces/.agent-state/full-test/20261031T182613Z.log,COMPILER: attribution under investigation
 test-20261031T182710Z,publication dirty-divergence assertion with pre-258f63913f implementation,fail,2.46,results/test-standing-setup/20261031T182710Z.log,COMPILER (original change AUDIT ea3520f674)
 test-20261031T182732Z,publication dirty-divergence assertion with pre-ea3520f674 implementation,pass,2.34,results/test-standing-setup/20261031T182732Z.log,
+test-20261031T183209Z,native argument widths; publication and owned-row controls,33 passed,12.77,/workspaces/.agent-state/full-test/20261031T183209Z.log,
+test-20261031T183210Z,runtime.tests.test_default_scope_compiler_kvm::test_default_scope_compiler,pass,4.038,results/test-20261031T183210Z/junit.xml,
+test-20261031T183210Z,tools.componentizer.tests.native_abi.test_stack_link_guest::test_stack_link,pass,21.120,results/test-20261031T183210Z/junit.xml,
+test-20261031T183501Z,Native constant-result holder host controls,9 skipped: missing RT_NATIVE_OBJTOOL,3.63,/workspaces/.agent-state/full-test/20261031T183501Z.log,TEST input setup
+test-20261031T183547Z,Native constant-result holders with producer objtool,9 passed,5.51,/workspaces/.agent-state/full-test/20261031T183547Z.log,
+test-20261031T183548Z,Native constant-result caller republication KVM,pass,8.29,/workspaces/.agent-state/full-test/20261031T183548Z.log,
+test-20261031T184149Z,runtime.tests.test_image_canary_kvm::test_per_scope_versions_on_aot_image,pass,12.517,results/test-20261031T184149Z/junit.xml,
+test-20261031T184149Z,tools.aot.test_rung::test_full_configuration_aot_boot,pass,134.767,results/test-20261031T184149Z/junit.xml,

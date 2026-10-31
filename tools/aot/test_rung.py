@@ -3,6 +3,7 @@ import gzip
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 import pytest
@@ -60,16 +61,19 @@ def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
 @pytest.mark.guest
 def test_full_configuration_aot_boot(tmp_path, guest_arguments):
     config, output = function_inputs(guest_arguments)
-    from tools.aot.build import build
     supplied = config['full_build']
     raw = output/'full-configuration'
     raw.mkdir(parents=True, exist_ok=True)
     # Reuse the production Kbuild/link/objtool/BTF/boot-compression path.
     # Its output is the AOT image passed to the workload runner below.
     with (raw/'build.log').open('w') as log:
-        build(supplied['kernel_source'], supplied['work'], supplied['inputs'],
-              supplied['config'], jobs=supplied.get('jobs', 2), link_only=True,
-              manifest=config['full_link']['manifest'], pahole=supplied['pahole'])
+        subprocess.run([sys.executable, '-m', 'tools.aot.build',
+                        '--kernel-source', supplied['kernel_source'],
+                        '--work', supplied['work'], '--inputs', supplied['inputs'],
+                        '--config', supplied['config'], '--jobs', str(supplied.get('jobs', 2)),
+                        '--manifest', config['full_link']['manifest'],
+                        '--pahole', supplied['pahole'], '--link-only'],
+                       cwd=rung.ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
     boot.run({**config['full_configuration'], 'cycles': 1},
              raw, tmp_path/'boots')
 

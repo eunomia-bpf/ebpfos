@@ -687,7 +687,7 @@
   },
   "full_configuration": {
     "native_image": "/workspaces/SECTION-inputs/native.bzImage",
-    "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+    "aot_image": "/workspaces/TEST-inputs/full-configuration/aot.bzImage",
     "cycles": 1,
     "memory_mib": 2048,
     "timeout_seconds": 180,
@@ -742,5 +742,13 @@
     "btf_ids_tool": "/workspaces/SECTION-inputs/btf-ids",
     "btf_image": "/workspaces/SECTION-inputs/native.vmlinux",
     "x86_decoder": "/workspaces/SECTION-inputs/native-insn.so"
+  },
+  "full_build": {
+    "kernel_source": "/workspaces/aotall-inputs/source",
+    "work": "/workspaces/TEST-inputs/build",
+    "inputs": "/workspaces/TEST-inputs/full-configuration",
+    "config": "/workspaces/SECTION-inputs/kernel.config",
+    "pahole": "/workspaces/IMAGE-inputs/pahole",
+    "jobs": 2
   }
 }

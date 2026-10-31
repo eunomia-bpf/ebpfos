@@ -84,10 +84,11 @@ do not replace a missing rung with another configuration.
 | Native call boundary | `tools/componentizer/tests/native_abi/test_stack_link_guest.py::test_stack_link` | Production C/BTF compilation, normal component loads and direct entry publication; native, component and callx argument/result execution, plus load-only invalid-contract controls. Configure `tools/componentizer/tests/native_abi` with the existing `--work`, `--image`, `--kernel-build`, `--codegen`, `--pahole` and `--direct-entry` inputs recorded in the [call-boundary experiment](../experiments/verifier-call-boundary/config.json). Unproved field-only live variadic tails still use trusted execution. |
 | Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | Production source extraction, lowering and code generation; a rejected untagged program and an accepted tagged program; verified execution equals native execution. This is a finite source-protocol control. |
 | AOT boot per rung | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Each rung's own BusyBox, console, block, network and configured subsystem workloads match its native image. Missing images fail. |
-| Full-configuration AOT link | `tools/aot/test_rung.py::test_full_configuration_aot_boot` | Repeats the production relocatable link on SECTION's complete configured input, then boots its retained packaged AOT/native pair and compares BusyBox output. Packaging the freshly relinked object into a new boot image is outside this test. |
+| Full-configuration AOT link | `tools/aot/test_rung.py::test_full_configuration_aot_boot` | Runs the production AOT builder in TEST's prepared Kbuild directory, including linking, objtool, BTF and boot compression, then boots that fresh image and compares BusyBox output with the matched native image. |
 | Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | Publishes the prepared compiled source bodies in a running native kernel, compares workload output and checks every transaction entry restores. |
 | Live replacement and rollback | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]` and `[aot-view]` | Keeps a source-probe worker active before, during and after publication, checks every returned result, and checks BusyBox/virtio output and restored entry bytes in the AOT image; `[runtime-view]` checks the native-image path. |
-| Per-scope versions | `runtime/tests/test_ptview_kvm.py::test_ptview[views]` | Two containers use different code mappings and share actual file-cache pages, with version-specific output and rollback. The mapping mechanism remains a Native staged prototype. |
+| BTF binding publication | `runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]` | Native BTF storage and compiler-derived caller holders publish through table and function mappings, retain original addresses and code bytes, and roll back. Set `RT_CONSTANT_RESULT_INPUTS` to the prepared inputs and use their matching kernel interface; [setup and limits](../experiments/v-linking/l9/module-storage/analysis.md). |
+| Per-scope versions | `runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image` | Two containers share lower-file pages, select a verified component version, keep reading during switches and rollback, and retire their BPF objects on the supplied startup-AOT image. Full-source AOT completion is a separate check. The older `test_ptview[views]` remains the Native mapping control. |
 | Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | Times the same syscall workload on the matched native/AOT images, retains both times in `timings.csv`, and compares functional output. There is no performance threshold. |
 
 The proposed host keep set maps every pytest item and lit case to its mechanism
@@ -96,6 +97,24 @@ Removal requires coordinator approval of `TESTCLEAN-KEEP` in
 `/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`; the proposed
 `keep.csv` and `candidates.csv` are beside it. All KVM function tests and
 helper code used by retained tests remain.
+
+The AOT container case uses its own image profile. Run it through the same
+marker and Make target with the retained startup-AOT image:
+
+```sh
+PYTEST_ADDOPTS='-m function_check -k test_per_scope_versions_on_aot_image' \
+EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs \
+EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/startup-aot.vmlinux \
+make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
+  KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/startup-aot.bzImage
+```
+
+The full-configuration case uses `full_build` in the shared function-check
+configuration. TEST prepared its one Kbuild directory from SECTION's saved
+build outputs and copied the matching native object, native vmlinux and
+compiler flags into `/workspaces/TEST-inputs/full-configuration/`. Subsequent
+checks reuse that directory through the existing builder's `--link-only`
+option and boot its newly packaged AOT image.
 
 TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
 and its exit status in `<UTC timestamp>.rc`. The latest result of each function

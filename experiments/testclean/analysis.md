@@ -27,6 +27,15 @@ PCID/LA57 disabled. SECTION supplies Linux 7.1.8 native #280 and AOT #281.
 These are producer artifacts, not builds of an asserted clean current kernel
 commit. Guest command records retain the image identities actually used.
 
+The later strict full-configuration check uses TEST's own prepared Kbuild
+directory, copied from the producer's saved outputs, and the same matched
+native input. The normal production AOT build performs its link, objtool,
+BTF and boot compression and produces Linux 7.1.8 AOT build #282. That freshly
+packaged image boots against SECTION native #280. The later container check
+uses AOTDEMO's extended startup-AOT build #2; configured startup C runs as
+trusted eBPF, and the selected fsync component is verifier-accepted. Neither
+case establishes full-source completion of the configuration ladder.
+
 The verification control uses Ubuntu Clang/LLVM 18.1.3 and the shared
 `whole_kernel/bpf_codegen.cpp` tool from this checkout; its complete commands
 are in `results/testclean-functions/default-scope-compiler/build.json`.
@@ -37,10 +46,10 @@ This is not a claim that an unmodified upstream backend produced its output.
 | Compile per rung | **Fail to complete**, all six rung cases | No production compile-to-load workload recipes are supplied. These cases execute no compiler or KVM load. IMAGE owns the missing integration inputs. A saved compilation receipt cannot substitute for this test. |
 | Verification | **Pass**, finite source-protocol control | Real upstream verifier rejects the untagged control, accepts the production-lowered tagged program, and its execution matches the native producer/waiter result. `default-scope-compiler/run/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
-| Full-configuration AOT link and boot | **Fail**, before boot | The production linker reaches `ld.bfd`, which cannot find the manifest's `/var/tmp/section-matched-prepared/*/constants.o` inputs. SECTION owns durable relink inputs. The test does not claim a fresh linked image booted. |
+| Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, bounded prepared source set | LIVEAOT's runtime-view publication matches source-probe, BusyBox and virtio output. Every recorded transaction copy reports publication and restoration; entry bytes restore. `runtime-view/run/`. |
 | Live replacement and rollback | **Pass**, bounded prepared source set in runtime and AOT images | The strengthened test keeps a source-probe worker active across the before/during/after phases, checks every returned value, and checks restored entry bytes. All four focused modes pass after this change. `results/testclean-live-continuous/`. |
-| Per-scope versions | **Pass**, Native staged mapping prototype | Two containers use distinct code mappings over shared page-cache data, with expected outputs and rollback. Native and view controls pass. `native/`, `views/`. |
+| Per-scope versions | **Pass**, startup-AOT image and a verified selected component | AOTDEMO's two containers share lower-file pages, select component versions, keep reading during switches and rollback, and retire BPF objects. `results/test-20261031T184149Z/scope-aot/`. The earlier Native mapping controls also pass. |
 | Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
 
 The complete selected run records eight passing cases and thirteen failing
@@ -74,18 +83,22 @@ their test totals must not be presented as a cleanup delta. Raw copies are
 **Limits.** The verifier test is a representative compiler/verifier execution
 control, not verification of each configured image. Runtime/live checks cover
 the supplied source bodies, not every Linux definition. The per-scope mapping
-code remains a Native staged exception. The performance pair boots retained
-SECTION artifacts and does not repair the full relink failure. Even after
-relink inputs are restored, the full-link test boots the retained packaged
-pair; it does not yet package its newly relinked object into a new boot image.
+code remains a Native staged exception even in the startup-AOT image. The
+performance pair boots retained SECTION artifacts. The strict full-link test
+now packages and boots its new image; this closes the earlier test's gap of
+booting a previously packaged artifact after a separate relocatable link.
 No missing input is described as a verifier or compiler rejection.
 
 **Conclusion.** Real verification, runtime restoration, continuing-workload
-replacement, per-scope mappings and a native/AOT timing baseline pass within
-the stated scope. Per-rung compile/load and boot checks remain incomplete,
-and the full configured relink fails on retired scratch inputs. IMAGE and
-SECTION have concrete failure evidence. The unit cleanup and its after-time
-remain unfinished until coordinator approval and central validation.
+replacement, concurrent AOT container versions, fresh full-configuration
+link/boot and a native/AOT timing baseline pass within the stated scope.
+Per-rung compile/load and boot checks remain incomplete. IMAGE supplied their
+production recipes in `976cfd69e1`; TEST's first minimal-rung attempt is now
+running those commands. The unit cleanup and its after-time remain unfinished
+until coordinator approval and central validation. The proposed keep set
+remains 270 tests: two redundant nonzero-return-code variants were replaced
+by the new named-word-width and native-input-permission controls, which pass
+their focused host and KVM checks.
 
 Standing TEST reran the function checks at HEAD `a8fa35d5ac` with shared drafts
 present. The same missing-input failures remain, and a newly added AOTDEMO
@@ -108,7 +121,11 @@ permits this merge while preserving drafts. This is a stale expectation,
 without evidence of an unsafe merge. The active COMPILER/ASM lane received
 the failure, attribution and rerun command; TEST did not change its code.
 Raw focused and attribution logs are retained under
-`results/test-standing-setup/` and the central timestamp log directory. KVM
-function verdicts are unchanged by these host diagnostics. A broad suite
-remains for the repaired shared checkout, rather than repeating a full suite
-while this known assertion is still unresolved.
+`results/test-standing-setup/` and the central timestamp log directory.
+COMPILER repaired the existing assertion in `50732f6b29`; the subsequent
+publication and native-width host checks pass, and the verification function
+and native ABI KVM checks pass on the supplied VERIFIER build #33. These host
+diagnostics do not replace KVM function evidence. The later strict AOT run in
+`results/test-20261031T184149Z/` passes both newly packaged full-configuration
+boot and concurrent AOT container versions. A broad suite is due for the
+cross-module changes; TEST's serial function jobs currently have priority.
