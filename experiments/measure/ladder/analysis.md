@@ -765,6 +765,9 @@ remains unchanged; partial completed records supply no new coverage totals.
 | Isolation source command, ended 13:30 UTC | rc1 / 3594.0125122796744 s; linked-IR extractor killed by SIGKILL |
 | Isolation producer completion / sampled peak process-tree RSS sum | false; final manifest absent / 29125234688 bytes |
 | Isolation producer wall time | 3592.368582269177 s |
+| BPF/controller observation, 18:01 UTC | controller1597875, compiler2392249 and extractor2392252 absent; no saved compile status |
+| BPF final manifest / producer metrics | both absent; no compiler/verifier verdict |
+| BPF partial receipt, last write 14:59:27 UTC | 2819603 bytes; progress only |
 
 The raw command, exit status and traceback remain in
 `results/measure-staged-ladder-20261030/03-filesystems-compile-*`; producer
@@ -794,3 +797,23 @@ retained without retry or retirement. Controller 1597875 automatically
 continued to BPF using its own retained native/source inputs and the declared
 UNITS/16-worker recipe. Its normal definition-stage refresh is included here;
 that same-cohort refresh supplies no new compilation verdict.
+
+At 18:01 UTC the BPF controller, source compiler and extractor were absent,
+and no matching preparation/source process was observed. Unlike the prior
+two interruptions, this attempt has no saved exit status, traceback or
+producer metrics: the compile log is empty, and no final `compilation.json`
+exists. The partial receipt last changed at 14:59:27 UTC and is 2819603 bytes;
+this establishes earlier progress only. The cause and termination signal
+remain unknown. The current cgroup counters are zero, unlike the earlier
+observations, so they cannot identify a causal event or negate those retained
+observations. No OOM attribution is made.
+
+The bounded observation and saved command are retained in
+`results/measure-development/bpf-controller-loss.json`; the original process
+receipt and raw command/log remain unchanged. This is a controller/source
+interruption handoff, with UNITS extraction completion still pending. No
+completed numerical compilation/admission stage, compiler decision or guest
+result follows. All unfinished filesystem, isolation and BPF inputs, partial
+outcomes, inventory, raw diagnostics and the stable objtool remain retained.
+No restart, retry, new pipeline, test or cleanup was performed. The remaining
+ladder and ordered boot comparisons are unfinished.

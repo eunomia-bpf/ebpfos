@@ -244,3 +244,10 @@ Isolation ended at 13:30 UTC with the same host interruption: linked-IR UNITS
 extractor SIGKILL, rc1 and no final compilation manifest. Its inputs and raw
 evidence are also retained and handed to UNITS. The same controller continued
 to BPF; neither interrupted attempt establishes a completed numerical stage.
+
+At 18:01 UTC the BPF controller/compiler/extractor were absent, with no saved
+exit status, traceback, producer metrics or final compilation manifest. Its
+partial receipt last changed at 14:59:27 UTC; this supplies no completed stage
+or compiler/verifier verdict. Cause and signal remain unknown. The bounded
+observation is retained in the existing analysis. All unfinished03/04/05
+inputs and raw evidence remain retained; no restart, retry or cleanup was run.
