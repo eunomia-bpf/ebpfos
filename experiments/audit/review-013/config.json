@@ -1,0 +1,7 @@
+{
+  "id": "REVIEW-013",
+  "unit": "tools/eval/test_measure.py::Measurement::test_completed_substep_allows_one_attempt_while_parent_rung_remains_open",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "guest": "KVM, 2 GiB, retained Python 3.12",
+  "raw": ["results/review-013", "results/review-shared"]
+}

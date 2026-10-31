@@ -65,10 +65,11 @@ configuration is this ladder; `--ladder` can name a different ladder and
 input directory, or names a recipe through its `measurement` field. Missing
 recipes are printed as `awaiting_inputs`; they do not suppress another rung.
 Actual measurements keep their independent daily
-schedule and six-number reports under experiments/measure/rungs/. A recipe can
-name already completed substeps in `completed_milestones` when its parent
-schedule row remains open. A newly completed substep permits another attempt;
-an unchanged declaration does not. The recipe retains the completion evidence. A missing
+schedule and six-number reports under experiments/measure/rungs/. A completed substep is recorded as a Done row in
+`docs/implementation.md`, even while its parent row remains open. That file
+is the only source of completion events for measurement cadence; recipes
+supply inputs. A newly completed row permits another attempt.
+A missing
 inventory records a failed input stage with unknown values, rather than
 leaving the attempt labelled as running.
 

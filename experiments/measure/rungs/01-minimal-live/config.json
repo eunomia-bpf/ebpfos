@@ -55,10 +55,6 @@
     "/workspaces/LIVEAOT-inputs/hex-export/functions.csv"
   ],
   "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
-  "completed_milestones": [
-    "LIVEAOT-resident-source-publication-restore-cac1aee117"
-  ],
-  "milestone_evidence": "experiments/aot/liveaot/analysis.md; LIVEAOT commit cac1aee117; original verifier failures and trusted source context preserved.",
   "staged": true,
   "verification_records": [
     "/workspaces/LIVEAOT-inputs/startup-export/functions.csv",

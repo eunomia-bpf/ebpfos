@@ -39,7 +39,7 @@ def table(path, delimiter=','):
 
 
 def done_items(path):
-    return sorted(re.findall(r'^\| (\w+) \| \*\*Done\b', read(path), re.M))
+    return sorted(re.findall(r'^\| ([^\s|]+) \| \*\*Done\b', read(path), re.M))
 
 
 def command(module, options, *subcommands):
@@ -867,8 +867,7 @@ def main(argv=None):
             parser.error('rung must be a simple configuration name')
         args.out = args.out/'rungs'/rung
         config = dict(config, measurement_rung=rung)
-    completed = sorted(set(done_items(ROOT/'docs/implementation.md') +
-                           config.get('completed_milestones', [])))
+    completed = done_items(ROOT/'docs/implementation.md')
     date = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     args.out.mkdir(parents=True, exist_ok=True)
     pattern = '????-??-??*/result.json' if args.resume else date+'*/result.json'

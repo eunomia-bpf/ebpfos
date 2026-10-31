@@ -768,6 +768,10 @@ class Measurement(unittest.TestCase):
                 run.assert_not_called()
                 config.write_text(json.dumps(dict(measurement_rung='minimal',
                     completed_milestones=['startup-pic'])))
+                self.assertEqual(measure.main(argv),1)
+                run.assert_not_called()
+                (p/'docs/implementation.md').write_text(
+                    '| A3d | **In progress.** | IMAGE |\n| startup-pic | **Done.** | IMAGE |\n')
                 self.assertEqual(measure.main(argv),0)
                 self.assertEqual(run.call_args.kwargs['completed'],['startup-pic'])
                 self.assertEqual(run.call_args.args[1].name,date+'-02.csv')

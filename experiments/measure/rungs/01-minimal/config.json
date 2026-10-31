@@ -9,9 +9,6 @@
   "export_records": [
     "/workspaces/measure-inputs/staged-rungs/01-minimal/export/functions.csv"
   ],
-  "completed_milestones": [
-    "operator-staged-runtime-20261030"
-  ],
   "input_scope": "Configured rung source set from its own native build. All emitted source bodies go through the shared verifier-first export and transaction. Missing stages remain unknown; no clean kernel/compiler snapshot is asserted.",
   "compiler_identity": "Shared IMAGE compiler-matched tools built from committed source; exact commands and failures retained per rung.",
   "native_source_root": "/workspaces/aotinit-inputs/source",

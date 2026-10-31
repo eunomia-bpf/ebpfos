@@ -58,11 +58,6 @@
     "/workspaces/rung1-inputs/01-minimal-matched/startup-export/functions.csv"
   ],
   "raw_load_diagnostics": "results/rung1-minimal/module-source-export/",
-  "completed_milestones": [
-    "operator-staged-runtime-20261030",
-    "IMAGE-matched-startup-native24"
-  ],
-  "milestone_evidence": "experiments/aot/a3d/rung1/startup-source/analysis.md; IMAGE commit 3022ea4260 records focused unit and paired KVM completion. Parent all-source rung remains open.",
   "staged": true,
   "verification_records": [
     "/workspaces/rung1-inputs/01-minimal-matched/startup-export/functions.csv"

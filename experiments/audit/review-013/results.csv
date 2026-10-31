@@ -1,0 +1,4 @@
+check,result,evidence
+recipe completion cannot trigger another attempt,pass,results/review-013/unit.log
+completed implementation substep triggers one attempt,pass,results/review-013/unit.log
+actual completion reader in KVM,pass,results/review-shared/kvm/run2/cadence.log.gz
