@@ -1,0 +1,40 @@
+# Module storage in automatic binding publication
+
+## Question
+
+Why did the previous prepared module lose a real operations table from BTF, and can the existing encoder and publication code retain that table and publish its compiled holder through the default kernel mapping?
+
+## Setup
+
+The missing allocation was a local `v_ops_callbacks` object in `.rodata`. Its ELF symbol and DWARF location survived, but the older prepared canonical encoder omitted the allocated VAR. The repository’s retained patched pahole v1.31 encoder already describes the allocation correctly. No new encoder implementation or metadata exception is needed.
+
+The comparison uses the actual failed module from the Native result-copy experiment. Detached encoding with each producer retains the raw difference in `canonical-vars.log` and `current-vars.log`. The successful encoder is `/workspaces/link-inputs/build/native-encoder/pahole`, built for the earlier repository static-storage work. Its original temporary source cache has since been removed; it was not rebuilt in this experiment. The failed producer is the distinct older canonical encoder with the same upstream version string.
+
+Fresh module preparation uses the existing Kbuild path and that patched encoder for module BTF. Original and selected compiler inputs are captured from the same configured C unit. The existing reader derives the table binding and a caller component containing `v_ops_constant_result` and `v_ops_step`, using the previous fixed-result ownership rule. The Native getter returns 30 and the selected Source getter returns 330; the method adds its argument. `V_OPS_NO_OWNER` remains enabled.
+
+KVM uses the retained Linux 7.1.8 #62 image, Ubuntu Clang/LLD 18.1.3, the matching retained context-entry producer and the shared image loader. This is the same prepared guest interface as the successful prior holder test. Exact commands are under `results/autobind-l9/module-storage/`; reusable inputs are under `/workspaces/link-inputs/module-storage/`. The single build directory is still `/workspaces/link-inputs/build`.
+
+## Results
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Older canonical encoder | Omits the real table allocation; the focused host assertion fails | `canonical-vars.log`, `before-unit.log` |
+| Repository-patched encoder | Retains the table VAR at its actual `.rodata` offset and extent | `current-vars.log`, `module-final-build.log` |
+| Existing allocation/alias host check | Passes for linked and relocatable ELF with traditional and indexed DWARF addresses; allocated machine bytes remain unchanged | `unit.log` |
+| Ordinary table and function publication | Verified holder returns 337 through table and direct calls, with the other method still 49 | `kvm.log`, `kvm/image/run/controller.stdout.gz` |
+| Actual mappings | The selected table and function have private backing; restored observations return to Native mappings | `kvm/image/run/selected-checks.csv.gz`, `restored-checks.csv.gz` |
+| Identity and rollback | Original table address and Native entry bytes remain intact; rollback restores 37 and module unload succeeds | Same checks and `kvm/image/run/rmmod.rc.gz` |
+
+The focused host check passes in 1.07 seconds and KVM passes in 9.35 seconds. The existing image manifest retains the automatically derived table binding; unlike the earlier function-only diagnostic, table publication is selected. The receipt records the getter and caller as verified and records publication and restoration through `kernel_rule`. The strengthened existing KVM case is listed as a function check in `docs/testing.md`.
+
+## Limits
+
+The change strengthens the existing unit and KVM checks and corrects preparation. The repository’s static-storage encoder rule was already implemented. An upstream version string alone did not identify the storage matching implementation used in an old prepared encoder. No producer-identity gate is added; actual allocation matching remains the existing metadata rule.
+
+The guest is retained #62, not a clean build of current kernel HEAD. It uses the already-retained context-entry producer. The previous current direct-entry producer’s trusted load and `EPROTOTYPE` publication failure remain recorded in the Native result-copy report. This experiment does not establish current direct-entry compatibility or the final whole-system instruction condition.
+
+This is a focused module and holder test. Complete automatic binding, mutable-holder coherence, reused-work enqueue inheritance and precise graph release remain open; L5 remains second in the lane’s order. No coverage command or full test suite was run.
+
+## Conclusion
+
+The apparent module storage defect was a prepared-producer mismatch. The existing repository encoder supplies the missing BTF allocation, and the normal table-plus-function transaction now executes the verified caller holder with address preservation and rollback. The added table-page observation prevents a function-only mapping from passing this function check.

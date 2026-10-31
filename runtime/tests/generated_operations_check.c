@@ -40,6 +40,8 @@ static void observe(const char *phase,int fd,long expected,long expected_other) 
   check("function_observed_mapping",ioctl(fd,0x413,0)==(expected!=37));
   check("function_observed_native_bytes",ioctl(fd,0x414,0)==1);
  }
+ if(getenv("RT_TABLE_VIEW_CONTROLS"))
+  check("table_observed_mapping",ioctl(fd,0x41c,0)==(expected!=37));
  if(getenv("RT_NULL_METHODS"))check("null_method_storage",ioctl(fd,0x406,0)==(expected==337?3:0));
 }
 static struct rt_component_version *version(const char *path,const char *member,const char *field,const char *module) {

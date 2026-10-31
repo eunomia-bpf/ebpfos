@@ -1,0 +1,18 @@
+{
+  "kernel": "/workspaces/link-inputs/native-return-lifetime/bzImage",
+  "kernel_scope": "retained prepared Linux7.1.8#62, matching context-entry producer",
+  "compiler": "Ubuntu Clang/LLD18.1.3",
+  "encoder": "/workspaces/link-inputs/build/native-encoder/pahole, retained repository-patched v1.31",
+  "before_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole, older distinct prepared v1.31",
+  "inputs": "/workspaces/link-inputs/module-storage",
+  "raw": "results/autobind-l9/module-storage",
+  "build": "/workspaces/link-inputs/build",
+  "unit_command": "WK_NATIVE_PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole PYTHONPATH=/workspaces/repository /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_encoder.py::test_local_table_native_names_in_each_elf_form",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/module-storage /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/module-storage/kvm",
+  "module_command": "results/autobind-l9/module-storage/module-command.json",
+  "source_commands": "results/autobind-l9/module-storage/source-commands.json",
+  "compiler_pipeline": "results/autobind-l9/module-storage/compile-config.json",
+  "controller_command": "results/autobind-l9/module-storage/controller-command.json",
+  "publication": "automatically derived table binding plus function entry, per-view kernel mapping",
+  "status": "focused verified module publication passes; L9 remains open"
+}

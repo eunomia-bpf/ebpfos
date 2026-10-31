@@ -48,40 +48,44 @@ def test_local_table_native_names_in_each_elf_form(tmp_path,linked,aliased):
     encoder=os.environ.get('WK_NATIVE_PAHOLE')
     if not encoder:
         pytest.skip('set WK_NATIVE_PAHOLE to the native encoder under test')
-    source=tmp_path/'table.c'
-    source.write_text('struct callbacks {long(*call)(long);};\n'
-                      'long entry(long x){return x+1;}\n'
-                      'static const struct callbacks storage __asm__("native_callbacks") '
-                      '__attribute__((used))={entry};\n'
-                      'long execute(long x){return storage.call(x);}\n')
-    if aliased:
-        source.write_text(source.read_text()+'asm(".local alternate\\n.type alternate,@object\\n'
-                          '.set alternate,native_callbacks\\n.size alternate,8");\n')
-    obj=tmp_path/'table.o'
-    subprocess.run(['clang-18','-O2','-g','-gdwarf-4','-ffreestanding','-fno-pie',
-                    '-c',source,'-o',obj],check=True)
-    image=tmp_path/'image'
-    if linked:
-        subprocess.run(['ld.lld-18','-e','execute',obj,'-o',image],check=True)
-    else:
-        image.write_bytes(obj.read_bytes())
-    # Encoding only adds metadata. Retain the existing ELF parser's
-    # allocated-section comparison, including relocatable module inputs.
-    from tools.componentizer.tests.test_elf_types import sections
-    _,original=sections(image.read_bytes())
-    subprocess.run([encoder,'-J','-j1','--btf_features=var,global_var',image],check=True)
-    reader=build('native_set/test_static_storage_vars.cpp')
-    rows=[line.split('\t') for line in subprocess.check_output([reader,image],text=True).splitlines()]
-    if aliased:
-        assert not any(r[0] in ('native_callbacks','alternate') for r in rows)
-    else:
-        table=next(r for r in rows if r[0]=='native_callbacks')
-        assert table[2]=='.rodata' and table[4]=='8' and table[6]=='8'
-    assert not any(r[0]=='storage' for r in rows)
-    _,encoded=sections(image.read_bytes())
-    for name,(header,data) in original.items():
-        if header[2]&2 and header[1]!=8:
-            assert data==encoded[name][1],name
+    # Modules use the toolchain's default DWARF5. Keep the allocation and
+    # alias checks for indexed as well as traditional address encodings.
+    for dwarf in (4,5):
+        case=tmp_path/str(dwarf);case.mkdir()
+        source=case/'table.c'
+        source.write_text('struct callbacks {long(*call)(long);};\n'
+                          'long entry(long x){return x+1;}\n'
+                          'static const struct callbacks storage __asm__("native_callbacks") '
+                          '__attribute__((used))={entry};\n'
+                          'long execute(long x){return storage.call(x);}\n')
+        if aliased:
+            source.write_text(source.read_text()+'asm(".local alternate\\n.type alternate,@object\\n'
+                              '.set alternate,native_callbacks\\n.size alternate,8");\n')
+        obj=case/'table.o'
+        subprocess.run(['clang-18','-O2','-g','-gdwarf-'+str(dwarf),'-ffreestanding','-fno-pie',
+                        '-c',source,'-o',obj],check=True)
+        image=case/'image'
+        if linked:
+            subprocess.run(['ld.lld-18','-e','execute',obj,'-o',image],check=True)
+        else:
+            image.write_bytes(obj.read_bytes())
+        # Encoding only adds metadata. Retain the existing ELF parser's
+        # allocated-section comparison, including relocatable module inputs.
+        from tools.componentizer.tests.test_elf_types import sections
+        _,original=sections(image.read_bytes())
+        subprocess.run([encoder,'-J','-j1','--btf_features=var,global_var',image],check=True)
+        reader=build('native_set/test_static_storage_vars.cpp')
+        rows=[line.split('\t') for line in subprocess.check_output([reader,image],text=True).splitlines()]
+        if aliased:
+            assert not any(r[0] in ('native_callbacks','alternate') for r in rows)
+        else:
+            table=next(r for r in rows if r[0]=='native_callbacks')
+            assert table[2]=='.rodata' and table[4]=='8' and table[6]=='8'
+        assert not any(r[0]=='storage' for r in rows)
+        _,encoded=sections(image.read_bytes())
+        for name,(header,data) in original.items():
+            if header[2]&2 and header[1]!=8:
+                assert data==encoded[name][1],name
 
 
 @pytest.mark.parametrize('linked',[False,True])

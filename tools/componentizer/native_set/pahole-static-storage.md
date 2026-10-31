@@ -45,6 +45,15 @@ names use the declared linkage names where available. Encoding a VAR establishes
 nullability, write authority or persistent lifetime; the source importer and
 verifier continue checking those separately.
 
+Use the repository-patched encoder for module BTF as well as the linked
+kernel. A retained encoder with the same upstream version can contain different
+storage matching code: the older canonical encoder omitted a real relocatable
+module table, while the existing static-storage patch retained it. The focused
+ELF test now keeps the allocation and alias checks for both DWARF address
+encodings. The [module publication check](../../../experiments/v-linking/l9/module-storage/analysis.md)
+uses the resulting VAR through the ordinary table mapping API and checks
+restoration. No version-string or producer-identity gate is introduced.
+
 Build and check in an owned temporary directory:
 
 ```sh

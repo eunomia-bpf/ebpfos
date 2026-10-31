@@ -376,6 +376,8 @@ static long command(struct file *file, unsigned int number, long tag)
  if (number == 0x413) return !!((ebpfos_ptview_leaf(current->mm, (unsigned long)v_ops_step) ^
   ebpfos_ptview_leaf(NULL, (unsigned long)v_ops_step)) & PTE_PFN_MASK);
  if (number == 0x415) return v_ops_step(7);
+ if (number == 0x41c) return !!((ebpfos_ptview_leaf(current->mm, (unsigned long)object->methods) ^
+  ebpfos_ptview_leaf(NULL, (unsigned long)object->methods)) & PTE_PFN_MASK);
  if (number == 0x414) {
   u8 bytes[sizeof(native_function_entry)];
   int error = ebpfos_ptview_read_native(bytes, (void *)ebpfos_ptview_entry((unsigned long)v_ops_step), sizeof(bytes));
