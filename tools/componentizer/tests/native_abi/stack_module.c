@@ -42,8 +42,11 @@ EXPORT_SYMBOL_GPL(compiled_byval);
 EXPORT_SYMBOL_GPL(compiled_rollback);
 EXPORT_SYMBOL_GPL(compiled_sret);
 noinline __used word compiled_va_unused(word x,...) {return 0;}
-noinline __used word compiled_va_gp(word x,...) {return 0;}
-noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {return 0;}
+/* These negative providers retain opaque effects, so the complete footprint
+ * proof cannot assert that a future body will ignore anonymous arguments.
+ */
+noinline __used word compiled_va_gp(word x,...) {asm volatile("" ::: "memory");return 0;}
+noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {asm volatile("" ::: "memory");return 0;}
 EXPORT_SYMBOL_GPL(compiled_va_unused);
 EXPORT_SYMBOL_GPL(compiled_va_gp);
 EXPORT_SYMBOL_GPL(compiled_va_stack);

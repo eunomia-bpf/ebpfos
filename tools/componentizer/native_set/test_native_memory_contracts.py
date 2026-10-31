@@ -20,6 +20,7 @@ def test_native_provider_memory_contracts(tmp_path):
 
     source = tmp_path / 'provider.c'
     source.write_text('''
+#include <stdarg.h>
 #define N __attribute__((noinline))
 typedef unsigned long word;
 struct pair { word first, second; };
@@ -27,6 +28,15 @@ struct node { struct node *next; };
 extern word unknown(const word *);
 extern const word *hidden;
 N word pure(word x) { return x * 17 + 3; }
+N word variadic_unused(word x,...) {return x+9;}
+N word variadic_pointer(const word *p,...) {return *p;}
+N word variadic_forward(word x,...) {return variadic_unused(x,x+1);}
+N word variadic_helper(word x,...) {return pure(x);}
+N word variadic_read(word x,...) {va_list ap;va_start(ap,x);word r=va_arg(ap,word);va_end(ap);return x+r;}
+N word variadic_unused_fixed(word x,...) {va_list ap;va_start(ap,x);word r=va_arg(ap,word);va_end(ap);return r;}
+N word variadic_frame(word x,...) {return *(const word *)__builtin_frame_address(0)+x;}
+N word variadic_assembly(word x,...) {asm volatile("" ::: "memory");return x;}
+N word forward_variadic_read(word x) {return variadic_read(x,x);}
 N word read_word(const word *p) { return *p; }
 N word read_record(const struct pair *p) { return p->second; }
 N word read_array(const unsigned char (*p)[4]) { return (*p)[3]; }
@@ -78,23 +88,26 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
     run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
          '-S', after, '-o', again])
 
-    def contracts(path):
+    def contracts(path,tag='native:memory_contract'):
         text = path.read_text()
         metadata = dict(re.findall(r'^!(\d+) = (.+)$', text, re.M))
         found = set()
         for name, scope in re.findall(r'^define .*?@([\w.]+)\([^\n]*!dbg !(\d+)', text, re.M):
             tags = re.search(r'annotations: !(\d+)', metadata[scope])
-            if tags and any('!"native:memory_contract"' in metadata[node]
+            if tags and any('!"'+tag+'"' in metadata[node]
                             for node in re.findall(r'!(\d+)', metadata[tags[1]])):
                 found.add(name)
         return found
 
     expected = {'pure', 'read_word', 'read_record', 'read_array', 'read_byte',
                 'unused_global', 'mixed_unused', 'forward_word', 'forward_record',
-                'forward_scalar'}
+                'forward_scalar','variadic_unused','variadic_pointer','variadic_forward','variadic_helper'}
     assert contracts(before) == set()
     assert contracts(after) == expected
     assert contracts(again) == expected
+    tails={'variadic_unused','variadic_pointer','variadic_forward','variadic_helper'}
+    assert contracts(after,'native:variadic_tail_unused')==tails
+    assert contracts(again,'native:variadic_tail_unused')==tails
     production = os.environ.get('NATIVE_RETENTION_PLUGIN')
     if not production:
         from tests.toolchain import build
@@ -112,6 +125,7 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert contracts(emitted) == expected
+    assert contracts(emitted,'native:variadic_tail_unused')==tails
     assert '!"arg:address"' in emitted.read_text()
     # No selected-body list or name matching is supplied to the inference.
     # Native machine instructions remain identical, including rejected facts.

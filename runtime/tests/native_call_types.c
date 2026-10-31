@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 #include <bpf/native_types.h>
 #include <assert.h>
+#include "../../kernel/kernel/ebpfos/function_layout.h"
 
 static int prototype(struct btf *btf, int result, int arg, int count)
 {
@@ -49,9 +50,34 @@ int main(void)
                                       prototype(btf, padded, padded, 2)));
  int variadic = prototype(btf, integer, 0, 1);
  assert(!btf_native_scalar_proto_match(btf, variadic, btf, variadic));
+ unsigned fixed;bool tail;
+ assert(!cell_function_parameters(btf__type_by_id(btf,variadic),&fixed,&tail));
  int void_result = prototype(btf, 0, integer, 1);
  assert(btf_native_scalar_proto_match(btf, void_result, btf, void_result));
  assert(!btf_native_scalar_proto_match(btf, void_result, btf, public));
+ /* The Native function owns an ignored-tail guarantee. A prototype, a
+  * parameter-scoped tag, or a caller's tag cannot supply it for that body.
+  */
+ int vp = prototype(btf, word, word, 1);
+ assert(!btf__add_func_param(btf, "", 0));
+ int provider = btf__add_func(btf, "provider", BTF_FUNC_GLOBAL, vp);
+ int replacement = btf__add_func(btf, "replacement", BTF_FUNC_GLOBAL, vp);
+ const struct btf_type *pf = btf__type_by_id(btf, provider);
+ assert(!cell_variadic_tail_unused(btf, pf));
+ assert(btf__add_decl_tag(btf, "native:variadic_tail_unused", replacement, -1)>0);
+ /* Adding records can relocate libbpf's type storage. */
+ pf=btf__type_by_id(btf, provider);
+ assert(!cell_variadic_tail_unused(btf, pf));
+ assert(!cell_variadic_tail_unused(btf, btf__type_by_id(btf, vp)));
+ assert(btf__add_decl_tag(btf, "native:variadic_tail_unused", provider, 0)>0);
+ assert(!cell_variadic_tail_unused(btf, btf__type_by_id(btf, provider)));
+ assert(btf__add_decl_tag(btf, "native:variadic_tail_unused", provider, -1)>0);
+ pf=btf__type_by_id(btf, provider);
+ assert(cell_variadic_tail_unused(btf, pf));
+ assert(cell_variadic_tail_compatible(btf, pf, btf, btf__type_by_id(btf, replacement)));
+ int unproved = btf__add_func(btf, "unproved", BTF_FUNC_GLOBAL, vp);
+ assert(!cell_variadic_tail_compatible(btf, btf__type_by_id(btf, provider),
+                                     btf, btf__type_by_id(btf, unproved)));
  btf__free(btf);
  return 0;
 }

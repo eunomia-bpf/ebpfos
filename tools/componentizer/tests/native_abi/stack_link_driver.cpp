@@ -138,6 +138,55 @@ static unsigned task_context_check(const char *path,const char *directory,btf *n
  }
  bpf_object__close(object);std::fclose(csv);return errors;
 }
+static unsigned unused_tail_binding_check(const char *path,const char *directory,
+ btf *native,int native_fd) {
+ FILE *csv=std::fopen((std::string(directory)+"/unused-tail.csv").c_str(),"w");
+ if(!csv)return 1;
+ std::fputs("control,load_rc,link_rc,passed\n",csv);unsigned errors=0;
+ for(unsigned trusted=0;trusted<2;++trusted) {
+  bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
+  if(libbpf_get_error(object)){std::fclose(csv);return 1;}
+  loading_object=object;
+  bpf_object__for_each_program(program,object) {
+   bool match=!std::strcmp(bpf_program__name(program),"compiled_va_unused");
+   bpf_program__set_autoload(program,match);if(match)entry=program;
+  }
+  btf *types=bpf_object__btf(object);
+  int function=btf__find_by_name_kind(types,"compiled_va_unused",BTF_KIND_FUNC),tag_id=0;
+  for(unsigned id=1;id<btf__type_cnt(types);++id) {
+   auto *tag=btf__type_by_id(types,id);
+   if(btf_is_decl_tag(tag)&&tag->type==unsigned(function)&&
+      !std::strcmp(btf__name_by_offset(types,tag->name_off),"native:variadic_tail_unused"))tag_id=id;
+  }
+  int spelling=btf__add_str(types,"native:unproved_variadic_tail");
+  if(!entry||!tag_id||spelling<0){bpf_object__close(object);std::fclose(csv);return 1;}
+  const_cast<btf_type *>(btf__type_by_id(types,tag_id))->name_off=spelling;
+  bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT|(trusted?BPF_F_TRUSTED_KERNEL:0));
+  // Load the source-typed function independently. An explicit named attach
+  // would already run the cold target check during load, before publication.
+  std::vector<char> log(1<<20);bpf_program__set_log_buf(entry,log.data(),log.size());bpf_program__set_log_level(entry,2);
+  int loaded=bpf_object__load(object),link=-1;
+  if(!loaded) {
+   __u32 fd=bpf_program__fd(entry),target=btf__find_by_name_kind(native,"compiled_va_unused",BTF_KIND_FUNC);
+   union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;
+   attr.link_create.target_fd=native_fd;attr.link_create.entry.count=1;
+   attr.link_create.entry.target_btf_ids=reinterpret_cast<unsigned long>(&target);
+   attr.link_create.entry.prog_fds=reinterpret_cast<unsigned long>(&fd);
+   link=syscall(__NR_bpf,BPF_LINK_CREATE,&attr,sizeof(attr));
+  }
+  int linked=loaded?-ECANCELED:link<0?-errno:0;
+  // A recorded source target can bind during load. Either cold binding point
+  // must reject this one changed guarantee; unrelated load errors still fail.
+  bool passed=loaded==-EPROTOTYPE||(!loaded&&linked==-EPROTOTYPE);
+  std::string link_result=loaded?"not_attempted":std::to_string(linked);
+  std::fprintf(csv,"%s,%d,%s,%u\n",trusted?"trusted_missing_guarantee_rejected":"verified_missing_guarantee_rejected",loaded,link_result.c_str(),passed);
+  errors+=!passed;if(link>=0)close(link);
+  FILE *logfile=std::fopen((std::string(directory)+(trusted?"/missing-tail.trusted":"/missing-tail.verifier")).c_str(),"w");
+  if(logfile){std::fwrite(log.data(),1,strnlen(log.data(),log.size()),logfile);std::fclose(logfile);}
+  bpf_object__close(object);
+ }
+ std::fclose(csv);return errors;
+}
 int main(int argc,char **argv)
 {
  bool direct=argc>=4&&!std::strcmp(argv[3],"--direct-entry");
@@ -256,5 +305,6 @@ int main(int argc,char **argv)
   std::fflush(stdout);bpf_object__close(object);
  }
  if(direct)errors+=task_context_check(argv[1],argv[2],base,native,btffd);
+ if(direct)errors+=unused_tail_binding_check(argv[1],argv[2],native,btffd);
  btf__free(native);btf__free(base);close(btffd);close(device);if(direct)errors+=stack_controls(argv[2],true);return errors?13:0;
 }

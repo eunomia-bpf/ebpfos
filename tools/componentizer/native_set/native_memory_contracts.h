@@ -63,7 +63,7 @@ inline void describeUnusedNativeAddresses(llvm::Function &function) {
 // interface. Observed inputs permit only bounded scalar reads; unobserved
 // inputs follow the zero-input case, excluding opaque machine/frame reads.
 // Missing facts withhold this annotation; they never prevent compilation.
-inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
+inline unsigned inferNativeMemoryContracts(llvm::Module &module,bool variadicOnly=false) {
   using namespace llvm;
   if (StringRef(module.getTargetTriple()).starts_with("bpf")) return 0;
   auto unqualified = [](DIType *type) {
@@ -98,7 +98,7 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
     queued.erase(&function);
     if (summaries.contains(&function)) continue;
     auto *scope = function.getSubprogram();
-    if (!function.hasExactDefinition() || function.isVarArg() || function.hasPersonalityFn() ||
+    if (!function.hasExactDefinition() || function.hasPersonalityFn() ||
         function.getCallingConv() != CallingConv::C ||
         !scope || !scope->getType() ||
         !(function.getReturnType()->isVoidTy() ||
@@ -106,7 +106,8 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
            function.getReturnType()->getIntegerBitWidth() <= 64)))
       continue;
     auto types = scope->getType()->getTypeArray();
-    if (types.size() != function.arg_size() + 1) continue;
+    if (types.size() != function.arg_size() + 1 + unsigned(function.isVarArg()) ||
+        (function.isVarArg() && types[types.size()-1])) continue;
     // LLVM annotations contain tuples, not DINodes. Preserve every explicit
     // provider protocol rather than iterating or replacing those annotations.
     bool existing = !scope->getAnnotations().empty();
@@ -189,12 +190,19 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
             attrs.hasAttribute(Attribute::InReg) || attrs.hasAttribute(Attribute::SwiftSelf) ||
             attrs.hasAttribute(Attribute::SwiftError) || attrs.hasAttribute(Attribute::SwiftAsync))
           return false;
+        // Every summarized variadic definition has passed this same complete
+        // footprint proof. It cannot materialize or inspect its anonymous list.
+        if(i>=callee.unused.size()) {
+          if(!target->isVarArg())return false;
+          continue;
+        }
         if (!callee.unused[i] && call.getArgOperand(i)->getType()->isPointerTy() &&
             !withinInput(call.getArgOperand(i), callee.bounds[i])) return false;
       }
       return true;
     };
     if (unusedInputs) for (Instruction &instruction : instructions(function)) {
+      if(isa<VAArgInst>(instruction)) {valid=false;break;}
       auto *call = dyn_cast<CallBase>(&instruction);
       if (call && !isa<DbgInfoIntrinsic>(call) && !supportedCall(*call)) {
         valid = false; break;
@@ -232,12 +240,15 @@ inline unsigned inferNativeMemoryContracts(llvm::Module &module) {
   // Emit only after analysis, so one inferred tag cannot become an assumption
   // while deriving another. Module order makes metadata emission deterministic.
   for (Function &function : module) {
-    if (!summaries.contains(&function)) continue;
+    if (!summaries.contains(&function) || (variadicOnly && !function.isVarArg())) continue;
     auto *scope = function.getSubprogram();
     SmallVector<Metadata *, 4> tags;
     tags.push_back(MDTuple::get(module.getContext(), {
         MDString::get(module.getContext(), "btf_decl_tag"),
         MDString::get(module.getContext(), "native:memory_contract")}));
+    if(function.isVarArg())tags.push_back(MDTuple::get(module.getContext(), {
+        MDString::get(module.getContext(), "btf_decl_tag"),
+        MDString::get(module.getContext(), "native:variadic_tail_unused")}));
     auto *next = DISubprogram::getDistinct(module.getContext(), scope->getScope(),
         scope->getName(), scope->getLinkageName(), scope->getFile(), scope->getLine(),
         scope->getType(), scope->getScopeLine(), scope->getContainingType(),

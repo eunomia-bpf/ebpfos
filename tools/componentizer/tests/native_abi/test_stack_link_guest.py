@@ -30,6 +30,7 @@ def test_stack_link(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    memory_contracts = build('native_set/native_memory_contracts.cpp', plugin=True)
     declarations = build('native_set/source_declarations.cpp', plugin=True)
     # The native object and compiled source carry the same actual C type facts.
     # This is the existing source frontend, with no runtime witness objects.
@@ -112,7 +113,7 @@ def test_stack_link(guest_arguments):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'KCFLAGS='+' '.join(frontend), 'modules'] +
+    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'KCFLAGS='+' '.join([*frontend,'-fpass-plugin='+str(memory_contracts)]), 'modules'] +
         (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
@@ -136,12 +137,17 @@ def test_stack_link(guest_arguments):
             assert (int(row['normal_load_rc']) != 0) == (live_tail)
             if row['program'] in ('empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
+            if row['program']=='variadic_unused':
+                assert row['caller_tier']=='verified'
+                assert row['callx_tier']=='trusted'
 
     if args.direct_entry:
         controls = list(csv.DictReader(io.StringIO(gzip.decompress((data/'controls.csv.gz').read_bytes()).decode())))
         assert controls and all(row['passed'] == '1' for row in controls)
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
         assert contexts and all(row['passed'] == '1' for row in contexts)
+        tails=list(csv.DictReader(io.StringIO(gzip.decompress((data/'unused-tail.csv.gz').read_bytes()).decode())))
+        assert tails and all(row['passed']=='1'for row in tails)
 
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

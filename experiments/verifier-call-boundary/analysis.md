@@ -778,6 +778,87 @@ native value ABI, including variadic named prefixes and proved record storage
 attributes, to the existing verifier/JIT decisions. Typed anonymous-tail
 contracts remain open within the same call-boundary task.
 
+## Provider-proved unused variadic tails
+
+Question: can a compiled direct caller verify a variadic Native call whose
+actual provider cannot observe the anonymous argument list, while refusing to
+infer tail types from ellipsis or a caller-owned annotation?
+
+The existing Native memory-contract inference now analyzes variadic bodies
+through the same complete provider footprint and call-closure proof. It keeps
+all fixed input, explicit protocol and source-type restrictions. Materializing
+an argument list, raw `va_arg`, frame/register access, opaque assembly and
+unsupported calls cannot earn a guarantee. A summarized variadic callee may
+ignore extra actuals only because that very callee passed the same proof.
+The existing Native compilation pass emits `native:variadic_tail_unused` beside
+its ordinary memory-contract fact. The existing source x86 lowering uses this
+same inference before retargeting, emitting only variadic facts there. No
+separate classifier, body clone, function-name selector or runtime wrapper is
+added. Host machine-code comparisons retain the original native instructions.
+
+The ordinary upstream call checker may omit the ellipsis marker only when the
+actual provider FUNC in its BTF carries that guarantee for this exact prototype.
+Every named argument and result still uses the original checks. A callback
+prototype, a caller annotation and a parameter-scoped tag cannot identify or
+prove another provider. No anonymous register, stack byte, type, reference or
+lifetime is initialized by this rule. Publication preserves an existing
+provider guarantee even for trusted replacements. The existing cold planner
+uses that same predicate. BTF fixed/ellipsis shape decoding is shared by the
+compiler readers, kernel ABI planner and call checker.
+
+Setup: the existing provider inference controls use real C/LLVM and the
+production Native compilation pass, then compare machine instructions before
+and after metadata inference. Host BTF controls exercise declaration ownership,
+marker shape and guarantee preservation. The existing native/component/callx
+KVM fixture uses Linux 7.1.8+ #25, SHA256 `5027c7efc13f22c3acd8b0b3b11a4dac423a006049d3b01932bee433ef640eb8`, with the unchanged BPF
+backend recorded above. Its Native module uses the same provider inference
+pass. The live-tail placeholder providers retain explicit opaque compiler
+barriers, so they earn no ignored-tail promise; their native return behavior
+is unchanged. Valid entries execute through original Native callers, separately
+compiled direct callers and typed callx. The guest separately removes the
+replacement guarantee: verified and trusted replacements must reject at the cold target binding,
+whether performed during named-source loading or later publication. Neither
+rejected binding executes.
+
+| Focused check | Result | Evidence |
+| --- | --- | --- |
+| Previous unused-tail direct caller | Normal load rejects; trusted execution matches | `results/verifier-variadic-prefix/guest-complete-imports/native-entry-stack/` |
+| Provider proof, opaque/live-tail controls and machine preservation | Pass | `results/verifier-unused-tail/unit-final.log` |
+| Cold shape/ownership/guarantee controls | Pass | `results/verifier-unused-tail/unit-cold.log` |
+| Final upstream kernel build | Pass | `results/verifier-unused-tail/build-kernel-encoder-final.log` |
+| Native/component/callx execution and missing-guarantee publication controls | Real KVM pass | `results/verifier-unused-tail/kvm-confirmed.log`, `guest-confirmed/` |
+
+Reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/unused-tail-inputs`; its `before/bzImage`
+retains the previous #22 image. The preliminary `kvm.log` was interrupted at BIOS while the common-decoder
+kernel inputs were rebuilt. Its partial serial output is retained as
+`preliminary-serial.log.gz`; the generated staging is retired after evidence
+publication. `kvm-final.log` then stopped before boot because that staging
+remained. `kvm-final-retry.log` executed the new direct caller successfully,
+but the complete fixture exposed a pointer-result regression: the default
+v1.25 encoder omitted Native VAR metadata. Rebuilding with the production
+v1.31 encoder restores those facts; the pointer lifetime check is unchanged.
+The missing-guarantee control also records the actual cold target rejection,
+which may occur during source-target loading before a link is attempted.
+`kvm-encoder-final.log` then executes every supported form correctly; its new
+negative control still expected `EOPNOTSUPP` instead of the actual cold type
+contract rejection `EPROTOTYPE`. The strict expectation is corrected before
+`kvm-confirmed.log`, the final execution evidence. Raw evidence is retained.
+
+Limits: this is an earned no-use guarantee, not a typed live-tail solution.
+The unused-tail entry and its direct caller verify; the callx caller still
+requires trusted loading because a function-pointer prototype supplies no
+provider body guarantee. Live register/stack tails retain normal rejection
+and trusted execution. The metadata rule relies on faithful original-source,
+compiler and Native/BTF correspondence, just like the existing provider memory
+contracts. It supplies no new reference, pointer-result or caller-context
+proof, and no whole-image result or full call-boundary completion.
+
+Conclusion: the actual provider can establish that ellipsis imposes no
+anonymous-argument obligations. The ordinary checker then verifies its fixed
+prefix without inventing tail capabilities. Typed live tails and callback
+provider guarantees remain open in the same call-boundary task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

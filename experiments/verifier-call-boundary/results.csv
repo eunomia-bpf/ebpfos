@@ -67,3 +67,9 @@ native_variadic_record_attribute_diagnostic,blanket_refusal,results/verifier-var
 native_value_prefixes_and_call_attributes,pass,results/verifier-variadic-prefix/unit-complete-final.log
 native_value_existing_import_controls,pass,results/verifier-variadic-prefix/unit-native-set.log
 native_value_production_import_ABI_execution,pass_live_tails_still_trusted,results/verifier-variadic-prefix/kvm-complete-imports.log
+unused_variadic_tail_provider_inference,pass,results/verifier-unused-tail/unit-final.log
+unused_variadic_tail_cold_contract,pass,results/verifier-unused-tail/unit-cold.log
+unused_variadic_tail_default_encoder_diagnostic,Native_VAR_missing,results/verifier-unused-tail/kvm-final-retry.log
+unused_variadic_tail_production_encoder,Native_VAR_present,results/verifier-unused-tail/native-encoder-check.log
+unused_variadic_tail_kernel,pass,results/verifier-unused-tail/build-kernel-encoder-final.log
+unused_variadic_tail_direct_caller_and_bindings,pass_callback_live_tails_still_trusted,results/verifier-unused-tail/kvm-confirmed.log

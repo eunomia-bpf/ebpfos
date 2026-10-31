@@ -93,13 +93,18 @@ inline std::string entryTypeRefusal(const btf *native, unsigned ni,
       std::strcmp(btf__name_by_offset(native, n->name_off),
                   btf__name_by_offset(compiled, c->name_off))) return "function";
   if(!entryContextRequirements(native,ni,compiled,ci))return "context_contract";
+  if(!cell_variadic_tail_compatible(native,n,compiled,c))return "variadic_tail_contract";
   n = btf__type_by_id(native, n->type);c = btf__type_by_id(compiled, c->type);
   if (!n || !c || !btf_is_func_proto(n) || !btf_is_func_proto(c)) return "arity";
   bool result2=nativeResult2Register(native,n->type,compiled,c->type,ci);
   if (!result2 && !entryRegisterType(native, n->type, compiled, c->type, false)) return "result";
   if(scalarRecordInputs(native,ni,compiled,ci,result2))return {};
+  unsigned namedNative=0,namedCompiled=0;bool variadicNative=false,variadicCompiled=false;
+  if(!cell_function_parameters(n,&namedNative,&variadicNative) ||
+     !cell_function_parameters(c,&namedCompiled,&variadicCompiled) ||
+     variadicNative!=variadicCompiled)return "arity";
   if(btf_vlen(n)!=btf_vlen(c) && !entryNativePrefix(native,n,c))return "arity";
-  for (unsigned i = 0; i < btf_vlen(c); ++i) {
+  for (unsigned i = 0; i < namedCompiled; ++i) {
     unsigned a = btf_params(n)[i].type, b = btf_params(c)[i].type;
     if (!a || !b || (!entryRegisterType(native, a, compiled, b, true) &&
         !entryUntrustedAddressInput(native,a,compiled,b,ci,i)))

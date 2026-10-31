@@ -3,6 +3,7 @@
 #include "../idioms/local_suffix_sets.h"
 #include "../idioms/frame_addresses.h"
 #include "../idioms/native_va_lists.h"
+#include "../native_set/native_memory_contracts.h"
 #include "../idioms/koperation_descriptors.h"
 #include "../scope/callx.h"
 #include "llvm/IR/InlineAsm.h"
@@ -1214,6 +1215,9 @@ struct Lower : PassInfoMixin<Lower> {
         if (auto *call=dyn_cast<CallBase>(&instruction))
           if (call->isInlineAsm() && directions.clearBefore(*call)) clearDirectionSites.insert(call);
     }
+    // Reuse the Native provider footprint proof before retargeting. Its
+    // variadic guarantee describes the body, not caller-supplied tail types.
+    unsigned unusedNativeTails = ebpfos::native_set::inferNativeMemoryContracts(M,true);
     unsigned nativeVaLists = ebpfos::lowerNativeVaLists(M);
     M.setDataLayout(bpf);
     M.setTargetTriple("bpf");
@@ -1229,7 +1233,7 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
-    unsigned changed = nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    unsigned changed = unusedNativeTails + nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
     if (x86Source) changed += x86_effects::lowerFrameAddresses(M);
     if (x86Source) changed += runtime_constants::lower(M);
     if (x86Source)

@@ -3,6 +3,24 @@
 
 
 
+Use the configured production Native BTF encoder for kernel rebuilds as
+well as modules. Switching from the retained v1.31 encoder to the default
+v1.25 tool dropped Native VAR descriptions: a permanent-data address became
+an address-only scalar and correctly failed the pointer-result lifetime check.
+Restore the producer and force its BTF relink; changing only the configured
+version does not regenerate an already current image. The call-boundary raw
+encoder check and final guest retain this distinction; no pointer check is
+relaxed.
+
+An unused anonymous list is a provider-body guarantee, not a property a
+caller can attach to a prototype. Reuse the complete Native input-footprint
+proof, including its opaque/frame/call exclusions, to emit the ignored-tail
+fact. Check that fact on the actual Native FUNC before omitting ellipsis from
+call arguments, and preserve it at publication in every tier. A callback type
+alone supplies no provider proof. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+records the direct-caller execution and verified/trusted missing-guarantee
+rejections; live tails retain their type and extent obligations.
+
 The original C ellipsis is prototype metadata, not an anonymous-argument
 capability. Retained declaration witnesses must compare and keep it, just as
 they keep fixed parameters and return attributes. BTF encodes it as an unnamed

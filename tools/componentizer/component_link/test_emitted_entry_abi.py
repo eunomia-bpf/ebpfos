@@ -129,6 +129,22 @@ int main() {
   if (kernel || emitted) return 1;
   btf__free(p.types);btf__free(q.types);
  }
+ auto variadic=[](bool tail,bool guarantee,bool namedMarker=false) {
+  btf *b=btf__new_empty();int word=btf__add_int(b,"long",8,BTF_INT_SIGNED);
+  int proto=btf__add_func_proto(b,word);btf__add_func_param(b,"x",word);
+  if(tail)btf__add_func_param(b,namedMarker?"invalid":"",0);
+  int function=btf__add_func(b,"tail_target",BTF_FUNC_GLOBAL,proto);
+  if(guarantee)btf__add_decl_tag(b,"native:variadic_tail_unused",function,-1);
+  return Description{b,unsigned(function)};
+ };
+ for(unsigned mode=0;mode<5;++mode) {
+  auto p=variadic(mode!=3,mode!=2&&mode!=3);
+  auto q=variadic(true,mode!=1,mode==4);
+  auto refusal=ebpfos::component_link::entryTypeRefusal(p.types,p.function,q.types,q.function);
+  bool expected=mode==0||mode==2;
+  if(refusal.empty()!=expected)return 2;
+  btf__free(p.types);btf__free(q.types);
+ }
  btf__free(a.types);
 }
 '''

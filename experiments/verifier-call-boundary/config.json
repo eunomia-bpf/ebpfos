@@ -217,5 +217,26 @@
     "backend_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
     "implementation": "one BTF fixed/ellipsis decoder; shared native value matcher in strict/preparation imports; exact byval/sret call-site attributes; no ellipsis parameter variable; existing word matcher handles split scalar128 and no-word records",
     "limits": "no anonymous-tail permissions or verifier/JIT changes; supported fixed forms execute verified; live anonymous tails still normal-reject and execute trusted"
+  },
+  "provider_unused_variadic_tail": {
+    "raw": "results/verifier-unused-tail",
+    "inputs": "/workspaces/VERIFIER-inputs/build/unused-tail-inputs",
+    "kernel": "Linux 7.1.8+ #25",
+    "kernel_sha256": "5027c7efc13f22c3acd8b0b3b11a4dac423a006049d3b01932bee433ef640eb8",
+    "backend_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
+    "baseline": "results/verifier-variadic-prefix/guest-complete-imports/native-entry-stack; unused-tail entry verified but direct/callx callers trusted",
+    "provider_proof": "existing inferNativeMemoryContracts complete Native footprint; emits native:variadic_tail_unused only with no list materialization/observations; original Native and replacement must retain the guarantee",
+    "units": [
+      "unit-final.log",
+      "unit-cold.log"
+    ],
+    "kernel_build": "build-kernel-encoder-final.log",
+    "kvm": "kvm-confirmed.log",
+    "preliminary": "kvm.log interrupted at BIOS; kvm-final.log stale staging pre-boot; kvm-final-retry.log proves positive direct caller but detects default encoder missing Native VAR and target-bind rejection control expectation",
+    "limits": "direct call only; callback prototype supplies no provider guarantee; live tails still normal-reject/trusted; no anonymous type or extent granted",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole v1.31",
+    "native_var_diagnostic": "native-encoder-check.log",
+    "intermediate": "kvm-encoder-final.log executes supported forms correctly; new rejection control first expected EOPNOTSUPP, actual cold type mismatch is EPROTOTYPE",
+    "kernel_commit": "aab756317e33542a2e8744af14bff5d1c48d8977"
   }
 }
