@@ -702,3 +702,9 @@ are not a clean source snapshot. The repair restores the central fixture's
 real-header dependency and preserves its trust checks; it makes no coverage
 or whole-image claim. Commands are in `config.json`, with verdicts in
 `driver-results.csv`.
+
+The subsequent central triage retained its old missing-header verdict after
+`cb6282ff93`. A focused current-tree rerun of
+`test_native_entry_context_keeps_trust_and_helper_restrictions` passes; raw
+`results/asm/native-entry-context-triage-recheck.log`. This resolves that
+fixture's stale triage status without repeating or claiming a full-suite pass.

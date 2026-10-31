@@ -315,3 +315,13 @@ KOperation-binding guest regression also passes. New frozen backend snapshots
 need this option and `constant-pools.patch`. PoC:
 ../constant-pool-btf/analysis.md. This supersedes the remaining AUDIT-002 note
 above; configured-image workload parity remains outside this focused result.
+
+The central `20261031T0538Z` native-sequence context fixture failure is repaired
+in `cb6282ff93`. Its triage still labels the missing native ABI header as
+failing, but the focused current-tree recheck passes:
+`results/asm/native-entry-context-triage-recheck.log`. The fixture includes the
+real kernel native-entry predicate and checks legacy/direct trust restrictions.
+The companion KVM control also passed before publication, retained at
+`results/asm/native-entry-context-fixture-kvm/`; direct-entry checking remains
+a host control, as the C6 report records. No production checker change or new
+full-suite result is implied.
