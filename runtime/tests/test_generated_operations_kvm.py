@@ -79,18 +79,20 @@ def test_generated_operations(request,tmp_path,mode):
     if constant_results:
         catalog=json.loads((inputs/'catalog.json').read_text())
         entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_constant_result')
-        assert entry['entry_kind']=='ftrace' and not entry.get('private_to_holders',False)
+        assert entry['entry_kind']=='ftrace'
         member=next(f for f in catalog['functions'] if f['function']=='v_ops_constant_result')
         assert 'v_ops_step' in member['native_copies']
-        holder=next(c for c in catalog['components'] if c['id']=='function:v_ops_step')
-        assert set(holder['members'])=={'v_ops_constant_result','v_ops_step'}
-        assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
+        holders=[c for c in catalog['components'] if {'v_ops_constant_result','v_ops_step'} <= set(c['members'])]
+        assert holders
+        if not entry.get('private_to_holders',False):
+            holder=next(c for c in holders if c['id']=='function:v_ops_step')
+            assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
         prepared=json.loads((inputs/'image'/'catalog.json').read_text())['components']
         full_result_holders=any(c['id']!='function:v_ops_step' for c in prepared)
         if full_result_holders:
             expected={c['id'] for c in catalog['components'] if
                 'v_ops_constant_result' in c['members']+c.get('source_functions',[])}
-            assert {c['id'] for c in prepared}==expected
+            assert expected <= {c['id'] for c in prepared}  # The version may also update other members.
         mode='image'
     selected_values=inputs/'selected-values.json'
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
@@ -327,7 +329,12 @@ exit "$module_rc"
         receipt=json.loads(read('constant-result-image.json'))
         expected={m for c in prepared for m in c['members']}
         assert expected=={r['function'] for r in receipt['functions']}
+        copies={m:set() for m in expected}
+        for entry in json.loads((inputs/'image'/'entries.json').read_text()):
+            for member in entry['members']:
+                copies[member].add((entry['target'],entry['program']))
         for row in receipt['functions']:
+            assert copies[row['function']]=={(c['load']['target'],c['load']['program']) for c in row['copies']}
             assert row['tier'] in (('verified','trusted') if full_result_holders else ('verified',))
             for copy in row['copies']:
                 load=copy['load']

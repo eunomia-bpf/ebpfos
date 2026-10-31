@@ -144,8 +144,13 @@ static int extractComponent(Module *source, const json::Object *component, Strin
       function.setLinkage(GlobalValue::ExternalLinkage);
       function.setVisibility(GlobalValue::DefaultVisibility);
       function.setComdat(nullptr);
-      function.removeFnAttr(Attribute::AlwaysInline);
-      function.addFnAttr(Attribute::NoInline);
+      // A private always-inline body carries its caller's constant context.
+      // Preserve that Source requirement; the packager keeps its inlined
+      // instructions in every holder and need not emit an unused entry.
+      if (!function.hasFnAttribute(Attribute::AlwaysInline) || entries.count(function.getName().str())) {
+        function.removeFnAttr(Attribute::AlwaysInline);
+        function.addFnAttr(Attribute::NoInline);
+      }
       ebpfos::normalizeDebugLinkage(function);
       continue;
     }

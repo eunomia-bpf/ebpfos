@@ -85,12 +85,16 @@ static void entry_receipt(FILE *file, const struct entry *entry,
  fprintf(file, "{\"target\":");json_string(file, entry->target);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
  fprintf(file, ",\"program_id\":%u,\"target_btf_id\":%u", entry->program_id, entry->target_id);
- /* A load verdict alone says nothing about publication. Table-only callables
-  * have no text target; their owner/table bindings need separate evidence.
-  * Record the transaction's actual outcome for every direct target, including
-  * successful restoration after a failed workload. */
+ /* A load verdict alone says nothing about publication. A callable can
+  * join through a prepared table field without a text target. An unbound
+  * load still has no publication evidence. The transaction outcome follows
+  * actual table population and link creation, including workload failures. */
+ bool bound = !entry->table_only;
+ for (struct image_table *table = tables; table && !bound; table = table->next)
+  for (size_t i = 0; table->fd >= 0 && i < table->count; ++i)
+   if (table->methods[i].entry == entry) {bound = true;break;}
  fputs(",\"publication\":", file);
- if (entry->table_only) fputs("null", file);
+ if (!bound) fputs("null", file);
  else {
   fputs("{\"mechanism\":", file);json_string(file, mechanism);
   fprintf(file, ",\"published\":%s,\"restored\":%s}",

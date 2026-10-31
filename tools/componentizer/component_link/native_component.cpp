@@ -82,9 +82,31 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   // Instruction lowering can introduce private always-inline definitions.
   // Fold them into their callers before cutting other component bodies;
   // they are source operations, not imports or extra calls at each site.
+  std::set<std::string> inlineMembers;
+  for (const auto &name : members) {
+    auto *function=module->getFunction(name);
+    if (!entries.count(name) && function && !function->isDeclaration() &&
+        function->hasFnAttribute(Attribute::AlwaysInline)) inlineMembers.insert(name);
+  }
   legacy::PassManager inlineOperations;
   inlineOperations.add(createAlwaysInlinerLegacyPass());
   inlineOperations.run(*module);
+  // These private bodies have already become instructions in their holders.
+  // Keeping an unused external copy can compile an invalid standalone use of
+  // an always-inline helper (for example a constant-only allocation helper).
+  // Entries and address-observed bodies still reach the backend normally.
+  std::set<std::string> inlinedMembers;
+  bool erased;
+  do {
+    erased=false;
+    for (const auto &name : inlineMembers) {
+      auto *function=module->getFunction(name);
+      // LLVM may already have erased a local body after inlining its uses.
+      if (!function) {inlinedMembers.insert(name);continue;}
+      if (function->isDeclaration() || !function->use_empty()) continue;
+      inlinedMembers.insert(name);function->eraseFromParent();erased=true;
+    }
+  } while (erased);
   std::map<std::string,Function *> roots;
   std::set<std::string> nativeEntries;
   SmallVector<Function *,16> remove;
@@ -107,7 +129,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   for (auto *function : remove) function->eraseFromParent();
   if (roots.size()!=entries.size()) {errs()<<"one existing ABI entry program required per entry point\n";return 2;}
   for (auto &name : members) {
-    if (nativeEntries.count(name)) continue;
+    if (nativeEntries.count(name) || inlinedMembers.count(name)) continue;
     auto *function = module->getFunction(name);
     if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
     if (!entries.count(name) || roots[name] != function) function->setSection(".text");

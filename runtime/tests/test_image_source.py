@@ -115,8 +115,23 @@ def test_source_section_prefix_stays_in_bpf_text(tmp_path):
     source = tmp_path/'source.ll'
     source.write_text('''
 target triple = "bpf"
+declare i64 @unsupported(i64) "dontcall-error"="inline helper needs a constant"
+@llvm.used = appending global [1 x ptr] [ptr @observed_inline], section "llvm.metadata"
+define internal i64 @inline_only(i64 %x) alwaysinline {
+  %ok = icmp eq i64 %x, 7
+  br i1 %ok, label %constant, label %unknown
+constant:
+  ret i64 1
+unknown:
+  %bad = call i64 @unsupported(i64 %x)
+  ret i64 %bad
+}
+define i64 @observed_inline(i64 %x) alwaysinline { ret i64 %x }
+define i64 @entry_inline(i64 %x) alwaysinline section "component/entry_inline" { ret i64 %x }
 define i64 @entry(i64 %x) noinline !section_prefix !0 {
-  ret i64 %x
+  %one = call i64 @inline_only(i64 7)
+  %result = add i64 %x, %one
+  ret i64 %result
 }
 define i32 @load(ptr %ctx) section "component/entry" {
   %value = call i64 @entry(i64 7)
@@ -126,7 +141,7 @@ define i32 @load(ptr %ctx) section "component/entry" {
 !0 = !{!"function_section_prefix", !"unlikely"}
 ''')
     component = tmp_path/'component.json'
-    component.write_text(json.dumps(dict(members=['entry'], entry_points=['entry'])))
+    component.write_text(json.dumps(dict(members=['entry','inline_only','observed_inline','entry_inline'], entry_points=['entry','entry_inline'])))
     output, obj = tmp_path/'output.bc', tmp_path/'output.o'
     subprocess.run([build('component_link/native_component.cpp'), '--ir', component,
                     source, output], check=True)
@@ -134,23 +149,29 @@ define i32 @load(ptr %ctx) section "component/entry" {
     symbols = subprocess.check_output(['llvm-objdump-18', '--syms', obj], text=True)
     entry = next(line.split() for line in symbols.splitlines() if line.split()[-1:] == ['entry'])
     assert entry[-3] == '.text'
+    emitted=subprocess.check_output(['llvm-nm-18',obj],text=True)
+    assert 'inline_only' not in emitted and 'unsupported' not in emitted
+    for retained in ['observed_inline','entry_inline']:
+        assert any(line.split()[-1:] == [retained] for line in emitted.splitlines())
 
 
 def test_shared_member_republishes_all_private_holders(tmp_path):
     import pytest
     source = tmp_path/'shared.c'
-    source.write_text('static __attribute__((noinline)) long shared(long x){return x+1;} '
+    source.write_text('extern long unsupported(long) __attribute__((error("inline helper needs a constant"))); '
+                      'static __attribute__((always_inline)) inline long inline_only(long x){if(x==7)return 1;return unsupported(x);} '
+                      'static __attribute__((noinline)) long shared(long x){return x+inline_only(7);} '
                       'long first(long x){return shared(x)+2;} '
                       'long second(long x){return shared(x)+3;}')
     ir = tmp_path/'shared.bc'
-    subprocess.run(['clang-18', '-g', '-O2', '-emit-llvm', '-c', source, '-o', ir], check=True)
-    components = [dict(id='function:'+name, members=[name, 'shared'],
+    subprocess.run(['clang-18', '-g', '-O2', '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    components = [dict(id='function:'+name, members=[name, 'shared', 'inline_only'],
                        source_functions=[name, 'shared', 'inline_identity'],
                        entry_points=[name], replaceable=True) for name in ('first', 'second')]
     lower = build('plan/x86_ir_pass.cpp', plugin=True)
     options = dict(extractor=build('whole_kernel/trusted_component.cpp'),
                    lowering=['opt-18', '-load-pass-plugin='+str(lower), '-passes=p-x86-lower,verify', '{input}', '-o', '{output}'],
-                   storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
+                   storage=['opt-18', '-passes=default<O2>,verify', '{input}', '-o', '{output}'],
                    driver=build('whole_kernel/batch_driver.cpp'),
                    packager=build('component_link/native_component.cpp'), codegen='llc-18', jobs=2)
     output = tmp_path/'update'
@@ -163,6 +184,7 @@ def test_shared_member_republishes_all_private_holders(tmp_path):
     for entry in entries:
         symbols = subprocess.check_output(['llvm-nm-18', entry['object']], text=True)
         assert any(line.split()[-2:] == ['T', 'shared'] for line in symbols.splitlines())
+        assert 'inline_only' not in symbols and 'unsupported' not in symbols
     # Discovery's old publication estimate cannot suppress compilation.
     components[1]['replaceable'] = False
     compiled, native = compile_components(Components(dict(components=components)), ir,

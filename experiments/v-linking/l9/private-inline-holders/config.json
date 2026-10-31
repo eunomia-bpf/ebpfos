@@ -1,0 +1,22 @@
+{
+  "question": "Can complete Source holders retain constant-only private inline helpers, compile through the direct-entry backend and publish every requested code/table copy with rollback?",
+  "kernel": "Linux 7.1.8+ #5 SMP PREEMPT, 2026-10-31 19:49:20 UTC",
+  "kernel_image": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "kernel_btf": "/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux",
+  "inputs": "/workspaces/link-inputs/direct-holders",
+  "module_build": "results/autobind-l9/direct-holders/module-command.json",
+  "matching_LTO_module_build_log": "results/autobind-l9/direct-holders/module-rebuild.log",
+  "configured_source_capture": "results/autobind-l9/direct-holders/source-commands.json",
+  "analysis_symbol_binding": "results/autobind-l9/direct-holders/module-symbol-binding-command.json",
+  "catalog": "results/autobind-l9/direct-holders/final-catalog-command.json",
+  "compile": "results/autobind-l9/direct-holders/final-compile-config.json",
+  "retained_compiler_tools": {
+    "extractor": "/workspaces/link-inputs/tools/private-inline-extractor",
+    "packager": "/workspaces/link-inputs/tools/private-inline-packager"
+  },
+  "selection": "changed_members=[v_ops_constant_result,fixture_open]; shared discovery selects all of their holders",
+  "backend": "modified upstream LLVM 18.1.3 BPF target; /workspaces/link-inputs/tools/bpf-codegen",
+  "unit_command": "flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q runtime/tests/test_image_source.py runtime/tests/test_image_native_retention.py::test_failed_component_and_receipt",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/direct-holders flock --close /workspaces/.agent-state/locks/make-test.lock /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results] --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/autobind-l9/direct-holders/final-verified-kvm --basetemp=/var/tmp/link-final-inline-holders-kvm",
+  "raw": "results/autobind-l9/direct-holders"
+}

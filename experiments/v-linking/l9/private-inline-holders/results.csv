@@ -1,0 +1,4 @@
+check,verdict,seconds,evidence
+previous-producer-on-final-inputs,backend-refused,5.64,results/autobind-l9/direct-holders/before-final-image/native.json
+Source-inline-and-table-receipt-host-controls,pass,16.81,results/autobind-l9/direct-holders/final-host.log
+complete-requested-holder-publication-KVM,pass,10.63,results/autobind-l9/direct-holders/final-verified-kvm.log

@@ -57,6 +57,14 @@ int main(int argc, char **argv) {
  assert(!append_member("shared",&set[2],"",NULL));
  qsort(function_members,nfunction_members,sizeof(*function_members),compare_members);
  assert(!write_tier_result(argv[1],0,true,true,"entry_link"));
+ /* A prepared table field publishes the callable without a text target. */
+ set[2].table_only=true;
+ struct image_method method={.entry=&set[2]};
+ struct image_table table={.fd=77,.methods=&method,.count=1};tables=&table;
+ char *path=NULL;assert(asprintf(&path,"%s-table",argv[1])>=0);
+ assert(!write_tier_result(path,0,true,true,"entry_link"));free(path);
+ table.fd=-1;assert(asprintf(&path,"%s-unbound",argv[1])>=0);
+ assert(!write_tier_result(path,0,true,true,"entry_link"));free(path);
  free_function_members();free(failed.native_rejection);
 }
 ''')
@@ -71,6 +79,10 @@ int main(int argc, char **argv) {
     assert result['linked_entries'] == result['restored_entries'] == 1
     assert result['loaded_programs'] == dict(verified=1, trusted=0)
     assert result['function_counts'] == dict(verified=1, trusted=0, native=3)
+    for suffix, bound in [('-table', True), ('-unbound', False)]:
+        rows=json.loads(receipt.with_name(receipt.name+suffix).read_text())['functions']
+        publication=next(row for row in rows if row['function']=='third')['copies'][0]['load']['publication']
+        assert publication==(dict(mechanism='entry_link',published=True,restored=True) if bound else None)
     for row in result['functions']:
         if row['function'] in ('first', 'second'):
             load = row['copies'][0]['load']

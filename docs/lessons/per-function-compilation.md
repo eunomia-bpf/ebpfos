@@ -995,3 +995,18 @@ The [U wave21 class measurements and CSVs](../../experiments/u-imports/wave21-20
 The [U wave25 raw readback and CSV](../../experiments/u-imports/wave25-20261027/analysis.md) keeps the first independent body check separate from the function’s own load. `match_device` has body evidence at instruction 70 in load 17465, while its own load 17477 ends at instruction 51; both report the same work-limit failure. An initial readback incorrectly compares the collected body instruction with the own-load trace and stops. Reading the separately named body-evidence triplet and the own-load triplet reproduces all 41 selected records without changing any stored row. Whole-load coordinates, independently checked body coordinates and their raw load IDs must retain their distinct scopes; a difference between them alone is no compiler or verifier regression.
 
 The October 28 protocol-loop result initially conflated independent root-body proofs with complete program loads: its detailed table has 50 causal body gains but 48 complete-load gains. local_clock_noinstr and acpi_data_get_property verify their own bodies while the full loads retain loop refusals. Sum the separate result columns; never derive complete loads or source call-closure completion from the body count. The [corrected milestone and detailed CSV](../../experiments/u-verifier/protocol-rule-20261028/analysis.md) preserve both outcomes and all comparison exceptions; the lane CSV records the correction without another guest.
+
+2026-10-31: making every private Source member `noinline` discards the caller
+context required by constant-only Linux inline helpers. The real BPF backend
+then rejects an otherwise valid holder at a compile-time assertion. Preserve
+private `always_inline` requirements and let LLVM inline them; the existing
+packager removes only unused private inline bodies, including ones LLVM
+already erased. Entries and address-observed bodies remain. The
+[private-inline holder PoC](../../experiments/v-linking/l9/private-inline-holders/analysis.md)
+compares the previous producer on matching inputs and executes the complete
+requested holder update in KVM. This is holder execution, not an independent
+global proof for each inlined helper. Native helper imports and actual trusted
+verifier retries remain explicit. Its setup also preserves the actual module's
+global symbol binding when an analysis ELF link localizes hidden globals; an
+analysis artifact must not turn a real global entry into a private-ABI claim.
+Raw: `results/autobind-l9/direct-holders/`.
