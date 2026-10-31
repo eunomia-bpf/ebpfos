@@ -124,7 +124,8 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     ``include_users`` also recovers referring translation units from the image
     archive. These are conservative source candidates, not inferred callees or
     compiler admissions. ``symbol_text`` reuses that same archive scan across
-    successive caller waves.
+    successive caller waves. Scoped requests may carry ``native_symbol`` in
+    their source identity so equal static spellings keep distinct owners.
     """
     build = Path(build).resolve()
     source_tree = Path(source_tree).resolve()
@@ -139,12 +140,13 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
          '--format=posix', str(build / 'vmlinux.a')], text=True)
     owners = defaultdict(set)
     weak_owners = defaultdict(set)
-    public_symbols = set()
     public_owners = defaultdict(set)
     users = defaultdict(set)
     member = None
     import_prefix = '__ebpfos_native_import_'
-    wanted = set(requested) | {import_prefix+name for name in requested
+    native_symbols = {name: source_identities.get(name, {}).get('native_symbol', name)
+                      for name in requested}
+    wanted = set(native_symbols.values()) | {import_prefix+name for name in native_symbols.values()
                                if not name.startswith(import_prefix)}
     wanted.update(row['source_function'] for name,row in source_identities.items()
                   if name in requested)
@@ -160,38 +162,38 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
         elif fields[1] in ('t', 'T', 'w', 'W'):
             (weak_owners if fields[1] in ('w', 'W') else owners)[fields[0]].add(member)
             if fields[1] in ('T','W'):
-                public_symbols.add(fields[0])
                 public_owners[fields[0]].add(member)
     # Match ordinary ELF resolution: a real definition overrides a weak
     # fallback, even when the strong definition lacks a usable C recipe.
     for name in wanted:
         if not owners[name]:
             owners[name] = weak_owners[name]
+    symbols = dict(native_symbols)
     for name in requested:
-        if name in source_identities and not owners[name]:
-            owners[name] = set(owners[source_identities[name]['source_function']])
-    symbols = {name: name for name in requested}
-    for name in requested:
-        alias = import_prefix+name
-        if not owners[name] and not name.startswith(import_prefix) and owners[alias]:
+        symbol = symbols[name]
+        if not owners[symbol] and name in source_identities:
+            fallback = source_identities[name]['source_function']
+            if owners[fallback]:
+                symbols[name] = symbol = fallback
+        alias = import_prefix+symbol
+        if not owners[symbol] and not symbol.startswith(import_prefix) and owners[alias]:
             # GlobalOpt can retain the original definition under its existing
             # export alias. This chooses a C source unit only; the exporter
             # still requires the requested original C definition and ABI.
-            owners[name] = owners[alias]
             symbols[name] = alias
     rows = []
     for ident, name in enumerate(requested, 1):
         recipes = set()
         recipe_roots = {}
         selected_owners = set()
-        for member in owners[name]:
+        for member in owners[symbols[name]]:
             recipe = _member_recipe(member, build)
             if recipe is None:
                 continue
             relative, command, original = recipe
             if name in source_identities:
                 try:
-                    unit = Path(source_identities[name]['unit']).relative_to(original)
+                    unit = Path(source_identities[name]['unit']).resolve().relative_to(original)
                 except ValueError:
                     continue
                 if relative != unit:
@@ -202,11 +204,12 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
         row = dict(id=ident, function=name, source='', module='')
         if name in source_identities:
             row['source_function'] = source_identities[name]['source_function']
-            row['source_entry'] = name if name in public_symbols else row['source_function']
+            row['source_entry'] = (native_symbols[name] if selected_owners.intersection(
+                public_owners[native_symbols[name]]) else row['source_function'])
             row['source_identity'] = source_identities[name]
         if symbols[name] != name:
             row['source_symbol'] = symbols[name]
-        if not owners[name]:
+        if not owners[symbols[name]]:
             row['source_error'] = 'no native archive definition'
         elif not recipes:
             row['source_error'] = 'no configured C source recipe'

@@ -1,0 +1,8 @@
+control,result,evidence
+Original equal-static caller recovery,expected ambiguous recipe failure,results/autobind-l9/scoped-callers-intake/before-unit.log
+Scoped recovery before owner-edge repair,expected unrelated-unit assertion failure,results/autobind-l9/scoped-callers-intake/after-unit.log
+Scoped callers private holders and image packaging,pass,results/autobind-l9/scoped-callers-intake/final-unit.log
+Broad inline command,missing excluded entry-reserver environment,results/autobind-l9/scoped-callers-intake/identity-inline-unit.log
+Ordinary inline records,pass,results/autobind-l9/scoped-callers-intake/inline-unit.log
+Source ext4 socket scheduler namespace peer and rollback,pass; trusted tier,results/autobind-l9/scoped-callers-dispatch-kvm/source_dispatch
+Source workqueue namespace peer and rollback,pass; existing factory scope; trusted tier,results/autobind-l9/scoped-callers-work-kvm/linux_work_view

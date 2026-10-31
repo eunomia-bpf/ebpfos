@@ -27,6 +27,10 @@ using namespace llvm;
 using namespace llvm::object;
 using namespace ebpfos::component_link;
 using Source = std::tuple<std::string, unsigned, std::string>;
+// A surviving body belongs to its compilation unit, even when its source
+// declaration or inlined member lives in a header. Static spellings alone
+// cannot select the configured owner.
+using Owner = std::tuple<std::string, std::string, Source>;
 static std::string path(StringRef directory, StringRef filename) {
  SmallString<256> result;
  if (!sys::path::is_absolute(filename)) result = directory;
@@ -57,6 +61,13 @@ static bool known(const Source &s) {
 }
 static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
+}
+static json::Array ownerSources(const std::set<Owner> &owners) {
+ json::Array out;
+ for(auto &[symbol,unit,key]:owners)out.push_back(json::Object{
+  {"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
+  {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}});
+ return out;
 }
 struct Native {std::string name,section;uint64_t address,size;};
 #define EBPFOS_OPERATIONS_TABLES_LIBRARY
@@ -137,14 +148,16 @@ int main(int argc,char **argv) {
    if(!read(at,&value,8,NativeEntryRegion::Constant))return 1;ftrace.insert(value);}
  }
  std::map<Source,std::set<std::string>> copies,definitions;
+ std::map<Source,std::set<Owner>> copySources,definitionSources;
  std::map<Source,uint64_t> unresolved;
  std::map<std::string,std::set<std::string>> symbols;
  std::map<uint64_t,std::set<std::string>> addresses;
  for(auto &n:natives){symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);}
  uint64_t inlineDies=0,unresolvedRanges=0;
  auto dwarf=DWARFContext::create(image);
- std::function<void(DWARFDie,const std::set<std::string>&,bool)> visit;
- visit=[&](DWARFDie die,const std::set<std::string> &parent,bool incomplete) {
+ std::string compilationUnit;
+ std::function<void(DWARFDie,const std::set<std::string>&,Source,bool)> visit;
+ visit=[&](DWARFDie die,const std::set<std::string> &parent,Source ownerSource,bool incomplete) {
   auto owners=parent;
   bool function=die.getTag()==dwarf::DW_TAG_subprogram;
   bool inlined=die.getTag()==dwarf::DW_TAG_inlined_subroutine;
@@ -152,7 +165,7 @@ int main(int argc,char **argv) {
    auto ranges=die.getAddressRanges();
    if(!ranges){errs()<<toString(ranges.takeError());exit(1);}
    if(function){
-    owners.clear();incomplete=false;
+    owners.clear();incomplete=false;ownerSource=source(die);
     for(auto &range:*ranges){
      if(range.LowPC==range.HighPC)continue;
      std::set<std::string> resolved;
@@ -171,6 +184,10 @@ int main(int argc,char **argv) {
     if(known(key)){
      copies[key].insert(owners.begin(),owners.end());
      if(function)definitions[key].insert(owners.begin(),owners.end());
+     if(known(ownerSource)&&!compilationUnit.empty())for(auto &name:owners){
+      Owner owner{name,compilationUnit,ownerSource};copySources[key].insert(owner);
+      if(function)definitionSources[key].insert(owner);
+     }
      // An unresolved containing range must follow its source declaration,
      // including nested inline copies. Knowing another owner is insufficient.
      if(owners.empty()||incomplete)++unresolved[key];
@@ -178,9 +195,14 @@ int main(int argc,char **argv) {
     if(inlined)++inlineDies;
    }
   }
-  for(auto child:die.children())visit(child,owners,incomplete);
+  for(auto child:die.children())visit(child,owners,ownerSource,incomplete);
  };
- for(auto &unit:dwarf->compile_units())visit(unit->getUnitDIE(false),{},false);
+ for(auto &unit:dwarf->compile_units()){
+  const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
+  const char *directory=unit->getCompilationDir();
+  compilationUnit=name?path(directory?directory:"",name):"";
+  visit(unit->getUnitDIE(false),{},{},false);
+ }
  // LLVM identities join declarations, never guessed numeric symbol suffixes.
  // Include IR provenance as well: later native optimization may elide ranges.
  std::set<std::string> locatedDefinitions;
@@ -214,6 +236,8 @@ int main(int argc,char **argv) {
     if(known(key)){
      auto &owner=definitions[roots[f.getName().str()]];
      copies[key].insert(owner.begin(),owner.end());
+     auto &scoped=definitionSources[roots[f.getName().str()]];
+     copySources[key].insert(scoped.begin(),scoped.end());
     }
     location=location->getInlinedAt();
    }
@@ -332,6 +356,7 @@ int main(int argc,char **argv) {
  // A caller can itself have been inlined. Resolve the complete graph before
  // publishing any additions, so counts do not depend on traversal order.
  std::map<Source,std::set<std::string>> additions;
+ std::map<Source,std::set<Owner>> sourceAdditions;
  std::map<Source,uint64_t> unknownAdditions,recordUnknownAdditions;
  for(auto &key:recordNodes){
   std::set<Source> visited;std::vector<Source> pending{key};
@@ -339,6 +364,7 @@ int main(int argc,char **argv) {
    Source current=std::move(pending.back());pending.pop_back();
    if(!visited.insert(current).second)continue;
    additions[key].insert(copies[current].begin(),copies[current].end());
+   sourceAdditions[key].insert(copySources[current].begin(),copySources[current].end());
    if(current!=key){
     unknownAdditions[key]+=unresolved[current];
    }
@@ -390,6 +416,7 @@ int main(int argc,char **argv) {
   }
  }
  for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
+ for(auto &[key,owners]:sourceAdditions)copySources[key].insert(owners.begin(),owners.end());
  for(auto &[key,count]:unknownAdditions)unresolved[key]+=count;
  for(auto &[key,count]:recordUnknownAdditions)recordUnresolved[key]+=count;
  auto assemblySymbols=asm_lifter::readModuleSymbols(module->getModuleInlineAsm());
@@ -453,7 +480,9 @@ int main(int argc,char **argv) {
    {"origin","llvm_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])}});
+   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copies[key])},
+   {"native_copy_sources",ownerSources(copySources[key])},
+   {"native_definition_sources",ownerSources(definitionSources[key])}});
  }
  // Optimized IR has already erased many always-inline/static definitions.
  // Their final DWARF ranges still identify every surviving containing body.
@@ -467,7 +496,9 @@ int main(int argc,char **argv) {
    {"origin",definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)}});
+   {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)},
+   {"native_copy_sources",ownerSources(copySources[key])},
+   {"native_definition_sources",ownerSources(definitionSources[key])}});
  }
  json::Object catalog;
  if(components) {

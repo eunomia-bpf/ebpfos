@@ -148,3 +148,16 @@ an existing registration. This is diagnostic translation-unit naming, not a
 change to the compiled policy or a verifier relaxation.
 
 The [V operations-map execution and CSVs](../../experiments/v-linking/operations-entry-20261027/analysis.md) find the same namespace distinction in distilled module BTF: a compiled .BTF_ids custom-structure value of 80 is not its live module type number. File methods switch, while the custom table stays native. The shared btf_module_type_id helper reuses the kernel module BTF relocation once at initialization, as kfunc/struct_ops registration already does. The final guest switches both table types; no numeric equality between compiled and live IDs is assumed and no selector is added to method calls.
+
+The [scoped caller repair](../../experiments/v-linking/l9/scoped-callers/analysis.md)
+reproduces the same identity loss before Source compilation. The existing
+archive resolver accepted source units, but caller intake passed bare Native
+names. Equal static names therefore produced ambiguous recipes. Supplying the
+units exposed a second error: private-member edges were also joined by bare
+Native names and pulled in the other unit's holder. The existing reader now
+propagates each actual Native owner's unit and declaration through DWARF, IR
+and inlining-record copies; partitioning and caller recovery reuse those
+identities. A direct method change stays local, while a shared inline change
+still recovers its other holder. Missing identities remain input obligations.
+Fresh Source dispatch and workqueue KVM regressions pass, without establishing
+complete mutable/deferred holder inclusion or static verifier admission.

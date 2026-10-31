@@ -249,3 +249,23 @@ def test_local_identity_does_not_inherit_a_different_global_definition_users(tmp
     identities={'same':dict(unit=str(source/'local.c'),source_function='same')}
     row,=source_manifest(['same'],build,source,include_users=True,source_identities=identities)
     assert row['source']==str(source/'local.c') and row['source_users']==[]
+
+
+def test_scoped_requests_keep_equal_static_symbols_separate(tmp_path):
+    build,source,_=configured_archive(tmp_path,{
+        'first':'__attribute__((used,noinline)) static long same(long x){return x+1;}',
+        'second':'__attribute__((used,noinline)) static long same(long x){return x+2;}',
+        'global':'long same(long x){return x+3;}',
+        'caller':'extern long same(long);long call(long x){return same(x);}',
+    })
+    identities={name:dict(native_symbol='same',unit=str(build/'source'/(name+'.c')),
+                          source_function='same') for name in ('first','second','global')}
+    rows=source_manifest(identities,build,source,include_users=True,source_identities=identities)
+    assert [row['source'] for row in rows]==[str(source/(name+'.c')) for name in identities]
+    assert all(row['source_entry']=='same' and row['source_symbol']=='same' for row in rows)
+    assert rows[0]['source_users']==rows[1]['source_users']==[]
+    assert [Path(row['source']).name for row in rows[2]['source_users']]==['caller.c']
+    # No unscoped choice silently replaces the missing requested owner.
+    identities['absent']=dict(native_symbol='same',unit=str(source/'absent.c'),source_function='same')
+    absent=source_manifest(['absent'],build,source,source_identities=identities)[0]
+    assert absent['source_error']=='no configured C source recipe'

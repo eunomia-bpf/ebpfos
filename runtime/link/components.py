@@ -66,16 +66,37 @@ class Components:
             # unchanged inline helpers. Only changed inline members require
             # their other holders; copied callees remain Native boundaries.
             members = set(catalog['needed_members'])
-            result = {name for f in catalog['functions'] if f['function'] in members
-                      for name in f['native_definitions'] + f['native_copies']}
-            return result | {name for c in selected for name in c.get('native_only_holders', [])}
+            result, identities, represented = set(), {}, set()
+            for function in catalog['functions']:
+                if function['function'] not in members:
+                    continue
+                names = set(function['native_definitions'] + function['native_copies'])
+                represented.update(names)
+                scoped = set()
+                for identity in function.get('native_copy_sources', []):
+                    name = identity['native_symbol']
+                    if name not in names:
+                        continue
+                    selector = json.dumps([name, identity['unit'], identity['file'],
+                                           identity['line'], identity['source_function']], separators=(',', ':'))
+                    result.add(selector)
+                    identities[selector] = identity
+                    scoped.add(name)
+                # Missing debug identity remains an explicit input obligation.
+                # A scoped same-named body elsewhere must not hide it.
+                result.update(names - scoped)
+            result.update(name for c in selected for name in c.get('native_only_holders', [])
+                          if name not in represented)
+            return result, identities
+
+        identities = {}
 
         if ir is not None:
             catalog = discover_module(ir)
             known_units.update(str(Path(p).resolve()) for p in catalog.get('source_units', []))
-            requests = needed_symbols(catalog)
+            requests, identities = needed_symbols(catalog)
         while True:
-            rows = source_manifest(sorted(requests),build,source_tree,include_users=True,symbol_text=symbols) if requests else []
+            rows = source_manifest(sorted(requests),build,source_tree,source_identities=identities,include_users=True,symbol_text=symbols) if requests else []
             (work/'source-manifest.json').write_text(json.dumps(rows,indent=2)+'\n')
             additions = {}
             for row in rows:
@@ -104,7 +125,7 @@ class Components:
             merged=work/'source.bc'
             run(work,'source-link',['llvm-link-18',*modules,'-o',merged])
             catalog=discover_module(merged)
-            requests=needed_symbols(catalog)
+            requests,identities=needed_symbols(catalog)
         catalog.update(source_ir=str(work/'source.bc') if compiled else str(Path(ir).resolve()),
                        source_inputs=compiled,
                        source_intake='configured Native definitions/references; only needed Source caller paths, not callee graphs')

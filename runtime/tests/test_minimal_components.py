@@ -377,3 +377,35 @@ def test_configured_caller_intake_reaches_holders_without_importing_callees(tmp_
     ir=subprocess.check_output(['llvm-dis-18',catalog['source_ir'],'-o','-'],text=True)
     assert (', 700' in ir) == seed
     assert 'define dso_local i64 @unchanged' not in ir
+
+
+@pytest.mark.parametrize('inline_change',[False,True])
+def test_configured_callers_keep_same_named_native_owners_in_their_units(tmp_path,inline_change):
+    from runtime.link.components import Components
+    from runtime.tests.test_source_names import configured_archive
+    build,source,members=configured_archive(tmp_path,{
+        unit:'#include "shared.h"\n'
+             '__attribute__((noinline)) static long helper(long x){return shared(x)+'+str(value)+';}\n'
+             'struct ops {long (*call)(long);};const struct ops '+unit+'_ops={helper};\n'
+        for unit,value in [('first',11),('second',99)]
+    },headers={'shared.h':'__attribute__((always_inline)) static inline long shared(long x){return x^37;}\n'})
+    image=tmp_path/'native'
+    subprocess.run(['ld.lld','-e','0',*[build/p for p in members],'-o',image],check=True)
+    seed=tmp_path/'seed.bc'
+    subprocess.run(['clang-18','-O1','-g','-fno-inline','-emit-llvm','-c',source/'first.c','-o',seed],check=True)
+    command=[os.environ['RT_LINK_UNITS_READER'],seed,image,'--components']
+    original=json.loads(subprocess.check_output(command))
+    helper=next(f for f in original['functions'] if f['function']=='helper')
+    shared=next(f for f in original['functions'] if f['source_name']=='shared')
+    assert {Path(row['unit']).name for row in helper['native_definition_sources']}=={'first.c'}
+    assert {Path(row['unit']).name for row in shared['native_copy_sources']}=={'first.c','second.c'}
+    assert all(row['source_function']=='helper' for row in shared['native_copy_sources'])
+    changed=shared['function'] if inline_change else 'helper'
+    catalog=Components.discover(seed,image,work=tmp_path/'intake',changed_members=[changed],
+        build=build,source_tree=source,reader=os.environ['RT_LINK_UNITS_READER']).catalog
+    units={Path(row['source']).name for row in catalog['source_inputs']}
+    assert units==({'second.c'} if inline_change else set())
+    holders={c['id'] for c in catalog['components'] if c['kind']=='operations'}
+    assert holders==({'operations:first_ops','operations:second_ops'} if inline_change else {'operations:first_ops'})
+    ir=subprocess.check_output(['llvm-dis-18',catalog['source_ir'],'-o','-'],text=True)
+    assert (', 99' in ir)==inline_change

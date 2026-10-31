@@ -1,0 +1,29 @@
+{
+  "question": "Preserve actual Native owner units through automatic Source caller recovery",
+  "kernel": "/workspaces/link-inputs/linux-dispatch/bzImage",
+  "native_image": "/workspaces/link-inputs/linux-dispatch/vmlinux",
+  "kernel_config": "/workspaces/link-inputs/linux-dispatch/kernel.config",
+  "kernel_change_commit": "086f2c82f5ed5ef144445a77261cb7c98c8136ba",
+  "kernel_scope": "Retained LINK tree, including previously reported committed trusted Native context header refresh",
+  "reader": "/workspaces/link-inputs/tools/link-units-scoped-callers",
+  "reader_build": "results/autobind-l9/scoped-callers-intake/reader-command.json",
+  "entry_header": "/workspaces/link-inputs/reader-inputs/native_entry_slots.h",
+  "entry_scope": "Inherited dirty reservation header excluded",
+  "build": "/workspaces/link-inputs/build",
+  "source_tree": "/workspaces/link-inputs/source",
+  "inputs": "/workspaces/link-inputs/scoped-callers",
+  "dispatch_catalog": "/workspaces/link-inputs/scoped-callers/dispatch-catalog.json",
+  "work_catalog": "/workspaces/link-inputs/scoped-callers/work-catalog.json",
+  "work_source_ir": "/workspaces/link-inputs/linux-work-holders/combined.bc",
+  "compiler": "Modified upstream LLVM 18.1.3 BPF target and upstream x86 MC",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-scoped-callers /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py runtime/tests/test_source_names.py runtime/tests/test_image_source.py",
+  "inline_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-scoped-callers /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_inlining_records.py -k \"not source_entry_preparation\"",
+  "dispatch_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/scoped-callers/dispatch-view /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_autobind_kvm.py -k source_dispatch --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/scoped-callers-dispatch-kvm",
+  "work_command": "RT_LINUX_WORK_VIEW_INPUTS=/workspaces/link-inputs/scoped-callers /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k linux_work_view --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/scoped-callers-work-kvm",
+  "limits": [
+    "Work execution retains existing fixture factory",
+    "Complete L9 and L5 remain unfinished",
+    "Trusted execution does not establish static admission"
+  ]
+}

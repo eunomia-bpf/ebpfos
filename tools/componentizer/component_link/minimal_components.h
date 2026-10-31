@@ -15,10 +15,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  const std::set<std::string> &viewChanges = {}) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
-  std::set<std::string> copies, definitions; };
+  std::set<std::string> copies, definitions;
+  std::set<Owner> scopedCopies,scopedDefinitions; };
  std::vector<Node> nodes;
  std::map<std::string,unsigned> index;
  std::map<std::string,std::set<unsigned>> owners;
+ std::map<Owner,std::set<unsigned>> scopedOwners;
  std::map<std::string,std::string> kinds;
  for (auto &value:entries) if (auto *entry=value.getAsObject())
   kinds[entry->getString("symbol").value_or("").str()]=entry->getString("entry_kind").value_or("").str();
@@ -28,6 +30,15 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(auto name=value.getAsString())result.insert(name->str());
   return result;
  };
+ auto sources=[](const json::Object &object,StringRef key) {
+  std::set<Owner> result;
+  if(auto *values=object.getArray(key))for(auto &value:*values){
+   const auto &row=*value.getAsObject();
+   result.emplace(row.getString("native_symbol")->str(),row.getString("unit")->str(),
+    Source{row.getString("file")->str(),unsigned(*row.getInteger("line")),row.getString("source_function")->str()});
+  }
+  return result;
+ };
  for(auto &value:functions) {
   const auto &row=*value.getAsObject();std::string name=row.getString("function")->str();
   auto *function=module.getFunction(name);
@@ -35,6 +46,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   // Missing debug identity must not conflate all anonymous declarations.
   if(!row.getString("file").value_or("").empty() && row.getInteger("line").value_or(0)) {
    node.copies=names(row,"native_copies");node.definitions=names(row,"native_definitions");
+   node.scopedCopies=sources(row,"native_copy_sources");node.scopedDefinitions=sources(row,"native_definition_sources");
   }
   node.boot=!node.copies.empty();
   for(auto &copy:node.copies)if(kinds[copy]!="discarded_text")node.boot=false;
@@ -42,14 +54,21 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    row.getInteger("unresolved_inline_records").value_or(0);
   unsigned id=nodes.size();index.emplace(name,id);
   for(auto &symbol:node.definitions)owners[symbol].insert(id);
+  for(auto &owner:node.scopedDefinitions)scopedOwners[owner].insert(id);
   nodes.push_back(std::move(node));
  }
  // Edges point from a holder to its private source members. Sharing a
  // member never makes the holders members of one another.
  std::vector<std::set<unsigned>> privateMembers(nodes.size());
  for(unsigned id=0;id<nodes.size();++id)for(auto &copy:nodes[id].copies)
-  if(kinds[copy]!="discarded_text")for(auto owner:owners[copy])
-   if(owner!=id)privateMembers[owner].insert(id);
+  if(kinds[copy]!="discarded_text"){
+   bool scoped=false;
+   for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity)==copy){
+    scoped=true;
+    for(auto owner:scopedOwners[identity])if(owner!=id)privateMembers[owner].insert(id);
+   }
+   if(!scoped)for(auto owner:owners[copy])if(owner!=id)privateMembers[owner].insert(id);
+  }
  auto tableAnalysis=Tables(module).run({});
  auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  // A readonly table is a publication holder. Its readers do not own the
