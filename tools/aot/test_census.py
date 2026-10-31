@@ -3,6 +3,7 @@ import subprocess
 import json
 import csv
 import gzip
+import os
 from pathlib import Path
 
 import pytest
@@ -238,10 +239,22 @@ section_register_copy:
     subprocess.run(['llvm-mc-18', '-triple=x86_64-linux-gnu', '-filetype=obj',
                     assembly, '-o', folder/'assembly.o'], check=True)
     subprocess.run(['ld.lld-18', '-r', folder/'caller.o', folder/'assembly.o', '-o', native], check=True)
-    names = folder/'symbols.txt';names.write_text('section_register_copy\n')
     lifted = folder/'lifted.bc'
-    subprocess.run([build('plan/asm_file_lift.cpp'), before, native, names, lifted,
-                    folder/'lifting.json', '--no-inline'], check=True)
+    catalog, features = folder/'catalog.json', folder/'features.tsv'
+    catalog.write_text(json.dumps(dict(functions=[dict(function='section_register_copy',
+        size=1, source_candidates=[dict(object=str(native), nonrelocated_bytes_match=True)])])))
+    features.write_text('7 0\n')
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/asm_file_batch.cpp',
+                    plugin=True, defines=('EBPFOS_ASM_BATCH_PLUGIN',))),
+                    '-passes=ebpfos-asm-file-batch,verify', before, '-o', lifted],
+                   check=True, env=dict(os.environ, EBPFOS_ASM_FILES_CATALOG=str(catalog),
+                    EBPFOS_ASM_FILES_FEATURES=str(features), EBPFOS_ASM_FILES_IMAGE='none',
+                    EBPFOS_ASM_FILES_REPORT=str(folder/'lifting.json')))
+    lifted_ir = subprocess.check_output(['llvm-dis-18', lifted, '-o', '-'], text=True)
+    assert 'define i64 @section_register_copy(ptr' in lifted_ir
+    assert 'define void @__ebpfos_asm_view_section_register_copy(ptr' in lifted_ir
+    assert '"ebpfos.asm.input-registers"="RDI,RSI,RCX"' in lifted_ir
+    assert '"ebpfos.asm.output-registers"="RCX"' in lifted_ir
     subprocess.run(['pahole', '-J', native], check=True)
     compiled, prepared = folder/'compiled', folder/'prepared-registers'
     rows = compile_source([lifted], compiler, native, compiled, jobs=1)

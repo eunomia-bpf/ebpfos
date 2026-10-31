@@ -281,7 +281,7 @@ define i64 @caller{i}(i64 %v) {{
             self.assertEqual(report['lifted'],2,report)
             self.assertNotIn('asm sideeffect',ir)
             for i in (1,2):
-                self.assertIn(f'call i64 @selected_leaf_{i}(i64 %v)',ir)
+                self.assertIn(f'call i64 @__ebpfos_asm_view_selected_leaf_{i}(i64 %v)',ir)
                 self.assertIn(f'define i64 @selected_leaf_{i}(i64',ir)
             # Invalid immediate constraints and symbol-interior CALLs are
             # not register-ABI evidence. Ancillary sections are retained.
@@ -548,7 +548,7 @@ declare void @llvm.write_register.i64(metadata,i64)
                 '-S',work/'input.ll','-o',work/'output.ll'],env=env,check=True,capture_output=True)
             ir=(work/'output.ll').read_text()
             clear=ir.split('define void @clear()',1)[1].split('}',1)[0]
-            self.assertIn('call void @saved_stack_call()',clear)
+            self.assertIn('call void @__ebpfos_asm_view_saved_stack_call()',clear)
             self.assertNotIn('read_register',clear);self.assertNotIn('write_register',clear)
             self.assertEqual(ir.count('asm sideeffect "call saved_stack_call"'),1)
             escaped=ir.split('define void @escaped()',1)[1].split('}',1)[0]
@@ -828,18 +828,29 @@ call {name}
             self.assertEqual(outcomes['side_helper']['abi_failure'], 'no observed caller ABI')
             self.assertNotIn('result_identity_inputs', outcomes['changed_helper'])
             prepared = (work/'prepared.ll').read_text()
-            self.assertIn('call i32 @plain_helper(i32 %value)', prepared)
+            self.assertIn('define { i32, i64 } @plain_helper(', prepared)
+            self.assertIn('call i32 @__ebpfos_asm_view_plain_helper(i32 %value)', prepared)
             self.assertIn(', i64 %stack, 1', prepared)
             self.assertIn('asm sideeffect ".byte 0x31,0xff', prepared)
-            self.assertIn('call i32 @alternative_helper(i32 %value)', prepared)
+            self.assertIn('call i32 @__ebpfos_asm_view_alternative_helper(i32 %value)', prepared)
             self.assertEqual(outcomes['alternative_helper']['rebound_single_call_sites'], 1)
             self.assertIn('define { i32, i64 } @changed_helper(', prepared)
             import re
             attributes={number:body for number,body in re.findall(r'attributes #(\d+) = \{([^\n]*)\}',prepared)}
             for name in ('plain_helper','alternative_helper'):
-                number=re.search(r'define [^\n]*@'+name+r'\([^\n]*\) #(\d+)',prepared).group(1)
+                number=re.search(r'define [^\n]*@__ebpfos_asm_view_'+name+r'\([^\n]*\) #(\d+)',prepared).group(1)
                 self.assertIn('alwaysinline',attributes[number])
                 self.assertIn('"ebpfos.asm.stack-identity"',attributes[number])
+                self.assertNotIn('"ebpfos.asm.native-entry"',attributes[number])
+                # The native entry keeps both the balanced stack result and
+                # its incoming value. The projected view needs neither.
+                original=re.search(r'define \{ i32, i64 \} @'+name+
+                    r'\(i32 [^,]+, i64 [^)]+\) #(\d+)',prepared)
+                self.assertIsNotNone(original)
+                contract=attributes[original.group(1)]
+                self.assertIn('"ebpfos.asm.native-entry"',contract)
+                self.assertIn('"ebpfos.asm.input-registers"="RDI,RSP"',contract)
+                self.assertIn('"ebpfos.asm.output-registers"="RAX,RSP"',contract)
             changed=re.search(r'define [^\n]*@changed_helper\([^\n]*\)([^\n]*)',prepared).group(1)
             match=re.search(r'#(\d+)',changed)
             self.assertNotIn('"ebpfos.asm.stack-identity"',attributes[match.group(1)] if match else '')
@@ -1004,7 +1015,7 @@ define i64 @side_instructions(i64 %value) {
                             '-passes=ebpfos-asm-file-batch,verify', work/'input.ll',
                             '-S', '-o', work/'prepared.ll'], check=True, env=env, capture_output=True)
             prepared = (work/'prepared.ll').read_text()
-            self.assertIn('call i64 @fixed(i64 %value)', prepared)
+            self.assertIn('call i64 @__ebpfos_asm_view_fixed(i64 %value)', prepared)
             self.assertIn('%seed = load i64, ptr @original', prepared)
             self.assertIn('asm sideeffect "xorq %rdi, %rdi; call sum_loop"', prepared)
             self.assertEqual(json.loads((work/'pass-report.json').read_text())['definitions'], report['definitions'])

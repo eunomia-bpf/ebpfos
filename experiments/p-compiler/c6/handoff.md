@@ -337,3 +337,17 @@ not a new COMPILER population or measurement. Its
 advisories and actual upstream JIT EOPNOTSUPP for original register-entry
 conventions. Those functions remain native as a whole. Broader workload and
 verification acceptance remain with MEASURE; minimal-rung evidence is separate.
+
+
+The original register-entry class now has a source-preservation step in the
+existing lifters. Both retain the unprojected original body and its input/output
+register names before creating the C view; batch result projection applies
+only to that view. The original entry is tagged at this point, so the existing
+packager keeps its actual identity rather than cloning a projected prototype.
+Focused batch/standalone and packaging controls pass. The existing real KVM
+register-copy control passes source preparation, trusted caller/view export
+and linked native/JIT comparison; original-entry export still returns the real
+upstream JIT errno 95 and keeps the original function native. No new call or
+runtime check. Complete original register-entry JIT emission remains open;
+register names alone do not supply clobber, flag, frame or caller-context
+obligations. [PoC](../register-entry-preservation/analysis.md).

@@ -1673,11 +1673,11 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_direction_flag.h | [tools/componentizer/plan/asm_direction_flag.h](../tools/componentizer/plan/asm_direction_flag.h) | Shared asm direction flag definitions for plan. |
 | asm_fault_lifter.h | [tools/componentizer/plan/asm_fault_lifter.h](../tools/componentizer/plan/asm_fault_lifter.h) | Shared asm fault lifter definitions for plan. |
 | asm_file_batch.cpp | [tools/componentizer/plan/asm_file_batch.cpp](../tools/componentizer/plan/asm_file_batch.cpp) | Standalone batch and a module-pass entry point for WK's preparation stage. |
-| asm_file_batch.h | [tools/componentizer/plan/asm_file_batch.h](../tools/componentizer/plan/asm_file_batch.h) | Shared asm file batch definitions for plan. |
+| asm_file_batch.h | [tools/componentizer/plan/asm_file_batch.h](../tools/componentizer/plan/asm_file_batch.h) | Lift assembly bodies through the shared MC translator, retain full native register entries and bind source callers to their projected C views. |
 | asm_file_binding.h | [tools/componentizer/plan/asm_file_binding.h](../tools/componentizer/plan/asm_file_binding.h) | Shared asm file binding definitions for plan. |
 | asm_file_census.cpp | [tools/componentizer/plan/asm_file_census.cpp](../tools/componentizer/plan/asm_file_census.cpp) | Read-only join of the saved M2 graph and the configured machine image. |
 | asm_file_closure.h | [tools/componentizer/plan/asm_file_closure.h](../tools/componentizer/plan/asm_file_closure.h) | Shared asm file closure definitions for plan. |
-| asm_file_lift.cpp | [tools/componentizer/plan/asm_file_lift.cpp](../tools/componentizer/plan/asm_file_lift.cpp) | Implement asm file lift in plan. |
+| asm_file_lift.cpp | [tools/componentizer/plan/asm_file_lift.cpp](../tools/componentizer/plan/asm_file_lift.cpp) | Lift selected object functions through the shared MC translator and register-entry/view preservation rule. |
 | asm_file_user_window.h | [tools/componentizer/plan/asm_file_user_window.h](../tools/componentizer/plan/asm_file_user_window.h) | Shared asm file user window definitions for plan. |
 | asm_function_lifter.h | [tools/componentizer/plan/asm_function_lifter.h](../tools/componentizer/plan/asm_function_lifter.h) | Shared asm function lifter definitions for plan. |
 | asm_immediate_constraints.h | [tools/componentizer/plan/asm_immediate_constraints.h](../tools/componentizer/plan/asm_immediate_constraints.h) | Shared asm immediate constraints definitions for plan. |
@@ -1696,7 +1696,7 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_private_frames.h | [tools/componentizer/plan/asm_private_frames.h](../tools/componentizer/plan/asm_private_frames.h) | Shared asm private frames definitions for plan. |
 | asm_protected_call.h | [tools/componentizer/plan/asm_protected_call.h](../tools/componentizer/plan/asm_protected_call.h) | Shared asm protected call definitions for plan. |
 | asm_register_progress.h | [tools/componentizer/plan/asm_register_progress.h](../tools/componentizer/plan/asm_register_progress.h) | Shared asm register progress definitions for plan. |
-| asm_register_results.h | [tools/componentizer/plan/asm_register_results.h](../tools/componentizer/plan/asm_register_results.h) | Shared asm register results definitions for plan. |
+| asm_register_results.h | [tools/componentizer/plan/asm_register_results.h](../tools/componentizer/plan/asm_register_results.h) | Retain the original register entry and its operand locations before projecting results and arguments in the C-callable view; shared by both MC lifters. |
 | asm_runtime_sites.h | [tools/componentizer/plan/asm_runtime_sites.h](../tools/componentizer/plan/asm_runtime_sites.h) | Shared asm runtime sites definitions for plan. |
 | asm_sections.h | [tools/componentizer/plan/asm_sections.h](../tools/componentizer/plan/asm_sections.h) | Shared asm sections definitions for plan. |
 | asm_stack_call.h | [tools/componentizer/plan/asm_stack_call.h](../tools/componentizer/plan/asm_stack_call.h) | Shared asm stack call definitions for plan. |
@@ -1825,11 +1825,11 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | test_asm_div64.py | [tools/componentizer/plan/test_asm_div64.py](../tools/componentizer/plan/test_asm_div64.py) | Compare the MC DIV64r lift with native x86 divq on its defined domain. |
 | test_asm_fault_rep.py | [tools/componentizer/plan/test_asm_fault_rep.py](../tools/componentizer/plan/test_asm_fault_rep.py) | Host structural controls for REP exception-state binding; KVM is separate. |
 | test_asm_fault_store.py | [tools/componentizer/plan/test_asm_fault_store.py](../tools/componentizer/plan/test_asm_fault_store.py) | Structural controls for decoded MOV stores with Linux recovery records. |
-| test_asm_file_batch.py | [tools/componentizer/plan/test_asm_file_batch.py](../tools/componentizer/plan/test_asm_file_batch.py) | Batch binding and overlay diagnostics; host runs do not claim admission. |
+| test_asm_file_batch.py | [tools/componentizer/plan/test_asm_file_batch.py](../tools/componentizer/plan/test_asm_file_batch.py) | Host controls for batch binding, full native register entries and projected C views; no admission claim. |
 | test_asm_file_census.py | [tools/componentizer/plan/test_asm_file_census.py](../tools/componentizer/plan/test_asm_file_census.py) | Read-only graph recovery must retain M2's direct-call and ABI scope. |
 | test_asm_file_closure.py | [tools/componentizer/plan/test_asm_file_closure.py](../tools/componentizer/plan/test_asm_file_closure.py) | Assembly definitions change structural barriers, never imply admission. |
 | test_asm_file_user_windows.py | [tools/componentizer/plan/test_asm_file_user_windows.py](../tools/componentizer/plan/test_asm_file_user_windows.py) | File STAC/CLAC CFG controls; host diagnostics, never execute opcodes. |
-| test_asm_files.py | [tools/componentizer/plan/test_asm_files.py](../tools/componentizer/plan/test_asm_files.py) | MC function-lifter diagnostics. Host execution is not KVM eBPF evidence. |
+| test_asm_files.py | [tools/componentizer/plan/test_asm_files.py](../tools/componentizer/plan/test_asm_files.py) | Host MC-lifter and native oracle controls, including distinct original register entries and C callers; not KVM evidence. |
 | test_asm_frozen_stack.cpp | [tools/componentizer/plan/test_asm_frozen_stack.cpp](../tools/componentizer/plan/test_asm_frozen_stack.cpp) | Check asm frozen stack in plan. |
 | test_asm_frozen_stack.py | [tools/componentizer/plan/test_asm_frozen_stack.py](../tools/componentizer/plan/test_asm_frozen_stack.py) | Freeze preserves a proved RSP field; poison, escape and changes refuse. |
 | test_asm_fsbase_read.py | [tools/componentizer/plan/test_asm_fsbase_read.py](../tools/componentizer/plan/test_asm_fsbase_read.py) | MC controls for FS-base reads; placeholder IDs are never loaded. |
@@ -2597,7 +2597,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_build_flags.py | [tools/aot/test_build_flags.py](../tools/aot/test_build_flags.py) | Native capture uses the current producer; relinking reuses its compiler flags. |
 | test_capture_ranges.py | [tools/aot/test_capture_ranges.py](../tools/aot/test_capture_ranges.py) | Runtime constants belong to the instruction's function, not its section. |
 | test_captures.py | [tools/aot/test_captures.py](../tools/aot/test_captures.py) | A different source fallback cannot displace a patched native implementation. |
-| test_census.py | [tools/aot/test_census.py](../tools/aot/test_census.py) | AOT packaging keeps boot bodies and their native call operands intact. |
+| test_census.py | [tools/aot/test_census.py](../tools/aot/test_census.py) | AOT packaging controls and the shared production-batch register-call fixture used by the existing KVM comparison. |
 | test_compile_class.py | [tools/aot/test_compile_class.py](../tools/aot/test_compile_class.py) | Check configured source compilation, completed-unit checkpoints, independent modules after extractor exits, and complete-split cache reuse. |
 | test_constant_pools.py | [tools/aot/test_constant_pools.py](../tools/aot/test_constant_pools.py) | Check compiler pool BTF, exact allocation extents, immutable BPF bytes, pointer relocations and native link semantics. |
 | test_empty_relocations.py | [tools/aot/test_empty_relocations.py](../tools/aot/test_empty_relocations.py) | Whole-image IBT validation handles valid empty ELF relocation sections. |

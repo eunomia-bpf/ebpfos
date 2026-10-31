@@ -1,0 +1,9 @@
+control,result,raw,scope
+original-body-baseline,expected failure,results/asm/register-entry-preservation-original-body-before.log,Old plugin loses the full original result/input; negative host witness
+batch-controls,pass,results/asm/register-entry-preservation-unit-final.log,Existing controls; renamed C-callable views and full original entries
+full-entry-assertion,pass,results/asm/register-entry-preservation-original-body-unit.log,Current full-entry assertion after baseline comparison
+standalone-controls,pass,results/asm/register-entry-preservation-lifter-controls.log,"Host diagnostics, including real source/oracle controls; not KVM evidence"
+aot-package,pass,results/asm/register-entry-preservation-package-unit.log,Existing packaging and idempotence behavior
+old-exporter-kvm,setup mismatch,results/asm/register-entry-preservation-kvm.log,Older detached exporter treats expected JIT refusal as fatal
+matching-export-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/export/run/objects/objects.csv.gz,Trusted C caller/view; original entry actual JIT errno 95 remains
+linked-execution-kvm,pass,results/asm/register-entry-preservation-kvm-checked/register-entry/execution/run/,Native and linked JIT caller compare all fixture bytes and returns
