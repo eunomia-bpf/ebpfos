@@ -33,6 +33,20 @@ def serialized(function):
     return wrapped
 
 
+def kernel_headers(directory, *headers):
+    """Expose selected internal headers beside a host harness's UAPI includes.
+
+    Link the actual kernel headers without adding the full internal include
+    tree, whose linux/bpf.h requires a configured kernel compilation.
+    """
+    directory = Path(directory)
+    for name in headers:
+        target = directory / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.symlink_to(ROOT / 'kernel/include' / name)
+    return directory
+
+
 @cache
 def libbpf():
     output = WORK / 'libbpf'

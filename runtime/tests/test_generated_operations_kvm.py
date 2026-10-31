@@ -497,6 +497,9 @@ int main(void)
 
 
 def test_syscall_views_keep_callback_code_independent_of_rule_storage(tmp_path):
+    from tests.toolchain import WORK, libbpf, kernel_headers
+    libbpf()
+    include=kernel_headers(tmp_path/'include', 'linux/bpf_native_abi.h')
     source=(Path(__file__).resolve().parents[2]/'kernel/kernel/ebpfos/views.c').read_text()
     bodies=[]
     for signature in ('static void task_view_free(', 'static inline int task_view_slot(',
@@ -504,19 +507,22 @@ def test_syscall_views_keep_callback_code_independent_of_rule_storage(tmp_path):
         start=source.index(signature);bodies.append(source[start:source.index('\n}\n',start)+3])
     harness=r'''
 #include <assert.h>
+#include <linux/bpf.h>
 #include <errno.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
 #include <string.h>
 typedef unsigned u32;
+typedef __s8 s8;
+typedef __u8 u8;
+#define MAX_BPF_FUNC_ARGS 12
 typedef unsigned long long u64;
 typedef long (*sys_call_ptr_t)(const void *);
 #define NR_syscalls 8
 #define __NR_bpf 3
 #define GFP_KERNEL 0
 #define O_RDONLY 0
-#define BPF_PROG_TYPE_NATIVE 1
 #define IS_ENABLED(option) 1
 #define ERR_PTR(error) ((void *)(intptr_t)(error))
 #define PTR_ERR(pointer) ((int)(intptr_t)(pointer))
@@ -524,7 +530,10 @@ typedef long (*sys_call_ptr_t)(const void *);
 #define struct_size(pointer,member,count) (sizeof(*(pointer))+(count)*sizeof((pointer)->member[0]))
 #define INIT_DELAYED_WORK(work,callback) ((void)(work))
 #define ebpfos_program_addresses(program) true
-struct bpf_prog {int references,type;struct {void *mod;} *aux;};
+struct bpf_prog_aux {void *mod;bool ebpfos_component,native_frame;};
+struct bpf_prog {int references,type;struct bpf_prog_aux *aux;
+ bool sleepable;enum bpf_attach_type expected_attach_type;};
+#include <linux/bpf_native_abi.h>
 struct bpf_operations_set {};
 struct ebpfos_function_binding {struct bpf_prog *program;unsigned long address,native_address;void *module,*source_module;};
 struct entry_set {struct bpf_prog *program;};
@@ -577,7 +586,9 @@ static void refcount_set(int *count,int value) {*count=value;}
 int main(void)
 {
  for(unsigned i=0;i<NR_syscalls;++i)sys_call_table[i]=(sys_call_ptr_t)(uintptr_t)(i+1);
- struct bpf_prog program={.references=1};
+ struct bpf_prog_aux aux={.ebpfos_component=true,.native_frame=true};
+ struct bpf_prog program={.references=1,.aux=&aux,.sleepable=true,
+  .type=BPF_PROG_TYPE_TRACING,.expected_attach_type=BPF_TRACE_REPLACE};
  struct bpf_entry_target target={.program=&program,.native_address=2,.address=100};
  struct ebpfos_task_view_request *request=task_view_prepare(&target,1,7,NULL);
  assert(!IS_ERR(request)&&request->next->view->generation==7);
@@ -595,11 +606,23 @@ int main(void)
  request=task_view_prepare(&target,1,9,NULL);
  assert(IS_ERR(request)&&PTR_ERR(request)==-EOPNOTSUPP&&program.references==1);
  assert(leases==2&&retired==2&&!journal);
+ /* Operations retain private callback code, but cannot give an escaping
+  * sleepable member the task authority of a real syscall-table root.
+  */
+ struct bpf_operations_set operations={};
+ request=task_view_prepare(&target,1,10,&operations);
+ assert(IS_ERR(request)&&PTR_ERR(request)==-EOPNOTSUPP&&program.references==1);
+ program.sleepable=false;
+ request=task_view_prepare(&target,1,11,&operations);
+ assert(!IS_ERR(request)&&program.references==3);
+ task_view_free(request->next->view);free(request->next);free(request);
+ assert(program.references==2);reclaim();assert(program.references==1);
  return 0;
 }
 '''
     path=tmp_path/'syscall-code.c';path.write_text(harness);binary=tmp_path/'syscall-code'
-    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',path,'-o',binary],check=True)
+    subprocess.run(['cc','-O2','-Wall','-Wextra','-Werror',
+                    '-I'+str(include),'-I'+str(WORK/'uapi'),path,'-o',binary],check=True)
     subprocess.run([binary],check=True)
 
 

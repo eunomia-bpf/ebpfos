@@ -20,6 +20,15 @@ void arguments and keep it out of fixed tracing adapters. The
 records actual before/after KVM rejection controls and native/component/callx
 execution; unsafe register-read bodies never execute.
 
+Central run `20261031T0538Z` exposes the same declaration drift in extracted
+kernel-function harnesses. Include the actual native ABI predicate through
+`tests.toolchain.kernel_headers`, with installed UAPI headers, rather than
+reimplementing it or placing the entire internal kernel include tree ahead
+of userspace headers. Keep the harness's program sleepability and exception
+callback fields consistent with the functions being exercised. The existing
+[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+records the isolated reruns and their real KVM companion.
+
 Central run `20261031T0346Z` catches stale fixtures at this boundary. Native
 function parameters must not inherit tracing-slot alignment; the existing lit
 control now checks both native section variants. A mocked loader must also

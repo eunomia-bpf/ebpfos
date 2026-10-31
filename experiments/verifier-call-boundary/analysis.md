@@ -361,6 +361,53 @@ The invalid high-word controls are never executed. This result covers native
 INTEGER scalars represented by register words; it establishes no SSE/x87 ABI,
 new pointer-result lifetime, variadic-tail proof or universal caller context.
 
+
+## Central entry-context harness regression
+
+Central run `20261031T0538Z` found extracted-function host harnesses missing
+the declarations added by native function-entry contexts. Can those harnesses
+exercise the same kernel predicate and callback properties while keeping
+their userspace BPF headers?
+
+`tests.toolchain.kernel_headers` now exposes requested real internal headers
+beside a harness's installed UAPI includes. The native-sequence checker,
+task-view checker and unused-argument predicate all include the real
+`linux/bpf_native_abi.h`. Their minimal host program/subprogram structs retain
+the actual sleepability, native-frame and exception-callback fields used by
+the extracted kernel functions. The task-view control also distinguishes a
+sleepable syscall-table root from an escaping private callback retained by
+operations. The unread native root remains distinct from an exception
+callback; no replacement predicate or production kernel change is added.
+
+The task-view and unused-argument failures reproduce in
+`results/verifier-entry-context-harness/generated-before.log` and
+`unused-before.log`. The native-sequence test already passes in
+`native-before.log`: COMPILER's earlier `cb6282ff93` supplied its missing
+header locally. This step moves that exposure to the same shared toolchain
+used by the other harnesses. The central triage retains the original missing
+header/declaration diagnostics at
+`/workspaces/.agent-state/full-test/20261031T0538Z.triage.md`.
+
+The isolated reruns use the central test interpreter with each complete test
+ID passed alone and `--confcutdir=runtime/tests` to select its own harness
+fixtures. Host compiler identity is retained in `environment.log`.
+The existing call-boundary KVM runner uses the unchanged #17 image above and
+production BPF backend, with inputs under
+`/workspaces/VERIFIER-inputs/build/entry-context-harness-inputs`.
+
+| Check | Result | Raw evidence under `results/verifier-entry-context-harness/` |
+| --- | --- | --- |
+| `test_syscall_views_keep_callback_code_independent_of_rule_storage` alone | Pass | `generated-isolated.log` |
+| `test_unused_argument_predicate` alone | Pass | `unused-isolated.log` |
+| `test_native_entry_context_keeps_trust_and_helper_restrictions` alone | Pass | `native-isolated.log` |
+| Actual native/component/callx ABI execution and task-entry/escaping-callback restrictions | Real KVM pass | `kvm-final.log`, `final/native-entry-stack/` |
+
+The extracted host checks are diagnostics of the actual kernel functions,
+not independent kernel execution. The KVM companion exercises the actual
+kernel and compiled bodies. No verifier rule, helper permission, context
+restriction, tier, compiler or runtime call path changes. This repairs the
+central regression and keeps the original call-boundary task open.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

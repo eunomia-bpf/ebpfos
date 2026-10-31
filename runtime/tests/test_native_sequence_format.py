@@ -48,12 +48,9 @@ def test_native_sequence_object(tmp_path):
         assert relocs.header[1] == 4 and len(relocs.data) >= 48
 def test_native_entry_context_keeps_trust_and_helper_restrictions(tmp_path):
     """Exercise the real cold checker; the companion KVM test runs source code."""
-    from tests.toolchain import ROOT, WORK, libbpf
+    from tests.toolchain import ROOT, WORK, libbpf, kernel_headers
     libbpf()
-    # Keep the cold checker and native-entry predicate on their real headers.
-    include = tmp_path/'linux'
-    include.mkdir()
-    (include/'bpf_native_abi.h').symlink_to(ROOT/'kernel/include/linux/bpf_native_abi.h')
+    include = kernel_headers(tmp_path/'include', 'linux/bpf_native_abi.h')
     source = tmp_path/'context.c'
     source.write_text(r'''
 #include <linux/bpf.h>
@@ -116,6 +113,6 @@ int main(void) {
 }
 ''')
     binary = tmp_path/'context'
-    subprocess.run(['clang-18','-O2','-I'+str(tmp_path),'-I'+str(WORK/'uapi'),'-I'+str(ROOT),
+    subprocess.run(['clang-18','-O2','-I'+str(include),'-I'+str(WORK/'uapi'),'-I'+str(ROOT),
                     source,'-o',binary],check=True)
     subprocess.run([binary],check=True)

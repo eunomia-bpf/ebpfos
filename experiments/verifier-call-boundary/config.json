@@ -98,5 +98,23 @@
     "execution": "native C, direct component and typed callx; entry and caller routes verified",
     "invalid_register_controls": "load-only, never executed",
     "kernel_commit": "a8bade08d96deeaf372243a964e53a2ef3d74788"
+  },
+  "entry_context_harnesses": {
+    "central_run": "20261031T0538Z",
+    "raw": "results/verifier-entry-context-harness",
+    "inputs": "/workspaces/VERIFIER-inputs/build/entry-context-harness-inputs",
+    "shared_headers": "tests.toolchain.kernel_headers",
+    "tests": {
+      "generated-isolated.log": "runtime/tests/test_generated_operations_kvm.py::test_syscall_views_keep_callback_code_independent_of_rule_storage",
+      "unused-isolated.log": "runtime/tests/test_unused_arguments.py::test_unused_argument_predicate",
+      "native-isolated.log": "runtime/tests/test_native_sequence_format.py::test_native_entry_context_keeps_trust_and_helper_restrictions"
+    },
+    "kvm": "kvm-final.log",
+    "image_sha256": "5af5ec0c4d7d281e93db6f8ac7dde97615edc89f92e9ae18cb2a6dc3271a8bf6",
+    "prior_native_header_repair": "COMPILER cb6282ff93; local baseline passes",
+    "pytest_options": [
+      "-q",
+      "--confcutdir=runtime/tests"
+    ]
   }
 }

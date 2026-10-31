@@ -32,3 +32,7 @@ empty_record_native_component_callx,pass,results/verifier-empty-abi/kvm-second.l
 int128_logical_btf,pass,results/verifier-int128/unit-compiler.log
 int128_high_word_controls,pass,results/verifier-int128/first/native-entry-stack/controls.csv.gz
 int128_native_component_callx,pass,results/verifier-int128/kvm-first.log
+entry_context_task_view_harness,pass,results/verifier-entry-context-harness/generated-isolated.log
+entry_context_unused_arg_harness,pass,results/verifier-entry-context-harness/unused-isolated.log
+entry_context_native_sequence_harness,pass,results/verifier-entry-context-harness/native-isolated.log
+entry_context_harness_kvm,pass,results/verifier-entry-context-harness/kvm-final.log
