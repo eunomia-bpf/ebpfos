@@ -81,6 +81,11 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
    out["source"]=location(c,v->getLocation());out["internal"]=v->getStorageClass()==SC_Static;
    if(v->hasLocalStorage())out["declaration_id"]=int64_t(v->getLocation().getRawEncoding());
   } else out["root"]="constant";
+ } else if(auto *conditional=dyn_cast<AbstractConditionalOperator>(e)) {
+  out["root"]="conditional";
+  out["condition"]=value(c,conditional->getCond(),owner);
+  out["true_value"]=value(c,conditional->getTrueExpr(),owner);
+  out["false_value"]=value(c,conditional->getFalseExpr(),owner);
  } else if(auto *member=dyn_cast<MemberExpr>(e)) {
   out["root"]="member";out["base"]=value(c,member->getBase(),owner);
   out["field"]=member->getMemberDecl()->getNameAsString();out["arrow"]=member->isArrow();

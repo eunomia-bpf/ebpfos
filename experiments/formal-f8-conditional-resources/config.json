@@ -1,0 +1,35 @@
+{
+  "question": "Can equal proved typed conditional pointer arms retain source resource identity while condition effects, unbound-load and overlap restrictions remain?",
+  "raw": "results/verifier-f8-conditional-resources",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-conditional-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5 Oct 31 00:21:30 UTC; prior shared-source/configuration limits remain those in verifier-context-domains. No new kernel build or gitlink change.",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_build": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "tool_environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases",
+    "runtime/tests/test_context_contract_kvm.py::test_source_interrupt_shared_resources"
+  ],
+  "scope": "Source units and unchanged C metadata checker in real KVM; no source/native/BPF lock bodies or new verifier endpoints execute. Fixture binding scopes are assumptions; no pointer lifetime/ownership or whole-image proof.",
+  "final_evidence": [
+    "build-source.log",
+    "build-effects.log",
+    "unit-final.log",
+    "kvm-final.log",
+    "kvm-final/"
+  ],
+  "intermediate_limits": [
+    "Baseline assertion stops at first unresolved conditional_pair positive.",
+    "unit.log precedes known condition-release control.",
+    "kvm.log fails a host flow-completeness precheck for an unbound member that already has no certificate; only IRQ-sharing guest runs successfully then. Final precheck requires no certificate, with stronger release-in-condition control."
+  ],
+  "tool_replacement": "Normal production package build replaces prior static Native helper binaries in place with ordinary dynamic tools. Guest executes only existing C metadata checker."
+}

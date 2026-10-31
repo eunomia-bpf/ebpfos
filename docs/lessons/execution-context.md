@@ -540,6 +540,17 @@ automatic/copied storage and unavailable bodies remain unbound. Returning a
 loaded private pointer value does not publish the cell's storage; an unbound
 borrowed load still supplies no resource kind or ownership.
 
+The [conditional-address controls](../../experiments/formal-f8-conditional-resources/analysis.md)
+retain a conditional's typed condition and both arms in the existing source
+producer. A resource identity needs equal proved pointer-arm identities;
+its result type cannot hide an unbound load under a selected member. Keep
+the condition's source calls/effects and the common storage extent, so a
+known address cannot erase release invalidation or overlap restrictions.
+Flow completeness and certificate availability are distinct: a balanced
+unbound-load summary still has no proved resource kind or certificate.
+Focused KVM checks execute the existing C metadata checker, not source lock
+or pointer bodies.
+
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage
 layout, qualifiers, configured unit and fixed source prototype before composing

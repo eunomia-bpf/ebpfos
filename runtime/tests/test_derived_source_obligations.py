@@ -934,12 +934,27 @@ void cast_slot(struct owner *p) { struct raw_spinlock *q=&p->guard; read_hold_sl
 void by_value(struct raw_spinlock p) { struct raw_spinlock *q=&p; hold(q); drop(q); }
 extern void hold_copy(struct raw_spinlock p) __attribute__((btf_decl_tag("context_acquire:p")));
 void copied(struct owner *p) { hold_copy(p->guard); }
+void conditional_pair(struct owner *p) { hold(condition ? &p->guard : &(*p).guard); drop(&p->guard); }
+void conditional_local(struct owner *p) { struct raw_spinlock *q=condition ? &p->guard : &(*p).guard; hold(q); drop(&p->guard); }
+void conditional_global(struct owner *unused) { hold(condition ? &global_guard : &global_guard); drop_global(); }
+struct raw_spinlock *return_conditional(struct owner *p) { return condition ? &p->guard : &(*p).guard; }
+void conditional_return(struct owner *p) { hold(return_conditional(p)); drop(&p->guard); }
+void conditional_owner(struct owner *p) { hold(&(condition ? p : p)->guard); drop(&p->guard); }
+void conditional_ambiguous(struct owner *p) { hold(condition ? &p->guard : &p->other); drop(&p->guard); }
+extern int conditional_opaque(void);
+void conditional_unknown(struct owner *p) { hold(conditional_opaque() ? &p->guard : &p->guard); drop(&p->guard); }
+int conditional_release(struct raw_spinlock *p) { drop(p); return condition; }
+void conditional_recreated(struct owner *p) { struct raw_spinlock *q=conditional_release(&p->guard) ? &p->guard : &p->guard; hold(q); }
+void conditional_unbound_member(struct owner **p) { hold(&(condition ? *p : *p)->guard); drop(&(condition ? *p : *p)->guard); }
+void conditional_partial_overlap(struct owner *unused) { hold(condition ? &partial.whole : &partial.whole); drop(&partial.shifted.tail); }
+void conditional_copied(struct owner *p) { hold_copy(condition ? p->guard : p->guard); }
 void skipped(struct owner *p) { if(condition)goto use; struct raw_spinlock *q=&p->guard; use: hold(q); drop(q); }
 void shadowed(struct owner *p) { { struct raw_spinlock *q=&p->guard; hold(q); } { struct raw_spinlock *q=&p->other; drop(q); } }
 struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); void (*c)(struct owner *); void (*d)(struct owner *); void (*s)(struct owner *); void (*slot)(struct raw_spinlock **); void (*round_a)(struct owner *); void (*round_b)(struct owner *); void (*round_c)(struct owner *); void (*parameter)(struct raw_spinlock *); void (*assume_good)(struct owner *); void (*assume_bad)(struct owner *); void (*diag_good)(struct owner *); void (*diag_missing)(struct owner *); void (*diag_absent)(struct owner *); void (*diag_bad_absent)(struct owner *); void (*diag_released)(struct owner *); void (*global_a)(struct owner *),(*global_b)(struct owner *),(*global_c)(struct owner *),(*global_d)(struct owner *),(*global_e)(struct owner *),(*global_f)(struct owner *),(*global_g)(struct owner *); void (*slot_a)(struct owner *),(*slot_b)(struct owner *),(*slot_c)(struct owner *),(*slot_d)(struct owner *),(*slot_e)(struct owner *),(*slot_f)(struct owner *),(*slot_g)(struct owner *); void (*slot_unbound)(struct raw_spinlock **); void (*slot_assume_unbound)(struct raw_spinlock **); void (*slot_h)(struct owner *),(*slot_i)(struct owner *),(*slot_j)(struct owner *),(*slot_k)(struct owner *),(*slot_l)(struct owner *),(*slot_m)(struct owner *),(*slot_n)(struct owner *),(*slot_o)(struct owner *); void (*slot_param_copy)(struct raw_spinlock *); void (*slot_same)(struct owner *),(*slot_different)(struct owner *); void (*slot_second)(int,struct owner *); void (*slot_conditional)(struct owner *); void (*slot_atomic)(struct owner *); void (*member_loaded)(struct owner **); void (*member_copy)(struct owner); };
 const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap, readonly_slot_pair, readonly_slot_cleanup, readonly_slot_forward, mutable_slot_cleanup, volatile_slot_cleanup, escaping_slot_cleanup, cast_slot, loaded_pointer, assumed_loaded, readonly_slot_alias, readonly_slot_assumption, missing_slot_assumption, readonly_slot_loop, readonly_slot_early, skipped_slot, changed_slot_cleanup, global_read_slot, copied_pointer_slot, readonly_slot_same_object, readonly_slot_different, readonly_slot_second, conditional_slot_cleanup, atomic_slot_cleanup };
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
+const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .member_loaded=conditional_unbound_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -990,7 +1005,7 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
         if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']:
             with pytest.raises(OSError, match='original caller context differs'):
                 admit(library, variant)
-        elif name == 'return_recreated':
+        elif name in ['return_recreated', 'conditional_recreated']:
             with pytest.raises(OSError, match='invalid block context'):
                 admit(library, variant)
         elif name == 'mixed_recreate':
@@ -1037,28 +1052,36 @@ def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contr
     for name, token in [('return_pair', 'arg:0->guard'), ('return_member', 'arg:0->guard'),
                         ('return_nested', 'arg:0->guard'), ('return_global', 'global:global_guard'),
                         ('return_branch', 'arg:0->guard'), ('return_private_slot', 'arg:0->guard'),
-                        ('return_second', 'arg:1->guard'), ('return_cleanup', 'arg:0->guard'), ('return_held_assumption', 'arg:0->guard')]:
+                        ('return_second', 'arg:1->guard'), ('return_cleanup', 'arg:0->guard'), ('return_held_assumption', 'arg:0->guard'),
+                        ('conditional_pair', 'arg:0->guard'), ('conditional_local', 'arg:0->guard'),
+                        ('conditional_global', 'global:global_guard'), ('conditional_return', 'arg:0->guard'), ('conditional_owner', 'arg:0->guard')]:
         assert rows[name]['complete'] and name in variants, name
         assert rows[name]['kinds'] == {token: 'spin'}, name
         assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
     for name in ['return_duplicate', 'return_ambiguous', 'return_mutated', 'return_escaped', 'return_loaded',
                  'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
                  'return_incomplete', 'return_unavailable', 'return_unknown_effect', 'return_unbound_member',
-                 'return_parameter_storage_caller', 'return_pointer_storage_caller']:
+                 'return_parameter_storage_caller', 'return_pointer_storage_caller',
+                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied']:
         assert not rows[name]['certificates'], name
     library = tmp_path/'return-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name in ['return_pair', 'return_member', 'return_nested', 'return_global', 'return_branch',
-                 'return_private_slot', 'return_second', 'return_cleanup', 'return_held_assumption']:
+                 'return_private_slot', 'return_second', 'return_cleanup', 'return_held_assumption',
+                 'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner']:
         admit(library, variants[name])
     for name in ['return_wrong', 'return_missing_assumption']:
         with pytest.raises(OSError, match='original caller context differs'):
             admit(library, variants[name])
     assert rows['return_recreated']['invalidated'] == ['arg:0->guard']
+    assert rows['conditional_recreated']['invalidated'] == ['arg:0->guard']
+    assert 'source resource storage overlaps' in rows['conditional_partial_overlap']['unresolved']
     with pytest.raises(OSError, match='invalid block context'):
         admit(library, variants['return_recreated'])
+    with pytest.raises(OSError, match='invalid block context'):
+        admit(library, variants['conditional_recreated'])
 
 
 def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
@@ -1163,8 +1186,8 @@ void exclude(struct raw_spinlock *p) {}
 struct lock_pair pair;
 union lock_union overlap;
 struct raw_spinlock *shared_return(void) { return &shared_guard; }
-struct raw_spinlock *local_return(void) { return &same_name; }
-void task_shared(void) { hold(shared_return()); drop(&shared_guard); }
+struct raw_spinlock *local_return(void) { return condition ? &same_name : &same_name; }
+void task_shared(void) { hold(condition ? shared_return() : shared_return()); drop(&shared_guard); }
 void task_private(void) { hold(&private_guard); drop(&private_guard); }
 void task_disjoint(void) { hold(&pair.second); drop(&pair.second); }
 void task_first(void) { hold(&pair.first); drop(&pair.first); }
@@ -1194,7 +1217,7 @@ const struct file_operations operations = { task_shared, task_private, task_disj
 ''', r'''
 #include "sharing.h"
 extern struct raw_spinlock shared_guard;
-int external_irq(int irq, void *data) { hold(&shared_guard); drop(&shared_guard); return 0; }
+int external_irq(int irq, void *data) { hold(condition ? &shared_guard : &shared_guard); drop(&shared_guard); return 0; }
 int local_irq(int irq, void *data) { hold(&same_name); drop(&same_name); return 0; }
 void register_second(void) { request_irq(4,external_irq,0,"external",0); request_irq(5,local_irq,0,"local",0); }
 ''', r'''

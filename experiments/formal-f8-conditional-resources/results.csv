@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence
+baseline-conditional-address,expected-unresolved-positive,2.05,results/verifier-f8-conditional-resources/before.log
+production-source-build,pass,,results/verifier-f8-conditional-resources/build-source.log
+production-effects-build,pass,,results/verifier-f8-conditional-resources/build-effects.log
+intermediate-unit,pass-before-condition-release-control,24.12,results/verifier-f8-conditional-resources/unit.log
+intermediate-kvm,host-completeness-precheck-failed-alias-guest-unexecuted,12.43,results/verifier-f8-conditional-resources/kvm.log
+final-focused-unit,pass,22.11,results/verifier-f8-conditional-resources/unit-final.log
+final-focused-kvm-metadata,pass,17.73,results/verifier-f8-conditional-resources/kvm-final.log

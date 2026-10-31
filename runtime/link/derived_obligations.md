@@ -100,6 +100,16 @@ through member selection; its field type cannot establish an allocation.
 A proved private caller binding can resolve the load before classification.
 Release/reacquire through mixed spellings still invalidates continuous
 protection. This is address identity, not a pointer lifetime or write grant.
+Conditional pointer expressions retain their typed condition and both arms.
+They identify one resource only when both arms already prove the same
+structural identity; copied objects, differing arms and unproved loads do not
+acquire an identity through their result type. Member selection still checks
+both arms for unbound pointer loads. Source calls and effects in the condition
+remain in the complete action graph, including lifetime invalidations.
+Storage observations retain a common root/extent only when both arms agree;
+partial overlap still cannot merge resource identities. The same source
+footprint and binder inspect the complete expression. This supplies neither
+general conditional-value relations nor new ownership or lifetime facts.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates

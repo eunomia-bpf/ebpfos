@@ -8,7 +8,7 @@ namespace J=llvm::json;
 inline J::Value scopedResource(const J::Value &v,const std::string &unit) {
  auto *o=v.getAsObject();if(!o)return J::Value(v);J::Object copy(*o);
  if(o->getString("root")=="global" && o->getBoolean("internal").value_or(false) && !o->getString("unit"))copy["unit"]=unit;
- for(auto key:{"base","operand"})if(auto *p=o->get(key))copy[key]=scopedResource(*p,unit);
+ for(auto key:{"base","operand","condition","true_value","false_value"})if(auto *p=o->get(key))copy[key]=scopedResource(*p,unit);
  return std::move(copy);
 }
 // These are Linux context classes, not lists of functions or objects. An
@@ -18,12 +18,14 @@ inline llvm::StringRef resourceKind(const J::Value &v) {
  // A symbolic borrowed load needs a proved private caller binding.
  // A selected field cannot turn an unbound borrowed pointer load into a
  // proved allocation. A private caller binding resolves the load first.
- for(auto *base=o;base;) {
+ std::vector<const J::Object *> pending{o};
+ while(!pending.empty()) {
+  auto *base=pending.back();pending.pop_back();
   auto root=base->getString("root");
   if(root=="slot_load")return "unresolved";
-  if(root=="member")base=base->getObject("base");
-  else if(root=="unary" && base->getString("operation")=="&")base=base->getObject("operand");
-  else break;
+  if(root=="member") {if(auto *part=base->getObject("base"))pending.push_back(part);}
+  else if(root=="unary" && base->getString("operation")=="&") {if(auto *part=base->getObject("operand"))pending.push_back(part);}
+  else if(root=="conditional")for(auto key:{"true_value","false_value"})if(auto *part=base->getObject(key))pending.push_back(part);
  }
  if(t && t->getInteger("pointer_depth").value_or(0)>1)return "unresolved";
  auto record=t?t->getString("record").value_or(""):llvm::StringRef{};
@@ -54,6 +56,12 @@ inline std::string resourceIdentity(const J::Value &value,const std::string &uni
   return "global:"+(o->getBoolean("internal").value_or(false)?o->getString("unit").value_or(unit).str()+":"+o->getString("source").value_or("").str()+":":"")+name->str();
  }
  auto part=[&](llvm::StringRef key){auto *v=o->get(key);return v?resourceIdentity(*v,unit):std::string{};};
+ if(root=="conditional") {
+  // A conditional pointer has one identity only when either selected arm
+  // already proves that same identity. A copied object is not storage.
+  auto *type=o->getObject("type");if(!type || !type->getBoolean("pointer").value_or(false))return {};
+  auto yes=part("true_value"),no=part("false_value");return !yes.empty() && yes==no?yes:"";
+ }
  if(root=="slot_load") {auto base=part("base");return base.empty()?"":"load("+base+")";}
  if(root=="member") {
   auto *type=o->getObject("type");
@@ -143,7 +151,7 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
   }
  }
  J::Object copy(*o);
- for(auto key:{"base","operand","left","right","index_value"})if(auto *part=o->get(key))
+ for(auto key:{"base","operand","left","right","index_value","condition","true_value","false_value"})if(auto *part=o->get(key))
   copy[key]=bindResource(*part,actuals,bindings,expanding,root=="unary" && operation=="&" && llvm::StringRef(key)=="operand");
  // Member access preserves the selected typed subobject: (*p).field is
  // p->field, and (&object)->field is object.field. Normalize after binding
@@ -177,6 +185,10 @@ inline ResourceStorage resourceStorage(const J::Value &v,const std::string &unit
  if(root=="argument" || root=="global")result.root=resourceIdentity(v,unit);
  else if(root=="unary" && o->getString("operation")=="&") {
   auto *part=o->get("operand");return part?resourceStorage(*part,unit):ResourceStorage{};
+ } else if(root=="conditional") {
+  auto *yes=o->get("true_value"),*no=o->get("false_value");if(!yes || !no)return {};
+  auto a=resourceStorage(*yes,unit),b=resourceStorage(*no,unit);
+  return !a.root.empty() && a.root==b.root && a.offset==b.offset && a.bits==b.bits?a:ResourceStorage{};
  } else if(root=="member") {
   auto *part=o->get("base");auto offset=o->getInteger("offset_bits");
   if(!part || !offset || *offset<0)return {};
