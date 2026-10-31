@@ -9,5 +9,24 @@
   "kernel_image": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage",
   "memory": "Job RSS sampled each second, including compiler descendants; shared pages can be counted in several processes.",
   "build": "/workspaces/UNITS-inputs/build",
-  "cache_policy": "Raw source units and terminal compilation outcomes, with backend receipts for cross-rung reuse; successful opt intermediates are not retained."
+  "cache_policy": "Raw source units and terminal compilation outcomes, with backend receipts for cross-rung reuse; successful opt intermediates are not retained.",
+  "source_groups": {
+    "minimal-lto": [
+      "/workspaces/IMAGE-inputs/01-minimal/linked-ir.bc"
+    ],
+    "minimal-startup": [
+      "/workspaces/rung1-inputs/01-minimal/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
+      "/workspaces/rung1-inputs/01-minimal/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+    ],
+    "network-lto": [
+      "/workspaces/IMAGE-inputs/02-network/linked-ir.bc"
+    ]
+  },
+  "workers": 16,
+  "backend_cpu": "v4",
+  "input_hashes": [
+    "results/units-20261031/input-sha256.txt",
+    "results/units-20261031/network-input-sha256.txt"
+  ],
+  "network_scope": "Reuse diagnostic intentionally stopped after demonstrating first-rung cache reuse; no completed network-build claim."
 }

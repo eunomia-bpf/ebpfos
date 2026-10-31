@@ -241,8 +241,13 @@ class TerminalCompilation(unittest.TestCase):
 
     def test_missing_or_damaged_outputs_and_transient_failures_are_not_reused(self):
         row = self.row(False)
-        for rc in [-9, 124]:
+        for rc in [-2, -9, -15, 124]:
             self.assertFalse(self.plan().save(row, None, None, self.logs(False, rc)))
+            plan = self.plan()
+            identity = plan.identity(row['input_ir_hash'], plan.prefixes[0])
+            self.cache.put(identity, dict(kind='function-compilation', row=row, outputs={},
+                                          origin='older interrupted producer'), self.logs(False, rc))
+            self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'retry'))
         plan = self.plan(); row = self.row()
         self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
         blob = self.cache.path('blobs', content(b'ELF body'), '.gz')
@@ -252,6 +257,25 @@ class TerminalCompilation(unittest.TestCase):
         self.assertEqual(gzip.decompress((self.root/'origin/invalid-cache-outputs'/content(b'ELF body')/'bytes.gz').read_bytes()), b'')
         blob.unlink()
         self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
+
+    def test_interrupted_commands_are_executed_again(self):
+        for rc in [-2, -9, -15, 124]:
+            with self.subTest(rc=rc):
+                calls = []
+                log = self.root/'interrupted.log.gz'
+                def interrupted(argv, output_log, env, timeout, input_bytes):
+                    calls.append(argv)
+                    Path(output_log).write_bytes(gzip.compress(
+                        (json.dumps(dict(rc=rc))+'\ninterrupted').encode()))
+                    return rc, 'interrupted'
+                recipe = dict(kind='test/compiler-interruption', observed_exit=rc)
+                self.cache.put(key(recipe), dict(rc=rc, outputs={}),
+                    {'log.gz': gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\ninterrupted')})
+                for _ in range(2):
+                    result = self.cache.command(recipe, ['compiler'], log,
+                        dict(unit=self.root/'absent.bc'), interrupted)
+                    self.assertEqual(result, (rc, 'interrupted'))
+                self.assertEqual(len(calls), 2)
 
     def test_settings_and_midrun_binary_changes_invalidate_results(self):
         plan = self.plan(); row = self.row()
