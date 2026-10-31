@@ -7,14 +7,16 @@ from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
 
 
-@pytest.mark.parametrize('network', [False, True])
-def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, network):
+@pytest.mark.parametrize('level', [1, 2, 3])
+def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
     # tinyconfig disables the enclosing menu. Requesting only VIRTIO_PCI
     # silently loses the transport while the leaf drivers remain enabled.
     fragments = [rung.ROOT/'configs/busybox-minimal.config',
                  rung.ROOT/'configs/aot-minimal.config']
-    if network:
+    if level >= 2:
         fragments.append(rung.ROOT/'configs/aot-network.config')
+    if level >= 3:
+        fragments.append(rung.ROOT/'configs/aot-filesystems.config')
     config = rung.configure(rung.ROOT/'kernel', tmp_path/'build', fragments)
     resolved = set(config.read_text().splitlines())
     for name in ('64BIT', 'LTO_CLANG_FULL', 'KALLSYMS', 'KALLSYMS_ALL', 'BINFMT_ELF', 'BLK_DEV_INITRD',
@@ -26,7 +28,10 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, network):
     assert 'CONFIG_ACPI_BATTERY=y' not in resolved
     assert 'CONFIG_ACPI_DEBUG=y' not in resolved
     for name in ('NET', 'INET', 'UNIX', 'NETDEVICES', 'NET_CORE', 'VIRTIO_NET'):
-        assert ('CONFIG_'+name+'=y' in resolved) == network, name
+        assert ('CONFIG_'+name+'=y' in resolved) == (level >= 2), name
+    for name in ('EXT4_FS', 'OVERLAY_FS'):
+        assert ('CONFIG_'+name+'=y' in resolved) == (level >= 3), name
+    assert {'CONFIG_PROC_FS=y', 'CONFIG_SYSFS=y', 'CONFIG_TMPFS=y'} <= resolved
 
 
 def test_rung_configures_tiny_before_ordered_fragments(tmp_path, monkeypatch):

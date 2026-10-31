@@ -1,0 +1,7 @@
+check,verdict,raw
+earlier native filesystem control,pass: filesystem stack operations,results/rung3-filesystems/before-kvm
+cumulative Kconfig focused unit,pass: boot/network/filesystem inheritance,results/rung3-filesystems/focused-unit.log
+matching native source capture,pass: image/object/IR/modules retained together,results/rung3-filesystems/native-capture.log
+native BusyBox/virtio/network,pass: both streams match prior native network reference,results/rung3-filesystems/native-control-kvm
+native filesystem operations,pass: both streams match prior filesystem native reference,results/rung3-filesystems/native-control-kvm
+supplied-rung handoff unit,pass: independent new rung stage paths,results/rung3-filesystems/handoff-unit.log

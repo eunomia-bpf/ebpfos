@@ -1,0 +1,36 @@
+# Cumulative filesystem rung native inputs
+
+## Question
+
+Does the filesystem rung retain the preceding network features and support ext4, overlayfs, procfs and sysfs with a matching native image and configured source capture?
+
+## Setup
+
+The existing `tools/aot/rung.py` composes tinyconfig with the BusyBox, AOT, network and new shared `configs/aot-filesystems.config` fragments. The filesystem fragment adds ext4 and overlayfs; the boot fragment already supplies procfs, sysfs and tmpfs. Real Kconfig tests cover the cumulative boot, network and filesystem variants, including Unix sockets in the latter variants.
+
+The retained Linux 7.1.8 source includes the published dynamic native-callee storage fix, as in the matching minimal and network inputs. The existing builder uses IMAGE's single KBuild directory and retains the native image, native object, optimized LTO IR and non-LTO modules together at `/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched`. This is the recorded retained source with published repairs, not a clean pinned snapshot. The compiler snapshot in config.json is supplied for MEASURE's later complete compilation; this native input test does not compile filesystem functions to eBPF.
+
+The guest uses the existing static BusyBox, virtio console, block and network devices. A separate read-only ext4 virtio block image contains the known file `oracle.txt`. The filesystem workload reads it, mounts a tmpfs overlay upper/work area, checks copy-up without changing the lower file, creates an upper file, removes the lower-visible file through a whiteout, and unmounts the stack. The workload also checks procfs and sysfs. No host filesystem is mounted and the canonical block inputs remain read-only.
+
+The earlier supplied filesystem image passes this filesystem-only workload, but its saved configuration lacks Unix sockets. The new cumulative image additionally runs the inherited BusyBox, virtio and network workload, including device packet exchange, loopback TCP and Unix-socket log delivery. The existing guest and workload-script helpers run this native input control. Output comparisons use the previous corrected native network reference for inherited cases, and the earlier native filesystem control for the filesystem case.
+
+## Results
+
+| Check | Result | Raw output |
+| --- | --- | --- |
+| Earlier filesystem native control | Ext4 and overlay operations, procfs and sysfs pass | `results/rung3-filesystems/before-kvm` |
+| Cumulative real Kconfig units | Requested features and their preceding rung features remain enabled | `results/rung3-filesystems/focused-unit.log` |
+| Matching native/source capture | Complete through ordinary Kbuild, with configured IR/modules retained | `results/rung3-filesystems/native-capture.log` |
+| Fresh native BusyBox and virtio | Both output streams match the preceding native reference | `results/rung3-filesystems/native-control-kvm/comparison.csv` |
+| Fresh native networking | Device traffic, TCP and Unix sockets pass; both streams match | `results/rung3-filesystems/native-control-kvm` |
+| Fresh native filesystem stack | Ext4 and overlay copy-up/removal pass; both streams match the filesystem reference | `results/rung3-filesystems/native-control-kvm` |
+
+## Limits
+
+This prepares a native input and workload. It establishes no AOT rung 3 execution, verifier admission or coverage result. The native functional references come from earlier configurations; the eventual AOT comparison must use this new capture's own native image. MEASURE owns complete source compilation and build-time verification through the supplied recipe. AOT boot comparisons remain ordered from rung 1, whose complete source image is still pending.
+
+The ext4 lower image is immutable and overlay changes live only in guest tmpfs. The control exercises ordinary copy-up and whiteout behavior, not every filesystem feature or failure mode. Raw earlier snapshots remain separate. Working link products are retired after the saved native/source capture and KVM control; the generated SDK and saved target objects remain available for later links.
+
+## Conclusion
+
+The shared filesystem fragment preserves the cumulative feature set, and the matching native/source capture passes the filesystem and inherited workload checks. It is ready for MEASURE's complete compilation and verification; later AOT boot acceptance remains open.
