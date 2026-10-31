@@ -1316,3 +1316,11 @@ Recorded 2026-10-31. REVIEW resumed on local-small from its last reviewed commit
 2026-10-31 operator to MEASURE:
 
 > UNITS finished (experiments/units/analysis.md). The source command now uses per-function units, CPU workers and the shared content cache /var/tmp/ebpfos-source-cache. A network reuse run with the final extractor reused 704 results from rung 1 at a 7.73 GiB peak. Use this path for the remaining rungs. If your current network compile was started on the old path, switch it, unless its receipt shows it is almost done.
+
+> 继续? 我觉得没必要整天跑 python 测试, 我重点要知道实际上的我们需要的功能咋样了? python 测试过多的重复的清理一下
+
+Recorded 2026-10-31.
+- The central full `make test` runs once a day instead of every hour.
+- The hourly report starts with whether each needed function works in KVM.
+- The TESTCLEAN temporary agent removes redundant and obsolete tests; the coordinator approves each group.
+
