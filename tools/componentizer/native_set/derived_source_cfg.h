@@ -495,7 +495,20 @@ struct SourceContextMarker {
 };
 
 inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers={}) {
- auto &c=f->getASTContext();CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;options.AddLifetime=true;
+ auto &c=f->getASTContext();J::Array extents;unsigned parameterIndex=0;
+ // Clang emits parameter VLA bounds at entry, but buildCFG(body) omits
+ // those evaluations. An adjusted pointer type can hide them: inspect the
+ // original declarator type, including nested arrays/pointers. Do not claim
+ // complete effects until those entry expressions have a faithful CFG.
+ for(auto *parameter:f->parameters()) {
+  auto original=parameter->getOriginalType();
+  if(original->isVariablyModifiedType())extents.push_back(J::Object{
+   {"index",parameterIndex},{"source",location(c,parameter->getLocation())},{"type",type(c,original)}});
+  ++parameterIndex;
+ }
+ if(!extents.empty())return J::Object{{"complete",false},
+  {"reason","parameter extent evaluation is absent from body CFG"},{"unmodeled_parameter_extents",std::move(extents)}};
+ CFG::BuildOptions options;options.setAllAlwaysAdd();options.AddImplicitDtors=true;options.AddLifetime=true;
  auto graph=CFG::buildCFG(f,f->getBody(),&c,options);
  if(!graph)return J::Object{{"complete",false},{"reason","source CFG unavailable"}};
  CFGDomTree dominance(graph.get());PointerValues pointers(f,*graph,dominance);

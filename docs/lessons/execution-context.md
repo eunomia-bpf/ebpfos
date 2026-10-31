@@ -121,6 +121,17 @@ are elements, while following lists or sets bound their storage. Missing
 special-protocol facts leave acquisition inheritance unresolved. KVM executes
 the inference and metadata application tools, not acquire/release bodies or
 new endpoint verifier admission.
+The [parameter-extent repair](../../experiments/formal-f8-vla-extents/analysis.md)
+finds a source completeness counterexample: Clang emits evaluated parameter
+VLA bounds into LLVM but its body CFG omits them. An entry-time IRQ disable or
+release can disappear, leaving metadata accepted by the common C checker.
+That baseline checker acceptance is not unsafe body execution. Inspect original
+parameter declarator types rather than adjusted pointer types, and withhold
+complete source certificates while their entry evaluations lack a faithful
+CFG. Keep the unresolved obligation through callers. Fixed/unevaluated bounds
+and local VLA CFG events remain distinct; type-dependent scalar loads alone
+still need a future parameter-entry model. Do not invent an effect order or
+assume a pure bound proves complete source coverage.
 The [evaluated-selection controls](../../experiments/formal-f8-evaluated-selections/analysis.md)
 distinguish value normalization from use classification. Clang already unwraps
 nondependent `_Generic` and `__builtin_choose_expr` values. The source local-use

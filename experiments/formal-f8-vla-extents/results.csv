@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+expanded_baseline_obligation_assertion,expected_false_completeness_failure,4.70,results/verifier-f8-vla-extents/before-final.log
+baseline_host_checker,omitted_irq_and_release_metadata_accepted,,results/verifier-f8-vla-extents/before-checker.json
+baseline_real_kvm_checker,omitted_parameter_irq_metadata_accepted,13.22,results/verifier-f8-vla-extents/kvm-before.log
+production_source_build,pass,,results/verifier-f8-vla-extents/build-source.log
+focused_source_context_units,pass,33.38,results/verifier-f8-vla-extents/unit-final.log
+final_real_kvm_metadata,pass,18.59,results/verifier-f8-vla-extents/kvm-final.log

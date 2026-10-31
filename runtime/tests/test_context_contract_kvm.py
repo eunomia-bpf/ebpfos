@@ -198,6 +198,7 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     assert not rows['pointer_slot']['certificates']
     assert not rows['loaded_member']['certificates']
     assert not rows['return_unbound_member']['certificates']
+    assert not rows['vla_release_caller']['certificates']
     assert not rows['selected_loaded']['certificates']
     assert not rows['conditional_unbound_member']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
@@ -343,6 +344,8 @@ def test_source_irq_transitions(request, tmp_path, source_irq_transitions):
 @pytest.mark.guest
 def test_source_irq_flag_reads(request, tmp_path, source_irq_flag_reads):
     _, rows, variants, rejected, _ = source_irq_flag_reads
+    for name in ['vla_parameter_caller', 'vla_pointer_caller', 'vla_nested_caller', 'vla_pure_caller']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
     assert rows['snapshot']['complete'] and variants
     for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_helper_restore',
                  'atomic_exchange_restore', 'atomic_compare_restore', 'c11_atomic_effect']:

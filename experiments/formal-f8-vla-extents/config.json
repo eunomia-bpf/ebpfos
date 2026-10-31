@@ -1,0 +1,46 @@
+{
+  "question": "Can source metadata claim complete function effects when Clang body CFG omits evaluated parameter VLA bounds?",
+  "raw": "results/verifier-f8-vla-extents",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-vla-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "compiler": "LLVM/Clang18; existing production source-package build, unchanged effects consumer.",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "baseline_kvm": "Existing IRQ fixture/checker accepts on-entry metadata with omitted parameter-bound IRQ disable; source/IRQ bodies never run. Release metadata baseline acceptance is a host C-checker diagnostic only.",
+  "scope": "Source incomplete-CFG/absence of certificates is a host assertion. KVM executes unchanged C metadata checker against available fixed/local-bound and preceding controls. No source/Native/BPF bodies or new verifier endpoint.",
+  "limits": "All original variably modified parameter types remain unmodeled, including pure variable bounds; entry-expression CFG/order/read effects are not implemented. Fixed/constant unevaluated sizes and existing local VLA CFG effects remain available.",
+  "measure_handoff": "No ranked class or central VERIFIER regression assigned; active network compilation remains MEASURE-owned.",
+  "storage": "Single build and in-place tool replacement; no extra build directory or raw result deleted.",
+  "baseline_evidence": [
+    "clang-cfg.log",
+    "clang.ll",
+    "before.log",
+    "before-final.log",
+    "before-checker.json",
+    "before-facts.json",
+    "before-parameter.ll",
+    "before-release.ll",
+    "kvm-before.log",
+    "kvm-before/"
+  ],
+  "baseline_limit": "before.log3.51s and expanded before-final.log4.70s stop at vla_parameter_assert expected incompleteness assertion; they do not validate all later negatives. Separate baseline host checker extraction and KVM validate the stated metadata acceptance.",
+  "intermediate_unit": "unit.log33.76s fails only an older missing-stability test indexing parameters on every CFG. Incomplete CFGs may omit it; test now tolerates absent data and still removes/checks the existing aliased function stability proof. Product unchanged before final rerun.",
+  "final_evidence": [
+    "build-source.log",
+    "unit-final.log",
+    "kvm-final.log",
+    "kvm-final/",
+    "final-facts.json"
+  ]
+}

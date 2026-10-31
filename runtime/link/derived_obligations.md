@@ -224,6 +224,14 @@ pointer value; a borrowed load has no resolved resource kind until a proved
 private caller binding supplies that value. Pointer parameters' copied slots
 and global pointer storage receive no private premise. This adds no storage
 or runtime operation.
+Parameter variable-array extents can execute before a function body, while
+Clang's body CFG omits their evaluation. The source reader checks each
+parameter's original declarator type, including adjusted/nested array and
+pointer forms. A variably modified parameter records an incomplete CFG and
+its typed extent obligation; its effects cannot be replaced by an apparently
+complete body-only certificate. Callers retain the existing unresolved-effect
+obligation. Fixed extents and unevaluated constant sizes retain ordinary body
+analysis; local VLA expressions keep their existing actual CFG events.
 Source pointer/scalar use classification follows only the chosen expression
 of a nondependent C generic selection or GNU choose expression. Its control
 and discarded alternatives are unevaluated, so they cannot mutate or expose

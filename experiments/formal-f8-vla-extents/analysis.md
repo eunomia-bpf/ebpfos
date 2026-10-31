@@ -1,0 +1,34 @@
+# Parameter extent effects are absent from body CFGs
+
+Question: can a complete body CFG establish complete source effects when a parameter's variable-array extent executes before the body?
+
+The focused counterexample shows that it cannot. Clang 18 emits a parameter bound's call into LLVM but omits that evaluation from the body CFG used by the source reader. `clang-cfg.log` and `clang.ll` compare local and parameter extents directly. The ordinary source fixture adds parameter bounds that disable IRQs before an enabled-IRQ assertion, including adjusted array, pointer-to-array and nested array forms. `before-parameter.ll` retains the actual CLI instructions. A second fixture releases a caller-held guard in a parameter bound; its apparently empty body loses that release in metadata, allowing the caller's later release to appear balanced. `before-release.ll` retains the actual release call. Unsafe bodies never execute.
+
+The old source summaries claim completeness and the unchanged host C checker accepts the affected callers' IRQ-on metadata, including the release counterexample. `before-checker.json` records those host verdicts. The baseline real KVM IRQ fixture also accepts the omitted-IRQ metadata on enabled entry, as recorded under `kvm-before/`. That guest runs the C metadata checker, not the parameter-bound CLI body. The release acceptance is a host diagnostic only. These are false source-correspondence/completeness claims; no verifier weakness or unsafe kernel execution is demonstrated.
+
+`before.log` stops at the first missing-incompleteness assertion after 3.51 s. The expanded fixture's `before-final.log` stops at the same parameter function after 4.70 s, before later assertions. Those failing tests do not by themselves validate every negative; the separate checker extraction and KVM run establish the stated metadata acceptance.
+
+The existing `derived_source_cfg.h` now checks every parameter's original declarator type. Adjusted pointer types cannot hide a variable extent, and Clang's variably-modified property also covers nested array/pointer forms. Such a parameter records an incomplete CFG with a typed extent obligation and an explicit reason that parameter evaluation is absent from the body CFG. Existing source-call composition retains the unresolved obligation in callers. It cannot replace that missing entry evaluation with an apparently complete body-only certificate.
+
+This deliberately leaves pure variable bounds unresolved too: their entry reads/evaluation still lack the required CFG representation. Fixed parameter extents and constant sizes such as `sizeof(saved_off())` retain ordinary body analysis; that operand is unevaluated. Local VLA expressions already have actual CFG events and keep them. Their IRQ-disabling effect still reaches the enabled assertion and rejects. This is a correction to metadata completeness, not a new function-selection mechanism: ordinary and observed LLVM remain equal, the executable function still compiles with its original parameter effects, and compiler/verifier/JIT behavior and tiers are unchanged. No new operation, module, pipeline, wrapper, depth limit or effect interpreter is introduced. Modeling parameter-entry CFGs and their evaluation order remains future work.
+
+Setup: LLVM/Clang 18 with the existing production `build-native-contexts` command and unchanged effects consumer, using one `/workspaces/VERIFIER-inputs/build` and replacing tools in place. Real x86-64 KVM uses retained Linux 7.1.8+ #5 `build/arch/x86/boot/bzImage`, SHA256 `0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306`; source/configuration limits remain those of the context-domain report. Fixture entry kind/sleepability and Native lock effects are controlled premises.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Expanded baseline obligation assertion | Expected false-completeness failure, 4.70 s | `before-final.log` |
+| Baseline host checker | Omitted IRQ and release metadata accepted | `before-checker.json`, `before-facts.json` |
+| Baseline real KVM checker | Omitted parameter IRQ metadata accepted, 13.22 s | `kvm-before.log`, `kvm-before/` |
+| Final production source package | Pass | `build-source.log` |
+| Final source/context units | Pass, 33.38 s | `unit-final.log` |
+| Final real KVM metadata controls | Pass, 18.59 s | `kvm-final.log`, `kvm-final/` |
+
+The initial `unit.log` fails after the producer repair because an older missing-stability test indexes `parameters` on every CFG. Incomplete CFGs may omit that data. The test now tolerates missing parameter lists while retaining its existing proof-removal assertion on the supported alias. The production change is unchanged before the successful final rerun. Final units check affected callees/callers have no certificate and retain fixed, unevaluated-size and local VLA controls. Guest-test assertions check certificate absence on the host before the guest runs available metadata.
+
+Raw output remains under `results/verifier-f8-vla-extents`. Baseline/final C, facts, types, certificates, ordinary/observed LLVM and guest checker sources/binaries remain under `/workspaces/VERIFIER-inputs/build/f8-vla-inputs`. The independent Clang CFG diagnostic source is retained with baseline inputs. `final-facts.json` extracts the producer's original-type obligations and resulting summaries. No extra lane build directory or raw result was deleted. All final focused checks completed before commit.
+
+Final KVM executes the unchanged C metadata checker only, including available fixed/local-bound and preceding IRQ/resource controls. Affected variable-parameter functions have no certificate; their absence is a host source assertion, not guest execution or verifier rejection of those functions. No source/Native/BPF extent, lock/release, IRQ, cleanup or assertion body, physical flags/CLI/STI, AOT code or new eBPF verifier endpoint executes. No kernel/gitlink, runtime checker, verifier/JIT, tier, budget or ordinary call-path change is made.
+
+Limits: faithful remaining Clang CFG/AST/value capture, source/Native contracts, private storage/alias binding and MC/codegen correspondence remain premises. Full parameter-entry evaluation is not implemented, including pure variable extents. This adds no bounds proof, write authority, root reference, token ownership, complete lifetime/F8 theorem or whole-image gain. Graph cost is unmeasured. No Lean run/new theorem, full suite, census, readback, audit or coverage measurement is claimed. MEASURE's current handoff has active network compilation and no assigned VERIFIER failure or ranked class; matching program-context parity remains MEASURE-owned.
+
+Conclusion: parameter effects omitted from Clang body CFGs can no longer receive complete source certificates. Their unresolved obligation survives calls while supported fixed and local-bound behavior remains visible.

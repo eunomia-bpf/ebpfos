@@ -952,6 +952,8 @@ void zero_partial(struct owner *unused) { hold(&(&partial)[0].whole); drop(&part
 extern int zero_opaque(void);
 void zero_effects(struct owner *p) { hold(&p[(zero_opaque(),0)].guard); drop(&p->guard); }
 void zero_copy(struct owner p) { hold(&(&p)[0].guard); drop(&p.guard); }
+void vla_release(int n,struct raw_spinlock *p,int a[(drop(p),n)]) { }
+void vla_release_caller(struct owner *p) { int a[1]; hold(&p->guard); vla_release(1,&p->guard,a); drop(&p->guard); }
 void selected_pair(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q, struct raw_spinlock *: q)); drop(q); }
 void chosen_pair(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(__builtin_choose_expr(1,q,&p->other)); drop(q); }
 void selected_control(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic((q=&p->other),struct raw_spinlock *: q)); drop(q); }
@@ -990,6 +992,7 @@ const struct file_operations operations = { aliased, chained, branched, loop_ali
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
 const struct file_operations zero_operations = { .a=zero_pair, .b=zero_reverse, .c=zero_alias, .d=zero_nested, .s=zero_global, .global_a=zero_wrong, .global_b=zero_duplicate, .global_c=zero_nonzero, .global_d=zero_unknown, .global_e=zero_mutated, .global_f=zero_partial, .global_g=zero_effects, .member_loaded=zero_loaded, .slot_unbound=zero_slot, .member_copy=zero_copy, .slot_second=zero_second, .slot_a=zero_caller };
+const struct file_operations vla_resource_operations = { .a=vla_release_caller };
 const struct file_operations selected_operations = { .a=selected_pair, .b=chosen_pair, .c=selected_control, .d=selected_unused, .s=chosen_unused, .global_a=selected_cleanup, .global_b=selected_nested, .global_c=selected_wrong, .global_d=selected_duplicate, .global_e=selected_mutated, .global_f=selected_escaped, .global_g=selected_recreated, .slot_a=selected_round_trip, .slot_b=selected_address_escape, .member_loaded=selected_loaded };
 const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .global_f=conditional_gnu_pointer, .global_g=statement_pointer, .member_loaded=conditional_unbound_member };
 ''')
@@ -1217,7 +1220,7 @@ def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts
     source = work/'aliases.source-facts.json'
     facts = json.loads(source.read_text())
     for row in facts:
-        for parameter in row['derived_cfg']['parameters']:
+        for parameter in row['derived_cfg'].get('parameters', []):
             parameter.pop('stable_pointer', None)
     legacy, output = work/'aliases-legacy.json', work/'aliases-legacy.derived.json'
     legacy.write_text(json.dumps(facts))
@@ -1637,6 +1640,19 @@ void switch_nested(void) { unsigned long flags=saved_off() & 512; switch(loop_co
 void switch_goto(void) { unsigned long flags=saved_off() & 512; if(loop_condition) goto forced; switch(flags) { case 512: asm volatile("sti" ::: "memory"); break; default: forced: lockdep_assert_irqs_enabled(); break; } }
 extern unsigned long switch_opaque_selector(void);
 void switch_opaque(void) { saved_off(); switch(switch_opaque_selector()) { case 512: asm volatile("sti" ::: "memory"); break; default: break; } }
+void vla_parameter_assert(int n,int a[(saved_off(),n)]) { lockdep_assert_irqs_enabled(); }
+void vla_pointer_assert(int n,int (*a)[(saved_off(),n)]) { lockdep_assert_irqs_enabled(); }
+void vla_nested_assert(int n,int a[1][(saved_off(),n)]) { lockdep_assert_irqs_enabled(); }
+void vla_pure_parameter(int n,int a[n]) { }
+void vla_parameter_caller(void) { int a[1]; vla_parameter_assert(1,a); }
+void vla_pointer_caller(void) { int a[1]; vla_pointer_assert(1,&a); }
+void vla_nested_caller(void) { int a[1][1]; vla_nested_assert(1,a); }
+void vla_pure_caller(void) { int a[1]; vla_pure_parameter(1,a); }
+void fixed_parameter(int a[1]) { lockdep_assert_irqs_enabled(); }
+void unevaluated_parameter(int a[sizeof(saved_off())]) { lockdep_assert_irqs_enabled(); }
+void fixed_parameter_caller(void) { int a[1]; fixed_parameter(a); }
+void unevaluated_parameter_caller(void) { int a[8]; unevaluated_parameter(a); }
+void local_vla_effect(void) { int a[(saved_off(),1)]; lockdep_assert_irqs_enabled(); }
 void selected_flags(void) { unsigned long flags=saved_off(); restore_value(_Generic(flags,unsigned long: flags)); }
 void chosen_flags(void) { unsigned long flags=saved_off(); restore_value(__builtin_choose_expr(1,flags,(flags=0))); }
 void selected_unevaluated(void) { unsigned count=0; unsigned long flags=saved_off(); long selected=_Generic(count++,unsigned: gnu_counted(&count,flags)); if(count==1) restore_value(selected); }
@@ -1862,6 +1878,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations vla_operations = { .a=vla_parameter_caller, .b=vla_pointer_caller, .c=vla_nested_caller, .d=vla_pure_caller, .f=fixed_parameter_caller, .g=unevaluated_parameter_caller, .h=local_vla_effect };
 const struct file_operations selection_operations = { .a=selected_flags, .b=chosen_flags, .c=selected_unevaluated, .d=selected_flag_sleep, .f=selected_flag_escape, .g=selected_flag_write };
 const struct file_operations hint_borrowed_operations = { .word=hint_borrowed };
 const struct file_operations hint_operations = { .a=hint_restore, .b=hint_unlikely, .c=hint_probability, .d=hint_nested, .f=hint_result, .g=hint_postfix, .h=hint_private, .i=hint_source_effect, .j=hint_counted, .k=hint_metadata_write, .l=hint_metadata_sleep, .m=hint_unknown, .n=hint_certain_unknown, .o=hint_sleep, .p=hint_plain_effect };
@@ -1899,6 +1916,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['vla_parameter_caller', 'vla_pointer_caller', 'vla_nested_caller', 'vla_pure_caller', 'fixed_parameter_caller', 'unevaluated_parameter_caller', 'local_vla_effect']
     names += ['selected_flags', 'chosen_flags', 'selected_unevaluated', 'selected_flag_sleep', 'selected_flag_escape', 'selected_flag_write']
     names += ['hint_borrowed']
     names += ['hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write', 'hint_metadata_sleep', 'hint_unknown', 'hint_certain_unknown', 'hint_sleep', 'hint_plain_effect', 'hint_cast_address']
@@ -1944,6 +1962,8 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label == 'local_vla_effect-on' or label == 'local_vla_effect-off' or label in ['vla_parameter_caller-off', 'vla_pointer_caller-off', 'vla_nested_caller-off', 'fixed_parameter_caller-off', 'unevaluated_parameter_caller-off']:
+            rejected[label] = 'interrupts must be enabled'
         elif label.startswith('selected_flag_write-'):
             rejected[label] = 'interrupts must be enabled'
         elif label.startswith('selected_flag_sleep-'):
@@ -2239,6 +2259,17 @@ def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):
     for row in document['functions']:
         if row['name'] in ['compound_field', 'arithmetic_field', 'increment_field', 'decrement_field']:
             assert {u['operation'] for u in users if u['function'] == row['id']} == {'load', 'store'}
+
+
+def test_variable_parameter_extents_do_not_claim_complete_body_cfg(source_irq_flag_reads, source_alias_contracts):
+    _, rows, _, _, _ = source_irq_flag_reads
+    for name in ['vla_parameter_assert', 'vla_pointer_assert', 'vla_nested_assert', 'vla_pure_parameter', 'vla_parameter_caller', 'vla_pointer_caller', 'vla_nested_caller', 'vla_pure_caller']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    for name in ['fixed_parameter_caller', 'unevaluated_parameter_caller', 'local_vla_effect']:
+        assert rows[name]['complete'] and rows[name]['certificates'], name
+    _, aliases, _ = source_alias_contracts
+    for name in ['vla_release', 'vla_release_caller']:
+        assert not aliases[name]['complete'] and not aliases[name]['certificates'], name
 
 
 def test_prediction_builtin_keeps_explicit_source_contracts(artifacts):
