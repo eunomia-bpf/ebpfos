@@ -37,3 +37,12 @@ report's IR row supplied no test evidence. Invoke the compiler runner's actual
 entry; the corrected run calls main and records its pass marker and negative
 controls. The original empty log remains, and the affected report/CSV/config
 state the correction. Unit and KVM checks were separate and remain valid.
+
+The [reference CFG run](../../experiments/formal-f8-reference-cfg/analysis.md)
+finds a later runner integration defect: explicit production-tool inputs pass,
+but the registered lit bundle lacks `native-context-contracts`, already called
+by the fixture's recorded-reference checks. The configured entry fails with
+FileNotFoundError. Add that existing tool to the bundle and execute the
+configured entry as well as the explicit retained-input path. The earlier
+explicit unit and real KVM inference/application checks remain valid within
+their stated scope; they did not establish that the default bundle was complete.

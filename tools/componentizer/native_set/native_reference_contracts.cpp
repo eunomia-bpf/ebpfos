@@ -23,16 +23,28 @@ constexpr unsigned Acquire = 1u, Release = 1u << 1, RetNull = 1u << 2,
 Function *forwardedReference(Function &function,bool acquire)
 {
  if (function.isDeclaration() || function.isVarArg() || function.isInterposable() ||
-     function.size() != 1 ||
      (acquire ? !function.getReturnType()->isPointerTy() : !function.getReturnType()->isVoidTy()) ||
      function.getCallingConv() != CallingConv::C) return nullptr;
  CallInst *call = nullptr;ReturnInst *ret = nullptr;
- for (auto &instruction : function.getEntryBlock()) {
-  if (isa<DbgInfoIntrinsic>(instruction)) continue;
-  if (auto *c = dyn_cast<CallInst>(&instruction);c && !call && !ret) call = c;
-  else if (auto *r = dyn_cast<ReturnInst>(&instruction);r && call && !ret) ret = r;
-  else return nullptr;
+ // An exact forwarding sequence may cross unconditional CFG edges. Follow
+ // the actual chain without a depth bound; cycles, conditional dispatch and
+ // every additional executable operation remain unproved.
+ std::set<BasicBlock *> visited;auto *block=&function.getEntryBlock();
+ while (visited.insert(block).second) {
+  BasicBlock *next=nullptr;
+  for (auto &instruction : *block) {
+   if (isa<DbgInfoIntrinsic>(instruction)) continue;
+   if (auto *c = dyn_cast<CallInst>(&instruction);c && !call && !ret) call = c;
+   else if (auto *r = dyn_cast<ReturnInst>(&instruction);r && call && !ret) ret = r;
+   else if (auto *branch = dyn_cast<BranchInst>(&instruction);branch && branch->isUnconditional())
+    next=branch->getSuccessor(0);
+   else return nullptr;
+  }
+  if (ret) break;
+  if (!next) return nullptr;
+  block=next;
  }
+ if (!ret || visited.size()!=function.size()) return nullptr;
  auto *callee = call ? call->getCalledFunction() : nullptr;
  if (!ret || (acquire ? ret->getReturnValue() != call : ret->getReturnValue() != nullptr) ||
      !callee || callee == &function ||

@@ -1,0 +1,7 @@
+check,verdict,seconds,evidence
+baseline_split_reference,expected_forwarding_witness_failure,,results/verifier-f8-reference-cfg/before.log
+configured_entry_before,expected_missing_existing_tool,,results/verifier-f8-reference-cfg/configured-before.log
+production_static_tools,pass,,results/verifier-f8-reference-cfg/build-static.log
+retained_input_unit,pass,0.33,results/verifier-f8-reference-cfg/unit-final.log
+registered_configured_unit,pass,7.26,results/verifier-f8-reference-cfg/configured-final.log
+real_kvm_inference_application_repeat,pass,9.83,results/verifier-f8-reference-cfg/kvm.log

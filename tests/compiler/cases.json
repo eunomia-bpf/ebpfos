@@ -12576,6 +12576,10 @@
           "native-reference-contracts": {
             "source": "native_set/native_reference_contracts.cpp",
             "plugin": false
+          },
+          "native-context-contracts": {
+            "source": "native_set/native_context_contracts.cpp",
+            "plugin": false
           }
         }
       },

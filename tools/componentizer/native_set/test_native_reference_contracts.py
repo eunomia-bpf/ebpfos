@@ -91,6 +91,16 @@ NOINLINE struct object *stock_acquire_target(unsigned key) { return native_acqui
 NOINLINE struct object *stock_acquire_special(unsigned key) { return native_acquire_special(key); }
 NOINLINE struct object *stock_acquire_unknown(unsigned key) { return native_acquire_unknown(key); }
 NOINLINE void stock_inner_shifted(struct object *p) { native_inner_shifted(p); }
+NOINLINE void native_flow_leaf(struct object *p) { __atomic_fetch_sub(&p->rcu_users,1,3); capture(p); }
+NOINLINE void native_flow_mid(struct object *p) { native_flow_leaf(p); }
+NOINLINE void stock_flow_release(struct object *p) { native_flow_mid(p); }
+NOINLINE struct object *native_flow_acquire(unsigned key) { return create(key); }
+NOINLINE struct object *native_flow_acquire_mid(unsigned key) { return native_flow_acquire(key); }
+NOINLINE struct object *stock_flow_acquire(unsigned key) { return native_flow_acquire_mid(key); }
+NOINLINE void native_flow_loop(struct object *p) { native_release(p); }
+NOINLINE void native_flow_conditional(struct object *p) { native_release(p); }
+NOINLINE void stock_flow_loop(struct object *p) { native_flow_loop(p); }
+NOINLINE void stock_flow_conditional(struct object *p) { native_flow_conditional(p); }
 NOINLINE void stock_release(struct object *p) { native_release(p); }
 NOINLINE void stock_extra(struct object *p) { marker(); native_extra(p); }
 NOINLINE void stock_shifted(struct object *p) { native_shifted(p+1); }
@@ -112,7 +122,7 @@ stock_contexts = dict(stock_effects=32, stock_rcu_effects=2048, stock_combined_e
                       stock_partial_context=2080, stock_unsupported=128, stock_acquire_sleep=32, stock_acquire_missing=32, stock_acquire_unknown=128)
 
 
-acquire_roots = {name for name in ['stock_acquire', 'stock_nonnull', 'stock_acquire_sleep',
+acquire_roots = {name for name in ['stock_acquire', 'stock_nonnull', 'stock_acquire_sleep', 'stock_flow_acquire',
     'stock_acquire_missing', 'stock_acquire_extra', 'stock_acquire_offset', 'stock_acquire_changed',
     'stock_acquire_ignored', 'stock_acquire_tagged', 'stock_acquire_returnattr', 'stock_acquire_opposite',
     'stock_acquire_opaque', 'stock_acquire_unknown', 'stock_acquire_wrongtype', 'stock_acquire_special', 'stock_acquire_target']}
@@ -139,6 +149,30 @@ def main():
     w.mkdir(parents=True, exist_ok=True)
     (w / 'family.c').write_text(source)
     run(['clang-18', '-O1', '-g', '-fvisibility=hidden', '-emit-llvm', '-c', w / 'family.c', '-o', w / 'native.bc'])
+    # Retain the compiler's instructions, attributes and debug/prototype data,
+    # splitting exact forwarding operations across explicit LLVM CFG edges.
+    # No synthetic reference body executes; these are inference inputs.
+    run(['llvm-dis-18', w/'native.bc', '-o', w/'native.ll'])
+    split_names = {'stock_flow_release', 'native_flow_mid', 'stock_flow_acquire',
+                   'native_flow_acquire_mid', 'stock_flow_loop', 'stock_flow_conditional',
+                   'stock_extra', 'stock_shifted', 'native_inner_shifted'}
+    rewritten = []; function = None; call_index = 0
+    for line in (w/'native.ll').read_text().splitlines():
+        if line.startswith('define '):
+            function = line.split('@',1)[1].split('(',1)[0]; call_index = 0
+        if function in split_names and ' call ' in line:
+            conditional = function == 'stock_flow_conditional'
+            call_label = 'forward.call.'+str(call_index); call_index += 1
+            rewritten += [('  br i1 true, label %'+call_label+', label %'+call_label) if conditional else
+                          '  br label %'+call_label, call_label+':']
+        if function in split_names and line.lstrip().startswith('ret '):
+            rewritten += ['  br label %forward.return', 'forward.return:']
+            if function == 'stock_flow_loop':
+                rewritten += ['  br label %forward.return', 'unreachable.return:']
+        rewritten.append(line)
+        if line == '}': function = None
+    (w/'native.ll').write_text('\n'.join(rewritten)+'\n')
+    run(['llvm-as-18', w/'native.ll', '-o', w/'native.bc'])
     run(['llc-18', '-filetype=obj', w / 'native.bc', '-o', w / 'native.o'])
     run([a.pahole, '-j1', '--btf_features=encode_force,var,global_var,optimized_func,consistent_func,decl_tag',
          '--btf_encode_detached=' + str(w / 'native.btf'), w / 'native.o'])
@@ -182,7 +216,7 @@ __asm__(".pushsection .BTF_ids,\"a\"\n"
     (w/'base.def').write_text(base)
     (w / 'contexts.json').write_text(json.dumps(dict(required_contexts=[dict(function='native_effects', require_sleepable=True)])))
     r = infer('inferred', w / 'base.def', w / 'contexts.json')
-    expected = {('stock_release','native_release'), ('stock_chain','native_chain_mid'),
+    expected = {('stock_flow_release','native_flow_mid'), ('stock_flow_release','native_flow_leaf'), ('stock_release','native_release'), ('stock_chain','native_chain_mid'),
                 ('stock_chain','native_chain_leaf'), ('stock_chain_alias','native_chain_mid'),
                 ('stock_inner_reserved','native_inner_reserved'),
                 ('stock_chain_alias','native_chain_leaf'), ('stock_inner_shifted','native_inner_shifted'),
@@ -191,7 +225,7 @@ __asm__(".pushsection .BTF_ids,\"a\"\n"
                 ('stock_sleep_chain','native_sleep_leaf')}
     check('exact forwarding release closes over each checked edge',
           {(x['stock_function'],x['native_function']) for x in r['witnesses'] if x['stock_flags'] & 2} == expected)
-    acquired = {('stock_acquire','native_acquire_mid'), ('stock_acquire','native_acquire'),
+    acquired = {('stock_flow_acquire','native_flow_acquire_mid'), ('stock_flow_acquire','native_flow_acquire'), ('stock_acquire','native_acquire_mid'), ('stock_acquire','native_acquire'),
                 ('stock_nonnull','native_nonnull'), ('stock_acquire_sleep','native_acquire_sleep')}
     check('exact acquired returns retain stock domain and nullable contract',
           {(x['stock_function'],x['native_function']) for x in r['witnesses'] if x['stock_flags'] & 1} == acquired)
@@ -219,12 +253,12 @@ __asm__(".pushsection .BTF_ids,\"a\"\n"
     check('inner argument-name contract stops inheritance',
           reasons.get('stock_inner_reserved') == 'source argument-name contracts differ' and
           next(row for row in r['unmodeled'] if row['stock_function'] == 'stock_inner_reserved')['forwarder'] == 'native_inner_reserved')
-    for name in ['stock_extra', 'stock_shifted', 'stock_tagged', 'stock_reserved', 'stock_missing_sleep', 'stock_missing_rcu', 'stock_partial_context', 'stock_unsupported', 'stock_wrongtype', 'stock_unregistered']:
+    for name in ['stock_flow_loop', 'stock_flow_conditional', 'stock_extra', 'stock_shifted', 'stock_tagged', 'stock_reserved', 'stock_missing_sleep', 'stock_missing_rcu', 'stock_partial_context', 'stock_unsupported', 'stock_wrongtype', 'stock_unregistered']:
         check(name + ' refuses', name in reasons)
     check('special roots and targets retain their verifier protocol',
           reasons['stock_acquire_special'] == 'verifier special return protocol unavailable or unmodeled' and
           reasons['stock_acquire_target'] == 'verifier special target protocol unmodeled')
-    for name in acquire_roots - {'stock_acquire', 'stock_nonnull', 'stock_acquire_sleep'}:
+    for name in acquire_roots - {'stock_acquire', 'stock_nonnull', 'stock_acquire_sleep', 'stock_flow_acquire'}:
         check(name + ' preserves acquired return barrier', name in reasons)
     for name in ['stock_missing_sleep', 'stock_missing_rcu', 'stock_partial_context']:
         check(name + ' preserves missing context barrier', reasons[name] == 'additional stock contexts absent from Native contract')

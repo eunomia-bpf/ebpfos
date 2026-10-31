@@ -248,6 +248,14 @@ discovered direct scalar users and their source resource/control protocol.
 The state-contract reader checks every matching emitted private copy after
 LLVM linking or specialization. It does not discharge arbitrary pointer
 aliases or whole-image lifetime.
+At the existing Native reference boundary, an exact stock forwarding body
+may cross an unconditional LLVM CFG chain. The shared reader follows that
+chain to one call and its direct return, with no depth limit. Cycles,
+conditional edges, unreachable blocks and added executable operations remain
+unproved. Every inherited edge still requires matching logical/physical BTF
+prototypes, argument and return contracts, stock reference-domain witnesses
+and already recorded context restrictions. This transports an existing stock
+contract; it does not infer a root reference or prove source object lifetime.
 Saved-token ownership, reference acquisition and more complex source expressions
 still need automatic derivation; the existing KVM fixture declares those
 resource facts and controlled entry scopes explicitly. Its Native probes check

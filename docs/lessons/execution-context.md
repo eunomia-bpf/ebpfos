@@ -121,6 +121,14 @@ are elements, while following lists or sets bound their storage. Missing
 special-protocol facts leave acquisition inheritance unresolved. KVM executes
 the inference and metadata application tools, not acquire/release bodies or
 new endpoint verifier admission.
+The [reference CFG controls](../../experiments/formal-f8-reference-cfg/analysis.md)
+keep the same exact sequence across unconditional LLVM blocks. A one-block
+shape is not a semantic requirement: follow the real branch chain to one
+call/return, while cycles, conditional dispatch, extra operations and unvisited
+blocks retain obligations. Preserve the per-edge BTF/argument/return/context
+checks and stock domain witness; a pure control-flow repair cannot grant
+ownership from a pointee type. KVM runs inference and metadata application,
+not the synthetic reference bodies or a new verifier endpoint.
 The [recorded-requirement integration](../../experiments/formal-f8-recorded-reference-requirements/analysis.md)
 closes a later metadata loss: source-context construction must retain existing
 `KF_ACQUIRE` and `KF_RET_NULL` requirements even under sleep-only or RCU-only

@@ -1,0 +1,34 @@
+{
+  "question": "Can exact stock reference forwarding cross an unconditional LLVM CFG chain while retaining all domain, prototype, argument, return and context obligations?",
+  "raw": "results/verifier-f8-reference-cfg",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-reference-cfg-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5; shared-source/configuration limits remain in the context-domain report. No kernel build/gitlink change.",
+  "compiler": "LLVM/Clang 18; existing production C++ source and flags; same reference/context/application tools statically linked in place for guest packaging.",
+  "btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "unit_entry": "tests.compiler.run_case.run:tools/componentizer/native_set/test_native_reference_contracts.py",
+  "configured_entry": "tests.compiler.run_case.configured:tools/componentizer/native_set/test_native_reference_contracts.py",
+  "kvm": "runtime/tests/test_native_memory_contracts_kvm.py::test_native_reference_contract_inference",
+  "environment": {
+    "NATIVE_REFERENCE_CONTRACT_INPUTS": "/workspaces/VERIFIER-inputs/build/f8-reference-cfg-inputs/final",
+    "NATIVE_REFERENCE_CONTRACT_TOOL": "/workspaces/VERIFIER-inputs/build/native-reference-contracts"
+  },
+  "final_evidence": [
+    "build-static.log",
+    "unit-final.log",
+    "configured-final.log",
+    "kvm.log",
+    "kvm/",
+    "final-facts.json"
+  ],
+  "intermediate_evidence": {
+    "before": "before.log stops at first release witness-set assertion; before-cause.json extracts acquire/release and negative unresolved reasons.",
+    "dynamic": "build.log/unit-dynamic.log precede static packaging; not final guest binaries.",
+    "configured_before": "configured-before.log fails because the registered test bundle lacked the already-used native-context-contracts tool."
+  },
+  "scope": "KVM executes production inference, source-context selection, metadata flag application and repeat. Synthetic reference bodies and new verifier endpoints never execute.",
+  "storage": "One lane build; tools replaced in place, previous superseded link scratch already removed. No extra build directory or raw results deleted.",
+  "measure_handoff": "Existing controller completed packaging and bindings; pool preparation remains active. No ranked class or regression assigned to VERIFIER; program-context parity remains MEASURE-owned."
+}
