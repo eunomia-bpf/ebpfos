@@ -738,6 +738,49 @@ int main(void) {
 
 
 @pytest.mark.guest
+def test_guest_constant_import_executes_original_initializer(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER')
+    if not supplied or not codegen or not compiler:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_CENSUS_COMPILER')
+    from tools.aot.test_source_imports import prepare_source_constant_import
+    from tests.toolchain import build
+    _, provider, providers, native_names, resolved = prepare_source_constant_import(tmp_path)
+    source_c, source = tmp_path/'root.c', tmp_path/'root-debug.ll'
+    source_c.write_text('extern const unsigned char literal[4] __attribute__((section(".ksyms")));\n'
+                        'long root(long x){return literal[2]+x;}\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-S', '-emit-llvm',
+                    source_c, '-o', source], check=True)
+    subprocess.run([build('../aot/source_imports.cpp'), source, resolved,
+                    providers, native_names], check=True)
+    original = tmp_path/'native.ll'
+    original.write_text(re.sub(r'^@literal = .*$',
+        '@literal = internal unnamed_addr constant [4 x i8] c"abcd"',
+        source.read_text().replace('target triple = "bpf"',
+            'target triple = "x86_64-pc-linux-gnu"'), flags=re.M))
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-O2', '-c', original, '-o', native], check=True)
+    optimized, load, obj = (tmp_path/n for n in ('optimized.bc', 'load.bc', 'program.o'))
+    # Ordinary LLVM folding consumes the recovered initializer. No fabricated
+    # native address, guest alias or run-time adapter supplies its value.
+    subprocess.run(['opt-18', '-passes=default<O2>', resolved, '-o', optimized], check=True)
+    subprocess.run([compiler, optimized, 'root', load], check=True)
+    subprocess.run([codegen, '-stack-size-section', '-filetype=obj', load, '-o', obj], check=True)
+    output = request.config.getoption('--guest-results')/'guest-source-constant'
+    output.mkdir(parents=True, exist_ok=True)
+    kernel = request.config.getoption('--kernel-image')
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='root', tier='auto')])
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern long root(long);\n'
+        'int main(void){for(long x=-43;x<57;x++)if(root(x)!=x+99)return 1;'
+        'puts("source constant agrees with original native initializer");return 0;}\n')
+
+
+@pytest.mark.guest
 def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen = os.environ.get('WK_NATIVE_CODEGEN')

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../componentizer/native_import_names.h"
+#include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Linker/Linker.h"
@@ -22,6 +23,52 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
   bool progress = true;
   while (progress) {
     progress = false;
+    SmallVector<std::string, 16> constants;
+    for (GlobalVariable &global : module->globals())
+      if (global.isDeclaration() && !global.use_empty() &&
+          providers.getString(global.getName()) &&
+          !attempted.count(global.getName().str()))
+        constants.push_back(global.getName().str());
+    for (auto &name : constants) {
+      attempted.insert(name);
+      auto *declaration = module->getGlobalVariable(name, true);
+      if (!declaration || !declaration->isDeclaration()) continue;
+      auto source = parseIRFile(*providers.getString(name), diagnostic, module->getContext());
+      if (!source) { diagnostic.print("AOT source constants", errs()); return false; }
+      auto *definition = source->getGlobalVariable(name, true);
+      // Only the original LLVM definition can permit another allocation.
+      // Named or mutable storage retains its ordinary native binding.
+      if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) continue;
+      // A constant provider supplies data, never native machine bodies or
+      // compiler flags governing such bodies. Preserve address-significant
+      // dependencies as declarations instead of copying their allocation.
+      for (Function &function : *source) function.deleteBody();
+      SmallVector<std::string, 16> copied;
+      for (GlobalVariable &global : source->globals()) {
+        if (!ebpfos::permitsConstantPoolCopy(global)) global.setInitializer(nullptr);
+        else {
+          copied.push_back(global.getName().str());
+          if (auto *pending = module->getGlobalVariable(global.getName(), true))
+            if (pending->isDeclaration()) pending->setSection(global.getSection());
+        }
+        global.setLinkage(GlobalValue::ExternalLinkage);
+        global.setComdat(nullptr);
+      }
+      if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+      if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
+        return false;
+      auto *resolved = module->getGlobalVariable(name, true);
+      if (!resolved || !resolved->hasInitializer()) return false;
+      for (auto &constant : copied)
+        if (auto *global = module->getGlobalVariable(constant, true))
+          if (global->hasInitializer()) {
+            global->setLinkage(GlobalValue::InternalLinkage);
+            global->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+          }
+      if (imported) *imported = true;
+      errs() << "linked source constant: " << name << '\n';
+      progress = true;
+    }
     SmallVector<std::string, 16> missing;
     for (Function &function : *module) {
       if (!function.isDeclaration() || function.isIntrinsic()) continue;

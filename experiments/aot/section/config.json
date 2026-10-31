@@ -396,7 +396,7 @@
   },
   "storage_cleanup": {
     "operator": "2026-10-30 disk pressure",
-    "input_archive": "/workspaces/SECTION-inputs/retained-source-inputs.tar.xz",
+    "input_archive": "results/section/retained-source-inputs.tar.xz.evidence.tar.gz",
     "source_logs_archive": "results/section/superseded-reemit-build-logs.tar.xz",
     "preserved": "Current native objects/images, source class, JIT manifest objects, constant sidecars and runtime-capture source inputs.",
     "retired": "Superseded reemitted object/LLVM batches, interrupted preparation, old AOT and export-guest images. Raw result directories retained."
@@ -614,7 +614,7 @@
     "unit": "results/section/dynamic-callee-import-unit.log",
     "kvm": "results/section/dynamic-callee-dispatcher-kvm",
     "kvm_scope": "Actual retained syscall dispatcher admits through the trusted tier and JIT exports on the rebuilt matching guest. This focused control does not execute syscalls through the exported body.",
-    "prior_inputs": "results/section/cohort-before-dynamic-callees.tar.gz",
+    "prior_inputs": "results/section/cohort-before-dynamic-callees.tar.gz.evidence.tar.gz",
     "retirement": "results/section/dynamic-callee-cache-retirement.log",
     "current_source_modules": "/workspaces/SECTION-inputs/source-modules.json",
     "current_cut_modules": "/workspaces/SECTION-inputs/changed-source/cut-modules.json",
@@ -627,7 +627,7 @@
     "source_retirement": "results/section/dynamic-callee-source-retirement.log",
     "package": "results/section/dynamic-callee-source-package.log",
     "prepared_scratch": "/var/tmp/section-dynamic-callee-prepared",
-    "historical_archive_location": "Canonical results path links to /var/tmp/section-retired-cohort/cohort-before-dynamic-callees.tar.gz; retained intact after workspace disk pressure.",
+    "historical_archive_location": "Superseded build/input cache retired at operator request. Non-cache logs, source diagnostics and metadata remain in the evidence archive; current canonical source inputs remain retained separately.",
     "package_result": "Complete. Actual preparation status prepared only; constant pools and current guest bindings completed.",
     "compiler_diagnostics": "results/section/dynamic-callee-compiler-diagnostics.tar.gz",
     "compiler_diagnostics_retirement": "results/section/dynamic-callee-compiler-diagnostics-retained.log",
@@ -702,6 +702,35 @@
     "guest_names": "/workspaces/SECTION-inputs/export-guest-native-functions.txt",
     "unit": "results/section/guest-source-closure-unit-pass.log",
     "kvm": "results/section/guest-source-closure-kvm",
-    "full_refresh": "results/section/guest-native-import-source-refresh.log"
+    "full_refresh": "results/section/guest-native-import-source-refresh.log",
+    "guest_names_scope": "Actual guest BTF and ELF function definitions; source-prototype imports can resolve ELF-only native definitions.",
+    "retry": "results/section/guest-import-native-symbol-scope.log",
+    "binding": "results/section/guest-import-rebinding.log",
+    "constant_providers": {
+      "module": "tools/aot/source_imports.h",
+      "source": "/workspaces/SECTION-inputs/native-opt.bc",
+      "retained_library": "/var/tmp/section-raw-sections-prepared/source-constants.bc",
+      "source_permission": "Existing permitsConstantPoolCopy: initialized immutable LLVM definition with global unnamed_addr. Named or mutable dependencies remain native declarations.",
+      "unit": "results/section/guest-source-constant-unit-complete.log",
+      "kvm": "results/section/guest-source-constant-kvm-complete",
+      "kvm_limit": "Actual LLVM folds a fixed read from the imported initializer before JIT export, link and native/AOT execution. This focused control does not exercise a dynamic pool read.",
+      "full_refresh": "results/section/guest-source-constant-refresh.log",
+      "previous_export": "results/section/guest-closed-source-export",
+      "retained_failures": [
+        "results/section/source-constant-library.log",
+        "results/section/guest-source-constant-kvm.log",
+        "results/section/guest-source-constant-kvm-final.log",
+        "results/section/guest-source-constant-kvm-debug.log"
+      ],
+      "library_preparation": "Upstream llvm-extract removes every function body and alias; opt --strip-debug retains source global names and copy permissions. The importer supplies data only and preserves address-significant dependencies as declarations."
+    }
+  },
+  "operator_cache_retirement": {
+    "receipt": "results/section/operator-cache-retirement.log",
+    "retained_diagnostics": [
+      "results/section/cohort-before-dynamic-callees.tar.gz.evidence.tar.gz",
+      "results/section/retained-source-inputs.tar.xz.evidence.tar.gz"
+    ],
+    "scope": "Superseded compiler/input archives and finished exporter link intermediates only; current native oracle, exporter guest, canonical IR/prepared inputs, source diagnostics and raw KVM outputs retained."
   }
 }
