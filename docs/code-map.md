@@ -2619,7 +2619,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_report.py | [tools/aot/test_report.py](../tools/aot/test_report.py) | An intermediate tracing-model refusal must not hide the actual load error. |
 | test_result_driver.cpp | [tools/aot/test_result_driver.cpp](../tools/aot/test_result_driver.cpp) | Check result driver in aot. |
 | test_results.py | [tools/aot/test_results.py](../tools/aot/test_results.py) | Native callers and compiled callers share the original aggregate result ABI. |
-| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check rung configuration and real compile/load recipes, per-rung AOT workloads, full configured relinking and native/AOT timings through the existing function_check KVM selection. |
+| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Separate per-rung production unit compile/KVM load checks from production AOT build/boot comparisons; keep both selected by function_check. |
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |

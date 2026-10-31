@@ -57,6 +57,28 @@ milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
 ## Function checks
 
+Current operator priority is compiled-body loading and AOT boot matching, rung 1
+first, then rung 2 and upward. Run only those checks until both pass for a rung;
+other smoke checks and the approved unit cleanup wait. Check A ends after the
+production compile/load/export commands. Check B runs the existing production
+AOT builder and then compares that rung's native/AOT workloads. Its result no
+longer determines check A's result. The source recipes use the UNITS compiler
+and `/var/tmp/ebpfos-source-cache`; completed source products are retained.
+
+For rung 1, select each check through the existing marker and Make target:
+
+```sh
+PYTEST_ADDOPTS='-m function_check -k "rung_source_compiles_and_loads and 1"' \
+make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
+PYTEST_ADDOPTS='-m function_check -k "rung_aot_boot_matches_native and 1"' \
+make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
+```
+
+Use the prepared Python environment with `PYTHON` when needed. Advance to the
+next rung only after both results pass, replacing `1` with that rung number.
+The per-rung status and actual errors are in
+`/workspaces/.agent-state/full-test/functions.md`.
+
 Select the real-image checks with the `function_check` marker through the
 existing runner. The shared function-check input configuration is
 [experiments/testclean/config.json](../experiments/testclean/config.json).
@@ -80,10 +102,10 @@ do not replace a missing rung with another configuration.
 
 | Function | Marked KVM test | What it checks |
 |---|---|---|
-| Compile per rung | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | Runs the supplied production compile/preparation commands, then the existing native/linked workload comparison. Each recipe must consume its new compilation's objects. Absent recipes or outputs fail explicitly. |
+| Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | Runs the production unit compile/cache, preparation and real KVM load/export commands on that rung's current objects. Absent recipes or outputs fail explicitly. AOT boot has its own result. |
 | Native call boundary | `tools/componentizer/tests/native_abi/test_stack_link_guest.py::test_stack_link` | Production C/BTF compilation, normal component loads and direct entry publication; native, component and callx argument/result execution, plus load-only invalid-contract controls. Configure `tools/componentizer/tests/native_abi` with the existing `--work`, `--image`, `--kernel-build`, `--codegen`, `--pahole` and `--direct-entry` inputs recorded in the [call-boundary experiment](../experiments/verifier-call-boundary/config.json). Unproved field-only live variadic tails still use trusted execution. |
 | Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | Production source extraction, lowering and code generation; a rejected untagged program and an accepted tagged program; verified execution equals native execution. This is a finite source-protocol control. |
-| AOT boot per rung | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Each rung's own BusyBox, console, block, network and configured subsystem workloads match its native image. Missing images fail. |
+| AOT boot per rung (B) | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Builds the AOT image from that rung's exported compiled bodies through the existing production builder, then compares its own BusyBox, console, block, network and configured workloads with native. Missing exports or images fail. |
 | Full-configuration AOT link | `tools/aot/test_rung.py::test_full_configuration_aot_boot` | Runs the production AOT builder in TEST's prepared Kbuild directory, including linking, objtool, BTF and boot compression, then boots that fresh image and compares BusyBox output with the matched native image. |
 | Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | Publishes the prepared compiled source bodies in a running native kernel, compares workload output and checks every transaction entry restores. |
 | Live replacement and rollback | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]` and `[aot-view]` | Keeps a source-probe worker active through publication and rollback, inside the selected cgroup for view modes. Entry bytes recorded in each phase prove that this continuing worker sees the original, replacement and restored entries; every returned result and BusyBox/virtio output must match. `[runtime-view]` checks the native-image path. |

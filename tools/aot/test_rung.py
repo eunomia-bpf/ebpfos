@@ -51,7 +51,6 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
         command = [argument.replace('{work}', str(work)).replace('{raw}', str(raw))
                    for argument in command]
         run_step(raw, str(index), command)
-    test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level)
 
 
 @pytest.mark.function_check
@@ -60,6 +59,11 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
 def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
     case = config['rungs'][str(level)]
+    raw = output/('link-'+case['name'])
+    raw.mkdir(parents=True, exist_ok=True)
+    for index, command in enumerate(case.get('aot_build', [])):
+        command = [argument.replace('{raw}', str(raw.resolve())) for argument in command]
+        run_step(raw, str(index), command)
     recipe = json.loads(Path(case['config']).read_text())
     if case.get('aot_image'):
         recipe['aot_image'] = case['aot_image']
@@ -128,7 +132,8 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
     resolved = set(config.read_text().splitlines())
     for name in ('64BIT', 'LTO_CLANG_FULL', 'KALLSYMS', 'KALLSYMS_ALL', 'BINFMT_ELF', 'BLK_DEV_INITRD',
                  'PRINTK', 'TTY', 'VIRTIO_PCI', 'VIRTIO_CONSOLE', 'VIRTIO_BLK',
-                 'BPF_EVENTS', 'KPROBE_EVENTS', 'MODULES'):
+                 'BPF_EVENTS', 'KPROBE_EVENTS', 'MODULES',
+                 'EBPFOS_ENTRY_LINK', 'STACKTRACE', 'UNWINDER_ORC'):
         assert 'CONFIG_'+name+'=y' in resolved, name
     # Opening ACPI for virtual CPU discovery must not select its ordinary
     # optional hardware drivers or debug output.
@@ -148,7 +153,8 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
     work = tmp_path/'build'
     config = tmp_path/'config.json'
     runtime = tmp_path/'runtime.json'
-    runtime.write_text(json.dumps({'inputs': str(tmp_path), 'aot_image': str(work/'compiled')}))
+    image = tmp_path/'image'
+    runtime.write_text(json.dumps({'inputs': str(tmp_path), 'aot_image': str(image)}))
     config.write_text(json.dumps({'rungs': {'1': {'name': 'fixture', 'config': str(runtime), 'compile_and_load': {
         'commands': [
             [sys.executable, '-c',
@@ -156,15 +162,25 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
              '{work}/compiled'],
             [sys.executable, '-c',
              'from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text())',
-             '{work}/compiled']]}}}}))
+             '{work}/compiled']]}, 'aot_build': [[sys.executable, '-c',
+             'from pathlib import Path; import sys; Path(sys.argv[2]).write_bytes(Path(sys.argv[1]).read_bytes())',
+             str(work/'compiled'), str(image)]]}}}))
+    boots = []
     def consume(recipe, raw, scratch):
+        boots.append(recipe)
         assert Path(recipe['aot_image']).read_text() == 'fresh'
         prepared = raw.parent/'compile-fixture'
         assert (prepared/'1.log').read_text().strip() == 'fresh'
         assert json.loads((prepared/'0-status.json').read_text())['returncode'] == 0
+        assert json.loads((raw.parent/'link-fixture/0-status.json').read_text())['returncode'] == 0
     monkeypatch.setattr(boot, 'run', consume)
     test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
                                                '--out', str(tmp_path/'raw')], 1)
+    assert not boots
+    assert not image.exists()
+    test_rung_aot_boot_matches_native(tmp_path, ['--config', str(config),
+                                              '--out', str(tmp_path/'raw')], 1)
+    assert len(boots) == 1
 
 
 @pytest.mark.parametrize('timed', [False, True])

@@ -11,19 +11,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/rung1-inputs/01-minimal-dynamic-matched/linked-ir.bc",
             "--source",
             "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -88,34 +88,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/01-minimal",
-            "--config",
-            "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/01-minimal/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched",
         "image_inputs": "/workspaces/TEST-inputs/rungs/01-minimal"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/01-minimal/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/01-minimal/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/01-minimal",
+          "--config",
+          "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/01-minimal/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     },
     "2": {
       "name": "02-network",
@@ -128,19 +130,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/rung1-inputs/02-network-dynamic-matched/linked-ir.bc",
             "--source",
             "/workspaces/rung1-inputs/02-network-dynamic-matched/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/rung1-inputs/02-network-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/rung1-inputs/02-network-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -205,34 +207,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/02-network",
-            "--config",
-            "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/02-network/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/IMAGE-inputs/02-network-dynamic-matched",
         "image_inputs": "/workspaces/TEST-inputs/rungs/02-network"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/02-network/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/02-network/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/02-network",
+          "--config",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/02-network/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     },
     "3": {
       "name": "03-filesystems",
@@ -245,19 +249,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/rung1-inputs/03-filesystems-dynamic-matched/linked-ir.bc",
             "--source",
             "/workspaces/rung1-inputs/03-filesystems-dynamic-matched/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/rung1-inputs/03-filesystems-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/rung1-inputs/03-filesystems-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -322,34 +326,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/03-filesystems",
-            "--config",
-            "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/03-filesystems/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
         "image_inputs": "/workspaces/TEST-inputs/rungs/03-filesystems"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/03-filesystems/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/03-filesystems/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/03-filesystems",
+          "--config",
+          "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/03-filesystems/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     },
     "4": {
       "name": "04-isolation",
@@ -362,19 +368,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/linked-ir.bc",
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -439,34 +445,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/04-isolation",
-            "--config",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/04-isolation/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
         "image_inputs": "/workspaces/TEST-inputs/rungs/04-isolation"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/04-isolation/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/04-isolation/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/04-isolation",
+          "--config",
+          "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/04-isolation/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     },
     "5": {
       "name": "05-bpf",
@@ -479,19 +487,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/linked-ir.bc",
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -556,34 +564,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/05-bpf",
-            "--config",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/05-bpf/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
         "image_inputs": "/workspaces/TEST-inputs/rungs/05-bpf"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/05-bpf/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/05-bpf/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/05-bpf",
+          "--config",
+          "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/05-bpf/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     },
     "6": {
       "name": "06-full",
@@ -596,19 +606,19 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+            "/workspaces/UNITS-inputs/compiler",
             "--native",
             "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
             "--output",
             "{work}/compiled",
-            "--jobs",
-            "2",
             "--source",
             "/workspaces/measure-inputs/staged-rungs/06-full/linked-ir.bc",
             "--source",
             "/workspaces/measure-inputs/staged-rungs/06-full/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
             "--source",
-            "/workspaces/measure-inputs/staged-rungs/06-full/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+            "/workspaces/measure-inputs/staged-rungs/06-full/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
+            "--cache",
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -673,34 +683,36 @@
             "2048",
             "--timeout-seconds",
             "1200"
-          ],
-          [
-            "/workspaces/.agent-state/full-test/venv/bin/python",
-            "-m",
-            "tools.aot.build",
-            "--kernel-source",
-            "/workspaces/aotinit-inputs/source",
-            "--work",
-            "/workspaces/TEST-inputs/build",
-            "--inputs",
-            "/workspaces/TEST-inputs/rungs/06-full",
-            "--config",
-            "/workspaces/measure-inputs/staged-rungs/06-full/kernel.config",
-            "--manifest",
-            "/workspaces/TEST-inputs/rungs/06-full/full-export/manifest.json",
-            "--link-only",
-            "--function-pass",
-            "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
-            "--pahole",
-            "/workspaces/IMAGE-inputs/pahole",
-            "--jobs",
-            "2"
           ]
         ],
         "native_inputs": "/workspaces/measure-inputs/staged-rungs/06-full",
         "image_inputs": "/workspaces/TEST-inputs/rungs/06-full"
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/06-full/aot.bzImage"
+      "aot_image": "/workspaces/TEST-inputs/rungs/06-full/aot.bzImage",
+      "aot_build": [
+        [
+          "/workspaces/.agent-state/full-test/venv/bin/python",
+          "-m",
+          "tools.aot.build",
+          "--kernel-source",
+          "/workspaces/aotinit-inputs/source",
+          "--work",
+          "/workspaces/TEST-inputs/build",
+          "--inputs",
+          "/workspaces/TEST-inputs/rungs/06-full",
+          "--config",
+          "/workspaces/measure-inputs/staged-rungs/06-full/kernel.config",
+          "--manifest",
+          "/workspaces/TEST-inputs/rungs/06-full/full-export/manifest.json",
+          "--link-only",
+          "--function-pass",
+          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
+          "--pahole",
+          "/workspaces/IMAGE-inputs/pahole",
+          "--jobs",
+          "2"
+        ]
+      ]
     }
   },
   "full_configuration": {

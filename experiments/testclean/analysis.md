@@ -1,5 +1,10 @@
 # Real function checks and host-test cleanup
 
+**Current priority.** The operator now puts per-rung compiled-body KVM loading
+(A) and AOT boot/native matching (B) first, rung 1 before higher rungs. Other
+smoke work and the approved 270-test cleanup wait. No host tests have been
+deleted. The current A/B status is `/workspaces/.agent-state/full-test/functions.md`.
+
 **Question.** Do the eight requested design functions work on real images and
 workloads, and which host tests are needed to guard their mechanisms within
 the operator's limit of 300 pytest items plus lit cases?
@@ -601,3 +606,38 @@ The review copy matches `keep.csv`, and the candidate remains the single
 `TESTCLEAN-KEEP` row. Approval is still empty, so actual tests and the
 pre-cleanup suite are unchanged. No whole-suite verdict is claimed while that
 run is active.
+
+
+**Question.** Can a rung's compile/load result be reported separately from its
+AOT build/boot result, while consuming the same compiled outputs and shared cache?
+
+**Setup.** The existing `test_rung_source_compiles_and_loads` previously called
+the boot check after every recipe command, so a build/boot failure also failed
+A. The existing module now ends A after production compilation, preparation
+and KVM load/export. B runs the same production image-build command and then
+the existing matched native/AOT workload comparison. No new runner or build
+pipeline is added. Future source recipes name `/workspaces/UNITS-inputs/compiler`
+and `/var/tmp/ebpfos-source-cache`, using CPU-affinity workers. The completed
+rung-1 compilation and in-flight outputs are retained rather than replayed.
+
+| Check | Result |
+|---|---|
+| Existing orchestration unit | Pass: A consumes fresh command output without invoking boot; B builds from that output before its comparison. |
+| Existing marker selection | Rung-1 A and B each collect their own single case through the existing Make/pytest marker. |
+| Original matching rung-1 source object | Real trusted load succeeds; production AOT export fails ENOENT. Exact input/reproduction is retained under `results/test-20261031T234630Z/`. |
+| Generic JIT repair, VERIFIER `39b8f604ff` | The same retained source object exports on repaired diagnostic kernel #47. See the [self-reference report](../aot/a3d/rung1/self-reference/analysis.md). |
+
+The translated failure retains `BPF_PSEUDO_FUNC` with a relative self-reference;
+the original object records the function-address relocation. The published
+repair uses the stock subprogram fixup for singleton entries with that operand.
+No function-specific bypass, error masking or verifier relaxation is introduced.
+
+**Limits.** The #47 diagnostic is not the matching #32 rung cohort. A still
+requires the complete matching load/export and B still requires its actual
+full-source AOT boot. Successful subset loads and earlier startup smoke images
+are not substituted. The updated command split has focused orchestration
+validation; complete A/B results remain pending the matching-image repair.
+
+**Conclusion.** The two required results now have separate tests and retained
+inputs, with the UNITS cache selected for future source work. The next task is
+the matching rung-1 JIT/export repair and full-source AOT boot; higher rungs wait.
