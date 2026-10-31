@@ -5,6 +5,8 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/DebugInfoMetadata.h"
+#include "../../../kernel/kernel/ebpfos/function_layout.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
@@ -49,6 +51,22 @@ inline unsigned lowerNativeVaLists(llvm::Module &module) {
     if (!function.isDeclaration() && function.isVarArg() &&
         nativeVaListsUseGPRs(function)) {
       function.addFnAttr("bpf-native-varargs", "sysv-gpr");
+      unsigned required=0;bool ambiguous=false;
+      auto *scope=function.getSubprogram();
+      auto *annotations=scope?llvm::dyn_cast_or_null<llvm::MDNode>(scope->getRawAnnotations()):nullptr;
+      if(annotations)for(const auto &entry:annotations->operands()) {
+        auto *pair=llvm::dyn_cast_or_null<llvm::MDNode>(entry.get());
+        if(!pair || pair->getNumOperands()!=2)continue;
+        auto *key=llvm::dyn_cast<llvm::MDString>(pair->getOperand(0));
+        auto *value=llvm::dyn_cast<llvm::MDString>(pair->getOperand(1));
+        if(!key || !value || key->getString()!="btf_decl_tag")continue;
+        unsigned count=cell_variadic_scalar_tail_tag(value->getString().str().c_str());
+        if(!count)continue;
+        if(required || count==~0U)ambiguous=true;
+        required=count;
+      }
+      if(required && !ambiguous)
+        function.addFnAttr("bpf-native-vararg-count",std::to_string(required));
       ++descriptions;
     }
     for (llvm::Instruction &instruction : llvm::instructions(function))

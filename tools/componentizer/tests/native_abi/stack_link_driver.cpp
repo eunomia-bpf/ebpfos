@@ -170,6 +170,17 @@ static unsigned unused_tail_binding_check(const char *path,const char *directory
   if(!entry||!tag_id||spelling<0){bpf_object__close(object);std::fclose(csv);return 1;}
   const_cast<btf_type *>(btf__type_by_id(types,tag_id))->name_off=spelling;
   if(mode) {
+   // Keep a stronger synthetic prefix's declared incoming area consistent,
+   // so the cold contract comparison, not a frame mismatch, rejects it.
+   if(mode==2)for(unsigned id=1;id<btf__type_cnt(types);++id) {
+    auto *tag=btf__type_by_id(types,id);
+    if(!btf_is_decl_tag(tag)||tag->type!=unsigned(function))continue;
+    unsigned incoming,outgoing,local,alignment;
+    if(std::sscanf(btf__name_by_offset(types,tag->name_off),"bpf:stack-args:%u:%u:%u:%u",&incoming,&outgoing,&local,&alignment)!=4)continue;
+    std::string frame="bpf:stack-args:"+std::to_string(incoming+8)+":"+std::to_string(outgoing)+":"+std::to_string(local)+":"+std::to_string(alignment);
+    int name=btf__add_str(types,frame.c_str());if(name<0)return 1;
+    const_cast<btf_type *>(btf__type_by_id(types,id))->name_off=name;
+   }
    // An isolated constant body makes the cold type check reachable in both
    // tiers without granting or executing an anonymous-input read.
    // Preserve the instruction extent so existing BTF line offsets remain

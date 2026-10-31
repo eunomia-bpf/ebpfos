@@ -137,8 +137,11 @@ def test_stack_link(guest_arguments):
     if args.direct_entry:
         for row in rows:
             live_tail = row['program'] in ('variadic_gp', 'variadic_stack')
-            assert row['entry_tier'] == ('trusted' if live_tail else 'verified')
-            assert (int(row['normal_load_rc']) != 0) == (live_tail)
+            assert row['entry_tier'] == 'verified'
+            assert int(row['normal_load_rc']) == 0
+            if live_tail:
+                assert row['caller_tier']=='verified'
+                assert row['callx_tier']=='trusted'
             if row['program'] in ('empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
             if row['program']=='variadic_unused':

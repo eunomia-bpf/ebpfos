@@ -58,3 +58,58 @@ int main(void) {
                     '-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
                     source,library,'-lelf','-lz','-lzstd','-o',executable],check=True)
     subprocess.run([executable],check=True)
+
+
+def test_native_scalar_tail_layout(tmp_path):
+    header=(ROOT/'kernel/include/linux/bpf_native_abi.h').read_text()
+    types=header[header.index('enum bpf_native_class'):header.index('struct bpf_native_arg bpf_native_tail_arg(')]
+    source=(ROOT/'kernel/kernel/bpf/native_abi.h').read_text()
+    functions=definition(source,'struct bpf_native_arg bpf_native_tail_arg(')
+    functions+=definition(source,'int bpf_native_abi_tail(')
+    test=tmp_path/'tail.c'
+    test.write_text(r'''
+#include <bpf/btf.h>
+#include <assert.h>
+#include <stdint.h>
+#include <errno.h>
+#include <stdbool.h>
+typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;
+#define MAX_BPF_FUNC_ARGS 12
+#define MAX_BPF_NATIVE_REG_ARGS 6
+#define MAX_BPF_STACK 32768
+#include "kernel/kernel/ebpfos/function_layout.h"
+'''+types+functions+r'''
+int main(void) {
+ struct btf *btf=btf__new_empty();assert(btf);
+ int word=btf__add_int(btf,"unsigned long",8,0);
+ int proto=btf__add_func_proto(btf,word);btf__add_func_param(btf,"x",word);
+ btf__add_func_param(btf,"",0);
+ int full=btf__add_func(btf,"full",BTF_FUNC_GLOBAL,proto);
+ btf__add_decl_tag(btf,"native:variadic_scalar_tail:u64,s64,u64",full,-1);
+ struct bpf_native_abi abi={.next_reg=5,.stack_size=16,.tail_stack_start=16};
+ assert(!bpf_native_abi_tail(btf,btf__type_by_id(btf,full),&abi));
+ assert(abi.tail_count==3&&abi.stack_size==32&&abi.next_reg==5);
+ struct bpf_native_arg arg=bpf_native_tail_arg(&abi,0);assert(arg.reg==5&&arg.size==8);
+ arg=bpf_native_tail_arg(&abi,1);assert(arg.reg==-1&&arg.stack_offset==16&&arg.size==8);
+ arg=bpf_native_tail_arg(&abi,2);assert(arg.reg==-1&&arg.stack_offset==24&&arg.size==8);
+ abi=(struct bpf_native_abi){.next_reg=6,.stack_size=16,.tail_stack_start=16};
+ assert(!bpf_native_abi_tail(btf,btf__type_by_id(btf,full),&abi)&&abi.stack_size==40);
+ arg=bpf_native_tail_arg(&abi,0);assert(arg.reg==-1&&arg.stack_offset==16);
+ abi=(struct bpf_native_abi){.next_reg=6,.stack_size=MAX_BPF_STACK};
+ assert(bpf_native_abi_tail(btf,btf__type_by_id(btf,full),&abi)==-E2BIG);
+ abi=(struct bpf_native_abi){.next_reg=1};
+ assert(!bpf_native_abi_tail(btf,btf__type_by_id(btf,proto),&abi)&&!abi.tail_count);
+ int narrow=btf__add_func(btf,"narrow",BTF_FUNC_GLOBAL,proto);
+ btf__add_decl_tag(btf,"native:variadic_scalar_tail:s32,u64",narrow,-1);
+ abi=(struct bpf_native_abi){.next_reg=5};
+ assert(!bpf_native_abi_tail(btf,btf__type_by_id(btf,narrow),&abi));
+ arg=bpf_native_tail_arg(&abi,0);assert(arg.reg==5&&arg.size==4);
+ arg=bpf_native_tail_arg(&abi,1);assert(arg.reg==-1&&arg.size==8&&arg.stack_offset==0);
+ btf__free(btf);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'tail'
+    subprocess.run(['clang-18','-O2','-Wall','-Werror','-I'+str(ROOT),
+                    '-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+                    test,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)

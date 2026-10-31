@@ -1,25 +1,4 @@
---- a/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
-+++ b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
-@@ -6,6 +6,9 @@
- class BPFMachineFunctionInfo : public MachineFunctionInfo {
- public:
-   uint64_t IncomingStack = 0, OutgoingStack = 0;
-+  bool NativeVarArgs = false;
-+  unsigned VarArgsGPStart = 0;
-+  int VarArgsSaveArea = 0, VarArgsOverflowArea = 0;
-   Register SRetReturnReg;
-   BPFMachineFunctionInfo(const Function &, const TargetSubtargetInfo *) {}
- };
---- a/llvm/lib/Target/BPF/BPFISelLowering.h
-+++ b/llvm/lib/Target/BPF/BPFISelLowering.h
-@@ -78,6 +78,7 @@
-   SDValue LowerBR_CC(SDValue Op, SelectionDAG &DAG) const;
-   SDValue LowerSELECT_CC(SDValue Op, SelectionDAG &DAG) const;
-   SDValue LowerGlobalAddress(SDValue Op, SelectionDAG &DAG) const;
-+  SDValue LowerVASTART(SDValue Op, SelectionDAG &DAG) const;
-
-   // Lower the result values of a call, copying them out of physregs into vregs
-   SDValue LowerCallResult(SDValue Chain, SDValue InGlue,
+diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFISelLowering.cpp
 --- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
 @@ -25,6 +25,8 @@
@@ -48,7 +27,7 @@
    case ISD::GlobalAddress:
      return LowerGlobalAddress(Op, DAG);
    case ISD::SELECT_CC:
-@@ -404,13 +409,74 @@
+@@ -404,14 +409,88 @@
        }
      }
    }
@@ -62,25 +41,38 @@
 +          auto *Call = dyn_cast<IntrinsicInst>(&I);
 +          return Call && Call->getIntrinsicID() == Intrinsic::vastart;
 +        });
++    static const MCPhysReg ArgRegs[] = {
++        BPF::R1, BPF::R2, BPF::R3, BPF::R4, BPF::R5, BPF::R12};
++    auto *Info = MF.getInfo<BPFMachineFunctionInfo>();
++    auto &Frame = MF.getFrameInfo();
++    unsigned First = CCInfo.getFirstUnallocated(ArgRegs);
++    uint64_t Required = std::size(ArgRegs) - First;
++    uint64_t Overflow = 1;
++    if (MF.getFunction().hasFnAttribute("bpf-native-vararg-count")) {
++      auto Text = MF.getFunction().getFnAttribute("bpf-native-vararg-count").getValueAsString();
++      if (Text.getAsInteger(10, Required) ||
++          Required > (uint64_t(INT64_MAX) - CCInfo.getStackSize()) / 8) {
++        fail(DL, DAG, "native variadic frame extent is not representable");
++        return Chain;
++      }
++      Overflow = (Required - std::min<uint64_t>(Required, std::size(ArgRegs) - First)) * 8;
++      Info->IncomingStack = CCInfo.getStackSize() + Overflow;
++    }
++    unsigned Last = First + std::min<uint64_t>(Required, std::size(ArgRegs) - First);
 +    if (HasVAStart &&
 +        (!MF.getFunction().hasFnAttribute("bpf-native-varargs") ||
 +         MF.getFunction().getFnAttribute("bpf-native-varargs").getValueAsString() !=
 +             "sysv-gpr")) {
 +      fail(DL, DAG, "variadic argument list requires a supported source ABI");
 +    } else if (HasVAStart) {
-+      static const MCPhysReg ArgRegs[] = {
-+          BPF::R1, BPF::R2, BPF::R3, BPF::R4, BPF::R5, BPF::R12};
-+      auto *Info = MF.getInfo<BPFMachineFunctionInfo>();
-+      auto &Frame = MF.getFrameInfo();
-+      unsigned First = CCInfo.getFirstUnallocated(ArgRegs);
 +      Info->NativeVarArgs = true;
 +      Info->VarArgsGPStart = First * 8;
 +      Info->VarArgsSaveArea = Frame.CreateStackObject(48, Align(8), false);
 +      Info->VarArgsOverflowArea = Frame.CreateFixedObject(
-+          1, 16 + CCInfo.getStackSize(), true);
++          std::max(uint64_t(1), Overflow), 16 + CCInfo.getStackSize(), true);
 +      EVT PtrVT = getPointerTy(MF.getDataLayout());
 +      SDValue SaveArea = DAG.getFrameIndex(Info->VarArgsSaveArea, PtrVT);
-+      for (unsigned I = First; I < std::size(ArgRegs); ++I) {
++      for (unsigned I = First; I < Last; ++I) {
 +        Register Saved = RegInfo.createVirtualRegister(&BPF::GPRRegClass);
 +        RegInfo.addLiveIn(ArgRegs[I], Saved);
 +        SDValue Value = DAG.getCopyFromReg(Chain, DL, Saved, MVT::i64);
@@ -125,3 +117,28 @@
 +  Store(DAG.getFrameIndex(Info->VarArgsSaveArea, PtrVT), 16, Align(8));
    return Chain;
  }
+
+diff --git a/llvm/lib/Target/BPF/BPFISelLowering.h b/llvm/lib/Target/BPF/BPFISelLowering.h
+--- a/llvm/lib/Target/BPF/BPFISelLowering.h
++++ b/llvm/lib/Target/BPF/BPFISelLowering.h
+@@ -78,6 +78,7 @@
+   SDValue LowerBR_CC(SDValue Op, SelectionDAG &DAG) const;
+   SDValue LowerSELECT_CC(SDValue Op, SelectionDAG &DAG) const;
+   SDValue LowerGlobalAddress(SDValue Op, SelectionDAG &DAG) const;
++  SDValue LowerVASTART(SDValue Op, SelectionDAG &DAG) const;
+
+   // Lower the result values of a call, copying them out of physregs into vregs
+   SDValue LowerCallResult(SDValue Chain, SDValue InGlue,
+diff --git a/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
+--- a/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
++++ b/llvm/lib/Target/BPF/BPFMachineFunctionInfo.h
+@@ -6,6 +6,9 @@
+ class BPFMachineFunctionInfo : public MachineFunctionInfo {
+ public:
+   uint64_t IncomingStack = 0, OutgoingStack = 0;
++  bool NativeVarArgs = false;
++  unsigned VarArgsGPStart = 0;
++  int VarArgsSaveArea = 0, VarArgsOverflowArea = 0;
+   Register SRetReturnReg;
+   BPFMachineFunctionInfo(const Function &, const TargetSubtargetInfo *) {}
+ };

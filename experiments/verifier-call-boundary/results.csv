@@ -87,3 +87,11 @@ source_scalar_tail_witness_regression,pass,results/verifier-scalar-tail/unit-wit
 source_scalar_tail_kernel_build,pass,results/verifier-scalar-tail/build-kernel.log
 source_scalar_tail_old_cold_contract,missing_check,results/verifier-scalar-tail/before-kvm-valid/native-entry-stack/unused-tail.csv.gz
 source_scalar_tail_final_kvm,pass,results/verifier-scalar-tail/kvm-final.log
+live_scalar_tail_kernel_build,pass,results/verifier-live-tail/build-kernel.log
+live_scalar_tail_codegen_build,pass,results/verifier-live-tail/build-codegen-final.log
+live_scalar_tail_patch_application,pass,results/verifier-live-tail/patch-application-final.log
+live_scalar_tail_compiler_layout,pass,results/verifier-live-tail/unit-prefixes.log
+live_scalar_tail_entry_context,pass,results/verifier-live-tail/unit-context.log
+live_scalar_tail_native_component_execution,pass,results/verifier-live-tail/kvm-typed.log
+live_scalar_tail_negative_controls,pass,results/verifier-live-tail/kvm-typed/native-entry-stack/controls.csv.gz
+live_scalar_tail_cold_contracts,pass,results/verifier-live-tail/kvm-typed/native-entry-stack/unused-tail.csv.gz

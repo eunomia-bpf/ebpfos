@@ -1068,6 +1068,99 @@ cold publication now preserves that requirement even for a trusted replacement.
 Using it to verify live anonymous inputs remains open in the same call-boundary
 task.
 
+
+## Complete-word scalar variadic inputs, 2026-10-31
+
+Question: can the source-proved scalar prefix supply normal entry and caller
+verification without declaring every remaining argument register initialized?
+
+Setup: the existing production compiler, component loader and native ABI guest
+fixture use Linux 7.1.8+ #28. The retained image SHA256 is
+`bbd87e0c256a117da2d2a81a22606bca7c2ea3c8294f723435dc424ed5abd688`;
+the modified upstream BPF target is
+`955919ccde8b07524c37d27e67a0f358c64dabc2ec1402344c567e97ce433a4c`.
+Inputs are under `/workspaces/VERIFIER-inputs/build/live-tail-inputs`, raw
+output under `results/verifier-live-tail`. The prior #27 image and compiler
+remain in the inputs' `before` directory. This step does not rerun that image;
+the preceding scalar-tail milestone retains its actual live-tail rejections.
+The Native BTF encoder remains the production v1.31 tool, with configured
+version 131. No JIT transport or ordinary executable call path changes here. The kernel change is
+`2325bfc12d59ce2d5af5cf431334636608701f37`, pushed before the parent gitlink.
+
+The existing shared native ABI planner continues its named register allocation
+and stack extent for the declared tail, retaining sret slots, record rollback
+and split-integer conventions. Only complete 64-bit scalar words receive input
+permission. Caller checks require initialized scalars in every declared GP or
+overflow slot, even if the particular callee body does not read them. The
+independent entry state initializes only those words, leaving unproved,
+out-of-prefix and narrow inputs unavailable. Existing named pointer, result,
+context and Native effect checks still apply.
+
+The existing source-to-LLVM va_list rule reads raw annotation operands and the
+shared typed-tail decoder to describe the required physical extent. The
+upstream BPF target saves only required remaining argument registers and records
+the exact overflow area. It retains that extent even without va_start. A
+source fixture proves a short live prefix and its selective save; an explicit
+IR control removes the retained intrinsic to test the no-va_start branch.
+Clang itself retained va_start after removing unused va_arg reads, so this is
+not reported as an observed source optimizer deletion. An irrelevant patch
+backup hunk was removed; applying the final production patch sequence reproduces
+the exact built target source files (`patch-application-final.log`).
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Upstream kernel build | pass | `build-kernel.log` |
+| Upstream BPF target build | pass | `build-codegen-final.log` |
+| Final patch application matches built implementation | pass | `patch-application-final.log` |
+| Source/compiler, record/sret tail placement, ABI tail layout and earlier fixed-form controls | pass | `unit-prefixes.log` |
+| Native entry trust/helper restriction regression | pass | `unit-context.log` |
+| Actual native and component execution, normal entry/caller load and negative controls | pass | `kvm-typed.log`, `kvm-typed/native-entry-stack/*.gz` |
+
+The first attempt stopped in host lowering: a typed DINode annotation iterator
+asserted on raw tuple metadata. `unit-final.log` and `kvm-final/lower.log.gz`
+retain it; no guest started in that attempt. After raw-operand access was fixed,
+`unit-metadata.log` and `unit-optimized.log` exposed only the test's incorrect
+assumption that Clang removed va_start. The final explicit IR control corrects
+that assumption. `patch-application.log` initially compared a partially applied
+sequence to the fully patched target; the final log applies the complete
+remaining production sequence. These diagnostic failures are not execution
+evidence. The shared guest launcher honors the repository's available-memory
+requirement; waiting output does not count as a KVM run.
+
+Limits: narrow scalar facts remain metadata, with no new high-byte, extension or
+padding permission. Pointer/record/unknown/dynamic anonymous values, field-only
+callback provider contracts, and ordinary Native live-tail memory-footprint
+closure remain open. The registered scalar Native fixture supplies its existing
+effect protocol; this does not make registration optional or erase effects.
+Only the declared scalar prefix is established, not general C variadic type
+safety or whole-image admission. All raw outputs remain; one build directory is
+retained. No full test, measurement, ranking, coverage, readback, audit or F8
+work was run.
+
+The actual compiled GP-plus-overflow and stack-tail entries load normally as
+verified, and their direct compiled callers also verify. Original native callers
+and linked component callers reach the compiled bodies directly and return the
+expected weighted argument results. The driver first confirms the resident
+Native fallback's distinct zero result, so a successful invocation alone cannot
+masquerade as compiled execution. Field-only variadic callx still rejects normal
+verification and executes only in the explicitly recorded trusted tier. Existing
+fixed argument/result, pointer, void, empty-record, split-integer, sleepability,
+symbol-provider and task-context controls remain passing in the same guest.
+
+The new kernel controls admit the exact complete-word prefix, reject missing
+register/stack words and pointer words with EACCES, reject wrong frame extents
+with EINVAL, and reject narrow caller tails with EOPNOTSUPP. Independent entry
+controls leave unproved, narrow and beyond-prefix inputs unavailable. These bad
+programs are load-only controls and never execute. The existing synthetic cold
+comparison controls use constant bodies at the original instruction extent;
+matching requirements publish, while a longer or changed prefix still fails
+EPROTOTYPE in both verified and trusted tiers. Their publication is not source
+body execution evidence.
+
+Conclusion: source-proved complete 64-bit scalar variadic prefixes now verify
+through the original native entry and direct component boundary. Broader
+anonymous types and provider contracts remain in the same call-boundary task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

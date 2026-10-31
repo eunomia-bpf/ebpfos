@@ -138,3 +138,55 @@ def test_native_record_stack_slots_from_compiler(tmp_path, packed, prefix, incom
     subprocess.run([codegen, '-stack-size-section', lowered, '-o', obj], check=True)
     btf = next(section.data for section in ELF(obj, machine=247).sections if section.name == '.BTF')
     assert ('bpf:stack-args:'+str(incoming)+':').encode() in btf
+
+
+@pytest.mark.parametrize('count,live,prefix,incoming', [
+    (1, True, 'scalar', 0), (6, True, 'scalar', 8), (6, False, 'scalar', 8),
+    (2, True, 'record', 24), (5, True, 'sret', 8),
+])
+def test_proved_variadic_tail_extent(tmp_path, count, live, prefix, incoming):
+    from tools.aot.elf import ELF
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not codegen:
+        pytest.skip('set WK_NATIVE_CODEGEN for native tail emission')
+    source, original, lowered, obj = (tmp_path/name for name in
+        ('source.c', 'source.bc', 'lowered.ll', 'program.o'))
+    prototype='unsigned long proved_tail(unsigned long named,...)'
+    result='named'
+    if prefix=='record':
+        prototype='unsigned long proved_tail(unsigned long a,unsigned long b,unsigned long c,unsigned long d,unsigned long e,struct record named,...)'
+        result='named.a'
+    if prefix=='sret':
+        prototype='struct large proved_tail(unsigned long named,...)'
+        result='(struct large){named,2,3}'
+    source.write_text('#include <stdarg.h>\nstruct record{unsigned long a,b;};\n'
+        'struct large{unsigned long a,b,c;};\n'+prototype+'{'
+        'va_list list;va_start(list,named);'+''.join(
+        ('volatile ' if live else '')+'unsigned long value'+str(i)+'=va_arg(list,unsigned long);'
+        for i in range(count))+'va_end(list);return '+result+';}\n')
+    frontend=build('native_set/source_declarations.cpp', plugin=True)
+    subprocess.run(['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387',
+        '-Xclang', '-load', '-Xclang', str(frontend), '-Xclang', '-add-plugin', '-Xclang',
+        'ebpfos-source-declarations', '-Xclang', '-plugin-arg-ebpfos-source-declarations',
+        '-Xclang', 'abi-types', '-emit-llvm', '-c', source, '-o', original], check=True)
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+        '-passes=p-x86-lower,default<O2>,verify', original, '-S', '-o', lowered], check=True)
+    assert '"bpf-native-vararg-count"="'+str(count)+'"' in lowered.read_text()
+    if not live:
+        # Exercise the backend's no-va_start branch with an explicit IR
+        # control. Clang retains the intrinsic even after dead va_arg reads.
+        lowered.write_text('\n'.join(line for line in lowered.read_text().splitlines()
+            if 'call void @llvm.va_start(' not in line)+'\n')
+        subprocess.run(['opt-18', '-passes=default<O2>,verify', lowered,
+            '-S', '-o', lowered], check=True)
+    subprocess.run([codegen, '-stack-size-section', lowered, '-o', obj], check=True)
+    btf=next(section.data for section in ELF(obj, machine=247).sections if section.name=='.BTF')
+    assert ('bpf:stack-args:'+str(incoming)+':').encode() in btf
+    disassembly=subprocess.check_output(['llvm-objdump-18', '-d', obj], text=True)
+    if live and count==1:
+        # Only r2 is an input after the named word. Saving r3-r5/r12
+        # would require undeclared anonymous arguments at normal load.
+        assert 'r12' not in disassembly
+        assert '= r2' in disassembly
+    if not live:
+        assert '= r2' not in disassembly and 'r12' not in disassembly

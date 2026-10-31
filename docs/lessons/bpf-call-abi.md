@@ -19,8 +19,12 @@ decoder. Every original call must need the prefix: returning paths alone are
 insufficient when an infinite path can avoid a read or read a conflicting type.
 Keep the original ellipsis and fixed-pointer contracts, and reject stronger
 replacement requirements before trusted handling. The fact alone initializes
-no anonymous register or overflow byte. Entry/caller checks and the backend's
-save area must use the checked types before live-tail verification is claimed.
+no anonymous register or overflow byte. The shared native ABI planner now
+continues the named register/stack layout for complete 64-bit scalar words.
+Callers must supply every declared word as an initialized scalar; entries gain
+only that prefix. The backend saves only its required remaining registers and
+records the overflow extent even without va_start. Narrow scalar types retain
+their source facts but gain no permission until padding/extension is proved.
 The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.

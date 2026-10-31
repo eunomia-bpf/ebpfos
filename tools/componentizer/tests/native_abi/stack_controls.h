@@ -200,5 +200,61 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ // Typed scalar tail requirements apply at the call even when the callee
+ // does not read them. Entry permission stops at the declared prefix.
+ for(unsigned variant=0;variant<14;variant++) {
+  bool entry=variant>=7,stack=variant>=11;
+  if(entry&&!native_entries)continue;
+  const char *names[]={"tail_call_valid","tail_call_missing_register","tail_call_pointer_register",
+   "tail_call_missing_stack","tail_call_pointer_stack","tail_call_wrong_frame","tail_call_narrow_unproved",
+   "tail_entry_valid","tail_entry_beyond_prefix","tail_entry_unproved","tail_entry_narrow_unproved",
+   "tail_entry_stack_valid","tail_entry_stack_beyond_prefix","tail_entry_stack_wrong_frame"};
+  bool expected=variant==0||variant==7||variant==11;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,0);
+  int root=0;
+  if(!entry) {
+   int proto=btf__add_func_proto(types,word);btf__add_func_param(types,"ctx",pointer);
+   root=btf__add_func(types,"tail_root",BTF_FUNC_GLOBAL,proto);
+   btf__add_decl_tag(types,"bpf:stack-args:0:8:0:8",root,-1);
+  }
+  int proto=btf__add_func_proto(types,word);
+  for(unsigned i=0;i<(stack?8U:1U);i++)btf__add_func_param(types,"named",word);
+  btf__add_func_param(types,nullptr,0);
+  int callee=btf__add_func(types,"tail_member",BTF_FUNC_GLOBAL,proto);
+  const char *tail=entry?"native:variadic_scalar_tail:u64":"native:variadic_scalar_tail:u64,u64,u64,u64,u64,u64";
+  if(variant==6)tail="native:variadic_scalar_tail:s32,u64,u64,u64,u64,u64";
+  if(variant==10)tail="native:variadic_scalar_tail:s32";
+  if(variant!=9)btf__add_decl_tag(types,tail,callee,-1);
+  btf__add_decl_tag(types,entry?(stack?(variant==13?"bpf:stack-args:16:0:0:8":"bpf:stack-args:24:0:0:8"):"bpf:stack-args:0:0:0:8"):
+   (variant==5?"bpf:stack-args:16:0:0:8":"bpf:stack-args:8:0:0:8"),callee,-1);
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  bpf_func_info info[2]{};info[0].type_id=entry?callee:root;
+  if(entry)code.push_back(stack?stack_insn(0x79,0,14,variant==12?40:32):stack_insn(0xbf,0,variant==8?3:2));
+  else {
+   for(unsigned i=0;i<6;i++)code.push_back(stack_insn(0xb7,i==5?12:1+i,0,0,i+1));
+   code.insert(code.end(),{stack_insn(0xb7,0,0,0,7),stack_insn(0x7b,11,0),
+    stack_insn(0x85,0,1,0,2),stack_insn(0xb7,0),stack_insn(0x95),stack_insn(0xbf,0,1)});
+   if(variant==1)code[1]=stack_insn(0xb7,0);
+   if(variant==2)code[1]=stack_insn(0xbf,2,10);
+   if(variant==3)code[7]=stack_insn(0xb7,0);
+   if(variant==4)code[7]=stack_insn(0x7b,11,10);
+   info[1].type_id=callee;info[1].insn_off=11;
+  }
+  code.push_back(stack_insn(0x95));
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=entry?BPF_F_EBPFOS_COMPONENT:BPF_F_SLEEPABLE;
+  if(entry)options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;
+  options.func_info_cnt=entry?1:2;options.func_info_rec_size=sizeof(info[0]);
+  options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(entry?BPF_PROG_TYPE_TRACING:BPF_PROG_TYPE_SYSCALL,"tail_contract","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  FILE *file=std::fopen((std::string(directory)+"/"+names[variant]+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

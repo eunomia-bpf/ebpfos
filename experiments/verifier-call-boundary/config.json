@@ -279,5 +279,21 @@
     "cold": "same/weaker typed scalar requirement only, before trusted shortcut",
     "open": "entry/call/save/overflow typing for live tails; no anonymous input capability granted",
     "kernel_commit": "0c377746724d04276580d53accc591c6eb5ea8ee"
+  },
+  "live_scalar_tail": {
+    "kernel_release": "Linux 7.1.8+ #28",
+    "kernel_image_sha256": "bbd87e0c256a117da2d2a81a22606bca7c2ea3c8294f723435dc424ed5abd688",
+    "codegen_sha256": "955919ccde8b07524c37d27e67a0f358c64dabc2ec1402344c567e97ce433a4c",
+    "raw": "results/verifier-live-tail",
+    "inputs": "/workspaces/VERIFIER-inputs/build/live-tail-inputs",
+    "unit": [
+      "unit-prefixes.log",
+      "unit-context.log",
+      "patch-application-final.log"
+    ],
+    "kvm": "kvm-typed.log",
+    "permission": "declared complete 64-bit scalar prefix only",
+    "open": "narrow padding/extension, pointer/record/dynamic tails, field provider facts and ordinary Native live-tail memory closure",
+    "kernel_commit": "2325bfc12d59ce2d5af5cf431334636608701f37"
   }
 }
