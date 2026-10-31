@@ -336,10 +336,26 @@ statuses are successful on the recorded `#10` guest. No producer, fixture,
 kernel or compiler/JIT rule changes in this follow-up. The extract appends to
 [driver-results.csv](driver-results.csv).
 
+SECTION subsequently completed matching-source admission and JIT export in
+real KVM, published as `1acab26b2b`. The retained setup is in its
+[config](../../aot/section/config.json): the modified upstream LLVM 18.1.3
+BPF target includes the shared native-symbol binding repair; source, native
+object and export guest use the same prepared `#272` cohort. Its actual load
+outcome classes are trusted and verified, with no native JIT refusal or
+transport failure. This is supplied integration evidence from SECTION's run,
+not another COMPILER population run or a coverage measurement.
+
+The subsequent full link fails on unresolved `__aot_pool_configured_*`
+symbols (`results/section/full-link-dynamic-callee.log`). That storage/link
+integration remains assigned elsewhere. JIT export does not establish a
+completed AOT image or native/AOT workload parity; the focused C6 execution
+controls above retain their separate scope.
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Matching-source admission/JIT export supplied by SECTION | Complete; trusted/verified outcomes, no native JIT refusal; final image link fails separately | `results/section/dynamic-callee-source-export/`, `results/section/dynamic-callee-export-outcomes.log`; [setup](../../aot/section/config.json) |
 | Native jump-table retirement and existing side-code controls | Pass; live/protected cases retain their link checks | `jump-table-integration-unit.log` |
 | Shared source native/AOT after jump-table retirement integration | Pass; original-object replacement and actual linked execution | `jump-table-integration-aot-kvm/run/` |
 | Native symbol-binding units after normal producer rebuild | Pass; native target names and signed addends retained | `native-symbol-integration-unit.log` |

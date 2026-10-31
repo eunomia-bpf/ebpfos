@@ -230,5 +230,17 @@
     "prior_jit_export": "results/asm/native-symbol-integration-kvm",
     "kernel_identity": "Existing Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; prepared shared snapshot, not a clean build of HEAD.",
     "scope": "Existing source-family native/AOT integration with the shared replacement change; no new producer/fixture/kernel change, complete dispatcher execution or full-image acceptance claim."
+  },
+  "matching_source_jit_export": {
+    "evidence_commit": "1acab26b2b194820ad81267cb778056041d9b8f2",
+    "owner": "SECTION; existing completed KVM run, no new COMPILER execution",
+    "setup": "experiments/aot/section/config.json",
+    "compiler_version": "results/section/dynamic-callee-backend-version.log",
+    "kernel_cohort": "Matching source/native/export prepared guest #272; not a clean source revision claim.",
+    "raw": "results/section/dynamic-callee-source-export",
+    "outcomes": "results/section/dynamic-callee-export-outcomes.log",
+    "result": "Complete KVM admission/JIT export; actual load outcome classes trusted and verified, no native JIT refusal or transport failure.",
+    "limits": "Full link subsequently fails on unresolved __aot_pool_configured_* symbols. No completed AOT image, full workload parity or coverage claim.",
+    "link_raw": "results/section/full-link-dynamic-callee.log"
   }
 }

@@ -282,3 +282,14 @@ new pipeline or source/JIT rule. Extract driver-results.csv. This is a finite
 C6 source regression check; IMAGE's primary native-jump-tables PoC owns the
 actual dispatcher boot result. Full configured-image native/AOT acceptance
 remains open. Live/protected tables keep the existing link-time checks.
+
+SECTION's completed matching-source KVM export is published in `1acab26b2b`.
+Its retained `#272` source/native/export cohort uses the modified LLVM 18.1.3
+BPF target with the shared native-assembly binding fix. Actual outcomes are
+trusted/verified, with no native JIT refusal or transport failure; raw
+`results/section/dynamic-callee-source-export/` and
+`results/section/dynamic-callee-export-outcomes.log`. This is SECTION's supplied
+integration evidence, not a new COMPILER population run. The next full link
+fails on unresolved `__aot_pool_configured_*` symbols; storage/link integration
+remains with its assigned lane. Full native/AOT image workload parity is still
+open. Existing focused unit and native/JIT/AOT KVM controls retain their scope.
