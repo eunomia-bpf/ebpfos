@@ -1354,3 +1354,7 @@ Recorded 2026-10-31.
 - TEST checks both continuously.
 - L9 and L5 wait.
 
+> 这套标准和里程碑可以, 写进去
+
+Recorded 2026-10-31 in docs/paper-milestones.md: the five criteria for a paper claim, and milestones M1 to M7. M2's verified-share threshold is still for the operator to set.
+
