@@ -21,6 +21,7 @@ def test_per_view_change_keeps_only_needed_caller_paths(tmp_path):
     __attribute__((noinline)) long right(long x) {return changed(x)+2;}
     struct ops {long (*call)(long);};
     const struct ops left_ops={left},right_ops={right};
+    asm(".pushsection .export_symbol,\\\"a\\\"\\n.quad left\\n.popsection");
     """)
     # Stock fentry calls and their compiler records, without entry reservations
     # or added padding. The linked ELF is only the native discovery input.

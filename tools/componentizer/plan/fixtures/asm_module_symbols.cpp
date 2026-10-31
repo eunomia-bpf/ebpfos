@@ -25,6 +25,12 @@ int main(int argc,char **argv) {
     for (auto &name:symbols.labels) llvm::errs()<<"label "<<name<<'\n';
     return 1;
   }
+  auto exports=readModuleSymbols(
+      ".section .export_symbol,\"a\"\n.quad exported\n"
+      ".section .rodata,\"a\"\n.quad stored_callback\n"
+      ".text\ncallq called_function\n");
+  if (exports.parseFailed || exports.references.count("exported") ||
+      !exports.references.count("stored_callback") || !exports.references.count("called_function")) return 3;
   auto invalid=readModuleSymbols(".text\n.globl valid\nvalid:\nretq\n.unsupported_directive\n");
   if (!invalid.parseFailed || !invalid.diagnostics || !invalid.labels.count("valid")) return 2;
 }

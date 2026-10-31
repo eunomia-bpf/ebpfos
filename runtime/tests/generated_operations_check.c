@@ -180,6 +180,62 @@ static const char *profile_storage(const struct btf *btf,unsigned variable,unsig
  }
  return NULL;
 }
+static void linux_work(void)
+{
+ int compiled=getenv("RT_LINUX_WORK_COMPILED")!=NULL;
+ if(compiled&&getenv("RT_LINUX_WORK_VIEW")) {
+  const char *members[]={"INIT_LIST_HEAD","flush_work","work_for_cpu_fn","work_on_cpu_key"};
+  const char *root="work_on_cpu_key",*field="run";struct rt_component_version *v=NULL;
+  check("linux_core_context_open",!rt_component_version_open("/image/object-0.o",members,4,&root,1,&v));
+  check("linux_core_context_callable",!rt_component_version_add_target(v,root,NULL));
+  check("linux_core_context_table",!rt_component_version_add_table_fields(v,"v_linux_work_factory",&field,&root,1));
+  int result=rt_component_version_load(v,"/output/core-context","operations_entry_fixture");
+  if(result) {
+   size_t index=0;
+   while(index<rt_component_version_count(v)&&strcmp(rt_component_version_member(v,index),root))++index;
+   char path[PATH_MAX];snprintf(path,sizeof(path),"/output/core-context/%zu",index);
+   FILE *log=fopen(path,"r");check("linux_core_context_log",!!log);
+   char *line=NULL;size_t size=0;int contract=0,wrong_owner=0;
+   while(getline(&line,&size,log)>=0) {
+    contract|=strstr(line,"requires a complete memory contract")!=NULL;
+    wrong_owner|=strstr(line,"cannot be found")!=NULL;
+   }
+   free(line);fclose(log);check("linux_core_function_context",contract&&!wrong_owner);
+  } else check("linux_core_function_context",1);
+  rt_component_version_close(v);
+ }
+ const char *phase=compiled?"selected":getenv("RT_LINUX_WORK_PHASE");
+ if(!phase)phase="native";
+ check("linux_work_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL)||errno==EBUSY);
+ profile_event("/proc/sys/net/core/bpf_jit_kallsyms","1\n");
+ profile_event("/sys/kernel/tracing/tracing_on","0\n");
+ int clear=open("/sys/kernel/tracing/trace",O_WRONLY|O_TRUNC);check("linux_work_clear",clear>=0);close(clear);
+ profile_event("/sys/kernel/tracing/events/workqueue/workqueue_execute_start/enable","1\n");
+ profile_event("/sys/kernel/tracing/tracing_on","1\n");
+ int fd=object();check("linux_work_result",ioctl(fd,0x412,0)==24);close(fd);
+ profile_event("/sys/kernel/tracing/tracing_on","0\n");
+ int trace=open("/sys/kernel/tracing/trace",O_RDONLY);check("linux_work_trace",trace>=0);
+ char path[PATH_MAX];snprintf(path,sizeof(path),"/output/linux-work-%s.trace",phase);
+ FILE *saved=fopen(path,"w");check("linux_work_raw_trace",!!saved);
+ char *line=NULL;size_t size=0;int seen=0;FILE *input=fdopen(trace,"r");check("linux_work_trace_stream",!!input);
+ while(getline(&line,&size,input)>=0) {
+  fputs(line,saved);
+  if(strstr(line,"workqueue_execute_start:")&&strstr(line,"work_for_cpu"))
+   seen|=compiled?strstr(line,"bpf_prog_")!=NULL:strstr(line,"bpf_prog_")==NULL;
+ }
+ free(line);fclose(input);fclose(saved);
+ check("linux_work_callback_identity",seen);
+ profile_event("/sys/kernel/tracing/events/workqueue/workqueue_execute_start/enable","0\n");
+ if(compiled&&getenv("RT_LINUX_WORK_VIEW")) {
+  pid_t peer=fork();check("linux_work_native_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/linux-work-peer/cgroup.procs");
+   unsetenv("RT_LINUX_WORK_COMPILED");setenv("RT_LINUX_WORK_PHASE","peer",1);
+   execl("/controller","/controller","--linux-work",NULL);_exit(127);
+  }
+  int status;check("linux_work_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+ }
+}
 static void section_observe(int fd,long left,long right)
 {
  check("section_left",ioctl(fd,0x410,0)==left);
@@ -370,7 +426,11 @@ int main(int argc,char **argv) {
  table_only=argc>1;
  int mapping=table_only&&!strcmp(argv[1],"--mapping-entry");
  char checks_path[PATH_MAX];
- snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:argc==2&&!strcmp(argv[1],"--profile-observe")?"profile-image-checks.csv":argc==2&&!strcmp(argv[1],"--section-observe")?"section-image-checks.csv":"checks.csv");
+ snprintf(checks_path,sizeof(checks_path),"/output/%s",argc==5&&!strcmp(argv[1],"--observe")?argv[4]:argc==2&&!strcmp(argv[1],"--profile-observe")?"profile-image-checks.csv":argc==2&&!strcmp(argv[1],"--section-observe")?"section-image-checks.csv":argc==2&&!strcmp(argv[1],"--linux-work")?getenv("RT_LINUX_WORK_COMPILED")?"linux-work-selected.csv":getenv("RT_LINUX_WORK_PHASE")?"linux-work-restored.csv":"linux-work-native.csv":"checks.csv");
+ if(argc==2&&!strcmp(argv[1],"--linux-work")) {
+  const char *phase=getenv("RT_LINUX_WORK_COMPILED")?"selected":getenv("RT_LINUX_WORK_PHASE");
+  snprintf(checks_path,sizeof(checks_path),"/output/linux-work-%s.csv",phase?phase:"native");
+ }
  checks=fopen(checks_path,"w");if(!checks)return 1;fputs("check,passed\n",checks);
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
@@ -386,6 +446,7 @@ int main(int argc,char **argv) {
   int status;check("image_profile_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
   fclose(checks);return 0;
  }
+ if(argc==2&&!strcmp(argv[1],"--linux-work")) {linux_work();fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--section-observe")) {
   int fd=object();section_observe(fd,337,337);close(fd);fclose(checks);return 0;
  }

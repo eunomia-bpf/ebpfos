@@ -111,3 +111,11 @@ It now recognizes that class under the existing trusted-source assumption;
 pure binding, missing trust, RCU and helper restrictions remain. Native/AOT
 source, BusyBox and virtio replacement/rollback controls pass. The original
 unsupported image and both failed attempts remain in the raw evidence.
+
+The Linux work-constructor experiment repeats this in a linked property made
+from individual kernel objects: stock objtool mcount records had not yet been
+produced there, so discovery over-expanded the private caller paths. Applying
+the ordinary mcount recording step restores the actual patchable entries
+without adding padding. Export-registration data is also not an executable
+caller; the MC reader now keeps those records separate from real instruction
+and stored-callback references. See the [Linux work holder PoC](../../experiments/v-linking/l9/linux-work-holders/analysis.md).

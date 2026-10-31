@@ -1,0 +1,37 @@
+{
+  "question": "Republish unchanged Linux constructors to retain private callback addresses in real workers",
+  "kernel": "Linux 7.1.8; compatible prepared LINK archive plus Core callback acceptance",
+  "kernel_image": "/workspaces/link-inputs/linux-work-view/bzImage",
+  "kernel_config": "/workspaces/link-inputs/linux-work-view/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "inputs": [
+    "/workspaces/link-inputs/linux-work-holders",
+    "/workspaces/link-inputs/linux-work-view"
+  ],
+  "source": "Original configured kernel/workqueue.c; existing compile_original_unit.configured_command replays Kbuild with -emit-llvm",
+  "source_command": "results/autobind-l9/linux-work-holders-intake/command.json",
+  "caller_command": "/workspaces/link-inputs/linux-work-holders/caller-command.json",
+  "discovery": "Shared link_units --components --per-view-change work_for_cpu_fn; Native property uses stock objtool --mcount without padding",
+  "compilation": "Shared compile_components, trusted_component, p-x86-lower, native-kernel-global storage binder, batch_driver, native_component",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3; upstream BPF verifier and JIT",
+  "tier": "trusted; complete Native memory contracts and function-pointer argument requirements remain unproved",
+  "fixture": "operations_entry_fixture.c; existing flags plus V_OPS_LINUX_WORK; read-only factory holds the Core function",
+  "baseline": "results/autobind-l9/linux-work-view-before-kvm",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-linux-work /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_btf_method_slots.py runtime/tests/test_minimal_components.py runtime/tests/test_image_link.py tools/componentizer/plan/test_asm_module_object.py",
+  "unit_log": "results/autobind-l9/linux-work-holders-passed-unit.log",
+  "guest_command": "RT_LINUX_WORK_VIEW_INPUTS=/workspaces/link-inputs/linux-work-view RT_SECTION_STORAGE_INPUTS=/workspaces/link-inputs/linux-work-view/regression RT_STORAGE_IDENTITY_INPUTS=/workspaces/link-inputs/linux-work-view/regression /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k 'linux_work_view or section_storage or storage_identity' --guest --kernel-image /workspaces/link-inputs/linux-work-view/bzImage --guest-results results/autobind-l9/linux-work-view-passed-kvm",
+  "component_context": "results/autobind-l9/linux-work-context-final-kvm",
+  "build_logs": [
+    "results/autobind-l9/linux-work-view-kbuild.log",
+    "results/autobind-l9/linux-work-view-module.log",
+    "results/autobind-l9/linux-work-view-compile.log",
+    "results/autobind-l9/linux-work-view-objtool.log",
+    "results/autobind-l9/linux-work-context-loader.log"
+  ],
+  "initial_logs": [
+    "results/autobind-l9/linux-work-context-kvm",
+    "results/autobind-l9/linux-work-view-unindexed-catalog.json",
+    "results/autobind-l9/linux-work-view-first-final-kvm"
+  ],
+  "kernel_commit": "a1e943bcbb5e16da3faa111e384cdabf15e54e43"
+}

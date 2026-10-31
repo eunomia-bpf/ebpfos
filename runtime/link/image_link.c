@@ -112,7 +112,7 @@ static int prepare_program(struct bpf_program *program,
  } else if (entry->target_id && bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
      bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
   opts->attach_btf_id = entry->target_id;
-  opts->attach_btf_obj_fd = source_fd;
+  opts->attach_btf_obj_fd = rt_btf_callable_source(source_types, source_fd, entry->target_id);
  }
  entry->program_type = bpf_program__type(program);
  entry->attach_type = opts->expected_attach_type;

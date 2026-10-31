@@ -172,7 +172,14 @@ int main(void) {
  assert(!rt_btf_method_matches_source(native,native_prototype,NULL,"source_method"));
  int exact=btf__add_func(native,"source_method",BTF_FUNC_GLOBAL,native_prototype);
  assert(exact>0&&rt_btf_callable_target(native,program,"source_method")==target);
- btf__free(program);btf__free(native);return 0;
+ struct btf *split=btf__new_empty_split(native);assert(!libbpf_get_error(split));
+ int local=btf__add_func(split,"module_method",BTF_FUNC_GLOBAL,native_prototype);
+ assert(rt_btf_callable_source(native,0,target)==0);
+ assert(rt_btf_callable_source(split,77,target)==0);
+ assert(rt_btf_callable_source(split,77,local)==77);
+ assert(rt_btf_callable_source(split,77,native_prototype)==77);
+ assert(rt_btf_callable_source(split,77,0)==77);
+ btf__free(split);btf__free(program);btf__free(native);return 0;
 }
 ''')
     binary=tmp_path/'callables';library=libbpf()

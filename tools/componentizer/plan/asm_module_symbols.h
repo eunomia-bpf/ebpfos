@@ -2,6 +2,7 @@
 #pragma once
 #include "asm_object.h"
 #include "llvm/MC/MCObjectFileInfo.h"
+#include "llvm/MC/MCSectionELF.h"
 #include "llvm/MC/MCParser/MCAsmParser.h"
 #include "llvm/MC/MCParser/MCTargetAsmParser.h"
 #include "llvm/MC/MCStreamer.h"
@@ -45,7 +46,12 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
       result.parseFailed=true;
     }
     void emitBytes(StringRef) override {}
-    void emitValueImpl(const MCExpr *value,unsigned,SMLoc=SMLoc()) override {visitUsedExpr(*value);}
+    void emitValueImpl(const MCExpr *value,unsigned,SMLoc=SMLoc()) override {
+      // Linux consumes export records while linking/loading; their addresses
+      // register symbols, rather than dispatching calls from this component.
+      auto *section=dyn_cast_or_null<MCSectionELF>(getCurrentSectionOnly());
+      if (!section || section->getName()!=".export_symbol") visitUsedExpr(*value);
+    }
     void emitInstruction(const MCInst &instruction,const MCSubtargetInfo &) override {
       for(const auto &operand:instruction)if(operand.isExpr())visitUsedExpr(*operand.getExpr());
     }

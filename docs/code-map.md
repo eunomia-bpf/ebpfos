@@ -1672,7 +1672,7 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | asm_irq_exports.h | [tools/componentizer/plan/asm_irq_exports.h](../tools/componentizer/plan/asm_irq_exports.h) | Exact instruction-effect leaves retain their original function, pointer argument and linkage. Only caller-context stock verification can establish that this pointer denotes an IRQ-token slot and that restoration is owed. |
 | asm_lifter.h | [tools/componentizer/plan/asm_lifter.h](../tools/componentizer/plan/asm_lifter.h) | Shared MC/IR assembly lifter, IRQ-state decoder and RFLAGS snapshot decoder used by lowering and source facts. |
 | asm_module_object.cpp | [tools/componentizer/plan/asm_module_object.cpp](../tools/componentizer/plan/asm_module_object.cpp) | Assemble original module-level assembly, without compiling or rewriting C. |
-| asm_module_symbols.h | [tools/componentizer/plan/asm_module_symbols.h](../tools/componentizer/plan/asm_module_symbols.h) | Shared asm module symbols definitions for plan. |
+| asm_module_symbols.h | [tools/componentizer/plan/asm_module_symbols.h](../tools/componentizer/plan/asm_module_symbols.h) | Parse assembler definitions, aliases and real references; export-registration values do not create executable caller roots. |
 | asm_object.h | [tools/componentizer/plan/asm_object.h](../tools/componentizer/plan/asm_object.h) | Shared asm object definitions for plan. |
 | asm_object_assembler.h | [tools/componentizer/plan/asm_object_assembler.h](../tools/componentizer/plan/asm_object_assembler.h) | Shared asm object assembler definitions for plan. |
 | asm_private_frames.h | [tools/componentizer/plan/asm_private_frames.h](../tools/componentizer/plan/asm_private_frames.h) | Shared asm private frames definitions for plan. |
@@ -2324,7 +2324,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve typed BTF fields, callable contexts and actual variable storage by section and offset; share live provider lookup between component and image publishers. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve typed BTF fields, actual callable load providers and variable storage by section and offset; distinguish inherited Core functions from shared field prototypes for both publishers. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |

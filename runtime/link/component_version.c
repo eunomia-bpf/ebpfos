@@ -425,7 +425,7 @@ static int prepare_writes(struct rt_component_version *v,const char *module)
 }
 static int prepare_tables(struct rt_component_version *v, const char *module);
 static int populate_tables(struct rt_component_version *v);
-static int prepare_field_program(struct bpf_program *program,
+static int prepare_callable_program(struct bpf_program *program,
  struct bpf_prog_load_opts *opts, long cookie)
 {
  struct member *member = (void *)cookie;
@@ -458,7 +458,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  for (size_t i = 0; i < v->count; ++i) {
   if (!v->members[i].entry) continue;
   if (v->members[i].field_proto) {
-   error = bpf_program__set_prepare_load_fn(v->members[i].program, prepare_field_program, (long)&v->members[i]);
+   error = bpf_program__set_prepare_load_fn(v->members[i].program, prepare_callable_program, (long)&v->members[i]);
    if (error) return error;
    continue;
   }
@@ -764,6 +764,11 @@ static int prepare_tables(struct rt_component_version *v, const char *module)
   char *name = strdup(btf__name_by_offset(btf, function->name_off));
   if (!name) {error = -ENOMEM;goto done;}
   free(member->target);member->target = name;
+  if (source>0 && !rt_btf_callable_source(btf,source,id)) {
+   /* Reuse the existing load-context handler for the actual Core FUNC,
+    * instead of qualifying that function under the table's module. */
+   member->field_proto=id;member->field_source=0;
+  }
  }
  for (size_t i = 0; i < v->table_count; ++i) {
   struct operations_table *table = &v->tables[i];

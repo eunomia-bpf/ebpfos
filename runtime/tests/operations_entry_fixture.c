@@ -272,9 +272,23 @@ BODY loff_t v_ops_seek_v2(struct file *file, loff_t offset, int whence) { return
 #ifdef V_OPS_STORAGE_SECTION
 extern long v_storage_left(long value),v_storage_right(long value);
 #endif
+#ifdef V_OPS_LINUX_WORK
+static long v_linux_work(void *arg) {return *(long *)arg+17;}
+struct v_linux_work_operations {
+ long (*run)(int cpu,long (*fn)(void *),void *arg,struct lock_class_key *key);
+};
+static const struct v_linux_work_operations v_linux_work_factory
+ __attribute__((used,section(".linux_work_factory")))={.run=work_on_cpu_key};
+#endif
 static long command(struct file *file, unsigned int number, long tag)
 {
  struct object *object = file->private_data;
+#ifdef V_OPS_LINUX_WORK
+ if (number == 0x412) {
+  long value=7;
+  return READ_ONCE(v_linux_work_factory.run)(raw_smp_processor_id(),v_linux_work,&value,NULL);
+ }
+#endif
 #ifdef V_OPS_STORAGE_SECTION
  if (number == 0x410) return v_storage_left(7);
  if (number == 0x411) return v_storage_right(7);

@@ -13,9 +13,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'section_storage', 'storage_identity', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'storage_identity', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -30,7 +30,7 @@ def test_generated_operations(request,tmp_path,mode):
     inherited_provider=mode=='inherited_table_views'
     syscall_table=mode in ('syscall_table_views','inherited_table_views')
     initializer_view=mode in ('initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views')
-    data_mapping=mode in ('mapping','storage_identity','section_storage') or initializer_view or syscall_holder
+    data_mapping=mode in ('mapping','storage_identity','section_storage','linux_work_view') or initializer_view or syscall_holder
     initializer=mode in ('initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views')
     deferred=mode in ('deferred','initializers','initializer_views','syscall_table_views','inherited_table_views','inherited_function_views','caller_views','syscall_holders')
     if deferred:
@@ -57,6 +57,10 @@ def test_generated_operations(request,tmp_path,mode):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
                'profile.o':inputs/'profile.o','lower.img':inputs/'lower.img','image-link':inputs/'image-link',
                'profile-image/object-0.o':inputs/'profile.o','profile-image/object-1.o':inputs/'profile.o'}
+    if mode in ('linux_work','linux_work_view'):
+        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
+        for path in (inputs/'image').iterdir():
+            if path.is_file():files['image/'+path.name]=path
     if mode=='section_storage':
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
                'first.o':inputs/'first.o','image-link':inputs/'image-link'}
@@ -81,6 +85,22 @@ def test_generated_operations(request,tmp_path,mode):
     command = '''/controller @MODE@ > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
 echo "$rc" > /output/controller.rc'''
+    if mode in ('linux_work','linux_work_view'):
+        command='''/controller --linux-work > /output/native.stdout 2> /output/native.stderr
+native_rc=$?
+RT_LINUX_WORK_COMPILED=1 /image-link --result /output/linux-work.json /image/image.tsv -- /controller --linux-work > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+RT_LINUX_WORK_PHASE=restored /controller --linux-work > /output/restored.stdout 2> /output/restored.stderr
+echo "$?" > /output/restored.rc
+echo "$native_rc" > /output/native.rc'''
+    if mode=='linux_work_view':
+        command='''/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/linux-work /sys/fs/cgroup/linux-work-peer
+'''+command.replace('RT_LINUX_WORK_COMPILED=1 /image-link',
+                   'RT_LINUX_WORK_VIEW=1 RT_LINUX_WORK_COMPILED=1 /image-link').replace(
+                   '/output/linux-work.json /image/image.tsv',
+                   '/output/linux-work.json --module operations_entry_fixture --cgroup /sys/fs/cgroup/linux-work /image/image.tsv')
     if mode in ('image','callbacks','contexts','prototypes','unions','nulls'):
         command = '''/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/image-table
@@ -187,13 +207,25 @@ done
 echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
-'''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','section_storage':'--section-storage','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
+'''.replace('@COMMAND@', command).replace('@MODULES@','operations_entry_fixture operations_peer_fixture' if mode=='module_rules' else 'operations_entry_fixture').replace('@MODE@', {'objects':'','linux_work':'','linux_work_view':'','section_storage':'--section-storage','storage_identity':'--storage-identity','table':'--table-entry','mapping':'--mapping-entry','image':'','dynamic':'','module_rules':'--module-rules','bindings':'','callbacks':'','contexts':'','prototypes':'','unions':'','nulls':''}[mode]).replace('@DYNAMIC@', '--dynamic-bindings' if mode=='bindings' else '--dynamic-lifetime')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True,
           extra_qemu_args=('-cpu','host,pcid=off,la57=off') if data_mapping else (),
           kernel_args='pti=off mitigations=off' if data_mapping else '')
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
+    if mode in ('linux_work','linux_work_view'):
+        for phase in (('native','selected','restored','peer') if mode=='linux_work_view' else ('native','selected','restored')):
+            if phase not in ('selected','peer'):assert read(phase+'.rc').strip()=='0',read(phase+'.stderr')
+            checks=list(csv.DictReader(io.StringIO(read('linux-work-'+phase+'.csv'))))
+            assert checks and all(c['passed']=='1' for c in checks)
+            assert {'linux_work_result','linux_work_callback_identity'} <= {c['check'] for c in checks}
+        if mode=='linux_work_view':
+            selected=list(csv.DictReader(io.StringIO(read('linux-work-selected.csv'))))
+            assert {'linux_core_function_context','linux_work_peer_exit'} <= {c['check'] for c in selected}
+        receipt=json.loads(read('linux-work.json'))
+        assert all(f['tier'] in ('verified','trusted') for f in receipt['functions'])
+        return
     if mode=='section_storage':
         checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
         assert checks and all(c['passed']=='1' for c in checks)

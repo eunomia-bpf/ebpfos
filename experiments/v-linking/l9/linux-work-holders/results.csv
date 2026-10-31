@@ -1,0 +1,7 @@
+control,result,evidence
+Original Linux constructor and callback,pass; trusted eBPF and Native agreement,results/autobind-l9/linux-work-holders-first-kvm
+Previous module table publication,ENOENT reproduced after trusted Source load,results/autobind-l9/linux-work-view-before-kvm
+Export metadata and callable context controls,pass,results/autobind-l9/linux-work-holders-passed-unit.log
+Per-view real worker callback and Native peer,pass; trusted Source callback,results/autobind-l9/linux-work-view-passed-kvm/linux_work_view
+Rollback and table provider regressions,pass,results/autobind-l9/linux-work-view-passed-kvm
+Component Core context verifier diagnostic,pass; real memory-contract rejection retained,results/autobind-l9/linux-work-context-final-kvm

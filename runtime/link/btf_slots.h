@@ -55,6 +55,15 @@ static inline int rt_btf_callable_target(const struct btf *native,
  return direct;
 }
 
+/* A real FUNC record in a module's base belongs to Core. Shared field
+ * prototypes alone do not identify a callback's owning image. */
+static inline int rt_btf_callable_source(const struct btf *native,int source,uint32_t id)
+{
+ const struct btf_type *function=btf__type_by_id(native,id);
+ const struct btf *base=btf__base_btf(native);
+ return function && btf_is_func(function) && base && id<btf__type_cnt(base) ? 0 : source;
+}
+
 /* Union views may describe different prototypes at the same byte offset.
  * Prefer the declared field layout of this exact source function for its
  * load-only context. This selects no export and grants no verifier contract;
