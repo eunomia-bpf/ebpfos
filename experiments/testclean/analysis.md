@@ -209,3 +209,13 @@ launch a duplicate guest. Four frame-transfer host controls also pass in
 2.05 seconds (`20261031T202656Z`). The function table now records the repaired
 ABI pass while preserving the failed attempt. No further full suite is run
 for these focused repairs, and the keep-set approval is still absent.
+
+The repaired record-argument/backend step is now committed as `da38f6b137`
+(kernel `c546466bd9`). Its code is the already-tested repaired state above;
+TEST does not repeat that KVM run solely because the drafts were committed.
+The 270-test keep proposal now includes the ordinary outgoing by-value frame
+regression and its volatile-read control, both passed in `20261031T202656Z`.
+They replace the retired `legacy-empty` input case and the duplicate default-
+fieldnames CSV retirement case. The current source-empty input test and the
+explicit-fieldnames retirement test retain those active behaviors. This
+changes only the proposal; no unapproved unit test is deleted.
