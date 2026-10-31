@@ -18,5 +18,6 @@
   "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen MEMORY_MOVE_PLUGIN=/var/tmp/orgt-test-tools/content/idioms-memory_loops/9037f614490981c9da045f2a201cdaabd1d908863cb9adca92abfdb460a9c90e/idioms-memory_loops.so MEMORY_MOVE_KERNEL_BUILD=/workspaces/asmjit-inputs/build /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest runtime/tests/test_memory_move_kvm.py --kernel-image=/workspaces/asm-inputs/transport/alignstack.bzImage --guest-results=results/asm/volatile-memory-declared-objects-kvm --basetemp=/workspaces/asm-inputs/build/volatile-memory-kvm",
   "kvm_raw": "results/asm/volatile-memory-declared-objects-kvm",
   "limits": "KVM executes volatile C aggregate memcpy in ordinary RAM and the existing nonvolatile memmove controls. Volatile memset/memmove have host and IR property controls, not dedicated KVM/MMIO proof. No full-suite, configured-image, coverage or generic verifier claim.",
-  "initial_oracle_limit": "Earlier matching aggregate trials used casts into a byte array; retained only as diagnostics. Final fixture declares actual aggregate fields and initializes the complete allocation."
+  "initial_oracle_limit": "Earlier matching aggregate trials used casts into a byte array; retained only as diagnostics. Final fixture declares actual aggregate fields and initializes the complete allocation.",
+  "workspace_retirement": "results/asm/compiler-focused-workspace-cleanup.json"
 }

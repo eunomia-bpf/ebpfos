@@ -6,3 +6,4 @@ initial aggregate-copy KVM,diagnostic match,23.93,results/asm/volatile-memory-kv
 corrected pass with initial aggregate oracle,diagnostic match,14.94,results/asm/volatile-memory-final-kvm,Cast-backed aggregate oracle; no final source-correctness credit.
 initial direct helper invocation,not executed,,results/asm/volatile-memory-final-unit.log,No main invocation; no unit credit.
 declared aggregate native/trusted-JIT KVM,pass,17.00,results/asm/volatile-memory-declared-objects-kvm,Actual declared C objects; initialized complete allocations match; module/check/unload successful.
+completed test workspace retirement,complete,,results/asm/compiler-focused-workspace-cleanup.json,Regenerable build workspaces only; all raw results and reusable compiler/guest inputs retained; no new execution claim.
