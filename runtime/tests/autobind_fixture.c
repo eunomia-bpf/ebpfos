@@ -9,6 +9,7 @@
 #include <linux/module.h>
 #include <linux/net.h>
 #include <linux/sched.h>
+#include <sched/sched.h>
 #include <linux/timer.h>
 #include <linux/uaccess.h>
 #include <linux/workqueue.h>
@@ -95,6 +96,17 @@ struct l9_callback_versions l9_callbacks[2] = {
 };
 void (*l9_callback)(struct timer_list *) = l9_original_timer;
 
+static bool native_text_shared(unsigned long entry)
+{
+#ifdef CONFIG_EBPFOS_PTVIEW
+ u64 selected=ebpfos_ptview_leaf(current->mm,entry),native=ebpfos_ptview_leaf(NULL,entry);
+ return (selected & PTE_PFN_MASK) && (native & PTE_PFN_MASK) &&
+  !((selected ^ native) & PTE_PFN_MASK);
+#else
+ return false;
+#endif
+}
+
 static long control(struct file *file, unsigned int command, unsigned long arg)
 {
  struct l9_status state;
@@ -115,24 +127,20 @@ static long control(struct file *file, unsigned int command, unsigned long arg)
   state.inode_table = (unsigned long)file_inode(fd_file(target))->i_op;
   state.page_table = (unsigned long)fd_file(target)->f_mapping->a_ops;
   state.file_seek_method = (unsigned long)READ_ONCE(fd_file(target)->f_op->llseek);
-#ifdef CONFIG_EBPFOS_PTVIEW
-  {
-   unsigned long entry=S_ISDIR(file_inode(fd_file(target))->i_mode)?directory_seek:file_seek;
-   u64 selected=ebpfos_ptview_leaf(current->mm,entry),native=ebpfos_ptview_leaf(NULL,entry);
-   state.file_seek_native_text_shared = (selected & PTE_PFN_MASK) && (native & PTE_PFN_MASK) &&
-    !((selected ^ native) & PTE_PFN_MASK);
-  }
-#else
-  state.file_seek_native_text_shared = 0;
-#endif
+  state.file_seek_native_text_shared = native_text_shared(
+   S_ISDIR(file_inode(fd_file(target))->i_mode)?directory_seek:file_seek);
   fdput(target);
   socket = sockfd_lookup(state.socket_fd, &error);
   if (!socket) return error;
   state.sock = (unsigned long)socket->sk;state.proto_table = (unsigned long)socket->sk->sk_prot;
   state.socket_table = (unsigned long)socket->ops;
+  state.socket_send_method = (unsigned long)READ_ONCE(socket->ops->sendmsg);
+  state.socket_native_text_shared = native_text_shared((unsigned long)socket_send);
   if (command == L9_SOCKET_METHOD) socket->sk->sk_prot->close(socket->sk, 0);
   sockfd_put(socket);
   state.class_address = (unsigned long)current->sched_class;
+  state.class_yield_method = (unsigned long)READ_ONCE(current->sched_class->yield_task);
+  state.class_native_text_shared = native_text_shared((unsigned long)class_yield);
   for (i = 0; i < L9_METHODS; ++i) state.seen[i] = atomic64_read(&seen[i]);
   return copy_to_user((void __user *)arg, &state, sizeof(state)) ? -EFAULT : 0;
  case L9_QUEUE:

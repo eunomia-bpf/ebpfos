@@ -1456,3 +1456,12 @@ inputs then JIT/export in KVM, and native BusyBox/virtio output matches the prio
 reference. This is a matching-input control, not a full AOT boot result. The
 [matching-capture PoC](../../experiments/aot/a3d/rung1/dynamic-callees/analysis.md)
 retains both failed exports and their original source archive.
+
+The [Linux dispatch Source control](../../experiments/v-linking/l9/linux-dispatch/analysis.md)
+repeats the prepared-input mismatch in a kernel header. Its retained tree
+lacked the already committed native-sequence context reader: real Source
+programs loaded and JITed as trusted, but socket table population still
+refused them. Refreshing that shared header makes the same emitted methods
+publish and execute in KVM. Keep the stale image and table-specific failure
+separate from the final execution result; a source commit label does not make
+a prepared kernel tree a clean checkout of that commit.

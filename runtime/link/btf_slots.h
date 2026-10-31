@@ -176,12 +176,13 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
  if (prototype_id) *prototype_id = id;
  return 0;
 }
-/* A section-relative location survives relocation and split-BTF ID changes.
- * Unqualified legacy names must be unique; never choose another object's VAR. */
+/* Section coordinates distinguish local allocations. A uniquely named global
+ * keeps its external identity when final linking grows an earlier section
+ * member after the provider's BTF was emitted. */
 static inline int rt_btf_storage_variable(const struct btf *btf, const char *name,
  const char *section, uint64_t offset)
 {
- int found = -ENOENT;
+ int found = -ENOENT, global = -ENOENT;
  for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {
   const struct btf_type *type = btf__type_by_id(btf, id);
   if (!type) continue;
@@ -194,13 +195,26 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
   const struct btf_var_secinfo *vars = btf_var_secinfos(type);
   for (uint32_t i = 0; i < btf_vlen(type); ++i) {
    const struct btf_type *var = btf__type_by_id(btf, vars[i].type);
-   if (vars[i].offset != offset || !var || !btf_is_var(var) ||
-       strcmp(name, btf__name_by_offset(btf, var->name_off))) continue;
+   if (!var || !btf_is_var(var) || strcmp(name, btf__name_by_offset(btf, var->name_off))) continue;
+   if (btf_var(var)->linkage == BTF_VAR_GLOBAL_ALLOCATED) {
+    if (global > 0 && global != (int)vars[i].type) global = -ENOTUNIQ;
+    else if (global != -ENOTUNIQ) global = vars[i].type;
+   }
+   if (vars[i].offset != offset) continue;
    if (found > 0 && found != (int)vars[i].type) return -ENOTUNIQ;
    found = vars[i].type;
   }
  }
- return found;
+ if (found > 0 || !section) return found;
+ if (global < 0) return global;
+ /* A same-named local or base-image allocation still needs coordinates. */
+ for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {
+  const struct btf_type *type = btf__type_by_id(btf, id);
+  if (type && btf_is_var(type) && (int)id != global &&
+      btf_var(type)->linkage != BTF_VAR_GLOBAL_EXTERN &&
+      !strcmp(name, btf__name_by_offset(btf, type->name_off))) return -ENOTUNIQ;
+ }
+ return global;
 }
 /* Both component and image owners use the actual provider VAR for map layout. */
 static inline int rt_btf_operations_prepare(const struct btf *btf, int source,

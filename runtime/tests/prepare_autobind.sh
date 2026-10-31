@@ -21,7 +21,7 @@ make -C "$AUTOBIND_SOURCE" O="$AUTOBIND_BUILD" LLVM=-18 -j4 \
  PAHOLE="$PAHOLE" PAHOLE_FLAGS="$BTF_FLAGS" bzImage modules
 mkdir -p "$AUTOBIND_BUILD/l9-module" "$AUTOBIND_BUILD/l9-libbpf" "$AUTOBIND_INPUTS"
 cp "$ROOT/runtime/tests/autobind_fixture.c" "$ROOT/runtime/tests/autobind_fixture.h" "$AUTOBIND_BUILD/l9-module/"
-printf 'obj-m += autobind_fixture.o\nccflags-y += -fno-lto\n' > "$AUTOBIND_BUILD/l9-module/Makefile"
+printf 'obj-m += autobind_fixture.o\nccflags-y += -fno-lto -I$(srctree)/kernel\n' > "$AUTOBIND_BUILD/l9-module/Makefile"
 make -C "$AUTOBIND_SOURCE" O="$AUTOBIND_BUILD" M="$AUTOBIND_BUILD/l9-module" LLVM=-18 \
  PAHOLE="$AUTOBIND_MODULE_PAHOLE" PAHOLE_FLAGS="$BTF_FLAGS" -j2 modules
 make -C "$AUTOBIND_SOURCE/tools/lib/bpf" OUTPUT="$AUTOBIND_BUILD/l9-libbpf/" -j2 "$AUTOBIND_BUILD/l9-libbpf/libbpf.a"

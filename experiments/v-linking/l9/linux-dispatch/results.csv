@@ -1,0 +1,18 @@
+control,result,evidence
+Configured socket and scheduler Source intake,prepared,results/autobind-l9/linux-dispatch-intake/intake.log
+Initial stock llc attempt,actual argument and assembly errors retained,results/autobind-l9/linux-dispatch-intake/stock-codegen
+Modified upstream LLVM BPF backend,prepared,results/autobind-l9/linux-dispatch-intake/native-codegen.log
+Initial combined Source guest,Native regression passes; scheduler table lookup fails,results/autobind-l9/linux-dispatch-first-kvm
+Live provider BTF location probe,pre-final section offset differs from actual Native allocation,results/autobind-l9/linux-dispatch-btf-kvm/btf
+Updated userspace resolver on retained kernel,trusted loading succeeds; publication remains unsupported,results/autobind-l9/linux-dispatch-resolver-kvm/source_dispatch
+Focused BTF and component units,pass,results/autobind-l9/linux-dispatch-intake/final-unit.log
+Kernel storage update with stale prepared context reader,Native and storage controls pass; socket map population remains unsupported,results/autobind-l9/linux-dispatch-final-kvm
+Existing section storage and duplicate identity regression,pass,results/autobind-l9/linux-dispatch-storage-kvm
+Cold failure phase diagnostic,socket map population identified,results/autobind-l9/linux-dispatch-phase-kvm/source_dispatch
+Final combined real Linux Source methods,pass; trusted tier,results/autobind-l9/linux-dispatch-context-kvm/source_dispatch
+Native peers shared objects and text with rollback,pass,results/autobind-l9/linux-dispatch-context-kvm/source_dispatch
+Final Native fixture regression,pass,results/autobind-l9/linux-dispatch-context-kvm/native
+Final section storage and duplicate identity regression,pass,results/autobind-l9/linux-dispatch-context-storage-kvm
+Focused allocation and image publication units,pass,results/autobind-l9/linux-dispatch-intake/publish-unit.log
+Final allocated-global declaration control,pass,results/autobind-l9/linux-dispatch-intake/publish-final-unit.log
+Final loader and real Source dispatch,pass,results/autobind-l9/linux-dispatch-publish-kvm/source_dispatch

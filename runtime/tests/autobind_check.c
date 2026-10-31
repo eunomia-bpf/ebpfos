@@ -50,7 +50,7 @@ static void container_context(int selected)
  require("private_mounts",mount(NULL,"/",NULL,MS_REC|MS_PRIVATE,NULL),0);
  require("container_name",sethostname(selected?"l9-b":"l9-a",4),0);
 }
-static int seek_method(uint64_t address, const char *function, int compiled)
+static int method_address(uint64_t address, const char *function, int compiled)
 {
  FILE *symbols=fopen("/proc/kallsyms","r");require("seek_symbols",!!symbols,1);
  char name[256],kind;unsigned long long value;int found=0;
@@ -72,7 +72,7 @@ static void seek_file(int device,int file,int socket,int compiled,const struct l
  require("seek_same_table",state.file_table==original->file_table,1);
  require("seek_native_text_shared",state.file_seek_native_text_shared,1);
  require(directory?(compiled?"directory_jit_callable":"directory_native_callable"):
-  (compiled?"seek_jit_callable":"seek_native_callable"),seek_method(state.file_seek_method,
+  (compiled?"seek_jit_callable":"seek_native_callable"),method_address(state.file_seek_method,
   directory?"ext4_dir_llseek":"ext4_llseek",compiled),1);
  if(directory) {
   require("directory_seek_set",lseek(file,0,SEEK_SET),0);
@@ -87,7 +87,28 @@ static void seek_file(int device,int file,int socket,int compiled,const struct l
  errno=0;off_t invalid=lseek(file,-1,SEEK_SET);int error=errno;
  require("seek_negative",invalid,-1);require("seek_negative_errno",error,EINVAL);
 }
-static void source_seek(int device,int file,int directory,int socket,int compiled)
+static void dispatch_methods(int device,int file,int socket,int receiver,int compiled,const struct l9_status *original)
+{
+ if(!getenv("L9_SOURCE_DISPATCH"))return;
+ struct l9_status state=status(device,file,socket);
+ require("dispatch_same_sock",state.sock==original->sock,1);
+ require("dispatch_same_socket_table",state.socket_table==original->socket_table,1);
+ require("dispatch_same_class",state.class_address==original->class_address,1);
+ require("socket_native_text_shared",state.socket_native_text_shared,1);
+ require("class_native_text_shared",state.class_native_text_shared,1);
+ require(compiled?"socket_jit_callable":"socket_native_callable",
+  method_address(state.socket_send_method,"unix_stream_sendmsg",compiled),1);
+ require(compiled?"class_jit_callable":"class_native_callable",
+  method_address(state.class_yield_method,"yield_task_fair",compiled),1);
+ const char text[]="per-view unix stream";char received[sizeof(text)];
+ struct iovec vector={.iov_base=(void *)text,.iov_len=sizeof(text)};
+ struct msghdr message={.msg_iov=&vector,.msg_iovlen=1};
+ require("source_sendmsg",sendmsg(socket,&message,0),sizeof(text));
+ require("source_receive",recv(receiver,received,sizeof(received),MSG_WAITALL),sizeof(text));
+ require("source_socket_contents",!memcmp(text,received,sizeof(text)),1);
+ require("source_sched_yield",sched_yield(),0);
+}
+static void source_seek(int device,int file,int directory,int socket,int receiver,int compiled)
 {
  struct l9_status original=status(device,file,socket);
  struct l9_status original_directory={};
@@ -95,6 +116,7 @@ static void source_seek(int device,int file,int directory,int socket,int compile
  container_context(compiled);
  seek_file(device,file,socket,compiled,&original);
  if(directory>=0)seek_file(device,directory,socket,compiled,&original_directory);
+ dispatch_methods(device,file,socket,receiver,compiled,&original);
  if(compiled) {
   fflush(checks);pid_t peer=fork();require("seek_peer_fork",peer>=0,1);
   if(!peer) {
@@ -102,6 +124,7 @@ static void source_seek(int device,int file,int directory,int socket,int compile
    container_context(0);
    seek_file(device,file,socket,0,&original);
    if(directory>=0)seek_file(device,directory,socket,0,&original_directory);
+   dispatch_methods(device,file,socket,receiver,0,&original);
    fclose(checks);_exit(0);
   }
   int result;require("seek_peer_wait",waitpid(peer,&result,0),peer);require("seek_peer_result",result,0);
@@ -284,8 +307,9 @@ int main(int argc,char **argv)
  mapping_only = data_only || getenv("L9_MAPPING_ONLY") != NULL;
  checks = fopen(argc>=5&&!strcmp(argv[1],"--source-seek")?"/output/seek-selected.csv":"/output/checks.csv", "w");
  if (!checks) return 2;fputs("check,passed\n", checks);
- if((argc==5||argc==6)&&!strcmp(argv[1],"--source-seek")) {
-  source_seek(atoi(argv[2]),atoi(argv[3]),argc==6?atoi(argv[4]):-1,atoi(argv[argc-1]),1);fclose(checks);return 0;
+ if((argc>=5&&argc<=7)&&!strcmp(argv[1],"--source-seek")) {
+  source_seek(atoi(argv[2]),atoi(argv[3]),argc>=6?atoi(argv[4]):-1,
+   atoi(argv[argc>=6?5:4]),argc==7?atoi(argv[6]):-1,1);fclose(checks);return 0;
  }
  require("cgroup_mount", mount("cgroup2", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
  require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);
@@ -300,18 +324,21 @@ int main(int argc,char **argv)
   struct l9_status original_directory={};
   if(directory>=0) {original_directory=status(device,directory,pair[0]);seek_file(device,directory,pair[0],0,&original_directory);}
   seek_file(device,file,pair[0],0,&original);
+  dispatch_methods(device,file,pair[0],pair[1],0,&original);
   fflush(checks);pid_t owner=fork();require("seek_owner",owner>=0,1);
   if(!owner) {
-   char dev[32],input[32],dir[32],sock[32];snprintf(dev,sizeof(dev),"%d",device);
+   char dev[32],input[32],dir[32],sock[32],receiver[32];snprintf(dev,sizeof(dev),"%d",device);
    snprintf(input,sizeof(input),"%d",file);snprintf(sock,sizeof(sock),"%d",pair[0]);
    snprintf(dir,sizeof(dir),"%d",directory);
+   snprintf(receiver,sizeof(receiver),"%d",pair[1]);
    execl("/image-link","/image-link","--result","/output/seek-image.json","--cgroup",
-    "/sys/fs/cgroup/canary","/image/image.tsv","--","/controller","--source-seek",dev,input,dir,sock,NULL);
+    "/sys/fs/cgroup/canary","/image/image.tsv","--","/controller","--source-seek",dev,input,dir,sock,receiver,NULL);
    _exit(127);
   }
   int result;require("seek_owner_wait",waitpid(owner,&result,0),owner);require("seek_owner_result",result,0);
   char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());put_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
   seek_file(device,file,pair[0],0,&original);
+  dispatch_methods(device,file,pair[0],pair[1],0,&original);
   if(directory>=0) {seek_file(device,directory,pair[0],0,&original_directory);close(directory);}
   close(pair[0]);close(pair[1]);close(file);close(device);fclose(checks);return 0;
  }

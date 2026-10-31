@@ -18,3 +18,16 @@ machine bytes; real KVM publishes and rolls back the verified table methods.
 The failed guest and the failing relocatable metadata control remain raw in
 the PoC's results paths. Metadata repair supplies neither storage ownership
 nor a verifier permission.
+
+The [real Linux dispatch PoC](../../experiments/v-linking/l9/linux-dispatch/analysis.md)
+finds another coordinate mismatch: Native BTF is emitted before final linking
+grows earlier allocations in the same output section. The scheduler table's
+name and type survive while its section offset changes. Exact-offset lookup
+therefore failed before any program-load attempt. The shared resolver now
+uses an unambiguous allocated global VAR in its declared section when its
+coordinate moved. Same-named local or base-image allocations still require
+coordinates. Cold kernel preparation uses the actual unique resident target
+as its own anchor, rather than deriving it from an earlier allocation across
+that growth. Focused tests retain local-name ambiguity and reproduce an
+incorrect earlier-anchor result; the real KVM transaction exercises the
+original Source socket and scheduler methods with ext4 peers and rollback.

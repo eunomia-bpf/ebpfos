@@ -333,7 +333,11 @@ static int populate_image_tables(int **out, size_t *out_count)
    methods[loaded++] = (struct rt_btf_method){offset, table->methods[i].entry->fd};
   }
   if (!error && loaded) error = rt_btf_operations_populate(table->fd, table->size, methods, loaded);
-  free(methods);if (error) return error;
+  free(methods);
+  if (error) {
+   fprintf(stderr, "populate operations %s: %s (%d)\n", table->name, strerror(-error), error);
+   return error;
+  }
   if (loaded) fds[(*out_count)++] = table->fd;
  }
  return 0;

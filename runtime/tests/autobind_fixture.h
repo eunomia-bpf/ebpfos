@@ -11,6 +11,8 @@ struct l9_status {
  __u32 container;
  __u64 file_seek_method;
  __u64 file_seek_native_text_shared;
+ __u64 socket_send_method, class_yield_method;
+ __u64 socket_native_text_shared, class_native_text_shared;
 };
 struct l9_async { __u32 container; __s32 work_result, timer_result; };
 #define L9_STATUS _IOWR('9', 1, struct l9_status)

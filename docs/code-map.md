@@ -2324,7 +2324,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 |---|---|---|
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
-| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve typed BTF fields, callable load providers and variable storage by section and offset; reopen actual provider object IDs for publication and distinguish inherited Core functions from shared field prototypes. |
+| btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve typed BTF fields, callable providers and variable storage by coordinates or unique global identity after final-link growth; reopen actual provider objects and distinguish inherited Core functions from shared field prototypes. |
 | cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
@@ -3016,7 +3016,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | native_result_abi.h | [kernel/kernel/ebpfos/native_result_abi.h](../kernel/kernel/ebpfos/native_result_abi.h) | Shared native result abi definitions for ebpfos. |
 | native_result_returns.h | [kernel/kernel/ebpfos/native_result_returns.h](../kernel/kernel/ebpfos/native_result_returns.h) | The second result lives in native RDX, which is caller-clobbered in BPF. Keep its writer in every straight-line return block, followed only by first-result moves/loads and EXIT. No jump may bypass that writer. This checks the native call... |
 | native_set.c | [kernel/kernel/ebpfos/native_set.c](../kernel/kernel/ebpfos/native_set.c) | Supply the staged source-native interfaces used by compiled kernel functions. |
-| operations.c | [kernel/kernel/ebpfos/operations.c](../kernel/kernel/ebpfos/operations.c) | BTF-generated operations objects; resolve Native variable offsets from loaded module sections or existing symbol anchors, retain the defining provider and expose callback changes and escaped code to shared data views and the entry journal. |
+| operations.c | [kernel/kernel/ebpfos/operations.c](../kernel/kernel/ebpfos/operations.c) | BTF-generated operations objects; use a unique resident allocation as its own relocation anchor, retain section resolution for ambiguous local names, and expose callback changes and escaped code to shared data views and the entry journal. |
 | percpu_arithmetic.c | [kernel/kernel/ebpfos/percpu_arithmetic.c](../kernel/kernel/ebpfos/percpu_arithmetic.c) | One GS arithmetic instruction; stock object selection and the identical read/modify/write are the proof. Neither scalar storage nor a pointer field acquires write permission from this descriptor. |
 | percpu_cmpxchg.c | [kernel/kernel/ebpfos/percpu_cmpxchg.c](../kernel/kernel/ebpfos/percpu_cmpxchg.c) | One unlocked GS CMPXCHG. Stock CPU selection and exact-width ordinary loads/stores check the destination, including a failed comparison. |
 | percpu_stores.c | [kernel/kernel/ebpfos/percpu_stores.c](../kernel/kernel/ebpfos/percpu_stores.c) | An immediate GS store: stock selection and the same field store prove the access. The returned scalar is ABI bookkeeping, never a pointer producer. |
@@ -3044,7 +3044,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 
 | Module | Path | Job |
 |---|---|---|
-| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source images, including file and directory seek holders; inspect method identity and shared Native text without per-call instrumentation. |
+| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source file, directory, socket and scheduler holders; inspect method identity and shared Native text without per-call instrumentation. |
 | autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Inspect real shared Linux objects and method addresses without owner adoption; retain the Native diagnostic/deferred controls. |
 | autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Test input for tests: autobind fixture. |
 | binding_source.c | [runtime/tests/binding_source.c](../runtime/tests/binding_source.c) | Test input for tests: binding source. |
@@ -3189,7 +3189,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | pointer_globals_fixture.c | [runtime/tests/pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) | Provide live module globals, arrays, callbacks and per-CPU pointer cells for KVM. |
 | pointer_globals_types.c | [runtime/tests/pointer_globals_types.c](../runtime/tests/pointer_globals_types.c) | Exercise actual kernel BTF pointer decoding with real metadata. |
 | population_spans_check.c | [runtime/tests/population_spans_check.c](../runtime/tests/population_spans_check.c) | Host diagnostic of the same stopped-epoch adapter used by the KVM case. |
-| prepare_autobind.sh | [runtime/tests/prepare_autobind.sh](../runtime/tests/prepare_autobind.sh) | Reuse one kernel build for the automatic-binding controls without source instrumentation. |
+| prepare_autobind.sh | [runtime/tests/prepare_autobind.sh](../runtime/tests/prepare_autobind.sh) | Reuse one kernel build for automatic-binding controls without source instrumentation; compile typed scheduler observations against the existing internal header. |
 | prepare_context_contract.sh | [runtime/tests/prepare_context_contract.sh](../runtime/tests/prepare_context_contract.sh) | Build or invoke prepare context contract for tests. |
 | prepare_handle_binding.sh | [runtime/tests/prepare_handle_binding.sh](../runtime/tests/prepare_handle_binding.sh) | Prepare L7 against an already built kernel with overlayfs and namespaces. |
 | prepare_state_contract.sh | [runtime/tests/prepare_state_contract.sh](../runtime/tests/prepare_state_contract.sh) | Reuse a matched L7/L8 kernel; one F7 module build, never another kernel link. |
