@@ -48,7 +48,7 @@ Each guarantee below is obtained by static checks, with no run-time checks.
 
 An operational semantics with:
 - components, each with its dependencies, provided entry points and owned state;
-- versions and their binding scopes;
+- versions, binding rules and the choices cached at binding points;
 - link transactions, each with an inverse;
 - logical operations with explicit boundaries;
 - unmediated memory access;
@@ -102,8 +102,8 @@ Where the kernel departs from Cordis's assumptions, and how each departure is ha
 
 1. **No mediating context.** Keys are taken statically: the owned types and the entry points. Effects come from the source effects analysis, and writes are confined to owned types.
 2. **Steps are not atomic.** Each logical operation is made atomic with respect to version changes in three ways:
-   - a task changes version only at its syscall boundary;
-   - an object keeps its binding from creation;
+   - a logical operation resolves once, at its outermost binding point, and inner binding points and queued work inherit that decision;
+   - a cached choice changes only at a quiescent point after a rule-epoch change;
    - old code stays until the stack check retires it.
 3. **Versions entangled on the same objects.** Versions follow objects. For global state and shared helpers, the effects must be identical or commute, or co-running is refused.
 4. **Data effects cannot be reversed.** Objects keep their layout and code until they are freed (draining). Data written into shared objects must satisfy the original's contract.
@@ -122,7 +122,7 @@ Sections:
 7. Mechanization.
 8. Instances: eBPFOS, an in-process shared-memory system, and a distributed rolling upgrade.
 9. Evaluation:
-   - the guarantees on real eBPFOS components, with versions bound per cgroup and per object;
+   - the guarantees on real eBPFOS components, with versions selected by binding rules per cgroup and per object;
    - the static checks on real kernel code and real versions of it;
    - known upgrade failures, for the distributed instance;
    - proof size;

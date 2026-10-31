@@ -29,7 +29,7 @@ Repository work and evidence rules live in [AGENTS.md](../../AGENTS.md).
 |---|---|
 | Verified eBPF | The program passes the verifier under its recorded contracts and [scope options](verifier-scope.md). Only this tier carries the corresponding verifier safety claim. |
 | Trusted eBPF | Unmodified kernel source compiles but does not yet verify. A privileged load performs verifier rewriting and fixups (call resolution, relocations and inlining), without the safety proof. The administrator trusts the source, compiler and supplied stack sizes, as with native kernel modules. |
-| Native | Original or rebuilt source executes natively while compilation or verification coverage is incomplete. It is a counted staged exception. |
+| Native | Original or rebuilt source executes natively only where the LLVM BPF backend or the JIT cannot emit it. It is a counted staged exception. |
 
 Inspection and results report all three counts separately. A program's tier
 is recorded; moving to trusted eBPF does not establish verification. ALLBPF
@@ -55,7 +55,7 @@ fixed by one generic rule, however small the class.
 [Shared data](shared-data.md) describes the separately specified update and
 first-access migration work.
 
-Excluded routes are private kernel text per address space, private copies of
+Excluded routes are private copies of
 whole callee graphs, executor-root/handle dispatch per invocation, inserted
 index guards or loop budgets, and whole-module replacement under
 stop-machine.

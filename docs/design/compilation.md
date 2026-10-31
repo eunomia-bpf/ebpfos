@@ -1,6 +1,6 @@
 # Compilation: unlowerable functions
 
-A function the compiler cannot fully lower stays native as a whole and stays in place. Its callers still compile, and they call it across the native boundary like any other native callee. Each such function is counted in the declared native set. This avoids adding a call per site, which would violate P6 (performance close to native). The rule covers:
+A function the LLVM BPF backend or the JIT cannot emit stays native as a whole and stays in place. Its callers still compile, and they call it across the native boundary like any other native callee. Each such function is counted in the declared native set. This avoids adding a call per site, which would violate P6 (performance close to native). Assembly:
 - **Inline assembly:** the compiler carries each inline `asm` statement into the eBPF program as its native x86 instruction bytes. Its operands are bound to the JIT's fixed register mapping, and its patch-site records (alternatives, jump labels, exception tables) are kept. The JIT emits the bytes unchanged. Such a program is in the trusted tier. A KOperation is needed only for the verified tier, and new KOperation work stays deferred. Functions written in assembly source files stay native.
 - **`%gs` per-CPU assembly:** use the ordered routes below.
 
@@ -26,9 +26,9 @@ In order:
 
 1. Use an existing per-CPU KOperation. These are single instructions emitted inline.
 2. Otherwise use stock BPF's per-CPU pointer path (`bpf_this_cpu_ptr` with typed per-CPU BTF pointers). The JIT inlines it to the same `%gs`-relative address computation, so no call is added.
-3. Otherwise the whole function stays native, in place, and its callers compile against it.
+3. Otherwise the access stays inline assembly, carried as native bytes in the trusted tier (above).
 
-No new KOperation is written. The same whole-function rule applies to every other assembly instruction that has no KOperation (CLI, STI, PUSH, POP and so on).
+No new KOperation is written. Every other inline assembly instruction that has no KOperation (CLI, STI, PUSH, POP and so on) is carried the same way, as native bytes in the trusted tier.
 
 ## Implemented ABI subset
 

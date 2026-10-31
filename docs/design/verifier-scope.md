@@ -1,6 +1,6 @@
 # Verifier guarantee scope
 
-The operator approved all six options below on 2026-10-25, with no inserted checks. Each function records which of them it relies on. The headline reports every tier separately, and the fully proven count stays as defined.
+The operator approved all six options below on 2026-10-25, with no inserted checks. Each function records which of them it relies on. [measurement.md](../measurement.md) reports verified, trusted and native separately.
 
 - **A. Reads through kernel-typed pointers.** These use the stock fault-handled BTF pointer loads, which add nothing on the normal path; a faulting read yields zero. A read is no longer proven to hit a live object.
 - **B. The source's own invariants.** A pointer that the Linux source dereferences without a check is non-NULL and trusted in the version too, through stock argument annotations inferred from the source. Memory safety then holds under those invariants.
@@ -13,7 +13,7 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 
 - **Budgets** are raised where whole-image results need it: stack size, the instruction and state limits ("the sequence of jumps is too complex"), and call depth. Every raise is recorded with the whole-image gain it produced.
 - **Field-range facts.** A struct field's value range, inferred from every writer and proven at every write site, is carried as a BTF tag. The verifier reads it when the field is loaded, so loops bounded by a field verify by ordinary bounded-loop analysis, with nothing added at run time.
-- **Open-coded iterators** call a kfunc on every iteration. They are used only where measured necessary.
+- **Open-coded iterators** are not used: they add a kfunc call on every iteration, and nothing is inserted on an ordinary call path ([staged-plan.md](staged-plan.md)).
 
 ## Implemented rules and remaining work
 

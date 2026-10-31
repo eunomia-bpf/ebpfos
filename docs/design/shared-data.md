@@ -2,7 +2,7 @@
 
 Shared objects follow the frozen design, with the current scope and layout rules below:
 - Data stays where it is, in one memory, typed by BTF. Every version reads and writes the same objects.
-- A type's version is the hash of its BTF layout, and each shared type has one live version. Linking refuses a version compiled against another layout.
+- A type's version is the hash of its BTF layout, and each shared type has one live version. Linking refuses a version only when none of the layout steps below applies.
 - A version's baseline write authority is the set of fields its source writes; [option F](verifier-scope.md) widens it to those types, including the owned-scalar rule below.
 - Globals and per-CPU data are accessed in place, through typed globals and the per-CPU KOperations. They are never copied.
 

@@ -43,7 +43,8 @@ problem. Merge records of the same problem while preserving their content.
   - the typed-pointer-store rule (2026-10-10);
   - kfunc-style argument contracts for compiled global functions (2026-10-12);
   - the verifier-scope options A–F (2026-10-25, `docs/design/verifier-scope.md`);
-  - the budget and rule changes of 2026-10-27.
+  - the budget and rule changes of 2026-10-27;
+  - the hybrid owned-object rule (2026-10-27, `docs/design/shared-data.md`).
 
   Each function records the options it relies on. Change the upstream
   verifier, JIT and LLVM; never build a separate project-specific verifier,
@@ -57,19 +58,19 @@ problem. Merge records of the same problem while preserving their content.
 
 ## Product architecture
 
-The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, the function may run a native version built from source, which is counted as a staged exception. Native Linux also runs separately as the differential oracle.
+The architecture is `docs/design.md`. Its end state is fixed: all kernel code is compiled, statically verified eBPF, except single-instruction KOperations (operator, 2026-10-25). The documents in `docs/design/` record the current staged plan (index: `docs/design/README.md`). Dyn link of the running kernel comes first. Until a function's verified eBPF version exists, it runs as trusted eBPF, or natively only where the LLVM BPF backend or the JIT cannot emit it. Native Linux also runs separately as the differential oracle.
 
-The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Never rewrite the original text of `docs/design.md`. Implement only what it states. Each file under `docs/design/` and `formal/design.md` states its current position. When a change is approved, edit only the affected sentences in place and add the dated entry. Never rewrite a design file, and never append a new section for a change (operator, 2026-10-28). Superseded text stays in git history. Agents never edit `docs/design.md`, `docs/design/` or `formal/design.md`; only the coordinator edits them, to record decisions the operator approved. Implementation details go into the experiment's analysis.md (operator, 2026-10-30).
+The design is the frozen baseline. Change it only through a dated entry in `docs/design/changes.md`, recording the operator's words. Edit `docs/design.md` only in the sentences an approved change affects. Implement only what it states. Each file under `docs/design/` and `formal/design.md` states its current position. When a change is approved, edit only the affected sentences in place and add the dated entry. Never rewrite a design file, and never append a new section for a change (operator, 2026-10-28). Superseded text stays in git history. Agents never edit `docs/design.md`, `docs/design/` or `formal/design.md`; only the coordinator edits them, to record decisions the operator approved. Implementation details go into the experiment's analysis.md (operator, 2026-10-30).
 
 ## Work rules
 
-- An unlowerable construct must not block other functions. A function the compiler cannot fully lower stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
+- An unlowerable construct must not block other functions. A function the LLVM BPF backend or the JIT cannot emit stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
-  1. Rank all whole-image failures by class, largest first, in one table.
+  1. Take the failure classes from the MEASURE report, largest first.
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
-  3. Accept a fix only by its whole-image gain.
-- The headline in `docs/design.md` is fixed. Do not redefine it.
-- Before committing, run the focused unit and KVM tests for what you changed. Do not run the full `make test` yourself: it runs centrally once an hour on `main`, one at a time under the Makefile lock, and a failure goes to the lane whose commit caused it, which fixes it first (operator, 2026-10-30). Lanes do not replay frozen lists, and they do not run readbacks or audits of their own. The whole-image census runs when a milestone finishes (operator, 2026-10-28).
+  3. Accept a fix by its gain in the next MEASURE report.
+- The six numbers in `docs/measurement.md` are fixed. Do not redefine them.
+- Before committing, run the focused unit and KVM tests for what you changed. Do not run the full `make test` yourself: it runs centrally once an hour on `main`, one at a time under the Makefile lock, and a failure goes to the lane whose commit caused it, which fixes it first (operator, 2026-10-30). Lanes do not replay frozen lists, and they do not run readbacks or audits of their own.
 - An experiment directory holds a config, the results CSV and `analysis.md`. Every PoC and every finished schedule item has this PoC report: the question, the setup (kernel, guest, inputs), a results table, the limits and the conclusion (operator, 2026-10-29).
 - Coverage is reported only as the six numbers of [docs/measurement.md](docs/measurement.md), from one command run by the MEASURE agent. Agents that build mechanisms do not measure or report counts, and no task asks them for counts. They report the change and its focused tests. The framework changes only with operator approval (operator, 2026-10-29).
 - One codebase, one implementation per function (operator, 2026-10-30: "不能各自做各自的代码, 代码模块功能不能重复"). Before writing code, find the module in `tools/` or `runtime/` that already does the job and extend it; never add a parallel tool, a second pipeline or a copy of an existing function. docs/code-map.md states the code structure: each module, its path and its job. Code is not tied to lanes. Whoever adds, moves or merges a module updates the map in the same commit. Duplicated functionality found anywhere is a cleanup candidate.
@@ -83,8 +84,8 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 
 Execution claims require a real KVM run (host builds and mocks are
 diagnostics) with raw output under `results/<run>/` (untracked). Each run appends its key
-data (counts, verdicts, timings) to the lane's CSV, at most 1 MB per file.
-One analysis.md is written only when a milestone finishes; there are no
+data (verdicts, timings, focused-test results) to the lane's CSV, at most 1 MB per file.
+One analysis.md is written when a PoC or schedule item finishes; there are no
 per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). The daily and weekly reports in `docs/reports/` are kept (operator, 2026-10-29). Raw output is
 deleted only after its analysis and extract are pushed. Add no check,
 gate, signature, identity binding or provenance list that does not protect a
