@@ -566,3 +566,21 @@ Collection-time capture closes later byte reads; it does not select a
 published source/tool step from a changing checkout. No committed semantic
 regression is established. The verification function row returns to pass for
 these controls, while compile-to-load and missing rung images stay incomplete.
+
+
+VERIFIER publishes the separate provider repair in `971c43b24e`: a proved
+bounded private scalar cell retains the ordinary Native call contract. Its
+existing complete ABI function check passes in real KVM in 38.79 seconds on
+the unchanged #46 image. The volatile-local provider now verifies through
+Native/component/callx routes; mixed field-call publication still reaches
+its required link refusal, and unsafe footprint and context controls remain.
+The [call-boundary report](../verifier-call-boundary/analysis.md) records the
+generic rule, source/producer identities and intermediate diagnostics.
+
+TEST retains that actual VERIFIER execution and terminal status at
+`results/test-20261031T224701Z/` and centrally, without a duplicate guest.
+This is a provider memory-footprint fact under the existing Native-code
+premises, not proof of its complete functional behavior, implicit execution
+context or lifetime. Field-only live variadic tails remain trusted. The
+failed pre-repair provider draft at `20261031T224034Z` and the successful
+committed-baseline rerun at `20261031T224507Z` remain separate evidence.
