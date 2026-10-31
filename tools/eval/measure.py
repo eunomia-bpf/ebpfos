@@ -400,6 +400,26 @@ def compare_diagnostics(spec, output):
     return result
 
 
+def retire_build_outputs(rung, target):
+    """Retain stage receipts before removing explicitly declared build outputs."""
+    retired = []
+    for name in rung.get('build_outputs', []):
+        output = Path(name)
+        if output == target:
+            raise ValueError('build output cannot be the retained inventory directory')
+        if output.is_dir() and not output.is_symlink():
+            saved = target/'stage-receipts'/output.name
+            for record in output.iterdir():
+                if record.is_file() and record.suffix in {'.json', '.csv'}:
+                    saved.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(record, saved/record.name)
+            shutil.rmtree(output)
+        elif output.exists() or output.is_symlink():
+            output.unlink()
+        retired.append(str(output))
+    return retired
+
+
 def prepare_ladder(path, *, inventory_only=False):
     """Prepare every configuration through the shared build/compiler tools."""
     spec = json.loads(Path(path).read_text())
@@ -424,9 +444,7 @@ def prepare_ladder(path, *, inventory_only=False):
             run_step(raw, rung['name']+'-config-'+str(index), argv, heavy=False)
         shutil.copyfile(work/'.config', target/'kernel.config')
     failed = False
-    # Retain all denominators before running any compiler pass. A large or
-    # failing early compile must not postpone later configurations' inputs.
-    for rung in spec['rungs']:
+    def prepare_native(rung):
         name = rung['name']
         target = inputs/name
         receipt = target/'preparation.json'
@@ -438,7 +456,7 @@ def prepare_ladder(path, *, inventory_only=False):
             if (previous['status'] in {'native_prepared', 'prepared'} and
                     previous.get('native_vmlinux', str(target/'vmlinux')) == str(image) and
                     previous['inventory'] == inventory_path):
-                continue
+                return previous
         result = dict(status='building',native_image=str(rung.get('native_image', target/'bzImage')),
                       native_vmlinux=str(image),
                       inventory=inventory_path,raw=str(raw))
@@ -478,22 +496,28 @@ def prepare_ladder(path, *, inventory_only=False):
             if spec.get('staged'):
                 measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
                                    native_vmlinux=result['native_vmlinux'], measurement_rung=name)
-                measure(measurement, ROOT/'experiments/measure/rungs'/name/'build-stages.csv', raw/(name+'-measurement'))
+                if measure(measurement, ROOT/'experiments/measure/rungs'/name/'build-stages.csv', raw/(name+'-measurement')):
+                    raise RuntimeError('stage publication failed; build outputs retained')
         except (OSError,ValueError,RuntimeError) as error:
-            failed = True
             result.update(status='failed',error=str(error))
             print(str(error),file=sys.stderr,flush=True)
         receipt.write_text(json.dumps(result,indent=2)+'\n')
-    if inventory_only:
-        return int(failed)
+        return result
+    # Build, compile, verify and retire one rung before preparing the next.
     for rung in spec['rungs']:
         receipt = inputs/rung['name']/'preparation.json'
-        result = json.loads(receipt.read_text())
+        if receipt.exists() and json.loads(receipt.read_text()).get('retired_build_outputs'):
+            continue
+        result = prepare_native(rung)
+        if inventory_only:
+            failed |= result['status'] == 'failed'
+            continue
         if result['status'] == 'prepared' and not rung.get('post_compile'):
             continue
         if result['status'] not in ('native_prepared', 'prepared'):
             failed = True
             continue
+        completed = False
         try:
             if rung.get('compiler'):
                 modules = json.loads(read(rung['source_modules']))
@@ -510,8 +534,9 @@ def prepare_ladder(path, *, inventory_only=False):
                          env=dict(os.environ, TMPDIR=str(source_inputs)))
                 measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
                                    native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'])
-                measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv',
-                        raw/(rung['name']+'-measurement'))
+                if measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv',
+                           raw/(rung['name']+'-measurement')):
+                    raise RuntimeError('stage publication failed; build outputs retained')
             if 'compile' in rung['commands']:
                 result['stage'] = 'compile'
                 receipt.write_text(json.dumps(result,indent=2)+'\n')
@@ -524,15 +549,20 @@ def prepare_ladder(path, *, inventory_only=False):
                 measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
                                    native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'],
                                    verification_records=rung['verification_records'], export_records=rung['verification_records'])
-                measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv', raw/(rung['name']+'-measurement'))
+                if measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv', raw/(rung['name']+'-measurement')):
+                    raise RuntimeError('stage publication failed; build outputs retained')
             result.update(status='prepared',stage='complete')
             result.pop('error',None)
+            completed = True
         except (OSError,ValueError,RuntimeError) as error:
             failed = True
             # The native inventory remains usable even when compilation fails.
             result['error'] = str(error)
             print(str(error),file=sys.stderr,flush=True)
         receipt.write_text(json.dumps(result,indent=2)+'\n')
+        if completed and rung.get('build_outputs'):
+            result['retired_build_outputs'] = retire_build_outputs(rung, inputs/rung['name'])
+            receipt.write_text(json.dumps(result,indent=2)+'\n')
     return int(failed)
 
 
@@ -572,6 +602,14 @@ def measure_ladder(path, output, *, raw=None, resume=False):
         name = rung['name']
         recipe = Path(rung.get('measurement', str(Path(spec['inputs'])/name/'measurement.json')))
         result = dict(rung=name, config=str(recipe), status='awaiting_inputs')
+        receipt = Path(spec['inputs'])/name/'preparation.json'
+        prepared = json.loads(receipt.read_text()) if receipt.exists() else {}
+        if prepared.get('retired_build_outputs'):
+            result.update(status='failed' if prepared.get('error') else 'build_stages_published',
+                          stage=prepared['stage'], error=prepared.get('error', ''))
+            print(name+': '+result['status'], flush=True)
+            results.append(result)
+            continue
         if recipe.is_file():
             argv = ['--config', str(recipe), '--out', str(output), '--rung', name]
             if raw:
@@ -584,7 +622,7 @@ def measure_ladder(path, output, *, raw=None, resume=False):
                 result.update(status='failed',error=str(failure))
         print(name+': '+result['status'], flush=True)
         results.append(result)
-    return int(any(result['status'] != 'passed' for result in results))
+    return int(any(result['status'] not in {'passed', 'build_stages_published'} for result in results))
 
 
 def measure(config, output, raw, *, completed=None, resume=False):

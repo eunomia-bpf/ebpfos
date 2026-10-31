@@ -169,6 +169,17 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(measure.measure_ladder(recipe,p/'out',resume=True),0)
             self.assertNotIn('--resume',run.call_args.args[0])
 
+    def test_retired_stage_resume_does_not_boot_deleted_outputs_or_hide_a_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);target=p/'inputs/minimal';target.mkdir(parents=True)
+            recipe=p/'ladder.json';recipe.write_text(json.dumps(dict(inputs=str(p/'inputs'),rungs=[dict(name='minimal')])))
+            receipt=target/'preparation.json'
+            for error, expected in [('',0),('export failed before QEMU',1)]:
+                receipt.write_text(json.dumps(dict(stage='verification',retired_build_outputs=['removed-build'],error=error)))
+                with patch.object(measure,'main') as run:
+                    self.assertEqual(measure.measure_ladder(recipe,p/'out',resume=True),expected)
+                    run.assert_not_called()
+
     def test_ladder_uses_the_supplied_configuration_commands_in_order(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);work=p/'build';work.mkdir()
@@ -200,7 +211,7 @@ class Measurement(unittest.TestCase):
                     (target/'functions.tsv').write_text('id\tfunction\n0\tf\n')
                 if stage.endswith('-compile'):compiles.append(argv)
                 if stage=='first-verification':raise RuntimeError('real verifier transport failure')
-            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute),patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'measure'):
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute),patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'measure',return_value=0):
                 self.assertEqual(measure.prepare_ladder(recipe),1)
             self.assertEqual(len(compiles),2)
             for argv in compiles:
@@ -229,7 +240,7 @@ class Measurement(unittest.TestCase):
             with patch.object(measure, 'ROOT', p), patch.object(measure, 'run_step') as run, \
                     patch.object(measure, 'table', return_value=[]), \
                     patch.object(measure, 'image_definitions', return_value=[dict(id='0', function='f')]), \
-                    patch.object(measure, 'measure') as publish:
+                    patch.object(measure, 'measure', return_value=0) as publish:
                 self.assertEqual(measure.prepare_ladder(recipe), 0)
             commands = [call.args[2] for call in run.call_args_list]
             self.assertIn(['package-existing-results'], commands)
@@ -284,10 +295,76 @@ class Measurement(unittest.TestCase):
                         [dict(id='0',function='large',source='l.c'),dict(id='1',function='other',source='l.c')]]):
                 self.assertEqual(measure.prepare_ladder(path),0)
             self.assertEqual(events[:2],['minimal-config-0','network-config-0'])
-            self.assertEqual(events[-2:],['minimal-compile','network-compile'])
-            self.assertLess(events.index('network-dwarf'),events.index('minimal-compile'))
+            self.assertLess(events.index('minimal-compile'),events.index('network-native'))
+            self.assertEqual(events[-1],'network-compile')
             self.assertEqual(json.loads((inputs/'minimal/preparation.json').read_text())['definitions'],1)
             self.assertEqual(json.loads((inputs/'network/preparation.json').read_text())['definitions'],2)
+
+    def test_failed_retry_or_publication_keeps_previously_prepared_outputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);work=p/'build';work.mkdir();(work/'program.o').write_bytes(b'keep')
+            target=p/'inputs/minimal';target.mkdir(parents=True)
+            (target/'kernel.config').write_text('CONFIG_64BIT=y\n')
+            inventory=str(target/'inventory/functions-0.tsv');receipt=target/'preparation.json'
+            recipe=p/'recipe.json';recipe.write_text(json.dumps(dict(source='source',work=str(work),
+                inputs=str(p/'inputs'),raw='raw',rungs=[dict(name='minimal',commands={},
+                census='compiled',post_compile={'verification':['verify']},
+                verification_records=['loads.csv'],build_outputs=[str(work)])])))
+            for error in [RuntimeError('upstream failed'), None]:
+                receipt.write_text(json.dumps(dict(status='prepared',stage='complete',
+                    native_vmlinux=str(target/'vmlinux'),inventory=inventory)))
+                with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=error), \
+                        patch.object(measure,'measure',return_value=1):
+                    self.assertEqual(measure.prepare_ladder(recipe),1)
+                self.assertEqual((work/'program.o').read_bytes(),b'keep')
+                saved=json.loads(receipt.read_text())
+                self.assertIn('error',saved)
+                self.assertNotIn('retired_build_outputs',saved)
+
+    def test_one_build_is_retired_after_publication_before_the_next_rung(self):
+        with tempfile.TemporaryDirectory() as directory:
+            p=Path(directory);work=p/'build';inputs=p/'inputs';events=[]
+            rungs=[dict(name=name,fragment='fragment',census=str(inputs/name/'compiled'),
+                commands={'native':['build',str(work)]},post_compile={'verification':['verify']},
+                verification_records=['loads.csv'],build_outputs=[str(work),str(inputs/name/'compiled')])
+                for name in ['first','second']]
+            recipe=p/'recipe.json';recipe.write_text(json.dumps(dict(source='source',work=str(work),
+                inputs=str(inputs),raw='raw',staged=True,rungs=rungs)))
+            def execute(raw,stage,argv,**options):
+                events.append(stage)
+                name=stage.split('-')[0];target=inputs/name
+                if '-config-' in stage:
+                    work.mkdir(exist_ok=True);(work/'.config').write_text('CONFIG_64BIT=y\n')
+                elif stage.endswith('-native'):
+                    if name=='second':
+                        self.assertIn('published-first',events)
+                        self.assertFalse(work.exists())
+                        self.assertFalse((inputs/'first/compiled').exists())
+                    work.mkdir(exist_ok=True);(work/'vmlinux.o').write_bytes(b'build output')
+                    (target/'inventory').mkdir();(target/'inventory/functions-0.tsv').write_text('id\tfunction\n0\tf\n')
+                    compiled=target/'compiled';compiled.mkdir()
+                    (compiled/'compilation.json').write_text('[]')
+                    (compiled/'program.o').write_bytes(b'emitted output')
+                    (raw/(name+'-native-status.json')).write_text('{"returncode":0}')
+            def publish(config,output,raw):
+                name=config['measurement_rung']
+                if config.get('verification_records'):
+                    self.assertTrue((work/'vmlinux.o').exists())
+                    events.append('published-'+name)
+                return 0
+            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute), \
+                    patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
+                    patch.object(measure,'measure',side_effect=publish):
+                self.assertEqual(measure.prepare_ladder(recipe),0)
+                self.assertFalse(work.exists())
+                for name in ['first','second']:
+                    target=inputs/name
+                    self.assertTrue((target/'inventory/functions-0.tsv').exists())
+                    self.assertEqual((target/'stage-receipts/compiled/compilation.json').read_text(),'[]')
+                    self.assertTrue((p/'results/raw'/(name+'-native-status.json')).exists())
+                calls=len(events)
+                self.assertEqual(measure.prepare_ladder(recipe),0)
+                self.assertEqual(len(events),calls)
 
     def test_inventory_only_resumes_without_rebuilding_and_keeps_failed_compile_inputs(self):
         with tempfile.TemporaryDirectory() as directory:

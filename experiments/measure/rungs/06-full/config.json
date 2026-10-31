@@ -59,7 +59,7 @@
   },
   "link": {
     "kernel_source": "/workspaces/aotinit-inputs/source",
-    "work": "/workspaces/measure-inputs/builds/06-full",
+    "work": "/workspaces/measure-inputs/build",
     "inputs": "/workspaces/measure-inputs/staged-rungs/06-full",
     "config": "/workspaces/measure-inputs/staged-rungs/06-full/kernel.config",
     "function_pass": "/workspaces/rung1-inputs/01-minimal-matched/init-sections.so",

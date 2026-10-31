@@ -15,7 +15,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/01-minimal",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/01-minimal",
           "--config",
@@ -31,7 +31,7 @@
       },
       "measurement": "experiments/measure/rungs/01-minimal/config.json",
       "native_config": "/workspaces/measure-inputs/rungs/01-minimal/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/01-minimal",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/01-minimal/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/01-minimal/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/01-minimal/source-modules.json",
@@ -100,7 +100,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/01-minimal/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/01-minimal/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/01-minimal/kernel.config",
           "--source-config",
@@ -115,6 +115,19 @@
       },
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/01-minimal/export/functions.csv"
+      ],
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/compiled",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/prepared",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/export",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/native.o",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/native-units",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/01-minimal/aot.vmlinux"
       ]
     },
     {
@@ -128,7 +141,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/02-network",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/02-network",
           "--config",
@@ -143,7 +156,7 @@
         ]
       },
       "native_config": "/workspaces/measure-inputs/rungs/02-network/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/02-network",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/02-network/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/02-network/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/02-network/source-modules.json",
@@ -212,7 +225,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/02-network/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/02-network/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/02-network/kernel.config",
           "--source-config",
@@ -228,7 +241,20 @@
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/02-network/export/functions.csv"
       ],
-      "measurement": "experiments/measure/rungs/02-network/config.json"
+      "measurement": "experiments/measure/rungs/02-network/config.json",
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/02-network/compiled",
+        "/workspaces/measure-inputs/staged-rungs/02-network/prepared",
+        "/workspaces/measure-inputs/staged-rungs/02-network/export",
+        "/workspaces/measure-inputs/staged-rungs/02-network/native.o",
+        "/workspaces/measure-inputs/staged-rungs/02-network/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/02-network/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/02-network/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/02-network/native-units",
+        "/workspaces/measure-inputs/staged-rungs/02-network/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/02-network/aot.vmlinux"
+      ]
     },
     {
       "name": "03-filesystems",
@@ -241,7 +267,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/03-filesystems",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/03-filesystems",
           "--config",
@@ -256,7 +282,7 @@
         ]
       },
       "native_config": "/workspaces/measure-inputs/rungs/03-filesystems/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/03-filesystems",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-modules.json",
@@ -325,7 +351,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/03-filesystems/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/03-filesystems/kernel.config",
           "--source-config",
@@ -341,7 +367,20 @@
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/03-filesystems/export/functions.csv"
       ],
-      "measurement": "experiments/measure/rungs/03-filesystems/config.json"
+      "measurement": "experiments/measure/rungs/03-filesystems/config.json",
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/compiled",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/prepared",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/export",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.o",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/native-units",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/03-filesystems/aot.vmlinux"
+      ]
     },
     {
       "name": "04-isolation",
@@ -354,7 +393,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/04-isolation",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/04-isolation",
           "--config",
@@ -369,7 +408,7 @@
         ]
       },
       "native_config": "/workspaces/measure-inputs/rungs/04-isolation/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/04-isolation",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/04-isolation/source-modules.json",
@@ -438,7 +477,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/04-isolation/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/04-isolation/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/04-isolation/kernel.config",
           "--source-config",
@@ -454,7 +493,20 @@
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/04-isolation/export/functions.csv"
       ],
-      "measurement": "experiments/measure/rungs/04-isolation/config.json"
+      "measurement": "experiments/measure/rungs/04-isolation/config.json",
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/compiled",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/prepared",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/export",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/native.o",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/native-units",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.vmlinux"
+      ]
     },
     {
       "name": "05-bpf",
@@ -467,7 +519,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/05-bpf",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/05-bpf",
           "--config",
@@ -482,7 +534,7 @@
         ]
       },
       "native_config": "/workspaces/measure-inputs/rungs/05-bpf/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/05-bpf",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/05-bpf/source-modules.json",
@@ -551,7 +603,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/05-bpf/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/05-bpf/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/05-bpf/kernel.config",
           "--source-config",
@@ -567,7 +619,20 @@
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/05-bpf/export/functions.csv"
       ],
-      "measurement": "experiments/measure/rungs/05-bpf/config.json"
+      "measurement": "experiments/measure/rungs/05-bpf/config.json",
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/compiled",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/prepared",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/export",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/native.o",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/native-units",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/05-bpf/aot.vmlinux"
+      ]
     },
     {
       "name": "06-full",
@@ -580,7 +645,7 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/measure-inputs/builds/06-full",
+          "/workspaces/measure-inputs/build",
           "--inputs",
           "/workspaces/measure-inputs/staged-rungs/06-full",
           "--config",
@@ -595,7 +660,7 @@
         ]
       },
       "native_config": "/workspaces/measure-inputs/rungs/06-full/kernel.config",
-      "work": "/workspaces/measure-inputs/builds/06-full",
+      "work": "/workspaces/measure-inputs/build",
       "image": "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/06-full/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/06-full/source-modules.json",
@@ -664,7 +729,7 @@
           "--native",
           "/workspaces/measure-inputs/staged-rungs/06-full/native.o",
           "--objtool",
-          "/workspaces/measure-inputs/builds/06-full/tools/objtool/objtool",
+          "/workspaces/measure-inputs/build/tools/objtool/objtool",
           "--config",
           "/workspaces/measure-inputs/staged-rungs/06-full/kernel.config",
           "--source-config",
@@ -680,7 +745,20 @@
       "verification_records": [
         "/workspaces/measure-inputs/staged-rungs/06-full/export/functions.csv"
       ],
-      "measurement": "experiments/measure/rungs/06-full/config.json"
+      "measurement": "experiments/measure/rungs/06-full/config.json",
+      "build_outputs": [
+        "/workspaces/measure-inputs/build",
+        "/workspaces/measure-inputs/staged-rungs/06-full/compiled",
+        "/workspaces/measure-inputs/staged-rungs/06-full/prepared",
+        "/workspaces/measure-inputs/staged-rungs/06-full/export",
+        "/workspaces/measure-inputs/staged-rungs/06-full/native.o",
+        "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
+        "/workspaces/measure-inputs/staged-rungs/06-full/native.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/06-full/linked-ir.bc",
+        "/workspaces/measure-inputs/staged-rungs/06-full/native-units",
+        "/workspaces/measure-inputs/staged-rungs/06-full/aot.bzImage",
+        "/workspaces/measure-inputs/staged-rungs/06-full/aot.vmlinux"
+      ]
     }
   ],
   "staged": true

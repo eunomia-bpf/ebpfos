@@ -577,18 +577,22 @@ The removed allocations total 42.06 GiB. Shared filesystem usage fell from
 87% to 78%; concurrent writers explain why the net free-space increase is
 smaller. The raw cleanup receipt is
 `results/measure-development/single-build-cleanup-20261031.json`.
-The working change to the existing preparation loop handles each rung through
-publication and retirement before starting the next, preserving its terminal
-receipt on resume. All 44 focused controls pass, covering publication before
-deletion, retained inventories and raw receipts, sequential reuse and resume
-without booting deleted outputs. Raw: `results/measure-development/single-build-focused-unit-final.log`.
-The required native-only KVM control uses the same native32 image in both arms;
-its first attempt ended while waiting at the existing memory-start check and
-produced no guest result. Only 3 GiB is available, below the repository's 6 GiB
-minimum. No replacement guest has been started. Its log is
-`results/measure-development/single-build-native-control.log`. The code and
-recipe changes remain uncommitted until that required KVM check completes.
-No new measurement totals or guest admission claim comes from this cleanup.
+The existing preparation loop now handles each rung through publication and
+retirement before starting the next, preserving its terminal receipt on
+resume. All 44 focused controls pass, covering publication before deletion,
+retained inventories and raw receipts, failed retry/publication preservation,
+sequential reuse and resume without booting deleted outputs. Raw:
+`results/measure-development/single-build-publication-final-unit.log`.
+The first native-only KVM attempt ended while waiting at the existing memory
+minimum and produced no guest result; its raw directory and log remain.
+After available memory recovered to 24 GiB, a distinct native control completed:
+`results/measure-development/single-build-native-control-20261031T0422/`.
+Both arms use the same native32 image, with matching recorded image hashes;
+BusyBox and virtio stdout and stderr comparisons pass, and both launches exit0.
+This validates the focused native control without claiming AOT execution or
+new coverage totals. The active older controller retains its loaded code;
+future invocations use the corrected sequential lifecycle. Its completed
+outputs will continue to be retired at their published stage boundary.
 
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
