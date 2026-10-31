@@ -39,6 +39,7 @@ int main(int argc,char **argv) {
 
  unsigned checks=0;
  const char *contracts[]={"context_acquire:lock","context_release:lock",
+  "context_acquire_shared:lock","context_release_shared:lock","context_try_acquire_shared:1:lock",
   "context_try_acquire:1:lock","context_require:lock",
   "context_require:irq","context_require:rcu","context_require:reference",
   "context_require_shared:lock","context_exclude:lock","context_future:unmodeled"};

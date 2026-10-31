@@ -55,7 +55,7 @@ int main() {
       if(mode=="mixed" && call->getCalledFunction()->getName()=="bpf_rcu_read_lock")
         markCompilerRcu(*call,MDNode::getDistinct(context,{}),true);
     }
-    struct Effect {bool acquire;Value *lock;};
+    struct Effect {bool acquire;Value *lock;bool shared=false;};
     auto effect=[](CallInst &call)->std::optional<Effect> {
       auto *f=call.getCalledFunction();
       if(!f || (f->getName()!="acquire" && f->getName()!="release"))return {};

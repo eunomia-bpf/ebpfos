@@ -30,9 +30,9 @@ inline unsigned recoverRetainedRcuScopes(llvm::Function &function,NativeEffect e
   }
   if(!found)return 0;
   struct State {
-    CallInst *start=nullptr;Value *lock=nullptr;bool rcu=false;
+    CallInst *start=nullptr;Value *lock=nullptr;bool rcu=false,shared=false;
     bool operator==(const State &other)const {
-      return start==other.start && lock==other.lock && rcu==other.rcu;
+      return start==other.start && lock==other.lock && rcu==other.rcu && shared==other.shared;
     }
   };
   DenseMap<BasicBlock *,State> incoming;
@@ -49,17 +49,17 @@ inline unsigned recoverRetainedRcuScopes(llvm::Function &function,NativeEffect e
       if(acquire || release) {
         auto *adjacent=dyn_cast_or_null<CallInst>(acquire ? call->getPrevNonDebugInstruction():call->getNextNonDebugInstruction());
         auto native=adjacent ? effect(*adjacent):std::nullopt;
-        if(!native || native->acquire!=acquire || !state.start || state.lock!=native->lock ||
+        if(!native || native->acquire!=acquire || !state.start || state.lock!=native->lock || state.shared!=native->shared ||
             (acquire ? state.rcu || state.start!=adjacent : !state.rcu))return 0;
         markers.push_back({call,state.start,acquire});state.rcu=acquire;
       } else if(auto native=effect(*call)) {
         if(native->acquire) {
           if(state.start)return 0;
-          state={call,native->lock,false};
+          state={call,native->lock,false,native->shared};
           auto *next=dyn_cast_or_null<CallInst>(call->getNextNonDebugInstruction());
           if(!next || !exact(*next,"bpf_rcu_read_lock"))return 0;
         } else {
-          if(!state.start || state.lock!=native->lock || state.rcu)return 0;
+          if(!state.start || state.lock!=native->lock || state.shared!=native->shared || state.rcu)return 0;
           auto *previous=dyn_cast_or_null<CallInst>(call->getPrevNonDebugInstruction());
           if(!previous || !exact(*previous,"bpf_rcu_read_unlock"))return 0;
           state={};

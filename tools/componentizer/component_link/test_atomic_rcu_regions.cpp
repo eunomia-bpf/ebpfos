@@ -1,17 +1,85 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "atomic_rcu_regions.h"
+#include "native_readonly_bodies.h"
+#include "../native_set/global_object_uses.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Support/SourceMgr.h"
 #include <cassert>
 #include <fstream>
 using namespace llvm;
+// Use the same real kernel-macro fixture as source context derivation.
+// No source lock body executes in this compiler diagnostic.
+static void sourceContracts(char **argv) {
+ LLVMContext context;SMDiagnostic error;
+ auto module=parseIRFile(argv[2],error,context);assert(module);
+ ebpfos::ImageTypes image(argv[1],module->getDataLayout());assert(image.image.data);
+ for(const char *name:{"raw_enter","raw_leave","primitive_enter","primitive_exit","body_reader"}) {
+  auto ids=image.image.find(BTF_KIND_FUNC,name);assert(ids.size()==1);
+  assert(!image.hasFunctionArgumentContracts(ids[0]));
+  if(StringRef(name).starts_with("raw_"))
+   assert(!ebpfos::native_set::nativeParameterHasContracts(image,ids[0],image.image.type(ids[0])->type,0));
+ }
+ for(const char *name:{"requirement","assumption","exclusion"}) {
+  auto ids=image.image.find(BTF_KIND_FUNC,name);assert(ids.size()==1);
+  assert(image.hasFunctionArgumentContracts(ids[0]));
+ }
+ // Importing an actual read-only body does not certify a declared transfer.
+ // Source body annotations remain subject to the existing conservative guard.
+ bool readonlyArgument=false,nonnullArgument=false;
+ auto *guard=module->getFunction("guard_reader");assert(guard && guard->getSubprogram());
+ for(auto *node:guard->getSubprogram()->getRetainedNodes())
+  if(auto *variable=dyn_cast<DILocalVariable>(node);variable && variable->getArg()==1)
+   if(auto *annotations=dyn_cast_or_null<MDNode>(variable->getRawAnnotations()))
+    for(auto &annotation:annotations->operands())
+    if(auto *tag=dyn_cast_or_null<MDNode>(annotation.get());tag && tag->getNumOperands()==2)
+     if(auto *value=dyn_cast<MDString>(tag->getOperand(1)))
+     {
+      readonlyArgument |= value->getString()=="arg:readonly";
+      nonnullArgument |= value->getString()=="arg:nonnull";
+     }
+ assert(readonlyArgument && nonnullArgument);
+ auto *body=module->getFunction("body_reader");assert(body);body->deleteBody();
+ for(Function &function:*module)if(function.isDeclaration()) {
+  auto ids=image.image.find(BTF_KIND_FUNC,function.getName());if(ids.size()!=1)continue;
+  function.setSection(".ksyms");
+  auto *record=MDNode::get(context,{MDString::get(context,function.getName()),MDString::get(context,function.getName()),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),ids[0])),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),image.image.type(ids[0])->type))});
+  function.setMetadata("ebpfos.native.entry",record);
+  for(User *user:function.users())if(auto *call=dyn_cast<CallInst>(user))
+   ebpfos::native_set::markNativeCall(*call,record);
+ }
+ assert(component_link::retainAtomicRcuRegions(*module,argv[1])==1);
+ component_link::NativeReadonlyBodies annotated(*module,image,argv[4]);
+ assert(annotated.run()==0);
+ component_link::NativeReadonlyBodies ordinary(*module,image,argv[3]);
+ assert(ordinary.run()==1);
+ // The existing member forwarder preserves the full original tag and
+ // formal name while classifying either sharing mode with the same decoder.
+ auto *root=module->getFunction("pointer_region");assert(root && root->getSubprogram());
+ DIBuilder debug(*module,true);auto *file=root->getSubprogram()->getFile();
+ ebpfos::DebugTypes descriptions(image,debug,file);
+ bool composed=false;
+ for(Instruction &instruction:instructions(*root))if(auto *call=dyn_cast<CallInst>(&instruction))
+  if(call->getCalledFunction() && call->getCalledFunction()->getName()=="raw_enter") {
+   auto *forward=ebpfos::native_set::nativeMemberForwarder(*call,image,descriptions,debug,file,
+       root->getSubprogram()->getUnit(),true);
+   assert(forward && !forward->getSubprogram()->getAnnotations().empty());
+   composed=true;
+  }
+ assert(composed);debug.finalize();
+ assert(!verifyModule(*module,&errs()));
+ outs()<<"SOURCE_CONTEXT_READERS_PASS\n";
+}
 int main(int argc,char **argv) {
+ if(argc==5) {sourceContracts(argv);return 0;}
+
  assert(argc==2);std::string directory=argv[1];unsigned controls=0;
- for(StringRef mode:{"straight","tail","fork","loop","failure","two-starts",
+ for(StringRef mode:{"straight","shared","mixed-mode","shared-try","shared-unknown","shared-extra","tail","fork","loop","failure","two-starts",
      "unmatched","wrong-lock","nested","merge","unreachable","try-lock","mutex",
      "unknown-context","missing-stock","wrong-stock","wrong-witness","existing","scalar-only","unused-pointer","outside-store","pointer-bits","effects",
-     "retained","retained-failure","retained-wrong-witness","retained-wrong-lock"}) {
+     "retained","retained-shared","retained-mixed","retained-failure","retained-wrong-witness","retained-wrong-lock"}) {
   btf *image=btf__new_empty();assert(image);unsigned integer=btf__add_int(image,"int",4,BTF_INT_SIGNED);
   unsigned record=btf__add_struct(image,mode=="mutex" ? "mutex":"raw_spinlock",4);
   assert(!btf__add_field(image,"value",integer,0,0));unsigned ptr=btf__add_ptr(image,record);
@@ -20,8 +88,12 @@ int main(int argc,char **argv) {
    unsigned id=btf__add_func(image,name,BTF_FUNC_EXTERN,p);assert(id);
    if(tag)assert(btf__add_decl_tag(image,tag,id,-1)>0);return {id,p};
   };
-  auto a=native("acquire",mode=="try-lock" ? "context_try_acquire:1:lock":"context_acquire:lock");
-  auto z=native("release","context_release:lock"),unknown=native("unknown","context_acquire:unresolved(lock)");
+  bool shared=mode.starts_with("shared") || mode=="mixed-mode" || mode=="retained-shared" || mode=="retained-mixed";
+  auto a=native("acquire",mode=="try-lock" ? "context_try_acquire:1:lock":
+      mode=="shared-try" ? "context_try_acquire_shared:1:lock":
+      shared ? "context_acquire_shared:lock":"context_acquire:lock");
+  auto z=native("release",shared && mode!="mixed-mode" && mode!="retained-mixed" ? "context_release_shared:lock":"context_release:lock"),unknown=native("unknown","context_acquire:unresolved(lock)");
+  if(mode=="shared-extra")assert(btf__add_decl_tag(image,"context_require_shared:other",a.first,-1)>0);
   if(mode!="missing-stock")for(const char *name:{"bpf_rcu_read_lock","bpf_rcu_read_unlock"}) {
    unsigned p=btf__add_func_proto(image,0);
    if(mode=="wrong-stock")assert(!btf__add_func_param(image,"bad",integer));
@@ -43,7 +115,7 @@ int main(int argc,char **argv) {
   if(mode=="nested")body=acquire+acquire+release+release+"ret void\n";
   if(mode=="merge")body="br i1 %cond,label %left,label %done\nleft:\n"+acquire+"br label %done\ndone:\n"+release+"ret void\n";
   if(mode=="unreachable")body=acquire+"unreachable\n";
-  if(mode=="unknown-context")body=acquire+"call void @unknown(ptr %p), !ebpfos.native.entry !2\n"+release+"ret void\n";
+  if(mode=="unknown-context" || mode=="shared-unknown")body=acquire+"call void @unknown(ptr %p), !ebpfos.native.entry !2\n"+release+"ret void\n";
   if(mode=="scalar-only")body=acquire+"store i32 1,ptr %q\n"+release+"ret void\n";
   if(mode=="unused-pointer")body=acquire+"%item=load ptr,ptr %q\n"+release+"ret void\n";
   if(mode=="outside-store")body=acquire+"%item=load ptr,ptr %q\n"+release+"store ptr %p,ptr %item\nret void\n";
@@ -51,7 +123,7 @@ int main(int argc,char **argv) {
   if(mode=="existing")body=acquire+"call void @bpf_rcu_read_lock()\ncall void @bpf_rcu_read_unlock()\n"+release+"ret void\n";
   bool retained=mode.starts_with("retained");
   if(retained)body=acquire+"call void @bpf_rcu_read_lock()\nbr i1 %cond,label %bad,label %done\nbad:\ncall void @fail()\nunreachable\ndone:\n"+memory+"call void @bpf_rcu_read_unlock()\n"+release+"ret void\n";
-  if(mode=="retained")body=acquire+"call void @bpf_rcu_read_lock()\n"+memory+"call void @bpf_rcu_read_unlock()\n"+release+"ret void\n";
+  if(mode=="retained" || mode=="retained-shared" || mode=="retained-mixed")body=acquire+"call void @bpf_rcu_read_lock()\n"+memory+"call void @bpf_rcu_read_unlock()\n"+release+"ret void\n";
   if(mode=="retained-wrong-lock") {
    auto at=body.find("call void @release(ptr %p)");assert(at!=std::string::npos);
    body.replace(at,std::string("call void @release(ptr %p)").size(),"call void @release(ptr %q)");
@@ -74,7 +146,7 @@ int main(int argc,char **argv) {
   }
   std::string original;raw_string_ostream before(original);module->print(before,nullptr);
   unsigned changed=component_link::retainAtomicRcuRegions(*module,path.c_str());
-  bool wanted=mode=="straight" || mode=="tail" || mode=="fork" || mode=="loop" || mode=="failure" || mode=="two-starts" || mode=="effects" || mode=="retained" || mode=="retained-failure";
+  bool wanted=mode=="straight" || mode=="shared" || mode=="tail" || mode=="fork" || mode=="loop" || mode=="failure" || mode=="two-starts" || mode=="effects" || mode=="retained" || mode=="retained-shared" || mode=="retained-failure";
   assert(changed==(wanted ? (mode=="two-starts" ? 2u:1u):0u));assert(!verifyModule(*module,&errs()));
   if(wanted) {
    if(mode=="effects")assert(!module->getFunction("root")->hasFnAttribute(Attribute::NoSync));
@@ -90,5 +162,5 @@ int main(int argc,char **argv) {
   }
   outs()<<mode<<','<<wanted<<','<<changed<<'\n';++controls;btf__free(image);
  }
- assert(controls==27);
+ outs()<<"ATOMIC_RCU_REGIONS_PASS\n";
 }

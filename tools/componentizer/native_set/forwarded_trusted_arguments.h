@@ -34,8 +34,7 @@ inline bool nativeParameterHasContracts(ImageTypes &types,unsigned function,
       }
       llvm::StringRef tag(name);
       if(index!=-1 || (tag!="bpf_kfunc" &&
-          !tag.starts_with("context_acquire:") && !tag.starts_with("context_release:") &&
-          !tag.starts_with("context_try_acquire:")))return true;
+          !btf_context_transfer(btf_context_decode(tag.data(),tag.size()).operation)))return true;
     }
   }
   return false;

@@ -352,8 +352,15 @@ The [shared-annotation control](../../experiments/formal-f8-shared-context-tags/
 finds that the kernel context header retained exclusive annotations but dropped
 shared acquire/release and conditional-acquire annotations when warnings were
 off. RCU source APIs use the shared forms. Retain distinct shared BTF tags in
-both annotation modes and normalize them in the existing source-effect reader,
-keeping the shared bit. Prefer semantic Clang attributes over their BTF copies
+both annotation modes and decode them once with the shared BTF context decoder,
+keeping the shared bit in source effects, argument-role readers, member
+forwarding and atomic-region derivation. REVIEW-009 found that the old exact
+prefixes in the other readers silently withheld argument contracts. The
+[call-boundary regression](../../experiments/verifier-call-boundary/analysis.md)
+uses the same actual kernel-macro fixture for those readers and cold entry
+compatibility. Shared acquire/release modes must balance, including retained
+regions. Matching transfer declarations still cannot prove an implementation;
+precondition weakening retains its existing cold policy. Prefer semantic Clang attributes over their BTF copies
 so one acquisition does not become two. The [resource-list control](../../experiments/formal-f8-context-resource-lists/analysis.md)
 finds that treating a variadic BTF payload as one name loses all listed duties.
 Bind each direct identifier and retain empty or compound elements as unresolved.

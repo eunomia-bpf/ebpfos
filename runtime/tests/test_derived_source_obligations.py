@@ -545,6 +545,29 @@ void compound(void) __attribute__((btf_decl_tag("context_require:RCU,(RCU,RCU)")
 void compound(void) {}
 extern void unnamed(const struct __ctx_lock_RCU *) __attribute__((btf_decl_tag("context_acquire:")));
 void empty_contract(void) { unnamed(RCU); }
+// Shared and exclusive spellings must reach every BTF reader, not only the
+// source effect extractor. These bodies are compile-only controls.
+struct __attribute__((capability("raw_spinlock"))) raw_spinlock { int value; };
+extern void raw_enter(struct raw_spinlock *lock) __acquires(lock);
+extern void raw_leave(struct raw_spinlock *lock) __releases(lock);
+#ifdef CONTEXT_READER_DEFINITIONS
+// Definitions retain formal names in native-image BTF. LLVM 18 omits those
+// names from extern-only BTF prototypes; consumers must not guess the slot.
+void raw_enter(struct raw_spinlock *lock) { }
+void raw_leave(struct raw_spinlock *lock) { }
+#endif
+unsigned guard_reader(struct raw_spinlock *lock) __acquires(lock);
+unsigned guard_reader(struct raw_spinlock *lock) { return lock->value; }
+extern void bpf_rcu_read_lock(void), bpf_rcu_read_unlock(void);
+void stock_declarations(void) { bpf_rcu_read_lock(); bpf_rcu_read_unlock(); }
+void pointer_region(struct raw_spinlock *lock, void ***slot) {
+ raw_enter(lock); void **item=*slot; *item=lock; raw_leave(lock);
+}
+int body_reader(const void *aa, const void *bb, unsigned long n) __acquires(RCU);
+__attribute__((noinline)) int body_reader(const void *aa, const void *bb, unsigned long n) {
+ const unsigned char *a=aa, *b=bb; return a[n]+b[n];
+}
+int body_caller(const void *a, const void *b, unsigned long n) { return body_reader(a,b,n); }
 struct file_operations { void (*guarded)(void); void (*missing)(void); void (*ga)(void); void (*ma)(void); void (*gs)(void); void (*ms)(void); };
 const struct file_operations operations = { guarded, missing, guarded_assumption, missing_assumption, guarded_statement, missing_statement };
 '''
@@ -584,6 +607,12 @@ const struct file_operations operations = { guarded, missing, guarded_assumption
         subprocess.run([*compile_args, '-O1', '-g', '-emit-llvm', '-c', source,
                         *extra, '-o', work/(name+'-'+label+'.bc')], check=True)
     subprocess.run(['llvm-diff-18', work/('plain-'+label+'.bc'), work/('observed-'+label+'.bc')], check=True)
+    subprocess.run([*compile_args, '-DCONTEXT_READER_DEFINITIONS', '-target', 'bpf', '-O1', '-g', '-c', source,
+                    '-o', work/(label+'-reader.o')], check=True)
+    subprocess.run([*compile_args, '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c', source,
+                    '-o', work/(label+'-reader.bc')], check=True)
+    subprocess.run([*compile_args, '-D__CHECKER__', '-O1', '-g', '-emit-llvm', '-c', source,
+                    '-o', work/(label+'-body.bc')], check=True)
     return work, rows, variants
 
 
@@ -618,6 +647,22 @@ def test_source_bodies_preserve_declared_context_contracts(request, contracts, t
     if 'partial' in variants:
         with pytest.raises(OSError, match='original caller context differs'):
             admit(library, variants['partial'])
+
+
+@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts'])
+def test_context_tags_reach_all_btf_readers(request, contracts):
+    work, _, _ = request.getfixturevalue(contracts)
+    label = 'shared' if contracts == 'source_shared_contracts' else 'declared'
+    tool = build('component_link/test_atomic_rcu_regions.cpp')
+    types = build('btf_type_pass.cpp', plugin=True)
+    typed = work/(label+'-typed.bc')
+    produced = subprocess.run(['opt-18', '-load-pass-plugin='+str(types),
+        '-passes=ebpfos-btf-call-types,verify', work/(label+'-reader.bc'), '-o', typed],
+        env={**os.environ, 'EBPFOS_TYPE_BTF': str(work/(label+'-reader.o'))},
+        capture_output=True, check=True)
+    (work/(label+'-call-contracts.log')).write_bytes(produced.stdout+produced.stderr)
+    subprocess.run([tool, work/(label+'-reader.o'), typed,
+                    work/(label+'-body.bc'), work/('plain-'+label+'.bc')], check=True)
 
 
 @pytest.mark.parametrize('contracts', ['source_shared_contracts', 'source_multiple_contracts'])
@@ -1281,7 +1326,9 @@ def source_entry_contracts(source_shared_contracts):
     cases = [('identical', 'assertion-entry.o', 'assertion-entry.o', 'assumption', 'compatible'),
              ('weaker', 'assertion-entry.o', 'weaker-entry.o', 'assumption', 'compatible'),
              ('stronger', 'weaker-entry.o', 'assertion-entry.o', 'assumption', 'context_contract'),
-             ('transfer', 'assertion-entry.o', 'assertion-entry.o', 'enter', 'context_contract')]
+             ('transfer', 'assertion-entry.o', 'assertion-entry.o', 'enter', 'context_contract'),
+             ('release', 'assertion-entry.o', 'assertion-entry.o', 'leave', 'context_contract'),
+             ('conditional', 'assertion-entry.o', 'assertion-entry.o', 'attempt', 'context_contract')]
     return work, checker, cases
 
 

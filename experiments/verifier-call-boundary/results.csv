@@ -41,3 +41,9 @@ split_integer_stack_native_component_callx,pass,results/verifier-stack-layout/kv
 split_integer_shadowed_register,reject_as_expected,results/verifier-stack-layout/final/native-entry-stack/entry_int128_spill_untyped_r9.verifier.gz
 split_integer_wrong_frame,reject_as_expected,results/verifier-stack-layout/final/native-entry-stack/entry_int128_spill_wrong_frame.verifier.gz
 natural_record_layout,unresolved_trusted_execution_matches,results/verifier-stack-layout/final/native-entry-stack/pair_stack.verifier.gz
+shared_context_all_readers,pass,results/verifier-shared-context-readers/unit-all-readers.log
+shared_context_readonly_controls,pass,results/verifier-shared-context-readers/unit-readonly.log
+shared_context_region_controls,pass,results/verifier-shared-context-readers/unit-regions-final.log
+shared_context_kernel_build,pass,results/verifier-shared-context-readers/build-kernel.log
+shared_context_cold_and_certificate_kvm,pass,results/verifier-shared-context-readers/kvm-context.log
+shared_context_native_component_callx_kvm,pass,results/verifier-shared-context-readers/kvm-call-boundary.log

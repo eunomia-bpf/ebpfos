@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../../../kernel/include/linux/btf_context.h"
 #include <bpf/btf.h>
 #include <cstring>
 
@@ -8,9 +9,7 @@ namespace ebpfos::component_link {
 // implementation of source context transfers. Matching declarations therefore
 // cannot authorize a replacement that promises one; reject unsupported effects.
 inline bool entryContextPrecondition(const char *name) {
- return !std::strncmp(name,"context_require:",sizeof("context_require:")-1) ||
-        !std::strncmp(name,"context_require_shared:",sizeof("context_require_shared:")-1) ||
-        !std::strncmp(name,"context_exclude:",sizeof("context_exclude:")-1);
+ return btf_context_precondition(btf_context_decode(name,std::strlen(name)).operation);
 }
 inline bool entryContextDirection(const btf *from,unsigned function,
                                   const btf *to,unsigned other,bool nativeRequirements) {

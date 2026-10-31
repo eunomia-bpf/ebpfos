@@ -135,5 +135,22 @@
     "open_record_layout": "natural record alignment after earlier stack scalar retains real normal rejection and matching trusted execution",
     "scope": "original native compiler convention; no cross-compiler ABI proof",
     "kernel_commit": "d20c2205f5adf450295e1dc27a967c4ca21a3ba4"
+  },
+  "review009": {
+    "raw": "results/verifier-shared-context-readers",
+    "inputs": "/workspaces/VERIFIER-inputs/build/review009-inputs",
+    "kernel": "Linux 7.1.8+ #19",
+    "kernel_sha256": "dc123638f2fea717940d57f03ecedc878e122b503994a5c467193f51ff34b91f",
+    "kernel_commit": "63963ea1b14f47d7a1f4532f7ec6df99c4a0cf9b",
+    "units": [
+      "unit-all-readers.log",
+      "unit-readonly.log",
+      "unit-regions-final.log"
+    ],
+    "kvm": [
+      "kvm-context.log",
+      "kvm-call-boundary.log"
+    ],
+    "policy": "one context decoder; existing precondition weakening and unproved-transfer rejection; no argument, lifetime or ownership grant from annotations"
   }
 }

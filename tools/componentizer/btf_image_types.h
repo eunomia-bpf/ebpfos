@@ -76,8 +76,7 @@ public:
     for (auto [flag,index,name]:found->second) {
       StringRef tag(name);
       bool context=index==-1 && !flag &&
-          (tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
-           tag.starts_with("context_try_acquire:"));
+          btf_context_transfer(btf_context_decode(tag.data(),tag.size()).operation);
       if (!(index==-1 && !flag && tag=="bpf_kfunc") && !context)return true;
     }
     return false;

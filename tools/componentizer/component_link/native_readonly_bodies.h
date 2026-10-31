@@ -49,6 +49,9 @@ class NativeReadonlyBodies {
   bool describe(llvm::Function &function) {
     auto ids=image.image.find(BTF_KIND_FUNC,function.getName());
     auto *scope=function.getSubprogram();
+    // ImageTypes decodes source transfers in either sharing mode separately
+    // from argument roles; body annotations and all actual accesses still
+    // obey the original reader proof below.
     if(ids.size()!=1 || !scope || !scope->getType() ||
         !scope->getAnnotations().empty() || image.hasFunctionArgumentContracts(ids[0]) ||
         !image.describes(image.image.type(ids[0])->type,scope->getType()))return false;

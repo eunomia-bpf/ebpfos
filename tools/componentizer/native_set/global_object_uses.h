@@ -85,8 +85,7 @@ inline llvm::Function *nativeMemberForwarder(llvm::CallInst &call,ImageTypes &ty
     StringRef tag(name);
     if(!flag && index==-1 && tag=="bpf_kfunc")continue;
     if(!composeContext || flag || index!=-1 ||
-        !(tag.starts_with("context_acquire:") || tag.starts_with("context_release:") ||
-          tag.starts_with("context_try_acquire:")))return nullptr;
+        !btf_context_transfer(btf_context_decode(tag.data(),tag.size()).operation))return nullptr;
     contextTags.push_back(MDTuple::get(native->getContext(),{
         MDString::get(native->getContext(),"btf_decl_tag"),MDString::get(native->getContext(),tag)}));
   }

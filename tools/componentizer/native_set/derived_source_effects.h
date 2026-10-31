@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "derived_source_cfg.h"
+#include "../../../kernel/include/linux/btf_context.h"
 #include "../effects/derived_resource_summary.h"
 #include <clang/Lex/Lexer.h>
 #include <llvm/ADT/StringExtras.h>
@@ -55,22 +56,18 @@ inline J::Array declaredResources(const FunctionDecl *function) {
  }
  if(!semantic)for(auto *attr:function->specific_attrs<BTFDeclTagAttr>()) {
   auto tag=attr->getBTFDeclTag();
-  for(auto operation:{"acquire","acquire_shared","release","release_shared","require","require_shared","assert","assert_shared","exclude","try_acquire","try_acquire_shared"}) {
-   std::string prefix="context_"+std::string(operation)+":";
-   if(!tag.starts_with(prefix))continue;
-   auto expression=tag.drop_front(prefix.size());
-   llvm::StringRef normalized=operation;bool shared=normalized.consume_back("_shared");
-   if(normalized=="assert")normalized="require";
-   if(normalized=="try_acquire") {
-    effects.push_back(J::Object{{"operation","unresolved"},{"shared",shared},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
-   } else {
-    // The annotation macros are variadic. Every atom contributes a duty;
-    // keep empty/unsupported atoms unresolved rather than dropping them.
-    llvm::SmallVector<llvm::StringRef,4> resources;
-    expression.split(resources,',',-1,true);
-    for(auto resource:resources)add(normalized,shared,
-        taggedResource(c,function,resource),"source BTF context tag");
-   }
+  auto decoded=btf_context_decode(tag.data(),tag.size());
+  if(decoded.operation==BTF_CONTEXT_UNKNOWN)continue;
+  auto expression=tag.drop_front(decoded.resource_offset);
+  if(decoded.operation==BTF_CONTEXT_TRY_ACQUIRE) {
+   effects.push_back(J::Object{{"operation","unresolved"},{"shared",bool(decoded.shared)},{"reason","conditional context tag requires return-path binding"},{"annotation",tag.str()}});
+  } else {
+   // The annotation macros are variadic. Every atom contributes a duty;
+   // keep empty/unsupported atoms unresolved rather than dropping them.
+   llvm::SmallVector<llvm::StringRef,4> resources;
+   expression.split(resources,',',-1,true);
+   for(auto resource:resources)add(btf_context_operation_name(decoded.operation),bool(decoded.shared),
+       taggedResource(c,function,resource),"source BTF context tag");
   }
  }
  return effects;

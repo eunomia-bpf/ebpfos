@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 // Source BTF lookup for compiler analyses. This creates no runtime binding.
+#include "../../kernel/include/linux/btf_context.h"
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include "llvm/ADT/StringRef.h"

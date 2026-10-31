@@ -479,6 +479,66 @@ The fixture records that limit explicitly; no checker rule is weakened to
 make it verified. Preserving exact record alignment in the existing BTF
 producer/consumer path remains the next call-boundary work.
 
+
+## REVIEW-009: one context-tag decoder
+
+Question: do shared source context annotations retain the same independent
+argument contracts and reader behavior as exclusive annotations, without
+turning a declaration into a proved context transfer?
+
+The existing `source_shared_contracts` fixture now supplies actual kernel
+`__acquires_shared`/`__releases_shared`/conditional and requirement annotations
+to the source reader, BTF argument-role classification, the production
+`ebpfos-btf-call-types` pass, read-only body import, member forwarding, atomic
+region derivation and compiler/kernel cold matching. A common C-compatible
+BTF decoder returns the operation, sharing flag and payload offset. Each
+consumer keeps its own resource binding and supported-effect policy.
+`ImageTypes` also supplies this classification to the read-only importer.
+Unknown, parameter and value tags continue to withhold argument inference;
+requirements and exclusions remain real contracts. Raw-spinlock regions retain
+shared mode through joins and retained scopes, rejecting mixed-mode release.
+No adapter, new runtime check or verifier rule is introduced.
+
+Setup: Ubuntu Clang 18.1.3, the retained modified LLVM 18 BPF backend, and
+Linux 7.1.8+ #19 at `/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`,
+SHA256 `dc123638f2fea717940d57f03ecedc878e122b503994a5c467193f51ff34b91f`.
+Reusable source, BTF, LLVM, checker and native/component inputs are under
+`/workspaces/VERIFIER-inputs/build/review009-inputs`. Raw output is under
+`results/verifier-shared-context-readers/`.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Source tags, argument-role classification and actual compiler argument contracts | Pass; nonnull/read-only contracts emitted in both sharing modes | `unit-all-readers.log` |
+| Read-only import, ordinary body annotation guard and member tag forwarding | Pass | `unit-all-readers.log`, `unit-readonly.log` |
+| Shared region, retained region, unknown/conditional/extra tags and mixed-mode release | Supported modes retained; unsafe modes unchanged | `unit-regions-final.log` |
+| Actual compiler/kernel cold matcher in KVM | Preconditions may weaken; stronger or unproved transfers reject | `kvm-context.log`, `guest-context/assertion-entry/` |
+| Shared source certificate checker in KVM | Supported contracts pass; missing caller scopes reject | `kvm-context.log`, `guest-context/` |
+| Native caller, separate compiled caller and typed callx regression | Pass with original ABI/context limits retained | `kvm-call-boundary.log`, `call-boundary/` |
+
+The first fixture used extern-only BTF formals; LLVM 18 omitted their names,
+and the region reader correctly refused to guess a slot. Its image input now
+uses definitions to retain those names; production binding is unchanged.
+`unit-first.log` retains that fixture failure. Intermediate argument tests also
+retain a test-only LLVM metadata iteration assertion and an incorrect expected
+role: this reader's real finite field read requires `arg:nonnull` and
+`arg:readonly`. The final test asserts those actual contracts.
+
+Limits: the context guests execute the unchanged C certificate checker and the
+actual compiler/kernel cold-matcher implementations, not source lock bodies.
+The separate ABI guest executes actual compiled functions through all its
+existing caller routes. Source annotations do not prove the declared lock
+operation; annotated body import keeps its previous refusal. Global token
+spelling does not become a formal raw-spinlock argument. Conditional transfer,
+unknown resource, pointer lifetime and ownership restrictions remain. The
+existing naturally aligned record gap and typed variadic-tail limitations of
+the ABI guest remain open. No measurement, full test, census or coverage run
+was made. The shared kernel build includes unrelated peer work, preserved in
+the checkout; the image hash identifies this execution input.
+
+Conclusion: REVIEW-009's shared-tag argument-contract loss is fixed across the
+readers with one decoder. Matching declarations still cannot authorize an
+unproved source transfer. The single call-boundary task remains open.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

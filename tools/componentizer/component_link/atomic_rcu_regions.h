@@ -30,7 +30,7 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
       if(!f || !f->isDeclaration() || f->getFunctionType()!=physical ||
           f->getCallingConv()!=CallingConv::C || f->getSection()!=".ksyms")return 0;
     }
-  struct Effect {bool acquire;Value *lock;};
+  struct Effect {bool acquire;Value *lock;bool shared;};
   auto effect=[&](CallInst &call)->std::optional<Effect> {
     auto *witness=ebpfos::native_set::checkedNativeCall(call);if(!witness)return {};
     unsigned id=mdconst::extract<ConstantInt>(witness->getOperand(2))->getZExtValue();
@@ -41,11 +41,15 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
     auto found=image.storageDeclTags.find(id);if(found==image.storageDeclTags.end())return {};
     std::optional<Effect> result;
     for(auto [flag,index,name]:found->second) {
-      StringRef tag(name);bool acquire=tag.starts_with("context_acquire:");
-      bool release=tag.starts_with("context_release:");
-      if(!acquire && !release)continue;
+      StringRef tag(name);auto decoded=btf_context_decode(tag.data(),tag.size());
+      bool acquire=decoded.operation==BTF_CONTEXT_ACQUIRE;
+      bool release=decoded.operation==BTF_CONTEXT_RELEASE;
+      if(!acquire && !release) {
+        if(tag.starts_with("context_"))return {};
+        continue;
+      }
       if(result || flag || index!=-1)return {};
-      StringRef parameter=tag.split(':').second;unsigned matches=0,slot=0;
+      StringRef parameter=tag.drop_front(decoded.resource_offset);unsigned matches=0,slot=0;
       for(unsigned i=0;i<btf_vlen(p);++i)
         if(parameter==btf__name_by_offset(image.data,btf_params(p)[i].name_off)) {++matches;slot=i;}
       if(matches!=1)return {};
@@ -57,7 +61,7 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
           image.name(image.strip(pointer->type,false))!="raw_spinlock" || !record->size)return {};
       Value *lock=call.getArgOperand(slot);
       if(!lock->getType()->isPointerTy() || lock->getType()->getPointerAddressSpace())return {};
-      result=Effect{acquire,lock->stripPointerCasts()};
+      result=Effect{acquire,lock->stripPointerCasts(),bool(decoded.shared)};
     }
     return result;
   };
@@ -79,21 +83,24 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
         }
       }
     if(existing || unsupported || effects.empty())continue;
-    DenseMap<BasicBlock *,Value *> incoming;incoming[&function.getEntryBlock()]=nullptr;
+    // Shared and exclusive transfers must balance in the same mode, including
+    // joins. Equal object pointers alone do not establish that contract.
+    using Held=std::pair<Value *,bool>;
+    DenseMap<BasicBlock *,Held> incoming;incoming[&function.getEntryBlock()]={nullptr,false};
     SmallVector<BasicBlock *,16> pending{&function.getEntryBlock()};
     DenseMap<Instruction *,Value *> starts,ends,protectedBy;bool valid=true;
     while(valid && !pending.empty()) {
-      auto *block=pending.pop_back_val();Value *active=incoming.lookup(block);
+      auto *block=pending.pop_back_val();auto [active,shared]=incoming.lookup(block);
       for(Instruction &instruction:*block) {
         if(active)protectedBy[&instruction]=active;
         auto *call=dyn_cast<CallInst>(&instruction);auto e=effects.find(call);
         if(e==effects.end())continue;
         if(e->second.acquire) {
           if(active || !call->getNextNode()) {valid=false;break;}
-          active=e->second.lock;starts.insert({call,active});
+          active=e->second.lock;shared=e->second.shared;starts.insert({call,active});
         } else {
-          if(active!=e->second.lock || !active) {valid=false;break;}
-          ends.insert({call,active});active=nullptr;
+          if(active!=e->second.lock || !active || shared!=e->second.shared) {valid=false;break;}
+          ends.insert({call,active});active=nullptr;shared=false;
         }
       }
       if(!valid)break;
@@ -110,9 +117,9 @@ inline unsigned retainAtomicRcuRegions(llvm::Module &module,const char *path) {
         ends.insert({failure,active});continue;
       }
       for(BasicBlock *next:successors(block)) {
-        auto [where,fresh]=incoming.try_emplace(next,active);
+        auto [where,fresh]=incoming.try_emplace(next,Held{active,shared});
         if(fresh)pending.push_back(next);
-        else if(where->second!=active) {valid=false;break;}
+        else if(where->second!=Held{active,shared}) {valid=false;break;}
       }
     }
     if(!valid || starts.empty() || ends.empty())continue;
