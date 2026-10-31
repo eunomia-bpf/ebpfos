@@ -35,6 +35,7 @@
 #include "default_scope.h"
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/call_witness.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -46,6 +47,8 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/Support/Error.h"
 #include "llvm/Support/FileSystem.h"
+#include "llvm/Support/ErrorHandling.h"
+#include "llvm/Support/Process.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
@@ -237,6 +240,81 @@ public:
   }
 };
 
+// Global type descriptions have no function-local or value identity to remap.
+// Cloning their distinct nodes for every root retains those copies in the
+// image's LLVMContext. Keep their original nodes; local scopes and metadata
+// containing actual IR values still use the ordinary LLVM value mapper.
+class SharedTypeMetadata {
+  DenseMap<Metadata *, bool> immutable;
+  bool shareable(Metadata *root) {
+    if (auto found=immutable.find(root);found!=immutable.end()) return found->second;
+    SmallVector<Metadata *, 32> pending{root};
+    SmallPtrSet<Metadata *, 32> seen;
+    while (!pending.empty()) {
+      auto *node=pending.pop_back_val();
+      if (!node || !seen.insert(node).second) continue;
+      if (auto found=immutable.find(node);found!=immutable.end()) {
+        if (found->second) continue;
+        return immutable[root]=false;
+      }
+      if (isa<DILocalScope>(node) || isa<DICompileUnit>(node))
+        return immutable[root]=false;
+      if (auto *value=dyn_cast<ValueAsMetadata>(node)) {
+        // Literal offsets (including bitfield storage offsets) have no IR
+        // object identity. Arguments, globals and other values still remap.
+        if (!isa<ConstantData>(value->getValue())) return immutable[root]=false;
+        continue;
+      }
+      if (auto *tuple=dyn_cast<MDNode>(node)) {
+        if (!tuple->isResolved()) return immutable[root]=false;
+        for (auto &operand:tuple->operands()) pending.push_back(operand.get());
+      }
+    }
+    // Cache only a completed walk: a cycle's prefix can still reach a local
+    // scope or value through another edge.
+    for (auto *node:seen) immutable[node]=true;
+    return true;
+  }
+public:
+  void retain(Function &function, ValueToValueMapTy &mapping) {
+    SmallVector<Metadata *, 32> pending;
+    SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;
+    function.getAllMetadata(attachments);
+    for (auto &entry:attachments) pending.push_back(entry.second);
+    for (auto &instruction:instructions(function)) {
+      attachments.clear();instruction.getAllMetadata(attachments);
+      for (auto &entry:attachments) pending.push_back(entry.second);
+      for (auto &operand:instruction.operands())
+        if (auto *metadata=dyn_cast<MetadataAsValue>(operand))
+          pending.push_back(metadata->getMetadata());
+    }
+    SmallPtrSet<Metadata *, 32> seen;
+    while (!pending.empty()) {
+      auto *node=pending.pop_back_val();
+      if (!node || !seen.insert(node).second) continue;
+      if (isa<DIType>(node) && shareable(node)) {
+        mapping.MD()[node]=TrackingMDRef(node);
+        continue;
+      }
+      if (auto *tuple=dyn_cast<MDNode>(node))
+        for (auto &operand:tuple->operands()) pending.push_back(operand.get());
+    }
+  }
+};
+
+// All output is complete before successful termination. Reclaiming the
+// image's LLVMContext one node at a time can retain gigabytes for minutes;
+// the operating system can release this short-lived producer immediately.
+[[noreturn]] static void finishOutput(raw_fd_ostream &stream) {
+  stream.close();
+  // Preserve the I/O error handling normally done by the stream destructor.
+  if (stream.has_error())
+    report_fatal_error(Twine("IO failure on output stream: ") + stream.error().message());
+  outs().flush();
+  errs().flush();
+  sys::Process::Exit(0, /*NoCleanup=*/true);
+}
+
 int main(int argc, char **argv) {
   cl::ParseCommandLineOptions(argc, argv);
   if (!Shards || Shard >= Shards) return 2;
@@ -379,12 +457,13 @@ int main(int argc, char **argv) {
     source->setModuleInlineAsm("");
     raw_fd_ostream stream(Out + "/linked.bc", ec);
     if (ec) return 1;
-    WriteBitcodeToFile(*source, stream); return 0;
+    WriteBitcodeToFile(*source, stream); finishOutput(stream);
   }
   raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
   if (ec) { errs() << ec.message(); return 1; }
   manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry\n";
   component_link::CodeDependencies dependencies;
+  SharedTypeMetadata sharedTypes;
   whole_kernel::AssemblyDeclarations assemblyDeclarations;
   std::set<std::string> nativeSymbols;
   if (!NativeSymbols.empty()) {
@@ -471,6 +550,7 @@ int main(int argc, char **argv) {
       auto dest = cloned->arg_begin();
       for (const Argument &arg : body->args()) { dest->setName(arg.getName()); mapping[&arg] = &*dest++; }
     }
+    for (Function *body : bodies) sharedTypes.retain(*body, mapping);
     for (Function *body : bodies) {
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(cast<Function>(mapping[body]), body, mapping,
@@ -593,4 +673,5 @@ int main(int argc, char **argv) {
   }
   rusage usage{};
   if (!getrusage(RUSAGE_SELF, &usage)) errs() << "WK_EXTRACT_PEAK_KIB " << usage.ru_maxrss << '\n';
+  finishOutput(manifest);
 }

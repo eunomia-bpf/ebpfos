@@ -1,11 +1,13 @@
 {
   "question": "Can streamed function units compile in parallel and reuse unchanged content without copying the image into every worker?",
   "command": "python3 tools/compiler.py whole-kernel compile-source",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031",
+  "compiler": "/workspaces/UNITS-inputs/compiler",
   "inputs": "/workspaces/UNITS-inputs",
   "scratch": "/var/tmp/UNITS",
   "cache": "/var/tmp/ebpfos-source-cache",
   "raw": "results/units-20261031",
   "kernel_image": "/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage",
-  "memory": "Job RSS sampled each second, including compiler descendants; shared pages can be counted in several processes."
+  "memory": "Job RSS sampled each second, including compiler descendants; shared pages can be counted in several processes.",
+  "build": "/workspaces/UNITS-inputs/build",
+  "cache_policy": "Raw source units and terminal compilation outcomes, with backend receipts for cross-rung reuse; successful opt intermediates are not retained."
 }

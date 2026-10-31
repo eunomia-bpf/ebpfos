@@ -33,7 +33,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     output.mkdir(parents=True, exist_ok=True)
     previous = json.loads((output/'compilation.json').read_text()) if reemit_codegen else None
     (output/'compilation.json').unlink(missing_ok=True)
-    from cache import Cache
+    from cache import Cache, InvalidBlob, key
     cache = Cache(cache or os.environ.get('EBPFOS_SOURCE_CACHE',
                                          '/var/tmp/ebpfos-source-cache'), output)
     # Each command keys its actual IR, pass/backend binaries and options.
@@ -41,6 +41,10 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'],
                                        text=True).strip())/'libLLVM.so'
     cache.context = dict(llvm=cache.file(llvm))
+    # The shared unit-result cache owns final IR/objects and logs. Retaining
+    # every opt intermediate would multiply the image's storage footprint.
+    cache.command_outputs = False
+    cache.retained_commands = {'lower/codegen'}
     runner.CACHE = cache
     jobs = jobs or len(os.sched_getaffinity(0))
     runner.BPF_CPU = 'v4'
@@ -52,6 +56,9 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     target = runner.KERNEL_BUILD/'vmlinux'
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
+    from compile_results import CompileResults
+    outcomes = (CompileResults(runner, compiler) if not reemit_codegen and
+                runner.stages(compiler, None, None) else None)
     def units():
         if resume_extracted:
             # Resume the retained inputs of this fixed compiler/native/source
@@ -64,16 +71,49 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                         row['input'] = extracted/(row['id']+'.bc')
                         if len(sources) != 1:
                             row['id'] = f'{index}_{row["id"]}'
+                        if not row['input'].is_file():
+                            # Completed scratch units already have their durable
+                            # source copy, including units stopped before codegen.
+                            row['input'] = output/row['id']/'source.bc'
                         yield row
             return
-        # The canonical configured modules stay with the image inputs. Their
-        # per-function copies are regenerable scratch, not another workspace
-        # copy of the whole source set. A fresh directory preserves inputs
-        # referenced by a previous preparation when this producer is rerun.
-        extracted_root = Path(tempfile.mkdtemp(
-            prefix='compiler-source-', dir=os.environ.get('TMPDIR', '/var/tmp')))
+        # Read cached units without starting another whole-image extractor.
+        # A cache miss streams scratch units into durable worker inputs.
+        extracted_root = None
         for index, source in enumerate(sources):
+            source_hash = cache.file(source)
+            reader_hash = cache.file(compiler/'units')
+            identity = key(dict(kind='source-function-units', input=source_hash,
+                                reader=reader_hash, context=cache.context,
+                                input_name=str(source), options=['--native-pointer-results']))
+            saved = cache.read(identity)
+            restored_ids = set()
+            if saved is not None:
+                record, _ = saved
+                for item in record['rows']:
+                    row = dict(item)
+                    original_id = row['id']
+                    if len(sources) != 1:
+                        row['id'] = f'{index}_{original_id}'
+                    row['input'] = output/row['id']/'source.bc'
+                    try:
+                        data = cache.read_blob(record['units'][original_id])
+                    except (InvalidBlob, FileNotFoundError):
+                        cache.count('source_extraction_invalid', False)
+                        break
+                    cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
+                    restored_ids.add(original_id)
+                    cache.count('source_unit', True)
+                    yield row
+                else:
+                    cache.count('source_extraction', True)
+                    continue
+            cache.count('source_extraction', False)
+            if extracted_root is None:
+                extracted_root = Path(tempfile.mkdtemp(
+                    prefix='compiler-source-', dir=os.environ.get('TMPDIR', '/var/tmp')))
             extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
+            snapshot, unit_hashes = [], {}
             command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
                        '--native-pointer-results']
             log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
@@ -95,6 +135,11 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                         manifest = csv.DictReader(resources.enter_context(
                             (extracted/'functions-0.tsv').open()), delimiter='\t')
                     row = next(manifest)
+                    snapshot.append(dict(row))
+                    unit_hashes[row['id']] = cache.blob((extracted/(row['id']+'.bc')).read_bytes())
+                    cache.count('source_unit', False)
+                    if row['id'] in restored_ids:
+                        continue  # Repair the split without recompiling restored rows twice.
                     row['input'] = extracted/(row['id']+'.bc')
                     if len(sources) != 1:
                         row['id'] = f'{index}_{row["id"]}'
@@ -102,6 +147,11 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 code = process.wait()
                 if code:
                     raise subprocess.CalledProcessError(code, command)
+            # Publish only a complete split made from these actual inputs.
+            # A failed/interrupted extractor cannot stand in for later units.
+            if cache.file(source) == source_hash and cache.file(compiler/'units') == reader_hash:
+                cache.put(identity, dict(kind='source-function-units', rows=snapshot,
+                          units=unit_hashes, origin=str(output)), {})
 
     wait_for_guest_memory('AOT source class')
     def one(row):
@@ -130,16 +180,46 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             # time after compilation: retain bytes here, never a scratch link.
             # Atomic replacement also preserves earlier hard-linked snapshots.
             source = folder/'source.bc'
-            cache.atomic(source, lambda temporary: shutil.copyfile(row['input'], temporary))
+            if source != row['input']:
+                retained = cache.atomic(source, lambda temporary: shutil.copyfile(row['input'], temporary))
+                if retained and not resume_extracted:
+                    # This producer owns fresh scratch. Keep one durable source
+                    # copy instead of retaining a duplicate for every unit.
+                    row['input'].unlink()
+        restored = False
+        input_hash = cache.file(folder/'source.bc') if planned else None
         try:
-            stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
+            cached = None
+            if planned and outcomes is not None:
+                try:
+                    cached = outcomes.restore(input_hash, row['id'], row['function'], output,
+                        raw_outputs=dict(object=folder/'program.o', unit=folder/'lowered.bc'),
+                        logdir=folder/'logs')
+                except PipelineBug:
+                    restored = True
+                    raise
+            if cached is not None:
+                restored = True
+                stage, message = cached['compiler_stage'], cached['compiler_message']
+                obj = folder/'program.o' if cached['compiled'] else None
+            else:
+                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
         except PipelineBug as error:
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
             stage, message, obj = str(error).split(':', 1)[0], str(error), None
-        if planned and stage in ('compiled', 'codegen'):
+        if planned and not restored and stage in ('compiled', 'codegen'):
             lowered = runner.final_lowered_unit(folder, planned)
             lowered.replace(folder/'lowered.bc')
+        if planned and outcomes is not None and not restored:
+            saved = dict(id=row['id'], function=row['function'], compiled=bool(obj),
+                compiler_stage=stage, compiler_message=message, instructions=None,
+                admitted=False, verification='pending', shared_state_external=True,
+                input_ir_hash=input_hash)
+            unit = folder/'lowered.bc'
+            outcomes.save(saved, obj.read_bytes() if obj else None,
+                unit.read_bytes() if stage in ('compiled', 'codegen') and unit.is_file() else None,
+                {path.name:path.read_bytes() for path in (folder/'logs').glob('*.gz')})
         # Keep source, the final compiler input, logs and the actual backend
         # object. On failure also retain the input of the failing stage.
         names = [name for name, _, _ in planned]

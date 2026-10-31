@@ -86,6 +86,8 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     extractor = compiler/'units'
     extractor.write_text(f'''#!{sys.executable} -I
 import pathlib, subprocess, sys, time
+marker = pathlib.Path({str(tmp_path/'extractions')!r})
+with marker.open('a') as stream: stream.write('split\\n')
 subprocess.run([{str(reader)!r}, *sys.argv[1:]], check=True)
 compiled = pathlib.Path({str(tmp_path/'compiled/compilation.partial.jsonl')!r})
 deadline = time.monotonic()+30
@@ -143,6 +145,13 @@ no:
     sources = [output/row['id']/'source.bc' for row in rows]
     assert all(path.is_file() and not path.is_symlink() for path in sources)
     originals = {path: path.read_bytes() for path in sources}
+    # The unit cache retains reusable source, final IR and backend objects;
+    # successful opt intermediates must not become another per-rung build.
+    import hashlib
+    retained = [*sources, *[output/r['id']/'lowered.bc' for r in completed],
+                *[Path(r['object']) for r in completed]]
+    expected_blobs = {hashlib.sha256(path.read_bytes()).hexdigest() for path in retained}
+    assert {path.stem for path in (tmp_path/'cache/blobs').glob('*/*.gz')} <= expected_blobs
     snapshot = tmp_path/'retained-source.bc'
     snapshot.hardlink_to(sources[0])
     def checkpoint_rows():
@@ -203,7 +212,28 @@ no:
                    cwd=root, check=True, timeout=45)
     import gzip
     metrics = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
-    assert metrics['operations']['lower/codegen_reused'] == len(completed)
+    assert metrics['operations']['function_result_reused'] == len(rows)
+    assert metrics['operations']['source_extraction_reused'] == 1
+    assert metrics['operations']['source_unit_reused'] == len(rows)
+    assert (tmp_path/'extractions').read_text().splitlines() == ['split']
+    # Corrupt a later cached source unit after the first row can be restored.
+    # Regenerate the split and repair the blob without scheduling that first
+    # row twice, or hiding the original invalid bytes.
+    import hashlib
+    identity = hashlib.sha256(originals[sources[1]]).hexdigest()
+    blob = tmp_path/'cache/blobs'/identity[:2]/(identity+'.gz')
+    assert blob.is_file()
+    blob.write_bytes(b'corrupt source input cache fixture')
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output],
+                   cwd=root, check=True, timeout=45)
+    repaired = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
+    assert repaired['operations']['source_extraction_invalid_executed'] == 1
+    assert repaired['operations']['source_unit_reused'] == 1
+    assert (tmp_path/'extractions').read_text().splitlines() == ['split', 'split']
+    assert len((output/'compilation.partial.jsonl').read_text().splitlines()) == len(rows)
+    assert list((output/'invalid-cache-outputs').glob('*/observation.json.gz'))
     assert all(path.read_bytes() == data for path, data in originals.items())
     assert not snapshot.samefile(sources[0])
     assert snapshot.read_bytes() == originals[sources[0]]

@@ -36,6 +36,7 @@ word root(word n, struct node *p) {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
+    parser.add_argument('--before', type=Path, help='compare an earlier extractor on identical inputs')
     args = parser.parse_args()
     tool = args.tool.resolve()
     with tempfile.TemporaryDirectory(prefix='wk-lazy-units-') as tmp:
@@ -76,6 +77,14 @@ word data_root(word n) { return data_alias[n & 1]; }
                 measured = subprocess.run(argv, capture_output=True)
                 assert measured.returncode == 0, (label, measured.stderr.decode())
                 files = {p.name: p.read_bytes() for p in dest.iterdir()}
+                if args.before:
+                    old_dest = work/(label+'-before-'+str(lazy))
+                    old_argv = [args.before.resolve(), '--input', work/source, '--out', old_dest, *selection]
+                    if lazy is not None:
+                        old_argv.append('--lazy-input='+str(lazy).lower())
+                    previous = subprocess.run(old_argv, capture_output=True, check=True)
+                    assert measured.stdout == previous.stdout, (label, 'stdout changed')
+                    assert files == {p.name:p.read_bytes() for p in old_dest.iterdir()}, (label, 'output changed')
                 outputs.append((measured.stdout, files))
                 for p in dest.glob('*.bc'):
                     subprocess.run(['opt-18', '-passes=verify', p, '-disable-output'], check=True)

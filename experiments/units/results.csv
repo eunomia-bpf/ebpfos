@@ -7,3 +7,7 @@ run,check,result,seconds,raw
 20261031,aot-verdict-cold-warm-kvm,pass,6.47,results/units-20261031/aot-cache-kvm-syscall
 20261031,durable-source-after-scratch-removal,pass,10.60,results/units-20261031/durable-input-tests.log
 20261031,independent-asm-static-percpu-and-native-kvm,pass,10.80,results/units-20261031/guest-independent
+20261031,terminal-source-storage-and-cache-controls,pass,10.72,results/units-20261031/terminal-storage-final-tests.log
+20261031,shared-type-lazy-eager-equivalence,pass,,results/units-20261031/shared-types-tests.log
+20261031,shared-type-independent-forms-native-kvm,pass,9.45,results/units-20261031/shared-types-kvm.log
+20261031,superseded-cache-retirement,pass,108.16,results/units-20261031/cache-retirement.log

@@ -304,6 +304,7 @@ class Cache:
         self.budget = Budget(self.root)
         self.writes_disabled = False
         self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
+        self.retained_commands = set()
 
     def file(self, path):
         path = Path(path)
@@ -505,8 +506,9 @@ class Cache:
 
     def command(self, recipe, argv, log, outputs, invoke, env=None, timeout=180, input_bytes=None, validate=None, defer_outputs=False):
         identity = key(recipe)
-        saved = self.read(identity) if self.command_outputs or not outputs else None
         name = recipe['kind']
+        keep_outputs = self.command_outputs or name in self.retained_commands
+        saved = self.read(identity) if keep_outputs or not outputs else None
         if saved:
             record, payload = saved
             try:
@@ -532,7 +534,7 @@ class Cache:
         self.count(name, False)
         self.discard_deferred(outputs.values())
         rc, text = invoke(argv, log, env, timeout, input_bytes)
-        if not self.command_outputs and outputs and not rc:
+        if not keep_outputs and outputs and not rc:
             return rc, text
         # Resource failures are not deterministic compiler results.
         if rc not in {-9, 124} and (validate is None or validate()):

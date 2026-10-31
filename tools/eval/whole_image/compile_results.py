@@ -114,7 +114,7 @@ class CompileResults:
     def identity(self, input_hash, prefix):
         return key(dict(kind='function-compilation', input=input_hash, pipeline=prefix))
 
-    def restore(self, input_hash, index, function, result):
+    def restore(self, input_hash, index, function, result, *, raw_outputs=None, logdir=None):
         if not self.stable():
             self.cache.count('function_result', False)
             return None
@@ -142,20 +142,25 @@ class CompileResults:
                        compilation_cached=True, compilation_cache_key=identity,
                        compilation_cache_origin=record['origin'])
             for name, data in logs.items():
-                target = result/'compile'/str(index)/name
+                target = (logdir or result/'compile'/str(index))/name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
-            if not row['compiled']:
-                from runtime.link.pipeline import cached_failure
-                terminal = row['compiler_stage']
-                cached_failure(result/'compile'/str(index), terminal, logs[terminal+'.gz'])
             for label, folder, suffix in [('object', 'objects', '.o.gz'),
                                           ('unit', 'units', '.bc.gz')]:
                 if label in outputs:
-                    target = result/folder/(str(index)+suffix)
-                    from tools.eval.whole_image.durable_inputs import retain_blob
-                    retain_blob(self.cache, record['outputs'][label], target, outputs[label])
+                    if raw_outputs is not None:
+                        target = raw_outputs[label]
+                        data = gzip.decompress(outputs[label])
+                        self.cache.atomic(target, lambda temporary: temporary.write_bytes(data))
+                    else:
+                        target = result/folder/(str(index)+suffix)
+                        from tools.eval.whole_image.durable_inputs import retain_blob
+                        retain_blob(self.cache, record['outputs'][label], target, outputs[label])
             self.cache.count('function_result', True)
+            if not row['compiled']:
+                from runtime.link.pipeline import cached_failure
+                terminal = row['compiler_stage']
+                cached_failure(logdir or result/'compile'/str(index), terminal, logs[terminal+'.gz'])
             return row
         self.cache.count('function_result', False)
         return None
@@ -179,7 +184,9 @@ class CompileResults:
             return False
         outputs = {}
         if row['compiled']:
-            outputs = dict(object=self.cache.blob(object_bytes), unit=self.cache.blob(unit_bytes))
+            outputs['object'] = self.cache.blob(object_bytes)
+        if unit_bytes is not None:
+            outputs['unit'] = self.cache.blob(unit_bytes)
         identity = self.identity(row['input_ir_hash'], self.prefixes[count-1])
         return self.cache.put(identity, dict(kind='function-compilation', row=row,
                                      outputs=outputs, origin=str(self.cache.run)), payload)
