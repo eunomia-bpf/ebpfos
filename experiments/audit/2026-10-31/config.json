@@ -1,0 +1,22 @@
+{
+  "question": "Which current product paths and lane procedures contradict the approved design and cause failures, repeated work or confusion?",
+  "scope": [
+    "tools/",
+    "runtime/",
+    "kernel/kernel/ebpfos/",
+    "scripts/",
+    "Makefile",
+    "current lane procedures"
+  ],
+  "method": "Source inspection and focused host diagnostics; no whole-image run",
+  "guest": null,
+  "kernel": "Shared kernel submodule inspected; no kernel built or booted",
+  "inputs": "/workspaces/AUDIT-inputs/build",
+  "raw": "results/audit-20261031",
+  "review": "/workspaces/.agent-state/ebpfos-lanes/AUDIT/review",
+  "reserved_owners": {
+    "compile_split_and_cache": "UNITS",
+    "call_boundary": "VERIFIER",
+    "section_placement": "SECTION"
+  }
+}

@@ -1,0 +1,12 @@
+id,check,result,evidence,limit
+AUDIT-001,Existing relocate on compiler-emitted BPF object,confirmed executable-byte mutation,results/audit-20261031/host-controls-retry.log,host diagnostic; no KVM claim
+AUDIT-002,Existing pool on compiler-emitted BPF object,confirmed BTF mutation with executable bytes unchanged,results/audit-20261031/host-controls-retry.log,host diagnostic; no KVM claim
+AUDIT-003,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-004,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-005,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-006,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-007,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-008,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-009,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+AUDIT-010,Source/procedure inspection,candidate; coordinator decision pending,results/audit-20261031/static-evidence.log,no execution or coverage inference
+setup,Import existing pytest control,failed: default python3 has no pytest,results/audit-20261031/host-controls.log,Retained failure; direct product calls subsequently passed
