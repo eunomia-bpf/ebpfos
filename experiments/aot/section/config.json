@@ -587,5 +587,25 @@
     "unit": "results/section/native-irq-source-unit.log",
     "kvm": "results/section/native-irq-source-kvm",
     "limits": "KVM proves actual trusted JIT emission/export and the init section; the privileged IRQ path is not executed by this focused control."
+  },
+  "dynamic_native_callees": {
+    "kernel_commit": "cd88892a5be7f8c6f7f7d75d9997210008afbcf7",
+    "kernel_modules": [
+      "include/linux/bpf_verifier.h",
+      "kernel/bpf/verifier.c"
+    ],
+    "mechanism": "A flexible descriptor table grows for each distinct actual callee. Existing sort, lookup, contracts and freeing remain; no separate fixed callee limit.",
+    "before": "results/section/configured-native-bindings-export/batch-006",
+    "native_build": "results/section/dynamic-callee-native-build.log",
+    "unit": "results/section/dynamic-callee-import-unit.log",
+    "kvm": "results/section/dynamic-callee-dispatcher-kvm",
+    "kvm_scope": "Actual retained syscall dispatcher admits through the trusted tier and JIT exports on the rebuilt matching guest. This focused control does not execute syscalls through the exported body.",
+    "prior_inputs": "results/section/cohort-before-dynamic-callees.tar.gz",
+    "retirement": "results/section/dynamic-callee-cache-retirement.log",
+    "current_source_modules": "/workspaces/SECTION-inputs/source-modules.json",
+    "current_cut_modules": "/workspaces/SECTION-inputs/changed-source/cut-modules.json",
+    "source_extraction": "results/section/dynamic-callee-source-extraction.log",
+    "source_compile": "results/section/dynamic-callee-source-compile.log",
+    "cohort_rule": "Every current configured native source module is regenerated after the internal descriptor layout changes; main LTO and standalone C modules retain their own compilation model."
   }
 }

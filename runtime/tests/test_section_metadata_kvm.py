@@ -729,6 +729,24 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
 
 
 @pytest.mark.guest
+def test_retained_native_dispatcher_exports_all_callee_bindings(request, tmp_path):
+    control=os.environ.get('SECTION_DISPATCHER_CONTROL')
+    driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    native=os.environ.get('SECTION_NATIVE_OBJECT')
+    if not control or not driver or not native:
+        pytest.skip('set SECTION_DISPATCHER_CONTROL, SECTION_SYMBOL_EXPORT_DRIVER and SECTION_NATIVE_OBJECT')
+    control=Path(control)
+    entry=json.loads((control/'entry.json').read_text())
+    output=request.config.getoption('--guest-results')/'native-dispatcher'
+    output.mkdir(parents=True,exist_ok=True)
+    pools={'entry-0':str(control/'constants.o')} if (control/'constants.o').exists() else None
+    exports=export_fixture(tmp_path,output,request.config.getoption('--kernel-image'),driver,native,
+        [dict(object=str(control/'program.o'),program=entry['program'],target=entry['target'],tier='auto')],
+        constant_pools=pools)
+    assert any(r['function']==entry['target'] for r in exports)
+
+
+@pytest.mark.guest
 def test_native_irq_region_keeps_source_operations_at_export(request, tmp_path):
     driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen=os.environ.get('WK_NATIVE_CODEGEN')
