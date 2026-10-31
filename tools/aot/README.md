@@ -123,9 +123,14 @@ into the image. `--init-only` starts with boot code. Compiler stack sections
 supply trusted-frame sizes. `prepare_imports.py` links actual census-compiled
 callees when no native BTF target exists. Then `prepare_image_inputs.py
 --inputs INPUTS --names-tool CONSTANT_NAMES --bindings TARGET_BINDINGS` prepares
-constant pools and target KOperation IDs in that same directory. It retains
-the compiler input with hard links and replaces generated outputs in place,
-so interrupted preparation restarts without rebinding an already changed ID.
+constant pools and target KOperation IDs in that same directory. The backend
+re-emits retained `load.bc` with `--koperation-bindings=CSV` before pool preparation;
+the shared LLVM emitter encodes IDs and payload fields. Python does not edit
+executable bytes. `--codegen BACKEND` selects the updated backend explicitly;
+otherwise preparation uses `bpf-codegen` beside the supplied constant-name tool.
+Retained compiler objects and LLVM inputs let interrupted preparation restart
+without rebinding an already changed ID. Frozen compiler snapshots used for
+binding need this backend option.
 Only source constants whose addresses may be copied enter private pools;
 LLVM's anonymous pools also require the source constants to permit copying.
 Retire the earlier preparation once its active files and CSV extracts are

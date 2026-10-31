@@ -1,0 +1,21 @@
+{
+  "question": "Can target-image KOperation IDs and payload fields be bound in the shared LLVM compiler instead of editing emitted BPF instructions in Python?",
+  "approval": "AUDIT-001 in /workspaces/.agent-state/ebpfos-lanes/AUDIT/review/approved.txt",
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler_identity": "Modified upstream LLVM BPF target, LLVM 18.1.3; existing target rebuilt with current shared headers, not a clean source snapshot.",
+  "kernel_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_identity": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; retained prepared shared snapshot.",
+  "guest": "Real KVM, host CPU; 2048 MiB per guest via existing tools.kvm_guest helper.",
+  "guest_btf": "results/asm/compiler-operation-bindings-production-kvm/compiler-operation-bindings/image/run/vmlinux.btf.gz",
+  "census_unit": "/workspaces/IMAGE-inputs/compiler-20261031/census-unit",
+  "export_driver": "/workspaces/IMAGE-inputs/exporter/image_export",
+  "fixture": "tools/aot/test_bind_koperations.py:emit_calls; uses production koperation_emitter.h",
+  "build_raw": "results/asm/compiler-operation-bindings-final-build.log",
+  "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/aot/test_bind_koperations.py tools/aot/test_constant_pools.py",
+  "unit_raw": "results/asm/compiler-operation-bindings-unit-final.log",
+  "kvm_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen KOP_BINDING_EXPORT_DRIVER=/workspaces/IMAGE-inputs/exporter/image_export KOP_BINDING_CENSUS_UNIT=/workspaces/IMAGE-inputs/compiler-20261031/census-unit /workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest tools/aot/test_bind_koperations.py::test_rebound_operation_exports_and_executes --kernel-image /workspaces/asm-inputs/transport/alignstack.bzImage --guest-results results/asm/compiler-operation-bindings-production-kvm --basetemp /workspaces/asm-inputs/build/operation-bindings-kvm",
+  "kvm_raw": "results/asm/compiler-operation-bindings-production-kvm",
+  "limits": "Fixed scalar tzcnt operation executes through JIT export and linked AOT. Other payload codecs have object controls. No full-image boot, coverage, general KOperation proof or AUDIT-002 BTF repair is claimed.",
+  "first_kvm_raw": "results/asm/compiler-operation-bindings-matched-kvm",
+  "cleanup_raw": "results/asm/compiler-operation-bindings-cleanup.json"
+}

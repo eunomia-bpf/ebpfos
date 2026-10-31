@@ -47,12 +47,12 @@ def test_source_static_function_guest(guest_arguments):
     for arm, source in [('before', args.source.resolve()), ('after', bound)]:
         folder = work/arm
         folder.mkdir(exist_ok=True)
-        run(arm+'-entry', [args.census_unit.resolve(), source, args.function, folder/'entry.bc'])
+        run(arm+'-entry', [args.census_unit.resolve(), source, args.function, folder/'load.bc'])
         run(arm+'-codegen', [args.codegen.resolve(), '-mcpu=v4', '-stack-size-section',
-                            folder/'entry.bc', '-o', folder/'program.o'])
+                            folder/'load.bc', '-o', folder/'program.o'])
         entry = dict(object=str(folder/'program.o'), program='__wk_load_test',
                      target=args.function, tier='auto')
-        prepare([entry], bindings, folder/'load')
+        prepare([entry], bindings, folder/'load', codegen=args.codegen.resolve())
         paths = json.loads((folder/'load/export/files.json').read_text())
         files.update({arm+'/'+name: Path(path) for name, path in paths.items()})
         launch += (f'cd /{arm}\n/image_export /{arm}/image.tsv /output/{arm}'

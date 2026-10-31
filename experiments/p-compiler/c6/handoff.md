@@ -293,3 +293,13 @@ integration evidence, not a new COMPILER population run. The next full link
 fails on unresolved `__aot_pool_configured_*` symbols; storage/link integration
 remains with its assigned lane. Full native/AOT image workload parity is still
 open. Existing focused unit and native/JIT/AOT KVM controls retain their scope.
+
+Approved AUDIT-001 is repaired in the existing backend and binding modules.
+Target KOperation binding now re-emits retained `load.bc` through
+`bpf-codegen --koperation-bindings=CSV`, using the shared LLVM emitter;
+Python no longer edits executable bytes. Image preparation accepts `--codegen`
+or uses the backend beside its constant-name tool. Future frozen snapshots
+must include this driver option; historical binaries stay intact. Focused unit
+and actual control-guest JIT/export plus linked native/AOT execution pass.
+PoC: ../koperation-image-binding/analysis.md. Python pool BTF synthesis remains
+AUDIT-002. This adds no new configured-image execution or coverage claim.

@@ -7,13 +7,7 @@
 
 namespace koperation_data {
 using namespace llvm;
-// Emit the existing L1 proof-call ABI before BPF instruction selection.
-inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
-                             ArrayRef<Value *> arguments, unsigned bits,
-                             bool preservesSourceDirection=false,
-                             unsigned memoryBytes=0, bool memoryWrite=false,
-                             bool clobbersR6=false, bool clobbersR7=false,
-                             bool preservesArguments=false) {
+inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned argumentCount) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -35,11 +29,22 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
     body += byte;
     if (i == 7) body += "\n";
   }
-  if (!arguments.empty()) {
+  if (argumentCount) {
     body += "\n# $1";
-    if (arguments.size() >= 2) body += " $2";
-    if (arguments.size() == 3) body += " $3";
+    if (argumentCount >= 2) body += " $2";
+    if (argumentCount == 3) body += " $3";
   }
+  return body;
+}
+
+// Emit the existing L1 proof-call ABI before BPF instruction selection.
+inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payload,
+                             ArrayRef<Value *> arguments, unsigned bits,
+                             bool preservesSourceDirection=false,
+                             unsigned memoryBytes=0, bool memoryWrite=false,
+                             bool clobbersR6=false, bool clobbersR7=false,
+                             bool preservesArguments=false) {
+  std::string body = koperationAssembly(btfId, payload, arguments.size());
   SmallVector<Type *> types;
   for (Value *argument : arguments) types.push_back(argument->getType());
   Type *result = builder.getIntNTy(bits);

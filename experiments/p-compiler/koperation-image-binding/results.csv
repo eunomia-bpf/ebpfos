@@ -1,0 +1,7 @@
+check,result,seconds,raw,limit
+backend build,pass,,results/asm/compiler-operation-bindings-final-build.log,Host build only.
+binding and pool units,pass,17.29,results/asm/compiler-operation-bindings-unit-final.log,Guest test skipped in host invocation; executed separately below.
+target-bound JIT export and native/AOT execution,pass,48.94,results/asm/compiler-operation-bindings-matched-kvm,Actual control guest BTF; trusted export; native and linked AOT both return 32008.
+initial image setup,failed before guest,,results/asm/compiler-operation-bindings-kvm-selected.log,The selected native32 BTF has no legacy KOperation descriptor; no execution credit.
+initial unit fixtures,failed,,results/asm/compiler-operation-bindings-unit.log;results/asm/compiler-operation-bindings-unit-current.log,Old binary-edit fixture and incorrect ELF tuple destructuring; corrected final fixture uses the production LLVM emitter.
+production image preparation and native/AOT execution,pass,63.34,results/asm/compiler-operation-bindings-production-kvm,Same exact guest-derived BTF; production image-preparation API re-emits before pools; trusted JIT export and both native/AOT results match.

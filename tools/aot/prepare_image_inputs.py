@@ -14,7 +14,7 @@ from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
 
 
-def prepare(inputs, names_tool, bindings, jobs=4):
+def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
     inputs = Path(inputs).resolve()
     entries = json.loads((inputs/'entries.json').read_text())
 
@@ -32,13 +32,14 @@ def prepare(inputs, names_tool, bindings, jobs=4):
         sidecar = folder/'constants.o'
         for path in (with_pools, bound):
             path.unlink(missing_ok=True)
-        present = pool(original, with_pools, sidecar, names, folder.name)
-        relocate(with_pools, bound, bindings)
+        relocate(original, bound, bindings,
+                 codegen=codegen or Path(names_tool).resolve().parent/'bpf-codegen')
+        present = pool(bound, with_pools, sidecar, names, folder.name)
         # An unchanged result is a link to an input. Retain its actual inode
         # before dropping temporary names, including after an interrupted run.
         retained = folder/'program.tmp.o'
         retained.unlink(missing_ok=True)
-        os.link(bound.resolve(), retained)
+        os.link(with_pools.resolve(), retained)
         retained.replace(obj)
         # POSIX rename keeps both names when they already share an inode.
         retained.unlink(missing_ok=True)
@@ -65,10 +66,11 @@ def main():
     for name in ('inputs', 'names-tool', 'bindings'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=4)
+    parser.add_argument('--codegen', type=Path)
     args = parser.parse_args()
     bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
                 for row in csv.DictReader(args.bindings.open())}
-    prepare(args.inputs, args.names_tool, bindings, args.jobs)
+    prepare(args.inputs, args.names_tool, bindings, args.jobs, codegen=args.codegen)
 
 
 if __name__ == '__main__':

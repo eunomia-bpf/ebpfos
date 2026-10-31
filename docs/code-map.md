@@ -1756,7 +1756,7 @@ Lower architecture operations and assembly through LLVM and retain their machine
 | koperation_bindings.cpp | [tools/componentizer/plan/koperation_bindings.cpp](../tools/componentizer/plan/koperation_bindings.cpp) | Small bootstrap entry for image-ID discovery before a pass plugin exists. The LLVM pass and this entry use the same MC-encoded C++ recipe catalog. |
 | koperation_btf_id.c | [tools/componentizer/plan/koperation_btf_id.c](../tools/componentizer/plan/koperation_btf_id.c) | Implement koperation btf id in plan. |
 | koperation_data.h | [tools/componentizer/plan/koperation_data.h](../tools/componentizer/plan/koperation_data.h) | Shared by the instruction lifter and its data-emission pass. Runtime descriptor expansion and native emission remain in the L1 substrate. |
-| koperation_emitter.h | [tools/componentizer/plan/koperation_emitter.h](../tools/componentizer/plan/koperation_emitter.h) | Shared koperation emitter definitions for plan. |
+| koperation_emitter.h | [tools/componentizer/plan/koperation_emitter.h](../tools/componentizer/plan/koperation_emitter.h) | Encode compiler KOperation calls once for source lowering and target-image binding before BPF instruction selection. |
 | koperation_frontier.py | [tools/componentizer/plan/koperation_frontier.py](../tools/componentizer/plan/koperation_frontier.py) | Report C++ provider inventories against saved lowering/operation metadata. |
 | koperation_image_ids.sh | [tools/componentizer/plan/koperation_image_ids.sh](../tools/componentizer/plan/koperation_image_ids.sh) | Sourced by tools/compiler.py; arguments and $0 retain the original recipe. |
 | koperation_result.h | [tools/componentizer/plan/koperation_result.h](../tools/componentizer/plan/koperation_result.h) | Shared koperation result definitions for plan. |
@@ -2129,7 +2129,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | bit_count_fixture.c | [tools/componentizer/whole_kernel/bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) | Test input for whole kernel: bit count fixture. |
 | bit_count_fixture.h | [tools/componentizer/whole_kernel/bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) | Test input for whole kernel: bit count fixture. |
 | bit_count_program.c | [tools/componentizer/whole_kernel/bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) | Implement bit count program in whole kernel. |
-| bpf_codegen.cpp | [tools/componentizer/whole_kernel/bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) | Implement bpf codegen in whole kernel. |
+| bpf_codegen.cpp | [tools/componentizer/whole_kernel/bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) | Emit through the modified upstream LLVM BPF target; resolve target-image KOperation IDs and payload fields on retained LLVM calls. |
 | bpf_spill_layout.h | [tools/componentizer/whole_kernel/bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) | Pack isolated four-byte BPF scalar spills after wide frame objects. |
 | btf_function_names.h | [tools/componentizer/whole_kernel/btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) | Measurement names distinguish LTO functions whose source debug names collide. |
 | build-native-backend.sh | [tools/componentizer/whole_kernel/build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) | Sourced by tools/compiler.py; build the modified upstream LLVM BPF target. |
@@ -2521,7 +2521,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 |---|---|---|
 | README.md | [tools/aot/README.md](../tools/aot/README.md) | Documentation: Ahead-of-time image linking |
 | alternatives.py | [tools/aot/alternatives.py](../tools/aot/alternatives.py) | Retire orphan native alternative, exception-fixup and anonymous side code with decoded live-reference closure. |
-| bind_koperations.py | [tools/aot/bind_koperations.py](../tools/aot/bind_koperations.py) | Relocate census KOperation IDs and their declared payload fields before admission. |
+| bind_koperations.py | [tools/aot/bind_koperations.py](../tools/aot/bind_koperations.py) | Invoke the shared backend on retained LLVM with target-image KOperation bindings; never edit emitted executable bytes. |
 | bisect_imports.py | [tools/aot/bisect_imports.py](../tools/aot/bisect_imports.py) | Describe unresolved imports in a JIT-exported bisection selection. |
 | bisect_inputs.py | [tools/aot/bisect_inputs.py](../tools/aot/bisect_inputs.py) | Pin a small bisection input set independently of its exporting lane. |
 | boot_bisect.py | [tools/aot/boot_bisect.py](../tools/aot/boot_bisect.py) | Bisect prepared AOT bodies using normal Kbuild and small KVM guests. Uses tools/kvm_guest.wait_for_guest_memory for the existing memory condition. |
@@ -2558,7 +2558,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | place_sections.py | [tools/aot/place_sections.py](../tools/aot/place_sections.py) | Restore source section placement for AOT definitions and derived helpers. |
 | prepare.py | [tools/aot/prepare.py](../tools/aot/prepare.py) | Prepare source export plans and map constant-pool sidecars to the exporter labels shared by all callers. |
 | prepare_constants.py | [tools/aot/prepare_constants.py](../tools/aot/prepare_constants.py) | Add source constant pools to already emitted census objects. |
-| prepare_image_inputs.py | [tools/aot/prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) | Prepare pools and target KOperation bindings in one reusable input directory. |
+| prepare_image_inputs.py | [tools/aot/prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) | Re-emit target-bound LLVM before preparing constant pools in the existing input directory. |
 | prepare_imports.py | [tools/aot/prepare_imports.py](../tools/aot/prepare_imports.py) | Resolve compiled callees absent from the producer's native BTF namespace. |
 | recover_constants.cpp | [tools/aot/recover_constants.cpp](../tools/aot/recover_constants.cpp) | Recover data still named by a census result codec after ordinary LLVM DCE. |
 | reemit.py | [tools/aot/reemit.py](../tools/aot/reemit.py) | Re-emit prepared boot inputs with a repaired upstream BPF backend. |
@@ -2569,7 +2569,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |
 | source_sections.cpp | [tools/aot/source_sections.cpp](../tools/aot/source_sections.cpp) | Recover original section metadata before the BPF admission object repacks it. |
 | test_alternatives.py | [tools/aot/test_alternatives.py](../tools/aot/test_alternatives.py) | Check orphan side-code retirement and preservation of shared entries, public symbols, data pointers and native branch closure. |
-| test_bind_koperations.py | [tools/aot/test_bind_koperations.py](../tools/aot/test_bind_koperations.py) | Rebind only declared KOperation ID fields, preserving ordinary scalar bits. |
+| test_bind_koperations.py | [tools/aot/test_bind_koperations.py](../tools/aot/test_bind_koperations.py) | Check compiler KOperation binding, payload codecs and unchanged scalar values; compare actual JIT/AOT and native execution in KVM. |
 | test_bisect.py | [tools/aot/test_bisect.py](../tools/aot/test_bisect.py) | Controls for multiple boot defects and interacting replacement sets. |
 | test_bisect_imports.py | [tools/aot/test_bisect_imports.py](../tools/aot/test_bisect_imports.py) | An open missing-callee defect retains complete native caller bodies. |
 | test_bisect_inputs.py | [tools/aot/test_bisect_inputs.py](../tools/aot/test_bisect_inputs.py) | A bisection keeps its exported bytes when the exporting lane retires them. |

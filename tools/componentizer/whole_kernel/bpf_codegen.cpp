@@ -3,6 +3,7 @@
 #include "native_sequence_inputs.h"
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
+#include "../plan/koperation_emitter.h"
 #include "owned_types.h"
 #include "field_ranges.h"
 #include "readonly_results.h"
@@ -27,6 +28,62 @@
 #include "llvm/IR/DiagnosticPrinter.h"
 #include "llvm/Support/ErrorHandling.h"
 #include <cstdlib>
+#include "llvm/Support/MemoryBuffer.h"
+#include "llvm/ADT/DenseMap.h"
+
+// Resolve image-dependent operation IDs on the retained LLVM calls. The
+// shared emitter owns their encoding; no emitted BPF instruction is edited.
+static bool bindKoperations(Module &module, StringRef path) {
+ auto buffer=MemoryBuffer::getFile(path);
+ if(!buffer){errs()<<"cannot read KOperation bindings: "<<buffer.getError().message()<<'\n';return false;}
+ struct Binding { uint32_t id; uint64_t shifts; };
+ DenseMap<unsigned,Binding> bindings;
+ SmallVector<StringRef,32> lines;(*buffer)->getBuffer().split(lines,'\n');
+ for(StringRef line:lines) {
+  line=line.trim();if(line.empty() || line=="old_id,new_id,payload_id_shifts")continue;
+  SmallVector<StringRef,3> fields;line.split(fields,',');
+  unsigned old=0,id=0;uint64_t shifts=0;
+  if(fields.size()!=3 || fields[0].getAsInteger(10,old) ||
+     fields[1].getAsInteger(10,id) || fields[2].getAsInteger(10,shifts) ||
+     !old || shifts>>52 || !bindings.try_emplace(old,Binding{id,shifts}).second) {
+   errs()<<"invalid KOperation binding row: "<<line<<'\n';return false;
+  }
+ }
+ for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+  auto *call=dyn_cast<CallInst>(&instruction);
+  if(!call)continue;
+  unsigned old=ebpfos::koperationFunction(*call);if(!old)continue;
+  auto found=bindings.find(old);auto payload=ebpfos::koperationPayload(*call);
+  if(found==bindings.end() || !found->second.id || !payload) {
+   errs()<<"KOperation has no target image binding or payload: "<<old<<'\n';return false;
+  }
+  const auto &binding=found->second;
+  if(binding.shifts) {
+   std::optional<unsigned> selected;
+   for(unsigned shift=0;shift<52;++shift)
+    if((binding.shifts&(uint64_t(1)<<shift)) && (*payload>>shift)==old) {
+     if(selected){errs()<<"ambiguous KOperation payload ID codec\n";return false;}
+     selected=shift;
+    }
+   if(!selected){errs()<<"KOperation payload differs from its declared ID codec\n";return false;}
+   unsigned shift=*selected;
+   if(uint64_t(binding.id)>= (uint64_t(1)<<(52-shift))) {
+    errs()<<"Rebound KOperation ID exceeds its payload field\n";return false;
+   }
+   *payload=(uint64_t(binding.id)<<shift)|(*payload&((uint64_t(1)<<shift)-1));
+  }
+  auto *assembly=cast<InlineAsm>(call->getCalledOperand());
+  call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
+      koperation_data::koperationAssembly(binding.id,*payload,call->arg_size()),
+      assembly->getConstraintString(),assembly->hasSideEffects(),
+      assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
+  ebpfos::describeKoperation(*call,binding.id);
+  call->setMetadata("ebpfos.koperation.payload",MDNode::get(module.getContext(),
+      ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(module.getContext()),*payload))));
+  call->addFnAttr(Attribute::get(module.getContext(),"ebpfos.koperation.payload",std::to_string(*payload)));
+ }
+ return true;
+}
 enum CodegenExit { InvocationFailure=2, InputFailure=3, TargetFailure=4,
                    OutputFailure=5, SelectionSetupFailure=6, PrinterSetupFailure=7,
                    BodyEmissionFailure=8 };
@@ -36,13 +93,14 @@ int main(int argc,char **argv) {
   outs()<<"Target: bpf (modified upstream LLVM BPF target)\n";
   return 0;
  }
- StringRef input,outputPath,cpu="v4",stackLimit="32768";
+ StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings;
  bool stackSizes=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
+  if(argument.consume_front("--koperation-bindings=")){operationBindings=argument;continue;}
   if(argument.consume_front("--bpf-stack-size=") || argument.consume_front("-bpf-stack-size=")) {
    stackLimit=argument;continue;
   }
@@ -51,7 +109,7 @@ int main(int argc,char **argv) {
   errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return InvocationFailure;
  }
  if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--koperation-bindings=CSV] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -68,6 +126,7 @@ int main(int argc,char **argv) {
  },&failed,true);
  SMDiagnostic error;auto module=parseIRFile(input,error,context);
  if(!module){error.print(argv[0],errs());return InputFailure;}
+ if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);
  if(!target){errs()<<message<<'\n';return TargetFailure;}
  TargetOptions options;
