@@ -3139,7 +3139,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | handle_binding_check.c | [runtime/tests/handle_binding_check.c](../runtime/tests/handle_binding_check.c) | Implement handle binding check in tests. |
 | handle_binding_fixture.c | [runtime/tests/handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) | Test input for tests: handle binding fixture. |
 | handle_binding_fixture.h | [runtime/tests/handle_binding_fixture.h](../runtime/tests/handle_binding_fixture.h) | Test input for tests: handle binding fixture. |
-| image_canary_probe.c | [runtime/tests/image_canary_probe.c](../runtime/tests/image_canary_probe.c) | Implement image canary probe in tests. |
+| image_canary_probe.c | [runtime/tests/image_canary_probe.c](../runtime/tests/image_canary_probe.c) | Exercise syscall canaries and concurrent container overlay reads/fsync over shared lower pages, with scoped publication and rollback through the existing image-link owner. |
 | image_link_versions.bpf.c | [runtime/tests/image_link_versions.bpf.c](../runtime/tests/image_link_versions.bpf.c) | A real nonzero frame is needed to test the compiler frame-size handoff. |
 | image_source_probe.c | [runtime/tests/image_source_probe.c](../runtime/tests/image_source_probe.c) | Observe Linux-source entry calls and restoration off the source call path. |
 | inlineasm_codegen_check.c | [runtime/tests/inlineasm_codegen_check.c](../runtime/tests/inlineasm_codegen_check.c) | Load actual compiler BTF, compare native/JIT or AOT results and export through the shared AOT helper. |
@@ -3297,7 +3297,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_guest_consumers.py | [runtime/tests/test_guest_consumers.py](../runtime/tests/test_guest_consumers.py) | Exercise consumer completion after a guest exits before the first poll. |
 | test_guest_pool.py | [runtime/tests/test_guest_pool.py](../runtime/tests/test_guest_pool.py) | Independent guest scheduling keeps failures and waits for every export. |
 | test_handle_binding_kvm.py | [runtime/tests/test_handle_binding_kvm.py](../runtime/tests/test_handle_binding_kvm.py) | L7: real overlay files and accepted sockets in separate containers. |
-| test_image_canary_kvm.py | [runtime/tests/test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) | A canary child uses the cgroup link; its peer keeps native syscalls. |
+| test_image_canary_kvm.py | [runtime/tests/test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) | Test cgroup syscall canaries and per-scope component versions on an AOT image, retaining verifier/publication receipts, shared-page evidence, switch timings and BPF-object cleanup. |
 | test_image_contracts.py | [runtime/tests/test_image_contracts.py](../runtime/tests/test_image_contracts.py) | The component scope reader retains every member's own assumptions. |
 | test_image_link.py | [runtime/tests/test_image_link.py](../runtime/tests/test_image_link.py) | Compiler metadata for trusted image transactions, without kernel execution. |
 | test_image_link_kvm.py | [runtime/tests/test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) | One real image-link owner across multiple objects, with guaranteed restore. |

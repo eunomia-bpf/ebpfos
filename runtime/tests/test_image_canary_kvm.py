@@ -1,11 +1,121 @@
 """A canary child uses the cgroup link; its peer keeps native syscalls."""
 import gzip
+import csv
+import io
+import json
 import os
 from pathlib import Path
+import subprocess
 
 import pytest
 
 from tools.kvm_guest import guest
+from runtime.link.image import prepare
+from runtime.link.pipeline import emit
+from tools.aot.sections import read_entry_program
+from tests.toolchain import libbpf
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_per_scope_versions_on_aot_image(request, tmp_path):
+    """Two live containers share lower pages through every scoped switch."""
+    supplied = os.environ.get('EBPFOS_AOTDEMO_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_AOTDEMO_INPUTS to the prepared AOT container image')
+    inputs = Path(supplied)
+    root = Path(__file__).resolve().parents[2]
+    library = libbpf()
+    header = tmp_path/'btf-header'
+    subprocess.run(['clang-18', '-O2', '-I'+str(root/'kernel/tools/lib'),
+                    root/'tools/componentizer/btf/btf_header.c', library,
+                    '-lelf', '-lz', '-lzstd', '-o', header], check=True)
+    btf = Path(os.environ.get('EBPFOS_AOTDEMO_BTF', inputs/'aot.vmlinux'))
+    (tmp_path/'native_types.h').write_text(subprocess.check_output([header, btf, 'ovl_fsync'], text=True))
+    source = tmp_path/'version.c'
+    source.write_text('''
+#include "native_types.h"
+int ovl_fsync(struct file *file, long long start,
+                                     long long end, int datasync) { return -11; }
+''')
+    ir, obj = tmp_path/'version.bc', tmp_path/'version.o'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                    '-I'+str(tmp_path), '-c', source, '-o', ir], check=True)
+    load = tmp_path/'load.bc'
+    subprocess.run([inputs/'census-unit', ir, 'ovl_fsync', load], check=True)
+    emit(tmp_path, load, obj, codegen=str(inputs/'bpf-codegen'))
+    plan = prepare([dict(object=str(obj), program=read_entry_program(obj), target='ovl_fsync',
+                         tier='auto')], tmp_path/'image')
+    probe = tmp_path/'probe'
+    subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
+                    str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
+    files = {'probe': probe, 'image-link': inputs/'image-link', 'lower.img': inputs/'lower.img'}
+    files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
+    launch = '''exec 2>/output/demo.stderr
+set -e
+/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /lower /upper /merged /sys/fs/cgroup
+/bin/busybox losetup /dev/loop0 /lower.img
+/bin/busybox mount -t ext4 /dev/loop0 /lower
+/bin/busybox mkdir -p /lower/upper
+/bin/busybox mount -o bind /lower/upper /upper
+/bin/busybox mkdir -p /upper/a /upper/b /upper/wa /upper/wb
+/bin/busybox uname -a > /output/uname.txt
+/bin/busybox cat /proc/kallsyms > /output/kallsyms
+if [ -r /proc/config.gz ]; then /bin/busybox cat /proc/config.gz > /output/kernel.config.gz; fi
+/probe --bpf-ids > /output/bpf-before.csv
+set +e
+/probe --containers > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+/bin/busybox dmesg > /output/dmesg
+set -e
+test "$rc" = 0
+/bin/busybox sleep 1
+/probe --bpf-ids > /output/bpf-after.csv
+/bin/busybox umount /upper /lower
+/bin/busybox losetup -d /dev/loop0
+'''
+    output = request.config.getoption('--guest-results')
+    memory = subprocess.check_output(['free', '-g'], text=True)
+    assert int(memory.splitlines()[1].split()[-1]) >= 6
+    image = request.config.getoption('--kernel-image') or inputs/'aot.bzImage'
+    guest(tmp_path/'guest', output, image, files, launch, 'scope-aot',
+          memory_mib=2048, timeout_seconds=180, retire_staging=True,
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
+
+    def read(name):
+        return gzip.decompress((output/'scope-aot'/(name+'.gz')).read_bytes()).decode()
+
+    diagnostics = '\n'.join(read(name) for name in ('demo.stderr', 'controller.stderr',
+                           'owner-a.stderr', 'owner-b.stderr')
+                           if (output/'scope-aot'/(name+'.gz')).exists())
+    assert read('launch.rc').strip() == '0', diagnostics
+    assert read('controller.rc').strip() == '0', read('controller.stderr')
+    rows = list(csv.DictReader(io.StringIO(read('versions.csv'))))
+    phases = [('before', [0, 0]), ('b-selected', [0, 11]),
+              ('both-selected', [11, 11]), ('b-rollback', [11, 0]), ('all-restored', [0, 0])]
+    assert [(r['phase'], r['container'], int(r['fsync_errno'])) for r in rows] == [
+        (phase, container, values[i]) for phase, values in phases for i, container in enumerate('ab')]
+    for key in ('page0_pfn', 'page1_pfn', 'lower_inode', 'lower_device'):
+        assert len({row[key] for row in rows}) == 1
+        assert int(rows[0][key]) != 0
+    for key in ('mount_ns', 'net_ns', 'pid_ns'):
+        assert len({row[key] for row in rows}) == 2
+    assert all(int(row['iterations']) >= 128 for row in rows)
+    switches = list(csv.DictReader(io.StringIO(read('switches.csv'))))
+    assert [row['operation'] for row in switches] == [phase for phase, _ in phases[1:]]
+    assert all(0 < int(row['nanoseconds']) <= int(row['settled_nanoseconds']) for row in switches)
+    for container in 'ab':
+        receipt = json.loads(read(f'transaction-{container}.json'))
+        assert receipt['returncode'] == 0
+        load = receipt['functions'][0]['copies'][0]['load']
+        assert load['program_id'] > 0 and load['target_btf_id'] > 0
+        assert load['publication'] == dict(mechanism='kernel_rule', published=True, restored=True)
+        assert load['verified_error'] == 0, load['rejection']
+    assert read('bpf-before.csv') == read('bpf-after.csv')
+    dmesg = read('dmesg')
+    assert not any(marker in dmesg for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
 
 
 @pytest.mark.guest

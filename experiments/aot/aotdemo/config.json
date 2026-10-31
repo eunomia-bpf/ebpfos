@@ -1,0 +1,21 @@
+{
+  "owner": "AOTDEMO",
+  "inputs": "/workspaces/AOTDEMO-inputs",
+  "build": "/workspaces/AOTDEMO-inputs/build",
+  "configuration_base": "/workspaces/SECTION-inputs/kernel.config",
+  "original_aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+  "kernel_source": "kernel",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+  "raw": "results/aotdemo",
+  "coverage": "No coverage measurement; MEASURE owns coverage.",
+  "function_check": "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image",
+  "status": "native_demo_passed_aot_preparation_in_progress",
+  "commands": {
+    "native_build": "python3 -m tools.aot.build --kernel-source kernel --work /workspaces/AOTDEMO-inputs/build --inputs /workspaces/AOTDEMO-inputs --config /workspaces/AOTDEMO-inputs/kernel.config --native-ir /workspaces/AOTDEMO-inputs/native-opt.bc --native-only --pahole /workspaces/IMAGE-inputs/pahole --jobs 6",
+    "kvm": "EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs python3 -m pytest --guest --guest-results=results/aotdemo/final -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"
+  },
+  "native_image": "/workspaces/AOTDEMO-inputs/native.bzImage",
+  "native_btf": "/workspaces/AOTDEMO-inputs/native.vmlinux",
+  "source_modules": "/workspaces/AOTDEMO-inputs/source-modules.json",
+  "native_raw": "results/aotdemo/current-native-control-02"
+}

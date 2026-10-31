@@ -1,0 +1,11 @@
+run,kind,result,raw,note
+focused-unit,host,pass,results/aotdemo/focused-unit.log,Existing image preparation controls
+supplied-section,KVM,fail,results/aotdemo/supplied-section,Supplied image boots; missing loop/block support stops setup before component loading
+native-container-control,KVM,fail,results/aotdemo/native-container-control,Historical runtime image and newer source records; loader reports incompatible callable
+native-container-control-02,KVM,fail,results/aotdemo/native-container-control-02,Preserved leaf call reaches verifier; incomplete file type refuses; no publication
+native-container-control-03,KVM,fail,results/aotdemo/native-container-control-03,Real file BTF closure; historical verifier rejects synthetic caller argument authority; no publication
+native-container-control-04,KVM,fail,results/aotdemo/native-container-control-04,Production packager exposes real function entry; historical image rejects current callable records; no publication
+focused-unit-02,host,fail,results/aotdemo/focused-unit-02.log,Existing retention harness link failures: undefined rt_operations_map_create; demo source is not involved
+matched-native-control,KVM,fail,results/aotdemo/matched-native-control,Historical matched runtime pair loads trusted body but publication rejects; not AOT evidence
+current-native-control,host,fail,results/aotdemo/current-native-control.log,Premature invocation before native image capture completed; no KVM execution
+current-native-control-02,KVM,pass,results/aotdemo/current-native-control-02,"Matching current native image: all phases, shared PFNs, namespace separation, verified component, publication/restoration and BPF-object retirement pass"
