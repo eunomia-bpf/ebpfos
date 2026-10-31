@@ -64,6 +64,10 @@ The [original ext4 Source holder control](../../experiments/v-linking/l9/linux-e
 executes the regular-file seek path through its real table, while its supplied
 `file.c` input still omits the direct directory caller in `dir.c`. A passing
 per-view workload and correct readonly holder do not establish whole-image
-caller inclusion. Keep that source-scope limit explicit and extend the existing
-configured-source intake for caller units rather than declaring all holders
-complete from a local module.
+caller inclusion. The [configured Source caller repair](../../experiments/v-linking/l9/source-callers/analysis.md)
+now recovers referring units through the Native archive and saved commands.
+Its first frontier followed unchanged copied inline helpers into unrelated
+units; exporting the reader's existing needed-member set fixes that scope.
+Real file and directory holder execution passes with Native peers and rollback.
+Keep the remaining whole-image and mutable-holder limits explicit; this focused
+control does not establish complete holder inclusion.

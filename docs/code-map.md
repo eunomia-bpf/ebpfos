@@ -180,7 +180,7 @@ Prepare component members, typed imports and native entry layouts; the runtime c
 | loaded_exports.cpp | [tools/componentizer/component_link/loaded_exports.cpp](../tools/componentizer/component_link/loaded_exports.cpp) | Implement loaded exports in component link. |
 | loaded_exports.h | [tools/componentizer/component_link/loaded_exports.h](../tools/componentizer/component_link/loaded_exports.h) | Shared loaded exports definitions for component link. |
 | memory_call_contracts.h | [tools/componentizer/component_link/memory_call_contracts.h](../tools/componentizer/component_link/memory_call_contracts.h) | Shared memory call contracts definitions for component link. |
-| minimal_components.h | [tools/componentizer/component_link/minimal_components.h](../tools/componentizer/component_link/minimal_components.h) | Derive global components or needed per-view caller paths to existing holders; leave unrelated callees at Native boundaries and keep callable/data roots distinct from text targets. |
+| minimal_components.h | [tools/componentizer/component_link/minimal_components.h](../tools/componentizer/component_link/minimal_components.h) | Derive global components or needed per-view caller paths to existing holders; expose needed members and source units for configured caller intake while leaving unrelated callees at Native boundaries. |
 | module_scope.cpp | [tools/componentizer/component_link/module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) | Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. |
 | native_argument_requirements.h | [tools/componentizer/component_link/native_argument_requirements.h](../tools/componentizer/component_link/native_argument_requirements.h) | Shared native argument requirements definitions for component link. |
 | native_array_shapes.h | [tools/componentizer/component_link/native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) | Shared native array shapes definitions for component link. |
@@ -2334,7 +2334,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | component_version.h | [runtime/link/component_version.h](../runtime/link/component_version.h) | Shared component version definitions for link. |
 | component_version.md | [runtime/link/component_version.md](../runtime/link/component_version.md) | Documentation: Component versions |
 | component_version.py | [runtime/link/component_version.py](../runtime/link/component_version.py) | Bind the C component library to Python and expose version loading, selection and links. |
-| components.py | [runtime/link/components.py](../runtime/link/components.py) | Read the compiler's component catalog through the shared RT command/library. |
+| components.py | [runtime/link/components.py](../runtime/link/components.py) | Read the compiler's component catalog; replay configured Native source callers through saved recipes and the same reader while preserving supplied IR. |
 | context_admission.c | [runtime/link/context_admission.c](../runtime/link/context_admission.c) | Implement context admission in link. |
 | context_admission.h | [runtime/link/context_admission.h](../runtime/link/context_admission.h) | The owner has already compiled and loaded every proposed program. These calls check the composition before publication; they decide no code tier. |
 | context_contract.c | [runtime/link/context_contract.c](../runtime/link/context_contract.c) | Check source context/resource certificates and pointwise IRQ-state duties after code loading. |
@@ -2376,12 +2376,12 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | native_component.py | [runtime/link/native_component.py](../runtime/link/native_component.py) | Build and install staged native members through the component interface. |
 | object_epoch.h | [runtime/link/object_epoch.h](../runtime/link/object_epoch.h) | Native owner metadata, separate from the managed payload. Version IDs name the owner's prepared layout/conversion generations; the link plan retains their BTF hashes. Zero is invalid, including during conversion or after free. Call only ... |
 | object_side.h | [runtime/link/object_side.h](../runtime/link/object_side.h) | Native first-use/lifetime adapter, not an ordinary-call accessor. The owner supplies a live original object, its existing exclusion, drained operations and aliases, and a complete free hook. Cache the returned pointer only after success;... |
-| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run shared compiler commands, classify fresh and cached producer results, retain raw failures, and recover saved LLVM recipes. |
+| pipeline.py | [runtime/link/pipeline.py](../runtime/link/pipeline.py) | Run shared compiler commands in their required build directory, classify fresh and cached results, retain raw failures, and recover saved LLVM recipes. |
 | ptview.md | [runtime/link/ptview.md](../runtime/link/ptview.md) | Documentation: L8 page-table prototype |
 | resource_lock.py | [runtime/link/resource_lock.py](../runtime/link/resource_lock.py) | Protect a shared output directory from concurrent writers and snapshots. |
 | sdk.py | [runtime/link/sdk.py](../runtime/link/sdk.py) | Headers shared by runtime builders using a frozen Linux SDK. |
 | source_module.py | [runtime/link/source_module.py](../runtime/link/source_module.py) | Build source-effect and callback inputs; emit callback objects through the shared compiler command implementation. |
-| source_names.py | [runtime/link/source_names.py](../runtime/link/source_names.py) | Resolve a named C cut through its retained Linux archive and Kbuild recipes. |
+| source_names.py | [runtime/link/source_names.py](../runtime/link/source_names.py) | Resolve C definitions and referring units through the retained Native archive and Kbuild recipes, preserving local and weak symbol identity. |
 | source_populations.py | [runtime/link/source_populations.py](../runtime/link/source_populations.py) | Read nominal private C record populations from configured kernel recipes. |
 | state_admission.c | [runtime/link/state_admission.c](../runtime/link/state_admission.c) | Implement state admission in link. |
 | state_admission.h | [runtime/link/state_admission.h](../runtime/link/state_admission.h) | A family fragment: original first, then every co-running version. Fragments naming the same object share the first fragment's original. Each writer preserves that envelope, and that envelope establishes every peer's entry invariant. No a... |
@@ -3044,7 +3044,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 
 | Module | Path | Job |
 |---|---|---|
-| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source images; inspect selected methods and Native text sharing without per-call instrumentation. |
+| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source images, including file and directory seek holders; inspect method identity and shared Native text without per-call instrumentation. |
 | autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Inspect real shared Linux objects and method addresses without owner adoption; retain the Native diagnostic/deferred controls. |
 | autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Test input for tests: autobind fixture. |
 | binding_source.c | [runtime/tests/binding_source.c](../runtime/tests/binding_source.c) | Test input for tests: binding source. |
@@ -3314,7 +3314,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_mandatory_readonly_kvm.py | [runtime/tests/test_mandatory_readonly_kvm.py](../runtime/tests/test_mandatory_readonly_kvm.py) | Unannotated mandatory source reads impose checked read-only entry regions. |
 | test_memory_move_kvm.py | [runtime/tests/test_memory_move_kvm.py](../runtime/tests/test_memory_move_kvm.py) | Compare the shared constant/dynamic overlap lowering with native memmove. |
 | test_migration_program.py | [runtime/tests/test_migration_program.py](../runtime/tests/test_migration_program.py) | The public builder compiles generated conversion IR through the BPF backend. |
-| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Minimal partitioning follows real IR calls and final native inline copies. |
+| test_minimal_components.py | [runtime/tests/test_minimal_components.py](../runtime/tests/test_minimal_components.py) | Test minimal partitioning, final Native inline copies and configured cross-file caller intake without pulling unchanged callee graphs. |
 | test_minimal_components_kvm.py | [runtime/tests/test_minimal_components_kvm.py](../runtime/tests/test_minimal_components_kvm.py) | A discovered component replaces its unpatchable internal chain together. |
 | test_mixed_entry_kvm.py | [runtime/tests/test_mixed_entry_kvm.py](../runtime/tests/test_mixed_entry_kvm.py) | Global publication of direct entries and operations tables in real KVM. |
 | test_module_arguments_kvm.py | [runtime/tests/test_module_arguments_kvm.py](../runtime/tests/test_module_arguments_kvm.py) | Module type contracts retain namespaces and hold the type provider alive. |
@@ -3394,7 +3394,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_section_metadata_kvm.py | [runtime/tests/test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) | Export native section metadata through the real JIT and final link; compare execution and retain trusted native entry context, including variadic entries and tracing attachment rejection. |
 | test_side_fields.py | [runtime/tests/test_side_fields.py](../runtime/tests/test_side_fields.py) | Added fields keep native aliases and the original atomic memory operations. |
 | test_side_fields_kvm.py | [runtime/tests/test_side_fields_kvm.py](../runtime/tests/test_side_fields_kvm.py) | Static side fields preserve native aliases and state across a real update. |
-| test_source_names.py | [runtime/tests/test_source_names.py](../runtime/tests/test_source_names.py) | Host controls for name selection, not Linux execution evidence. |
+| test_source_names.py | [runtime/tests/test_source_names.py](../runtime/tests/test_source_names.py) | Host controls for archive definition/user selection, local and weak identities, and configured source availability. |
 | test_source_population.py | [runtime/tests/test_source_population.py](../runtime/tests/test_source_population.py) | Nominal C identity must survive equal LLVM shapes and hidden record uses. |
 | test_state_budget_driver.py | [runtime/tests/test_state_budget_driver.py](../runtime/tests/test_state_budget_driver.py) | Check budget-driver construction and ensure unsafe inputs never reach execution. |
 | test_state_budget_kvm.py | [runtime/tests/test_state_budget_kvm.py](../runtime/tests/test_state_budget_kvm.py) | Compare preceding and candidate verifier worklist budgets on identical BPF instructions in KVM. |

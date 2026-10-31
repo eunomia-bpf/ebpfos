@@ -19,7 +19,7 @@
 #define BODY __attribute__((__noinline__,optnone)) __visible
 static atomic64_t seen[L9_METHODS];
 static ssize_t (*file_read)(struct kiocb *, struct iov_iter *);
-static unsigned long file_seek;
+static unsigned long file_seek, directory_seek;
 static int (*inode_getattr)(struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
 static int (*page_read)(struct file *, struct folio *);
 struct readahead_control;
@@ -117,7 +117,8 @@ static long control(struct file *file, unsigned int command, unsigned long arg)
   state.file_seek_method = (unsigned long)READ_ONCE(fd_file(target)->f_op->llseek);
 #ifdef CONFIG_EBPFOS_PTVIEW
   {
-   u64 selected=ebpfos_ptview_leaf(current->mm,file_seek),native=ebpfos_ptview_leaf(NULL,file_seek);
+   unsigned long entry=S_ISDIR(file_inode(fd_file(target))->i_mode)?directory_seek:file_seek;
+   u64 selected=ebpfos_ptview_leaf(current->mm,entry),native=ebpfos_ptview_leaf(NULL,entry);
    state.file_seek_native_text_shared = (selected & PTE_PFN_MASK) && (native & PTE_PFN_MASK) &&
     !((selected ^ native) & PTE_PFN_MASK);
   }
@@ -161,12 +162,13 @@ static int __init start(void)
  unsigned int i;
  file_read = (void *)ebpfos_ptview_symbol("ext4_file_read_iter");
  file_seek = ebpfos_ptview_symbol("ext4_llseek");
+ directory_seek = ebpfos_ptview_symbol("ext4_dir_llseek");
  inode_getattr = (void *)ebpfos_ptview_symbol("ext4_file_getattr");
  page_read = (void *)ebpfos_ptview_symbol("ext4_read_folio");
  page_readahead = (void *)ebpfos_ptview_symbol("ext4_readahead");
  class_yield = (void *)ebpfos_ptview_symbol("yield_task_fair");
  socket_send = (void *)ebpfos_ptview_symbol("unix_stream_sendmsg");
- if (!file_read || !file_seek || !inode_getattr || !page_read || !page_readahead || !class_yield || !socket_send) return -ENOENT;
+ if (!file_read || !file_seek || !directory_seek || !inode_getattr || !page_read || !page_readahead || !class_yield || !socket_send) return -ENOENT;
  queue = alloc_workqueue("l9-shared", WQ_UNBOUND, 1);
  if (!queue) return -ENOMEM;
  for (i = 0; i < ARRAY_SIZE(items); ++i) {

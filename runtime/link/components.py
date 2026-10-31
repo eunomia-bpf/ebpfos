@@ -25,20 +25,90 @@ class Components:
         return cls(json.loads(gzip.decompress(data) if path.suffix == '.gz' else data))
 
     @classmethod
-    def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=()):
+    def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
+                 build=None, source_tree=None, reader=None):
         """Derive components, or needed per-view caller paths for changed members."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
-        tool = work/"link-units"
-        subprocess.run([sys.executable, ROOT/"tools/compiler.py", "component-link",
-                        "build-link-units", tool], check=True)
-        command = [tool, Path(ir).resolve(), Path(image).resolve(), "--components",
-                   *map(str, remarks)]
-        for member in changed_members:
-            command.extend(['--per-view-change',member])
-        if after_initmem:
-            command.append("--after-initmem")
-        return cls(json.loads(subprocess.check_output(command)))
+        tool = Path(reader).resolve() if reader else work/"link-units"
+        if reader is None:
+            subprocess.run([sys.executable, ROOT/"tools/compiler.py", "component-link",
+                            "build-link-units", tool], check=True)
+
+        def discover_module(path):
+            command = [tool, Path(path).resolve(), Path(image).resolve(), "--components",
+                       *map(str, remarks)]
+            for member in changed_members:
+                command.extend(['--per-view-change',member])
+            if after_initmem:
+                command.append("--after-initmem")
+            return json.loads(subprocess.check_output(command))
+
+        if build is None:
+            return cls(discover_module(ir))
+        from .source_names import source_manifest
+        from tools.componentizer.native_set.compile_original_unit import configured_command, relocate_source_command
+        from .pipeline import run
+        build = Path(build).resolve()
+        source_tree = Path(source_tree).resolve() if source_tree else (build/'source').resolve()
+        changed = set(changed_members)
+        if not changed:
+            raise ValueError('configured caller intake needs changed Source members')
+        symbols = subprocess.check_output(['llvm-nm-18','--format=posix',build/'vmlinux.a'],text=True)
+        (work/'archive-symbols.txt.gz').write_bytes(gzip.compress(symbols.encode()))
+        modules = [Path(ir).resolve()] if ir is not None else []
+        known_units, compiled, requests = set(), [], set(changed)
+
+        def needed_symbols(catalog):
+            selected = [c for c in catalog['components'] if changed.intersection(
+                set(c['members']) | set(c.get('source_functions', [])))]
+            # The reader already separates needed caller paths from copied,
+            # unchanged inline helpers. Only changed inline members require
+            # their other holders; copied callees remain Native boundaries.
+            members = set(catalog['needed_members'])
+            result = {name for f in catalog['functions'] if f['function'] in members
+                      for name in f['native_definitions'] + f['native_copies']}
+            return result | {name for c in selected for name in c.get('native_only_holders', [])}
+
+        if ir is not None:
+            catalog = discover_module(ir)
+            known_units.update(str(Path(p).resolve()) for p in catalog.get('source_units', []))
+            requests = needed_symbols(catalog)
+        while True:
+            rows = source_manifest(sorted(requests),build,source_tree,include_users=True,symbol_text=symbols) if requests else []
+            (work/'source-manifest.json').write_text(json.dumps(rows,indent=2)+'\n')
+            additions = {}
+            for row in rows:
+                for unit in [row, *row['source_users']]:
+                    if 'source_error' in unit:
+                        # An absent input is not a compiler/JIT Native verdict.
+                        raise ValueError('configured caller input unavailable: '+json.dumps(unit))
+                    identities={str(Path(unit[key]).resolve()) for key in ('source','source_original') if key in unit}
+                    if not identities.intersection(known_units):
+                        additions[unit['source_command']] = unit
+            if not additions:
+                break
+            for recipe, unit in sorted(additions.items()):
+                directory=work/('unit-'+str(len(compiled)));directory.mkdir(exist_ok=True)
+                output=directory/'source.bc'
+                command=configured_command(build,Path(recipe))
+                source,command=relocate_source_command(build,command,command,source_tree,preserve_identity=True)
+                command[-1]=str(source)
+                command[command.index('-o')+1]=str(output)
+                command+=['-fno-lto','-emit-llvm','-fno-eliminate-unused-debug-types']
+                # Replay the actual frontend, including its own diagnostics.
+                run(directory,'frontend',command,environment=None,cwd=build)
+                modules.append(output)
+                known_units.update(str(Path(unit[key]).resolve()) for key in ('source','source_original') if key in unit)
+                compiled.append(unit)
+            merged=work/'source.bc'
+            run(work,'source-link',['llvm-link-18',*modules,'-o',merged])
+            catalog=discover_module(merged)
+            requests=needed_symbols(catalog)
+        catalog.update(source_ir=str(work/'source.bc') if compiled else str(Path(ir).resolve()),
+                       source_inputs=compiled,
+                       source_intake='configured Native definitions/references; only needed Source caller paths, not callee graphs')
+        return cls(catalog)
 
     def with_owned_types(self, original_ir, native_btf, *, work, tool=None):
         """Attach positive production ownership facts from the complete original IR.
@@ -109,7 +179,10 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(description='Manage component catalogs, BPF objects and entry links.')
     commands = parser.add_subparsers(dest='command', required=True)
     discover = commands.add_parser('discover')
-    discover.add_argument('--ir', type=Path, required=True)
+    discover.add_argument('--ir', type=Path, help='Supplied original IR, optionally a seed for configured caller intake')
+    discover.add_argument('--build', type=Path, help='Configured Native build; derive caller units from its image archive')
+    discover.add_argument('--source-tree', type=Path, help='Original source tree if its saved location moved')
+    discover.add_argument('--reader', type=Path, help='Existing shared component reader')
     discover.add_argument('--image', type=Path, required=True)
     discover.add_argument('--work', type=Path, required=True)
     discover.add_argument('--out', type=Path, required=True)
@@ -192,10 +265,13 @@ def main(arguments=None):
             raise SystemExit(1)
         return
     if args.command == 'discover':
+        if args.ir is None and args.build is None:
+            parser.error('discover needs --ir or --build')
         catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
-                                    after_initmem=args.after_initmem, changed_members=args.per_view_change)
+                                    after_initmem=args.after_initmem, changed_members=args.per_view_change,
+                                    build=args.build,source_tree=args.source_tree,reader=args.reader)
         if args.type_btf:
-            catalog=catalog.with_owned_types(args.ir,args.type_btf,work=args.work/'ownership')
+            catalog=catalog.with_owned_types(catalog.catalog.get('source_ir',args.ir),args.type_btf,work=args.work/'ownership')
         catalog.write(args.out)
         return
     if args.command == 'plan-epoch':

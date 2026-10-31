@@ -73,14 +73,58 @@ def resolve_source_manifest(rows, directory):
     return result
 
 
+def _member_recipe(member, build):
+    """Recover one original translation unit, preserving lexical object paths."""
+    if member.is_absolute():
+        try:
+            member = member.relative_to(build)
+        except ValueError:
+            return None
+    command = member.with_name('.' + member.name + '.cmd')
+    path = build / command
+    if not path.is_file():
+        return None
+    declaration = next((line.split(':=', 1)[1].strip()
+        for line in path.read_text().splitlines()
+        if line.startswith('source_') and ':=' in line), None)
+    arguments = shlex.split(declaration) if declaration else []
+    if len(arguments) != 1:
+        return None
+    old = Path(arguments[0])
+    old = old if old.is_absolute() else build / old
+    try:
+        argv = configured_command(build, command)
+        original = configured_source_root(build, argv)
+    except (ValueError, IndexError):
+        original = (build / 'source').resolve()
+    try:
+        return old.resolve().relative_to(original), command, original
+    except ValueError:
+        return None
+
+
+def _source_row(relative, command, build, source_tree, available_sources):
+    row = dict(source=str(source_tree / relative), module=str(relative.parent),
+               source_build=str(build), source_command=str(command))
+    available = (Path(row['source']).is_file() if available_sources is None
+                 else relative in available_sources)
+    if relative.suffix != '.c' or not available:
+        row['source_error'] = 'configured C source absent from selected tree'
+    return row
+
+
 def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sources=None,
-                    source_identities=None):
+                    source_identities=None, include_users=False, symbol_text=None):
     """Keep an intake refusal for every name lacking one configured definition.
 
     The native archive identifies the actual TU, including header definitions.
     Nothing is inferred from a function spelling or a census's source location.
     Only the resulting selected TUs enter compilation. A builder extracting
     source lazily can supply the selected revision's file list for availability.
+    ``include_users`` also recovers referring translation units from the image
+    archive. These are conservative source candidates, not inferred callees or
+    compiler admissions. ``symbol_text`` reuses that same archive scan across
+    successive caller waves.
     """
     build = Path(build).resolve()
     source_tree = Path(source_tree).resolve()
@@ -90,12 +134,14 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     source_identities = source_identities or {}
     if not requested:
         raise ValueError('empty function-name list')
-    output = subprocess.check_output(
-        [str(nm), '--defined-only', '--format=posix', str(build / 'vmlinux.a')],
-        text=True)
+    output = symbol_text if symbol_text is not None else subprocess.check_output(
+        [str(nm), *([] if include_users else ['--defined-only']),
+         '--format=posix', str(build / 'vmlinux.a')], text=True)
     owners = defaultdict(set)
     weak_owners = defaultdict(set)
     public_symbols = set()
+    public_owners = defaultdict(set)
+    users = defaultdict(set)
     member = None
     import_prefix = '__ebpfos_native_import_'
     wanted = set(requested) | {import_prefix+name for name in requested
@@ -107,10 +153,15 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
             member = Path(line[:-1])
             continue
         fields = line.split()
-        if member and len(fields) >= 2 and fields[0] in wanted and fields[1] in ('t', 'T', 'w', 'W'):
+        if not member or len(fields) < 2 or fields[0] not in wanted:
+            continue
+        if include_users and fields[1] in ('U', 'w', 'v'):
+            users[fields[0]].add(member)
+        elif fields[1] in ('t', 'T', 'w', 'W'):
             (weak_owners if fields[1] in ('w', 'W') else owners)[fields[0]].add(member)
             if fields[1] in ('T','W'):
                 public_symbols.add(fields[0])
+                public_owners[fields[0]].add(member)
     # Match ordinary ELF resolution: a real definition overrides a weak
     # fallback, even when the strong definition lacks a usable C recipe.
     for name in wanted:
@@ -131,38 +182,13 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
     rows = []
     for ident, name in enumerate(requested, 1):
         recipes = set()
+        recipe_roots = {}
+        selected_owners = set()
         for member in owners[name]:
-            if member.is_absolute():
-                try:
-                    member = member.relative_to(build)
-                except ValueError:
-                    continue
-            command = member.with_name('.' + member.name + '.cmd')
-            path = build / command
-            if not path.is_file():
+            recipe = _member_recipe(member, build)
+            if recipe is None:
                 continue
-            declaration = next((line.split(':=', 1)[1].strip()
-                for line in path.read_text().splitlines()
-                if line.startswith('source_') and ':=' in line), None)
-            if not declaration:
-                continue
-            arguments = shlex.split(declaration)
-            if len(arguments) != 1:
-                continue
-            old = Path(arguments[0])
-            old = old if old.is_absolute() else build / old
-            # Use the same saved Kbuild root as actual C/header replay. An
-            # archived build may have lost its source link or repointed it.
-            # Legacy source-only recipes retain their existing anchor.
-            try:
-                argv = configured_command(build, command)
-                original = configured_source_root(build, argv)
-            except (ValueError, IndexError):
-                original = (build / 'source').resolve()
-            try:
-                relative = old.resolve().relative_to(original)
-            except ValueError:
-                continue
+            relative, command, original = recipe
             if name in source_identities:
                 try:
                     unit = Path(source_identities[name]['unit']).relative_to(original)
@@ -171,6 +197,8 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
                 if relative != unit:
                     continue
             recipes.add((relative, command))
+            recipe_roots[relative, command] = original
+            selected_owners.add(member)
         row = dict(id=ident, function=name, source='', module='')
         if name in source_identities:
             row['source_function'] = source_identities[name]['source_function']
@@ -186,11 +214,23 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
             row['source_error'] = 'ambiguous configured C source recipes'
         else:
             relative, command = next(iter(recipes))
-            row.update(source=str(source_tree / relative), module=str(relative.parent),
-                       source_build=str(build), source_command=str(command))
-            available = (Path(row['source']).is_file() if available_sources is None
-                         else relative in available_sources)
-            if relative.suffix != '.c' or not available:
-                row['source_error'] = 'configured C source absent from selected tree'
+            row.update(_source_row(relative, command, build, source_tree, available_sources))
+        if include_users:
+            if len(recipes) == 1:
+                relative, command = next(iter(recipes))
+                row['source_original'] = str(recipe_roots[relative, command] / relative)
+            row['source_users'] = []
+            # A local function's spelling is not an external binding. Same-
+            # named locals in other units must not acquire its references.
+            for member in sorted(users[symbols[name]] if selected_owners.intersection(public_owners[symbols[name]]) else ()):
+                user = dict(member=str(member), source='', module='')
+                recipe = _member_recipe(member, build)
+                if recipe is None:
+                    user['source_error'] = 'no configured C source recipe'
+                else:
+                    relative, command, original = recipe
+                    user.update(_source_row(relative, command, build, source_tree, available_sources))
+                    user['source_original'] = str(original / relative)
+                row['source_users'].append(user)
         rows.append(row)
     return rows

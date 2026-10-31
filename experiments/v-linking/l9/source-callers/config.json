@@ -1,0 +1,39 @@
+{
+  "question": "Derive cross-file Source caller inputs and republish their readonly holders",
+  "kernel": "Linux 7.1.8",
+  "kernel_commit": "a1e943bcbb5e16da3faa111e384cdabf15e54e43",
+  "kernel_image": "/workspaces/link-inputs/linux-work-view/bzImage",
+  "kernel_config": "/workspaces/link-inputs/linux-work-view/kernel.config",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "build": "/workspaces/link-inputs/build",
+  "source_tree": "/workspaces/link-inputs/source",
+  "native_image": "/workspaces/link-inputs/build/vmlinux",
+  "inputs": "/workspaces/link-inputs/source-callers",
+  "catalog": "/workspaces/link-inputs/source-callers/catalog.json",
+  "changed_members": [
+    "ext4_llseek"
+  ],
+  "source_ir": "/workspaces/link-inputs/source-callers/intake/source.bc",
+  "reader": "/workspaces/link-inputs/tools/link-units-source-callers",
+  "reader_scope": "Shared reader with new source/needed-member metadata and committed entry reader; foreign reservation edits excluded",
+  "filesystem": "Real ext4; directory indexing disabled on copied input",
+  "filesystem_log": "results/autobind-l9/source-callers-intake/filesystem.log",
+  "intake_log": "results/autobind-l9/source-callers-intake/intake-needed.log",
+  "compiler_log": "results/autobind-l9/source-callers-intake/compile.log",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-source-callers /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_source_names.py runtime/tests/test_minimal_components.py runtime/tests/test_image_source.py",
+  "unit_log": "results/autobind-l9/source-callers-intake/final-unit.log",
+  "kvm_command": "RT_SOURCE_CALLER_INPUTS=/workspaces/link-inputs/source-callers EBPFOS_AUTOBIND_INPUTS=/workspaces/link-inputs/source-callers /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_autobind_kvm.py -k 'source_callers or native' --guest --kernel-image /workspaces/link-inputs/linux-work-view/bzImage --guest-results results/autobind-l9/source-callers-final-kvm",
+  "baseline_inputs": "/workspaces/link-inputs/source-callers-baseline",
+  "baseline_result": "Expected directory_jit_callable failure with old file-only image",
+  "baseline_log": "results/autobind-l9/source-callers-intake/baseline-kvm.log",
+  "kvm_log": "results/autobind-l9/source-callers-intake/final-kvm.log",
+  "controller_command": "results/autobind-l9/source-callers-intake/controller-command.json",
+  "module_log": "results/autobind-l9/source-callers-intake/module.log",
+  "limits": [
+    "Configured archive and original Source inputs required",
+    "Inline-only changed roots need supplied IR",
+    "Trusted loading after actual verifier rejection",
+    "L9 and L5 remain unfinished"
+  ],
+  "file_only_regression_log": "results/autobind-l9/source-callers-intake/file-regression-kvm.log"
+}

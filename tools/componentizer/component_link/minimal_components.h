@@ -264,7 +264,17 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   if(ownedTable)component.erase("root_function");
   components.push_back(std::move(component));
  }
+ std::set<std::string> sourceUnits;
+ if(!module.getSourceFileName().empty()&&module.getSourceFileName()!="llvm-link")
+  sourceUnits.insert(module.getSourceFileName());
+ for(auto *unit:module.debug_compile_units()) {
+  auto *file=unit->getFile();if(!file)continue;
+  sourceUnits.insert(path(file->getDirectory(),file->getFilename()));
+ }
+ std::set<std::string> neededNames;
+ for(auto id:needed)neededNames.insert(nodes[id].name);
  return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},
+  {"source_units",strings(sourceUnits)},{"needed_members",strings(neededNames)},
   {"binding_scope",viewChanges.empty()?"global":"per-view"},{"changed_members",strings(viewChanges)},
   {"component_rule",viewChanges.empty()?"one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders":"private needed caller paths to existing per-view holders; unchanged callees retain their Native boundary"},
   {"indirect_calls","open; no target-set inference"}};

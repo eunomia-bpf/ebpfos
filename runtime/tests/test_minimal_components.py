@@ -311,3 +311,39 @@ def test_same_named_native_tables_keep_their_storage_coordinates(tmp_path, debug
             assert entry['operations_bindings']==holder['bindings']
             with ComponentVersion(holder,entry['object']) as version:
                 assert version.tables()==[dict(name='methods',fd=-1)]
+
+
+@pytest.mark.parametrize('seed',[False,True])
+def test_configured_caller_intake_reaches_holders_without_importing_callees(tmp_path,seed):
+    from runtime.link.components import Components
+    from runtime.tests.test_source_names import configured_archive
+    import shutil
+    build,source,members=configured_archive(tmp_path,{
+        'helper':'#include "common.h"\nextern long unchanged(long);long helper(long x){return unchanged(x)+common(x)+7;}',
+        'middle':'extern long helper(long);long middle(long x){return helper(x)+1;}',
+        'holder':'extern long middle(long);long outer(long x){return middle(x)+2;} struct ops {long (*call)(long);};const struct ops methods={outer};',
+        'callee':'#include "common.h"\nlong unchanged(long x){return common(x)+80;}',
+    },headers={'common.h':'__attribute__((always_inline)) static inline long common(long x){return x^123;}\n'})
+    image=tmp_path/'native'
+    subprocess.run(['ld.lld','-e','outer',*[build/p for p in members],'-o',image],check=True)
+    supplied=None
+    selected=source
+    if seed:
+        # A supplied version must survive adding its original callers, even
+        # when current source paths differ from the Native debug identities.
+        text=(source/'helper.c').read_text().replace('+7','+700')
+        (source/'helper.c').write_text(text)
+        supplied=tmp_path/'seed.bc'
+        subprocess.run(['clang-18','-O1','-g','-fno-inline','-emit-llvm','-c',source/'helper.c','-o',supplied],check=True)
+        selected=tmp_path/'selected';shutil.copytree(source,selected)
+    catalog=Components.discover(supplied,image,work=tmp_path/'intake',
+        changed_members=['helper'],build=build,source_tree=selected,
+        reader=os.environ['RT_LINK_UNITS_READER']).catalog
+    holder=next(c for c in catalog['components'] if c['id']=='operations:methods')
+    assert set(holder['members'])=={'helper','middle','outer'}
+    assert holder['imports']==['unchanged'] and not holder['entry_bindings']
+    units={Path(row['source']).name for row in catalog['source_inputs']}
+    assert units==({'middle.c','holder.c'} if seed else {'helper.c','middle.c','holder.c'})
+    ir=subprocess.check_output(['llvm-dis-18',catalog['source_ir'],'-o','-'],text=True)
+    assert (', 700' in ir) == seed
+    assert 'define dso_local i64 @unchanged' not in ir

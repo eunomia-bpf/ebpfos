@@ -81,14 +81,14 @@ def emit(directory, source, output, *, codegen, environment=None, name='codegen'
         raise
 
 
-def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,)):
+def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,), cwd=None):
     directory = Path(directory)
     with stage(directory, name):
         command = list(map(str, command))
         (directory/(name+'.json')).write_text(json.dumps(command)+'\n')
         with (directory/(name+'.log')).open('wb') as log:
             result = subprocess.run(command, env={**os.environ, **(environment or {})},
-                                    stdout=log, stderr=subprocess.STDOUT)
+                                    stdout=log, stderr=subprocess.STDOUT, cwd=cwd)
         return command_result(result.returncode, command, backend=backend,
                               success_codes=success_codes)
 

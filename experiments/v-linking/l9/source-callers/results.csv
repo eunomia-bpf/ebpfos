@@ -1,0 +1,10 @@
+control,result,evidence
+Configured caller intake,prepared,results/autobind-l9/source-callers-intake/intake-needed.log
+Initial unchanged-inline overexpansion,input error retained,results/autobind-l9/source-callers-intake/intake.log
+Focused Source and component units,pass,results/autobind-l9/source-callers-intake/final-unit.log
+File-only image directory control,expected Native method failure,results/autobind-l9/source-callers-baseline-kvm/source_callers
+Real ext4 file and directory methods,pass; trusted Source,results/autobind-l9/source-callers-final-kvm/source_callers
+Ordinary verifier attempt,rejection retained before trusted loading,results/autobind-l9/source-callers-final-kvm/source_callers/seek-image.json.gz
+Native peers shared text and rollback,pass,results/autobind-l9/source-callers-final-kvm/source_callers
+Native fixture regression,pass,results/autobind-l9/source-callers-final-kvm/native
+Original file-only Source regression,pass,results/autobind-l9/source-callers-file-regression-kvm/source_seek

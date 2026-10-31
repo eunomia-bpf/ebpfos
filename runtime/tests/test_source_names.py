@@ -204,3 +204,48 @@ class SourceNameTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'empty function-name list'):
                 source_manifest([], Path('.'), Path('.'))
             nm.assert_not_called()
+
+
+def configured_archive(root, sources, headers=None):
+    """Tiny real Native archive with the same saved-command layout as Kbuild."""
+    import shlex
+    build, source = root/'build', root/'source'
+    build.mkdir();source.mkdir();(build/'source').symlink_to(source)
+    for name,text in (headers or {}).items():(source/name).write_text(text)
+    members=[]
+    for name, text in sources.items():
+        path=source/(name+'.c');path.write_text(text)
+        command=['clang-18','-O1','-g','-fno-inline','-fno-pie','-c','-o',name+'.o',str(path)]
+        subprocess.run(command,cwd=build,check=True,capture_output=True)
+        (build/('.'+name+'.o.cmd')).write_text('savedcmd_'+name+'.o := '+shlex.join(command)+'\nsource_'+name+'.o := '+str(path)+'\n')
+        members.append(name+'.o')
+    subprocess.run(['llvm-ar-18','rcsTP','vmlinux.a',*members],cwd=build,check=True,capture_output=True)
+    return build,source,members
+
+
+def test_archive_users_include_weak_and_data_references_but_not_local_spellings(tmp_path):
+    build,source,_=configured_archive(tmp_path,{
+        'owner':'long live(long x){return x+7;} __attribute__((used,noinline)) static long local(long x){return x+8;}',
+        'weak':'extern long live(long) __attribute__((weak)); long call(long x){return live(x);}',
+        'table':'extern long live(long);struct ops {long (*call)(long);}; const struct ops methods={live};',
+        'other':'extern long local(long); long unrelated(long x){return local(x);}',
+    })
+    rows=source_manifest(['live','local'],build,source,include_users=True)
+    assert {Path(row['source']).name for row in rows[0]['source_users']}=={'weak.c','table.c'}
+    assert rows[1]['source_users']==[]
+    assert all('source_error' not in row for row in rows[0]['source_users'])
+    # A missing recipe stays an input obligation, not an omitted caller.
+    (build/'.table.o.cmd').unlink()
+    rows=source_manifest(['live'],build,source,include_users=True)
+    assert any(row.get('source_error')=='no configured C source recipe' for row in rows[0]['source_users'])
+
+
+def test_local_identity_does_not_inherit_a_different_global_definition_users(tmp_path):
+    build,source,_=configured_archive(tmp_path,{
+        'local':'__attribute__((used,noinline)) static long same(long x){return x+1;}',
+        'global':'long same(long x){return x+2;}',
+        'caller':'extern long same(long);long call(long x){return same(x);}',
+    })
+    identities={'same':dict(unit=str(source/'local.c'),source_function='same')}
+    row,=source_manifest(['same'],build,source,include_users=True,source_identities=identities)
+    assert row['source']==str(source/'local.c') and row['source_users']==[]
