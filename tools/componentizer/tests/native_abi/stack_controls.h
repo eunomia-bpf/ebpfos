@@ -78,7 +78,7 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
- if(native_entries)for(unsigned variant=0;variant<30;variant++) {
+ if(native_entries)for(unsigned variant=0;variant<36;variant++) {
   const char *names[]={"entry_pair_valid","entry_pair_missing_word","entry_pair_pointer_word",
                        "entry_void","entry_scalar_pointer","entry_null_pointer","entry_forged_pointer",
                        "entry_variadic_prefix","entry_variadic_stack_prefix","entry_variadic_untyped_register",
@@ -89,9 +89,11 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
                        "entry_int128_result","entry_int128_missing_high","entry_int128_pointer_high",
                        "call_int128_missing_high","call_int128_pointer_high","call_int128_valid",
                        "entry_int128_spill_following_stack","entry_int128_spill_untyped_r9",
-                       "entry_int128_spill_wrong_frame","call_int128_spill_following_stack"};
+                       "entry_int128_spill_wrong_frame","call_int128_spill_following_stack",
+                       "entry_record_align8","entry_record_align16","entry_record_bad_alignment",
+                       "entry_record_wrong_frame","entry_record_conflicting_alignment","entry_record_member_alignment"};
   bool variadic=variant>=7&&variant<12;
-  bool expected=variant==0||variant==3||variant==5||variant==7||variant==8||variant==12||variant==14||variant==15||variant==17||variant==18||variant==20||variant==25||variant==26||variant==29;
+  bool expected=variant==0||variant==3||variant==5||variant==7||variant==8||variant==12||variant==14||variant==15||variant==17||variant==18||variant==20||variant==25||variant==26||variant==29||variant==30||variant==31;
   btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
   int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
   int pair=btf__add_struct(types,"abi_pair",16);
@@ -112,8 +114,16 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
    for(unsigned i=0;i<5;i++)btf__add_func_param(types,"prefix",word);
    btf__add_func_param(types,"wide",wideint);btf__add_func_param(types,"following",word);
   }
+  if(variant>=30) {
+   for(unsigned i=0;i<7;i++)btf__add_func_param(types,"prefix",word);
+   btf__add_func_param(types,"value",pair);
+   btf__add_decl_tag(types,variant==31?"bpf:abi-align:16":variant==32?
+       "bpf:abi-align:3":"bpf:abi-align:8",pair,variant==35?0:-1);
+   if(variant==34)btf__add_decl_tag(types,"bpf:abi-align:16",pair,-1);
+  }
   int function=btf__add_func(types,"entry_contract",BTF_FUNC_GLOBAL,proto);
-  btf__add_decl_tag(types,variant==26||variant==27?"bpf:stack-args:24:0:0:8":
+  btf__add_decl_tag(types,variant==31||variant==33?"bpf:stack-args:32:0:0:8":
+   variant>=30||variant==26||variant==27?"bpf:stack-args:24:0:0:8":
    variant==29?"bpf:stack-args:0:24:0:8":variant==28||variant==8||variant==11?
    "bpf:stack-args:16:0:0:8":"bpf:stack-args:0:0:0:8",function,-1);
   if(variant==5||variant==6)btf__add_decl_tag(types,"ret:null",function,-1);
@@ -134,7 +144,9 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   if(btf__load_into_kernel(types)){btf__free(types);return 1;}
   std::vector<bpf_insn> code;
   unsigned callee_offset=0;
-  if(variant==29) {
+  if(variant>=30) {
+   code.push_back(stack_insn(0x79,0,14,variant==31?32:24));
+  } else if(variant==29) {
    for(unsigned i=0;i<5;i++)code.push_back(stack_insn(0xb7,1+i,0,0,1+i));
    for(unsigned i=0;i<3;i++) {
     code.push_back(stack_insn(0xb7,0,0,0,6+i));code.push_back(stack_insn(0x7b,11,0,i*8));

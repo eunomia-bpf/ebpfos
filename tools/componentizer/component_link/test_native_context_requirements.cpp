@@ -37,6 +37,29 @@ int main(int argc,char **argv) {
   btf__free(native);btf__free(compiled);return 0;
  }
 
+ // Equal record members do not imply equal by-value stack alignment.
+ for(unsigned left:{0u,8u,16u})for(unsigned right:{0u,8u,16u}) {
+  auto make=[](unsigned alignment) {
+   auto *types=btf__new_empty();assert(types);
+   int word=btf__add_int(types,"word",8,0);
+   int record=btf__add_struct(types,"pair",16);
+   assert(!btf__add_field(types,"lo",word,0,0));assert(!btf__add_field(types,"hi",word,64,0));
+   if(alignment)assert(btf__add_decl_tag(types,("bpf:abi-align:"+std::to_string(alignment)).c_str(),record,-1)>0);
+   int proto=btf__add_func_proto(types,word);assert(!btf__add_func_param(types,"value",record));
+   return std::pair<btf *,unsigned>(types,proto);
+  };
+  auto [n,np]=make(left);auto [c,cp]=make(right);
+  assert(cell_layout(n,np,c,cp,0,false)==(left==right));
+  assert(cell_abi_value_alignment(n,2,c,2)==(left==right));
+  assert(btf__add_decl_tag(c,"bpf:abi-align:3",2,-1)>0);
+  assert(cell_abi_type_alignment(c,2)==~0u);
+  assert(!cell_layout(n,np,c,cp,0,false));
+  assert(btf__add_decl_tag(n,"bpf:abi-align:8",1,-1)>0);
+  assert(cell_abi_type_alignment(n,1)==~0u);
+  btf__free(n);btf__free(c);
+ }
+ for(const char *bad:{"bpf:abi-align:","bpf:abi-align:0","bpf:abi-align:03","bpf:abi-align:-8", "bpf:abi-align:4294967296"})
+  assert(cell_abi_alignment_tag(bad)==~0u);
  unsigned checks=0;
  const char *contracts[]={"context_acquire:lock","context_release:lock",
   "context_acquire_shared:lock","context_release_shared:lock","context_try_acquire_shared:1:lock",

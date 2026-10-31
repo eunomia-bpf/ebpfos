@@ -476,8 +476,9 @@ separate BTF layout gap: the source uses alignment 8 while the current BTF
 planner expects 16 for that size. Its normal load continues to reject and its
 matching execution retains the trusted tier, including its two caller routes.
 The fixture records that limit explicitly; no checker rule is weakened to
-make it verified. Preserving exact record alignment in the existing BTF
-producer/consumer path remains the next call-boundary work.
+make it verified. That checkpoint left exact record alignment in the existing BTF
+producer/consumer path open; the record-alignment follow-up below resolves the
+reproduced case.
 
 
 ## REVIEW-009: one context-tag decoder
@@ -529,15 +530,92 @@ The separate ABI guest executes actual compiled functions through all its
 existing caller routes. Source annotations do not prove the declared lock
 operation; annotated body import keeps its previous refusal. Global token
 spelling does not become a formal raw-spinlock argument. Conditional transfer,
-unknown resource, pointer lifetime and ownership restrictions remain. The
-existing naturally aligned record gap and typed variadic-tail limitations of
-the ABI guest remain open. No measurement, full test, census or coverage run
+unknown resource, pointer lifetime and ownership restrictions remain. At this checkpoint the naturally aligned record gap and typed variadic-tail
+limitations of the ABI guest remained open; the record-alignment follow-up
+below addresses the alignment case. No measurement, full test, census or coverage run
 was made. The shared kernel build includes unrelated peer work, preserved in
 the checkout; the image hash identifies this execution input.
 
 Conclusion: REVIEW-009's shared-tag argument-contract loss is fixed across the
 readers with one decoder. Matching declarations still cannot authorize an
 unproved source transfer. The single call-boundary task remains open.
+
+
+## Record alignment retained across the call boundary
+
+Question: can a naturally aligned record and an explicitly aligned record,
+with otherwise identical fields and size, retain their original C stack
+positions after an earlier spilled scalar?
+
+The baseline `before-bind/` real KVM run reproduces the natural-record normal
+load rejection. Its trusted execution through the native caller, separate
+compiled caller and typed callx agrees; the explicitly aligned record already
+verifies. The baseline Python assertion intentionally requires the repaired
+normal tier and fails after the guest completes. The earlier `before/` stops
+in the existing source/native layout diagnostic because it rejected the new
+ABI-only type annotation; it is not guest execution evidence.
+
+The existing Clang source frontend records `bpf:abi-align:<bytes>` for complete
+records and record typedefs, including packing and explicit typedef alignment.
+The same frontend runs automatically in native/AOT builds and configured
+source captures. Its `abi-types` mode emits type metadata without declaration
+witness objects. A fresh source/declaration capture clears an inherited mode
+before loading its own action, preserving unused extern witnesses.
+
+The existing BTF/DI readers preserve the annotation, keep other annotations
+as obligations, and validate actual byval alignment. A single C helper in the
+existing layout module decodes the fact for compiler and kernel consumers.
+Cold by-value prototype matching retains alignment; pointer pointee alignment
+does not change the pointer's value ABI. The existing kernel ABI planner now
+uses that record alignment for stack placement instead of the old
+size-based heuristic. The existing x86 JIT consumes the resulting plan and
+emitted frame contract; no executable adapter, new call or verifier exemption
+is inserted. Existing stack capacity and all pointer/result checks remain.
+
+Setup: Ubuntu Clang 18.1.3; unchanged modified LLVM 18 BPF backend
+SHA256 `e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465`;
+Linux 7.1.8+ #22 at `/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`,
+SHA256 `b6e1065ee0e7c898262c8096045b29f9520edfbd4dabcd5907073c609d35d5d7`.
+The baseline uses #19 recorded in REVIEW-009 above. Reusable source/BTF/LLVM,
+Native module, loader and compiler inputs remain under
+`/workspaces/VERIFIER-inputs/build/record-alignment-inputs`.
+Raw output is `results/verifier-record-alignment/`.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Real frontend natural/explicit/packed/union/typedef facts in native and BPF BTF | Pass | `unit-final-check.log` |
+| BTF import and re-emission preserve ABI tags; executable bytes unchanged | Pass | `unit-final-check.log` |
+| Compiler/kernel cold alignment matching, malformed tags and existing scalar-record controls | Pass | `unit-final-check.log` |
+| Native build flags, unconditional configured-source capture and fresh declaration witnesses | Pass | `unit-build-final.log`, `unit-capture-final.log`, `cli-native-capture-final.log` |
+| Production native frontend builder | Pass | `build-native-frontend.log` |
+| Natural record after a spilled word | Baseline normal reject; final verified entry and callers execute correctly | `before-bind/native-entry-stack/results.csv.gz`, `final-check/native-entry-stack/results.csv.gz` |
+| Explicit alignment, scalar/record results, memory records, extra arguments, void and earlier context controls | Real KVM pass | `kvm-final-check.log`, `final-check/` |
+| Malformed/conflicting/member-scoped record alignment and wrong frame | Normal load rejects; bad programs do not execute | `final-check/native-entry-stack/controls.csv.gz` |
+
+An intermediate host unit exposed a missing host BTF name accessor; the shared
+declaration decoder removes that duplicate lookup. `unit-final.log` retains
+the failure, and `unit-final-check.log` is the final pass. `kvm-final.log`
+retains a reused initramfs staging-directory error before any guest launched.
+The existing guest runner now retires superseded staging after preserving raw
+results; `kvm-final-check.log` is the successful final execution.
+
+Limits: old untagged BTF retains the previous planner convention; discarded C
+alignment cannot be recovered from record size or members. Newly generated
+Native/source metadata must remain consistent, and a one-sided or mismatched
+by-value alignment does not establish cold compatibility. No whole native
+kernel was rebuilt with the new frontend for a whole-image claim; the native
+module and compiled functions use it in the focused KVM proof. Typedef alignment
+beyond the executed layouts is checked as metadata, without a new broad
+execution claim. Source/LLVM/BTF/machine correspondence remains a premise.
+Live untyped variadic tails remain trusted with normal rejection, as before;
+this step supplies no tail, pointer ownership or lifetime proof. Graph cost,
+coverage and whole-image gains were not measured. No full test, census,
+readback, audit, F8 extension or design edit was run.
+
+Conclusion: the observed natural-record alignment failure is fixed with one
+frontend fact and the existing ABI/loader/linker path. The single call-boundary
+task continues with typed variadic tails and broader original caller-context
+evidence.
 
 ## Limits
 

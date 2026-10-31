@@ -3,6 +3,7 @@ import shlex
 import subprocess
 import tempfile
 import unittest
+from tests.toolchain import build as tool
 from pathlib import Path
 from tools.componentizer.native_set.compile_original_unit import configured_command, preserve_source
 
@@ -15,25 +16,31 @@ class ConfiguredSourceTreeTests(unittest.TestCase):
             original.mkdir(); versions.mkdir()
             (original / 'local.h').write_text('#define VALUE 17\n')
             before = original / 'unit.c'
-            before.write_text('#include "local.h"\nint value(void) { return VALUE; }\n')
+            before.write_text('#include "local.h"\nstruct holder { int value; }; struct holder object;\nint value(void) { return VALUE; }\n')
             changed = versions / 'unit.c'
             changed.write_text(before.read_text())
             recipe = root / 'unit.cmd'
-            command = ['clang-18', '-nostdinc', '-O1', '-S', '-emit-llvm', '-c',
+            command = ['clang-18', '-g', '-nostdinc', '-O1', '-S', '-emit-llvm', '-c',
+                       '-Xclang','-load','-Xclang',str(root/'inherited/source-declarations.so'),
+                       '-Xclang','-add-plugin','-Xclang','ebpfos-source-declarations',
+                       '-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types',
                        '-o', str(root / 'before.ll'), str(before)]
             recipe.write_text('savedcmd := ' + shlex.join(command) + '\n')
-            stale = [*command[:-1], str(changed)]
+            from tools.componentizer.native_set.compile_original_unit import without_source_declaration_plugin
+            stale = [*without_source_declaration_plugin(command[:-1]), str(changed)]
             refused = subprocess.run(stale, capture_output=True)
             self.assertNotEqual(refused.returncode, 0)
             self.assertIn(b'local.h', refused.stderr)
             def run(label, argv):
-                # This control measures C include lookup independently of the
-                # unrelated ABI-retention plugin used by production callers.
+                # Keep the source frontend; this include-search control omits
+                # only the separate LLVM boundary-rewriting pass.
                 argv = [a for a in argv if not str(a).startswith('-fpass-plugin=')]
                 subprocess.run(argv, cwd=root, capture_output=True, check=True)
+            (root/'source-declarations.so').symlink_to(tool('native_set/source_declarations.cpp',plugin=True))
             output = root / 'after.ll'
             preserve_source(root, Path('unit.cmd'), output, root / 'unused.so', run, source=changed)
             self.assertIn('ret i32 17', output.read_text())
+            self.assertIn('bpf:abi-align:4',output.read_text())
 
     def test_actual_frontend_uses_new_source_and_headers_with_saved_config(self):
         with tempfile.TemporaryDirectory() as directory:

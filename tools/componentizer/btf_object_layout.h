@@ -55,7 +55,7 @@ inline bool objectParameterLayout(ImageTypes &types,unsigned id,DIType *source,
     auto *record=dyn_cast<DICompositeType>(source);
     bool isUnion=btf_is_union(native) || (btf_is_fwd(native) && btf_kflag(native));
     if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
-        source->getName()!=types.image.name(id) || !record->getAnnotations().empty())return false;
+        source->getName()!=types.image.name(id) || ImageTypes::hasOtherTypeAnnotations(record))return false;
     if (pointerTarget)return true;
     // A source forward declaration embeds no offsets or member layout.
     // Only pointees may be incomplete; the incoming object itself is complete.

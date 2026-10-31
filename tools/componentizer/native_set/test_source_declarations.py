@@ -94,3 +94,36 @@ unsigned long f(void) {
             subprocess.run(['opt-18', '-passes=verify', '-disable-output'],
                            input=refreshed, text=True, capture_output=True, check=True)
             print(optimize + ',declaration_types_tags_and_unchanged_body,pass')
+
+        # ABI alignment comes from the C frontend, including natural packing
+        # and typedef overrides that share the same BTF fields and byte size.
+        from tools.componentizer.tests.test_abi_frame_types import btf_types
+        import struct
+        source.write_text("""
+struct natural { unsigned long lo,hi; };
+struct explicit16 { unsigned long lo,hi; } __attribute__((aligned(16)));
+struct natural128 { unsigned __int128 value; };
+struct packed128 { unsigned __int128 value; } __attribute__((packed));
+union choice { unsigned __int128 value; unsigned long words[2]; };
+typedef struct natural alias32 __attribute__((aligned(32)));
+struct natural a; struct explicit16 b; struct natural128 c; struct packed128 d;
+union choice e; alias32 f;
+unsigned read_alignment(void) { return _Alignof(alias32)+_Alignof(struct natural); }
+""")
+        frontend=['-Xclang','-load','-Xclang',str(tools/'source-declarations.so'),
+                  '-Xclang','-add-plugin','-Xclang','ebpfos-source-declarations',
+                  '-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
+        for name,target in [('bpf',['-target','bpf']),('native',[])]:
+            obj=root/(name+'-align.o')
+            subprocess.run(['clang-18','-O1','-g',*frontend,*target,'-c',source,'-o',obj],check=True)
+            if name=='native':subprocess.run(['pahole','-J',obj],check=True)
+            records=btf_types(obj)
+            for type_name,alignment in [('natural',8),('explicit16',16),('natural128',16),
+                                         ('packed128',1),('choice',16),('alias32',32)]:
+                ids={i for i,t in records.items() if t['name']==type_name and t['kind'] in (4,5,8)}
+                assert ids, (name,type_name)
+                assert any(t['kind']==17 and t['target'] in ids and
+                           t['name']=='bpf:abi-align:'+str(alignment) and
+                           struct.unpack('<i',t['payload'])[0]==-1 for t in records.values()), (name,type_name)
+            assert not any('__ebpfos_source_decl_' in t['name'] for t in records.values())
+        print('C record and typedef alignments preserved in native and BPF BTF')

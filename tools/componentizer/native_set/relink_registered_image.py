@@ -13,6 +13,10 @@ import shlex
 import struct
 import subprocess
 import shutil
+try:
+    from .compile_original_unit import without_source_declaration_plugin
+except ImportError:  # Standalone metadata/test imports use the repository package.
+    from tools.componentizer.native_set.compile_original_unit import without_source_declaration_plugin
 
 LINK_OBJECTS = ("init/version-timestamp.o",)
 
@@ -71,7 +75,8 @@ def configured_objtool_command(base, obj):
 
 def metadata_compiler_flags(flags):
     """Linker-generated metadata has no native frontend selection job."""
-    return [argument for argument in flags if not str(argument).startswith('-fpass-plugin=')]
+    return [argument for argument in without_source_declaration_plugin(flags)
+            if not str(argument).startswith('-fpass-plugin=')]
 
 
 def capture_storage_declarations(flags, source, output, run):

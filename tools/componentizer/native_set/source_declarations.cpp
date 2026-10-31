@@ -20,6 +20,19 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
  std::set<FunctionDecl *> seenFunctions;
  std::vector<FunctionDecl *> functions;
  bool definitionsOnly;
+ bool abiTypesOnly;
+ void alignType(TypedefNameDecl *alias) {
+  auto &context=compiler.getASTContext();
+  auto type=context.getTypedefType(alias);
+  if(type->isDependentType() || type->isIncompleteType() || !type->isRecordType())return;
+  tagAlignment(alias,context.getTypeAlignInChars(type).getQuantity());
+ }
+ void tagAlignment(Decl *declaration,uint64_t bytes) {
+  auto tag="bpf:abi-align:"+std::to_string(bytes);
+  for(auto *attribute:declaration->specific_attrs<BTFDeclTagAttr>())
+   if(attribute->getBTFDeclTag()==tag)return;
+  declaration->addAttr(BTFDeclTagAttr::CreateImplicit(compiler.getASTContext(),tag));
+ }
  std::set<std::string> selectedDefinitions;
  bool usableFunction(FunctionDecl *function) {
   if(!function || !function->hasPrototype() || function->getBuiltinID() ||
@@ -31,8 +44,23 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   return true;
  }
 public:
- explicit Consumer(CompilerInstance &c,bool definitions=false,std::set<std::string> selected={}):
-  compiler(c),definitionsOnly(definitions),selectedDefinitions(std::move(selected)){}
+ explicit Consumer(CompilerInstance &c,bool definitions=false,std::set<std::string> selected={},bool abiOnly=false):
+  compiler(c),definitionsOnly(definitions),abiTypesOnly(abiOnly),selectedDefinitions(std::move(selected)){}
+ void HandleTagDeclDefinition(TagDecl *tag)override {
+  auto *record=dyn_cast<RecordDecl>(tag);if(!record || record->isInvalidDecl())return;
+  auto &context=compiler.getASTContext();auto type=context.getRecordType(record);
+  if(type->isDependentType())return;
+  tagAlignment(record,context.getTypeAlignInChars(type).getQuantity());
+ }
+ bool HandleTopLevelDecl(DeclGroupRef group)override {
+  // Annotate aliases before code generation reaches declarations using them.
+  struct Aliases:RecursiveASTVisitor<Aliases> {
+   Consumer &owner;explicit Aliases(Consumer &c):owner(c){}
+   bool VisitTypedefNameDecl(TypedefNameDecl *alias) {owner.alignType(alias);return true;}
+  } aliases(*this);
+  for(auto *declaration:group)aliases.TraverseDecl(declaration);
+  return true;
+ }
  bool VisitVarDecl(VarDecl *variable) {
   if(definitionsOnly)return true;
   auto *array=dyn_cast_or_null<IncompleteArrayType>(
@@ -64,6 +92,7 @@ public:
   return true;
  }
  void HandleTranslationUnit(ASTContext &context)override {
+  if(abiTypesOnly)return;
   TraverseDecl(context.getTranslationUnitDecl());
   for(auto *variable:variables) {
    auto location=variable->getLocation();
@@ -110,19 +139,21 @@ public:
  }
 };
 class Action:public PluginASTAction {
- bool definitionsOnly=false;
+ bool definitionsOnly=false,abiTypesOnly=false;
  std::set<std::string> selected;
  bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override {
   if(args.empty())return true;
   if(args.size()!=1)return false;
-  llvm::StringRef option(args[0]);if(!option.consume_front("defined-functions="))return false;
+  llvm::StringRef option(args[0]);
+  if(option=="abi-types"){abiTypesOnly=true;return true;}
+  if(!option.consume_front("defined-functions="))return false;
   std::ifstream file(option.str());std::string name;
   if(!file)return false;
   while(file>>name)selected.insert(name);
   definitionsOnly=true;return file.eof()&&!selected.empty();
  }
  std::unique_ptr<ASTConsumer>CreateASTConsumer(CompilerInstance &compiler,llvm::StringRef)override {
-  return std::make_unique<Consumer>(compiler,definitionsOnly,selected);
+  return std::make_unique<Consumer>(compiler,definitionsOnly,selected,abiTypesOnly);
  }
  ActionType getActionType()override{return CmdlineBeforeMainAction;}
 };

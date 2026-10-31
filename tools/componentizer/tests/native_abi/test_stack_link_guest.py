@@ -29,7 +29,13 @@ def test_stack_link(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
+    declarations = build('native_set/source_declarations.cpp', plugin=True)
+    # The native object and compiled source carry the same actual C type facts.
+    # This is the existing source frontend, with no runtime witness objects.
+    frontend = ['-Xclang', '-load', '-Xclang', str(declarations), '-Xclang', '-add-plugin',
+                '-Xclang', 'ebpfos-source-declarations', '-Xclang',
+                '-plugin-arg-ebpfos-source-declarations', '-Xclang', 'abi-types']
+    run('source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
                    '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'])
     run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
         args.kernel_build.resolve()/'vmlinux', work/'native.o'])
@@ -50,7 +56,7 @@ def test_stack_link(guest_arguments):
     else:
         run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     if args.direct_entry:
-        run('caller-source', ['clang-18', '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
+        run('caller-source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'caller-source.bc'])
         run('caller-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
@@ -59,7 +65,7 @@ def test_stack_link(guest_arguments):
         run('caller-codegen', [args.codegen.resolve(), '-stack-size-section', work/'caller.bc',
             '-o', work/'callers.o'])
     if args.direct_entry:
-        run('callx-source', ['clang-18', '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
+        run('callx-source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'callx-source.bc'])
         run('callx-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
@@ -89,7 +95,7 @@ def test_stack_link(guest_arguments):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] +
+    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'KCFLAGS='+' '.join(frontend), 'modules'] +
         (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
@@ -98,7 +104,7 @@ def test_stack_link(guest_arguments):
           'echo $? > /output/module.rc\n'
           '/driver /program.o /output' + (' --direct-entry /callers.o /callx.o /frames.tsv' if args.direct_entry else '') +
           ' > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',
-          'native-entry-stack', memory_mib=1024, timeout_seconds=180)
+          'native-entry-stack', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     data = out / 'native-entry-stack'
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
@@ -109,10 +115,9 @@ def test_stack_link(guest_arguments):
     if args.direct_entry:
         for row in rows:
             live_tail = row['program'] in ('variadic_gp', 'variadic_stack')
-            unproved_layout = row['program'] == 'pair_stack'
-            assert row['entry_tier'] == ('trusted' if live_tail or unproved_layout else 'verified')
-            assert (int(row['normal_load_rc']) != 0) == (live_tail or unproved_layout)
-            if row['program'] in ('empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback'):
+            assert row['entry_tier'] == ('trusted' if live_tail else 'verified')
+            assert (int(row['normal_load_rc']) != 0) == (live_tail)
+            if row['program'] in ('empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
 
     if args.direct_entry:

@@ -110,6 +110,17 @@ public:
     // parameters. Do not silently erase them from an imported prototype.
     if (types.declarationTags.count(id)) fail();
     unsigned kind=btf_kind(type);auto name=types.image.name(id);
+    unsigned alignment=types.abiAlignment(id);
+    if(alignment==~0u || alignment>~0u/8) {fail();alignment=0;}
+    SmallVector<Metadata *,2> abiTags;
+    if(auto found=types.image.storageDeclTags.find(id);found!=types.image.storageDeclTags.end())
+      for(auto [flag,index,text]:found->second)
+        if(!flag && index==-1 && cell_abi_alignment_tag(text.c_str()) &&
+            cell_abi_alignment_tag(text.c_str())!=~0u)
+          abiTags.push_back(MDTuple::get(file->getContext(),{
+              MDString::get(file->getContext(),"btf_decl_tag"),
+              MDString::get(file->getContext(),text)}));
+    auto annotations=debug.getOrCreateArray(abiTags);
     if (kind==BTF_KIND_INT || kind==BTF_KIND_FLOAT)
       result=debug.createBasicType(name,type->size*8,kind==BTF_KIND_FLOAT ? dwarf::DW_ATE_float :
           btf_int_encoding(type)&BTF_INT_BOOL ? dwarf::DW_ATE_boolean :
@@ -132,16 +143,15 @@ public:
     } else if (kind==BTF_KIND_TYPEDEF) {
       auto temporary=debug.createTypedef(nullptr,name,file,0,file)->clone();
       cache[id]=TrackingMDRef(temporary.get());
-      result=debug.replaceTemporary(std::move(temporary),debug.createTypedef(get(type->type),name,file,0,file));
+      result=debug.replaceTemporary(std::move(temporary),debug.createTypedef(get(type->type),name,file,0,file,alignment*8,DINode::FlagZero,annotations));
     }
     else if (kind==BTF_KIND_STRUCT || kind==BTF_KIND_UNION) {
-      auto *record=kind==BTF_KIND_STRUCT ? debug.createStructType(file,name,file,0,type->size*8,
-          0,DINode::FlagZero,nullptr,debug.getOrCreateArray({})) :
-          debug.createUnionType(file,name,file,0,type->size*8,0,DINode::FlagZero,debug.getOrCreateArray({}));
-      // Native BTF may contain same-name, same-size records with different
-      // members. Empty, uniqued DI records would merge before members are
-      // filled, redirecting recursive edges into the other native record.
-      record=MDNode::replaceWithDistinct(record->clone());
+      // Distinct records preserve source identity before recursive members
+      // are filled. Retain ABI annotations in LLVM's ordinary BTF producer.
+      auto *record=DICompositeType::getDistinct(file->getContext(),
+          kind==BTF_KIND_STRUCT ? dwarf::DW_TAG_structure_type : dwarf::DW_TAG_union_type,
+          name,file,0,file,nullptr,type->size*8,alignment*8,0,DINode::FlagZero,
+          debug.getOrCreateArray({}),0,nullptr,nullptr,"",nullptr,nullptr,nullptr,nullptr,nullptr,annotations);
       cache[id]=TrackingMDRef(record);
       SmallVector<Metadata *,16> members;
       ++recordDepth;

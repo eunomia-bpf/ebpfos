@@ -152,5 +152,21 @@
       "kvm-call-boundary.log"
     ],
     "policy": "one context decoder; existing precondition weakening and unproved-transfer rejection; no argument, lifetime or ownership grant from annotations"
+  },
+  "record_alignment": {
+    "kernel": "Linux 7.1.8+ #22",
+    "kernel_sha256": "b6e1065ee0e7c898262c8096045b29f9520edfbd4dabcd5907073c609d35d5d7",
+    "raw": "results/verifier-record-alignment",
+    "inputs": "/workspaces/VERIFIER-inputs/build/record-alignment-inputs",
+    "frontend": "existing native_set/source_declarations.cpp; native builds use abi-types; source captures use declaration witness mode",
+    "units": [
+      "unit-final-check.log",
+      "unit-build-final.log",
+      "unit-capture-final.log"
+    ],
+    "kvm": "kvm-final-check.log",
+    "baseline": "kvm-before-bind.log; guest completes; expected tier assertion fails",
+    "limits": "legacy untagged metadata; consistent producers required; no whole-image claim; live variadic tails remain trusted",
+    "kernel_commit": "5929ecdb7872dec5fd398fa36e934752b2bcdc62"
   }
 }

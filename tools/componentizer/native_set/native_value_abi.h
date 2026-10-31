@@ -32,6 +32,9 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
     if (argument.hasByValAttr()) {
       if ((!btf_is_struct(type) && !btf_is_union(type)) ||
           !storage(argument.getParamByValType(), id))return false;
+      unsigned alignment=cell_abi_type_alignment(types,id);
+      if(alignment==~0u || (alignment &&
+          argument.getParamAlign().valueOrOne().value()!=std::max(8u,alignment)))return false;
       if (type->size <= 16) {
         std::array<NativeWord,2> occupied{};
         if (nativeRecordWords(types,id,0,occupied)) {

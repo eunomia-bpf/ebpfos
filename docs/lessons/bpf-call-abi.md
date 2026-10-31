@@ -10,8 +10,19 @@ native caller's following scalar. Reuse those calling-convention table rules
 in the existing BPF target and the recorded native compiler convention in the
 existing kernel planner. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 retains that failed candidate, actual native/component/callx success and
-shadow-register/frame rejection controls. The separate natural-record BTF
-alignment mismatch still rejects normally and remains explicit.
+shadow-register/frame rejection controls. The follow-up retains actual C
+record alignment rather than inferring it from the byte size. The same-sized
+natural and explicit-alignment records can occupy different stack offsets
+after an earlier stack word. Record the frontend fact in BTF, preserve it
+through imports and cold prototype matching, and use it in the existing native
+ABI planner. Native and component callers plus typed callx now verify and
+execute those layouts. Malformed, conflicting, member-scoped and mismatched
+frame controls still reject; old untagged artifacts retain their previous
+planner behavior. Native builds and source captures must use consistent type
+producers. A source capture must replace an inherited `abi-types` frontend job
+before requesting declaration witnesses: Clang combines arguments for the
+same action. No runtime adapter or pointer/lifetime permission follows from
+a physical alignment tag.
 
 Native 128-bit integers carry two scalar argument/result words, just as the
 native ABI plan records. Imported and callx result typing must use that plan

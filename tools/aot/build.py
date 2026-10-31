@@ -21,6 +21,9 @@ def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes')):
     output = Path(output)
     flags = shlex.split(subprocess.check_output(
         ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', *libraries], text=True))
+    if '#include "clang/' in Path(source).read_text():
+        library=Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())
+        flags += [str(library/'libclang-cpp.so.18.1')]
     descriptor, name = tempfile.mkstemp(prefix=output.name+'.', suffix='.so', dir=output.parent)
     os.close(descriptor)
     temporary = Path(name)
@@ -43,7 +46,10 @@ def compiler_flags(inputs, plugin, producer, link_only):
         return recipe.read_text().rstrip('\n') if recipe.exists() else \
             '-ffunction-sections -fpass-plugin='+str(plugin)
     passes = [plugin] if producer == plugin else [plugin, producer]
-    flags = '-ffunction-sections '+' '.join('-fpass-plugin='+str(path) for path in passes)
+    frontend = ['-Xclang','-load','-Xclang',str(inputs/'source-declarations.so'),
+                '-Xclang','-add-plugin','-Xclang','ebpfos-source-declarations',
+                '-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
+    flags = '-ffunction-sections '+' '.join(frontend)+' '+' '.join('-fpass-plugin='+str(path) for path in passes)
     recipe.write_text(flags+'\n')
     return flags
 
@@ -120,6 +126,8 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
         compile_pass(ROOT/'tools/aot/function_sections.cpp', producer)
+        compile_pass(ROOT/'tools/componentizer/native_set/source_declarations.cpp',
+                     inputs/'source-declarations.so')
     # One prepared build serves multiple images. A retained-object link must
     # restore its requested configuration before Kbuild reads generated inputs.
     config_changed = Path(config).resolve() != work/'.config' and (

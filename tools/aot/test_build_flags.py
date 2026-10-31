@@ -11,6 +11,8 @@ def test_external_pass_also_runs_current_entry_producer(tmp_path):
     flags = compiler_flags(tmp_path, external, current, False)
     assert '-fpass-plugin='+str(external) in flags
     assert '-fpass-plugin='+str(current) in flags
+    assert '-Xclang '+str(tmp_path/'source-declarations.so') in flags
+    assert '-Xclang abi-types' in flags
     assert compiler_flags(tmp_path, external, current, True) == flags
 
 

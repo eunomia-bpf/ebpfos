@@ -13,6 +13,25 @@ import shlex
 import subprocess
 
 
+def without_source_declaration_plugin(flags):
+    """A new capture chooses this frontend's mode, not the saved job's mode."""
+    result = []
+    index = 0
+    while index < len(flags):
+        # Clang combines arguments for the same plugin action. The native
+        # build uses abi-types; source captures need declaration witnesses too.
+        if str(flags[index]) == '-Xclang' and index+3 < len(flags) and flags[index+2] == '-Xclang':
+            option, value = str(flags[index+1]), str(flags[index+3])
+            if ((option == '-load' and Path(value).name == 'source-declarations.so') or
+                (option == '-add-plugin' and value == 'ebpfos-source-declarations') or
+                option == '-plugin-arg-ebpfos-source-declarations'):
+                index += 4
+                continue
+        result.append(flags[index])
+        index += 1
+    return result
+
+
 def recipe_commands(recipe):
     """Parse Kbuild's compiler and objtool commands without executing a shell."""
     line = recipe.read_text().splitlines()[0].split(':=', 1)[1].replace('$(pound)', '#')
@@ -110,7 +129,7 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
     Importing this entire TU first could remove that root or reject an unrelated
     definition before the selected function reaches the compiler.
     """
-    argv = configured_command(build, command, source_root=source_root)
+    argv = without_source_declaration_plugin(configured_command(build, command, source_root=source_root))
     argv[argv.index("-o") + 1] = str(output.resolve())
     if source:
         original = Path(argv[-1])
@@ -119,10 +138,9 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
         argv += ["-iquote", str(original.resolve().parent)]
     argv += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
              "-fpass-plugin=" + str(plugin.resolve())]
-    if source_root is not None:
-        declarations = plugin.with_name("source-declarations.so")
-        argv += ["-Xclang", "-load", "-Xclang", str(declarations.resolve()),
-                 "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-declarations"]
+    declarations = plugin.with_name("source-declarations.so")
+    argv += ["-Xclang", "-load", "-Xclang", str(declarations.resolve()),
+             "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-declarations"]
     if context_plugin:
         argv += ["-Xclang", "-load", "-Xclang", str(context_plugin.resolve()),
                  "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-context-effects"]

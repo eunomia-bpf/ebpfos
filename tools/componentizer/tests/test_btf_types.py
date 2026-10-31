@@ -16,7 +16,7 @@ from tools.componentizer.tests.test_abi_frame_types import btf_types
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
 typedef unsigned long word;
-struct child { word value; struct child *next; };
+struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) child { word value; struct child *next; };
 struct parent { word marker; struct child child; };
 struct flags { unsigned first:3, second:5; struct child *pointer; };
 union overlap { struct child *child; struct parent *parent; };
@@ -89,6 +89,11 @@ def main():
         typed = sections((out / 'typed.o').read_bytes())[1]
         twice = sections((out / 'twice.o').read_bytes())[1]
         assert '.BTF' in typed and '.BTF' not in control
+        for name in ('source', 'typed'):
+            records = btf_types(out/(name+'.o'))
+            child = next(i for i,t in records.items() if t['kind']==4 and t['name']=='child')
+            assert any(t['kind']==17 and t['target']==child and
+                t['name']=='bpf:abi-align:8' for t in records.values())
         assert typed['.BTF'][1] == twice['.BTF'][1]
         run(out / 'inspect', out / 'source.o', out / 'typed.bc', out / 'typed.o')
         for name, (header, data) in control.items():

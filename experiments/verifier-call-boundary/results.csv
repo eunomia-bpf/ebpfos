@@ -47,3 +47,10 @@ shared_context_region_controls,pass,results/verifier-shared-context-readers/unit
 shared_context_kernel_build,pass,results/verifier-shared-context-readers/build-kernel.log
 shared_context_cold_and_certificate_kvm,pass,results/verifier-shared-context-readers/kvm-context.log
 shared_context_native_component_callx_kvm,pass,results/verifier-shared-context-readers/kvm-call-boundary.log
+record_alignment_frontend_and_cold,pass,results/verifier-record-alignment/unit-final-check.log
+record_alignment_native_build,pass,results/verifier-record-alignment/unit-build-final.log
+record_alignment_fresh_capture,pass,results/verifier-record-alignment/unit-capture-final.log
+record_alignment_native_frontend_builder,pass,results/verifier-record-alignment/build-native-frontend.log
+record_alignment_kernel,pass,results/verifier-record-alignment/build-kernel-declarations.log
+record_alignment_baseline,natural_record_normal_reject,results/verifier-record-alignment/kvm-before-bind.log
+record_alignment_native_component_callx,pass,results/verifier-record-alignment/kvm-final-check.log

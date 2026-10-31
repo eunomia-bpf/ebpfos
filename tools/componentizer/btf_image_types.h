@@ -3,6 +3,7 @@
 // Shared source BTF/debug matching. These are source type descriptions, not
 // verifier provenance, bounds, ownership, or permission to call a function.
 #include "btf_image.h"
+#include "../../kernel/kernel/ebpfos/function_layout.h"
 #include "array_storage_segments.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallVector.h"
@@ -30,6 +31,7 @@ public:
   DenseMap<DIType *, unsigned> debugIds;
   std::set<unsigned> declarationTags;
   std::set<unsigned> functionSignatureTags;
+  std::map<unsigned,unsigned> alignmentCache;
   std::map<std::pair<unsigned,unsigned>,std::vector<unsigned>> wrappers;
   struct DescriptionMismatch { unsigned type; DIType *description; };
   std::optional<DescriptionMismatch> *descriptionFailure=nullptr;
@@ -46,9 +48,16 @@ public:
       if(required)report_fatal_error(Twine(image.error));
       return;
     }
+    std::map<unsigned,unsigned> directAlignments;
     for (unsigned id=1; id<btf__type_cnt(image.data); ++id) {
       auto *type=image.type(id);
       if (btf_is_decl_tag(type)) {
+        unsigned alignment=cell_abi_decl_alignment(image.data,type);
+        if(alignment && alignment!=~0u) {
+          auto [where,fresh]=directAlignments.emplace(type->type,alignment);
+          if(!fresh && where->second!=alignment)declarationTags.insert(type->type);
+          continue;
+        }
         declarationTags.insert(type->type);
         // resolve_btfids adds this function-level registration marker. It
         // does not change a C parameter type or grant a pointer contract.
@@ -64,6 +73,38 @@ public:
     }
     for (unsigned id:pointers)
       recordPointers[image.strip(image.type(id)->type)].push_back(id);
+  }
+  unsigned abiAlignment(unsigned id) {
+    auto [where,fresh]=alignmentCache.emplace(id,0);
+    if(fresh)where->second=cell_abi_type_alignment(image.data,id);
+    return where->second;
+  }
+  static unsigned sourceAlignment(DIType *type,bool *other=nullptr) {
+    unsigned result=0;
+    Metadata *raw=nullptr;
+    if(auto *derived=dyn_cast<DIDerivedType>(type))raw=derived->getRawAnnotations();
+    if(auto *record=dyn_cast<DICompositeType>(type))raw=record->getRawAnnotations();
+    if(auto *tags=dyn_cast_or_null<MDNode>(raw)) {
+      for(auto &operand:tags->operands()) {
+        auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+        if(!pair || pair->getNumOperands()!=2) {if(other)*other=true;continue;}
+        auto *key=dyn_cast<MDString>(pair->getOperand(0));
+        auto *text=dyn_cast<MDString>(pair->getOperand(1));
+        if(!key || !text || key->getString()!="btf_decl_tag") {
+          if(other)*other=true;
+          continue;
+        }
+        unsigned alignment=cell_abi_alignment_tag(text->getString().str().c_str());
+        if(!alignment && other)*other=true;
+        if(alignment==~0u || (result && alignment && result!=alignment))return ~0u;
+        if(alignment)result=alignment;
+      }
+    } else if(raw && other)*other=true;
+    return result;
+  }
+  static bool hasOtherTypeAnnotations(DIType *type) {
+    bool other=false;
+    return sourceAlignment(type,&other)==~0u || other;
   }
   bool valid() const { return image.data && image.error.empty(); }
   // Synchronization annotations describe the unchanged source context, not
@@ -181,6 +222,13 @@ public:
     auto *native=image.type(id);
     auto *derived=dyn_cast<DIDerivedType>(source);
     unsigned tag=source->getTag();
+    if(btf_is_struct(native) || btf_is_union(native) || btf_is_typedef(native)) {
+      unsigned alignment=abiAlignment(id),described=sourceAlignment(source);
+      if(alignment==~0u || described==~0u)return false;
+      // Untagged aliases inherit their base alignment; the base comparison
+      // below retains that contract rather than requiring a duplicate tag.
+      if(alignment && described && alignment!=described)return false;
+    }
     if (btf_is_ptr(native)) {
       if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
           source->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;

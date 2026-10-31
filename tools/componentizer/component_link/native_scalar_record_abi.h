@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include <bpf/btf.h>
+#include "../../../kernel/kernel/ebpfos/function_layout.h"
 #include <algorithm>
 #include <cstring>
 #include <vector>
@@ -18,7 +19,12 @@ inline const btf_type *scalarRecordType(const btf *types,unsigned id) {
 inline bool scalarRecordTags(const btf *types,unsigned id,bool parameter) {
   for(unsigned i=1;auto *tag=btf__type_by_id(types,i);++i)
     if(btf_is_decl_tag(tag) && tag->type==id &&
-       (!parameter || btf_decl_tag(tag)->component_idx>=0))return true;
+       (!parameter || btf_decl_tag(tag)->component_idx>=0)) {
+      unsigned alignment=cell_abi_decl_alignment(types,tag);
+      if(alignment && alignment!=~0u && !btf_kflag(tag) &&
+          btf_decl_tag(tag)->component_idx==-1 && cell_abi_type_alignment(types,id)!=~0u)continue;
+      return true;
+    }
   return false;
 }
 inline bool scalarRecordTypeTags(const btf *types,unsigned id) {
