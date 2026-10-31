@@ -831,3 +831,29 @@ superseded minimal/network trees already retired. The remaining large trees
 hold the cited unfinished03/04/05 inputs and partial outcomes; these, pending06
 capture, historical cited inputs, all raw/receipts/inventory and the stable
 objtool remain. No compiler, guest, retry or measurement was launched.
+
+COMPILER's committed recovery handoff `d0ba3a9d22` now supplies IMAGE's frozen
+`compiler-20261031-lazy` source profile and the current independent-module
+error handling. Remaining03–06 recipes select that source profile and new
+`compiled-lazy` output directories, including their normal packaging readers
+and eventual retirement lists. The old interrupted `compiled` directories
+are excluded from those retirement lists and remain unchanged. Native command
+arguments, source module lists, 16 workers, shared cache, historical report
+configs and completed01/02 recipes are unchanged. This distinguishes the
+future source extractor from the earlier packager-only update.
+
+| Recovery preparation | Outcome |
+|---|---|
+| Existing focused receipt/module/retirement controls | 3 passed; host only |
+| Producer focused KVM evidence | Supplied by IMAGE's compiler-snapshot and COMPILER's module-extraction-isolation PoCs |
+| New full extraction or measurement | Not launched |
+
+The config comparison and storage observation are retained in
+`results/measure-development/lazy-recovery-recipe.json`, with focused output
+in `lazy-recovery-recipe-unit.log`. The prior unfinished filesystem tree alone
+occupies about 33 GiB, exceeding the current roughly26 GiB workspace headroom.
+Starting another retained full extraction under the operator's disk-pressure
+request would compete with inputs that must remain. The recipe is prepared;
+execution is deferred for storage capacity. No new gate, worker limit,
+framework or mechanism change was added. These preparations establish no
+recovery, coverage gain or attribution of the earlier process losses.

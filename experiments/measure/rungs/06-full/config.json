@@ -1,7 +1,7 @@
 {
   "staged": true,
   "measurement_rung": "06-full",
-  "census": "/workspaces/measure-inputs/staged-rungs/06-full/compiled",
+  "census": "/workspaces/measure-inputs/staged-rungs/06-full/compiled-lazy",
   "native_vmlinux": "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
   "verification_records": [
     "/workspaces/measure-inputs/staged-rungs/06-full/export/functions.csv"
@@ -13,7 +13,7 @@
     "operator-staged-runtime-20261030"
   ],
   "input_scope": "Configured rung source set from its own native build. All emitted source bodies go through the shared verifier-first export and transaction. Missing stages remain unknown; no clean kernel/compiler snapshot is asserted.",
-  "compiler_identity": "Source function-unit producer and retained passes/backend: /workspaces/UNITS-inputs/compiler; 16 CPU-affinity workers; shared /var/tmp/ebpfos-source-cache. Terminal packaging/codegen/pool tools separately use IMAGE compiler-20261031-volatile and exporter-pools from its committed handoff; actual commands and failures retained per rung.",
+  "compiler_identity": "Source and terminal profile: /workspaces/IMAGE-inputs/compiler-20261031-lazy, per COMPILER d0ba3a9d22 and IMAGE 0079bbe44a; source driver includes independent-module extraction error handling 2979174d95. Source workers remain16 and shared cache remains /var/tmp/ebpfos-source-cache. New source output compiled-lazy preserves interrupted compiled inputs and receipts. No completed recovery is asserted.",
   "native_source_root": "/workspaces/aotinit-inputs/source",
   "inventory_source_root": "aotinit-inputs/source",
   "definitions_manifest": "/workspaces/measure-inputs/staged-rungs/06-full/preparation.json",

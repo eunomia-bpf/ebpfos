@@ -251,3 +251,11 @@ partial receipt last changed at 14:59:27 UTC; this supplies no completed stage
 or compiler/verifier verdict. Cause and signal remain unknown. The bounded
 observation is retained in the existing analysis. All unfinished03/04/05
 inputs and raw evidence remain retained; no restart, retry or cleanup was run.
+
+The tested COMPILER recovery handoff is now selected for remaining03–06 source
+attempts through the existing command. Separate `compiled-lazy` paths preserve
+every interrupted `compiled` tree. Native inputs and16 workers remain the same.
+The recipe has focused host controls and supplied producer KVM evidence;
+execution is deferred because the earlier filesystem tree exceeds current free
+workspace capacity while cited unfinished inputs must remain. No recovery or
+new numerical stage is claimed.
