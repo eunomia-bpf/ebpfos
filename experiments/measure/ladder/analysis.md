@@ -673,3 +673,37 @@ inputs remain required. At the published terminal network boundary, replace
 the cached controller before rung 3 so the remaining recipe selects UNITS,
 16 workers and the shared cache. No extra pipeline or guest was started for
 this completed-stage publication.
+
+Network packaging then returned 1 after 391.0064921444282 seconds. The first
+retained diagnostic shows the frozen `compiler-matched/census-unit` exiting
+2 and printing its positional usage when current packaging passes
+`--native-entry`. This is a host packaging interface mismatch before
+upstream verification, not a source compiler or verifier rejection. The
+compilation snapshot remains unchanged. Terminal raw evidence is retained
+in `results/measure-development/network-packaging-failure-diagnostics.tar.gz`,
+with the original stage command, status and traceback in the ladder raw run.
+The failure is handed to IMAGE through this committed report.
+
+The cached controller immediately entered filesystem compilation with its
+old two-worker recipe. That superseded attempt and its controller were
+terminated for the operator-authorized UNITS transition. The process
+receipt is `results/measure-development/units-controller-transition.json`;
+its original inputs and logs are retained in
+`filesystem-interrupted-oldrecipe-inputs.tar.gz` beside that receipt. This
+interruption supplies no compiler decision or completed coverage stage.
+The remaining recipes now also select IMAGE's already-declared
+`compiler-20261031-volatile` packaging/codegen/pool tools and production
+`exporter-pools`, retaining UNITS as their separate source producer. No
+source recompilation is requested to repair network packaging.
+
+The handed-off census tool accepts the exact retained failing input and
+`--native-entry` command (host control return code 0); this validates the
+interface repair only, without a verification or execution claim. All 44
+focused measurement tests also pass in 0.81 seconds. The raw control is
+`results/measure-development/network-package-interface-control/`; the test
+log is `units-terminal-recipe-unit.log` beside it. The required objtool is
+retained byte-for-byte outside the reusable build at
+`/workspaces/measure-inputs/objtool/objtool`, and the remaining export recipes
+use that path so retirement of one rung's build cannot remove the next
+rung's required tool. Its retention receipt is
+`results/measure-development/retained-objtool-handoff.json`.

@@ -217,3 +217,10 @@ fields and per-definition rows: definitions and compiled are both 28299;
 the four later fields remain unknown. The old controller is packaging
 network inputs. Its terminal boundary still requires replacement before
 rung 3 so the updated UNITS recipe takes effect.
+
+Network packaging failed before verification because the cached census-unit
+rejected the current `--native-entry` argument. The completed source stage
+remains published. The superseded controller and its newly started old-path
+filesystem attempt were terminated for the UNITS transition; raw evidence
+is retained. Remaining recipes select IMAGE's committed terminal tools
+separately from UNITS source compilation, avoiding that known interface mismatch.

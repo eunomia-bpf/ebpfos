@@ -13,7 +13,7 @@
     "operator-staged-runtime-20261030"
   ],
   "input_scope": "Configured rung source set from its own native build. All emitted source bodies go through the shared verifier-first export and transaction. Missing stages remain unknown; no clean kernel/compiler snapshot is asserted.",
-  "compiler_identity": "Source function-unit producer and retained passes/backend: /workspaces/UNITS-inputs/compiler; 16 CPU-affinity workers; shared /var/tmp/ebpfos-source-cache. Packaging still names compiler-matched census-unit and terminal codegen separately; actual commands and failures retained per rung.",
+  "compiler_identity": "Source function-unit producer and retained passes/backend: /workspaces/UNITS-inputs/compiler; 16 CPU-affinity workers; shared /var/tmp/ebpfos-source-cache. Terminal packaging/codegen/pool tools separately use IMAGE compiler-20261031-volatile and exporter-pools from its committed handoff; actual commands and failures retained per rung.",
   "native_source_root": "/workspaces/aotinit-inputs/source",
   "inventory_source_root": "aotinit-inputs/source",
   "definitions_manifest": "/workspaces/measure-inputs/staged-rungs/04-isolation/preparation.json",
