@@ -790,7 +790,10 @@
     "prepared": "/var/tmp/section-matched-prepared",
     "preparation_log": "results/section/matched-source-prepare.log",
     "completed_object_copy_retirement": "results/section/completed-object-copy-retirement.json",
-    "extractor_diagnostics": "results/section/matched-source-extractor-diagnostics.tar.gz"
+    "extractor_diagnostics": "results/section/matched-source-extractor-diagnostics.tar.gz",
+    "compiler_cache_retirement": "results/section/completed-compiler-cache-retirement.json",
+    "compiler_cache_diagnostics": "results/section/completed-compiler-cache-diagnostics.tar.gz",
+    "compiler_cache_status": "Completed source-stage cache and old unlowered/backend-object scratch retired. Current lowered inputs, compiler logs, fresh AOT load/program inputs, original LLVM and all raw KVM results remain retained."
   },
   "derived_helper_sections": {
     "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
