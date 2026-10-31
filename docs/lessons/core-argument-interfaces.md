@@ -113,6 +113,17 @@ and malformed-metadata rejections. These tracing bodies are never attached.
 The older ptview image lacks the current AOT request fields: its export
 `E2BIG` is an image/API setup mismatch, not a context-verifier rejection.
 
+The remaining [program-family filter](../../experiments/verifier-program-families/analysis.md)
+also rejected stock-valid XDP and socket-filter components before verification.
+Let the normal type-specific load/verifier checks decide original family
+contracts, retaining component privileges and metadata validation. A prepared
+image with `CONFIG_NET=n` cannot establish this difference: stock packet loads
+reject too, and libbpf's feature probe changes the prepared XDP attach type.
+Use the networking-enabled stock/component pair. Socket-filter test-run removes
+the Ethernet header before invoking the body; its context length describes the
+payload, while XDP sees the original frame. Valid packet execution, unsafe-access
+rejection and trusted load/export are distinct evidence; unsafe bodies never run.
+
 The collection callback also exposed a prepared-image distinction: the older
 frozen epoch image rejected a later `R6` read after the Native prepare call.
 The same BPF objects passed on the newer prepared image after rebuilding the

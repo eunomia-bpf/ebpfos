@@ -1,0 +1,44 @@
+{
+  "question": "Do component loads retain original program-family contracts instead of rejecting non-tracing families before stock verification?",
+  "raw": "results/verifier-program-families",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/program-family-inputs",
+  "baseline_setup_limit": "The first retained image has CONFIG_NET=n: stock and component XDP/socket filter loads both reject EINVAL; it is not causal entry-policy evidence.",
+  "source": "existing kernel/kernel/bpf/syscall.c bpf_prog_load",
+  "tests": [
+    "runtime/tests/test_program_context.py",
+    "runtime/tests/test_program_context_kvm.py"
+  ],
+  "scope": "Matched load/clone/bundle/AOT contracts, valid packet test-run execution and original unsafe access rejections. No unsafe body execution or whole-image parity claim.",
+  "kernel_baseline": {
+    "path": "/workspaces/VERIFIER-inputs/build/program-family-baseline.bzImage",
+    "sha256": "a42b3f079f00a1786c6c760523798fd5e73a28f35c193783bc422d106d55e252"
+  },
+  "kernel_candidate": {
+    "path": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+    "sha256": "e6b0415be5021fc61745390ff6ad8ec903d40248a6c0e702323127252483965b",
+    "identity": "Linux 7.1.8+ #4 Oct 31 00:12:52 UTC 2026",
+    "owned_commit": "7d843cd77020be94df696846f1ae5ee3f1037e6d"
+  },
+  "configuration": {
+    "sha256": "57604746a633df6b60a528326a22bdb95c68b018004396f0350107a0c54254a9",
+    "changes": "Enable NET and INET in the retained LTO_NONE lane build before both paired images",
+    "retained": "/workspaces/VERIFIER-inputs/build/program-family-inputs/network.config"
+  },
+  "build_command": "make -C kernel O=/workspaces/VERIFIER-inputs/build LLVM=-18 PAHOLE=/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole -j2 bzImage",
+  "source_limits": "Based on kernel a8955285e with concurrent peer linker/verifier edits retained. Baseline/candidate source diffs saved; image not claimed to be solely the owned clean commit.",
+  "unit": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --noconftest --basetemp=/var/tmp/verifier-families-unit-final runtime/tests/test_program_context.py",
+  "kvm": "/workspaces/verify3-inputs/test-venv/bin/python -m pytest -q --guest --kernel-image=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage --guest-results=results/verifier-program-families/kvm-final --basetemp=/var/tmp/verifier-families-final runtime/tests/test_program_context_kvm.py",
+  "guest": "Existing real KVM guest runner, x86-64, 2048 MiB; no live NIC required for original BPF_PROG_TEST_RUN interfaces",
+  "setup_corrections": [
+    "The networking-disabled retained image rejects stock packet families too; it is not causal entry-policy evidence.",
+    "First networking baseline incorrectly expected socket test-run to retain the Ethernet header in context length. Corrected fixture uses ETH_HLEN and reruns the same baseline image."
+  ],
+  "final_evidence": [
+    "kernel-net-baseline.log",
+    "kernel-final.log",
+    "unit-final.log",
+    "kvm-final.log",
+    "kvm-final/"
+  ]
+}

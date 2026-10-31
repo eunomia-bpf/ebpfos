@@ -3,6 +3,7 @@
 #include "../link/image_link.c"
 #undef main
 #include <assert.h>
+#include <linux/if_ether.h>
 
 struct observed {
  unsigned type, attach, flags, target;
@@ -28,6 +29,13 @@ static void execution(int fd, const char *name)
   unsigned long input[] = {35};
   struct bpf_test_run_opts opts = {.sz=sizeof(opts),.ctx_in=input,.ctx_size_in=sizeof(input)};
   assert(!bpf_prog_test_run_opts(fd,&opts));assert(opts.retval==42);
+ }
+ if (!strcmp(name,"packet_entry") || !strcmp(name,"socket_entry")) {
+  unsigned char packet[64]={0x42};
+  struct bpf_test_run_opts opts={.sz=sizeof(opts),.data_in=packet,.data_size_in=sizeof(packet)};
+  assert(!bpf_prog_test_run_opts(fd,&opts));
+  /* Socket test-run removes the Ethernet header before the filter. */
+  assert(opts.retval==(!strcmp(name,"packet_entry") ? XDP_PASS : sizeof(packet)-ETH_HLEN));
  }
 }
 static int single(const char *path, const char *name, bool no_sleep, bool component, bool bad_field)

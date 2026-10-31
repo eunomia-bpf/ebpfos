@@ -47,4 +47,21 @@ SEC("fsession.s/__x64_sys_newfstatat") int sleepable_session(unsigned long *argu
 {
  return sleepable_context(arguments);
 }
+SEC("xdp") int packet_entry(struct xdp_md *context)
+{
+ unsigned char *data=(void *)(unsigned long)context->data;
+#ifndef BAD_CONTEXT
+ void *end=(void *)(unsigned long)context->data_end;
+ if ((void *)(data+1)>end) return XDP_ABORTED;
+#endif
+ return data[0]==0x42 ? XDP_PASS : XDP_ABORTED;
+}
+SEC("socket") int socket_entry(struct __sk_buff *context)
+{
+#ifdef BAD_CONTEXT
+ return *(volatile unsigned int *)((char *)context+sizeof(*context));
+#else
+ return context->len;
+#endif
+}
 char LICENSE[] SEC("license") = "GPL";

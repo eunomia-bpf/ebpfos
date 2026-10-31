@@ -1,0 +1,10 @@
+check,verdict,seconds,evidence
+section-unit-before,pass,0.44,results/verifier-program-families/unit-before.log
+network-disabled-image,setup-stock-and-component-unsupported,10.78,results/verifier-program-families/kvm-before.log
+network-disabled-diagnostic-build,pass,,results/verifier-program-families/kernel-build.log
+network-enabled-baseline-build,pass,,results/verifier-program-families/kernel-net-baseline.log
+network-first-baseline,fixture-socket-length-expectation-failed,10.43,results/verifier-program-families/kvm-network-before.log
+network-paired-baseline,stock-pass-component-EINVAL,11.01,results/verifier-program-families/kvm-network-paired.log
+candidate-kernel-build,pass,,results/verifier-program-families/kernel-final.log
+final-focused-unit,pass,0.39,results/verifier-program-families/unit-final.log
+final-focused-kvm,pass,11.87,results/verifier-program-families/kvm-final.log
