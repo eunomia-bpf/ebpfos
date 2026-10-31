@@ -60,7 +60,7 @@ Eager reading is simple and sees all definitions, but repeats large host work fo
 
 No option supplies runtime speed or new admission merely by preparing faster. The busy-host clocks exclude selection, build, compression and audit; the post-fix whole-image latency remained unmeasured. Actual output equality permits downstream evidence reuse only under the separate cache rules. [Measured limits](../history/wk-runs/wk-20261010T073245Z-lazy-link-input.md).
 
-For the later extractor, lazy body reading keeps preparation and inventory eager and materializes referenced real callees before consuming their contracts. Function-alias replacement retains an eager fallback, avoiding incomplete alias rewriting at the cost of whole-image work for that case. Supporting data aliases and text input costs focused compiler controls; restricting lazy input to easy roots would lose the demonstrated route coverage. Its approximately halved per-process RSS and faster 64-function extraction are measured host results, not general memory guarantees. Changed extraction recipes invalidate that preparation output, while byte-identical derived units may retain downstream content-cache evidence under the existing cache rules. [Extractor implementation, controls and CSV](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
+For the later extractor, lazy body reading keeps preparation and inventory eager and materializes referenced real callees before consuming their contracts. Function-alias replacement originally retained an eager fallback, avoiding incomplete alias rewriting at the cost of whole-image work for that case. The current extractor resolves those aliases in the per-unit value mapper and keeps the source aliases alive for unread bodies; eager preparation/inventory retain their existing canonicalization. Supporting data aliases and text input costs focused compiler controls; restricting lazy input to easy roots would lose the demonstrated route coverage. Its approximately halved per-process RSS and faster 64-function extraction are measured host results, not general memory guarantees. Changed extraction recipes invalidate that preparation output, while byte-identical derived units may retain downstream content-cache evidence under the existing cache rules. [Extractor implementation, controls and CSV](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md).
 
 ## Decision and rule location
 
@@ -75,3 +75,11 @@ Measure missed links with small real member sets and inspect when bodies are mat
 ## Related lessons
 
 [Recursive source walks](repeated-recursive-source-closure-walks.md), [evidence-cache validity](offline-cache-validity.md), [actual retained source closure](retained-local-closure.md), [host memory kills](workspace-group-oom.md), [materializer name lookup](materializer-method-hid-body-helper.md), [result readiness](result-manifest-before-payload-completion.md).
+
+The [October31 alias extraction follow-up](../../experiments/p-compiler/lazy-function-aliases/analysis.md)
+compares direct and addressed aliases, pointer-result contracts, closures and
+text input against eager output. A synthetic selected-root control uses less
+peak RSS without changing its unit bytes; the existing split-product KVM
+control passes with an alias-bearing input module. This removes an observed
+eager path, but does not attribute or prove recovery from the separate
+full-rung SIGKILLs. Referenced bodies still materialize before contract analysis.

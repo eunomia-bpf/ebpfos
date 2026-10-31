@@ -60,3 +60,11 @@ The cache is enabled by default at `/var/tmp/ebpfos-source-cache`; `--cache` or 
 ## Conclusion
 
 The existing source command compiles function units in separate processes, caches their terminal results and demonstrates reuse across configurations. A configured rung completed end to end; focused instruction comparisons and real KVM cache controls pass. The final producer's full-network performance remains unmeasured. AUDIT-009's durable source-input fix is complete; its separate report is [durable-inputs/analysis.md](durable-inputs/analysis.md).
+
+A subsequent compiler follow-up removes the extractor's eager fallback for
+function-alias modules through the existing per-unit value mapper. Focused
+unit/host memory and split-product KVM controls pass; the
+[follow-up report](../p-compiler/lazy-function-aliases/analysis.md) retains its
+limits and the pinned producer path. It does not establish the cause or
+recovery of the filesystem/isolation SIGKILLs. The active measurement producer
+and inputs were left intact; future producer snapshots can include this change.

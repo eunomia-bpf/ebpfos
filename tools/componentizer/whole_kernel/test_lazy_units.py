@@ -2,6 +2,7 @@
 """Lazy extraction retains exact selected IR, source contracts and inventory IDs."""
 import argparse
 import csv
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -45,6 +46,10 @@ def main():
         (work/'aliases.c').write_text(SOURCE + '''
 word alias(word) __attribute__((alias("helper")));
 word alias_root(word n) { return alias(n) + helper(n); }
+word (*alias_pointer)(word) = alias;
+word alias_address_root(word n) { return alias_pointer(n); }
+struct node *pointer_alias(struct node *) __attribute__((alias("pointer_result")));
+word pointer_alias_root(struct node *p) { return pointer_alias(p)->value; }
 extern volatile word data_alias[2] __attribute__((alias("storage")));
 word data_root(word n) { return data_alias[n & 1]; }
 ''')
@@ -63,7 +68,9 @@ word data_root(word n) { return data_alias[n & 1]; }
                  ('prepare', 'source.bc', ['--prepare']),
                  ('native pointer ABI', 'source.bc', ['--native-pointer-results', '--select-function=helper,root']),
                  ('closure', 'source.bc', ['--select-function=root,recursive', '--direct-call-closure']),
-                 ('aliases', 'aliases.bc', ['--select-function=alias_root,data_root']),
+                 ('aliases', 'aliases.bc', ['--select-function=alias_root,data_root,alias_address_root,pointer_alias_root']),
+                 ('alias closure', 'aliases.bc', ['--select-function=alias_root,pointer_alias_root', '--direct-call-closure']),
+                 ('alias text', 'aliases.ll', ['--select-function=alias_root,alias_address_root']),
                  ('data aliases', 'data.bc', ['--select-function=helper,data_root']),
                  ('asm statics percpu', 'source.bc', ['--select-function=assembly_static,percpu_read']),
                  ('text', 'source.ll', ['--select-function=helper,root'])]
@@ -116,3 +123,33 @@ word data_root(word n) { return data_alias[n & 1]; }
         # establish a closed target set for the mutable callback load.
         assert root['indirect'] == '1'
         print('prepared contracts', 'PASS')
+
+        # An unrelated body must stay lazy even when the module has a callable
+        # alias. Use the existing peak-RSS diagnostic on one synthetic input;
+        # this is not a configured-image extraction or coverage measurement.
+        large = work/'alias-memory.ll'
+        lines = ['@alias = alias i64 (i64), ptr @helper',
+                 'define i64 @helper(i64 %n) { ret i64 %n }',
+                 'define i64 @root(i64 %n) { %a = call i64 @alias(i64 %n)',
+                 '%b = call i64 @helper(i64 %a)', 'ret i64 %b }',
+                 'define i64 @unrelated(i64 %n) {']
+        previous = '%n'
+        for index in range(60000):
+            name = '%v'+str(index)
+            lines.append(name+' = add i64 '+previous+', 1')
+            previous = name
+        lines.extend(['ret i64 '+previous, '}'])
+        large.write_text('\n'.join(lines)+'\n')
+        bitcode = work/'alias-memory.bc'
+        subprocess.run(['llvm-as-18', large, '-o', bitcode], check=True)
+        products, peaks = [], []
+        for lazy in (False, True):
+            dest = work/('alias-memory-'+str(lazy))
+            result = subprocess.run([tool, '--input', bitcode, '--out', dest,
+                '--select-function=root', '--lazy-input='+str(lazy).lower()],
+                capture_output=True, text=True, check=True)
+            products.append({p.name:p.read_bytes() for p in dest.iterdir()})
+            peaks.append(int(re.search(r'WK_EXTRACT_PEAK_KIB (\d+)', result.stderr)[1]))
+        assert products[0] == products[1], 'alias memory output changed'
+        assert peaks[1] < peaks[0], peaks
+        print('alias_memory eager_kib='+str(peaks[0])+' lazy_kib='+str(peaks[1]), flush=True)

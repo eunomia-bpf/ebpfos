@@ -1,0 +1,4 @@
+check,result,eager_peak_kib,lazy_peak_kib,seconds,raw,limit
+selected units and alias contracts,pass,,,,results/asm/lazy-alias-final-unit.log,Byte identity and LLVM verification; no whole-rung replay.
+synthetic selected-root RSS,pass,69716,53248,,results/asm/lazy-alias-final-unit.log,Same producer modes; not full-rung peak or SIGKILL attribution.
+split-product native/BPF KVM,pass,,,11.70,results/asm/lazy-alias-kvm,"Prepared #10 guest; normal verification and native comparison, finite input scope."

@@ -1,0 +1,20 @@
+{
+  "question": "Can modules containing callable aliases retain lazy per-function extraction while preserving selected units, contracts and execution?",
+  "motivation": "MEASURE reports recurring extractor SIGKILLs in experiments/measure/ladder/analysis.md. Cause remains unknown; the observed callable-alias eager fallback is corrected independently.",
+  "extractor": "/workspaces/asm-inputs/build/lazy-alias/units",
+  "build": "tests.toolchain.build('whole_kernel/batch_units.cpp'); tools.aot.reemit.pin into existing lane build",
+  "producer_identity": "Current shared-source LLVM18.1.3 extractor captured by the existing content-keyed tool builder; no clean source revision claimed.",
+  "unit_command": "python3 -c \"from tests.compiler.run_case import run; run('tools/componentizer/whole_kernel/test_lazy_units.py', ['--tool','/workspaces/asm-inputs/build/lazy-alias/units'])\"",
+  "unit_raw": "results/asm/lazy-alias-final-unit.log",
+  "memory_control": "One synthetic bitcode module, selected root with callable alias plus unrelated arithmetic body. Same producer eager/lazy modes; existing WK_EXTRACT_PEAK_KIB diagnostic. Entire selected manifests and bitcode compare equal.",
+  "kvm_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest -q --guest --guest-config /workspaces/asm-inputs/build/lazy-alias/guest.json tools/componentizer/whole_kernel/test_bit_count_guest.py",
+  "kvm_config": "/workspaces/asm-inputs/build/lazy-alias/guest.json",
+  "kvm_raw": "results/asm/lazy-alias-kvm",
+  "backend": "/workspaces/asm-inputs/build/bpf-codegen",
+  "backend_identity": "Existing modified upstream LLVM18.1.3 BPF target; prepared shared build.",
+  "kernel": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "kernel_identity": "Linux7.1.8+ #10 SMP PREEMPT Fri Oct30 14:56:54 UTC2026; prepared predecessor guest, not current kernel HEAD.",
+  "guest": "Real KVM, host CPU,1024MiB; existing native bit-count/split-product driver.",
+  "adoption": "Pinned candidate extractor is available for future compiler snapshots. No active producer, measurement controller, worker configuration or retained input was replaced.",
+  "limits": "No full-rung replay, memory bound, SIGKILL/OOM attribution, coverage result or general equivalence proof. Alias call/address/contract resolution has byte-identity controls; KVM executes split bit-count functions from an alias-bearing module."
+}

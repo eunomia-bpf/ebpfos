@@ -18,6 +18,7 @@ def test_bit_counts_guest(guest_arguments):
     for name in ['work', 'out', 'image', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--before', type=Path)
+    parser.add_argument('--units', type=Path)
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
@@ -33,15 +34,21 @@ def test_bit_counts_guest(guest_arguments):
             result.check_returncode()
         return result
 
-    flags = ['clang-18', '-O2', '-g', '-gdwarf-5']
-    run('source', [*flags, '-emit-llvm', '-c', here / 'bit_count_fixture.c', '-o', work / 'source.bc'])
+    flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-I'+str(here)]
+    # Keep the same native bodies, with an LLVM function alias in the input
+    # module so the split product exercises lazy alias-module extraction.
+    fixture = work/'fixture.c'
+    fixture.write_text((here/'bit_count_fixture.c').read_text()+
+        '\nunsigned int pop64_alias(unsigned long) __attribute__((alias("pop64")));\n')
+    run('source', [*flags, '-emit-llvm', '-c', fixture, '-o', work / 'source.bc'])
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
         '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
     # Compare the same backend input as a module and as streamed function
     # units; run the reconstructed split product in the existing KVM control.
     units = work/'units'
-    run('split', [build('whole_kernel/batch_units.cpp'), '--input', work/'lowered.bc',
+    extractor = args.units.resolve() if args.units else build('whole_kernel/batch_units.cpp')
+    run('split', [extractor, '--input', work/'lowered.bc',
                   '--out', units])
     with (units/'functions-0.tsv').open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
@@ -71,7 +78,7 @@ __attribute__((noinline)) unsigned long percpu(void) {
     run('forms-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
                        '-passes=p-x86-lower,verify', work/'forms.bc', '-o', work/'forms-lowered.bc'])
     forms = work/'forms-units'
-    run('forms-split', [build('whole_kernel/batch_units.cpp'), '--input', work/'forms.bc',
+    run('forms-split', [extractor, '--input', work/'forms.bc',
                         '--out', forms])
     with (forms/'functions-0.tsv').open() as stream:
         forms_rows = list(csv.DictReader(stream, delimiter='\t'))

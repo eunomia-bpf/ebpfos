@@ -119,11 +119,12 @@ static void materializeBody(Function &function) {
 
 class References : public ValueMaterializer {
   Module &unit;
+  ValueToValueMapTy &mapping;
 public:
   SmallVector<std::pair<GlobalVariable *, WeakTrackingVH>, 16> globals;
   SmallVector<std::pair<WeakTrackingVH, MDNode *>, 16> constantFormals;
   SmallVector<std::pair<Function *, WeakTrackingVH>, 16> nativeDeclarations;
-  explicit References(Module &m) : unit(m) {}
+  References(Module &m, ValueToValueMapTy &values) : unit(m), mapping(values) {}
   Value *materialize(Value *value) override {
     if (auto *f = dyn_cast<Function>(value)) {
       // Source result/prototype descriptions can depend on the real body or
@@ -230,6 +231,12 @@ public:
       return copy;
     }
     if (auto *a = dyn_cast<GlobalAlias>(value)) {
+      // Resolve callable aliases in the selected unit. Keep the source alias
+      // alive for its lazy reader instead of materializing unrelated bodies
+      // before replacing every source use. MapValue also memoizes the real
+      // function, so direct and aliased references share one declaration.
+      if (isa<Function>(a->getAliaseeObject()))
+        return MapValue(a->getAliasee(), mapping, RF_None, nullptr, this);
       // Function aliases are canonicalized before cloning; data aliases remain
       // genuine unresolved symbols for the existing component linker to bind.
       return new GlobalVariable(unit, a->getValueType(), false,
@@ -337,15 +344,6 @@ int main(int argc, char **argv) {
     errs()<<"FIELD_RANGES fields="<<ebpfos::field_ranges::analyze(*source)<<'\n';
   if (Prepare)
     errs()<<"DEFAULT_SCOPE protocol_functions="<<ebpfos::prepareDefaultScopes(*source)<<'\n';
-  // RAUW of a function alias must also update references in unread bodies.
-  // Preserve the existing eager canonicalization for such modules. Prepared
-  // image inputs have already had these aliases canonicalized.
-  if (lazy && llvm::any_of(source->aliases(), [](GlobalAlias &alias) {
-        return isa<Function>(alias.getAliaseeObject());
-      })) {
-    ExitOnError exit("cannot materialize function-alias input: ");
-    exit(source->materializeAll());
-  }
   // LTO compile units retain hundreds of thousands of unrelated type nodes.
   // Drop only debug inventories; types reachable from signatures, source
   // variables, locations and live globals remain intact.
@@ -441,9 +439,11 @@ int main(int argc, char **argv) {
   if (Prepare)
     errs() << "CONTAINER_ARGUMENT_VIEWS arguments="
            << ebpfos::markContainerArguments(*source) << '\n';
-  SmallVector<GlobalAlias *, 16> aliases;
-  for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
-  for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
+  if (!lazy) {
+    SmallVector<GlobalAlias *, 16> aliases;
+    for (GlobalAlias &a : source->aliases()) if (isa<Function>(a.getAliaseeObject())) aliases.push_back(&a);
+    for (GlobalAlias *a : aliases) { a->replaceAllUsesWith(a->getAliasee()); a->eraseFromParent(); }
+  }
   std::error_code ec = sys::fs::create_directories(Out);
   if (Prepare) {
     // Same-prototype control-flow simplification preserves the source ABI.
@@ -539,7 +539,7 @@ int main(int argc, char **argv) {
                   seen.insert(callee).second)
                 bodies.push_back(callee);
       }
-    ValueToValueMapTy mapping; References references(*unit);
+    ValueToValueMapTy mapping; References references(*unit, mapping);
     for (Function *body : bodies) {
       auto *cloned = cast<Function>(references.materialize(body));
       mapping[body] = cloned;
