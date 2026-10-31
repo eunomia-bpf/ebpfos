@@ -75,7 +75,7 @@
   "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-physical-btf",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-volatile",
   "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "scope": "Cumulative native cgroup/namespace input control only; all complete compilation/verification remains with MEASURE; no AOT4 boot before full1 accepted.",

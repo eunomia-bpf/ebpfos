@@ -34,3 +34,9 @@ SDK alias fixture retry,pass: matched SDK archive and adjacent objects,results/r
 shared fixture emitted-entry unit,pass: direct and legacy entry names use actual ELF component entry,results/rung1-minimal/physical-btf-entry-unit.log
 new fixtures before entry normalization,failed: legacy program hint not present in object; no JIT execution,results/rung1-minimal/physical-btf-kvm
 physical BTF and constant imports KVM,pass: matching native32 trusted JIT export and linked native/AOT execution,results/rung1-minimal/physical-btf-entry-kvm
+shared-header snapshot before,failed: compiler build cannot find included kernel context header,results/rung1-minimal/volatile-producer-build.log
+kernel snapshot unit before,failed: fresh and completed-cache C readers lack kernel headers,results/rung1-minimal/volatile-snapshot-before-build-unit.log
+kernel snapshot unit after,pass: C readers compile/execute; missing headers repaired and retained patches preserved,results/rung1-minimal/volatile-snapshot-unit.log
+volatile loop old pass,failed: large volatile intrinsic remains,results/rung1-minimal/volatile-producer-before-unit.log
+volatile loop refreshed pass,pass: LLVM flags host semantics and BPF emission controls,results/rung1-minimal/volatile-producer-unit.log
+volatile loop refreshed workspace KVM,pass: declared aggregate copy and ordinary moves match native memory/results,results/rung1-minimal/volatile-producer-kvm

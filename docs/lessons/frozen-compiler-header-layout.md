@@ -1472,3 +1472,11 @@ refused them. Refreshing that shared header makes the same emitted methods
 publish and execute in KVM. Keep the stale image and table-specific failure
 separate from the final execution result; a source commit label does not make
 a prepared kernel tree a clean checkout of that commit.
+
+The [October31 IMAGE volatile-pass integration](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+finds a newly shared compiler decoder under kernel/include, outside the
+tools SDK retained by older snapshots. Its missing header stops the compiler
+build before any function decision. The existing snapshot helper now retains
+the committed kernel include tree and repairs missing files in both source
+trees. A fresh/completed-cache C-reader unit preserves retained header patches;
+the repaired frozen pass then builds and passes real KVM memory comparisons.

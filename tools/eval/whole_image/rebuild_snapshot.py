@@ -54,22 +54,26 @@ def source_tree(revision, destination):
     # sources too. Keep every tracked tool asset, including future formats.
     names = [name for name in names if name.startswith('tools/') or
              Path(name).suffix in {'.h','.c','.cpp','.py','.def','.inc','.sh'}]
-    if complete:
-        # Fill omitted assets without replacing frozen or locally patched
-        # sources in an otherwise completed historical snapshot.
-        names = [name for name in names if not (
-            (destination/name).exists() or (destination/name).is_symlink())]
-    if complete and not names:
-        return
+    kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
+    kernel_git = ['git', '-C', str(ROOT / 'kernel')]
+    # Shared compiler readers include ordinary kernel headers as well as the
+    # tools SDK. Both repositories belong to this retained source snapshot.
+    kernel_names = subprocess.check_output([*kernel_git, 'ls-tree', '-r', '--name-only',
+        kernel, '--', 'include', 'tools/include', 'tools/lib/bpf', 'tools/arch'],
+        text=True).splitlines()
     destination.mkdir(parents=True, exist_ok=True)
-    data = subprocess.check_output(['git', 'archive', revision, *names])
-    with tarfile.open(fileobj=io.BytesIO(data)) as archive:
-        archive.extractall(destination, filter='data')
-    if not complete:
-        kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
-        data = subprocess.check_output(['git', '-C', str(ROOT / 'kernel'), 'archive', kernel,
-                                       'tools/include', 'tools/lib/bpf', 'tools/arch'])
-        target = destination / 'kernel'; target.mkdir(exist_ok=True)
+    for command, commit, target, assets in [
+            (['git'], revision, destination, names),
+            (kernel_git, kernel, destination/'kernel', kernel_names)]:
+        if complete:
+            # Repair missing assets in either tree without replacing retained
+            # files, including local source/header patches.
+            assets = [name for name in assets if not (
+                (target/name).exists() or (target/name).is_symlink())]
+        if not assets:
+            continue
+        target.mkdir(parents=True, exist_ok=True)
+        data = subprocess.check_output([*command, 'archive', commit, *assets])
         with tarfile.open(fileobj=io.BytesIO(data)) as archive:
             archive.extractall(target, filter='data')
     (destination / '.complete').write_text(revision + '\n')

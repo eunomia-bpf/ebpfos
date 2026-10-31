@@ -19,18 +19,30 @@ class Selection(unittest.TestCase):
                 'tools/componentizer/whole_kernel/llvm_bpf/upstream-files.txt',
                 'tools/componentizer/whole_kernel/llvm_bpf/native-abi.patch']
         files={name:(root/name).read_bytes() for name in assets}
-        def archive(names):
+        files['tools/componentizer/snapshot-reader.c'] = (
+            '#include "../../kernel/include/linux/btf_context.h"\n'
+            '#include "../../kernel/include/linux/future-shared.h"\n'
+            'int main(void){const char tag[]="context_require:task";'
+            'return btf_context_decode(tag,sizeof(tag)-1).operation!='
+            'BTF_CONTEXT_REQUIRE || FUTURE_SHARED!=1;}\n').encode()
+        kernel_files={'include/linux/btf_context.h':
+            (root/'kernel/include/linux/btf_context.h').read_bytes(),
+            'include/linux/future-shared.h':b'enum { FUTURE_SHARED=1 };\n'}
+        def archive(table,names):
             output=io.BytesIO()
             with tarfile.open(fileobj=output,mode='w') as tar:
-                for name in names:
-                    info=tarfile.TarInfo(name);info.size=len(files[name])
-                    tar.addfile(info,io.BytesIO(files[name]))
+                for name,data in table.items():
+                    if not any(name==prefix or name.startswith(prefix+'/') for prefix in names):
+                        continue
+                    info=tarfile.TarInfo(name);info.size=len(data)
+                    tar.addfile(info,io.BytesIO(data))
             return output.getvalue()
         def git(argv,**kwargs):
             if argv[1]=='ls-tree':return '\n'.join(files)+'\n'
             if argv[1]=='rev-parse':return 'b'*40+'\n'
-            if argv[1]=='archive':return archive(argv[3:])
-            if argv[1]=='-C':return archive([])
+            if argv[1]=='archive':return archive(files,argv[3:])
+            if argv[1]=='-C' and argv[3]=='ls-tree':return '\n'.join(kernel_files)+'\n'
+            if argv[1]=='-C' and argv[3]=='archive':return archive(kernel_files,argv[5:])
             raise AssertionError(argv)
         for cached in [False,True]:
             with self.subTest(cached=cached),tempfile.TemporaryDirectory() as directory:
@@ -42,8 +54,21 @@ class Selection(unittest.TestCase):
                             path=destination/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
                     driver=destination/'tools/componentizer/driver.py'
                     driver.write_bytes(driver.read_bytes()+b'\n# Retained snapshot patch.\n')
+                header=destination/'kernel/include/linux/btf_context.h'
+                if cached:
+                    header.parent.mkdir(parents=True)
+                    header.write_bytes(kernel_files['include/linux/btf_context.h']+b'\n/* retained kernel patch */\n')
                 with patch.object(snapshot.subprocess,'check_output',side_effect=git):
                     snapshot.source_tree('a'*40,destination)
+                    # Tools are now complete; only a kernel header is missing.
+                    future=destination/'kernel/include/linux/future-shared.h'
+                    if future.exists():future.unlink()
+                    snapshot.source_tree('a'*40,destination)
+                executable=destination/'reader'
+                subprocess.run(['cc',destination/'tools/componentizer/snapshot-reader.c',
+                                '-o',executable],check=True)
+                subprocess.run([executable],check=True)
+                if cached:self.assertTrue(header.read_bytes().endswith(b'/* retained kernel patch */\n'))
                 result=subprocess.run([sys.executable,destination/'tools/compiler.py',
                     'whole-kernel','build-native-backend'],capture_output=True,text=True)
                 self.assertEqual(result.returncode,2,result.stderr)

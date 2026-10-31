@@ -118,5 +118,25 @@
     "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
     "test_harness_note": "Shared fixture now reads each object component entry through read_entry_program rather than a legacy hint. Initial SDK alias unit required static objects beside the archive; corrected retry uses the same matched SDK build, with remaining passing units retained.",
     "scope": "Frozen packager integration only; no full source compilation, image rebuild or coverage. Physical records grant no recovered C pointee contract; trusted fixture export and linked native/AOT execution pass. Constant-import fixture exercises a folded read, not dynamic pool access. Prior startup boot receipts retain the c386 packager."
+  },
+  "volatile_memory_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-volatile",
+    "memory_pass_source_revision": "359006ef581c7b3e5d0928d85000e9d1e5d6a12e",
+    "memory_pass_sha256": "66cb02217239c3bca4b73090a5c309185ec85114918de341f59822e05902caf4",
+    "other_frontend_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "backend_source_revision": "c3866fa6f078d3d03b67b5f604171c5ede4e029e",
+    "packager_source_revision": "f2841798fc9127a3ce335f4bfbd018916793d1de",
+    "build_inputs": "results/rung1-minimal/volatile-producer-build-inputs.json",
+    "build_before": "results/rung1-minimal/volatile-producer-build.log",
+    "build": "results/rung1-minimal/volatile-producer-build-fixed.log",
+    "snapshot_before_unit": "results/rung1-minimal/volatile-snapshot-before-build-unit.log",
+    "snapshot_unit": "results/rung1-minimal/volatile-snapshot-unit.log",
+    "pass_before_unit": "results/rung1-minimal/volatile-producer-before-unit.log",
+    "pass_unit": "results/rung1-minimal/volatile-producer-unit.log",
+    "kvm": "results/rung1-minimal/volatile-producer-kvm",
+    "kvm_status": "results/rung1-minimal/volatile-producer-kvm-status.json",
+    "guest_image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+    "module_sdk": "/workspaces/asmjit-inputs/build",
+    "scope": "Only memory.so is rebuilt; other frozen artifacts reused. Compiler tests cover volatile flags, ordinary neighbors and host semantics. Real retained compiler guest compares actual declared-object volatile C aggregate memcpy and existing ordinary moves. No MMIO, dedicated volatile memset/memmove KVM, configured image or coverage claim. Earlier startup image producers unchanged."
   }
 }

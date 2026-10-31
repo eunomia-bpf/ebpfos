@@ -77,7 +77,7 @@
     "raw_capture": "results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log",
     "raw_kvm": "results/rung1-minimal/rung2-unix-kvm"
   },
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-physical-btf",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-volatile",
   "census": "/var/tmp/IMAGE/network-dynamic-matched-compiled",
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",

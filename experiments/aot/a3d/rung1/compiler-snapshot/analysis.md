@@ -107,6 +107,31 @@ records supply no recovered C pointee contract; the constant read folds in
 LLVM, so this control supplies no dynamic-pool claim. This refresh rebuilds
 no kernel image and runs no configured source population.
 
+The published volatile-memory rule in `359006ef58` is integrated by rebuilding
+only the existing memory-loop pass. Other frontend modules, the backend and
+packager are reused under the separate `compiler-20261031-volatile` profile.
+The earlier pass leaves a large volatile intrinsic in the focused unit.
+The refreshed pass preserves volatile accesses and ordinary neighbors, passes
+host byte-semantics controls and emits BPF through the existing compiler path.
+
+This build first reveals a snapshot omission: shared compiler readers now
+include a freestanding header under `kernel/include`, while the snapshot
+retains only the tools SDK. The compiler build cannot find that header; no
+source-function verdict is supplied. The shared snapshot helper now retains
+the committed ordinary kernel include tree alongside its SDK, using one
+archive loop for both repositories. Completed caches repair missing files
+in either tree without overwriting retained source/header patches. The
+extended existing unit compiles and executes a real C context reader from
+fresh and repaired snapshots, including a missing-header-only retry.
+
+The new workspace memory pass also passes actual KVM execution on the retained
+compiler guest and its matching module SDK. The source declares the aggregate
+objects and initializes the complete input allocation. Volatile C aggregate
+copy and the existing ordinary overlap moves match native memory and returned
+results. This is ordinary-RAM trusted execution; volatile memset/memmove have
+host/IR controls rather than dedicated KVM cases, and no MMIO claim is made.
+No configured source population or image is rebuilt for this pass integration.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -136,6 +161,10 @@ no kernel image and runs no configured source population.
 | Updated packager source/import units | Pass with the matched SDK fixture correction recorded separately | `results/rung1-minimal/physical-btf-unit.log`, `physical-btf-sdk-unit.log` |
 | Shared fixture entry selection | Direct and legacy units pass; prior missing-entry failure retained | `results/rung1-minimal/physical-btf-entry-unit.log`, `physical-btf-kvm` |
 | Updated frozen packager on native32 KVM | Physical BTF/native-call and constant-import export/link/native-AOT execution pass | `results/rung1-minimal/physical-btf-entry-kvm` |
+| Snapshot without ordinary kernel headers | Build and C-reader unit reproduce missing headers | `results/rung1-minimal/volatile-producer-build.log`, `volatile-snapshot-before-build-unit.log` |
+| Snapshot header repair | Fresh/completed-cache readers execute and retained patches survive | `results/rung1-minimal/volatile-snapshot-unit.log` |
+| Refreshed volatile-memory pass | Compiler flags, host semantics and BPF emission pass | `results/rung1-minimal/volatile-producer-unit.log` |
+| Refreshed memory pass in KVM | Declared volatile aggregate copy and ordinary moves match native | `results/rung1-minimal/volatile-producer-kvm` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported
