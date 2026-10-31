@@ -47,6 +47,8 @@ Source files come from the shared working checkout, not a clean source cohort.
 | Same controls with real Git in KVM | Pass | `publication-draft-merge-kvm-retry/integration/tests.log.gz` |
 | Actual shared role-table conflict | Refused before any automatic working-file update | `module-extraction-isolation-integrate-draft-merge.log` |
 | Explicit role-table resolution and subsequent integration | Pass; pending drafts remain uncommitted | `module-extraction-isolation-role-resolution.log` |
+| Reconciled existing dirty-divergence publication test and related controls | Pass; histories and draft layers retained, drafts excluded from pushed content | `publication-dirty-divergence-reconciliation-unit.log` |
+| Reconciled divergence case plus genuine-conflict controls with real Git in KVM | Pass | `publication-dirty-divergence-reconciliation-kvm/integration/tests.log.gz` |
 
 [results.csv](results.csv) preserves the verdicts. The first baseline command
 used a Python without pytest; its corrected virtual-environment invocation
@@ -63,6 +65,24 @@ document delta supplies the resolved base; the helper then completes the
 integration. The temporary incoming-resolution staging is removed afterward,
 leaving the original foreign drafts uncommitted. Incoming clean files are
 refreshed as part of the existing helper, not by moving only HEAD and index.
+
+TEST's later focused run found a stale negative expectation in the existing
+`PublicationGitTests` divergence case. TEST supplied baseline attribution:
+the case also failed with `publication.py` from `258f63913f^`, and passed with
+the version preceding AUDIT's `ea3520f674` worktree-aware integration change.
+That change permits non-conflicting dirty divergence; no unsafe merge was
+reproduced. These are TEST's supplied baseline results, not new baseline runs
+by COMPILER. Its raw focused log is
+`/workspaces/.agent-state/full-test/20261031T182613Z.log`; attribution timestamps
+are retained in the configuration.
+
+The existing case now checks successful publication, ancestry of both the
+local verified step and the incoming commit, retention of staged and unstaged
+drafts, exclusion of those drafts from the remote commit, and completion of
+the pending receipt. This replaces the stale case without adding a unit item
+or changing production code. The requested related host suite passes. The
+reconciled case and existing true staged/unstaged conflict controls also pass
+with real Git in the same prepared KVM setup.
 
 ## Limits
 
@@ -86,7 +106,7 @@ stop without changing the checkout. Focused host controls and the same real
 Git operations in KVM pass, and explicit resolution of the actual role-table
 conflict allows the pending compiler change to proceed toward publication.
 
-After publication, the completed generated KVM work/staging directories were
+After the initial publication, its generated KVM work/staging directories were
 retired. Recorded commands recreate them; producers, configuration, canonical
 inputs and all raw results remain. The receipt is
 `results/asm/compiler-publication-workspace-retirement.json`. This changes no

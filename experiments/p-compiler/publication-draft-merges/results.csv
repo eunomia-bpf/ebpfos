@@ -6,3 +6,6 @@ actual role-table conflict,refused then resolved,results/asm/module-extraction-i
 initial baseline Python,setup failure,results/asm/publication-draft-merge-before.log,System Python lacks pytest; no integration controls executed.
 initial guest Python,setup failure,results/asm/publication-draft-merge-kvm.log,Wrong Python executable; guest boots but no Git controls execute.
 published test workspace retirement,retired,results/asm/compiler-publication-workspace-retirement.json,"Generated scratch only; configuration, producers and all raw retained; no new execution claim."
+TEST stale-expectation handoff,reconciled,/workspaces/.agent-state/full-test/20261031T182613Z.log,Supplied baseline attribution identifies old refusal expectation; no unsafe merge reproduced.
+requested focused publication suite,pass,results/asm/publication-dirty-divergence-reconciliation-unit.log,Existing case replaced; production code unchanged; no new unit item.
+reconciled divergence and genuine conflicts in KVM,pass,results/asm/publication-dirty-divergence-reconciliation-kvm,Real Git publication preserves both histories and local draft layers; true staged/unstaged conflicts still refuse.

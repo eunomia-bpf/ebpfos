@@ -31,5 +31,44 @@
   "actual_conflict_resolution": "The role table had incoming TEST/AOTDEMO additions adjacent to pending UNITS/AUDIT removals. Added only exact incoming role rows to the working draft, staged only the incoming committed document delta, and retried the existing integration helper. Removed only that temporary incoming-resolution staged delta afterward; all original foreign drafts remain uncommitted. No stash, reset, branch, worktree or ref/index-only integration.",
   "initial_setup_failures": "Baseline diagnostic initially used Python without pytest installed; corrected venv invocation reproduces old-helper failure. First KVM launch named python3.11 but retained archive contains python3.12; no Git tests executed in that attempt. Corrected KVM run passes. All raw logs retained.",
   "limits": "KVM validates the real Git procedure, not a compiler/JIT/kernel functionality change. True conflicts still require explicit resolution. This does not identify whether an existing dirty draft was intentional or stale, prove crash atomicity across filesystem failures, or protect against writers ignoring the shared index lock.",
-  "artifact_retirement": "After report/extract publication, generated KVM work/staging directories were retired. Recorded commands recreate them. Producers, setup/config JSON, canonical kernel/runtime and all raw results remain. Receipt: results/asm/compiler-publication-workspace-retirement.json."
+  "artifact_retirement": "After initial report/extract publication, generated KVM work/staging directories were retired. Recorded commands recreate them. Producers, setup/config JSON, canonical kernel/runtime and all raw results remain. Receipt: results/asm/compiler-publication-workspace-retirement.json.",
+  "test_expectation_reconciliation": {
+    "request": "TEST focused failure handoff,2026-10-31 18:26UTC; module ownership assigned to active COMPILER.",
+    "old_case": "tools/eval/whole_image/test_publication_git.py::PublicationGitTests::test_dirty_divergence_keeps_pending_receipt_and_remote",
+    "replacement_case": "tools/eval/whole_image/test_publication_git.py::PublicationGitTests::test_dirty_divergence_integrates_remote_and_preserves_drafts",
+    "test_supplied_attribution": {
+      "focused": "/workspaces/.agent-state/full-test/20261031T182613Z.log",
+      "baseline_timestamps": [
+        "20261031T182710Z",
+        "20261031T182732Z"
+      ],
+      "also_fails": "258f63913f^",
+      "passes": "ea3520f674^",
+      "scope": "TEST supplied baseline attribution; COMPILER did not repeat those baseline runs."
+    },
+    "host_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tools/eval/whole_image/test_publication.py tools/eval/whole_image/test_publication_git.py tools/eval/whole_image/test_owned_rows.py",
+    "host_raw": "results/asm/publication-dirty-divergence-reconciliation-unit.log",
+    "guest_setup": {
+      "files": {
+        "python-runtime.tar.gz": "/workspaces/v-inputs/component-epoch-20261028/python-runtime.tar.gz",
+        "repo/tools/eval/whole_image/publication.py": "/workspaces/repository/tools/eval/whole_image/publication.py",
+        "repo/tools/eval/whole_image/owned_rows.py": "/workspaces/repository/tools/eval/whole_image/owned_rows.py",
+        "repo/tools/eval/whole_image/test_publication.py": "/workspaces/repository/tools/eval/whole_image/test_publication.py",
+        "usr/bin/git": "/usr/bin/git",
+        "usr/bin/git-upload-pack": "/usr/bin/git-upload-pack",
+        "usr/bin/git-receive-pack": "/usr/bin/git-receive-pack",
+        "lib/x86_64-linux-gnu/libpcre2-8.so.0": "/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+        "lib/x86_64-linux-gnu/libz.so.1": "/lib/x86_64-linux-gnu/libz.so.1",
+        "lib/x86_64-linux-gnu/libc.so.6": "/lib/x86_64-linux-gnu/libc.so.6",
+        "lib64/ld-linux-x86-64.so.2": "/lib64/ld-linux-x86-64.so.2",
+        "repo/tools/eval/whole_image/test_publication_git.py": "/workspaces/repository/tools/eval/whole_image/test_publication_git.py"
+      },
+      "launch": "/bin/busybox tar -xzf /python-runtime.tar.gz -C /\n/bin/busybox ln -s /bin/busybox /bin/sh\nexport PATH=/usr/bin:/bin\nexport HOME=/tmp\nexport GIT_CONFIG_NOSYSTEM=1\nexport PYTHONPATH=/repo:/repo/tools/eval/whole_image\ncd /repo\n/usr/bin/python3.12 -m unittest -v test_publication.UpstreamIntegration test_publication_git.PublicationGitTests.test_dirty_divergence_integrates_remote_and_preserves_drafts > /output/tests.log 2>&1\necho $? > /output/rc\n",
+      "kernel": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+      "memory_mib": 2048,
+      "cpus": 4
+    },
+    "kvm_raw": "results/asm/publication-dirty-divergence-reconciliation-kvm",
+    "scope": "Existing test replaced, no new unit item or production behavior. Real Git in KVM checks publication of both histories, preserved draft layers, drafts excluded from remote, receipt completion, and existing genuine conflict refusal. No compiler/JIT/kernel functionality claim."
+  }
 }

@@ -9,6 +9,10 @@ files change; real conflicts still leave HEAD, index and drafts untouched.
 Existing host controls and the same controls with real Git in KVM pass. The
 actual role-table conflict still needed an explicit resolution retaining
 incoming roles and pending removals; the helper does not guess that intent.
+TEST subsequently found an older negative publication test still expecting
+non-conflicting dirty divergence to refuse. The existing case now checks
+successful integration, both retained histories, uncommitted draft layers and
+receipt completion; genuine conflict controls still reject on host and in KVM.
 
 The [October31 AUDIT-011 repair](../../experiments/audit/audit-011/analysis.md) identifies a later lane merge that moved HEAD and replaced its index but deliberately left working files unchanged. Coordinator commits created with a private index did not touch the checkout; the later lane integration left clean rule/design files at old versions. The existing publication path now refreshes clean files with Git's worktree-aware tree update while preserving staged and unstaged drafts. Fast-forward, divergent-history and real dirty-overlap controls pass on the host and with actual Git in KVM. Existing dirty files remain with their owners; the repair does not guess which old draft is stale.
 

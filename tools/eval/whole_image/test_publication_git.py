@@ -58,7 +58,7 @@ class PublicationGitTests(unittest.TestCase):
             self.assertEqual(self.git(root, 'ls-files', '--stage', '-z'), before_index)
             self.assertNotIn('committed', json.loads(path.read_text()))
 
-    def test_dirty_divergence_keeps_pending_receipt_and_remote(self):
+    def test_dirty_divergence_integrates_remote_and_preserves_drafts(self):
         with tempfile.TemporaryDirectory(prefix='wk-pull-diverged-') as directory:
             root = self.repository(directory)
             other = Path(directory)/'other'
@@ -71,13 +71,21 @@ class PublicationGitTests(unittest.TestCase):
             self.git(other, 'push', 'origin', 'main')
             upstream = self.git(other, 'rev-parse', 'HEAD')
             path, state = self.pending(root)
-            (root/'foreign').write_text('foreign work\n')
-            before = path.read_bytes()
-            with self.assertRaises(RuntimeError):
-                publication._push(root, path, state, time.time())
-            self.assertEqual(path.read_bytes(), before)
-            self.assertEqual((root/'foreign').read_text(), 'foreign work\n')
-            self.assertEqual(self.git(root, 'rev-parse', 'origin/main'), upstream)
+            original = state['committed']['commit']
+            (root/'foreign').write_text('staged foreign\n')
+            self.git(root, 'add', '--', 'foreign')
+            (root/'foreign').write_text('unstaged foreign\n')
+            self.assertEqual(publication._push(root, path, state, time.time()), original)
+            published = self.git(root, 'rev-parse', 'origin/main')
+            self.assertEqual(self.git(root, 'rev-parse', 'HEAD'), published)
+            self.git(root, 'merge-base', '--is-ancestor', upstream.decode().strip(), 'origin/main')
+            self.git(root, 'merge-base', '--is-ancestor', original, 'origin/main')
+            self.assertEqual((root/'upstream').read_text(), 'other lane\n')
+            self.assertEqual((root/'foreign').read_text(), 'unstaged foreign\n')
+            self.assertEqual(self.git(root, 'show', ':foreign'), b'staged foreign\n')
+            self.assertEqual(self.git(root, 'show', 'origin/main:foreign'), b'original\n')
+            self.assertEqual(self.git(root, 'show', 'origin/main:evidence.csv'), b'count\n1\n')
+            self.assertNotIn('committed', json.loads(path.read_text()))
 
     def test_clean_rebase_updates_receipt_commit_before_push(self):
         with tempfile.TemporaryDirectory(prefix='wk-pull-rebased-') as directory:
