@@ -647,5 +647,23 @@
     "unit": "results/section/batch-pool-labels-unit-pass.log",
     "kvm": "results/section/batch-pool-labels-kvm",
     "limits": "The focused guest proves JIT export, correct data binding, final link and native/AOT execution comparison after relabeling. Full-image recollection reuses the completed unchanged guest output; it does not claim another admission run."
+  },
+  "pic_exporter_integration": {
+    "cause": "The target source objects already carried aot:pic, but the retained export guest lacked the existing upstream IMAGE PIC JIT change. Startup C then materialized virtual global addresses during physical boot.",
+    "existing_kernel_fix": "d3a60bf5c431110e70ac1366fad6ef91e486ccc9",
+    "existing_compiler_fix": "3022ea4260696efe215e57e88582ad9f0ca9a414; 1c3a55bbecf6ceff29f645be2fa7679f6ab9ee9c",
+    "guest_build": "results/section/pic-exporter-guest-build.log",
+    "target_cohort": "Original native object, oracle images and source IR retained. The same build directory rebuilds only the separate export guest, then restores target native files. No target source recompilation or parallel JIT implementation.",
+    "class": "Every current BPF compiler object carrying the original source PIC property; unchanged actual non-PIC exports stay in the full manifest. This selects the emitter repair class, not an admission set.",
+    "class_record": "results/section/pic-source-class.log",
+    "package": "results/section/pic-source-package.log",
+    "unit": "results/section/pic-packaging-current-unit.log",
+    "kvm_export": "results/section/pic-source-export",
+    "relocations": "results/section/pic-source-relocations.log",
+    "before_boot": "results/section/full-boot-dynamic-callee",
+    "diagnostic_trace": "results/section/early-boot-pic-trace",
+    "trace_limit": "The raw trace contains reset state but does not identify the exact fault instruction. The emitted absolute-address discrepancy is visible in early-boot-current-disassembly.log.",
+    "full_link": "results/section/full-link-pic-source.log",
+    "capture_inputs": "Complete current paginated preparation rows plus refreshed PIC rows, using the existing shared read_tiers/write_tiers and capture binder."
   }
 }
