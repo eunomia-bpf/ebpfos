@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "derived_resource_flow.h"
+#include "../binding_domains.h"
 #include <llvm/Support/JSON.h>
 #include <functional>
 namespace ebpfos::contexts {
@@ -649,14 +650,14 @@ public:
    }
   }
   std::map<std::string,std::vector<ResourceStorage>> interrupts;
-  for(size_t i=0;i<functions.size();i++)if(functions[i].contexts&(4U|8U))
+  for(size_t i=0;i<functions.size();i++)if(functions[i].contexts&(binding_domains::contextKind("hardirq")|binding_domains::contextKind("nmi")))
    for(auto &[token,expression]:observed[i])if(resourceKind(expression)=="spin") {
     auto storage=resourceStorage(expression,functions[i].unit);
     if(llvm::StringRef(storage.root).starts_with("global:"))interrupts[storage.root].push_back(std::move(storage));
    }
   for(size_t i=0;i<functions.size();i++)for(auto &[token,expression]:summaries[i].expressions)
    if(resourceKind(expression)=="spin") {
-    if(functions[i].contexts&(4U|8U)){summaries[i].irqShared.insert(token);continue;}
+    if(functions[i].contexts&(binding_domains::contextKind("hardirq")|binding_domains::contextKind("nmi"))){summaries[i].irqShared.insert(token);continue;}
     auto storage=resourceStorage(expression,functions[i].unit);
     auto found=interrupts.find(storage.root);if(found==interrupts.end())continue;
     for(auto &other:found->second)if(resourceStorageMayOverlap(storage,other)) {

@@ -446,13 +446,15 @@ public:
   }
   TraverseStmt(f->getBody());
  }
+ bool trackableValue(const VarDecl *v,const std::set<const VarDecl *> &invalid)const {
+  return !v->getType().isVolatileQualified() && !v->hasAttr<AsmLabelAttr>() && !invalid.count(v);
+ }
  J::Array scalarVariables()const {
   J::Array variables;
   for(auto *v:scalars) {
    auto *reference=DeclRefExpr::Create(context,NestedNameSpecifierLoc(),SourceLocation(),const_cast<VarDecl *>(v),false,
      v->getLocation(),v->getType(),VK_LValue);
-   bool trackable=!v->hasGlobalStorage() && !v->getType().isVolatileQualified() &&
-    !v->hasAttr<AsmLabelAttr>() && !scalarUnsafe.count(v);
+   bool trackable=!v->hasGlobalStorage() && trackableValue(v,scalarUnsafe);
    variables.push_back(J::Object{{"value",value(context,reference,owner)},
     {"trackable",trackable && !scalarAddresses.count(v)},
     {"address_trackable",trackable && scalarAddresses.count(v) && !v->getType().isConstQualified()}});
@@ -461,7 +463,7 @@ public:
  }
  bool stableCandidate(const VarDecl *v)const {
   return v->getDeclContext()==owner && v->getType()->isPointerType() &&
-   !v->getType().isVolatileQualified() && !v->hasAttr<AsmLabelAttr>() && !unsafe.count(v);
+   trackableValue(v,unsafe);
  }
  bool stableParameter(const VarDecl *v)const {
   return stableCandidate(v) && !v->hasAttr<CleanupAttr>() && !pointerAddresses.count(v);

@@ -1,0 +1,5 @@
+id,check,result,evidence
+REVIEW-020,shared context closure and interrupt-sharing classification,pass,results/review-asm/source-final.log
+REVIEW-029,source scalar and pointer flag/resource obligations,pass,results/review-asm/source-final.log
+REVIEW-020,interrupt-shared resources in real KVM,pass,results/review-asm/kvm-final.log
+REVIEW-029,source flag-read certificates in real KVM,pass,results/review-asm/kvm-final.log

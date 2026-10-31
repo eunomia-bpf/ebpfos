@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Shared context closure for configured source and LLVM binding discovery.
+#include "binding_domains.h"
 #include "llvm/Support/JSON.h"
 #include <deque>
 #include <map>
@@ -9,13 +10,6 @@
 #include <vector>
 namespace ebpfos::binding_domains {
 using namespace llvm;
-inline constexpr const char *sourceKinds[]={"task","softirq","hardirq","nmi","boot"};
-inline constexpr unsigned sourceKindCount=sizeof(sourceKinds)/sizeof(*sourceKinds);
-inline constexpr unsigned allSourceContextStates=(1U<<(sourceKindCount*2))-1;
-inline unsigned contextKind(StringRef name) {
- for(unsigned k=0;k<sourceKindCount;k++)if(name==sourceKinds[k])return 1U<<k;
- return 0;
-}
 // A source domain is a product of execution kind and recorded sleepability.
 // Keeping pairs prevents a join from inventing kind/permission combinations.
 inline unsigned sourceContextKinds(unsigned states) {
