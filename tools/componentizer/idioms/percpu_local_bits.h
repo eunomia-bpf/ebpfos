@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "percpu_effects.h"
 #include "../plan/asm_lifter.h"
 #include "../plan/koperation_binding.h"
@@ -25,9 +26,7 @@ inline bool lowerLocalBits(llvm::CallBase &call) {
     if (constraint.isMultipleAlternative) return false;
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes[0] != "{memory}" && constraint.Codes[0] != "{flags}" &&
-           constraint.Codes[0] != "{cc}" && constraint.Codes[0] != "{dirflag}" &&
-           constraint.Codes[0] != "{fpsr}")) return false;
+          !ebpfos::asmPseudoClobber(constraint.Codes[0])) return false;
       continue;
     }
     if (constraint.Type == InlineAsm::isOutput && !constraint.isIndirect) {

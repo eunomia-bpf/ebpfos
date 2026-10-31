@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_barrier.h"
 #include "asm_function_lifter.h"
 
 namespace asm_lifter {
@@ -61,7 +62,7 @@ struct InlineBindings {
       if (constraint.Type==InlineAsm::isClobber) {
         for (StringRef code:constraint.Codes) {
           if (code=="{memory}") memoryClobber=true;
-          else if (code!="{dirflag}" && code!="{fpsr}" && code!="{flags}" && code!="{cc}" && !fixed(code))
+          else if ((!ebpfos::asmPseudoClobber(code) || code == "{memory}") && !fixed(code))
             return fail(Twine("unsupported clobber ")+code);
         }
         continue;

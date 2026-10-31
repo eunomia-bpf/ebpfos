@@ -284,21 +284,22 @@ inline J::Array assemblyEvents(ASTContext &c,const AsmStmt *assembly,const Funct
   }
   // Use the lowering pass's MC decoder, not assembly spelling. Source
   // operands, branches or nonstandard clobbers remain explicit obligations.
-  bool irqShape=gnu->isVolatile() && !gnu->getNumInputs() && !gnu->getNumOutputs() &&
-    !gnu->isAsmGoto() && c.getTargetInfo().getTriple().isX86();
+  AssemblyShape shape;
+  shape.sideEffects=gnu->isVolatile();shape.branch=gnu->isAsmGoto();
+  shape.inputs=gnu->getNumInputs();shape.outputs=gnu->getNumOutputs();
+  shape.x86=c.getTargetInfo().getTriple().isX86();
+  shape.x86_64=c.getTargetInfo().getTriple().getArch()==llvm::Triple::x86_64;
   for(unsigned i=0;i<gnu->getNumClobbers();i++)
-   irqShape &= gnu->getClobber(i)=="memory" || gnu->getClobber(i)=="cc";
-  if(irqShape)if(auto state=asm_lifter::irqState(gnu->generateAsmString(c)))
+   shape.pseudoClobbers &= asmPseudoClobber(gnu->getClobber(i));
+  if(irqStateShape(shape))if(auto state=asm_lifter::irqState(gnu->generateAsmString(c)))
    event["irq_effect"]=*state?"disable_irq":"enable_irq";
-  bool snapshot=gnu->isVolatile() && !gnu->getNumInputs() && gnu->getNumOutputs()==1 &&
-   !gnu->isAsmGoto() && c.getTargetInfo().getTriple().getArch()==llvm::Triple::x86_64;
-  for(unsigned i=0;i<gnu->getNumClobbers();i++)
-   snapshot &= gnu->getClobber(i)=="memory" || gnu->getClobber(i)=="cc";
-  if(snapshot) {
-   auto constraint=gnu->getOutputConstraint(0);auto t=gnu->getOutputExpr(0)->getType();
-   snapshot=(constraint=="=r" || constraint=="=q" || constraint=="=er") &&
-     t->isIntegerType() && c.getTypeSize(t)==64 && asm_lifter::flagsSnapshot(gnu->generateAsmString(c));
+  if(shape.outputs==1) {
+   shape.outputConstraint=gnu->getOutputConstraint(0).drop_front().str();
+   auto t=gnu->getOutputExpr(0)->getType();shape.integerOutput=t->isIntegerType();
+   if(shape.integerOutput)shape.outputBits=c.getTypeSize(t);
+   shape.directOperands=gnu->getOutputConstraint(0).starts_with("=");
   }
+  bool snapshot=flagsSnapshotShape(shape) && asm_lifter::flagsSnapshot(gnu->generateAsmString(c));
   // Snapshotting RFLAGS does not disable IRQs or acquire a saved-state token.
   // Its output is still a real source write, recorded below for F7.
   if(snapshot) {preserved=true;event["irq_effect"]="read_flags";}

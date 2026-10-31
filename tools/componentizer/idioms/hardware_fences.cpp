@@ -41,8 +41,7 @@ bool fullBarrierAssembly(const InlineAsm &assembly) {
     if (constraint.Type != InlineAsm::isClobber || constraint.isIndirect ||
         constraint.isMultipleAlternative || constraint.Codes.size() != 1) return false;
     StringRef code = constraint.Codes.front();
-    if (code != "{memory}" && code != "{cc}" && code != "{flags}" &&
-        code != "{dirflag}" && code != "{fpsr}") return false;
+    if (!ebpfos::asmPseudoClobber(code)) return false;
     memory |= code == "{memory}";
   }
   if (!memory) return false;

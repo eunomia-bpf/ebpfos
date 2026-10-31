@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"
 
 namespace x86_effects {
@@ -30,8 +31,7 @@ inline llvm::CallInst *currentCpuOffset(llvm::Value *value, llvm::Module &module
     if (constraint.Type == InlineAsm::isClobber) {
       // No memory barrier or observable flag/implicit register effects are
       // discarded when the last offset use disappears.
-      if (code != "{dirflag}" && code != "{fpsr}" && code != "{flags}" &&
-          code != "{cc}") return nullptr;
+      if (!ebpfos::asmPseudoClobber(code) || code == "{memory}") return nullptr;
       continue;
     }
     asm_lifter::BoundOperand operand;

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
@@ -26,8 +27,7 @@ inline void markNativeSequenceInputs(llvm::Module &module) {
           if (!code.starts_with("{") || !code.ends_with("}")) continue;
           StringRef name = code.drop_front().drop_back();
           if (constraint.Type == InlineAsm::isClobber &&
-              (name == "memory" || name == "flags" || name == "cc" ||
-               name == "dirflag" || name == "fpsr"))
+              asmPseudoClobber(name))
             continue;
           unsigned number;
           StringRef numeric = name;

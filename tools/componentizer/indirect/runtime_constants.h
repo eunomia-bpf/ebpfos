@@ -52,10 +52,8 @@ static bool lower(CallInst *call) {
         operands.push_back({"$" + std::to_string(constant->getSExtValue()), "", value});
       }
     } else {
-      unsigned clobber = i - (shift ? 2 : 3);
-      const char *names[] = {"{dirflag}", "{fpsr}", "{flags}"};
-      if (constraint.Type != InlineAsm::isClobber || clobber >= 3 ||
-          code != names[clobber]) return false;
+      if (constraint.Type != InlineAsm::isClobber ||
+          !ebpfos::asmPseudoClobber(code) || code == "{memory}") return false;
     }
   }
   if (input != call->arg_size()) return false;

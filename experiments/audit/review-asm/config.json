@@ -1,0 +1,9 @@
+{
+  "ids": ["REVIEW-015", "REVIEW-026", "REVIEW-028"],
+  "shared_module": "tools/componentizer/plan/asm_barrier.h",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "guest_memory_mib": 2048,
+  "host_checks": ["test_asm_irq_regions.main", "test_asm_irq_koperations.main", "runtime/tests/test_derived_source_obligations.py focused source controls"],
+  "kvm_checks": ["runtime/tests/test_context_contract_kvm.py focused IRQ controls", "actual opt-18 with rebuilt x86 IR pass"],
+  "raw": ["results/review-asm", "results/review-shared"]
+}

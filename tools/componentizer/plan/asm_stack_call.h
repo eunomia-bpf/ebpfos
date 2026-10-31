@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_barrier.h"
 #include "asm_lifter.h"
 #include "../native_set/call_witness.h"
 namespace asm_lifter {
@@ -22,8 +23,7 @@ static bool stackCallTarget(CallInst *call, std::string &target) {
       if (constraint.Type != (i ? InlineAsm::isInput : InlineAsm::isOutput) ||
           (code != "{rsp}" && code != "{sp}" && !(i && code == "0"))) return false;
     } else if (constraint.Type != InlineAsm::isClobber ||
-               (code != "{flags}" && code != "{cc}" && code != "{memory}" &&
-                code != "{dirflag}" && code != "{fpsr}")) return false;
+               !ebpfos::asmPseudoClobber(code)) return false;
   }
   if (!llvm::any_of(constraints, [](const auto &constraint) {
         return constraint.Type == InlineAsm::isClobber &&

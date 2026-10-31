@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Lift x86 unsigned pointer/word clipping without inventing memory provenance.
+#include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -24,8 +25,7 @@ bool liftClamp(CallInst &call) {
         constraint.Codes.size() != 1) return false;
     StringRef code = constraint.Codes.front();
     if (constraint.Type == InlineAsm::isClobber) {
-      if (code != "{dirflag}" && code != "{fpsr}" && code != "{flags}" &&
-          code != "{cc}") return false;
+      if ((!ebpfos::asmPseudoClobber(code) || code == "{memory}")) return false;
       continue;
     }
     asm_lifter::BoundOperand bound;

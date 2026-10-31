@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_barrier.h"
 
 #include "../idioms/x86_locked_effects.h"
 #include "../idioms/x86_local_effects.h"
@@ -155,10 +156,7 @@ static bool bindOperands(const InlineAsm &assembly, CallBase &call,
   for (const auto &constraint : constraints) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}"))
+          (!ebpfos::asmPseudoClobber(constraint.Codes.front()) || constraint.Codes.front() == "{memory}"))
         return false;
       continue;
     }
@@ -711,10 +709,7 @@ static bool liftWideMultiply(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}"))
+          (!ebpfos::asmPseudoClobber(constraint.Codes.front()) || constraint.Codes.front() == "{memory}"))
         return false;
       continue;
     }
@@ -808,10 +803,7 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}")) return false;
+          (!ebpfos::asmPseudoClobber(constraint.Codes.front()) || constraint.Codes.front() == "{memory}")) return false;
       continue;
     }
     if (constraint.isIndirect || constraint.isMultipleAlternative ||
@@ -976,11 +968,7 @@ static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{cc}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -1204,11 +1192,7 @@ static bool liftXadd(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{cc}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -1393,11 +1377,7 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{cc}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -1549,11 +1529,7 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -1814,11 +1790,7 @@ static bool liftMemoryMove(CallBase *call, InlineAsm *assembly,
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -2001,11 +1973,7 @@ static std::optional<CpuMemoryRead> cpuMemoryRead(CallBase *call, InlineAsm *ass
   for (const auto &constraint : assembly->ParseConstraints()) {
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}"))
+          !ebpfos::asmPseudoClobber(constraint.Codes.front()))
         return {};
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
@@ -2114,11 +2082,7 @@ static bool liftMemoryBitTest(CallBase *call, InlineAsm *assembly,
     if (constraint.isMultipleAlternative || constraint.Codes.empty()) return false;
     if (constraint.Type == InlineAsm::isClobber) {
       if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}" &&
-           constraint.Codes.front() != "{cc}")) return false;
+          !ebpfos::asmPseudoClobber(constraint.Codes.front())) return false;
       memoryClobber |= constraint.Codes.front() == "{memory}";
       continue;
     }
@@ -2218,8 +2182,7 @@ static bool liftPause(CallBase *call, InlineAsm *assembly) {
     if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
       return false;
     StringRef code = canonicalFlagConstraint(constraint.Codes.front());
-    if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
-        code != "{flags}" && code != "{cc}") return false;
+    if (!ebpfos::asmPseudoClobber(code)) return false;
   }
   std::string expanded;
   if (!expand(assembly->getAsmString(), {}, expanded)) return false;
@@ -2251,8 +2214,7 @@ static bool liftEmptyBarrier(CallBase *call, InlineAsm *assembly) {
       return false;
     StringRef code = canonicalFlagConstraint(constraint.Codes.front());
     if (code == "{memory}") memory = true;
-    else if (code != "{dirflag}" && code != "{fpsr}" && code != "{flags}" &&
-             code != "{cc}") return false;
+    else if ((!ebpfos::asmPseudoClobber(code) || code == "{memory}")) return false;
   }
   call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(), "",
       memory ? "~{memory}" : "", assembly->hasSideEffects(),

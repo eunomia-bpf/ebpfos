@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_barrier.h"
 #include "asm_lifter.h"
 #include <limits>
 
@@ -118,7 +119,7 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
       if (constraint.Codes.size()!=1) return false;
       StringRef code=constraint.Codes.front();
       if (code=="{memory}") clobber=true;
-      else if (code!="{flags}" && code!="{cc}" && code!="{dirflag}" && code!="{fpsr}") return false;
+      else if ((!ebpfos::asmPseudoClobber(code) || code == "{memory}")) return false;
       continue;
     }
     if (constraint.Type==InlineAsm::isOutput && !constraint.isIndirect &&

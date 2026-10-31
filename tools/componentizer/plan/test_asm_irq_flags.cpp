@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Test-only substitution of the emitted PUSHF64 proof for a host IF model.
 #include "koperation_result.h"
+#include "asm_barrier.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Verifier.h"
@@ -10,6 +11,18 @@
 using namespace llvm;
 int main(int argc, char **argv) {
   if (argc != 3) return 1;
+  for (StringRef name : {"memory", "flags", "cc", "dirflag", "fpsr"})
+    if (!ebpfos::asmPseudoClobber(name) ||
+        !ebpfos::asmPseudoClobber(("{"+name+"}").str())) return 7;
+  if (ebpfos::asmPseudoClobber("rax")) return 7;
+  ebpfos::AssemblyShape shape;
+  shape.sideEffects=true;shape.x86=true;shape.x86_64=true;
+  if (!ebpfos::irqStateShape(shape)) return 7;
+  shape.outputs=1;shape.integerOutput=true;shape.outputBits=64;shape.outputConstraint="r";
+  if (!ebpfos::flagsSnapshotShape(shape) || ebpfos::irqStateShape(shape)) return 7;
+  shape.branch=true;if (ebpfos::flagsSnapshotShape(shape)) return 7;
+  shape.branch=false;shape.pseudoClobbers=false;
+  if (ebpfos::flagsSnapshotShape(shape)) return 7;
   LLVMContext context; SMDiagnostic diagnostic;
   auto module = parseIRFile(argv[1], diagnostic, context);
   if (!module) return 2;

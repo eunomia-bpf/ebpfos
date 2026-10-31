@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/Path.h"
@@ -60,7 +61,7 @@ inline unsigned importStockHelperReads(llvm::Module &module, const char *image,
       if(constraint.isMultipleAlternative || constraint.Codes.size()!=1)return false;
       StringRef value=constraint.Codes.front();
       if(constraint.Type==InlineAsm::isClobber) {
-        if(value!="{dirflag}" && value!="{fpsr}" && value!="{flags}" && value!="{cc}")return false;
+        if((!ebpfos::asmPseudoClobber(value) || value == "{memory}"))return false;
         continue;
       }
       asm_lifter::BoundOperand operand;

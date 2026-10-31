@@ -1,0 +1,8 @@
+id,check,result,evidence
+REVIEW-015,pseudo-clobbers in raw and braced form,pass,results/review-asm/regions-final.log
+REVIEW-026,MC IRQ regions and exclusion controls,pass,results/review-asm/regions-final.log
+REVIEW-028,RFLAGS output shape and source memory obligations,pass,results/review-asm/source-final.log
+REVIEW-026,source IRQ transition certificates in KVM,pass,results/review-asm/kvm.log
+REVIEW-028,source flag-read certificates in KVM,pass,results/review-asm/kvm-final.log
+REVIEW-026;REVIEW-028,actual IR lowering in KVM,pass,results/review-shared/kvm/run3/irq.ll.gz
+REVIEW-015,per-CPU and fence/clamp paired controls in KVM,pass,results/review-shared/kvm-final.log

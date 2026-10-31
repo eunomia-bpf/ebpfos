@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "asm_barrier.h"
 #include "asm_lifter.h"
 #include <algorithm>
 
@@ -32,8 +33,7 @@ static bool liftStringStore(CallBase *call, InlineAsm *assembly,
         constraint.Codes.size() != 1) return false;
     StringRef code = constraint.Codes.front();
     if (constraint.Type == InlineAsm::isClobber) {
-      if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
-          code != "{flags}" && code != "{cc}") return false;
+      if (!ebpfos::asmPseudoClobber(code)) return false;
       memory |= code == "{memory}";
       continue;
     }

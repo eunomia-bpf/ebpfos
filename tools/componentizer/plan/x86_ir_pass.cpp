@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
+#include "asm_barrier.h"
 #include "../idioms/local_suffix_sets.h"
 #include "../idioms/frame_addresses.h"
 #include "../idioms/native_va_lists.h"
@@ -344,32 +345,33 @@ static const koperation_data::OpcodeRecipe *bindKoperationRegisterAbi(
 // A balanced PUSHF64/POP64r pair returns RFLAGS without changing the source
 // stack. Bind the decoded pair, not its assembly spelling, to the nullary
 // RFLAGS-read KOperation. A standalone push still needs a stack model.
-static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
-  if (!isa<CallInst>(call) || !assembly->hasSideEffects() ||
-      !call->getType()->isIntegerTy(64) || call->arg_size() != 0)
-    return false;
-  auto constraints = assembly->ParseConstraints();
-  bool output = false;
-  for (const auto &constraint : constraints) {
-    if (constraint.Type == InlineAsm::isClobber) {
-      if (constraint.Codes.size() != 1 ||
-          (constraint.Codes.front() != "{memory}" &&
-           constraint.Codes.front() != "{dirflag}" &&
-           constraint.Codes.front() != "{fpsr}" &&
-           constraint.Codes.front() != "{flags}"))
-        return false;
-    } else if (constraint.Type == InlineAsm::isOutput && !output &&
-               !constraint.isIndirect && !constraint.isMultipleAlternative &&
-               constraint.Codes.size() == 1 &&
-               (constraint.Codes.front() == "r" ||
-                constraint.Codes.front() == "q" ||
-                constraint.Codes.front() == "er")) {
-      output = true;
-    } else {
-      return false;
-    }
+static ebpfos::AssemblyShape assemblyShape(CallBase *call, InlineAsm *assembly) {
+  ebpfos::AssemblyShape shape;
+  shape.sideEffects=assembly->hasSideEffects();
+  shape.branch=!isa<CallInst>(call);
+  // Callers select x86 source; the shared MC decoder uses its 64-bit mode.
+  // The module is already retargeted to BPF during lowering.
+  shape.x86=true;shape.x86_64=true;
+  shape.integerOutput=call->getType()->isIntegerTy();
+  if(shape.integerOutput)shape.outputBits=call->getType()->getIntegerBitWidth();
+  for(const auto &constraint:assembly->ParseConstraints()) {
+    shape.directOperands &= !constraint.isIndirect && !constraint.isMultipleAlternative;
+    if(constraint.Type==InlineAsm::isClobber) {
+      shape.pseudoClobbers &= constraint.Codes.size()==1 &&
+        ebpfos::asmPseudoClobber(constraint.Codes.front());
+    } else if(constraint.Type==InlineAsm::isOutput) {
+      ++shape.outputs;
+      if(constraint.Codes.size()==1)shape.outputConstraint=constraint.Codes.front();
+      else shape.directOperands=false;
+    } else ++shape.inputs;
   }
-  if (!output) return false;
+  shape.inputs=std::max<unsigned>(shape.inputs,call->arg_size());
+  // A non-void aggregate is not a nullary, void IRQ transition.
+  if(!call->getType()->isVoidTy() && !shape.outputs)shape.directOperands=false;
+  return shape;
+}
+static bool matchPushfPopKoperation(CallBase *call, InlineAsm *assembly) {
+  if(!ebpfos::flagsSnapshotShape(assemblyShape(call,assembly)))return false;
   const koperation_data::OpcodeRecipe *recipe = nullptr;
   unsigned position = 0;
   auto inspect = [&](const MCInst &instruction, const MCInstrInfo &info,
@@ -403,15 +405,7 @@ static bool liftPushfPopKoperation(CallBase *call, InlineAsm *assembly,
 // The source flags must be used solely to restore the original IF bit.
 static bool irqOpcode(CallInst *call, StringRef opcode) {
   auto *assembly = call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
-  if (!assembly || !assembly->hasSideEffects() || !call->arg_empty() ||
-      !call->getType()->isVoidTy()) return false;
-  for (const auto &constraint : assembly->ParseConstraints()) {
-    if (constraint.Type != InlineAsm::isClobber || constraint.Codes.size() != 1)
-      return false;
-    StringRef code = constraint.Codes.front();
-    if (code != "{memory}" && code != "{dirflag}" && code != "{fpsr}" &&
-        code != "{flags}" && code != "{cc}") return false;
-  }
+  if (!assembly || !ebpfos::irqStateShape(assemblyShape(call,assembly)))return false;
   auto state = asm_lifter::irqState(assembly->getAsmString());
   return state && opcode == (*state ? "CLI" : "STI");
 }
@@ -804,8 +798,7 @@ static bool matchCombinedReloadCr3Koperation(CallBase *call, InlineAsm *assembly
     if (constraint.Type!=InlineAsm::isClobber || constraint.Codes.size()!=1 ||
         constraint.isIndirect || constraint.isMultipleAlternative) return false;
     StringRef code=constraint.Codes.front();
-    if (code=="{memory}" || code=="{dirflag}" || code=="{fpsr}" ||
-        code=="{flags}" || code=="{cc}") continue;
+    if ((ebpfos::asmPseudoClobber(code))) continue;
     if (!code.consume_front("{") || !code.consume_back("}")) return false;
     auto reg=asm_lifter::machineRegister(code.upper());
     if (!reg) return false;
@@ -1089,8 +1082,7 @@ static const koperation_data::OpcodeRecipe *matchTimestampKoperation(
       if (constraint.Codes.size() != 1) return nullptr;
       StringRef code = constraint.Codes.front();
       if (code == "{ecx}") ecxClobber = true;
-      else if (code != "{dirflag}" && code != "{fpsr}" &&
-               code != "{flags}" && code != "{memory}")
+      else if (!ebpfos::asmPseudoClobber(code))
         return nullptr;
       continue;
     }
