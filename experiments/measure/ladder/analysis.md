@@ -622,3 +622,24 @@ native24 compiler stage is now reported; later matrix compilation, upstream
 verification and ordered full-source boots remain open. Runtime totals await
 the missing workload-stderr evidence.
 No compiler, verifier, JIT, link or runtime mechanism is changed here.
+
+The operator's October 31 UNITS handoff changes the remaining source
+preparation recipe to `/workspaces/UNITS-inputs/compiler`, 16 CPU-affinity
+workers and the existing command's default `/var/tmp/ebpfos-source-cache`.
+UNITS records focused instruction comparisons and real KVM cache controls
+in [its analysis](../../units/analysis.md). Its network diagnostic is not a
+completed rung and supplies no MEASURE coverage values. This recipe retains
+each fresh rung's own native ELF and all configured modules. At handoff,
+the old network partial receipt contained about 94% of the extracted work
+items, so the operator's near-completion exception retains that command.
+Those partial records are scheduling evidence, not a numerical stage. The
+old controller has cached its recipe and must be replaced at the network
+boundary before the updated remaining-rung settings can take effect.
+
+The recipe handoff passes all 44 focused measurement tests (0.94 seconds),
+and input validation confirms the four remaining native ELFs and all source
+modules exist. Raw validation is retained under
+`results/measure-development/units-handoff-recipe.json` and
+`units-handoff-recipe-unit.log`. No compiler mechanism changed and no new
+KVM or source pipeline was started for this recipe publication. The UNITS
+mechanism's focused KVM evidence remains in its own cited report.

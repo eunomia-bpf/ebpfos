@@ -199,3 +199,14 @@ Kbuild outputs and pip cache. Only the required objtool executable and small
 metadata remain in the shared build directory. The active network compiler,
 all captured inputs, cited historical evidence and every raw result remain.
 The cleanup receipt is recorded in the existing analysis and runs CSV.
+
+The remaining source stages (filesystems through full) use the UNITS handoff
+at `/workspaces/UNITS-inputs/compiler`, 16 workers from this host's CPU
+affinity, and the source command's default shared cache at
+`/var/tmp/ebpfos-source-cache`. Each command still consumes its own native
+ELF and every configured LTO and startup module. Completed raw reports keep
+their original compiler identities. The active network command has roughly
+94% of extracted work items recorded, so it is retained under the operator's
+near-completion exception. Its controller cached the old recipe; the updated
+remaining-rung recipe requires replacing that controller at the network
+boundary before proceeding, rather than claiming the active process loaded it.

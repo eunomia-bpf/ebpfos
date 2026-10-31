@@ -287,7 +287,7 @@
       "native_image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-modules.json",
       "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
-      "compiler": "/workspaces/rung1-inputs/compiler-matched",
+      "compiler": "/workspaces/UNITS-inputs/compiler",
       "census": "/workspaces/measure-inputs/staged-rungs/03-filesystems/compiled",
       "post_compile": {
         "package": [
@@ -380,7 +380,8 @@
         "/workspaces/measure-inputs/staged-rungs/03-filesystems/native-units",
         "/workspaces/measure-inputs/staged-rungs/03-filesystems/aot.bzImage",
         "/workspaces/measure-inputs/staged-rungs/03-filesystems/aot.vmlinux"
-      ]
+      ],
+      "jobs": 16
     },
     {
       "name": "04-isolation",
@@ -413,7 +414,7 @@
       "native_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/04-isolation/source-modules.json",
       "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
-      "compiler": "/workspaces/rung1-inputs/compiler-matched",
+      "compiler": "/workspaces/UNITS-inputs/compiler",
       "census": "/workspaces/measure-inputs/staged-rungs/04-isolation/compiled",
       "post_compile": {
         "package": [
@@ -506,7 +507,8 @@
         "/workspaces/measure-inputs/staged-rungs/04-isolation/native-units",
         "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.bzImage",
         "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.vmlinux"
-      ]
+      ],
+      "jobs": 16
     },
     {
       "name": "05-bpf",
@@ -539,7 +541,7 @@
       "native_image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/05-bpf/source-modules.json",
       "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
-      "compiler": "/workspaces/rung1-inputs/compiler-matched",
+      "compiler": "/workspaces/UNITS-inputs/compiler",
       "census": "/workspaces/measure-inputs/staged-rungs/05-bpf/compiled",
       "post_compile": {
         "package": [
@@ -632,7 +634,8 @@
         "/workspaces/measure-inputs/staged-rungs/05-bpf/native-units",
         "/workspaces/measure-inputs/staged-rungs/05-bpf/aot.bzImage",
         "/workspaces/measure-inputs/staged-rungs/05-bpf/aot.vmlinux"
-      ]
+      ],
+      "jobs": 16
     },
     {
       "name": "06-full",
@@ -665,7 +668,7 @@
       "native_image": "/workspaces/measure-inputs/staged-rungs/06-full/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/06-full/source-modules.json",
       "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
-      "compiler": "/workspaces/rung1-inputs/compiler-matched",
+      "compiler": "/workspaces/UNITS-inputs/compiler",
       "census": "/workspaces/measure-inputs/staged-rungs/06-full/compiled",
       "post_compile": {
         "package": [
@@ -758,7 +761,8 @@
         "/workspaces/measure-inputs/staged-rungs/06-full/native-units",
         "/workspaces/measure-inputs/staged-rungs/06-full/aot.bzImage",
         "/workspaces/measure-inputs/staged-rungs/06-full/aot.vmlinux"
-      ]
+      ],
+      "jobs": 16
     }
   ],
   "staged": true

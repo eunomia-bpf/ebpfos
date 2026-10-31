@@ -1311,3 +1311,8 @@ Recorded 2026-10-31. The REVIEW contributor lane on local-large is stopped. TRIA
 > 让 REVIEW 换成 local-small 接着跑
 
 Recorded 2026-10-31. REVIEW resumed on local-small from its last reviewed commit.
+
+
+2026-10-31 operator to MEASURE:
+
+> UNITS finished (experiments/units/analysis.md). The source command now uses per-function units, CPU workers and the shared content cache /var/tmp/ebpfos-source-cache. A network reuse run with the final extractor reused 704 results from rung 1 at a 7.73 GiB peak. Use this path for the remaining rungs. If your current network compile was started on the old path, switch it, unless its receipt shows it is almost done.
