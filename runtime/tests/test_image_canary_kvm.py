@@ -1,4 +1,4 @@
-"""A canary child uses the cgroup link; its peer keeps native syscalls."""
+"""Cgroup selection and concurrent container versions through image links."""
 import gzip
 import csv
 import io
@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import struct
 
 import pytest
 
@@ -13,6 +14,7 @@ from tools.kvm_guest import guest
 from runtime.link.image import prepare
 from runtime.link.pipeline import emit
 from tools.aot.sections import read_entry_program
+from tools.aot.elf import ELF
 from tests.toolchain import libbpf
 
 
@@ -31,6 +33,21 @@ def test_per_scope_versions_on_aot_image(request, tmp_path):
                     root/'tools/componentizer/btf/btf_header.c', library,
                     '-lelf', '-lz', '-lzstd', '-o', header], check=True)
     btf = Path(os.environ.get('EBPFOS_AOTDEMO_BTF', inputs/'aot.vmlinux'))
+    linked = ELF(btf, relocatable=False)
+    symbols = {linked.symbol_name(s): (s, linked.symbol_sections[i])
+               for i, s in enumerate(linked.symbols)}
+
+    def symbol_bytes(name, size):
+        symbol, section = symbols[name]
+        data = linked.sections[section]
+        offset = symbol[4] - data.header[3]
+        return data.data[offset:offset+size]
+
+    count, = struct.unpack('<I', symbol_bytes('ebpfos_aot_entry_site_count', 4))
+    sites = list(struct.iter_unpack('<QII', symbol_bytes('ebpfos_aot_entry_sites', count*16)))
+    target = symbols['ovl_fsync'][0][4]
+    assert any(address == target and size >= offset+5 for address, offset, size in sites), (
+        'this function check requires the workload component itself in the AOT image')
     (tmp_path/'native_types.h').write_text(subprocess.check_output([header, btf, 'ovl_fsync'], text=True))
     source = tmp_path/'version.c'
     source.write_text('''

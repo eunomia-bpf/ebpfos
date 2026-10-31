@@ -199,11 +199,12 @@ static int containers(void)
 int main(int argc, char **argv)
 {
  if (argc == 2 && !strcmp(argv[1], "--bpf-ids")) {
-  const int commands[] = {BPF_PROG_GET_NEXT_ID, BPF_LINK_GET_NEXT_ID};
-  for (int i = 0; i < 2; ++i) {
+  const int commands[] = {BPF_PROG_GET_NEXT_ID, BPF_LINK_GET_NEXT_ID, BPF_MAP_GET_NEXT_ID};
+  const char *labels[] = {"program", "link", "map"};
+  for (size_t i = 0; i < sizeof(commands)/sizeof(commands[0]); ++i) {
    union bpf_attr attr = {};
    while (!syscall(SYS_bpf, commands[i], &attr, sizeof(attr))) {
-    printf("%s,%u\n", i ? "link" : "program", attr.next_id);attr.start_id = attr.next_id;
+    printf("%s,%u\n", labels[i], attr.next_id);attr.start_id = attr.next_id;
    }
    need(errno == ENOENT, "enumerate BPF objects");
   }
