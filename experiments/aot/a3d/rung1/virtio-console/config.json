@@ -59,5 +59,12 @@
     "/bin/busybox cp /console-oracle /tmp/console-setup"
   ],
   "raw_initial_pytest": "results/rung1-minimal/virtio-console-pytest-kvm",
-  "raw_files_before": "results/rung1-minimal/virtio-console-files-before-kvm"
+  "raw_files_before": "results/rung1-minimal/virtio-console-files-before-kvm",
+  "prepared_native_controls": {
+    "rung2": "results/rung1-minimal/console-native-ladder/rung2/config.json",
+    "rung3": "results/rung1-minimal/console-native-ladder/rung3/config.json",
+    "rung4": "results/rung1-minimal/console-native-ladder/rung4/config.json",
+    "rung5": "results/rung1-minimal/console-native-ladder/rung5/config.json",
+    "rung6": "results/rung1-minimal/console-native-ladder/rung6/config.json"
+  }
 }

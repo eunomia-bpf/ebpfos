@@ -83,5 +83,6 @@
   "raw_kvm": "results/rung3-filesystems/native-control-kvm",
   "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
-  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md"
+  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung3"
 }

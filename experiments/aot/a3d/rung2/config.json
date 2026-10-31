@@ -82,5 +82,6 @@
   "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
-  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md"
+  "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung2"
 }

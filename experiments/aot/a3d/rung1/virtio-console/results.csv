@@ -7,3 +7,8 @@ initial direct control,pass: host bytes and both streams agree,results/rung1-min
 configured files before forwarding,failed: harness omitted fixture and setup; no kernel verdict,results/rung1-minimal/virtio-console-files-before-kvm
 configured files and setup after forwarding,pass: staged and copied oracle plus console and workload output,results/rung1-minimal/virtio-console-files-after-kvm
 focused functional unit after forwarding,pass,results/rung1-minimal/virtio-console-files-unit.log
+rung2 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung2
+rung3 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung3
+rung4 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung4
+rung5 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung5
+rung6 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung6

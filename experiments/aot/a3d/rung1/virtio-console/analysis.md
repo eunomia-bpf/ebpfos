@@ -19,6 +19,7 @@ The guest uses the matching native32 Linux 7.1.8 capture and the separately froz
 | Focused boot-helper unit | Pass; functional tests retain their clock contract | `results/rung1-minimal/virtio-console-focused-unit.log` |
 | Native console write | Host receives the exact expected payload | `results/rung1-minimal/virtio-console-files-after-kvm/aot/native-hvc.bytes` |
 | Focused AOT console write | Host receives the same exact payload | `results/rung1-minimal/virtio-console-files-after-kvm/aot/aot-hvc.bytes` |
+| Remaining prepared native variants | Exact host console payload and configured workload streams pass | `results/rung1-minimal/console-native-ladder` |
 | BusyBox and virtio block output | Stdout and stderr match native | `results/rung1-minimal/virtio-console-pytest-kvm.log` |
 
 The initial direct run also passes, with its comparison extract in `results/rung1-minimal/virtio-console-data-kvm/comparison.csv`. The reusable pytest regression then passes with independently retained raw boots.
@@ -35,9 +36,19 @@ payload and matching workload streams. The initial missing-file failure
 remains under `results/rung1-minimal/virtio-console-files-before-kvm`; the
 corrected run is `virtio-console-files-after-kvm`.
 
+The same regression also passes on every remaining prepared native variant.
+Each run uses that variant's own saved native image in both arms and records
+`native-reference-control` explicitly. The new console write, host payload
+and all declared workload streams agree, including filesystem, namespace
+and BPF workloads where configured. The BPF variant reuses the already
+BPF-enabled isolation image; the current full project configuration keeps its
+own narrower feature selection. These are new console-I/O input controls,
+not later-rung AOT execution. Commands, configs, raw boots and successful
+exit receipts are under `results/rung1-minimal/console-native-ladder/`.
+
 ## Limits
 
-This tests console output with a fixed payload. Console input, flow control and concurrent ports are outside this control. The intermediate rung configurations inherit the workload change; this test executes the matching minimal native image and focused AOT control. It does not establish their complete configured source execution. MEASURE owns complete compilation, build-time verification and coverage reporting. Full rung 1 remains pending.
+This tests console output with a fixed payload. Console input, flow control and concurrent ports are outside this control. The minimal native/focused-AOT pair and the remaining prepared native configurations execute the workload change. Later native controls use the same native image in both arms. It does not establish their complete configured source execution. MEASURE owns complete compilation, build-time verification and coverage reporting. Full rung 1 remains pending.
 
 ## Conclusion
 

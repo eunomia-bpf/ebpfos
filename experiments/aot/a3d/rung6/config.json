@@ -57,5 +57,6 @@
   },
   "native_reference_note": "Separate native boots of the same current full-configuration capture; no AOT arm.",
   "configuration_scope": "The saved full project configuration does not request networking, ext4/overlay or namespaces. Their cumulative native controls are separate rungs; this input is used unchanged.",
-  "shared_controller_unit": "results/rung5-bpf/focused-unit-preserved.log"
+  "shared_controller_unit": "results/rung5-bpf/focused-unit-preserved.log",
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung6"
 }
