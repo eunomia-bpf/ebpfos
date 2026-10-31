@@ -16,6 +16,8 @@ long __x64_sys_getpgid(const struct pt_regs *regs)
 #ifdef P_STACK_IMPORTS
 extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
+extern word compiled_va_byval(struct abi_wide,word,...) __ksym;
+extern struct abi_wide compiled_va_result(word,...) __ksym;
 extern word compiled_named32(int,unsigned,int,unsigned,int,unsigned,int,unsigned) __ksym;
 extern word compiled_named32_forward(int) __ksym;
 extern int compiled_int_result(int) __ksym;
@@ -214,6 +216,18 @@ extern _Bool native_bool_result(int) __ksym;
 __attribute__((noinline)) _Bool compiled_bool_result(int x) {return native_bool_result(x);}
 
 __attribute__((noinline)) word compiled_subword(signed char a,unsigned char b,short c,unsigned short d,_Bool e,unsigned char f,signed char g,unsigned short h) {return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)e*13+(word)f*17+(word)(long)g*19+(word)h*23;}
+__attribute__((noinline)) word compiled_va_byval(struct abi_wide value,word x,...) {
+ va_list ap;va_start(ap,x);
+ word a=va_arg(ap,word),b=va_arg(ap,word),c=va_arg(ap,word);
+ word d=va_arg(ap,word),e=va_arg(ap,word),f=va_arg(ap,word);va_end(ap);
+ return value.a*3+value.b*5+value.c*7+x*11+a*13+b*17+c*19+d*23+e*29+f*31;
+}
+__attribute__((noinline)) struct abi_wide compiled_va_result(word x,...) {
+ va_list ap;va_start(ap,x);
+ word a=va_arg(ap,word),b=va_arg(ap,word),c=va_arg(ap,word);
+ word d=va_arg(ap,word),e=va_arg(ap,word),f=va_arg(ap,word);va_end(ap);
+ return (struct abi_wide){x*3+a*5+b*7,c*11+d*13,e*17+f*19};
+}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
  word a=va_arg(args,word),b=va_arg(args,word),c=va_arg(args,word);
@@ -287,6 +301,8 @@ __attribute__((noinline)) void compiled_void(word *out __attribute__((btf_decl_t
 #define compiled_pointer(...) STACK_CALL(pointer,__VA_ARGS__)
 #define compiled_va_unused(...) STACK_CALL(va_unused,__VA_ARGS__)
 #define compiled_va_gp(...) STACK_CALL(va_gp,__VA_ARGS__)
+#define compiled_va_byval(...) STACK_CALL(va_byval,__VA_ARGS__)
+#define compiled_va_result(...) STACK_CALL(va_result,__VA_ARGS__)
 #define compiled_named32(...) STACK_CALL(named32,__VA_ARGS__)
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
@@ -647,3 +663,14 @@ SEC(P_STACK_SECTION) int int128_rollback(void *ctx) {
  return fixture_result(state,compiled_int128_rollback(x,x+1,x+2,x+3,x+4,v,x+7));
 }
 char _license[] SEC("license")="GPL";
+
+SEC(P_STACK_SECTION) int variadic_byval(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_wide value={x,x+1,x+2};
+ return fixture_result(state,compiled_va_byval(value,x+3,x+4,x+5,x+6,x+7,x+8,x+9));
+}
+SEC(P_STACK_SECTION) int variadic_result(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ struct abi_wide value=compiled_va_result(x,x+1,x+2,x+3,x+4,x+5,x+6);
+ return fixture_result(state,value.a*23+value.b*29+value.c*31);
+}

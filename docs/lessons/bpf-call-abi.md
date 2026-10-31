@@ -1407,3 +1407,10 @@ The [packed argument PoC](../../experiments/verifier-call-boundary/analysis.md#p
 retains the assigned coherent callx rerun, missing FUNC diagnostics and final
 normally verified native/component/callx execution. Raw:
 `results/verifier-packed-arguments/`.
+
+2026-10-31: variadic list placement follows the complete named ABI, including a
+MEMORY record's incoming area and a hidden result pointer's register. The
+existing ABI handles both; keep their native C/component/callx observations
+in the shared function check. Field-loaded variadic callx still lacks the
+provider tail proof and remains trusted. The [variadic record check](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31)
+retains that distinction and repairs the fixture's late live-source reads.

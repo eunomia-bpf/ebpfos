@@ -15,6 +15,16 @@ driver/objects remain preserved; no missing-program or case assertion is
 removed. A complete input closure matters for fixture source and controller
 as well as compiler headers.
 
+The native ABI function check now captures its C/header/Makefile fixture at
+collection, including the shared function-layout header, and uses that byte set
+for source, direct callers, callx, driver and module compilation. The existing
+function check passes with post-collection live-fixture byte reads forbidden
+in the host diagnostic, including variadic MEMORY arguments and results.
+This closes the late-read race; it is not a whole-checkout/SDK snapshot and
+cannot repair an already collected older process. The actual KVM receipt and
+limits are in `results/verifier-variadic-record/` and the
+[call-boundary analysis](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31).
+
 The [shared binding-header repair](../../experiments/formal-f8-shared-header-dependency/analysis.md)
 caught a dependency introduced by moving the BTF reader into a source-shape header.
 The standalone operations-table build had never needed libbpf and could no longer

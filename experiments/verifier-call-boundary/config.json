@@ -636,5 +636,22 @@
       "guest": "results/test-callx-abi-rerun/native_abi/native-entry-stack"
     },
     "intermediate": "first packed draft: module insertion rc22 before any body execution; initial incomplete encoder builds retained"
+  },
+  "variadic_records_and_fixture_capture": {
+    "raw": "results/verifier-variadic-record",
+    "inputs": "/workspaces/VERIFIER-inputs/build/variadic-record-inputs",
+    "kernel_commit": "8b0fcfaa62f59d34c2bf885edf1981defd8d1b92",
+    "kernel_release": "Linux 7.1.8+ #46",
+    "kernel_image_sha256": "8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "pahole_sha256": "a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4",
+    "unit": "pass: unit-final.log",
+    "kvm": "pass: kvm-final.log, kvm-final.rc; final/native-entry-stack",
+    "kvm_wall_seconds": 37.89392946753651,
+    "earlier": "kvm-before.log passed the new ABI cases before fixture capture; not a compiler counterexample",
+    "fixture_repair": "capture C/header/Makefile bytes at collection, use them throughout source/caller/callx/driver/module build",
+    "diagnostic": "existing final function check forbids Path.read_bytes on live fixture inputs after collection",
+    "limits": "entry and direct callers normally verified; field variadic callx retains trusted tier; no production ABI/rule change"
   }
 }

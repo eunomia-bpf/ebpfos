@@ -2388,6 +2388,86 @@ native placement through compilation, module metadata and normally verified
 native/component/callx execution. The single call-boundary task remains open.
 
 
+## Variadic records and one collected fixture (2026-10-31)
+
+Question: does the existing native ABI retain the anonymous-list placement
+when a named by-value record occupies memory, or when a record result supplies
+a hidden first pointer? Can the function check keep its source, driver and
+module on the same fixture while shared edits continue?
+
+The existing function check now covers a variadic entry with a named MEMORY
+record followed by a scalar and a consumed scalar tail, and a variadic entry
+returning a MEMORY record. The first tail follows the named record's incoming
+stack area while using the available argument registers. The second accounts
+for the hidden result pointer before saving anonymous arguments and locating
+the overflow area. Original C prototypes, the ellipsis and source-derived
+provider tail facts remain intact. The native oracle bodies read the same
+prefix and return zero, distinct from the published compiled bodies. Native C
+callers observe the actual result fields; independent component and field-callx
+callers consume the original prototypes. No compiler/JIT/verifier repair was
+needed for these combinations: the existing ABI already passes them.
+
+The test itself had a real input-lifetime defect. It compiled BPF from live
+source first, then compiled a live driver and copied live module/header files
+later. TEST's retained selected-program failure in
+`results/test-20261031T213017Z/` demonstrates the source/controller mismatch;
+its later setup failure is not treated as a BPF output failure. The existing
+Python module now captures its C/header/Makefile fixture when it is collected,
+then writes that same byte set into the run's existing work directory. Source,
+direct-caller, callx, driver and module compilation all consume it. The driver
+also uses the captured shared function-layout header rather than a path back
+into the checkout. Existing module/program/missing-target/output/tier checks
+are unchanged. There is no extra runner, product gate, identity binding or
+runtime check.
+
+Setup: unchanged Linux 7.1.8+ #46, kernel
+`8b0fcfaa62f59d34c2bf885edf1981defd8d1b92`, image SHA256
+`8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`;
+unchanged complete producer SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The matching SDK and declared Native encoder
+`/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`, SHA256
+`a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4`,
+remain in use. The tested image retains the earlier foreign linker-script
+draft; this is not an isolated clean kernel revision. Inputs are retained
+under `/workspaces/VERIFIER-inputs/build/variadic-record-inputs`, raw output
+under `results/verifier-variadic-record`.
+
+| Check | Result | Raw evidence relative to `results/verifier-variadic-record` |
+| --- | --- | --- |
+| Extended actual C++ ABI matcher control | pass for fixed and variadic MEMORY record prototypes; fabricated register transport still rejected | `unit-final.log` |
+| New variadic combinations before fixture capture repair | pass; not a compiler counterexample | `kvm-before.log`, `matched/native-entry-stack/results.csv.gz` |
+| Final complete function check with post-collection live-fixture byte reads forbidden in the host diagnostic | exit 0, 37.89s including preparation and execution | `kvm-final.log`, `kvm-final.rc`, `kvm-final.seconds` |
+| Final Native module insertion and driver | both exit 0 | `final/native-entry-stack/module.rc.gz`, `rc.gz` |
+| Named MEMORY argument plus scalar tail | normal entry load and publication, correct native/component/callx execution; entry/direct caller verified | `final/native-entry-stack/results.csv.gz`, `variadic_byval.verifier.gz` |
+| Hidden MEMORY result pointer plus scalar tail | normal entry load and publication, correct native/component/callx execution; entry/direct caller verified | same results, `variadic_result.verifier.gz` |
+| Existing ABI/context/negative controls | pass with their assertions retained | `final/native-entry-stack/controls.csv.gz` and context outputs |
+
+The final host diagnostic imports the existing test normally, then makes
+`Path.read_bytes` reject subsequent reads from the original fixture directory
+and original shared layout header. It invokes the same complete function
+check; no fixture mutation, skip or synthetic program replaces the execution.
+This tests closure of the repaired reads while retaining the real KVM
+observations. The earlier `kvm-before.log` already passes the new ABI cases and
+is expressly not baseline evidence of a compiler defect.
+
+Limits: field-loaded variadic callx has only a prototype, not the actual
+provider's tail proof, so its normal verification still rejects and the existing
+trusted tier executes it. This step does not clear that remaining obligation.
+Fixture capture prevents later reads from mixing a collected test with later
+source edits; it is not an atomic snapshot of an arbitrarily mutating checkout,
+SDK, tools or kernel image, and cannot repair an already collected older test
+process. Matching tool/image inputs remain a setup premise. No production
+call path, ABI classifier, linker, verifier rule, JIT, budget or scope option
+changes. No new host test item, full suite, measurement, coverage, ranking,
+census, readback, audit, formal theorem or F8 progress is claimed.
+
+Conclusion: the existing generic ABI supports the checked variadic MEMORY
+argument/result combinations. The existing function check now retains one
+collected fixture through its build stages, while preserving every negative
+and trusted-tier distinction. The call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

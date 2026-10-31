@@ -36,6 +36,8 @@ struct abi_pair compiled_pair(word);
 void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 word compiled_va_unused(word,...);
 word compiled_va_gp(word,...);
+word compiled_va_byval(struct abi_wide,word,...);
+struct abi_wide compiled_va_result(word,...);
 word compiled_named32(int,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int,unsigned,int,unsigned,int,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295"))));
 int compiled_int_result(int);
 struct abi_record3 compiled_record3(word);
@@ -91,6 +93,8 @@ word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128);
 word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair);
 word compiled_int128_rollback(word,word,word,word,word,abi_u128,word);
 struct stack_operations {
+ __typeof__(compiled_va_byval) *va_byval;
+ __typeof__(compiled_va_result) *va_result;
  __typeof__(compiled_packed_input) *packed_input;
  __typeof__(compiled_packed_input_stack) *packed_input_stack;
 

@@ -192,3 +192,10 @@ packed_argument_execution,pass,results/verifier-packed-arguments/kvm-final.log
 packed_argument_terminal_status,pass,results/verifier-packed-arguments/kvm-final.rc
 packed_argument_module,pass,results/verifier-packed-arguments/matched/native-entry-stack/module.rc.gz
 packed_argument_controls,pass,results/verifier-packed-arguments/matched/native-entry-stack/controls.csv.gz
+variadic_record_matcher,pass,results/verifier-variadic-record/unit-final.log
+variadic_record_prior_abi_execution,pass_not_counterexample,results/verifier-variadic-record/kvm-before.log
+collected_fixture_execution,pass,results/verifier-variadic-record/kvm-final.log
+collected_fixture_terminal_status,pass,results/verifier-variadic-record/kvm-final.rc
+collected_fixture_wall_seconds,37.89392946753651,results/verifier-variadic-record/kvm-final.seconds
+variadic_record_routes,pass_with_field_callx_trusted,results/verifier-variadic-record/final/native-entry-stack/results.csv.gz
+variadic_record_controls,pass,results/verifier-variadic-record/final/native-entry-stack/controls.csv.gz

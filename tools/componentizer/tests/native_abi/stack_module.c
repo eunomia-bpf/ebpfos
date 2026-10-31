@@ -217,6 +217,19 @@ EXPORT_SYMBOL_GPL(native_bool_result);
 noinline __used _Bool compiled_bool_result(int x) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_bool_result);
 
+noinline __used word compiled_va_byval(struct abi_wide value,word x,...) {
+ va_list ap;va_start(ap,x);volatile word seen=va_arg(ap,word);
+ seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
+ seen=va_arg(ap,word);seen=va_arg(ap,word);va_end(ap);(void)seen;return 0;
+}
+noinline __used struct abi_wide compiled_va_result(word x,...) {
+ va_list ap;va_start(ap,x);volatile word seen=va_arg(ap,word);
+ seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
+ seen=va_arg(ap,word);seen=va_arg(ap,word);va_end(ap);(void)seen;
+ return (struct abi_wide){};
+}
+EXPORT_SYMBOL_GPL(compiled_va_byval);
+EXPORT_SYMBOL_GPL(compiled_va_result);
 noinline __used word compiled_va_gp(word x,...) {
  va_list ap;va_start(ap,x);
  volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
@@ -252,6 +265,7 @@ EXPORT_SYMBOL_GPL(compiled_aligned_stack);
 noinline __used word compiled_int128_rollback(word a,word b,word c,word d,word e,abi_u128 v,word z) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
+ compiled_va_byval,compiled_va_result,
  compiled_packed_input,compiled_packed_input_stack,
  compiled_symbol_call,compiled_symbol_choice,native_symbol_echo,
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
@@ -269,7 +283,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
  (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
- (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12,(unsigned long)compiled_record_arg3,(unsigned long)compiled_record_arg4,(unsigned long)compiled_record_arg11,(unsigned long)compiled_record_arg12,(unsigned long)compiled_gap,(unsigned long)compiled_tail,(unsigned long)compiled_gap_stack,(unsigned long)compiled_tail_stack,(unsigned long)compiled_union8,(unsigned long)compiled_union16,(unsigned long)compiled_union8_stack,(unsigned long)compiled_union16_stack,(unsigned long)compiled_fields,(unsigned long)compiled_wide_fields,(unsigned long)compiled_fields_stack,(unsigned long)compiled_wide_fields_stack,(unsigned long)compiled_empty_union_argument,(unsigned long)compiled_empty_union_result,(unsigned long)compiled_empty_union_stack,(unsigned long)compiled_symbol_call,(unsigned long)compiled_symbol_choice,(unsigned long)compiled_packed_input,(unsigned long)compiled_packed_input_stack
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12,(unsigned long)compiled_record_arg3,(unsigned long)compiled_record_arg4,(unsigned long)compiled_record_arg11,(unsigned long)compiled_record_arg12,(unsigned long)compiled_gap,(unsigned long)compiled_tail,(unsigned long)compiled_gap_stack,(unsigned long)compiled_tail_stack,(unsigned long)compiled_union8,(unsigned long)compiled_union16,(unsigned long)compiled_union8_stack,(unsigned long)compiled_union16_stack,(unsigned long)compiled_fields,(unsigned long)compiled_wide_fields,(unsigned long)compiled_fields_stack,(unsigned long)compiled_wide_fields_stack,(unsigned long)compiled_empty_union_argument,(unsigned long)compiled_empty_union_result,(unsigned long)compiled_empty_union_stack,(unsigned long)compiled_symbol_call,(unsigned long)compiled_symbol_choice,(unsigned long)compiled_packed_input,(unsigned long)compiled_packed_input_stack,
+ (unsigned long)compiled_va_byval,(unsigned long)compiled_va_result
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -427,6 +442,15 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   asm volatile("call *%[target]" : "=a"(raw),"+D"(argument)
    : [target] "r"(native_bool_result) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
   request.result3=raw>>8;break;
+ }
+ case 59: {
+  word (*fn)(struct abi_wide,word,...)=(void *)entry;
+  request.result=fn((struct abi_wide){x,x+1,x+2},x+3,x+4,x+5,x+6,x+7,x+8,x+9);break;
+ }
+ case 60: {
+  struct abi_wide (*fn)(word,...)=(void *)entry;
+  struct abi_wide value=fn(x,x+1,x+2,x+3,x+4,x+5,x+6);
+  request.result=value.a*23+value.b*29+value.c*31;break;
  }
  case 57: {
   struct abi_packed value={(unsigned char)x,x+1};
@@ -604,6 +628,8 @@ BTF_ID_FLAGS(func,compiled_alignment)
 BTF_ID_FLAGS(func,compiled_pointer)
 /* This ordinary Native global deliberately has no registered kfunc protocol. */
 BTF_ID_FLAGS(func,compiled_va_gp)
+BTF_ID_FLAGS(func,compiled_va_byval)
+BTF_ID_FLAGS(func,compiled_va_result)
 BTF_ID_FLAGS(func,native_packed_input)
 BTF_ID_FLAGS(func,compiled_packed_input)
 BTF_ID_FLAGS(func,compiled_packed_input_stack)

@@ -10,6 +10,14 @@ import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
 
+# The test body and its C fixture belong to one collected input set. A later
+# source edit must not change the driver/module after BPF compilation starts.
+_fixture_root = Path(__file__).resolve().parent
+_fixture_sources = {name: (_fixture_root / name).read_bytes() for name in (
+    'stack.c', 'stack_link.c', 'stack_types.h', 'stack_module.c',
+    'stack_link_driver.cpp', 'stack_controls.h', 'types.h', 'StackMakefile')}
+_fixture_sources['function_layout.h'] = (ROOT / 'kernel/kernel/ebpfos/function_layout.h').read_bytes()
+
 
 @pytest.mark.guest
 @pytest.mark.function_check
@@ -23,7 +31,10 @@ def test_stack_link(guest_arguments):
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    here = Path(__file__).resolve().parent
+    here = work / 'fixture'
+    here.mkdir(exist_ok=True)
+    for name, content in _fixture_sources.items():
+        (here / name).write_bytes(content)
 
     def run(name, argv, *, env=None):
         result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
@@ -53,7 +64,7 @@ def test_stack_link(guest_arguments):
         native_names = ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair',
                         'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused',
-                        'compiled_va_gp', 'compiled_va_stack', 'compiled_named32', 'compiled_named32_forward', 'compiled_subword', 'compiled_int_result', 'compiled_s8_result', 'compiled_u8_result', 'compiled_s16_result', 'compiled_u16_result', 'compiled_bool_result', 'compiled_record3', 'compiled_record4', 'compiled_record11', 'compiled_record12', 'compiled_record_arg3', 'compiled_record_arg4', 'compiled_record_arg11', 'compiled_record_arg12', 'compiled_gap', 'compiled_tail', 'compiled_gap_stack', 'compiled_tail_stack', 'compiled_union8', 'compiled_union16', 'compiled_union8_stack', 'compiled_union16_stack', 'compiled_fields', 'compiled_wide_fields', 'compiled_fields_stack', 'compiled_wide_fields_stack', 'compiled_empty_union_argument', 'compiled_empty_union_result', 'compiled_empty_union_stack', 'compiled_symbol_call', 'compiled_symbol_choice', 'compiled_packed_input', 'compiled_packed_input_stack', 'compiled_field_call', 'compiled_mixed_callx', 'compiled_va_narrow', 'compiled_va_narrow_stack', 'compiled_empty_argument',
+                        'compiled_va_gp', 'compiled_va_stack', 'compiled_named32', 'compiled_named32_forward', 'compiled_subword', 'compiled_int_result', 'compiled_s8_result', 'compiled_u8_result', 'compiled_s16_result', 'compiled_u16_result', 'compiled_bool_result', 'compiled_record3', 'compiled_record4', 'compiled_record11', 'compiled_record12', 'compiled_record_arg3', 'compiled_record_arg4', 'compiled_record_arg11', 'compiled_record_arg12', 'compiled_gap', 'compiled_tail', 'compiled_gap_stack', 'compiled_tail_stack', 'compiled_union8', 'compiled_union16', 'compiled_union8_stack', 'compiled_union16_stack', 'compiled_fields', 'compiled_wide_fields', 'compiled_fields_stack', 'compiled_wide_fields_stack', 'compiled_empty_union_argument', 'compiled_empty_union_result', 'compiled_empty_union_stack', 'compiled_symbol_call', 'compiled_symbol_choice', 'compiled_packed_input', 'compiled_packed_input_stack', 'compiled_va_byval', 'compiled_va_result', 'compiled_field_call', 'compiled_mixed_callx', 'compiled_va_narrow', 'compiled_va_narrow_stack', 'compiled_empty_argument',
                         'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack',
                         'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback']
         registry=work/'native-contexts.def'
@@ -104,7 +115,7 @@ def test_stack_link(guest_arguments):
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\ncompiled_pair\ncompiled_void\ncompiled_alignment\ncompiled_pointer\n')
     if args.direct_entry:
         with entries.open('a') as stream:
-            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_symbol_call\ncompiled_symbol_choice\ncompiled_packed_input\ncompiled_packed_input_stack\ncompiled_field_call\ncompiled_mixed_callx\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
+            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_symbol_call\ncompiled_symbol_choice\ncompiled_packed_input\ncompiled_packed_input_stack\ncompiled_va_byval\ncompiled_va_result\ncompiled_field_call\ncompiled_mixed_callx\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
@@ -135,11 +146,11 @@ def test_stack_link(guest_arguments):
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
     assert {row['program'] for row in rows} == {'scalar7', 'scalar10', 'byval24',
-        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'symbol_call', 'symbol_choice', 'packed_input', 'packed_input_stack', 'variadic_narrow', 'variadic_narrow_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
+        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'symbol_call', 'symbol_choice', 'packed_input', 'packed_input_stack', 'variadic_byval', 'variadic_result', 'variadic_narrow', 'variadic_narrow_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
     assert all(row['passed'] == '1' for row in rows)
     if args.direct_entry:
         for row in rows:
-            live_tail = row['program'] in ('variadic_gp', 'variadic_stack', 'variadic_narrow', 'variadic_narrow_stack')
+            live_tail = row['program'] in ('variadic_gp', 'variadic_stack', 'variadic_narrow', 'variadic_narrow_stack', 'variadic_byval', 'variadic_result')
             assert row['entry_tier'] == 'verified'
             assert int(row['normal_load_rc']) == 0
             if live_tail:
