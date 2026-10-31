@@ -684,7 +684,7 @@
     "published_preparation_modules": "results/section/published-image-input-modules.json",
     "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
   },
-  "current_status": "Full configured image #278 links without new modpost mismatch and matches native boot/workload in KVM. Final direct raw-JIT section handoff is tested; exact final re-export/link/boot is pending.",
+  "current_status": "BTF regression and section mechanisms are pushed. The prior full export exposed address-significant private storage drift between separately rebuilt kernels. A new native/object/LLVM cohort is captured; that exact image is also the export guest and boots in KVM. Matching source compilation is running; full AOT link/boot remain pending.",
   "compiler_binding_integration": {
     "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
     "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
@@ -753,5 +753,24 @@
     "kvm": "results/section/no-source-di-kvm-layout",
     "fixture_input_failure": "results/section/no-source-di-kvm.log",
     "kvm_scope": "IR without source DI produces real BTF and an init-section JIT body calling native __sw_hweight64; linked execution matches the original native implementation. Physical records grant no recovered C pointee contract."
+  },
+  "matched_native_cohort": {
+    "rule": "One Kbuild producer supplies native object, optimized LLVM, native reference and unchanged A1 export guest. No symbol-suffix matching or address-significant data copying.",
+    "build": "results/section/matched-native-cohort-build.log",
+    "command": "/workspaces/SECTION-inputs/matched-native-command.json",
+    "native_object": "/workspaces/SECTION-inputs/native.o",
+    "native_llvm": "/workspaces/SECTION-inputs/native-opt.bc",
+    "source_modules": "/workspaces/SECTION-inputs/source-modules.json",
+    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
+    "export_guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
+    "native_kvm": "results/section/matched-native-kvm",
+    "source_cut": "results/section/matched-source-extraction.log",
+    "compile": "results/section/matched-source-compile.log",
+    "compiler": "/workspaces/SECTION-inputs/source-refresh-compiler",
+    "prior_native_inputs": "results/section/before-matched-native-cohort.tar.gz",
+    "retired_compiler_diagnostics": "results/section/before-matched-cohort-diagnostics.tar.gz",
+    "retirement": "results/section/matched-cohort-cache-retirement.log",
+    "prior_export": "results/section/raw-section-final-source-export",
+    "observed_storage": "Original LLVM .str.6.13415 is hidden constant storage without unnamed_addr; it must retain its native address. A rebuilt guest changed its private name. The source constant-copy rule deliberately does not apply."
   }
 }
