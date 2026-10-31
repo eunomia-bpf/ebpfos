@@ -570,7 +570,13 @@ extend the existing KnownBits transfer: select an arm only when truth is
 proved, otherwise intersect both converted arm facts. Preserve actual C
 precision, Boolean conversion and signedness; a shared IF bit can survive
 other unknown bits, while a truncated or unsupported selected value supplies
-no restoration proof. Guest evidence remains metadata-checker execution, not
+no restoration proof. Integer comparisons also need Clang's converted
+operand precision/sign, not their `int` result type or the variable's original
+declared type. Reuse LLVM KnownBits signed/unsigned comparison transfers;
+missing signedness or an uncertain result keeps both paths. The
+[comparison controls](../../experiments/formal-f8-integer-comparisons/analysis.md)
+exercise mixed-sign conversion, bit-precise and wide operands and unknown
+ranges without assuming a relational entry fact. Guest evidence remains metadata-checker execution, not
 physical IRQ execution. GNU omitted-middle conditionals bind an opaque common
 value, rather than evaluating the source operand again. For integer results,
 reuse Clang's common expression's captured read/call/update cells in both

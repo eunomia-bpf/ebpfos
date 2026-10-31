@@ -126,6 +126,11 @@ condition selects its arm, and an unknown condition retains only bits common
 to both arms after conversion to the actual result type. Captured reads keep
 condition values independent of later mutations. Unsupported selected values
 remain unknown; this supplies no new ownership or lifetime fact.
+Integer `<`, `<=`, `>` and `>=` predicates use LLVM KnownBits comparisons at
+the actual converted operand width and signedness, independently of the C
+comparison result type. Missing signedness, mismatched converted operands and
+uncertain comparisons keep both CFG paths; no relational entry assumption
+or resource ownership follows from the result.
 GNU integer `common ?: fallback` binds the condition and selected true value to Clang's common expression. Existing
 read/call/update result cells retain its one evaluation; true-arm conversions
 remain explicit. The same common value binds its CFG condition. Pointer-valued

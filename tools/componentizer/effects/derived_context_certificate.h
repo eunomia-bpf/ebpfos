@@ -76,6 +76,20 @@ inline std::optional<ScalarBits> scalarBits(const J::Value &v,const ScalarEnviro
    if(op=="||" && ((a && *a) || (b && *b)))return boolean(true);
    return boolean(a && b?std::optional<bool>(op=="&&"?*a && *b:*a || *b):std::nullopt);
   }
+  if(op=="<" || op=="<=" || op==">" || op==">=") {
+   // Clang records the usual arithmetic conversions on the operands.
+   // The comparison's int result type is not their common precision/sign.
+   auto *lhs=o->getObject("left"),*rhs=o->getObject("right");
+   auto *a=lhs?lhs->getObject("type"):nullptr,*b=rhs?rhs->getObject("type"):nullptr;
+   if(!a || !b || !a->getBoolean("signed").has_value() || !b->getBoolean("signed").has_value() ||
+      left->bits.getBitWidth()!=right->bits.getBitWidth() || left->sign!=right->sign)return unknown;
+   const auto &x=left->bits,&y=right->bits;std::optional<bool> truth;
+   if(op=="<")truth=left->sign?llvm::KnownBits::slt(x,y):llvm::KnownBits::ult(x,y);
+   if(op=="<=")truth=left->sign?llvm::KnownBits::sle(x,y):llvm::KnownBits::ule(x,y);
+   if(op==">")truth=left->sign?llvm::KnownBits::sgt(x,y):llvm::KnownBits::ugt(x,y);
+   if(op==">=")truth=left->sign?llvm::KnownBits::sge(x,y):llvm::KnownBits::uge(x,y);
+   return boolean(truth);
+  }
   if(op=="&" || op=="|" || op=="^") {
    auto a=scalarConvert(*left,type),b=scalarConvert(*right,type);
    return ScalarBits{op=="&"?a&b:op=="|"?a|b:a^b,type.sign};

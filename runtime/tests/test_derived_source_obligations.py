@@ -1111,6 +1111,34 @@ def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contr
         admit(library, variants['conditional_recreated'])
 
 
+def test_integer_comparisons_need_operand_signedness(source_irq_flag_reads, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, _, _, _, _ = source_irq_flag_reads
+    facts = json.loads((work/'irq-flag-reads.json').read_text())
+    for row in facts:
+        if row['source_name'] != 'compare_mixed_restore':
+            continue
+        for block in row['derived_cfg']['blocks']:
+            condition = block.get('condition', {})
+            if condition.get('operation') == '>':
+                for side in ['left', 'right']:
+                    condition[side]['type'].pop('signed')
+    source, output = tmp_path/'untyped-comparison.json', tmp_path/'untyped-comparison.derived.json'
+    source.write_text(json.dumps(facts))
+    Path(str(source)+'.types.json').write_bytes((work/'irq-flag-reads.json.types.json').read_bytes())
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', source, '--output', output], check=True)
+    row = next(r['resources'] for r in json.loads(output.read_text())['functions'] if r['name'] == 'compare_mixed_restore')
+    assert row['complete'] and row['certificates']
+    library = tmp_path/'comparison-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for certificate in row['certificates']:
+        with pytest.raises(OSError, match='return obligations differ'):
+            admit(library, certificate)
+
+
 def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
     work, _, _ = source_alias_contracts
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
@@ -1498,6 +1526,25 @@ void gnu_value_sleep(void) { unsigned long flags=saved_off(); unsigned long sele
 void gnu_value_unknown(void) { saved_off(); restore_value(loop_condition ?: 512UL); }
 void gnu_value_narrowed(void) { unsigned char flags=saved_off(); restore_value(flags ?: 0UL); lockdep_assert_irqs_enabled(); }
 void gnu_value_unsupported(void) { long flags=saved_off(); restore_value((flags+0) ?: 0UL); }
+void compare_restore(unsigned long flags) { if((flags & 512) >= 512UL) asm volatile("sti" ::: "memory"); }
+void compare_gt_restore(void) { unsigned long flags=saved_off() & 512; if(flags>0UL) asm volatile("sti" ::: "memory"); }
+void compare_ge_restore(void) { compare_restore(saved_off()); }
+void compare_lt_restore(void) { unsigned long flags=saved_off() & 512; if(flags<512UL) {} else asm volatile("sti" ::: "memory"); }
+void compare_le_restore(void) { unsigned long flags=saved_off() & 512; if(flags<=0UL) {} else asm volatile("sti" ::: "memory"); }
+void compare_signed_restore(void) { long flags=saved_off() & 512; if(flags>0L) asm volatile("sti" ::: "memory"); }
+void compare_negative_restore(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? -1L : 0L; if(selected<0L) asm volatile("sti" ::: "memory"); }
+void compare_promoted_restore(void) { unsigned char enabled=(saved_off() >> 9) & 1; if(enabled>=1) asm volatile("sti" ::: "memory"); }
+void compare_precision_restore(void) { unsigned _BitInt(10) flags=saved_off() & 512; if(flags>=(unsigned _BitInt(10))512) asm volatile("sti" ::: "memory"); }
+void compare_signed_precision(void) { signed _BitInt(10) flags=saved_off(); if(flags<0) asm volatile("sti" ::: "memory"); }
+void compare_mixed_restore(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? -1L : 0L; if(selected>0UL) asm volatile("sti" ::: "memory"); }
+void compare_signed_le(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? -1L : 0L; if(selected<=-1L) asm volatile("sti" ::: "memory"); }
+void compare_signed_ge(void) { long flags=saved_off() & 512; if(flags>=512L) asm volatile("sti" ::: "memory"); }
+void compare_wide_restore(void) { unsigned __int128 flags=saved_off() & 512; if(flags>=512) asm volatile("sti" ::: "memory"); }
+void compare_unknown(void) { unsigned long flags=saved_off(); if(flags>512UL) asm volatile("sti" ::: "memory"); }
+void compare_signed_unknown(void) { long flags=saved_off(); if(flags>0L) asm volatile("sti" ::: "memory"); }
+void compare_mixed_wrong(void) { saved_off(); long negative=-1; if(negative<0UL) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+void compare_narrowed(void) { unsigned char enabled=saved_off() & 512; if(enabled>=1) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
+void compare_wrong_threshold(void) { unsigned long flags=saved_off() & 512; if(flags>1024UL) asm volatile("sti" ::: "memory"); lockdep_assert_irqs_enabled(); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
 void atomic_store_restore(void) { unsigned long flags=saved_off(); __atomic_store_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
 void atomic_fetch_restore(void) { unsigned long flags=saved_off(); __atomic_fetch_and(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
@@ -1692,6 +1739,8 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations compare_signed_operations = { .a=compare_signed_le, .b=compare_signed_ge, .c=compare_wide_restore };
+const struct file_operations compare_operations = { .a=compare_gt_restore, .b=compare_ge_restore, .c=compare_lt_restore, .d=compare_le_restore, .f=compare_signed_restore, .g=compare_negative_restore, .h=compare_promoted_restore, .i=compare_precision_restore, .j=compare_signed_precision, .k=compare_mixed_restore, .l=compare_unknown, .m=compare_signed_unknown, .n=compare_mixed_wrong, .o=compare_narrowed, .p=compare_wrong_threshold };
 const struct file_operations stmt_value_operations = { .a=stmt_value_restore, .b=stmt_value_null_tail, .c=stmt_value_macro, .d=stmt_value_return, .f=stmt_value_cleanup, .g=stmt_value_postfix, .h=stmt_value_precision, .i=stmt_value_sleep, .j=stmt_value_unknown, .k=stmt_value_narrowed, .l=stmt_value_opaque, .m=stmt_value_last };
 const struct file_operations gnu_value_operations = { .a=gnu_value_restore, .b=gnu_value_local, .c=gnu_value_postfix, .d=gnu_value_once, .f=gnu_value_false_mutation, .g=gnu_value_precision, .h=gnu_value_unknown, .i=gnu_value_narrowed, .j=gnu_value_unsupported, .k=gnu_value_sleep };
 const struct file_operations ternary_value_operations = { .a=ternary_value_restore, .b=ternary_value_local, .c=ternary_value_sequenced, .d=ternary_value_private, .f=ternary_value_precision, .g=ternary_value_boolean, .h=ternary_value_common, .i=ternary_value_unknown, .j=ternary_value_narrowed, .k=ternary_value_signed_conversion, .l=ternary_value_unsupported };
@@ -1721,6 +1770,8 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['compare_signed_le', 'compare_signed_ge', 'compare_wide_restore']
+    names += ['compare_gt_restore', 'compare_ge_restore', 'compare_lt_restore', 'compare_le_restore', 'compare_signed_restore', 'compare_negative_restore', 'compare_promoted_restore', 'compare_precision_restore', 'compare_signed_precision', 'compare_mixed_restore', 'compare_unknown', 'compare_signed_unknown', 'compare_mixed_wrong', 'compare_narrowed', 'compare_wrong_threshold']
     names += ['zero_memory_restore', 'zero_memory_changed']
     names += ['stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'stmt_value_sleep', 'stmt_value_unknown', 'stmt_value_narrowed', 'stmt_value_last']
     names += ['gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision', 'gnu_value_unknown', 'gnu_value_narrowed', 'gnu_value_unsupported', 'gnu_value_sleep']
@@ -1759,6 +1810,10 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label.startswith(('compare_unknown-', 'compare_signed_unknown-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('compare_mixed_wrong-', 'compare_narrowed-', 'compare_wrong_threshold-')):
+            rejected[label] = 'interrupts must be enabled'
         elif label.startswith('zero_memory_changed-'):
             rejected[label] = 'interrupts must be enabled'
         elif label.startswith('stmt_value_sleep-'):
@@ -1795,7 +1850,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'interrupts must be enabled'
     # Without a caller's scalar relation the helper's off-entry contract
     # retains both return states; an on-entry helper can only remain on.
-    for helper, prefix in [('restore_value', 'unbound_restore'), ('restore_ternary', 'unbound_ternary')]:
+    for helper, prefix in [('restore_value', 'unbound_restore'), ('restore_ternary', 'unbound_ternary'), ('compare_restore', 'unbound_comparison')]:
         for c in rows[helper]['certificates']:
             disabled = c['functions'][0]['before']['irq_disabled']
             label = prefix+('-off' if disabled else '-on')
@@ -1879,7 +1934,8 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
                  'ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
                  'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common',
                  'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision',
-                 'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'zero_memory_restore']:
+                 'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'zero_memory_restore',
+                 'compare_gt_restore', 'compare_ge_restore', 'compare_lt_restore', 'compare_le_restore', 'compare_signed_restore', 'compare_negative_restore', 'compare_promoted_restore', 'compare_precision_restore', 'compare_signed_precision', 'compare_mixed_restore', 'compare_signed_le', 'compare_signed_ge', 'compare_wide_restore']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)
