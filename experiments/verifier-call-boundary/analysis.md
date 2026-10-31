@@ -2290,6 +2290,104 @@ A field-only path still retains its publication obligation. The single
 call-boundary task remains open.
 
 
+## Packed MEMORY arguments and the Native encoder (2026-10-31)
+
+Question: can a real packed C record containing an unaligned ordinary scalar
+retain its MEMORY argument class, logical BTF prototype and direct native
+entry, including after earlier arguments have used the registers and stack?
+
+The existing shared record-word matcher treated the unaligned integer member
+as register words. The value-ABI matcher then rejected Clang's actual byval
+argument. The existing matcher now applies natural scalar alignment before
+projecting ordinary integer/enum members. Its separate bitfield interval rule
+is unchanged. The existing source storage/value ABI machinery handles the
+resulting MEMORY class; no alternate matcher, adapter or executable check is
+added. The existing C++ control accepts the real packed byval prototype and
+rejects fabricated register transport.
+
+A second defect appeared when the extended fixture was encoded as a Native
+module. The maintained pahole INTEGER/MEMORY classifier already places the
+record on the stack, but a later upstream heuristic rejects packed arguments
+by their logical position. The same classifier now records a complete x86
+layout on the existing function type. The heuristic uses that fact; unknown
+types and other architectures retain the old fallback. Register-convention,
+optimized-parameter, conflicting-prototype and symbol checks remain active.
+The existing encoder test retains packed records before and after register
+exhaustion, including an unused packed parameter, while wrong-register and
+wrong-hidden-result conventions still lose their FUNC descriptions.
+
+The existing `scripts/build-pahole-globals.sh` now applies the maintained
+storage, native-ABI and linkage-name patches in that order, and builds the
+standalone encoder with its dwarves libraries embedded. It checks reverse
+patch applicability with `--force`: without it GNU patch can ignore `-R` and
+silently validate forward application instead. No patch classifier or second
+encoder pipeline is introduced. Clean v1.31 patch composition reproduces the
+built sources. The encoder source release archive is retained with the inputs.
+
+Setup: the existing native ABI function check is extended with packed record
+inputs and a scalar after the record, both before register exhaustion and
+after preceding register/stack arguments. It calls registered Native providers,
+publishes the original compiled entries, and invokes them from native C,
+other components and field callx. All existing row and missing-program checks
+remain. Kernel diagnostics are retained after module insertion. Image and SDK
+are the unchanged Linux 7.1.8+ #46, kernel
+`8b0fcfaa62f59d34c2bf885edf1981defd8d1b92`, image SHA256
+`8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`.
+The unchanged complete BPF producer is SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The final declared encoder is
+`/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`, SHA256
+`a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4`;
+the earlier encoder is retained as `before-pahole`, SHA256
+`f27ee61dfc927e3a981d5af5730a725683d3af7268c4db7911c2a5d041f809f5`.
+Inputs are under `/workspaces/VERIFIER-inputs/build/packed-argument-inputs`.
+Raw output is under `results/verifier-packed-arguments`.
+The shared image still includes the earlier unrelated linker-script draft;
+no isolated clean kernel revision is claimed.
+
+| Check | Result | Raw evidence relative to `results/verifier-packed-arguments` |
+| --- | --- | --- |
+| Shared matcher before alignment repair | first valid packed byval assertion fails | `unit-before.log` |
+| Final actual C++ control body | pass, real byval accepted and fake registers rejected | `unit-final-restored.log` |
+| Old and pre-repair maintained Native encoder | packed stack FUNC omitted | `encoder-before.log`, `encoder-complete.log`, `encoder-diagnostic.log` |
+| Final extended Native encoder and distinct-symbol controls | pass, wrong calling conventions still excluded | `encoder-layout.log` |
+| Maintained patch composition and build | pass | `encoder-patch-order.log`, `build-encoder-layout.log` |
+| Assigned committed-step callx rerun | exact requested command exit 0, later fixture drafts temporarily separated | `assigned-callx-rerun.log`, `assigned-callx-rerun.rc` |
+| Final module insertion and driver | both exit 0; kernel diagnostics retained | `matched/native-entry-stack/module.rc.gz`, `rc.gz`, `module.dmesg.gz` |
+| Packed Native/component/callx execution | normal load/link succeeds, entry/caller/callx verified and output correct | `kvm-final.log`, `kvm-final.rc`, `matched/native-entry-stack/results.csv.gz` |
+| Existing int128, ABI and context controls | pass with assertions unchanged | same guest results, `controls.csv.gz` and context outputs |
+
+The assigned coherent rerun used the exact published `cd1cda92294509b22151146a277d1e902fba06b9`
+fixture with its later packed edits saved outside the checkout until completion.
+Its real guest is `results/test-callx-abi-rerun/native_abi/native-entry-stack`.
+The existing TEST guest configuration now supplies the declared Native encoder.
+The requested terminal status is preserved separately. This clears the assigned
+committed-step setup rerun; it does not retroactively identify the exact cause
+of TEST's earlier generic insmod error.
+
+The first packed draft stopped at module insertion (`kvm.log`, `checked/`),
+with no BPF body execution. Its build warning and a retained BTF diagnostic
+show the missing packed-stack FUNC; the final run uses the repaired encoder.
+Initial encoder build attempts used incomplete patch application or a partial
+older source export and are intermediate failures, not final producer evidence.
+`encoder-forced.log` passed the earlier, unextended control but did not exercise
+the packed stack defect; the extended `encoder-complete.log` exposes it.
+No intermediate result supports a successful execution claim.
+
+Limits: this step covers the existing scalar-only INTEGER/MEMORY ABI, not SSE,
+x87, vector or general mixed pointer/bitfield records. The Native encoder
+retains its existing DWARF/body correspondence premises. No verifier, JIT,
+kernel, ordinary call path, budget or scope rule changes in this step. Pointer
+result ownership, broader caller context and provider-less variadic callx
+remain open within the single call-boundary task. No new host test item,
+measurement, ranking, census, coverage, full suite, F8 work or formal theorem
+is claimed.
+
+Conclusion: packed MEMORY arguments retain their actual logical prototype and
+native placement through compilation, module metadata and normally verified
+native/component/callx execution. The single call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

@@ -149,5 +149,32 @@ int main() {
     }
     btf__free(types);
   }
+  // An unaligned ordinary member makes the aggregate MEMORY even while
+  // argument registers are available. The following scalar keeps its slot.
+  {
+    auto *types=btf__new_empty();
+    int byte=btf__add_int(types,"byte",1,0),word=btf__add_int(types,"word",8,0);
+    int packed=btf__add_struct(types,"packed",9);
+    assert(!btf__add_field(types,"tag",byte,0,0));
+    assert(!btf__add_field(types,"value",word,8,0));
+    assert(btf__add_decl_tag(types,"bpf:abi-align:1",packed,-1)>0);
+    auto *i64=llvm::Type::getInt64Ty(context);
+    auto *physical=llvm::StructType::get(context,{llvm::Type::getInt8Ty(context),i64},true);
+    int proto=btf__add_func_proto(types,word);
+    assert(!btf__add_func_param(types,"record",packed));
+    assert(!btf__add_func_param(types,"value",word));
+    llvm::Module module("packed MEMORY argument",context);
+    auto *function=llvm::Function::Create(llvm::FunctionType::get(i64,
+        {llvm::PointerType::get(context,0),i64},false),llvm::GlobalValue::ExternalLinkage,"packed",module);
+    function->addParamAttr(0,llvm::Attribute::getWithByValType(context,physical));
+    function->addParamAttr(0,llvm::Attribute::getWithAlignment(context,llvm::Align(8)));
+    auto scalar=[&](llvm::Type *type,unsigned id){return id==unsigned(word)&&type->isIntegerTy(64);};
+    auto storage=[&](llvm::Type *type,unsigned id){return id==unsigned(packed)&&type==physical;};
+    assert(ebpfos::native_set::nativeValueABI(*function,types,btf__type_by_id(types,proto),scalar,storage));
+    auto *registers=llvm::Function::Create(llvm::FunctionType::get(i64,{i64,i64,i64},false),
+        llvm::GlobalValue::ExternalLinkage,"registers",module);
+    assert(!ebpfos::native_set::nativeValueABI(*registers,types,btf__type_by_id(types,proto),scalar,storage));
+    btf__free(types);
+  }
   std::puts("integer_record_result_controls_pass");
 }

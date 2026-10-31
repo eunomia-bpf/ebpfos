@@ -57,6 +57,8 @@ extern word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi
 extern abi_u128 compiled_int128(abi_u128,abi_u128) __ksym;
 extern word compiled_symbol_call(word) __ksym;
 extern word compiled_symbol_choice(word) __ksym;
+extern word compiled_packed_input(struct abi_packed,word) __ksym;
+extern word compiled_packed_input_stack(word,word,word,word,word,word,word,struct abi_packed,word) __ksym;
 extern word compiled_empty_union_argument(union abi_empty_union,word) __ksym;
 extern union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 extern word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word) __ksym;
@@ -103,6 +105,11 @@ __attribute__((noinline)) word compiled_va_narrow_stack(word a,word b,word c,wor
  int i=va_arg(args,int);unsigned j=va_arg(args,unsigned);word k=va_arg(args,word);
  va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+(word)(long)i*29+(word)j*31+k*37;
 }
+extern word native_packed_input(struct abi_packed,word) __ksym;
+__attribute__((noinline)) word compiled_packed_input(struct abi_packed value,word bias)
+{return native_packed_input(value,bias)+13;}
+__attribute__((noinline)) word compiled_packed_input_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_packed value,word last)
+{return a*3+b*5+c*7+d*11+e*13+f*17+g*19+native_packed_input(value,last)+13;}
 extern word native_word32_echo(int) __ksym;
 extern word native_symbol_echo(int) __ksym;
 extern word native_symbol_other(int) __ksym;
@@ -260,6 +267,8 @@ __attribute__((noinline)) void compiled_void(word *out __attribute__((btf_decl_t
 #define compiled_int128(...) STACK_CALL(int128,__VA_ARGS__)
 #define compiled_symbol_call(...) STACK_CALL(symbol_call,__VA_ARGS__)
 #define compiled_symbol_choice(...) STACK_CALL(symbol_choice,__VA_ARGS__)
+#define compiled_packed_input(...) STACK_CALL(packed_input,__VA_ARGS__)
+#define compiled_packed_input_stack(...) STACK_CALL(packed_input_stack,__VA_ARGS__)
 #define compiled_empty_union_argument(...) STACK_CALL(empty_union_argument,__VA_ARGS__)
 #define compiled_empty_union_result(...) STACK_CALL(empty_union_result,__VA_ARGS__)
 #define compiled_empty_union_stack(...) STACK_CALL(empty_union_stack,__VA_ARGS__)
@@ -585,6 +594,14 @@ SEC(P_STACK_SECTION) int symbol_call(void *ctx) {
 }
 SEC(P_STACK_SECTION) int symbol_choice(void *ctx) {
  struct fixture_context *state=ctx;return fixture_result(state,compiled_symbol_choice(fixture_input(state)));
+}
+SEC(P_STACK_SECTION) int packed_input(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_packed value={(unsigned char)x,x+1};
+ return fixture_result(state,compiled_packed_input(value,x+2));
+}
+SEC(P_STACK_SECTION) int packed_input_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_packed value={(unsigned char)x,x+1};
+ return fixture_result(state,compiled_packed_input_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value,x+7));
 }
 SEC(P_STACK_SECTION) int empty_union_argument(void *ctx) {
  struct fixture_context *state=ctx;

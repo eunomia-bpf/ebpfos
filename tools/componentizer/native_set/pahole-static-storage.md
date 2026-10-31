@@ -17,7 +17,10 @@ to agree. The change preserves symbol identities; it adds no pointer authority.
 Apply `pahole-native-abi.patch` before the linkage-name patch when compiling the native x86 value ABI.
 It maps expected entry registers from the source type layout, including hidden
 result pointers, multiword records and whole-record stack placement. Logical
-parameter numbers and BTF prototypes stay unchanged. Keep `consistent_func`
+parameter numbers and BTF prototypes stay unchanged. Its complete layout also
+supplies the later packed-stack location filter; unsupported layouts keep the
+legacy fallback. `scripts/build-pahole-globals.sh` applies these maintained
+patches in order and builds the standalone encoder. Keep `consistent_func`
 enabled; incompatible entry registers and conflicting prototypes still refuse.
 Ordinary `prepare_global_vars.cpp`, storage views, native contract
 preparation and BTF ID resolution still run before loading the image.

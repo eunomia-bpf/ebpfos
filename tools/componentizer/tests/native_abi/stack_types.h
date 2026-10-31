@@ -78,6 +78,8 @@ word compiled_symbol_call(word);
 word compiled_symbol_choice(word);
 word compiled_field_call(word);
 word compiled_mixed_callx(word);
+word compiled_packed_input(struct abi_packed,word);
+word compiled_packed_input_stack(word,word,word,word,word,word,word,struct abi_packed,word);
 word compiled_empty_union_argument(union abi_empty_union,word);
 union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word);
@@ -89,6 +91,9 @@ word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128);
 word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair);
 word compiled_int128_rollback(word,word,word,word,word,abi_u128,word);
 struct stack_operations {
+ __typeof__(compiled_packed_input) *packed_input;
+ __typeof__(compiled_packed_input_stack) *packed_input_stack;
+
  __typeof__(compiled_symbol_call) *symbol_call;
  __typeof__(compiled_symbol_choice) *symbol_choice;
  word (*native_int)(int);

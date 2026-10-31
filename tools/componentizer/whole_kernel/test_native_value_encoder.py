@@ -23,6 +23,11 @@ FN word pair_value(struct pair v,word x) { return v.a*3+v.b*5+x; }
 FN word stack_value(struct wide v,word x) { return v.a*3+v.b*5+v.c*7+x; }
 FN word rollback(word a,word b,word c,word d,word e,struct pair v,word z)
 { return a+b+c+d+e+v.a+v.b+z; }
+FN word packed_value(struct packed v,word x) { return (unsigned char)v.a*3+v.b*5+x; }
+FN word packed_stack(word a,word b,word c,word d,word e,word f,word g,struct packed v,word x)
+{ return a+b+c+d+e+f+g+(unsigned char)v.a+v.b+x; }
+FN word packed_stack_ignored(word a,word b,word c,word d,word e,word f,word g,struct packed v,word x)
+{ return 0; }
 FN struct wide hidden(word x) { return (struct wide){x*3,x*5,x*7}; }
 FN struct packed hidden_packed(word x) { return (struct packed){x,x*7}; }
 FN __attribute__((ms_abi)) word wrong_register(word x) { return x*3; }
@@ -44,7 +49,7 @@ FN __attribute__((ms_abi)) struct wide wrong_hidden(word x)
     btf = lib.btf__parse(os.fsencode(encoded), None)
     assert btf and not lib.libbpf_get_error(btf)
     try:
-        for name in ['scalar', 'pair_value', 'stack_value', 'rollback', 'hidden', 'hidden_packed']:
+        for name in ['scalar', 'pair_value', 'stack_value', 'rollback', 'hidden', 'hidden_packed', 'packed_value', 'packed_stack', 'packed_stack_ignored']:
             assert lib.btf__find_by_name_kind(btf, name.encode(), 12) > 0, name
         for name in ['wrong_register', 'wrong_hidden']:
             assert lib.btf__find_by_name_kind(btf, name.encode(), 12) < 0, name

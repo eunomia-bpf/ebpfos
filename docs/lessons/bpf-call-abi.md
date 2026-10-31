@@ -1394,3 +1394,16 @@ diagnostics choose stock LLVM explicitly. Keep the actual source function as
 the entry and use a matching guest/module build, rather than reintroducing a
 context adapter or manufacturing frame metadata. Raw failure and successful
 publication/rollback receipts remain in `results/autobind-l9/direct-entry/`.
+
+2026-10-31: an unaligned ordinary integer member makes a packed record MEMORY,
+even with argument registers available. Apply that alignment before projecting
+record words; retain the separate bitfield interval rule. The Native encoder
+also needs the same complete layout through its later filters: a logical
+parameter index cannot decide whether a packed stack argument is uncertain.
+Reuse the existing INTEGER/MEMORY classifier, retaining wrong-register,
+conflicting-prototype and unknown-layout checks. Build module BTF with the
+declared encoder, and distinguish insmod failure from verifier/body execution.
+The [packed argument PoC](../../experiments/verifier-call-boundary/analysis.md#packed-memory-arguments-and-the-native-encoder-2026-10-31)
+retains the assigned coherent callx rerun, missing FUNC diagnostics and final
+normally verified native/component/callx execution. Raw:
+`results/verifier-packed-arguments/`.

@@ -1,6 +1,6 @@
 --- a/dwarf_loader.c
 +++ b/dwarf_loader.c
-@@ -1791,13 +1791,144 @@
+@@ -1791,13 +1791,145 @@
  	return &string->tag;
  }
  
@@ -109,7 +109,8 @@
 +     ehdr.e_machine != EM_X86_64) return -1;
 + if (!dwarf_attr_integrate(die, DW_AT_type, &attr)) return 0;
 + if (!dwarf_formref_die(&attr, &result)) return -1;
-+ return dwarf__x86_integer_words(&result, 0, &words, 0) == X86_ABI_MEMORY ? 1 : 0;
++ int err = dwarf__x86_integer_words(&result, 0, &words, 0);
++ return err == X86_ABI_MEMORY ? 1 : err == 0 ? 0 : -1;
 +}
 +
 +static int die__x86_native_parameter_register(Dwarf_Die *die, int logical, int *next)
@@ -148,7 +149,7 @@
  
  	if (parm == NULL)
  		return NULL;
-@@ -1884,7 +2015,7 @@
+@@ -1884,7 +2016,7 @@
  			tag__print_not_supported(die);
  			continue;
  		case DW_TAG_formal_parameter:
@@ -157,7 +158,7 @@
  			break;
  		case DW_TAG_unspecified_parameters:
  			ftype->unspec_parms = 1;
-@@ -2244,6 +2375,7 @@
+@@ -2244,6 +2376,7 @@
  				 struct lexblock *lexblock, struct cu *cu, struct conf_load *conf)
  {
  	int param_idx = 0;
@@ -165,7 +166,7 @@
  	Dwarf_Die child;
  	struct tag *tag;
  
-@@ -2315,7 +2447,9 @@
+@@ -2315,7 +2448,9 @@
  			continue;
  		}
  		case DW_TAG_formal_parameter:
@@ -176,3 +177,56 @@
  			break;
  		case DW_TAG_variable:
  			tag = die__create_new_variable(die, cu, conf, 0);
+@@ -2376,6 +2511,8 @@
+-		dtag->small_id = id;
++		dtag->small_id = id;
+-	} while (dwarf_siblingof(die, die) == 0);
++	} while (dwarf_siblingof(die, die) == 0);
+-
++
++	if (ftype != NULL)
++		ftype->x86_native_abi = native_reg >= 0;
+-	return 0;
++	return 0;
+-out_delete_tag:
++out_delete_tag:
+-	tag__delete(tag, cu);
++	tag__delete(tag, cu);
+--- a/dwarves.h
++++ b/dwarves.h
+@@ -1023,6 +1023,7 @@
+-	uint8_t		 processed:1;
++	uint8_t		 processed:1;
+-	uint8_t		 inconsistent_proto:1;
++	uint8_t		 inconsistent_proto:1;
+-	uint8_t		 uncertain_parm_loc:1;
++	uint8_t		 uncertain_parm_loc:1;
++	uint8_t		 x86_native_abi:1; /* complete INTEGER/MEMORY layout */
+-	struct list_head template_type_params;
++	struct list_head template_type_params;
+-	struct list_head template_value_params;
++	struct list_head template_value_params;
+-	struct template_parameter_pack *template_parameter_pack;
++	struct template_parameter_pack *template_parameter_pack;
+--- a/btf_encoder.c
++++ b/btf_encoder.c
+@@ -2756,6 +2756,13 @@
+-	struct parameter *param;
++	struct parameter *param;
+-	int param_idx = 0;
++	int param_idx = 0;
+-
++
++	/* The loader has classified every source parameter, including MEMORY
++	 * arguments and register rollback. Keep the legacy packed-tail fallback
++	 * for architectures or types without that complete ABI description.
++	 */
++	if (ftype->x86_native_abi)
++		return false;
++
+-	if (ftype->nr_parms < cu->nr_register_params)
++	if (ftype->nr_parms < cu->nr_register_params)
+-		return false;
++		return false;
+-
++

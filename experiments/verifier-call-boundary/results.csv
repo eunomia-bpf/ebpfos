@@ -180,3 +180,15 @@ native_callx_context_kernel,pass,results/verifier-callx-context/build-kernel-fin
 native_callx_context_execution,pass,results/verifier-callx-context/kvm-final.log
 native_callx_context_field_controls,pass,results/verifier-callx-context/checked/native-entry-stack/callx-context.csv.gz
 native_callx_context_existing_controls,pass,results/verifier-callx-context/checked/native-entry-stack/controls.csv.gz
+assigned_callx_function_check,pass,results/test-callx-abi-rerun/native_abi/native-entry-stack/rc.gz
+assigned_callx_terminal_status,pass,results/verifier-packed-arguments/assigned-callx-rerun.rc
+packed_argument_baseline,counterexample,results/verifier-packed-arguments/unit-before.log
+packed_argument_matcher,pass,results/verifier-packed-arguments/unit-final-restored.log
+packed_stack_encoder_baseline,missing_FUNC,results/verifier-packed-arguments/encoder-complete.log
+packed_stack_encoder,pass,results/verifier-packed-arguments/encoder-layout.log
+packed_encoder_build,pass,results/verifier-packed-arguments/build-encoder-layout.log
+packed_encoder_patch_composition,pass,results/verifier-packed-arguments/encoder-patch-order.log
+packed_argument_execution,pass,results/verifier-packed-arguments/kvm-final.log
+packed_argument_terminal_status,pass,results/verifier-packed-arguments/kvm-final.rc
+packed_argument_module,pass,results/verifier-packed-arguments/matched/native-entry-stack/module.rc.gz
+packed_argument_controls,pass,results/verifier-packed-arguments/matched/native-entry-stack/controls.csv.gz

@@ -14,3 +14,12 @@ it does not establish an AOT boot. Retained checks are in
 `results/rung1-minimal/pahole-patch-application.log`,
 `results/rung1-minimal/pahole-storage-controls-final.log` and
 `results/rung1-minimal/native-btf-build-restart.log`.
+
+The 2026-10-31 packed-argument repair also exposed a patch-state trap: GNU
+`patch -R --dry-run --batch` can ignore `-R` on a clean source and succeed with
+forward application. The existing encoder builder now uses `--force` for the
+reverse check and actual patch steps. It applies storage, native ABI and
+linkage patches in that order; the clean release composition matches the built
+source. An earlier unpatched binary passing ordinary controls did not establish
+packed-stack FUNC retention. See `results/verifier-packed-arguments/` for the
+failed extended control, corrected build and real KVM execution.

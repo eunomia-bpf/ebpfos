@@ -13,6 +13,9 @@ inline bool nativeRecordWords(const btf *bt,unsigned id,unsigned offset,
   words[offset/64]={64,id};return true;
  }
  if(btf_is_int(t)||btf_is_enum(t)||btf_is_enum64(t)) {
+  // An unaligned ordinary scalar makes the aggregate MEMORY. Bitfields
+  // have their separate declared-interval proof below.
+  if(!t->size || offset%(t->size*8))return false;
   unsigned end=offset+t->size*8;
   if(end>128)return false;
   for(unsigned w=offset/64;w<2 && w*64<end;++w) {
