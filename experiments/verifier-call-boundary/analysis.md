@@ -2187,6 +2187,108 @@ its existing native NO_CLASS placement. Focused Native/component/callx execution
 passes with normal entry and caller verification. The single call-boundary
 task remains open.
 
+The assigned TEST 20261031T213017Z receipt retained an in-flight driver with
+new roots but missing matching target literals. That is not an isolated
+completed-commit semantic regression. The requested exact `make kvm-test`
+rerun was executed under the Makefile lock with the coherent committed
+`96f1abbe8663c1114d396ed6fed13ccf2fc41650` fixture, including the target-array
+assertion and every empty-union entry. Later callx drafts were saved separately
+and restored only after the command completed. The command exited **0**;
+`results/verifier-callx-context/assigned-empty-union-rerun.rc` retains its
+terminal status, the same directory's `assigned-empty-union-rerun.log` retains
+stdout/stderr, and the real KVM receipt is
+`results/test-empty-union-abi-rerun/native_abi/native-entry-stack/`. This run
+used the retained #45 image and did not exercise the later callx drafts.
+
+
+## Preserve checked Native callx context at publication (2026-10-31)
+
+Question: can an independently verified component containing an indirect
+call to a resolved ordinary Native provider retain that already checked
+provider contract when the component is published at its original C entry?
+
+The verifier already distinguishes a function field's FUNC_PROTO from a
+resolved Native symbol's FUNC declaration. The latter route checks the
+ordinary provider memory/argument/result and resource contract; registered
+kfunc protocols still require their normal invocation path. Cold publication
+previously rejected every verified callx as having no Native context summary,
+discarding this distinction. A trusted source body was the only accepted
+indirect-call route at that boundary.
+
+The existing verifier instruction metadata now records a monotone fact:
+unseen, every visit checked a provider, or some visit had only a prototype.
+A later provider visit cannot erase an earlier unproved visit. Existing JIT
+preparation examines each function's final retained callx instructions and
+retains the positive fact only if every instruction has that provider proof.
+Rewrites carry the same instruction metadata. The existing cold context walk
+uses each reachable function's retained fact, with its ordinary Native-call
+premises. An unseen/field-only call remains restricted; a safe sibling or
+caller cannot supply its summary. Pure bindings still reject these calls.
+No verifier state, argument, result, resource permission or runtime machine
+instruction changes. This carries an existing checked fact to publication;
+it creates neither a target set nor a caller-owned provider promise.
+
+Setup: the existing native ABI fixture adds a direct C entry which loads a
+known function address through volatile source storage and calls it, and a
+second entry choosing between ordinary Native providers. Native, direct
+component and field-callx callers consume their results. The providers have
+actual scalar C prototypes and no registered kfunc effect protocol. Existing
+registered providers remain registered and retain their restrictions.
+Cold negative entries load a field-only target or choose between such a target
+and a known provider at the same callx instruction. Their source bodies are
+not executed when publication rejects them. The mixed case exercises an
+unproved visit followed by a provider visit. The existing host control also
+checks pure bindings, trusted-source handling and reachable local callees.
+Final execution uses Linux 7.1.8+ #46, kernel `8b0fcfaa62f59d34c2bf885edf1981defd8d1b92`,
+image SHA256 `8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`. The unchanged complete producer is
+SHA256 `088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`;
+the module uses `/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`.
+The tested kernel also retains the pre-existing unrelated linker-script draft;
+it is not an isolated clean-worktree revision. Inputs are retained under
+`/workspaces/VERIFIER-inputs/build/callx-context-inputs`, raw output under
+`results/verifier-callx-context`. The existing complete producer and Native
+BTF encoder remain in use.
+
+| Check | Result | Raw evidence relative to `results/verifier-callx-context` |
+| --- | --- | --- |
+| Existing cold-context host control before the repair | fails at checked-provider publication | `unit-before-direct.log` |
+| Final host control, including reachable-function closure | pass through the existing pytest node and actual control body | `unit-pytest-final.log`, `unit-final-transitive.log` |
+| Assigned coherent empty-union function check | command exit 0 on #45, all selected cases retained | `assigned-empty-union-rerun.log`, `assigned-empty-union-rerun.rc` |
+| Final rebuilt kernel | pass, #46 | `build-kernel-final.log`, `identities.log` |
+| Native/component/callx execution | pass; symbol entries and callers normally verified, published and correct | `kvm-final.log`, `checked/native-entry-stack/results.csv.gz` |
+| Field-only and mixed-target cold negatives | load normally, publication still rejects | `checked/native-entry-stack/callx-context.csv.gz` |
+| Existing ABI and context guest controls | pass | `checked/native-entry-stack/controls.csv.gz` and context outputs |
+
+The first fixture draft omitted address-only provider declarations in its
+ABI-only frontend. Its guest stopped while opening the object, before any
+program verification (`kvm-before.log`). The existing fixture now uses the
+full declaration/source-boundary frontend for source, direct-caller and callx
+compilations; its compile-time witnesses are consumed through that existing
+path, adding no executable witness objects. The next draft incorrectly used
+a registered kfunc as an ordinary Native symbol. Normal verification correctly
+rejected it (`kvm-baseline.log`), and trusted execution of those draft rows is
+not a normally verified publication counterexample. The fixture roles are now
+separate. Only `unit-before-direct.log` is the causal before-repair cold-context
+counterexample. The asynchronously started `unit-before.log` read the repaired
+header and passed; it is not baseline evidence. The first kernel build was
+interrupted before linking; the resumed final build is identified separately.
+No failed or intermediate run supports a completed execution claim.
+
+Limits: an exact provider declaration retains the existing ordinary Native
+body and context premises. This is not a complete source context, lifetime or
+whole-image proof. A field-only prototype still cannot establish a provider's
+anonymous-tail demand or implicit execution context. Registered destructive
+protocols and pure-binding requirements are unchanged. Unsupported field-only
+variadic calls keep normal rejection and trusted execution. No runtime check,
+adapter, extra ordinary call, classifier, module, pipeline, limit or verifier
+rule relaxation is added. No full suite, coverage, measurement, ranking,
+census, audit, readback, new formal theorem or F8 progress is claimed.
+
+Conclusion: verified Native callx provider facts survive the existing
+publication context walk and actual Native/component/callx execution passes.
+A field-only path still retains its publication obligation. The single
+call-boundary task remains open.
+
 
 ## Limits
 

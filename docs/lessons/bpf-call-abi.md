@@ -89,6 +89,14 @@ field-loaded value at FUNC_PROTO: shared function-pointer types do not justify
 a provider's ignored-tail promise. Registered effects keep their kfunc protocol;
 source-owned BTF does not become another provider's proof. The existing
 call-boundary report retains exact-symbol and mixed-provider controls.
+The checked fact must also survive cold publication: meet provider evidence
+over every visit to a callx instruction, then over each function's retained
+calls, and require it independently in every reachable callee. A later known
+provider must not erase an earlier field-only visit. Pure bindings keep their
+restriction. The [publication control](../../experiments/verifier-call-boundary/analysis.md#preserve-checked-native-callx-context-at-publication-2026-10-31)
+retains Native/component/callx execution and mixed-path cold rejection. Source
+fixtures with address-only callees need the existing full declaration/frontend
+path; ABI-only capture can omit the extern FUNC before any verifier runs.
 
 An unused anonymous list is a provider-body guarantee, not a property a
 caller can attach to a prototype. Reuse the complete Native input-footprint

@@ -74,6 +74,10 @@ word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967
 word compiled_va_narrow(word,...);
 word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...);
 word compiled_va_stack(word,word,word,word,word,word,word,word,...);
+word compiled_symbol_call(word);
+word compiled_symbol_choice(word);
+word compiled_field_call(word);
+word compiled_mixed_callx(word);
 word compiled_empty_union_argument(union abi_empty_union,word);
 union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word);
@@ -85,6 +89,9 @@ word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128);
 word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair);
 word compiled_int128_rollback(word,word,word,word,word,abi_u128,word);
 struct stack_operations {
+ __typeof__(compiled_symbol_call) *symbol_call;
+ __typeof__(compiled_symbol_choice) *symbol_choice;
+ word (*native_int)(int);
  __typeof__(compiled7) *seven;
  __typeof__(compiled10) *ten;
  __typeof__(compiled_byval) *byval;

@@ -4,6 +4,7 @@
 #include "stack_types.h"
 #include <stdarg.h>
 extern word native_stack_alignment(void) __ksym;
+extern const struct stack_operations *stack_operations_get(void) __ksym;
 #ifndef P_STACK_IMPORTS
 const char hex_asc[17]="0123456789abcdef";
 struct pt_regs;
@@ -54,6 +55,8 @@ extern word compiled_pair_stack(word,word,word,word,word,word,word,struct abi_pa
 extern word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128) __ksym;
 extern word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair) __ksym;
 extern abi_u128 compiled_int128(abi_u128,abi_u128) __ksym;
+extern word compiled_symbol_call(word) __ksym;
+extern word compiled_symbol_choice(word) __ksym;
 extern word compiled_empty_union_argument(union abi_empty_union,word) __ksym;
 extern union abi_empty_union compiled_empty_union_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
 extern word compiled_empty_union_stack(word,word,word,word,word,word,word,union abi_empty_union,word) __ksym;
@@ -101,6 +104,25 @@ __attribute__((noinline)) word compiled_va_narrow_stack(word a,word b,word c,wor
  va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+(word)(long)i*29+(word)j*31+k*37;
 }
 extern word native_word32_echo(int) __ksym;
+extern word native_symbol_echo(int) __ksym;
+extern word native_symbol_other(int) __ksym;
+__attribute__((noinline)) word compiled_symbol_call(word x) {
+ __typeof__(&native_symbol_echo) volatile target=&native_symbol_echo;
+ return target((int)x)+17;
+}
+__attribute__((noinline)) word compiled_symbol_choice(word x) {
+ __typeof__(&native_symbol_echo) volatile target=x&1?&native_symbol_echo:&native_symbol_other;
+ return target((int)x)+17;
+}
+__attribute__((noinline)) word compiled_field_call(word x) {
+ __typeof__(&native_symbol_echo) target=stack_operations_get()->native_int;
+ if(!target)return 0;return target((int)x)+17;
+}
+__attribute__((noinline)) word compiled_mixed_callx(word x) {
+ __typeof__(&native_symbol_echo) target=x&1?&native_symbol_echo:stack_operations_get()->native_int;
+ if(!target)return 0;return target((int)x)+17;
+}
+
 __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((btf_decl_tag("arg:max:4294967295"))),int c,unsigned d,int e,unsigned f,int g,unsigned h __attribute__((btf_decl_tag("arg:max:4294967295")))) {
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
@@ -228,7 +250,6 @@ __attribute__((noinline)) void compiled_void(word *out __attribute__((btf_decl_t
 { *out=x*7+11; }
 #endif
 #ifdef P_STACK_INDIRECT
-extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define STACK_CALL(member,...) ({ \
  __typeof__(stack_operations_get()->member) fn=stack_operations_get()->member; \
  if(!fn)return 1;fn(__VA_ARGS__); })
@@ -237,6 +258,8 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_int128_stack(...) STACK_CALL(int128_stack,__VA_ARGS__)
 #define compiled_aligned_stack(...) STACK_CALL(aligned_stack,__VA_ARGS__)
 #define compiled_int128(...) STACK_CALL(int128,__VA_ARGS__)
+#define compiled_symbol_call(...) STACK_CALL(symbol_call,__VA_ARGS__)
+#define compiled_symbol_choice(...) STACK_CALL(symbol_choice,__VA_ARGS__)
 #define compiled_empty_union_argument(...) STACK_CALL(empty_union_argument,__VA_ARGS__)
 #define compiled_empty_union_result(...) STACK_CALL(empty_union_result,__VA_ARGS__)
 #define compiled_empty_union_stack(...) STACK_CALL(empty_union_stack,__VA_ARGS__)
@@ -556,6 +579,12 @@ SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
 SEC(P_STACK_SECTION) int variadic_stack(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,x+8,x+9,x+10));
+}
+SEC(P_STACK_SECTION) int symbol_call(void *ctx) {
+ struct fixture_context *state=ctx;return fixture_result(state,compiled_symbol_call(fixture_input(state)));
+}
+SEC(P_STACK_SECTION) int symbol_choice(void *ctx) {
+ struct fixture_context *state=ctx;return fixture_result(state,compiled_symbol_choice(fixture_input(state)));
 }
 SEC(P_STACK_SECTION) int empty_union_argument(void *ctx) {
  struct fixture_context *state=ctx;

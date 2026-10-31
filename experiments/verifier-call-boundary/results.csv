@@ -171,3 +171,12 @@ empty_unions_units,pass,results/verifier-empty-union/unit-final.log
 empty_unions_intermediate_fixture,corrected,results/verifier-empty-union/kvm.log
 empty_unions_execution,pass,results/verifier-empty-union/kvm-final.log
 empty_unions_controls,pass,results/verifier-empty-union/matched/native-entry-stack/controls.csv.gz
+assigned_empty_union_function_check,pass,results/test-empty-union-abi-rerun/native_abi/native-entry-stack/rc.gz
+assigned_empty_union_terminal_status,pass,results/verifier-callx-context/assigned-empty-union-rerun.rc
+native_callx_context_baseline,counterexample,results/verifier-callx-context/unit-before-direct.log
+native_callx_context_unit,pass,results/verifier-callx-context/unit-pytest-final.log
+native_callx_context_transitive_unit,pass,results/verifier-callx-context/unit-final-transitive.log
+native_callx_context_kernel,pass,results/verifier-callx-context/build-kernel-final.log
+native_callx_context_execution,pass,results/verifier-callx-context/kvm-final.log
+native_callx_context_field_controls,pass,results/verifier-callx-context/checked/native-entry-stack/callx-context.csv.gz
+native_callx_context_existing_controls,pass,results/verifier-callx-context/checked/native-entry-stack/controls.csv.gz

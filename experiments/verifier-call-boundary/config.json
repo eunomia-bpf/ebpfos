@@ -579,6 +579,38 @@
     "implementation": "empty-union words and arguments share existing empty-record NO_CLASS ABI; logical empty-union result accepts physical void",
     "limits": "no provider inference for variadic field callx; no nonempty union rule expansion",
     "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
-    "intermediate": "kvm.log: fixture target list omitted new rows, guest driver rc7 before new cases"
+    "intermediate": "kvm.log: fixture target list omitted new rows, guest driver rc7 before new cases",
+    "assigned_test_rerun": {
+      "baseline": "96f1abbe8663c1114d396ed6fed13ccf2fc41650 coherent fixture; later drafts saved outside the checkout until completion",
+      "run": "test-empty-union-abi-rerun",
+      "terminal_status": 0,
+      "log": "results/verifier-callx-context/assigned-empty-union-rerun.log",
+      "rc": "results/verifier-callx-context/assigned-empty-union-rerun.rc",
+      "guest": "results/test-empty-union-abi-rerun/native_abi/native-entry-stack",
+      "command": "PYTEST_ADDOPTS='-q -m function_check -k test_stack_link' flock --close /workspaces/.agent-state/locks/make-test.lock make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python KERNEL_IMAGE=/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage GUEST_CONFIG=/workspaces/TEST-inputs/verifier-guest-cases.json RUN_ID=test-empty-union-abi-rerun"
+    }
+  },
+  "callx_publication_context": {
+    "raw": "results/verifier-callx-context",
+    "inputs": "/workspaces/VERIFIER-inputs/build/callx-context-inputs",
+    "baseline": "unit-before-direct.log",
+    "unit": "pass: unit-pytest-final.log, unit-final-transitive.log",
+    "build": "pass: build-kernel-final.log",
+    "kvm": "pass: kvm-final.log",
+    "metadata": "meet actual provider declarations over all successful instruction visits and every final retained callx in each reachable function",
+    "limits": "ordinary Native contract premises retained; field-only and pure bindings still restricted; registered kfunc effects not bypassed",
+    "kernel_commit": "8b0fcfaa62f59d34c2bf885edf1981defd8d1b92",
+    "kernel_release": "Linux 7.1.8+ #46",
+    "kernel_image_sha256": "8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "cold_negatives": "checked/native-entry-stack/callx-context.csv.gz: field-only and mixed visits load normally but cannot publish",
+    "intermediate": [
+      "kvm-before.log: ABI-only fixture frontend omitted address-only source declarations, object open refused",
+      "kvm-baseline.log: fixture erroneously used registered kfunc as ordinary provider; normal rejection retained, not a publication counterexample",
+      "unit-before.log: asynchronous invocation read repaired header; not baseline evidence",
+      "build-kernel.log: interrupted before link"
+    ],
+    "source_premises": "pre-existing unrelated linker-script draft retained in tested image; no claimed isolated clean revision"
   }
 }

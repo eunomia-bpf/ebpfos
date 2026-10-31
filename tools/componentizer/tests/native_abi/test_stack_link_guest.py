@@ -39,7 +39,8 @@ def test_stack_link(guest_arguments):
     frontend = ['-Xclang', '-load', '-Xclang', str(declarations), '-Xclang', '-add-plugin',
                 '-Xclang', 'ebpfos-source-declarations', '-Xclang',
                 '-plugin-arg-ebpfos-source-declarations', '-Xclang', 'abi-types']
-    run('source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
+    source_frontend = [*frontend[:-4], '-fpass-plugin='+str(boundaries)]
+    run('source', ['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
                    '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'])
     run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
         args.kernel_build.resolve()/'vmlinux', work/'native.o'])
@@ -52,7 +53,7 @@ def test_stack_link(guest_arguments):
         native_names = ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair',
                         'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused',
-                        'compiled_va_gp', 'compiled_va_stack', 'compiled_named32', 'compiled_named32_forward', 'compiled_subword', 'compiled_int_result', 'compiled_s8_result', 'compiled_u8_result', 'compiled_s16_result', 'compiled_u16_result', 'compiled_bool_result', 'compiled_record3', 'compiled_record4', 'compiled_record11', 'compiled_record12', 'compiled_record_arg3', 'compiled_record_arg4', 'compiled_record_arg11', 'compiled_record_arg12', 'compiled_gap', 'compiled_tail', 'compiled_gap_stack', 'compiled_tail_stack', 'compiled_union8', 'compiled_union16', 'compiled_union8_stack', 'compiled_union16_stack', 'compiled_fields', 'compiled_wide_fields', 'compiled_fields_stack', 'compiled_wide_fields_stack', 'compiled_empty_union_argument', 'compiled_empty_union_result', 'compiled_empty_union_stack', 'compiled_va_narrow', 'compiled_va_narrow_stack', 'compiled_empty_argument',
+                        'compiled_va_gp', 'compiled_va_stack', 'compiled_named32', 'compiled_named32_forward', 'compiled_subword', 'compiled_int_result', 'compiled_s8_result', 'compiled_u8_result', 'compiled_s16_result', 'compiled_u16_result', 'compiled_bool_result', 'compiled_record3', 'compiled_record4', 'compiled_record11', 'compiled_record12', 'compiled_record_arg3', 'compiled_record_arg4', 'compiled_record_arg11', 'compiled_record_arg12', 'compiled_gap', 'compiled_tail', 'compiled_gap_stack', 'compiled_tail_stack', 'compiled_union8', 'compiled_union16', 'compiled_union8_stack', 'compiled_union16_stack', 'compiled_fields', 'compiled_wide_fields', 'compiled_fields_stack', 'compiled_wide_fields_stack', 'compiled_empty_union_argument', 'compiled_empty_union_result', 'compiled_empty_union_stack', 'compiled_symbol_call', 'compiled_symbol_choice', 'compiled_field_call', 'compiled_mixed_callx', 'compiled_va_narrow', 'compiled_va_narrow_stack', 'compiled_empty_argument',
                         'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack',
                         'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback']
         registry=work/'native-contexts.def'
@@ -65,7 +66,7 @@ def test_stack_link(guest_arguments):
     else:
         run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     if args.direct_entry:
-        run('caller-source', ['clang-18', *frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
+        run('caller-source', ['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'caller-source.bc'])
         native_imports = build('btf_type_pass.cpp', plugin=True)
@@ -84,7 +85,7 @@ def test_stack_link(guest_arguments):
     if args.direct_entry:
         # Function addresses need the same source declaration witnesses as
         # production source capture; ABI-only metadata omits extern FUNCs.
-        callx_frontend = [*frontend[:-4], '-fpass-plugin='+str(boundaries)]
+        callx_frontend = source_frontend
         run('callx-source', ['clang-18', *callx_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
             '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
             '-o', work/'callx-source.bc'])
@@ -103,7 +104,7 @@ def test_stack_link(guest_arguments):
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\ncompiled_pair\ncompiled_void\ncompiled_alignment\ncompiled_pointer\n')
     if args.direct_entry:
         with entries.open('a') as stream:
-            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
+            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_symbol_call\ncompiled_symbol_choice\ncompiled_field_call\ncompiled_mixed_callx\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
@@ -133,7 +134,7 @@ def test_stack_link(guest_arguments):
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
     assert {row['program'] for row in rows} == {'scalar7', 'scalar10', 'byval24',
-        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'variadic_narrow', 'variadic_narrow_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
+        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'symbol_call', 'symbol_choice', 'variadic_narrow', 'variadic_narrow_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
     assert all(row['passed'] == '1' for row in rows)
     if args.direct_entry:
         for row in rows:
@@ -143,7 +144,7 @@ def test_stack_link(guest_arguments):
             if live_tail:
                 assert row['caller_tier']=='verified'
                 assert row['callx_tier']=='trusted'
-            if row['program'] in ('named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
+            if row['program'] in ('named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'symbol_call', 'symbol_choice', 'empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
             if row['program']=='variadic_unused':
                 assert row['caller_tier']=='verified'
@@ -154,6 +155,8 @@ def test_stack_link(guest_arguments):
         assert controls and all(row['passed'] == '1' for row in controls)
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
         assert contexts and all(row['passed'] == '1' for row in contexts)
+        callx_context=list(csv.DictReader(io.StringIO(gzip.decompress((data/'callx-context.csv.gz').read_bytes()).decode())))
+        assert callx_context and all(row['passed']=='1' for row in callx_context)
         scalar_types=list(csv.DictReader(io.StringIO(gzip.decompress((data/'scalar-tail-source.csv.gz').read_bytes()).decode())))
         assert scalar_types and all(row['passed']=='1' for row in scalar_types)
         linked_symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx-compiled.csv.gz').read_bytes()).decode())))

@@ -41,6 +41,7 @@ static word native_result_upper(unsigned kind)
  return kind<27?0:kind==29||kind==30?0x123456789abcUL:0x123456789abcdeUL; }
 static word expected(unsigned kind,word x)
 {
+ if(kind>=55)return kind==55||x&1?(word)(long)(int)x*3+24:(word)(long)(int)x*5+30;
  if(kind>=52)return kind==54?expected(0,x)+(x+7)*23:x*7+11;
  if(kind>=48) {word prefix=kind>=50?expected(0,x):0;
   if(kind==48||kind==50)return ((x+1)&7)*3+(((x>>3)^0x15)&31)*5+(((x>>8)+prefix+3)&511)*7+(((x>>17)^0x1234)&32767)*11;
@@ -272,6 +273,27 @@ static unsigned scalar_tail_source_check(const char *path,const char *directory,
  std::fclose(csv);bpf_object__close(object);return errors;
 }
 
+static unsigned callx_context_check(const char *path,const char *directory,btf *native,int btffd) {
+ FILE *csv=std::fopen((std::string(directory)+"/callx-context.csv").c_str(),"w");if(!csv)return 1;
+ std::fputs("control,load_rc,link_rc,passed\n",csv);unsigned errors=0;
+ for(const char *name:{"compiled_field_call","compiled_mixed_callx"}) {
+  bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
+  if(libbpf_get_error(object))return 1;loading_object=object;
+  bpf_object__for_each_program(program,object){bool match=!std::strcmp(bpf_program__name(program),name);bpf_program__set_autoload(program,match);if(match)entry=program;}
+  if(!entry)return 1;bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT);
+  std::vector<char> log(4<<20);bpf_program__set_log_buf(entry,log.data(),log.size());bpf_program__set_log_level(entry,2);
+  int rc=bpf_object__load(object),link=-1,error=0;
+  if(!rc){unsigned fd=bpf_program__fd(entry),target=btf__find_by_name_kind(native,name,BTF_KIND_FUNC);
+   union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;attr.link_create.target_fd=btffd;attr.link_create.entry.count=1;
+   attr.link_create.entry.target_btf_ids=reinterpret_cast<unsigned long>(&target);attr.link_create.entry.prog_fds=reinterpret_cast<unsigned long>(&fd);
+   link=syscall(__NR_bpf,BPF_LINK_CREATE,&attr,sizeof(attr));error=link<0?errno:0;}
+  FILE *file=std::fopen((std::string(directory)+"/"+name+".verifier").c_str(),"w");if(!file)return 1;
+  std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  bool passed=!rc&&link<0&&error==EOPNOTSUPP;std::fprintf(csv,"%s,%d,%d,%d\n",name,rc,-error,passed);errors+=!passed;
+  if(link>=0)close(link);bpf_object__close(object);
+ }
+ std::fclose(csv);return errors;
+}
 static unsigned symbol_callx_check(const char *path,const char *directory,bool compiled=false)
 {
  const char *names[]={"variadic_unused_symbol","variadic_live_symbol","variadic_mixed_symbol"};
@@ -326,8 +348,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result","s8_result","u8_result","s16_result","u16_result","bool_result","record3","record4","record11","record12","record_arg3","record_arg4","record_arg11","record_arg12","noclass_gap","noclass_tail","noclass_gap_stack","noclass_tail_stack","union8","union16","union8_stack","union16_stack","fields32","fields128","fields32_stack","fields128_stack","empty_union_argument","empty_union_result","empty_union_stack"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result","compiled_s8_result","compiled_u8_result","compiled_s16_result","compiled_u16_result","compiled_bool_result","compiled_record3","compiled_record4","compiled_record11","compiled_record12","compiled_record_arg3","compiled_record_arg4","compiled_record_arg11","compiled_record_arg12","compiled_gap","compiled_tail","compiled_gap_stack","compiled_tail_stack","compiled_union8","compiled_union16","compiled_union8_stack","compiled_union16_stack","compiled_fields","compiled_wide_fields","compiled_fields_stack","compiled_wide_fields_stack","compiled_empty_union_argument","compiled_empty_union_result","compiled_empty_union_stack"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result","s8_result","u8_result","s16_result","u16_result","bool_result","record3","record4","record11","record12","record_arg3","record_arg4","record_arg11","record_arg12","noclass_gap","noclass_tail","noclass_gap_stack","noclass_tail_stack","union8","union16","union8_stack","union16_stack","fields32","fields128","fields32_stack","fields128_stack","empty_union_argument","empty_union_result","empty_union_stack","symbol_call","symbol_choice"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result","compiled_s8_result","compiled_u8_result","compiled_s16_result","compiled_u16_result","compiled_bool_result","compiled_record3","compiled_record4","compiled_record11","compiled_record12","compiled_record_arg3","compiled_record_arg4","compiled_record_arg11","compiled_record_arg12","compiled_gap","compiled_tail","compiled_gap_stack","compiled_tail_stack","compiled_union8","compiled_union16","compiled_union8_stack","compiled_union16_stack","compiled_fields","compiled_wide_fields","compiled_fields_stack","compiled_wide_fields_stack","compiled_empty_union_argument","compiled_empty_union_result","compiled_empty_union_stack","compiled_symbol_call","compiled_symbol_choice"};
  static_assert(sizeof(roots)/sizeof(roots[0])==sizeof(targets)/sizeof(targets[0]));
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
@@ -431,6 +453,7 @@ int main(int argc,char **argv)
    caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
+ if(direct)errors+=callx_context_check(argv[1],argv[2],native,btffd);
  if(direct)errors+=scalar_tail_source_check(argv[1],argv[2],native);
  if(direct)errors+=symbol_callx_check(argv[5],argv[2]);
  if(direct)errors+=task_context_check(argv[1],argv[2],base,native,btffd);

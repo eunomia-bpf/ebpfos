@@ -72,7 +72,7 @@ struct bpf_prog;
 struct bpf_prog_aux {
  struct bpf_prog **func; unsigned int func_cnt,real_func_cnt;
  bool exception_boundary,requires_rcu,tail_call_reachable,exception_cb,trusted_kernel;
- bool ebpfos_component,native_frame;
+ bool ebpfos_component,native_frame,native_callx_context;
  void *priv_stack_ptr;
 };
 struct bpf_prog {struct bpf_prog_aux *aux; struct bpf_insn *insnsi;
@@ -109,6 +109,28 @@ int main(void) {
  assert(entry_context(&source,(unsigned long)body));
  assert(!entry_context_pure(&source,(unsigned long)body));
  source_aux.trusted_kernel=false;assert(!entry_context(&source,(unsigned long)body));
+ /* A checked Native provider call keeps its declaration contract; a field
+  * prototype, unseen call or any unproved visit supplies no such fact. */
+ insns[0]=(struct bpf_insn){.code=BPF_JMP|BPF_CALL|BPF_X};
+ assert(!entry_context(&source,(unsigned long)body));
+ source_aux.native_callx_context=true;
+ assert(entry_context(&source,(unsigned long)body));
+ assert(!entry_context_pure(&source,(unsigned long)body));
+ source_aux.native_callx_context=false;
+ assert(!entry_context(&source,(unsigned long)body));
+ source_aux.trusted_kernel=true;assert(entry_context(&source,(unsigned long)body));
+ assert(!entry_context_pure(&source,(unsigned long)body));
+ /* The summary belongs to each reachable function, not the whole object. */
+ struct bpf_insn child_insn={.code=BPF_JMP|BPF_CALL|BPF_X};
+ struct bpf_prog_aux child_aux={};
+ struct bpf_prog child={.aux=&child_aux,.insnsi=&child_insn,.len=1,.jited=true};
+ struct bpf_prog *closure[]={&source,&child};
+ source_aux.trusted_kernel=false;source_aux.native_callx_context=true;
+ source_aux.func=closure;source_aux.func_cnt=source_aux.real_func_cnt=2;
+ insns[0]=(struct bpf_insn){.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_CALL,.off=1};
+ assert(!entry_context(&source,(unsigned long)body));
+ child_aux.native_callx_context=true;assert(entry_context(&source,(unsigned long)body));
+ assert(!entry_context_pure(&source,(unsigned long)body));
  return 0;
 }
 ''')
