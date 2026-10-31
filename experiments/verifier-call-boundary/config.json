@@ -168,5 +168,22 @@
     "baseline": "kvm-before-bind.log; guest completes; expected tier assertion fails",
     "limits": "legacy untagged metadata; consistent producers required; no whole-image claim; live variadic tails remain trusted",
     "kernel_commit": "5929ecdb7872dec5fd398fa36e934752b2bcdc62"
+  },
+  "retained_type_witness_regression": {
+    "central_run": "20261031T0838Z",
+    "raw": "results/verifier-type-witness-alignment",
+    "inputs": "/workspaces/VERIFIER-inputs/build/type-witness-inputs",
+    "isolated_test": "runtime/tests/test_native_type_witnesses.py::TypeWitnesses::test_data_only_object_retains_C_types_and_refuses_nominal_or_ABI_changes",
+    "native_modes": [
+      "legacy",
+      "abi-types"
+    ],
+    "units": [
+      "unit-requested.log",
+      "unit-source-types.log",
+      "unit-frontend.log"
+    ],
+    "kvm": "kvm.log",
+    "comparison": "strict nominal, C type and physical ABI checks unchanged; witness inherits retained native compile-job metadata"
   }
 }

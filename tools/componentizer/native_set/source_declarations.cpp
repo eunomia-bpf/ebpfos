@@ -47,12 +47,16 @@ public:
  explicit Consumer(CompilerInstance &c,bool definitions=false,std::set<std::string> selected={},bool abiOnly=false):
   compiler(c),definitionsOnly(definitions),abiTypesOnly(abiOnly),selectedDefinitions(std::move(selected)){}
  void HandleTagDeclDefinition(TagDecl *tag)override {
+  // A data-only witness for retained native code must preserve its original
+  // metadata format. Fresh ABI-producing native jobs opt in explicitly.
+  if(definitionsOnly && !abiTypesOnly)return;
   auto *record=dyn_cast<RecordDecl>(tag);if(!record || record->isInvalidDecl())return;
   auto &context=compiler.getASTContext();auto type=context.getRecordType(record);
   if(type->isDependentType())return;
   tagAlignment(record,context.getTypeAlignInChars(type).getQuantity());
  }
  bool HandleTopLevelDecl(DeclGroupRef group)override {
+  if(definitionsOnly && !abiTypesOnly)return true;
   // Annotate aliases before code generation reaches declarations using them.
   struct Aliases:RecursiveASTVisitor<Aliases> {
    Consumer &owner;explicit Aliases(Consumer &c):owner(c){}
@@ -92,7 +96,7 @@ public:
   return true;
  }
  void HandleTranslationUnit(ASTContext &context)override {
-  if(abiTypesOnly)return;
+  if(abiTypesOnly && !definitionsOnly)return;
   TraverseDecl(context.getTranslationUnitDecl());
   for(auto *variable:variables) {
    auto location=variable->getLocation();
@@ -142,15 +146,19 @@ class Action:public PluginASTAction {
  bool definitionsOnly=false,abiTypesOnly=false;
  std::set<std::string> selected;
  bool ParseArgs(const CompilerInstance &,const std::vector<std::string>&args)override {
-  if(args.empty())return true;
-  if(args.size()!=1)return false;
-  llvm::StringRef option(args[0]);
-  if(option=="abi-types"){abiTypesOnly=true;return true;}
-  if(!option.consume_front("defined-functions="))return false;
-  std::ifstream file(option.str());std::string name;
-  if(!file)return false;
-  while(file>>name)selected.insert(name);
-  definitionsOnly=true;return file.eof()&&!selected.empty();
+  for(llvm::StringRef option:args) {
+   if(option=="abi-types") {
+    if(abiTypesOnly)return false;
+    abiTypesOnly=true;continue;
+   }
+   if(definitionsOnly || !option.consume_front("defined-functions="))return false;
+   std::ifstream file(option.str());std::string name;
+   if(!file)return false;
+   while(file>>name)selected.insert(name);
+   definitionsOnly=true;
+   if(!file.eof() || selected.empty())return false;
+  }
+  return true;
  }
  std::unique_ptr<ASTConsumer>CreateASTConsumer(CompilerInstance &compiler,llvm::StringRef)override {
   return std::make_unique<Consumer>(compiler,definitionsOnly,selected,abiTypesOnly);

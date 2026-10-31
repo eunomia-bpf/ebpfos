@@ -617,6 +617,58 @@ frontend fact and the existing ABI/loader/linker path. The single call-boundary
 task continues with typed variadic tails and broader original caller-context
 evidence.
 
+
+## Central 20261031T0838Z: retained native type witnesses
+
+Question: can a data-only declaration witness agree with its retained native
+object after the frontend learns additional ABI type metadata?
+
+The assigned isolated test reproduces `source_declaration_type_differs` for
+unchanged C: the new frontend added `bpf:abi-align` only to the reconstructed
+witness, while the old native object had no such annotation. The failure came
+from this lane’s alignment producer. The strict nominal and physical ABI
+comparisons correctly exposed the producer disagreement.
+
+The existing frontend now preserves the retained native job’s metadata mode
+when building definition witnesses. Legacy native objects gain no synthetic
+alignment tag only on their witness; fresh `abi-types` native jobs retain
+those facts in both outputs. Explicit source annotations remain intact.
+The native command builder replaces inherited frontend actions once and
+preserves their ABI option before requesting definition witnesses. The same
+frontend handles the combined job. Ordinary fresh source/ABI compilation
+continues to emit alignment automatically. No type matcher, verifier check,
+Native object instruction, runtime call or prototype contract is weakened.
+
+Setup: Ubuntu Clang 18.1.3, real native C/LLVM objects and the existing
+`native_type_witnesses` tool. The exact requested pytest item runs alone with
+the central venv. The extended fixture checks legacy and tagged native jobs,
+unchanged C, changed nominal identity and changed calling convention. Its
+output object contains type data and no executable definitions. The companion
+KVM run uses the retained Linux 7.1.8+ #22 image and BPF backend identified in
+the record-alignment section, with the rebuilt frontend and the unchanged
+native/component/callx fixture. Reusable guest inputs are in
+`/workspaces/VERIFIER-inputs/build/type-witness-inputs`.
+
+| Focused check | Result | Raw under `results/verifier-type-witness-alignment/` |
+| --- | --- | --- |
+| Original unchanged-C declaration witness | Baseline rejects | `before.log` |
+| Requested test alone, legacy and tagged native jobs | Pass; nominal and calling-convention changes still reject | `unit-requested.log` |
+| Related native C type reconstruction | Pass | `unit-source-types.log` |
+| Default source/metadata frontend modes and machine-code preservation | Pass | `unit-frontend.log` |
+| Actual native, separate component and typed callx ABI execution | Real KVM pass | `kvm.log`, `guest/` |
+
+Limits: the data-only witness comparison is a host compiler diagnostic; that
+object is not itself executed in the companion guest. The guest executes the
+existing actual compiled ABI bodies and checks that the frontend repair
+preserves their supported contracts. This is not a whole-image Native rebuild
+or a new caller/lifetime proof. Live untyped variadic tails retain their prior
+normal rejection and trusted execution. No full test, census, readback, audit,
+coverage/ranking measurement or F8 extension was run.
+
+Conclusion: the assigned regression is repaired by making producers agree,
+while keeping the original exact type and ABI checks. The call-boundary task
+continues with safe contracts for the remaining variadic/caller cases.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

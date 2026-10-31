@@ -22,7 +22,15 @@ planner behavior. Native builds and source captures must use consistent type
 producers. A source capture must replace an inherited `abi-types` frontend job
 before requesting declaration witnesses: Clang combines arguments for the
 same action. No runtime adapter or pointer/lifetime permission follows from
-a physical alignment tag.
+a physical alignment tag. Central run `20261031T0838Z` found the paired
+retained-object case: adding fresh ABI tags only to a data-only declaration
+witness made unchanged C differ from its older native object. Preserve the
+retained native compile job’s metadata mode for that witness; fresh tagged
+native jobs keep their tags. Replace inherited frontend actions before adding
+the definition-witness job so Clang neither duplicates the witness nor loses
+its original metadata options. Keep the strict nominal/type/physical-ABI
+comparison unchanged. The call-boundary report retains the isolated regression,
+both metadata modes, rejection controls and the companion KVM ABI execution.
 
 Native 128-bit integers carry two scalar argument/result words, just as the
 native ABI plan records. Imported and callx result typing must use that plan

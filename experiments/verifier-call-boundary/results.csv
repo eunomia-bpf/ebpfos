@@ -54,3 +54,8 @@ record_alignment_native_frontend_builder,pass,results/verifier-record-alignment/
 record_alignment_kernel,pass,results/verifier-record-alignment/build-kernel-declarations.log
 record_alignment_baseline,natural_record_normal_reject,results/verifier-record-alignment/kvm-before-bind.log
 record_alignment_native_component_callx,pass,results/verifier-record-alignment/kvm-final-check.log
+native_type_witness_before,unchanged_C_rejects,results/verifier-type-witness-alignment/before.log
+native_type_witness_central_regression,pass,results/verifier-type-witness-alignment/unit-requested.log
+native_type_witness_related_types,pass,results/verifier-type-witness-alignment/unit-source-types.log
+native_type_witness_frontend,pass,results/verifier-type-witness-alignment/unit-frontend.log
+native_type_witness_ABI_execution,pass,results/verifier-type-witness-alignment/kvm.log

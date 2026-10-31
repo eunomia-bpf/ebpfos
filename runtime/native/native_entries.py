@@ -33,9 +33,18 @@ def source_type_command(command, names, tool, work):
     """The selected declarations are inputs to the C frontend, not signatures."""
     work.mkdir(parents=True, exist_ok=True)
     selected=work/'source-types.functions';selected.write_text('\n'.join(names)+'\n')
-    return [*command,'-Xclang','-load','-Xclang',str(tool),'-Xclang','-add-plugin',
-        '-Xclang','ebpfos-source-declarations','-Xclang',
-        '-plugin-arg-ebpfos-source-declarations','-Xclang','defined-functions='+str(selected)]
+    from tools.componentizer.native_set.compile_original_unit import without_source_declaration_plugin
+    options=[]
+    command=without_source_declaration_plugin(command,arguments=options)
+    frontend=['-Xclang','-load','-Xclang',str(tool),'-Xclang','-add-plugin',
+              '-Xclang','ebpfos-source-declarations']
+    # Match the retained native compile job's metadata, rather than adding
+    # facts only to its witness. Install the action once: duplicate actions
+    # would define the same witness twice, and Clang combines their options.
+    if 'abi-types' in options:
+        frontend += ['-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
+    return [*command,*frontend,'-Xclang','-plugin-arg-ebpfos-source-declarations',
+            '-Xclang','defined-functions='+str(selected)]
 
 
 def compile_source_entries(command, names, tool, work, label, run, cwd, inlining=None, partial=False):

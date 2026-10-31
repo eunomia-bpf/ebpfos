@@ -13,7 +13,7 @@ import shlex
 import subprocess
 
 
-def without_source_declaration_plugin(flags):
+def without_source_declaration_plugin(flags, *, arguments=None):
     """A new capture chooses this frontend's mode, not the saved job's mode."""
     result = []
     index = 0
@@ -25,6 +25,8 @@ def without_source_declaration_plugin(flags):
             if ((option == '-load' and Path(value).name == 'source-declarations.so') or
                 (option == '-add-plugin' and value == 'ebpfos-source-declarations') or
                 option == '-plugin-arg-ebpfos-source-declarations'):
+                if arguments is not None and option == '-plugin-arg-ebpfos-source-declarations':
+                    arguments.append(value)
                 index += 4
                 continue
         result.append(flags[index])
