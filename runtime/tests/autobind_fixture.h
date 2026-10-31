@@ -9,6 +9,8 @@ struct l9_status {
  __u64 file, inode, sock, class_address, file_table, inode_table, page_table, proto_table, socket_table;
  __s32 file_fd, socket_fd;
  __u32 container;
+ __u64 file_seek_method;
+ __u64 file_seek_native_text_shared;
 };
 struct l9_async { __u32 container; __s32 work_result, timer_result; };
 #define L9_STATUS _IOWR('9', 1, struct l9_status)

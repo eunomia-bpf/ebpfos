@@ -44,6 +44,56 @@ static struct l9_status status(int device, int file, int socket)
  struct l9_status state = {.file_fd = file, .socket_fd = socket};
  require("inspect", ioctl(device, L9_STATUS, &state), 0);return state;
 }
+static void container_context(int selected)
+{
+ require("container_namespaces",unshare(CLONE_NEWNS|CLONE_NEWUTS|CLONE_NEWNET),0);
+ require("private_mounts",mount(NULL,"/",NULL,MS_REC|MS_PRIVATE,NULL),0);
+ require("container_name",sethostname(selected?"l9-b":"l9-a",4),0);
+}
+static int seek_method(uint64_t address, int compiled)
+{
+ FILE *symbols=fopen("/proc/kallsyms","r");require("seek_symbols",!!symbols,1);
+ char name[256],kind;unsigned long long value;int found=0;
+ const char *suffix="_ext4_llseek";
+ while(fscanf(symbols,"%llx %c %255s%*[^\n]\n",&value,&kind,name)==3) {
+  size_t length=strlen(name),ending=strlen(suffix);
+  if(value==address && (compiled ? !strncmp(name,"bpf_prog_",9)&&length>=ending&&
+    !strcmp(name+length-ending,suffix) : !strcmp(name,"ext4_llseek"))) {found=1;break;}
+ }
+ fclose(symbols);return found;
+}
+static void seek_file(int device,int file,int socket,int compiled,const struct l9_status *original)
+{
+ struct l9_status state=status(device,file,socket);struct stat attributes;
+ require("seek_same_file",state.file==original->file,1);
+ require("seek_same_inode",state.inode==original->inode,1);
+ require("seek_same_table",state.file_table==original->file_table,1);
+ require("seek_native_text_shared",state.file_seek_native_text_shared,1);
+ require(compiled?"seek_jit_callable":"seek_native_callable",seek_method(state.file_seek_method,compiled),1);
+ require("seek_stat",fstat(file,&attributes),0);
+ require("seek_set",lseek(file,31,SEEK_SET),31);
+ require("seek_current",lseek(file,19,SEEK_CUR),50);
+ require("seek_end",lseek(file,-13,SEEK_END),attributes.st_size-13);
+ require("seek_data",lseek(file,0,SEEK_DATA),0);
+ require("seek_hole",lseek(file,0,SEEK_HOLE),attributes.st_size);
+ errno=0;off_t invalid=lseek(file,-1,SEEK_SET);int error=errno;
+ require("seek_negative",invalid,-1);require("seek_negative_errno",error,EINVAL);
+}
+static void source_seek(int device,int file,int socket,int compiled)
+{
+ struct l9_status original=status(device,file,socket);
+ container_context(compiled);
+ seek_file(device,file,socket,compiled,&original);
+ if(compiled) {
+  fflush(checks);pid_t peer=fork();require("seek_peer_fork",peer>=0,1);
+  if(!peer) {
+   char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());put_text("/sys/fs/cgroup/peer/cgroup.procs",pid);
+   container_context(0);
+   seek_file(device,file,socket,0,&original);fclose(checks);_exit(0);
+  }
+  int result;require("seek_peer_wait",waitpid(peer,&result,0),peer);require("seek_peer_result",result,0);
+ }
+}
 static void exercise(int device, int file, int socket)
 {
  char bytes[8192];struct stat stat;
@@ -188,9 +238,7 @@ static void child(int selected, int device, int file, int socket, int up, int do
  checks = fopen(path, "w");if (!checks) _exit(2);fputs("check,passed\n", checks);
  snprintf(path, sizeof(path), "/sys/fs/cgroup/%s/cgroup.procs", selected ? "canary" : "peer");
  char pid[32];snprintf(pid, sizeof(pid), "%d", getpid());put_text(path, pid);
- require("container_namespaces", unshare(CLONE_NEWNS | CLONE_NEWUTS | CLONE_NEWNET), 0);
- require("private_mounts", mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL), 0);
- require("container_name", sethostname(selected ? "l9-b" : "l9-a", 4), 0);
+ container_context(selected);
  send_byte(up, 'b');require("start_operation", get_byte(down), 't');
  struct l9_status before = status(device, file, socket);
  exercise(device, file, socket);
@@ -215,13 +263,17 @@ static void child(int selected, int device, int file, int socket, int up, int do
  for (unsigned i = 0; i < L9_WORK; ++i) require("rollback_method", after.seen[i] == before.seen[i], 1);
  fclose(checks);_exit(0);
 }
-int main(void)
+int main(int argc,char **argv)
 {
  console = open("/dev/console", O_WRONLY);
  native_only = getenv("L9_NATIVE_ONLY") != NULL;
  data_only = getenv("L9_DATA_ONLY") != NULL;
  mapping_only = data_only || getenv("L9_MAPPING_ONLY") != NULL;
- checks = fopen("/output/checks.csv", "w");if (!checks) return 2;fputs("check,passed\n", checks);
+ checks = fopen(argc==5&&!strcmp(argv[1],"--source-seek")?"/output/seek-selected.csv":"/output/checks.csv", "w");
+ if (!checks) return 2;fputs("check,passed\n", checks);
+ if(argc==5&&!strcmp(argv[1],"--source-seek")) {
+  source_seek(atoi(argv[2]),atoi(argv[3]),atoi(argv[4]),1);fclose(checks);return 0;
+ }
  require("cgroup_mount", mount("cgroup2", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
  require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);
  require("peer_group", mkdir("/sys/fs/cgroup/peer", 0755), 0);
@@ -229,6 +281,21 @@ int main(void)
  require("device", device >= 0, 1);require("shared_file", file >= 0, 1);
  int pair[2];require("real_unix_socket", socketpair(AF_UNIX, SOCK_STREAM, 0, pair), 0);
  struct l9_status original = status(device, file, pair[0]);
+ if(getenv("L9_SOURCE_SEEK")) {
+  seek_file(device,file,pair[0],0,&original);
+  fflush(checks);pid_t owner=fork();require("seek_owner",owner>=0,1);
+  if(!owner) {
+   char dev[32],input[32],sock[32];snprintf(dev,sizeof(dev),"%d",device);
+   snprintf(input,sizeof(input),"%d",file);snprintf(sock,sizeof(sock),"%d",pair[0]);
+   execl("/image-link","/image-link","--result","/output/seek-image.json","--cgroup",
+    "/sys/fs/cgroup/canary","/image/image.tsv","--","/controller","--source-seek",dev,input,sock,NULL);
+   _exit(127);
+  }
+  int result;require("seek_owner_wait",waitpid(owner,&result,0),owner);require("seek_owner_result",result,0);
+  char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());put_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
+  seek_file(device,file,pair[0],0,&original);
+  close(pair[0]);close(pair[1]);close(file);close(device);fclose(checks);return 0;
+ }
  struct stat group;require("canary_identity", stat("/sys/fs/cgroup/canary", &group), 0);
  struct l9_rules rules = {{-1,-1}};
  if (!native_only) rules = install(group.st_ino, &original);

@@ -1,0 +1,33 @@
+{
+  "question": "Run unchanged Linux ext4 Source through its actual regular-file holder",
+  "kernel": "Linux 7.1.8; compatible retained LINK image",
+  "kernel_commit": "a1e943bcbb5e16da3faa111e384cdabf15e54e43",
+  "kernel_image": "/workspaces/link-inputs/linux-ext4-holders/bzImage",
+  "kernel_config": "/workspaces/link-inputs/linux-ext4-holders/kernel.config",
+  "build": "/workspaces/link-inputs/build",
+  "source": "/workspaces/link-inputs/source/fs/ext4/file.c",
+  "source_command": "results/autobind-l9/linux-ext4-intake/source-command.json",
+  "source_ir": "/workspaces/link-inputs/linux-ext4-holders/file.bc",
+  "native_image": "/workspaces/link-inputs/build/vmlinux",
+  "reader": "/workspaces/link-inputs/tools/link-units-linux-work",
+  "reader_scope": "Existing per-view Source holder discovery; reader built against committed entry reader, excluding foreign reservation edits",
+  "catalog": "/workspaces/link-inputs/linux-ext4-holders/catalog.json",
+  "image": "/workspaces/link-inputs/linux-ext4-holders/image",
+  "compiler": "Ubuntu Clang/LLVM 18.1.3",
+  "program_tier": "trusted after actual missing-memory-contract rejection",
+  "publication": "Existing readonly operations-data mapping through actual Core BTF storage",
+  "inputs": "/workspaces/link-inputs/linux-ext4-holders",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-linux-work /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_btf_method_slots.py runtime/tests/test_minimal_components.py::test_per_view_change_keeps_only_needed_caller_paths runtime/tests/test_image_source.py::test_source_table_methods_reach_one_image_transaction runtime/tests/test_image_source.py::test_table_callables_keep_native_identity_without_text_bindings",
+  "unit_log": "results/autobind-l9/linux-ext4-intake/passed-unit.log",
+  "kvm_command": "RT_LINUX_EXT4_INPUTS=/workspaces/link-inputs/linux-ext4-holders EBPFOS_AUTOBIND_INPUTS=/workspaces/link-inputs/linux-ext4-holders /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_autobind_kvm.py -k \"source_seek or native\" --guest --kernel-image /workspaces/link-inputs/linux-ext4-holders/bzImage --guest-results results/autobind-l9/linux-ext4-passed-kvm",
+  "first_guest": "results/autobind-l9/linux-ext4-first-kvm",
+  "module_recipe": "results/autobind-l9/linux-ext4-intake/module-command.json",
+  "controller_recipe": "results/autobind-l9/linux-ext4-intake/controller-command.json",
+  "limits": [
+    "Supplied file.c scope excludes direct directory caller in dir.c",
+    "Real Native helpers remain declared boundaries",
+    "Normal verifier rejection retained; no static verification claim",
+    "No full L9 or L5 completion"
+  ],
+  "earlier_final_guest": "results/autobind-l9/linux-ext4-final-kvm"
+}

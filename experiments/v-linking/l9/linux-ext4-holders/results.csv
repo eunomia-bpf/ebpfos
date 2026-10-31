@@ -1,0 +1,7 @@
+control,result,evidence
+Original Source intake and compiler,prepared,results/autobind-l9/linux-ext4-intake
+Focused compiler and BTF unit controls,pass,results/autobind-l9/linux-ext4-intake/passed-unit.log
+Initial real ext4 holder execution,pass; trusted Source,results/autobind-l9/linux-ext4-first-kvm
+Namespace/cgroup peers; shared Native text; rollback,pass; trusted Source,results/autobind-l9/linux-ext4-passed-kvm/source_seek
+Native fixture regression,pass,results/autobind-l9/linux-ext4-passed-kvm/native
+Earlier namespace and shared-text control,pass,results/autobind-l9/linux-ext4-final-kvm

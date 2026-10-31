@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Native diagnostic versions and controls. Binding belongs to the generic
- * source pass and kernel runtime; this owner never selects or enters a view. */
+/* Native diagnostics and object inspection. The control never selects a view
+ * or adopts a Linux object; ordinary dispatch belongs to the shared runtime. */
 #include <linux/ebpfos_ptview.h>
 #include <linux/completion.h>
 #include <linux/file.h>
@@ -13,11 +13,13 @@
 #include <linux/uaccess.h>
 #include <linux/workqueue.h>
 #include <net/sock.h>
+#include <asm/pgtable.h>
 #include "autobind_fixture.h"
 
 #define BODY __attribute__((__noinline__,optnone)) __visible
 static atomic64_t seen[L9_METHODS];
 static ssize_t (*file_read)(struct kiocb *, struct iov_iter *);
+static unsigned long file_seek;
 static int (*inode_getattr)(struct mnt_idmap *, const struct path *, struct kstat *, u32, unsigned int);
 static int (*page_read)(struct file *, struct folio *);
 struct readahead_control;
@@ -112,6 +114,16 @@ static long control(struct file *file, unsigned int command, unsigned long arg)
   state.file_table = (unsigned long)fd_file(target)->f_op;
   state.inode_table = (unsigned long)file_inode(fd_file(target))->i_op;
   state.page_table = (unsigned long)fd_file(target)->f_mapping->a_ops;
+  state.file_seek_method = (unsigned long)READ_ONCE(fd_file(target)->f_op->llseek);
+#ifdef CONFIG_EBPFOS_PTVIEW
+  {
+   u64 selected=ebpfos_ptview_leaf(current->mm,file_seek),native=ebpfos_ptview_leaf(NULL,file_seek);
+   state.file_seek_native_text_shared = (selected & PTE_PFN_MASK) && (native & PTE_PFN_MASK) &&
+    !((selected ^ native) & PTE_PFN_MASK);
+  }
+#else
+  state.file_seek_native_text_shared = 0;
+#endif
   fdput(target);
   socket = sockfd_lookup(state.socket_fd, &error);
   if (!socket) return error;
@@ -148,12 +160,13 @@ static int __init start(void)
 {
  unsigned int i;
  file_read = (void *)ebpfos_ptview_symbol("ext4_file_read_iter");
+ file_seek = ebpfos_ptview_symbol("ext4_llseek");
  inode_getattr = (void *)ebpfos_ptview_symbol("ext4_file_getattr");
  page_read = (void *)ebpfos_ptview_symbol("ext4_read_folio");
  page_readahead = (void *)ebpfos_ptview_symbol("ext4_readahead");
  class_yield = (void *)ebpfos_ptview_symbol("yield_task_fair");
  socket_send = (void *)ebpfos_ptview_symbol("unix_stream_sendmsg");
- if (!file_read || !inode_getattr || !page_read || !page_readahead || !class_yield || !socket_send) return -ENOENT;
+ if (!file_read || !file_seek || !inode_getattr || !page_read || !page_readahead || !class_yield || !socket_send) return -ENOENT;
  queue = alloc_workqueue("l9-shared", WQ_UNBOUND, 1);
  if (!queue) return -ENOMEM;
  for (i = 0; i < ARRAY_SIZE(items); ++i) {
