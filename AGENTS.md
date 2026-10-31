@@ -49,7 +49,7 @@ problem. Merge records of the same problem while preserving their content.
   Each function records the options it relies on. Change the upstream
   verifier, JIT and LLVM; never build a separate project-specific verifier,
   interpreter, JIT or code cache.
-- Add no run-time checks to any version. Nothing runs on the call path that
+- Add no run-time checks to any version, except the two that a layout change needs, only in code touching the changed type: the side-table lookup for added fields, and the version-tag check during a migration epoch (`docs/design/shared-data.md`, operator 2026-10-31). Nothing runs on the call path that
   the original Linux function did not run; every check happens at link time
   (operator, 2026-10-15, 2026-10-17, 2026-10-25).
 - Report real compiler/verifier identities and raw failures honestly — never

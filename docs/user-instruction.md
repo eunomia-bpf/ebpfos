@@ -1285,3 +1285,16 @@ Recorded 2026-10-31.
 > Correction to my earlier message: AGENTS.md says "Keep one build directory under /workspaces/<lane>-inputs"; I wrongly asked for one per rung. /workspaces grew from 66% to 87% since 18:30 UTC and node will is below its trim threshold. Compile and verify the rungs one after another in one build directory under /workspaces/measure-inputs: as soon as a rung's compile-and-verify numbers and per-definition rows are published, delete that rung's build outputs (keep its receipts, inventory and the small CSVs that the analysis cites), then start the next rung. Do that cleanup for the rungs already finished now, and say in your reply how much space you freed. Never delete uncited results.
 
 Recorded 2026-10-31. This corrects MEASURE's earlier per-rung build request. The storage cleanup retains raw results; the working measurement-module change adds sequential preparation and retirement and awaits required KVM validation.
+
+> 整个 LTO 模块??? 编译按单元切开，降低内存峰值 ... 复用编译结果 ... 快做啊
+
+Recorded 2026-10-31. The UNITS temporary agent splits the source compile into per-function units with parallel workers and a content cache reused across runs and rungs (design.md P9, scale.md), extending the existing driver.
+
+> 还有没有和 设计不匹配的地方导致的问题, 或者混乱的? 审计?
+
+Recorded 2026-10-31. The AUDIT temporary agent compares code, tools and procedures with the design documents. Each mismatch that causes failures, slowdowns or confusion becomes a candidate; the coordinator approves it, and AUDIT fixes it.
+
+> (layout changes: the side table at first use and per-object migration need an access-time check only for the changed type, during its epoch) 好, 是不是性能几乎没啥影响?
+
+Recorded 2026-10-31 in shared-data.md, AGENTS.md and changes.md.
+
