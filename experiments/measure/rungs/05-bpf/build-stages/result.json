@@ -4,7 +4,7 @@
   "error": "",
   "raw": "/workspaces/repository/results/measure-staged-ladder-20261030/05-bpf-measurement",
   "definition_image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.vmlinux",
-  "step_seconds": 4.578617475926876,
+  "step_seconds": 4.135578773915768,
   "completed_items": [],
-  "timestamp": "2026-10-30T20:49:26.808254+00:00"
+  "timestamp": "2026-10-31T13:31:40.795098+00:00"
 }

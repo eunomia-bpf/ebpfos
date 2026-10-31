@@ -239,3 +239,8 @@ cumulative OOM counters do not identify this process. All partial outcomes,
 source inputs and raw diagnostics remain retained, with no cleanup or retry.
 The existing controller continued to isolation with its declared UNITS recipe.
 The completed-attempt evidence and UNITS handoff are in [analysis.md](analysis.md).
+
+Isolation ended at 13:30 UTC with the same host interruption: linked-IR UNITS
+extractor SIGKILL, rc1 and no final compilation manifest. Its inputs and raw
+evidence are also retained and handed to UNITS. The same controller continued
+to BPF; neither interrupted attempt establishes a completed numerical stage.

@@ -762,6 +762,9 @@ remains unchanged; partial completed records supply no new coverage totals.
 | Producer wall time / sampled peak process-tree RSS sum | 6346.692854219116 s / 26713739264 bytes |
 | OOM attribution | unknown; cumulative cgroup oom_kill=1 has no starting counter or per-PID event |
 | Packaging, admission and guest execution | not reached for this attempt |
+| Isolation source command, ended 13:30 UTC | rc1 / 3594.0125122796744 s; linked-IR extractor killed by SIGKILL |
+| Isolation producer completion / sampled peak process-tree RSS sum | false; final manifest absent / 29125234688 bytes |
+| Isolation producer wall time | 3592.368582269177 s |
 
 The raw command, exit status and traceback remain in
 `results/measure-staged-ladder-20261030/03-filesystems-compile-*`; producer
@@ -776,3 +779,18 @@ preparation republished that same cohort's definition snapshot; those
 metadata/CSV updates establish no new compilation or admission stage.
 No additional pipeline, test or guest was launched for this evidence-only
 publication. Remaining source completion and ordered boot comparisons stay open.
+
+The same interruption class recurred in isolation: the retained traceback
+identifies its linked-IR UNITS extractor as killed by SIGKILL, with no final
+compilation manifest. The cumulative cgroup OOM-kill counter increased from
+one at the filesystem observation to two at 13:32 UTC; without a per-PID
+event this does not identify the cause of either kill. The isolation status,
+traceback and producer metrics remain in the ladder raw run and its own
+`compiled/` directory; the observation is
+`results/measure-development/isolation-units-interruption.json`. UNITS owns
+this recurring extraction interruption. No new numerical compilation stage,
+admission or guest result follows. Both unfinished input sets remain
+retained without retry or retirement. Controller 1597875 automatically
+continued to BPF using its own retained native/source inputs and the declared
+UNITS/16-worker recipe. Its normal definition-stage refresh is included here;
+that same-cohort refresh supplies no new compilation verdict.
