@@ -3,12 +3,13 @@ import gzip
 import argparse
 import json
 from pathlib import Path
-import subprocess
+import sys
 
 import pytest
 
 from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
+from tools.eval.measure import run_step
 
 
 def function_inputs(arguments):
@@ -32,12 +33,14 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
     recipe = case['compile_and_load']
     raw = output / ('compile-'+case['name'])
     raw.mkdir(parents=True, exist_ok=True)
+    raw = raw.resolve()
+    work = tmp_path/'build'
+    work.mkdir()
     for index, command in enumerate(recipe['commands']):
-        result = subprocess.run(command, capture_output=True)
-        (raw / f'{index}.stdout').write_bytes(result.stdout)
-        (raw / f'{index}.stderr').write_bytes(result.stderr)
-        result.check_returncode()
-    boot.run({**recipe['runtime'], 'cycles': 1}, raw, tmp_path/'runtime')
+        command = [argument.replace('{work}', str(work)).replace('{raw}', str(raw))
+                   for argument in command]
+        run_step(raw, str(index), command)
+    test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level)
 
 
 @pytest.mark.function_check
@@ -57,17 +60,18 @@ def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
 @pytest.mark.guest
 def test_full_configuration_aot_boot(tmp_path, guest_arguments):
     config, output = function_inputs(guest_arguments)
-    from tools.aot.btf import required_ids, resolve, record_sizes
-    from tools.aot.link import link
-    supplied = config['full_link']
-    entries = json.loads(Path(supplied['manifest']).read_text())
-    ids = resolve(supplied['btf_ids_tool'], supplied['btf_image'], required_ids(entries))
-    widths = record_sizes(supplied['btf_ids_tool'], supplied['btf_image'])
-    link(supplied['native_object'], tmp_path/'vmlinux.o', tmp_path/'tiers.csv',
-         replacements=entries, btf_ids=ids, record_sizes=widths,
-         decoder=Path(supplied['x86_decoder']))
+    from tools.aot.build import build
+    supplied = config['full_build']
+    raw = output/'full-configuration'
+    raw.mkdir(parents=True, exist_ok=True)
+    # Reuse the production Kbuild/link/objtool/BTF/boot-compression path.
+    # Its output is the AOT image passed to the workload runner below.
+    with (raw/'build.log').open('w') as log:
+        build(supplied['kernel_source'], supplied['work'], supplied['inputs'],
+              supplied['config'], jobs=supplied.get('jobs', 2), link_only=True,
+              manifest=config['full_link']['manifest'], pahole=supplied['pahole'])
     boot.run({**config['full_configuration'], 'cycles': 1},
-             output/'full-configuration', tmp_path/'boots')
+             raw, tmp_path/'boots')
 
 
 @pytest.mark.function_check
@@ -124,18 +128,27 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
     assert {'CONFIG_PROC_FS=y', 'CONFIG_SYSFS=y', 'CONFIG_TMPFS=y'} <= resolved
 
 
-def test_rung_configures_tiny_before_ordered_fragments(tmp_path, monkeypatch):
-    commands = []
-    monkeypatch.setattr(rung.subprocess, 'run', lambda argv, **kw: commands.append(argv))
-    source, work = tmp_path/'source', tmp_path/'build'
-    fragments = [tmp_path/'first.config', tmp_path/'second.config']
-    assert rung.configure(source, work, fragments) == work/'.config'
-    assert commands == [
-        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', 'tinyconfig'],
-        [str(source/'scripts/kconfig/merge_config.sh'), '-m', '-O', str(work),
-         str(work/'.config'), *map(str, fragments)],
-        ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18',
-         'KCONFIG_ALLCONFIG='+str(work/'.config'), 'allnoconfig']]
+def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
+    work = tmp_path/'build'
+    config = tmp_path/'config.json'
+    runtime = tmp_path/'runtime.json'
+    runtime.write_text(json.dumps({'inputs': str(tmp_path), 'aot_image': str(work/'compiled')}))
+    config.write_text(json.dumps({'rungs': {'1': {'name': 'fixture', 'config': str(runtime), 'compile_and_load': {
+        'commands': [
+            [sys.executable, '-c',
+             'from pathlib import Path; import sys; Path(sys.argv[1]).write_text("fresh")',
+             '{work}/compiled'],
+            [sys.executable, '-c',
+             'from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text())',
+             '{work}/compiled']]}}}}))
+    def consume(recipe, raw, scratch):
+        assert Path(recipe['aot_image']).read_text() == 'fresh'
+        prepared = raw.parent/'compile-fixture'
+        assert (prepared/'1.log').read_text().strip() == 'fresh'
+        assert json.loads((prepared/'0-status.json').read_text())['returncode'] == 0
+    monkeypatch.setattr(boot, 'run', consume)
+    test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
+                                               '--out', str(tmp_path/'raw')], 1)
 
 
 @pytest.mark.parametrize('timed', [False, True])
