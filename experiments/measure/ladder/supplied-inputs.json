@@ -92,6 +92,95 @@
         "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/functions.csv"
       ],
       "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
+    },
+    {
+      "name": "02-network",
+      "native_config": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
+      "native_image": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.bzImage",
+      "native_vmlinux": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.vmlinux",
+      "commands": {},
+      "source_modules": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/source-modules.json",
+      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "census": "/var/tmp/IMAGE/network-dynamic-matched-compiled",
+      "post_compile": {
+        "package": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.census",
+          "--census",
+          "/var/tmp/IMAGE/network-dynamic-matched-compiled",
+          "--native",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.o",
+          "--output",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
+          "--compiler",
+          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/census-unit",
+          "--codegen",
+          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/bpf-codegen",
+          "--jobs",
+          "2"
+        ],
+        "bindings": [
+          "/workspaces/rung1-inputs/compiler/koperation-ids",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.vmlinux",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.vmlinux"
+        ],
+        "pools": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.prepare_image_inputs",
+          "--inputs",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared",
+          "--names-tool",
+          "/workspaces/IMAGE-inputs/compiler-dynamic-matched/constant-names",
+          "--bindings",
+          "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/02-network-bindings.log",
+          "--jobs",
+          "2"
+        ],
+        "exporter": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.build_export",
+          "--kernel-source",
+          "/workspaces/repository/kernel",
+          "--output",
+          "/workspaces/IMAGE-inputs/exporter"
+        ],
+        "verification": [
+          "/workspaces/measure-inputs/test-python/bin/python",
+          "-m",
+          "tools.aot.export",
+          "--files",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared/export/files.json",
+          "--driver",
+          "/workspaces/IMAGE-inputs/exporter/image_export",
+          "--kernel-image",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.bzImage",
+          "--run",
+          "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/02-network-verification-kvm",
+          "--output",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export",
+          "--native",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.o",
+          "--objtool",
+          "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
+          "--config",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
+          "--source-config",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/kernel.config",
+          "--constant-pools",
+          "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-prepared/pools.json",
+          "--memory-mib",
+          "16384",
+          "--timeout-seconds",
+          "3600"
+        ]
+      },
+      "verification_records": [
+        "/workspaces/IMAGE-inputs/02-network-dynamic-matched/full-export/functions.csv"
+      ],
+      "compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched"
     }
   ],
   "staged": true

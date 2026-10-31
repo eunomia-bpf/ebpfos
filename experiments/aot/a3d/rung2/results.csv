@@ -7,3 +7,7 @@ network fragment unit,pass: real Kconfig resolves required network features with
 corrected native capture,pass: matching native object and optimized IR and non-LTO modules saved,results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log
 corrected native BusyBox and virtio,pass: both output streams match saved rung1 native baseline,results/rung1-minimal/rung2-unix-kvm
 corrected native networking,pass: virtio-net driver and loopback TCP request and Unix socket log delivery,results/rung1-minimal/rung2-unix-kvm
+dynamic callee matching network capture,pass: native image/object/IR/modules captured together,results/rung1-minimal/network-dynamic-matched-native-build.log
+dynamic matching network units,pass: real Kconfig and supplied-rung stage behavior,results/rung1-minimal/network-dynamic-matched-focused-unit.log
+dynamic matching network native KVM,pass: both streams match for BusyBox/virtio/network including device packet exchange and TCP/Unix,results/rung1-minimal/network-dynamic-matched-native-control-kvm
+fresh supplied-rung handoff unit,pass: new rung and existing post stages use distinct paths,results/rung1-minimal/network-dynamic-matched-handoff-unit.log

@@ -26,8 +26,25 @@ The shared guest and workload-script helpers run the static host BusyBox in
 KVM with virtio console, block and network devices. BusyBox and block-device
 stdout and stderr are compared with the saved rung1 native baseline. The
 network workload checks the driver, serves an HTTP request over loopback TCP,
-and delivers a logger message through syslogd's Unix socket. Config, exact
+and delivers a logger message through syslogd's Unix socket. The refreshed
+control also configures the virtio interface and exchanges an ICMP echo with
+QEMU's user-network gateway, exercising device traffic rather than only binding
+the driver. Config, exact
 workloads, raw paths and capture inputs are in `config.json`.
+
+The current reusable capture is `/workspaces/IMAGE-inputs/02-network-dynamic-matched`.
+It includes the published dynamic native-callee storage fix needed by the
+configured syscall dispatcher. The existing builder captures its image, object,
+optimized IR and non-LTO modules together. The earlier corrected native inputs
+remain unchanged under `/workspaces/IMAGE-inputs/02-network` as the comparison
+reference. The native KVM control labels the second native image as the common
+runner's `aot` arm, with `native-reference-control` explicitly recorded in its
+configuration; neither arm in this test is an AOT image.
+
+The supplied ladder recipe now includes this matching source capture after the
+minimal capture, with its own census and stage paths and the shared tested
+compiler snapshot. MEASURE owns its complete compilation and build-time
+verification. Its next actual AOT boot still follows full rung 1 acceptance.
 
 ## Results
 
@@ -38,6 +55,8 @@ workloads, raw paths and capture inputs are in `config.json`.
 | Corrected native capture | Matching image, object and source inputs retained |
 | Corrected native KVM BusyBox and virtio | Both output streams match saved native baseline |
 | Corrected native KVM network | Virtio-net binds; TCP request and Unix socket log delivery succeed |
+| Refreshed native/source capture with callee-storage repair | Native image, object and configured IR/modules captured together |
+| Refreshed native versus earlier corrected native in KVM | BusyBox, virtio and network stdout/stderr match; actual virtio-net packet exchange, TCP and Unix socket delivery succeed |
 
 ## Limits
 
