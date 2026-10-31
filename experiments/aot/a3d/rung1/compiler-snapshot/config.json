@@ -96,5 +96,27 @@
     "startup_boot": "results/rung1-minimal/pool-startup-boot-kvm",
     "build_retirement": "results/rung1-minimal/pool-startup-build-retirement.json",
     "scope": "Existing early PIC source class repackaged from retained compiled inputs; earlier same-native32 dispatcher companions unchanged. Source compiler remains 75a; LLVM backend and packaging helpers are c386. New userspace libbpf only; native32 image/source/oracle unchanged. Not complete rung 1; MEASURE owns full configured source stages."
+  },
+  "physical_btf_refresh": {
+    "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-physical-btf",
+    "packager_source_revision": "f2841798fc9127a3ce335f4bfbd018916793d1de",
+    "backend_source_revision": "c3866fa6f078d3d03b67b5f604171c5ede4e029e",
+    "frontend_source_revision": "75a1683bcb4655f59545630919b5336064022bdb",
+    "packager_sha256": "5cfbe5ec2d042556ebf4af7529b0bf6e3be4aa29cfc8fe80a75102aa223fbfad",
+    "packager_library": "/workspaces/IMAGE-inputs/compiler-20261031-physical-btf/libbpf.a",
+    "packager_library_source": "be7e483419ca2f32aee07177e87910338c4e1981 SDK; same archive used for exporter-pools build",
+    "build_inputs": "results/rung1-minimal/physical-btf-build-inputs.json",
+    "build": "results/rung1-minimal/physical-btf-helper-build.log",
+    "unit_before": "results/rung1-minimal/physical-btf-before-unit.log",
+    "unit_initial": "results/rung1-minimal/physical-btf-unit.log",
+    "unit_fixture_retry": "results/rung1-minimal/physical-btf-sdk-unit.log",
+    "entry_unit": "results/rung1-minimal/physical-btf-entry-unit.log",
+    "entry_kvm_before": "results/rung1-minimal/physical-btf-kvm",
+    "kvm": "results/rung1-minimal/physical-btf-entry-kvm",
+    "kvm_status": "results/rung1-minimal/physical-btf-entry-kvm-status.json",
+    "guest_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "test_harness_note": "Shared fixture now reads each object component entry through read_entry_program rather than a legacy hint. Initial SDK alias unit required static objects beside the archive; corrected retry uses the same matched SDK build, with remaining passing units retained.",
+    "scope": "Frozen packager integration only; no full source compilation, image rebuild or coverage. Physical records grant no recovered C pointee contract; trusted fixture export and linked native/AOT execution pass. Constant-import fixture exercises a folded read, not dynamic pool access. Prior startup boot receipts retain the c386 packager."
   }
 }

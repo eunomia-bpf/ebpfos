@@ -28,3 +28,9 @@ ksym metadata after unit,pass: valid bookkeeping type and original address-only 
 refreshed pool startup class export,pass: trusted upstream JIT export on matching minimal native guest,results/rung1-minimal/pool-startup-export-fixed-kvm
 refreshed pool startup image link,pass: ordinary Kbuild,results/rung1-minimal/pool-startup-build-status.json
 refreshed pool startup image boot,pass: native/AOT BusyBox block fixture and console bytes match,results/rung1-minimal/pool-startup-boot-kvm/comparison.csv
+old packager no-debug definition,failed: missing emitted definition debug record,results/rung1-minimal/physical-btf-before-unit.log
+updated packager focused units,packager cases pass; SDK alias fixture lacks adjacent object files in flat profile,results/rung1-minimal/physical-btf-unit.log
+SDK alias fixture retry,pass: matched SDK archive and adjacent objects,results/rung1-minimal/physical-btf-sdk-unit.log
+shared fixture emitted-entry unit,pass: direct and legacy entry names use actual ELF component entry,results/rung1-minimal/physical-btf-entry-unit.log
+new fixtures before entry normalization,failed: legacy program hint not present in object; no JIT execution,results/rung1-minimal/physical-btf-kvm
+physical BTF and constant imports KVM,pass: matching native32 trusted JIT export and linked native/AOT execution,results/rung1-minimal/physical-btf-entry-kvm

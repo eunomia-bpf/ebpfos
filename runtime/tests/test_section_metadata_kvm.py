@@ -15,7 +15,7 @@ from tools.aot.frames import frames
 from tools.aot.link import link
 from tools.aot.place_sections import place
 from tools.aot.prepare import prepare as prepare_export
-from tools.aot.sections import load_sections
+from tools.aot.sections import load_sections, read_entry_program
 from tools.aot.test_section_metadata import prepare_fixture, FAMILIES
 from tools.kvm_guest import guest
 
@@ -26,10 +26,23 @@ def read(folder, name):
 
 def prepare_inputs(tmp_path, entries):
     prepared = tmp_path/'prepared'
+    entries = [{**entry, 'program': read_entry_program(entry['object'])} for entry in entries]
     prepare(entries, prepared, frame_reader=frames)
     (prepared/'entries.json').write_text(json.dumps(entries)+'\n')
     prepare_export(prepared, prepared/'export')
     return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
+
+
+@pytest.mark.parametrize('program', ['root', '__wk_load_test'])
+def test_fixture_plan_follows_the_emitted_component_entry(tmp_path, program):
+    source, obj = tmp_path/'source.c', tmp_path/'program.o'
+    source.write_text('__attribute__((section("component/root"))) '
+                      'unsigned long '+program+'(void){return 7;}\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g',
+                    '-fstack-size-section', '-c', source, '-o', obj], check=True)
+    files = prepare_inputs(tmp_path, [dict(object=str(obj), program='stale_entry',
+                                         target='native_root', tier='auto')])
+    assert Path(files['image.tsv']).read_text().split('\t')[1] == program
 
 
 def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None,

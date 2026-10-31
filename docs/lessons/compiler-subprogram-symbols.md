@@ -282,3 +282,11 @@ match the plain forms except the return-jump displacement; this fixture does
 not establish a price for a surviving runtime NULL check.
 
 The [October16 scheduler class/CSVs](../../experiments/u-imports/unit-local-functions-20261016/analysis.md) repeats the visibility distinction across independently compiled units. Strong generated storage-call helpers share a symbol despite belonging to different units; merging them could discard different captured constants or caller contracts. Mark compiler implementation roles and namespace those definitions before linking, while retaining external LLVM/global BTF linkage, NoInline, all bodies and parameter tags. Original exports and native declarations keep their names. Twelve symbol controls, two production-linker pairs and72 existing storage controls pass. All33 measured duplicate refusals advance to a missing sched_balance_rq BTF binding in KVM;0 named admissions or real-entry executions are claimed. This is symbol scope, not permission to internalize independently checked functions.
+
+The [October31 IMAGE packager refresh](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
+finds valid physical BTF and a direct component entry, but the shared KVM
+fixture still requests the legacy caller name. Loading stops with ENOENT
+before JIT execution. The fixture now reads the actual emitted ELF entry
+through the same reader used by AOT packaging, for every object. Direct and
+legacy host controls and matching-minimal native/AOT KVM comparisons pass.
+Physical BTF without source DI does not recover a C pointee contract.

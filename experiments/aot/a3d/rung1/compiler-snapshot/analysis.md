@@ -83,6 +83,30 @@ exact host console bytes. New image, BTF and exported objects are retained
 separately. Only packaging and backend emission are repeated for this
 existing source class; no full configured compilation or measurement runs.
 
+SECTION subsequently publishes physical BTF descriptions for definitions
+without source debug records, plus source-import refresh and constant-copy
+permission repairs. The earlier frozen census packager omits the definition
+record in the focused regression. IMAGE builds only that existing packager
+from committed `f2841798fc`; the tested backend, constant-name helper and source
+frontends are reused. The new `compiler-20261031-physical-btf` profile records
+these separate identities and the updated SDK archive. The earlier profiles
+and image receipts retain their actual producers.
+
+The source/packaging units pass except an initial alias-fixture setup failure:
+that test needs static SDK objects beside its archive, while the frozen
+profile retains only the archive. Its corrected retry uses the same matched
+SDK build and passes. No passing case is replayed for this setup correction.
+Initial KVM fixtures then stop because their legacy program hint names no
+entry in the emitted object. The shared fixture preparation now reads each
+actual component entry with the existing ELF reader, for every fixture
+object. Direct and legacy host controls pass. On the unchanged matching
+native32 guest, both the no-source-debug native-call fixture and the imported
+constant fixture pass trusted JIT export, native-object replacement and
+native/AOT execution. Init-section placement remains correct. Physical ABI
+records supply no recovered C pointee contract; the constant read folds in
+LLVM, so this control supplies no dynamic-pool claim. This refresh rebuilds
+no kernel image and runs no configured source population.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -108,6 +132,10 @@ existing source class; no full configured compilation or measurement runs.
 | Missing bookkeeping type units | Fail before repair; pass afterward with scalar-role distinction intact | `results/rung1-minimal/ksym-int-before-unit.log`, `ksym-int-unit.log` |
 | Startup class with repaired exporter | Actual trusted JIT export succeeds on matching native guest | `results/rung1-minimal/pool-startup-export-fixed-kvm` |
 | Refreshed startup image | Ordinary Kbuild and native/AOT workload/host-console comparison pass | `results/rung1-minimal/pool-startup-boot-kvm/comparison.csv` |
+| Earlier packager without source DI | Unit reproduces the missing definition record | `results/rung1-minimal/physical-btf-before-unit.log` |
+| Updated packager source/import units | Pass with the matched SDK fixture correction recorded separately | `results/rung1-minimal/physical-btf-unit.log`, `physical-btf-sdk-unit.log` |
+| Shared fixture entry selection | Direct and legacy units pass; prior missing-entry failure retained | `results/rung1-minimal/physical-btf-entry-unit.log`, `physical-btf-kvm` |
+| Updated frozen packager on native32 KVM | Physical BTF/native-call and constant-import export/link/native-AOT execution pass | `results/rung1-minimal/physical-btf-entry-kvm` |
 
 The refreshed producer also passes a real kernel startup control. Every
 captured non-LTO early PIC source module is compiled, packaged and JIT-exported
