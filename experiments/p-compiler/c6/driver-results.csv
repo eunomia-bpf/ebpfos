@@ -2052,3 +2052,4 @@ utc,test,observation,raw
 2026-10-31T07:02:22.504808+00:00,native context fixture,focused units pass; real native-entry header and both entry forms; pure/untrusted rejection retained,results/asm/native-entry-context-fixture-unit.log
 2026-10-31T07:02:22.504808+00:00,native sequence KVM,trusted JIT/native effects agree; object loader and module/check/unload statuses successful,results/asm/native-entry-context-fixture-kvm
 2026-10-31T07:16:12.771760+00:00,native context triage recheck,current-tree focused fixture passes; central missing-header verdict superseded by cb6282ff93,results/asm/native-entry-context-triage-recheck.log
+2026-10-31T13:13:58.900915+00:00,SECTION supplied full configured integration,411677a596: matching source/assembly export and normal full link pass; native#280/AOT#281 BusyBox KVM comparison passes; finite scope and actual native JIT exceptions retained,results/section/full-boot-matched/comparison.csv

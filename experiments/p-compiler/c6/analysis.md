@@ -708,3 +708,27 @@ The subsequent central triage retained its old missing-header verdict after
 `test_native_entry_context_keeps_trust_and_helper_restrictions` passes; raw
 `results/asm/native-entry-context-triage-recheck.log`. This resolves that
 fixture's stale triage status without repeating or claiming a full-suite pass.
+
+SECTION's completed matching full-configuration integration now supplies the
+previously pending full-link/boot evidence (`411677a596`). This is its existing
+run, not a COMPILER rerun or coverage measurement. The retained configured
+source snapshot has no Git identity; Clang/LLD and the modified upstream BPF
+target are LLVM18.1.3. Native #280 supplies the object, optimized LLVM and
+unchanged export guest together; AOT #281 uses the normal Kbuild, objtool,
+modpost and BTF sequence. Paired real KVM boots use host CPUs, four virtual
+CPUs and 2048 MiB. The authoritative
+[SECTION report](../../aot/section/analysis.md) owns setup and execution claims.
+
+| Supplied integration control | Result | Raw evidence |
+|---|---|---|
+| Matching configured source and assembly JIT exports | Complete without transport failure | `results/section/matched-source-export`, `matched-assembly-export` |
+| Full configured AOT link | Pass; no new modpost section mismatch | `results/section/full-link-matched.log` |
+| Native #280 versus AOT #281 boot and BusyBox pipe/sort | Matching stdout, empty stderr and successful statuses | `results/section/full-boot-matched/comparison.csv` |
+
+This supersedes the earlier matching-source pool/section link stops retained
+in the handoff. It establishes the exercised integration path. It does not
+prove every kernel path or whole-kernel equivalence. Actual verifier verdicts
+remain verified/trusted; original register-entry conventions rejected by the
+upstream JIT remain whole native functions. Both links' CLD/UACCESS objtool
+advisories are retained in the primary report. No new coverage total, full
+central-suite pass or minimal-rung comparison is inferred.

@@ -255,5 +255,24 @@
     "limits": "Production code unchanged. Direct-entry trust checking is a host unit; the KVM run exercises the retained legacy native-sequence control, not a new direct-entry KVM proof.",
     "triage_recheck_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_native_sequence_format.py::test_native_entry_context_keeps_trust_and_helper_restrictions",
     "triage_recheck_raw": "results/asm/native-entry-context-triage-recheck.log"
+  },
+  "matching_full_configuration_boot": {
+    "owner": "SECTION; supplied completed execution, no COMPILER rerun",
+    "commit": "411677a596d5e48ac2efaee6c84eb20ca5279d62",
+    "primary_report": "experiments/aot/section/analysis.md",
+    "primary_config": "experiments/aot/section/config.json",
+    "native_build": "#280",
+    "aot_build": "#281",
+    "source_identity": "Retained configured source snapshot without .git; no clean source revision claimed.",
+    "compiler_identity": "Native Clang/LLD18.1.3 and modified upstream LLVM BPF18.1.3.",
+    "exports": [
+      "results/section/matched-source-export",
+      "results/section/matched-assembly-export"
+    ],
+    "link": "results/section/full-link-matched.log",
+    "boot": "results/section/full-boot-matched",
+    "comparison": "results/section/full-boot-matched/comparison.csv",
+    "result": "Normal full configured link and paired KVM BusyBox comparison pass.",
+    "limits": "Finite workload, real mixed tiers and actual original-register-entry JIT native exceptions; no coverage measurement, whole-kernel equivalence, central-suite result or separate minimal-rung claim."
   }
 }

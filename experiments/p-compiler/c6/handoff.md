@@ -325,3 +325,15 @@ The companion KVM control also passed before publication, retained at
 `results/asm/native-entry-context-fixture-kvm/`; direct-entry checking remains
 a host control, as the C6 report records. No production checker change or new
 full-suite result is implied.
+
+SECTION's matching full-configuration integration is now published in
+`411677a596`. Its native #280 and AOT #281 use a captured native object, LLVM
+and unchanged export guest together. Source and assembly KVM exports, the
+normal Kbuild link and paired native/AOT BusyBox comparison pass. The earlier
+constant-pool/section link stops above remain historical; they are superseded
+by this completed matching link and boot. This is SECTION's supplied run,
+not a new COMPILER population or measurement. Its
+[report](../../aot/section/analysis.md) retains finite-workload limits, objtool
+advisories and actual upstream JIT EOPNOTSUPP for original register-entry
+conventions. Those functions remain native as a whole. Broader workload and
+verification acceptance remain with MEASURE; minimal-rung evidence is separate.
