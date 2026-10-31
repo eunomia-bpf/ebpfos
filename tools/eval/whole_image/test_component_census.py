@@ -25,7 +25,8 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
                   entry_points=['unrelated'], replaceable=True)
     output = tmp_path/'output'
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    options = dict(jobs=1, window=1,
+    # Packaging diagnostic only; Native-ABI execution uses the production producer.
+    options = dict(jobs=1, window=1, codegen='llc-18',
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
                   '{input}', '-o', '{output}'],

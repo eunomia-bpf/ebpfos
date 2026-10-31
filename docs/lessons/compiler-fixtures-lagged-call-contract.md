@@ -55,3 +55,5 @@ global-verifier restrictions. [Controls](../../experiments/rt-live/ready276-data
 [boundary](../../experiments/rt-live/ready276-data/pointer-boundary.csv). Original
 host failure and repaired output remain in results/rt-ready276-20261016-01/;
 no verifier relaxation or extra KVM claim follows from this fixture repair.
+
+The October 31 component-membership diagnostic inherited the production `bpf-codegen` default without declaring a compiler available on its host PATH. It now declares `llc-18` for packaging diagnostics only. Keep the production backend default and use the actual modified LLVM producer for Native-ABI execution. The original trace is retained in `results/test-20261031T225229Z/host-failures/`; the requested focused rerun passes with terminal status zero in `results/autobind-l9/mutable-code-bindings/requested-unit.log` and `requested-unit.rc`. The separate matching-guest production-backend publication and rollback check passes in `results/autobind-l9/mutable-code-bindings/readonly-kvm.log` and `readonly-kvm.rc`. These execution results do not establish a complete rung.
