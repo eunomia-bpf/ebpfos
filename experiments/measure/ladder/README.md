@@ -193,3 +193,9 @@ The storage correction retired 42.06 GiB of build outputs. The sequential
 lifecycle passes 44 focused tests and a native KVM BusyBox/virtio control with
 both stdout and stderr equal. That control uses the same native32 image in
 both arms and supplies no new AOT or coverage claim.
+
+The 06:47 UTC disk-pressure cleanup retired another 1.09 GiB of superseded
+Kbuild outputs and pip cache. Only the required objtool executable and small
+metadata remain in the shared build directory. The active network compiler,
+all captured inputs, cited historical evidence and every raw result remain.
+The cleanup receipt is recorded in the existing analysis and runs CSV.

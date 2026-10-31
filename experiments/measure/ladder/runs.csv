@@ -61,3 +61,4 @@ fresh-minimal-cached-driver-failure,host export input staging,failed IsADirector
 single-build-retirement,storage cleanup,retired 45161590784 allocated bytes; one physical Kbuild; raw results and inventories retained; no new coverage claim,,results/measure-development/single-build-cleanup-20261031.json
 single-build-lifecycle-unit,focused unit,44 pass; sequential publication and retirement; failed retry and resume retain evidence,,results/measure-development/single-build-publication-final-unit.log
 single-build-native-control,focused native KVM,same native32 image in both arms; BusyBox and virtio stdout and stderr pass; no AOT or coverage claim,,results/measure-development/single-build-native-control-20261031T0422
+superseded-network-kbuild-retirement,storage,retired 1171828736 allocated bytes; retained objtool and all active/cited inputs; no raw results deleted,,results/measure-development/measure-superseded-build-cleanup-20261031.json

@@ -1298,3 +1298,8 @@ Recorded 2026-10-31. The AUDIT temporary agent compares code, tools and procedur
 
 Recorded 2026-10-31 in shared-data.md, AGENTS.md and changes.md.
 
+
+
+Operator, 2026-10-31 (workspace disk pressure):
+
+> Workspace disk is at 86% (limit 85%) and node will is near its trim threshold. Remove superseded build outputs and caches in your own directories now: keep only what the current run uses and what committed analyses cite. UNITS: the unit cache should replace per-rung builds, not add to them. Then continue.

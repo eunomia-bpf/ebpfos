@@ -594,6 +594,25 @@ new coverage totals. The active older controller retains its loaded code;
 future invocations use the corrected sequential lifecycle. Its completed
 outputs will continue to be retired at their published stage boundary.
 
+At 06:47 UTC, the operator requested immediate retirement of superseded
+MEASURE build products during disk pressure. The old network Kbuild tree
+was already captured into the active rung inputs. Its remaining derived
+objects, intermediate links and caches were removed, retaining its configuration,
+small build metadata and the exact objtool executable required by the cached
+controller's export arguments. The physical build directory now occupies
+1,032,192 allocated bytes; all six compatibility links still point to it.
+The removal retired 1,171,828,736 allocated bytes (1.09 GiB), including the
+small node pip cache. During the workspace deletions, measured free space
+increased by 1,173,762,048 bytes; concurrent writers explain the difference.
+Workspace usage was already 81% before this lane's deletion after other lanes'
+retirement, and remains 81% afterward. The active network compiler's source,
+IR, native capture and partially compiled outputs remain intact. Its partial
+receipt continued updating, and the retained objtool hash is unchanged.
+No raw results were deleted, and cited historical inputs and receipts remain.
+Raw: `results/measure-development/measure-superseded-build-cleanup-20261031.json`.
+This is storage retirement only, with no compiler completion or new coverage
+claim and no code, guest or test invocation.
+
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
 fresh native/source captures are complete for all ladder recipes. All-module
