@@ -2600,7 +2600,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_report.py | [tools/aot/test_report.py](../tools/aot/test_report.py) | An intermediate tracing-model refusal must not hide the actual load error. |
 | test_result_driver.cpp | [tools/aot/test_result_driver.cpp](../tools/aot/test_result_driver.cpp) | Check result driver in aot. |
 | test_results.py | [tools/aot/test_results.py](../tools/aot/test_results.py) | Native callers and compiled callers share the original aggregate result ABI. |
-| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check cumulative boot/network/filesystem/isolation features through Kconfig and the workload clock contract; compare actual native/AOT virtio-console host bytes and workload streams in KVM. |
+| test_rung.py | [tools/aot/test_rung.py](../tools/aot/test_rung.py) | Check cumulative boot/network/filesystem/isolation features through Kconfig and the workload clock contract; use the production runner for native/AOT console-byte and workload KVM comparisons. |
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |
@@ -2686,7 +2686,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | hub_checks.py | [tools/eval/whole_image/hub_checks.py](../tools/eval/whole_image/hub_checks.py) | Scoped, pushed-rule hub feedback; the separate full watcher stays running. |
 | hub_sources.py | [tools/eval/whole_image/hub_sources.py](../tools/eval/whole_image/hub_sources.py) | Capture committed compiler sources, native backend recipes, aliases and matching fixtures; build with the existing recipes. |
 | image_tiers.py | [tools/eval/whole_image/image_tiers.py](../tools/eval/whole_image/image_tiers.py) | Prepare a verifier-first image transaction in bounded component batches. |
-| image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop. |
+| image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop; capture and compare declared null character streams as binary host output. |
 | kernel_comparison.py | [tools/eval/whole_image/kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) | Join audited stock/L1 measurements without reusing image-local bindings. |
 | kernel_transition.py | [tools/eval/whole_image/kernel_transition.py](../tools/eval/whole_image/kernel_transition.py) | Switch the sole controller at a completed stock boundary, freezing that arm. |
 | link_headline.py | [tools/eval/whole_image/link_headline.py](../tools/eval/whole_image/link_headline.py) | Keep the coordinator's link headline independent of application trial counts. |
@@ -3286,7 +3286,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_image_source.py | [runtime/tests/test_image_source.py](../runtime/tests/test_image_source.py) | Backend refusal is native; preparation failures are raised pipeline bugs. |
 | test_image_source_kvm.py | [runtime/tests/test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) | Trusted native entry calls execute an unmodified Linux function's BPF body. |
 | test_image_tiers_kvm.py | [runtime/tests/test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) | Normal verifier acceptance and privileged retry in one entry transaction. |
-| test_image_workloads.py | [runtime/tests/test_image_workloads.py](../runtime/tests/test_image_workloads.py) | Keep workload comparisons separate from their timing columns. |
+| test_image_workloads.py | [runtime/tests/test_image_workloads.py](../runtime/tests/test_image_workloads.py) | Keep workload comparisons separate from timing columns and compare binary character streams by port and cycle. |
 | test_image_workloads_kvm.py | [runtime/tests/test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. |
 | test_imports.py | [runtime/tests/test_imports.py](../runtime/tests/test_imports.py) | Observed missing imports may select checked declarations, never invent them. |
 | test_inline_inputs.py | [runtime/tests/test_inline_inputs.py](../runtime/tests/test_inline_inputs.py) | Keep every plausible compiler input when copied records lose filenames. |

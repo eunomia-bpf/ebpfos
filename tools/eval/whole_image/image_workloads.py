@@ -87,10 +87,24 @@ def run(config, raw, work):
             # Only the linked arm needs the prepared transaction objects.
             arm_files = {**files, **transaction_files} if arm == 'linked' else files
             image = config[arm+'_image'] if aot else config['kernel_image']
+            qemu_args = list(config.get('extra_qemu_args', ()))
+            # A null backend hid device output from differential comparisons.
+            # Capture each declared stream separately for every arm and cycle.
+            captured = {}
+            for index, argument in enumerate(qemu_args[:-1]):
+                if argument != '-chardev':
+                    continue
+                backend, separator, options = qemu_args[index+1].partition(',')
+                if backend != 'null':
+                    continue
+                name = next(item[3:] for item in options.split(',') if item.startswith('id='))
+                path = raw/(label+'-chardev-'+name+'.bytes')
+                captured[name] = path
+                qemu_args[index+1] = 'file'+separator+options+',path='+str(path).replace(',', ',,')
             guest(work/label, raw, Path(image), arm_files, '\n'.join(launch)+'\n', label,
                   memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
                   retire_staging=True, require_tsc=require_tsc,
-                  kernel_args=config.get('kernel_args', ''), extra_qemu_args=config.get('extra_qemu_args', ()))
+                  kernel_args=config.get('kernel_args', ''), extra_qemu_args=qemu_args)
 
             def read(name):
                 return gzip.decompress((raw/label/(name+'.gz')).read_bytes()).decode()
@@ -98,7 +112,8 @@ def run(config, raw, work):
             status = int(read('launch.rc'))
             if status:
                 raise RuntimeError(f'{label}: workload launch failed ({status}); raw output: {raw/label}')
-            outputs[arm] = {}
+            outputs[arm] = {'chardev:'+name: (path.read_bytes(), b'')
+                            for name, path in captured.items()}
             for case in config['workloads']:
                 name = case['name']
                 status = int(read(name+'.rc'))
@@ -125,7 +140,7 @@ def run(config, raw, work):
                         row['ns_per_operation'] = row['nanoseconds']/case['operations']
                 results.append(row)
         for arm in arms[1:]:
-            for case in config['workloads']:
+            for case in [*config['workloads'], *(dict(name='chardev:'+name) for name in captured)]:
                 comparison = dict(cycle=cycle)
                 if not aot:
                     comparison['arm'] = arm

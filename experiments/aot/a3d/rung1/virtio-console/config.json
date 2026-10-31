@@ -51,7 +51,7 @@
   "raw_kvm": "results/rung1-minimal/virtio-console-files-after-kvm",
   "raw_initial": "results/rung1-minimal/virtio-console-data-kvm",
   "kernel_note": "Linux7.1.8 retained-source matching native32 capture; focused AOT early PIC class and earlier dispatcher companions, not a clean pinned tree or a complete configured AOT image.",
-  "host_capture": "The test changes the declared rungconsole null backend into a separate QEMU file backend for each arm. Raw command receipts preserve actual arguments.",
+  "host_capture": "The production image_workloads runner captures every declared null character backend into per-arm and per-cycle QEMU files and compares raw binary output; the rung test calls that shared runner.",
   "files": {
     "console-oracle": "/workspaces/repository/experiments/aot/a3d/rung1/virtio-console/oracle.txt"
   },
@@ -66,5 +66,14 @@
     "rung4": "results/rung1-minimal/console-native-ladder/rung4/config.json",
     "rung5": "results/rung1-minimal/console-native-ladder/rung5/config.json",
     "rung6": "results/rung1-minimal/console-native-ladder/rung6/config.json"
+  },
+  "shared_runner": {
+    "raw_unit_before": "results/rung1-minimal/shared-console-before-unit.log",
+    "raw_unit": "results/rung1-minimal/shared-console-unit.log",
+    "raw_kvm": "results/rung1-minimal/shared-console-kvm",
+    "raw_pytest": "results/rung1-minimal/shared-console-kvm.log",
+    "guest_config": "results/rung1-minimal/shared-console-guest-config.json",
+    "comparison": "results/rung1-minimal/shared-console-kvm/aot/comparison.csv",
+    "scope": "Matching native32 versus existing focused startup AOT; exact console bytes and workload streams. Not complete rung 1."
   }
 }

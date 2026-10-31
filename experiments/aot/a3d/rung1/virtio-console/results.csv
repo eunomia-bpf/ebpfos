@@ -12,3 +12,6 @@ rung3 prepared native console control,pass: same-native arms; exact host payload
 rung4 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung4
 rung5 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung5
 rung6 prepared native console control,pass: same-native arms; exact host payload and all configured streams,results/rung1-minimal/console-native-ladder/rung6
+shared console before capture,failed: production accepted corrupted console bytes with matching workload streams,results/rung1-minimal/shared-console-before-unit.log
+shared console comparison unit,pass: binary ports and cycles compare; corrupted stream fails,results/rung1-minimal/shared-console-unit.log
+shared runner native focused AOT KVM,pass: exact console bytes and all workload streams through production runner,results/rung1-minimal/shared-console-kvm/aot/comparison.csv
