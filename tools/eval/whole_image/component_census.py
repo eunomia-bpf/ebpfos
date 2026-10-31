@@ -180,7 +180,8 @@ def build_loader(config, out):
                '-I'+str(ROOT/'kernel/tools/lib'),
                '-I'+str(ROOT/'kernel/tools/include/uapi'),
                '-I'+str(ROOT/'kernel/include/uapi'),
-               ROOT/'tools/eval/whole_image/component_load.c', library,
+               ROOT/'tools/eval/whole_image/component_load.c',
+               ROOT/'runtime/link/entry_bpf.c', library,
                '-lelf', '-lz', '-lzstd', '-o', binary]
     (out/'loader-build.json').write_text(json.dumps(list(map(str, command)))+'\n')
     with (out/'loader-build.log').open('wb') as log:

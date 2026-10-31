@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+production-link-without-shared-creator,undefined-reference,,results/autobind-l9/map-link-integration/before-loader-build.log
+load-only-production-link-and-cli,pass,,/workspaces/link-inputs/map-link-integration/loader-build.log
+focused-loader-and-source-context-units,pass,13.24,results/autobind-l9/map-link-integration/unit.log
+shared-creator-publication-KVM,verified-and-restored,9.28,results/autobind-l9/map-link-integration/kvm-rerun.log

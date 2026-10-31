@@ -182,7 +182,7 @@ int main(int argc,char **argv) {
     binary = tmp_path/'check'
     subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
-                    '-I'+str(ROOT/'kernel/tools/lib'),source,library,'-lelf','-lz','-lzstd',
+                    '-I'+str(ROOT/'kernel/tools/lib'),source,ROOT/'runtime/link/entry_bpf.c',library,'-lelf','-lz','-lzstd',
                     '-o',binary],check=True)
     subprocess.run([binary,obj],check=True)
 
@@ -247,7 +247,7 @@ int main(int argc,char **argv) {
     binary=tmp_path/'context'
     subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
-                    '-I'+str(ROOT/'kernel/tools/lib'),source,library,'-lelf','-lz','-lzstd',
+                    '-I'+str(ROOT/'kernel/tools/lib'),source,ROOT/'runtime/link/entry_bpf.c',library,'-lelf','-lz','-lzstd',
                     '-o',binary],check=True)
     subprocess.run([binary,obj,str(int(section=='legacy_adapter')),str(int(table_only))],check=True)
 
@@ -312,6 +312,6 @@ int main(int argc,char **argv) {
     binary=tmp_path/'check'
     subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
-                    '-I'+str(ROOT/'kernel/tools/lib'),check,library,'-lelf','-lz','-lzstd',
+                    '-I'+str(ROOT/'kernel/tools/lib'),check,ROOT/'runtime/link/entry_bpf.c',library,'-lelf','-lz','-lzstd',
                     '-o',binary],check=True)
     subprocess.run([binary,obj],check=True)
