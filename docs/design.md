@@ -255,9 +255,10 @@ and their answers are:
 - **Inlining.** LTO inlines freely inside a component; partitioning keeps hot
   call edges inside components, so the inlining lost at component boundaries
   is on infrequent paths.
-- **Verifier-shaped code.** Null checks and index bounds the verifier needs
-  are emitted only where the source does not already establish them;
-  resumable steps re-enter only after many iterations.
+- **Verifier-shaped code.** Nothing is inserted for the verifier: null checks
+  and bounds come from the source or from verifier facts (BTF tags and
+  contracts), and loops terminate by source progress contracts (option E;
+  [staged-plan.md](design/staged-plan.md) excludes inserted guards and loop budgets).
 
 Measured on the same workloads as the native kernel: per-function cycles,
 syscall latency and throughput, and BusyBox and benchmark run time.
