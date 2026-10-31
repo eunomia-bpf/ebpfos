@@ -6,11 +6,11 @@
   "native_object": "/workspaces/SECTION-inputs/native.o",
   "kernel_config": "/workspaces/SECTION-inputs/kernel.config",
   "source_sections": "/workspaces/SECTION-inputs/source-sections-final.json",
-  "manifest": "/workspaces/measure-inputs/manifest.json",
+  "manifest": "/workspaces/SECTION-inputs/dynamic-callee-source-exports/manifest.json",
   "placed_manifest": "/workspaces/SECTION-inputs/placed/manifest.json",
   "build": "/workspaces/SECTION-inputs/build",
-  "export_driver": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
-  "compiler": "Distribution clang-18 and llc-18 (LLVM 18.1.3), source passes built from this checkout",
+  "export_driver": "/workspaces/SECTION-inputs/build/section-export/image_export",
+  "compiler": "Native clang-18; BPF modified upstream LLVM 18.1.3 target with shared IMAGE native-assembly binding fix 9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31 and the retained configured-source passes.",
   "guest_memory_mib": 2048,
   "guest_acceleration": "KVM",
   "raw": "results/section",
@@ -631,6 +631,11 @@
     "package_result": "Complete. Actual preparation status prepared only; constant pools and current guest bindings completed.",
     "compiler_diagnostics": "results/section/dynamic-callee-compiler-diagnostics.tar.gz",
     "compiler_diagnostics_retirement": "results/section/dynamic-callee-compiler-diagnostics-retained.log",
-    "export": "results/section/dynamic-callee-source-export"
+    "export": "results/section/dynamic-callee-source-export",
+    "backend_version": "results/section/dynamic-callee-backend-version.log",
+    "native_compiler_version": "results/section/dynamic-callee-native-compiler-version.log",
+    "export_result": "Complete real KVM run; no transport failures. Actual load outcome classes trusted and verified; no native JIT refusal.",
+    "export_outcomes": "results/section/dynamic-callee-export-outcomes.log",
+    "full_link": "results/section/full-link-dynamic-callee.log"
   }
 }
