@@ -1,0 +1,33 @@
+{
+  "question": "Can typed constant-zero pointer subscripting reuse the existing resource/scalar binder without merging unknown indices, loaded pointers or overlapping storage?",
+  "raw": "results/verifier-f8-zero-index",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-zero-index-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5 Oct31 00:21:30 UTC; shared-source/configuration limits in verifier-context-domains remain. No kernel rebuild or gitlink change.",
+  "source_build": "Retained source-context.so from preceding production source build; typed source CFG/value schema unchanged",
+  "effects_tool": "python3 tools/compiler.py effects build-derived-obligations /workspaces/VERIFIER-inputs/build/derived-obligations",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "scope": "Existing C metadata checker executes in KVM. No source/native/BPF IRQ/lock bodies, physical flags/CLI/STI, AOT execution or new eBPF verifier endpoint.",
+  "final_evidence": [
+    "build-effects.log",
+    "unit-final.log",
+    "kvm.log",
+    "kvm/"
+  ],
+  "baseline_limit": "before.log stops on first new zero_pair unresolved assertion, not all later controls.",
+  "measure_handoff": "No assigned VERIFIER failure or new ranked class; MEASURE matrix compilation remains active and complete full-source receipts remain pending.",
+  "intermediate_evidence": {
+    "unit.log": "Product correctly rejects zero_wrong with original caller context differs; the generic unit variant loop initially omitted that new expected negative. Fixed only the expected-negative list before final units/KVM."
+  }
+}

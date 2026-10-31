@@ -153,6 +153,17 @@ inline J::Value bindResource(const J::Value &v,const J::Array *actuals=nullptr,
  J::Object copy(*o);
  for(auto key:{"base","operand","left","right","index_value","condition","true_value","false_value"})if(auto *part=o->get(key))
   copy[key]=bindResource(*part,actuals,bindings,expanding,root=="unary" && operation=="&" && llvm::StringRef(key)=="operand");
+ // Builtin pointer subscripting at typed constant zero selects *base.
+ // Normalize the already bound operand once; do not substitute caller
+ // arguments again or turn an unproved pointer load into an owned object.
+ if(root=="element")if(auto *base=copy.getObject("base"))if(auto *index=copy.getObject("index_value")) {
+  auto *baseType=base->getObject("type"),*indexType=index->getObject("type"),*elementType=copy.getObject("type");
+  if(baseType && baseType->getBoolean("pointer").value_or(false) && indexType &&
+     indexType->getBoolean("integer").value_or(false) && index->getString("constant")=="0" && elementType) {
+   J::Object dereference{{"root","unary"},{"operation","*"},{"type",J::Object(*elementType)},{"operand",J::Object(*base)}};
+   copy=std::move(dereference);root=llvm::StringRef("unary");operation=llvm::StringRef("*");
+  }
+ }
  // Member access preserves the selected typed subobject: (*p).field is
  // p->field, and (&object)->field is object.field. Normalize after binding
  // so an actual caller address can expose the same object form. Pointer

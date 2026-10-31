@@ -180,7 +180,7 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                              'readonly_slot_alias', 'readonly_slot_assumption', 'missing_slot_assumption',
                              'readonly_slot_loop', 'readonly_slot_early', 'readonly_slot_same_object',
                              'readonly_slot_different', 'readonly_slot_second',
-                             'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner', 'conditional_recreated'}
+                             'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner', 'conditional_recreated', 'zero_pair', 'zero_reverse', 'zero_alias', 'zero_nested', 'zero_global', 'zero_wrong', 'zero_second', 'zero_caller'}
     for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
                  'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'bad_absence',
                  'global_double', 'global_pointer_slot', 'global_partial_overlap',
@@ -191,7 +191,7 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                  'return_parameter_storage_caller', 'return_pointer_storage_caller',
                  'mutable_slot_cleanup', 'volatile_slot_cleanup', 'escaping_slot_cleanup', 'cast_slot',
                  'skipped_slot', 'changed_slot_cleanup', 'copied_pointer_slot', 'global_read_slot', 'conditional_slot_cleanup', 'atomic_slot_cleanup',
-                 'conditional_ambiguous', 'conditional_unknown', 'conditional_partial_overlap', 'conditional_copied']:
+                 'conditional_ambiguous', 'conditional_unknown', 'conditional_partial_overlap', 'conditional_copied', 'zero_duplicate', 'zero_nonzero', 'zero_unknown', 'zero_mutated', 'zero_partial', 'zero_effects', 'zero_copy']:
         assert not rows[name]['complete'] and not rows[name]['certificates'], name
     for name in ['loaded_pointer', 'round_trip_load', 'read_hold_slot', 'read_drop_slot', 'forward_drop_slot', 'assumed_loaded']:
         assert not rows[name]['certificates'], name
@@ -200,7 +200,7 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     assert not rows['return_unbound_member']['certificates']
     assert not rows['conditional_unbound_member']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']} | {'mixed_recreate': 'return obligations differ: inherited token released', 'return_recreated': 'invalid block context', 'conditional_recreated': 'invalid block context'}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']} | {'mixed_recreate': 'return obligations differ: inherited token released', 'return_recreated': 'invalid block context', 'conditional_recreated': 'invalid block context'}, 'source-aliases')
 
 
 @pytest.mark.guest

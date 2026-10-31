@@ -346,7 +346,14 @@ Clang's pointer-use reader must still inspect the final use, so writes and
 actual address escapes remain unsafe. A remaining dereference is a load,
 not a resource identity. This changes source metadata only and supplies no
 pointer lifetime or write grant. Focused host/KVM checks execute generated
-certificates through the existing C checker, not source or BPF bodies.
+certificates through the existing C checker, not source or BPF bodies. The
+[zero-index controls](../../experiments/formal-f8-zero-index/analysis.md)
+extend that same binder: typed builtin `p[0]` selects the same object as
+`*p`, so address/member round trips can reuse the original resource. Bind the operand once before normalization; substituting caller
+arguments again confuses argument positions. Keep unknown/nonzero indices,
+array-object bases, copied parameter storage and unproved loads unresolved.
+Zero offset does not supply ownership, bounds, lifetime or write permission;
+actual index effects and partial overlaps remain obligations.
 
 The [source IRQ-assertion controls](../../experiments/formal-f8-irq-requirements/analysis.md)
 find that IRQ-disabled assertions stayed unresolved while IRQ-enabled

@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline-zero-index,expected-unresolved,2.12,results/verifier-f8-zero-index/before.log
+production-effects-build,pass,,results/verifier-f8-zero-index/build-effects.log
+final-focused-unit,pass,22.68,results/verifier-f8-zero-index/unit-final.log
+final-focused-kvm-metadata,pass,21.78,results/verifier-f8-zero-index/kvm.log

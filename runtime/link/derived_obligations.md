@@ -85,6 +85,12 @@ Compiler-local declaration IDs distinguish shadowed names; F7 protocol
 comparison discards those incidental IDs. Parameter and local substitution
 share one binder. Builtin `&*value` and `*&slot` round trips preserve that
 identity; immediately dereferencing an address does not expose the slot.
+Typed builtin `p[0]` normalizes to `*p` after its operand is bound once.
+Existing address/dereference and member rules then preserve `&p[0]` and
+`p[0].field` identities. Nonzero/unknown indices, array-object bases and
+unproved pointer loads retain their existing obligations; numeric overlap
+does not establish equality. Private scalar helper accesses reuse the same
+binder and still require private-storage/type/footprint evidence.
 Actual pointer loads, mutations and escaping addresses still need their own
 value-flow evidence. Argument copies and pointer slots do not become lock
 objects. A typed non-pointer capability object and its address use the same
