@@ -13,6 +13,12 @@
 #include <asm/ptrace.h>
 #endif
 #include <linux/ebpfos_operations.h>
+#ifdef V_OPS_TEXT_UPDATE_TEST
+#include <linux/ftrace.h>
+#include <linux/memory.h>
+#include <asm/text-patching.h>
+#include "entry_slot_instruction.h"
+#endif
 #ifdef V_OPS_SHARED_TEXT_TEST
 #include <linux/ftrace.h>
 #include <linux/kprobes.h>
@@ -450,8 +456,100 @@ out:
  release(b);release(a);return error;
 }
 #endif
+#ifdef V_OPS_TEXT_UPDATE_TEST
+/* Ordinary stock ftrace entries: no reserved entries or extra padding. */
+__attribute__((__noinline__,optnone)) __visible long text_update_first(long x) { return x + 3; }
+__attribute__((__noinline__,optnone)) __visible long text_update_neighbor(long x) { return x + 7; }
+__attribute__((__noinline__,optnone)) __visible long text_update_target(long x) { return x + 300; }
+static const unsigned long text_update_cookie = 11;
+static int text_update_check(void)
+{
+ __typeof__(&ftrace_text_reserve) reserve = (void *)ebpfos_ptview_symbol("ftrace_text_reserve");
+ __typeof__(&ftrace_text_release) release = (void *)ebpfos_ptview_symbol("ftrace_text_release");
+ __typeof__(&smp_text_poke_transaction) transaction = (void *)ebpfos_ptview_symbol("smp_text_poke_transaction");
+ __typeof__(&text_poke_copy_locked) copy = (void *)ebpfos_ptview_symbol("text_poke_copy_locked");
+ __typeof__(&text_poke_set) fill = (void *)ebpfos_ptview_symbol("text_poke_set");
+ __typeof__(&ebpfos_ptview_compose) compose = (void *)ebpfos_ptview_symbol("ebpfos_ptview_compose");
+ struct mutex *text_lock = (void *)ebpfos_ptview_symbol("text_mutex");
+ struct ebpfos_ptview *views[2] = {}, *combined = NULL;
+ struct ftrace_text_reservation *reader = NULL, *writer = NULL;
+ unsigned long first = ebpfos_ptview_entry((unsigned long)text_update_first);
+ unsigned long neighbor = ebpfos_ptview_entry((unsigned long)text_update_neighbor);
+ unsigned long selected_cookie = 22;
+ u8 selected[5], original[5];
+ struct text_poke_pair forward = {.addr = (void *)neighbor}, reverse;
+ struct ebpfos_ptview_change change;
+ bool changed = false, bad_fill = false;
+ int error = -EINVAL, restored;
+ if (!reserve || !release || !transaction || !copy || !fill || !compose || !text_lock || !first || !neighbor ||
+     (first & PAGE_MASK) != (neighbor & PAGE_MASK)) return -EINVAL;
+ if (!entry_native_jump(first, (unsigned long)text_update_target, selected) ||
+     !entry_native_jump(neighbor, (unsigned long)text_update_target, forward.after)) return -ERANGE;
+ error = ebpfos_ptview_read_native(original, (void *)first, sizeof(original));
+ if (error) return error;
+ error = ebpfos_ptview_read_native(forward.before, (void *)neighbor, sizeof(forward.before));
+ if (error) return error;
+ reverse.addr = forward.addr;memcpy(reverse.before, forward.after, 5);memcpy(reverse.after, forward.before, 5);
+ reader = reserve(&first, 1, true);
+ if (IS_ERR(reader)) return PTR_ERR(reader);
+ writer = reserve(&neighbor, 1, false);
+ if (IS_ERR(writer)) {error = PTR_ERR(writer);writer = NULL;goto out;}
+ change = (struct ebpfos_ptview_change){first, selected, sizeof(selected)};
+ views[0] = ebpfos_ptview_prepare(&change, 1, THIS_MODULE);
+ if (IS_ERR(views[0])) {error = PTR_ERR(views[0]);views[0] = NULL;goto out;}
+ change = (struct ebpfos_ptview_change){(unsigned long)&text_update_cookie, &selected_cookie, sizeof(selected_cookie)};
+ views[1] = ebpfos_ptview_prepare(&change, 1, THIS_MODULE);
+ if (IS_ERR(views[1])) {error = PTR_ERR(views[1]);views[1] = NULL;goto out;}
+ combined = compose(views, ARRAY_SIZE(views));
+ if (IS_ERR(combined)) {error = PTR_ERR(combined);combined = NULL;goto out;}
+ error = ebpfos_ptview_bind(combined);
+ if (error) goto out;
+ if (text_update_first(1) != 301 || text_update_neighbor(1) != 8 || READ_ONCE(text_update_cookie) != 22) {error = -EUCLEAN;goto out;}
+ mutex_lock(text_lock);
+ error = transaction(&forward, 1);
+ if (!error) changed = true;
+ mutex_unlock(text_lock);
+ /* No concurrent callers of these diagnostic functions: the stock copy/set
+  * primitives require quiescent text. Restore before calling the neighbor. */
+ if (!error) {
+  unsigned int i;
+  fill((void *)neighbor, 0xcc, 5);
+  for (i = 0; i < 5; ++i) if (READ_ONCE(((u8 *)neighbor)[i]) != 0xcc) bad_fill = true;
+  mutex_lock(text_lock);
+  copy((void *)neighbor, forward.after, sizeof(forward.after), false);
+  copy((void *)first, original, sizeof(original), false);
+  mutex_unlock(text_lock);
+ }
+ if (error) goto out;
+ if (bad_fill || text_update_first(1) != 301 || text_update_neighbor(1) != 301 ||
+     memcmp((void *)first, selected, 5) || memcmp((void *)neighbor, forward.after, 5)) {error = -EUCLEAN;goto out;}
+ error = ebpfos_ptview_bind(NULL);
+ if (error) goto out;
+ if (text_update_first(1) != 4 || text_update_neighbor(1) != 301 || READ_ONCE(text_update_cookie) != 11) {error = -EUCLEAN;goto out;}
+ /* The separately prepared input receives updates too. */
+ error = ebpfos_ptview_bind(views[0]);
+ if (error) goto out;
+ if (text_update_first(1) != 301 || text_update_neighbor(1) != 301) {error = -EUCLEAN;goto out;}
+ mutex_lock(text_lock);error = transaction(&reverse, 1);mutex_unlock(text_lock);
+ if (error) goto out;
+ changed = false;
+ if (text_update_first(1) != 301 || text_update_neighbor(1) != 8) error = -EUCLEAN;
+out:
+ restored = ebpfos_ptview_bind(NULL);
+ if (!error) error = restored;
+ if (changed) {mutex_lock(text_lock);restored = transaction(&reverse, 1);mutex_unlock(text_lock);if (!error) error = restored;}
+ ebpfos_ptview_put(combined);ebpfos_ptview_put(views[1]);ebpfos_ptview_put(views[0]);
+ release(writer);release(reader);
+ return error;
+}
+#endif
 static int __init start(void)
 {
+#ifdef V_OPS_TEXT_UPDATE_TEST
+ int text_error = text_update_check();
+ if (text_error) {pr_err("view text updates failed: %d\n", text_error);return text_error;}
+ pr_info("view text updates passed\n");
+#endif
 #ifdef V_OPS_SHARED_TEXT_TEST
  int error = shared_text_check();
  if (error) {pr_err("shared text ownership failed: %d\n", error);return error;}

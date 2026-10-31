@@ -85,6 +85,97 @@ if [ "$controller_rc" != 0 ]; then exit "$controller_rc"; fi
         targets=2, kvm_runs=1, trusted=trusted, complete=True), indent=2) + '\n')
 
 
+def test_view_text_updates(tmp_path):
+    """Exercise the actual mirror loop across page edges and selected regions."""
+    root = Path(__file__).resolve().parents[2]
+    source = (root/'kernel/kernel/ebpfos/ptview.c').read_text()
+    start = source.index('static void notrace copy_text_view(')
+    implementation = source[start:source.index('struct ptview_table', start)]
+    harness = r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+#include <linux/list.h>
+#define raw_spin_lock_irqsave(lock,flags) ((void)(lock),(flags)=0)
+#define raw_spin_unlock_irqrestore(lock,flags) ((void)(lock),(void)(flags))
+static int text_views_lock;
+static unsigned long text_stop_sequence;
+#define notrace
+#define PAGE_SIZE 32
+#define test_bit(bit,map) (((map)[(bit)/8]>>((bit)%8))&1)
+#define page_address(page) ((void *)(page))
+struct ptview_page {unsigned long address;unsigned char *copy;unsigned char changed[4];};
+struct ebpfos_ptview {struct list_head text;unsigned int count;struct ptview_page pages[2];};
+static LIST_HEAD(text_views);
+typedef uintptr_t pte_t;
+static unsigned char native_pages[2][PAGE_SIZE];
+static pte_t native_ptes[2];
+#define pte_pfn(pte) (pte)
+#define pfn_to_page(pfn) ((void *)(pfn))
+static pte_t *lookup_address(unsigned long address,unsigned int *level)
+{*level=0;assert(address==64||address==96);return native_ptes+(address-64)/32;}
+static void copy(void *dst,const void *src,size_t size) {memcpy(dst,src,size);}
+''' + implementation + r'''
+static bool interrupt_copy;
+static void interrupted_copy(void *dst,const void *src,size_t size)
+{
+ unsigned char saved[32];
+ memcpy(saved,src,size);
+ if(interrupt_copy){
+  interrupt_copy=false;
+  memset((void *)src,0x55,size);
+  ebpfos_ptview_text_poke(64,src,size,copy,true);
+ }
+ memcpy(dst,saved,size);
+}
+int main(void)
+{
+ unsigned char a[32],b[32],c[32],input[48];
+ memset(a,0,sizeof(a));memset(b,0,sizeof(b));memset(c,0,sizeof(c));
+ for(unsigned i=0;i<sizeof(input);++i)input[i]=i+1;
+ struct ebpfos_ptview first={.count=2,.pages={{64,a,{0}},{96,b,{0}}}};
+ struct ebpfos_ptview second={.count=1,.pages={{64,c,{0}}}};
+ ebpfos_ptview_text_poke(60,input,48,copy,false);
+ assert(!a[0]);
+ first.pages[0].changed[1]=0x3c; /* bytes 10..13 are selected. */
+ second.pages[0].changed[2]=0xff; /* an independent selected region. */
+ list_add_tail(&first.text,&text_views);list_add_tail(&second.text,&text_views);
+ ebpfos_ptview_text_poke(60,input,48,copy,false);
+ for(unsigned i=0;i<32;++i){
+  assert(a[i]==(i>=10&&i<=13?0:input[i+4]));
+  assert(c[i]==(i>=16&&i<=23?0:input[i+4]));
+  assert(b[i]==(i<12?input[i+36]:0));
+ }
+ memset(input,0xab,12);
+ ebpfos_ptview_text_poke(92,input,12,copy,false);
+ for(unsigned i=28;i<32;++i)assert(a[i]==0xab&&c[i]==0xab);
+ for(unsigned i=0;i<8;++i)assert(b[i]==0xab);
+ assert(b[8]==45);
+ list_del(&first.text);
+ ebpfos_ptview_text_poke(64,input,4,copy,false);
+ assert(a[0]==5&&c[0]==input[0]);
+ interrupt_copy=true;
+ ebpfos_ptview_text_poke(64,input,4,interrupted_copy,false);
+ assert(text_stop_sequence==1);
+ for(unsigned i=0;i<4;++i)assert(c[i]==0x55);
+ ebpfos_ptview_text_poke(1024,input,4,copy,false);
+ list_del(&second.text);
+ memset(native_pages,0x66,sizeof(native_pages));
+ for(unsigned i=0;i<2;++i)native_ptes[i]=(uintptr_t)native_pages[i];
+ refresh_text_view(&first);
+ for(unsigned i=0;i<32;++i){assert(a[i]==(i>=10&&i<=13?0:0x66));assert(b[i]==0x66);}
+ return 0;
+}
+'''
+    path = tmp_path/'text-updates.c'
+    path.write_text(harness)
+    subprocess.run(['clang-18', '-O2', '-Wall', '-Wextra', '-Werror',
+                    '-I'+str(root/'kernel/tools/include'), path, '-o', tmp_path/'text-updates'], check=True)
+    subprocess.run([tmp_path/'text-updates'], check=True)
+
+
 def test_shared_cold_text_ownership(tmp_path):
     """Shared views retain original text; patch owners remain exclusive."""
     root=Path(__file__).resolve().parents[2]

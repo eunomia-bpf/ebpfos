@@ -1,0 +1,12 @@
+control,result,evidence
+Initial module diagnostic builds,compile/modpost errors; corrected,results/autobind-l9/text-updates/module-build.log
+Host mirror fixture plumbing,compile/assert failures; corrected,results/autobind-l9/text-updates/unit.log
+Initial image negative controls,wrong negative input; corrected,results/autobind-l9/text-updates/image-kvm.log
+Original native-source copy control,pass,results/autobind-l9/text-updates/image-kvm-final.log
+Short-lock mirror and entry journal,pass,results/autobind-l9/text-updates/image-kvm-spinlock.log
+Short-lock legacy journal,pass,results/autobind-l9/text-updates/legacy-entry-kvm.log
+Interrupted-copy host control,old fixture expectation; corrected,results/autobind-l9/text-updates/unit-native-backing.log
+Final masked copy and snapshot refresh,pass,results/autobind-l9/text-updates/unit-complete.log
+Final legacy entry journal,trusted constructor; publish/restore pass,results/autobind-l9/text-updates/legacy-entry-kvm-complete.log
+Initial stock-set diagnostic,fixture recursive mutex; guest terminated,results/autobind-l9/text-updates/image-kvm-complete/stalled-serial.log.gz
+Final Native text updates and scalar callback,Native control and verified eBPF publish/restore pass,results/autobind-l9/text-updates/image-kvm-set-lock.log

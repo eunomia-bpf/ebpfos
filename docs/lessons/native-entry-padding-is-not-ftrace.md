@@ -129,3 +129,17 @@ now carry that distinction; focused unit and real KVM controls exercise
 overlapping readers and original-byte preservation without adding patch space.
 This protects the requested instruction ranges, not every mutable byte of a
 copied code page, and does not establish queue-origin inheritance.
+
+The [October 31 text-update continuation](../../experiments/v-linking/l9/text-updates/analysis.md)
+keeps neighboring instructions current in copied binding pages. Holding a
+selected entry does not freeze unrelated stock text updates. Mirror each
+existing x86 patching phase into unselected regions, read the Native physical
+backing, and verify that backing rather than the caller's selected mapping.
+Final view removal can occur during page-table teardown and cannot acquire a
+sleeping mutex. KGDB's full stop may interrupt a cold snapshot or mirror: the
+existing copy loop retries from Native backing when that happens, and a newly
+published snapshot refreshes its unselected bytes if preparation was interrupted.
+The focused host test models such an interruption; real debugger concurrency
+is not claimed. The stock text_poke_set primitive acquires text_mutex itself;
+a fixture must not hold that mutex across the call. The interrupted guest's
+raw serial output is retained with the corrected KVM controls.
