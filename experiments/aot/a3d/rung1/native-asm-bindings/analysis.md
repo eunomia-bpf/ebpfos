@@ -32,11 +32,13 @@ The existing native-import name reader now handles both functions and global add
 
 Retiring superseded objects exposed a temporary hard-link leak in the existing pool preparation. POSIX rename leaves both names when they already refer to the same inode. Preparation now removes its temporary name after replacement, covering changed and unchanged objects alike. This changes neither emitted bytes nor admission. The old emitted objects and leftover links were retired after their consumers finished; their IR, frozen backend, images and all raw results remain. The retirement receipt is `results/rung1-minimal/native-asm-binding-superseded-objects.json.gz`.
 
+The superseded native24 prepared inputs are now stored in `/workspaces/IMAGE-inputs/01-minimal-matched/prepared-before-dynamic-capture.tar.gz`; gzip integrity passed (`results/rung4-isolation/old-prepared-archive.json`). Workspace views point to the regenerable `/var/tmp/IMAGE/native24-prepared` cache. Before replaying that historical capture, restore its original `source-compiled-and-extracted.tar.gz` under `/var/tmp`, then restore the prepared archive under `/var/tmp/IMAGE`. This retains the prepared IR, objects, constants and diagnostics without keeping expanded superseded builds on the workspace volume. Current matching native inputs, frozen images and all raw result folders stay intact. Exact recovery commands are in the parent rung config.
+
 The first diagnostic route was incorrect: an ordinary unannotated string reader executes in the trusted tier on both the original and diagnostic guests. Its memory-contract messages did not explain the whole-source failure. Those controls and the failed diagnostic guest build remain under `results/rung1-minimal/trusted-memory-*` and `jit-diagnostic-guest-build.log`; the exploratory verifier, JIT logging and test changes were removed.
 
 ## Limits
 
-The focused KVM check proves actual JIT emission and export of the observed failing input. It does not execute that interrupt path, establish a safety proof for trusted assembly, or establish full-rung boot parity. The complete retained packages and their constants/bindings now use the updated backend. Whole-source upstream JIT export is active; native/AOT full-image boot comparison remains pending. MEASURE owns coverage and whole-image accounting.
+The focused KVM check proves actual JIT emission and export of the observed failing input. It does not execute that interrupt path, establish a safety proof for trusted assembly, or establish full-rung boot parity. The complete retained packages and their constants/bindings now use the updated backend. That capture later exposed private-name drift with a separately rebuilt tool guest, recorded in the dynamic-callees report. A matching source/image recapture is now handed to MEASURE; native/AOT full-image boot comparison remains pending. MEASURE owns coverage and whole-image accounting.
 
 ## Conclusion
 

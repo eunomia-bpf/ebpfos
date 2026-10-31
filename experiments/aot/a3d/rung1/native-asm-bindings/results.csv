@@ -5,3 +5,4 @@ KVM-export,pass,results/rung1-minimal/native-asm-binding-control-kvm
 temporary-link-before,expected leaked temporary object,results/rung1-minimal/native-asm-pool-cleanup-before-unit.log
 temporary-link-unit,pass,results/rung1-minimal/native-asm-pool-cleanup-focused-unit.log
 temporary-link-KVM,pass,results/rung1-minimal/native-asm-pool-cleanup-kvm
+superseded prepared archive,pass: closed archive with gzip integrity; cold recovery recorded,results/rung4-isolation/old-prepared-archive.json

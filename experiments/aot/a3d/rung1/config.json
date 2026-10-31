@@ -127,13 +127,17 @@
     "source_modules": "/workspaces/IMAGE-inputs/01-minimal-matched/source-modules.json",
     "source_compilation": "/var/tmp/IMAGE/matched-compiled",
     "source_compilation_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz",
-    "source_compilation_recovery": "Extract the closed source-compiled-and-extracted.tar.gz archive with tar -xzf ARCHIVE -C /var/tmp before reusing evicted node inputs. Expanded source.bc duplicates now link to original node lowered.bc; old prepared load.bc and constants remain required.",
+    "source_compilation_recovery": "Restore source-compiled-and-extracted.tar.gz under /var/tmp, and restore prepared-before-dynamic-capture.tar.gz under /var/tmp/IMAGE before replaying the old source/native24 capture; expanded prepared inputs and source scratch are superseded caches.",
     "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings",
     "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-matched/full-export-dynamic-callees/manifest.json",
     "export_failure": "results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm",
-    "compilation_receipt": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compilation.json"
+    "compilation_receipt": "/workspaces/IMAGE-inputs/01-minimal-matched/source-compilation.json",
+    "prepared_archive": "/workspaces/IMAGE-inputs/01-minimal-matched/prepared-before-dynamic-capture.tar.gz",
+    "prepared_recovery": "mkdir -p /var/tmp/IMAGE; tar -xzf /workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz -C /var/tmp; tar -xzf /workspaces/IMAGE-inputs/01-minimal-matched/prepared-before-dynamic-capture.tar.gz -C /var/tmp/IMAGE",
+    "prepared_workspace_views": "Existing full-prepared and full-prepared-native-bindings workspace symlinks point to /var/tmp/IMAGE/native24-prepared/. Restore both archives before replaying this superseded capture.",
+    "prepared_archive_control": "results/rung4-isolation/old-prepared-archive.json"
   },
-  "retired_old_node_inputs": "Closed old compiler/extraction scratch retired after preserving the complete archive and receipt. Recover old source.bc targets by extracting its archive into /var/tmp. Current matching capture remains in workspace; no raw results removed.",
+  "retired_old_node_inputs": "Old source/extraction and prepared caches are preserved in the closed workspace archives named under previous_matched_capture. Restore both before historical replay. The current matching capture, original native images/objects/IR, and all raw result folders remain intact.",
   "focused_dispatcher_control": {
     "report": "experiments/aot/a3d/rung1/native-jump-tables/analysis.md",
     "inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-control",
