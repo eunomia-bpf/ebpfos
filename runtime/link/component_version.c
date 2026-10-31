@@ -814,15 +814,15 @@ static int prepare_callables_and_tables(struct rt_component_version *v, const ch
  }
  for (size_t i = 0; i < v->table_count; ++i) {
   struct operations_table *table = &v->tables[i];
-  uint32_t type;
-  error = rt_btf_operations_prepare(btf,source,table->name,table->section,table->offset,table->map,&type,&table->size);
+  uint32_t root;
+  error = rt_btf_operations_prepare(btf,source,table->name,table->section,table->offset,table->map,&root,&table->size);
   if (error) goto done;
   table->fd = bpf_map__fd(table->map);
   /* Resolve field positions from the actual Linux BTF, not the marker's size. */
   for (size_t b = 0; b < table->count; ++b) {
    char ordinal[16];snprintf(ordinal, sizeof(ordinal), "%u", table->bindings[b].slot);
    uint32_t prototype;
-   error = rt_btf_method_slot(btf, type,
+   error = rt_btf_method_slot(btf, root,
     table->bindings[b].field ? table->bindings[b].field : ordinal, &table->bindings[b].slot, &prototype);
    if (error) goto done;
    struct member *member = table->bindings[b].member;

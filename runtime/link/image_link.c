@@ -63,7 +63,7 @@ static bool keep_native_components;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
- char *name, *section;int fd;uint32_t offset, type, size;
+ char *name, *section;int fd;uint32_t offset, root, size;
  struct image_method *methods;size_t count;
  struct image_table *next;
 };
@@ -304,7 +304,7 @@ static int prepare_image_table(struct object *object, struct bpf_map *map)
    used |= table->methods[i].entry->object == object && !strcmp(table->methods[i].marker, name);
   if (!used) continue;
   if (table->fd >= 0) return bpf_map__reuse_fd(map, table->fd);
-  int error = rt_btf_operations_prepare(source_types, source_fd, table->name, table->section, table->offset, map, &table->type, &table->size);
+  int error = rt_btf_operations_prepare(source_types, source_fd, table->name, table->section, table->offset, map, &table->root, &table->size);
   if (error) return error;
   table->fd = fcntl(bpf_map__fd(map), F_DUPFD_CLOEXEC, 0);
   return table->fd < 0 ? -errno : 0;
@@ -325,7 +325,7 @@ static int populate_image_tables(int **out, size_t *out_count)
   for (size_t i = 0; i < table->count; ++i) {
    if (table->methods[i].entry->fd < 0) continue;
    uint32_t offset;
-   error = rt_btf_method_slot(source_types, table->type, table->methods[i].field, &offset, NULL);
+   error = rt_btf_method_slot(source_types, table->root, table->methods[i].field, &offset, NULL);
    if (error) break;
    for (size_t j = 0; j < loaded; ++j)
     if (methods[j].offset == offset && methods[j].fd != table->methods[i].entry->fd) {error = -ENOTUNIQ;break;}
@@ -417,7 +417,7 @@ static int load_object_attempt(struct object *object)
       for (size_t m = 0; table->fd >= 0 && m < table->count; ++m) {
        if (table->methods[m].entry != entry) continue;
        uint32_t offset, prototype;
-       rc = rt_btf_method_slot(source_types, table->type, table->methods[m].field, &offset, &prototype);
+       rc = rt_btf_method_slot(source_types, table->root, table->methods[m].field, &offset, &prototype);
        if (rc) continue; /* Publication diagnoses an invalid binding after load. */
        if (!fallback) fallback = prototype;
        if (!rt_btf_method_matches_source(source_types, prototype, bpf_object__btf(object->bpf), source)) continue;

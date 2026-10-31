@@ -490,3 +490,134 @@ int main(void) {
         '-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(library.parent.parent/'uapi'),
         library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_flexible_method_paths_use_variable_allocations(tmp_path):
+    source=tmp_path/'flexible.c'
+    source.write_text(r'''#include <assert.h>
+#include "btf_slots.h"
+int main(void) {
+ struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int word=btf__add_int(types,"long",8,BTF_INT_SIGNED);
+ int prototype=btf__add_func_proto(types,word);
+ int callback=btf__add_ptr(types,prototype);
+ int pair=btf__add_struct(types,"pair",16);
+ assert(!btf__add_field(types,"first",callback,0,0));
+ assert(!btf__add_field(types,"second",callback,64,0));
+ int array=btf__add_array(types,word,pair,0);
+ int holder=btf__add_struct(types,"holder",8);
+ assert(!btf__add_field(types,"tag",word,0,0));
+ assert(!btf__add_field(types,"methods",array,64,0));
+ int variable=btf__add_var(types,"methods",BTF_VAR_STATIC,holder);
+ assert(btf__add_datasec(types,".rodata",48)>0);
+ assert(!btf__add_datasec_var_info(types,variable,8,40));
+ unsigned at=~0U,proto=0;
+ assert(!rt_btf_method_slot(types,variable,"methods[1].second",&at,&proto));
+ assert(at==32 && proto==(unsigned)prototype);
+ assert(rt_btf_method_slot(types,holder,"methods[0].first",&at,NULL)==-ERANGE);
+ assert(rt_btf_method_slot(types,variable,"methods[2].first",&at,NULL)==-ERANGE);
+ int outer=btf__add_struct(types,"outer",16);
+ assert(!btf__add_field(types,"embedded",holder,0,0));
+ assert(!btf__add_field(types,"trailing",callback,64,0));
+ int embedded=btf__add_var(types,"embedded",BTF_VAR_STATIC,outer);
+ assert(btf__add_datasec(types,".data",16)>0);
+ assert(!btf__add_datasec_var_info(types,embedded,0,16));
+ assert(!rt_btf_method_slot(types,embedded,"trailing",&at,NULL) && at==8);
+ assert(rt_btf_method_slot(types,embedded,"embedded.methods[0].first",&at,NULL)==-ERANGE);
+ struct btf *split=btf__new_empty_split(types);assert(!libbpf_get_error(split));
+ int local=btf__add_var(split,"methods",BTF_VAR_STATIC,holder);
+ assert(btf__add_datasec(split,"module_data",56)>0);
+ assert(!btf__add_datasec_var_info(split,local,0,56));
+ assert(!rt_btf_method_slot(split,local,"methods[2].second",&at,NULL) && at==48);
+ assert(rt_btf_method_slot(split,variable,"methods[2].second",&at,NULL)==-ERANGE);
+ btf__free(split);
+ int pointers=btf__add_array(types,word,callback,0);
+ int padded=btf__add_struct(types,"padded",16);
+ assert(!btf__add_field(types,"tag",word,0,0));
+ assert(!btf__add_field(types,"callbacks",pointers,64,0));
+ int padded_var=btf__add_var(types,"padded",BTF_VAR_STATIC,padded);
+ int absent=btf__add_var(types,"absent",BTF_VAR_GLOBAL_EXTERN,padded);
+ assert(btf__add_datasec(types,"padded_data",16)>0);
+ assert(!btf__add_datasec_var_info(types,padded_var,0,16));
+ assert(!rt_btf_method_slot(types,padded_var,"callbacks[0]",&at,NULL) && at==8);
+ assert(rt_btf_method_slot(types,padded,"callbacks[0]",&at,NULL)==-ERANGE);
+ assert(rt_btf_method_slot(types,absent,"callbacks[0]",&at,NULL)==-ERANGE);
+ btf__free(types);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'flexible'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
+        '-I'+str(library.parent.parent/'uapi'),library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)
+
+
+def test_kernel_callback_walk_respects_flexible_allocation_boundaries(tmp_path):
+    text=(ROOT/'kernel/kernel/ebpfos/operations.c').read_text()
+    start=text.index('static int operations_fields(')
+    walk=text[start:text.index('\n}\n',start)+3]
+    source=tmp_path/'fields.c'
+    source.write_text(r'''#include <assert.h>
+#include <stdbool.h>
+#include "btf_slots.h"
+typedef unsigned u32;
+typedef unsigned long long u64;
+#define U32_MAX UINT32_MAX
+#define btf_type_vlen btf_vlen
+#define btf_type_is_ptr btf_is_ptr
+#define btf_type_is_array btf_is_array
+#define btf_type_is_func_proto btf_is_func_proto
+#define btf_type_is_struct(t) (btf_is_struct(t) || btf_is_union(t))
+#define min_t(t,a,b) ((t)(a)<(t)(b)?(t)(a):(t)(b))
+static const struct btf_type *btf_type_skip_modifiers(const struct btf *btf,u32 id,u32 *out) {
+ int resolved=btf__resolve_type(btf,id);
+ if(resolved<0)return NULL;
+ if(out)*out=resolved;
+ return btf__type_by_id(btf,resolved);
+}
+static const struct btf_type *btf_resolve_size(const struct btf *btf,const struct btf_type *type,u32 *size) {
+ for(u32 id=1;id<btf__type_cnt(btf);++id)if(btf__type_by_id(btf,id)==type) {
+  long long bytes=btf__resolve_size(btf,id);
+  if(bytes<0 || (unsigned long long)bytes>UINT32_MAX)return NULL;
+  *size=bytes;return type;
+ }
+ return NULL;
+}
+struct operations_field {u32 offset,pointer_type;};
+'''+walk+r'''
+int main(void) {
+ struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int word=btf__add_int(types,"long",8,BTF_INT_SIGNED);
+ int prototype=btf__add_func_proto(types,word);
+ int callback=btf__add_ptr(types,prototype);
+ int pair=btf__add_struct(types,"pair",16);
+ assert(!btf__add_field(types,"first",callback,0,0));
+ assert(!btf__add_field(types,"second",callback,64,0));
+ int array=btf__add_array(types,word,pair,0);
+ int holder=btf__add_struct(types,"holder",8);
+ assert(!btf__add_field(types,"tag",word,0,0));
+ assert(!btf__add_field(types,"methods",array,64,0));
+ struct operations_field fields[4]={};u32 count=0;
+ assert(!operations_fields(types,holder,0,40,NULL,&count,true) && count==4);
+ count=0;assert(!operations_fields(types,holder,0,40,fields,&count,true));
+ assert(count==4);
+ for(u32 i=0;i<count;++i)assert(fields[i].offset==8+i*8 && fields[i].pointer_type==(u32)callback);
+ count=0;assert(!operations_fields(types,holder,0,8,NULL,&count,true) && !count);
+ int outer=btf__add_struct(types,"outer",16);
+ assert(!btf__add_field(types,"embedded",holder,0,0));
+ assert(!btf__add_field(types,"trailing",callback,64,0));
+ count=0;assert(!operations_fields(types,outer,0,16,fields,&count,true));
+ assert(count==1 && fields[0].offset==8);
+ int fixed_array=btf__add_array(types,word,pair,1);
+ int fixed=btf__add_struct(types,"fixed",16);
+ assert(!btf__add_field(types,"methods",fixed_array,0,0));
+ count=0;assert(!operations_fields(types,fixed,0,40,fields,&count,true));
+ assert(count==2 && fields[0].offset==0 && fields[1].offset==8);
+ btf__free(types);return 0;
+}
+''')
+    library=libbpf();binary=tmp_path/'fields'
+    subprocess.run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,
+        '-I'+str(ROOT/'runtime/link'),'-I'+str(ROOT/'kernel/tools/lib'),
+        '-I'+str(library.parent.parent/'uapi'),library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+    subprocess.run([binary],check=True)

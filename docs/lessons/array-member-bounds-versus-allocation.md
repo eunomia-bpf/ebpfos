@@ -89,3 +89,15 @@ array elements cannot consume their containing allocation. Final focused tests
 and per-view KVM publication pass. The Native guest type remains bounded, so
 this establishes neither zero-length Native BTF publication nor general dynamic
 array capacity or access authority.
+
+The [Native flexible-tail publication](../../experiments/v-linking/l9/native-flexible-initializers/analysis.md)
+continues that repair through the cold publisher. Dropping a VAR to its record
+type also dropped the concrete allocation extent. The shared layout helper now
+reads the actual VAR/DATASEC span for both the method resolver and kernel map
+allocator. Zero-bound tails use that span; fixed dimensions, non-tail embedded
+members and array elements retain their own boundaries. A nominal padded prefix
+or an unallocated declaration alone supplies no flexible extent. Focused tests
+and real incomplete-Native-BTF and bounded-array KVM controls pass without
+changing the record type. A renamed flexible allocation still loses its Native
+VAR during existing normalization; that separate omission is retained as an
+open limit rather than repaired by a guessed span or hand-made declaration.

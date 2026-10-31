@@ -114,8 +114,14 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
 {
  long long size = btf__resolve_size(btf, root);
  uint64_t at = 0;
+ uint32_t allocated = cell_storage_extent(btf, root);
+ bool tail = allocated != 0;
  int id = root;
  if (size < 0) return size;
+ if (allocated) {
+  if (allocated < (uint64_t)size) return -EINVAL;
+  size = allocated;
+ }
  while (*path) {
   id = btf__resolve_type(btf, id);
   if (id < 0) return id;
@@ -132,11 +138,14 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
    } else length = strcspn(path, ".[");
    if (rt_btf_path_index(path, length, &index)) return -EINVAL;
    const struct btf_array *array = btf_array(type);
-   if (index >= array->nelems) return -ERANGE;
    long long stride = btf__resolve_size(btf, array->type);
    if (stride < 0) return stride;
-   if (stride && index > ((uint64_t)size - at) / stride) return -ERANGE;
+   if (!stride) return -ERANGE;
+   uint64_t available = ((uint64_t)size-at)/stride;
+   uint64_t elements = array->nelems ? array->nelems : tail ? available : 0;
+   if (index >= elements || index >= available) return -ERANGE;
    at += (uint64_t)index * stride;id = array->type;
+   size = at + stride;tail = false;
    path += length;
    if (bracket) ++path;
   } else if (btf_is_struct(type) || btf_is_union(type)) {
@@ -158,6 +167,14 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
     return -EINVAL;
    at += btf_member_bit_offset(type, index) / 8;
    id = btf_members(type)[index].type;path += length;
+   tail = tail && (btf_is_union(type) || index + 1 == btf_vlen(type));
+   if (at > (uint64_t)size) return -ERANGE;
+   if (!tail) {
+    long long member_size = btf__resolve_size(btf, id);
+    if (member_size < 0) return member_size;
+    if ((uint64_t)member_size > (uint64_t)size-at) return -ERANGE;
+    size = at + member_size;
+   }
   } else return -EINVAL;
   if (at > (uint64_t)size) return -ERANGE;
   if (*path == '.') {++path;if (!*path) return -EINVAL;}
@@ -219,7 +236,7 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
 /* Both component and image owners use the actual provider VAR for map layout. */
 static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
  const char *name, const char *section, uint64_t offset,
- struct bpf_map *map, uint32_t *type, uint32_t *size)
+ struct bpf_map *map, uint32_t *root, uint32_t *size)
 {
  int variable = rt_btf_storage_variable(btf, name, section, offset);
  if (variable < 0) return variable;
@@ -228,6 +245,11 @@ static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
  if (resolved < 0) return resolved;
  long long bytes = btf__resolve_size(btf, resolved);
  if (bytes < 0) return bytes;
+ uint32_t allocated = cell_storage_extent(btf, variable);
+ if (allocated) {
+  if (allocated < (uint64_t)bytes) return -EINVAL;
+  bytes = allocated;
+ }
  if (!bytes || bytes > UINT32_MAX) return -EINVAL;
  LIBBPF_OPTS(bpf_map_create_opts, options, .btf_vmlinux_value_type_id = resolved,
   .map_extra = variable, .value_type_btf_obj_fd = source,
@@ -236,7 +258,8 @@ static inline int rt_btf_operations_prepare(const struct btf *btf, int source,
  if (fd < 0) return fd;
  int error = bpf_map__reuse_fd(map, fd);close(fd);
  if (error) return error;
- *type = resolved;*size = bytes;return 0;
+ /* Keep the VAR for field paths: its type alone omits flexible storage. */
+ *root = variable;*size = bytes;return 0;
 }
 struct rt_btf_method {uint32_t offset;int fd;};
 static inline int rt_btf_operations_populate(int map, uint32_t size,

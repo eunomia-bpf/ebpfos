@@ -1,0 +1,28 @@
+{
+  "question": "Publish initialized Native flexible-array callback fields through their actual allocation",
+  "kernel_change": "cad807c89b24006a7cc1e7e2a729055d2777ec68",
+  "kernel": "/workspaces/link-inputs/native-flexible-initializers/bzImage",
+  "kernel_scope": "Retained LINK Source/config plus tested cold allocation files and earlier committed context header refresh; not clean current HEAD",
+  "kernel_build": "make -s -C /workspaces/link-inputs/source O=/workspaces/link-inputs/build LLVM=1 PAHOLE=/workspaces/link-inputs/build/native-encoder/pahole -j4 bzImage",
+  "source": "runtime/tests/operations_entry_fixture.c",
+  "inputs": "/workspaces/link-inputs/native-flexible-initializers",
+  "module_makefile": "results/autobind-l9/native-flexible-initializers/final-module-Makefile",
+  "source_commands": "results/autobind-l9/native-flexible-initializers/module-source-commands.json",
+  "reader": "/workspaces/link-inputs/tools/link-units-flexible-initializers",
+  "driver": "/workspaces/link-inputs/tools/batch-driver-integer-initializers",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "compiler": "Clang/LLVM 18.1.3 and existing modified upstream LLVM BPF backend",
+  "retained_compiler_convention": "/workspaces/link-inputs/reader-inputs",
+  "loader_command": "results/autobind-l9/native-flexible-initializers/compatible-loader-command.json",
+  "loader_input": "/workspaces/link-inputs/native-flexible-initializers/runtime-inputs/runtime/link/image_link.c",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_btf_method_slots.py",
+  "kvm_command": "RT_IMAGE_OPERATIONS_INPUTS=/workspaces/link-inputs/native-flexible-initializers /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[image]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/native-flexible-initializers/compatible-kvm",
+  "bounded_inputs": "/workspaces/link-inputs/native-flexible-initializers/regression",
+  "bounded_log": "results/autobind-l9/native-flexible-initializers/final-bounded-kvm.log",
+  "status": "focused unit and real flexible/bounded KVM pass",
+  "limits": [
+    "Available concrete Native BTF VAR required",
+    "Renamed flexible-variable BTF omission unresolved",
+    "L9 deferred inheritance and L5 remain open"
+  ]
+}
