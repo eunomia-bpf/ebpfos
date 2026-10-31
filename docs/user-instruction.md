@@ -1335,3 +1335,10 @@ Recorded 2026-10-31.
 
 Recorded 2026-10-31. TESTCLEAN's main job is one real KVM function check per needed function, with the results reported as pass or fail. The daily central run includes these checks. The unit-test cap is its second job.
 
+> 每天统一跑一次不是每天, 是一个 agent 不断测试, 需要的时候就跑,
+
+Recorded 2026-10-31.
+- TESTCLEAN became the standing TEST agent. It tests continuously and runs each function check or test when a change needs it.
+- It keeps the function table and sends failures to the lanes.
+- The coordinator no longer starts test runs.
+

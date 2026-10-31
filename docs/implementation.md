@@ -76,7 +76,7 @@ Later, and not scheduled now:
 
 ## Lanes
 
-The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary agents run only when the operator assigns them a problem. No agent waits for another.
+The standing lanes are IMAGE, COMPILER, VERIFIER, LINK, MEASURE and TEST. Temporary agents run only when the operator assigns them a problem. No agent waits for another.
 
 | Agent | Problem |
 |---|---|
@@ -88,7 +88,7 @@ The standing lanes are IMAGE, COMPILER, VERIFIER, LINK and MEASURE. Temporary ag
 | CLEANUP | Delivered the shared compiler/image pipeline and approved removals; focused unit and KVM controls pass. [PoC](../experiments/cleanup/analysis.md). Historical archives await the operator's proposal decision. |
 | LINK | Automatic late binding from BTF with per-view mappings and holder publication, without added entries; then L5 layout changes from derived users, populations and lifetimes |
 | MEASURE | The single measurement of [measurement.md](measurement.md), six numbers per ladder rung; builds no measured mechanism |
-| TESTCLEAN | Redundant and obsolete host tests: coordinator-approved groups deleted or merged; make test count and wall time before and after |
+| TEST (standing) | Tests continuously: one KVM function check per needed function, run when changes affect it; the full make test when needed; the function table in /workspaces/.agent-state/full-test/functions.md; unit tests at most 300 |
 | UNITS | Per-function compilation units from the LTO IR, parallel workers within the memory rule, and a content cache reused across runs and rungs (P9); extends the existing driver |
 | AUDIT | Code, tools and procedures that do not match the design and cause failures, slowdowns or confusion: candidates approved by the coordinator, then fixed |
 | REVIEW (dir OM1, contributor, local-small) | Reviews each pushed commit against the design and AGENTS.md; writes candidates for the coordinator; never commits |
