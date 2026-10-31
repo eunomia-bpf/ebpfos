@@ -1293,3 +1293,8 @@ Recorded 2026-10-31. The UNITS temporary agent splits the source compile into pe
 > 还有没有和 设计不匹配的地方导致的问题, 或者混乱的? 审计?
 
 Recorded 2026-10-31. The AUDIT temporary agent compares code, tools and procedures with the design documents. Each mismatch that causes failures, slowdowns or confusion becomes a candidate; the coordinator approves it, and AUDIT fixes it.
+
+> (layout changes: the side table at first use and per-object migration need an access-time check only for the changed type, during its epoch) 好, 是不是性能几乎没啥影响?
+
+Recorded 2026-10-31 in shared-data.md, AGENTS.md and changes.md.
+
