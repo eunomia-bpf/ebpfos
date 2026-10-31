@@ -72,10 +72,35 @@ static void sourceContracts(char **argv) {
  assert(!verifyModule(*module,&errs()));
  outs()<<"SOURCE_CONTEXT_READERS_PASS\n";
 }
+// Anonymous source type facts must not suppress independent fixed-pointer
+// roles, and malformed or parameter-scoped facts remain unsupported.
+static void scalarTailContracts(const std::string &directory) {
+ btf *types=btf__new_empty();assert(types);
+ unsigned word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
+ unsigned proto=btf__add_func_proto(types,word);
+ assert(!btf__add_func_param(types,"p",pointer));assert(!btf__add_func_param(types,"",0));
+ unsigned plain=btf__add_func(types,"plain_tail",BTF_FUNC_GLOBAL,proto);
+ unsigned readonly=btf__add_func(types,"readonly_tail",BTF_FUNC_GLOBAL,proto);
+ unsigned malformed=btf__add_func(types,"malformed_tail",BTF_FUNC_GLOBAL,proto);
+ unsigned parameter=btf__add_func(types,"parameter_tail",BTF_FUNC_GLOBAL,proto);
+ for(unsigned id:{plain,readonly})assert(btf__add_decl_tag(types,"native:variadic_scalar_tail:u64",id,-1)>0);
+ assert(btf__add_decl_tag(types,"arg:nonnull",readonly,0)>0);
+ assert(btf__add_decl_tag(types,"native:variadic_scalar_tail:u16",malformed,-1)>0);
+ assert(btf__add_decl_tag(types,"native:variadic_scalar_tail:u64",parameter,0)>0);
+ unsigned size=0;const void *data=btf__raw_data(types,&size);
+ std::string path=directory+"/scalar-tail-contracts.btf";
+ {std::ofstream file(path,std::ios::binary);file.write(static_cast<const char *>(data),size);}
+ DataLayout layout("e-p:64:64");ebpfos::ImageTypes image(path.c_str(),layout);
+ assert(image.valid());assert(!image.hasFunctionArgumentContracts(plain));
+ assert(image.hasFunctionArgumentContracts(readonly));
+ assert(image.hasFunctionArgumentContracts(malformed));
+ assert(image.hasFunctionArgumentContracts(parameter));btf__free(types);
+}
 int main(int argc,char **argv) {
  if(argc==5) {sourceContracts(argv);return 0;}
 
  assert(argc==2);std::string directory=argv[1];unsigned controls=0;
+ scalarTailContracts(directory);
  for(StringRef mode:{"straight","shared","mixed-mode","shared-try","shared-unknown","shared-extra","tail","fork","loop","failure","two-starts",
      "unmatched","wrong-lock","nested","merge","unreachable","try-lock","mutex",
      "unknown-context","missing-stock","wrong-stock","wrong-witness","existing","scalar-only","unused-pointer","outside-store","pointer-bits","effects",

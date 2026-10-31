@@ -12,6 +12,19 @@ version does not regenerate an already current image. The call-boundary raw
 encoder check and final guest retain this distinction; no pointer check is
 relaxed.
 
+A live variadic prefix needs its actual scalar precision and signedness;
+counting consumed slots loses that distinction. Preserve the original C
+`va_arg` types through the existing declaration frontend and one shared BTF
+decoder. Every original call must need the prefix: returning paths alone are
+insufficient when an infinite path can avoid a read or read a conflicting type.
+Keep the original ellipsis and fixed-pointer contracts, and reject stronger
+replacement requirements before trusted handling. The fact alone initializes
+no anonymous register or overflow byte. Entry/caller checks and the backend's
+save area must use the checked types before live-tail verification is claimed.
+The call-boundary report retains source/CFG controls and the real KVM cold
+contract counterexample. Synthetic cold-check bodies must preserve valid BTF
+line offsets, and their publication is not source-body execution evidence.
+
 An actual Native function address and a callback field have different
 provider evidence. Retain the actual kernel BTF FUNC ID through registers and
 spills, resolve the address in that BTF's owning resident image with the shared

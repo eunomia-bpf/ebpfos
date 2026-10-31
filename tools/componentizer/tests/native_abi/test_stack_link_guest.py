@@ -150,6 +150,8 @@ def test_stack_link(guest_arguments):
         assert controls and all(row['passed'] == '1' for row in controls)
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
         assert contexts and all(row['passed'] == '1' for row in contexts)
+        scalar_types=list(csv.DictReader(io.StringIO(gzip.decompress((data/'scalar-tail-source.csv.gz').read_bytes()).decode())))
+        assert scalar_types and all(row['passed']=='1' for row in scalar_types)
         linked_symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx-compiled.csv.gz').read_bytes()).decode())))
         assert linked_symbols and all(row['passed']=='1' for row in linked_symbols)
         symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx.csv.gz').read_bytes()).decode())))

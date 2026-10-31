@@ -6,6 +6,7 @@
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include <linux/delay.h>
+#include <linux/stdarg.h>
 #include <linux/interrupt.h>
 #include <asm/ptrace.h>
 #include "stack_types.h"
@@ -42,11 +43,20 @@ EXPORT_SYMBOL_GPL(compiled_byval);
 EXPORT_SYMBOL_GPL(compiled_rollback);
 EXPORT_SYMBOL_GPL(compiled_sret);
 noinline __used word compiled_va_unused(word x,...) {return 0;}
-/* These negative providers retain opaque effects, so the complete footprint
- * proof cannot assert that a future body will ignore anonymous arguments.
+/* The original Native bodies consume their actual scalar tails. Volatile
+ * private stores retain those reads while the observable baseline stays zero.
  */
-noinline __used word compiled_va_gp(word x,...) {asm volatile("" ::: "memory");return 0;}
-noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {asm volatile("" ::: "memory");return 0;}
+noinline __used word compiled_va_gp(word x,...) {
+ va_list ap;va_start(ap,x);
+ volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
+ seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
+ va_end(ap);(void)seen;return 0;
+}
+noinline __used word compiled_va_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {
+ va_list ap;va_start(ap,h);
+ volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
+ va_end(ap);(void)seen;return 0;
+}
 EXPORT_SYMBOL_GPL(compiled_va_unused);
 EXPORT_SYMBOL_GPL(compiled_va_gp);
 EXPORT_SYMBOL_GPL(compiled_va_stack);

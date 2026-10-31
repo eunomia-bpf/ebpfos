@@ -15,6 +15,7 @@
 #include <unistd.h>
 #include "stack_types.h"
 #include "stack_controls.h"
+#include "../../../../kernel/kernel/ebpfos/function_layout.h"
 extern "C" {
 #include "kernel_rule.h"
 }
@@ -143,31 +144,48 @@ static unsigned unused_tail_binding_check(const char *path,const char *directory
  FILE *csv=std::fopen((std::string(directory)+"/unused-tail.csv").c_str(),"w");
  if(!csv)return 1;
  std::fputs("control,load_rc,link_rc,passed\n",csv);unsigned errors=0;
- for(unsigned trusted=0;trusted<2;++trusted) {
+ for(unsigned mode=0;mode<4;++mode)for(unsigned trusted=0;trusted<2;++trusted) {
+  const char *target_name=mode?"compiled_va_gp":"compiled_va_unused";
   bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
   if(libbpf_get_error(object)){std::fclose(csv);return 1;}
   loading_object=object;
   bpf_object__for_each_program(program,object) {
-   bool match=!std::strcmp(bpf_program__name(program),"compiled_va_unused");
+   bool match=!std::strcmp(bpf_program__name(program),target_name);
    bpf_program__set_autoload(program,match);if(match)entry=program;
   }
   btf *types=bpf_object__btf(object);
-  int function=btf__find_by_name_kind(types,"compiled_va_unused",BTF_KIND_FUNC),tag_id=0;
+  int function=btf__find_by_name_kind(types,target_name,BTF_KIND_FUNC),tag_id=0;
+  std::string original;
   for(unsigned id=1;id<btf__type_cnt(types);++id) {
    auto *tag=btf__type_by_id(types,id);
+   const char *name=btf__name_by_offset(types,tag->name_off);
    if(btf_is_decl_tag(tag)&&tag->type==unsigned(function)&&
-      !std::strcmp(btf__name_by_offset(types,tag->name_off),"native:variadic_tail_unused"))tag_id=id;
+      (mode?cell_variadic_scalar_tail_tag(name)>0:
+       !std::strcmp(name,"native:variadic_tail_unused"))) {tag_id=id;original=name;}
   }
-  int spelling=btf__add_str(types,"native:unproved_variadic_tail");
+  std::string changed=mode?original:"native:unproved_variadic_tail";
+  if(mode==2)changed+=",u64";
+  if(mode==3)changed="native:variadic_scalar_tail:s32,u64,u64,u64,u64,u64";
+  int spelling=btf__add_str(types,changed.c_str());
   if(!entry||!tag_id||spelling<0){bpf_object__close(object);std::fclose(csv);return 1;}
   const_cast<btf_type *>(btf__type_by_id(types,tag_id))->name_off=spelling;
+  if(mode) {
+   // An isolated constant body makes the cold type check reachable in both
+   // tiers without granting or executing an anonymous-input read.
+   // Preserve the instruction extent so existing BTF line offsets remain
+   // valid. No original source body or anonymous load executes here.
+   std::vector<bpf_insn> code(bpf_program__insn_cnt(entry),stack_insn(0xbf,0,0));
+   if(code.size()<2){bpf_object__close(object);std::fclose(csv);return 1;}
+   code.front()=stack_insn(0xb7,0,0,0,0);code.back()=stack_insn(0x95);
+   if(bpf_program__set_insns(entry,code.data(),code.size())){bpf_object__close(object);std::fclose(csv);return 1;}
+  }
   bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT|(trusted?BPF_F_TRUSTED_KERNEL:0));
   // Load the source-typed function independently. An explicit named attach
   // would already run the cold target check during load, before publication.
   std::vector<char> log(1<<20);bpf_program__set_log_buf(entry,log.data(),log.size());bpf_program__set_log_level(entry,2);
   int loaded=bpf_object__load(object),link=-1;
   if(!loaded) {
-   __u32 fd=bpf_program__fd(entry),target=btf__find_by_name_kind(native,"compiled_va_unused",BTF_KIND_FUNC);
+   __u32 fd=bpf_program__fd(entry),target=btf__find_by_name_kind(native,target_name,BTF_KIND_FUNC);
    union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;
    attr.link_create.target_fd=native_fd;attr.link_create.entry.count=1;
    attr.link_create.entry.target_btf_ids=reinterpret_cast<unsigned long>(&target);
@@ -177,16 +195,43 @@ static unsigned unused_tail_binding_check(const char *path,const char *directory
   int linked=loaded?-ECANCELED:link<0?-errno:0;
   // A recorded source target can bind during load. Either cold binding point
   // must reject this one changed guarantee; unrelated load errors still fail.
-  bool passed=loaded==-EPROTOTYPE||(!loaded&&linked==-EPROTOTYPE);
+  bool passed=mode==1?(!loaded&&!linked):loaded==-EPROTOTYPE||(!loaded&&linked==-EPROTOTYPE);
   std::string link_result=loaded?"not_attempted":std::to_string(linked);
-  std::fprintf(csv,"%s,%d,%s,%u\n",trusted?"trusted_missing_guarantee_rejected":"verified_missing_guarantee_rejected",loaded,link_result.c_str(),passed);
+  std::fprintf(csv,"tail_contract_%u_%s,%d,%s,%u\n",mode,trusted?"trusted":"verified",loaded,link_result.c_str(),passed);
   errors+=!passed;if(link>=0)close(link);
-  FILE *logfile=std::fopen((std::string(directory)+(trusted?"/missing-tail.trusted":"/missing-tail.verifier")).c_str(),"w");
+  FILE *logfile=std::fopen((std::string(directory)+("/tail-contract-"+std::to_string(mode)+(trusted?".trusted":".verifier"))).c_str(),"w");
   if(logfile){std::fwrite(log.data(),1,strnlen(log.data(),log.size()),logfile);std::fclose(logfile);}
   bpf_object__close(object);
  }
  std::fclose(csv);return errors;
 }
+static unsigned scalar_tail_source_check(const char *path,const char *directory,btf *native)
+{
+ bpf_object *object=bpf_object__open_file(path,nullptr);
+ if(libbpf_get_error(object))return 1;
+ auto *types=bpf_object__btf(object);
+ const char *names[]={"compiled_va_gp","compiled_va_stack","compiled_va_unused"};
+ unsigned expected[]={6,3,0},errors=0;
+ const char *expected_types[]={"native:variadic_scalar_tail:u64,u64,u64,u64,u64,u64",
+  "native:variadic_scalar_tail:u64,u64,u64",nullptr};
+ FILE *csv=std::fopen((std::string(directory)+"/scalar-tail-source.csv").c_str(),"w");
+ if(!csv){bpf_object__close(object);return 1;}
+ std::fputs("function,source_requirement_matches,passed\n",csv);
+ for(unsigned i=0;i<3;++i) {
+  int id=btf__find_by_name_kind(types,names[i],BTF_KIND_FUNC);
+  int native_id=btf__find_by_name_kind(native,names[i],BTF_KIND_FUNC);
+  const char *source_types=nullptr,*native_types=nullptr;
+  bool passed=id>0&&native_id>0&&
+   cell_variadic_scalar_tail_info(types,btf__type_by_id(types,id),&source_types)==expected[i]&&
+   cell_variadic_scalar_tail_info(native,btf__type_by_id(native,native_id),&native_types)==expected[i];
+  passed=passed&&(expected_types[i]?(source_types&&native_types&&
+   !std::strcmp(source_types,expected_types[i])&&!std::strcmp(native_types,expected_types[i])):
+   !source_types&&!native_types);
+  std::fprintf(csv,"%s,%d,%d\n",names[i],passed,passed);errors+=!passed;
+ }
+ std::fclose(csv);bpf_object__close(object);return errors;
+}
+
 static unsigned symbol_callx_check(const char *path,const char *directory,bool compiled=false)
 {
  const char *names[]={"variadic_unused_symbol","variadic_live_symbol","variadic_mixed_symbol"};
@@ -342,6 +387,7 @@ int main(int argc,char **argv)
    caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
+ if(direct)errors+=scalar_tail_source_check(argv[1],argv[2],native);
  if(direct)errors+=symbol_callx_check(argv[5],argv[2]);
  if(direct)errors+=task_context_check(argv[1],argv[2],base,native,btffd);
  if(direct)errors+=unused_tail_binding_check(argv[1],argv[2],native,btffd);

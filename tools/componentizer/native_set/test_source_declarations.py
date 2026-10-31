@@ -17,6 +17,7 @@ def main():
         root = Path(directory)
         source = root / 'source.c'
         source.write_text('''
+#include <stdarg.h>
 struct object { unsigned long count; void *cookie; };
 extern struct object record;
 extern volatile unsigned counter;
@@ -38,6 +39,75 @@ extern unsigned dispatch(unsigned (*)(struct flexible *), struct flexible *);
 unsigned (*callbacks[])(struct flexible *) = { callback_decl, callback_tagged };
 extern unsigned long variadic_callback_decl(struct flexible *, ...);
 unsigned long (*variadic_callbacks[])(struct flexible *, ...) = { variadic_callback_decl };
+typedef unsigned long word;
+word scalar_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a=va_arg(ap,word),b=va_arg(ap,word);
+ va_end(ap);return a+b;
+}
+word branch_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a;
+ if(x)a=va_arg(ap,word);else a=va_arg(ap,unsigned long);
+ va_end(ap);return a;
+}
+word mixed_width_tail(word x,...) {
+ va_list ap;va_start(ap,x);int a=va_arg(ap,int);word b=va_arg(ap,word);
+ va_end(ap);return a+b;
+}
+word conflicting_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a;
+ if(x)a=va_arg(ap,word);else a=va_arg(ap,unsigned);
+ va_end(ap);return a;
+}
+word copied_tail(word x,...) {
+ va_list ap,copy;va_start(ap,x);va_copy(copy,ap);
+ word a=va_arg(ap,word),b=va_arg(copy,word);
+ va_end(ap);va_end(copy);return a+b;
+}
+word restart_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a=va_arg(ap,word);va_end(ap);
+ va_start(ap,x);word b=va_arg(ap,word);va_end(ap);return a+b;
+}
+word tail_then_loop(word x,...) {
+ va_list ap;va_start(ap,x);word a=va_arg(ap,word);
+ while(x)--x;va_end(ap);return a;
+}
+word loop_then_tail(word x,...) {
+ va_list ap;va_start(ap,x);while(x){}word a=va_arg(ap,word);va_end(ap);return a;
+}
+word infinite_conflicting_tail(word x,...) {
+ va_list ap;va_start(ap,x);
+ if(x){unsigned a=va_arg(ap,unsigned);(void)a;for(;;){}}
+ word a=va_arg(ap,word);va_end(ap);return a;
+}
+word bitprecise_tail(word x,...) {
+ va_list ap;va_start(ap,x);unsigned _BitInt(33) a=va_arg(ap,unsigned _BitInt(33));
+ va_end(ap);return a;
+}
+word optional_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a=x?va_arg(ap,word):0;va_end(ap);return a;
+}
+word unbounded_tail(word x,...) {
+ va_list ap;va_start(ap,x);word a=0;
+ while(x--)a+=va_arg(ap,word);va_end(ap);return a;
+}
+void *pointer_tail(word x,...) {
+ va_list ap;va_start(ap,x);void *a=va_arg(ap,void *);va_end(ap);return a;
+}
+struct object record_tail(word x,...) {
+ va_list ap;va_start(ap,x);struct object a=va_arg(ap,struct object);va_end(ap);return a;
+}
+extern void list_escape(va_list);
+word escaped_tail(word x,...) {
+ va_list ap;va_start(ap,x);list_escape(ap);word a=va_arg(ap,word);va_end(ap);return a;
+}
+word assembly_tail(word x,...) {
+ va_list ap;va_start(ap,x);__asm__ volatile("" ::: "memory");
+ word a=va_arg(ap,word);va_end(ap);return a;
+}
+word mutated_tail(word x,...) {
+ va_list ap;va_start(ap,x);ap[0].gp_offset=0;
+ word a=va_arg(ap,word);va_end(ap);return a;
+}
 unsigned long f(void) {
  return record.count + counter + tagged + alias + unknown + defined +
   format_decl(&record,"%u",counter) + annotated("%u",counter) +
@@ -86,6 +156,19 @@ unsigned long f(void) {
             def body(text):
                 value = re.search(r'define [^\n]*@f\([^\n]*\) [^\n]*\{(.*?)^}', text, re.S | re.M)[1]
                 return re.sub(r', ![a-z_]+ !\d+', '', value)
+            metadata = dict(re.findall(r'^!(\d+) = (.+)$', refreshed, re.M))
+            def tail(name):
+                scope=re.search(r'^define [^\n]*@'+name+r'\([^\n]*!dbg !(\d+)',refreshed,re.M)
+                assert scope,name
+                annotations=re.search(r'annotations: !(\d+)',metadata[scope[1]])
+                if not annotations:return None
+                values=' '.join(metadata[node] for node in re.findall(r'!(\d+)',metadata[annotations[1]]))
+                match=re.search(r'native:variadic_scalar_tail:([su0-9,]+)',values)
+                return match[1] if match else None
+            for name,required in [('scalar_tail','u64,u64'),('branch_tail','u64'),('mixed_width_tail','s32,u64'),('copied_tail','u64'),('restart_tail','u64'),('tail_then_loop','u64')]:
+                assert tail(name)==required,(optimize,name,tail(name))
+            for name in ['infinite_conflicting_tail','bitprecise_tail','conflicting_tail','loop_then_tail','optional_tail','unbounded_tail','pointer_tail','record_tail','escaped_tail','assembly_tail','mutated_tail']:
+                assert tail(name) is None,(optimize,name,tail(name))
             assert body(original) == body(refreshed), optimize
             machine = []
             for index, text in enumerate([original, refreshed]):

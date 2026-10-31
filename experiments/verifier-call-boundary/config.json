@@ -257,5 +257,27 @@
     "frontend": "existing source-declarations frontend and source-boundaries consumer for addressed extern FUNC types",
     "open": "prototype-only callback provider evidence, typed live tails and registered callx effect protocols",
     "kernel_commit": "c690843ec904ef5109e98a8401d19212e36aecac"
+  },
+  "source_scalar_tail": {
+    "kernel_release": "Linux 7.1.8+ #27",
+    "kernel_image_sha256": "8e6a7fc6541db071d1f17402412ebb0b353dfb7990031aacc98b3079def0b77c",
+    "baseline_image_sha256": "85ffecf1c5aec4818f769e8d47eee976f80e70722e496679a8cac8cd21349a85",
+    "codegen_sha256": "e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465",
+    "raw": "results/verifier-scalar-tail",
+    "inputs": "/workspaces/VERIFIER-inputs/build/scalar-tail-inputs",
+    "unit": [
+      "unit-source-final.log",
+      "unit-decoder-final.log",
+      "unit-witness-final.log"
+    ],
+    "baseline": [
+      "before.log (first positive only)",
+      "before-kvm-valid.log (expected contract failure)"
+    ],
+    "kvm": "kvm-final.log",
+    "fact": "actual C va_arg scalar signedness/precision on all paths, including nonreturning paths",
+    "cold": "same/weaker typed scalar requirement only, before trusted shortcut",
+    "open": "entry/call/save/overflow typing for live tails; no anonymous input capability granted",
+    "kernel_commit": "0c377746724d04276580d53accc591c6eb5ea8ee"
   }
 }

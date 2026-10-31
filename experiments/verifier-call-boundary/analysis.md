@@ -959,6 +959,115 @@ verify live anonymous arguments, or transfer registered reference effects into
 callx. The Native BTF/body/symbol and compiler correspondence remain premises.
 The single call-boundary task remains open.
 
+
+## Retain source scalar-tail types and preserve them at publication
+
+Question: can the existing source frontend retain the scalar types required by
+an original C variadic body, and can cold publication prevent a replacement
+from requiring more or different anonymous inputs?
+
+The declaration frontend now follows actual Clang `va_start`, `va_arg`,
+`va_copy` and `va_end` nodes for automatic local lists through their source
+CFG. States retain each list's position and the required typed prefix. A
+conflicting join or back edge leaves the fact unproved, without a traversal
+budget. Starts, copies and restarts preserve the original input positions;
+lexical declarations clear previous positions. The proof also checks paths
+that never return: a reachable cycle that can avoid reading the prefix cannot
+justify requiring it from every original Native caller. Each observed prefix
+must agree in signedness and precision, including nonreturning paths.
+
+The emitted function declaration fact is
+`native:variadic_scalar_tail:` followed by the actual `s32`, `u32`, `s64` or
+`u64` source types. It leaves the real C prototype and its ellipsis intact.
+Optional or conflicting reads, unbounded consumption, escapes, direct list
+mutation, cleanup callbacks, unknown calls, assembly, pointer/record values
+and unsupported integer precisions produce no fact. The function still reaches
+the existing compiler, verifier and JIT decisions. No source or Native body is
+changed by the producer. These source/CFG facts rely on the original AST,
+CFG, compiler and Native/BTF correspondence; no new correspondence theorem
+is claimed.
+
+The existing shared cold-layout header owns the one BTF decoder. It rejects
+malformed, duplicated, parameter-scoped, nonvariadic and contradictory facts;
+a FUNC_PROTO or caller-owned tag cannot supply another FUNC's source evidence.
+The existing fixed-argument reader recognizes this independent anonymous-input
+fact without dropping real pointer-role contracts. The shared cold comparator
+now requires a replacement's declared scalar prefix to fit the Native prefix
+with the same types. This check precedes trusted handling. Absent legacy Native
+facts cannot establish a newly declared requirement: consistent Native and
+compiled producers are needed. The previous unused-tail guarantee remains
+independent and preserved. An absent compiled fact is unproved, not a proof of
+zero consumption: legacy/trusted behavior still relies on its existing source,
+body and caller correspondence assumptions. This step checks newly declared
+scalar requirements and claims no complete bound for unknown bodies.
+
+This is a source/type and publication step. **No anonymous register or incoming
+stack byte is initialized by this change.** Real live-tail bodies still fail
+normal verification and execute through the existing trusted tier. The next
+step must check actual callers and type the entry/save/overflow areas from
+these requirements. Field-only callback types still supply no provider fact.
+No runtime adapter, code cache, call dispatch, operation, limit or tool/pipeline
+is added. The existing declaration producer, BTF readers, cold comparator and
+native ABI fixture are extended.
+
+Kernel change: `0c377746724d04276580d53accc591c6eb5ea8ee`. Focused unit and
+KVM validation completed before committing. The tested source retained the
+shared tree's unrelated linker-script draft; that draft is not in this change.
+
+Setup: Linux 7.1.8+ #27, image
+`/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`, SHA-256
+`8e6a7fc6541db071d1f17402412ebb0b353dfb7990031aacc98b3079def0b77c`;
+Native Clang 18.1.3 and the retained pahole v1.31 encoder. The BPF compiler
+is unchanged at SHA-256
+`e0b5fed1bb20ecf16628d5600b9fd23b0b98ec537dedebbe239ee848ef301465`.
+The baseline is #26, SHA-256
+`85ffecf1c5aec4818f769e8d47eee976f80e70722e496679a8cac8cd21349a85`.
+Reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/scalar-tail-inputs`, with `before/bzImage`
+and separate baseline/final guest preparations. The Native fixture's live-tail
+providers now genuinely read their scalar lists into volatile private locals
+while retaining their zero baseline result. Both Native and BPF BTF must retain
+the actual typed prefixes. Ordinary Native C, separate components and field
+callx continue to execute the existing ABI cases with their declared tiers.
+
+| Focused check | Result | Raw under `results/verifier-scalar-tail/` |
+| --- | --- | --- |
+| Previous declaration frontend | Missing scalar-tail fact; stops at first positive case | `before.log` |
+| Source CFG/types, positive and unknown controls; Native machine body equality | Pass | `unit-source-final.log` |
+| Actual shared decoder, typed-prefix compatibility and malformed/ownership controls | Pass | `unit-decoder-final.log` |
+| Fixed-pointer roles remain independent of a valid scalar-tail fact | Pass | `unit-source-final.log`, existing reader fixture |
+| Retained Native type-witness regression, with actual producer tools supplied | Pass | `unit-witness-final.log` |
+| Canonical kernel build | Pass | `build-kernel.log`, `identity.log` |
+| Previous kernel cold binding | Accepts a longer prefix and changed scalar type in verified and trusted tiers | `before-kvm-valid/native-entry-stack/unused-tail.csv.gz` |
+| Final source BTF checks and cold matching/stronger/type-change controls | Real KVM pass; matching prefix binds, incompatible declarations reject `EPROTOTYPE` in both tiers | `kvm-final.log`, `final/native-entry-stack/scalar-tail-source.csv.gz`, `unused-tail.csv.gz` |
+| Existing ABI/context/unused-tail/symbol-callx controls | Real KVM pass; live tails retain trusted entry/call/callx | `final/native-entry-stack/` |
+
+The cold-prefix controls use a synthetic constant body of the original
+instruction extent, so both tiers reach publication without reading anonymous
+inputs. Their matching and mismatching declarations differ only in the tested
+prefix. These synthetic bodies are never called and do not establish live-tail
+admission or execution. The initial baseline fixture shortened the body and
+failed the BTF line-info check before publication; `before-kvm.log` retains
+that diagnostic and is not contract evidence. `before-kvm-valid.log` is the
+completed old-kernel control. The first witness invocation skipped because
+its tool environment was absent; `unit-witness-final.log` is the actual run.
+Initial count-only development diagnostics predate the final typed format and
+are retained as intermediate logs, not final results.
+
+Limits: this fact does not describe pointer/record/floating-point anonymous
+inputs, optional or relational prefixes, general list forwarding, or dynamic
+iteration contracts. It supplies no write authority, memory lifetime or entry
+capability by itself. Existing bounds, pointer, context and result checks remain.
+There was no full `make test`, measurement, ranking, coverage or F8 work. One
+VERIFIER build directory and all raw results remain. Regenerating source facts
+requires consistent Native and compiled producers; older Native facts are not
+silently upgraded.
+
+Conclusion: the real source can provide a typed scalar-prefix requirement, and
+cold publication now preserves that requirement even for a trusted replacement.
+Using it to verify live anonymous inputs remains open in the same call-boundary
+task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

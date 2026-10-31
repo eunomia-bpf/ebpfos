@@ -118,7 +118,11 @@ public:
       StringRef tag(name);
       bool context=index==-1 && !flag &&
           btf_context_transfer(btf_context_decode(tag.data(),tag.size()).operation);
-      if (!(index==-1 && !flag && tag=="bpf_kfunc") && !context)return true;
+      unsigned scalarTail=cell_variadic_scalar_tail(image.data,image.type(id));
+      bool tail=index==-1 && !flag && scalarTail && scalarTail!=~0U &&
+          cell_variadic_scalar_tail_tag(name.c_str())==scalarTail;
+      // The anonymous-prefix fact supplies no fixed-parameter pointer role.
+      if (!(index==-1 && !flag && tag=="bpf_kfunc") && !context && !tail)return true;
     }
     return false;
   }
