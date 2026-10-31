@@ -707,3 +707,41 @@ retained byte-for-byte outside the reusable build at
 use that path so retirement of one rung's build cannot remove the next
 rung's required tool. Its retention receipt is
 `results/measure-development/retained-objtool-handoff.json`.
+
+For the four retained native captures, the native-build command retains
+its original compatibility build alias, resolving to the one physical build.
+This matches the successful saved native command exactly, so normal resume
+reuses it rather than rebuilding a captured native image after the work-path
+correction. New source compilation still uses the retained ELF and modules;
+future link work names the one physical build directly.
+
+After the compilation and terminal failure publications were pushed, the
+existing retirement helper removed the finished network build outputs and
+marked its root receipt retired. Top-level stage records and inventories
+remain in place; every raw result and the checked diagnostic archives remain.
+The interrupted filesystem output was removed only after its full archive
+passed integrity checks. Across those deletions, workspace free space grew
+by 37.119167 GiB; concurrent writers and shared hard links limit attribution.
+The summed per-output allocations are recorded separately and are not
+claimed as uniquely freed blocks. Workspace usage then read 76%, with
+109 GiB free. Exact operations are in
+`results/measure-development/network-terminal-retirement.json`.
+
+The normal existing prepare-ladder command restarted as controller 1597875
+with the committed remaining-rung recipe and shared source-cache environment.
+The two retired rungs are skipped. Native commands match their saved receipts,
+so filesystem resumes its retained source inventory without rebuilding the
+captured native image. The old controller receipt and console remain; the
+new process receipt is `results/measure-development/staged-ladder-process.json`
+and its console is `staged-ladder-units-prepare.log` beside it. Source
+compilation, admission and boot for the remaining rungs remain unfinished.
+
+The resumed controller actually launched source compiler 1601727 with
+`--compiler /workspaces/UNITS-inputs/compiler`, `--jobs 16`, the filesystem
+ELF and all three retained source modules. Its selected cache environment is
+`/var/tmp/ebpfos-source-cache`; the observed command is retained in
+`results/measure-development/units-filesystem-active-command.json`. This
+confirms the handoff is running, without a filesystem completion or cache-hit
+claim. The existing command also republished the same retained filesystem
+definition stage while preparing those inputs; its earlier snapshot remains
+within the same source/native cohort.

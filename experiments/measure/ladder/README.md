@@ -224,3 +224,10 @@ remains published. The superseded controller and its newly started old-path
 filesystem attempt were terminated for the UNITS transition; raw evidence
 is retained. Remaining recipes select IMAGE's committed terminal tools
 separately from UNITS source compilation, avoiding that known interface mismatch.
+
+The network terminal failure and source rows are pushed. Its finished
+outputs are retired, preserving inventory, stage records and all raw data;
+checked archives retain compiler diagnostics and the interrupted old-path
+filesystem inputs. The new normal controller 1597875 skips retired rungs
+and resumes filesystem inputs with the UNITS recipe. Native captures are
+reused through their exact saved commands.
