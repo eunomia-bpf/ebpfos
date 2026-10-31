@@ -12,7 +12,7 @@ namespace ebpfos {
 // Discovery must not register an absent metadata kind in LLVMContext.
 // Inspect the instruction's actual tags, including when unrelated source
 // metadata is present; getMetadata(StringRef) can change serialized input.
-inline llvm::MDNode *existingKoperationMetadata(llvm::Instruction &instruction,
+inline llvm::MDNode *existingKoperationMetadata(const llvm::Instruction &instruction,
                                                llvm::StringRef wanted) {
   if (!instruction.hasMetadataOtherThanDebugLoc()) return nullptr;
   llvm::SmallVector<std::pair<unsigned,llvm::MDNode *>,4> metadata;

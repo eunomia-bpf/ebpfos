@@ -4,13 +4,16 @@
 LLVMContext. Calling it during source prototype lookup changed serialized
 bitcode even though printed IR and source instructions were identical.
 
-The [default assembly-pipeline cleanup](../../experiments/p-compiler/direct-native-emission/analysis.md)
-repeats this with `ebpfos.asm.mc-refusal`: the optional lifting diagnostic
-registers an unused kind while leaving printed IR and the complete emitted ELF
-unchanged. The default pipeline now omits that redundant diagnostic roundtrip;
-explicit diagnostic requests and frozen recipes remain available. Raw bitcode
-hashes are not relabelled. Focused source-pipeline controls and the matching
-native/JIT KVM comparison pass; no whole-rung timing or recovery is established.
+The [assembly-pipeline cleanup](../../experiments/p-compiler/direct-native-emission/analysis.md)
+repeats this with `ebpfos.asm.mc-refusal`: the old optional lifting diagnostic
+registered an unused kind while leaving printed IR and the emitted ELF
+unchanged. The default pipeline omits that redundant diagnostic roundtrip.
+The explicit diagnostic now also reuses the existing const instruction-tag
+lookup, preserving bitcode bytes with absent, unrelated and present refusal
+metadata. Existing records keep their diagnostic meaning. Rebuilt-fixture
+bitcode/ELF equality and actual matching native/JIT KVM execution pass. Frozen
+producers and old input hashes remain distinct; no whole-rung timing or
+recovery is established.
 
 ## What happened
 

@@ -12,7 +12,7 @@ namespace asm_lifter {
 // which the recording parser does not report as MCInsts. Keep the failed
 // lifting attempt's diagnosis when that second parser has no instructions.
 inline std::optional<std::string> decodedInlineRefusal(const CallBase &call) {
-  auto *record=call.getMetadata("ebpfos.asm.mc-refusal");
+  auto *record=ebpfos::existingKoperationMetadata(call,"ebpfos.asm.mc-refusal");
   if (!record || record->getNumOperands()!=3) return std::nullopt;
   auto *opcode=dyn_cast<MDString>(record->getOperand(0));
   auto *reason=dyn_cast<MDString>(record->getOperand(1));
@@ -109,7 +109,7 @@ inline std::string inlineAssemblyRequirement(CallBase &call, InlineAsm &assembly
   // multi-instruction site can be supported while a later one refuses.
   // Keep the precise exception, segmented and atomic contracts above; a
   // whole-function SSA/ABI proof failure has no single refused opcode.
-  if (auto *refusal=call.getMetadata("ebpfos.asm.mc-refusal"))
+  if (auto *refusal=ebpfos::existingKoperationMetadata(call,"ebpfos.asm.mc-refusal"))
     if (refusal->getNumOperands()==3)
       if (auto *failed=dyn_cast<MDString>(refusal->getOperand(0)))
         if (auto *why=dyn_cast<MDString>(refusal->getOperand(1))) {

@@ -371,6 +371,11 @@ ret i64 %v
         prefix='1: mov $1,$0\\0A2: .pushsection __ex_table, "aM", @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 20\\0A.popsection'
         source='define i64 @word(ptr %p) {\n%v=call i64 asm sideeffect "'+prefix.replace('"','\\22')+'", "=r,*m,~{flags}"(ptr elementtype(i64) %p)\nret i64 %v\n}\n'
         probes=[(source,'exception opcode=MOV64rm type=20')]
+        probes.append((source.replace('\nret i64 %v', ', !unrelated !0\nret i64 %v')+
+                       '!0=!{i32 7}\n', 'exception opcode=MOV64rm type=20'))
+        probes.append((source.replace('\nret i64 %v', ', !ebpfos.asm.mc-refusal !0\nret i64 %v')+
+                       '!0=!{!"recorded-opcode",!"retained refusal",i32 0}\n',
+                       'opcode=recorded-opcode; retained refusal'))
         for bits,suffix in ((8,'b'),(16,'w'),(32,'l'),(64,'q')):
             assembly=f'1: mov{suffix} $1,$0\\0A.pushsection __ex_table, \\22aM\\22, @progbits, 12\\0A.balign 4\\0A.long 1b-.\\0A.long ${{2:l}}-.\\0A.long 3\\0A.popsection'
             body=f'''define i{bits} @read(ptr %p) {{
@@ -387,11 +392,14 @@ ret i{bits} 0
             folder=Path(temporary);input=folder/'input.ll';output=folder/'output.bc'
             for body,reason in probes:
                 input.write_text(body)
+                baseline=folder/'baseline.bc'
+                subprocess.run(['opt-18','-passes=verify',input,'-o',baseline],check=True)
                 completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
-                    '-passes=p-x86-require-lowered,verify',input,'-o',output],capture_output=True,text=True)
+                    '-passes=p-x86-require-lowered,verify',baseline,'-o',output],capture_output=True,text=True)
                 self.assertEqual(completed.returncode,0,completed.stderr)
                 self.assertIn(reason,completed.stderr)
                 self.assertNotIn('PLEASE submit a bug report',completed.stderr)
+                self.assertEqual(output.read_bytes(),baseline.read_bytes())
             input.write_text(probes[-1][0]+'\n'+probes[0][0])
             completed=subprocess.run(['opt-18','-load-pass-plugin='+str(PLUGIN),
                 '-passes=p-x86-require-lowered,verify',input,'-o',output],capture_output=True,text=True)

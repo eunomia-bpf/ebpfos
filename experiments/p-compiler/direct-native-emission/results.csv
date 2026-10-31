@@ -6,3 +6,8 @@ fresh fixture IR and complete ELF equality,pass,results/asm/direct-native-emissi
 metadata-kind difference,identified,results/asm/direct-native-emission-bitcode-kinds.log,Diagnostic registers unused ebpfos.asm.mc-refusal; raw byte identities remain distinct.
 original C versus trusted JIT,pass,results/asm/direct-native-emission-kvm/run,"Existing shared control checks context/caller effects; actual program execution, finite input scope."
 missing native-frame contract,expected JIT refusal,results/asm/direct-native-emission-kvm/run,JIT rejects missing frame contract; no compiler preflight substituted.
+old explicit diagnostic byte assertion,expected failure,results/asm/assembly-diagnostic-metadata-before.log,Existing frozen plugin registers missing metadata kind.
+non-mutating diagnostic metadata cases,pass,results/asm/assembly-diagnostic-metadata-unit.log,"Absent, unrelated and present tags preserve bitcode bytes and existing diagnostic meanings; existing test extended."
+shared KOperation lookup consumer,pass,results/asm/assembly-diagnostic-metadata-koperation-unit.log,Existing consumer behavior retained under const lookup.
+rebuilt diagnostic full-fixture identity,pass,results/asm/assembly-diagnostic-metadata-identity.log,Complete bitcode and ELF byte-identical; checked ELF equals the prepared JIT input.
+matching native/JIT execution after metadata fix,pass,results/asm/assembly-diagnostic-metadata-kvm,Actual fresh KVM rerun on matching prepared ELF/module/guest; missing-frame rejection retained.

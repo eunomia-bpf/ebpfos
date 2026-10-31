@@ -6,6 +6,9 @@ Can the default production pipeline omit its report-only assembly-requirements
 roundtrip while preserving source checks, emitted programs and native/JIT
 behavior?
 
+For explicit diagnostic requests, can the same analysis also preserve the
+serialized input bytes rather than registering an absent metadata kind?
+
 ## Setup
 
 After source and type lowering, the default pipeline still launched another
@@ -52,18 +55,43 @@ and exact input paths.
 | Historical frozen-stage failure recovery | Pass | Same unit log |
 | Current production source command, layout, cache and continuation controls | Pass | `direct-native-emission-source-pipeline-unit.log` |
 | Fresh fixture IR and complete emitted ELF, direct versus explicit diagnostic | Identical; checked ELF equals the executed ELF | `direct-native-emission-final-identity.log` |
-| Raw bitcode byte identity | Different; diagnostic registers an unused metadata-kind record | `direct-native-emission-bitcode-kinds.log` |
+| Initial producer's raw bitcode byte identity | Different; diagnostic registers an unused metadata-kind record | `direct-native-emission-bitcode-kinds.log` |
 | Original C versus actual trusted JIT execution | Pass, including complete context memory and caller state | `direct-native-emission-kvm/run/check.stdout.gz` |
 | Module load, comparison, missing-frame rejection and unload | Successful statuses; expected JIT rejection diagnostic retained | `direct-native-emission-kvm/run/` |
+| Old explicit diagnostic with the new unchanged-byte assertion | Expected assertion failure | `assembly-diagnostic-metadata-before.log` |
+| Rebuilt diagnostic with absent, unrelated and present refusal metadata | Pass; bitcode unchanged and diagnostic meanings retained | `assembly-diagnostic-metadata-unit.log` |
+| Existing KOperation metadata consumer | Pass | `assembly-diagnostic-metadata-koperation-unit.log` |
+| Rebuilt explicit diagnostic on the complete shared fixture | Complete bitcode and ELF byte-identical to the direct arm | `assembly-diagnostic-metadata-identity.log` |
+| Actual matching native/JIT execution after the diagnostic fix | Pass, including expected missing-frame rejection | `assembly-diagnostic-metadata-kvm/run/` |
 
 [results.csv](results.csv) summarizes the controls;
 [driver-results.csv](driver-results.csv) retains the existing runner's detailed
-native/JIT observations. The original overly strict bitcode-byte assertion
+native/JIT observations. The original bitcode-byte assertion
 failed and remains in `direct-native-emission-identity.log`. Analyzer output
 identifies the diagnostic-only `ebpfos.asm.mc-refusal` kind. Printed IR and
 complete emitted ELF equality are checked separately; raw input hashes are
 not silently reassigned. Existing module-build and filename-format warnings
 remain in the successful build log.
+
+The explicit-diagnostic follow-up fixes the observed serialization side effect
+at its source. Both refusal-record queries now use the existing
+`existingKoperationMetadata` helper, whose instruction argument becomes const.
+It inspects actual tags without interning an absent kind. No second lookup
+implementation or new diagnostic stage is introduced. The existing constraint
+test adds byte-preservation assertions and absent/unrelated/present metadata
+cases without adding a unit item. The old frozen plugin fails that assertion;
+the rebuilt and pinned plugin passes while retaining existing refusal messages
+and KOperation behavior.
+
+On the complete prepared C/LLVM fixture, the rebuilt explicit diagnostic now
+preserves raw bitcode as well as the complete emitted ELF. The ELF matches
+the previously prepared native/JIT input exactly. The existing KVM runner
+executes that matching input again, including the native C oracle, context and
+caller-state comparisons and missing-frame rejection. It reuses the prepared
+native module, SDK and guest rather than claiming a new kernel build.
+[diagnostic-driver-results.csv](diagnostic-driver-results.csv) retains this
+fresh run's observations. The earlier failure and kind-table evidence above
+remain historical; no old input hash or cache receipt is relabelled.
 
 ## Limits
 
@@ -79,7 +107,8 @@ assigned a new identity to manufacture reuse. Earlier valid prefixes retain
 their existing dependency rules. Explicit historical recipes can still name
 the old diagnostic stage and preserve their recorded outcomes.
 
-The source-command control is a host compiler diagnostic. Real execution
+The byte-preservation fix covers these lookup sites; it does not normalize
+arbitrary differing LLVM contexts. The source-command control is a host compiler diagnostic. Real execution
 evidence comes from the finite shared inline-assembly C/LLVM fixture in KVM,
 whose checked ELF matches both arms. It does not establish arbitrary assembly,
 all configurations, private-stack parity or whole-image equivalence. No AOT
@@ -90,4 +119,5 @@ link/boot is repeated for this pipeline-only change.
 The default source pipeline reaches the real backend without a redundant
 assembly-report roundtrip. Focused source/cache controls pass, fresh fixture
 IR and emitted ELF agree, and the matching native/JIT comparison passes in
-real KVM. Explicit diagnostics and frozen recipes retain their existing use.
+real KVM. The rebuilt explicit diagnostic also preserves serialized input bytes through the
+shared metadata lookup; frozen producers and historical receipts remain unchanged.
