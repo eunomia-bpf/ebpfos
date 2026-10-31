@@ -492,6 +492,28 @@ This handoff reads completed producer records only: it launches no measurement,
 compiler, package, verifier or guest pipeline. The independent fresh matrix
 compiler remains active with its originally cached recipe and producer.
 
+IMAGE subsequently integrated the published dynamic callee-descriptor storage
+fix into a separate build-time guest; its focused dispatcher JIT/export control
+passes. The new whole-export attempt uses that tool guest with the original
+native24 target object, source and oracle. These are distinct kernel builds;
+see IMAGE's [dynamic-callee report](../../aot/a3d/rung1/dynamic-callees/analysis.md).
+That attempt exited1 after705.8744763461873seconds. Its terminal diagnostic is
+libbpf's unresolved strong extern `.str.380.10761`, followed by
+`pipeline bug: load object-20226.o: -3`. This is an input/native-symbol
+resolution handoff to IMAGE/STORAGE. The terminal failure is not an upstream
+safety rejection and does not establish a native-tier verdict for that body.
+The preceding missing tracing-BTF diagnostic is retained in the raw stderr;
+it is not substituted for the final unresolved-extern failure.
+
+Raw output remains under
+`results/measure-supplied-minimal-matched-20261030/01-minimal-dynamic-callee-verification-kvm/`;
+its command, status and pipeline receipt target `full-export-dynamic-callees`.
+No full manifest or admission table was produced, so there are no new coverage
+totals. The original source-compilation report and earlier failure records are
+preserved. This update reads completed records only and starts no compiler,
+preparation, verifier or guest work. The independent fresh matrix compiler
+continues unchanged.
+
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
 fresh native/source captures are complete for all ladder recipes. All-module
