@@ -1,0 +1,14 @@
+{
+  "question": "Can a sole compiled entry taking its own address load and export with a relocation to itself?",
+  "kernel_commit": "49ad935fc3ee8dc89a59040159c9799c82024f3d",
+  "kernel_version": "Linux 7.1.8+ #47",
+  "kernel_image": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_image_sha256": "8b6c7f296fa7b6792e28f2887fece4f28d4ebbc30ae7e5c1da3a1df1dfe882e9",
+  "encoder": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+  "inputs": "/workspaces/VERIFIER-inputs/build/rung1-self-inputs",
+  "prior_rung_raw": "results/test-image-function-rerun/aot/compile-01-minimal/verification-kvm/batch-001",
+  "unit_command": "python -m pytest -q tools/aot/test_export.py::test_export_errors_raise_recorded_pipeline_bugs tools/aot/test_export.py::test_actual_jit_export_refusal_keeps_the_native_body runtime/tests/test_native_sequence_format.py::test_native_entry_context_keeps_trust_and_helper_restrictions",
+  "kvm_test": "runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export",
+  "source_object_sha256": "c5183edb77953646381c7e4bffc94824a59769f56638ddd222a104a82b5f3fa8",
+  "cache": "Reused IMAGE/UNITS retained program.o and compiler frame metadata; no unit extraction or compilation replay."
+}

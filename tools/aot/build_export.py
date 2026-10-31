@@ -20,6 +20,8 @@ def build(source, output):
              '-I'+str(source/'include/uapi')]
     for name in ['export', 'image_export', 'check_relocations']:
         inputs = [str(ROOT/'runtime/aot'/(name+'.c'))]
+        if name == 'image_export':
+            inputs.append(str(ROOT/'runtime/link/entry_bpf.c'))
         if name == 'check_relocations':
             inputs.append(str(ROOT/'runtime/aot/smoke.bpf.c'))
         subprocess.run([*flags, *inputs, str(library/'libbpf.a'),

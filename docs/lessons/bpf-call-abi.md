@@ -1438,3 +1438,12 @@ classification supplies no pointer authority. The [mixed record ABI PoC](../../e
 retains the causal host matcher refusal, Native/component/callx register/stack
 execution and actual scalar-address/NULL callx rejections. Its guest bitfield
 word is fully occupied; no new internal-padding permission is claimed.
+
+A sole entry taking its own address still needs the stock subprogram JIT
+fixups. Rung 1 loaded `do_restart_poll` as trusted but its AOT export returned
+ENOENT because the single-subprogram shortcut retained a relative function
+operand. Check address operands before that shortcut, retaining normal
+callback-cycle rejection and using the existing splitter/address fixup. The
+[focused repair](../../experiments/aot/a3d/rung1/self-reference/analysis.md)
+exports the retained source object in KVM; the matching full-rung export and
+AOT boot remain separate unfinished checks.

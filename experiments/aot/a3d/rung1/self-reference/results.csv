@@ -1,0 +1,5 @@
+check,outcome,seconds,raw
+host focused guards,pass,4.64,results/verifier-rung1-self-unit.log
+baseline source-trusted singleton export,ENOENT,8.59,results/verifier-rung1-self-before-frames.log
+configured final AOT KVM,pass,7.26,results/verifier-rung1-self-final-configured.log
+retained rung1 do_restart_poll load and export,pass,,results/verifier-rung1-self/actual-source-final/run/

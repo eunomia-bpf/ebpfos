@@ -38,6 +38,22 @@ def test_aot_jit_export(request, tmp_path):
         return gzip.decompress((output/'run'/(path+'.gz')).read_bytes())
     assert read('export.rc').strip() == b'0', read('export.stderr').decode()
     assert read('check.rc').strip() == b'0', read('check.stderr').decode()
+    self_rows = list(csv.DictReader(io.StringIO(read('self-reference.csv').decode())))
+    self_row, = self_rows
+    assert self_row['function'] == 'self_reference'
+    assert self_row['tier'] == '1' and self_row['error'] == '0'
+    assert read('self-reference-normal.log').startswith(b'load_rc=-7\n')
+    self_object = tmp_path/'self-reference.o'
+    self_object.write_bytes(read(self_row['file']))
+    self_elf = ELF(self_object)
+    self_relocs = []
+    for section in self_elf.sections:
+        if section.header[1] == 4:
+            for at in range(0, len(section.data), RELA.size):
+                _, info, addend = RELA.unpack_from(section.data, at)
+                self_relocs.append((self_elf.symbol_name(self_elf.symbols[info >> 32]),
+                                    info & 0xffffffff, addend))
+    assert ('self_reference', 1, 0) in self_relocs
     bindings = list(csv.DictReader(io.StringIO(read('symbol-checks.csv').decode())))
     assert bindings and all(row['passed'] == '1' for row in bindings)
     btf_object = tmp_path/'btf-id.o'
@@ -68,7 +84,14 @@ def test_aot_jit_export(request, tmp_path):
                 _, info, _ = RELA.unpack_from(section.data, offset)
                 references.append(smoke.symbol_name(smoke.symbols[info >> 32]))
     assert 'aot_smoke' in references
-    assert '__x86_return_thunk' in references
+    configuration = set((inputs/'kernel.config').read_text().splitlines())
+    if 'CONFIG_MITIGATION_RETHUNK=y' in configuration:
+        assert '__x86_return_thunk' in references
+    else:
+        assert '__x86_return_thunk' not in references
+        tail = b'\xc3\xcc' if 'CONFIG_MITIGATION_SLS=y' in configuration else b'\xc3'
+        _, _, text_index, _, _ = next(smoke.functions())
+        assert smoke.sections[text_index].data.endswith(tail)
 
     assert read('patchable.rc').strip() == b'0', read('patchable.stderr').decode()
     patchable = list(csv.DictReader(io.StringIO(read('patchable/objects.csv').decode())))
