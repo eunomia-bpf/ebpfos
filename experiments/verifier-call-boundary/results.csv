@@ -1,0 +1,9 @@
+check,verdict,evidence
+host_contracts_and_relocation,pass,results/verifier-call-boundary/unit-host-final.log
+compiler_entry_and_memory,pass,results/verifier-call-boundary/unit-compiler-final.log
+compiler_patch_application,pass,results/verifier-call-boundary/patch-application.log
+native_component_callx,pass,results/verifier-call-boundary/final/native-entry-stack
+existing_global_calls,pass,results/verifier-call-boundary/legacy-final/native-stack
+invalid_return_and_storage_controls,reject_as_expected,results/verifier-call-boundary/final/native-entry-stack/controls.csv.gz
+variadic_tails,open,experiments/verifier-call-boundary/analysis.md
+sleepable_function_entry_context,open,experiments/verifier-call-boundary/analysis.md

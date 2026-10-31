@@ -172,8 +172,8 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       if(nativeEntries.count(name))continue;
       auto *scope=root->getSubprogram();if(!scope)continue;
       std::string value="component.entry/"+name;bool present=false;
-      for(auto *annotation:scope->getAnnotations()) {
-        auto *node=dyn_cast<MDNode>(annotation);if(!node||node->getNumOperands()!=2)continue;
+      if(scope->getAnnotations())for(const MDOperand &annotation:scope->getAnnotations()->operands()) {
+        auto *node=dyn_cast<MDNode>(annotation.get());if(!node||node->getNumOperands()!=2)continue;
         auto *kind=dyn_cast<MDString>(node->getOperand(0)),*text=dyn_cast<MDString>(node->getOperand(1));
         if(kind&&text&&kind->getString()=="btf_decl_tag"&&text->getString()==value)present=true;
       }
@@ -192,7 +192,9 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     for(auto &[name,added]:tags) {
       auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
       if(!scope){errs()<<"entry binding needs source BTF\n";return 2;}
-      SmallVector<Metadata *,8> annotations(scope->getAnnotations().begin(),scope->getAnnotations().end());
+      SmallVector<Metadata *,8> annotations;
+      if(scope->getAnnotations())for(const MDOperand &annotation:scope->getAnnotations()->operands())
+        annotations.push_back(annotation.get());
       annotations.append(added.begin(),added.end());
       auto *replacement=DISubprogram::getDistinct(context,scope->getScope(),scope->getName(),scope->getLinkageName(),
         scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),

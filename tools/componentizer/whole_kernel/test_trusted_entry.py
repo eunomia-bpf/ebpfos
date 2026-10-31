@@ -1,4 +1,4 @@
-"""A trusted load caller must leave the Linux function's instructions alone."""
+"""Native component entry preparation preserves the C body and prototype."""
 import subprocess
 
 import pytest
@@ -26,6 +26,8 @@ def test_trusted_reachability_preserves_body(tmp_path, body):
                     after, '-o', tmp_path/'source.o'], check=True)
     sections = subprocess.check_output(['llvm-readelf-18', '-S', tmp_path/'source.o'], text=True)
     assert '.stack_sizes' in sections
+    text = subprocess.check_output(['llvm-dis-18', after, '-o', '-'], text=True)
+    assert '__wk_load_test' not in text
     assert '.bss' not in sections and '.data' not in sections and '.maps' not in sections
 
 

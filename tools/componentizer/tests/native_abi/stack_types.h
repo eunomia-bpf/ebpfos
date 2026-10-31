@@ -14,5 +14,24 @@ word compiled_rollback(word,word,word,word,word,struct abi_pair,word);
 struct abi_wide compiled_sret(word);
 word compiled_pairarg(struct abi_pair,word);
 struct abi_packed compiled_packed(word);
+word native_stack_alignment(void);
+word compiled_alignment(word);
+const char *compiled_pointer(word);
+struct abi_pair compiled_pair(word);
+void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
+struct stack_operations {
+ __typeof__(compiled7) *seven;
+ __typeof__(compiled10) *ten;
+ __typeof__(compiled_byval) *byval;
+ __typeof__(compiled_rollback) *rollback;
+ __typeof__(compiled_sret) *sret;
+ __typeof__(compiled_pairarg) *pairarg;
+ __typeof__(compiled_packed) *packed;
+ __typeof__(compiled_pair) *pair;
+ __typeof__(compiled_void) *write;
+ __typeof__(compiled_alignment) *alignment;
+ __typeof__(compiled_pointer) *pointer;
+};
+const struct stack_operations *stack_operations_get(void);
 #define STACK_REQUEST_BASE 0x50530000U
 #endif

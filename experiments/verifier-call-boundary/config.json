@@ -1,0 +1,36 @@
+{
+  "question": "Preserve original C ABI and BTF entry contracts at the native/component boundary",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "kernel_image": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "74dd6eaf286fa3b0b2010aea9fd54dfdcad4f752ab21e5310480c867138e10be",
+  "kernel_release": "Linux 7.1.8+ #9",
+  "compiler": "/workspaces/VERIFIER-inputs/build/bpf-codegen",
+  "compiler_sha256": "854a4cfd67c59ab1a7127909d70cb72e30b51cbb94d20d5ee6b47756b6027127",
+  "compiler_sdk": "modified upstream LLVM 18.1.3 BPF target using the existing production build-native-backend command and patch sequence",
+  "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+  "input_area": "/workspaces/VERIFIER-inputs/build/call-boundary-inputs",
+  "raw": "results/verifier-call-boundary",
+  "unit_logs": [
+    "unit-host-final.log",
+    "unit-compiler-final.log",
+    "patch-application.log"
+  ],
+  "kvm_entry": "test_stack_link_guest.test_stack_link(argv), --direct-entry; test_stack_guest.test_stack(argv)",
+  "normal_tier": "verified, existing scope options retained",
+  "open": [
+    "variadic tail contracts",
+    "original sleepable function-entry selection",
+    "general pointer-result ownership/lifetime contracts"
+  ],
+  "excluded": [
+    "coverage or census",
+    "full make test",
+    "F8 work",
+    "new runtime checks or adapters"
+  ],
+  "kernel_commit": "953da4cd2008ec28e3f56af89fba2a53941c5c8e",
+  "kvm_logs": [
+    "kvm-final.log (direct fixture completion before legacy driver setup error)",
+    "kvm-legacy-final.log"
+  ]
+}

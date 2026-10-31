@@ -355,8 +355,8 @@ def test_source_table_methods_reach_one_image_transaction(tmp_path):
     assert [e['operations_bindings'] for e in entries] == [c['bindings'] for c in components]
     assert all(row.split('\t')[-1]=='table' for row in (output/'image.tsv').read_text().splitlines())
     assert (output/'operations.tsv').read_text().splitlines() == [
-        'object-0.o\tcallbacks\tnested.first\t__wk_load_test_0',
-        'object-1.o\tcallbacks\tother[1]\t__wk_load_test_0']
+        'object-0.o\tcallbacks\tnested.first\tfirst',
+        'object-1.o\tcallbacks\tother[1]\tsecond']
 
 
 def test_source_entry_bindings_publish_every_native_definition(tmp_path):
@@ -385,7 +385,7 @@ def test_source_entry_bindings_publish_every_native_definition(tmp_path):
     assert [r[2] for r in rows]==['native_primary','native_peer']
     assert rows[0][:2]==rows[1][:2]
     assert (output/'operations.tsv').read_text().splitlines()==[
-        'object-0.o\tcallbacks\tcall\t__wk_load_test_0']
+        'object-0.o\tcallbacks\tcall\tentry']
     data=Path(entries[0]['object']).read_bytes()
     assert b'component.target/native_primary\0' in data
     assert b'component.target/native_peer\0' in data
@@ -411,8 +411,7 @@ def test_table_callables_keep_native_identity_without_text_bindings(tmp_path):
     assert entry['target']=='method' and entry['text_target'] is False
     assert (output/'image.tsv').read_text().split('\t')[-1].strip()=='table'
     assert b'component.target/native_method\0' in Path(entry['object']).read_bytes()
-    # Callable-name metadata must not add an instruction to the method or
-    # its existing load adapter. Compare the backend's executable sections.
+    # Callable-name metadata must preserve the method's direct entry bytes.
     from tools.componentizer.tests.test_elf_types import sections
     legacy={k:v for k,v in component.items() if k!='callable_bindings'}
     before,_=compile_components(Components(dict(components=[legacy])),ir,tmp_path/'without-alias',
@@ -450,13 +449,12 @@ def test_each_load_root_keeps_its_exact_source_callable(tmp_path,renamed):
 int main(int argc,char **argv) {
  assert(argc==4);struct btf *types=btf__parse_elf(argv[1],0);assert(!libbpf_get_error(types));
  int root=btf__find_by_name_kind(types,argv[2],BTF_KIND_FUNC);
- int source=btf__find_by_name_kind(types,argv[3],BTF_KIND_FUNC);assert(root>0&&source>0&&root!=source);
+ int source=btf__find_by_name_kind(types,argv[3],BTF_KIND_FUNC);assert(root>0&&root==source);
  unsigned found=0;
  for(unsigned id=1;id<btf__type_cnt(types);++id) {
   const struct btf_type *tag=btf__type_by_id(types,id);if(!btf_is_decl_tag(tag))continue;
   const char *name=btf__name_by_offset(types,tag->name_off);
   if(strncmp(name,"component.entry/",16))continue;
-  assert(tag->type!=(unsigned)source);
   if(tag->type!=(unsigned)root)continue;
   assert(btf_decl_tag(tag)->component_idx==-1&&!strcmp(name+16,argv[3]));++found;
  }

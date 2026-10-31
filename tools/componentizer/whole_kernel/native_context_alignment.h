@@ -16,7 +16,7 @@ inline unsigned retainNativeContextSlotAlignment(llvm::Module &module) {
  unsigned changed=0;
  for(Function &function:module) {
   auto section=function.getSection();
-  const StringRef prefixes[]={"fentry/","fentry.s/","fexit/","fexit.s/","fmod_ret/","fmod_ret.s/","fsession/","fsession.s/","tp_btf/","lsm/","lsm.s/","component/"};
+  const StringRef prefixes[]={"fentry/","fentry.s/","fexit/","fexit.s/","fmod_ret/","fmod_ret.s/","fsession/","fsession.s/","tp_btf/","lsm/","lsm.s/"};
   bool native=llvm::any_of(prefixes,[&](StringRef prefix){return section.starts_with(prefix);});
   if(!native || function.isDeclaration() || function.isVarArg() || function.arg_size()!=1 ||
      !function.getArg(0)->getType()->isPointerTy() || function.getArg(0)->getType()->getPointerAddressSpace() ||

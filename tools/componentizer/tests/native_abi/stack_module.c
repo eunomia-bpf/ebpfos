@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <linux/bpf.h>
 #include <linux/module.h>
+#include <linux/btf.h>
+#include <linux/btf_ids.h>
 #include <linux/miscdevice.h>
 #include <linux/uaccess.h>
 #include "stack_types.h"
@@ -12,6 +14,16 @@ noinline __used word compiled_rollback(word a,word b,word c,word d,word e,struct
 noinline __used struct abi_wide compiled_sret(word input) { return (struct abi_wide){}; }
 noinline __used word compiled_pairarg(struct abi_pair value,word input) { return 0; }
 noinline __used struct abi_packed compiled_packed(word input) { return (struct abi_packed){}; }
+noinline __used word native_stack_alignment(void) {return (word)__builtin_frame_address(0)&15;}
+noinline __used word compiled_alignment(word x) {return 0;}
+noinline __used const char *compiled_pointer(word x) {return NULL;}
+EXPORT_SYMBOL_GPL(compiled_pointer);
+EXPORT_SYMBOL_GPL(native_stack_alignment);
+EXPORT_SYMBOL_GPL(compiled_alignment);
+noinline __used struct abi_pair compiled_pair(word x) {return (struct abi_pair){};}
+noinline __used void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x) {}
+EXPORT_SYMBOL_GPL(compiled_pair);
+EXPORT_SYMBOL_GPL(compiled_void);
 EXPORT_SYMBOL_GPL(compiled_pairarg);
 EXPORT_SYMBOL_GPL(compiled_packed);
 EXPORT_SYMBOL_GPL(compiled7);
@@ -19,10 +31,17 @@ EXPORT_SYMBOL_GPL(compiled10);
 EXPORT_SYMBOL_GPL(compiled_byval);
 EXPORT_SYMBOL_GPL(compiled_rollback);
 EXPORT_SYMBOL_GPL(compiled_sret);
+static const struct stack_operations stack_operations={
+ compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
+ compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer
+};
+noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
+EXPORT_SYMBOL_GPL(stack_operations_get);
 static unsigned long volatile native_targets[] = {
  (unsigned long)compiled7,(unsigned long)compiled10,(unsigned long)compiled_byval,
  (unsigned long)compiled_rollback,(unsigned long)compiled_sret,
- (unsigned long)compiled_pairarg,(unsigned long)compiled_packed
+ (unsigned long)compiled_pairarg,(unsigned long)compiled_packed,
+ (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -34,12 +53,14 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
  command -= STACK_REQUEST_BASE;
  bool native_target = command & 0x100U;
  command &= ~0x100U;
- if (command >= 7 || copy_from_user(&request, (void __user *)address, sizeof(request))) return -EINVAL;
+ if (command >= ARRAY_SIZE(native_targets) || copy_from_user(&request, (void __user *)address, sizeof(request))) return -EINVAL;
  program = bpf_prog_get_type(request.fd, native_target ? BPF_PROG_TYPE_TRACING : BPF_PROG_TYPE_SYSCALL);
  if (IS_ERR(program)) return PTR_ERR(program);
- if (!program->aux->func || program->aux->func_cnt != 2 || !program->aux->func[1]->jited ||
-     (!program->aux->trusted_kernel && !program->aux->func_info_aux[1].verified)) goto out;
- entry = native_target ? READ_ONCE(native_targets[command]) : (unsigned long)program->aux->func[1]->bpf_func;
+ unsigned int compiled = program->aux->func_cnt == 1 ? 0 : 1;
+ if (!program->aux->func || (program->aux->func_cnt != 1 && program->aux->func_cnt != 2) ||
+     !program->aux->func[compiled]->jited ||
+     (!program->aux->trusted_kernel && !program->aux->func_info_aux[compiled].verified)) goto out;
+ entry = native_target ? READ_ONCE(native_targets[command]) : (unsigned long)program->aux->func[compiled]->bpf_func;
  request.tier = program->aux->trusted_kernel ? 1 : 0;
  x = request.input;
  switch (command) {
@@ -83,6 +104,23 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   request.result=value.tag;request.result2=value.value;
   break;
  }
+ case 7: {
+  struct abi_pair (*fn)(word)=(void *)entry;
+  struct abi_pair value=fn(x);request.result=value.lo;request.result2=value.hi;
+  break;
+ }
+ case 8: {
+  void (*fn)(word *,word)=(void *)entry;word value=0;
+  fn(&value,x);request.result=value;
+  break;
+ }
+ case 9: {
+  word (*fn)(word)=(void *)entry;request.result=fn(x);break;
+ }
+ case 10: {
+  const char *(*fn)(word)=(void *)entry;const char *p=fn(x);
+  request.result=p?(unsigned char)*p:0;break;
+ }
  }
  error = copy_to_user((void __user *)address, &request, sizeof(request)) ? -EFAULT : 0;
 out:
@@ -90,7 +128,28 @@ out:
 }
 static const struct file_operations stack_fops = {.owner=THIS_MODULE,.unlocked_ioctl=stack_ioctl};
 static struct miscdevice stack_device = {.minor=MISC_DYNAMIC_MINOR,.name="p_native_stack",.fops=&stack_fops};
-static int __init stack_init(void) { return misc_register(&stack_device); }
+BTF_KFUNCS_START(stack_ids)
+BTF_ID_FLAGS(func,compiled7)
+BTF_ID_FLAGS(func,compiled10)
+BTF_ID_FLAGS(func,compiled_byval)
+BTF_ID_FLAGS(func,compiled_rollback)
+BTF_ID_FLAGS(func,compiled_sret)
+BTF_ID_FLAGS(func,compiled_pairarg)
+BTF_ID_FLAGS(func,compiled_packed)
+BTF_ID_FLAGS(func,compiled_pair)
+BTF_ID_FLAGS(func,compiled_void)
+BTF_ID_FLAGS(func,compiled_alignment)
+BTF_ID_FLAGS(func,compiled_pointer)
+BTF_ID_FLAGS(func,native_stack_alignment)
+BTF_ID_FLAGS(func,stack_operations_get)
+BTF_KFUNCS_END(stack_ids)
+static const struct btf_kfunc_id_set stack_set={.owner=THIS_MODULE,.set=&stack_ids};
+static int __init stack_init(void)
+{
+ int err=register_btf_kfunc_id_set(BPF_PROG_TYPE_SYSCALL,&stack_set);
+ if(!err)err=register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING,&stack_set);
+ return err ? err : misc_register(&stack_device);
+}
 static void __exit stack_exit(void) { misc_deregister(&stack_device); }
 module_init(stack_init);
 module_exit(stack_exit);

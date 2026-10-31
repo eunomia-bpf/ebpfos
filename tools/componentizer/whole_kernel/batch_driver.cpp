@@ -48,7 +48,7 @@ static cl::opt<bool> NativeEntryContracts("native-entry-contracts", cl::init(fal
 static cl::opt<bool> NativeExportNames("native-export-names", cl::init(false));
 static cl::opt<bool> PublishedContracts("published-contracts", cl::init(false));
 static cl::opt<bool> TrustedEntry("trusted-entry", cl::init(false),
-    cl::desc("Create a load-only reachability caller without verifier test inputs"));
+    cl::desc("Expose each source function directly with its native BTF prototype"));
 static cl::opt<bool> Inspect("inspect", cl::init(false));
 static cl::opt<bool> Names("source-names", cl::init(false));
 // A linked library and earlier diagnostic entries can already reference this
@@ -71,9 +71,8 @@ static bool reusableStorage(Module &module,ebpfos::ImageTypes &image,
         !ebpfos::objectParameterLayout(image,storage.type,description->getVariable()->getType()))return false;
   return true;
 }
-// Load-only reachability callers. They are never activation adapters and are
-// not executed. One linked library may expose all its independently checked
-// globals in one ELF object, using the same source-contract logic for each.
+// The production path exposes source functions directly. Diagnostic callers
+// below retain their separate, explicit test-input interface.
 static int appendLoadEntry(std::unique_ptr<Module> &m, LLVMContext &c,
                           StringRef Entry, const std::string &Btf, StringRef suffix, Function **generated=nullptr) {
   auto *root = m->getFunction(Entry);

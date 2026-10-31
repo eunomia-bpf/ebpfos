@@ -2,6 +2,23 @@
 #include <linux/types.h>
 #include <bpf/bpf_helpers.h>
 #include "stack_types.h"
+extern word native_stack_alignment(void) __ksym;
+#ifndef P_STACK_IMPORTS
+const char hex_asc[17]="0123456789abcdef";
+#endif
+#ifdef P_STACK_IMPORTS
+extern word compiled7(word,word,word,word,word,word,word) __ksym;
+extern word compiled10(word,word,word,word,word,word,word,word,word,word) __ksym;
+extern word compiled_byval(struct abi_wide,word) __ksym;
+extern word compiled_rollback(word,word,word,word,word,struct abi_pair,word) __ksym;
+extern struct abi_wide compiled_sret(word) __ksym;
+extern word compiled_pairarg(struct abi_pair,word) __ksym;
+extern struct abi_packed compiled_packed(word) __ksym;
+extern struct abi_pair compiled_pair(word) __ksym;
+extern word compiled_alignment(word) __ksym;
+extern const char *compiled_pointer(word) __ksym;
+extern void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word) __ksym;
+#else
 __attribute__((noinline)) word compiled7(word a,word b,word c,word d,word e,word f,word g)
 { return a*3+b*5+c*7+d*11+e*13+f*17+g*19; }
 __attribute__((noinline)) word compiled10(word a,word b,word c,word d,word e,
@@ -24,6 +41,32 @@ __attribute__((noinline)) struct abi_packed compiled_packed(word input)
  struct abi_packed value={(unsigned char)input,input*7+11};
  return value;
 }
+__attribute__((noinline)) const char *compiled_pointer(word x)
+{ return hex_asc+4; }
+__attribute__((noinline)) word compiled_alignment(word x)
+{ return x+native_stack_alignment(); }
+__attribute__((noinline)) struct abi_pair compiled_pair(word x)
+{ return (struct abi_pair){x*3+7,x*5+11}; }
+__attribute__((noinline)) void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
+{ *out=x*7+11; }
+#endif
+#ifdef P_STACK_INDIRECT
+extern const struct stack_operations *stack_operations_get(void) __ksym;
+#define STACK_CALL(member,...) ({ \
+ __typeof__(stack_operations_get()->member) fn=stack_operations_get()->member; \
+ if(!fn)return 1;fn(__VA_ARGS__); })
+#define compiled7(...) STACK_CALL(seven,__VA_ARGS__)
+#define compiled10(...) STACK_CALL(ten,__VA_ARGS__)
+#define compiled_byval(...) STACK_CALL(byval,__VA_ARGS__)
+#define compiled_rollback(...) STACK_CALL(rollback,__VA_ARGS__)
+#define compiled_sret(...) STACK_CALL(sret,__VA_ARGS__)
+#define compiled_pairarg(...) STACK_CALL(pairarg,__VA_ARGS__)
+#define compiled_packed(...) STACK_CALL(packed,__VA_ARGS__)
+#define compiled_pair(...) STACK_CALL(pair,__VA_ARGS__)
+#define compiled_void(...) STACK_CALL(write,__VA_ARGS__)
+#define compiled_alignment(...) STACK_CALL(alignment,__VA_ARGS__)
+#define compiled_pointer(...) STACK_CALL(pointer,__VA_ARGS__)
+#endif
 #ifdef P_STACK_LINK
 #define P_STACK_SECTION "socket"
 #else
@@ -89,5 +132,28 @@ SEC(P_STACK_SECTION) int result9(void *ctx)
  struct fixture_context *state=ctx;
  struct abi_packed value=compiled_packed(fixture_input(state));
  return fixture_result(state,value.tag*19+value.value*23);
+}
+SEC(P_STACK_SECTION) int result16(void *ctx)
+{
+ struct fixture_context *state=ctx;
+ struct abi_pair value=compiled_pair(fixture_input(state));
+ return fixture_result(state,value.lo*19+value.hi*23);
+}
+SEC(P_STACK_SECTION) int result_void(void *ctx)
+{
+ struct fixture_context *state=ctx;word value=0;
+ compiled_void(&value,fixture_input(state));
+ return fixture_result(state,value);
+}
+SEC(P_STACK_SECTION) int alignment(void *ctx)
+{
+ struct fixture_context *state=ctx;
+ return fixture_result(state,compiled_alignment(fixture_input(state)));
+}
+SEC(P_STACK_SECTION) int result_pointer(void *ctx)
+{
+ struct fixture_context *state=ctx;const char *p=compiled_pointer(fixture_input(state));
+ if(!p)return 1;
+ return fixture_result(state,(unsigned char)*p);
 }
 char _license[] SEC("license")="GPL";

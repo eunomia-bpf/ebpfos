@@ -67,7 +67,7 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
              name=f'component-{index}.codegen')
         for ordinal, entry in enumerate(group):
             record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
-            record.update(object=str(obj), program=f'__wk_load_test_{ordinal}', tier='auto')
+            record.update(object=str(obj), program=entry['function'], tier='auto')
             if component is not None:
                 record.update(component_id=component['id'], members=component['members'])
                 if 'entry_bindings' in component:

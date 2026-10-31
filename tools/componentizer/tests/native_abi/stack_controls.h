@@ -8,7 +8,7 @@ static bpf_insn stack_insn(unsigned code,unsigned dst=0,unsigned src=0,int off=0
 }
 // Real global contracts: these controls exercise the kernel's argument and
 // output checks, with no trusted-load exemption and no executed bad program.
-static unsigned stack_controls(const char *directory)
+static unsigned stack_controls(const char *directory,bool native_entries=false)
 {
  const char *names[]={"argument_valid","argument_missing","argument_pointer",
                       "incoming_below_area","outgoing_above_area",
@@ -73,6 +73,40 @@ static unsigned stack_controls(const char *directory)
   int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"abi_control","GPL",code.data(),code.size(),&options);
   int rc=fd<0?fd:0;bool passed=(fd>=0)==expected;
   if(std::strstr(log.data(),"verifier bug"))passed=false;
+  FILE *file=std::fopen((std::string(directory)+"/"+names[variant]+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
+ if(native_entries)for(unsigned variant=0;variant<7;variant++) {
+  const char *names[]={"entry_pair_valid","entry_pair_missing_word","entry_pair_pointer_word",
+                       "entry_void","entry_scalar_pointer","entry_null_pointer","entry_forged_pointer"};
+  bool expected=variant==0||variant==3||variant==5;
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
+  int pair=btf__add_struct(types,"abi_pair",16);
+  btf__add_field(types,"lo",word,0,0);btf__add_field(types,"hi",word,64,0);
+  int proto=btf__add_func_proto(types,variant<3?pair:variant==3?0:variant>=5?pointer:word);
+  int function=btf__add_func(types,"entry_contract",BTF_FUNC_GLOBAL,proto);
+  btf__add_decl_tag(types,"bpf:stack-args:0:0:0:8",function,-1);
+  if(variant>=5)btf__add_decl_tag(types,"ret:null",function,-1);
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  if(variant<3) {
+   code.push_back(stack_insn(0xb7,0,0,0,7));
+   if(variant==0)code.push_back(stack_insn(0xb7,3,0,0,11));
+   if(variant==2)code.push_back(stack_insn(0xbf,3,10));
+  } else if(variant==4)code.push_back(stack_insn(0xbf,0,10));
+  else if(variant>=5)code.push_back(stack_insn(0xb7,0,0,0,variant==5?0:7));
+  code.push_back(stack_insn(0x95));
+  bpf_func_info info{};info.type_id=function;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=&info;
+  options.func_info_cnt=1;options.func_info_rec_size=sizeof(info);
+  options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"entry_contract","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
   FILE *file=std::fopen((std::string(directory)+"/"+names[variant]+".verifier").c_str(),"w");
   if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
   std::fprintf(csv,"%s,%d,%u,%u\n",names[variant],rc,expected,passed);

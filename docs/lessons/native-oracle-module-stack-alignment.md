@@ -17,6 +17,15 @@ comparison remain in the cohort's CSV and compressed raw roots.
 
 The kernel and userspace wrapper have different stack ABI requirements. A kernel-wide eight-byte override was applied to a wrapper using the sixteen-byte SysV call ABI.
 
+The October 31 [native function-entry controls](../../experiments/verifier-call-boundary/analysis.md)
+reproduce the same eight-versus-sixteen-byte distinction inside the x86 BPF
+JIT. Rounding only the frame size repairs one caller path, but a kernel C or
+BPF syscall entry can still arrive with only eight-byte alignment. The native
+prologue now keeps the original incoming frame for stack arguments, saves its
+separate local-frame register, and aligns the outgoing area itself. KVM checks
+a native callee's actual frame alignment through native, component and callx
+paths. The incoming ABI and source bodies receive no adapter or runtime check.
+
 ## Options and trade-offs
 
 Keeping the kernel override preserves its original environment but makes this libc wrapper invalid. Removing it for the separate wrapper is small orchestration/compiler-API work; a kernel-native oracle could retain the original ABI with more harness effort. Neither choice authorizes changing product calling conventions. Correct wrapper alignment preserves the intended P4 comparison, changes no stock verifier semantics, and supplies no performance gain.

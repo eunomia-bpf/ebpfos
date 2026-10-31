@@ -19,9 +19,11 @@ int main(int argc,char **argv) {
   }
   for(Function *source:sources) {
     unsigned before=source->getInstructionCount();
+    DIBuilder debug(*module,true);
+    auto tags=ebpfos::scalarContextAssumptions(*source,debug,true);
+    debug.finalize();
     auto *entry=wk::appendTrustedEntry(*module,*source,"component/test",("_"+source->getName()).str());
-    assert(before==source->getInstructionCount());
-    auto tags=entry->getSubprogram()->getAnnotations();
+    assert(entry==source && before==source->getInstructionCount());
     if(source->getName()=="scalar" || source->getName()=="increment") {
       assert(source->getAttributes().hasParamAttr(0,ebpfos::InferredMemoryContractAttribute));
       assert(!source->getArg(0)->hasNonNullAttr());

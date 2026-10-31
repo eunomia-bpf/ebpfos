@@ -1,5 +1,18 @@
 # Native call ABIs exceeded BPF registers and return forms
 
+The October 31 [direct function-entry experiment](../../experiments/verifier-call-boundary/analysis.md)
+finds that a synthetic context-reading load caller does not establish the C
+entry contract. The actual compiled function is now the program root, with
+its original BTF prototype; the verifier uses its existing independent global
+argument and result checks for that root. Publication includes the checked
+root itself. Libbpf retains original link inputs when an entry is also another
+entry's direct or address-taken callee. Native C, component calls and typed
+callx exercise register/stack arguments, record and pointer results and void.
+The initial KVM candidates retain the real stack-alignment and packed-result
+failures; the final fixes preserve native call alignment and let LLVM expand
+only nonvolatile unaligned frame transfers. Variadic tail proof and sleepable
+function-entry selection remain the same call-boundary task, not completed F8.
+
 The October 29 A3 image fails during ACPI logging when a census writer is
 installed directly under its native symbol. `ebpfos.cursor.result` explicitly
 encodes a pointer result as an offset from an input; native callers still

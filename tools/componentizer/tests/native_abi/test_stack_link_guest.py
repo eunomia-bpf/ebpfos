@@ -16,6 +16,7 @@ def test_stack_link(guest_arguments):
     for name in ['work', 'out', 'image', 'kernel-build', 'codegen']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument("--pahole", type=Path)
+    parser.add_argument('--direct-entry', action='store_true')
     args = parser.parse_args(guest_arguments)
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -28,37 +29,74 @@ def test_stack_link(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'),
+    run('source', ['clang-18', '-O2', '-g', '-funsigned-char', '-I' + str(ROOT / 'kernel/tools/lib'),
                    '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'])
+    run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
+        args.kernel_build.resolve()/'vmlinux', work/'native.o'])
+    binder = build('native_set/typed_kernel_globals.cpp')
+    run('native-globals', [binder, work/'source.bc', work/'native.btf', work/'bound.bc'])
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
+    if args.direct_entry:
+        from runtime.link.image import compile_trusted
+        direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
+            for name in ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
+                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair', 'compiled_void', 'compiled_alignment', 'compiled_pointer']], work/'component',
+            driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve())
+        (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
+    else:
+        run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+    if args.direct_entry:
+        run('caller-source', ['clang-18', '-O2', '-g', '-funsigned-char', '-DP_STACK_IMPORTS',
+            '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
+            '-o', work/'caller-source.bc'])
+        run('caller-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'caller-source.bc',
+            '-o', work/'caller.bc'])
+        run('caller-codegen', [args.codegen.resolve(), '-stack-size-section', work/'caller.bc',
+            '-o', work/'callers.o'])
+    if args.direct_entry:
+        run('callx-source', ['clang-18', '-O2', '-g', '-funsigned-char', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
+            '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
+            '-o', work/'callx-source.bc'])
+        run('callx-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'callx-source.bc',
+            '-o', work/'callx.bc'])
+        run('callx-codegen', [args.codegen.resolve(), '-stack-size-section', work/'callx.bc',
+            '-o', work/'callx.o'])
     entries = work / 'entries'
-    entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\n')
+    entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\ncompiled_pair\ncompiled_void\ncompiled_alignment\ncompiled_pointer\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
                    here / 'stack_link_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     module = work / 'module'
-    module.mkdir()
+    module.mkdir(exist_ok=True)
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
     run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] +
         (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
     guest(work / 'guest', out, args.image.resolve(),
-          {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko'},
+          {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
+           **({'callers.o': work/'callers.o','callx.o': work/'callx.o'} if args.direct_entry else {})},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
           'echo $? > /output/module.rc\n'
-          '/driver /program.o /output' +
+          '/driver /program.o /output' + (' --direct-entry /callers.o /callx.o' if args.direct_entry else '') +
           ' > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',
           'native-entry-stack', memory_mib=1024, timeout_seconds=180)
     data = out / 'native-entry-stack'
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
-    assert len(rows) == 7 and all(row['passed'] == '1' for row in rows)
+    assert {row['program'] for row in rows} == {'scalar7', 'scalar10', 'byval24',
+        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer'}
+    assert all(row['passed'] == '1' for row in rows)
+
+    if args.direct_entry:
+        controls = list(csv.DictReader(io.StringIO(gzip.decompress((data/'controls.csv.gz').read_bytes()).decode())))
+        assert controls and all(row['passed'] == '1' for row in controls)
 
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

@@ -1,6 +1,6 @@
 --- a/llvm/lib/Target/BPF/BPFISelLowering.h
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.h
-@@ -40,3 +40,17 @@
+@@ -40,3 +40,20 @@
    SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
 
 +  // The native x86 ABI supports unaligned scalar word accesses. Keep their
@@ -10,11 +10,67 @@
 +      EVT VT, unsigned AddrSpace = 0, Align Alignment = Align(1),
 +      MachineMemOperand::Flags Flags = MachineMemOperand::MONone,
 +      unsigned *Fast = nullptr) const override {
-+    bool Allowed = AddrSpace == 0 && !VT.isVector() &&
++    bool Allowed = !(Flags & MachineMemOperand::MOTargetFlag1) &&
++                   AddrSpace == 0 && !VT.isVector() &&
 +                   (VT == MVT::i16 || VT == MVT::i32 || VT == MVT::i64);
 +    if (Fast)
 +      *Fast = Allowed;
 +    return Allowed;
 +  }
 +
++  SDValue PerformDAGCombine(SDNode *N, DAGCombinerInfo &DCI) const override;
++
    // This method returns the name of a target specific DAG node.
+--- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
++++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
+@@ -17,6 +17,8 @@
+ #include "BPFSubtarget.h"
+ #include "BPFTargetMachine.h"
+ #include "llvm/CodeGen/CallingConvLower.h"
++#include "llvm/Analysis/ValueTracking.h"
++#include "llvm/CodeGen/PseudoSourceValue.h"
+ #include "llvm/CodeGen/MachineFrameInfo.h"
+ #include "llvm/CodeGen/MachineFunction.h"
+ #include "llvm/CodeGen/MachineInstrBuilder.h"
+@@ -78,6 +80,7 @@
+   setOperationAction(ISD::STACKSAVE, MVT::Other, Expand);
+   setOperationAction(ISD::STACKRESTORE, MVT::Other, Expand);
+   setOperationAction(ISD::VASTART, MVT::Other, Custom);
++  setTargetDAGCombine({ISD::LOAD, ISD::STORE});
+
+   // Set unsupported atomic operations as Custom so
+   // we can emit better error messages than fatal error
+@@ -318,6 +321,33 @@
+   // We'll still produce a fatal error downstream, but this diagnostic is more
+   // user-friendly.
+   fail(DL, DAG, Msg);
++}
++
++// Native byval and sret buffers are represented by checked stack regions in
++// independent verification. Let LLVM expand only their nonvolatile unaligned
++// accesses (and ordinary frame objects). Unknown/native memory retains its
++// original word width, particularly volatile MMIO. The target MMO flag keeps
++// later combines from merging these accesses back into an unaligned word.
++SDValue BPFTargetLowering::PerformDAGCombine(SDNode *N,
++                                            DAGCombinerInfo &DCI) const {
++  if (!DCI.isBeforeLegalizeOps() ||
++      (N->getOpcode() != ISD::LOAD && N->getOpcode() != ISD::STORE))
++    return SDValue();
++  auto *Memory = cast<MemSDNode>(N);
++  MachineMemOperand *MMO = Memory->getMemOperand();
++  EVT VT = Memory->getMemoryVT();
++  if (MMO->isVolatile() || MMO->isAtomic() || !VT.isScalarInteger() ||
++      MMO->getAlign().value() >= VT.getStoreSize())
++    return SDValue();
++  const Value *Base = MMO->getValue();
++  if (Base)
++    Base = getUnderlyingObject(Base);
++  const auto *Arg = dyn_cast_or_null<Argument>(Base);
++  if (isa_and_nonnull<AllocaInst>(Base) ||
++      isa_and_nonnull<FixedStackPseudoSourceValue>(MMO->getPseudoValue()) ||
++      (Arg && (Arg->hasByValAttr() || Arg->hasStructRetAttr())))
++    MMO->setFlags(MachineMemOperand::MOTargetFlag1);
++  return SDValue();
+ }
+
+ SDValue BPFTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
