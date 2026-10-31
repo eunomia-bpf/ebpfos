@@ -4,11 +4,17 @@ import json
 from pathlib import Path
 
 
-def pool_labels(files, pools):
-    """Bind prepared object sidecars to the production exporter's plan labels."""
-    result = {name: path for name, path in pools.items() if name.startswith('entry-')}
+def pool_labels(files, pools, *, source_files=None):
+    """Bind sidecars by object identity, then assign the destination plan labels."""
+    source_files = source_files if source_files is not None else files
     objects = {str(Path(name).resolve()): path for name, path in pools.items()
                if not name.startswith('entry-')}
+    for index, line in enumerate(Path(source_files['image.tsv']).read_text().splitlines()):
+        path = pools.get(f'entry-{index}')
+        if path is not None:
+            obj = line.split('\t', 1)[0]
+            objects[str(Path(source_files[obj]).resolve())] = path
+    result = {}
     for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
         obj = line.split('\t', 1)[0]
         path = objects.get(str(Path(files[obj]).resolve()))

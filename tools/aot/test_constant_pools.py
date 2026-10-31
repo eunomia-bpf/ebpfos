@@ -2,6 +2,7 @@
 import struct
 import subprocess
 import json
+from pathlib import Path
 
 import pytest
 
@@ -142,14 +143,15 @@ int main(void) {
 
 
 
-def prepare_source_constant_pool(folder):
+def prepare_source_constant_pool(folder, *, control=False):
     import json
     from tools.aot.census import prepare as package
     from tools.aot.prepare_image_inputs import prepare as bind
     source = folder/'constant.c'
     source.write_text('static const unsigned long values[]={5,17,31,63};\n'
         '__attribute__((noinline)) unsigned long root(unsigned long n) {'
-        'return values[n&3]^(n*13); }\n')
+        'return values[n&3]^(n*13); }\n'+
+        ('unsigned long control(unsigned long n){return n+1;}\n' if control else ''))
     native = folder/'native.o'
     subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source,
                     '-o', native], check=True)
@@ -158,8 +160,13 @@ def prepare_source_constant_pool(folder):
     unit.mkdir(parents=True)
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
                     source, '-o', unit/'lowered.bc'], check=True)
-    (census/'compilation.json').write_text(json.dumps([
-        dict(id='7', function='root', stage='compiled')]))
+    rows = [dict(id='7', function='root', stage='compiled')]
+    if control:
+        other = census/'6'
+        other.mkdir()
+        (other/'lowered.bc').hardlink_to(unit/'lowered.bc')
+        rows.insert(0, dict(id='6', function='control', stage='compiled'))
+    (census/'compilation.json').write_text(json.dumps(rows))
     prepared = folder/'constant-inputs'
     package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1)
     bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1)
@@ -168,7 +175,18 @@ def prepare_source_constant_pool(folder):
 
 def test_prepared_export_keeps_source_constant_sidecars(tmp_path):
     import json
-    native, prepared = prepare_source_constant_pool(tmp_path)
+    from tools.aot.prepare import pool_labels
+    native, prepared = prepare_source_constant_pool(tmp_path, control=True)
     assert json.loads((prepared/'pools.json').read_text())
     assert json.loads((prepared/'export/pools.json').read_text()) == {
-        'entry-0':str(prepared/'7/constants.o')}
+        'entry-0':str(prepared/'6/constants.o'),
+        'entry-1':str(prepared/'7/constants.o')}
+    files = json.loads((prepared/'export/files.json').read_text())
+    lines = Path(files['image.tsv']).read_text().splitlines()
+    subset = tmp_path/'subset.tsv'
+    subset.write_text(lines[1]+'\n')
+    selected = {**files, 'image.tsv':str(subset)}
+    for pools in [json.loads((prepared/'export/pools.json').read_text()),
+                  json.loads((prepared/'pools.json').read_text())]:
+        assert pool_labels(selected, pools, source_files=files) == {
+            'entry-0':str(prepared/'7/constants.o')}

@@ -32,7 +32,8 @@ def prepare_inputs(tmp_path, entries):
     return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
 
 
-def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None):
+def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None,
+                   pool_source_files=None):
     files = prepare_inputs(tmp_path, entries)
     sections = load_sections(files)
     files['image_export'] = Path(supplied)
@@ -43,7 +44,8 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, const
     assert read(output/'export', 'export.rc').strip() == b'0', read(output/'export', 'export.stderr').decode()
     from tools.aot.prepare import pool_labels
     return collect(output/'export', tmp_path/'objects', native, None, None,
-                   constant_pools=pool_labels(files, constant_pools or {}), sections=sections)
+                   constant_pools=pool_labels(files, constant_pools or {},
+                                              source_files=pool_source_files), sections=sections)
 
 
 def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None):
@@ -669,14 +671,16 @@ def test_source_constant_pools_reach_the_image_link(request, tmp_path):
     if not supplied:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
     from tools.aot.test_constant_pools import prepare_source_constant_pool
-    native, prepared = prepare_source_constant_pool(tmp_path)
+    native, prepared = prepare_source_constant_pool(tmp_path, control=True)
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'source-constant-pool'
     output.mkdir(parents=True, exist_ok=True)
-    pools = json.loads((prepared/'pools.json').read_text())
-    entries = json.loads((prepared/'entries.json').read_text())
+    pools = json.loads((prepared/'export/pools.json').read_text())
+    source_files = json.loads((prepared/'export/files.json').read_text())
+    entries = [entry for entry in json.loads((prepared/'entries.json').read_text())
+               if entry['target'] == 'root']
     exports = export_fixture(tmp_path, output, kernel, supplied, native, entries,
-                             constant_pools=pools)
+                             constant_pools=pools, pool_source_files=source_files)
     assert next(entry for entry in exports if entry['function']=='root')['data'] == str(
         prepared/'7/constants.o')
     linked = tmp_path/'linked.o'

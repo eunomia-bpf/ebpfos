@@ -34,7 +34,7 @@ def run(args):
                     inputs[name] = files[name]
         (folder/'image.tsv').write_text('\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
-        batch_pools = pool_labels(inputs, pools)
+        batch_pools = pool_labels(inputs, pools, source_files=files)
         (folder/'files.json').write_text(json.dumps(inputs, indent=2)+'\n')
         command = [sys.executable, '-m', 'tools.aot.export', '--files', str(folder/'files.json'),
                    '--driver', str(args.driver), '--kernel-image', str(args.kernel_image),

@@ -637,5 +637,15 @@
     "export_result": "Complete real KVM run; no transport failures. Actual load outcome classes trusted and verified; no native JIT refusal.",
     "export_outcomes": "results/section/dynamic-callee-export-outcomes.log",
     "full_link": "results/section/full-link-dynamic-callee.log"
+  },
+  "batch_pool_bindings": {
+    "cause": "The split export retained full-plan entry labels while each guest numbers its own local plan. Code exported correctly, but the final manifest omitted or selected the wrong pool sidecar.",
+    "module": "tools/aot/prepare.py:pool_labels; tools/aot/census_export.py:run",
+    "mechanism": "Resolve sidecars through the original plan to actual object paths, then assign destination-plan labels. Direct object-keyed sidecars use the same path. No body or component is refused.",
+    "before": "results/section/full-link-dynamic-callee.log",
+    "before_metadata": "results/section/batch-pool-labels-before.tar.gz",
+    "unit": "results/section/batch-pool-labels-unit-pass.log",
+    "kvm": "results/section/batch-pool-labels-kvm",
+    "limits": "The focused guest proves JIT export, correct data binding, final link and native/AOT execution comparison after relabeling. Full-image recollection reuses the completed unchanged guest output; it does not claim another admission run."
   }
 }
