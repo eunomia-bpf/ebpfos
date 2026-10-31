@@ -80,7 +80,7 @@ do not replace a missing rung with another configuration.
 
 | Function | Marked KVM test | What it checks |
 |---|---|---|
-| Compile per rung | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | Runs the supplied production compile/preparation commands, then the existing native/linked workload comparison. Each recipe must consume its new compilation's objects. The current missing recipes fail explicitly. |
+| Compile per rung | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | Runs the supplied production compile/preparation commands, then the existing native/linked workload comparison. Each recipe must consume its new compilation's objects. Absent recipes or outputs fail explicitly. |
 | Native call boundary | `tools/componentizer/tests/native_abi/test_stack_link_guest.py::test_stack_link` | Production C/BTF compilation, normal component loads and direct entry publication; native, component and callx argument/result execution, plus load-only invalid-contract controls. Configure `tools/componentizer/tests/native_abi` with the existing `--work`, `--image`, `--kernel-build`, `--codegen`, `--pahole` and `--direct-entry` inputs recorded in the [call-boundary experiment](../experiments/verifier-call-boundary/config.json). Unproved field-only live variadic tails still use trusted execution. |
 | Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | Production source extraction, lowering and code generation; a rejected untagged program and an accepted tagged program; verified execution equals native execution. This is a finite source-protocol control. |
 | AOT boot per rung | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Each rung's own BusyBox, console, block, network and configured subsystem workloads match its native image. Missing images fail. |
@@ -99,14 +99,14 @@ Removal requires coordinator approval of `TESTCLEAN-KEEP` in
 helper code used by retained tests remain.
 
 The AOT container case uses its own image profile. Run it through the same
-marker and Make target with the retained startup-AOT image:
+marker and Make target with the matched component-AOT image:
 
 ```sh
 PYTEST_ADDOPTS='-m function_check -k test_per_scope_versions_on_aot_image' \
 EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs \
-EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/startup-aot.vmlinux \
+EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux \
 make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
-  KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/startup-aot.bzImage
+  KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage
 ```
 
 The full-configuration case uses `full_build` in the shared function-check

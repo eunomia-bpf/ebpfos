@@ -43,13 +43,13 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **Fail to complete**, all six rung cases | No production compile-to-load workload recipes are supplied. These cases execute no compiler or KVM load. IMAGE owns the missing integration inputs. A saved compilation receipt cannot substitute for this test. |
+| Compile per rung | **Fail to complete**, latest TEST attempt interrupted | IMAGE supplied production compile-to-load recipes in `976cfd69e1`. The TEST attempt lost its process without an exit receipt; actual exit and cause are unknown. IMAGE already has the matching minimal-rung compilation active. No compiler rejection or completed rung is established. |
 | Verification | **Pass**, finite source-protocol control | Real upstream verifier rejects the untagged control, accepts the production-lowered tagged program, and its execution matches the native producer/waiter result. `default-scope-compiler/run/`. |
 | AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, bounded prepared source set | LIVEAOT's runtime-view publication matches source-probe, BusyBox and virtio output. Every recorded transaction copy reports publication and restoration; entry bytes restore. `runtime-view/run/`. |
 | Live replacement and rollback | **Pass**, bounded prepared source set in runtime and AOT images | The strengthened test keeps a source-probe worker active across the before/during/after phases, checks every returned value, and checks restored entry bytes. All four focused modes pass after this change. `results/testclean-live-continuous/`. |
-| Per-scope versions | **Pass**, startup-AOT image and a verified selected component | AOTDEMO's two containers share lower-file pages, select component versions, keep reading during switches and rollback, and retire BPF objects. `results/test-20261031T184149Z/scope-aot/`. The earlier Native mapping controls also pass. |
+| Per-scope versions | **Pass**, original AOT workload component and verified changed version | The stronger test requires original `ovl_fsync` in linked AOT entry records. On the final component-AOT image, two containers share lower-file pages, select independent versions, keep reading through switches/rollback, and retire BPF programs, links and maps. `results/test-20261031T200702Z/scope-aot/`. |
 | Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
 
 The complete selected run records eight passing cases and thirteen failing
@@ -70,6 +70,7 @@ threshold, confidence interval or general speed claim.
 |---|---:|---:|---:|---|
 | Saved central run before cleanup, October 31 09:38 UTC | 2,419 selected | 557 discovered | 2,976 | About 42 minutes, ending 10:20 UTC; log has minute-resolution start/end. Run failed with three pytest failures. |
 | Current pre-deletion collection | 2,466 selected | 557 existing cases | 3,023 | No full run by TESTCLEAN. Collection itself took 29.61 seconds. |
+| Standing TEST pre-cleanup run, October 31 19:21 UTC | 2,464 selected | 557 discovered | 3,021 | 2,546.83 seconds (42 minutes 26.83 seconds); Make exit 2, nine pytest failures; no lit failures. |
 | Proposed keep set | 206 | 64 | 270 | Pending deletion and the central full run; no speedup claimed. |
 | After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
 
@@ -90,7 +91,7 @@ booting a previously packaged artifact after a separate relocatable link.
 No missing input is described as a verifier or compiler rejection.
 
 **Conclusion.** Real verification, runtime restoration, continuing-workload
-replacement, concurrent AOT container versions, fresh full-configuration
+replacement, concurrent versions of an original AOT workload component, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
 Per-rung compile/load and boot checks remain incomplete. IMAGE supplied their
 production recipes in `976cfd69e1`. TEST's minimal-rung attempt lost its process
@@ -132,8 +133,8 @@ publication and native-width host checks pass, and the verification function
 and native ABI KVM checks pass on the supplied VERIFIER build #33. These host
 diagnostics do not replace KVM function evidence. The later strict AOT run in
 `results/test-20261031T184149Z/` passes both newly packaged full-configuration
-boot and concurrent AOT container versions. A broad suite is due for the
-cross-module changes; TEST's serial function jobs currently have priority.
+boot and concurrent AOT container versions. The later full-suite result for
+the cross-module changes is recorded below.
 
 The subsequent typed native-result ABI KVM check passes after `b6027a51d5`.
 The verified module-storage KVM check for LINK `5f404ef4ea` also passes.
@@ -141,8 +142,39 @@ TEST's first output-directory setup made `image_inputs` mandatory and broke
 the generic recipe fixture. The setup is now optional; the focused recipe,
 export and encoder host checks pass. Image-building recipes use TEST-owned
 outputs and the one TEST Kbuild directory, while taking their matched native
-objects from the producer. The full host/lit suite is running under the
-Makefile lock in `20261031T192121Z.log`; it has no completed result yet.
+objects from the producer. The full host/lit suite finishes under the
+Makefile lock in `20261031T192121Z.log`, with Make exit 2 in 2,546.83
+seconds. Lit has 360 passes, 197 unsupported cases and no failures. Its
+host phase finishes with nine failures, 2,346 passes and 109 skips in
+1,594.19 seconds. Seven link errors follow AUDIT `6728977455`, which
+extracted the operations-map creator without adding its existing object to
+these loader/fixture link commands. Active LINK received the exact errors
+and rerun command and prepared the consumer repair. Two verifier fixtures
+were collected before `3b015b3dc5` while their kernel helpers changed during
+the run; the completed commit updates those fixtures. VERIFIER received
+that integration mismatch, and current host and KVM follow-ups are queued.
+No new KVM failure is inferred from these host diagnostics.
 An earlier launch at `20261031T191949Z` exited 127 before Make because the
 external `/usr/bin/time` program is absent. The running retry uses Bash's
 builtin timing. Both launch records remain in the central log directory.
+
+The fresh `20261031T195107Z` host rerun passes the original shared-map
+link failures and verifier-fixture mismatches. It has four different failures
+in LINK's pending `table_argument` test branch against the retained
+pre-table reader. The earlier scalar and direct-argument branches complete;
+no regression in the committed direct-argument rule is established. LINK
+received the failing inputs, pending diff and rerun command and was resumed.
+The same run passes the native ABI KVM check (39.60 seconds) and the
+returned-argument caller-publication KVM check (18.33 seconds).
+
+The strengthened per-scope check initially fails before guest startup because
+TEST's queued command still points at the preliminary startup-only image.
+AOTDEMO's final handoff supplies the immutable `component-aot-fixed` pair;
+using it passes in 21.20 seconds (`results/test-20261031T200702Z/`). The
+original exercised overlay fsync body runs as trusted AOT eBPF after its
+normal verifier rejection, and the selected changed body verifies normally.
+Both workers retain their open descriptors and shared lower pages throughout.
+This supersedes the weaker startup-only result for the per-scope function;
+full-source conversion remains a separate IMAGE check. The documented Make
+command now selects the final pair. No after-cleanup suite or speedup is
+claimed while keep-set approval is absent.

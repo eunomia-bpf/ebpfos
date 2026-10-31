@@ -68,3 +68,10 @@ test-20261031T191139Z,recipe regression; AOT export; Native table encoding,27 pa
 test-20261031T191139Z,verified module table storage and caller republication KVM,pass,8.90,results/test-20261031T191139Z/junit.xml,
 test-20261031T191558Z,typed native result and argument ABI KVM,pass,23.876,results/test-20261031T191558Z/junit.xml,
 test-20261031T191949Z,full-suite launch,127 before Make: missing /usr/bin/time,,/workspaces/.agent-state/full-test/20261031T191949Z.log,TEST launch setup
+test-20261031T192121Z,full-suite host phase,9 failed; 2346 passed; 109 skipped,1594.19,/workspaces/.agent-state/full-test/20261031T192121Z.log,LINK integration; in-flight VERIFIER fixture mismatch
+test-20261031T192121Z,full make test before cleanup,fail; Make exit 2; pytest 9 failed; lit no failures,2546.83,results/test-20261031T192121Z/full-suite.log,LINK integration; in-flight VERIFIER fixture mismatch
+test-20261031T195107Z,current host helpers and caller holders,4 failed; 22 passed,51.11,results/test-20261031T195107Z/host.xml,LINK pending table_argument cases with retained direct-argument reader
+test-20261031T195107Z,typed subword native ABI KVM,pass,39.60,results/test-20261031T195107Z/abi.xml,
+test-20261031T195107Z,returned-argument caller publication KVM,pass,18.33,results/test-20261031T195107Z/link.xml,
+test-20261031T195245Z,strengthened scope check on preliminary startup pair,fail before guest; stale inputs,13.84,results/test-20261031T195245Z/run.log,TEST input mismatch; corrected by 20261031T200702Z
+test-20261031T200702Z,concurrent versions of original AOT workload component,pass,21.20,results/test-20261031T200702Z/junit.xml,
