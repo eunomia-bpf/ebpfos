@@ -1324,3 +1324,10 @@ Recorded 2026-10-31.
 - The hourly report starts with whether each needed function works in KVM.
 - The TESTCLEAN temporary agent removes redundant and obsolete tests; the coordinator approves each group.
 
+> (the table of needed functions: compile, verified, AOT boot, full AOT link, runtime path, live replacement, per-scope versions, performance) 重点要检查这些, unit test 最多 300 个. 清理不必要的测试
+
+Recorded 2026-10-31.
+- AGENTS.md caps host unit tests at 300 and requires one KVM function check per needed function.
+- TESTCLEAN proposes the keep set; the coordinator approves it; TESTCLEAN then deletes the rest.
+- The hourly report starts with the function table.
+
