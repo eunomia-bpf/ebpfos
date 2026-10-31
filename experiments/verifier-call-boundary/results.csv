@@ -95,3 +95,10 @@ live_scalar_tail_entry_context,pass,results/verifier-live-tail/unit-context.log
 live_scalar_tail_native_component_execution,pass,results/verifier-live-tail/kvm-typed.log
 live_scalar_tail_negative_controls,pass,results/verifier-live-tail/kvm-typed/native-entry-stack/controls.csv.gz
 live_scalar_tail_cold_contracts,pass,results/verifier-live-tail/kvm-typed/native-entry-stack/unused-tail.csv.gz
+narrow_scalar_tail_valid_baseline,normal_rejection,results/verifier-narrow-tail/before-valid/native-entry-stack/results.csv.gz
+narrow_scalar_tail_codegen,pass,results/verifier-narrow-tail/build-codegen.log
+narrow_scalar_tail_kernel,pass,results/verifier-narrow-tail/build-kernel-calls.log
+narrow_scalar_tail_unit,pass,results/verifier-narrow-tail/unit-calls.log
+narrow_scalar_tail_execution,pass,results/verifier-narrow-tail/kvm-calls.log
+narrow_scalar_tail_negative_controls,pass,results/verifier-narrow-tail/calls/native-entry-stack/controls.csv.gz
+narrow_scalar_tail_cold_contracts,pass,results/verifier-narrow-tail/calls/native-entry-stack/unused-tail.csv.gz

@@ -1161,6 +1161,110 @@ Conclusion: source-proved complete 64-bit scalar variadic prefixes now verify
 through the original native entry and direct component boundary. Broader
 anonymous types and provider contracts remain in the same call-boundary task.
 
+
+## Mixed-width scalar variadic inputs, 2026-10-31
+
+Question: can source-proved signed and unsigned 32-bit variadic values verify
+without treating their unproved upper register bits or stack padding as inputs?
+
+Setup: the existing compiler and native-entry guest fixture use Linux 7.1.8+
+#31, image SHA256
+`d9714312ef94aaaaa8c46a33a2fb4671c05dd04777d360664f23d74e21c8365f`,
+and the modified upstream BPF target SHA256
+`694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87`.
+The retained #28 image and old compiler are under
+`/workspaces/VERIFIER-inputs/build/narrow-tail-inputs/before`; final reusable
+inputs are in its sibling `calls` directory. Raw output is retained under
+`results/verifier-narrow-tail`. The production Native BTF encoder remains
+v1.31 with configured version 131. The kernel change is
+`5ec455532482366b54740988439fcbed59b0ce72`, pushed before the parent gitlink. The image retains contemporaneous peer
+kernel edits; the tested image identity above is the execution reference.
+
+The existing shared source-tail decoder still supplies actual scalar types.
+The source-to-LLVM va_list module now also carries their physical widths into
+the existing upstream BPF target. Required GP inputs are saved at their actual
+width in the same native save-area positions; overflow slots retain their
+native eight-byte stride. No JIT instructions, runtime checks, adapters or
+ordinary source calls are added. The existing JIT emits the selected narrow
+stores, reads, arithmetic and extensions.
+
+The verifier records low-word-only native register inputs separately from a
+complete scalar register. Its existing opcode reader permits actual low-word
+operations and encoded sign extension, while full-width reads reject. Actual
+ALU32, MOV32 and extension operations produce complete result values. Range
+widening preserves the permission, and state comparison distinguishes it even
+when scalar bounds are imprecise. Native padding has its own unavailable byte
+state: privileged uninitialized-local policy does not make those argument bytes
+readable. Partial spills preserve it, and liveness cleanup cannot replace it
+with privileged-readable dead local bytes. Actual writes may initialize the
+padding. Ordinary local uninitialized-stack policy is unchanged.
+
+The same tail argument checker reads only each declared scalar width, rejects
+pointer words and checks the complete declared prefix. A matching narrow tail
+can forward its low word directly. Independently checked named arguments still
+assume complete register values, so changing a prototype cannot widen a partial
+input: its actual BPF normalization must happen first. This also applies to
+ordinary Native/kfunc scalar checks. Source-level component callers emit their
+normal width operations; there is no call-site adapter.
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Corrected old-image baseline | GP narrow entry and direct narrow callers reject normal verification; trusted weighted execution succeeds | `before-valid.log`, `before-valid/native-entry-stack/results.csv.gz` |
+| Production upstream BPF target build | pass | `build-codegen.log` |
+| Final kernel build | pass | `build-kernel-calls.log` |
+| Compiler widths, fixed ABI forms, actual opcode/read helper and entry-context regression | pass | `unit-calls.log` |
+| Actual native/component calls and normal entry/caller verification | pass | `kvm-calls.log`, `calls/native-entry-stack/results.csv.gz` |
+| Padding, pointer, join, forwarding and cold-contract controls | pass | `calls/native-entry-stack/controls.csv.gz`, `unused-tail.csv.gz` |
+
+The baseline GP failure is the old 64-bit register save reading an unavailable
+R2. The old stack-only entry already passed under privileged uninitialized-stack
+policy; its direct caller remained trusted. This is not reported as a newly
+accepted stack entry. The final GP and stack-tail entries and direct callers
+all verify. Their bodies return weighted combinations of signed, unsigned and
+64-bit values supplied in registers and overflow storage, including negative
+signed and high-bit unsigned inputs. Native and component routes reach those
+compiled bodies directly. The driver first establishes a distinct zero Native
+fallback result. Field-only variadic callx still rejects normal verification
+and executes in its explicitly recorded trusted tier. Existing fixed argument,
+record/result, pointer, empty, void, split-integer, sleepability and context
+controls remain passing in the same guest.
+
+The load-only controls accept low-word moves, arithmetic, extension, narrow
+spills/loads, explicit normalization and matching narrow forwarding. Full-width
+reads, high padding, a low word known zero with unproved high bits, joins that
+leave a partial path, pointer words and prototype widening reject. Rejection
+checks include the intended raw diagnostic, so a malformed local frame cannot
+stand in for a padding test. Unsafe control programs never execute. Existing
+cold matching remains exact in both verified and trusted tiers.
+
+Diagnostics retained: `before.log` stopped at a fixture address-table omission
+before the new functions were invoked; it is not the baseline gain evidence.
+The corrected `before-valid` run supplies that evidence. The initial kernel
+build stopped on a helper-signature edit and was corrected before execution.
+`unit-widths.log` stopped because the new host test used raw kernel UAPI headers;
+the corrected test uses the shared exported UAPI. The #29 guest in
+`kvm-initial.log` verified and executed the new source bodies, but its spill
+control lacked local frame storage and failed before exercising the spill.
+The corrected #30 `kvm-padding.log` passed; #31 `kvm-calls.log` is the final
+execution after the additional prototype-widening checks. The latter issue was
+found by inspection, not claimed as an executed old-kernel counterexample.
+
+Limits: the host register helper test isolates the actual kernel opcode/read
+functions with a minimal environment; real state, stack and ABI evidence comes
+from KVM. These scalar-prefix facts establish no anonymous pointer/record,
+dynamic-tail, write-authority, reference or lifetime contract. Ordinary Native
+live-tail memory-footprint closure and field-provider evidence remain open.
+Named narrow-input and broader pointer-result contracts are not strengthened by
+this step. No new formal producer/verifier/JIT correspondence theorem,
+whole-image admission, performance or coverage claim is made. There was no full
+`make test`, measurement, ranking, readback, audit or F8 work. One build directory
+and all raw results remain.
+
+Conclusion: mixed 32/64-bit scalar variadic prefixes can verify at their original
+native entries and direct component boundaries while keeping unproved bits
+unavailable. Broader anonymous types and provider contracts remain within the
+same call-boundary task.
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

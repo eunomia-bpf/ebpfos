@@ -140,11 +140,13 @@ def test_native_record_stack_slots_from_compiler(tmp_path, packed, prefix, incom
     assert ('bpf:stack-args:'+str(incoming)+':').encode() in btf
 
 
-@pytest.mark.parametrize('count,live,prefix,incoming', [
-    (1, True, 'scalar', 0), (6, True, 'scalar', 8), (6, False, 'scalar', 8),
-    (2, True, 'record', 24), (5, True, 'sret', 8),
+@pytest.mark.parametrize('count,live,prefix,incoming,value_type', [
+    (1, True, 'scalar', 0, 'unsigned long'), (6, True, 'scalar', 8, 'unsigned long'),
+    (6, False, 'scalar', 8, 'unsigned long'), (2, True, 'record', 24, 'unsigned long'),
+    (5, True, 'sret', 8, 'unsigned long'), (1, True, 'scalar', 0, 'int'),
+    (6, True, 'scalar', 8, 'unsigned'),
 ])
-def test_proved_variadic_tail_extent(tmp_path, count, live, prefix, incoming):
+def test_proved_variadic_tail_extent(tmp_path, count, live, prefix, incoming, value_type):
     from tools.aot.elf import ELF
     codegen = os.environ.get('WK_NATIVE_CODEGEN')
     if not codegen:
@@ -162,7 +164,7 @@ def test_proved_variadic_tail_extent(tmp_path, count, live, prefix, incoming):
     source.write_text('#include <stdarg.h>\nstruct record{unsigned long a,b;};\n'
         'struct large{unsigned long a,b,c;};\n'+prototype+'{'
         'va_list list;va_start(list,named);'+''.join(
-        ('volatile ' if live else '')+'unsigned long value'+str(i)+'=va_arg(list,unsigned long);'
+        ('volatile ' if live else '')+value_type+' value'+str(i)+'=va_arg(list,'+value_type+');'
         for i in range(count))+'va_end(list);return '+result+';}\n')
     frontend=build('native_set/source_declarations.cpp', plugin=True)
     subprocess.run(['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387',
@@ -172,6 +174,8 @@ def test_proved_variadic_tail_extent(tmp_path, count, live, prefix, incoming):
     subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
         '-passes=p-x86-lower,default<O2>,verify', original, '-S', '-o', lowered], check=True)
     assert '"bpf-native-vararg-count"="'+str(count)+'"' in lowered.read_text()
+    width='8' if value_type=='unsigned long' else '4'
+    assert '"bpf-native-vararg-widths"="'+','.join([width]*count)+'"' in lowered.read_text()
     if not live:
         # Exercise the backend's no-va_start branch with an explicit IR
         # control. Clang retains the intrinsic even after dead va_arg reads.

@@ -15,6 +15,8 @@ long __x64_sys_getpgid(const struct pt_regs *regs)
 #ifdef P_STACK_IMPORTS
 extern word compiled_va_unused(word,...) __ksym;
 extern word compiled_va_gp(word,...) __ksym;
+extern word compiled_va_narrow(word,...) __ksym;
+extern word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...) __ksym;
 extern word compiled_va_stack(word,word,word,word,word,word,word,word,...) __ksym;
 extern word compiled_int128_rollback(word,word,word,word,word,abi_u128,word) __ksym;
 extern word compiled_pair_stack(word,word,word,word,word,word,word,struct abi_pair) __ksym;
@@ -48,6 +50,17 @@ __attribute__((noinline)) word compiled_empty_argument(struct abi_empty empty,wo
 __attribute__((noinline)) struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)
 {*out=x*7+11;return (struct abi_empty){};}
 __attribute__((noinline)) word compiled_va_unused(word x,...) {return x+17;}
+__attribute__((noinline)) word compiled_va_narrow(word x,...) {
+ va_list args;va_start(args,x);
+ int a=va_arg(args,int);unsigned b=va_arg(args,unsigned);word c=va_arg(args,word);
+ int d=va_arg(args,int);unsigned e=va_arg(args,unsigned);int f=va_arg(args,int);
+ va_end(args);return x*3+(word)(long)a*5+(word)b*7+c*11+(word)(long)d*13+(word)e*17+(word)(long)f*19;
+}
+__attribute__((noinline)) word compiled_va_narrow_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {
+ va_list args;va_start(args,h);
+ int i=va_arg(args,int);unsigned j=va_arg(args,unsigned);word k=va_arg(args,word);
+ va_end(args);return a*3+b*5+c*7+d*11+e*13+f*17+g*19+h*23+(word)(long)i*29+(word)j*31+k*37;
+}
 __attribute__((noinline)) word compiled_va_gp(word x,...) {
  va_list args;va_start(args,x);
  word a=va_arg(args,word),b=va_arg(args,word),c=va_arg(args,word);
@@ -116,6 +129,8 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_va_unused(...) STACK_CALL(va_unused,__VA_ARGS__)
 #define compiled_va_gp(...) STACK_CALL(va_gp,__VA_ARGS__)
 #define compiled_va_stack(...) STACK_CALL(va_stack,__VA_ARGS__)
+#define compiled_va_narrow(...) STACK_CALL(va_narrow,__VA_ARGS__)
+#define compiled_va_narrow_stack(...) STACK_CALL(va_narrow_stack,__VA_ARGS__)
 #endif
 #ifdef P_STACK_LINK
 #define P_STACK_SECTION "socket"
@@ -228,6 +243,14 @@ SEC(P_STACK_SECTION) int variadic_mixed_symbol(void *ctx) {
  return fixture_result(state,target(x,x+1,x+2,x+3,x+4,x+5,x+6));
 }
 #endif
+SEC(P_STACK_SECTION) int variadic_narrow(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_va_narrow(x,(int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),x+3,-(int)x-4,(unsigned)(x+0x80000005UL),(int)(x+6)));
+}
+SEC(P_STACK_SECTION) int variadic_narrow_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ return fixture_result(state,compiled_va_narrow_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,(int)(x^0x80000000UL),(unsigned)(x+0x80000009UL),x+10));
+}
 SEC(P_STACK_SECTION) int variadic_gp(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,compiled_va_gp(x,x+1,x+2,x+3,x+4,x+5,x+6));

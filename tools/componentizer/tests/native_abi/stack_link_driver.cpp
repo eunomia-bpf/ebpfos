@@ -37,6 +37,8 @@ static int prepare_native_frames(bpf_program *program,bpf_prog_load_opts *opts,l
 }
 static word expected(unsigned kind,word x)
 {
+ if(kind==21)return x*3+(word)(long)(int)(x^0x80000000UL)*5+(word)(unsigned)(x+0x80000001UL)*7+(x+3)*11+(word)(long)(-(int)x-4)*13+(word)(unsigned)(x+0x80000005UL)*17+(word)(long)(int)(x+6)*19;
+ if(kind==22)return expected(0,x)+(x+7)*23+(word)(long)(int)(x^0x80000000UL)*29+(word)(unsigned)(x+0x80000009UL)*31+(x+10)*37;
  if(kind==0)return x*3+(x+1)*5+(x+2)*7+(x+3)*11+(x+4)*13+(x+5)*17+(x+6)*19;
  if(kind==1)return expected(0,x)+(x+7)*23+(x+8)*29+(x+9)*31;
  if(kind==2)return x*3+(x+1)*5+(x+2)*7+(x+3)*11;
@@ -221,14 +223,16 @@ static unsigned scalar_tail_source_check(const char *path,const char *directory,
  bpf_object *object=bpf_object__open_file(path,nullptr);
  if(libbpf_get_error(object))return 1;
  auto *types=bpf_object__btf(object);
- const char *names[]={"compiled_va_gp","compiled_va_stack","compiled_va_unused"};
- unsigned expected[]={6,3,0},errors=0;
+ const char *names[]={"compiled_va_gp","compiled_va_stack","compiled_va_unused","compiled_va_narrow","compiled_va_narrow_stack"};
+ unsigned expected[]={6,3,0,6,3},errors=0;
  const char *expected_types[]={"native:variadic_scalar_tail:u64,u64,u64,u64,u64,u64",
-  "native:variadic_scalar_tail:u64,u64,u64",nullptr};
+  "native:variadic_scalar_tail:u64,u64,u64",nullptr,
+  "native:variadic_scalar_tail:s32,u32,u64,s32,u32,s32",
+  "native:variadic_scalar_tail:s32,u32,u64"};
  FILE *csv=std::fopen((std::string(directory)+"/scalar-tail-source.csv").c_str(),"w");
  if(!csv){bpf_object__close(object);return 1;}
  std::fputs("function,source_requirement_matches,passed\n",csv);
- for(unsigned i=0;i<3;++i) {
+ for(unsigned i=0;i<sizeof(names)/sizeof(names[0]);++i) {
   int id=btf__find_by_name_kind(types,names[i],BTF_KIND_FUNC);
   int native_id=btf__find_by_name_kind(native,names[i],BTF_KIND_FUNC);
   const char *source_types=nullptr,*native_types=nullptr;
@@ -297,8 +301,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack"};
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
  for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {

@@ -706,7 +706,7 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | native_memory_effects.h | [tools/componentizer/idioms/native_memory_effects.h](../tools/componentizer/idioms/native_memory_effects.h) | Shared native memory effects definitions for idioms. |
 | native_returned_storage.h | [tools/componentizer/idioms/native_returned_storage.h](../tools/componentizer/idioms/native_returned_storage.h) | Shared native returned storage definitions for idioms. |
 | native_used_fields.h | [tools/componentizer/idioms/native_used_fields.h](../tools/componentizer/idioms/native_used_fields.h) | Shared native used fields definitions for idioms. |
-| native_va_lists.h | [tools/componentizer/idioms/native_va_lists.h](../tools/componentizer/idioms/native_va_lists.h) | Retain the native SysV GPR va_list layout and derive selective save/overflow requirements from shared typed tail facts. |
+| native_va_lists.h | [tools/componentizer/idioms/native_va_lists.h](../tools/componentizer/idioms/native_va_lists.h) | Retain the native SysV GPR va_list layout and derive width-correct selective save/overflow requirements from shared typed tail facts. |
 | nonnull_pointer_fields.h | [tools/componentizer/idioms/nonnull_pointer_fields.h](../tools/componentizer/idioms/nonnull_pointer_fields.h) | Shared nonnull pointer fields definitions for idioms. |
 | numeric_address_uses.h | [tools/componentizer/idioms/numeric_address_uses.h](../tools/componentizer/idioms/numeric_address_uses.h) | Shared numeric address uses definitions for idioms. |
 | numeric_pointer_reads.h | [tools/componentizer/idioms/numeric_pointer_reads.h](../tools/componentizer/idioms/numeric_pointer_reads.h) | Shared numeric pointer reads definitions for idioms. |

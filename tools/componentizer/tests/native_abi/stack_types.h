@@ -24,6 +24,8 @@ struct abi_pair compiled_pair(word);
 void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
 word compiled_va_unused(word,...);
 word compiled_va_gp(word,...);
+word compiled_va_narrow(word,...);
+word compiled_va_narrow_stack(word,word,word,word,word,word,word,word,...);
 word compiled_va_stack(word,word,word,word,word,word,word,word,...);
 word compiled_empty_argument(struct abi_empty,word);
 struct abi_empty compiled_empty_result(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word);
@@ -47,6 +49,8 @@ struct stack_operations {
  __typeof__(compiled_va_unused) *va_unused;
  __typeof__(compiled_va_gp) *va_gp;
  __typeof__(compiled_va_stack) *va_stack;
+ __typeof__(compiled_va_narrow) *va_narrow;
+ __typeof__(compiled_va_narrow_stack) *va_narrow_stack;
  __typeof__(compiled_empty_argument) *empty_argument;
  __typeof__(compiled_empty_result) *empty_result;
  __typeof__(compiled_int128) *int128;

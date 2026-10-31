@@ -46,6 +46,19 @@ noinline __used word compiled_va_unused(word x,...) {return 0;}
 /* The original Native bodies consume their actual scalar tails. Volatile
  * private stores retain those reads while the observable baseline stays zero.
  */
+noinline __used word compiled_va_narrow(word x,...) {
+ va_list ap;va_start(ap,x);volatile int a=va_arg(ap,int);
+ volatile unsigned b=va_arg(ap,unsigned);volatile word c=va_arg(ap,word);
+ a=va_arg(ap,int);b=va_arg(ap,unsigned);a=va_arg(ap,int);
+ va_end(ap);(void)a;(void)b;(void)c;return 0;
+}
+noinline __used word compiled_va_narrow_stack(word a,word b,word c,word d,word e,word f,word g,word h,...) {
+ va_list ap;va_start(ap,h);volatile int i=va_arg(ap,int);
+ volatile unsigned j=va_arg(ap,unsigned);volatile word k=va_arg(ap,word);
+ va_end(ap);(void)i;(void)j;(void)k;return 0;
+}
+EXPORT_SYMBOL_GPL(compiled_va_narrow);
+EXPORT_SYMBOL_GPL(compiled_va_narrow_stack);
 noinline __used word compiled_va_gp(word x,...) {
  va_list ap;va_start(ap,x);
  volatile word seen=va_arg(ap,word);seen=va_arg(ap,word);seen=va_arg(ap,word);
@@ -77,7 +90,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -88,7 +101,8 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_pair,(unsigned long)compiled_void,(unsigned long)compiled_alignment,(unsigned long)compiled_pointer,
  (unsigned long)compiled_va_unused,(unsigned long)compiled_va_gp,(unsigned long)compiled_va_stack,
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
- (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback
+ (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
+ (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -201,6 +215,13 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
   word (*fn)(word,word,word,word,word,word,word,struct abi_aligned_pair)=(void *)entry;
   request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,(struct abi_aligned_pair){x+7,x+8});break;
  }
+ case 21: {
+  word (*fn)(word,...)=(void *)entry;request.result=fn(x,(int)(x^0x80000000UL),(unsigned)(x+0x80000001UL),x+3,-(int)x-4,(unsigned)(x+0x80000005UL),(int)(x+6));break;
+ }
+ case 22: {
+  word (*fn)(word,word,word,word,word,word,word,word,...)=(void *)entry;
+  request.result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,x+7,(int)(x^0x80000000UL),(unsigned)(x+0x80000009UL),x+10);break;
+ }
  case 20: {
   word (*fn)(word,word,word,word,word,abi_u128,word)=(void *)entry;
   request.result=fn(x,x+1,x+2,x+3,x+4,((abi_u128)(x+6)<<64)|(x+5),x+7);break;
@@ -226,6 +247,8 @@ BTF_ID_FLAGS(func,compiled_alignment)
 BTF_ID_FLAGS(func,compiled_pointer)
 /* This ordinary Native global deliberately has no registered kfunc protocol. */
 BTF_ID_FLAGS(func,compiled_va_gp)
+BTF_ID_FLAGS(func,compiled_va_narrow)
+BTF_ID_FLAGS(func,compiled_va_narrow_stack)
 BTF_ID_FLAGS(func,compiled_va_stack)
 BTF_ID_FLAGS(func,compiled_empty_argument)
 BTF_ID_FLAGS(func,compiled_empty_result)

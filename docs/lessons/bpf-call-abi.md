@@ -24,7 +24,13 @@ continues the named register/stack layout for complete 64-bit scalar words.
 Callers must supply every declared word as an initialized scalar; entries gain
 only that prefix. The backend saves only its required remaining registers and
 records the overflow extent even without va_start. Narrow scalar types retain
-their source facts but gain no permission until padding/extension is proved.
+their source facts. Low-word-only register permission now admits only actual
+32-bit operations or explicit extension; native padding remains unavailable
+even with privileged uninitialized-local policy. Preserve that permission
+through state comparison and range widening, and preserve unavailable padding
+through partial spills and liveness cleanup. A prototype change cannot replace
+actual normalization before a complete-register named argument. The upstream
+BPF save area uses each actual source width at its unchanged native slot.
 The call-boundary report retains source/CFG controls and the real KVM cold
 contract counterexample. Synthetic cold-check bodies must preserve valid BTF
 line offsets, and their publication is not source-body execution evidence.

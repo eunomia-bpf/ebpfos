@@ -51,7 +51,7 @@ def test_stack_link(guest_arguments):
         native_names = ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
                         'compiled_sret', 'compiled_pairarg', 'compiled_packed', 'compiled_pair',
                         'compiled_void', 'compiled_alignment', 'compiled_pointer', 'compiled_va_unused',
-                        'compiled_va_gp', 'compiled_va_stack', 'compiled_empty_argument',
+                        'compiled_va_gp', 'compiled_va_stack', 'compiled_va_narrow', 'compiled_va_narrow_stack', 'compiled_empty_argument',
                         'compiled_empty_result', 'compiled_int128', 'compiled_pair_stack',
                         'compiled_int128_stack', 'compiled_aligned_stack', 'compiled_int128_rollback']
         registry=work/'native-contexts.def'
@@ -102,7 +102,7 @@ def test_stack_link(guest_arguments):
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\ncompiled_pair\ncompiled_void\ncompiled_alignment\ncompiled_pointer\n')
     if args.direct_entry:
         with entries.open('a') as stream:
-            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\n')
+            stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
     entry_abi = build('component_link/entry_abi.cpp')
     run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
                       entries, work / 'entry-abi.json'])
@@ -132,11 +132,11 @@ def test_stack_link(guest_arguments):
     assert gzip.decompress((data / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'results.csv.gz').read_bytes()).decode())))
     assert {row['program'] for row in rows} == {'scalar7', 'scalar10', 'byval24',
-        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
+        'byval_rollback', 'result24', 'pairarg16', 'result9', 'result16', 'result_void', 'alignment', 'result_pointer', *(['variadic_unused', 'variadic_gp', 'variadic_stack', 'variadic_narrow', 'variadic_narrow_stack', 'empty_argument', 'empty_result', 'int128_result', 'pair_stack', 'int128_stack', 'aligned_stack', 'int128_rollback'] if args.direct_entry else [])}
     assert all(row['passed'] == '1' for row in rows)
     if args.direct_entry:
         for row in rows:
-            live_tail = row['program'] in ('variadic_gp', 'variadic_stack')
+            live_tail = row['program'] in ('variadic_gp', 'variadic_stack', 'variadic_narrow', 'variadic_narrow_stack')
             assert row['entry_tier'] == 'verified'
             assert int(row['normal_load_rc']) == 0
             if live_tail:

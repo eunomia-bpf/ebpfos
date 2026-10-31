@@ -295,5 +295,22 @@
     "permission": "declared complete 64-bit scalar prefix only",
     "open": "narrow padding/extension, pointer/record/dynamic tails, field provider facts and ordinary Native live-tail memory closure",
     "kernel_commit": "2325bfc12d59ce2d5af5cf431334636608701f37"
+  },
+  "narrow_scalar_tail": {
+    "kernel_release": "Linux 7.1.8+ #31",
+    "kernel_image_sha256": "d9714312ef94aaaaa8c46a33a2fb4671c05dd04777d360664f23d74e21c8365f",
+    "codegen_sha256": "694eae806a6c157e7a1a9ad0825390ca7cc9dfcb1b24e2ad71f5276f457bda87",
+    "raw": "results/verifier-narrow-tail",
+    "inputs": "/workspaces/VERIFIER-inputs/build/narrow-tail-inputs",
+    "baseline": "before-valid.log (GP entry and direct callers fail normal load; stack entry already passes privileged policy)",
+    "build": [
+      "build-codegen.log",
+      "build-kernel-calls.log"
+    ],
+    "unit": "unit-calls.log",
+    "kvm": "kvm-calls.log",
+    "permission": "actual 32/64 source widths; low-word register inputs and unavailable padding survive state comparison, widening and liveness",
+    "open": "anonymous pointer/record/dynamic tails, Native memory closure and field provider evidence",
+    "kernel_commit": "5ec455532482366b54740988439fcbed59b0ce72"
   }
 }

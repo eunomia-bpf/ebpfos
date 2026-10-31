@@ -27,7 +27,7 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
    case ISD::GlobalAddress:
      return LowerGlobalAddress(Op, DAG);
    case ISD::SELECT_CC:
-@@ -404,14 +409,88 @@
+@@ -404,14 +409,110 @@
        }
      }
    }
@@ -58,6 +58,23 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
 +      Overflow = (Required - std::min<uint64_t>(Required, std::size(ArgRegs) - First)) * 8;
 +      Info->IncomingStack = CCInfo.getStackSize() + Overflow;
 +    }
++    SmallVector<unsigned, 8> Widths;
++    if (MF.getFunction().hasFnAttribute("bpf-native-vararg-widths")) {
++      SmallVector<StringRef, 8> Fields;
++      MF.getFunction().getFnAttribute("bpf-native-vararg-widths").getValueAsString().split(Fields, ',');
++      if (Fields.size() != Required) {
++        fail(DL, DAG, "native variadic widths disagree with the declared extent");
++        return Chain;
++      }
++      for (StringRef Field : Fields) {
++        unsigned Bytes;
++        if (Field.getAsInteger(10, Bytes) || (Bytes != 4 && Bytes != 8)) {
++          fail(DL, DAG, "unsupported native scalar argument width");
++          return Chain;
++        }
++        Widths.push_back(Bytes);
++      }
++    }
 +    unsigned Last = First + std::min<uint64_t>(Required, std::size(ArgRegs) - First);
 +    if (HasVAStart &&
 +        (!MF.getFunction().hasFnAttribute("bpf-native-varargs") ||
@@ -78,7 +95,12 @@ diff --git a/llvm/lib/Target/BPF/BPFISelLowering.cpp b/llvm/lib/Target/BPF/BPFIS
 +        SDValue Value = DAG.getCopyFromReg(Chain, DL, Saved, MVT::i64);
 +        SDValue Address = DAG.getNode(ISD::ADD, DL, PtrVT, SaveArea,
 +            DAG.getConstant(I * 8, DL, PtrVT));
-+        Chain = DAG.getStore(Value.getValue(1), DL, Value, Address,
++        SDValue InputChain = Value.getValue(1);
++        // The native ABI supplies only the declared low bits. Saving the
++        // complete register would publish unproved padding into the list.
++        if (!Widths.empty() && Widths[I - First] == 4)
++          Value = DAG.getNode(ISD::TRUNCATE, DL, MVT::i32, Value);
++        Chain = DAG.getStore(InputChain, DL, Value, Address,
 +            MachinePointerInfo::getFixedStack(MF, Info->VarArgsSaveArea, I * 8),
 +            Align(8));
 +      }

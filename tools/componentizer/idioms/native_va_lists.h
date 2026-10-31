@@ -51,7 +51,7 @@ inline unsigned lowerNativeVaLists(llvm::Module &module) {
     if (!function.isDeclaration() && function.isVarArg() &&
         nativeVaListsUseGPRs(function)) {
       function.addFnAttr("bpf-native-varargs", "sysv-gpr");
-      unsigned required=0;bool ambiguous=false;
+      unsigned required=0;bool ambiguous=false;std::string widths;
       auto *scope=function.getSubprogram();
       auto *annotations=scope?llvm::dyn_cast_or_null<llvm::MDNode>(scope->getRawAnnotations()):nullptr;
       if(annotations)for(const auto &entry:annotations->operands()) {
@@ -64,9 +64,19 @@ inline unsigned lowerNativeVaLists(llvm::Module &module) {
         if(!count)continue;
         if(required || count==~0U)ambiguous=true;
         required=count;
+        if(count!=~0U) {
+          auto types=value->getString().drop_front(sizeof("native:variadic_scalar_tail:")-1);
+          widths.clear();
+          for(unsigned i=0;i<count;++i) {
+            if(i)widths+=",";
+            widths+=types[i*4+1]=='3'?"4":"8";
+          }
+        }
       }
-      if(required && !ambiguous)
+      if(required && !ambiguous) {
         function.addFnAttr("bpf-native-vararg-count",std::to_string(required));
+        function.addFnAttr("bpf-native-vararg-widths",widths);
+      }
       ++descriptions;
     }
     for (llvm::Instruction &instruction : llvm::instructions(function))

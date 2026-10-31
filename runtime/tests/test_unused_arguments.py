@@ -113,3 +113,65 @@ int main(void) {
                     '-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
                     test,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)
+
+
+def test_native_input_read_width(tmp_path):
+    """Run the kernel's actual opcode classifier and register read check."""
+    text=(ROOT/'kernel/kernel/bpf/verifier.c').read_text()
+    helpers=definition(text,'bool bpf_is_reg64(')+definition(text,'static int __check_reg_arg(')
+    source=tmp_path/'width.c'
+    source.write_text(r'''
+#include <linux/bpf.h>
+#include <stdbool.h>
+#include <assert.h>
+#include <errno.h>
+#include <stdint.h>
+#include <string.h>
+typedef uint32_t u32;typedef uint8_t u8;
+#define BPF_REG_FP 10
+#define BPF_REG_ARG_SP 11
+#define BPF_REG_ARG_FP 14
+#define NOT_INIT 0
+#define SCALAR_VALUE 1
+#define DEF_NOT_SUBREG 0
+#define verbose(...) ((void)0)
+enum bpf_reg_arg_type { SRC_OP, DST_OP, DST_OP_NO_MARK };
+struct bpf_reg_state {int type,subreg_def;u8 native_input_bits;};
+struct bpf_prog {struct bpf_insn *insnsi;};
+struct bpf_verifier_env {struct bpf_prog *prog;int insn_idx;};
+static void mark_reg_scratched(struct bpf_verifier_env *e,u32 n){}
+static void mark_insn_zext(struct bpf_verifier_env *e,struct bpf_reg_state *r){}
+static void mark_reg_unknown(struct bpf_verifier_env *e,struct bpf_reg_state *r,u32 n){r[n]=(struct bpf_reg_state){.type=SCALAR_VALUE};}
+'''+helpers+r'''
+int main(void) {
+ struct bpf_insn insn={.code=BPF_ALU|BPF_MOV|BPF_X,.src_reg=2};
+ struct bpf_prog prog={.insnsi=&insn};struct bpf_verifier_env env={.prog=&prog};
+ struct bpf_reg_state regs[16]={[2]={.type=SCALAR_VALUE,.native_input_bits=32}};
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+ insn.code=BPF_ALU64|BPF_MOV|BPF_X;
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+ insn.off=32;assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+ insn.off=16;assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+ insn.off=0;insn.code=BPF_STX|BPF_MEM|BPF_W;
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,0));
+ insn.code=BPF_STX|BPF_MEM|BPF_DW;
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+ insn.code=BPF_JMP|BPF_CALL;insn.src_reg=BPF_PSEUDO_CALL;
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,4));
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,8)==-EACCES);
+ insn.src_reg=BPF_PSEUDO_KFUNC_CALL;
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,0)==-EACCES);
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,4));
+ assert(__check_reg_arg(&env,regs,2,SRC_OP,8)==-EACCES);
+ regs[2].type=NOT_INIT;assert(__check_reg_arg(&env,regs,2,SRC_OP,4)==-EACCES);
+ regs[2]=(struct bpf_reg_state){.type=SCALAR_VALUE};
+ assert(!__check_reg_arg(&env,regs,2,SRC_OP,8));
+ return 0;
+}
+''')
+    binary=tmp_path/'width'
+    library=libbpf()
+    subprocess.run(['clang-18','-O2','-Wall','-Werror','-I'+str(library.parent.parent/'uapi'),
+                    source,'-o',binary],check=True)
+    subprocess.run([binary],check=True)
