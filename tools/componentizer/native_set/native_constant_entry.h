@@ -5,8 +5,8 @@
 #include <llvm/Passes/PassBuilder.h>
 #include <llvm/Transforms/Utils/Cloning.h>
 namespace ebpfos::native_set {
-// Arguments whose values never affect a constant body need no inferred
-// transport. Still require the actual image's C signature and scalar result.
+// A pure constant body can leave its result in callers despite noinline.
+// ABI users still check the actual image signature and scalar result below.
 inline const llvm::ReturnInst *constantNativeBody(const llvm::Function &function) {
  using namespace llvm;
  if (function.size()!=1) return nullptr;
@@ -15,7 +15,8 @@ inline const llvm::ReturnInst *constantNativeBody(const llvm::Function &function
   if (isa<DbgInfoIntrinsic>(instruction)) continue;
   auto *ret=dyn_cast<ReturnInst>(&instruction);
   if (!ret || result) return nullptr;
-  if (ret->getReturnValue() && !isa<ConstantInt>(ret->getReturnValue())) return nullptr;
+  if (ret->getReturnValue() && (!isa<Constant>(ret->getReturnValue()) ||
+      isa<UndefValue>(ret->getReturnValue()) || isa<PoisonValue>(ret->getReturnValue()))) return nullptr;
   result=ret;
  }
  return result;
@@ -66,7 +67,7 @@ inline bool constantNativeEntry(llvm::Function &source,llvm::Module *image,llvm:
    if (auto *candidate=constantNativeBody(*copy)) {
     auto *a=dyn_cast_or_null<ConstantInt>(ret->getReturnValue());
     auto *b=dyn_cast_or_null<ConstantInt>(candidate->getReturnValue());
-    equal=(!a&&!b)||(a&&b&&a->getValue()==b->getValue());
+    equal=(!ret->getReturnValue()&&!candidate->getReturnValue())||(a&&b&&a->getValue()==b->getValue());
    }
   }
  }

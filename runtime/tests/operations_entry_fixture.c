@@ -96,7 +96,11 @@ BODY v_returned_method v_ops_make_callback(void)
 #else
 #define STEP_BODY BODY
 #endif
-#ifdef V_OPS_PRIVATE_CHAIN
+#ifdef V_OPS_CONSTANT_RESULT
+BODY long v_ops_constant_result(void) { return ORIGINAL_STEP; }
+__attribute__((__noinline__)) __visible long v_ops_step(long value)
+{ return value+v_ops_constant_result(); }
+#elif defined(V_OPS_PRIVATE_CHAIN)
 static __attribute__((__noinline__)) long v_ops_private(long unused,long value)
 #ifdef V_OPS_SELECTED_SOURCE
 { return value + unused + ORIGINAL_STEP; }

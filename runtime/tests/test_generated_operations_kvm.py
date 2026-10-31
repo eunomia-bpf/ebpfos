@@ -42,9 +42,9 @@ exit "$rc"
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'ambiguous_holders', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
+@pytest.mark.parametrize('mode', ['objects', 'linux_work_view', 'linux_work', 'section_storage', 'ambiguous_holders', 'storage_identity', 'function_views', 'independent_functions', 'private_holders', 'private_callers', 'constant_results', 'table', 'mapping', 'writable_mapping', 'image', 'dynamic', 'deferred', 'initializers', 'initializer_views', 'syscall_table_views', 'inherited_table_views', 'inherited_function_views', 'caller_views', 'syscall_holders', 'module_rules', 'bindings', 'callbacks', 'contexts', 'prototypes', 'unions', 'nulls', 'preparation'])
 def test_generated_operations(request,tmp_path,mode):
-    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'ambiguous_holders':'RT_AMBIGUOUS_HOLDER_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
+    variable = {'objects':'RT_GENERATED_OPERATIONS_INPUTS', 'linux_work':'RT_LINUX_WORK_INPUTS', 'linux_work_view':'RT_LINUX_WORK_VIEW_INPUTS', 'section_storage':'RT_SECTION_STORAGE_INPUTS', 'ambiguous_holders':'RT_AMBIGUOUS_HOLDER_INPUTS', 'storage_identity':'RT_STORAGE_IDENTITY_INPUTS', 'function_views':'RT_FUNCTION_VIEW_INPUTS', 'independent_functions':'RT_INDEPENDENT_FUNCTION_INPUTS', 'private_holders':'RT_PRIVATE_HOLDER_INPUTS', 'private_callers':'RT_PRIVATE_CALLER_INPUTS', 'constant_results':'RT_CONSTANT_RESULT_INPUTS', 'image':'RT_IMAGE_OPERATIONS_INPUTS', 'dynamic':'RT_DYNAMIC_OPERATIONS_INPUTS', 'deferred':'RT_DEFERRED_OPERATIONS_INPUTS', 'initializers':'RT_INITIALIZER_OPERATIONS_INPUTS', 'initializer_views':'RT_INITIALIZER_VIEW_INPUTS', 'syscall_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_table_views':'RT_INITIALIZER_VIEW_INPUTS', 'inherited_function_views':'RT_INITIALIZER_VIEW_INPUTS', 'caller_views':'RT_CALLER_VIEW_INPUTS', 'syscall_holders':'RT_SYSCALL_HOLDER_INPUTS', 'writable_mapping':'RT_WRITABLE_OPERATIONS_INPUTS', 'module_rules':'RT_MODULE_RULE_INPUTS', 'bindings':'RT_BINDING_OPERATIONS_INPUTS', 'callbacks':'RT_CALLBACK_OPERATIONS_INPUTS', 'contexts':'RT_CONTEXT_OPERATIONS_INPUTS', 'prototypes':'RT_PROTOTYPE_OPERATIONS_INPUTS', 'unions':'RT_UNION_OPERATIONS_INPUTS', 'nulls':'RT_NULL_OPERATIONS_INPUTS', 'preparation':'RT_PREPARATION_OPERATIONS_INPUTS'}.get(mode, 'RT_TABLE_ONLY_OPERATIONS_INPUTS')
     supplied=os.environ.get(variable)
     if not supplied:pytest.skip('set '+variable)
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -73,6 +73,17 @@ def test_generated_operations(request,tmp_path,mode):
             assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
         else:
             assert holder['id']=='operations:v_ops_callbacks' and holder['entry_bindings']==[]
+        mode='image'
+    constant_results=mode=='constant_results'
+    if constant_results:
+        catalog=json.loads((inputs/'catalog.json').read_text())
+        entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_constant_result')
+        assert entry['entry_kind']=='ftrace' and not entry.get('private_to_holders',False)
+        member=next(f for f in catalog['functions'] if f['function']=='v_ops_constant_result')
+        assert 'v_ops_step' in member['native_copies']
+        holder=next(c for c in catalog['components'] if c['id']=='function:v_ops_step')
+        assert set(holder['members'])=={'v_ops_constant_result','v_ops_step'}
+        assert holder['entry_bindings']==[dict(function='v_ops_step',target='v_ops_step')]
         mode='image'
     selected_values=inputs/'selected-values.json'
     selected_step,selected_other=(map(int,json.loads(selected_values.read_text()))
@@ -141,7 +152,7 @@ def test_generated_operations(request,tmp_path,mode):
         files['renamed-step.o']=inputs/'renamed-step.o'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
-        for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
+        for directory in (['image'] if constant_results else ['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
 
@@ -239,6 +250,10 @@ done
     if mode=='nulls':
         command=command.replace('for attempt in bad-image conflict-image;', 'for attempt in bad-image conflict-image unmarked-image wrong-source-image;')
         command='export RT_NULL_METHODS=1\n'+command
+    if constant_results:
+        command=command[:command.index('for attempt in bad-image conflict-image;')]+'''echo "$native_rc" > /output/native.rc
+echo "$restored_rc" > /output/restored.rc
+'''
     if private_callers:command='export RT_FUNCTION_VIEW_CONTROLS=1\n'+command
     elif private_holders:command='export RT_PRIVATE_HOLDER_CONTROLS=1\n'+command
     if preparation:command='export RT_PREPARE_ACTIVE_VIEW=1\n'+command
@@ -285,12 +300,28 @@ exit "$module_rc"
     if ambiguous_holders:launch=launch.replace('--section-storage','--section-image')
     if independent_functions:launch=launch.replace('--function-views','--independent-functions')
     launch=launch.replace('--observe 337 449 ',f'--observe {selected_step} {selected_other} ')
+    if constant_results:
+        launch='export RT_FUNCTION_VIEW_CONTROLS=1\n'+launch
+        launch=launch.replace('/image-link --module','/image-link --result /output/constant-result-image.json --module',1)
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
     guest(tmp_path,raw,image,files,launch,'run',memory_mib=2048,timeout_seconds=180,retire_staging=True,
           extra_qemu_args=('-cpu','host,pcid=off,la57=off') if data_mapping else (),
           kernel_args='pti=off mitigations=off' if data_mapping else '')
     def read(name):return gzip.decompress((raw/'run'/(name+'.gz')).read_bytes()).decode()
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
+    if constant_results:
+        for phase in ['native','selected','restored']:
+            checks=list(csv.DictReader(io.StringIO(read(phase+'-checks.csv'))))
+            assert checks and all(c['passed']=='1' for c in checks)
+            assert {'function_stock_entry','function_direct_call','function_observed_mapping',
+                    'function_observed_native_bytes','original_table_address'} <= {c['check'] for c in checks}
+        for phase in ['native','restored']:assert read(phase+'.rc').strip()=='0'
+        assert f'observed,{selected_step},{selected_other}\n' in read('controller.stdout')
+        receipt=json.loads(read('constant-result-image.json'))
+        assert {'v_ops_constant_result','v_ops_step'}=={r['function'] for r in receipt['functions']}
+        assert all(r['tier']=='verified' and all(c['load']['publication']['published'] and
+                   c['load']['publication']['restored'] for c in r['copies']) for r in receipt['functions'])
+        return
     if mode in ('linux_work','linux_work_view'):
         for phase in (('native','selected','restored','peer') if mode=='linux_work_view' else ('native','selected','restored')):
             if phase not in ('selected','peer'):assert read(phase+'.rc').strip()=='0',read(phase+'.stderr')

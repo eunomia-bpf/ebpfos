@@ -11,6 +11,95 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.parametrize("shared_header",[False,True])
+@pytest.mark.parametrize("result",["pointer","scalar"])
+@pytest.mark.parametrize("via_bridge",[False,True])
+def test_native_constant_results_republish_their_callers(tmp_path,shared_header,result,via_bridge):
+    objtool=os.environ.get('RT_NATIVE_OBJTOOL')
+    if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')
+    factory = ('typedef long (*method)(long);\n'
+               'static __attribute__((noinline,optnone)) long original(long x) {return x+7;}\n'
+               'static __attribute__((noinline,optnone)) long selected(long x) {return x+307;}\n'
+               '__attribute__((noinline,optnone)) FACTORY method factory(void) {return original;}\n'
+               if result=='pointer' else
+               '__attribute__((noinline,optnone)) FACTORY long factory(void) {return 7;}\n')
+    units=[];objects=[];records=[]
+    header=tmp_path/'factory.h';header.write_text(factory)
+    for name in (['left','right'] if shared_header else ['left']):
+        source=tmp_path/(name+'.c')
+        header.write_text(factory)
+        bridge=('static __attribute__((noinline,optnone)) '+
+                ('method' if result=='pointer' else 'long')+
+                ' bridge(void) {return factory();}\n') if via_bridge else ''
+        source.write_text(('#define FACTORY static\n#include "factory.h"\n' if shared_header else
+                           factory.replace('FACTORY',''))+bridge+
+                          'static long saved;\n__attribute__((noinline)) long '+name+
+                          '(long x) {saved=(long)'+('bridge()' if via_bridge else 'factory()')+';return '+
+                          ('((method)saved)(x);}' if result=='pointer' else 'saved+x;}')+'\n')
+        native=tmp_path/(name+'.o');original=tmp_path/(name+'-original.bc')
+        record=tmp_path/(name+'.yaml');record.write_text('')
+        # Preserve the Native compiler input before optimization; the Native
+        # caller keeps a call but embeds the old result even with optnone.
+        subprocess.run(['clang-18','-O2','-g','-fno-pie','-emit-llvm','-Xclang',
+                        '-disable-llvm-passes','-c',source,'-o',original],check=True)
+        subprocess.run(['clang-18','-O2','-g','-fno-pie','-pg','-mfentry',
+                        '-c',source,'-o',native],check=True)
+        subprocess.run([objtool,'--mcount',native],check=True)
+        body=source.read_text()
+        replacement=factory.replace('return original;','return selected;').replace('return 7;','return 307;')
+        if shared_header:header.write_text(replacement)
+        else:source.write_text(body.replace('return original;','return selected;').replace('return 7;','return 307;'))
+        unit=tmp_path/(name+'.bc')
+        subprocess.run(['clang-18','-O2','-g','-emit-llvm','-Xclang','-disable-llvm-passes',
+                        '-c',source,'-o',unit],check=True)
+        units.append(unit);objects.append(native);records.extend([record,'--inline-input',record,original])
+    stub=tmp_path/'entry.c';stub.write_text('void __fentry__(void) {}\n')
+    subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
+    subprocess.run(['ld.lld','-e','left',*objects,tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
+    subprocess.run(['llvm-link-18',*units,'-o',tmp_path/'source.bc'],check=True)
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components',*records]))
+    components={row['id']:row for row in catalog['components']}
+    factories=[row for row in catalog['functions'] if row['source_name']=='factory']
+    for name in (['left','right'] if shared_header else ['left']):
+        row=next(row for row in factories if any(Path(d['unit']).name==name+'.c'
+                 for d in row['native_definition_sources']))
+        assert name in row['native_copies']
+        assert ({'left','right'}-{name}).isdisjoint(row['native_copies'])
+        assert row['function'] in components['function:'+name]['members']
+        assert components['function:'+name]['entry_bindings']==[dict(function=name,target=name)]
+    if not shared_header:
+        assert components['function:factory']['entry_bindings']==[dict(function='factory',target='factory')]
+
+
+def test_erased_constant_body_keeps_its_native_result_holder(tmp_path):
+    objtool=os.environ.get('RT_NATIVE_OBJTOOL')
+    if not objtool:pytest.skip('set RT_NATIVE_OBJTOOL to the configured Linux objtool')
+    source=tmp_path/'erased.c'
+    source.write_text('static __attribute__((noinline)) long factory(void) {return 7;}\n'
+                      '__attribute__((noinline)) long left(long x) {return factory()+x;}\n')
+    subprocess.run(['clang-18','-O2','-g','-fno-pie','-emit-llvm','-Xclang',
+                    '-disable-llvm-passes','-c',source,'-o',tmp_path/'original.bc'],check=True)
+    subprocess.run(['clang-18','-O2','-g','-fno-pie','-pg','-mfentry',
+                    '-c',source,'-o',tmp_path/'native.o'],check=True)
+    subprocess.run([objtool,'--mcount',tmp_path/'native.o'],check=True)
+    stub=tmp_path/'entry.c';stub.write_text('void __fentry__(void) {}\n')
+    subprocess.run(['clang-18','-c',stub,'-o',tmp_path/'entry.o'],check=True)
+    subprocess.run(['ld.lld','-e','left',tmp_path/'native.o',tmp_path/'entry.o','-o',tmp_path/'native'],check=True)
+    source.write_text(source.read_text().replace('return 7;','return 307;'))
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    assert 'factory' not in subprocess.check_output(['llvm-nm-18',tmp_path/'source.bc'],text=True)
+    records=tmp_path/'records.yaml';records.write_text('')
+    catalog=json.loads(subprocess.check_output([os.environ['RT_LINK_UNITS_READER'],
+        tmp_path/'source.bc',tmp_path/'native','--components',records,
+        '--inline-input',records,tmp_path/'original.bc']))
+    factory=next(f for f in catalog['functions'] if f['source_name']=='factory')
+    assert factory['origin']=='compiler_result_copy'
+    assert factory['native_definitions']==[] and factory['native_copies']==['left']
+    holder=next(c for c in catalog['components'] if c['id']=='function:left')
+    assert factory['function'] in holder['source_functions']
+
+
+@pytest.mark.parametrize("shared_header",[False,True])
 @pytest.mark.parametrize("promoted",[False,True])
 def test_ambiguous_native_names_stay_in_distinct_holders(tmp_path,shared_header,promoted):
     units=[];objects=[]

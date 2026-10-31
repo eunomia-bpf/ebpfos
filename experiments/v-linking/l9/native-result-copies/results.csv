@@ -1,0 +1,8 @@
+check,verdict,seconds,evidence
+old-reader-callback-result,missing-caller,0.3,results/autobind-l9/native-dependencies/before-unit.log
+caller-and-header-units,pass,2.75,results/autobind-l9/native-dependencies/unit-transitive.log
+erased-source-body,pass,0.33,results/autobind-l9/native-dependencies/erased-unit-final.log
+function-mapping-and-rollback,pass,9.27,results/autobind-l9/native-dependencies/final-kvm.log
+current-direct-entry-producer,trusted-loaded-publication-EPROTOTYPE,7.18,results/autobind-l9/native-dependencies/function-kvm.log
+table-publication,missing-module-BTF-storage,7.18,results/autobind-l9/native-dependencies/current-loader-kvm.log
+central-minimal-component-regression,pass,29.95,results/autobind-l9/native-dependencies/minimal-regression.log

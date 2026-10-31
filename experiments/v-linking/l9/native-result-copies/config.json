@@ -1,0 +1,17 @@
+{
+  "kernel": "/workspaces/link-inputs/native-return-lifetime/bzImage",
+  "kernel_scope": "retained prepared Linux 7.1.8 #62; not clean current HEAD",
+  "compiler": "Ubuntu Clang/LLD 18.1.3",
+  "encoder": "patched pahole v1.31 at /workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "inputs": "/workspaces/link-inputs/native-dependencies",
+  "build": "/workspaces/link-inputs/build",
+  "raw": "results/autobind-l9/native-dependencies",
+  "publication": "function-entry kernel mapping; optional table publication unselected",
+  "producer": "retained /workspaces/link-inputs/reader-inputs/image.py plus batch-driver-integer-initializers",
+  "reader_command": "reader-command.json",
+  "source_commands": "source-commands.json",
+  "module_command": "module-command.json",
+  "loader_command": "loader-command.json",
+  "kvm_command": "RT_CONSTANT_RESULT_INPUTS=/workspaces/link-inputs/native-dependencies /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]' --kernel-image=/workspaces/link-inputs/native-return-lifetime/bzImage --guest-results=results/autobind-l9/native-dependencies/final-kvm",
+  "status": "focused copied-result holder mechanism; L9 open"
+}

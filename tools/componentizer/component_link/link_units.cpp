@@ -2,6 +2,7 @@
 // Source declarations and their surviving native copies, without BPF admission.
 #include "native_entry_slots.h"
 #include "../native_set/native_alias.h"
+#include "../native_set/native_constant_entry.h"
 #include "../native_set/source_static_variables.h"
 #include "../plan/asm_module_symbols.h"
 #include <llvm/DebugInfo/DWARF/DWARFContext.h>
@@ -41,6 +42,10 @@ static Source source(const DISubprogram *scope) {
  if (!scope || !scope->getFile()) return {};
  return {path(scope->getFile()->getDirectory(),scope->getFile()->getFilename()),
   scope->getLine(),scope->getName().str()};
+}
+static std::string sourceUnitPath(const DISubprogram *scope) {
+ auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
+ return file?path(file->getDirectory(),file->getFilename()):std::string{};
 }
 static Source source(DWARFDie die) {
  // decl_file indexes belong to the declaration's CU, not the inline DIE's
@@ -319,13 +324,20 @@ int main(int argc,char **argv) {
   if(known(result))namedDeclarations[argument.Val.str()].insert(result);
   return result;
  };
+ // Original compiler inputs also retain calls whose result the optimizer
+ // copied into their callers. Keep their configured units: equal header
+ // declarations can denote different private bodies in different C units.
+ using Origin=std::pair<Source,std::string>;
+ std::map<Origin,std::set<Origin>> inputInto;
+ std::set<Origin> fixedResults;
+ std::map<std::string,std::set<Origin>> inputOrigins;
  std::map<Source,std::set<Source>> inlinedInto;
  std::set<Source> recordNodes;
  std::map<Source,std::set<std::string>> weakInputDefinitions;
  std::set<Source> otherInputDefinitions;
  uint64_t inputModules=0;
  for(auto &record:recordPaths){
-  inputDeclarations.clear();
+  inputDeclarations.clear();inputOrigins.clear();
   for(auto &input:recordInputs[record]) {
    LLVMContext inputContext;SMDiagnostic inputDiagnostic;
    auto inputModule=parseIRFile(input,inputDiagnostic,inputContext);
@@ -334,12 +346,27 @@ int main(int argc,char **argv) {
     Source declaration=source(function.getSubprogram());
     if(known(declaration)) {
      inputDeclarations[function.getName().str()].insert(declaration);
+     auto unit=sourceUnitPath(function.getSubprogram());
+     if(!unit.empty())inputOrigins[function.getName().str()].insert({declaration,unit});
      // WeakAny definitions cannot be inlined as exact definitions before
      // link resolution. Address-taking can retain a separate body identity;
      // conservatively leave those definitions unresolved.
      if(function.hasWeakAnyLinkage()&&!function.hasAddressTaken())
       weakInputDefinitions[declaration].insert(function.getName().str());
      else otherInputDefinitions.insert(declaration);
+    }
+   }
+   for(auto &caller:*inputModule)if(!caller.isDeclaration()) {
+    Origin parent{source(caller.getSubprogram()),sourceUnitPath(caller.getSubprogram())};
+    if(!known(parent.first)||parent.second.empty())continue;
+    for(auto &instruction:instructions(caller))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+     auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+     if(!callee||callee->isDeclaration())continue;
+     Origin child{source(callee->getSubprogram()),sourceUnitPath(callee->getSubprogram())};
+     if(!known(child.first)||child.second.empty())continue;
+     inputInto[child].insert(parent);
+     auto *ret=callee->hasExactDefinition()?ebpfos::native_set::constantNativeBody(*callee):nullptr;
+     if(ret&&ret->getReturnValue())fixedResults.insert(child);
     }
    }
    ++inputModules;
@@ -369,6 +396,9 @@ int main(int argc,char **argv) {
    }
    Source child=recordSource(*callee),parent=recordSource(*caller);
    inlinedInto[child].insert(parent);++inlineRecords;
+   const auto &children=inputOrigins[callee->Val.str()],&parents=inputOrigins[caller->Val.str()];
+   if(children.size()==1&&parents.size()==1&&children.begin()->first==child&&parents.begin()->first==parent)
+    inputInto[*children.begin()].insert(*parents.begin());
    recordNodes.insert(child);recordNodes.insert(parent);
   }
  }
@@ -432,6 +462,26 @@ int main(int argc,char **argv) {
    if(current!=key)recordUnknownAdditions[key]+=recordUnresolved[current];
    auto i=inlinedInto.find(current);
    if(i!=inlinedInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
+  }
+ }
+ // Walk caller and inline ownership transitively for fixed-result copies. A
+ // call can survive while its result does not; DWARF then has no inline DIE.
+ // Include ancestors conservatively: propagation can pass through a caller
+ // whose original body did not itself return a constant. Only the actual
+ // input's unit may contribute physical owners. Recorded
+ // inlining edges carry copies into another unit without matching names.
+ std::map<Origin,std::set<Owner>> resultCopies;
+ std::map<Source,std::set<Origin>> resultOrigins;
+ for(auto &key:fixedResults) {
+  resultOrigins[key.first].insert(key);copies.try_emplace(key.first);
+  std::set<Origin> visited;std::vector<Origin> pending{key};
+  while(!pending.empty()) {
+   auto current=std::move(pending.back());pending.pop_back();
+   if(!visited.insert(current).second)continue;
+   for(auto &owner:copySources[current.first])if(std::get<1>(owner)==current.second)
+    resultCopies[key].insert(owner);
+   auto i=inputInto.find(current);
+   if(i!=inputInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
   }
  }
  for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
@@ -535,6 +585,10 @@ int main(int argc,char **argv) {
    for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner)))defined.erase(std::get<0>(owner));
    for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner)))copied.erase(std::get<0>(owner));
   }
+  auto *body=module->getFunction(name);
+  for(auto &owner:resultCopies[{key,sourceUnitPath(body?body->getSubprogram():nullptr)}]) {
+   copied.insert(std::get<0>(owner));scopedCopies.insert(owner);
+  }
   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
    {"origin","llvm_definition"},
@@ -548,16 +602,20 @@ int main(int argc,char **argv) {
  // Their final DWARF ranges still identify every surviving containing body.
  // Keep source-qualified selectors so equal names in different declarations
  // cannot silently select one another. The fixed LLVM census stays separate.
- for(auto &[key,owners]:copies)if(known(key)&&(!owners.empty()||unresolved[key])&&!represented.count(key)){
+ for(auto &[key,owners]:copies)if(known(key)&&(!owners.empty()||unresolved[key]||resultOrigins.count(key))&&!represented.count(key)){
   std::string selector="source:"+std::get<0>(key)+":"+
    std::to_string(std::get<1>(key))+":"+std::get<2>(key);
+  auto copied=owners;auto scopedCopies=copySources[key];
+  for(auto &origin:resultOrigins[key])for(auto &owner:resultCopies[origin]) {
+   copied.insert(std::get<0>(owner));scopedCopies.insert(owner);
+  }
   functions.push_back(json::Object{{"function",selector},{"file",std::get<0>(key)},
    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
-   {"origin",definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
+   {"origin",owners.empty()?"compiler_result_copy":definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
    {"unresolved_native_ranges",int64_t(unresolved[key])},
    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(definitions[key])},{"native_copies",strings(owners)},
-   {"native_copy_sources",ownerSources(copySources[key])},
+   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copied)},
+   {"native_copy_sources",ownerSources(scopedCopies)},
    {"native_definition_sources",ownerSources(definitionSources[key])}});
  }
  json::Object catalog;
