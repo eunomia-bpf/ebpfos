@@ -775,6 +775,12 @@
     "compile_checkpoint": "results/section/matched-source-active.json",
     "raw_section_kvm": "results/section/matched-raw-section-kvm",
     "definition_btf_unit": "results/section/matched-definition-btf-unit.log",
-    "host_export_retirement": "results/section/superseded-host-export-retirement.log"
+    "host_export_retirement": "results/section/superseded-host-export-retirement.log",
+    "assembly_export": {
+      "prepared": "/var/tmp/section-matched-assembly-prepared",
+      "output": "/workspaces/SECTION-inputs/matched-assembly-exports",
+      "raw": "results/section/matched-assembly-export",
+      "status": "Real KVM export completed without transport errors. Original unsupported native register entries retain their actual JIT verdict."
+    }
   }
 }
