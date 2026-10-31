@@ -491,7 +491,7 @@ static void storage_identity(void)
  profile_event("/sys/kernel/tracing/kprobe_events","-:l9_kernel\n");
  profile_event("/sys/kernel/tracing/uprobe_events","-:l9_user\n");
 }
-static void function_views(void)
+static void function_views(int scoped)
 {
  check("function_controls",!setenv("RT_FUNCTION_VIEW_CONTROLS","1",1));
  const char *paths[]={"/sys/fs/cgroup/function-first","/sys/fs/cgroup/function-second"};
@@ -510,6 +510,7 @@ static void function_views(void)
  check("function_btf_entries",id>0&&query>0);
  check("function_cgroup_mount",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
  struct stat groups[2];
+ int tables[2];
  struct bpf_kernel_rule_function targets[2];
  struct bpf_kernel_rule_version choices[2]={};
  for(unsigned i=0;i<2;++i) {
@@ -520,12 +521,20 @@ static void function_views(void)
   targets[i]=(struct bpf_kernel_rule_function){.btf_obj_fd=source,.btf_id=id,.prog_fd=program};
   choices[i]=(struct bpf_kernel_rule_version){.function_count=1,.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
    .function_btf_ids=(uintptr_t)&targets[i]};
+  if(scoped) {
+   tables[i]=rt_component_version_table_fd(versions[i],0);check("function_scope_table",tables[i]>=0);
+   choices[i].operations_count=1;choices[i].operations_fds=(uintptr_t)&tables[i];
+  }
  }
  int original=object();observe("function_native",original,37,49);
  check("function_stock_entry",ioctl(original,0x403,0)==1);
  check("function_original_mapping",ioctl(original,0x413,0)==0);
  group("/sys/fs/cgroup/function-first/cgroup.procs");
- int link=-1,previous=-1;
+ int link=-1,previous=-1,scoped_links[2]={-1,-1},scoped_programs[2]={-1,-1},scopes[2]={-1,-1};
+ if(scoped)for(unsigned i=0;i<2;++i) {
+  scopes[i]=open(paths[i],O_RDONLY|O_DIRECTORY);check("function_scope_fd",scopes[i]>=0);
+ }
+ if(scoped)check("function_descendant_group",!mkdir("/sys/fs/cgroup/function-first/child",0755));
  for(unsigned phase=0;phase<2;++phase) {
   struct bpf_insn policy[]={
    {.code=BPF_ALU64|BPF_MOV|BPF_X,.dst_reg=BPF_REG_6,.src_reg=BPF_REG_1},
@@ -543,16 +552,46 @@ static void function_views(void)
    {.code=BPF_JMP|BPF_EXIT},
   };
   char log[65536]={};
+  if(scoped) {
+   for(unsigned i=0;i<2;++i) {
+    struct bpf_insn constant[]={
+     {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=(i^phase)+1},
+     {.code=BPF_JMP|BPF_EXIT},
+    };
+    int program=rt_kernel_rule_load(constant,2,log,sizeof(log),"scoped_functions");
+    if(program<0)fprintf(stderr,"%s",log);
+    check("function_scope_policy_verified",program>=0);
+    if(!phase) {
+     scoped_links[i]=rt_kernel_rule_link(program,choices,2,scopes[i]);
+     check("function_independent_scope",scoped_links[i]>=0);
+    } else {
+     check("function_scope_policy_update",!rt_kernel_rule_update(scoped_links[i],program,scoped_programs[i]));
+     close(scoped_programs[i]);
+    }
+    scoped_programs[i]=program;
+   }
+   if(!phase) {
+    int ancestor=open("/sys/fs/cgroup",O_RDONLY|O_DIRECTORY);check("function_ancestor_scope",ancestor>=0);
+    errno=0;check("function_same_scope_conflict",rt_kernel_rule_link(scoped_programs[0],choices,2,scopes[0])<0&&errno==EBUSY);
+    errno=0;check("function_ancestor_scope_conflict",rt_kernel_rule_link(scoped_programs[0],choices,2,ancestor)<0&&errno==EBUSY);
+    errno=0;check("function_global_scope_conflict",rt_kernel_rule_link(scoped_programs[0],choices,2,0)<0&&errno==EBUSY);
+    int invalid=open("/dev/null",O_RDONLY);check("function_bad_scope_fd",invalid>=0);
+    errno=0;check("function_bad_scope_refused",rt_kernel_rule_link(scoped_programs[0],choices,2,invalid)<0);
+    close(invalid);close(ancestor);
+    for(unsigned i=0;i<2;++i)close(scopes[i]);
+   }
+  } else {
   int program=rt_kernel_rule_load(policy,sizeof(policy)/sizeof(policy[0]),log,sizeof(log),"function_views");
   if(program<0)fprintf(stderr,"%s",log);
   check("function_policy_verified",program>=0);
   if(!phase) {
-   link=rt_kernel_rule_link(program,choices,2);check("function_publication",link>=0);
-   for(unsigned i=0;i<2;++i)rt_component_version_close(versions[i]);
+   link=rt_kernel_rule_link(program,choices,2, 0);check("function_publication",link>=0);
   } else {
    check("function_policy_update",!rt_kernel_rule_update(link,program,previous));close(previous);
   }
   previous=program;
+  }
+  if(!phase)for(unsigned i=0;i<2;++i)rt_component_version_close(versions[i]);
   observe(phase?"function_updated_first":"function_first_view",original,phase?3337:337,49);
   check("function_private_mapping",ioctl(original,0x413,0)==1);
   check("function_original_bytes",ioctl(original,0x414,0)==1);
@@ -566,8 +605,30 @@ static void function_views(void)
    fclose(checks);_exit(0);
   }
   int status;check("function_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  if(scoped) {
+   const char *move[]={"/sys/fs/cgroup/cgroup.procs","/sys/fs/cgroup/function-first/child/cgroup.procs"};
+   for(unsigned i=0;i<2;++i) {
+    fflush(checks);peer=fork();check("function_scope_child",peer>=0);
+    if(!peer) {
+     group(move[i]);
+     observe(i?"function_descendant_selected":"function_scope_outside_native",original,i?(phase?3337:337):37,49);
+     fclose(checks);_exit(0);
+    }
+    check("function_scope_child_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+   }
+  }
  }
- check("function_detach",!bpf_link_detach(link));close(link);close(previous);
+ if(scoped) {
+  check("function_first_scope_detach",!bpf_link_detach(scoped_links[0]));close(scoped_links[0]);close(scoped_programs[0]);
+  observe("function_first_scope_native",original,37,49);
+  fflush(checks);pid_t peer=fork();check("function_remaining_peer",peer>=0);
+  if(!peer) {
+   group("/sys/fs/cgroup/function-second/cgroup.procs");observe("function_remaining_scope",original,337,49);
+   fclose(checks);_exit(0);
+  }
+  int status;check("function_remaining_peer_exit",waitpid(peer,&status,0)==peer&&WIFEXITED(status)&&!WEXITSTATUS(status));
+  check("function_last_scope_detach",!bpf_link_detach(scoped_links[1]));close(scoped_links[1]);close(scoped_programs[1]);
+ } else {check("function_detach",!bpf_link_detach(link));close(link);close(previous);}
  observe("function_restored",original,37,49);
  check("function_mapping_restored",ioctl(original,0x413,0)==0);
  check("function_bytes_restored",ioctl(original,0x414,0)==1);
@@ -601,7 +662,8 @@ int main(int argc,char **argv) {
  FILE *dev=fopen("/sys/class/misc/v-operations/dev","r");unsigned major,minor;
  check("device_metadata",!!dev);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor)==2);fclose(dev);
  check("device",!mknod("/dev/v-operations",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST);
- if(argc==2&&!strcmp(argv[1],"--function-views")) {function_views();fclose(checks);return 0;}
+ if(argc==2&&!strcmp(argv[1],"--independent-functions")) {function_views(1);fclose(checks);return 0;}
+ if(argc==2&&!strcmp(argv[1],"--function-views")) {function_views(0);fclose(checks);return 0;}
  if(argc==2&&!strcmp(argv[1],"--profile-observe")) {
   check("image_profiles_selected",profile_read("kprobe_profile")==-EACCES&&profile_read("uprobe_profile")==-EACCES);
   pid_t peer=fork();check("image_profile_peer",peer>=0);
@@ -679,7 +741,7 @@ int main(int argc,char **argv) {
         targets[0][1].prog_fd==targets[1][1].prog_fd);
   struct bpf_kernel_rule_version duplicate={.function_count=3,
    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets[0]};
-  errno=0;int conflict=rt_cgroup_rule_create(groups[1],&duplicate,1,NULL,0);
+  errno=0;int conflict=rt_cgroup_rule_create(groups[0],&duplicate,1,NULL,0);
   check("same_native_address_conflicts",conflict<0&&errno==EBUSY);
   for(unsigned m=0;m<2;++m) {
    check("module_rule_detach",!bpf_link_detach(links[m]));close(links[m]);

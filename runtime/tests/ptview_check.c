@@ -218,7 +218,7 @@ static int prepare_choice(uint64_t cgroup)
  uint32_t key = 0;uint64_t value = program;require("populate_table", bpf_map_update_elem(map, &key, &value, BPF_ANY), 0);
  int policy = rule(cgroup);require("verified_rule", policy >= 0, 1);
  struct bpf_kernel_rule_version version = {.operations_count = 1, .operations_fds = (uintptr_t)&map};
- int link = rt_kernel_rule_link(policy, &version, 1);require("rule_link", link >= 0, 1);
+ int link = rt_kernel_rule_link(policy, &version, 1, 0);require("rule_link", link >= 0, 1);
  close(policy);close(map);close(program);close(btf);btf__free(types);btf__free(base);
  return link;
 }

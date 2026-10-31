@@ -39,6 +39,6 @@ int rt_cgroup_rule_create(int cgroup, const struct bpf_kernel_rule_version *vers
 {
  int program = rt_cgroup_rule_program(cgroup, 1, log, log_size), link, error;
  if (program < 0) return -1;
- link = rt_kernel_rule_link(program, versions, count);error = errno;
+ link = rt_kernel_rule_link(program, versions, count, cgroup);error = errno;
  close(program);errno = error;return link;
 }

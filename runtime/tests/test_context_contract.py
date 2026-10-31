@@ -20,8 +20,8 @@ static int publications;
 int rt_test_publications(void) { return publications; }
 int rt_entry_link_create(int b, const uint32_t *t, const int *p, uint32_t n)
 { (void)b;(void)t;(void)p;(void)n;publications++;return 42; }
-int rt_kernel_rule_link(int b, const struct bpf_kernel_rule_version *v, uint32_t n)
-{ (void)b;(void)v;(void)n;publications++;return 42; }
+int rt_kernel_rule_link(int b, const struct bpf_kernel_rule_version *v, uint32_t n, int cgroup)
+{ (void)b;(void)v;(void)n;(void)cgroup;publications++;return 42; }
 ''')
     subprocess.run(['clang-18', '-D__EXPORTED_HEADERS__', '-std=gnu11', '-shared', '-fPIC',
                     '-Wall', '-Wextra', '-Werror', '-I', ROOT / 'kernel/include/uapi',

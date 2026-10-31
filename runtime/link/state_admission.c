@@ -30,5 +30,5 @@ int rt_kernel_rule_link_state(int program, const struct bpf_kernel_rule_version 
  struct rt_state_error *out)
 {
  if (rt_state_families(families, family_count, out)) return -1;
- return rt_kernel_rule_link(program, versions, count);
+ return rt_kernel_rule_link(program, versions, count, 0);
 }

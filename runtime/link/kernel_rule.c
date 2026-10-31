@@ -15,10 +15,11 @@ int rt_kernel_rule_load(const struct bpf_insn *insns, uint32_t count,
  if (name) strncpy(attr.prog_name, name, sizeof(attr.prog_name) - 1);
  return command(BPF_PROG_LOAD, &attr);
 }
-int rt_kernel_rule_link(int program, const struct bpf_kernel_rule_version *versions, uint32_t count)
+int rt_kernel_rule_link(int program, const struct bpf_kernel_rule_version *versions, uint32_t count, int cgroup)
 {
  union bpf_attr attr = {};
  attr.link_create.prog_fd = program;attr.link_create.attach_type = BPF_KERNEL_RULE;
+ attr.link_create.target_fd = cgroup;
  attr.link_create.kernel_rule.count = count;attr.link_create.kernel_rule.versions = (uintptr_t)versions;
  return command(BPF_LINK_CREATE, &attr);
 }

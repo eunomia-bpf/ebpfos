@@ -1,0 +1,9 @@
+control,result,evidence
+Actual scope overlap and cold-resolution functions,"pass; conflicting scopes retained, constant policies bounded",results/autobind-l9/rule-scopes/unit-scopes-final.log
+Context/state admission forwarding and C API callers,pass,results/autobind-l9/rule-scopes/unit-admission.log; caller-syntax.log
+Function-only independent scopes and existing function views,pass,results/autobind-l9/rule-scopes/function-only-kvm.log
+Independent composed function/table scopes,verified eBPF; distinct selections and direct calls pass,results/autobind-l9/rule-scopes/kvm/independent_functions/run/checks.csv.gz
+Outside task and descendant scope,outside Native; descendant selected; policy updates remain bounded,results/autobind-l9/rule-scopes/kvm/independent_functions/run/controller.stdout.gz
+"Same, ancestor, global or invalid-FD scope",conflicting or invalid scope rejected; existing rules intact,results/autobind-l9/rule-scopes/kvm/independent_functions/run/checks.csv.gz
+Independent detach and original bytes,Native restored for removed rule; peer stays selected; final rollback passes,results/autobind-l9/rule-scopes/kvm/independent_functions/run/checks.csv.gz
+Existing global function view and automatic image,pass,results/autobind-l9/rule-scopes/kvm/function_views/run/checks.csv.gz

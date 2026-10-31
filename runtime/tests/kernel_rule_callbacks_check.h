@@ -15,7 +15,7 @@ static void callback_checks(struct btf *types, int btf, int operations_map,
  struct bpf_kernel_rule_version version={.operations_count=2,.operations_fds=(uintptr_t)maps};
  char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());
  write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
- int link=rt_kernel_rule_link(cgroup_program,&version,1);check("callback_cgroup_rule",link>=0,1);
+ int link=rt_kernel_rule_link(cgroup_program,&version,1, 0);check("callback_cgroup_rule",link>=0,1);
  int fd=object();check("callback_cgroup_canary",ioctl(fd,L6_STEP,0),117);
  check("shared_slot_boundary",ioctl(fd,L6_SHARED_QUIESCENT,0),0);
  check("shared_slot_canary",ioctl(fd,L6_SHARED_STEP,0),117);
@@ -34,7 +34,7 @@ static void callback_checks(struct btf *types, int btf, int operations_map,
  check("callback_timer_rollback_capture",ioctl(fd,L6_TIMER_PREPARE,0),0);
  check("callback_work_rollback",ioctl(fd,L6_WORK_RUN,0),10);
  check("callback_timer_rollback",ioctl(fd,L6_TIMER_RUN,0),10);close(fd);
- link=rt_kernel_rule_link(sampling_program,&version,1);check("callback_sampling_rule",link>=0,1);
+ link=rt_kernel_rule_link(sampling_program,&version,1, 0);check("callback_sampling_rule",link>=0,1);
  int selected=-1;
  for(int i=0;i<1000;++i){fd=object();if(sampling_hash(ioctl(fd,L6_ID,0))%100==0){selected=fd;break;}close(fd);}
  check("callback_sample_found",selected>=0,1);
@@ -47,7 +47,7 @@ static void callback_checks(struct btf *types, int btf, int operations_map,
  for(int sampled=0;sampled<2;++sampled) {
   int source=sampled?sampling_program:cgroup_program;
   if(!sampled)write_text("/sys/fs/cgroup/canary/cgroup.procs",pid);
-  link=rt_kernel_rule_link(source,&version,1);check("cascade_rule",link>=0,1);
+  link=rt_kernel_rule_link(source,&version,1, 0);check("cascade_rule",link>=0,1);
   fd=-1;
   for(int attempt=0;attempt<1000;++attempt) {
    int candidate=object();

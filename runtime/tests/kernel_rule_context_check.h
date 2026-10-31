@@ -93,7 +93,7 @@ static void context_checks(struct btf *base, struct btf *types, int btf,
  struct bpf_kernel_rule_version version = *operations;
  version.function_count = 1;version.function_btf_ids = (uintptr_t)&syscall_id;
  version.function_prog_fds = (uintptr_t)&body;
- int link = rt_kernel_rule_link(program, &version, 1);
+ int link = rt_kernel_rule_link(program, &version, 1, 0);
  check("context_subtree_rule", link >= 0, 1);
  check("context_subtree_peer", syscall(SYS_getpgid, 0), native);
  check("context_subtree_root", context_query(&root, 'Q'), 100001);
@@ -103,7 +103,7 @@ static void context_checks(struct btf *base, struct btf *types, int btf,
  check("context_subtree_remove", bpf_link_detach(link), 0);close(link);
  check("context_subtree_async", context_query(&root, 'D'), 110);
  check("context_subtree_rollback", context_query(&grandchild, 'Q'), native);
- link = rt_kernel_rule_link(program, &version, 1);check("context_subtree_recreate", link >= 0, 1);
+ link = rt_kernel_rule_link(program, &version, 1, 0);check("context_subtree_recreate", link >= 0, 1);
  check("context_subtree_cached", context_query(&grandchild, 'Q'), 100001);
  uint64_t epoch = link_info(link).kernel_rule.epoch;
  context_stop(&root);

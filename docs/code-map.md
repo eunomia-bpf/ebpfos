@@ -2330,7 +2330,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | api.py | [runtime/link/api.py](../runtime/link/api.py) | Expose the component catalog, BPF component versions, links and staged native versions as one library. |
 | autobind.md | [runtime/link/autobind.md](../runtime/link/autobind.md) | Documentation: Automatic binding (L9, in progress) |
 | btf_slots.h | [runtime/link/btf_slots.h](../runtime/link/btf_slots.h) | Resolve BTF fields and callable providers from actual VAR allocations, including bounded flexible tails; retain storage coordinates, split-provider identity and inherited Core functions. |
-| cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Implement cgroup rule in link. |
+| cgroup_rule.c | [runtime/link/cgroup_rule.c](../runtime/link/cgroup_rule.c) | Load cgroup predicates and publish the rule with its enforced cgroup subtree scope. |
 | cgroup_rule.h | [runtime/link/cgroup_rule.h](../runtime/link/cgroup_rule.h) | A verified predicate over the operation's cgroup ancestry. The cgroup FD supplies a scalar context key; it is never a version attachment target. |
 | compatibility.py | [runtime/link/compatibility.py](../runtime/link/compatibility.py) | Compare source effects before publishing native or eBPF versions. |
 | compatibility_batch.py | [runtime/link/compatibility_batch.py](../runtime/link/compatibility_batch.py) | Complete source batches across translation units, using U's shared checker. |
@@ -2366,8 +2366,8 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | imports.py | [runtime/link/imports.py](../runtime/link/imports.py) | Select checked native declarations from scoped objects and load refusals. |
 | inline_inputs.py | [runtime/link/inline_inputs.py](../runtime/link/inline_inputs.py) | Recover inliner input modules from retained successful optimizer commands. |
 | inlining_records.py | [runtime/link/inlining_records.py](../runtime/link/inlining_records.py) | Retain LLVM inlining decisions at each native compilation stage. |
-| kernel_rule.c | [runtime/link/kernel_rule.c](../runtime/link/kernel_rule.c) | Implement kernel rule in link. |
-| kernel_rule.h | [runtime/link/kernel_rule.h](../runtime/link/kernel_rule.h) | The rule returns a prepared set ID: zero is empty, i selects versions[i-1]. |
+| kernel_rule.c | [runtime/link/kernel_rule.c](../runtime/link/kernel_rule.c) | Load verified rules, publish global or cgroup-scoped links and update their policies. |
+| kernel_rule.h | [runtime/link/kernel_rule.h](../runtime/link/kernel_rule.h) | Rule load/publication API, including an optional enforced cgroup FD scope. |
 | kernel_rule.md | [runtime/link/kernel_rule.md](../runtime/link/kernel_rule.md) | Documentation: Late-binding rule objects |
 | layout_callbacks.py | [runtime/link/layout_callbacks.py](../runtime/link/layout_callbacks.py) | Symbolic indirect-call effects, substituted separately at each source call. |
 | layout_flow.py | [runtime/link/layout_flow.py](../runtime/link/layout_flow.py) | Compose nominal source populations and opaque call users, without tier policy. |
@@ -2969,7 +2969,7 @@ Kbuild selects these objects through Kconfig and Makefile. function_entries.c ow
 | function_untrusted_address.h | [kernel/kernel/ebpfos/function_untrusted_address.h](../kernel/kernel/ebpfos/function_untrusted_address.h) | Native pointer bits can satisfy an independently verified, zero-extent untrusted void address. This grants no object, writable bytes or lifetime. Qualified addresses must retain their distinct address-space contract. |
 | invalid_opcode.c | [kernel/kernel/ebpfos/invalid_opcode.c](../kernel/kernel/ebpfos/invalid_opcode.c) | Exact terminal UD2. Linux's exception entry and handler are separate code. Returning BUG/WARN/CFI traps require their source tables and continuation. |
 | irq_restore_if.c | [kernel/kernel/ebpfos/irq_restore_if.c](../kernel/kernel/ebpfos/irq_restore_if.c) | Source local_irq_restore: enable IF only when the saved word had IF set. |
-| kernel_rule.c | [kernel/kernel/ebpfos/kernel_rule.c](../kernel/kernel/ebpfos/kernel_rule.c) | Resolve rules once and compose immutable binding-data and ordinary-function text views; normalize syscall aliases and preserve the Native control root. |
+| kernel_rule.c | [kernel/kernel/ebpfos/kernel_rule.c](../kernel/kernel/ebpfos/kernel_rule.c) | Resolve scoped rules once and compose binding-data/function views; allow shared targets in disjoint cgroup subtrees while preserving conflicting-scope exclusion. |
 | koperation.c | [kernel/kernel/ebpfos/koperation.c](../kernel/kernel/ebpfos/koperation.c) | Register the existing machine-instruction operations and their verifier contracts. |
 | koperation_atomic32.generated.h | [kernel/kernel/ebpfos/koperation_atomic32.generated.h](../kernel/kernel/ebpfos/koperation_atomic32.generated.h) | Generated koperation atomic32 definitions consumed by the kernel. |
 | koperation_atomic64.generated.h | [kernel/kernel/ebpfos/koperation_atomic64.generated.h](../kernel/kernel/ebpfos/koperation_atomic64.generated.h) | Generated koperation atomic64 definitions consumed by the kernel. |
@@ -3117,7 +3117,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | native_sequence_object.py | [runtime/tests/fixtures/native_sequence_object.py](../runtime/tests/fixtures/native_sequence_object.py) | Reproduce the small C6 wire-format fixture; no product code generation. |
 | native_sequence_x86.s | [runtime/tests/fixtures/native_sequence_x86.s](../runtime/tests/fixtures/native_sequence_x86.s) | Test input for fixtures: native sequence x86. |
 | generated_operations.bpf.c | [runtime/tests/generated_operations.bpf.c](../runtime/tests/generated_operations.bpf.c) | Implement generated operations BPF in tests. |
-| generated_operations_check.c | [runtime/tests/generated_operations_check.c](../runtime/tests/generated_operations_check.c) | Exercise generated tables, ordinary function views with distinct verified cgroup selections and policy updates, private Source callbacks and rollback; print deferred results without fork-buffer duplication. |
+| generated_operations_check.c | [runtime/tests/generated_operations_check.c](../runtime/tests/generated_operations_check.c) | Exercise generated tables, independent scoped function/table rules, policy updates, private Source callbacks and rollback; print deferred results without fork-buffer duplication. |
 | global_writes_check.c | [runtime/tests/global_writes_check.c](../runtime/tests/global_writes_check.c) | Implement global writes check in tests. |
 | global_writes_entry.bpf.c | [runtime/tests/global_writes_entry.bpf.c](../runtime/tests/global_writes_entry.bpf.c) | Implement global writes entry BPF in tests. |
 | group_epoch_fixture.h | [runtime/tests/group_epoch_fixture.h](../runtime/tests/group_epoch_fixture.h) | Test input for tests: group epoch fixture. |
@@ -3276,7 +3276,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_field_range_compiler_kvm.py | [runtime/tests/test_field_range_compiler_kvm.py](../runtime/tests/test_field_range_compiler_kvm.py) | Check whole-source range emission before adding its verifier consumer. |
 | test_field_range_kvm.py | [runtime/tests/test_field_range_kvm.py](../runtime/tests/test_field_range_kvm.py) | Check range reads and preservation at scalar, nested and opaque writes. |
 | test_field_range_native_kvm.py | [runtime/tests/test_field_range_native_kvm.py](../runtime/tests/test_field_range_native_kvm.py) | Use a production-emitted field fact on an actual native module object. |
-| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise table and ordinary-function views, private table/caller holders, policy updates and retained callbacks; check real tiers and unique observations without claiming queue-origin inheritance. |
+| test_generated_operations_kvm.py | [runtime/tests/test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) | Exercise independent cgroup function/table rules, private holders, policy updates and retained callbacks; check real tiers and unique observations without claiming queue-origin inheritance. |
 | test_global_scalar_layout.py | [runtime/tests/test_global_scalar_layout.py](../runtime/tests/test_global_scalar_layout.py) | Native byte stores cannot erase record field or pointer obligations. |
 | test_global_writes_kvm.py | [runtime/tests/test_global_writes_kvm.py](../runtime/tests/test_global_writes_kvm.py) | Verified source stores retain native storage, bounds and function authority. |
 | test_guest_consumers.py | [runtime/tests/test_guest_consumers.py](../runtime/tests/test_guest_consumers.py) | Exercise consumer completion after a guest exits before the first poll. |
@@ -3300,7 +3300,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_inlining_records.py | [runtime/tests/test_inlining_records.py](../runtime/tests/test_inlining_records.py) | Real Clang and opt inlining records retain the emitted bitcode bytes. |
 | test_instruction_budget_kvm.py | [runtime/tests/test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) | Verify and execute a bounded loop that exceeds the former work budget. |
 | test_kernel_bpf.py | [runtime/tests/test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) | Build the shared native subsystem controller; check syscall-error handling on the host and real map/program/JIT, verifier rejection and Unix descriptor operations through tools/kvm_guest. |
-| test_kernel_rule_kvm.py | [runtime/tests/test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) | Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim. |
+| test_kernel_rule_kvm.py | [runtime/tests/test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) | Focused rule decisions and NET_RX callbacks, plus actual scope/conflict/resolution host controls. |
 | test_kvm_guest.py | [runtime/tests/test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) | Host diagnostics for guest timeout, parent death, group cleanup and result transport. |
 | test_kvm_guest_kvm.py | [runtime/tests/test_kvm_guest_kvm.py](../runtime/tests/test_kvm_guest_kvm.py) | Scoped KVM lifecycle controls; reads an existing image in place. |
 | test_layout_callbacks_kvm.py | [runtime/tests/test_layout_callbacks_kvm.py](../runtime/tests/test_layout_callbacks_kvm.py) | Source-derived callback users publish together, preserving an unrelated type. |

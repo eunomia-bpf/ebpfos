@@ -96,9 +96,10 @@ Omit `module` for vmlinux targets. Use
 syscall selection. This now creates a verified cgroup-ancestry predicate and
 an ordinary rule link. Its version has no cgroup attachment. Move, fork, exec
 and policy changes rearm the task's first-use resolver at a syscall boundary.
-For child overrides, use one rule selecting among prepared sets; independent
-rules with overlapping syscall roots refuse. Cgroup predicates require
-vmlinux targets and no `module`. The returned `ComponentRuleLink.info()`
+For child overrides, use one rule selecting among prepared sets. Independent
+rules may share bindings in disjoint cgroup subtrees; equal or ancestor/descendant
+scopes with overlapping bindings refuse. Provider BTF scope is retained for
+vmlinux and module targets. The returned `ComponentRuleLink.info()`
 reports the policy program ID, epoch, prepared-set count and detach state.
 Its `update(program_fd, expected=old_program_fd)` changes the verified policy.
 The prepared version catalog stays immutable. Global `ComponentLink` objects
@@ -852,8 +853,9 @@ the other bindings. The kernel prepares an immutable combined selection and
 publishes it with any direct entry changes; existing objects retain the
 methods selected at creation. Two global owners of the same original table
 still refuse with EBUSY. The historical L3 cgroup composition is superseded
-by verified rule links. Disjoint rule targets compose; overlapping alternatives
-belong in one rule's prepared catalog, with the rule deciding which set to use.
+by verified rule links. Disjoint rule targets compose. Overlapping alternatives
+in scopes that can both match belong in one rule's prepared catalog; disjoint
+cgroup subtrees may select those bindings through independent enforced rules.
 There is no separate child-cgroup publisher.
 Disjoint table bindings do not establish source or shared-data compatibility.
 [Composition, migration and execution CSVs](../../experiments/v-linking/composition-20261028/analysis.md)

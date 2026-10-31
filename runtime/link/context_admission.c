@@ -10,5 +10,5 @@ int rt_kernel_rule_link_context(int program,const struct bpf_kernel_rule_version
  const struct rt_context_program *certificate,struct rt_context_error *error)
 {
  if(rt_context_check(certificate,error))return -1;
- return rt_kernel_rule_link(program,versions,count);
+ return rt_kernel_rule_link(program,versions,count, 0);
 }

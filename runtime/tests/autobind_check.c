@@ -257,10 +257,10 @@ static struct l9_rules install(uint64_t group, const struct l9_status *state)
  require("verified_rule", policy >= 0, 1);
  struct bpf_kernel_rule_version version = {.operations_count = 1, .operations_fds = (uintptr_t)maps,
   .function_count = data_only ? 0 : 1, .function_btf_ids = (uintptr_t)&entry_id, .function_prog_fds = (uintptr_t)&entry_program};
- rules.links[0] = rt_kernel_rule_link(policy, &version, 1);require("publish_rule", rules.links[0] >= 0, 1);
+ rules.links[0] = rt_kernel_rule_link(policy, &version, 1, 0);require("publish_rule", rules.links[0] >= 0, 1);
  version.operations_count = map_count - 1;version.operations_fds = (uintptr_t)(maps + 1);
  version.function_count = 0;
- rules.links[1] = rt_kernel_rule_link(policy, &version, 1);require("publish_composed_rule", rules.links[1] >= 0, 1);
+ rules.links[1] = rt_kernel_rule_link(policy, &version, 1, 0);require("publish_composed_rule", rules.links[1] >= 0, 1);
  if (entry_program >= 0) close(entry_program);
  close(policy);
 prepared:

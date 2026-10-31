@@ -120,9 +120,9 @@ int main(void)
  int cg_rule=rule(0,group.st_ino),sample_rule=rule(1,0);
  struct bpf_kernel_rule_version version={.operations_count=1,.operations_fds=(uintptr_t)&map};
  int original=object();check("native_result",ioctl(original,L6_STEP,0),17);
- int link=rt_kernel_rule_link(cg_rule,&version,1);check("create_rule",link>=0,1);
+ int link=rt_kernel_rule_link(cg_rule,&version,1, 0);check("create_rule",link>=0,1);
  uint64_t epoch=link_info(link).kernel_rule.epoch;
- check("same_table_rule_refused",rt_kernel_rule_link(sample_rule,&version,1),-1);
+ check("same_table_rule_refused",rt_kernel_rule_link(sample_rule,&version,1, 0),-1);
  check("same_table_rule_errno",errno,EBUSY);
  check("same_table_refusal_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
  int other_var=btf__find_by_name_kind(types,"l6_other_original",BTF_KIND_VAR);
@@ -130,7 +130,7 @@ int main(void)
  int other_map=rt_operations_map_create(btf,type,other_var,16,"l6_other");check("other_table_map",other_map>=0,1);
  check("populate_other_table",bpf_map_update_elem(other_map,&key,value,BPF_ANY),0);
  struct bpf_kernel_rule_version other_version={.operations_count=1,.operations_fds=(uintptr_t)&other_map};
- int other_rule=constant_rule(1),other_link=rt_kernel_rule_link(other_rule,&other_version,1);
+ int other_rule=constant_rule(1),other_link=rt_kernel_rule_link(other_rule,&other_version,1, 0);
  check("disjoint_table_rule",other_link>=0,1);
  int other_object=open("/dev/l6-rules",O_RDWR|O_APPEND);check("other_object",other_object>=0,1);
  check("disjoint_table_selected",ioctl(other_object,L6_STEP,0),117);
@@ -150,7 +150,7 @@ int main(void)
  FILE *external_output=fopen("/output/external-input-verifier.log","w");
  if(external_output){fputs(external_log,external_output);fclose(external_output);}
  check("external_program_verified",external>=0,1);
- check("external_rule_create_refused",rt_kernel_rule_link(external,&version,1),-1);
+ check("external_rule_create_refused",rt_kernel_rule_link(external,&version,1, 0),-1);
  check("external_create_errno",errno,EINVAL);
  check("external_rule_update_refused",rt_kernel_rule_update(link,external,cg_rule),-1);
  check("external_update_errno",errno,EINVAL);
@@ -192,7 +192,7 @@ int main(void)
  check("canary_boundary",ioctl(canary,L6_QUIESCENT,0),0);
  check("rollback_existing_object",ioctl(canary,L6_STEP,0),17);
  check("rollback_pin_remove",unlink("/sys/fs/bpf/l6-rule"),0);close(link);
- link=rt_kernel_rule_link(sample_rule,&version,1);check("sampling_rule",link>=0,1);
+ link=rt_kernel_rule_link(sample_rule,&version,1, 0);check("sampling_rule",link>=0,1);
  int selected=-1,plain=-1;unsigned sampled=0;
  for(int i=0;i<1000;++i){int fd=object();long id=ioctl(fd,L6_ID,0);int expected=sampling_hash(id)%100==0;long got=ioctl(fd,L6_STEP,0);check("sample_matches_hash",got,expected?117:17);sampled+=expected;if(expected&&selected<0)selected=fd;else if(!expected&&plain<0)plain=fd;else close(fd);}
  check("sampling_both_populations",selected>=0&&plain>=0,1);
@@ -219,7 +219,7 @@ int main(void)
   {.operations_count=1,.operations_fds=(uintptr_t)&next_map},
   {.operations_count=2,.operations_fds=(uintptr_t)joined_maps},{}};
  int second=constant_rule(2),joined=constant_rule(3),empty=constant_rule(4);
- link=rt_kernel_rule_link(second,versions,4);check("version_set_link",link>=0,1);
+ link=rt_kernel_rule_link(second,versions,4, 0);check("version_set_link",link>=0,1);
  check("set_boundary",ioctl(plain,L6_QUIESCENT,0),0);check("second_set_selected",ioctl(plain,L6_STEP,0),217);
  check("second_set_prepare",ioctl(plain,L6_PREPARE,0),0);
  check("second_set_async",ioctl(plain,L6_ASYNC,0),210);
@@ -245,18 +245,18 @@ int main(void)
  task_version.function_count=1;task_version.function_btf_ids=(uintptr_t)&syscall_id;
  task_version.function_prog_fds=(uintptr_t)&task_program;
  long native_group=syscall(SYS_getpgid,0);
- link=rt_kernel_rule_link(cg_rule,&task_version,1);check("task_rule_create",link>=0,1);
+ link=rt_kernel_rule_link(cg_rule,&task_version,1, 0);check("task_rule_create",link>=0,1);
  epoch=link_info(link).kernel_rule.epoch;
  struct bpf_kernel_rule_version function_only_version=task_version;
  function_only_version.operations_count=0;
- check("task_overlapping_rule_refused",rt_kernel_rule_link(cg_rule,&function_only_version,1),-1);
+ check("task_overlapping_rule_refused",rt_kernel_rule_link(cg_rule,&function_only_version,1, 0),-1);
  check("task_overlapping_rule_errno",errno,EBUSY);
  check("task_overlap_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
  int control_source=btf__find_by_name_kind(base,"__x64_sys_bpf",BTF_KIND_FUNC);
  check("task_control_source",control_source>0,1);uint32_t control_id=control_source;
  struct bpf_kernel_rule_version control_version=task_version;
  control_version.operations_count=0;control_version.function_btf_ids=(uintptr_t)&control_id;
- check("task_control_replacement_refused",rt_kernel_rule_link(cg_rule,&control_version,1),-1);
+ check("task_control_replacement_refused",rt_kernel_rule_link(cg_rule,&control_version,1, 0),-1);
  check("task_control_replacement_errno",errno,EBUSY);
  check("task_peer_native",syscall(SYS_getpgid,0),native_group);
  if (getenv("L6_SHARED_POINTER_COUNTEREXAMPLE")) {
@@ -314,7 +314,7 @@ int main(void)
  long native_session=syscall(SYS_getsid,0);
  struct bpf_kernel_rule_version other_task_version=task_version;
  other_task_version.operations_count=0;other_task_version.function_btf_ids=(uintptr_t)&other_syscall_id;
- int other_task_link=rt_kernel_rule_link(cg_rule,&other_task_version,1);
+ int other_task_link=rt_kernel_rule_link(cg_rule,&other_task_version,1, 0);
  check("task_disjoint_rule",other_task_link>=0,1);
  check("task_disjoint_syscall",syscall(SYS_getsid,0),100001);
  check("task_composed_syscall",syscall(SYS_getpgid,0),100001);
@@ -366,7 +366,7 @@ int main(void)
  check("legacy_replacement_syscall",syscall(SYS_getpgid,0),100001);
  check("legacy_replacement_detach",bpf_link_detach(replacement),0);close(replacement);close(legacy_group);
  check("legacy_replacement_rollback",syscall(SYS_getpgid,0),native_group);
- link=rt_kernel_rule_link(cg_rule,&task_version,1);check("task_after_legacy",link>=0,1);
+ link=rt_kernel_rule_link(cg_rule,&task_version,1, 0);check("task_after_legacy",link>=0,1);
  check("task_last_close_canary",syscall(SYS_getpgid,0),100001);close(link);
  check("task_last_close_rollback",syscall(SYS_getpgid,0),native_group);
  write_text("/sys/fs/cgroup/cgroup.procs",pid);
@@ -375,7 +375,7 @@ int main(void)
  /* Exercise the component client's policy interface against real links. */
  int client_policy=constant_rule(1),client_empty=constant_rule(0);
  struct bpf_kernel_rule_version client_version={};
- int client_link=rt_kernel_rule_link(client_policy,&client_version,1);
+ int client_link=rt_kernel_rule_link(client_policy,&client_version,1, 0);
  check("client_rule_link",client_link>=0,1);
  uint64_t client_epoch;uint32_t client_versions,client_detached,client_program;
  check("client_rule_info",rt_component_rule_info(client_link,&client_epoch,&client_versions,&client_detached,&client_program),0);
@@ -398,7 +398,7 @@ int main(void)
  int cost_map=rt_operations_map_create(btf,type,variable,16,"l6_cost");check("cost_version_table",cost_map>=0,1);
  check("populate_cost_table",bpf_map_update_elem(cost_map,&key,value,BPF_ANY),0);
  struct bpf_kernel_rule_version cost_version={.operations_count=1,.operations_fds=(uintptr_t)&cost_map};
- int cost_rule=constant_rule(1);link=rt_kernel_rule_link(cost_rule,&cost_version,1);
+ int cost_rule=constant_rule(1);link=rt_kernel_rule_link(cost_rule,&cost_version,1, 0);
  check("cost_rule_link",link>=0,1);check("cost_object_boundary",ioctl(plain,L6_QUIESCENT,0),0);
  struct l6_cost cost;FILE *timings=fopen("/output/cost.csv","w");
  fputs("trial,order,iterations,native_ns,cached_ns,native_cycles,cached_cycles,native_instructions,cached_instructions,native_enabled,native_running,cached_enabled,cached_running,result,bound_fields\n",timings);

@@ -188,3 +188,14 @@ retains the call expression. The host control uses Linux objtool to annotate
 real Clang fentry calls; Clang 18 does not accept GCC's `-mrecord-mcount` option.
 The guest proves module caller execution and restoration; the core-style
 metadata control does not establish core-private runtime replacement.
+
+The [rule-scope continuation](../../experiments/v-linking/l9/rule-scopes/analysis.md)
+separates a rule's enforced context scope from version ownership. An address
+conflict alone cannot forbid independent rules over disjoint cgroup subtrees.
+Retain the cgroup from the rule link's target FD and enforce its ancestry in
+the existing cold resolver, including for constant-return policies. Updates
+retain that scope. Only then may link-time overlap checks skip disjoint scopes;
+equal, ancestor/descendant and global scopes keep their conflict checks. The
+shared C API now takes the optional scope FD, and existing callers explicitly
+pass zero for global rules. KVM composes function/table views and checks scope
+closure, updates and independent rollback; no per-call selection is added.

@@ -10,12 +10,17 @@ set ID: zero or an unlisted ID is the empty set, and ID `i` selects entry
 `i-1`. A set contains generated operations maps and optional syscall graphs.
 For a syscall graph, `function_btf_ids` names actual vmlinux functions and
 `function_prog_fds` supplies their versions. The existing entry ABI checks
-admit the complete graph; its syscall roots fill the task table. `bpf` itself
-cannot be replaced. A graph with no syscall root refuses. Versions
+admit the complete graph; syscall roots fill the task table and ordinary
+stock function entries use the existing text view. `bpf` itself cannot be
+replaced. Private members are republished through their holders. Versions
 have no cgroup or object attachment. Alternative sets within one rule may
-replace the same table. Separate rules own disjoint tables; an overlapping
-rule refuses with `EBUSY` before publication. Syscall roots have the same
-exclusive ownership across rules. This preserves the existing L4
+replace the same table. `rt_kernel_rule_link` takes an additional cgroup FD:
+zero creates a global rule, and a cgroup-v2 directory FD bounds the rule to
+that subtree. The kernel retains and enforces the scope during cold resolution,
+independently of the program, and preserves it across policy updates. Separate
+rules may share table or function bindings in disjoint cgroup subtrees. An
+overlap in equal, ancestor/descendant or global scopes refuses with `EBUSY`
+before publication. This preserves the existing L4
 whole-table ownership limit; selected fields can be combined in one map.
 There are at most 32 prepared sets per rule. Updating the program keeps these
 sets and advances the epoch; creating or removing a rule advances it too.
@@ -65,8 +70,8 @@ task choice. Fork always starts with a resolver, including a child allocated
 while publication is scanning the process list.
 
 `cgroup_rule.c` constructs a verified cgroup-ancestry predicate and an ordinary
-rule link. It reads the cgroup directory's identity, then closes the policy
-program FD after creating the link. No cgroup FD is supplied as a version's
+rule link whose `target_fd` is that cgroup directory. It reads the directory's
+identity, then closes the policy program FD after creating the link. No cgroup FD is supplied as a version's
 attachment target. `rt_cgroup_rule_program` can instead return a program
 selecting another prepared set for `BPF_LINK_UPDATE`.
 

@@ -101,8 +101,8 @@ void change(struct state *p, unsigned v) { p->value = v & MASK; }
 #include <errno.h>
 #include <string.h>
 static int calls;
-int rt_kernel_rule_link(int p, const struct bpf_kernel_rule_version *v, uint32_t n)
-{ calls++;return 42; }
+int rt_kernel_rule_link(int p, const struct bpf_kernel_rule_version *v, uint32_t n, int cgroup)
+{ (void)cgroup;calls++;return 42; }
 int main(void) {
  const struct rt_state_contract *good[] = {&original, &compatible};
  const struct rt_state_contract *bad[] = {&original, &compatible, &incompatible};
