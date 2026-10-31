@@ -17,16 +17,17 @@ inline unsigned integerRecordResultBits(const btf *types, unsigned id) {
   unsigned bytes = 0;
   return component_link::integerRecordAlignment(types, id, bytes, 0, 16, true) ? bytes * 8 : 0;
 }
+inline void integerRecordInterval(unsigned start,unsigned bits,
+                                   std::array<unsigned,2> &words) {
+  unsigned end=start+bits;
+  for(unsigned lane=start/64;lane<2 && lane*64<end;++lane)
+    words[lane]=std::max(words[lane],std::min(end,(lane+1)*64)-lane*64);
+}
 inline void integerRecordWords(const btf *types, unsigned id, unsigned offset,
                                std::array<unsigned, 2> &words) {
   auto *type = component_link::scalarRecordType(types, id);
-  auto occupy=[&](unsigned start,unsigned bits) {
-    unsigned end=start+bits;
-    for(unsigned lane=start/64;lane<2 && lane*64<end;++lane)
-      words[lane]=std::max(words[lane],std::min(end,(lane+1)*64)-lane*64);
-  };
   if (btf_is_int(type) || btf_is_enum(type) || btf_is_enum64(type)) {
-    occupy(offset,type->size*8);
+    integerRecordInterval(offset,type->size*8,words);
   } else if (btf_is_array(type)) {
     auto *array = btf_array(type);
     unsigned stride = btf__resolve_size(types, array->type) * 8;
@@ -36,7 +37,7 @@ inline void integerRecordWords(const btf *types, unsigned id, unsigned offset,
     for (unsigned i = 0; i < btf_vlen(type); ++i) {
       unsigned start=offset+btf_member_bit_offset(type,i);
       unsigned width=btf_member_bitfield_size(type,i);
-      if(width)occupy(start,width);
+      if(width)integerRecordInterval(start,width,words);
       else integerRecordWords(types,btf_members(type)[i].type,start,words);
     }
   }

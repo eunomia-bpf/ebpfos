@@ -208,3 +208,11 @@ private_native_provider_terminal_status,pass,results/verifier-private-native/kvm
 private_native_provider_wall_seconds,38.79407458007336,results/verifier-private-native/kvm-final.seconds
 private_native_provider_publication_negatives,pass,results/verifier-private-native/matched/native-entry-stack/callx-context.csv.gz
 private_native_provider_existing_controls,pass,results/verifier-private-native/matched/native-entry-stack/controls.csv.gz
+pointer_bitfield_baseline,counterexample,results/verifier-mixed-record/unit-before-valid.log
+pointer_bitfield_typed_and_legacy_unit,pass,results/verifier-mixed-record/unit-final.log
+pointer_bitfield_host_preparation,pass_no_guest,results/verifier-mixed-record/host-prepare.log
+pointer_bitfield_execution,pass,results/verifier-mixed-record/kvm-final.log
+pointer_bitfield_terminal_status,pass,results/verifier-mixed-record/kvm-final.rc
+pointer_bitfield_wall_seconds,48.90749985259026,results/verifier-mixed-record/kvm-final.seconds
+pointer_bitfield_pointer_negatives,pass,results/verifier-mixed-record/final/native-entry-stack/symbol-callx.csv.gz
+pointer_bitfield_existing_controls,pass,results/verifier-mixed-record/final/native-entry-stack/controls.csv.gz

@@ -12,6 +12,7 @@ struct abi_record12 {unsigned char bytes[12];};
 
 struct abi_fields {unsigned a:3,b:5,c:9,d:15;};
 struct abi_wide_fields {unsigned long a:37,b:27,c:41,d:23;};
+struct abi_ptr_fields {const word __attribute__((btf_type_tag("nonnull"))) *data;unsigned long a:37,b:27;};
 union abi_union8 {word bits;unsigned char bytes[8];};
 union abi_union16 {struct abi_pair pair;unsigned char bytes[16];};
 struct abi_gap {unsigned long :64;word value;};
@@ -80,6 +81,8 @@ word compiled_symbol_call(word);
 word compiled_symbol_choice(word);
 word compiled_field_call(word);
 word compiled_mixed_callx(word);
+word compiled_ptr_fields(struct abi_ptr_fields,word);
+word compiled_ptr_fields_stack(word,word,word,word,word,word,word,struct abi_ptr_fields,word);
 word compiled_packed_input(struct abi_packed,word);
 word compiled_packed_input_stack(word,word,word,word,word,word,word,struct abi_packed,word);
 word compiled_empty_union_argument(union abi_empty_union,word);
@@ -93,6 +96,8 @@ word compiled_int128_stack(word,word,word,word,word,word,word,abi_u128);
 word compiled_aligned_stack(word,word,word,word,word,word,word,struct abi_aligned_pair);
 word compiled_int128_rollback(word,word,word,word,word,abi_u128,word);
 struct stack_operations {
+ __typeof__(compiled_ptr_fields) *ptr_fields;
+ __typeof__(compiled_ptr_fields_stack) *ptr_fields_stack;
  __typeof__(compiled_va_byval) *va_byval;
  __typeof__(compiled_va_result) *va_result;
  __typeof__(compiled_packed_input) *packed_input;

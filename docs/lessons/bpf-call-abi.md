@@ -1429,3 +1429,12 @@ retains the assigned coherent fixture rerun, metadata/machine equality controls
 and normally verified Native/component/callx execution. A pending provider
 fixture captured before its contract producer repair is not a regression of
 the published fixture-capture change.
+
+2026-10-31: named bitfields do not make every word of a record scalar. Keep a
+separate pointer word's BTF ID and physical pointer carrier while reusing the
+existing INTEGER layout/bounds/overlap proof and bit-interval projection.
+Scalar-result and legacy reduced-scalar callers retain their pointer exclusion;
+classification supplies no pointer authority. The [mixed record ABI PoC](../../experiments/verifier-call-boundary/analysis.md#pointer-words-beside-named-bitfields-2026-10-31)
+retains the causal host matcher refusal, Native/component/callx register/stack
+execution and actual scalar-address/NULL callx rejections. Its guest bitfield
+word is fully occupied; no new internal-padding permission is claimed.

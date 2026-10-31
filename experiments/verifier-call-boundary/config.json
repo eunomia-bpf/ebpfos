@@ -684,5 +684,27 @@
       "unit-capture.log: C UB control folded to poison, actual bad load retained with optnone in final",
       "native-vararg128-diagnostic.log: Native host-only failed diagnostic, no contract derived"
     ]
+  },
+  "pointer_bitfield_records": {
+    "raw": "results/verifier-mixed-record",
+    "inputs": "/workspaces/VERIFIER-inputs/build/mixed-record-inputs",
+    "kernel_commit": "8b0fcfaa62f59d34c2bf885edf1981defd8d1b92",
+    "kernel_release": "Linux 7.1.8+ #46",
+    "kernel_image_sha256": "8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "pahole_sha256": "a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4",
+    "baseline": "unit-before-valid.log: first valid mixed-record assertion only",
+    "unit": "pass: unit-final.log (actual typed ABI and legacy control bodies)",
+    "host": "pass: host-prepare.log; no guest executed in this diagnostic",
+    "kvm": "pass: kvm-final.log, kvm-final.rc; final/native-entry-stack",
+    "kvm_wall_seconds": 48.90749985259026,
+    "mechanism": "reuse shared INTEGER alignment proof with explicit typed pointer-field mode; preserve pointer IDs/carriers; share bit interval projection; scalar and legacy defaults unchanged",
+    "limits": "no new pointer ownership, result execution, padding permission, pointer-union or unaligned-pointer-storage claim",
+    "intermediate": [
+      "unit-before.log: initial C++ auto declaration error",
+      "unit-first.log: negative test BTF builder ordering corrected",
+      "kvm-first.rc -15: owned queued invocation cancelled before test child, no guest executed"
+    ]
   }
 }

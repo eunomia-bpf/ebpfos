@@ -37,7 +37,7 @@ inline bool nativeRecordWords(const btf *bt,unsigned id,unsigned offset,
  bool bitfields=false;
  if(btf_is_struct(t))for(unsigned i=0;i<btf_vlen(t);i++)
   bitfields|=btf_member_bitfield_size(t,i)!=0;
- if(btf_is_union(t)||bitfields) {
+ if(btf_is_union(t)) {
   // Reuse the existing scalar INTEGER aggregate proof and bit intervals.
   // Overlapping alternatives do not create a pointer word.
   unsigned bytes=0;
@@ -52,10 +52,22 @@ inline bool nativeRecordWords(const btf *bt,unsigned id,unsigned offset,
   return true;
  }
  if(!btf_is_struct(t) || t->size>16)return false;
+ if(bitfields) {
+  unsigned bytes=0;
+  unsigned alignment=component_link::integerRecordAlignment(bt,id,bytes,0,16,true,true);
+  if(!alignment || offset%(alignment*8) || offset>128 || bytes*8>128-offset)return false;
+ }
  for(unsigned i=0;i<btf_vlen(t);++i) {
   auto &m=btf_members(t)[i];
-  if(btf_member_bitfield_size(t,i))return false;
-  if(!nativeRecordWords(bt,m.type,offset+btf_member_bit_offset(t,i),words,depth+1))return false;
+  unsigned start=offset+btf_member_bit_offset(t,i),width=btf_member_bitfield_size(t,i);
+  if(width) {
+   std::array<unsigned,2> occupied{};
+   integerRecordInterval(start,width,occupied);
+   for(unsigned word=0;word<2;word++) {
+    if(occupied[word] && words[word].pointer)return false;
+    words[word].bits=std::max(words[word].bits,occupied[word]);
+   }
+  } else if(!nativeRecordWords(bt,m.type,start,words,depth+1))return false;
  }
  return true;
 }

@@ -81,14 +81,17 @@ inline bool nativeResult2Register(const btf *native,unsigned result,
     scalarRecordWordType(scalarRecordType(compiled,actual));
 }
 // Recursively classify one x86 INTEGER eightbyte. Byte padding carries no
-// field authority. Unaligned ordinary fields, pointers, floating classes,
-// qualifiers and all record/field contracts stay excluded.
-// Full logical records retain named bit intervals; the legacy reduced-scalar
-// bridge keeps its original field-layout restriction.
+// field authority. Unaligned ordinary fields, floating classes, qualifiers
+// and all record/field contracts stay excluded.
+// Full logical records retain named bit intervals. The typed word projector
+// may request pointer-field alignment while retaining each pointer separately;
+// scalar-result and legacy reduced-scalar callers keep pointers excluded.
 inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &bytes,
-                                        unsigned depth=0,unsigned limit=8,bool namedBitfields=false) {
+                                        unsigned depth=0,unsigned limit=8,bool namedBitfields=false,
+                                        bool pointerFields=false) {
   if(scalarRecordTypeTags(types,id))return 0;
   auto *type=scalarRecordType(types,id);if(!type)return 0;
+  if(pointerFields && btf_is_ptr(type)) {bytes=8;return 8;}
   if(btf_is_int(type)||btf_is_enum(type)||btf_is_enum64(type)) {
     bytes=type->size;
     if(bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8)return 0;
@@ -98,7 +101,7 @@ inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &by
   if(depth>16)return 0;
   if(btf_is_array(type)) {
     auto *shape=btf_array(type);unsigned element=0;
-    unsigned alignment=integerRecordAlignment(types,shape->type,element,depth+1,limit,namedBitfields);
+    unsigned alignment=integerRecordAlignment(types,shape->type,element,depth+1,limit,namedBitfields,pointerFields);
     if(!alignment || !shape->nelems || element>limit/shape->nelems ||
         (shape->nelems>1 && element%alignment))return 0;
     bytes=element*shape->nelems;return alignment;
@@ -109,7 +112,7 @@ inline unsigned integerRecordAlignment(const btf *types,unsigned id,unsigned &by
   for(unsigned i=0;i<btf_vlen(type);++i) {
     unsigned size=0,offset=btf_member_bit_offset(type,i);
     unsigned width=btf_member_bitfield_size(type,i);
-    unsigned member=integerRecordAlignment(types,btf_members(type)[i].type,size,depth+1,limit,namedBitfields);
+    unsigned member=integerRecordAlignment(types,btf_members(type)[i].type,size,depth+1,limit,namedBitfields,pointerFields);
     auto *leaf=scalarRecordType(types,btf_members(type)[i].type);
     if(width) {
       // Named bitfields occupy their declared interval, not an addressable

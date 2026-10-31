@@ -149,6 +149,55 @@ int main() {
     }
     btf__free(types);
   }
+  // Pointer words retain their typed carrier beside named scalar bitfields.
+  for(unsigned mode=0;mode<8;mode++) {
+    auto *types=btf__new_empty();
+    int word=btf__add_int(types,"word",8,0),readonly=btf__add_const(types,word);
+    int pointer=btf__add_ptr(types,readonly);
+    bool reverse=mode==1;
+    int leaf=word;
+    if(mode==3)leaf=pointer;
+    if(mode==4)leaf=btf__add_float(types,"float",4);
+    if(mode==5)leaf=btf__add_int(types,"bool",1,BTF_INT_BOOL);
+    if(mode==6)leaf=btf__add_const(types,word);
+    int record=btf__add_struct(types,"mixed",16);
+    if(reverse) {
+      assert(!btf__add_field(types,"a",leaf,0,37));
+      assert(!btf__add_field(types,"b",word,37,27));
+      assert(!btf__add_field(types,"data",pointer,64,0));
+    } else {
+      assert(!btf__add_field(types,"data",pointer,0,0));
+      assert(!btf__add_field(types,"a",leaf,mode==2?63:64,mode==5?2:37));
+      assert(!btf__add_field(types,"b",word,101,27));
+    }
+    if(mode==7)assert(btf__add_decl_tag(types,"field:protected",record,1)>0);
+    std::array<ebpfos::native_set::NativeWord,2> occupied{};
+    bool expected=mode<2;
+    assert(ebpfos::native_set::nativeRecordWords(types,record,0,occupied)==expected);
+    if(expected) {
+      assert(occupied[reverse?1:0].pointer==unsigned(pointer));
+      assert(!occupied[reverse?0:1].pointer&&occupied[reverse?0:1].bits==64);
+      auto *ptr=llvm::PointerType::get(context,0);auto *i64=llvm::Type::getInt64Ty(context);
+      auto *actual=reverse?llvm::StructType::get(context,{i64,ptr}):llvm::StructType::get(context,{ptr,i64});
+      assert(ebpfos::native_set::nativeRecordResult(types,actual,record));
+      assert(!ebpfos::native_set::nativeRecordResult(types,llvm::StructType::get(context,{i64,i64}),record));
+      assert(!ebpfos::native_set::integerRecordResult(types,llvm::StructType::get(context,{i64,i64}),record));
+      int proto=btf__add_func_proto(types,word);
+      assert(!btf__add_func_param(types,"value",record));
+      assert(!btf__add_func_param(types,"x",word));
+      llvm::Module module("mixed record ABI",context);
+      auto *fn=llvm::Function::Create(llvm::FunctionType::get(i64,
+          {actual->getElementType(0),actual->getElementType(1),i64},false),
+          llvm::GlobalValue::ExternalLinkage,"mixed",module);
+      auto scalar=[&](llvm::Type *type,unsigned id){return id==unsigned(word)&&type->isIntegerTy(64);};
+      auto storage=[](llvm::Type *,unsigned){return false;};
+      assert(ebpfos::native_set::nativeValueABI(*fn,types,btf__type_by_id(types,proto),scalar,storage));
+      auto *forged=llvm::Function::Create(llvm::FunctionType::get(i64,{i64,i64,i64},false),
+          llvm::GlobalValue::ExternalLinkage,"forged",module);
+      assert(!ebpfos::native_set::nativeValueABI(*forged,types,btf__type_by_id(types,proto),scalar,storage));
+    }
+    btf__free(types);
+  }
   // An unaligned ordinary member makes the aggregate MEMORY even while
   // argument registers are available. The following scalar keeps its slot.
   for(bool variadic:{false,true}) {

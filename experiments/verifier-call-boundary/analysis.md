@@ -2581,6 +2581,105 @@ execution verifies normally again, while the original publication and unsafe
 footprint controls remain enforced. The single call-boundary task continues.
 
 
+## Pointer words beside named bitfields (2026-10-31)
+
+Question: can a real C record containing both a pointer and named integer
+bitfields retain its logical BTF prototype and typed x86 argument carriers,
+in registers and on the stack?
+
+The existing `nativeRecordWords` delegated every bitfield-bearing record to
+its scalar-only proof. That correctly prevented pointer bits from becoming
+integer capabilities, but also rejected a valid record with a separate typed
+pointer word. The shared `integerRecordAlignment` now has an explicit typed
+pointer-field alignment mode, used only by the typed word projector. Its
+scalar-result and legacy reduced-scalar callers keep the existing default
+that excludes pointers. Bounds, member overlap, scalar qualifiers, Boolean
+width, field/record contracts and floating-class restrictions remain in the
+same existing layout proof.
+
+After that proof, `nativeRecordWords` retains ordinary members through its
+existing recursive typed projection. A pointer keeps its BTF pointer ID and
+LLVM pointer carrier. Named bitfields use the same interval projection as
+integer record results; that interval helper is extracted from the existing
+implementation, not copied. A bitfield cannot merge with a pointer word.
+Unions retain their existing scalar-only alternative proof. No pointer result,
+nonnull, extent, write authority or lifetime fact is inferred from INTEGER
+classification.
+
+The existing C++ control now covers the mixed logical record in both pointer
+word positions, matching argument/result physical carriers and rejecting
+fabricated integer carriers. Pointer/floating/qualified/overlapping/invalid
+Boolean bitfields and protected records remain rejected. The existing legacy
+scalar ABI control also passes. No new host test item is added.
+
+Setup: the existing native ABI function check adds a record with a const,
+explicitly non-NULL scalar pointer and a full scalar word of named bitfields.
+It invokes a compiled C entry with that record in registers and after earlier
+register/stack arguments, followed by a scalar. Original Native stubs return
+zero, distinguishable from the compiled bodies. Native C, independent
+component and field-callx callers consume the original C prototype. Additional
+callx source controls pass a scalar address or NULL in the pointer field;
+these unsafe bodies are never executed. Existing missing-program, row, tier,
+publication, ABI and context assertions remain.
+
+The unchanged image/SDK is Linux 7.1.8+ #46, kernel
+`8b0fcfaa62f59d34c2bf885edf1981defd8d1b92`, image SHA256
+`8189aeaefb9f6149862d0ef9c652296a5b6ab4da12144d878d493f4ac66b43be`.
+The complete BPF producer remains SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`;
+the declared encoder `/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`
+remains SHA256 `a2814176d205806b5797d0af9569d57ecf0f808b43d20444d3ff0ca7bcbc1bc4`.
+The earlier unrelated linker-script draft remains in the tested shared image;
+this is not a clean isolated kernel revision. Inputs are retained under
+`/workspaces/VERIFIER-inputs/build/mixed-record-inputs`, raw output under
+`results/verifier-mixed-record`.
+
+| Check | Result | Raw evidence relative to `results/verifier-mixed-record` |
+| --- | --- | --- |
+| Shared matcher before repair | first valid mixed record assertion fails | `unit-before-valid.log` |
+| Final actual C++ typed and legacy ABI control bodies | pass, pointer carriers retained and forged scalar carriers rejected | `unit-final.log` |
+| Production host preparation | source/caller/callx, entry ABI extraction, driver and module build pass; no guest executed | `host-prepare.log`, `host/` |
+| Real focused KVM function check | exit 0, 48.91s including preparation | `kvm-final.log`, `kvm-final.rc`, `kvm-final.seconds` |
+| Register and stack mixed record entries | normal load/link and verified entry/caller/callx tiers; results correct | `final/native-entry-stack/results.csv.gz` |
+| Scalar-address and NULL pointer fields | normal verification rejects with -13, no unsafe execution | `final/native-entry-stack/symbol-callx.csv.gz`, `ptr_fields_scalar.verifier.gz`, `ptr_fields_null.verifier.gz` |
+| Existing argument/result/context/publication controls | pass | `final/native-entry-stack/controls.csv.gz` and context outputs |
+
+The host entry ABI output marks the real C record prototypes compatible with
+their physical register/byval forms. Actual publication and execution then
+exercise those same forms in KVM. The scalar-address negative reaches the
+callx argument check with a scalar in the pointer carrier and reports
+`R1 type=scalar expected=fp`; the NULL negative reaches that same call with
+zero. They are not missing-provider or compiler-preparation failures.
+
+`unit-before.log` is an initial C++ fixture declaration error, not a compiler
+counterexample; `unit-before-valid.log` is the corrected causal baseline and
+stops at the first valid positive. `unit-first.log` exposed a test BTF builder
+ordering mistake when a negative leaf type was added after its record;
+that fixture is corrected before final checks. The originally queued KVM
+invocation was cancelled while still waiting behind the central host/lit suite,
+with no test child started (`kvm-first.rc` is -15,
+`queued-cancelled.log`). The lane's authorized focused guest then ran directly
+with lane-owned inputs and sufficient available memory. The central suite and
+its lock were left intact. No cancelled or host-only invocation supports an
+execution claim.
+
+Limits: guest pointer-word placement is first in the record; the reversed
+placement is a host ABI control. The guest bitfield word is fully occupied;
+this does not establish new internal padding/field-definedness permissions.
+Pointer results have no new execution claim or ownership rule, and unaligned
+pointer storage, pointer unions and unsupported qualifiers/contracts are not
+broadened. The existing non-NULL, extent, address-space, readonly and lifetime
+checks remain the authority. Source/BTF/C-ABI/codegen correspondence remains a
+premise. No kernel/JIT/verifier rule, budget, scope option, runtime instruction,
+adapter, ordinary call, new module/pipeline, full suite, measurement, ranking,
+coverage, census, audit, readback, formal theorem or F8 work is introduced.
+
+Conclusion: the shared compiler-side ABI proof now preserves a typed pointer
+word beside named integer bitfields. Native/component/callx execution verifies
+normally for register and stack forms while forged and NULL pointer carriers
+remain rejected. The single call-boundary task continues.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's
