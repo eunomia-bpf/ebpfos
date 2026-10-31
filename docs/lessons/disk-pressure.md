@@ -10,6 +10,18 @@ serial-identified device contents and successful staging cleanup. These launch
 failures supply no compiler or JIT verdict. The complete-source retry remains
 pending, and its inputs still need to fit available guest RAM.
 
+The October31 UNITS source run repeated this with a per-rung expanded build
+beside a shared cache retaining every successful opt intermediate. Superseded
+UNITS builds were retired after their compressed completion receipts were
+saved. The existing source driver now reuses one current build directory and
+the shared terminal-result cache; it retains source units, final IR, objects
+and logs rather than all intermediate IR. Existing cache collection removed
+unneeded intermediate blobs while preserving terminal artifacts and active
+readers. Durable source bytes stay under `/workspaces` until their consumer
+retains them; extraction scratch is unlinked after that copy. Focused cache,
+source-retention and real KVM controls are recorded in the
+[UNITS experiment](../../experiments/units/results.csv).
+
 The W2 completion census reached the offline cache budget while compiler
 workers were still producing results. Cache-write failures occupied the
 worker queue and no further completed rows appeared. Cache capacity now
