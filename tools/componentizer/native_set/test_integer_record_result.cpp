@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "integer_record_result.h"
+#include "native_value_abi.h"
+#include <llvm/IR/Module.h>
 #include <llvm/IR/LLVMContext.h>
 #include <llvm/IR/DerivedTypes.h>
 #include <cassert>
 #include <cstdio>
 int main() {
-  llvm::LLVMContext context; unsigned checks = 0;
+  llvm::LLVMContext context;
   for (unsigned bytes : {1u, 2u, 4u, 8u}) for (unsigned mode = 0; mode < 18; ++mode) {
     auto *types = btf__new_empty();
     int scalar = btf__add_int(types, "scalar", bytes, mode == 17 ? BTF_INT_BOOL : 0);
@@ -31,7 +32,7 @@ int main() {
     if (mode == 16) physical = llvm::Type::getVoidTy(context);
     bool expected = mode == 0 || mode == 5 || mode == 6 || mode == 11 || mode == 13 || mode == 17;
     assert(ebpfos::native_set::integerRecordResult(types, physical, input) == expected);
-    ++checks; btf__free(types);
+    btf__free(types);
   }
   // Every byte of these records carries an integer field, across either
   // one or two native return registers. Reordered or truncated words fail.
@@ -47,7 +48,52 @@ int main() {
     assert(ebpfos::native_set::integerRecordResult(types, physical, record));
     if (bytes > 8) assert(!ebpfos::native_set::integerRecordResult(types,
         llvm::Type::getInt64Ty(context), record));
-    ++checks; btf__free(types);
+    btf__free(types);
   }
-  std::printf("integer_record_result_controls,%u\n", checks);
+  for(unsigned bytes:{8u,16u})for(unsigned mode=0;mode<9;mode++) {
+    auto *types=btf__new_empty();
+    int word=btf__add_int(types,"word",8,0),byte=btf__add_int(types,"byte",1,0);
+    int words=btf__add_array(types,word,word,bytes/8);
+    int other=btf__add_array(types,word,byte,bytes);
+    if(mode==2)other=btf__add_ptr(types,word);
+    if(mode==3)other=btf__add_float(types,"float",4);
+    if(mode==4)other=word;
+    int value=btf__add_union(types,"value",bytes);
+    assert(!btf__add_field(types,"words",words,0,0));
+    assert(!btf__add_field(types,"other",other,0,mode==4?32:0));
+    if(mode==5)assert(btf__add_decl_tag(types,"field:protected",value,0)>0);
+    unsigned input=mode==1?btf__add_typedef(types,"alias",value):value;
+    if(mode==6||mode==8) {
+      input=btf__add_struct(types,"outer",bytes+(mode==8));
+      assert(!btf__add_field(types,"value",value,mode==8?8:0,0));
+    }
+    std::array<ebpfos::native_set::NativeWord,2> occupied{};
+    if(mode==7)occupied[0]={64,unsigned(btf__add_ptr(types,word))};
+    bool expected=mode==0||mode==1||mode==6;
+    assert(ebpfos::native_set::nativeRecordWords(types,input,0,occupied)==expected);
+    if(expected) {
+      assert(occupied[0].bits==64&&!occupied[0].pointer);
+      assert(occupied[1].bits==(bytes==16?64:0)&&!occupied[1].pointer);
+    }
+    btf__free(types);
+  }
+  for(unsigned bytes:{8u,16u}) {
+    auto *types=btf__new_empty();
+    int word=btf__add_int(types,"word",8,0),array=btf__add_array(types,word,word,bytes/8);
+    int record=btf__add_union(types,"record",bytes);assert(!btf__add_field(types,"words",array,0,0));
+    int proto=btf__add_func_proto(types,record);
+    for(unsigned i=0;i<7;i++)assert(!btf__add_func_param(types,"prefix",word));
+    assert(!btf__add_func_param(types,"value",record));
+    llvm::Module module("stack union ABI",context);
+    auto *i64=llvm::Type::getInt64Ty(context);
+    std::vector<llvm::Type *> inputs(7+bytes/8,i64);
+    llvm::Type *output=bytes==8?static_cast<llvm::Type *>(i64):llvm::StructType::get(context,{i64,i64});
+    auto *function=llvm::Function::Create(llvm::FunctionType::get(output,inputs,false),
+        llvm::GlobalValue::ExternalLinkage,"stack_union",module);
+    auto scalar=[&](llvm::Type *type,unsigned id){return id==unsigned(word)&&type->isIntegerTy(64);};
+    auto storage=[](llvm::Type *,unsigned){return false;};
+    assert(ebpfos::native_set::nativeValueABI(*function,types,btf__type_by_id(types,proto),scalar,storage)==(bytes==8));
+    btf__free(types);
+  }
+  std::puts("integer_record_result_controls_pass");
 }

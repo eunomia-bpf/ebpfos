@@ -31,6 +31,10 @@ extern word compiled_gap(struct abi_gap) __ksym;
 extern word compiled_tail(struct abi_tail) __ksym;
 extern word compiled_gap_stack(word,word,word,word,word,word,word,struct abi_gap) __ksym;
 extern word compiled_tail_stack(word,word,word,word,word,word,word,struct abi_tail) __ksym;
+extern union abi_union8 compiled_union8(union abi_union8) __ksym;
+extern union abi_union16 compiled_union16(union abi_union16) __ksym;
+extern union abi_union8 compiled_union8_stack(word,word,word,word,word,word,word,union abi_union8) __ksym;
+extern union abi_union16 compiled_union16_stack(word,word,word,word,word,word,word,union abi_union16) __ksym;
 extern signed char compiled_s8_result(int) __ksym;
 extern unsigned char compiled_u8_result(int) __ksym;
 extern short compiled_s16_result(int) __ksym;
@@ -89,6 +93,22 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
+extern union abi_union8 native_union8(union abi_union8) __ksym;
+__attribute__((noinline)) union abi_union8 compiled_union8(union abi_union8 value) {
+ return native_union8(value);
+}
+extern union abi_union16 native_union16(union abi_union16) __ksym;
+__attribute__((noinline)) union abi_union16 compiled_union16(union abi_union16 value) {
+ return native_union16(value);
+}
+__attribute__((noinline)) union abi_union8 compiled_union8_stack(word a,word b,word c,word d,word e,word f,word g,union abi_union8 value) {
+ value.bits+=a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+ return native_union8(value);
+}
+__attribute__((noinline)) union abi_union16 compiled_union16_stack(word a,word b,word c,word d,word e,word f,word g,union abi_union16 value) {
+ value.pair.lo+=a*3+b*5+c*7+d*11+e*13+f*17+g*19;
+ return native_union16(value);
+}
 extern word native_gap(struct abi_gap) __ksym;
 __attribute__((noinline)) word compiled_gap(struct abi_gap value) {return value.value*3+native_gap(value);}
 extern word native_tail(struct abi_tail) __ksym;
@@ -208,6 +228,10 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
 #define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
+#define compiled_union8(...) STACK_CALL(union8,__VA_ARGS__)
+#define compiled_union16(...) STACK_CALL(union16,__VA_ARGS__)
+#define compiled_union8_stack(...) STACK_CALL(union8_stack,__VA_ARGS__)
+#define compiled_union16_stack(...) STACK_CALL(union16_stack,__VA_ARGS__)
 #define compiled_gap(...) STACK_CALL(noclass_gap,__VA_ARGS__)
 #define compiled_tail(...) STACK_CALL(noclass_tail,__VA_ARGS__)
 #define compiled_gap_stack(...) STACK_CALL(noclass_gap_stack,__VA_ARGS__)
@@ -377,6 +401,26 @@ SEC(P_STACK_SECTION) int u16_result(void *ctx) {
 SEC(P_STACK_SECTION) int bool_result(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,(word)(long)compiled_bool_result((int)x));
+}
+SEC(P_STACK_SECTION) int union8(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ union abi_union8 value={.bits=x},result=compiled_union8(value);
+ return fixture_result(state,result.bits);
+}
+SEC(P_STACK_SECTION) int union16(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ union abi_union16 value={.pair={x,x+1}},result=compiled_union16(value);
+ return fixture_result(state,result.pair.lo*19+result.pair.hi*23);
+}
+SEC(P_STACK_SECTION) int union8_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ union abi_union8 value={.bits=x},result=compiled_union8_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value);
+ return fixture_result(state,result.bits);
+}
+SEC(P_STACK_SECTION) int union16_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);
+ union abi_union16 value={.pair={x,x+1}},result=compiled_union16_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value);
+ return fixture_result(state,result.pair.lo*19+result.pair.hi*23);
 }
 SEC(P_STACK_SECTION) int noclass_gap(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_gap value;

@@ -9,6 +9,8 @@ struct abi_record4 {unsigned char bytes[4];};
 struct abi_record11 {unsigned char bytes[11];};
 struct abi_record12 {unsigned char bytes[12];};
 
+union abi_union8 {word bits;unsigned char bytes[8];};
+union abi_union16 {struct abi_pair pair;unsigned char bytes[16];};
 struct abi_gap {unsigned long :64;word value;};
 struct abi_tail {word value;unsigned long :64;};
 struct abi_aligned_pair {word lo,hi;} __attribute__((aligned(16)));
@@ -47,6 +49,11 @@ word compiled_gap(struct abi_gap);
 word compiled_tail(struct abi_tail);
 word compiled_gap_stack(word,word,word,word,word,word,word,struct abi_gap);
 word compiled_tail_stack(word,word,word,word,word,word,word,struct abi_tail);
+
+union abi_union8 compiled_union8(union abi_union8);
+union abi_union16 compiled_union16(union abi_union16);
+union abi_union8 compiled_union8_stack(word,word,word,word,word,word,word,union abi_union8);
+union abi_union16 compiled_union16_stack(word,word,word,word,word,word,word,union abi_union16);
 
 signed char compiled_s8_result(int);
 unsigned char compiled_u8_result(int);
@@ -113,6 +120,11 @@ struct stack_operations {
  __typeof__(compiled_tail) *noclass_tail;
  __typeof__(compiled_gap_stack) *noclass_gap_stack;
  __typeof__(compiled_tail_stack) *noclass_tail_stack;
+
+ __typeof__(compiled_union8) *union8;
+ __typeof__(compiled_union16) *union16;
+ __typeof__(compiled_union8_stack) *union8_stack;
+ __typeof__(compiled_union16_stack) *union16_stack;
 
 };
 const struct stack_operations *stack_operations_get(void);

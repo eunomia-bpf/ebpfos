@@ -532,5 +532,23 @@
     "open": "partial internal padding, MEMORY field-definedness, non-byte scalar precision and general provider/pointer context contracts",
     "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
     "kernel_commit": "487cf901627410e0d97d22757706765b2d09b62e"
+  },
+  "integer_unions": {
+    "kernel_release": "Linux 7.1.8+ #45",
+    "kernel_image_sha256": "04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "raw": "results/verifier-union",
+    "inputs": "/workspaces/VERIFIER-inputs/build/union-inputs",
+    "baseline": "unit-before.log (first valid union only)",
+    "unit": "unit-value-abi.log",
+    "kvm": "kvm-matched.log",
+    "intermediate": [
+      "unit.log: malformed union offset rejected by fixture builder",
+      "kvm.log: single-word stack union rejected by compiler ABI matcher before guest"
+    ],
+    "implementation": "reuse integerRecordAlignment/integerRecordWords for scalar union words; recognize compatible single-word stack value arguments in shared nativeValueABI",
+    "limits": "no pointer/mixed/SSE/bitfield/empty-union expansion or active-alternative/lifetime proof",
+    "central_helper_handoff": "20261031T204058Z old-collected harness; exact current node queued under Makefile lock, unit-handoff.log",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
   }
 }

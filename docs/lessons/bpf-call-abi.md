@@ -1346,3 +1346,14 @@ padding. The [NO_CLASS PoC](../../experiments/verifier-call-boundary/analysis.md
 retains corrected alignment-bound baseline controls and actual normally
 verified Native/component/callx execution. This does not establish general
 internal field-definedness. Raw: `results/verifier-noclass/`.
+
+2026-10-31: scalar-only C unions use the existing INTEGER alternative and word
+proof, not a struct-only word walk or an active-alternative guess. Reuse that
+proof while preserving pointer, floating, bitfield, contract and alignment
+restrictions. Clang also keeps a single-eightbyte aggregate as a value argument
+when it moves to the stack; requiring byval for that shape falsely rejects its
+real C prototype. Larger spilled records still require byval. The [union ABI
+PoC](../../experiments/verifier-call-boundary/analysis.md#integer-union-arguments-and-results-2026-10-31)
+retains source-import diagnostics and actual Native/component/callx union
+arguments and results. The existing host control is extended, not duplicated.
+Raw: `results/verifier-union/`.

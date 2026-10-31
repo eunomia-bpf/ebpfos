@@ -58,7 +58,9 @@ inline bool nativeValueABI(llvm::Function &function, const btf *types,
       std::array<NativeWord,2> occupied{};
       if(!nativeRecordWords(types,id,0,occupied))return false;
       unsigned words=(occupied[0].bits!=0)+(occupied[1].bits!=0);
-      if(registers+words>6 && !wideScalar)return false;
+      // Clang keeps a single-eightbyte record as a value argument even
+      // after GP registers are exhausted. Larger records require byval.
+      if(registers+words>6 && !wideScalar && !(words==1 && type->size<=8))return false;
       if(wideScalar && scalar(argument.getType(),id)) {
         ++physical;registers=std::min(6u,registers+words);continue;
       }

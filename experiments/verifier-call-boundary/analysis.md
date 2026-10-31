@@ -1950,6 +1950,93 @@ C storage retains its native representation without granting padding access.
 The single call-boundary task remains open.
 
 
+## INTEGER union arguments and results, 2026-10-31
+
+Question: do scalar-only C unions retain their logical BTF prototypes and x86
+INTEGER words through Native, component and callx boundaries, including when
+register exhaustion moves their arguments to the stack?
+
+Setup: extend the existing integer-record compiler control and Native ABI
+function check. Reusable inputs are under
+`/workspaces/VERIFIER-inputs/build/union-inputs`, with raw output under
+`results/verifier-union`. The unchanged Linux 7.1.8+ #45 image has SHA256
+`04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b`;
+the unchanged complete code generator has SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The fixture uses the existing native encoder, module, original C declaration
+frontend, shared source/native ABI importer and direct entry publication.
+
+The shared native record-word matcher rejected unions even though the existing
+INTEGER record classifier already proves scalar-only union alternatives. The
+matcher now reuses that classifier and its word projection, merging occupied
+scalar bits across alternatives. The union's alignment and extent must fit the
+same physical words. An overlapping pointer word, pointer or floating
+alternative, bitfield, unknown field contract or unsupported alignment remains
+unproved. No pointer capability follows from overlapping union storage.
+
+The real source fixture also exposed an independent placement mismatch:
+Clang retains a single-eightbyte record as a scalar value parameter even when
+that parameter is passed on the native stack. The shared native value matcher
+previously required every spilled record to have a byval pointer. It now
+recognizes the single-word value shape after register exhaustion, while larger
+records still require byval. Logical BTF record identity, actual word types,
+fixed argument order and the existing byval alignment/storage checks remain.
+The rule applies to compatible structs and unions, not selected functions.
+
+| Check | Result | Raw evidence, relative to `results/verifier-union` |
+| --- | --- | --- |
+| Baseline shared word helper | rejects the first valid scalar-only union | `unit-before.log` |
+| Existing integer-record/compiler ABI control | pass; pointer/floating/contract/bitfield/alignment negatives retained; wider spilled record still rejects scalar transport | `unit-value-abi.log` |
+| Source import after the first repair | exposes single-word stack record refusal before guest execution | `kvm.log`, `checked/caller-import.log.gz` |
+| Final Native C/component/callx function check | pass, new union entry/caller/callx routes normally verified | `kvm-matched.log`, `matched/native-entry-stack/results.csv.gz` |
+| Existing guest ABI and context controls | pass | `matched/native-entry-stack/controls.csv.gz` and the same guest's context outputs |
+
+Actual eight-byte and sixteen-byte unions have scalar alternatives covering
+their complete representation. The source functions receive a union, forward
+it to an ordinary Native C provider and return the same logical union. Stack
+variants also consume their ordinary scalar prefix. Native, direct compiled
+and field-callx callers read the actual returned members and match the expected
+calculation. Both physical return registers contribute to the sixteen-byte
+observation. The original C union prototypes remain in BTF; no scalar prototype
+substitution or executable adapter is added. Zero native fallback bodies detect
+publication and restoration; they are not same-source differential oracles.
+Earlier scalar, pointer, record, NO_CLASS, int128, variadic and context cases
+remain in the existing guest. No new host or KVM test item is added.
+
+`unit-before.log` stops at the first positive assertion; it does not run every
+new negative control. Intermediate `unit.log` attempted to construct a union
+member at a nonzero offset, which libbpf rejects before the tested helper. That
+control now uses a valid bitfield union to retain the unsupported-bitfield
+restriction. `unit-final.log` passes the union word controls;
+`unit-value-abi.log` additionally covers the final stack-value placement rule.
+`kvm.log` stops in the compiler importer before any guest; only
+`kvm-matched.log` supports the final execution and verification claims.
+
+The TEST 20261031T204058Z helper handoff is an old-collected harness against the
+NO_CLASS helper signature, not a demonstrated failure of committed 099021c185.
+The published test retains the five-argument native-record stub and the
+four-argument scalar-record calls, including the checked-entry distinction.
+That distinction and the kernel are unchanged here. The exact fresh rerun was
+queued under the requested Makefile lock; its result is tracked separately in
+`unit-handoff.log` rather than accommodating the stale stub.
+
+Limits: this step covers the existing scalar-only INTEGER union proof and
+single-eightbyte value transport. It does not add SSE/x87, pointer/mixed union
+provenance, active-alternative proof, arbitrary bitfield or empty-union support,
+internal padding/field-definedness, non-byte scalar precision, general pointer
+ownership/lifetime, anonymous non-scalar variadic contracts or broader caller
+context facts. Existing original-source/BTF/native ABI correspondence and
+Native body premises remain. Kernel verifier, JIT, loader and code generator
+implementation are unchanged. No runtime check/adapter, parallel classifier,
+new gate/budget, full test, measurement, coverage, ranking, readback, audit,
+formal theorem or F8 progress is claimed.
+
+Conclusion: the shared compiler matcher now retains scalar-only union words
+and the real single-word stack value convention, so original C union calls and
+returns execute through normally verified direct entries. The single
+call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

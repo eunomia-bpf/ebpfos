@@ -79,6 +79,18 @@ noinline __used int native_int_result(int x) {
 EXPORT_SYMBOL_GPL(native_int_result);
 noinline __used int compiled_int_result(int x) {return 0;}
 EXPORT_SYMBOL_GPL(compiled_int_result);
+noinline __used union abi_union8 native_union8(union abi_union8 value) {value.bits=value.bits*3+7;return value;}
+EXPORT_SYMBOL_GPL(native_union8);
+noinline __used union abi_union8 compiled_union8(union abi_union8 value) {return (union abi_union8){};}
+EXPORT_SYMBOL_GPL(compiled_union8);
+noinline __used union abi_union16 native_union16(union abi_union16 value) {value.pair.lo=value.pair.lo*3+7;value.pair.hi=value.pair.hi*5+11;return value;}
+EXPORT_SYMBOL_GPL(native_union16);
+noinline __used union abi_union16 compiled_union16(union abi_union16 value) {return (union abi_union16){};}
+EXPORT_SYMBOL_GPL(compiled_union16);
+noinline __used union abi_union8 compiled_union8_stack(word a,word b,word c,word d,word e,word f,word g,union abi_union8 value) {return (union abi_union8){};}
+EXPORT_SYMBOL_GPL(compiled_union8_stack);
+noinline __used union abi_union16 compiled_union16_stack(word a,word b,word c,word d,word e,word f,word g,union abi_union16 value) {return (union abi_union16){};}
+EXPORT_SYMBOL_GPL(compiled_union16_stack);
 noinline __used word native_gap(struct abi_gap value) {return value.value*5+7;}
 EXPORT_SYMBOL_GPL(native_gap);
 noinline __used word compiled_gap(struct abi_gap value) {return 0;}
@@ -204,7 +216,7 @@ EXPORT_SYMBOL_GPL(compiled_int128_rollback);
 static const struct stack_operations stack_operations={
  compiled7,compiled10,compiled_byval,compiled_rollback,compiled_sret,
  compiled_pairarg,compiled_packed,compiled_pair,compiled_void,compiled_alignment,compiled_pointer,
- compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword,compiled_int_result,compiled_s8_result,compiled_u8_result,compiled_s16_result,compiled_u16_result,compiled_bool_result,compiled_record3,compiled_record4,compiled_record11,compiled_record12,compiled_record_arg3,compiled_record_arg4,compiled_record_arg11,compiled_record_arg12,compiled_gap,compiled_tail,compiled_gap_stack,compiled_tail_stack
+ compiled_va_unused,compiled_va_gp,compiled_va_stack,compiled_va_narrow,compiled_va_narrow_stack,compiled_empty_argument,compiled_empty_result,compiled_int128,compiled_pair_stack,compiled_int128_stack,compiled_aligned_stack,compiled_int128_rollback,compiled_named32,compiled_named32_forward,compiled_subword,compiled_int_result,compiled_s8_result,compiled_u8_result,compiled_s16_result,compiled_u16_result,compiled_bool_result,compiled_record3,compiled_record4,compiled_record11,compiled_record12,compiled_record_arg3,compiled_record_arg4,compiled_record_arg11,compiled_record_arg12,compiled_gap,compiled_tail,compiled_gap_stack,compiled_tail_stack,compiled_union8,compiled_union16,compiled_union8_stack,compiled_union16_stack
 };
 noinline __used const struct stack_operations *stack_operations_get(void) {return &stack_operations;}
 EXPORT_SYMBOL_GPL(stack_operations_get);
@@ -217,7 +229,7 @@ static unsigned long volatile native_targets[] = {
  (unsigned long)compiled_empty_argument,(unsigned long)compiled_empty_result,(unsigned long)compiled_int128,
  (unsigned long)compiled_pair_stack,(unsigned long)compiled_int128_stack,(unsigned long)compiled_aligned_stack,(unsigned long)compiled_int128_rollback,
  (unsigned long)compiled_va_narrow,(unsigned long)compiled_va_narrow_stack,
- (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12,(unsigned long)compiled_record_arg3,(unsigned long)compiled_record_arg4,(unsigned long)compiled_record_arg11,(unsigned long)compiled_record_arg12,(unsigned long)compiled_gap,(unsigned long)compiled_tail,(unsigned long)compiled_gap_stack,(unsigned long)compiled_tail_stack
+ (unsigned long)compiled_named32,(unsigned long)compiled_named32_forward,(unsigned long)compiled_subword,(unsigned long)compiled_int_result,(unsigned long)compiled_s8_result,(unsigned long)compiled_u8_result,(unsigned long)compiled_s16_result,(unsigned long)compiled_u16_result,(unsigned long)compiled_bool_result,(unsigned long)compiled_record3,(unsigned long)compiled_record4,(unsigned long)compiled_record11,(unsigned long)compiled_record12,(unsigned long)compiled_record_arg3,(unsigned long)compiled_record_arg4,(unsigned long)compiled_record_arg11,(unsigned long)compiled_record_arg12,(unsigned long)compiled_gap,(unsigned long)compiled_tail,(unsigned long)compiled_gap_stack,(unsigned long)compiled_tail_stack,(unsigned long)compiled_union8,(unsigned long)compiled_union16,(unsigned long)compiled_union8_stack,(unsigned long)compiled_union16_stack
 };
 static long stack_ioctl(struct file *file, unsigned int command, unsigned long address)
 {
@@ -376,6 +388,26 @@ static long stack_ioctl(struct file *file, unsigned int command, unsigned long a
    : [target] "r"(native_bool_result) : "rcx","rdx","rsi","r8","r9","r10","r11","memory","cc");
   request.result3=raw>>8;break;
  }
+ case 44: {
+  union abi_union8 value={.bits=x};
+  union abi_union8 (*fn)(union abi_union8)=(void *)entry;
+  union abi_union8 result=fn(value);request.result=result.bits;break;
+ }
+ case 45: {
+  union abi_union16 value={.pair={x,x+1}};
+  union abi_union16 (*fn)(union abi_union16)=(void *)entry;
+  union abi_union16 result=fn(value);request.result=result.pair.lo;request.result2=result.pair.hi;break;
+ }
+ case 46: {
+  union abi_union8 value={.bits=x};
+  union abi_union8 (*fn)(word,word,word,word,word,word,word,union abi_union8)=(void *)entry;
+  union abi_union8 result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,value);request.result=result.bits;break;
+ }
+ case 47: {
+  union abi_union16 value={.pair={x,x+1}};
+  union abi_union16 (*fn)(word,word,word,word,word,word,word,union abi_union16)=(void *)entry;
+  union abi_union16 result=fn(x,x+1,x+2,x+3,x+4,x+5,x+6,value);request.result=result.pair.lo;request.result2=result.pair.hi;break;
+ }
  case 40: {
   struct abi_gap value;memset(&value,0x5a,sizeof(value));value.value=x;
   word (*fn)(struct abi_gap)=(void *)entry;request.result=fn(value);break;
@@ -494,6 +526,12 @@ BTF_ID_FLAGS(func,compiled_named32_forward)
 BTF_ID_FLAGS(func,compiled_subword)
 BTF_ID_FLAGS(func,compiled_int_result)
 BTF_ID_FLAGS(func,native_int_result)
+BTF_ID_FLAGS(func,compiled_union8)
+BTF_ID_FLAGS(func,native_union8)
+BTF_ID_FLAGS(func,compiled_union16)
+BTF_ID_FLAGS(func,native_union16)
+BTF_ID_FLAGS(func,compiled_union8_stack)
+BTF_ID_FLAGS(func,compiled_union16_stack)
 BTF_ID_FLAGS(func,compiled_gap)
 BTF_ID_FLAGS(func,native_gap)
 BTF_ID_FLAGS(func,compiled_tail)

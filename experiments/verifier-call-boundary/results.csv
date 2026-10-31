@@ -154,3 +154,8 @@ noclass_arguments_storage,pass,results/verifier-noclass/unit-storage-final.log
 noclass_arguments_import_intermediate,corrected,results/verifier-noclass/kvm.log
 noclass_arguments_execution,pass,results/verifier-noclass/kvm-checked.log
 noclass_arguments_controls,pass,results/verifier-noclass/checked/native-entry-stack/controls.csv.gz
+integer_unions_baseline,counterexample,results/verifier-union/unit-before.log
+integer_unions_units,pass,results/verifier-union/unit-value-abi.log
+integer_unions_intermediate_stack_value,corrected,results/verifier-union/kvm.log
+integer_unions_execution,pass,results/verifier-union/kvm-matched.log
+integer_unions_controls,pass,results/verifier-union/matched/native-entry-stack/controls.csv.gz

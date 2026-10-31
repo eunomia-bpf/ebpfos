@@ -41,6 +41,8 @@ static word native_result_upper(unsigned kind)
  return kind<27?0:kind==29||kind==30?0x123456789abcUL:0x123456789abcdeUL; }
 static word expected(unsigned kind,word x)
 {
+ if(kind>=44) {word first=(x+(kind>=46?expected(0,x):0))*3+7;
+  return kind==44||kind==46?first:first*19+((x+1)*5+11)*23;}
  if(kind>=40)return x*8+7+(kind>=42?expected(0,x):0);
  if(kind>=36) {unsigned size=kind==36?3:kind==37?4:kind==38?11:12;word sum=0;
   for(unsigned i=0;i<size;i++)sum+=(word)(unsigned char)((i<8?x:x+1)>>((i%8)*8))*(i*2+3);
@@ -320,8 +322,8 @@ int main(int argc,char **argv)
  if(libbpf_get_error(base))return 4;
  btf *native=btf__parse_split("/sys/kernel/btf/p_native_stack",base);
  if(libbpf_get_error(native))return 5;
- const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result","s8_result","u8_result","s16_result","u16_result","bool_result","record3","record4","record11","record12","record_arg3","record_arg4","record_arg11","record_arg12","noclass_gap","noclass_tail","noclass_gap_stack","noclass_tail_stack"};
- const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result","compiled_s8_result","compiled_u8_result","compiled_s16_result","compiled_u16_result","compiled_bool_result","compiled_record3","compiled_record4","compiled_record11","compiled_record12","compiled_record_arg3","compiled_record_arg4","compiled_record_arg11","compiled_record_arg12","compiled_gap","compiled_tail","compiled_gap_stack","compiled_tail_stack"};
+ const char *roots[]={"scalar7","scalar10","byval24","byval_rollback","result24","pairarg16","result9","result16","result_void","alignment","result_pointer","variadic_unused","variadic_gp","variadic_stack","empty_argument","empty_result","int128_result","pair_stack","int128_stack","aligned_stack","int128_rollback","variadic_narrow","variadic_narrow_stack","named32","named32_forward","subword","int_result","s8_result","u8_result","s16_result","u16_result","bool_result","record3","record4","record11","record12","record_arg3","record_arg4","record_arg11","record_arg12","noclass_gap","noclass_tail","noclass_gap_stack","noclass_tail_stack","union8","union16","union8_stack","union16_stack"};
+ const char *targets[]={"compiled7","compiled10","compiled_byval","compiled_rollback","compiled_sret","compiled_pairarg","compiled_packed","compiled_pair","compiled_void","compiled_alignment","compiled_pointer","compiled_va_unused","compiled_va_gp","compiled_va_stack","compiled_empty_argument","compiled_empty_result","compiled_int128","compiled_pair_stack","compiled_int128_stack","compiled_aligned_stack","compiled_int128_rollback","compiled_va_narrow","compiled_va_narrow_stack","compiled_named32","compiled_named32_forward","compiled_subword","compiled_int_result","compiled_s8_result","compiled_u8_result","compiled_s16_result","compiled_u16_result","compiled_bool_result","compiled_record3","compiled_record4","compiled_record11","compiled_record12","compiled_record_arg3","compiled_record_arg4","compiled_record_arg11","compiled_record_arg12","compiled_gap","compiled_tail","compiled_gap_stack","compiled_tail_stack","compiled_union8","compiled_union16","compiled_union8_stack","compiled_union16_stack"};
  unsigned errors=0;
  std::puts("program,normal_load_rc,load_rc,link_rc,entry_tier,caller_tier,callx_tier,native_linked_calls,errors,passed");
  for(unsigned n=0;n<(direct?sizeof(roots)/sizeof(roots[0]):11);n++) {
@@ -400,7 +402,7 @@ int main(int argc,char **argv)
      word x=i*0x9e3779b97f4a7c15UL^((i+1UL)<<47);
      stack_request request{fd,0,x,0,0,0};
      if(ioctl(device,STACK_REQUEST_BASE+0x100U+n,&request))return 11;
-     word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7||n==16)?request.result*19+request.result2*23:request.result;
+     word result=n==4?request.result*19+request.result2*23+request.result3*29:(n==6||n==7||n==16||n==45||n==47)?request.result*19+request.result2*23:request.result;
      failures+=result!=expected(n,x)||request.tier!=trusted;
      if(n==26)failures+=request.result2!=0x12345678;
      if(n>=27)failures+=request.result3!=native_result_upper(n);
