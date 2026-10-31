@@ -1274,3 +1274,10 @@ Recorded 2026-10-30.
 > 不要把构建放到 g485
 
 Recorded 2026-10-30. Builds stay in the ebpfos-dev Workspace on will.
+
+> 按函数列出的原因来驱动：每小时把最大的一类原因交给对应的 lane，按通用规则修，修完马上重测。为啥会有原因? 不是统一修掉? 卡在组件加载时程序上下文不对（5,757 个），其次是返回值的调用约定（约 800 个）。 这个是不是要改内核里面 jit 的 linker, 和 llvm, 以及一部分 verifier? 总之就是修改call 的问题吧? 这些不要再 measure 了, 直接去修, 不要给别的指令?
+
+Recorded 2026-10-31.
+- VERIFIER now has one task: fix the call boundary once, across LLVM, the JIT, the loader and linker, and the verifier. That covers the program context and the return ABI.
+- It proves the fix with focused tests and does not wait for a measurement.
+- AGENTS.md work-rule step 3 no longer gates fixes on a MEASURE report.

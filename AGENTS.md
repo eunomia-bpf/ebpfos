@@ -68,7 +68,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Take the failure classes from the MEASURE report, largest first.
   2. Fix each class with one generic compiler rule, or with one generic, upstreamable verifier rule.
-  3. Accept a fix by its gain in the next MEASURE report.
+  3. Prove the fix with focused unit and KVM tests and commit it; do not wait for a measurement. A mechanism that many failures share (for example the call boundary) is fixed once, directly (operator, 2026-10-31).
 - The six numbers in `docs/measurement.md` are fixed. Do not redefine them.
 - Before committing, run the focused unit and KVM tests for what you changed. Do not run the full `make test` yourself: it runs centrally once an hour on `main`, one at a time under the Makefile lock, and a failure goes to the lane whose commit caused it, which fixes it first (operator, 2026-10-30). Lanes do not replay frozen lists, and they do not run readbacks or audits of their own.
 - An experiment directory holds a config, the results CSV and `analysis.md`. Every PoC and every finished schedule item has this PoC report: the question, the setup (kernel, guest, inputs), a results table, the limits and the conclusion (operator, 2026-10-29).
