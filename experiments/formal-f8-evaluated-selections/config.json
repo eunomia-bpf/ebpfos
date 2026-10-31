@@ -1,0 +1,32 @@
+{
+  "question": "Can the existing local-use classifier distinguish selected GenericSelection/Choose expressions from their unevaluated controls and alternatives without losing real mutations, escapes or lifetime invalidation?",
+  "raw": "results/verifier-f8-evaluated-selections",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-selection-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "source": "tools/componentizer/native_set/derived_source_cfg.h",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "effects_consumer": "Retained current derived-obligations consumer, unchanged this milestone.",
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "scope": "Existing unchanged C metadata checker in KVM; no source/Native/BPF selection, mutation, IRQ, lock or cleanup bodies execute.",
+  "baseline": "before.log stops at first selected_pair incomplete-resource assertion,2.81s. before-use-facts.json records original local-pointer classification and CFG events; before-cause.json extracts summary obligations.",
+  "measure_handoff": "MEASURE recorded cached-exporter host staging failure before QEMU and preserves active network compilation. No ranked class or central VERIFIER regression assigned; matched program-context parity remains MEASURE-owned.",
+  "final_evidence": [
+    "build-source.log",
+    "unit.log",
+    "kvm.log",
+    "kvm/",
+    "final-facts.json"
+  ],
+  "storage": "Single lane build, tools replaced in place; no superseded extra build directory or raw result deleted."
+}

@@ -952,6 +952,21 @@ void zero_partial(struct owner *unused) { hold(&(&partial)[0].whole); drop(&part
 extern int zero_opaque(void);
 void zero_effects(struct owner *p) { hold(&p[(zero_opaque(),0)].guard); drop(&p->guard); }
 void zero_copy(struct owner p) { hold(&(&p)[0].guard); drop(&p.guard); }
+void selected_pair(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q, struct raw_spinlock *: q)); drop(q); }
+void chosen_pair(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(__builtin_choose_expr(1,q,&p->other)); drop(q); }
+void selected_control(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic((q=&p->other),struct raw_spinlock *: q)); drop(q); }
+void selected_unused(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q,struct raw_spinlock *: q,default: (redirect(&q,q),q))); drop(q); }
+void chosen_unused(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(__builtin_choose_expr(1,q,(redirect(&q,q),q))); drop(q); }
+void selected_cleanup(struct owner *p) { struct raw_spinlock *q __attribute__((cleanup(read_drop_slot)))=&p->guard; hold(_Generic(q,struct raw_spinlock *: q)); }
+void selected_nested(struct owner *p) { struct raw_spinlock *q=&p->guard; hold_forward(_Generic(q,struct raw_spinlock *: __builtin_choose_expr(1,(q),&p->other))); drop_forward(q); }
+void selected_round_trip(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(*_Generic(&q,struct raw_spinlock **: &q)); drop(q); }
+void selected_address_escape(struct owner *p) { struct raw_spinlock *q=&p->guard; redirect(_Generic(&q,struct raw_spinlock **: &q),q); hold(q); drop(q); }
+void selected_wrong(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q,struct raw_spinlock *: q)); drop(&p->other); }
+void selected_duplicate(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q,struct raw_spinlock *: q)); hold(q); drop(q); }
+void selected_mutated(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q,struct raw_spinlock *: (q=&p->other))); drop(q); }
+void selected_escaped(struct owner *p) { struct raw_spinlock *q=&p->guard; _Generic(q,struct raw_spinlock *: redirect(&q,q)); hold(q); drop(q); }
+void selected_recreated(struct owner *p) { struct raw_spinlock *q=&p->guard; hold(_Generic(q,struct raw_spinlock *: return_released(q))); }
+void selected_loaded(struct owner **p) { struct owner *q=*p; hold(_Generic(q,struct owner *: &q->guard)); drop(&q->guard); }
 void conditional_pair(struct owner *p) { hold(condition ? &p->guard : &(*p).guard); drop(&p->guard); }
 void conditional_local(struct owner *p) { struct raw_spinlock *q=condition ? &p->guard : &(*p).guard; hold(q); drop(&p->guard); }
 void conditional_global(struct owner *unused) { hold(condition ? &global_guard : &global_guard); drop_global(); }
@@ -975,6 +990,7 @@ const struct file_operations operations = { aliased, chained, branched, loop_ali
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
 const struct file_operations zero_operations = { .a=zero_pair, .b=zero_reverse, .c=zero_alias, .d=zero_nested, .s=zero_global, .global_a=zero_wrong, .global_b=zero_duplicate, .global_c=zero_nonzero, .global_d=zero_unknown, .global_e=zero_mutated, .global_f=zero_partial, .global_g=zero_effects, .member_loaded=zero_loaded, .slot_unbound=zero_slot, .member_copy=zero_copy, .slot_second=zero_second, .slot_a=zero_caller };
+const struct file_operations selected_operations = { .a=selected_pair, .b=chosen_pair, .c=selected_control, .d=selected_unused, .s=chosen_unused, .global_a=selected_cleanup, .global_b=selected_nested, .global_c=selected_wrong, .global_d=selected_duplicate, .global_e=selected_mutated, .global_f=selected_escaped, .global_g=selected_recreated, .slot_a=selected_round_trip, .slot_b=selected_address_escape, .member_loaded=selected_loaded };
 const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .global_f=conditional_gnu_pointer, .global_g=statement_pointer, .member_loaded=conditional_unbound_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
@@ -993,6 +1009,29 @@ const struct file_operations conditional_operations = { .a=conditional_pair, .b=
                         *extra, '-o', work/(name+'-aliases.bc')], check=True)
     subprocess.run(['llvm-diff-18', work/'plain-aliases.bc', work/'observed-aliases.bc'], check=True)
     return work, rows, variants
+
+
+def test_source_compile_time_selection_preserves_actual_uses(source_alias_contracts, tmp_path):
+    import ctypes
+    from runtime.link.context_contract import admit
+    _, rows, variants = source_alias_contracts
+    for name in ['selected_pair', 'chosen_pair', 'selected_control', 'selected_unused', 'chosen_unused', 'selected_cleanup', 'selected_nested', 'selected_round_trip']:
+        assert rows[name]['complete'] and name in variants, name
+        assert rows[name]['kinds'] == {'arg:0->guard': 'spin'}, name
+        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
+    for name in ['selected_duplicate', 'selected_mutated', 'selected_escaped', 'selected_address_escape']:
+        assert not rows[name]['complete'] and not rows[name]['certificates'], name
+    assert not rows['selected_loaded']['certificates']
+    assert rows['selected_recreated']['invalidated'] == ['arg:0->guard']
+    library = tmp_path/'selection-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for name in ['selected_pair', 'chosen_pair', 'selected_control', 'selected_unused', 'chosen_unused', 'selected_cleanup', 'selected_nested', 'selected_round_trip']:
+        admit(library, variants[name])
+    with pytest.raises(OSError, match='original caller context differs'):
+        admit(library, variants['selected_wrong'])
+    with pytest.raises(OSError, match='invalid block context'):
+        admit(library, variants['selected_recreated'])
 
 
 @pytest.mark.parametrize('accepted', [True, False])
@@ -1023,10 +1062,10 @@ def test_source_resource_aliases_require_stable_values(source_alias_contracts, t
                     ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
     library = ctypes.CDLL(str(library), use_errno=True)
     for name, variant in variants.items():
-        if name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']:
+        if name in ['selected_wrong', 'shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']:
             with pytest.raises(OSError, match='original caller context differs'):
                 admit(library, variant)
-        elif name in ['return_recreated', 'conditional_recreated']:
+        elif name in ['return_recreated', 'conditional_recreated', 'selected_recreated']:
             with pytest.raises(OSError, match='invalid block context'):
                 admit(library, variant)
         elif name == 'mixed_recreate':
@@ -1598,6 +1637,12 @@ void switch_nested(void) { unsigned long flags=saved_off() & 512; switch(loop_co
 void switch_goto(void) { unsigned long flags=saved_off() & 512; if(loop_condition) goto forced; switch(flags) { case 512: asm volatile("sti" ::: "memory"); break; default: forced: lockdep_assert_irqs_enabled(); break; } }
 extern unsigned long switch_opaque_selector(void);
 void switch_opaque(void) { saved_off(); switch(switch_opaque_selector()) { case 512: asm volatile("sti" ::: "memory"); break; default: break; } }
+void selected_flags(void) { unsigned long flags=saved_off(); restore_value(_Generic(flags,unsigned long: flags)); }
+void chosen_flags(void) { unsigned long flags=saved_off(); restore_value(__builtin_choose_expr(1,flags,(flags=0))); }
+void selected_unevaluated(void) { unsigned count=0; unsigned long flags=saved_off(); long selected=_Generic(count++,unsigned: gnu_counted(&count,flags)); if(count==1) restore_value(selected); }
+void selected_flag_write(void) { unsigned long flags=saved_off(); _Generic(flags,unsigned long: flags)=0; restore_value(flags); lockdep_assert_irqs_enabled(); }
+void selected_flag_sleep(void) { unsigned long flags=saved_off(); restore_value(_Generic(flags,unsigned long: (gnu_fallback_sleep(),flags))); }
+void selected_flag_escape(void) { unsigned long flags=saved_off(); long address=_Generic(flags,unsigned long: (long)&flags); restore_value(flags); }
 void hint_restore(void) { unsigned long flags=saved_off(); if(__builtin_expect(!!(flags & 512),1)) asm volatile("sti" ::: "memory"); }
 void hint_unlikely(void) { unsigned long flags=saved_off(); if(__builtin_expect(flags & 512,0)) asm volatile("sti" ::: "memory"); }
 void hint_probability(void) { unsigned long flags=saved_off(); if(__builtin_expect_with_probability(flags & 512,1,0.99)) asm volatile("sti" ::: "memory"); }
@@ -1817,6 +1862,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations selection_operations = { .a=selected_flags, .b=chosen_flags, .c=selected_unevaluated, .d=selected_flag_sleep, .f=selected_flag_escape, .g=selected_flag_write };
 const struct file_operations hint_borrowed_operations = { .word=hint_borrowed };
 const struct file_operations hint_operations = { .a=hint_restore, .b=hint_unlikely, .c=hint_probability, .d=hint_nested, .f=hint_result, .g=hint_postfix, .h=hint_private, .i=hint_source_effect, .j=hint_counted, .k=hint_metadata_write, .l=hint_metadata_sleep, .m=hint_unknown, .n=hint_certain_unknown, .o=hint_sleep, .p=hint_plain_effect };
 const struct file_operations hint_opaque_operations = { .a=hint_cast_address, .b=hint_fake_builtin, .c=hint_unknown_metadata };
@@ -1853,6 +1899,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['selected_flags', 'chosen_flags', 'selected_unevaluated', 'selected_flag_sleep', 'selected_flag_escape', 'selected_flag_write']
     names += ['hint_borrowed']
     names += ['hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write', 'hint_metadata_sleep', 'hint_unknown', 'hint_certain_unknown', 'hint_sleep', 'hint_plain_effect', 'hint_cast_address']
     names += ['switch_sleep', 'switch_nested', 'switch_goto', 'switch_cleanup_value']
@@ -1896,6 +1943,12 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
         elif label.startswith('cleanup_atomic_sleep-'):
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
+            rejected[label] = 'return obligations differ'
+        elif label.startswith('selected_flag_write-'):
+            rejected[label] = 'interrupts must be enabled'
+        elif label.startswith('selected_flag_sleep-'):
+            rejected[label] = 'sleep in atomic context'
+        elif label.startswith('selected_flag_escape-'):
             rejected[label] = 'return obligations differ'
         elif label == 'hint_borrowed-off':
             rejected[label] = 'return obligations differ'
@@ -2040,7 +2093,7 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
                  'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'zero_memory_restore',
                  'compare_gt_restore', 'compare_ge_restore', 'compare_lt_restore', 'compare_le_restore', 'compare_signed_restore', 'compare_negative_restore', 'compare_promoted_restore', 'compare_precision_restore', 'compare_signed_precision', 'compare_mixed_restore', 'compare_signed_le', 'compare_signed_ge', 'compare_wide_restore',
                  'switch_helper_restore', 'switch_default_restore', 'switch_no_default', 'switch_grouped_restore', 'switch_range_restore', 'switch_partial_bits', 'switch_signed_restore', 'switch_unsigned_case', 'switch_selector_once', 'switch_nested', 'switch_cleanup_value',
-                 'hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write']:
+                 'selected_flags', 'chosen_flags', 'selected_unevaluated', 'hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)

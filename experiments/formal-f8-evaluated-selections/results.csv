@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline_selected_pointer,expected_incomplete_resource_failure,2.81,results/verifier-f8-evaluated-selections/before.log
+production_source_build,pass,,results/verifier-f8-evaluated-selections/build-source.log
+focused_source_context_units,pass,33.14,results/verifier-f8-evaluated-selections/unit.log
+real_kvm_c_metadata,pass,18.87,results/verifier-f8-evaluated-selections/kvm.log

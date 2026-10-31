@@ -343,6 +343,13 @@ class PointerValues : public SourceWalk {
   }
  }
  std::map<const VarDecl *,std::vector<const DeclRefExpr *>> reads;
+ // Clang already unwraps parentheses, extension markers and selected
+ // generic/choose expressions. Preserve that same transparent parent relation
+ // when classifying a selected lvalue's actual read/address use.
+ static bool transparentParent(const Stmt *parent,const Stmt *child) {
+  auto *outer=dyn_cast_or_null<Expr>(parent),*inner=dyn_cast_or_null<Expr>(child);
+  return outer && inner && outer->IgnoreParens()==inner->IgnoreParens();
+ }
  std::optional<Point> point(const Stmt *node) {
   while(node) {
    if(ambiguous.count(node))return {};
@@ -353,6 +360,14 @@ class PointerValues : public SourceWalk {
   return {};
  }
  bool visitStmt(Stmt *s)override {
+  // The controlling expression and discarded associations have no evaluated
+  // pointer/scalar use. Keep dependent forms on the conservative walk.
+  if(auto *generic=dyn_cast<GenericSelectionExpr>(s);generic && !generic->isResultDependent()) {
+   TraverseStmt(generic->getResultExpr());return false;
+  }
+  if(auto *choose=dyn_cast<ChooseExpr>(s);choose && !choose->isConditionDependent()) {
+   TraverseStmt(choose->getChosenSubExpr());return false;
+  }
   auto *ref=dyn_cast<DeclRefExpr>(s);auto *v=ref?dyn_cast<VarDecl>(ref->getDecl()):nullptr;
   if(!v || v->getDeclContext()!=owner)return true;
   if(v->getType()->isIntegerType()) {
@@ -360,7 +375,7 @@ class PointerValues : public SourceWalk {
    while(node) {
     auto parents=context.getParents(*node);if(parents.size()!=1)break;
     auto *parent=parents[0].get<Stmt>();
-    if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
+    if(transparentParent(parent,node)){node=parent;continue;}
     if(auto *cast=dyn_cast_or_null<ImplicitCastExpr>(parent))safe=cast->getCastKind()==CK_LValueToRValue;
     if(auto *b=dyn_cast_or_null<BinaryOperator>(parent))safe=b->isAssignmentOp() && b->getLHS()==node;
     if(auto *u=dyn_cast_or_null<UnaryOperator>(parent)) {
@@ -387,15 +402,16 @@ class PointerValues : public SourceWalk {
   while(node) {
    auto parents=context.getParents(*node);if(parents.size()!=1){unsafe.insert(v);break;}
    auto *parent=parents[0].get<Stmt>();
-   if(isa_and_nonnull<ParenExpr>(parent)){node=parent;continue;}
+   if(transparentParent(parent,node)){node=parent;continue;}
    // *&slot reads the slot without exposing its address. Only builtin
-   // operators and parentheses may intervene; an actual escape stays unsafe.
+   // operators and transparent selected wrappers may intervene; an actual
+   // escape stays unsafe.
    if(auto *address=dyn_cast_or_null<UnaryOperator>(parent);address && address->getOpcode()==UO_AddrOf) {
     const Stmt *use=address;
     while(use) {
      auto users=context.getParents(*use);if(users.size()!=1)break;
      auto *user=users[0].get<Stmt>();
-     if(isa_and_nonnull<ParenExpr>(user)){use=user;continue;}
+     if(transparentParent(user,use)){use=user;continue;}
      if(auto *load=dyn_cast_or_null<UnaryOperator>(user);load && load->getOpcode()==UO_Deref) {
       node=load;use=nullptr;
      }

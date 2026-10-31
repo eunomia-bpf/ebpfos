@@ -224,6 +224,13 @@ pointer value; a borrowed load has no resolved resource kind until a proved
 private caller binding supplies that value. Pointer parameters' copied slots
 and global pointer storage receive no private premise. This adds no storage
 or runtime operation.
+Source pointer/scalar use classification follows only the chosen expression
+of a nondependent C generic selection or GNU choose expression. Its control
+and discarded alternatives are unevaluated, so they cannot mutate or expose
+a local slot. Selected lvalues retain Clang's existing transparent-wrapper
+relation through parent-use checks, including builtin address/dereference
+round trips. Actual selected writes and escapes still revoke stability or
+private-storage facts; cleanup and source-call effects retain their CFG order.
 The existing binder also closes available source pointer-return relations.
 Every exit path must cross an explicit return of the same canonical address,
 with compatible source pointer types and stable inputs. It reuses the shared

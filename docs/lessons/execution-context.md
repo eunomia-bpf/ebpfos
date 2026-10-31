@@ -121,6 +121,14 @@ are elements, while following lists or sets bound their storage. Missing
 special-protocol facts leave acquisition inheritance unresolved. KVM executes
 the inference and metadata application tools, not acquire/release bodies or
 new endpoint verifier admission.
+The [evaluated-selection controls](../../experiments/formal-f8-evaluated-selections/analysis.md)
+distinguish value normalization from use classification. Clang already unwraps
+nondependent `_Generic` and `__builtin_choose_expr` values. The source local-use
+walk must also follow only the selected association and recognize its lvalue
+parent as transparent; traversing unevaluated control/alternatives can invent
+mutations or escapes. Actual selected effects, pointer-address publication,
+unbound loads and release/reacquire invalidation still need their existing
+checks. Selecting an address adds no ownership or lifetime fact.
 The [reference CFG controls](../../experiments/formal-f8-reference-cfg/analysis.md)
 keep the same exact sequence across unconditional LLVM blocks. A one-block
 shape is not a semantic requirement: follow the real branch chain to one

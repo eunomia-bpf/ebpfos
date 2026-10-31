@@ -180,8 +180,8 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
                              'readonly_slot_alias', 'readonly_slot_assumption', 'missing_slot_assumption',
                              'readonly_slot_loop', 'readonly_slot_early', 'readonly_slot_same_object',
                              'readonly_slot_different', 'readonly_slot_second',
-                             'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner', 'conditional_recreated', 'zero_pair', 'zero_reverse', 'zero_alias', 'zero_nested', 'zero_global', 'zero_wrong', 'zero_second', 'zero_caller'}
-    for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
+                             'selected_pair', 'chosen_pair', 'selected_control', 'selected_unused', 'chosen_unused', 'selected_cleanup', 'selected_nested', 'selected_round_trip', 'selected_wrong', 'selected_recreated', 'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner', 'conditional_recreated', 'zero_pair', 'zero_reverse', 'zero_alias', 'zero_nested', 'zero_global', 'zero_wrong', 'zero_second', 'zero_caller'}
+    for name in ['selected_duplicate', 'selected_mutated', 'selected_escaped', 'selected_address_escape', 'changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied',
                  'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'bad_absence',
                  'global_double', 'global_pointer_slot', 'global_partial_overlap',
                  'duplicate_member', 'partial_member', 'byvalue_member', 'cast_member',
@@ -198,9 +198,10 @@ def test_source_resource_aliases(request, tmp_path, source_alias_contracts):
     assert not rows['pointer_slot']['certificates']
     assert not rows['loaded_member']['certificates']
     assert not rows['return_unbound_member']['certificates']
+    assert not rows['selected_loaded']['certificates']
     assert not rows['conditional_unbound_member']['certificates']
     _check_context_certificates_in_guest(request, tmp_path, variants,
-        {name: 'original caller context differs' for name in ['shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']} | {'mixed_recreate': 'return obligations differ: inherited token released', 'return_recreated': 'invalid block context', 'conditional_recreated': 'invalid block context'}, 'source-aliases')
+        {name: 'original caller context differs' for name in ['selected_wrong', 'shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']} | {'mixed_recreate': 'return obligations differ: inherited token released', 'return_recreated': 'invalid block context', 'conditional_recreated': 'invalid block context', 'selected_recreated': 'invalid block context'}, 'source-aliases')
 
 
 @pytest.mark.guest
