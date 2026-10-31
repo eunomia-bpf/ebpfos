@@ -507,5 +507,30 @@
     "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
     "requested_guest_config": "/workspaces/TEST-inputs/verifier-guest-cases.json",
     "kernel_commit": "c546466bd997616815d5b6588791d4c9dd4be6ef"
+  },
+  "noclass_arguments": {
+    "kernel_release": "Linux 7.1.8+ #45",
+    "kernel_image_sha256": "04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b",
+    "baseline_image_sha256": "945fcbc65e600cd88985d24c9e837399824135fad52307e80c0a7934973dc429",
+    "codegen_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "raw": "results/verifier-noclass",
+    "inputs": "/workspaces/VERIFIER-inputs/build/noclass-inputs",
+    "baseline": "before-matched/noclass-baseline/controls.csv.gz",
+    "build": "build-kernel-final.log",
+    "unit": [
+      "unit-final.log",
+      "unit-storage-final.log"
+    ],
+    "kvm": "kvm-checked.log",
+    "intermediate": [
+      "before.log: missing synthetic alignment tag, not a padding counterexample",
+      "kvm.log: source import refuses integer padding before guest",
+      "kvm-matched.log: #44 predates final Native memory distinction"
+    ],
+    "permission": "shared NO_CLASS mask withholds complete stack words; only checked global callers may omit them; Native memory consumers retain complete initialization",
+    "storage": "common physical matcher accepts disjoint integer padding after complete native field matching; no pointer or field capability granted",
+    "open": "partial internal padding, MEMORY field-definedness, non-byte scalar precision and general provider/pointer context contracts",
+    "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
+    "kernel_commit": "487cf901627410e0d97d22757706765b2d09b62e"
   }
 }

@@ -673,5 +673,45 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   std::fprintf(csv,"%s,%d,%u,%u\n",name.c_str(),rc,expected,passed);
   errors+=!passed;if(fd>=0)close(fd);btf__free(types);
  }
+ if(native_entries)for(unsigned leading=0;leading<2;leading++)for(unsigned kind=0;kind<4;kind++) {
+  bool caller=kind>=2,expected=kind==1||kind==2;
+  std::string name=std::string("noclass_")+(leading?"leading_":"trailing_")+(kind==0?"padding":kind==1?"value":kind==2?"forward":"missing_value");
+  btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
+  int word=btf__add_int(types,"unsigned long",8,0),record=btf__add_struct(types,"noclass_record",16);
+  btf__add_field(types,"value",word,leading?64:0,0);
+  btf__add_decl_tag(types,"bpf:abi-align:8",record,-1);
+  auto prototype=[&](bool arguments){int proto=btf__add_func_proto(types,word);
+   if(arguments) {for(unsigned i=0;i<7;i++)btf__add_func_param(types,"prefix",word);
+    btf__add_func_param(types,"record",record);}return proto;};
+  int root=btf__add_func(types,"noclass_root",BTF_FUNC_GLOBAL,prototype(!caller));
+  btf__add_decl_tag(types,caller?"bpf:stack-args:0:24:0:8":"bpf:stack-args:24:0:0:8",root,-1);
+  int target=0;if(caller) {target=btf__add_func(types,"noclass_target",BTF_FUNC_GLOBAL,prototype(true));
+   btf__add_decl_tag(types,"bpf:stack-args:24:0:0:8",target,-1);}
+  if(btf__load_into_kernel(types)){btf__free(types);return 1;}
+  std::vector<bpf_insn> code;
+  if(caller) {
+   for(unsigned i=0;i<6;i++)code.push_back(stack_insn(0xb7,i==5?12:1+i,0,0,i+1));
+   code.push_back(stack_insn(0x7a,11,0,0,7));
+   if(kind==2)code.push_back(stack_insn(0x7a,11,0,leading?16:8,17));
+   code.push_back(stack_insn(0x85,0,1,0,1));code.push_back(stack_insn(0x95));
+  } else {
+   code.push_back(stack_insn(0x79,0,14,24+((kind==0?!leading:leading)?8:0)));
+   code.push_back(stack_insn(0x95));
+  }
+  unsigned start=code.size();
+  if(caller) {code[start-2].imm=1;code.push_back(stack_insn(0x79,0,14,leading?32:24));code.push_back(stack_insn(0x95));}
+  bpf_func_info info[2]{};info[0].type_id=root;info[1].type_id=target;info[1].insn_off=start;
+  std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
+  options.prog_flags=BPF_F_EBPFOS_COMPONENT;options.expected_attach_type=BPF_TRACE_REPLACE;
+  options.prog_btf_fd=btf__fd(types);options.func_info=info;options.func_info_cnt=caller?2:1;
+  options.func_info_rec_size=sizeof(info[0]);options.log_buf=log.data();options.log_size=log.size();options.log_level=2;
+  int fd=bpf_prog_load(BPF_PROG_TYPE_TRACING,"noclass","GPL",code.data(),code.size(),&options);
+  int rc=fd<0?fd:0;bool passed=(fd>=0)==expected&&!std::strstr(log.data(),"verifier bug");
+  if(kind==0)passed=passed&&std::strstr(log.data(),"invalid read from stack");
+  FILE *file=std::fopen((std::string(directory)+"/"+name+".verifier").c_str(),"w");
+  if(!file)return 1;std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
+  std::fprintf(csv,"%s,%d,%u,%u\n",name.c_str(),rc,expected,passed);
+  errors+=!passed;if(fd>=0)close(fd);btf__free(types);
+ }
  std::fclose(csv);return errors;
 }

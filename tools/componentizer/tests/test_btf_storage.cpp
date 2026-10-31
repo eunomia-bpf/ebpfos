@@ -17,7 +17,7 @@ int main(int argc,char **argv){
     ImageTypes types(argv[3],m->getDataLayout());
     for (auto entry:{std::pair<StringRef,bool>{"scalar_union",true},
                     {"record_union",true},{"pointer_union",true},
-                    {"hidden_pointer_union",true}}) {
+                    {"hidden_pointer_union",true},{"gap_record",true},{"tail_record",true}}) {
       auto *global=m->getGlobalVariable(entry.first);
       auto ids=types.image.find(BTF_KIND_VAR,entry.first);
       if(!global || ids.size()!=1)return 1;
@@ -39,7 +39,17 @@ int main(int argc,char **argv){
                       StructType::get(c,{word,byte,ArrayType::get(byte,23)}),
                       StructType::get(c,{PointerType::get(c,0),ArrayType::get(byte,24)})})
       if(matchesStorage(types,invalid,id))return 1;
-    outs()<<"padded union storage: 2 scalar layouts, precise pointer head/tail and pointer array, 6 refusals\n";
+    for(StringRef name:{"gap_record","tail_record"}) {
+      auto fields=types.image.find(BTF_KIND_VAR,name);if(fields.size()!=1)return 1;
+      unsigned type=types.image.type(fields[0])->type;
+      auto *ptr=PointerType::get(c,0);
+      auto *bad=name=="gap_record"?StructType::get(c,{ptr,word}):StructType::get(c,{word,ptr});
+      auto *small=Type::getInt32Ty(c);
+      auto *badValue=name=="gap_record"?StructType::get(c,{word,small}):StructType::get(c,{small,word});
+      if(!matchesStorage(types,StructType::get(c,{word,word}),type) ||
+         matchesStorage(types,bad,type) || matchesStorage(types,badValue,type))return 1;
+    }
+    outs()<<"padded aggregate storage and pointer refusals passed\n";
     return 0;
   }
   if(argc==5 && StringRef(argv[1])=="--debug-roots") {

@@ -147,3 +147,10 @@ record_arguments_units,pass,results/verifier-record-arguments/unit-current.log
 record_arguments_requested_kvm,pass,results/verifier-record-arguments/kvm-requested.log
 record_arguments_execution,pass,results/test-record-abi-rerun/native_abi/native-entry-stack/results.csv.gz
 record_arguments_controls,pass,results/test-record-abi-rerun/native_abi/native-entry-stack/controls.csv.gz
+noclass_arguments_baseline,counterexample,results/verifier-noclass/before-matched/noclass-baseline/controls.csv.gz
+noclass_arguments_kernel_build,pass,results/verifier-noclass/build-kernel-final.log
+noclass_arguments_units,pass,results/verifier-noclass/unit-final.log
+noclass_arguments_storage,pass,results/verifier-noclass/unit-storage-final.log
+noclass_arguments_import_intermediate,corrected,results/verifier-noclass/kvm.log
+noclass_arguments_execution,pass,results/verifier-noclass/kvm-checked.log
+noclass_arguments_controls,pass,results/verifier-noclass/checked/native-entry-stack/controls.csv.gz

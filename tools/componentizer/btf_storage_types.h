@@ -163,7 +163,11 @@ static bool matchesStorage(ImageTypes &types, Type *value, unsigned id) {
   for (unsigned i=0;i<record->getNumElements();++i)if (!occupied[i]) {
     Type *padding=record->getElementType(i);
     while (auto *array=dyn_cast<ArrayType>(padding))padding=array->getElementType();
-    if (!padding->isIntegerTy(8))return false;
+    // Clang can represent unnamed integer bitfield storage as a whole
+    // integer element, not only byte arrays. Every native member matched
+    // above; the remaining integer span must be disjoint from all of them.
+    // This is padding representation, never a pointer or field capability.
+    if (!padding->isIntegerTy())return false;
     uint64_t start=layout->getElementOffset(i);
     uint64_t end=start+types.layout.getTypeAllocSize(record->getElementType(i)).getFixedValue();
     for (auto span:spans)if (start<span.second && span.first<end)return false;

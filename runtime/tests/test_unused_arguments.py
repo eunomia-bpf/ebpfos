@@ -128,6 +128,71 @@ int main(void) {
     subprocess.run([binary],check=True)
 
 
+    # Exercise the actual scalar-record call checker with one NO_CLASS word.
+    # The surrounding verifier services supply storage, not another checker.
+    record_helper=definition((ROOT/'kernel/kernel/bpf/verifier.c').read_text(),
+                             'static int native_scalar_record_arg(')
+    source=tmp_path/'record.c'
+    source.write_text(r"""
+#include <stdbool.h>
+#include <stdint.h>
+#include <assert.h>
+#include <errno.h>
+#include <string.h>
+typedef uint32_t u32;typedef uint8_t u8;typedef int8_t s8;typedef int64_t s64;
+#define MAX_BPF_FUNC_ARGS 12
+#define BPF_REG_ARG_SP 11
+#define BIT(n) (1U << (n))
+#define PTR_TO_STACK 2
+#define SCALAR_VALUE 1
+#define STACK_MISC 1
+#define STACK_ZERO 2
+#define STACK_SPILL 3
+#define STACK_NATIVE_PADDING 4
+struct btf;
+struct tnum {uint64_t value,mask;};
+struct bpf_reg_state {unsigned type;struct tnum var_off;};
+struct bpf_stack_state {unsigned char slot_type[8];struct bpf_reg_state spilled_ptr;};
+struct bpf_func_state {unsigned subprogno;struct bpf_reg_state regs[16];struct bpf_stack_state stack[4];};
+struct bpf_subprog_info {bool native_frame;u32 native_arg_out;};
+struct bpf_verifier_env {struct bpf_subprog_info subprog_info[1];struct bpf_func_state frame;};
+static struct bpf_func_state *cur_func(struct bpf_verifier_env *env) {return &env->frame;}
+static struct bpf_reg_state *cur_regs(struct bpf_verifier_env *env) {return env->frame.regs;}
+static struct bpf_func_state *bpf_func(struct bpf_verifier_env *env,struct bpf_reg_state *reg) {(void)reg;return &env->frame;}
+static bool tnum_is_const(struct tnum value) {return !value.mask;}
+static int check_stack_access_within_bounds(struct bpf_verifier_env *env,u32 reg,u32 off,u32 size,int access) {
+ (void)env;(void)reg;(void)off;(void)size;(void)access;return 0;
+}
+#define BPF_READ 0
+"""+types+r"""
+static int native_record_arg(struct bpf_verifier_env *env,struct btf *btf,const struct bpf_native_arg *arg,bool global,bool checked_entry) {
+ (void)env;(void)btf;(void)arg;(void)global;(void)checked_entry;return -ENOSYS;
+}
+"""+record_helper+r"""
+int main(void) {
+ struct bpf_verifier_env env={.subprog_info={{.native_frame=true,.native_arg_out=24}}};
+ struct bpf_native_arg arg={.reg=-1,.size=16,.words=1,.word_mask=2,.stack_offset=8};
+ env.frame.regs[11]=(struct bpf_reg_state){.type=PTR_TO_STACK,.var_off={.value=(uint64_t)-24}};
+ memset(env.frame.stack[0].slot_type,STACK_MISC,8);
+ memset(env.frame.stack[1].slot_type,STACK_NATIVE_PADDING,8);
+ assert(!native_scalar_record_arg(&env,0,&arg,true));
+ assert(native_scalar_record_arg(&env,0,&arg,false)==-EACCES);
+ arg.word_mask=1;assert(native_scalar_record_arg(&env,0,&arg,true)==-EACCES);
+ arg.word_mask=0;assert(native_scalar_record_arg(&env,0,&arg,true)==-EACCES);
+ arg.word_mask=2;env.frame.stack[0].slot_type[0]=STACK_SPILL;
+ env.frame.stack[0].spilled_ptr.type=PTR_TO_STACK;
+ assert(native_scalar_record_arg(&env,0,&arg,true)==-EACCES);
+ env.frame.stack[0].spilled_ptr.type=SCALAR_VALUE;
+ assert(!native_scalar_record_arg(&env,0,&arg,true));
+ arg.stack_offset=16;assert(native_scalar_record_arg(&env,0,&arg,true)==-EINVAL);
+ return 0;
+}
+""")
+    executable=tmp_path/'record'
+    subprocess.run(['clang-18','-O2','-Wall','-Werror',source,'-o',executable],check=True)
+    subprocess.run([executable],check=True)
+
+
 def test_native_input_read_width(tmp_path):
     """Run the kernel's actual opcode classifier and register read check."""
     text=(ROOT/'kernel/kernel/bpf/verifier.c').read_text()

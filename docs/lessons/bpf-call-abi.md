@@ -1334,3 +1334,15 @@ calling conventions. Use the retained native encoder when rebuilding this
 image, since omitted VAR records invalidate existing permanent-data evidence.
 The final requested locked function check and focused host checks pass. Raw:
 `results/verifier-record-arguments/`, `results/test-record-abi-rerun/native_abi/`.
+
+2026-10-31: unnamed bitfields can leave a whole NO_CLASS word in an otherwise
+INTEGER-class record. Register exhaustion does not make that word initialized
+at a checked stack entry. Reuse the existing word mask to withhold it and to
+check matching global callers. Keep full initialization for Native memory
+consumers, whose bodies may inspect padding. Clang may represent the unnamed
+storage as an integer LLVM element: the common storage matcher can accept that
+only outside every matched native member, with exact total size and no pointer
+padding. The [NO_CLASS PoC](../../experiments/verifier-call-boundary/analysis.md#whole-no_class-argument-words-2026-10-31)
+retains corrected alignment-bound baseline controls and actual normally
+verified Native/component/callx execution. This does not establish general
+internal field-definedness. Raw: `results/verifier-noclass/`.

@@ -1853,6 +1853,103 @@ alignment rules. The reported current-producer int128 regression is repaired;
 the broader single call-boundary task remains open.
 
 
+## Whole NO_CLASS argument words, 2026-10-31
+
+Kernel implementation: `487cf901627410e0d97d22757706765b2d09b62e` (pushed before the parent gitlink).
+
+Question: does an INTEGER-class record keep its whole NO_CLASS word unavailable
+when register exhaustion moves the argument to the native stack, while a caller
+may omit that word for an independently checked component entry?
+
+Setup: extend the existing Native ABI function check and existing host items.
+Reusable inputs are under `/workspaces/VERIFIER-inputs/build/noclass-inputs`;
+raw output is under `results/verifier-noclass`. The final Linux 7.1.8+ #45 image
+has SHA256 `04c6ecc67f6d6c1c54f2df3f9cfc30ed06f3c93a8ea9e6c49ca815539b7bd44b`.
+The unchanged complete producer has SHA256
+`088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857`.
+The retained #43 baseline at `before/bzImage` has SHA256
+`945fcbc65e600cd88985d24c9e837399824135fad52307e80c0a7934973dc429`.
+Kernel builds use the retained native encoder at
+`/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole`.
+
+Real C records with an unnamed leading or trailing integer bitfield have a
+complete word of padding. Clang omits that word from register arguments;
+the existing shared ABI classifier already records its NO_CLASS mask. Before
+this change, stack entry initialization nevertheless marked the omitted word
+initialized, and global callers were required to initialize it.
+
+The existing record entry initializer now marks a whole NO_CLASS stack word
+as unavailable native padding, with no scalar or pointer capability. Matching
+calls to an independently checked global entry inspect only the existing
+occupied-word mask, while still checking the complete allocated argument area
+and every real value word. Pointer words retain their prior contracts. This
+uses the existing classifier; it introduces no size-only ABI classification.
+MEMORY-class records keep their previous whole-object treatment.
+
+A Native body can inspect padding in an in-memory object. Native/kfunc/callback
+memory calls therefore retain their complete byte-initialization requirements;
+only the independently checked entry withholds that word from its callee state.
+The actual scalar-record host checker exercises this distinction. Native
+register calls still follow their existing register mask, since no NO_CLASS
+word is supplied in a register. No verifier read or initialization rule is
+relaxed, and no callback receives a body guarantee from its prototype alone.
+
+The source importer exposed a related layout refusal before guest execution:
+Clang represents unnamed bitfield padding as an integer storage element, while
+the common storage matcher previously accepted only byte padding. That matcher
+now accepts integer padding only after every native field has matched, the
+complete size agrees and the remaining integer span is disjoint from all
+native fields. Pointer padding and wrong real-field types remain rejected.
+This is physical storage matching, not a new field, pointer, write or lifetime
+permission. The same matcher serves the ordinary source/native ABI readers.
+
+| Check | Result | Raw evidence, relative to `results/verifier-noclass` |
+| --- | --- | --- |
+| Corrected baseline load-only controls | admits padding reads; rejects valid omitted-padding forwarding | `before-matched/noclass-baseline/controls.csv.gz` |
+| Final kernel build | pass | `build-kernel-final.log` |
+| Existing actual-helper host checks | pass, including Native full-initialization distinction | `unit-final.log` |
+| Existing configured storage compiler check | pass, integer padding accepted and pointer/wrong-field controls rejected | `unit-storage-final.log` |
+| Final Native C/component/callx execution | pass; new record entries and consumers normally verified | `kvm-checked.log`, `checked/native-entry-stack/results.csv.gz` |
+| Final padding/value/forwarding controls | pass | `checked/native-entry-stack/controls.csv.gz` |
+
+The fixture supplies both leading and trailing NO_CLASS records in registers
+and after ordinary stack arguments. Original typed C consumers read the real
+member and forward the record to an ordinary Native register consumer. Native,
+direct component and field-callx results agree with the expected calculation.
+Source callers initialize their complete local representation, while separate
+load-only controls prove that a checked global call may leave only the NO_CLASS
+word unwritten. Missing real data still rejects. Unsafe synthetic bodies never
+execute. Existing scalar, partial-record, int128, pointer, variadic, sleepability
+and context controls remain in the same guest. Zero native fallback bodies are
+publication detectors, not same-source native differential oracles.
+
+Intermediate diagnostics remain. `before.log` used a synthetic record without
+its real alignment tag and stopped at layout validation; it is not evidence of
+a padding read. `before-matched.log` adds the actual C alignment and reproduces
+the intended counterexamples. `kvm.log` stops at the importer integer-padding
+refusal, before any guest. `kvm-matched.log` passes the source forms on #44,
+but predates the final explicit Native-memory distinction. Only #45 and
+`kvm-checked.log` support the final claims. The configured storage test was run
+through `tests.compiler.run_case.configured`, which calls its actual entry.
+No new host or KVM test item is added.
+
+Limits: the mask proves only whole NO_CLASS words of otherwise INTEGER-class
+records. It does not solve partial internal padding, arbitrary field-definedness,
+MEMORY-record padding, non-byte scalar precision, pointer ownership/lifetime,
+anonymous non-scalar variadic tails or broader provider/context contracts.
+The Native-memory distinction is a host checker assertion; it is not a newly
+executed Native padding-observation body. Source/BTF/native ABI correspondence
+and actual Native bodies remain premises. LLVM/JIT code generation and loader
+code are unchanged. No runtime adapter/check, parallel classifier, new gate or
+budget, whole-image claim, coverage, ranking, cost measurement, full test,
+readback, audit, new formal theorem or F8 progress is claimed.
+
+Conclusion: register and stack entries now agree on the existing NO_CLASS word
+map, with matching requirements for independently checked global callers. Real
+C storage retains its native representation without granting padding access.
+The single call-boundary task remains open.
+
+
 ## Limits
 
 This is a completed direct-entry/INTEGER-MEMORY ABI step within the operator's

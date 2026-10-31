@@ -27,6 +27,10 @@ extern word compiled_record_arg3(struct abi_record3) __ksym;
 extern word compiled_record_arg4(struct abi_record4) __ksym;
 extern word compiled_record_arg11(word,word,word,word,word,word,word,struct abi_record11) __ksym;
 extern word compiled_record_arg12(word,word,word,word,word,word,word,struct abi_record12) __ksym;
+extern word compiled_gap(struct abi_gap) __ksym;
+extern word compiled_tail(struct abi_tail) __ksym;
+extern word compiled_gap_stack(word,word,word,word,word,word,word,struct abi_gap) __ksym;
+extern word compiled_tail_stack(word,word,word,word,word,word,word,struct abi_tail) __ksym;
 extern signed char compiled_s8_result(int) __ksym;
 extern unsigned char compiled_u8_result(int) __ksym;
 extern short compiled_s16_result(int) __ksym;
@@ -85,6 +89,12 @@ __attribute__((noinline)) word compiled_named32(int a,unsigned b __attribute__((
  return (word)(long)a*3+(word)b*5+(word)(long)c*7+(word)d*11+(word)(long)e*13+(word)f*17+(word)(long)g*19+(word)h*23;
 }
 __attribute__((noinline)) word compiled_named32_forward(int x __attribute__((btf_decl_tag("arg:max:4294967295")))) {return native_word32_echo(x);}
+extern word native_gap(struct abi_gap) __ksym;
+__attribute__((noinline)) word compiled_gap(struct abi_gap value) {return value.value*3+native_gap(value);}
+extern word native_tail(struct abi_tail) __ksym;
+__attribute__((noinline)) word compiled_tail(struct abi_tail value) {return value.value*3+native_tail(value);}
+__attribute__((noinline)) word compiled_gap_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_gap value) {return value.value*3+native_gap(value)+a*3+b*5+c*7+d*11+e*13+f*17+g*19;}
+__attribute__((noinline)) word compiled_tail_stack(word a,word b,word c,word d,word e,word f,word g,struct abi_tail value) {return value.value*3+native_tail(value)+a*3+b*5+c*7+d*11+e*13+f*17+g*19;}
 extern word native_record_consume3(struct abi_record3) __ksym;
 __attribute__((noinline)) word compiled_record_arg3(struct abi_record3 value) {
  word sum=0;for(unsigned i=0;i<3;i++)sum+=(word)value.bytes[i]*(i*2+3);
@@ -198,6 +208,10 @@ extern const struct stack_operations *stack_operations_get(void) __ksym;
 #define compiled_named32_forward(...) STACK_CALL(named32_forward,__VA_ARGS__)
 #define compiled_subword(...) STACK_CALL(subword,__VA_ARGS__)
 #define compiled_int_result(...) STACK_CALL(int_result,__VA_ARGS__)
+#define compiled_gap(...) STACK_CALL(noclass_gap,__VA_ARGS__)
+#define compiled_tail(...) STACK_CALL(noclass_tail,__VA_ARGS__)
+#define compiled_gap_stack(...) STACK_CALL(noclass_gap_stack,__VA_ARGS__)
+#define compiled_tail_stack(...) STACK_CALL(noclass_tail_stack,__VA_ARGS__)
 #define compiled_record_arg3(...) STACK_CALL(record_arg3,__VA_ARGS__)
 #define compiled_record_arg4(...) STACK_CALL(record_arg4,__VA_ARGS__)
 #define compiled_record_arg11(...) STACK_CALL(record_arg11,__VA_ARGS__)
@@ -363,6 +377,26 @@ SEC(P_STACK_SECTION) int u16_result(void *ctx) {
 SEC(P_STACK_SECTION) int bool_result(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);
  return fixture_result(state,(word)(long)compiled_bool_result((int)x));
+}
+SEC(P_STACK_SECTION) int noclass_gap(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_gap value;
+ __builtin_memset(&value,0x5a,sizeof(value));value.value=x;
+ return fixture_result(state,compiled_gap(value));
+}
+SEC(P_STACK_SECTION) int noclass_tail(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_tail value;
+ __builtin_memset(&value,0x5a,sizeof(value));value.value=x;
+ return fixture_result(state,compiled_tail(value));
+}
+SEC(P_STACK_SECTION) int noclass_gap_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_gap value;
+ __builtin_memset(&value,0x5a,sizeof(value));value.value=x;
+ return fixture_result(state,compiled_gap_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value));
+}
+SEC(P_STACK_SECTION) int noclass_tail_stack(void *ctx) {
+ struct fixture_context *state=ctx;word x=fixture_input(state);struct abi_tail value;
+ __builtin_memset(&value,0x5a,sizeof(value));value.value=x;
+ return fixture_result(state,compiled_tail_stack(x,x+1,x+2,x+3,x+4,x+5,x+6,value));
 }
 SEC(P_STACK_SECTION) int record_arg3(void *ctx) {
  struct fixture_context *state=ctx;word x=fixture_input(state);

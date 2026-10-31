@@ -52,6 +52,8 @@ union padded_scalar scalar_union;
 union padded_record record_union;
 union padded_pointer pointer_union;
 union hidden_pointer hidden_pointer_union;
+struct gap {unsigned long :64;unsigned long value;} gap_record;
+struct tail {unsigned long value;unsigned long :64;} tail_record;
 '''
 def main():
  p=argparse.ArgumentParser();p.add_argument('--plugin',type=Path,required=True);a=p.parse_args()
