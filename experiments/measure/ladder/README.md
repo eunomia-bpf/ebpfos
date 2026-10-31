@@ -148,8 +148,8 @@ Both outcomes and the build snapshots are retained in
 The completed old native preparations have now published their definition
 stages through [prepared-stages.json](prepared-stages.json), using the same
 command. Their incomplete source captures supply no compiler/verifier totals.
-The main ladder recipe uses separate build directories under
-`/workspaces/measure-inputs/builds/<rung>` and IMAGE's committed
+The active Kbuild is consolidated at `/workspaces/measure-inputs/build`; the
+recipe change to reuse it for every rung is under focused validation, using IMAGE's committed
 `compiler-matched` tools. Fresh native captures, compilation of every supplied
 module and upstream verification are configured for every rung; boot recipes
 remain ordered by rung. Do not launch a duplicate preparation while the
@@ -177,3 +177,19 @@ fields and per-definition compilation snapshot automatically, retaining the
 previous definition snapshot. Its controller continues into packaging; later
 admission and boot fields remain unknown. This fresh matrix capture is
 separate from the supplied native24 and native32 cohorts.
+
+The operator corrected the per-rung build request on October 31. The working orchestration change
+runs native preparation, compilation and verification for each rung before the next.
+After its build-stage report is published successfully, explicitly declared
+build outputs are removed. Inventories, configuration, stage receipts, cited
+CSV shards and every raw result remain. A resumed retired rung keeps its
+published stage outcome and does not boot deleted images or rebuild silently.
+The original running controller keeps its loaded code; its network compiler
+is preserved, and its completed outputs are retired at the next stage boundary.
+Old `builds/<rung>` paths are compatibility symlinks to the one physical build
+for that controller's cached arguments. Saved report configs remain historical.
+
+The storage correction has retired 42.06 GiB of build outputs. The sequential
+lifecycle change passes 44 focused tests; its code commit awaits the required
+native KVM control. The first attempt ended while waiting for the existing
+6 GiB memory minimum and produced no guest result; memory remains below that limit.
