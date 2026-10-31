@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Package compiler-selected resident bodies as one ordinary libbpf object.
 #include "../debug_linkage.h"
+#include "../../../runtime/link/entry_bpf.h"
 #include "private_subprograms.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -111,9 +112,14 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   std::set<std::string> nativeEntries;
   SmallVector<Function *,16> remove;
   for (auto &function : *module) {
-    StringRef section = function.getSection();bool native = section.consume_front("component.native/");
+    std::string sectionName=function.getSection().str();
+    StringRef section = sectionName;bool native = section.consume_front("component.native/");
     if (native) section = section.split('/').first;
-    else if (!section.consume_front("component/")) continue;
+    else {
+      const char *source=rt_component_source(sectionName.c_str());
+      if (!source) continue;
+      section=source;
+    }
     if (!members.count(section.str())) {
       // Another component's ABI root is not a program in this object.
       function.deleteBody();function.setSection("");continue;

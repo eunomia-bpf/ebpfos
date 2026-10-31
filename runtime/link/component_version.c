@@ -179,8 +179,7 @@ int rt_component_version_open(const char *path, const char *const *members, size
    if (!name) {error = -ENOMEM;goto fail;}
    member = find_member(v,name);free(name);target = split+1;
   } else {
-   target = !strncmp(section,"component/",10) ? section+10 :
-            !strncmp(section,"component.s/",12) ? section+12 : NULL;
+   target = rt_component_source(section);
    if (!target) {error = -EPROTO;goto fail;}
    member = find_member(v,target);
   }
@@ -827,14 +826,13 @@ static int prepare_callables_and_tables(struct rt_component_version *v, const ch
    struct member *member = table->bindings[b].member;
    if (member->entry && member->table_only && member->kind != 3 &&
        rt_btf_callable_target(btf, bpf_object__btf(v->object), member->name) < 0) {
+    uint32_t preferred = rt_btf_prefer_method(btf,member->field_proto,prototype,bpf_object__btf(v->object),member->name);
     if (!member->field_proto) {
      int fd = source > 0 ? fcntl(source, F_DUPFD_CLOEXEC, 0) : 0;
      if (fd < 0) {error = -errno;goto done;}
-     member->field_proto = prototype;member->field_source = fd;
-    } else if (rt_btf_method_matches_source(btf, prototype, bpf_object__btf(v->object), member->name) &&
-               !rt_btf_method_matches_source(btf, member->field_proto, bpf_object__btf(v->object), member->name)) {
-     member->field_proto = prototype;
+     member->field_source = fd;
     }
+    member->field_proto = preferred;
    }
   }
  }

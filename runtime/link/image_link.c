@@ -390,24 +390,26 @@ static int load_object_attempt(struct object *object)
    const char *target = entry->target;
    if (entry->table_only) {
     const char *section = bpf_program__section_name(program);
-    const char *source = !strncmp(section, "component/", 10) ? section + 10 : target;
+    const char *source = rt_component_source(section);
+    if (!source) source = target;
     /* A prepared target/ID is a hint. It can name a peer source method
      * after native symbol renaming; retain this program's source identity. */
     int id = rt_btf_callable_target(source_types, bpf_object__btf(object->bpf), source);
     if (id < 0) {
-     uint32_t fallback = 0;
+     uint32_t preferred = 0;
      for (struct image_table *table = tables; table && !entry->field_proto; table = table->next)
       for (size_t m = 0; table->fd >= 0 && m < table->count; ++m) {
        if (table->methods[m].entry != entry) continue;
        uint32_t offset, prototype;
        rc = rt_btf_method_slot(source_types, table->root, table->methods[m].field, &offset, &prototype);
        if (rc) continue; /* Publication diagnoses an invalid binding after load. */
-       if (!fallback) fallback = prototype;
-       if (!rt_btf_method_matches_source(source_types, prototype, bpf_object__btf(object->bpf), source)) continue;
-       entry->target_id = prototype;entry->field_proto = true;break;
+       preferred = rt_btf_prefer_method(source_types,preferred,prototype,bpf_object__btf(object->bpf),source);
+       if (rt_btf_method_matches_source(source_types,preferred,bpf_object__btf(object->bpf),source)) {
+        entry->field_proto = true;break;
+       }
       }
-     if (!entry->field_proto && fallback) {
-      entry->target_id = fallback;entry->field_proto = true;
+     if (preferred) {
+      entry->target_id = preferred;entry->field_proto = true;
      }
     }
     if (entry->field_proto) continue;

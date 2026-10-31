@@ -2,6 +2,15 @@
 #ifndef RT_ENTRY_BPF_H
 #define RT_ENTRY_BPF_H
 #include <stdint.h>
+#include <string.h>
+/* The section retains the source member even when its native name changes. */
+static inline const char *rt_component_source(const char *section)
+{
+ if (!section) return NULL;
+ if (!strncmp(section,"component/",10)) return section+10;
+ if (!strncmp(section,"component.s/",12)) return section+12;
+ return NULL;
+}
 /* Kernel UAPI from the same source as the running entry-link implementation. */
 int rt_native_program_load(int btf_fd, uint32_t function, const char *name);
 int rt_entry_link_create(int btf_fd, const uint32_t *targets,

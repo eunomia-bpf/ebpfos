@@ -1,0 +1,8 @@
+{
+  "ids": ["REVIEW-021", "REVIEW-027"],
+  "unit": "runtime/tests/test_btf_method_slots.py",
+  "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "guest_memory_mib": 2048,
+  "inputs": "Actual libbpf BTF objects and ordinary/sleepable component IR",
+  "raw": ["results/review-loaders", "results/review-shared"]
+}

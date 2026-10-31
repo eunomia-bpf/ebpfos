@@ -95,6 +95,15 @@ static inline bool rt_btf_method_matches_source(const struct btf *native,
  return function && cell_layout(native, prototype, program, function->type, 0, false);
 }
 
+/* Keep the first source-compatible union view, otherwise the first view.
+ * Both cold loaders consume this same ordered preference. */
+static inline uint32_t rt_btf_prefer_method(const struct btf *native,
+ uint32_t current, uint32_t candidate, const struct btf *program, const char *source)
+{
+ return !current || (rt_btf_method_matches_source(native,candidate,program,source) &&
+                    !rt_btf_method_matches_source(native,current,program,source)) ? candidate : current;
+}
+
 static inline int rt_btf_path_index(const char *text, size_t length, uint32_t *out)
 {
  uint32_t value = 0;

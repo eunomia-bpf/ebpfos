@@ -1,0 +1,5 @@
+id,check,result,evidence
+REVIEW-021;REVIEW-027,focused BTF helper suite,pass,results/review-loaders/unit.log
+REVIEW-021;REVIEW-027,both production loader sources compile,pass,clang-18 syntax check with matched UAPI headers
+REVIEW-021,ordinary and sleepable entries packaged in KVM,pass,results/review-shared/kvm/run3/packaged.ll.gz
+REVIEW-027,actual libbpf union prototype preference in KVM,pass,results/review-shared/kvm/run3/callables.rc.gz

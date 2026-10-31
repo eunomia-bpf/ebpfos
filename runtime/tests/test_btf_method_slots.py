@@ -170,6 +170,17 @@ int main(void) {
  assert(!rt_btf_method_matches_source(native,wrong,program,"source_method"));
  assert(!rt_btf_method_matches_source(native,native_prototype,program,"missing"));
  assert(!rt_btf_method_matches_source(native,native_prototype,NULL,"source_method"));
+ assert(!strcmp(rt_component_source("component/source_method"),"source_method"));
+ assert(!strcmp(rt_component_source("component.s/source_method"),"source_method"));
+ assert(!rt_component_source("component.native/source_method/module:name"));
+ assert(!rt_component_source(NULL));
+ uint32_t chosen=rt_btf_prefer_method(native,0,wrong,program,"source_method");
+ assert(chosen==(uint32_t)wrong);
+ chosen=rt_btf_prefer_method(native,chosen,native_prototype,program,"source_method");
+ assert(chosen==(uint32_t)native_prototype);
+ assert(rt_btf_prefer_method(native,chosen,wrong,program,"source_method")==chosen);
+ assert(rt_btf_prefer_method(native,chosen,chosen,program,"source_method")==chosen);
+ assert(rt_btf_prefer_method(native,wrong,chosen,program,"missing")== (uint32_t)wrong);
  int exact=btf__add_func(native,"source_method",BTF_FUNC_GLOBAL,native_prototype);
  assert(exact>0&&rt_btf_callable_target(native,program,"source_method")==target);
  struct btf *split=btf__new_empty_split(native);assert(!libbpf_get_error(split));
