@@ -18,3 +18,4 @@ run,check,result,seconds,raw,peak_job_rss_bytes,cache_backend_reused,completed_m
 20261031,final-independent-forms-native-kvm,pass,10.67,results/units-20261031/interruption-kvm-clean.log,,,,
 20261031,final-aot-cold-warm-kvm,pass,,results/units-20261031/guest-interruption-final/aot-cache,,,,
 20261031,kvm-fixture-retry-stale-workdir,host-setup-failure-retried,,results/units-20261031/interruption-kvm-final.log,,,,
+20261031,final-expanded-diagnostic-and-test-retirement,pass,,results/units-20261031/final-storage-retirement.json,,,,
