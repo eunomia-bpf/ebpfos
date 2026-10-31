@@ -777,7 +777,10 @@ def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
     kernel = request.config.getoption('--kernel-image')
     exports = export_fixture(tmp_path, output, kernel, supplied, native,
         [dict(object=str(obj), program='__wk_load_test', target='root', tier='auto')])
-    assert next(entry for entry in exports if entry['function'] == 'root')['section'] == '.init.text.root'
+    root = next(entry for entry in exports if entry['function'] == 'root')
+    assert root['section'] == '.init.text.root'
+    raw = ELF(Path(root['object']).with_name('raw-'+Path(root['object']).name))
+    assert raw.sections[next(raw.functions())[2]].name == '.init.text.root'
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,

@@ -765,12 +765,16 @@
     "export_guest": "/workspaces/SECTION-inputs/export-guest.bzImage",
     "native_kvm": "results/section/matched-native-kvm",
     "source_cut": "results/section/matched-source-extraction.log",
-    "compile": "results/section/matched-source-compile.log",
+    "compile": "results/section/matched-source-compile-detached.log",
     "compiler": "/workspaces/SECTION-inputs/source-refresh-compiler",
     "prior_native_inputs": "results/section/before-matched-native-cohort.tar.gz",
     "retired_compiler_diagnostics": "results/section/before-matched-cohort-diagnostics.tar.gz",
     "retirement": "results/section/matched-cohort-cache-retirement.log",
     "prior_export": "results/section/raw-section-final-source-export",
-    "observed_storage": "Original LLVM .str.6.13415 is hidden constant storage without unnamed_addr; it must retain its native address. A rebuilt guest changed its private name. The source constant-copy rule deliberately does not apply."
+    "observed_storage": "Original LLVM .str.6.13415 is hidden constant storage without unnamed_addr; it must retain its native address. A rebuilt guest changed its private name. The source constant-copy rule deliberately does not apply.",
+    "compile_checkpoint": "results/section/matched-source-active.json",
+    "raw_section_kvm": "results/section/matched-raw-section-kvm",
+    "definition_btf_unit": "results/section/matched-definition-btf-unit.log",
+    "host_export_retirement": "results/section/superseded-host-export-retirement.log"
   }
 }
