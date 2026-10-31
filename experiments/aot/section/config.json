@@ -781,6 +781,7 @@
       "output": "/workspaces/SECTION-inputs/matched-assembly-exports",
       "raw": "results/section/matched-assembly-export",
       "status": "Real KVM export completed without transport errors. Original unsupported native register entries retain their actual JIT verdict."
-    }
+    },
+    "image_copy_retirement": "results/section/matched-image-copy-retirement.log"
   }
 }
