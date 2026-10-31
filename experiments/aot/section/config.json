@@ -684,7 +684,7 @@
     "published_preparation_modules": "results/section/published-image-input-modules.json",
     "published_preparation_sources": "results/section/published-image-input-modules.tar.gz"
   },
-  "current_status": "Matching configured source compilation completed successfully. The existing AOT packager is running with the derived-helper metadata fix; full matching KVM export/link/paired boot remain pending.",
+  "current_status": "Matching source compilation and AOT packaging completed successfully. Published compiler/pool preparation is active. Full KVM export, matching full link and paired boot remain pending; the existing guest memory check must permit the next launch.",
   "compiler_binding_integration": {
     "published_change": "71a2b57d61e3277ec075f3725ddf8c68047359c1",
     "compiler_snapshot": "Existing /workspaces/asm-inputs/build/bpf-codegen, copied into the existing SECTION compiler directory. Shared build, no clean commit identity claimed.",
@@ -793,7 +793,9 @@
     "extractor_diagnostics": "results/section/matched-source-extractor-diagnostics.tar.gz",
     "compiler_cache_retirement": "results/section/completed-compiler-cache-retirement.json",
     "compiler_cache_diagnostics": "results/section/completed-compiler-cache-diagnostics.tar.gz",
-    "compiler_cache_status": "Completed source-stage cache and old unlowered/backend-object scratch retired. Current lowered inputs, compiler logs, fresh AOT load/program inputs, original LLVM and all raw KVM results remain retained."
+    "compiler_cache_status": "Completed source-stage cache and old unlowered/backend-object scratch retired. Current lowered inputs, compiler logs, fresh AOT load/program inputs, original LLVM and all raw KVM results remain retained.",
+    "package_result": "Completed successfully; actual terminal packaging class prepared.",
+    "bindings_log": "results/section/matched-source-bindings.log"
   },
   "derived_helper_sections": {
     "cause": "Per-load helper inheritance was collected as original source placement, bypassing the final caller join when another load supplies a permanent caller.",
