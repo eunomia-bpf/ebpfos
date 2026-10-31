@@ -738,6 +738,35 @@ int main(void) {
 
 
 @pytest.mark.guest
+def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    from tests.toolchain import build
+    from tools.aot.census import prepare as prepare_census
+    from tools.aot.test_census import prepare_retained_source_provider
+    native, _, prepared = prepare_retained_source_provider(tmp_path)
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'helper':str(prepared/'7/load.bc')}))
+    prepare_census(tmp_path/'census', native, prepared, build('../aot/census_unit.cpp'),
+                   codegen, reuse_prepared=prepared, providers=providers,
+                   native_symbols=tmp_path/'native-functions.txt')
+    output = request.config.getoption('--guest-results')/'guest-import-closure'
+    output.mkdir(parents=True, exist_ok=True)
+    kernel = request.config.getoption('--kernel-image')
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+                              json.loads((prepared/'entries.json').read_text()))
+    assert any(e['function'] == 'helper' for e in exports)
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern long root(long);\n'
+        'int main(void){for(long x=-41;x<53;x++)if(root(x)!=x*13+7)return 1;'
+        'puts("compiled missing-native callee agrees with native");return 0;}\n')
+
+
+@pytest.mark.guest
 @pytest.mark.parametrize('kind', ['global', 'function'])
 def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')

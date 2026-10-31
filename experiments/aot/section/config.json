@@ -693,5 +693,15 @@
     "section_register_kvm": "results/section/raw-section-current-backend-kvm",
     "binding_kvm": "results/section/current-operation-binding-kvm",
     "limits": "Use the matching published preparation module versions. The concurrent uncommitted pool migration is not mixed into this run."
+  },
+  "guest_namespace_closure": {
+    "cause": "Private LTO suffixes differ after building the patched export guest; retained target namespace and source layout stay fixed.",
+    "module": "Existing tools/aot/source_imports.h and tools/aot/census.py provider closure",
+    "mechanism": "Use the actual export guest native BTF names and current compiled source providers. Import missing callee definitions before native-address packaging; unchanged compiler outcomes retain their complete existing objects. Publish refreshed provider modules atomically in the same prepared directory.",
+    "providers": "/workspaces/SECTION-inputs/current-source-providers.json",
+    "guest_names": "/workspaces/SECTION-inputs/export-guest-native-functions.txt",
+    "unit": "results/section/guest-source-closure-unit-pass.log",
+    "kvm": "results/section/guest-source-closure-kvm",
+    "full_refresh": "results/section/guest-native-import-source-refresh.log"
   }
 }

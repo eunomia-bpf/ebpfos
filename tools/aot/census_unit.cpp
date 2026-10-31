@@ -131,9 +131,10 @@ int main(int argc, char **argv) {
     nativeSection = argv[2]; --argc; --argc; ++argv; ++argv;
   }
   bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
+  bool refreshImports = argc == 5 && StringRef(argv[1]) == "--refresh-imports";
   bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
   bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
-  if (capturesOnly || bindingsOnly || refreshSymbols) { --argc; ++argv; }
+  if (capturesOnly || bindingsOnly || refreshSymbols || refreshImports) { --argc; ++argv; }
   if (argc != 4) {
     errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
     return 2;
@@ -230,7 +231,9 @@ int main(int argc, char **argv) {
       return 1;
     }
   root = module->getFunction(argv[2]);
-  if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native)) return 1;
+  bool imported = false;
+  if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native, &imported)) return 1;
+  if (refreshImports && !imported) return 3;
   retainPositionIndependence(*module);
   root = retainRegisterEntries(*module, *root, nativeEntry);
   if (nativeEntry && !nativeSection.empty() && !root->hasFnAttribute(ebpfos::NativeSection))

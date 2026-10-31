@@ -69,11 +69,20 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         # root's retained package succeeded. Reuse its source, then link those
         # definitions and emit again instead of returning the old object.
         if reusable:
-            source.symlink_to((Path(reuse_prepared)/str(index)/'source.bc').resolve())
+            previous_source = (Path(reuse_prepared)/str(index)/'source.bc').resolve()
+            if source != previous_source:
+                source.unlink(missing_ok=True)
+                source.symlink_to(previous_source)
             if not refresh_symbols and not providers:
-                load.symlink_to((Path(reuse_prepared)/str(index)/load.name).resolve())
+                previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
+                if load != previous_load:
+                    load.unlink(missing_ok=True)
+                    load.symlink_to(previous_load)
                 if not reemit_codegen:
-                    obj.symlink_to((Path(reuse_prepared)/str(index)/obj.name).resolve())
+                    previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
+                    if obj != previous_object:
+                        obj.unlink(missing_ok=True)
+                        obj.symlink_to(previous_object)
                     record['status'] = 'prepared'
                     return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
         elif reuse_lowered:
@@ -86,20 +95,33 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         try:
             if not (reusable and not refresh_symbols and not providers):
+                # Providers read each other's canonical load.bc. Publish a
+                # completed module atomically, including an in-place refresh.
+                next_load = folder/'load.tmp.bc'
+                next_load.unlink(missing_ok=True)
                 command = [compiler,
                            *(['--imports', providers, native_symbols] if providers else []),
                            *(['--native-entry', functions[name][0]
                               if len(set(functions[name])) == 1 else ''] if name in functions else []),
+                           *(['--refresh-imports'] if reusable and providers else []),
                            *(['--refresh-symbols'] if reusable and refresh_symbols and not providers else []),
-                           source, name, load]
+                           source, name, next_load]
                 rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},
-                         success_codes=(0, 3) if reusable and refresh_symbols and not providers else (0,))
+                         success_codes=(0, 3) if reusable and (refresh_symbols or providers) else (0,))
                 if rc == 3:
-                    load.symlink_to((Path(reuse_prepared)/str(index)/load.name).resolve())
+                    previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
+                    if load != previous_load:
+                        load.unlink(missing_ok=True)
+                        load.symlink_to(previous_load)
                     if not reemit_codegen:
-                        obj.symlink_to((Path(reuse_prepared)/str(index)/obj.name).resolve())
+                        previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
+                        if obj != previous_object:
+                            obj.unlink(missing_ok=True)
+                            obj.symlink_to(previous_object)
                         record['status'] = 'prepared'
                         return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+                else:
+                    next_load.replace(load)
         except PipelineBug as error:
             record.update(status='package_failed', error=str(error))
             return record, None

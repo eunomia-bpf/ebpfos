@@ -417,6 +417,27 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     assert not (output/'7/program.o').is_symlink()
 
 
+def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path):
+    native, previous, output = prepare_retained_source_provider(tmp_path)
+    # The live provider names the canonical module being refreshed. A reader
+    # must see either complete version, never a truncated writer output.
+    providers = tmp_path/'providers.json'
+    providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
+    for _ in range(2):
+        prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+                '/usr/bin/llc-18', reuse_prepared=output,
+                providers=providers, native_symbols=tmp_path/'native-functions.txt')
+        text = subprocess.check_output(['llvm-dis-18', output/'7/load.bc', '-o', '-'], text=True)
+        assert any(line.startswith('define ') and '@helper(' in line
+                   for line in text.splitlines())
+        assert not (output/'7/load.tmp.bc').exists()
+    # The same reusable directory also supports a no-change refresh.
+    original = (output/'7/program.o').read_bytes()
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', reuse_prepared=output)
+    assert (output/'7/program.o').read_bytes() == original
+
+
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'legacy-empty', 'backend-refused'])
 def test_absent_results_differ_from_completed_empty_inputs(tmp_path, input_state):
     source = tmp_path/'native.c'

@@ -13,7 +13,8 @@ namespace aot {
 // compiler output. Close these dependencies before native import spelling;
 // the verifier and JIT then see the actual bodies and ordinary call ABI.
 inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &providers,
-                              const std::set<std::string> &native) {
+                              const std::set<std::string> &native,
+                              bool *imported = nullptr) {
   using namespace llvm;
   auto *module = &target;
   SMDiagnostic diagnostic;
@@ -74,6 +75,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
         return false;
       auto *resolved = module->getFunction(name);
       if (!resolved || resolved->isDeclaration()) return false;
+      if (imported) *imported = true;
       errs() << "linked census body: " << name << '\n';
       progress = true;
     }
