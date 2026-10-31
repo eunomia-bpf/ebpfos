@@ -19,12 +19,21 @@ inline void rememberNativeSections(llvm::Module &module) {
           function.hasSection() ? function.getSection() : llvm::StringRef(".text"));
 }
 
-inline llvm::StringRef nativeSectionFamily(llvm::StringRef section) {
-  for (llvm::StringRef family : {".init.text.nofill", ".init.text", ".exit.text",
+inline constexpr llvm::StringLiteral NativeTextFamilies[] = {
+       ".init.text.nofill", ".init.text", ".exit.text",
        ".ref.text", ".noinstr.text", ".sched.text", ".spinlock.text",
-       ".cpuidle.text", ".entry.text", ".irqentry.text", ".softirqentry.text", ".text"})
+       ".cpuidle.text", ".entry.text", ".irqentry.text", ".softirqentry.text", ".text"};
+
+inline llvm::StringRef nativeSectionFamily(llvm::StringRef section) {
+  for (llvm::StringRef family : NativeTextFamilies)
     if (section == family || section.starts_with((family + ".").str())) return family;
   return section;
+}
+
+inline std::string nativeBodySection(llvm::StringRef section, llvm::StringRef function) {
+  for (llvm::StringRef family : NativeTextFamilies)
+    if (section == family) return (section + "." + function).str();
+  return section.str();
 }
 
 // Generated helpers inherit their actual source callers' section family.

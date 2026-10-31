@@ -29,12 +29,14 @@ using namespace llvm;
 // The native source's PIC setting still applies when its BPF body is linked
 // into an image. In particular, startup C runs before virtual addresses work.
 // Carry this code-generation property through BTF, independently of its tier.
-static void setFunctionTag(Function &function, StringRef value, bool present) {
+static void setFunctionTag(Function &function, StringRef value, bool present,
+                           StringRef replacePrefix = {}) {
   Module &module = *function.getParent();
   auto *scope = function.getSubprogram();
   if (function.isDeclaration() || !scope) return;
   SmallVector<Metadata *, 8> annotations;
   bool found = false;
+  bool replaced = false;
   // BTF declaration tags are metadata tuples, not DINodes. Retained load
   // modules already carry them when their physical ABI is packaged again.
   if (auto *raw = dyn_cast_or_null<MDTuple>(scope->getRawAnnotations()))
@@ -43,13 +45,19 @@ static void setFunctionTag(Function &function, StringRef value, bool present) {
       auto *kind = pair && pair->getNumOperands() == 2 ?
           dyn_cast<MDString>(pair->getOperand(0)) : nullptr;
       auto *text = kind ? dyn_cast<MDString>(pair->getOperand(1)) : nullptr;
+      if (kind && kind->getString() == "btf_decl_tag" && text &&
+          !replacePrefix.empty() && text->getString().starts_with(replacePrefix) &&
+          text->getString() != value) {
+        replaced = true;
+        continue;
+      }
       if (kind && kind->getString() == "btf_decl_tag" && text && text->getString() == value) {
         found = true;
         if (!present) continue;
       }
       annotations.push_back(annotation.get());
     }
-  if (present == found) return;
+  if (present == found && !replaced) return;
   auto *tag = MDTuple::get(module.getContext(), {
       MDString::get(module.getContext(), "btf_decl_tag"),
       MDString::get(module.getContext(), value)});
@@ -300,6 +308,14 @@ int main(int argc, char **argv) {
       }
   StripDeadDebugInfoPass().run(*module, analyses);
   wk::nameBtfFunctions(*module, true);
+  // The upstream JIT reads the source placement itself; the host collector
+  // must not be the first place where an init body acquires its lifetime.
+  // Name generated BTF functions first so outlined helpers carry it too.
+  for (Function &function : *module)
+    if (!function.isDeclaration() && function.hasFnAttribute(ebpfos::NativeSection))
+      setFunctionTag(function, "aot:section:" + ebpfos::nativeBodySection(
+          function.getFnAttribute(ebpfos::NativeSection).getValueAsString(),
+          function.getName()), true, "aot:section:");
   if (verifyModule(*module, &errs())) return 1;
   std::error_code error;
   raw_fd_ostream output(argv[3], error);

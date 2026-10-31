@@ -581,6 +581,8 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
         assert entry['section'] == (family if family == '.custom.text' else family+'.'+entry['function'])
         obj = ELF(entry['object'])
         assert obj.sections[next(obj.functions())[2]].name == entry['section']
+        raw = ELF(Path(entry['object']).with_name('raw-'+Path(entry['object']).name))
+        assert raw.sections[next(raw.functions())[2]].name == entry['section']
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked, '#include <stdio.h>\n'+

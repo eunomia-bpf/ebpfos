@@ -72,6 +72,9 @@ def test_source_sections_survive_backend_and_collection(tmp_path):
         name, path = entry['target'], Path(entry['object'])
         family = FAMILIES[int(name.split('_')[1])]
         assert read_sections(path) == {name: family}
+        full_section = body_section(family, name)
+        btf = next(s for s in ELF(path, machine=247).sections if s.name == '.BTF')
+        assert ('aot:section:'+full_section+'\0').encode() in btf.data
         metadata = next(s for s in ELF(path, machine=247).sections if s.name == '.BPF.native_sections')
         assert metadata.header[2] == 0
         files[f'{index}.o'] = str(path)

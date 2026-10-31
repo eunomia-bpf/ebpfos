@@ -673,5 +673,12 @@
     "focused_kvm": "results/section/register-entry-abi-kvm-pass",
     "compiler_dependency": "Current census_unit.cpp built with the published trusted_entry.h entry format matching this retained guest; a shared uncommitted direct-entry migration is not mixed into the cohort. Exact VFS overlay and compiler invocation are retained in results/section/register-entry-census-command.json.",
     "native_decision": "Original non-C register convention is attempted at the upstream AOT JIT, which reports EOPNOTSUPP. The separately named C-callable lifted body is still exported."
+  },
+  "raw_jit_section_handoff": {
+    "compiler_metadata": "BTF aot:section:<fully named source section>, produced after native helper lifetime inference",
+    "jit": "Upstream x86 AOT JIT carries the section into ELF text and relocation section names directly. Legacy host finishing remains compatible with retained objects.",
+    "unit": "results/section/raw-section-packaging-unit-pass.log",
+    "kvm": "results/section/raw-section-jit-kvm",
+    "full_repackaging": "/var/tmp/section-raw-sections-prepared"
   }
 }
