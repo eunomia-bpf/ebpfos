@@ -11,7 +11,7 @@ import pytest
 from unittest.mock import patch
 
 from cache import Cache
-from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
+from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot, compiler_inputs
 import run
 
 
@@ -107,7 +107,9 @@ class CommittedSources(unittest.TestCase):
         self.write('tools/kvm_guest/__init__.py', 'committed guest lifecycle\n')
         self.write('tools/eval/whole_image/cache.py', 'committed cache\n')
         self.write('experiments/p-asm-files/prepare-batch.py', 'committed preparation\n')
-        self.write('tools/componentizer/data.csv', 'not a compiler input\n')
+        self.write('tools/componentizer/data.csv', 'committed compiler data\n')
+        for suffix in ('lds', 'S', 'tsv'):
+            self.write('tools/componentizer/target.'+suffix, 'committed '+suffix+'\n')
         self.write('canonical/linked-ir.bc', 'canonical must stay in place\n')
         self.git('add', '--', 'tools', 'experiments', 'canonical')
         self.git('-c', 'user.name=Test', '-c', 'user.email=test@example.invalid',
@@ -138,7 +140,14 @@ class CommittedSources(unittest.TestCase):
         self.assertEqual((captured.root / 'tools/kvm_guest/__init__.py').read_text(),
                          'committed guest lifecycle\n')
         self.assertFalse((captured.root / 'tools/componentizer/plan/untracked.h').exists())
-        self.assertFalse((captured.root / 'tools/componentizer/data.csv').exists())
+        self.assertEqual((captured.root / 'tools/componentizer/data.csv').read_text(),
+                         'committed compiler data\n')
+        for name, _, _ in compiler_inputs(self.repository, self.first):
+            self.assertEqual((captured.root/name).read_bytes(),
+                             self.git('show', self.first+':'+name).encode())
+        for suffix in ('lds', 'S', 'tsv'):
+            self.assertEqual((captured.root/('tools/componentizer/target.'+suffix)).read_text(),
+                             'committed '+suffix+'\n')
         self.assertFalse((captured.root / 'canonical').exists())
         self.assertEqual((captured.root / 'kernel').readlink(), self.repository / 'kernel')
         self.assertEqual(self.capture(), captured)

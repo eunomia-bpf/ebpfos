@@ -48,12 +48,8 @@ def rewrite(argv, sources, build, library):
 
 def source_tree(revision, destination):
     complete = (destination / '.complete').exists()
-    names = subprocess.check_output(['git','ls-tree','-r','--name-only',revision,'--',
-        'tools','experiments/wk-whole-kernel','experiments/rt-live'],text=True).splitlines()
-    # Command registries, CMake inputs and upstream patches are compiler
-    # sources too. Keep every tracked tool asset, including future formats.
-    names = [name for name in names if name.startswith('tools/') or
-             Path(name).suffix in {'.h','.c','.cpp','.py','.def','.inc','.sh'}]
+    from tools.eval.whole_image.hub_sources import compiler_inputs
+    names = [name for name, _, _ in compiler_inputs(ROOT, revision)]
     kernel = subprocess.check_output(['git', 'rev-parse', revision + ':kernel'], text=True).strip()
     kernel_git = ['git', '-C', str(ROOT / 'kernel')]
     # Shared compiler readers include headers in subsystem and architecture

@@ -1,0 +1,4 @@
+check,result,evidence
+focused host suite,pass,19 passed; existing snapshot control extended
+committed compiler asset capture in KVM,pass,results/review-030/kvm/run2/check.stdout.gz
+initial guest launch,failed before control,results/review-030/kvm/run/check.stderr.gz; corrected python3.12 path

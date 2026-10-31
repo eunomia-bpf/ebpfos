@@ -12,11 +12,29 @@ import subprocess
 import tempfile
 
 
-PREFIXES = ('tools/compiler.py', 'tools/componentizer', 'tools/componentizer/btf',
-            'tools/eval', 'experiments/wk-whole-kernel', 'experiments/p-asm-files',
-            'tools/kvm_guest', 'tools/kvm_guest.py', 'runtime/link', 'runtime/tests', 'tools/aot')
-SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def'}
-SOURCE_DATA = frozenset({'tools/compiler.py'})
+PREFIXES = ('tools', 'runtime/link', 'runtime/tests',
+            'experiments/wk-whole-kernel', 'experiments/p-asm-files', 'experiments/rt-live')
+SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
+
+
+def compiler_inputs(repository, revision):
+    """Select committed build inputs once, including every tracked tool asset."""
+    tree = _git(repository, 'ls-tree', '-rz', revision, '--', *PREFIXES)
+    entries = []
+    for record in tree.split(b'\0'):
+        if not record:
+            continue
+        metadata, raw_name = record.split(b'\t', 1)
+        name = raw_name.decode()
+        mode, _, blob = metadata.split()
+        if not (name.startswith('tools/') or Path(name).suffix in SOURCE_SUFFIXES):
+            continue
+        if mode not in (b'100644', b'100755', b'120000'):
+            raise ValueError('unsupported committed compiler source kind: ' + name)
+        entries.append((name, int(mode, 8), blob))
+    return entries
+
+
 # These are execution/pass inputs, not inputs to compiling the host tools.
 # Compiler/shared LLVM, libbpf, argv, source/header and library bytes remain.
 HOST_BUILD_UNCONSUMED = frozenset({'image', 'btf', 'ir', 'source_btf',
@@ -52,35 +70,10 @@ def snapshot(repository, revision='HEAD', store=None):
     store = Path(store) if store is not None else repository / '.build/wk-hub-source'
     store.mkdir(parents=True, exist_ok=True)
     # Leave earlier, smaller source captures intact for active consumers.
-    store = store / 'compiler-package-v2'
+    store = store / 'compiler-package-v3'
     store.mkdir(parents=True, exist_ok=True)
     target = store / revision
-    entries = []
-    tree = _git(repository, 'ls-tree', '-rz', revision, '--', *PREFIXES)
-    for record in tree.split(b'\0'):
-        if not record:
-            continue
-        metadata, name = record.split(b'\t', 1)
-        name = name.decode()
-        path = Path(name)
-        compiler_area = name.startswith('tools/componentizer/')
-        # The upstream target builder is part of the compiler. Its dispatcher,
-        # command manifests, shell recipe and patches must share the captured
-        # source revision instead of borrowing unfinished live build inputs.
-        recipe = compiler_area and (metadata.split()[0] == b'120000' or
-            path.suffix in {'.sh', '.patch', '.cmake', '.ll'} or
-            path.name in {'commands.json', 'CMakeLists.txt', 'upstream-files.txt'})
-        python_input = path.suffix == '.py' and (compiler_area or name.startswith(
-            ('experiments/', 'tools/eval/', 'runtime/link/', 'runtime/tests/',
-             'tools/aot/', 'tools/kvm_guest/')) or name == 'tools/kvm_guest.py')
-        fixture = name.startswith('runtime/tests/') and path.suffix == '.ll'
-        if not (name in SOURCE_DATA or path.suffix in SOURCE_SUFFIXES or
-                recipe or python_input or fixture):
-            continue
-        if metadata.split()[0] not in (b'100644', b'100755', b'120000'):
-            raise ValueError('unsupported committed compiler source kind: ' + name)
-        mode, _, blob = metadata.split()
-        entries.append((name, int(mode, 8), blob))
+    entries = compiler_inputs(repository, revision)
     if not entries:
         raise ValueError('commit contains no compiler source inputs')
     # Read the Git blobs directly: archive export-subst/export-ignore attributes
