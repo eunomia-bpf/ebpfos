@@ -367,6 +367,32 @@ inputs and expanded build. The same controller has entered all-module
 compilation at the minimal rung using IMAGE's committed compiler tools;
 upstream verification and ordered boot comparisons remain unfinished.
 
+The same controller completed the [fresh minimal compilation stage](../rungs/01-minimal/build-stages/analysis.md)
+on October 31 at 02:20 UTC and published it automatically. All source modules
+from this fresh matrix capture were passed to the immutable `compiler-matched`
+tools, including the full-LTO module and non-LTO startup C modules. Source
+compilation took 18881.013022518717 seconds; the native ELF reader took
+2.613345704972744 seconds. The six fields emitted by the command are:
+
+| Measure | Definitions |
+| --- | ---: |
+| Definitions | 22743 |
+| Compiled | 22743 |
+| Running as eBPF from boot | unknown |
+| Verified | unknown |
+| Live-replaceable | unknown |
+| Native | unknown |
+
+Per-definition rows and the compilation snapshot are retained beside the
+prior definition snapshot. Raw compiler and stage receipts remain in
+`results/measure-staged-ladder-20261030/`; the measurement reader output is
+`01-minimal-measurement/` within that directory. The existing controller has
+moved into packaging. No second measurement, compiler, packaging or verifier
+pipeline was started for this publication. This host compilation result makes
+no upstream-admission or guest execution claim. It is separate from native24,
+new native32, network35 and focused startup-control results; no earlier stage
+receipt is transferred between these cohorts.
+
 IMAGE corrected the shared ladder exporter path in88baf26254 to the actual
 `exporter/image_export` executable. The current controller read its recipe
 before that commit and keeps its original argument; the next normal command
@@ -517,7 +543,8 @@ continues unchanged.
 Conclusion: completed native, compilation, admission, boot and live stages are
 published through the existing command as evidence becomes available. The
 fresh native/source captures are complete for all ladder recipes. All-module
-compilation in the fresh matrix is active at the minimal rung. The separate
+compilation in the fresh matrix has completed at the minimal rung; its existing
+controller is packaging that result. The separate
 native24 compiler stage is now reported; later matrix compilation, upstream
 verification and ordered full-source boots remain open. Runtime totals await
 the missing workload-stderr evidence.

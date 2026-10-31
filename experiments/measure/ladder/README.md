@@ -170,3 +170,10 @@ the matching prepared inventory and reads the existing compiler receipt;
 it launches no compiler, packaging, verifier, linker or guest stage. The
 startup AOT placement rows are absent from this compiler report. Whole-source
 verification/export and the matching full-source image remain pending.
+
+The [fresh minimal compiler stage](../rungs/01-minimal/build-stages/analysis.md)
+completed on October 31 at 02:20 UTC. The running command published its six
+fields and per-definition compilation snapshot automatically, retaining the
+previous definition snapshot. Its controller continues into packaging; later
+admission and boot fields remain unknown. This fresh matrix capture is
+separate from the supplied native24 and native32 cohorts.
