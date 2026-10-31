@@ -1,0 +1,28 @@
+# GNU integer conditional common values
+
+Question: can GNU integer `common ?: fallback` retain the common operand's single evaluation and actual true-arm conversion through the existing source context path?
+
+The existing source producer serializes Clang's `OpaqueValueExpr` for the condition and true arm without binding it to the common value. The preceding integer conditional KnownBits transfer therefore cannot retain the result. `before.log` reproduces `gnu_value_restore` rejecting with `return obligations differ`, stopping at the first new positive. It does not exercise every later negative; the fallback-sleep and pointer controls were added for final validation.
+
+The existing `derived_source_cfg.h` now shares one `integerConditionalCommon` relation between value serialization and CFG condition binding. It uses Clang's actual `BinaryConditionalOperator::getCommon()` only for integer prvalues with integer common prvalues. The true arm retains Clang's actual converted type. Captured integer reads, call results and update results identify the evaluated common value; serializing those facts does not execute or compose another call or update. Ordinary CFG call/store events remain the sole effect occurrences. Other opaque expressions and pointer-valued common operands keep their prior unresolved treatment. This adds no evaluator, executable interpreter, module, tool, pipeline, KOperation, runtime wrapper or ordinary call.
+
+The existing IRQ fixture covers helper returns, local values, postfix update results, a side-effecting source call through proved private scalar storage, false-arm mutation and `_BitInt(10)` precision. Valid cases preserve original IRQ state. The side-effecting helper increments its private counter once; restoration requires that one update. The postfix control retains the pre-update value. A fallback source helper that may sleep rejects only when its branch is reached with IRQs disabled; the proved true arm skips that branch. Unknown integer choices and unsupported signed arithmetic retain incompatible returns. Narrowing loses the IF bit and fails the enabled assertion. An added resource-alias control keeps a pointer-valued GNU conditional unresolved with no certificate. Existing atomic, cleanup, source-call, alias, recorded-context and lifetime-invalidation controls remain.
+
+Setup: LLVM/Clang 18 and the existing production source package command, with the preceding derived-obligations consumer retained unchanged. One lane build directory is `/workspaces/VERIFIER-inputs/build`; tools are replaced in place. Real x86-64 KVM uses the existing 2048 MiB guest package and retained Linux 7.1.8+ #5 `/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage`, SHA256 `0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306`. Shared-source/configuration limitations remain those of the context-domain report. Fixture execution kind and sleepability remain explicit assumptions.
+
+| Focused check | Result | Raw evidence |
+| --- | --- | --- |
+| Baseline GNU conditional restore | Expected return-obligation rejection, 2.71 s | `before.log` |
+| Existing production source package | Pass | `build-source-final.log` |
+| Final focused source/context units | Pass, 22.57 s | `unit.log` |
+| Final real KVM IRQ/resource metadata checks | Pass, 19.02 s | `kvm.log`, `kvm/` |
+
+Raw output remains under `results/verifier-f8-gnu-conditionals`. Initial `build-source.log` records a const-qualification compile error in the condition binding; it was corrected before the successful final build and tests. Baseline/final source, facts, types, derived certificates and ordinary/observed LLVM, plus guest checker sources/binaries, remain under `/workspaces/VERIFIER-inputs/build/f8-gnu-conditional-inputs`. Ordinary/observed LLVM equality passes. There were no superseded extra lane build directories to remove and no raw outputs were deleted. Final focused units and KVM checks completed before commit.
+
+KVM executes the unchanged C metadata checker only. No source/native/BPF IRQ, lock or counter body, physical flags instruction, privileged CLI/STI, AOT execution or new eBPF verifier endpoint executes here. Pointer absence-of-certificate is a host source assertion; it is not an unsafe guest-body execution claim. There is no kernel/gitlink, runtime checker, verifier/JIT, tier, budget or compiler-lowering change.
+
+Limits: faithful Clang common-value and CFG bindings, captured-read correspondence, complete source/Native effects, private-storage alias proofs and MC/codegen correspondence remain premises. The existing immediate-STI model does not prove instruction-shadow behavior. General opaque and pointer-valued GNU operands, unsupported selected values, independent resource-flow feasibility, relational entries, reference/ownership and complete lifetime derivation remain open. No write authority, saved-state token, full F8 proof or whole-image gain follows; graph cost is unmeasured. Comparisons across changed producer versions require both sides regenerated consistently. No Lean run/new theorem, full suite, census, readback, audit or coverage measurement is claimed.
+
+Priority check: no central regression or new ranked verifier class was assigned to this lane. MEASURE's earlier string-extern failure was assigned IMAGE/STORAGE; its latest handoff awaits coherent native32 inputs through the existing recipe. Whole-image program-context parity remains MEASURE-owned.
+
+Conclusion: integer GNU conditional common values now retain their source evaluation through existing captured facts and true-arm conversions. Ordered fallback effects and unsupported pointer/unknown cases remain visible under the unchanged checker.

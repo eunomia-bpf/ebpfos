@@ -120,6 +120,10 @@ condition selects its arm, and an unknown condition retains only bits common
 to both arms after conversion to the actual result type. Captured reads keep
 condition values independent of later mutations. Unsupported selected values
 remain unknown; this supplies no new ownership or lifetime fact.
+GNU integer `common ?: fallback` binds the condition and selected true value to Clang's common expression. Existing
+read/call/update result cells retain its one evaluation; true-arm conversions
+remain explicit. The same common value binds its CFG condition. Pointer-valued
+and other opaque expressions retain their previous unresolved treatment.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates

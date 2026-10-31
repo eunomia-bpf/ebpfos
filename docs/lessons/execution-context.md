@@ -564,7 +564,15 @@ proved, otherwise intersect both converted arm facts. Preserve actual C
 precision, Boolean conversion and signedness; a shared IF bit can survive
 other unknown bits, while a truncated or unsupported selected value supplies
 no restoration proof. Guest evidence remains metadata-checker execution, not
-physical IRQ execution.
+physical IRQ execution. GNU omitted-middle conditionals bind an opaque common
+value, rather than evaluating the source operand again. For integer results,
+reuse Clang's common expression's captured read/call/update cells in both
+condition and true-arm facts, retaining the actual true-arm conversion. Bind
+the CFG condition through that same relation. The
+[GNU conditional controls](../../experiments/formal-f8-gnu-conditionals/analysis.md)
+check a side-effecting call, postfix result, fallback mutation and sleep;
+pointer-valued opaque operands remain unresolved. Serializing a common fact
+must neither compose another call nor repeat a source update.
 
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage

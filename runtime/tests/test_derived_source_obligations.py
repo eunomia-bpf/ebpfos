@@ -940,6 +940,7 @@ void conditional_global(struct owner *unused) { hold(condition ? &global_guard :
 struct raw_spinlock *return_conditional(struct owner *p) { return condition ? &p->guard : &(*p).guard; }
 void conditional_return(struct owner *p) { hold(return_conditional(p)); drop(&p->guard); }
 void conditional_owner(struct owner *p) { hold(&(condition ? p : p)->guard); drop(&p->guard); }
+void conditional_gnu_pointer(struct owner *p) { hold(&p->guard ?: &p->guard); drop(&p->guard); }
 void conditional_ambiguous(struct owner *p) { hold(condition ? &p->guard : &p->other); drop(&p->guard); }
 extern int conditional_opaque(void);
 void conditional_unknown(struct owner *p) { hold(conditional_opaque() ? &p->guard : &p->guard); drop(&p->guard); }
@@ -954,7 +955,7 @@ struct file_operations { void (*a)(struct owner *); void (*b)(struct owner *); v
 const struct file_operations operations = { aliased, chained, branched, loop_alias, shadowed, pointer_slot, address_of_deref, deref_address, round_trip_chain, parameter_round_trip, guarded_assumed_member, missing_assumed_member, good_diagnostics, missing_once, good_absence, bad_absence, good_released_absence, global_mixed, global_reverse, global_nested, global_wrong, global_double, global_pointer_slot, global_partial_overlap, readonly_slot_pair, readonly_slot_cleanup, readonly_slot_forward, mutable_slot_cleanup, volatile_slot_cleanup, escaping_slot_cleanup, cast_slot, loaded_pointer, assumed_loaded, readonly_slot_alias, readonly_slot_assumption, missing_slot_assumption, readonly_slot_loop, readonly_slot_early, skipped_slot, changed_slot_cleanup, global_read_slot, copied_pointer_slot, readonly_slot_same_object, readonly_slot_different, readonly_slot_second, conditional_slot_cleanup, atomic_slot_cleanup };
 const struct file_operations member_operations = { .a=mixed_member, .b=reverse_member, .c=local_member, .d=nested_member, .s=global_member, .global_a=global_helper_member, .global_b=distinct_member, .global_c=duplicate_member, .global_d=partial_member, .global_e=cast_member, .global_f=mixed_recreate, .global_g=private_member, .member_loaded=loaded_member, .member_copy=byvalue_member };
 const struct file_operations return_operations = { .a=return_pair, .b=return_member, .c=return_nested, .d=return_global, .s=return_branch, .global_a=return_private_slot, .global_b=return_wrong, .global_c=return_duplicate, .global_d=return_ambiguous, .global_e=return_mutated, .global_f=return_escaped, .global_g=return_loaded, .slot_a=return_casted, .slot_b=return_erased_caller, .slot_c=return_local_caller, .slot_d=return_copy_caller, .slot_e=return_cycle, .slot_f=return_incomplete, .slot_g=return_unavailable, .slot_h=return_unknown_effect, .slot_i=return_held_assumption, .slot_j=return_missing_assumption, .slot_second=return_second, .member_loaded=return_unbound_member, .slot_k=return_recreated, .slot_l=return_cleanup, .slot_m=return_parameter_storage_caller, .slot_n=return_pointer_storage_caller };
-const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .member_loaded=conditional_unbound_member };
+const struct file_operations conditional_operations = { .a=conditional_pair, .b=conditional_local, .c=conditional_global, .d=conditional_return, .s=conditional_owner, .global_a=conditional_ambiguous, .global_b=conditional_unknown, .global_c=conditional_partial_overlap, .global_d=conditional_copied, .global_e=conditional_recreated, .global_f=conditional_gnu_pointer, .member_loaded=conditional_unbound_member };
 ''')
     observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
                '-Xclang', 'ebpfos-source-context-effects',
@@ -1062,7 +1063,7 @@ def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contr
                  'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
                  'return_incomplete', 'return_unavailable', 'return_unknown_effect', 'return_unbound_member',
                  'return_parameter_storage_caller', 'return_pointer_storage_caller',
-                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied']:
+                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied', 'conditional_gnu_pointer']:
         assert not rows[name]['certificates'], name
     library = tmp_path/'return-check.so'
     subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
@@ -1458,6 +1459,19 @@ void ternary_value_unknown(void) { saved_off(); unsigned long selected=loop_cond
 void ternary_value_narrowed(void) { unsigned long flags=saved_off(); unsigned char selected=(flags & 512) ? 512UL : 0UL; restore_value(selected); lockdep_assert_irqs_enabled(); }
 void ternary_value_signed_conversion(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? (signed _BitInt(7))-1 : (unsigned _BitInt(7))0; restore_value(selected); lockdep_assert_irqs_enabled(); }
 void ternary_value_unsupported(void) { unsigned long flags=saved_off(); long selected=(flags & 512) ? (long)flags+0 : 0; restore_value(selected); }
+unsigned long gnu_flag_value(unsigned long flags) { return (flags & 512) ?: 0UL; }
+void gnu_value_restore(void) { restore_value(gnu_flag_value(saved_off())); }
+void gnu_value_local(void) { unsigned long flags=saved_off(); restore_value((flags & 512) ?: 0UL); }
+void gnu_value_postfix(void) { unsigned long flags=saved_off() & 512; unsigned long selected=flags++ ?: 0UL; restore_value(selected); }
+unsigned long gnu_counted(unsigned *count, unsigned long flags) { ++*count; return flags & 512; }
+void gnu_value_once(void) { unsigned count=0; unsigned long flags=saved_off(); unsigned long selected=gnu_counted(&count,flags) ?: 0UL; if(count==1) restore_value(selected); }
+void gnu_value_false_mutation(void) { unsigned long flags=saved_off(); unsigned long selected=(flags & 512) ?: (flags=512,0UL); restore_value(selected); }
+void gnu_value_precision(void) { unsigned _BitInt(10) flags=saved_off(); restore_value((flags & (unsigned _BitInt(10))512) ?: (unsigned _BitInt(10))0); }
+void gnu_fallback_sleep(void) { might_sleep(); }
+void gnu_value_sleep(void) { unsigned long flags=saved_off(); unsigned long selected=(flags & 512) ?: (gnu_fallback_sleep(),0UL); restore_value(selected); }
+void gnu_value_unknown(void) { saved_off(); restore_value(loop_condition ?: 512UL); }
+void gnu_value_narrowed(void) { unsigned char flags=saved_off(); restore_value(flags ?: 0UL); lockdep_assert_irqs_enabled(); }
+void gnu_value_unsupported(void) { long flags=saved_off(); restore_value((flags+0) ?: 0UL); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
 void atomic_store_restore(void) { unsigned long flags=saved_off(); __atomic_store_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
 void atomic_fetch_restore(void) { unsigned long flags=saved_off(); __atomic_fetch_and(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
@@ -1633,6 +1647,7 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations gnu_value_operations = { .a=gnu_value_restore, .b=gnu_value_local, .c=gnu_value_postfix, .d=gnu_value_once, .f=gnu_value_false_mutation, .g=gnu_value_precision, .h=gnu_value_unknown, .i=gnu_value_narrowed, .j=gnu_value_unsupported, .k=gnu_value_sleep };
 const struct file_operations ternary_value_operations = { .a=ternary_value_restore, .b=ternary_value_local, .c=ternary_value_sequenced, .d=ternary_value_private, .f=ternary_value_precision, .g=ternary_value_boolean, .h=ternary_value_common, .i=ternary_value_unknown, .j=ternary_value_narrowed, .k=ternary_value_signed_conversion, .l=ternary_value_unsupported };
 const struct file_operations memory_flag_operations = { .a=memory_restore, .b=memory_forwarded, .c=memory_nested, .d=memory_lock_restore,
  .f=memory_opaque, .g=memory_return_escape, .h=memory_partial, .i=memory_volatile, .j=memory_same_alias, .k=memory_wrong_type, .l=memory_generic_escape };
@@ -1659,6 +1674,7 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision', 'gnu_value_unknown', 'gnu_value_narrowed', 'gnu_value_unsupported', 'gnu_value_sleep']
     names += ['ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
               'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common', 'ternary_value_unknown',
               'ternary_value_narrowed', 'ternary_value_signed_conversion', 'ternary_value_unsupported']
@@ -1694,6 +1710,12 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label == 'gnu_value_sleep-off':
+            rejected[label] = 'sleep in atomic context'
+        elif label.startswith(('gnu_value_unknown-', 'gnu_value_unsupported-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith('gnu_value_narrowed-'):
+            rejected[label] = 'interrupts must be enabled'
         elif label.startswith('ternary_value_unknown-') or label == 'ternary_value_unsupported-on':
             rejected[label] = 'return obligations differ'
         elif label.startswith(('ternary_value_narrowed-', 'ternary_value_signed_conversion-')):
@@ -1797,7 +1819,8 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
     for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
                  'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop',
                  'ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
-                 'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common']:
+                 'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common',
+                 'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)

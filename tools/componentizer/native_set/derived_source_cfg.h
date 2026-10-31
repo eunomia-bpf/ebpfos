@@ -53,6 +53,11 @@ inline J::Object type(ASTContext &c,QualType t) {
   out["bits"]=int64_t(c.getTypeSize(t));
  return out;
 }
+inline const Expr *integerConditionalCommon(const AbstractConditionalOperator *conditional) {
+ auto *binary=dyn_cast_or_null<BinaryConditionalOperator>(conditional);
+ return binary && binary->isPRValue() && binary->getType()->isIntegerType() &&
+  binary->getCommon()->isPRValue() && binary->getCommon()->getType()->isIntegerType()?binary->getCommon():nullptr;
+}
 inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *owner) {
  // Preserve integer conversions chosen by Clang. Their precision and
  // signedness, including _BitInt and Boolean conversion, affect predicates.
@@ -83,8 +88,16 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
   } else out["root"]="constant";
  } else if(auto *conditional=dyn_cast<AbstractConditionalOperator>(e)) {
   out["root"]="conditional";
-  out["condition"]=value(c,conditional->getCond(),owner);
-  out["true_value"]=value(c,conditional->getTrueExpr(),owner);
+  if(auto *common=integerConditionalCommon(conditional)) {
+   // GNU a ?: b binds one evaluated common value. Reuse its captured
+   // reads/call/update results; serializing a fact does not replay effects.
+   out["condition"]=value(c,common,owner);
+   out["true_value"]=J::Object{{"root","cast"},{"type",type(c,conditional->getTrueExpr()->getType())},
+    {"operand",value(c,common,owner)}};
+  } else {
+   out["condition"]=value(c,conditional->getCond(),owner);
+   out["true_value"]=value(c,conditional->getTrueExpr(),owner);
+  }
   out["false_value"]=value(c,conditional->getFalseExpr(),owner);
  } else if(auto *member=dyn_cast<MemberExpr>(e)) {
   out["root"]="member";out["base"]=value(c,member->getBase(),owner);
@@ -603,7 +616,9 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
   if(auto *assembly=dyn_cast_or_null<AsmStmt>(block->getTerminatorStmt());assembly && !containsTerminator)
    for(auto &assemblyEvent:assemblyEvents(c,assembly,f))events.push_back(std::move(assemblyEvent));
   J::Object row{{"id",block->getBlockID()},{"events",std::move(events)},{"successors",std::move(successors)}};
-  if(auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition())) {
+  if(const auto *condition=dyn_cast_or_null<Expr>(block->getTerminatorCondition())) {
+   if(auto *common=integerConditionalCommon(dyn_cast_or_null<AbstractConditionalOperator>(block->getTerminatorStmt())))
+    condition=common;
    row["condition"]=value(c,condition,f);
    auto *terminator=block->getTerminatorStmt();
    auto *logical=dyn_cast_or_null<BinaryOperator>(terminator);

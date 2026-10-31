@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+baseline-gnu-result,expected-return-obligations-differ,2.71,results/verifier-f8-gnu-conditionals/before.log
+production-source-build,pass,,results/verifier-f8-gnu-conditionals/build-source-final.log
+final-focused-unit,pass,22.57,results/verifier-f8-gnu-conditionals/unit.log
+final-focused-kvm-metadata,pass,19.02,results/verifier-f8-gnu-conditionals/kvm.log
