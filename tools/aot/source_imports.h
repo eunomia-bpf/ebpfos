@@ -42,6 +42,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
       // A constant provider supplies data, never native machine bodies or
       // compiler flags governing such bodies. Preserve address-significant
       // dependencies as declarations instead of copying their allocation.
+      source->setModuleInlineAsm("");
       for (Function &function : *source) function.deleteBody();
       SmallVector<std::string, 16> copied;
       for (GlobalVariable &global : source->globals()) {

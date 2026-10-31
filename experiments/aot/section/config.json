@@ -722,7 +722,16 @@
         "results/section/guest-source-constant-kvm-final.log",
         "results/section/guest-source-constant-kvm-debug.log"
       ],
-      "library_preparation": "Upstream llvm-extract removes every function body and alias; opt --strip-debug retains source global names and copy permissions. The importer supplies data only and preserves address-significant dependencies as declarations."
+      "library_preparation": "Upstream llvm-extract removes every function body and alias; opt --strip-debug retains source global names and copy permissions. The importer supplies data only and preserves address-significant dependencies as declarations.",
+      "module_assembly": {
+        "cause": "A data-only LLVM provider retained native module-level assembly even after function bodies were removed. Linking it into BPF units caused native assembler errors and SIGABRT.",
+        "mechanism": "Discard module-level assembly on the data-provider path; original function body providers retain their existing treatment.",
+        "before": "results/section/source-constant-module-asm-before.tar.gz",
+        "full_package": "results/section/source-constant-full-package.log",
+        "unit": "results/section/source-constant-module-asm-unit.log",
+        "kvm": "results/section/source-constant-module-asm-kvm",
+        "recovery": "Rebuild canonical ABI provider inputs for the actual failed compiler class using the existing census compiler before closing dependencies again."
+      }
     }
   },
   "operator_cache_retirement": {

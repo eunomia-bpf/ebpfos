@@ -28,6 +28,7 @@ define i64 @root(i64 %x) {
 !0 = !{i32 2, !"Debug Info Version", i32 3}
 ''')
     provider.write_text('''target triple = "x86_64-pc-linux-gnu"
+module asm "ret"
 @literal = internal unnamed_addr constant [4 x i8] c"abcd"
 @another = private unnamed_addr constant i64 0
 @shared = internal constant i64 91
@@ -48,6 +49,7 @@ def test_missing_guest_constant_uses_original_llvm_copy_permission(tmp_path):
     assert '@literal = internal unnamed_addr constant [4 x i8] c"abcd"' in text
     assert '@another = internal unnamed_addr constant i64 0' in text
     assert 'Code Model' not in text
+    assert 'module asm' not in text
     assert '@shared = external constant i64' in text
     # The original copy permission survives even when the guest happens to
     # retain a symbol with the same spelling in another native build.
