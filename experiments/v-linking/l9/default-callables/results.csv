@@ -1,0 +1,7 @@
+control,result,evidence
+Old loader for renamed module callable,missing Native context reproduced,results/autobind-l9/default-callables-before-kvm
+Old default publisher after load correction,ENOENT reproduced after verified loading,results/autobind-l9/default-callables-load-only-kvm
+Shared unit controls,pass,results/autobind-l9/default-callables-intake/final-unit.log
+"Renamed defaults, pins, peers and lifetime",pass,results/autobind-l9/default-callables-provider-kvm
+Global execution and compatible provider reuse,pass,results/autobind-l9/default-callables-provider-kvm
+Linux Source worker and storage regressions,pass,results/autobind-l9/default-callables-regression-kvm

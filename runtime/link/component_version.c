@@ -567,26 +567,43 @@ static int create_link(struct rt_component_version *v, const char *module, int c
  size_t count = objects ? 0 : target_count(v);
  targets = calloc(count ? count : 1,sizeof(*targets));if (!targets) {error = -ENOMEM;goto done;}
  error = entry_programs(v,&programs);if (error) goto done;
+ sources = calloc(v->count ? v->count : 1,sizeof(*sources));
+ if (!sources) {error = -ENOMEM;goto done;}
  if (cgroup >= 0) {
   functions = calloc(count ? count : 1,sizeof(*functions));
-  sources = calloc(v->count ? v->count : 1,sizeof(*sources));
-  if (!functions || !sources) {error = -ENOMEM;goto done;}
+  if (!functions) {error = -ENOMEM;goto done;}
  }
  size_t n = 0;
  for (size_t i = 0; i < v->count; ++i) if (!objects && v->members[i].entry&&!v->members[i].table_only) {
   struct member *member=&v->members[i];
   struct btf *provider = NULL;
-  if (cgroup >= 0) {
+  uint32_t default_target = 0;
+  if (cgroup >= 0 || !member->binding_count) {
    /* Pins retain the program's actual load provider too. A shared prototype
     * or a same-named Core function cannot supply a module target's identity. */
    struct bpf_prog_info info = {};uint32_t size = sizeof(info);
    error = bpf_prog_get_info_by_fd(member->fd,&info,&size);if (error) goto done;
    sources[i] = rt_btf_source_load(info.attach_btf_obj_id,base,&provider);
    if (sources[i] < 0) {error = sources[i];sources[i] = 0;goto done;}
+   default_target = info.attach_btf_id;
   }
   for(size_t b=0;b<(member->binding_count?member->binding_count:1);++b) {
-   int target = btf__find_by_name_kind(cgroup >= 0 ? (provider ? provider : base) : (types ? types : base),
-    member->binding_count?member->bindings[b]:member->name,BTF_KIND_FUNC);
+   /* The loaded default already identifies the actual Native FUNC. Source
+    * names can differ; pins retain the same ID without another name lookup.
+    * Explicit bindings still select every requested target in this scope. */
+   int target;
+   if (!member->binding_count && cgroup >= 0) target = default_target;
+   else {
+    const char *name;
+    if (member->binding_count) name = member->bindings[b];
+    else {
+     const struct btf *native = provider ? provider : base;
+     const struct btf_type *function = btf__type_by_id(native,default_target);
+     if (!function || !btf_is_func(function)) {error = -EINVAL;btf__free(provider);goto done;}
+     name = btf__name_by_offset(native,function->name_off);
+    }
+    target = btf__find_by_name_kind(cgroup >= 0 ? (provider ? provider : base) : (types ? types : base),name,BTF_KIND_FUNC);
+   }
    if (target < 0) {error = target;btf__free(provider);goto done;}
    targets[n] = target;
    if (functions) functions[n] = (struct bpf_kernel_rule_function){
@@ -786,11 +803,9 @@ static int prepare_callables_and_tables(struct rt_component_version *v, const ch
    member->binding_count ? member->bindings[0] : member->name);
   if (id < 0) continue; /* The ordinary loader still decides an unresolved target. */
   const struct btf_type *function = btf__type_by_id(btf, id);
-  if (member->table_only) {
-   char *name = strdup(btf__name_by_offset(btf, function->name_off));
-   if (!name) {error = -ENOMEM;goto done;}
-   free(member->target);member->target = name;
-  }
+  char *name = strdup(btf__name_by_offset(btf, function->name_off));
+  if (!name) {error = -ENOMEM;goto done;}
+  free(member->target);member->target = name;
   if (source>0 && !rt_btf_callable_source(btf,source,id)) {
    /* Reuse the existing load-context handler for the actual Core FUNC,
     * instead of qualifying that function under the supplied module. */

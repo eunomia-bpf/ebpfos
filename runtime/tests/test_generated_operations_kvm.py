@@ -70,6 +70,8 @@ def test_generated_operations(request,tmp_path,mode):
     if mode=='module_rules':
         files['peer-fixture.ko']=inputs/'peer-fixture.ko'
         files['scoped.o']=inputs/'scoped.o'
+        files['renamed-scoped.o']=inputs/'renamed-scoped.o'
+        files['renamed-step.o']=inputs/'renamed-step.o'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
         for directory in (['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
@@ -262,7 +264,10 @@ exit "$module_rc"
                 'unselected_native','scoped_component_verified','scoped_component_distinct_providers',
                 'scoped_component_bind','scoped_reopened_bind','scoped_component_peer_native',
                 'scoped_component_restored','scoped_component_unpin',
-                'scoped_component_module_retained'} <= {c['check'] for c in checks}
+                'scoped_component_module_retained','scoped_renamed_complete',
+                'renamed_global_link','renamed_global_reopened_link',
+                'renamed_global_selected','renamed_global_restored',
+                'renamed_global_other_provider_native','renamed_global_peer_restored'} <= {c['check'] for c in checks}
         return
     if mode in ('contexts','prototypes','unions','nulls'):
         expected=json.loads((inputs/'contexts.json').read_text())

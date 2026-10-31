@@ -47,3 +47,12 @@ actual helper body/prototype; no new execution or admission is claimed.
 
 
 October 19 [scalar import composition](../../experiments/p-asm-files/scalar-imports-20261019/analysis.md) scans every saved ELF function import, excluding data and existing aliases. An interface reported as `retained` can still add `llvm.compiler.used`; discarding its generated module loses that retention. Forward both exported and retained modules, and merge against the complete existing catalog rather than appending duplicate registrations. The real ELF/LTO integration control preserves original bodies and the existing sleep/argument contracts across a repeated export ([controls](../../experiments/p-asm-files/scalar-imports-20261019/controls.csv)).
+
+The [default component binding PoC](../../experiments/v-linking/l9/default-callables/analysis.md)
+repeats the Source-name versus Native-name distinction after loading. Resolving
+a callable from compiler BTF tags is insufficient if publication searches for
+the Source name again. Retain the resolved load name and use the loaded Native
+FUNC identity for default cgroup targets, including reopened pins. A global
+binding resolves that actual callable name in the requested Native provider;
+explicit target lists still retain every supplied binding. Focused KVM controls
+exercise both routes with renamed Source bodies and unchanged Native modules.

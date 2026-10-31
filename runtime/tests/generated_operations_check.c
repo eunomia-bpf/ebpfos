@@ -81,13 +81,11 @@ static struct rt_component_version *prepare_syscalls(const char *path,
  check("initializer_syscall_load",!rt_component_version_load(v,NULL,NULL));
  return v;
 }
-static void component_scopes(void)
+static void component_scopes(const char *path,const char *const *members,const char *logs)
 {
- check("scoped_component_bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
- const char *members[]={"__x64_sys_getpgid","v_ops_other","v_ops_step"};
  struct rt_component_version *v=NULL;
- check("scoped_component_open",!rt_component_version_open("/scoped.o",members,3,members,3,&v));
- check("scoped_component_load",!rt_component_version_load(v,"/output/scoped-verifier","operations_entry_fixture"));
+ check("scoped_component_open",!rt_component_version_open(path,members,3,members,3,&v));
+ check("scoped_component_load",!rt_component_version_load(v,logs,"operations_entry_fixture"));
  uint32_t providers[3];
  for(size_t i=0;i<3;++i) {
   struct bpf_prog_info info={};uint32_t size=sizeof(info);
@@ -121,6 +119,30 @@ static void component_scopes(void)
   rt_component_version_close(v);v=NULL;
   if(!reopened)check("scoped_component_reopen",!rt_component_version_reopen("/sys/fs/bpf/scoped-component",members,3,members,3,&v));
  }
+}
+static void renamed_global_callable(void)
+{
+ const char *members[]={"c_source_step"};
+ const char *modules[]={"operations_entry_fixture","operations_peer_fixture"};
+ struct rt_component_version *v=version("/renamed-step.o",members[0],NULL,"operations_entry_fixture");
+ int original=object();observe("renamed_global_native",original,37,49);
+ int peer=open("/dev/v-operations-peer",O_RDWR);check("renamed_global_peer",peer>=0);
+ check("renamed_global_pin",!rt_component_version_pin(v,"/sys/fs/bpf/renamed-global"));
+ for(unsigned reopened=0;reopened<2;++reopened) {
+  for(unsigned provider=0;provider<2;++provider) {
+  int link=rt_component_version_link(v,modules[provider]);
+  check(reopened?"renamed_global_reopened_link":"renamed_global_link",link>=0);
+  observe("renamed_global_selected",provider?peer:original,337,49);
+  observe("renamed_global_other_provider_native",provider?original:peer,37,49);
+  check("renamed_global_detach",!rt_component_link_detach(link));close(link);
+  observe("renamed_global_restored",original,37,49);
+  observe("renamed_global_peer_restored",peer,37,49);
+  }
+  if(reopened)check("renamed_global_unpin",!rt_component_version_unpin(v,"/sys/fs/bpf/renamed-global"));
+  rt_component_version_close(v);v=NULL;
+  if(!reopened)check("renamed_global_reopen",!rt_component_version_reopen("/sys/fs/bpf/renamed-global",members,1,members,1,&v));
+ }
+ close(peer);close(original);
 }
 /* Exercise inherited storage through the same raw operations API used by
  * component maps. Program loading remains in the existing component loader. */
@@ -571,7 +593,13 @@ int main(int argc,char **argv) {
    close(groups[m]);
   }
   check("mixed_rule_detach",!bpf_link_detach(mixed_link));close(mixed_link);
-  component_scopes();
+  check("scoped_component_bpffs",!mount("bpf","/sys/fs/bpf","bpf",0,NULL));
+  const char *scoped_members[]={"__x64_sys_getpgid","v_ops_other","v_ops_step"};
+  component_scopes("/scoped.o",scoped_members,"/output/scoped-verifier");
+  const char *renamed_members[]={"a_source_pgid","b_source_other","c_source_step"};
+  component_scopes("/renamed-scoped.o",renamed_members,"/output/renamed-scoped-verifier");
+  check("scoped_renamed_complete",1);
+  renamed_global_callable();
   /* Neither empty cgroup is entered: this control checks cold module scope
    * and leases, without selecting the experimental Native entry pages. */
   int native=object();observe("unselected_native",native,37,49);close(native);

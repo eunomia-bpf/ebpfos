@@ -118,7 +118,8 @@ static struct btf *fixture_base(void) {
  assert(btf__add_func(core,"core",BTF_FUNC_GLOBAL,proto)>0);return core;
 }
 static int program_info(int fd,struct bpf_prog_info *info,__u32 *size) {
- (void)size;info->attach_btf_obj_id=fd==10?100:fd==11?101:102;return 0;
+ (void)size;info->attach_btf_obj_id=fd==10?100:fd==11?101:102;
+ info->attach_btf_id=fd==10?3:4;return 0;
 }
 static int release_fd(int fd) {if(fd>=301&&fd<=302)++closed;return 0;}
 static int source_load(uint32_t id,struct btf *base,struct btf **out) {
@@ -147,23 +148,36 @@ static int publish(int cgroup,const struct bpf_kernel_rule_version *versions,
  assert(f[2].btf_obj_fd==302&&f[2].btf_id==f[1].btf_id&&f[2].prog_fd==12);
  ++published;return 99;
 }
+static int global_publish(int program,int target,enum bpf_attach_type kind,
+ const struct bpf_link_create_opts *options) {
+ assert(!program&&!target&&kind==BPF_TRACE_ENTRY&&options->entry.count==1);
+ assert(options->entry.target_btf_ids[0]==3&&options->entry.prog_fds[0]==10);
+ ++published;return 88;
+}
 #define btf__load_vmlinux_btf fixture_base
 #define bpf_prog_get_info_by_fd program_info
 #define rt_btf_source_open source_open
 #define rt_btf_source_load source_load
 #define rt_cgroup_rule_create publish
+#define bpf_link_create global_publish
 #define close release_fd
 '''
     harness += entry + r'''
 int main(void) {
  char *bindings[]={"local"};
- struct member members[]={ {.name="core",.fd=10,.entry=1},
+ struct member members[]={ {.name="source_core",.fd=10,.entry=1},
   {.name="one",.fd=11,.entry=1,.bindings=bindings,.binding_count=1},
   {.name="two",.fd=12,.entry=1,.bindings=bindings,.binding_count=1} };
  struct rt_component_version v={.members=members,.count=3};
  assert(create_link(&v,NULL,8,0,0)==99&&published==1&&opened==closed);
+ members[1].binding_count=members[2].binding_count=0;
+ assert(create_link(&v,NULL,8,0,0)==99&&published==2&&opened==closed);
+ v.count=1;
+ assert(create_link(&v,NULL,-1,0,0)==88&&published==3&&opened==closed);
+ v.count=3;
+ members[1].binding_count=members[2].binding_count=1;
  bindings[0]="missing";
- assert(create_link(&v,NULL,8,0,0)==-ENOENT&&published==1&&opened==closed);
+ assert(create_link(&v,NULL,8,0,0)==-ENOENT&&published==3&&opened==closed);
  return 0;
 }
 '''
