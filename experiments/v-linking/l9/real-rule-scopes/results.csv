@@ -1,0 +1,4 @@
+control,verdict,seconds,evidence
+scope-conflict-and-selection-unit,pass,0.44,results/autobind-l9/real-rule-scopes/unit.log
+independent-real-source-scopes-kvm,trusted-execution-and-independent-rollback-pass,18.14,results/autobind-l9/real-rule-scopes/kvm.log
+original-source-dispatch-kvm,pass,13.26,results/autobind-l9/real-rule-scopes/regression.log

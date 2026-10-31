@@ -1,0 +1,26 @@
+{
+  "question": "Can independent cgroup rules select different loaded Source bodies on shared real ext4, socket and scheduler objects in namespace containers?",
+  "inputs": "/workspaces/link-inputs/real-rule-scopes",
+  "source_image": "/workspaces/link-inputs/scoped-callers/dispatch-view/image",
+  "source_scope": "Retained original Source algorithms and automatically derived holders, reused without body changes or recompilation",
+  "kernel_image": "/workspaces/link-inputs/rule-scopes/bzImage",
+  "kernel_identity": "Retained Linux 7.1.8 #61, Ubuntu Clang/LLD 18.1.3; matched prepared kernel, not clean-current-HEAD",
+  "guest_memory_mib": 2048,
+  "kernel_args": "pti=off mitigations=off loglevel=6",
+  "cpu": "host,pcid=off,la57=off",
+  "build": "/workspaces/link-inputs/build; no kernel or module build in this experiment",
+  "fixture": "/workspaces/link-inputs/scoped-callers/dispatch-view/fixture.ko",
+  "disk": "/workspaces/link-inputs/scoped-callers/dispatch-view/lower.img",
+  "controller_command": "results/autobind-l9/real-rule-scopes/controller-command.json",
+  "image_loader_command": "results/autobind-l9/real-rule-scopes/image-link-command.json",
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules",
+  "kvm_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_scopes]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/kvm",
+  "regression_command": "RT_LINUX_DISPATCH_INPUTS=/workspaces/link-inputs/real-rule-scopes /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_autobind_kvm.py::test_autobind[source_dispatch]' --guest --kernel-image /workspaces/link-inputs/rule-scopes/bzImage --guest-results results/autobind-l9/real-rule-scopes/regression",
+  "status": "Focused unit, independent-scope KVM and original workload KVM pass",
+  "tier": "Actual memory-contract and native-sequence refusals retain trusted eBPF execution",
+  "limits": [
+    "Same Source algorithms in independently loaded bodies, not differing application behavior",
+    "No deferred-origin inheritance, mutable-holder coherence or complete retirement",
+    "No complete L9 acceptance or coverage measurement"
+  ]
+}

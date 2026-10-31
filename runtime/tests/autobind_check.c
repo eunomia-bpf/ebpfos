@@ -108,7 +108,7 @@ static void dispatch_methods(int device,int file,int socket,int receiver,int com
  require("source_socket_contents",!memcmp(text,received,sizeof(text)),1);
  require("source_sched_yield",sched_yield(),0);
 }
-static void source_seek(int device,int file,int directory,int socket,int receiver,int compiled)
+static void source_seek(int device,int file,int directory,int socket,int receiver,int compiled,int peer_mode)
 {
  struct l9_status original=status(device,file,socket);
  struct l9_status original_directory={};
@@ -117,10 +117,39 @@ static void source_seek(int device,int file,int directory,int socket,int receive
  seek_file(device,file,socket,compiled,&original);
  if(directory>=0)seek_file(device,directory,socket,compiled,&original_directory);
  dispatch_methods(device,file,socket,receiver,compiled,&original);
- if(compiled) {
+ if(peer_mode) {
+  unsigned long long previous[4];
+  const char *text=getenv("L9_SOURCE_PREVIOUS_METHODS");
+  require("peer_previous_methods",text&&sscanf(text,"%llx,%llx,%llx,%llx",
+   &previous[0],&previous[1],&previous[2],&previous[3])==4,1);
+  struct l9_status selected=status(device,file,socket),dir=status(device,directory,socket);
+  const uint64_t methods[]={selected.file_seek_method,dir.file_seek_method,
+   selected.socket_send_method,selected.class_yield_method};
+  for(unsigned i=0;i<sizeof(methods)/sizeof(methods[0]);++i) {
+   require("independent_source_body",methods[i]!=previous[i],1);
+   printf("source_body,%u,%llx,%llx\n",i,previous[i],(unsigned long long)methods[i]);
+  }
+ }
+ if(compiled&&!peer_mode) {
+  int scopes=getenv("L9_SOURCE_SCOPES")!=NULL;
+  for(int phase=0;phase<(scopes?2:1);++phase) {
   fflush(checks);pid_t peer=fork();require("seek_peer_fork",peer>=0,1);
   if(!peer) {
    char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());put_text("/sys/fs/cgroup/peer/cgroup.procs",pid);
+   if(scopes&&!phase) {
+    char previous[128],dev[32],input[32],dir[32],sock[32],receive[32];
+    snprintf(previous,sizeof(previous),"%llx,%llx,%llx,%llx",
+     (unsigned long long)original.file_seek_method,(unsigned long long)original_directory.file_seek_method,
+     (unsigned long long)original.socket_send_method,(unsigned long long)original.class_yield_method);
+    require("peer_method_context",setenv("L9_SOURCE_PREVIOUS_METHODS",previous,1),0);
+    snprintf(dev,sizeof(dev),"%d",device);snprintf(input,sizeof(input),"%d",file);
+    snprintf(dir,sizeof(dir),"%d",directory);snprintf(sock,sizeof(sock),"%d",socket);
+    snprintf(receive,sizeof(receive),"%d",receiver);
+    execl("/image-link","/image-link","--result","/output/peer-image.json","--cgroup",
+     "/sys/fs/cgroup/peer","/image/image.tsv","--","/controller","--source-peer",
+     dev,input,dir,sock,receive,NULL);
+    _exit(127);
+   }
    container_context(0);
    seek_file(device,file,socket,0,&original);
    if(directory>=0)seek_file(device,directory,socket,0,&original_directory);
@@ -128,6 +157,13 @@ static void source_seek(int device,int file,int directory,int socket,int receive
    fclose(checks);_exit(0);
   }
   int result;require("seek_peer_wait",waitpid(peer,&result,0),peer);require("seek_peer_result",result,0);
+  if(scopes) {
+   seek_file(device,file,socket,1,&original);
+   if(directory>=0)seek_file(device,directory,socket,1,&original_directory);
+   dispatch_methods(device,file,socket,receiver,1,&original);
+   require("first_scope_survives_peer",status(device,file,socket).file_seek_method==original.file_seek_method,1);
+  }
+  }
  }
 }
 static void exercise(int device, int file, int socket)
@@ -305,11 +341,13 @@ int main(int argc,char **argv)
  native_only = getenv("L9_NATIVE_ONLY") != NULL;
  data_only = getenv("L9_DATA_ONLY") != NULL;
  mapping_only = data_only || getenv("L9_MAPPING_ONLY") != NULL;
- checks = fopen(argc>=5&&!strcmp(argv[1],"--source-seek")?"/output/seek-selected.csv":"/output/checks.csv", "w");
+ int peer_mode=argc>=5&&!strcmp(argv[1],"--source-peer");
+ checks = fopen(peer_mode?"/output/peer-selected.csv":
+  argc>=5&&!strcmp(argv[1],"--source-seek")?"/output/seek-selected.csv":"/output/checks.csv", "w");
  if (!checks) return 2;fputs("check,passed\n", checks);
- if((argc>=5&&argc<=7)&&!strcmp(argv[1],"--source-seek")) {
+ if((argc>=5&&argc<=7)&&(!strcmp(argv[1],"--source-seek")||peer_mode)) {
   source_seek(atoi(argv[2]),atoi(argv[3]),argc>=6?atoi(argv[4]):-1,
-   atoi(argv[argc>=6?5:4]),argc==7?atoi(argv[6]):-1,1);fclose(checks);return 0;
+   atoi(argv[argc>=6?5:4]),argc==7?atoi(argv[6]):-1,1,peer_mode);fclose(checks);return 0;
  }
  require("cgroup_mount", mount("cgroup2", "/sys/fs/cgroup", "cgroup2", 0, NULL), 0);
  require("canary_group", mkdir("/sys/fs/cgroup/canary", 0755), 0);

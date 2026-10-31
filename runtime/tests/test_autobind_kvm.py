@@ -12,10 +12,10 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('mode', ['native', 'storage', 'mapping', 'data', 'views', 'source_seek', 'source_callers', 'source_dispatch'])
+@pytest.mark.parametrize('mode', ['native', 'storage', 'mapping', 'data', 'views', 'source_seek', 'source_callers', 'source_dispatch', 'source_scopes'])
 def test_autobind(request, tmp_path, mode):
-    source_mode=mode in ('source_seek','source_callers','source_dispatch')
-    supplied = os.environ.get('RT_LINUX_DISPATCH_INPUTS' if mode=='source_dispatch' else
+    source_mode=mode in ('source_seek','source_callers','source_dispatch','source_scopes')
+    supplied = os.environ.get('RT_LINUX_DISPATCH_INPUTS' if mode in ('source_dispatch','source_scopes') else
                               'RT_SOURCE_CALLER_INPUTS' if mode=='source_callers' else
                               'RT_LINUX_EXT4_INPUTS' if source_mode else 'EBPFOS_AUTOBIND_INPUTS')
     if not supplied:
@@ -38,7 +38,8 @@ if [ "$rc" != 0 ]; then exit "$rc"; fi
 ''' + ({'native': 'L9_NATIVE_ONLY=1 ', 'storage': 'L9_STORAGE_ONLY=1 ',
         'mapping': 'L9_MAPPING_ONLY=1 ', 'data': 'L9_DATA_ONLY=1 ',
         'source_seek': 'L9_SOURCE_SEEK=1 ', 'source_callers': 'L9_SOURCE_DIRECTORY=1 L9_SOURCE_SEEK=1 ',
-        'source_dispatch': 'L9_SOURCE_DISPATCH=1 L9_SOURCE_DIRECTORY=1 L9_SOURCE_SEEK=1 '}.get(mode, '')) + '''/controller > /output/controller.stdout 2> /output/controller.stderr
+        'source_dispatch': 'L9_SOURCE_DISPATCH=1 L9_SOURCE_DIRECTORY=1 L9_SOURCE_SEEK=1 ',
+        'source_scopes': 'L9_SOURCE_SCOPES=1 L9_SOURCE_DISPATCH=1 L9_SOURCE_DIRECTORY=1 L9_SOURCE_SEEK=1 '}.get(mode, '')) + '''/controller > /output/controller.stdout 2> /output/controller.stderr
 rc=$?; echo "$rc" > /output/controller.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 attempt=0
@@ -81,14 +82,23 @@ exit "$rc"
                 'container_namespaces','seek_native_text_shared'} <= {r['check'] for r in rows}
         receipt=json.loads(read('seek-image.json'))
         assert all(f['tier'] in ('verified','trusted') for f in receipt['functions'])
-        if mode in ('source_callers','source_dispatch'):
+        if mode in ('source_callers','source_dispatch','source_scopes'):
             assert {'directory_jit_callable','directory_native_callable','directory_seek_set'} <= {r['check'] for r in rows}
             assert {'ext4_llseek','ext4_dir_llseek'} <= {f['function'] for f in receipt['functions']}
-        if mode=='source_dispatch':
+        if mode in ('source_dispatch','source_scopes'):
             assert {'socket_jit_callable','socket_native_callable','class_jit_callable','class_native_callable',
                     'source_sendmsg','source_sched_yield','socket_native_text_shared',
                     'class_native_text_shared'} <= {r['check'] for r in rows}
             assert {'unix_stream_sendmsg','yield_task_fair'} <= {f['function'] for f in receipt['functions']}
+        if mode=='source_scopes':
+            assert 'first_scope_survives_peer' in {r['check'] for r in rows}
+            peer=list(csv.DictReader(io.StringIO(read('peer-selected.csv'))))
+            assert peer and all(r['passed']=='1' for r in peer)
+            assert {'independent_source_body','socket_jit_callable','class_jit_callable',
+                    'seek_jit_callable','directory_jit_callable'} <= {r['check'] for r in peer}
+            peer_receipt=json.loads(read('peer-image.json'))
+            assert {f['function'] for f in receipt['functions']} == {f['function'] for f in peer_receipt['functions']}
+            assert all(f['tier'] in ('verified','trusted') for f in peer_receipt['functions'])
         return
     for name in ('checks.csv', 'container-0.csv', 'container-1.csv'):
         rows = list(csv.DictReader(io.StringIO(read(name))))

@@ -3050,7 +3050,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 
 | Module | Path | Job |
 |---|---|---|
-| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source file, directory, socket and scheduler holders; inspect method identity and shared Native text without per-call instrumentation. |
+| autobind_check.c | [runtime/tests/autobind_check.c](../runtime/tests/autobind_check.c) | Exercise real shared Linux objects and rollback through Native diagnostics or original Source file, directory, socket and scheduler holders; compare independently selected bodies in namespace/cgroup peers and preserve shared Native text without per-call instrumentation. |
 | autobind_fixture.c | [runtime/tests/autobind_fixture.c](../runtime/tests/autobind_fixture.c) | Inspect real shared Linux objects and method addresses without owner adoption; retain the Native diagnostic/deferred controls. |
 | autobind_fixture.h | [runtime/tests/autobind_fixture.h](../runtime/tests/autobind_fixture.h) | Test input for tests: autobind fixture. |
 | binding_source.c | [runtime/tests/binding_source.c](../runtime/tests/binding_source.c) | Test input for tests: binding source. |
@@ -3236,7 +3236,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | storage_symbols_program.c | [runtime/tests/storage_symbols_program.c](../runtime/tests/storage_symbols_program.c) | Implement storage symbols program in tests. |
 | test_aot_jit_kvm.py | [runtime/tests/test_aot_jit_kvm.py](../runtime/tests/test_aot_jit_kvm.py) | Drive the image's real verifier/JIT and inspect its relocatable ELF export. |
 | test_aot_live_kvm.py | [runtime/tests/test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) | Compare native, runtime mapping and AOT replacement/rollback over source outputs, entry bytes and the existing rung workloads. |
-| test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | Exercise shared real objects and deferred origin; also publish original Linux Source seek methods through their real readonly holders, checking namespace/cgroup peers, shared Native text and rollback. |
+| test_autobind_kvm.py | [runtime/tests/test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) | Exercise shared real objects and deferred origin; publish original Linux Source methods through readonly holders, checking independently active namespace/cgroup rules, distinct selected bodies, shared Native text and rollback. |
 | test_binding_points.py | [runtime/tests/test_binding_points.py](../runtime/tests/test_binding_points.py) | Binding discovery follows types rather than a list of Linux interfaces, retaining incomplete-array geometry and allocation-tail facts. |
 | test_binding_points_kvm.py | [runtime/tests/test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) | Discover the real guest's binding shapes through its own BTF. |
 | test_bounded_readonly_kvm.py | [runtime/tests/test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) | Finite source offsets keep original indexed reads within checked regions. |
