@@ -75,6 +75,36 @@ def test_callback_storage_does_not_make_its_readers_private_callers(tmp_path):
         dict(table='methods',slot='call',function='callback')]
 
 
+def test_per_view_change_keeps_only_needed_missing_inline_holders(tmp_path):
+    source=tmp_path/'holders.c'
+    source.write_text('''
+    __attribute__((always_inline)) static inline long shared(long x) {return x^37;}
+    __attribute__((noinline)) long selected(long x) {return shared(x)+1;}
+    #ifndef SOURCE_IR
+    __attribute__((noinline)) long native_only(long x) {return shared(x)+3;}
+    #endif
+    struct ops {long (*run)(long);};
+    const struct ops methods __attribute__((used))={selected};
+    #ifndef SOURCE_IR
+    int main(void) {return methods.run(7)!=35 || native_only(7)!=37;}
+    #endif
+    ''')
+    flags=['clang-18','-g','-O2']
+    subprocess.run([*flags,'-fno-pie','-no-pie',source,'-o',tmp_path/'native'],check=True)
+    subprocess.run([tmp_path/'native'],check=True)
+    subprocess.run([*flags,'-DSOURCE_IR','-emit-llvm','-c',source,'-o',tmp_path/'source.bc'],check=True)
+    command=[os.environ['RT_LINK_UNITS_READER'],tmp_path/'source.bc',tmp_path/'native','--components']
+    original=json.loads(subprocess.check_output(command))
+    assert any(c['native_only_holders']==['native_only'] for c in original['components'])
+    selected=json.loads(subprocess.check_output([*command,'--per-view-change','selected']))
+    assert {c['id'] for c in selected['components']}=={'operations:methods'}
+    assert selected['functions']==original['functions']
+    # Changing the inline member itself still requires its missing holder.
+    inline=next(f['function'] for f in original['functions'] if f['source_name']=='shared')
+    needed=json.loads(subprocess.check_output([*command,'--per-view-change',inline]))
+    assert any(c['native_only_holders']==['native_only'] for c in needed['components'])
+
+
 def test_private_callbacks_follow_their_storage_holders(tmp_path):
     source = ROOT/'runtime/tests/minimal_components_source.c'
     flags = ['clang-18', '-g', '-O2', '-DPOINTER_HOLDERS']

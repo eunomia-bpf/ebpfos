@@ -1,0 +1,10 @@
+control,result,evidence
+Old reader selected-method control,expected unrelated-holder assertion failure,results/autobind-l9/work-callers-intake/before-unit.log
+Needed and unrelated missing-holder controls,pass,results/autobind-l9/work-callers-intake/final-unit.log
+Configured work caller intake,ACPI holders derived; no execution claim,results/autobind-l9/work-callers-intake/intake.log
+Native cooling-device setup,no cooling interface available,results/autobind-l9/work-callers-setup-kvm/setup
+Initial namespace work guest,global JIT sysctl unavailable after namespace creation,results/autobind-l9/needed-work-holders-final-kvm
+Per-view original Source work callback and namespace peers,pass; trusted tier,results/autobind-l9/needed-work-holders-namespaces-kvm/linux_work_view
+Global work entry namespace regression,pass,results/autobind-l9/needed-work-holders-global-kvm/linux_work
+Fresh Source ext4 socket scheduler image,pass,results/autobind-l9/needed-holders-dispatch-kvm/source_dispatch
+Function metadata unchanged across the scoped partition,pass,results/autobind-l9/work-callers-intake/metadata-unit.log

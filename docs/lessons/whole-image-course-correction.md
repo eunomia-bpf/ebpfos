@@ -71,3 +71,15 @@ units; exporting the reader's existing needed-member set fixes that scope.
 Real file and directory holder execution passes with Native peers and rollback.
 Keep the remaining whole-image and mutable-holder limits explicit; this focused
 control does not establish complete holder inclusion.
+
+The [needed Native holder repair](../../experiments/v-linking/l9/needed-holders/analysis.md)
+finds the converse scope error in per-view partitioning: missing Source holders
+were seeded without consulting the already computed needed-member set. An
+unchanged inline helper therefore introduced an unrelated Native-only holder.
+The generic seed rule now follows the needed set. The negative control changes
+the containing method; changing the inline member itself still retains its
+missing Native holder. Global discovery stays unchanged, and original Source
+work callbacks execute in KVM with Native namespace peers and rollback. The
+full configured work callers reach ACPI paths unavailable in the guest; the
+fixture-factory execution scope remains explicit rather than becoming a
+whole-image binding claim.

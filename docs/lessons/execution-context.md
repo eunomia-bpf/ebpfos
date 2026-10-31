@@ -656,3 +656,11 @@ cannot manufacture another permission. The
 check direct/recursive context closure, partial facts and the unchanged C
 checker's sleep rejection in KVM. Controlled fixture permissions remain explicit
 assumptions; they do not establish automatic physical entry discovery.
+
+The [Source work namespace control](../../experiments/v-linking/l9/needed-holders/analysis.md)
+first tried to configure `/proc/sys/net/core/bpf_jit_kallsyms` after entering a
+network namespace. That global tracing control was absent there. The existing
+guest launcher now enables JIT symbols in the initial namespace before the
+Native, Source and peer workloads create their contexts. The original failure
+is retained separately; the final worker trace and rollback pass in KVM. This
+repairs test setup and supplies no verifier context proof.

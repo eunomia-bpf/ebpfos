@@ -1,0 +1,40 @@
+{
+  "question": "Per-view changes retain needed Native-only holders without unrelated missing-source obligations",
+  "kernel": "Linux 7.1.8; retained LINK inputs with committed context header refresh",
+  "kernel_image": "/workspaces/link-inputs/linux-dispatch/bzImage",
+  "native_image": "/workspaces/link-inputs/linux-dispatch/vmlinux",
+  "kernel_config": "/workspaces/link-inputs/linux-dispatch/kernel.config",
+  "kernel_change_commit": "086f2c82f5ed5ef144445a77261cb7c98c8136ba",
+  "reader": "/workspaces/link-inputs/tools/link-units-needed-holders",
+  "reader_build": "results/autobind-l9/work-callers-intake/reader-command.json",
+  "retained_entry_header": "/workspaces/link-inputs/reader-inputs/native_entry_slots.h",
+  "reader_scope": "Current shared reader and minimal components; inherited reservation edits excluded",
+  "work_inputs": "/workspaces/link-inputs/work-callers",
+  "work_source_ir": "/workspaces/link-inputs/linux-work-holders/combined.bc",
+  "work_catalog": "/workspaces/link-inputs/work-callers/work-catalog.json",
+  "work_changed_members": [
+    "work_for_cpu_fn"
+  ],
+  "work_scope": "Original workqueue Source plus existing fixture factory; complete Native kernel ELF for discovery",
+  "configured_caller_catalog": "/workspaces/link-inputs/work-callers/final-catalog.json",
+  "compiler": "Modified upstream LLVM 18.1.3 BPF target with upstream x86 MC",
+  "codegen": "/workspaces/asm-inputs/build/bpf-codegen",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-needed-holders /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q runtime/tests/test_minimal_components.py runtime/tests/test_source_names.py runtime/tests/test_image_source.py",
+  "unit_log": "results/autobind-l9/work-callers-intake/final-unit.log",
+  "work_kvm_command": "RT_LINUX_WORK_VIEW_INPUTS=/workspaces/link-inputs/work-callers /workspaces/u-inputs/test-venv/bin/python -m pytest -q runtime/tests/test_generated_operations_kvm.py -k linux_work_view --guest --kernel-image /workspaces/link-inputs/linux-dispatch/bzImage --guest-results results/autobind-l9/needed-work-holders-namespaces-kvm",
+  "work_kvm_log": "results/autobind-l9/work-callers-intake/namespaces-kvm.log",
+  "global_work_log": "results/autobind-l9/work-callers-intake/global-kvm.log",
+  "dispatch_inputs": "/workspaces/link-inputs/work-callers/dispatch-view",
+  "dispatch_catalog": "/workspaces/link-inputs/work-callers/dispatch-catalog.json",
+  "dispatch_kvm_log": "results/autobind-l9/work-callers-intake/dispatch-kvm.log",
+  "controller_recipe": "results/autobind-l9/work-callers-intake/controller-fixed-command.json",
+  "setup": "results/autobind-l9/work-callers-setup-kvm",
+  "limits": [
+    "Fixture factory remains the work outer binding",
+    "Complete configured ACPI callers are discovery evidence only",
+    "Synchronous constructor does not prove reused or preinitialized work",
+    "Trusted Source is not static verification",
+    "L9 and L5 remain unfinished"
+  ],
+  "metadata_invariance_unit": "results/autobind-l9/work-callers-intake/metadata-unit.log"
+}

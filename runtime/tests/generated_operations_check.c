@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
+#endif
 #include "../link/component_version.h"
 #include "../link/cgroup_rule.h"
 #include "../link/btf_slots.h"
@@ -9,6 +12,7 @@
 #include <elf.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <sched.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -269,8 +273,10 @@ static void linux_work(void)
  }
  const char *phase=compiled?"selected":getenv("RT_LINUX_WORK_PHASE");
  if(!phase)phase="native";
+ check("linux_work_namespaces",!unshare(CLONE_NEWNS|CLONE_NEWUTS|CLONE_NEWNET));
+ check("linux_work_private_mounts",!mount(NULL,"/",NULL,MS_REC|MS_PRIVATE,NULL));
+ check("linux_work_hostname",!sethostname(phase,strlen(phase)));
  check("linux_work_tracefs",!mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL)||errno==EBUSY);
- profile_event("/proc/sys/net/core/bpf_jit_kallsyms","1\n");
  profile_event("/sys/kernel/tracing/tracing_on","0\n");
  int clear=open("/sys/kernel/tracing/trace",O_WRONLY|O_TRUNC);check("linux_work_clear",clear>=0);close(clear);
  profile_event("/sys/kernel/tracing/events/workqueue/workqueue_execute_start/enable","1\n");

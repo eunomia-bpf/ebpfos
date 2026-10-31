@@ -90,7 +90,8 @@ def test_generated_operations(request,tmp_path,mode):
 rc=$?
 echo "$rc" > /output/controller.rc'''
     if mode in ('linux_work','linux_work_view'):
-        command='''/controller --linux-work > /output/native.stdout 2> /output/native.stderr
+        command='''echo 1 > /proc/sys/net/core/bpf_jit_kallsyms
+/controller --linux-work > /output/native.stdout 2> /output/native.stderr
 native_rc=$?
 RT_LINUX_WORK_COMPILED=1 /image-link --result /output/linux-work.json /image/image.tsv -- /controller --linux-work > /output/controller.stdout 2> /output/controller.stderr
 rc=$?
@@ -223,7 +224,8 @@ exit "$module_rc"
             if phase not in ('selected','peer'):assert read(phase+'.rc').strip()=='0',read(phase+'.stderr')
             checks=list(csv.DictReader(io.StringIO(read('linux-work-'+phase+'.csv'))))
             assert checks and all(c['passed']=='1' for c in checks)
-            assert {'linux_work_result','linux_work_callback_identity'} <= {c['check'] for c in checks}
+            assert {'linux_work_result','linux_work_callback_identity',
+                    'linux_work_namespaces','linux_work_private_mounts','linux_work_hostname'} <= {c['check'] for c in checks}
         if mode=='linux_work_view':
             selected=list(csv.DictReader(io.StringIO(read('linux-work-selected.csv'))))
             assert {'linux_core_function_context','linux_work_peer_exit'} <= {c['check'] for c in selected}

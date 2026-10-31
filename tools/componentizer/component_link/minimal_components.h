@@ -119,7 +119,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     seeds.insert(id);
    if(!patchable&&!nodes[id].boot)
     for(auto caller:incoming[id])if(!nodes[caller].boot)privateMembers[caller].insert(id);
-  } else if(!nodes[id].boot&&!nodes[id].definitions.empty()&&!privateMembers[id].empty()) {
+  } else if(!nodes[id].boot&&!nodes[id].definitions.empty()&&!privateMembers[id].empty()&&
+            (viewChanges.empty()||needed.count(id))) {
    // A missing native holder constrains its own component, not its peers.
    seeds.insert(id);
   }
