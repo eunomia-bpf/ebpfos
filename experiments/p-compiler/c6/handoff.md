@@ -271,3 +271,14 @@ than inventing storage, supplying a guessed value, filtering this function or
 labeling it native. Storage references remain delegated; IMAGE/SECTION own
 this export integration. No storage/compiler/kernel change or execution gain
 is claimed by this diagnosis.
+
+The shared AOT replacement module's native jump-table retirement (IMAGE
+d131865909) now also passes C6 integration. Focused table and existing
+alternative/side-code units PASS jump-table-integration-unit.log; fresh
+original-object replacement of the prior native-symbol-integration-kvm exports
+and actual linked native/AOT KVM comparison PASS jump-table-integration-aot-kvm.
+Same shared source, producer, #10 guest and one existing AOT module build; no
+new pipeline or source/JIT rule. Extract driver-results.csv. This is a finite
+C6 source regression check; IMAGE's primary native-jump-tables PoC owns the
+actual dispatcher boot result. Full configured-image native/AOT acceptance
+remains open. Live/protected tables keep the existing link-time checks.

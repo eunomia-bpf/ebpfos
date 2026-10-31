@@ -320,10 +320,28 @@ headers; they are not a clean compiler snapshot. Observations append to
 [driver-results.csv](driver-results.csv). The native/JIT and AOT module load,
 execution, missing-frame rejection and retirement statuses are successful.
 
+The shared AOT replacement rule subsequently gained native jump-table
+retirement in IMAGE's `d131865909`. Its [primary PoC](../../aot/a3d/rung1/native-jump-tables/analysis.md)
+records the dispatcher link failure and repaired dispatcher AOT boot. The
+existing replacement module retires anonymous read-only code-address tables
+whose allocated readers are all displaced; live readers and protected data
+retain their existing link checks. This adds no second replacement pipeline.
+
+The focused table-retirement and existing alternative/side-code units pass.
+COMPILER also reuses the prior `native-symbol-integration-kvm` JIT exports for
+a fresh original-object replacement and native/AOT KVM comparison. The shared
+C/LLVM controls pass, including alternatives, jump labels, exceptions, aligned
+frames and operand captures. Module load, execution, rejection and retirement
+statuses are successful on the recorded `#10` guest. No producer, fixture,
+kernel or compiler/JIT rule changes in this follow-up. The extract appends to
+[driver-results.csv](driver-results.csv).
+
 ## Results
 
 | Focused control | Result | Raw evidence |
 |---|---|---|
+| Native jump-table retirement and existing side-code controls | Pass; live/protected cases retain their link checks | `jump-table-integration-unit.log` |
+| Shared source native/AOT after jump-table retirement integration | Pass; original-object replacement and actual linked execution | `jump-table-integration-aot-kvm/run/` |
 | Native symbol-binding units after normal producer rebuild | Pass; native target names and signed addends retained | `native-symbol-integration-unit.log` |
 | Shared source native/JIT export after symbol-binding integration | Pass; existing rejection controls retained | `native-symbol-integration-kvm/run/` |
 | Shared source native/AOT after symbol-binding integration | Pass; linked bodies execute and modules retire | `native-symbol-integration-aot-kvm/run/` |
@@ -443,6 +461,12 @@ native control also hit Clang's high-byte/REX encoding error, retained in
 `fixed-high-fixture-native.log`; it supplies no execution evidence.
 
 ## Limits
+
+The jump-table follow-up is an AOT linker integration check using already
+exported JIT objects. Its executed source family is the existing C6 fixture;
+it does not rerun the complete dispatcher or claim full-image boot parity.
+IMAGE's linked primary PoC owns the dispatcher result. The same prepared
+module-build warning and shared-header/snapshot limits recorded below apply.
 
 The symbol-binding integration's executed controls are the existing shared
 C/LLVM source cases. Tagged compiler aliases and their addends are inspected

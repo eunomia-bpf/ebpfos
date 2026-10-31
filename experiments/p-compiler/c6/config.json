@@ -219,5 +219,16 @@
     "kernel_identity": "Existing Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; shared working-tree prepared guest, not a clean snapshot.",
     "compiler_scope": "Pinned LLVM 18 BPF target rebuilt through current shared headers and normal patch pipeline; not a clean compiler snapshot.",
     "limits": "Tagged aliases/addends have object controls; execution is the existing shared source family, not the original interrupt path. Full configured-image acceptance remains open."
+  },
+  "jump_table_retirement_integration": {
+    "shared_fix_commit": "d131865909ef80824039f68e765f8f0b56d041fe",
+    "primary_poc": "experiments/aot/a3d/rung1/native-jump-tables/analysis.md",
+    "unit_command": "/workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/aot/test_link.py::test_displaced_code_retires_only_its_private_jump_tables tools/aot/test_alternatives.py",
+    "unit_raw": "results/asm/jump-table-integration-unit.log",
+    "kvm_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/aot-module --exported results/asm/native-symbol-integration-kvm --output results/asm/jump-table-integration-aot-kvm --csv experiments/p-compiler/c6/driver-results.csv",
+    "kvm_raw": "results/asm/jump-table-integration-aot-kvm",
+    "prior_jit_export": "results/asm/native-symbol-integration-kvm",
+    "kernel_identity": "Existing Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026; prepared shared snapshot, not a clean build of HEAD.",
+    "scope": "Existing source-family native/AOT integration with the shared replacement change; no new producer/fixture/kernel change, complete dispatcher execution or full-image acceptance claim."
   }
 }
