@@ -10,6 +10,7 @@
 #include <optional>
 #include <clang/Basic/SourceManager.h>
 #include <clang/Basic/TargetInfo.h>
+#include <clang/Basic/Builtins.h>
 #include "../plan/asm_lifter.h"
 #include <llvm/Support/JSON.h>
 #include <llvm/ADT/ArrayRef.h>
@@ -57,6 +58,24 @@ inline const Expr *integerConditionalCommon(const AbstractConditionalOperator *c
  auto *binary=dyn_cast_or_null<BinaryConditionalOperator>(conditional);
  return binary && binary->isPRValue() && binary->getType()->isIntegerType() &&
   binary->getCommon()->isPRValue() && binary->getCommon()->getType()->isIntegerType()?binary->getCommon():nullptr;
+}
+// Compiler prediction builtins return their converted first argument. They
+// add no context effect; argument evaluation remains in the actual CFG.
+inline const Expr *integerPredictionValue(const CallExpr *call) {
+ unsigned arguments=0;
+ switch(call->getBuiltinCallee()) {
+ case Builtin::BI__builtin_expect:arguments=2;break;
+ case Builtin::BI__builtin_expect_with_probability:arguments=3;break;
+ default:return nullptr;
+ }
+ // Explicit declaration/argument attributes can carry source contracts.
+ // Keep those calls on the existing contract path instead of erasing them.
+ auto *callee=call->getDirectCallee();if(!callee)return nullptr;
+ for(auto *attribute:callee->attrs())if(!attribute->isImplicit())return nullptr;
+ for(auto *parameter:callee->parameters())
+  for(auto *attribute:parameter->attrs())if(!attribute->isImplicit())return nullptr;
+ return call->getNumArgs()==arguments && call->getType()->isIntegerType() &&
+  call->getArg(0)->getType()->isIntegerType()?call->getArg(0):nullptr;
 }
 inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *owner) {
  // Preserve integer conversions chosen by Clang. Their precision and
@@ -120,6 +139,8 @@ inline J::Object value(ASTContext &c,const Expr *expression,const FunctionDecl *
  } else if(auto *a=dyn_cast<ArraySubscriptExpr>(e)) {
   out["root"]="element";out["base"]=value(c,a->getBase(),owner);out["index_value"]=value(c,a->getIdx(),owner);
  } else if(auto *call=dyn_cast<CallExpr>(e)) {
+  if(auto *predicted=integerPredictionValue(call))
+   return J::Object{{"root","cast"},{"type",type(c,call->getType())},{"operand",value(c,predicted,owner)}};
   out["root"]="call_result";out["expression_id"]=int64_t(call->getExprLoc().getRawEncoding());out["site"]=location(c,call->getExprLoc());
   out["offset"]=int64_t(c.getSourceManager().getFileOffset(c.getSourceManager().getExpansionLoc(call->getExprLoc())));
  } else if(auto *b=dyn_cast<BinaryOperator>(e)) {
@@ -558,6 +579,7 @@ inline J::Object cfg(FunctionDecl *f,llvm::ArrayRef<SourceContextMarker> markers
      arguments.push_back(atomic->getSubExprs()[i]?J::Value(value(c,atomic->getSubExprs()[i],f)):J::Value(nullptr));
     event["arguments"]=std::move(arguments);
    } else if(auto *call=dyn_cast<CallExpr>(s)) {
+    if(integerPredictionValue(call))continue;
     J::Array args;for(auto *a:call->arguments())args.push_back(value(c,a,f));
     event=callEvent(call->getDirectCallee(),value(c,call->getCallee(),f),std::move(args),value(c,call,f));
    } else if(auto *b=dyn_cast<BinaryOperator>(s);b && b->isAssignmentOp()) {

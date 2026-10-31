@@ -262,6 +262,7 @@ public:
     return true;
   }
   bool VisitCallExpr(CallExpr *call) {
+    if(ebpfos::contexts::integerPredictionValue(call))return true;
     if(auto *callee=call->getDirectCallee()) {
       calls.insert(symbol(callee));
       // Linux uses an empty inline function for might_fault when its debug

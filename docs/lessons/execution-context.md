@@ -599,7 +599,17 @@ trailing null statements. Cleanup can mutate or end the local storage after
 that value is captured; forwarding the local cell would lose or change the
 result. The [statement-result controls](../../experiments/formal-f8-statement-values/analysis.md)
 retain that order and keep unknown cleanup, sleep effects and pointer results
-unresolved or rejected under the existing checker.
+unresolved or rejected under the existing checker. Compiler
+prediction builtins need their actual Clang builtin identity and converted
+first argument; a symbol spelling or hint probability supplies no fact. Reuse
+one AST binding for values, CFG effects and call discovery. Explicit source
+attributes on the declaration or its arguments retain the existing contract
+path; builtin identity cannot erase a recorded resource requirement. Preserve
+every argument load/update/call at its CFG point. The
+[prediction controls](../../experiments/formal-f8-source-hints/analysis.md)
+check mutation and sleep in other arguments, borrowed/private loads, ordinary
+lookalikes and uncertain values even with probability one. Returning the
+argument's captured read is essential after a later hint-argument mutation.
 
 Immutable callback discovery still needs a dispatch relation. Reuse the existing
 operations-table reader's actual target and bit offset; require matching storage

@@ -1,0 +1,39 @@
+{
+  "question": "Can Clang integer prediction builtins retain their actual converted value and argument effects without converting hints into assumptions or erasing explicit source contracts?",
+  "raw": "results/verifier-f8-source-hints",
+  "build": "/workspaces/VERIFIER-inputs/build",
+  "inputs": "/workspaces/VERIFIER-inputs/build/f8-hint-inputs",
+  "kernel": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+  "kernel_sha256": "0d2abf92a8daf9ab211fb2a61c5821a504ffbbf35630c054a58d6aff9ba33306",
+  "kernel_identity": "Retained Linux 7.1.8+ #5 Oct31 00:21:30 UTC; shared-source/configuration limits in verifier-context-domains remain. No kernel rebuild or gitlink change.",
+  "source_build": "python3 tools/compiler.py native-set build-native-contexts /workspaces/VERIFIER-inputs/build",
+  "environment": {
+    "F8_DERIVED_PLUGIN": "/workspaces/VERIFIER-inputs/build/source-context.so",
+    "F8_DERIVED_TOOL": "/workspaces/VERIFIER-inputs/build/derived-obligations"
+  },
+  "python": "/workspaces/verify3-inputs/test-venv/bin/python",
+  "unit": "runtime/tests/test_derived_source_obligations.py runtime/tests/test_context_contract.py (--noconftest)",
+  "kvm": [
+    "runtime/tests/test_context_contract_kvm.py::test_source_irq_flag_reads",
+    "runtime/tests/test_context_contract_kvm.py::test_source_resource_aliases"
+  ],
+  "scope": "Existing C metadata checker executes in KVM. No source/native/BPF IRQ/lock bodies, physical flags/CLI/STI, AOT execution or new eBPF verifier endpoint.",
+  "final_evidence": [
+    "build-source-final.log",
+    "unit-final.log",
+    "kvm-final.log",
+    "kvm-final/",
+    "final-check-facts.json"
+  ],
+  "baseline_limit": "before.log stops at the first hint_restore incomplete-resource assertion; later controls were not all exercised.",
+  "measure_handoff": "No assigned VERIFIER regression or ranked verifier class. MEASURE controller packaging and program-context parity remain on its existing route.",
+  "intermediate_evidence": {
+    "build-source.log": "Initial source build before the explicit-attribute preservation guard.",
+    "unit.log": "Initial source/context pass before that guard, 58.01 s.",
+    "kvm.log": "Initial real C-metadata KVM pass before that guard, 20.84 s.",
+    "annotated-before.log": "Uncommitted candidate loses an explicitly annotated builtin resource requirement; expected host assertion failure, 1.06 s. Not a committed-product failure or guest execution."
+  },
+  "diagnostic": "verifier-expect-effect.ll/log retain Clang compilation showing the first argument value captured before a later argument effect; no source-body execution.",
+  "final_inputs": "/workspaces/VERIFIER-inputs/build/f8-hint-inputs/final-check",
+  "storage_cleanup": "Removed superseded .tmp_vmlinux* intermediates from the single lane build; canonical images, reusable inputs and raw results retained."
+}

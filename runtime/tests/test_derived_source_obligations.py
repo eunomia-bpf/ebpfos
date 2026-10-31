@@ -1598,6 +1598,30 @@ void switch_nested(void) { unsigned long flags=saved_off() & 512; switch(loop_co
 void switch_goto(void) { unsigned long flags=saved_off() & 512; if(loop_condition) goto forced; switch(flags) { case 512: asm volatile("sti" ::: "memory"); break; default: forced: lockdep_assert_irqs_enabled(); break; } }
 extern unsigned long switch_opaque_selector(void);
 void switch_opaque(void) { saved_off(); switch(switch_opaque_selector()) { case 512: asm volatile("sti" ::: "memory"); break; default: break; } }
+void hint_restore(void) { unsigned long flags=saved_off(); if(__builtin_expect(!!(flags & 512),1)) asm volatile("sti" ::: "memory"); }
+void hint_unlikely(void) { unsigned long flags=saved_off(); if(__builtin_expect(flags & 512,0)) asm volatile("sti" ::: "memory"); }
+void hint_probability(void) { unsigned long flags=saved_off(); if(__builtin_expect_with_probability(flags & 512,1,0.99)) asm volatile("sti" ::: "memory"); }
+void hint_nested(void) { restore_value(__builtin_expect(__builtin_expect(saved_off(),0),1)); }
+void hint_result(void) { unsigned long flags=saved_off(); long selected=__builtin_expect(flags & 512,1); restore_value(selected); }
+void hint_postfix(void) { unsigned long flags=saved_off() & 512; restore_value(__builtin_expect(flags++,1)); }
+long hinted_word(const unsigned long *slot) { return __builtin_expect(*slot,0); }
+void hint_private(void) { unsigned long flags=saved_off(); restore_value(hinted_word(&flags)); }
+void hint_borrowed(const unsigned long *slot) { restore_value(hinted_word(slot)); }
+long hint_disable(unsigned long flags) { asm volatile("cli" ::: "memory"); return flags; }
+void hint_source_effect(void) { unsigned long flags=snapshot(); if(__builtin_expect(hint_disable(flags) & 512,1)) asm volatile("sti" ::: "memory"); }
+void hint_counted(void) { unsigned count=0; unsigned long flags=saved_off(); long selected=__builtin_expect(gnu_counted(&count,flags),1); if(count==1) restore_value(selected); }
+void hint_metadata_write(void) { unsigned long flags=saved_off(); long selected=__builtin_expect(flags & 512,(flags=0,1)); restore_value(selected); }
+void hint_metadata_sleep(void) { unsigned long flags=saved_off(); restore_value(__builtin_expect(flags,(gnu_fallback_sleep(),1))); }
+void hint_unknown(void) { saved_off(); if(__builtin_expect(loop_condition,1)) asm volatile("sti" ::: "memory"); }
+void hint_certain_unknown(void) { saved_off(); if(__builtin_expect_with_probability(loop_condition,1,1.0)) asm volatile("sti" ::: "memory"); }
+void hint_sleep(void) { unsigned long flags=saved_off(); if(__builtin_expect(flags & 512,1)) asm volatile("sti" ::: "memory"); might_sleep(); }
+long effectful_hint(long flags,long expected) { asm volatile("cli" ::: "memory"); return flags; }
+void hint_plain_effect(void) { effectful_hint(0,1); might_sleep(); }
+void hint_cast_address(void) { unsigned long flags=saved_off(); long escaped=__builtin_expect((long)&flags,0); restore_value(flags); }
+extern long pretend_hint(long,long) __asm__("__builtin_expect");
+void hint_fake_builtin(void) { unsigned long flags=saved_off(); restore_value(pretend_hint(flags,1)); }
+extern long unknown_hint_effect(void);
+void hint_unknown_metadata(void) { unsigned long flags=saved_off(); restore_value(__builtin_expect(flags,unknown_hint_effect())); }
 void helper_restore(void) { unsigned long flags=saved_off(); restore_value(flags); }
 void atomic_store_restore(void) { unsigned long flags=saved_off(); __atomic_store_n(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
 void atomic_fetch_restore(void) { unsigned long flags=saved_off(); __atomic_fetch_and(&flags,0,__ATOMIC_RELAXED); restore_value(flags); }
@@ -1783,7 +1807,7 @@ void stmt_value_opaque(void) { restore_value(({ unsigned slot __attribute__((cle
 
 int flag_handler(int irq, void *data) { hold(&flag_guard); drop(&flag_guard); return 0; }
 void flag_registration(void) { request_irq(1,flag_handler,0,"flags",0); }
-struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); };
+struct file_operations { void (*a)(void),(*b)(void),(*c)(void),(*d)(void),(*e)(struct flags_record *),(*f)(void),(*g)(void),(*h)(void),(*i)(void),(*j)(void),(*k)(void),(*l)(void),(*m)(void),(*n)(void),(*o)(void),(*p)(void),(*q)(void),(*r)(void),(*s)(void),(*t)(void),(*u)(void),(*v)(void),(*w)(void),(*x)(void),(*y)(void),(*z)(void),(*aa)(void),(*ab)(void); void (*word)(const unsigned long *); };
 const struct file_operations cleanup_operations = { .a=cleanup_flags_restore, .b=cleanup_nested_restore, .c=cleanup_lock_restore, .d=cleanup_wrong_order, .f=cleanup_native_release, .g=cleanup_missing_release, .h=cleanup_atomic_sleep, .i=cleanup_unknown, .j=cleanup_return_restore, .k=cleanup_early_caller, .l=cleanup_loop_restore, .m=cleanup_clobber, .n=cleanup_shadow_restore, .o=cleanup_goto_caller, .p=cleanup_changed_return_caller };
 const struct file_operations assignment_operations = { .a=assignment_condition_restore, .b=assignment_chain_restore, .c=assignment_return_restore, .d=assignment_argument_restore, .f=assignment_boolean_restore, .g=assignment_precision_restore, .h=assignment_sequenced_restore, .i=assignment_narrowed, .j=assignment_wrong_mask, .k=assignment_bitfield_restore, .l=assignment_signed_bitfield_restore, .m=assignment_bitfield_narrowed, .n=assignment_memory_restore, .o=assignment_address_escape, .p=assignment_or_restore, .q=assignment_unknown_branch, .r=assignment_hidden_escape };
 const struct file_operations increment_operations = { .a=post_increment_restore, .b=post_decrement_restore, .c=pre_increment_restore, .d=pre_decrement_restore, .f=post_helper_restore, .g=post_memory_restore, .h=post_sequenced_restore, .i=increment_store_restore, .j=increment_wrap_enabled, .k=decrement_wrap_enabled, .l=increment_carry_unknown, .m=decrement_borrow_unknown, .n=signed_prefix_unknown, .o=post_narrowed, .p=bitint_prefix_unknown, .q=increment_loop_restore, .r=decrement_loop_restore, .s=increment_loop_unknown };
@@ -1793,6 +1817,9 @@ const struct file_operations flag_operations = { task_read, still_enabled, no_ir
 const struct file_operations atomic_flag_operations = { .a=atomic_store_restore, .b=atomic_fetch_restore,
  .c=atomic_helper_restore, .d=atomic_exchange_restore, .f=atomic_compare_restore };
 const struct file_operations ternary_operations = { .a=ternary_restore, .b=ternary_reverse, .c=ternary_sequenced, .d=ternary_nested, .f=ternary_loop, .g=ternary_wrong_mask, .h=ternary_toggle };
+const struct file_operations hint_borrowed_operations = { .word=hint_borrowed };
+const struct file_operations hint_operations = { .a=hint_restore, .b=hint_unlikely, .c=hint_probability, .d=hint_nested, .f=hint_result, .g=hint_postfix, .h=hint_private, .i=hint_source_effect, .j=hint_counted, .k=hint_metadata_write, .l=hint_metadata_sleep, .m=hint_unknown, .n=hint_certain_unknown, .o=hint_sleep, .p=hint_plain_effect };
+const struct file_operations hint_opaque_operations = { .a=hint_cast_address, .b=hint_fake_builtin, .c=hint_unknown_metadata };
 const struct file_operations switch_additional_operations = { .a=switch_sleep, .b=switch_nested, .c=switch_goto, .d=switch_cleanup_value };
 const struct file_operations switch_operations = { .a=switch_helper_restore, .b=switch_default_restore, .c=switch_no_default, .d=switch_grouped_restore, .f=switch_range_restore, .g=switch_partial_bits, .h=switch_signed_restore, .i=switch_unsigned_case, .j=switch_selector_once, .k=switch_unknown, .l=switch_full_unknown, .m=switch_narrowed, .n=switch_fallthrough, .o=switch_opaque };
 const struct file_operations compare_signed_operations = { .a=compare_signed_le, .b=compare_signed_ge, .c=compare_wide_restore };
@@ -1826,6 +1853,8 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
              'memory_opaque', 'memory_return_escape', 'memory_partial', 'memory_volatile', 'memory_same_alias', 'memory_wrong_type', 'memory_generic_escape']
     names += ['increment_loop_restore', 'decrement_loop_restore', 'increment_loop_unknown']
     names += ['ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop', 'ternary_wrong_mask', 'ternary_toggle']
+    names += ['hint_borrowed']
+    names += ['hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write', 'hint_metadata_sleep', 'hint_unknown', 'hint_certain_unknown', 'hint_sleep', 'hint_plain_effect', 'hint_cast_address']
     names += ['switch_sleep', 'switch_nested', 'switch_goto', 'switch_cleanup_value']
     names += ['switch_helper_restore', 'switch_default_restore', 'switch_no_default', 'switch_grouped_restore', 'switch_range_restore', 'switch_partial_bits', 'switch_signed_restore', 'switch_unsigned_case', 'switch_selector_once', 'switch_unknown', 'switch_full_unknown', 'switch_narrowed', 'switch_fallthrough']
     names += ['compare_signed_le', 'compare_signed_ge', 'compare_wide_restore']
@@ -1868,6 +1897,12 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
             rejected[label] = 'sleep in atomic context'
         elif label == 'assignment_unknown_branch-on':
             rejected[label] = 'return obligations differ'
+        elif label == 'hint_borrowed-off':
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('hint_unknown-', 'hint_certain_unknown-', 'hint_cast_address-')):
+            rejected[label] = 'return obligations differ'
+        elif label.startswith(('hint_metadata_sleep-', 'hint_plain_effect-')) or label == 'hint_sleep-off':
+            rejected[label] = 'sleep in atomic context'
         elif label == 'switch_sleep-off':
             rejected[label] = 'sleep in atomic context'
         elif label.startswith('switch_goto-'):
@@ -2004,7 +2039,8 @@ def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path)
                  'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision',
                  'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'zero_memory_restore',
                  'compare_gt_restore', 'compare_ge_restore', 'compare_lt_restore', 'compare_le_restore', 'compare_signed_restore', 'compare_negative_restore', 'compare_promoted_restore', 'compare_precision_restore', 'compare_signed_precision', 'compare_mixed_restore', 'compare_signed_le', 'compare_signed_ge', 'compare_wide_restore',
-                 'switch_helper_restore', 'switch_default_restore', 'switch_no_default', 'switch_grouped_restore', 'switch_range_restore', 'switch_partial_bits', 'switch_signed_restore', 'switch_unsigned_case', 'switch_selector_once', 'switch_nested', 'switch_cleanup_value']:
+                 'switch_helper_restore', 'switch_default_restore', 'switch_no_default', 'switch_grouped_restore', 'switch_range_restore', 'switch_partial_bits', 'switch_signed_restore', 'switch_unsigned_case', 'switch_selector_once', 'switch_nested', 'switch_cleanup_value',
+                 'hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write']:
         assert rows[name]['complete'] and rows[name]['certificates'], name
         for c in rows[name]['certificates']:
             admit(library, c)
@@ -2152,8 +2188,39 @@ def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):
             assert {u['operation'] for u in users if u['function'] == row['id']} == {'load', 'store'}
 
 
+def test_prediction_builtin_keeps_explicit_source_contracts(artifacts):
+    import ctypes
+    from runtime.link.context_contract import admit
+    work, _ = artifacts
+    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
+    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
+    source, facts, output = (work/('annotated-hint'+suffix) for suffix in ['.c', '.json', '.derived.json'])
+    source.write_text(r"""
+struct raw_spinlock { int value; };
+struct raw_spinlock hint_guard;
+long __builtin_expect(long,long) __attribute__((btf_decl_tag("context_require:hint_guard")));
+void annotated_hint(void) { __builtin_expect(1,1); }
+struct file_operations { void (*a)(void); };
+const struct file_operations operations = { .a=annotated_hint };
+""")
+    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
+                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
+                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
+    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
+    row = next(r['resources'] for r in json.loads(output.read_text())['functions'] if r['name'] == 'annotated_hint')
+    assert row['required'] == ['global:hint_guard']
+    assert row['complete'] and row['certificates']
+    library = work/'annotated-hint-check.so'
+    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
+    library = ctypes.CDLL(str(library), use_errno=True)
+    for certificate in row['certificates']:
+        with pytest.raises(OSError, match='original caller context differs'):
+            admit(library, certificate)
+
+
 @pytest.mark.parametrize("operation", ["&=", "="])
-def test_compound_store_projection_preserves_control_uses(artifacts, operation):
+@pytest.mark.parametrize("prediction", [False, True])
+def test_compound_store_projection_preserves_control_uses(artifacts, operation, prediction):
     work, _ = artifacts
     plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
     tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
@@ -2161,9 +2228,12 @@ def test_compound_store_projection_preserves_control_uses(artifacts, operation):
     for control in [False, True]:
         for mask in [7, 3]:
             label = ('control' if control else 'field')+str(mask)
-            source, facts, output = (work/(label+suffix) for suffix in ['.c', '.json', '.derived.json'])
-            body = ('if(p->value '+operation+' '+str(mask)+') return 1; return 0;' if control else
-                    'p->value '+operation+' '+str(mask)+'; return 0;')
+            filename = label+('-hint' if prediction else '-plain')
+            source, facts, output = (work/(filename+suffix) for suffix in ['.c', '.json', '.derived.json'])
+            value = 'p->value '+operation+' '+str(mask)
+            if prediction:
+                value = '__builtin_expect(('+value+'),1)'
+            body = ('if('+value+') return 1; return 0;' if control else value+'; return 0;')
             source.write_text('struct rmw_protocol { unsigned value; }; unsigned update(struct rmw_protocol *p) {'+body+'}\n')
             subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
                             '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
@@ -2273,6 +2343,8 @@ def test_source_cleanup_calls_preserve_scope_exit_order(source_irq_flag_reads, t
     assert not rows['cleanup_unknown']['complete'] and not rows['cleanup_unknown']['certificates']
     assert not rows['stmt_value_opaque']['certificates']
     assert not rows['switch_opaque']['certificates']
+    assert not rows['hint_fake_builtin']['certificates']
+    assert not rows['hint_unknown_metadata']['certificates']
 
 
 def test_source_capability_objects_and_addresses_share_identity(source_alias_contracts, tmp_path):

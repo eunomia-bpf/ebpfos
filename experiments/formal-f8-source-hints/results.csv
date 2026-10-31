@@ -1,0 +1,6 @@
+check,verdict,seconds,evidence
+baseline_hint_restore,expected_incomplete_resource_failure,7.59,results/verifier-f8-source-hints/before.log
+annotated_uncommitted_candidate,expected_missing_requirement_failure,1.06,results/verifier-f8-source-hints/annotated-before.log
+production_source_build,pass,,results/verifier-f8-source-hints/build-source-final.log
+focused_source_context_units,pass,35.26,results/verifier-f8-source-hints/unit-final.log
+real_kvm_c_metadata,pass,21.24,results/verifier-f8-source-hints/kvm-final.log

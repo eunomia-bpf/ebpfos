@@ -99,6 +99,7 @@ inline J::Object resourceCFG(FunctionDecl *function,llvm::ArrayRef<SourceContext
   }
   bool visitStmt(Stmt *s)override {
    auto *call=dyn_cast<CallExpr>(s);if(!call || !call->getDirectCallee())return true;
+   if(integerPredictionValue(call))return true;
    J::Array args;for(auto *a:call->arguments())args.push_back(value(context,a,owner));
    record(callEvent(call->getDirectCallee(),value(context,call->getCallee(),owner),std::move(args),value(context,call,owner)),call->getDirectCallee());
    return true;

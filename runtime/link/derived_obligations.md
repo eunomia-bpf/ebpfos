@@ -145,6 +145,14 @@ including its trailing-null-statement rules, through the existing conversion
 and captured scalar cells. Cleanup calls and lifetime ends keep their CFG
 positions after capture; no post-cleanup storage reread substitutes for the
 result. Pointer-valued statement expressions remain unresolved.
+Clang's integer prediction builtins retain the converted first-argument
+value for unadorned builtin declarations. Explicit declaration/argument
+attributes retain the existing source-contract call path. One shared
+builtin-ID binding covers source values, CFG calls and
+call discovery. The builtin adds no context effect; all argument CFG effects
+remain, including mutations and calls in hint arguments. Hint values and
+probabilities supply no truth or entry assumption. Ordinary lookalike calls
+and unknown callbacks retain their existing obligations.
 IRQ-enabled and IRQ-disabled source assertions retain ordered CFG points and
 propagate through direct calls. The source reader shares the lowering pass's
 MC decoder for single operand-free volatile x86 CLI/STI effects. Certificates
