@@ -1,9 +1,9 @@
 # Scale and current evidence
 
-The current whole-image counts, cohort identities, failures, tiers and timings
-live in [WK STATUS](../../experiments/wk-whole-kernel/STATUS.md), with its
-[append-only run table](../../experiments/wk-whole-kernel/STATUS.csv).
-This page deliberately does not copy changing census numbers.
+The current numbers, tiers, causes and timings come from the one measurement
+command ([measurement.md](../measurement.md)); its reports are under
+`experiments/measure/`. The older WK STATUS table is history.
+This page deliberately does not copy changing numbers.
 
 Read independent-body admission, closure-complete admission and verified
 execution at the original entry separately. Compiling or loading a program

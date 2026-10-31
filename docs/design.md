@@ -382,6 +382,8 @@ behind routes; per-call copy-in with staged writeback; runtime-checked
 fallback to native; arena compatibility tiers; Python or regular-expression
 generators; post-codegen rewriting of BPF objects.
 
+Later dated decisions in [design/changes.md](design/changes.md) keep these routes removed. Two related things are part of the current design in a different form: callers call a native function directly across the native boundary ([compilation.md](design/compilation.md)), and compiled bodies are linked in place into a running kernel through the entry-replacement link ([linking.md](design/linking.md)), which is the runtime path of [measurement.md](measurement.md).
+
 ## Prior systems
 
 KSplit (field-level ownership analysis), KFlex (verification plus a runtime
@@ -396,5 +398,5 @@ The text above is the original 2026-10-12 end-state design, preserved verbatim.
 For current staged decisions, start at [design/README.md](design/README.md).
 Later dated entries in [design/changes.md](design/changes.md) control where
 they differ from this baseline. Current work is in
-[implementation.md](implementation.md), and measurements in
-[WK STATUS](../experiments/wk-whole-kernel/STATUS.md).
+[implementation.md](implementation.md), and measurements come from the one measurement command
+([measurement.md](measurement.md); reports under `experiments/measure/`).
