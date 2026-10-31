@@ -1346,3 +1346,11 @@ Recorded 2026-10-31.
 
 Recorded 2026-10-31. The AOTDEMO temporary agent builds the demo on the AOT image: two containers share data, run different versions of one component, then switch and roll back. LINK keeps its own queue, automatic binding and then L5, so nothing was stopped.
 
+> 各级 AOT 开机 ❌ 未通过 各级的 AOT 镜像还没做出来 各级编译 ❌ 还在跑 编译命令现在能正常跑完，但编好的函数体还没在 KVM 里加载验证过 这两个最重要吧? 其他的都不太重要? 其他的都只是 smoke test? 这两个最优先做掉
+
+Recorded 2026-10-31.
+- The two priorities: (A) compiled bodies of each rung load in KVM; (B) each rung's AOT image boots and matches native.
+- IMAGE takes (B) and LINK takes (A) on the runtime path. COMPILER and VERIFIER fix what these two hit.
+- TEST checks both continuously.
+- L9 and L5 wait.
+
