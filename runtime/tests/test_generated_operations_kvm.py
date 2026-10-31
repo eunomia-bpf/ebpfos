@@ -321,6 +321,14 @@ exit "$module_rc"
                     'selected_deferred_addresses','native_deferred_addresses',
                     'restored_deferred_addresses','retained_native_while_selected'} <= {c['check'] for c in checks}
         log=read('controller.stdout')
+        observations=[line for line in log.splitlines() if ',' in line]
+        assert len(observations)==len(set(observations)), 'fork duplicated buffered observations'
+        if deferred:
+            # Constructor/lifetime controls, not queue-origin acceptance:
+            # preinitialized work still keeps its Native callback addresses.
+            assert 'selected_deferred,337,449\n' in log
+            assert 'preinitialized_deferred,37,49\n' in log
+            assert 'restored_deferred,37,49\n' in log
         target='__x64_sys_getpgid' if syscall_holder else 'v_ops_native_initialize' if mode=='bindings' else 'v_ops_initialize'
         assert 'loaded\t'+target+'\ttrusted\t' in log
         bound='0' if initializer else '2' if mode=='bindings' else '1'

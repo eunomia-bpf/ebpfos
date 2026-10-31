@@ -487,6 +487,7 @@ static void storage_identity(void)
  profile_event("/sys/kernel/tracing/uprobe_events","-:l9_user\n");
 }
 int main(int argc,char **argv) {
+ setvbuf(stdout,NULL,_IOLBF,0);
  if(argc==4&&!strcmp(argv[1],"--dynamic-notify")) {
   char byte='x';int ready=atoi(argv[2]),release=atoi(argv[3]);
   if(write(ready,&byte,1)!=1 || read(release,&byte,1)!=1)return 1;
@@ -807,10 +808,14 @@ int main(int argc,char **argv) {
    check("initializer_syscall_restored",syscall(SYS_getpgid,0)==native_pgid);
   }
   if(deferred) {
-   check("work_after_detach",ioctl(retained,0x409,0)==337);
-   check("timer_after_detach",ioctl(retained,0x40a,0)==449);
-   check("queued_native_work_after_detach",ioctl(original,0x409,0)==37);
-   check("queued_native_timer_after_detach",ioctl(original,0x40a,0)==49);
+   long selected_work=ioctl(retained,0x409,0),selected_timer=ioctl(retained,0x40a,0);
+   printf("selected_deferred,%ld,%ld\n",selected_work,selected_timer);
+   check("work_after_detach",selected_work==337);
+   check("timer_after_detach",selected_timer==449);
+   long preinitialized_work=ioctl(original,0x409,0),preinitialized_timer=ioctl(original,0x40a,0);
+   printf("preinitialized_deferred,%ld,%ld\n",preinitialized_work,preinitialized_timer);
+   check("queued_native_work_after_detach",preinitialized_work==37);
+   check("queued_native_timer_after_detach",preinitialized_timer==49);
    close(original);
   }
   int restored=object();observe("restored_dynamic",restored,37,49);
@@ -818,8 +823,10 @@ int main(int argc,char **argv) {
    check("restored_deferred_addresses",ioctl(restored,0x40b,0)==native_work&&
          ioctl(restored,0x40c,0)==native_timer);
    check("native_queued_after_detach",ioctl(restored,0x408,0)==0);
-   check("native_work_after_detach",ioctl(restored,0x409,0)==37);
-   check("native_timer_after_detach",ioctl(restored,0x40a,0)==49);
+   long restored_work=ioctl(restored,0x409,0),restored_timer=ioctl(restored,0x40a,0);
+   printf("restored_deferred,%ld,%ld\n",restored_work,restored_timer);
+   check("native_work_after_detach",restored_work==37);
+   check("native_timer_after_detach",restored_timer==49);
   }
   close(restored);
   if(bindings) {

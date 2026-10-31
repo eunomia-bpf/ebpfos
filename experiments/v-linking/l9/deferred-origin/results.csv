@@ -1,0 +1,10 @@
+control,result,evidence
+Source pipeline and needed caller paths,pass,results/autobind-l9/deferred-origin/focused-unit.log
+Earlier buffered controller,duplicated observations; assertion fails,results/autobind-l9/deferred-origin/before-diagnostics-kvm/caller_views/run/controller.stdout.gz
+Current controller constructor/lifetime control,pass; unique explicit observations,results/autobind-l9/deferred-origin/final-kvm/caller_views/run/controller.stdout.gz
+Selected fresh object queued before detach,Source callbacks retained,results/autobind-l9/deferred-origin/final-kvm/caller_views/run/controller.stdout.gz
+Native object queued under selection,Native results persist; origin missing,results/autobind-l9/deferred-origin/final-kvm/caller_views/run/controller.stdout.gz
+Source object queued by Native peer,Source results persist; origin missing,results/autobind-l9/deferred-origin/origin-control-kvm/caller_views/run/controller.stdout.gz
+Required queue-origin behavior,FAIL after successful publication,results/autobind-l9/deferred-origin/required-origin-kvm/run/controller.stdout.gz
+Detach and module release,pass,results/autobind-l9/deferred-origin/final-kvm/caller_views/run
+Module release after acceptance failure,pass,results/autobind-l9/deferred-origin/required-origin-kvm/run/rmmod.rc.gz

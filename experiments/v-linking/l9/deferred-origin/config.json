@@ -1,0 +1,27 @@
+{
+  "question": "Does constructor republication carry the queueing operation decision for preinitialized work?",
+  "kernel": "/workspaces/link-inputs/native-flexible-initializers/bzImage",
+  "kernel_scope": "Retained LINK Linux 7.1.8 #52; Native Linux workqueue/timer dispatch, unchanged kernel; not a clean-current-HEAD kernel build",
+  "fixture": "/workspaces/link-inputs/deferred-origin/fixture.ko",
+  "source": "runtime/tests/operations_entry_fixture.c; previously prepared caller-chain constructor holder",
+  "inputs": "/workspaces/link-inputs/deferred-origin",
+  "final_controller": "/workspaces/link-inputs/deferred-origin/final/controller",
+  "origin_probe_controller": "/workspaces/link-inputs/deferred-origin/queue-origin/controller",
+  "origin_probe_source": "/workspaces/link-inputs/deferred-origin/queue-origin/controller-source.c",
+  "compiler": "Ubuntu Clang 18.1.3; retained Source component objects and compatible upstream BPF JIT",
+  "tier": "trusted after real normal-verifier rejection; no new function admission claim",
+  "runtime_source": "/var/tmp/link-native-flexible-initializers/frozen/runtime/link/component_version.c",
+  "runtime_scope": "Retained compatible component loader implementation; unchanged product loader, entry protocol and libbpf archive",
+  "unit_command": "RT_LINK_UNITS_READER=/workspaces/link-inputs/tools/link-units-zero-callbacks /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest -q runtime/tests/test_image_source.py runtime/tests/test_minimal_components.py::test_per_view_change_keeps_only_needed_caller_paths",
+  "kvm_command": "RT_CALLER_VIEW_INPUTS=/workspaces/link-inputs/deferred-origin/final /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q 'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[caller_views]' --guest --kernel-image /workspaces/link-inputs/native-flexible-initializers/bzImage --guest-results results/autobind-l9/deferred-origin/final-kvm",
+  "cross_control": "results/autobind-l9/deferred-origin/origin-control-kvm",
+  "acceptance": "results/autobind-l9/deferred-origin/required-origin-kvm",
+  "acceptance_setup": "Reuse origin-control-kvm/caller_views/config.json with RT_REQUIRE_QUEUE_ORIGIN=1; existing tools.kvm_guest.guest with matching CPU and kernel arguments",
+  "status": "Harness diagnostics and existing control pass; required queue-origin behavior fails",
+  "limits": [
+    "No queue-origin fix or impossibility proof",
+    "Fixture callback bodies, not original Linux callback body execution",
+    "No full ext4/socket/scheduler/workqueue acceptance claim",
+    "L9 remains open; L5 remains second"
+  ]
+}

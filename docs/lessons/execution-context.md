@@ -290,6 +290,16 @@ The [October20 constant-body measurements](../../experiments/eval/witnessed-cons
 
 The [real-file context trial/CSV](../../experiments/rt-linking/object-contexts-20261025/analysis.md) distinguishes task selection from object ownership: a held `/dev/zero` file retains its resolved callback in a workqueue and hard timer interrupt after selection clears; a kernel-worker open resolves globally. Both native and verified equivalent versions pass16,384 calls. Capture the actual operations-slot target before invoking it, retain the file through interrupt completion, and restrict the fixture to the known non-sleeping operation. Normalize `in_hardirq()` with `!!`: it returns a mask, not necessarily1. The fresh U reader retains operations-table callback returns and refuses0→7, so equivalent-body dispatch evidence cannot stand in for a semantic-change or benefit claim.
 
+The [October 31 deferred-origin counterexample](../../experiments/v-linking/l9/deferred-origin/analysis.md)
+shows why retained callback ownership does not establish the queuing operation's
+version. A Source-created object still executes Source callbacks when a Native
+peer queues it, while an object initialized before publication stays Native
+when queued under the selected rule. The required queue-origin control fails
+after successful loading and publication. Constructor/lifetime controls remain
+useful, but do not satisfy L9 inheritance. The same run exposed duplicated
+stdout inherited across fork; the existing controller now line-buffers its
+observations and prints the actual deferred results before checking them.
+
 The [October27 V concurrent epoch/CSVs](../../experiments/v-linking/concurrent-execution-20261027/analysis.md) adds two real Linux getter callers outside the replaced bodies. Each diagnostic thread owns its buffer and compares the initial logical value, avoiding direct layout reads while migration runs. Cold publication must retry a found frame or an unreliable busy stack before touching data; fourteen combined refusals retain a false snapshot flag, then the run completes 335 assertions and 246,001 measured iterations without value errors. These are controlled getter contexts on a dormant hardware driver, not a proof for active hardware, NMI/MCE or arbitrary future users. No check or counter is inserted into a Linux body.
 
 
