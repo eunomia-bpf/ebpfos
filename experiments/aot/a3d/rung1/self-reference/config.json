@@ -181,5 +181,11 @@
       "result": "ordinary -13, trusted load/export 0; self calls PLT32 -4 at0x72 and0x190; body not invoked",
       "scope": "Fresh isolated verdict cache; earlier cpu-self-export reused COMPILER shared verdict. Full pipeline unchanged and still incomplete."
     }
+  },
+  "full_production_cpu_artifact": {
+    "raw": "results/test-20261101T023240Z/cpu-full-export-check.json",
+    "producer_manifest": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export/batch-003/objects/manifest.json",
+    "result": "Both PLT32 self-call targets correct in the full all-source production export. Post-guest artifact check only; no extra source/preparation/guest.",
+    "scope": "CPU call-target case only; full A/B incomplete at check time."
   }
 }

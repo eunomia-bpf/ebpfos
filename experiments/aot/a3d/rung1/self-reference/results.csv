@@ -18,3 +18,4 @@ TEST fresh actual current-rung self-call export,trusted load/export 0; self-call
 Native32 full-source AOT boot at recursive cap clear,panic through wrong pre-link helper relocation,,results/rung1-minimal/constant-use-repair/aot-boot-panic.txt
 matching Native49 boot-visible do_clear_cpu_cap export,fresh trusted load/export passes; PLT32 self calls -4; body not invoked,5.4353,results/asm/boot-self-calls-kvm
 VERIFIER independent fresh Native49 boot-visible self-call export,trusted load/export0; ordinary-13; self-call targets correct; body not invoked,6.4521,results/verifier-rung1-current/cpu-self-fresh-kvm
+TEST full all-source CPU export artifact,both self-call PLT32 targets correct,,results/test-20261101T023240Z/cpu-full-export-check.json

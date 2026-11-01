@@ -166,3 +166,13 @@ that same run. This independent check supports the generic call fix at the
 observed boot site; it does not clear the Native32 panic or complete Native49
 whole-rung A/B. No product code, runtime check, new test item or extra source,
 full preparation or AOT boot job is added.
+
+TEST also checked the CPU artifact produced by the full all-source export,
+not another focused compilation. The published batch-003
+`do_clear_cpu_cap` object has PLT32 relocations at 0x72 and 0x190, both to
+`do_clear_cpu_cap-4`. The old helper targets are absent. The post-guest artifact
+assertion passes at `results/test-20261101T023240Z/cpu-full-export-check.json`;
+its central log and exit record use the same stamp. No extra guest was run.
+The complete aggregate had not yet been published when this check ran, so
+this object was inspected only and was not used as a partial image input.
+Whole-rung export and the already-scheduled Native49 B check remain pending.
