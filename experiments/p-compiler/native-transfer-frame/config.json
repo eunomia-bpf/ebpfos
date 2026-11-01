@@ -1,0 +1,23 @@
+{
+  "question": "Preserve allocated native local-memory addresses through fixed-register multi-output captures.",
+  "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "kernel_version": "Linux 7.1.8+ #49 SMP PREEMPT Sun Nov 1 00:35:04 UTC 2026",
+  "guest": {
+    "acceleration": "KVM",
+    "cpu": "host",
+    "memory_mib": 2048
+  },
+  "backend": "/workspaces/asm-inputs/build/native-local-base/bpf-codegen-transfer-frame-v5",
+  "backend_sha256": "506b0390ffd3b023726d45a9a6dfce6fb9ee08bf66837f3dff1bd9c1c5fda0c1",
+  "packager": "/workspaces/VERIFIER-inputs/rung1-current/compiler/census-unit",
+  "exporter": "/workspaces/VERIFIER-inputs/rung1-current/exporter/image_export",
+  "original_fixture": "results/verifier-native-frame-asm/first-register-pressure.bc",
+  "packaged_failure": "/workspaces/asm-inputs/build/native-local-base/typed-high.bc",
+  "actual_startup_input": "/workspaces/asm-inputs/build/native-local-base/1_1/load.bc",
+  "focused_unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/native-local-base/bpf-codegen-transfer-frame-v5 /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py",
+  "focused_kvm_command": "/workspaces/.agent-state/full-test/venv/bin/python /workspaces/asm-inputs/build/native-local-base/check-transfer-kvm.py v5",
+  "kvm_script": "results/asm/native-local-base-transfer-v5-kvm/check-transfer.py",
+  "raw": "results/asm/native-local-base-transfer-v5-kvm",
+  "independent_test": "results/test-20261101T034927Z/",
+  "full_continuation_owner": "IMAGE; retained Native49 Source/preparation; no Source replay"
+}

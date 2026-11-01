@@ -193,6 +193,23 @@ attributes #0 = { "bpf.asm" }
 
 def test_backend_native_sequences(tmp_path):
     rows, ordinary = compile_fixture(tmp_path)
+    # The production packager supplies the DI/BTF native-frame contract.
+    # Raw untyped fragments alone cannot expose its local-address pressure.
+    from tests.toolchain import build
+    typed = tmp_path/'typed-high'
+    typed.mkdir()
+    packaged = typed/'load.bc'
+    packager = os.environ.get('KOP_BINDING_CENSUS_UNIT') or build('../aot/census_unit.cpp')
+    subprocess.run([packager, Path(__file__).with_name('native_sequence_fixture.ll'),
+                    'fixed_high_registers', packaged], check=True)
+    typed_rows, _ = compile_fixture(typed, packaged)
+    high = typed_rows['fixed_high_registers']
+    assert not high['header'][11] & ((1 << 10) | (1 << 14))
+    # Output reloads still need their address after earlier results are written.
+    addresses = {reg for _, reg, _, flags, _ in high['bindings'] if flags & 16}
+    outputs = {reg for _, reg, _, flags, _ in high['bindings'] if flags & 2}
+    assert addresses.isdisjoint(outputs)
+    assert bytes.fromhex('00c400df00cd00d6') in high['sections']['.text'].data
     assert set(rows) == {'barrier', 'static_key', 'irq_save', 'irq_restore', 'cpuid',
                          'atomic_add', 'flag_output', 'scratch', 'percpu',
                          'alternative', 'msr', 'stack_pointer', 'fixed_scratch',

@@ -16,7 +16,7 @@
  };
  } // namespace
 
-@@ -138,6 +140,10 @@
+@@ -138,6 +140,11 @@
  }
 
  void BPFAsmPrinter::emitInstruction(const MachineInstr *MI) {
@@ -24,6 +24,7 @@
 +    emitBPFNativeSequence(*this, *MI, NativeRecordOffset);
 +    return;
 +  }
++  if (MI->getOpcode() == BPF::NATIVESEQ_LIVE) return;
    BPF_MC::verifyInstructionPredicates(MI->getOpcode(),
                                        getSubtargetInfo().getFeatureBits());
 
@@ -49,7 +50,7 @@
    Changed = removeGEPBuiltins(M) || Changed;
 --- a/llvm/lib/Target/BPF/BPFInstrInfo.td
 +++ b/llvm/lib/Target/BPF/BPFInstrInfo.td
-@@ -1141,3 +1141,15 @@
+@@ -1141,3 +1141,25 @@
        "#memcpy dst: $dst, src: $src, len: $len, align: $align",
        [(BPFmemcpy GPR:$dst, GPR:$src, imm:$len, imm:$align)]>;
  }
@@ -63,6 +64,16 @@
 +    let OutOperandList = (outs);
 +    let InOperandList = (ins variable_ops);
 +    let AsmString = "native_sequence";
++  }
++}
++// A compiler-only use after native captures keeps their address carriers
++// live through result defs. Unlike meta KILL, this survives dead-code passes.
++let isPseudo = 1, isCodeGenOnly = 1, hasSideEffects = 1, Size = 0 in {
++  def NATIVESEQ_LIVE : Instruction {
++    let Namespace = "BPF";
++    let OutOperandList = (outs);
++    let InOperandList = (ins variable_ops);
++    let AsmString = "";
 +  }
 +}
 --- a/llvm/lib/Target/BPF/BPFMIChecking.cpp
@@ -125,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1131 @@
+@@ -0,0 +1,1180 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -142,6 +153,7 @@
 +#include "llvm/CodeGen/MachineFunction.h"
 +#include "llvm/CodeGen/MachineInstrBuilder.h"
 +#include "llvm/CodeGen/MachineFrameInfo.h"
++#include "llvm/CodeGen/MachineRegisterInfo.h"
 +#include "llvm/IR/Constants.h"
 +#include "llvm/IR/InlineAsm.h"
 +#include "llvm/IR/IRBuilder.h"
@@ -870,6 +882,37 @@
 +      if (M.getDataLayout().isBigEndian()) fail("native x86 sequences require little-endian BPF");
 +      prepare(*Call,*Asm,HighStorage,ValueStorage);Changed=true;
 +    }
++    // These compiler-owned transfer cells are consumed within each native
++    // fragment. Keep their distinct aligned extents in one allocation, so
++    // native memory operands can share a materialized frame-base carrier.
++    // Otherwise fixed GPR inputs/outputs can leave no registers for one
++    // independent address carrier per high-byte or vector transfer cell.
++    SmallVector<AllocaInst *,8> Transfers;
++    for (auto *Slot:HighStorage) if (Slot) Transfers.push_back(Slot);
++    for (auto &Entry:ValueStorage) Transfers.push_back(Entry.second);
++    if (Transfers.size()<2) continue;
++    llvm::stable_sort(Transfers,[](AllocaInst *A,AllocaInst *B) {
++      return A->getAlign()>B->getAlign();
++    });
++    SmallVector<uint64_t,8> Offsets;
++    uint64_t Size=0;
++    Align Alignment(1);
++    for (auto *Slot:Transfers) {
++      Alignment=std::max(Alignment,Slot->getAlign());
++      Size=alignTo(Size,Slot->getAlign());Offsets.push_back(Size);
++      Size+=M.getDataLayout().getTypeAllocSize(Slot->getAllocatedType()).getFixedValue();
++    }
++    IRBuilder<> Entry(&*F.getEntryBlock().getFirstInsertionPt());
++    auto *Type=ArrayType::get(Entry.getInt8Ty(),Size);
++    auto *Frame=Entry.CreateAlloca(Type,nullptr,"asm.transfer.frame");
++    Frame->setAlignment(Alignment);
++    SmallVector<Value *,8> Addresses;
++    for (auto Offset:Offsets)
++      Addresses.push_back(Entry.CreateConstGEP2_64(Type,Frame,0,Offset));
++    for (unsigned I=0;I<Transfers.size();++I) {
++      Transfers[I]->replaceAllUsesWith(Addresses[I]);
++      Transfers[I]->eraseFromParent();
++    }
 +  }
 +  return Changed;
 +}
@@ -878,18 +921,35 @@
 +  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
 +  for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB) {
 +    if (!MI.isInlineAsm() || !StringRef(MI.getOperand(0).getSymbolName()).starts_with(Prefix)) continue;
++    auto Parsed=json::parse(StringRef(MI.getOperand(0).getSymbolName()).split('\n').first.drop_front(Prefix.size()));
++    if (!Parsed || !Parsed->getAsObject()) fail("missing operand description");
++    SmallVector<unsigned,4> HighSlots;
++    if (auto *Slots=Parsed->getAsObject()->getArray("high_slots"))
++      for (const auto &Slot:*Slots) if (auto N=Slot.getAsInteger();N && *N>=0)
++        HighSlots.push_back(*N);
 +    SmallVector<Register,4> Addresses;
-+    for (const auto &O:nativeOperands(MI)) if (O.Flag.isMemKind()) {
++    for (auto [Index,O]:enumerate(nativeOperands(MI))) if (O.Flag.isMemKind()) {
 +      const auto &MO=MI.getOperand(O.Begin);
-+      if (MO.isReg() && MO.getReg().isVirtual() && !is_contained(Addresses,MO.getReg()))
-+        Addresses.push_back(MO.getReg());
++      if (!MO.isReg() || !MO.getReg().isVirtual()) continue;
++      // AH/BH/CH/DH cannot appear in an instruction with a REX prefix,
++      // including one required only by the memory address's base register.
++      if (is_contained(HighSlots,Index) &&
++          !MF.getRegInfo().constrainRegClass(MO.getReg(),&BPF::NativeLegacyRegClass))
++        fail("high-byte transfer address requires a legacy register");
++      if (!is_contained(Addresses,MO.getReg())) Addresses.push_back(MO.getReg());
 +    }
 +    if (Addresses.empty()) continue;
 +    // Output captures inside the fragment still consume these addresses.
 +    // Keep only those carriers live through its defs; fixed source inputs
-+    // and outputs may intentionally overlap. KILL emits no instructions.
-+    auto Live=BuildMI(MBB,std::next(MI.getIterator()),MI.getDebugLoc(),TII.get(TargetOpcode::KILL));
++    // and outputs may intentionally overlap. The marker emits no instructions.
++    auto Live=BuildMI(MBB,std::next(MI.getIterator()),MI.getDebugLoc(),TII.get(BPF::NATIVESEQ_LIVE));
 +    for (Register Address:Addresses) Live.addReg(Address,RegState::Kill);
++    // The scheduler must not move the liveness marker before the fragment.
++    // Depending on its results keeps each address live across output defs.
++    for (const auto &O:nativeOperands(MI))
++      if (O.Flag.isRegDefKind() || O.Flag.isRegDefEarlyClobberKind())
++        for (unsigned Part=0;Part<O.Count;++Part)
++          Live.addReg(MI.getOperand(O.Begin+Part).getReg());
 +    Changed=true;
 +  }
 +  return Changed;

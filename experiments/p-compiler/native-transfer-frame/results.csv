@@ -1,0 +1,11 @@
+check,environment,verdict,detail,seconds,raw
+packaged frame candidate63ca,host,backend8,unavailable registers,,results/asm/native-local-base-typed-high-unit.log
+transfer arena v1,host,SIGSEGV11,IRBuilder insertion anchor erased,,results/asm/native-local-base-transfer-crash.log
+transfer arena v2,host,backend8,high-byte memory through R14 requires REX,,results/asm/native-local-base-typed-high-transfer-v2.log
+legacy address v3,KVM native/JIT,FAIL,native0 result246; JIT139 no output,14.478741021826863,results/asm/native-local-base-transfer-kvm/check-status.json
+KILL output-dependency v4,host,FAIL,address register overlaps output; no guest,,results/asm/native-local-base-transfer-v4-unit.log
+surviving marker v5,host,PASS,focused native-sequence/frame controls,5.4,results/asm/native-local-base-transfer-v5-unit.log
+same packaged retained input v5,host,PASS,actual original packaged failure emits0,,results/asm/native-local-base-typed-high-transfer-v5.log
+surviving marker v5,KVM export/link/execute,PASS,trusted after ordinary-13; native0/JIT0 result246,12.94840535800904,results/asm/native-local-base-transfer-v5-kvm/check-status.json
+retained startup v5,host emission,PASS,LGDT/LIDT use allocated RDI; not executed,,results/asm/native-local-base-gdt-transfer-v5.json
+independent TEST v5,host plus existing KVM receipts,PASS,same packaged input/frame controls and actual completed pair,,results/test-20261101T034927Z/

@@ -14,6 +14,24 @@ frames. Focused units and real KVM comparisons pass with local memory, vector
 outputs, an R12 clobber and both asm-goto paths. Failed and corrected runs are
 retained in the report and its `register-results.csv`.
 
+The [November 1 production-packaged frame follow-up](../../experiments/p-compiler/native-transfer-frame/analysis.md)
+shows why the raw untyped fixture is insufficient. Native49 realigns native
+frames even when source locals have alignment two or eight. Materializing those
+addresses fixes the startup descriptor mismatch, but separate transfer cells
+then exhaust registers in fixed high-byte assembly. One aligned allocation for
+the existing cells shares their address carrier; high-byte memory operations
+also require a legacy address register to avoid an unencodable REX prefix.
+
+The first encodable candidate passes host emission but faults in real KVM:
+its first result reload overwrites RDI while later reloads still use RDI as
+their address. LLVM's removable KILL meta-instruction does not preserve this
+required interference, even with output dependencies. A compiler-only liveness
+pseudo that survives allocation and emits no bytes keeps the address separate
+through every capture. The existing packaged unit catches the overlap, and
+the final native/JIT KVM pair both return 246. This qualifies the focused
+mechanism, not the pending full-rung boot. The report preserves failed and
+passing producers and execution separately.
+
 The same report's explicit `alignstack` control shows that the native frame
 contract already supplies its alignment in the normal prologue. The JIT must
 retain rejection when the contract is missing, while accepting the fulfilled

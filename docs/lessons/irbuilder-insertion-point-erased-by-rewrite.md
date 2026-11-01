@@ -20,6 +20,15 @@ The retained private trial uses a new builder for each live result and gathers p
 
 ## Notice it early
 
+The [November 1 native-transfer frame repair](../../experiments/p-compiler/native-transfer-frame/analysis.md)
+repeats this trap while consolidating compiler-owned allocas. The builder
+inserts replacement addresses before the first old alloca; erasing that anchor
+inside the same loop makes the next insertion crash in `Instruction::insertBefore`.
+Creating every replacement address before erasing any old allocation repairs
+the traversal. The original stack trace remains in
+`results/asm/native-local-base-transfer-crash.log`. The corrected backend's
+focused host and real KVM checks pass; they do not establish full-rung boot.
+
 Before erasing an instruction, inspect builders and saved iterators that still name it. Exercise more than one result replacement and run LLVM IR verification after the mutation; preserve a crash separately from the later backend rejection. The all-120 MC inventory is a regression observation, not proof of every replacement's semantics. [Retained failures and corrected candidates](../../experiments/p-asm-files/shuffle-pressure-20261010.csv).
 
 ## Related lessons
