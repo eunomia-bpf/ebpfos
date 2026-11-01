@@ -111,6 +111,12 @@ def _prepare(entries, out, *, frame_reader=frames):
     for entry in entries:
         if entry['tier'] not in ('verified', 'trusted', 'auto'):
             raise ValueError('image entries must be compiled eBPF')
+        sections = entry.get('source_sections', [])
+        if sections and all(section == '.init.text' or section.startswith('.init.text.')
+                            for section in sections):
+            # Linux has freed these native bodies after boot. Keep their
+            # compiled programs in the load transaction, without a live patch.
+            entry = {**entry, 'text_target': False}
         target = (entry['target'], entry.get('target_btf_id', 0))
         if entry.get('text_target', True):
             if target in targets:

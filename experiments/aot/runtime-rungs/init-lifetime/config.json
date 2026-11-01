@@ -1,0 +1,12 @@
+{
+  "question": "Keep boot programs in the verifier-first transaction without relinking freed init text",
+  "source_sections": "Actual native ELF sections, carried by the existing AOT packager",
+  "runtime_plan": "Existing unbound-program form; objects and frame records retained",
+  "focused_inputs": "/workspaces/LIVEAOT-inputs",
+  "focused_mode": "aot-entry",
+  "guest_memory_mib": 2048,
+  "raw": "results/link-rung1-init-lifetime",
+  "commands": "results/link-rung1-init-lifetime/input-commands.json",
+  "identities": "results/link-rung1-init-lifetime/inputs.json",
+  "scope": "Focused Source init admission and resident publication/rollback; complete rung runtime remains separate"
+}

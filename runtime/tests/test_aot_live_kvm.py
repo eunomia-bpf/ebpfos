@@ -31,10 +31,10 @@ def test_source_live_replace(request, tmp_path, mode):
     sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
                         target='hex_to_bin', tier='auto'))
     emitted = {row['function']: row for row in json.loads((inputs/'manifest.json').read_text())}
-    # Linux retires init text after boot. Every resident source entry from
-    # this image's actual export/component records joins the same transaction.
-    entries = [entry for entry in sources if entry['target'] in emitted and not
-               emitted[entry['target']].get('source_section', '').startswith(('.init', '.exit'))]
+    # Admit boot bodies too. Their source sections keep freed native text out
+    # of live publication; resident entries still join the same transaction.
+    entries = [{**entry, 'source_sections': [emitted[entry['target']].get('source_section', '')]}
+               if entry['target'] in emitted else entry for entry in sources]
     plan = prepare(entries, tmp_path/'image')
     files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     view = mode.endswith('view')
@@ -130,5 +130,9 @@ wait "$worker"
         receipt = json.loads(read('transaction.json'))
         for function in receipt['functions']:
             for copy in function['copies']:
+                if emitted.get(function['function'], {}).get('source_section', '').startswith('.init.text'):
+                    assert copy['load']['program_id'] > 0
+                    assert copy['load']['publication'] is None
+                    continue
                 assert copy['load']['publication'] == dict(
                     mechanism='kernel_rule' if view else 'entry_link', published=True, restored=True)

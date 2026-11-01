@@ -26,7 +26,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path):
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     source = tmp_path/'native.c'
-    source.write_text('long boot(long x) { return x + 17; }\n')
+    source.write_text('__attribute__((section(".init.text"))) long boot(long x) { return x + 17; }\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
     compiled, output = tmp_path/'compiled', tmp_path/'prepared'
@@ -43,6 +43,8 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
             Path('/usr/bin/llc-18'))
     entries = json.loads((output/'entries.json').read_text())
     assert [entry['target'] for entry in entries] == ['boot']
+    assert entries[0]['source_sections'] == ['.init.text']
+    assert (output/'image.tsv').read_text().strip().split('\t')[-2:] == ['0', 'table']
     assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
     assert (output/'export/files.json').is_file()
     assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')

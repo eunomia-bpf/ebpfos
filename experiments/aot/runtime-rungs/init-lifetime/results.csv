@@ -1,0 +1,3 @@
+check,verdict,seconds,evidence
+source-lifetime-and-frame-host-controls,pass,10.026152891106904,results/link-rung1-init-lifetime/host-status.json
+boot-admission-and-resident-publication-kvm,pass,13.315482397563756,results/link-rung1-init-lifetime/kvm-status.json

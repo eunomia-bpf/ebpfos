@@ -26,6 +26,17 @@ def test_compiler_frames(tmp_path):
                          '--stack-sizes', obj], text=True))[0]['StackSizes']
     expected = {name: str(row['Entry']['Size']) for row in records for name in row['Entry']['Functions']}
     assert sizes == expected
+    # Boot text is admitted, with its compiler frames, after Linux has freed
+    # its original entry. Mixed section identities still need live binding.
+    for index, (sections, live) in enumerate([(['.init.text', '.init.text.body'], False),
+                                            (['.init.text', '.text'], True),
+                                            (['.init.textual'], True), ([], True)]):
+        entries[0]['source_sections'] = sections
+        boot = prepare(entries, tmp_path / ('boot-'+str(index)))
+        row = boot.read_text().strip().split('\t')
+        assert (row[-2:] != ['0', 'table']) == live
+        assert (boot.parent/'object-0.o').resolve() == obj
+        assert (boot.parent/'frames-0.tsv').read_text() == (plan.parent/'frames-0.tsv').read_text()
     # Normal verification can compute its frame use without this optional
     # compiler section. Preparation must not invent a zero trusted frame.
     subprocess.run([clang, '-target', 'bpf', '-O2', '-g', '-c', source, '-o', obj], check=True)

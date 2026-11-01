@@ -141,7 +141,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
-    entries = [entry for _, entry in results if entry]
+    entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], [])))}
+               for _, entry in results if entry]
     write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
     if packaging_bugs:
