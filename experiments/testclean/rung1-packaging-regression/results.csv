@@ -8,3 +8,7 @@ run,check,profile,function,returncode,seconds,raw
 20261101T004859Z,package-verify-emit,constant-users,acpi_mp_setup_reset,0,0.1943,results/test-20261101T004859Z/0_1829
 20261101T004859Z,package-verify-emit,constant-users,common_cpu_up,0,0.2239,results/test-20261101T004859Z/0_1909
 20261101T004859Z,actual-rung1-load-export-kvm,constant-users,,0,13.6057,results/test-20261101T004859Z/kvm
+20261101T004500Z,production-rung1-binding,native32-diagnostic,,0,1539.2469,results/rung1-minimal/constant-use-repair/3-status.json
+20261101T004500Z,production-rung1-full-kvm-export,native32-diagnostic,,0,2198.4484,results/rung1-minimal/constant-use-repair/4-status.json
+20261101T004500Z,production-rung1-aot-link,native32-diagnostic,,0,145.9448,results/rung1-minimal/constant-use-repair/5-status.json
+20261101T004500Z,production-rung1-aot-boot-compare,native32-diagnostic,,1,4.7056,results/rung1-minimal/constant-use-repair/6-status.json

@@ -55,23 +55,54 @@ and tool paths are in the updated configuration. Raw output is
 | Actual `common_cpu_up` package, IR verification and emission | Pass | 0.2239 s |
 | Fresh native32 KVM load/export command | Pass; trusted tier, load and JIT/export errors zero | 13.61 s |
 | Complete diagnostic including preparation | Pass, exit 0 | 14.05 s |
-| Complete rung 1 KVM export and AOT boot | Pending IMAGE's continuation | — |
+| Complete Native32 KVM export | Pass, diagnostic cohort | 2198.45 s |
+| Native32 production AOT link | Pass | 145.94 s |
+| Native32 AOT/native boot comparison | Fail before AOT guest completion | 4.71 s |
 
 The ordinary verifier returns -13 for these bodies; they then load as trusted
 eBPF, as required by the staged design. They are loaded/exported, not invoked.
 This result must not be described as verified acceptance or a native-workload
 differential.
 
+**Completed Native32 diagnostic.** The same all-root production continuation
+now finishes packaging, binding and full KVM export successfully; the normal
+AOT link also succeeds. Its native workload control exits 0. The linked
+Linux 7.1.8 AOT #41 image fails during early boot, before the guest workload
+can run: a NULL write at 0x63, RIP `bpf_jit_alloc_exec_limit+2`, with caller
+`do_clear_cpu_cap+0x76`. The kernel reports a panic while killing the idle task.
+Serial output is in `results/rung1-minimal/constant-use-repair/boot/`; the
+combined central run `20261101T004500Z` has actual exit 1.
+
+The exported `do_clear_cpu_cap` has a PLT32 relocation at offset 0x72 to
+`bpf_jit_alloc_exec_limit` with addend -2. That gives a call target of helper+2
+and return offset 0x76, matching the panic. Its other call also points into an
+unrelated BPF helper. The original Native Linux disassembly instead makes two
+direct self-calls. Raw `boot-call-relocations.json` and
+`native-do-clear.disasm` preserve the comparison; the actual source/load/BPF
+and exported object are pinned at
+`/workspaces/TEST-inputs/rung1-boot-failure/`.
+
+This is the known pre-repair singleton-call JIT class, not a new packaging
+failure. The existing generic kernel fix is covered by the
+[call-boundary PoC](../../aot/a3d/rung1/self-reference/analysis.md). Matching
+Native49 full source compilation exits 0 and its existing full preparation is
+active. That continuation already schedules the existing B function after
+binding/export; the planned second pytest launch is not run. IMAGE and PCTX
+received the actual boot failure and rerun command and were resumed to follow
+this class and the matching build window.
+
 **Limits.** The initial binary comparison did not itself bisect the
 source-level cause; COMPILER's reduced fixture and repair establish the shared
-constant-use error. The pinned producer/backend include the shared working
-dependencies documented in COMPILER's report, not an asserted clean build of
-HEAD. The previous profile's self-address export failure remains known.
-Neither this focused class nor the completed all-root host preparation proves
-a complete rung load or AOT boot. No coverage measurement or source replay ran.
+constant-use error. The pinned producer/backend include shared working
+dependencies, not an asserted clean build of HEAD. Full Native32 load/export
+success does not establish correct calls or a bootable repaired image. The
+introducing commit for the older kernel's singleton-call assumption is not
+isolated here. Neither the focused Native49 source check nor completion of
+its full source compiler establishes complete current-rung A/B. No coverage
+measurement or source replay ran.
 
-**Conclusion.** The actual packaging regression is repaired and independently
-passes fresh native32 KVM load/export. The earlier failure and source evidence
-remain retained. IMAGE continues complete binding/export/link/boot through the
-existing generic reuse path; rung 1 A/B remain incomplete until those steps
-finish.
+**Conclusion.** The actual packaging regression is repaired, including the
+complete retained Native32 KVM export. Its AOT boot now exposes the known wrong
+self-call target during CPU initialization. Native32 remains diagnostic;
+matching Native49 complete load/export and AOT boot remain unfinished. No
+second source, full preparation or B launch is started.

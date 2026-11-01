@@ -113,5 +113,46 @@
       ]
     ],
     "scope": "Actual retained failure-class diagnostic; fresh guest loads/exports the bodies without invoking them. No full-corpus preparation or source compile is duplicated."
+  },
+  "completed_native32_diagnostic": {
+    "scope": "Complete retained Native32 load/export and production link; AOT boot fails in known pre-repair singleton-call class. Not a repaired current-rung claim.",
+    "raw": "results/rung1-minimal/constant-use-repair",
+    "image_version": "Linux 7.1.8 AOT #41",
+    "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/aot.bzImage",
+    "stages": {
+      "1": {
+        "returncode": 0,
+        "seconds": 48.8154695155099
+      },
+      "3": {
+        "returncode": 0,
+        "seconds": 1539.2469498990104
+      },
+      "4": {
+        "returncode": 0,
+        "seconds": 2198.4484146758914
+      },
+      "5": {
+        "returncode": 0,
+        "seconds": 145.94478313066065
+      },
+      "6": {
+        "returncode": 1,
+        "seconds": 4.705582216382027
+      }
+    },
+    "boot_command": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "tools.eval",
+      "image-workloads",
+      "--config",
+      "/workspaces/repository/results/rung1-minimal/constant-use-repair/boot-config.json",
+      "--out",
+      "/workspaces/repository/results/rung1-minimal/constant-use-repair/boot"
+    ],
+    "actual_call_evidence": "results/rung1-minimal/constant-use-repair/boot-call-relocations.json",
+    "retained_failing_inputs": "/workspaces/TEST-inputs/rung1-boot-failure",
+    "current_candidate": "Native49 full source exited0; preparation/continuation1204517 active, B already scheduled through existing function. No duplicate run."
   }
 }
