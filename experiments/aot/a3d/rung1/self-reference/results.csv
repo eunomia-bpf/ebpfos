@@ -14,3 +14,4 @@ actual current source UNITS compile,compiled,2.09,results/verifier-rung1-current
 actual current recursive source KVM export,trusted load and correct self-call export; body not invoked,11.03,results/verifier-rung1-current/focused-export-kvm
 published packager repair on same focused input,same emitted input; cached successful verdict,1.36,results/verifier-rung1-current/focused-fixed-export-status.json
 existing orchestration unit,pass,0.28,results/verifier-rung1-current/recipe-unit.log
+TEST fresh actual current-rung self-call export,trusted load/export 0; self-call PLT32 -4,8.4080,results/test-20261101T005651Z

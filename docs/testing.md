@@ -87,6 +87,12 @@ exports and links the selected source body, retires its compiler scratch, and
 compares its constant-table results with native execution. These checks guard
 the data needed by A and B; they do not establish a completed rung.
 
+The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
+singleton function-address and direct recursive-call relocations, including
+bounded execution of its call control. The actual rung source check also
+retains its call relocations: successful loading/export can hide an incorrect
+call target, as the Native32 recursion failure demonstrated.
+
 Select the real-image checks with the `function_check` marker through the
 existing runner. The shared function-check input configuration is
 [experiments/testclean/config.json](../experiments/testclean/config.json).

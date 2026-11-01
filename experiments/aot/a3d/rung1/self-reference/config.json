@@ -40,5 +40,43 @@
     "raw": "results/verifier-rung1-current",
     "function_check_config": "/workspaces/VERIFIER-inputs/rung1-current/function-check.json",
     "scope": "Current matching inputs and focused actual-source export validated. Full source command active; full load/AOT boot unfinished. Both images in native-baseline are Native."
+  },
+  "independent_test_validation": {
+    "tested_head": "262e94679a",
+    "raw": "results/test-20261101T005651Z",
+    "kernel": "Linux 7.1.8+ #49",
+    "command": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "tools.aot.export",
+      "--files",
+      "/workspaces/VERIFIER-inputs/build/rung1-current-focus/prepared-fixed/export/files.json",
+      "--constant-pools",
+      "/workspaces/VERIFIER-inputs/build/rung1-current-focus/prepared-fixed/pools.json",
+      "--driver",
+      "/workspaces/VERIFIER-inputs/rung1-current/exporter/image_export",
+      "--kernel-image",
+      "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+      "--run",
+      "/workspaces/repository/results/test-20261101T005651Z/kvm",
+      "--output",
+      "/workspaces/repository/results/test-20261101T005651Z/objects",
+      "--native",
+      "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+      "--objtool",
+      "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+      "--config",
+      "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+      "--source-config",
+      "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+      "--memory-mib",
+      "2048",
+      "--timeout-seconds",
+      "180",
+      "--cache",
+      "/var/tmp/TEST/recursive-call-verdict-20261101T005651Z"
+    ],
+    "result": "Trusted load/export pass, ordinary verifier -22; actual source PLT32 self-call -4; no body execution or completed whole-rung claim.",
+    "seconds": 8.407987773418427
   }
 }

@@ -81,3 +81,20 @@ The actual exported body now calls `__release_child_resources` and `_printk`, wi
 `current-rung.json` hands these inputs to the existing rung-1 A/B tests, using the same UNITS source command/cache, producer, loader, JIT, exporter and AOT builder. No new runner, function selection, runtime adapter or pipeline is added. Canonical TEST/IMAGE recipes and the existing old32 work are unchanged. A full source command over every captured module is now active at `/var/tmp/VERIFIER-rung1-current/compiled`; its launch/terminal receipts use `all-source-*` under the same raw directory. The focused extraction is a regression control and is not supplied in place of that full command.
 
 This resolves the matching-input prerequisite for the observed call defect. The complete current-rung compiled load/export and AOT boot comparison remain unfinished. The old32 full population also remains incomplete, including its separately assigned packaging regression. Neither the Native comparison nor the focused source export establishes whole-rung A or B, broader verification or resource lifetime.
+
+TEST independently repeated the actual current-rung source export in a fresh
+Native49 KVM guest at `262e94679a`. The normal verifier rejects recursion
+with -22; trusted load and export succeed, and the emitted PLT32 call targets
+`__release_child_resources-4`, alongside `_printk-4`. The command and assertions
+take 8.41s; raw output, calls and status are in
+`results/test-20261101T005651Z/`, with central log/exit 0 under the same stamp.
+The existing production exporter uses an isolated experimental verdict cache
+for this fresh guest; the shared source compiler/cache is untouched.
+
+TEST also reads the retained original Native32 export and confirms its
+`bpf_jit_alloc_exec_limit+4` call at offset 0x44. This is historical real-guest
+output, not a newly executed counterexample. The two source inputs belong to
+different matched Native cohorts; the controlled kernel counterexample above
+establishes the kernel fix. Neither actual resource body is invoked. The full
+Native49 source command and original Native32 binding/export continuation
+remain separate active work; no duplicate whole-rung job or AOT boot is run.
