@@ -1,0 +1,7 @@
+check,environment,verdict,detail,seconds,raw
+v5 full-export actual body,Native49 real KVM,FAIL,verified and trusted reject-22 duplicate line instruction18,,results/rung1-minimal/native49-frame-memory/first-export-load-failure.json
+prior versus v5 same retained input,host,regression confirmed,prior strictly increasing; v5 duplicate byte144,,results/test-20261101T041304Z/results.json
+minimal C regression on v5,host,expected FAIL,existing unit catches non-increasing line offsets,0.14,results/asm/native-line-info-v5-unit.log
+v6 same retained input,host,PASS,strictly increasing line offsets; executable bytes equal v5,,results/asm/native-line-info-v6/actual-metadata.json
+v6 focused host modules,host,PASS,line-info regression; high-byte address separation; frame align2/8/32,4.8,results/asm/native-line-info-v6-unit.log
+v6 actual body load/export,Native49 real KVM,PASS,trusted after ordinary-13; load/JIT/export0; body not invoked,4.9016790902242064,results/asm/native-line-info-v6-kvm/check-status.json

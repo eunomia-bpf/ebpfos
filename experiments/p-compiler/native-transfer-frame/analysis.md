@@ -100,3 +100,11 @@ The shared backend now compacts existing transfer cells, uses encodable
 high-byte addresses and preserves those addresses through every result capture.
 Focused host and real KVM native/JIT comparisons pass. The tested immutable
 producer is handed to IMAGE; full-rung boot remains pending its complete retry.
+
+The subsequent full export exposes a BTF line-info regression in this producer:
+a zero-byte liveness marker can create the same line offset as the next emitted
+instruction. The [emitter follow-up](../native-line-info/analysis.md) retains the
+actual -22 load failure, controlled producer comparison and generic repair.
+The repaired v6 emitter preserves the failing body's executable bytes and
+passes its real Native49 load/export check. The focused execution result above
+remains scoped to its original inputs; complete export and boot remain pending.

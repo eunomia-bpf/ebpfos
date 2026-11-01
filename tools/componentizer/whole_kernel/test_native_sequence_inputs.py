@@ -29,10 +29,13 @@ define i64 @equivalent_fixed_scratch(i64 %value) noinline optnone {
     assert struct.unpack_from('<H', records, 46)[0] == 1 << 11
 
 
-def test_compiler_stack_contract(tmp_path):
+def test_compiler_stack_contract(tmp_path, monkeypatch):
     compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not compiler:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
+    from scope_btf_compare import extensions
+
     for alignment in (2, 8, 32):
         folder = tmp_path/str(alignment)
         folder.mkdir()
@@ -41,6 +44,16 @@ def test_compiler_stack_contract(tmp_path):
  struct __attribute__((packed, aligned({alignment}))) {{unsigned long value;}} local = {{*(unsigned long *)context}};
  asm volatile("incq %0" : "+m"(local.value) : : "cc");
  return local.value;
+}}
+__attribute__((always_inline)) static inline void line_dec(unsigned long *p) {{
+ asm volatile("decq %0" : "+m"(*p) :: "cc");
+}}
+__attribute__((always_inline)) static inline void line_inc(unsigned long *p) {{
+ asm volatile("incq %0" : "+m"(*p) :: "cc");
+}}
+unsigned long line_branch(unsigned long *p, int flag) {{
+ if(flag) line_inc(p); else line_dec(p);
+ return *p;
 }}
 ''')
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
@@ -55,6 +68,14 @@ def test_compiler_stack_contract(tmp_path):
         # Every local address must use an allocated carrier, independent of
         # the JIT's BPF-frame register and the source object's alignment.
         assert not struct.unpack_from('<H', native, 40)[0] & ((1 << 10) | (1 << 14))
+        # Liveness-only instructions have no BPF boundary for BTF line records.
+        sections = {section.name: section.data for section in image.sections}
+        lines = [rows for kind, _, rows in extensions(sections['.BTF.ext'], btf)
+                 if kind == 'line']
+        assert lines
+        for rows in lines:
+            offsets = [row[0] for row in rows]
+            assert all(a < b for a, b in zip(offsets, offsets[1:]))
 
 
 def test_explicit_alignstack_contract(tmp_path):

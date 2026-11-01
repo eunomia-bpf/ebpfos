@@ -1,0 +1,31 @@
+{
+  "question": "Emit BTF line records only for actual BPF instruction boundaries while retaining compiler-only address liveness.",
+  "backend": "/workspaces/asm-inputs/build/native-local-base/bpf-codegen-native-lines-v6",
+  "backend_sha256": "14cafa4f78b1f0696804665d8b840bedc70b4d77b29780714bb42137d3b12c39",
+  "baseline": "/workspaces/TEST-inputs/frame-transfer-20261101T034927Z",
+  "actual_input": "/workspaces/TEST-inputs/rung1-v5-line-info-failure/load.bc",
+  "actual_options": [
+    "-mtriple=bpf",
+    "-mcpu=v4",
+    "-filetype=obj",
+    "-stack-size-section",
+    "--aot-pool-namespace=0_10731"
+  ],
+  "actual_object": "/workspaces/asm-inputs/build/native-local-base/line-info/program.o",
+  "actual_comparison": "results/test-20261101T041304Z/",
+  "actual_metadata": "results/asm/native-line-info-v6/actual-metadata.json",
+  "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "kernel_version": "Linux 7.1.8+ #49 SMP PREEMPT Sun Nov 1 00:35:04 UTC 2026",
+  "guest": {
+    "acceleration": "KVM",
+    "cpu": "host",
+    "memory_mib": 2048
+  },
+  "exporter": "/workspaces/VERIFIER-inputs/rung1-current/exporter/image_export",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "focused_unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/native-local-base/bpf-codegen-native-lines-v6 /workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py",
+  "focused_kvm_command": "/workspaces/.agent-state/full-test/venv/bin/python /workspaces/asm-inputs/build/native-local-base/check-native-lines-kvm.py",
+  "raw": "results/asm/native-line-info-v6-kvm/",
+  "body_invoked": false,
+  "full_continuation": "IMAGE sole full bind/export/B; retained Native49 Source/preparation, no replay"
+}

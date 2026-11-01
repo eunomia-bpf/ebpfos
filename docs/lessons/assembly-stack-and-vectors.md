@@ -32,6 +32,16 @@ the final native/JIT KVM pair both return 246. This qualifies the focused
 mechanism, not the pending full-rung boot. The report preserves failed and
 passing producers and execution separately.
 
+That producer's first complete export attempt exposed a
+[BTF boundary regression](../../experiments/p-compiler/native-line-info/analysis.md):
+the zero-byte liveness pseudo still received a line record, duplicating the
+next real instruction's offset. Both verified and trusted loads rejected -22
+before instruction verification. The upstream BTF emitter now skips zero-size
+non-inline-assembly instructions while retaining the marker for allocation.
+A small branching C fixture catches the original duplicate; the exact failing
+body has unchanged executable bytes and passes real Native49 load/export with
+the repaired emitter. Full-rung boot remains a separate pending check.
+
 The same report's explicit `alignstack` control shows that the native frame
 contract already supplies its alignment in the normal prologue. The JIT must
 retain rejection when the contract is missing, while accepting the fulfilled

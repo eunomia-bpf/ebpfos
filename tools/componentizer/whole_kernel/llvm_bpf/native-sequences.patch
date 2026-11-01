@@ -1434,3 +1434,12 @@
    MachineBasicBlock *
    EmitInstrWithCustomInserter(MachineInstr &MI,
                                MachineBasicBlock *BB) const override;
+--- a/llvm/lib/Target/BPF/BTFDebug.cpp
++++ b/llvm/lib/Target/BPF/BTFDebug.cpp
+@@ -1317,2 +1317,5 @@
+   if (SkipInstruction || MI->isMetaInstruction() ||
+-      MI->getFlag(MachineInstr::FrameSetup))
++      MI->getFlag(MachineInstr::FrameSetup) ||
++      // Compiler-only liveness pseudos have no instruction boundary.
++      // Inline assembly can emit bytes despite a zero descriptor size.
++      (!MI->isInlineAsm() && MI->getDesc().getSize() == 0))
