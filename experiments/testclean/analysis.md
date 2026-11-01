@@ -60,6 +60,20 @@ strengthened test requiring address/output registers to be disjoint. The
 local-frame alignment control passes. Raw `results/test-20261101T034417Z/`
 retains this host qualification; no v4 guest or full retry was launched.
 
+The v5 candidate passes the focused qualification. TEST independently
+compiles the same packaged input and passes the existing native-sequence
+address/output separation and align2/8/32 controls. COMPILER's completed
+real-KVM comparison now has both native and linked JIT exit 0 and print
+`high-byte result 246`; its check takes 12.9484 seconds. Raw
+`results/test-20261101T034927Z/` and
+`results/asm/native-local-base-transfer-v5-kvm/`, with central
+`20261101T034927Z.{log,rc}`, retain the successful checks. TEST kept the exact
+producer at `/workspaces/TEST-inputs/frame-transfer-20261101T034927Z` and did
+not duplicate the guest. COMPILER owns source publication and the final
+versioned producer handoff; IMAGE owns the existing full continuation.
+This focused execution pass clears the observed transfer regression, but
+rung 1 A/B stay at their completed initial verdicts until the full retry runs.
+
 These focused host diagnostics support repair selection only. They leave the
 completed matching rung 1 A pass and actual KVM B failure unchanged.
 
