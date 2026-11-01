@@ -142,3 +142,5 @@ test-20261101T033812Z,existing packaged-native-sequence and local-frame tests,fa
 test-20261101T034029Z,packaged high-register uncommitted transfer-frame-v3,pass,0.0138,results/test-20261101T034029Z/results.json,Host diagnostic only; same packaged input; exact producer retained
 test-20261101T034029Z,existing packaged-native-sequence and local-frame tests,pass,1.1358,results/test-20261101T034029Z/host.xml,Uncommitted v3 host pass; no kernel execution in this run
 asm-native-local-base-transfer-kvm,production-packaged transfer-frame-v3 native versus linked JIT execution,fail,14.4787,results/asm/native-local-base-transfer-kvm/check-status.json,ASM; native exit0 result246; trusted JIT exit139 empty output; existing completed real KVM retained without duplicate
+test-20261101T034417Z,packaged high-register uncommitted transfer-frame-v4,pass,0.0151,results/test-20261101T034417Z/results.json,Host emission only; execution is not established
+test-20261101T034417Z,shared transfer address and output separation,fail,1.0204,results/test-20261101T034417Z/host.xml,ASM; shared address overlaps output reg1; alignment control passes; no v4 guest

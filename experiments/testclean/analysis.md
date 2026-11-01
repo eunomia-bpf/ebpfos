@@ -49,6 +49,17 @@ a duplicate guest. The producer remains unqualified, COMPILER owns repair,
 and IMAGE's full retry remains stopped. This does not attribute a new main
 regression or establish any repaired whole-image boot result.
 
+The retained v3 linked object narrows the execution failure: its first
+output capture at offset `0x93` writes EDI, but later captures still use RDI
+as their shared memory address. The disassembly is
+`results/test-20261101T034029Z/v3-linked-disassembly.txt`; exact failed inputs
+remain under `/workspaces/TEST-inputs/transfer-v3-execution-failure/`.
+This is an observed output/address overlap, not a runtime fault-PC claim.
+The next uncommitted v4 producer emits the same input, but fails the existing
+strengthened test requiring address/output registers to be disjoint. The
+local-frame alignment control passes. Raw `results/test-20261101T034417Z/`
+retains this host qualification; no v4 guest or full retry was launched.
+
 These focused host diagnostics support repair selection only. They leave the
 completed matching rung 1 A pass and actual KVM B failure unchanged.
 
