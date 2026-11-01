@@ -21,7 +21,7 @@ restarted or changed by COMPILER.
   controls and actual later-module BPF execution pass; the latter uses real
   LLVM input errors, not memory pressure. [PoC](module-extraction-isolation/analysis.md).
 
-The ladder's unfinished source recipes still select
+Older unfinished source recipes select
 `/workspaces/UNITS-inputs/compiler`; their packaging commands select the
 IMAGE lazy profile separately. A packager profile update alone does not
 change the extractor used by source compilation. The existing source command
@@ -29,57 +29,52 @@ accepts the new profile with `--compiler`; current `compile_source.py` contains
 the independent-module repair. These are available producer inputs, not a
 completed retry or a request to change workers, inputs or measurement rules.
 
-The reported filesystem/isolation SIGKILLs and later BPF controller loss
-remain unattributed. This handoff supplies no completed-rung recovery,
-coverage, configured-image boot or new performance result. The separate TEST
-function-check failure on missing rung recipes/AOT inputs likewise supplies
-no new backend rejection. Storage references remain delegated to STORAGE.
+The older filesystem/isolation SIGKILLs and later BPF controller loss remain
+unattributed. The extractor controls do not establish their cause or recovery;
+the subsequent matching rung-1 A/B result below is a separate actual run.
+Missing recipe/input diagnostics likewise supplied no backend rejection.
 
-## Current rung-1 load/export repair
+## Current rung compiler handoff
 
-The operator's two priorities supersede the earlier task order: complete each
-rung's compiled-body KVM load and matching native/AOT boot, rung 1 first.
-The completed rung-1 source inputs remain usable through the existing UNITS
-cache; no source-compilation replay is needed for this packaging repair.
+Rung 1's complete A/B check passes on matching Native49/AOT51 inputs. IMAGE's
+sole continuation finishes full binding/export, production link and the same
+B function. BusyBox, block-device and captured-console outputs match. The
+published full manifest retains the startup GDT/IDT body and
+`do_clear_cpu_cap` as trusted; this is the configured finite workload result,
+not network behavior or an all-path proof. Actual raw output is
+`results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/`;
+TEST independently acknowledges it without rerunning Source or KVM.
 
-The [original-entry address rule](native-self-addresses/analysis.md) is
-retained by the [constant-user regression repair](constant-address-users/analysis.md).
-The corrected, focused-tested producer is
-`/workspaces/asm-inputs/build/address-constant-uses/census-unit`.
-The previous `native-self-addresses/census-unit-ready` producer can corrupt
-shared LLVM constants and must be superseded for continued packaging.
+The reusable generic mechanisms are the
+[original-entry address rule](native-self-addresses/analysis.md),
+[constant-user repair](constant-address-users/analysis.md),
+[native transfer-frame rule](native-transfer-frame/analysis.md) and
+[BTF instruction-boundary repair](native-line-info/analysis.md).
+The passing cohort's full manifest is
+`/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json`.
+Its matching native object, native image and completed AOT image remain under
+`/workspaces/VERIFIER-inputs/rung1-current` and its `aot-inputs` directory.
+Earlier Native32 exports and the v5 metadata refusal remain historical failures.
 
-TEST's actual retained `acpi_mp_setup_reset` and `common_cpu_up` inputs now
-package, verify and emit BPF successfully, then load/export in the original
-minimal #32 KVM guest. The original poll self-address object is byte-identical
-and reuses its successful actual export from the shared cache. These are
-finite load/export results, not completed rung-1 load or AOT boot.
+Rung 2 is next. The existing UNITS/source-pass tools and tested constant-user
+packager from the passing cohort are retained as regular files at
+`/workspaces/asm-inputs/build/rung2-compiler-v6`. That profile's `bpf-codegen`
+is the qualified v6 producer, SHA256
+`14cafa4f78b1f0696804665d8b840bedc70b4d77b29780714bb42137d3b12c39`.
+The profile serves the existing `compile-source --compiler` command and its
+`census-unit`/`bpf-codegen` serve ordinary preparation and binding. Keep using
+the shared `/var/tmp/ebpfos-source-cache`; no second compilation pipeline is
+introduced. The snapshot is artifact preparation, not a new execution result.
 
-The existing all-root `--reuse-prepared` continuation has now completed
-packaging successfully on Native32; successful preparation was retained.
-TEST independently repackaged both original failure inputs and freshly
-loaded/exported them on Native32 (`results/test-20261101T004859Z/`). These
-results close the constant-user packaging regression within that cohort.
-
-A separate recursive-call defect prevents treating successful Native32 export
-as a sufficient basis for rung boot: its retained actual-source export calls
-the wrong helper. VERIFIER repaired the upstream singleton call fixup. TEST
-independently confirms the original self-call relocation on matching Native49
-([actual-call report](../aot/a3d/rung1/self-reference/analysis.md)). This does
-not change the valid earlier constant-user or self-address results.
-
-The concrete matching candidate and existing A/B commands are in
-[the current rung recipe](../aot/a3d/rung1/self-reference/current-rung.json),
-using `/workspaces/VERIFIER-inputs/rung1-current`. Its compiler profile contains
-the identical tested constant-user packager. The source command completed using the UNITS compiler and shared
-`/var/tmp/ebpfos-source-cache`; the existing continuation is preparing all
-bodies before binding/export and the production AOT function check. Do not mix Native32 objects/oracle inputs with
-this candidate or start a duplicate source/full-rung run. Native32 completed full export and production link, but its AOT #41 boot
-panicked through the same wrong-call class in `do_clear_cpu_cap`. A fresh
-matching Native49 export of that retained UNITS body has correct self-call
-relocations at the boot-failing offsets; the linked report retains both the
-panic and focused success. Neither cohort supplies completed A/B acceptance
-yet.
+The retained `/workspaces/IMAGE-inputs/02-network-dynamic-matched` cohort has
+its native image/object, source modules and config together, but predates the
+Native49 kernel/JIT fixes. IMAGE owns the matching current network
+oracle/source/SDK capture and sole subsequent A/B continuation. Use that
+cohort's actual native object and every module in its `source-modules.json`
+with the prepared compiler profile. COMPILER has started no duplicate source,
+preparation, native capture or full guest job. The concrete new network paths,
+command and owner belong to IMAGE's next handoff; the older network image must
+not be presented as containing the current kernel repairs.
 
 ## Historical ranking
 

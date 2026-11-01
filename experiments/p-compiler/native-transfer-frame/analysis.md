@@ -73,6 +73,7 @@ replay the rung's Source compilation or preparation.
 | Final v5 real KVM export, ordinary AOT link and execution | Pass in 12.9484 seconds overall; native/JIT both return 0 and print 246 | `results/asm/native-local-base-transfer-v5-kvm/` |
 | Actual retained startup body, v5 | Emitted LGDT/LIDT use allocated RDI; no body execution claimed | `results/asm/native-local-base-gdt-transfer-v5.json` |
 | Independent TEST qualification | Same packaged input and existing frame controls pass; completed focused KVM receipts agree | `results/test-20261101T034927Z/` |
+| Subsequent complete rung-1 A/B with v6 metadata repair | Full export/link and native49/AOT51 finite workloads match; startup body remains trusted in the full manifest | `results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/` |
 
 The final exported body is trusted after ordinary verifier rejection -13; export
 and link succeed. Its final disassembly retains a separate address through all
@@ -81,16 +82,20 @@ execution stays separate from the passing v5 run.
 
 ## Limits
 
-This qualifies the focused transfer/address mechanism. The actual startup body
-was re-emitted and inspected, not invoked. No repaired full-rung A/B verdict,
-GDT execution or native-equivalent boot is inferred. The static fixture has no
+The initial focused result qualifies the transfer/address mechanism. The
+startup-body inspection alone supplied no execution claim. Subsequently IMAGE
+completes the full retained-input A/B continuation with v6's BTF repair: native49
+and AOT51 both launch and match BusyBox, block and captured-console workloads.
+The published full manifest selects the startup GDT/IDT body and
+`do_clear_cpu_cap` as trusted. This actual boot completes rung-1's configured
+finite comparison; it does not prove every kernel path. The static fixture has no
 arguments or native imports beyond the normal return boundary; it does not
 prove arbitrary source constraints or vector semantics. Existing broader host
 controls retain their stated scope. Intermediate candidate failures are not new
 main regressions or reasons to select native fallback.
 
 The final backend is published at a unique versioned path using the existing
-atomic publisher. IMAGE alone resumes retained full binding/re-emission,
+atomic publisher. IMAGE alone performs retained full binding/re-emission,
 production export/cache, link and the same Native49 B function. Native source,
 its matching image and successful preparation remain unchanged.
 
@@ -99,7 +104,8 @@ its matching image and successful preparation remain unchanged.
 The shared backend now compacts existing transfer cells, uses encodable
 high-byte addresses and preserves those addresses through every result capture.
 Focused host and real KVM native/JIT comparisons pass. The tested immutable
-producer is handed to IMAGE; full-rung boot remains pending its complete retry.
+producer was handed to IMAGE; the subsequent v6 continuation completes the
+configured rung-1 A/B comparison.
 
 The subsequent full export exposes a BTF line-info regression in this producer:
 a zero-byte liveness marker can create the same line offset as the next emitted
@@ -107,4 +113,5 @@ instruction. The [emitter follow-up](../native-line-info/analysis.md) retains th
 actual -22 load failure, controlled producer comparison and generic repair.
 The repaired v6 emitter preserves the failing body's executable bytes and
 passes its real Native49 load/export check. The focused execution result above
-remains scoped to its original inputs; complete export and boot remain pending.
+remains scoped to its original inputs. IMAGE's subsequent complete export and
+native49/AOT51 production boot now pass; network and later rungs remain open.

@@ -5,3 +5,4 @@ minimal C regression on v5,host,expected FAIL,existing unit catches non-increasi
 v6 same retained input,host,PASS,strictly increasing line offsets; executable bytes equal v5,,results/asm/native-line-info-v6/actual-metadata.json
 v6 focused host modules,host,PASS,line-info regression; high-byte address separation; frame align2/8/32,4.8,results/asm/native-line-info-v6-unit.log
 v6 actual body load/export,Native49 real KVM,PASS,trusted after ordinary-13; load/JIT/export0; body not invoked,4.9016790902242064,results/asm/native-line-info-v6-kvm/check-status.json
+v6 complete rung1 A/B,Native49/AOT51 real KVM,PASS,full export/link/BusyBox/block/console match; finite workload scope,1632.3657886516303,results/rung1-minimal/native49-frame-memory/v6-completed-continuation-status.json

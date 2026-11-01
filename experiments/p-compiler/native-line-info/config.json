@@ -27,5 +27,19 @@
   "focused_kvm_command": "/workspaces/.agent-state/full-test/venv/bin/python /workspaces/asm-inputs/build/native-local-base/check-native-lines-kvm.py",
   "raw": "results/asm/native-line-info-v6-kvm/",
   "body_invoked": false,
-  "full_continuation": "IMAGE sole full bind/export/B; retained Native49 Source/preparation, no replay"
+  "full_continuation": "IMAGE sole full bind/export/B; retained Native49 Source/preparation, no replay",
+  "completed_rung1": {
+    "native": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "native_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+    "aot": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+    "manifest": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json",
+    "backend": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+    "backend_sha256": "14cafa4f78b1f0696804665d8b840bedc70b4d77b29780714bb42137d3b12c39",
+    "owner": 1908264,
+    "raw": "results/rung1-minimal/native49-frame-memory",
+    "boot": "results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/",
+    "comparison": "results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/comparison.csv",
+    "scope": "Complete rung1 A and configured finite B workloads pass; native49/AOT51. Network disabled in this rung; no all-path proof.",
+    "continuation_returncode": 0
+  }
 }

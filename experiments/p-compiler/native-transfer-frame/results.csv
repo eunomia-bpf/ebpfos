@@ -9,3 +9,4 @@ same packaged retained input v5,host,PASS,actual original packaged failure emits
 surviving marker v5,KVM export/link/execute,PASS,trusted after ordinary-13; native0/JIT0 result246,12.94840535800904,results/asm/native-local-base-transfer-v5-kvm/check-status.json
 retained startup v5,host emission,PASS,LGDT/LIDT use allocated RDI; not executed,,results/asm/native-local-base-gdt-transfer-v5.json
 independent TEST v5,host plus existing KVM receipts,PASS,same packaged input/frame controls and actual completed pair,,results/test-20261101T034927Z/
+v6 complete rung1 A/B,Native49/AOT51 real KVM,PASS,full export/link/BusyBox/block/console match; finite workload scope,1632.3657886516303,results/rung1-minimal/native49-frame-memory/v6-completed-continuation-status.json

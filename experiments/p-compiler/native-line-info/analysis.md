@@ -63,6 +63,7 @@ guest and raw output. No whole Source compilation or preparation is replayed.
 | V6 exact actual input | Increasing line offsets; executable bytes unchanged | `results/asm/native-line-info-v6/actual-metadata.json` |
 | V6 related host modules | Pass, including frame/address and line-info controls | `results/asm/native-line-info-v6-unit.log` |
 | V6 actual body, real Native49 KVM | Trusted load/export succeeds after ordinary verifier -13; load/JIT/export errors are zero | `results/asm/native-line-info-v6-kvm/` |
+| Subsequent complete rung-1 A/B | Full export, production link and matched native49/AOT51 BusyBox, block and console pass | `results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/` |
 
 The focused load/export command completes in 4.9017 seconds overall. This is not
 a boot timing or a comparison against v5 runtime. [results.csv](results.csv)
@@ -75,12 +76,20 @@ This proves successful metadata acceptance and JIT export for the retained
 failing body, not execution of that kernel function. The related host controls
 retain the packaged high-byte address separation and local-frame contracts;
 this follow-up does not rerun or extend the earlier high-byte KVM execution
-claim. No repaired whole-rung A/B result or startup-GDT execution is inferred.
-IMAGE owns cancellation/resume, complete export aggregation, linking and B.
+claim. Subsequently IMAGE's sole retained-input continuation completes full
+binding/export and the same production B function. Native49 and AOT51 match the
+configured BusyBox, block and captured-console workloads; the published full
+manifest selects the startup GDT/IDT body and `do_clear_cpu_cap` as trusted.
+These actual full-run receipts establish rung-1 A/B acceptance for those finite
+workloads. They do not establish network behavior, every kernel path or direct
+execution of `__free_event`. TEST independently acknowledges the completed run
+without replaying Source, preparation or KVM.
 
 ## Conclusion
 
 BTF records now follow emitted instruction boundaries while compiler-only
 liveness remains effective. The focused regression and exact failing-body KVM
-load/export pass. The new immutable v6 producer is handed to IMAGE for the
-existing retained-input continuation; full-rung boot remains pending.
+load/export pass. The same immutable v6 producer subsequently completes rung-1
+A/B through IMAGE's existing continuation. Rung 2 is next; the compiler profile
+is retained in [the handoff](../measure-handoff.md) while IMAGE prepares its
+matching network input route.
