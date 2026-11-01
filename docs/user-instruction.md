@@ -1009,6 +1009,10 @@ Recorded 2026-10-28. The schedule in docs/implementation.md has no dates. Lanes 
 
 Recorded 2026-10-29. The daily and weekly reports stay as files in docs/reports/. They were restored from the commit before the cleanup that removed them (a702fb6efb), and the coordinator writes them again. Only these reports are kept; per-step reports stay stopped.
 
+> W4 is not blocked. Apply the existing rules: a function that cannot be lowered stays native as a whole, and noinstr functions and functions without a patchable entry join the component they are attached to. So do_syscall_64 (noinstr, contains STI) and the other noinstr entry functions stay native, and add no KOperation. W4 is done when every lowerable function on the page-fault, context-switch and syscall C paths below those entries runs as eBPF in KVM, with each native function on those paths listed with its reason. Remove the Blocked note on W4 and do this after the census run finishes.
+
+Recorded 2026-10-29. This clarifies W4 under the existing compilation and component rules; it does not authorize new KOperations or change the end-state design.
+
 > 4,293 个被依赖筛查拒掉????? 我们还有这个?
 
 > 20,038 个仍是原生 为啥?
@@ -1050,6 +1054,10 @@ Recorded 2026-10-29. The kernel image is built ahead of time from eBPF, with ver
 
 Recorded 2026-10-29. Version selection is late binding: versions are bound to nothing, a verified rule program chooses versions per operation, and binding points resolve lazily and cache the result in place, with epoch invalidation. A temporary assistant agent, LATEBIND, implements it (L6).
 
+> Correction: a separate high-priority agent, SCREEN, now removes the census dependency screen and moves the census to components. Do not edit tools/eval/whole_image/compiled_calls.py for that. Let your running census finish, then continue W4.
+
+Recorded 2026-10-29. SCREEN owns this census change; WK leaves compiled_calls.py untouched and continues W4 after its active census finishes.
+
 
 ## L6: late binding (2026-10-29)
 
@@ -1058,14 +1066,6 @@ Recorded 2026-10-29. Version selection is late binding: versions are bound to no
 > A logical operation resolves once, at its outermost binding point. Inner binding points inherit the decision, and work it queues records the decision in the work item. Work with no originating operation is resolved from its own context.
 >
 > L3's cgroup attachment becomes one rule. Remove the separate per-cgroup binding path once the rule path covers it.
-
-> W4 is not blocked. Apply the existing rules: a function that cannot be lowered stays native as a whole, and noinstr functions and functions without a patchable entry join the component they are attached to. So do_syscall_64 (noinstr, contains STI) and the other noinstr entry functions stay native, and add no KOperation. W4 is done when every lowerable function on the page-fault, context-switch and syscall C paths below those entries runs as eBPF in KVM, with each native function on those paths listed with its reason. Remove the Blocked note on W4 and do this after the census run finishes.
-
-Recorded 2026-10-29. This clarifies W4 under the existing compilation and component rules; it does not authorize new KOperations or change the end-state design.
-
-> Correction: a separate high-priority agent, SCREEN, now removes the census dependency screen and moves the census to components. Do not edit tools/eval/whole_image/compiled_calls.py for that. Let your running census finish, then continue W4.
-
-Recorded 2026-10-29. SCREEN owns this census change; WK leaves compiled_calls.py untouched and continues W4 after its active census finishes.
 
 > You have landed no code for two hourly checks. The census (pid 3300997) runs in its own session and needs no watching; publish its results only when it ends. Work on W4 now. It is not blocked: noinstr entry functions that contain STI, such as do_syscall_64, stay native as a whole under the existing rules, and every lowerable function below them on the page-fault, context-switch and syscall paths runs as eBPF. Remove the Blocked note on W4 in docs/implementation.md, then land code for W4 this hour.
 
@@ -1091,6 +1091,9 @@ Recorded 2026-10-29. Two temporary agents start:
 - HANDLE caches the late-bound choice in per-open handles (L7).
 - PTVIEW prototypes per-view kernel mappings, with the page table as the binding table (L8).
 
+## 2026-10-29 AOTALL storage correction
+
+> Urgent: /workspaces is 99% full (5G free) and every lane is failing writes. /workspaces/aotall-inputs holds 80G: all 24G, native-abi 13G, native-results 13G, lean-v2 13G, lean 2.3G, bound-* and native-results-* about 10G. Keep only the build you are using now and the source tree. Record anything an analysis needs into your CSV, delete every superseded build directory now, and confirm df. From now on, reuse one build directory per variant, and delete each build as soon as it is replaced. Then continue A3.
 > 这轮统计在 16:30 进入加载阶段后失败... 为啥失败? 提取这一步就拒了 为啥拒绝? 不是不要随便拒绝吗? 有多少不必要的拒绝和 check?
 
 > 以后也要记住不要加这种不必要的拒绝
@@ -1103,6 +1106,15 @@ Recorded 2026-10-29.
 - The constraint is now in docs/design/staged-plan.md and AGENTS.md: functions stay native only when the compiler or JIT cannot emit them, or when they need an instruction with no eBPF form; a verifier rejection means the trusted tier; no tool refuses earlier.
 - NOREFUSE (R1) inventories and removes the existing refusals.
 
+## 2026-10-29 FORMAL F7
+
+> Your item is F7, state-compatibility contracts. When two versions share object state, through a shared object in L6, a shared inode or sock in L7, or shared data across views in L8, each must accept the state the other leaves. Define:
+> - the contract form: layout, field meanings and the invariants each version assumes and preserves;
+> - its derivation from the two versions' source and BTF;
+> - a static checker that L6, L7 and L8 call at link admission;
+> - the Lean theorem that a checked contract gives guarantee 3, cross-scope non-interference.
+>
+> Wire the checker into runtime admission with V. Test it in KVM on a real shared ext4 inode and a real shared socket, one compatible change and one incompatible change. The subject prefix is "FORMAL: ".
 > 已停的: WK(W1–W5)、FORMAL(F1–F6)、COMPFIX(L2)、TIER、SCREEN、AOTJIT(A1)、AOTLINK(A2)、LATEBIND(L6)、HANDLE(L7)。干嘛停了?
 
 Recorded 2026-10-29. Finished lanes no longer stop and leave capacity idle. WK takes W6 (running-image coverage) and FORMAL takes F7 (state-compatibility contracts), both in fresh sessions. VERIFY2 and VERIFY3 share X4 with U, and COMPILE2 shares C5 with P, claiming one class at a time (5ab89a44fd).
@@ -1122,20 +1134,6 @@ Recorded 2026-10-29. A3 now has an explicit target: at least 80% of C function d
 
 Recorded 2026-10-29, VERIFY3 share of X4: native scalar global write facts and verifier checks. The complete class result is in `experiments/u-verifier/x4-global-writes/analysis.md`.
 
-## 2026-10-29 FORMAL F7
-
-> Your item is F7, state-compatibility contracts. When two versions share object state, through a shared object in L6, a shared inode or sock in L7, or shared data across views in L8, each must accept the state the other leaves. Define:
-> - the contract form: layout, field meanings and the invariants each version assumes and preserves;
-> - its derivation from the two versions' source and BTF;
-> - a static checker that L6, L7 and L8 call at link admission;
-> - the Lean theorem that a checked contract gives guarantee 3, cross-scope non-interference.
->
-> Wire the checker into runtime admission with V. Test it in KVM on a real shared ext4 inode and a real shared socket, one compatible change and one incompatible change. The subject prefix is "FORMAL: ".
-
-## 2026-10-29 AOTALL storage correction
-
-> Urgent: /workspaces is 99% full (5G free) and every lane is failing writes. /workspaces/aotall-inputs holds 80G: all 24G, native-abi 13G, native-results 13G, lean-v2 13G, lean 2.3G, bound-* and native-results-* about 10G. Keep only the build you are using now and the source tree. Record anything an analysis needs into your CSV, delete every superseded build directory now, and confirm df. From now on, reuse one build directory per variant, and delete each build as soon as it is replaced. Then continue A3.
-
 > 放开不放开应该只和 verifier 有关? trust 不就可以了? 编译器要确保内联汇编正常编译啊
 > 用到的内核全局变量找不到真实存储 8,747 ... 这个啥意思?
 > 只在启动时运行 1,764 ... aot 做好了吗?
@@ -1145,6 +1143,22 @@ Recorded 2026-10-29.
 - Inline assembly is compiled as native bytes into trusted-tier programs, and KOperations are only for the verified tier. A temporary agent, INLINEASM, does this (C6).
 - Kernel global storage: references become ordinary relocations against the original symbols. The AOT link resolves them in the original object, and the AOT image exports the addresses that runtime linking needs. The storage refusal is removed.
 - AOT is not finished. The boot and init functions are not yet running as eBPF; A3 is in progress.
+
+## 2026-10-29: AOTINIT boot path
+
+You work in /workspaces/repository (eBPFOS). First read AGENTS.md (including the PoC report rule), docs/design.md (Bootstrap), docs/design/staged-plan.md (Constraints), docs/design/compilation.md, docs/design/changes.md, docs/implementation.md (A1 to A3) and experiments/aot/a2/analysis.md. Use plain terms. You are a temporary, high-priority assistant agent working beside AOTALL (A3) and AOTBISECT (A3b). Use their export and link tools. Build in one reused directory, /workspaces/aotinit-inputs, and keep it small. Commit in small steps, each passing make test, and push to origin/main. When done, write the PoC report, mark A3c in docs/implementation.md, touch /workspaces/.agent-state/ebpfos-lanes/AOTINIT/STOP and end with a two-line message.
+
+Your item is A3c: the boot path as eBPF from the first C function. Every boot and __init function that the compiler emits runs from the AOT image as eBPF, verified or trusted:
+- start_kernel, setup_arch and the memory, scheduler and driver initialisation in .init.text;
+- the initcalls.
+
+These are the 1,764 boot-only functions and the 1,748 init definitions that A2 left native. The image boots in KVM and its BusyBox and evaluation outputs match native Linux. Init text is freed after boot as usual. Grow in steps:
+1. the init pilot that already boots;
+2. all initcalls;
+3. all of .init.text;
+4. early setup.
+
+At each step, record which functions run as eBPF, which tier each is in, and why any stays native. A function stays native only when the backend or the JIT cannot emit it. Pass compiler classes to P or COMPILE2, inline-assembly classes to INLINEASM and ASMJIT, and link or export classes to AOTALL. Write experiments/aot/a3c/analysis.md and a small CSV. The subject prefix is "AOTINIT: ".
 
 > 同时有四套口径... 已验证数不升反降。为啥这样? 是不是要严格加一条规则禁止不必要的重新测量? 口径也需要有一个框架统一? 禁止随便改?
 
@@ -1175,27 +1189,27 @@ Recorded 2026-10-29.
 - AUTOBIND (L9) makes late binding automatic and complete.
 - The tasks for INLINEASM, ASMJIT, NOREFUSE, V (L5) and FORMAL (F8) are rewritten so that each covers all instances generically.
 
-## 2026-10-29: AOTINIT boot path
-
-You work in /workspaces/repository (eBPFOS). First read AGENTS.md (including the PoC report rule), docs/design.md (Bootstrap), docs/design/staged-plan.md (Constraints), docs/design/compilation.md, docs/design/changes.md, docs/implementation.md (A1 to A3) and experiments/aot/a2/analysis.md. Use plain terms. You are a temporary, high-priority assistant agent working beside AOTALL (A3) and AOTBISECT (A3b). Use their export and link tools. Build in one reused directory, /workspaces/aotinit-inputs, and keep it small. Commit in small steps, each passing make test, and push to origin/main. When done, write the PoC report, mark A3c in docs/implementation.md, touch /workspaces/.agent-state/ebpfos-lanes/AOTINIT/STOP and end with a two-line message.
-
-Your item is A3c: the boot path as eBPF from the first C function. Every boot and __init function that the compiler emits runs from the AOT image as eBPF, verified or trusted:
-- start_kernel, setup_arch and the memory, scheduler and driver initialisation in .init.text;
-- the initcalls.
-
-These are the 1,764 boot-only functions and the 1,748 init definitions that A2 left native. The image boots in KVM and its BusyBox and evaluation outputs match native Linux. Init text is freed after boot as usual. Grow in steps:
-1. the init pilot that already boots;
-2. all initcalls;
-3. all of .init.text;
-4. early setup.
-
-At each step, record which functions run as eBPF, which tier each is in, and why any stays native. A function stays native only when the backend or the JIT cannot emit it. Pass compiler classes to P or COMPILE2, inline-assembly classes to INLINEASM and ASMJIT, and link or export classes to AOTALL. Write experiments/aot/a3c/analysis.md and a small CSV. The subject prefix is "AOTINIT: ".
-
 ## 2026-10-29 FORMAL F8
 
 > Your task file was reorganized; this replaces all earlier instructions in it. FORMAL: F8, execution contexts (P7).
 >
 > Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Check lock, interrupt, RCU, reference and sleeping obligations statically across calls between eBPF and native code. Prove in Lean that typed calls respect their context. Wire the checker into link admission with V, and test it in KVM on real task, softirq and interrupt paths.
+
+The repository rules remain in AGENTS.md; F8 builds the mechanism and focused controls, while MEASURE alone owns whole-image measurement.
+
+## 2026-10-30 FORMAL F8 derived obligations
+
+> Type each entry by its context: task, softirq, hard interrupt, NMI or boot. Derive the lock, interrupt, RCU, reference, sleeping and lifetime facts for all functions and types automatically from whole-image source analysis. Use them both for the P7 context checker and for F7's compatibility contracts, replacing the per-type owner obligations. Prove in Lean that typed calls respect their context. Wire the checker into link admission, and test in KVM on real task, softirq and interrupt paths.
+
+## 2026-10-30 FM takeover
+
+> You are FM, the formal and measurement line, predecessors FORMAL and MEASURE.
+>
+> Measurement (docs/measurement.md). `python3 -m tools.eval measure` reports the six numbers for each rung of the configuration ladder as soon as that rung builds. Prepare each rung's inventory and denominator now. You measure only; you do not build the image, compiler, verifier or linking mechanisms you measure.
+>
+> F8. Entries typed by execution context. Lock, interrupt, RCU, reference, sleeping and lifetime facts derived automatically from whole-image source. The context checker and F7's contract checker used at link admission. Lean proofs.
+
+2026-10-30, PCTX: "Load each component with its original function's real program type, arguments and sleepability, with nothing loosened in the verifier." "Only FM measures coverage. Prove your change with focused unit and KVM tests and report no counts."
 
 The repository rules remain in AGENTS.md; F8 builds the mechanism and focused controls, while MEASURE alone owns whole-image measurement.
 
@@ -1226,31 +1240,6 @@ Recorded 2026-10-30.
 - Agents may not edit the design documents.
 - The test and KVM policy awaits the operator's choice.
 
-> 冲突的命令冲突的都清理了吗? / 我写的任务多次和设计冲突 每次派任务是不是都要检查设计文档? / 代码也要清理, 发现不一致的或者违反的立刻开临时 lane 清理掉 / 自动清理, 以 design 为准, 不需要我批准, 你应该发现一个清理一个, 不是让 assistant 自己发现清理, assistant 找到之后你来审批然后清理 / 跑一轮 20 到 30 分钟的全量测试这个必须代码里面有 lock, 只能统一跑 / 继续做下去, 确保能做完
-
-Recorded 2026-10-30.
-- Every running task file was rewritten as one clean task that quotes the governing design text, removing stacked and conflicting instructions. The coordinator checks each dispatched task against the design documents.
-- A temporary lane, CONFORM, finds code that contradicts the design or AGENTS.md. CONFORM and CLEANUP list candidates; the coordinator approves them against the design, without operator approval; then the agent cleans them.
-- Full `make test` runs one at a time under a lock in the Makefile.
-
-> 另外, 代码是不是只有一套, 软件工程是不是也要改进? 不能各自做各自的代码, 代码模块功能不能重复.
-
-> (STORAGE, SECTION) 这两个先做. 先确保删掉旧的拒绝, 然后去实现机制.
-
-Recorded 2026-10-30.
-- AGENTS.md now requires one codebase with one implementation per function. Agents extend the owning module, never add parallel tools, and keep docs/code-map.md current. The ONECODE temporary agent finds and merges duplicate modules.
-- STORAGE and SECTION go first, and each first deletes the old refusals on its path.
-
-> 这个是不是开 临时 lane
-
-Recorded 2026-10-30. Duplicate modules are one problem, so the ONECODE temporary agent handles them and stops when done.
-
-> 不需要代码结构和 lane 绑定. 代码结构只是应该写清楚
-
-Recorded 2026-10-30. The code map has no owner column and moved out of the design documents to docs/code-map.md. ONECODE rewrites it clearly from its module inventory, and whoever adds, moves or merges a module updates it in the same commit.
-
-2026-10-30, PCTX: "Load each component with its original function's real program type, arguments and sleepability, with nothing loosened in the verifier." "Only MEASURE measures coverage. Prove your change with focused unit and KVM tests and report no counts."
-
 Recorded 2026-10-30.
 
 > You are the VERIFIER standing lane.
@@ -1258,6 +1247,10 @@ Recorded 2026-10-30.
 > Commit prefix "VERIFIER: ".
 
 > Never edit docs/design.md, docs/design/ or formal/design.md; only the coordinator does. Implementation details go into your experiment analysis.md.
+
+> 不需要代码结构和 lane 绑定. 代码结构只是应该写清楚
+
+Recorded 2026-10-30. The code map has no owner column and moved out of the design documents to docs/code-map.md. ONECODE rewrites it clearly from its module inventory, and whoever adds, moves or merges a module updates it in the same commit.
 
 > 建议改成: 提交前只跑改动相关的单元测试和 KVM 测试; 全量测试统一跑, 每小时在 main 上跑一轮, 谁的提交弄坏了就交给谁修。按你说的.
 
@@ -1285,19 +1278,6 @@ Recorded 2026-10-31.
 > Correction to my earlier message: AGENTS.md says "Keep one build directory under /workspaces/<lane>-inputs"; I wrongly asked for one per rung. /workspaces grew from 66% to 87% since 18:30 UTC and node will is below its trim threshold. Compile and verify the rungs one after another in one build directory under /workspaces/measure-inputs: as soon as a rung's compile-and-verify numbers and per-definition rows are published, delete that rung's build outputs (keep its receipts, inventory and the small CSVs that the analysis cites), then start the next rung. Do that cleanup for the rungs already finished now, and say in your reply how much space you freed. Never delete uncited results.
 
 Recorded 2026-10-31. This corrects MEASURE's earlier per-rung build request. The storage cleanup retains raw results; the working measurement-module change adds sequential preparation and retirement and awaits required KVM validation.
-
-> 整个 LTO 模块??? 编译按单元切开，降低内存峰值 ... 复用编译结果 ... 快做啊
-
-Recorded 2026-10-31. The UNITS temporary agent splits the source compile into per-function units with parallel workers and a content cache reused across runs and rungs (design.md P9, scale.md), extending the existing driver.
-
-> 还有没有和 设计不匹配的地方导致的问题, 或者混乱的? 审计?
-
-Recorded 2026-10-31. The AUDIT temporary agent compares code, tools and procedures with the design documents. Each mismatch that causes failures, slowdowns or confusion becomes a candidate; the coordinator approves it, and AUDIT fixes it.
-
-> (layout changes: the side table at first use and per-object migration need an access-time check only for the changed type, during its epoch) 好, 是不是性能几乎没啥影响?
-
-Recorded 2026-10-31 in shared-data.md, AGENTS.md and changes.md.
-
 
 
 Operator, 2026-10-31 (workspace disk pressure):
@@ -1362,3 +1342,17 @@ Recorded 2026-10-31 in docs/paper-milestones.md: the five criteria for a paper c
 
 Recorded 2026-10-31. The USECASE temporary agent looks for counterexamples to the four proposed use cases and proposes new ones that survive them, in experiments/usecases/analysis.md.
 
+
+> 这个就不用 contributor lane 了
+
+> contributor 可以留一个 local small 的, local large 先不用留着
+
+Recorded 2026-11-01. The standing contributor lanes drop to one, REVIEW (OM1), on `fleet/local-small`; OM2 is stopped with a STOP file. `local-large` is not used. The lane broke because the gateway's model discovery stopped answering, so `omp-models.yml` now lists `local-small` explicitly (spark-manage e139668b).
+
+> 监控也要继续开着, 你看看之前的历史记录和研究状态和要求的工作方式
+
+Recorded 2026-11-01. The hourly check, the daily and weekly reports, the lane keeper and the rung table in `/workspaces/.agent-state/full-test/functions.md` continue; the coordinator keeps the priorities (A) and (B) of 2026-10-31 and the rules in AGENTS.md.
+
+> 能不能增加并行
+
+Asked 2026-11-01. The coordinator assessed parallelism against the host limits: the Workspace (16 CPU, 32 GiB on `will`) was about 15% busy with six assistant lanes and two contributor lanes; the bottleneck was build serialization and the assistant usage limit, not CPU. The one contributor lane runs on a different host (`g485` gateway). Awaiting the operator's decision on what kind of parallelism to add.
