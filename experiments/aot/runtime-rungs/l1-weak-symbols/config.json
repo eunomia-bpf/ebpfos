@@ -1,0 +1,11 @@
+{
+  "question": "Why does matching AOT51 L1 preparation return ENOENT although the native target and AOT entry record exist?",
+  "guest_image": "/workspaces/TEST-inputs/rung1-native49-aot-pass/aot.bzImage",
+  "guest_vmlinux": "/workspaces/TEST-inputs/rung1-native49-aot-pass/aot.vmlinux",
+  "guest_memory_mib": 2048,
+  "command": "results/link-l1-current51-debug/guest-input-command.json",
+  "hardware_breakpoints": "results/link-l1-current51-debug/lookup.gdb",
+  "raw": "results/link-l1-current51-debug",
+  "scope": "Cold L1 preparation diagnosis; no successful publication or rollback",
+  "compiler_handoff": "experiments/p-compiler/measure-handoff.md"
+}

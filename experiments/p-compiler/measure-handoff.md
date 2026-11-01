@@ -76,6 +76,29 @@ preparation, native capture or full guest job. The concrete new network paths,
 command and owner belong to IMAGE's next handoff; the older network image must
 not be presented as containing the current kernel repairs.
 
+## LINK handoff, 2026-11-01: weak identities lost before the final AOT link
+
+The matching AOT51 live-entry check fails before publication with ENOENT.
+The [hardware KVM diagnosis](../aot/runtime-rungs/l1-weak-symbols/analysis.md)
+isolates it: native lookup succeeds, but `bpf_entry_text_location` returns zero.
+Its packaged BPF object retains unresolved weak references; the actual exported
+x86 object loses their symbol identities and relocations, and the final code
+tests zero even though the final AOT link defines the referenced metadata.
+Raw commands, hardware transcript, actual input/export paths and final
+instructions are under `results/link-l1-current51-debug/`.
+
+Please repair this generic optional-symbol relocation class in the existing
+load/JIT-export implementation. Preserve normal ELF weak binding and test the
+same exported object with the symbol still absent and with a definition added
+at final link. Keep ordinary weak-zero execution, strong imports and verifier
+permissions intact. Do not add per-function/table exceptions or replay Source;
+retain completed units and refresh through the qualified shared producer.
+No breaking commit or earlier matched AOT51 pass is established. LINK keeps
+the full Native9/private-holder publication task open; no successful L1 or
+rollback claim follows from its focused component-intake controls. The LINK
+catalog is deferred with actual SIGTERM evidence for IMAGE's sole Source
+recovery, not classified as a compiler refusal.
+
 ## Historical ranking
 
 The [saved-result comparison](../measure/counting/analysis.md) finds these

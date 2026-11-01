@@ -1,0 +1,5 @@
+check,result,seconds,evidence
+hardware-breakpoint-KVM,native-lookup-succeeds-text-location-zero,22.761124315671623,results/link-l1-current51-debug/gdb.log
+actual-entry-owner,fails-before-publication-ENOENT,,results/link-l1-current51-debug/guest/run/owner.rc.gz
+source-vs-export-relocations,weak-address-identities-absent-in-export,,results/link-l1-current51-debug/weak-symbol-relocations.json
+component-catalog,deferred-SIGTERM-not-a-compiler-verdict,746.515681732446,results/link-rung1-retained-components/catalog-deferred-for-source-recovery.json
