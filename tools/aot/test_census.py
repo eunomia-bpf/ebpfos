@@ -4,6 +4,7 @@ import json
 import csv
 import gzip
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -385,7 +386,8 @@ int main(void) {
     assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr
 
 
-def prepare_retained_source_provider(tmp_path, refresh_symbols=False):
+def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private=False):
+    tmp_path.mkdir(parents=True, exist_ok=True)
     source = tmp_path/'source.c'
     source.write_text('extern long helper(long); long root(long x) { return helper(x)+7; }\n')
     helper = tmp_path/'helper.c'
@@ -402,6 +404,12 @@ def prepare_retained_source_provider(tmp_path, refresh_symbols=False):
     for c_source, output in ((source, unit/'lowered.bc'), (helper, tmp_path/'helper.bc')):
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                         '-c', c_source, '-o', output], check=True)
+        if private:
+            text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+            text = re.sub(r'\b(call|declare|define)([^\n]*?)(i64 @helper\()',
+                          r'\1\2fastcc \3', text)
+            ir = output.with_suffix('.ll');ir.write_text(text)
+            subprocess.run(['llvm-as-18', ir, '-o', output], check=True)
     (census/'compilation.json').write_text(json.dumps([
         dict(id='7', function='root', stage='compiled')]))
     compiler = build('../aot/census_unit.cpp')
@@ -412,7 +420,7 @@ def prepare_retained_source_provider(tmp_path, refresh_symbols=False):
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'helper':str(tmp_path/'helper-load.bc')}))
     native_functions = tmp_path/'native-functions.txt'
-    native_functions.write_text('')
+    native_functions.write_text('helper\n' if private else '')
     output = tmp_path/'closed'
     prepare(census, native, output, compiler, '/usr/bin/llc-18', jobs=1,
             reuse_prepared=previous, providers=providers, native_symbols=native_functions,
@@ -429,6 +437,9 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     assert 'helper' in names(output/'7/program.o')
     assert not (output/'7/load.bc').is_symlink()
     assert not (output/'7/program.o').is_symlink()
+    _, before, closed = prepare_retained_source_provider(tmp_path/'private', refresh_symbols, private=True)
+    assert 'helper' not in names(before/'7/program.o')
+    assert 'helper' in names(closed/'7/program.o')
 
 
 def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path):

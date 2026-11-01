@@ -856,12 +856,12 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     from tests.toolchain import build
     from tools.aot.census import prepare as prepare_census
     from tools.aot.test_census import prepare_retained_source_provider
-    native, _, prepared = prepare_retained_source_provider(tmp_path)
+    native, _, prepared = prepare_retained_source_provider(tmp_path, private=True)
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'helper':str(prepared/'7/load.bc')}))
     prepare_census(tmp_path/'census', native, prepared, build('../aot/census_unit.cpp'),
                    codegen, reuse_prepared=prepared, providers=providers,
-                   native_symbols=tmp_path/'native-functions.txt')
+                   native_symbols=tmp_path/'native-functions.txt', reemit_codegen=True)
     output = request.config.getoption('--guest-results')/'guest-import-closure'
     output.mkdir(parents=True, exist_ok=True)
     kernel = request.config.getoption('--kernel-image')
@@ -873,7 +873,7 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
         'int main(void){for(long x=-41;x<53;x++)if(root(x)!=x*13+7)return 1;'
-        'puts("compiled missing-native callee agrees with native");return 0;}\n')
+        'puts("compiled private-convention callee agrees with native");return 0;}\n')
 
 
 @pytest.mark.guest

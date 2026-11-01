@@ -1,0 +1,9 @@
+{
+  "question": "Retain compiler-private callees inside compiled holders even when native ELF has the same symbol",
+  "module": "tools/aot/source_imports.h",
+  "cause": "results/link-rung1-cursor-runtime/private-target-diagnostics.json",
+  "host_and_kvm_commands": "results/link-rung1-private-imports/input-commands.json",
+  "input_identities": "results/link-rung1-private-imports/inputs.json",
+  "guest_memory_mib": 2048,
+  "scope": "Private-call closure only; full Native9 live publication remains incomplete"
+}

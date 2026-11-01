@@ -1,0 +1,4 @@
+check,result,seconds,evidence
+host,pass,31.043500491417944,results/link-rung1-private-imports/host-status.json
+kvm,pass,18.30107686854899,results/link-rung1-private-imports/kvm-status.json
+full-native9-runtime,missing-native-target-before-publication,2298.0214187745005,results/link-rung1-cursor-runtime/runtime-status.json

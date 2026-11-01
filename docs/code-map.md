@@ -2585,7 +2585,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | rung.py | [tools/aot/rung.py](../tools/aot/rung.py) | Configure tinyconfig with ordered shared feature fragments in one KBuild directory, including [filesystems](../configs/aot-filesystems.config) and [cgroups/namespaces](../configs/aot-isolation.config). |
 | sections.py | [tools/aot/sections.py](../tools/aot/sections.py) | Read compiler section/binding pair records and actual emitted component entry symbols. |
 | source_imports.cpp | [tools/aot/source_imports.cpp](../tools/aot/source_imports.cpp) | Resolve absent native imports from the census's already compiled bodies. |
-| source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Shared source imports definitions for aot. |
+| source_imports.h | [tools/aot/source_imports.h](../tools/aot/source_imports.h) | Close retained source providers for absent native and compiler-private call interfaces, preserving ordinary native C imports and exact provider ABI checks. |
 | source_sections.cpp | [tools/aot/source_sections.cpp](../tools/aot/source_sections.cpp) | Recover original section metadata before the BPF admission object repacks it. |
 | test_alternatives.py | [tools/aot/test_alternatives.py](../tools/aot/test_alternatives.py) | Check orphan side-code retirement and preservation of shared entries, public symbols, data pointers and native branch closure. |
 | test_bind_koperations.py | [tools/aot/test_bind_koperations.py](../tools/aot/test_bind_koperations.py) | Check compiler KOperation binding, payload codecs and unchanged scalar values; compare actual JIT/AOT and native execution in KVM. |

@@ -79,8 +79,13 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
       // native ELF has the original entry with a different register ABI.
       // Its retained definition must close the call just like a generated
       // helper; importing the native entry would change the call contract.
-      if ((!native.count(name) || function.hasFnAttribute("ebpfos.asm.register-abi")) &&
-          !(function.getSection() == ".ksyms" && native.count(essential)) &&
+      // A compiler-private convention also belongs in its caller. An ELF
+      // spelling does not establish a native C interface: the native optimizer
+      // can specialize its registers and omit its BTF FUNC entirely.
+      bool privateABI = function.getCallingConv() != CallingConv::C ||
+                        function.hasFnAttribute("ebpfos.asm.register-abi");
+      if ((!native.count(name) || privateABI) &&
+          (privateABI || !(function.getSection() == ".ksyms" && native.count(essential))) &&
           !attempted.count(name))
         missing.push_back(function.getName().str());
     }

@@ -151,6 +151,21 @@ int main(void) {
     subprocess.run([tool, root, tmp_path/'native.bc', providers, native], check=True)
     text = subprocess.check_output(['llvm-dis-18', tmp_path/'native.bc', '-o', '-'], text=True)
     assert 'declare i64 @helper' in text and 'define i64 @helper' not in text
+    # A native spelling is insufficient for a compiler-private call ABI.
+    # Exercise both the declaration's ordinary and already-packaged spelling.
+    ordinary_root, ordinary_helper = root.read_text(), helper.read_text()
+    for section in (' section ".ksyms"', ''):
+        root.write_text(ordinary_root.replace('call i64 @helper', 'call fastcc i64 @helper')
+                        .replace('declare i64 @helper', 'declare fastcc i64 @helper')
+                        .replace(' section ".ksyms"', section))
+        helper.write_text(ordinary_helper.replace('define i64 @helper', 'define fastcc i64 @helper'))
+        subprocess.run([tool, root, tmp_path/'private.bc', providers, native], check=True)
+        text = subprocess.check_output(['llvm-dis-18', tmp_path/'private.bc', '-o', '-'], text=True)
+        assert 'define fastcc i64 @helper' in text and 'define i64 @second' in text
+        subprocess.run(['clang-18', main, tmp_path/'private.bc', '-o', tmp_path/'private-check'], check=True)
+        subprocess.run([tmp_path/'private-check'], check=True)
+    root.write_text(ordinary_root)
+    helper.write_text(ordinary_helper)
     native.write_text('')
     # Several declarations can be resolved by the first imported module.
     helper.write_text(helper.read_text().replace(
