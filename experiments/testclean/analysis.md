@@ -5,17 +5,44 @@
 smoke work and the approved 270-test cleanup wait. No host tests have been
 deleted. The current A/B status is `/workspaces/.agent-state/full-test/functions.md`.
 
-**Latest rung 1 result, November 1.** The initial Native49 A passed and its
-AOT boot failed at the startup frame mismatch. V5 repaired the focused frame
-execution case but its full export rejected duplicate BTF line-info offset18
-in both verified and trusted loading. IMAGE then deliberately interrupted the
-remainder (export -2, controller1); no final manifest or B was produced.
-Published v6 `5adb71385c` repairs that metadata emission: the same input now
-has increasing line offsets and unchanged executable bytes, existing host
-regressions pass, and actual failing-body KVM load/export passes. The body
-was not invoked. IMAGE's sole full v6 continuation, owner1908264, is active
-from retained Source/preparation. The canonical Native49 recipe draft now
-selects v6 in census and bind, but remains unapplied until actual B passes.
+**Latest rung 1 result, November 1: A and B pass.** The matching Native49
+source was retained from the completed production UNITS compile/cache run.
+V6 full binding and complete real-KVM export pass. The production AOT builder
+consumes that final export manifest and produces image #51, which boots and
+matches native #49 for the configured BusyBox, console and block workloads.
+The complete existing continuation exits 0. Earlier frame and BTF metadata
+failures remain below with their actual interruptions and fixes. Rung 2 is
+next; no higher-rung or all-kernel-path pass is claimed.
+
+**Completed rung 1 setup.** Native and AOT report Linux 7.1.8+ builds #49
+and #51, with Ubuntu Clang/LLD 18.1.3. The modified upstream BPF emitter is
+repair `5adb71385c` (immutable v6 producer14cafa), integrated by IMAGE
+`e6ce1c9a90`. This is the retained matching image/source cohort, not an
+asserted clean kernel checkout. All retained bodies go through the existing
+binding/export path; no Source compile or preparation is replayed and no
+individual body is selected. The final input is
+`/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json`.
+The two real KVM workload guests use host CPU and 2048 MiB each. Commands,
+serial output and actual load/tier receipts remain in
+`results/rung1-minimal/native49-frame-memory/`.
+
+| Completed rung 1 stage | Verdict | Wall time | Stable receipt |
+|---|---|---:|---|
+| Full v6 binding/re-emission | Pass | 550.1974 s | `v6-completed-bind-status.json` |
+| Complete production KVM export (A) | Pass | 900.9303 s | `v6-completed-export-status.json` |
+| Production AOT link | Pass | 167.0693 s | `function-check/link-01-minimal/0-status.json` |
+| Existing AOT boot/native comparison (B), including its link | Pass | 181.2240 s | `v6-completed-aot-status.json` |
+| Whole existing continuation | Pass | 1632.3658 s | `v6-completed-continuation-status.json` |
+
+Both guests return 0 and print `EBPFOS` followed by sorted `1`, `2`, `3`.
+The block check reports `/tmp/block-head: OK` and device size2048. Captured
+console bytes are exactly `EBPFOS-VIRTIO-CONSOLE` in both arms;
+`function-check/boot-01-minimal/comparison.csv` records every configured match.
+Rung 1 disables networking, so this result contains no network exercise.
+The passing image/vmlinux pair is retained under
+`/workspaces/TEST-inputs/rung1-native49-aot-pass/`. Canonical TEST input paths
+are populated from this same cohort, retaining the prior Native32 files;
+the recipe update is awaiting its focused host check, without another B run.
 
 The initial frame candidate failed a focused host check. Its production-
 packaged high-register fixture compiles with the retained Native49 backend,
@@ -126,9 +153,9 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **V5 load failed; full v6 retry active** | Initial Native49 A passed. V5 full binding passed, then verified/trusted loading rejected duplicate BTF line offset18 (-22). V6 fixes that exact-input metadata and passes real KVM load/export, without body invocation. Full v6 continuation owner1908264 is active; no repaired whole-rung result yet. Raw `results/test-20261101T042735Z/` and `results/rung1-minimal/native49-frame-memory/`. |
+| Compile per rung | **Pass for complete rung 1 v6; higher rungs pending** | Completed UNITS source retained, full v6 binding0 and production KVM export0 with final manifest published. Raw `results/rung1-minimal/native49-frame-memory/v6-completed-export-status.json`. Earlier Native49/v5 failures remain separate. |
 | Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
-| AOT boot per rung | **Fail for matching rung 1 Native49** | Production AOT link passes; native workload control exits 0. AOT serial ends after the bootloader with no guest completion. IMAGE real-KVM breakpoint isolates stores via aligned R12 but carried LGDT via RBP-20, reading a zero descriptor. Raw `results/verifier-rung1-current/function-check/boot-01-minimal/` and `results/rung1-minimal/native49-early-boot/gdt-break/`. COMPILER/ASM receives the generic local-frame address-selection class. |
+| AOT boot per rung | **Pass for rung 1, native #49 / AOT #51; higher rungs pending** | Existing production builder consumes final full-export-line-info manifest, links0 and boots both workload arms0. BusyBox, console and block outputs match. Raw `results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/`. No network exercise in minimal configuration. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, scoped continuing workload and supplied holder graph | The same worker stays inside the selected scope and sees original, published and restored entries while every result matches. `results/test-20261031T223554Z/live/runtime-view/`. The complete supplied holder graph separately passes publication and restoration at `results/test-20261031T212020Z/holders/`. |
 | Live replacement and rollback | **Pass**, continuing worker sees the selected version and rollback | The worker joins the selected cgroup in view modes; per-phase entry bytes prove it sees original, replacement and restored entries. Every recorded result and BusyBox/virtio output matches on the native and AOT paths. `results/test-20261031T223554Z/live/`. |
@@ -156,7 +183,7 @@ threshold, confidence interval or general speed claim.
 | Standing TEST pre-cleanup run, October 31 19:21 UTC | 2,464 selected | 557 discovered | 3,021 | 2,546.83 seconds (42 minutes 26.83 seconds); Make exit 2, nine pytest failures; no lit failures. |
 | Post-repair pre-cleanup run, October 31 20:40 UTC | 2,468 selected | 557 discovered | 3,025 | 1,635.77 seconds (27 minutes 15.77 seconds); Make exit 2, two pytest failures; no lit failures. |
 | Proposed keep set | 206 | 64 | 270 | Pending deletion and the central full run; no speedup claimed. |
-| After cleanup | Pending approval | Pending approval | Pending approval | Not run. |
+| After cleanup | Not performed | Not performed | Not performed | Approved cleanup remains paused for A/B priority. |
 
 The saved baseline's pytest work took 1416.69 seconds and lit took 1107.85
 seconds. Their sum is not an independently timed whole Make invocation.
@@ -177,12 +204,12 @@ No missing input is described as a verifier or compiler rejection.
 **Conclusion.** Real verification, runtime restoration, continuing-workload
 replacement, concurrent versions of an original AOT workload component, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
-The initial rung 1 Native49 compile/load passed and its AOT boot failed.
-The v5 full retry failed on malformed BTF line metadata. Published v6 fixes
-the focused metadata regression and actual failing-body KVM load/export;
-it does not establish body invocation or a completed rung. IMAGE owns the
-sole full v6 re-emission/export/B continuation with Source/preparation reused.
-Higher rungs wait for that actual full export and a passing B. The earlier interrupted TEST attempt remains
+Rung 1 now completes A and B: the complete v6 production export passes,
+and the resulting AOT #51 image boots with the configured BusyBox, console
+and block output matching native #49. This finite workload result establishes
+neither all kernel paths nor networking in the minimal configuration.
+Rung 2 is the next priority, using its own matching inputs and the same
+production UNITS/cache and A/B checks. No higher-rung result is inferred. The earlier interrupted TEST attempt remains
 retained with actual exit unknown and assigned infrastructure status 125.
 The approved 270-test cleanup and its after-time remain unfinished while A/B
 take priority; no reduction or speedup is claimed.

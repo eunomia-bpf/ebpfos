@@ -155,3 +155,8 @@ native49-frame-memory,rung1-v5-export-interruption-after-real-load-failure,inter
 test-20261101T042735Z,v6 exact retained source input emission,pass,0.0562,results/test-20261101T042735Z/results.json,5adb71385c; line offsets increase and executable bytes unchanged from v5
 test-20261101T042735Z,existing packaged address frame and BTF line-info controls,pass,0.6677,results/test-20261101T042735Z/host.xml,Focused host qualification; no new unit item
 asm-native-line-info-v6-kvm,actual retained failing-body KVM load and export,pass,4.9017,results/asm/native-line-info-v6-kvm/check-status.json,Native49; trusted load after normal verifier rejection; body not invoked; not full-rung A/B
+native49-frame-memory,rung1-v6-full-binding,pass,550.1974,results/rung1-minimal/native49-frame-memory/v6-completed-bind-status.json,5adb71385c; complete retained-body re-emission; Source/preparation reused
+native49-frame-memory,rung1-v6-complete-production-kvm-export-A,pass,900.9303,results/rung1-minimal/native49-frame-memory/v6-completed-export-status.json,Final full-export-line-info manifest published; complete A; no partial aggregate
+native49-frame-memory,rung1-v6-production-aot-link,pass,167.0693,results/rung1-minimal/native49-frame-memory/function-check/link-01-minimal/0-status.json,Exact final manifest consumed; AOT image51
+native49-frame-memory,rung1-v6-aot-boot-native-match-B,pass,181.2240,results/rung1-minimal/native49-frame-memory/v6-completed-aot-status.json,Includes link; native49/AOT51 BusyBox console block match; minimal has no networking
+native49-frame-memory,rung1-v6-complete-continuation,pass,1632.3658,results/rung1-minimal/native49-frame-memory/v6-completed-continuation-status.json,Rung1 A/B complete; no duplicate Source/preparation/B
