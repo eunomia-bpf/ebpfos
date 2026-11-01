@@ -1,0 +1,29 @@
+{
+  "question": "Does the final native-address AOT packager still package the retained rung 1 source bodies?",
+  "recipe_commit": "1495fb11bc",
+  "final_packager_revision": "43df0040b1",
+  "previous_packager": "/workspaces/IMAGE-inputs/compiler-20261031-lazy/census-unit",
+  "final_packager": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-ready",
+  "retained_inputs": "/workspaces/TEST-inputs/rung1-packaging-failure",
+  "production_raw": "results/rung1-minimal/self-address-repair",
+  "diagnostic_raw": "results/test-20261101T003413Z",
+  "scope": "Host packaging of actual rung source; no new source compilation, verifier execution or KVM boot.",
+  "reruns": [
+    [
+      "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-ready",
+      "--native-entry",
+      ".init.text.acpi_mp_setup_reset",
+      "/workspaces/TEST-inputs/rung1-packaging-failure/0_1829/source.bc",
+      "acpi_mp_setup_reset",
+      "/workspaces/repository/results/test-20261101T003413Z/0_1829-final.bc"
+    ],
+    [
+      "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-ready",
+      "--native-entry",
+      ".text.common_cpu_up",
+      "/workspaces/TEST-inputs/rung1-packaging-failure/0_1909/source.bc",
+      "common_cpu_up",
+      "/workspaces/repository/results/test-20261101T003413Z/0_1909-final.bc"
+    ]
+  ]
+}

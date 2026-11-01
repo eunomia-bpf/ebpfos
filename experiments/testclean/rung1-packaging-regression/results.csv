@@ -1,0 +1,6 @@
+run,check,profile,function,returncode,seconds,raw
+20261101T001220Z,production-rung1-preparation,final,,1,1221.9543,results/rung1-minimal/self-address-repair/1-status.json
+20261101T003413Z,retained-source-packaging,previous,acpi_mp_setup_reset,0,0.0407,results/test-20261101T003413Z/0_1829-previous.log
+20261101T003413Z,retained-source-packaging,final,acpi_mp_setup_reset,-6,0.1864,results/test-20261101T003413Z/0_1829-final.log
+20261101T003413Z,retained-source-packaging,previous,common_cpu_up,0,0.1578,results/test-20261101T003413Z/0_1909-previous.log
+20261101T003413Z,retained-source-packaging,final,common_cpu_up,-11,0.3748,results/test-20261101T003413Z/0_1909-final.log
