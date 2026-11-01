@@ -4,8 +4,30 @@ import json
 from pathlib import Path
 
 
-def pool_labels(pools, indices=None):
-    """Keep prepared labels, rebasing only an explicit selection of positions."""
+def pool_labels(pools, indices=None, *, source_files=None):
+    """Bind object-key sidecars to a plan, or rebase prepared entry labels."""
+    if isinstance(indices, dict):
+        files, pools = pools, indices
+        source = source_files if source_files is not None else files
+        objects = {str(Path(source.get(name, name)).resolve()): path
+                   for name, path in pools.items() if not name.startswith('entry-')}
+        entries = {}
+        for index, line in enumerate(Path(source['image.tsv']).read_text().splitlines()):
+            row = line.split('\t')
+            path = pools.get(f'entry-{index}')
+            if path is not None:
+                entries[(str(Path(source[row[0]]).resolve()), *row[1:3])] = path
+        result = {}
+        same_plan = source_files is None or source_files is files
+        for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
+            row = line.split('\t')
+            obj = str(Path(files[row[0]]).resolve())
+            path = pools.get(f'entry-{index}') if same_plan else entries.get((obj, *row[1:3]))
+            if path is None:
+                path = objects.get(obj)
+            if path is not None:
+                result[f'entry-{index}'] = path
+        return result
     if indices is None:
         return dict(pools)
     return {f'entry-{local}': pools[f'entry-{source}']

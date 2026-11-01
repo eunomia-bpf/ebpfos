@@ -218,11 +218,25 @@ def test_prepared_export_keeps_source_constant_sidecars(tmp_path):
         'entry-0':str(prepared/'6/constants.o'),
         'entry-1':str(prepared/'7/constants.o')}
     pools = json.loads((prepared/'export/pools.json').read_text())
+    files = json.loads((prepared/'export/files.json').read_text())
+    objects = json.loads((prepared/'pools.json').read_text())
+    assert pool_labels(files, objects) == pools
+    assert pool_labels(files, pools) == pools
+    duplicate = dict(files)
+    rows = Path(files['image.tsv']).read_text().splitlines()
+    duplicate[rows[0].split('\t')[0]] = files[rows[1].split('\t')[0]]
+    assert pool_labels(duplicate, pools) == pools
     # A subset uses the caller's known positions, without reading the plan.
     assert pool_labels(pools, [1]) == {'entry-0':str(prepared/'7/constants.o')}
     assert pool_labels(pools) == pools
     assert pool_labels(pools, [1, 0, 2]) == {
         'entry-0':str(prepared/'7/constants.o'), 'entry-1':str(prepared/'6/constants.o')}
+    selected = dict(files)
+    plan = tmp_path/'selected.tsv'
+    plan.write_text(Path(files['image.tsv']).read_text().splitlines()[1]+'\n')
+    selected['image.tsv'] = str(plan)
+    assert pool_labels(selected, objects, source_files=files) == pool_labels(pools, [1])
+    assert pool_labels(selected, pools, source_files=files) == pool_labels(pools, [1])
 
 
 def test_distinct_constant_allocations_have_distinct_btf_sections(tmp_path):

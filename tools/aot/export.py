@@ -305,7 +305,7 @@ def main():
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--constant-pools', type=Path,
-                        help='build-only data sidecars by exported program label')
+                        help='build-only data sidecars by object path or exported program label')
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
@@ -326,9 +326,12 @@ def main():
         export_units(files, args, block_inputs)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
+    from tools.aot.prepare import pool_labels
+    pools = pool_labels(json.loads(args.files.read_text()),
+                        json.loads(args.constant_pools.read_text()) if args.constant_pools else {})
     manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
                        json.loads(args.sites.read_text()) if args.sites else None,
-                       json.loads(args.constant_pools.read_text()) if args.constant_pools else None,
+                       pools,
                        load_sections(json.loads(args.files.read_text())),
                        load_sections(json.loads(args.files.read_text()), '.BPF.derived_sections'))
     timing['finish_seconds'] = time.monotonic() - before

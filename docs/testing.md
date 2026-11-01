@@ -79,6 +79,14 @@ next rung only after both results pass, replacing `1` with that rung number.
 The per-rung status and actual errors are in
 `/workspaces/.agent-state/full-test/functions.md`.
 
+The existing `test_prepared_export_keeps_source_constant_sidecars` host check
+guards object-path and entry-label sidecars through selection and rebasing.
+The focused KVM check
+`runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`
+exports and links the selected source body, retires its compiler scratch, and
+compares its constant-table results with native execution. These checks guard
+the data needed by A and B; they do not establish a completed rung.
+
 Select the real-image checks with the `function_check` marker through the
 existing runner. The shared function-check input configuration is
 [experiments/testclean/config.json](../experiments/testclean/config.json).

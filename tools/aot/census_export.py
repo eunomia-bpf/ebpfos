@@ -19,6 +19,7 @@ def run(args):
     args.run.mkdir(parents=True, exist_ok=True)
     files = json.loads(args.files.read_text())
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
+    pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
     native = ELF(args.native)
     bodies = {}

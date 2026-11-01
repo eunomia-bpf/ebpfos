@@ -1,0 +1,15 @@
+{
+  "question": "Do production object-path constant-pool maps and prepared entry-label maps retain their data through batch selection, export and native/AOT execution?",
+  "regression_commit": "99c86c5aac",
+  "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+  "codegen": "/workspaces/IMAGE-inputs/compiler-20261031-lazy/bpf-codegen",
+  "host_tests": [
+    "tools/aot/test_constant_pools.py::test_prepared_export_keeps_source_constant_sidecars",
+    "tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers",
+    "tools/aot/test_refusal_screens.py"
+  ],
+  "kvm_test": "runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link",
+  "central_run": "20261101T000343Z",
+  "scope": "Focused repair of the active rung A/B path; no source compilation replay, complete-rung claim or unit cleanup."
+}

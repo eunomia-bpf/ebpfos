@@ -1,0 +1,4 @@
+run,check,result,seconds,commit_tested,raw
+20261101T000343Z,source-sidecars-host,pass,2.00,f6a3ba4677 + TEST pool compatibility patch,results/test-20261101T000343Z/host.xml
+20261101T000343Z,export-publication-host,pass,15.44,98d299ba3c + TEST pool compatibility patch,results/test-20261101T000343Z/diagnostics/pool-host-export-diagnostic.log
+20261101T000343Z,source-constant-export-link-execution-kvm,pass,35.11,f6a3ba4677 + TEST pool compatibility patch,results/test-20261101T000343Z/pools/source-constant-pool/

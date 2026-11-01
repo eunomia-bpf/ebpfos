@@ -30,3 +30,11 @@ assembler; parser-facing `getAssemblerPtr()` can be null. Exact section extents
 require initializing fragment layout order before MC layout. `BTFTypeInt`
 accepts DWARF encodings, not BTF encoding numbers; the initial prototype crash
 and corrected allocation-extent controls remain in that PoC's raw evidence.
+
+The November 1 [rung-path follow-up](../../experiments/testclean/pool-compatibility/analysis.md)
+found a producer/consumer mismatch: production preparation still emits object-path
+sidecar keys, while prepared export plans use entry labels. A label-only helper
+silently lost the former and broke the existing subset helper call. The shared
+helper now normalizes object maps before batch selection and keeps existing
+entry labels distinct. Focused host and real native32 export/link/execution
+checks pass; this does not establish a completed rung image.
