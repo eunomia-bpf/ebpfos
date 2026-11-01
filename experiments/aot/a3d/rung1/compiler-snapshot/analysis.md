@@ -271,6 +271,9 @@ accounting remain in the retirement receipt.
 | Matching Native49 production image | Link passes; native workload completes, but AOT image #50 resets before the Linux banner | `results/verifier-rung1-current/function-check/link-01-minimal/0-status.json`, `boot-01-minimal/00-aot-serial.log.gz` |
 | Actual Native49 early-frame diagnosis in KVM | Stored descriptor uses aligned local frame; carried `lgdt` reads zeros through incoming frame and loads a zero GDT | `results/rung1-minimal/native49-early-boot/gdt-break/`, `gdt-step/after-lgdt.txt` |
 | Qualified transfer-frame backend integration | Retained IMAGE producer passes packaged address/output and frame controls; actual focused native/JIT execution both return the expected high-byte result | `results/rung1-minimal/native49-frame-memory/integration-unit.log`, `results/test-20261101T034927Z/`, `results/asm/native-local-base-transfer-v5-kvm/` |
+| Full v5 re-emission and export | Binding passes; real verified and trusted loads reject duplicate BTF line offsets, and the remaining export is deliberately interrupted without an aggregate or B run | `results/rung1-minimal/native49-frame-memory/v5-line-info-failure/`, `results/test-20261101T041304Z/` |
+| Line-info repair integration | Retained producer controls and complete-corpus re-emission pass; same-input executable bytes remain identical and focused Native49 load/export passes | `results/rung1-minimal/native49-frame-memory/line-info-integration-unit.log`, `results/test-20261101T042735Z/`, `results/asm/native-line-info-v6-kvm/`, `results/rung1-minimal/native49-frame-memory/bind-status.json` |
+| Inactive Native32 input retention | Relocated to durable workspace storage, releasing 9.90 GiB on the node while preserving cited paths and all raw results | `results/rung1-minimal/node-input-relocation/status.json` |
 | Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
@@ -397,6 +400,32 @@ commands now resume under a detached owner with file-backed output and no
 source or preparation replay. Original failure images, inputs and cancelled
 receipts remain retained. This integrates a qualified producer; the complete
 repaired image still needs its actual export and boot result.
+
+That full v5 export subsequently exposes duplicate BTF line offsets. Both
+ordinary and trusted loads reject the metadata with `EINVAL`; this is not a
+trusted-tier fallback or native-function exception. The same retained LLVM
+input emits ordered line offsets with the prior producer and duplicate
+offsets with v5. IMAGE retains the completed failed guest and deliberately
+interrupts the remaining export; no aggregate or repaired B image is published.
+
+The [generic upstream BTF repair](../../../../p-compiler/native-line-info/analysis.md)
+skips zero-size non-inline-assembly instructions when recording lines. The
+zero-byte allocation marker remains, and actual executable section bytes for
+the failing input remain unchanged. Focused host controls and fresh Native49
+load/export pass; the privileged source body is not invoked by that control.
+IMAGE retains the qualified v6 under a separate versioned path and re-emits
+the complete retained corpus again. That binding succeeds, and the same
+export/cache and production B continuation consume its separate
+`full-export-line-info` manifest. Source compilation and preparation are
+reused; complete repaired export and boot remain pending.
+
+During that retry, node scratch exceeds the lane limit. The inactive Native32
+lowered archive and prebinding compiler inputs move to durable workspace
+storage, with symlinks preserving their original paths. The relocation
+releases 9.90 GiB on the node; IMAGE scratch is then 34 GiB. This preserves
+the old diagnostic inputs and all raw output while leaving the active
+Native49 input set unchanged. The config records the durable archive and
+input locations for recovery.
 
 ## Conclusion
 

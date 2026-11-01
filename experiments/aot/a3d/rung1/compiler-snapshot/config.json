@@ -251,5 +251,22 @@
     "focused_kvm": "results/asm/native-local-base-transfer-v5-kvm",
     "report": "experiments/p-compiler/native-transfer-frame/analysis.md",
     "scope": "Qualified transfer-frame repair integrated through existing complete-corpus reemission; Source/preparation retained, repaired full-rung export/boot pending."
+  },
+  "native_line_info_refresh": {
+    "source_revision": "5adb71385cc5b8132b59b27fe5c36c44160639c2",
+    "backend": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+    "backend_sha256": "14cafa4f78b1f0696804665d8b840bedc70b4d77b29780714bb42137d3b12c39",
+    "host": "results/test-20261101T042735Z",
+    "kvm": "results/asm/native-line-info-v6-kvm",
+    "report": "experiments/p-compiler/native-line-info/analysis.md",
+    "full_export": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json",
+    "raw": "results/rung1-minimal/native49-frame-memory",
+    "scope": "Exact failing input loads/exports after generic BTF emission repair; body not invoked. Complete-corpus v6 binding passes, export and repaired B pending."
+  },
+  "retained_node_inputs": {
+    "receipt": "results/rung1-minimal/node-input-relocation/status.json",
+    "lowered_archive": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/compiler-lowered-inputs.tar.xz",
+    "prebinding_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/retained-compiled-inputs",
+    "scope": "Inactive Native32 inputs relocated to durable storage; cited node paths remain readable symlinks, active Native49 inputs and raw results unchanged."
   }
 }

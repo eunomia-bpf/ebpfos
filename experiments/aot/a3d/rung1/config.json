@@ -88,7 +88,7 @@
   "source_binding_file": "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/01-minimal-bindings.log",
   "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
   "source_compilation_archive": null,
-  "source_compilation_recovery": "Completed original source compilation is retained. Restore compiled/ID/lowered.bc from /var/tmp/IMAGE/completed-compiler-lowered-inputs.tar.xz under the same build root if needed; copy completed-source-compilation.json to compiled/compilation.json. Original source/emission bytes remain in compiler-source-and-emission.tar.xz. Reuse UNITS cache; do not recompile solely for this packager repair.",
+  "source_compilation_recovery": "Completed original source compilation is retained. Restore compiled/ID/lowered.bc from /workspaces/IMAGE-inputs/01-minimal-dynamic-matched/compiler-lowered-inputs.tar.xz under the same build root if needed; copy completed-source-compilation.json to compiled/compilation.json. Original source/emission bytes remain in compiler-source-and-emission.tar.xz. Reuse UNITS cache; do not recompile solely for this packager repair.",
   "full_prepared_inputs": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/prepared",
   "native_asm_binding_repair": {
     "commit": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31",
@@ -173,6 +173,12 @@
   "current_continuation": "results/rung1-minimal/native49-frame-memory",
   "current_matching_candidate": "experiments/aot/a3d/rung1/self-reference/current-rung.json",
   "native32_limit": "Known wrong direct-self-call relocation despite export0; retained work is diagnostic and cannot establish the repaired whole-rung result. Do not mix it with matching Native49 inputs.",
-  "current_matching_aot_backend": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-506b0390ffd3b023",
-  "current_matching_aot_repair_raw": "results/rung1-minimal/native49-frame-memory"
+  "current_matching_aot_backend": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "current_matching_aot_repair_raw": "results/rung1-minimal/native49-frame-memory",
+  "retained_prebinding_inputs": {
+    "directory": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/retained-compiled-inputs",
+    "node_view": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/prepared",
+    "scope": "Superseded Native32 frozen compiler inputs moved to durable storage; original compiled.o paths remain readable symlinks. Current Native49 inputs unchanged.",
+    "receipt": "results/rung1-minimal/node-input-relocation/status.json"
+  }
 }
