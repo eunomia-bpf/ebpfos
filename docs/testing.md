@@ -93,8 +93,21 @@ bounded execution of its call control. The actual rung source check also
 retains its call relocations: successful loading/export can hide an incorrect
 call target, as the Native32 recursion failure demonstrated. The retained boot-visible
 `do_clear_cpu_cap` case is also checked with the matching Native49 production
-exporter: its self-call relocations are correct, while full AOT boot remains
-pending ([case and raw evidence](../experiments/aot/a3d/rung1/self-reference/analysis.md)).
+exporter: its self-call relocations are correct
+([case and raw evidence](../experiments/aot/a3d/rung1/self-reference/analysis.md)).
+Check B separately tests whether the complete resulting image boots.
+
+`test_native_sequence_inputs.py::test_compiler_stack_contract` guards carried
+assembly addresses for local alignments 2, 8 and 32. The existing
+`test_native_sequences.py::test_backend_native_sequences` packages its
+high-register fixture through the production packager and checks that output
+captures preserve their shared address. The untyped fixture alone missed this
+failure. The focused KVM control uses the existing exporter, AOT linker and
+native/JIT execution comparison; it caught code that emitted successfully but
+crashed when its first output overwrote a still-needed address
+([repair and execution evidence](../experiments/p-compiler/native-transfer-frame/analysis.md)).
+These controls guard the frame mechanism used by A and B. The complete rung's
+startup instructions and workloads still require check B.
 
 Select the real-image checks with the `function_check` marker through the
 existing runner. The shared function-check input configuration is
