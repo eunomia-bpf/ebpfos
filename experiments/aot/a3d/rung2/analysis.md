@@ -32,7 +32,7 @@ QEMU's user-network gateway, exercising device traffic rather than only binding
 the driver. Config, exact
 workloads, raw paths and capture inputs are in `config.json`.
 
-The current reusable capture is `/workspaces/IMAGE-inputs/02-network-dynamic-matched`.
+The earlier reusable capture is `/workspaces/IMAGE-inputs/02-network-dynamic-matched`.
 It includes the published dynamic native-callee storage fix needed by the
 configured syscall dispatcher. The existing builder captures its image, object,
 optimized IR and non-LTO modules together. The earlier corrected native inputs
@@ -43,8 +43,11 @@ configuration; neither arm in this test is an AOT image.
 
 The supplied ladder recipe now includes this matching source capture after the
 minimal capture, with its own census and stage paths and the shared tested
-compiler snapshot. MEASURE owns its complete compilation and build-time
-verification. Its next actual AOT boot still follows full rung 1 acceptance.
+compiler snapshot. That earlier source route is historical. Rung 1 has since passed its complete matching Native49/AOT51 load/export and boot comparison. The current rung-2 candidate is `/workspaces/IMAGE-inputs/02-network-current-v6`: the existing production builder captured the current network native image, object, optimized IR, non-LTO modules and config together in 598.474 seconds. Its kernel source is `34d129c5dd1d9c740591bdea02a535227ba6aa82` with the recorded shared drafts, not a clean-source snapshot. Native build number 42 is this network build directory's counter, separate from the minimal build's Native49.
+
+The existing rung-2 A then B function checks now use the ready UNITS composite profile `/workspaces/asm-inputs/build/rung2-compiler-v6`, its tested constant-user packager, and qualified v6 codegen for both preparation and binding. The compiler's [frame](../../../p-compiler/native-transfer-frame/analysis.md) and [line-info](../../../p-compiler/native-line-info/analysis.md) PoCs retain focused units and actual Native49 KVM qualification; they do not establish a full network-rung pass. Source compilation consumes the capture's actual `source-modules.json` and the shared `/var/tmp/ebpfos-source-cache`. Durable final compiler and prepared image inputs remain below IMAGE's sole build; extraction scratch and the regenerable cache remain on the node. The A export and B link share exactly `aot-inputs/full-export/manifest.json`.
+
+The current production exporter built successfully with Clang. Its original GCC build failure and the separately published generic allocation repair `73541e8b34` remain recorded; the active run keeps its existing exporter without replay. The exact sole continuation is `results/rung2-network/current-v6/all-aot-input-command.json`, with statuses and output under the same raw root. The focused recipe integration unit passes. Full rung-2 source/load/export and AOT/native boot results are still pending; the table below describes the earlier native controls.
 
 The cumulative native BPF control later exposed varying BusyBox `Terminated` diagnostics while waiting for deliberately stopped HTTP/syslog servers. All network workload configurations now redirect those expected `wait` diagnostics at their source; server output and all other workload errors remain compared. The earlier corrected and current matching network images pass both-stream KVM comparison with this cleanup (`results/rung5-bpf/network-cleanup-paired-kvm`). The failed cumulative raw attempts remain in the BPF report.
 

@@ -12,3 +12,7 @@ dynamic matching network units,pass: real Kconfig and supplied-rung stage behavi
 dynamic matching network native KVM,pass: both streams match for BusyBox/virtio/network including device packet exchange and TCP/Unix,results/rung1-minimal/network-dynamic-matched-native-control-kvm
 fresh supplied-rung handoff unit,pass: new rung and existing post stages use distinct paths,results/rung1-minimal/network-dynamic-matched-handoff-unit.log
 network server reaping diagnostics,pass: cleanup-only diagnostics suppressed; both native streams agree,results/rung5-bpf/network-cleanup-paired-kvm
+current network native capture,pass: matching image/object/IR/non-LTO modules/config captured; 598.473894s; A/B pending,results/rung2-network/current-v6/native-capture-status.json
+current exporter GCC build,failed: allocation-size warning treated as error; producer fix73541e8b34 published separately,results/rung2-network/current-v6/exporter-build-status.json
+current exporter Clang build,pass: production exporter built; existing active A/B keeps these bytes,results/rung2-network/current-v6/exporter-clang-build-status.json
+current A/B recipe host integration,pass: existing compile-to-load recipe unit; 0.17s; no KVM verdict inferred,results/rung2-network/current-v6/recipe-unit.log
