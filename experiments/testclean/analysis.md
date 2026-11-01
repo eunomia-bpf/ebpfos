@@ -49,6 +49,23 @@ inputs, flags, final manifest and AOT bytes match the passing cohort
 and no additional guest was run. A queued synthetic recipe rerun was canceled
 before pytest started; it supplies no test result.
 
+**Rung 2 is active.** IMAGE's sole continuation2014007 uses the newly
+captured network oracle42, kernel34d129c5 with recorded shared drafts, the
+UNITS-based v6 profile and shared cache. Actual source-modules.json supplies
+its source list. Source2014011 is active; A/B2 have no terminal verdict.
+The earlier network35 image is not substituted. The future TEST recipe is
+prepared and remains unapplied until actual A/B2 completion.
+
+The separate GCC exporter allocation repair `73541e8b34` (userspace libbpf
+`af64aef842`) passes its existing alias/index unit and production build.
+COMPILER's freshly GCC-built exporter also passes actual Native49 KVM
+load/export in 6.6664 seconds, without invoking the body. TEST retains that
+completed control at central `20261101T053306Z.{log,rc}` and
+`results/asm/kallsyms-allocation-kvm/`. This does not change the network
+capture or its already-built successful Clang exporter. Original failure and
+resolution remain at `results/rung2-network/current-v6/gcc-build-resolution.json`;
+no matching-input rewrite, source replay or duplicate guest followed.
+
 The initial frame candidate failed a focused host check. Its production-
 packaged high-register fixture compiles with the retained Native49 backend,
 but exits 8 with `bpf-codegen-frame-asm-63ca7ad53abe0021` at tested source
