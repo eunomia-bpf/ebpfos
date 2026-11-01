@@ -142,3 +142,27 @@ relocations for the boot-visible case as well as the earlier resource case.
 This closes the focused target check, while complete matching Native49
 load/export and native/AOT boot acceptance remain pending. The Native32 boot
 panic remains a real failure and is not replaced by this focused export result.
+
+
+VERIFIER independently reused the already packaged `0_1635` output of the
+completed all-source Native49 command, without replaying source compilation or
+mutating the active all-body preparation. The initial export reused COMPILER's
+just-published shared verdict. A separate fresh Native49 KVM run using an
+isolated verdict cache then retained ordinary rejection -13, trusted load 0 and
+export 0. The actual PLT32 relocations at 0x72 and 0x190 both name
+`do_clear_cpu_cap` with addend -4. The exported CPU body is never invoked.
+
+| Independent check | Result | Raw |
+|---|---|---|
+| Fresh matching Native49 CPU-source load/export | Pass, 6.45s command time | `results/verifier-rung1-current/cpu-self-fresh-kvm/` |
+| Exported CPU self-call target assertions | Pass | `results/verifier-rung1-current/cpu-self-call-relocations.json` |
+| Existing compile-to-load recipe unit | Pass | `results/verifier-rung1-current/cpu-self-recipe-unit.log` |
+
+The full matching source command completed successfully; the original
+continuation is preparing every emitted body before binding and KVM export.
+It already schedules the existing rung B function, and retains exclusive use
+of `/workspaces/VERIFIER-inputs/build` for that upcoming link. IMAGE follows
+that same run. This independent check supports the generic call fix at the
+observed boot site; it does not clear the Native32 panic or complete Native49
+whole-rung A/B. No product code, runtime check, new test item or extra source,
+full preparation or AOT boot job is added.

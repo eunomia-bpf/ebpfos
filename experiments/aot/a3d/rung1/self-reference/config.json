@@ -39,7 +39,7 @@
     "cache": "/var/tmp/ebpfos-source-cache",
     "raw": "results/verifier-rung1-current",
     "function_check_config": "/workspaces/VERIFIER-inputs/rung1-current/function-check.json",
-    "scope": "Current matching inputs and focused actual-source export validated. Full source command active; full load/AOT boot unfinished. Both images in native-baseline are Native."
+    "scope": "Matching Native49 full source command completed; all-body preparation and downstream continuation active; full KVM load/export and AOT boot unfinished. Both images in native-baseline are Native."
   },
   "independent_test_validation": {
     "tested_head": "262e94679a",
@@ -170,6 +170,16 @@
     "output_manifest": "/workspaces/asm-inputs/build/boot-self-calls/objects/manifest.json",
     "text_comparison": "results/asm/boot-self-calls-text-comparison.json",
     "result": "Fresh matching Native49 trusted load/export succeeds; ordinary verifier -13; every emitted PLT32 call is do_clear_cpu_cap-4.",
-    "scope": "Retained completed UNITS lowered input packaged/emitted/bound/exported through existing production modules. No source compile replay, body invocation, new test item or whole-rung A/B completion."
+    "scope": "Retained completed UNITS lowered input packaged/emitted/bound/exported through existing production modules. No source compile replay, body invocation, new test item or whole-rung A/B completion.",
+    "independent_verifier_check": {
+      "source": "/var/tmp/VERIFIER-rung1-current/prepared/0_1635",
+      "inputs": "/workspaces/VERIFIER-inputs/rung1-current/cpu-self-inputs",
+      "raw": "results/verifier-rung1-current/cpu-self-fresh-kvm",
+      "command": "results/verifier-rung1-current/cpu-self-fresh-export-command.json",
+      "status": "results/verifier-rung1-current/cpu-self-fresh-export-status.json",
+      "assertions": "results/verifier-rung1-current/cpu-self-call-relocations.json",
+      "result": "ordinary -13, trusted load/export 0; self calls PLT32 -4 at0x72 and0x190; body not invoked",
+      "scope": "Fresh isolated verdict cache; earlier cpu-self-export reused COMPILER shared verdict. Full pipeline unchanged and still incomplete."
+    }
   }
 }
