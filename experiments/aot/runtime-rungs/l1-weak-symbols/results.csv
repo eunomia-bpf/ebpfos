@@ -3,3 +3,6 @@ hardware-breakpoint-KVM,native-lookup-succeeds-text-location-zero,22.76112431567
 actual-entry-owner,fails-before-publication-ENOENT,,results/link-l1-current51-debug/guest/run/owner.rc.gz
 source-vs-export-relocations,weak-address-identities-absent-in-export,,results/link-l1-current51-debug/weak-symbol-relocations.json
 component-catalog,deferred-SIGTERM-not-a-compiler-verdict,746.515681732446,results/link-rung1-retained-components/catalog-deferred-for-source-recovery.json
+weak-final-link-KVM,fails-late-definition-native-passes-absent-controls-pass,40.10950723011047,results/link-weak-final-definition/check-status.json
+weak-global-same-export,absent-native0-jit0-late-defined-native0-jit1,,results/link-weak-final-definition/kvm/weak-global
+weak-function-same-export,absent-native0-jit0-late-defined-native0-jit1,,results/link-weak-final-definition/kvm/weak-function

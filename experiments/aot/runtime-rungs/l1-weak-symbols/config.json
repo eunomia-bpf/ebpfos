@@ -7,5 +7,13 @@
   "hardware_breakpoints": "results/link-l1-current51-debug/lookup.gdb",
   "raw": "results/link-l1-current51-debug",
   "scope": "Cold L1 preparation diagnosis; no successful publication or rollback",
-  "compiler_handoff": "experiments/p-compiler/measure-handoff.md"
+  "compiler_handoff": "experiments/p-compiler/measure-handoff.md",
+  "final_link_control": {
+    "command": "results/link-weak-final-definition/check-command.json",
+    "environment": "results/link-weak-final-definition/environment.json",
+    "pending_test": "results/link-weak-final-definition/pending-test.patch",
+    "image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "results": "results/link-weak-final-definition/execution-results.json",
+    "scope": "Same exported object with absent and final-link-defined weak imports; actual late-definition failures, no repair"
+  }
 }

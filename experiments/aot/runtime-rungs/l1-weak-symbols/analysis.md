@@ -10,7 +10,7 @@ The primary `test_source_live_replace[aot-entry]` retry remains failed before pu
 
 A focused real KVM reproduction reuses that image, loader, prepared objects and complete supplied control plan. It invokes the same L1 preparation with a trivial workload, which is never reached. The guest has 2048 MiB and hardware breakpoints at the original call/return addresses in `entry_prepare`; no kernel instruction or entry padding is added. `results/link-l1-current51-debug/guest.py`, `guest-input-command.json` and `lookup.gdb` retain the actual recipe. The final image and its ELF are the retained `TEST-inputs/rung1-native49-aot-pass/aot.{bzImage,vmlinux}` products.
 
-The existing ELF reader compares the original packaged BPF object with its actual exported x86 object. No Source compilation, re-export, AOT relink, measurement command or complete-rung runtime retry is run.
+The existing ELF reader compares the original packaged BPF object with its actual exported x86 object. That hardware reproduction does not replay Source, re-export, relink AOT or retry the complete runtime cohort. A subsequent controlled weak-import execution below uses small synthetic source inputs through the existing production compiler and exporter, without replaying rung Source.
 
 ## Results
 
@@ -25,6 +25,21 @@ The existing ELF reader compares the original packaged BPF object with its actua
 | Final AOT instructions | Core entry-table guards test zero values instead of final symbol addresses | `results/link-l1-current51-debug/text-location.asm`, core branch at `0xffffffff814d0179` |
 
 The BPF input is `/var/tmp/VERIFIER-rung1-current/prepared/0_10056/program.o`. The actual export is `VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-000/objects/entry-66-0.o`, selected by the complete manifest. Its weak symbols are unresolved while loading in the original native build. The existing libbpf extern relocation path substitutes zero for unresolved weak symbols; that path supplies no symbolic source identity to JIT export. The final AOT link later defines the entry tables, but these exported zero guards no longer have relocations to bind to them.
+
+## Same-object final-link execution
+
+The existing `test_optional_native_import_keeps_null_guard` now has an uncommitted extension that exports each control once while its weak import is absent. It executes that object first without a definition, then links that same object with a strong definition. The global definition holds 99; the function-address guard selects 23 when a definition exists. Native execution uses the same final-link definition. No re-export against the definition is allowed to hide the first export's lost relocation.
+
+The real Native49 guest uses the existing qualified GCC exporter and production v6 backend from the regular-file global-types compiler profile. Exact environment, serialized command and pending test patch are retained in `results/link-weak-final-definition/`. Every guest has 2048 MiB; the full component catalog remains stopped. The test changes no production compiler, kernel or runtime code, and adds no collected test item.
+
+| Control | Native result | Exported-body result |
+|---|---|---|
+| Absent weak global | Pass: returns 17 | Pass: returns 17 |
+| Same global export, definition supplied at final link | Pass: returns 99 | Fail: exit 1 |
+| Absent weak function address | Pass: returns 17 | Pass: returns 17 |
+| Same function-address export, definition supplied at final link | Pass: selects 23 | Fail: exit 1 |
+
+The complete focused command exits 1 in 40.1095 seconds. `execution-results.json`, `check.log`, `check.rc`, `check-status.json` and the individual compressed guest outputs retain the actual failures. This is a generic executable reproduction of the weak-import export class, not a repaired function check. The pending test extension stays uncommitted for COMPILER to qualify with the shared repair; the old absent-only behavior still passes.
 
 ## Limits and conclusion
 
