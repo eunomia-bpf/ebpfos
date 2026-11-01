@@ -28,6 +28,15 @@ preparation remain reusable. No repaired B verdict is claimed.
 | Packaged high-register input, retained Native49 backend | Pass, exit 0 | 0.0220 s | `results/test-20261101T033201Z/retained-command.json` |
 | Same input, proposed frame backend | Fail, exit 8 | 0.0185 s | `results/test-20261101T033201Z/frame-candidate-output.log` |
 
+The next uncommitted `transfer-frame-v2` candidate fails the same packaged
+input with a different diagnostic: high-byte transfers use `%r14` memory
+addressing, requiring a REX prefix that `%ah/%bh/%ch/%dh` cannot encode.
+The existing native-sequence test reproduces this after production packaging;
+the align2/8/32 local-frame test passes. Raw commands and diagnostics are in
+`results/test-20261101T033812Z/`. The exact producer is retained at
+`/workspaces/TEST-inputs/frame-transfer-20261101T033812Z`. COMPILER received
+this follow-up; it is not attributed to a new committed change or to KVM.
+
 These focused host diagnostics support repair selection only. They leave the
 completed matching rung 1 A pass and actual KVM B failure unchanged.
 

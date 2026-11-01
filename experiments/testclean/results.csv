@@ -137,3 +137,5 @@ test-20261101T032527Z,atomic backend publication focused unit,pass,0.4071,result
 test-20261101T033201Z,init-frame and source-section preparation controls,pass,1.6140,results/test-20261101T033201Z/host.xml,Host only; tested fb62f2689c
 test-20261101T033201Z,packaged high-register retained Native49 backend,pass,0.0220,results/test-20261101T033201Z/retained-command.json,Host only; backend exit0
 test-20261101T033201Z,packaged high-register proposed frame backend,fail,0.0185,results/test-20261101T033201Z/frame-candidate-output.log,ASM; candidate63ca; unavailable registers; exit8; no repaired B run
+test-20261101T033812Z,packaged high-register uncommitted transfer-frame-v2,fail,0.0102,results/test-20261101T033812Z/typed-high.log,ASM; invalid high-byte REX addressing; backend exit8; no KVM
+test-20261101T033812Z,existing packaged-native-sequence and local-frame tests,fail,0.6664,results/test-20261101T033812Z/host.xml,Packaged native sequence fails high-byte REX addressing; local-frame alignment control passes; uncommitted candidate
