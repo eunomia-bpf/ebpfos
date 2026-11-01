@@ -109,6 +109,35 @@ def test_source_components_transaction(tmp_path):
     assert any(line.split()==['U', 'native'] for line in symbols.splitlines())
     undefined = subprocess.check_output(['llvm-nm-18', '--undefined-only', entries[1]['object']], text=True)
     assert [line.split()[-1] for line in undefined.splitlines()] == ['native']
+    # Retained compiler products enter the same component packaging path.
+    # The source extractor and lowering command must not run again.
+    lowered = tmp_path/'lowered.bc'
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(lower), '-passes=p-x86-lower,verify',
+                    ir, '-o', lowered], check=True)
+    units = tmp_path/'units.tsv'
+    rows = ['function\tunit\n']
+    for name in ('native', 'entry', 'holder'):
+        unit = tmp_path/(name+'.bc')
+        subprocess.run(['llvm-extract-18', '--func='+name, lowered, '-o', unit], check=True)
+        rows.append(name+'\t'+str(unit)+'\n')
+    units.write_text(''.join(rows))
+    cached = tmp_path/'retained'
+    options = dict(units=units, linker=build('component_link/link.cpp'),
+                   extractor=tmp_path/'must-not-run', lowering=[str(tmp_path/'must-not-run')],
+                   driver=build('whole_kernel/batch_driver.cpp'),
+                   packager=build('component_link/native_component.cpp'), codegen='llc-18')
+    retained, native = compile_components(Components(dict(components=components)), None, cached, **options)
+    assert not native and [e['target'] for e in retained] == ['native', 'entry', 'holder']
+    assert retained[2]['members'] == ['holder', 'native']
+    assert not (cached/'extract.json').exists()
+    assert (cached/'component-2/compose.log').is_file()
+    assert not (cached/'component-2/lower.log').exists()
+    symbols = subprocess.check_output(['llvm-nm-18', retained[2]['object']], text=True)
+    assert any(line.split()[-2:] == ['T', 'native'] for line in symbols.splitlines())
+    units.write_text(''.join(rows[:-1]))
+    with pytest.raises(PipelineBug, match='compose: pipeline bug'):
+        compile_components(Components(dict(components=components)), None, tmp_path/'missing-unit', **options)
+    assert not (tmp_path/'missing-unit/image.tsv').exists()
 
 
 def test_source_section_prefix_stays_in_bpf_text(tmp_path):
@@ -461,11 +490,20 @@ def test_each_load_root_keeps_its_exact_source_callable(tmp_path,renamed):
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',source,'-o',ir],check=True)
     component=dict(id='operations:callbacks',members=names,
                    entry_points=names,entry_bindings=[])
+    intake = {}
+    if renamed:
+        rows = ['function\tunit\n']
+        for name in names:
+            unit = tmp_path/(name+'.bc')
+            subprocess.run(['llvm-extract-18', '--func='+name, ir, '-o', unit], check=True)
+            rows.append(name+'\t'+str(unit)+'\n')
+        units = tmp_path/'units.tsv';units.write_text(''.join(rows))
+        intake = dict(units=units, linker=build('component_link/link.cpp'))
     entries,native=compile_components(Components(dict(components=[component])),ir,tmp_path/'image',
         extractor=build('whole_kernel/trusted_component.cpp'),
         lowering=['opt-18','-passes=verify','{input}','-o','{output}'],
         storage=['opt-18','-passes=verify','{input}','-o','{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18')
+        driver=build('whole_kernel/batch_driver.cpp'),packager=build('component_link/native_component.cpp'), codegen='llc-18', **intake)
     assert not native and {e['target'] for e in entries}==set(names)
     check=tmp_path/'check.c'
     check.write_text(r'''#include <bpf/btf.h>

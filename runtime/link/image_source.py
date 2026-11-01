@@ -20,10 +20,10 @@ def compilation_entries(component):
     return component['entry_points'] or [component.get('root_function', component['members'][0])]
 
 
-def compile_components(catalog, source, out, *, extractor, lowering, storage,
+def compile_components(catalog, source, out, *, extractor=None, lowering=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
-                       jobs=1, changed_members=None):
+                       jobs=1, changed_members=None, units=None, linker=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -36,6 +36,11 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
     including local allocations and source declarations absent in detached BTF.
     ``changed_members`` selects every component holding those source members.
     An update requires all holders to compile before its one L1 transaction.
+    ``units`` is the shared component linker's function/unit TSV of retained
+    per-root compiler products. With ``linker``, it replaces original-source
+    extraction and lowering; storage binding and publication stay shared.
+    Supply lowered products before native import packaging, so member calls
+    are still source calls rather than deliberately bound native imports.
     """
     if native_image is not None:
         environment = {**(environment or {}),
@@ -56,22 +61,29 @@ def compile_components(catalog, source, out, *, extractor, lowering, storage,
         return _compile_components(catalog, source, out, Path(work), extractor=extractor,
             lowering=lowering, storage=storage, driver=driver, packager=packager,
             codegen=codegen, environment=environment, target_resolver=target_resolver,
-            image_btf=image_btf, jobs=jobs, require_all=changed_members is not None)
+            image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
+            units=units, linker=linker)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
-                        driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all):
+                        driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
+                        units, linker):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
-    source = Path(source).resolve(strict=True)
     description = out/'catalog.json'
     description.write_text(json.dumps(catalog.catalog)+'\n')
-    extraction = [str(extractor), '--catalog', str(source), str(description), str(work)]
-    run(out, 'extract', extraction, environment=environment)
-    with stage(out, 'extract-status'):
-        shutil.copyfile(work/'source-status.json', out/'source-status.json')
-        extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
+    if units is None:
+        source = Path(source).resolve(strict=True)
+        extraction = [str(extractor), '--catalog', str(source), str(description), str(work)]
+        run(out, 'extract', extraction, environment=environment)
+        with stage(out, 'extract-status'):
+            shutil.copyfile(work/'source-status.json', out/'source-status.json')
+            extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
+    else:
+        units = Path(units).resolve(strict=True)
+        if linker is None:
+            raise ValueError('retained units require the shared component linker')
     def compile_component(item):
         with stage(out/f'component-{item[0]}', 'compile'):
             return compile_one(item)
@@ -81,17 +93,28 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
         members = component['members']
         directory = out/f'component-{ordinal}'
         directory.mkdir(exist_ok=True)
-        with stage(directory, 'extract'):
-            if extracted_status[ordinal]:
-                raise RuntimeError(f'source extraction failed: {extracted_status[ordinal]}; see {out}/extract.log')
+        if units is None:
+            with stage(directory, 'extract'):
+                if extracted_status[ordinal]:
+                    raise RuntimeError(f'source extraction failed: {extracted_status[ordinal]}; see {out}/extract.log')
         description = directory/'component.json'
         description.write_text(json.dumps(component)+'\n')
         scratch = work/f'component-{ordinal}'
+        scratch.mkdir(exist_ok=True)
         extracted, lowered, bound = (scratch/(n+'.bc') for n in ('source', 'lowered', 'bound'))
-        commands = [
-            ('lower', [str(arg).replace('{input}', str(extracted)).replace('{output}', str(lowered)) for arg in lowering]),
-            ('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]),
-        ]
+        names = compilation_entries(component)
+        if units is None:
+            commands = [('lower', [str(arg).replace('{input}', str(extracted)).replace('{output}', str(lowered)) for arg in lowering])]
+        else:
+            member_list = scratch/'members.txt'
+            member_list.write_text(''.join(name+'\n' for name in members))
+            commands = [('compose', [str(linker), '--units', str(units), '--compiled-units',
+                '--members', str(member_list), '--out', str(lowered), '--graph', str(scratch/'calls.tsv'),
+                *[arg for name in names for arg in ('--entry', name)]])]
+        if storage:
+            commands.append(('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]))
+        else:
+            bound = lowered
         compiled, refusal = [], None
         try:
             for step, command in commands:
@@ -100,7 +123,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             # Boot-only or fully private groups still have their real bodies;
             # make those reachable for compilation and let target resolution
             # and the actual loader decide any later publication attempt.
-            names = compilation_entries(component)
             compilation = {**component, 'entry_points': names}
             roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=compilation)
                      for name in names]
@@ -170,12 +192,12 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,
-                        help='source_ir, catalog, extractor, lowering/storage command arrays, driver, packager, optional codegen/environment/jobs')
+                        help='catalog, driver, packager; source_ir/extractor/lowering or retained units/linker; optional storage/codegen/environment/jobs')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     catalog = Components.open(config.pop('catalog'))
-    source = config.pop('source_ir')
+    source = config.pop('source_ir', None)
     compile_components(catalog, source, args.out, **config)
 
 

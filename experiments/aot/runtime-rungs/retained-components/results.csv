@@ -1,0 +1,6 @@
+check,result,seconds,evidence
+host,pass,64.15938756708056,results/link-rung1-retained-components/host-status.json
+kvm-cache-members,pass,18.228016613982618,results/link-rung1-retained-components/kvm-cache-members-status.json
+kvm,fail-before-publication,11.91229060664773,results/link-rung1-retained-components/kvm-status.json
+kvm-current,fail-before-publication,12.880732484161854,results/link-rung1-retained-components/kvm-current-status.json
+kvm-matching,fail-before-publication,12.43150850571692,results/link-rung1-retained-components/kvm-matching-status.json

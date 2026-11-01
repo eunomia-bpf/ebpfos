@@ -854,19 +854,24 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     if not supplied or not codegen:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
     from tests.toolchain import build
-    from tools.aot.census import prepare as prepare_census
     from tools.aot.test_census import prepare_retained_source_provider
-    native, _, prepared = prepare_retained_source_provider(tmp_path, private=True)
-    providers = tmp_path/'providers.json'
-    providers.write_text(json.dumps({'helper':str(prepared/'7/load.bc')}))
-    prepare_census(tmp_path/'census', native, prepared, build('../aot/census_unit.cpp'),
-                   codegen, reuse_prepared=prepared, providers=providers,
-                   native_symbols=tmp_path/'native-functions.txt', reemit_codegen=True)
+    from runtime.link.components import Components
+    from runtime.link.image_source import compile_components
+    native, _, _ = prepare_retained_source_provider(tmp_path, private=True)
+    units = tmp_path/'units.tsv'
+    units.write_text('function\tunit\nroot\t'+str(tmp_path/'census/7/lowered.bc')+
+                     '\nhelper\t'+str(tmp_path/'helper.bc')+'\n')
+    component = dict(id='function:root', members=['root', 'helper'], entry_points=['root'],
+                     entry_bindings=[dict(function='root', target='root')])
+    entries, exceptions = compile_components(Components(dict(components=[component])), None,
+        tmp_path/'component', units=units, linker=build('component_link/link.cpp'),
+        driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'),
+        codegen=codegen)
+    assert not exceptions and [e['target'] for e in entries] == ['root']
     output = request.config.getoption('--guest-results')/'guest-import-closure'
     output.mkdir(parents=True, exist_ok=True)
     kernel = request.config.getoption('--kernel-image')
-    exports = export_fixture(tmp_path, output, kernel, supplied, native,
-                              json.loads((prepared/'entries.json').read_text()))
+    exports = export_fixture(tmp_path, output, kernel, supplied, native, entries)
     assert any(e['function'] == 'helper' for e in exports)
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)

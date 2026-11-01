@@ -1,0 +1,9 @@
+{
+  "question": "Use retained per-root compiler products in the existing runtime component compiler, preserving private members and holder entry bindings without Source extraction/lowering replay.",
+  "intake": "Existing component_link/link.cpp --units --compiled-units TSV schema",
+  "runtime": "runtime/link/image_source.py:compile_components",
+  "commands": "results/link-rung1-retained-components/host-input-command.json and results/link-rung1-retained-components/kvm-cache-members-input-command.json",
+  "identities": "results/link-rung1-retained-components/cache-member-inputs.json",
+  "guest_memory_mib": 2048,
+  "scope": "Retained component intake, emitted membership, real load/export and native/linked execution. Full-cohort L1 publication remains failed."
+}
