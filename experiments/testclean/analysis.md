@@ -188,7 +188,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 | AOT boot per rung | **Pass for rung 1, native #49 / AOT #51; higher rungs pending** | Existing production builder consumes final full-export-line-info manifest, links0 and boots both workload arms0. BusyBox, console and block outputs match. Raw `results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/`. No network exercise in minimal configuration. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Full Native9 attempt fails before publication; earlier finite controls pass** | The full native-image transaction loads bodies but cannot publish private target `entry_prepare` (-2). No linked workload/restoration occurs. LINK b080b29af7 separately passes private-call holder closure in host and Native49 KVM compiled export/link/execution; full holder-publication integration remains open. Raw `results/link-rung1-cursor-runtime/` and `results/link-rung1-private-imports/`. Earlier scoped continuing-worker controls remain finite passes. |
-| Live replacement and rollback | **Pass**, continuing worker sees the selected version and rollback | The worker joins the selected cgroup in view modes; per-phase entry bytes prove it sees original, replacement and restored entries. Every recorded result and BusyBox/virtio output matches on the native and AOT paths. `results/test-20261031T223554Z/live/`. |
+| Live replacement and rollback | **Current AOT51 diagnostic fails before publication; earlier finite controls pass** | The matching `test_source_live_replace[aot-entry]` retry returns image-link ENOENT (-2), so replacement and rollback do not occur. LINK owns the unresolved diagnosis. Retained-unit component composition separately passes compiled export/link/native execution; it does not establish live publication/restoration. Raw `results/link-rung1-retained-components/`. Earlier scoped continuing-worker results remain bounded passes. |
 | Per-scope versions | **Pass**, original AOT workload component and verified changed version | The stronger test requires original `ovl_fsync` in linked AOT entry records. On the final component-AOT image, two containers share lower-file pages, select independent versions, keep reading through switches/rollback, and retire BPF programs, links and maps. `results/test-20261031T200702Z/scope-aot/`. |
 | Performance baseline | **Pass**, times recorded without a threshold | The identical syscall workload runs on SECTION's retained native/AOT pair with matching functional output. `aot/performance/timings.csv`. |
 
@@ -234,6 +234,20 @@ publication or restoration. TEST retains those actual runs centrally at
 another guest. The earlier finite live/holder controls remain separate.
 Network A/B2 continues with its own matching inputs and unchanged producer.
 
+LINK's retained-unit component intake `fab014f114` passes its existing
+host controls in 64.1594s and Native49 KVM component export/link/linked
+execution in 18.2280s, without replaying Source extraction or lowering.
+The needed current-image replacement check still fails: matching AOT51
+`test_source_live_replace[aot-entry]` exits1 in 12.4315s before publication,
+with `image-link: No such file or directory (-2)`. Its cause is unresolved;
+no breaking commit or previously passing matched AOT51 baseline is asserted.
+The earlier freed-init-text explanation was disproved. Raw receipts are
+`results/link-rung1-retained-components/`; central `20261101T061648Z.{log,rc}`
+retains the latest function failure. Neither the focused component pass nor
+the failed publication proves replacement or restoration. Older LIVEAOT
+fixture incompatibility is a separate diagnostic, not a new regression.
+The passing rung1 A/B and active network A/B2 remain separate.
+
 **Limits.** The verifier test is a representative compiler/verifier execution
 control, not verification of each configured image. Runtime/live checks cover
 the supplied source bodies, not every Linux definition. The per-scope mapping
@@ -250,8 +264,9 @@ Rung 1 now completes A and B: the complete v6 production export passes,
 and the resulting AOT #51 image boots with the configured BusyBox, console
 and block output matching native #49. This finite workload result establishes
 neither all kernel paths nor networking in the minimal configuration.
-Full Native9 runtime publication remains incomplete and LINK-owned; its
-focused private-call closure pass does not establish full restoration.
+Full Native9 runtime publication and current AOT51 replacement remain
+incomplete and LINK-owned. Focused private-call/retained-component execution
+passes do not establish either full restoration or live replacement.
 Rung 2 is the next priority, using its own matching inputs and the same
 production UNITS/cache and A/B checks. No higher-rung result is inferred. The earlier interrupted TEST attempt remains
 retained with actual exit unknown and assigned infrastructure status 125.
