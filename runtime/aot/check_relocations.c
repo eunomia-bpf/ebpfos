@@ -19,17 +19,29 @@ static int live_result(int fd, uint32_t expected)
 	return !bpf_prog_test_run_opts(fd, &run) && run.retval == expected;
 }
 
-/* A singleton program still needs the stock subprogram address fixup. No
- * native context or trusted flag is supplied to this ordinary socket entry. */
-static int self_reference_export(void)
+/* Singleton address/call operands need stock subprogram fixups. Ordinary
+ * verification must reject the cycles before the explicit source-trusted retry. */
+static int self_reference_export(bool recursive)
 {
  struct btf *types = btf__new_empty();
  struct bpf_func_info function = {};
- struct bpf_insn body[] = {
+ struct bpf_insn address_body[] = {
   {.code=BPF_LD|BPF_IMM|BPF_DW,.dst_reg=BPF_REG_1,.src_reg=BPF_PSEUDO_FUNC,.imm=-1}, {},
   {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=7},
   {.code=BPF_JMP|BPF_EXIT},
  };
+ struct bpf_insn call_body[] = {
+  {.code=BPF_JMP|BPF_JEQ|BPF_K,.dst_reg=BPF_REG_1,.off=2},
+  {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_1},
+  {.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_CALL,.imm=-3},
+  {.code=BPF_ALU64|BPF_MOV|BPF_K,.dst_reg=BPF_REG_0,.imm=7},
+  {.code=BPF_JMP|BPF_EXIT},
+ };
+ const struct bpf_insn *body = recursive ? call_body : address_body;
+ size_t count = recursive ? sizeof(call_body)/sizeof(call_body[0]) : sizeof(address_body)/sizeof(address_body[0]);
+ const char *name = recursive ? "self_call" : "self_reference";
+ const char *label = recursive ? "self-call" : "self-reference";
+ char path[128];
  char log[65536] = {};
  struct bpf_prog_load_opts options = {.sz=sizeof(options),
   .func_info=&function,.func_info_cnt=1,.func_info_rec_size=sizeof(function),
@@ -40,27 +52,28 @@ static int self_reference_export(void)
  if (libbpf_get_error(types)) return 1;
  value = btf__add_int(types,"int",4,BTF_INT_SIGNED);
  prototype = value > 0 ? btf__add_func_proto(types,value) : -1;
- function.type_id = prototype > 0 ? btf__add_func(types,"self_reference",BTF_FUNC_STATIC,prototype) : 0;
+ function.type_id = prototype > 0 ? btf__add_func(types,name,BTF_FUNC_STATIC,prototype) : 0;
  if (!function.type_id || (int)function.type_id < 0 || btf__load_into_kernel(types)) goto out;
  options.prog_btf_fd = btf__fd(types);
- fd = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER,"self_reference","GPL",body,
-                    sizeof(body)/sizeof(body[0]),&options);
+ fd = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER,name,"GPL",body,count,&options);
  /* A function-address cycle retains the stock normal-verifier rejection.
   * Source-trusted export must still resolve the address through the JIT. */
- records = fopen("/output/self-reference-normal.log","w");
+ snprintf(path,sizeof(path),"/output/%s-normal.log",label);
+ records = fopen(path,"w");
  if (records) {fprintf(records,"load_rc=%d\n%s",fd,log);fclose(records);}
- if (fd != -E2BIG) {if (fd >= 0) close(fd);goto out;}
+ if (fd != (recursive ? -EINVAL : -E2BIG)) {if (fd >= 0) close(fd);goto out;}
  options.prog_flags = BPF_F_TRUSTED_KERNEL | BPF_F_EBPFOS_COMPONENT;
  options.trusted_stack_sizes = &stack_size;
  options.trusted_stack_size_cnt = 1;
  memset(log,0,sizeof(log));
- fd = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER,"self_reference","GPL",body,
-                    sizeof(body)/sizeof(body[0]),&options);
- if (fd < 0) {fprintf(stderr,"self-reference load: %d\n%s",fd,log);goto out;}
- records = fopen("/output/self-reference.csv","w");
+ fd = bpf_prog_load(BPF_PROG_TYPE_SOCKET_FILTER,name,"GPL",body,count,&options);
+ if (fd < 0) {fprintf(stderr,"%s load: %d\n%s",label,fd,log);goto out;}
+ snprintf(path,sizeof(path),"/output/%s.csv",label);
+ records = fopen(path,"w");
  if (records) {
   fprintf(records,"program,index,function,tier,error,file,bytes,jit_error\n");
-  result = !live_result(fd,7) || aot_export_fd(fd,"self-reference","/output",records);
+  result = !recursive && !live_result(fd,7);
+  if (!result) result = aot_export_fd(fd,label,"/output",records);
   if (!result) result = !live_result(fd,7);
   fclose(records);
  }
@@ -210,5 +223,5 @@ int main(int argc, char **argv)
 		refused, before, after);
 	fclose(file);
 	bpf_object__close(object);btf__free(native);
-	return refused && before && after && !self_reference_export() ? 0 : 1;
+	return refused && before && after && !self_reference_export(false) && !self_reference_export(true) ? 0 : 1;
 }

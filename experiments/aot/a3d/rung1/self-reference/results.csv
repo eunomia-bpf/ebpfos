@@ -3,3 +3,8 @@ host focused guards,pass,4.64,results/verifier-rung1-self-unit.log
 baseline source-trusted singleton export,ENOENT,8.59,results/verifier-rung1-self-before-frames.log
 configured final AOT KVM,pass,7.26,results/verifier-rung1-self-final-configured.log
 retained rung1 do_restart_poll load and export,pass,,results/verifier-rung1-self/actual-source-final/run/
+actual frozen rung1 recursive export,success with incorrect helper call,,results/test-image-function-rerun/aot/compile-01-minimal/verification-kvm/batch-006/run/objects/entry-589-0.o.gz
+singleton call baseline #47,wrong helper relocation; no recursive execution,10.89,results/verifier-rung1-self-recursive-before-valid.log
+recursive call host guards,pass,19.43,results/verifier-rung1-self-recursive-unit.log
+recursive call final KVM #48,pass,8.76,results/verifier-rung1-self-recursive-final-guards.log
+actual frozen source on newer cohort,unresolved private symbol before verification,,results/verifier-rung1-self-recursive-actual.log

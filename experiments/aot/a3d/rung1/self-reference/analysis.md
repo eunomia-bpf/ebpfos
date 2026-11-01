@@ -1,4 +1,4 @@
-# Singleton function-address fixups in rung 1
+# Singleton function-address and call fixups in rung 1
 
 Question: can an entry which takes its own address be loaded and exported by the upstream JIT without replacing that address with a relative BPF instruction index?
 
@@ -35,3 +35,25 @@ Raw output is under `results/verifier-rung1-self/`; command/build/test logs use 
 The JIT now resolves a sole entry's function address through its existing fixup path, and the retained rung-1 failing body exports in a focused real KVM run. Safety verification still rejects the unsupported callback cycle and the actual source body; the source-trusted tier retains its stated source/compiler premise. No verifier check is loosened.
 
 The complete matching rung-1 export and native/AOT boot comparison remain unfinished. The original #32 image has not been rebuilt with this fix, and this experiment does not execute `do_restart_poll`, an exported AOT body or a complete rung AOT image. IMAGE/TEST must consume the repair in the matching rung-1 inputs before proceeding up the ladder. Unfinished pointer-record ABI and planner review work remains deferred to the operator's rung-load/boot priority.
+
+## Direct recursive calls (2026-11-01)
+
+The same rung-1 export also silently mis-emitted direct recursion. The retained `__release_child_resources` body in `batch-006/run/objects/entry-589-0.o.gz` reports export error 0, but the recursive call at its text offset 0x44 has `R_X86_64_PLT32 bpf_jit_alloc_exec_limit+4`. Its source calls `__release_child_resources(tmp)` at that point. The relative BPF call operand had reached native address lookup without the singleton subprogram fixup, so it became an unrelated helper address. This is a real call-boundary error even though loading and export returned success. The bad source body was never executed.
+
+The shortcut now recognizes both `BPF_PSEUDO_FUNC` and `BPF_PSEUDO_CALL`. Both use the existing stock split/index/final-address path; ordinary Native calls and programs without either operand retain their existing path. No verifier permission, recursive-call allowance, limit, call adapter or host relocation repair is added.
+
+The same AOT KVM test now exercises a direct self-call as well as the self-address load. Ordinary verification still rejects direct recursion with -22; the privileged source-trusted control receives an explicit zero-byte frame. The control's inner call gets a null argument and immediately returns, so its execution is finite. The valid baseline exports only this call control: it returns error 0 but relocates to `bpf_jit_supports_far_kfunc_call+9`, rather than `self_call-4`. The Python ELF assertion rejects it before any bad recursive body executes. An initial baseline attempt stopped at its expected-error mismatch (-22 for direct recursion versus -7 for the address cycle); that is not the causal counterexample.
+
+The repaired kernel is `2145f9d7f175faab45921609747a2d2a9bf5f246`, Linux 7.1.8+ #48, with the same declared Native encoder and sole build directory. The final controller retains the original self-address live-before/live-after assertions and additionally executes the bounded recursive control after export. Its relocation must be `R_X86_64_PLT32 self_call-4`; the old literal-address, native-data, symbolic-value refusal, context and configured return-tail controls remain.
+
+| Recursive-call check | Result | Raw evidence |
+|---|---|---|
+| Actual frozen rung-1 source export on #32 | Incorrect helper call despite export 0 | Original batch-006 entry-589 object; retained before-export.o |
+| Isolated source-trusted control on #47 | Incorrect helper relocation; ELF assertion fails, no recursive execution | recursive-before-valid log/guest |
+| Focused host guards | Pass, 19.43 s | recursive-unit.log |
+| Corrected KVM control on #48 | Self-call relocation and bounded execution pass, 8.76 s | recursive-final-guards log/guest |
+| Reusing the actual frozen source object on #48 | Setup fails at unresolved private `.str.16.3621`, before source verification/JIT/execution | recursive-actual log/guest |
+
+The actual prepared BPF object, frame table, source plan and original bad AOT object are retained under `build/rung1-self-inputs/recursive`; config.json records their hashes. The #48 SDK is a different Native cohort from the frozen #32 image, so the unresolved private string must not be rebound to an arbitrary global or counted as another source verifier rejection. The isolated control is the causal regression for this kernel extension; the original #32 source object establishes its relevance to the pending rung boot. The earlier native-frame entry changes also bypassed this shortcut for their supported entry class; this extension repairs the remaining singleton path without requiring that class.
+
+Rung 1 is still incomplete. Its matching full export and AOT boot need this call-fixup repair in their matching kernel inputs. Repackaging only a root's function-address operands leaves direct self-calls present, so successful load/export alone does not clear this observed bug. No full-rung, source-body execution or native/AOT equivalence claim is made here. Other ABI/planner work and rung 2 remain deferred.

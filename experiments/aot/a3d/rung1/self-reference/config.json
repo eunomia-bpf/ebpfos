@@ -10,5 +10,19 @@
   "unit_command": "python -m pytest -q tools/aot/test_export.py::test_export_errors_raise_recorded_pipeline_bugs tools/aot/test_export.py::test_actual_jit_export_refusal_keeps_the_native_body runtime/tests/test_native_sequence_format.py::test_native_entry_context_keeps_trust_and_helper_restrictions",
   "kvm_test": "runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export",
   "source_object_sha256": "c5183edb77953646381c7e4bffc94824a59769f56638ddd222a104a82b5f3fa8",
-  "cache": "Reused IMAGE/UNITS retained program.o and compiler frame metadata; no unit extraction or compilation replay."
+  "cache": "Reused IMAGE/UNITS retained program.o and compiler frame metadata; no unit extraction or compilation replay.",
+  "recursive_repair": {
+    "kernel_commit": "2145f9d7f175faab45921609747a2d2a9bf5f246",
+    "kernel_version": "Linux 7.1.8+ #48",
+    "kernel_image": "/workspaces/VERIFIER-inputs/build/arch/x86/boot/bzImage",
+    "kernel_image_sha256": "476ff2d76a549d8415c8350948815bf46bac40199a98d4bb9007fd0dbc046459",
+    "original_source_object": "/workspaces/VERIFIER-inputs/build/rung1-self-inputs/recursive/object-12877.o",
+    "original_source_sha256": "0fca14bbf020c477e695cd0baef7b03e896196edf7c7f7b0ee4eb8bbdbe2f3e8",
+    "original_bad_export": "/workspaces/VERIFIER-inputs/build/rung1-self-inputs/recursive/before-export.o",
+    "original_bad_export_sha256": "4f7e7f7b6bedb633148e29925e484aea4d6d875f969e95af947d7bea2b28cea9",
+    "baseline_control": "results/verifier-rung1-self/recursive-before-valid/",
+    "final_control": "results/verifier-rung1-self/recursive-final-guards/",
+    "actual_new_cohort_setup_failure": "results/verifier-rung1-self/recursive-actual/",
+    "limits": "No frozen source body execution; matching rung-1 kernel/export/boot repair remains necessary."
+  }
 }
