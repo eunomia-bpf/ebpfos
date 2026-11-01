@@ -75,3 +75,7 @@ image-native-binding-full-packages,prepare,pass: all retained load inputs re-emi
 image-native-binding-full-pools,prepare,pass: complete refreshed constants and same-image bindings; whole-source JIT export active,results/measure-supplied-minimal-matched-20261030/01-minimal-pools-status.json
 image-current-exporter,unit,pass: explicit exporter build order and existing trusted source-context handling,results/rung1-minimal/current-exporter-stage-unit.log
 image-current-exporter,KVM,pass: original rejected source input JITs and exports with rebuilt production loader; full-rung boot pending,results/rung1-minimal/current-exporter-stage-context-kvm
+rung1-matching-full-source-compiler,compiler,pass,results/test-image-function-rerun/aot/compile-01-minimal/0-status.json
+rung1-matching-full-source-prepare,prepare,pass,results/test-image-function-rerun/aot/compile-01-minimal/1-status.json
+rung1-matching-full-source-binding,binding,pass,results/test-image-function-rerun/aot/compile-01-minimal/3-status.json
+rung1-matching-full-source-KVM,KVM,failed after successful load: ENOENT; no native exception or completed image,results/test-image-function-rerun/aot/compile-01-minimal/4-status.json

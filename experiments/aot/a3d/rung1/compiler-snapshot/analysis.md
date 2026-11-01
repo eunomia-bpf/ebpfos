@@ -260,6 +260,10 @@ accounting remain in the retirement receipt.
 | Repaired actual extractor snapshot | Dependency scan and frozen helper build pass | `results/rung1-minimal/lazy-extractor-dependencies-status.json`, `lazy-extractor-producer-build-durable.log` |
 | Frozen lazy alias extractor | Existing mode/contract/product controls pass | `results/rung1-minimal/lazy-extractor-producer-unit.log` |
 | Frozen extractor KVM integration | Ordinary verification and reconstructed split-product/native comparison pass | `results/rung1-minimal/lazy-extractor-producer-sdk-kvm`, `lazy-extractor-producer-sdk-kvm.log` |
+| Intermediate self-address packager | Existing structural block-address unit fails before export | `results/rung1-minimal/packager-entry-integration/candidate-unit.log` |
+| Final self-address packager | Existing address, alias, structural-use and literal-name unit passes with the pinned producer | `results/rung1-minimal/packager-entry-integration/ready-unit.log` |
+| Production A/B command orchestration | Fresh compilation/build output consumption passes | `results/rung1-minimal/packager-entry-integration/orchestration-unit.log` |
+| Retained failing-source export | Existing matching KVM verdicts reused successfully; no new guest | `results/rung1-minimal/packager-entry-integration/source-export-status.json` |
 | Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
@@ -271,6 +275,33 @@ stdout and stderr. The image and BTF are frozen separately from the earlier
 controls; the companion bodies retain their original producer. This extends
 the focused validation to the first C entry, while the complete configured
 source image remains pending.
+
+The complete matching rung source compilation and preparation subsequently
+finished, but actual KVM export exposed self-function addresses represented
+as local BPF function references. COMPILER's
+[original-entry address repair](../../../../p-compiler/native-self-addresses/analysis.md)
+preserves their original native symbols and passes actual retained source
+load/export on the unchanged native32 guest. IMAGE now pins the final
+`43df0040b1` packager separately from the source compiler and selects it in
+every production rung's census command. The source command remains the UNITS
+compiler with its shared cache; its completed outputs are reused.
+
+The initial full preparation continuation used an intermediate candidate.
+The existing focused address unit then showed that candidate producing
+invalid block-address bitcode, while the final committed producer preserves
+structural function operands and literal definition names. IMAGE stopped only
+that incomplete packaging attempt, retained its raw interruption, and started
+normal all-body census preparation with the final producer. The original
+prepared tree was archived completely and its gzip integrity check passed
+before this producer change. No original compilation result is reassigned.
+
+The current pinned producer passes that existing unit, and the production
+A/B orchestration unit passes. The actual retained failing-source export
+command also succeeds using the existing shared matching KVM cache. This last
+check starts no new guest; COMPILER's cited raw runs supply the actual load
+and export evidence. The full production repackage, export, image link and
+native/AOT boot sequence remains active under
+`results/rung1-minimal/self-address-repair/`.
 
 ## Limits
 

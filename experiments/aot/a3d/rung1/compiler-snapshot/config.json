@@ -212,5 +212,18 @@
       "command and diagnostic receipts"
     ],
     "scope": "Only old frontend .o/.a/.bc below unused source directories in the sole retained-native Kbuild were removed. Keep SDK/tools, generated headers, arch boot inputs, init and receipts. Shared-volume free-space delta is not attributed to this lane."
+  },
+  "native_self_address_refresh": {
+    "packager": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-ready",
+    "packager_source_revision": "43df0040b1",
+    "packager_sha256": "1a1dea2babaa95bc4ccbd9c6f89f01088563805c721d5521fd11586062a248b8",
+    "source_profile": "Existing completed UNITS source compilation and shared /var/tmp/ebpfos-source-cache; no source recompile",
+    "production_recipe": "experiments/testclean/config.json",
+    "unit_raw": "results/rung1-minimal/packager-entry-integration",
+    "matching_kvm_evidence": "experiments/p-compiler/native-self-addresses/analysis.md",
+    "cached_source_export": "results/rung1-minimal/packager-entry-integration/kvm",
+    "full_continuation": "results/rung1-minimal/self-address-repair",
+    "candidate_interruption": "results/rung1-minimal/self-address-repair-candidate/interruption.json",
+    "scope": "Final committed packager selected for all rung census commands; actual failing-source KVM exports reused from the shared cache; full rung repackage/export/link/boot active, not a completed rung"
   }
 }

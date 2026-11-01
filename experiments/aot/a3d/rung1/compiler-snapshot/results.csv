@@ -55,3 +55,7 @@ frozen extractor unit,pass: eager/lazy/default alias products and contracts,resu
 extractor KVM fixture before,failed before guest: source-only SDK lacks generated helper declarations,results/rung1-minimal/lazy-extractor-producer-kvm.log
 frozen extractor KVM,pass: ordinary verification and split-product/native comparison,results/rung1-minimal/lazy-extractor-producer-sdk-kvm
 unused native frontend retirement,pass: 0.237 GiB uniquely allocated blocks released; evidence retained,results/rung1-minimal/unused-native-frontend-retirement.json
+intermediate self-address candidate,failed structural block-address packaging; IMAGE stopped only its incomplete preparation,results/rung1-minimal/packager-entry-integration/candidate-unit.log
+committed self-address packager,pass existing address/alias/structural-use/literal-name unit with pinned producer,results/rung1-minimal/packager-entry-integration/ready-unit.log
+production A/B command orchestration,pass fresh compilation/build output consumption,results/rung1-minimal/packager-entry-integration/orchestration-unit.log
+matching retained source export,pass using existing successful matching KVM cache; no new guest claim,results/rung1-minimal/packager-entry-integration/source-export-status.json
