@@ -63,9 +63,9 @@ def test_bit_counts_guest(guest_arguments):
     # Include storage and trusted source instruction forms in the byte
     # comparison without executing a synthetic per-CPU address in the guest.
     (work/'forms.c').write_text(r"""
-static volatile unsigned long state = 7;
+static volatile struct source_state { unsigned long value; } state = {7};
 __attribute__((noinline)) unsigned long statics(unsigned long x) {
-    state += x; return state;
+    state.value += x; return state.value;
 }
 __attribute__((noinline)) unsigned long assembly(unsigned long x) {
     asm volatile("addq $3, %0" : "+r"(x) : : "cc"); return x;

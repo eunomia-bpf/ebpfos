@@ -1,0 +1,34 @@
+{
+  "question": "Avoid retaining fresh immutable debug-type graphs for every mapped source global/declaration while preserving extraction bytes and cache inputs.",
+  "actual_source": "/workspaces/IMAGE-inputs/02-network-current-v6/linked-ir.bc",
+  "actual_failed_command": "results/rung2-network/current-v6/function-check/compile-02-network/0-command.json",
+  "actual_failure": "results/rung2-network/current-v6/function-check/compile-02-network/0.log",
+  "resource_snapshots": [
+    "results/rung2-network/current-v6/source-memory-pressure.json",
+    "results/rung2-network/current-v6/source-memory-interruption.json"
+  ],
+  "retained_inputs": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/compiled",
+  "retained_extraction": "/var/tmp/compiler-source-vzlv67hb",
+  "profile": {
+    "profile": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+    "base": "/workspaces/asm-inputs/build/rung2-compiler-v6",
+    "units_sha256": "fdf35a579ffd71244a4d3b3be706e0c8bf1d1013f4c23bce120f638263f5e94f",
+    "backend_unchanged": true,
+    "lowering_and_packager_unchanged": true,
+    "source_command": "results/asm/extractor-global-types/repaired-source-command.json",
+    "scope": "Qualified synthetic/metadata/native-BPF controls; actual full network memory/completion not yet established"
+  },
+  "baseline": "/workspaces/asm-inputs/build/extractor-global-types/units-before",
+  "candidate": "/workspaces/asm-inputs/build/extractor-global-types/units-global-types",
+  "unit_commands": [
+    "results/asm/extractor-global-types/unit-command.json",
+    "results/asm/extractor-global-types/context-command.json",
+    "results/asm/extractor-global-types/frozen-profile-command.json"
+  ],
+  "kvm_command": "results/asm/extractor-global-types-kvm/check-command.json",
+  "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "kernel_version": "Linux7.1.8+Native49",
+  "backend": "/workspaces/asm-inputs/build/native-local-base/bpf-codegen-native-lines-v6",
+  "llvm": "18.1.3",
+  "scope": "Focused controlled memory/byte-identity and real KVM validation; no full matching-network Source recovery yet; IMAGE owns sole warm-cache retry."
+}

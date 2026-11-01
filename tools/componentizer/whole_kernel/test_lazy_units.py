@@ -153,3 +153,30 @@ word data_root(word n) { return data_alias[n & 1]; }
         assert products[0] == products[1], 'alias memory output changed'
         assert peaks[1] < peaks[0], peaks
         print('alias_memory eager_kib='+str(peaks[0])+' lazy_kib='+str(peaks[1]), flush=True)
+
+        # Global debug graphs are reached by the value materializer too, even
+        # when no function signature names their type. Keep all unit bytes
+        # stable while sharing those immutable graphs across extraction.
+        records = work/'global-types.c'
+        records.write_text('typedef unsigned long word;\nstruct record {\n'+
+            ''.join('word field_'+str(i)+';\n' for i in range(2048))+
+            '};\nvolatile struct record source_record;\n'+
+            ''.join('word reader_'+str(i)+'(void){return source_record.field_0 + '+str(i)+';}\n'
+                    for i in range(192)))
+        bitcode = work/'global-types.bc'
+        subprocess.run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', records,
+                        '-o', bitcode], check=True)
+        products, peaks = [], []
+        producers = [args.before.resolve(), tool] if args.before else [tool]
+        for index, producer in enumerate(producers):
+            dest = work/('global-types-'+str(index))
+            measured = subprocess.run([producer, '--input', bitcode, '--out', dest],
+                                     capture_output=True, text=True, check=True)
+            products.append({p.name:p.read_bytes() for p in dest.iterdir()})
+            peaks.append(int(re.search(r'WK_EXTRACT_PEAK_KIB (\d+)', measured.stderr)[1]))
+            for unit in dest.glob('*.bc'):
+                subprocess.run(['opt-18', '-passes=verify', unit, '-disable-output'], check=True)
+        if args.before:
+            assert products[0] == products[1], 'global type contracts or unit bytes changed'
+            assert peaks[1] < peaks[0], peaks
+        print('global_types peak_kib='+str(peaks), flush=True)

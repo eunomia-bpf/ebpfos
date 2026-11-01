@@ -42,6 +42,17 @@ The later actual serializer is [writeUnit in batch_units.cpp](../../tools/compon
 
 ## Notice it early
 
+The [November 1 global-type sharing control](../../experiments/p-compiler/global-type-sharing/analysis.md)
+exposes a second effect of the long-lived source context. Sharing immutable
+types only from cloned functions misses graphs reached later through global
+and native-declaration metadata. Those distinct clones outlive the unit that
+requested them. Extending the existing sharing helper to all mapped source
+objects reduces controlled peak RSS while retaining exact unit bytes and
+source-value remapping. Fresh-context serialization remains necessary for
+stable bytes, but does not reclaim the earlier clones. The matching network
+reader's SIGKILL and OOM event are retained; full recovery is not inferred from
+the controlled memory result or the focused native/BPF KVM pass.
+
 Compare full actual unit bytes and complete LLVM text, then inspect bitcode context tables before concluding every source body changed. Freeze phase metrics before later loads update them. Keep the sample diagnosis separate from all-image attribution and compilation counts separate from stock admission/closure completeness.
 
 ## Related lessons

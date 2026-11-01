@@ -1,0 +1,7 @@
+check,verdict,peak_kib_before,peak_kib_after,seconds,raw
+actual network Source,SIGKILL9; A1; B absent,,,3342.6376,results/rung2-network/current-v6/function-check/compile-02-network/0-status.json
+controlled shared-global extraction,identical unit/manifests; reduced peak,122964,58896,14.538582521490753,results/asm/extractor-global-types/global-memory.json
+existing extraction matrix vs current baseline,PASS,122516,58736,26.973037456162274,results/asm/extractor-global-types/unit-status.json
+existing extraction matrix vs interrupted frozen producer,PASS,122292,58604,26.875611660070717,results/asm/extractor-global-types/frozen-profile-status.json
+source metadata/value context controls,PASS,,,0.4283202914521098,results/asm/extractor-global-types/context-status.json
+typed-global split product native/BPF real KVM,PASS ordinary verifier,,,5.328481747768819,results/asm/extractor-global-types-kvm/check-status.json

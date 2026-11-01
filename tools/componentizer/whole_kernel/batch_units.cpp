@@ -282,12 +282,13 @@ class SharedTypeMetadata {
     return true;
   }
 public:
-  void retain(Function &function, ValueToValueMapTy &mapping) {
+  void retain(GlobalObject &object, ValueToValueMapTy &mapping) {
     SmallVector<Metadata *, 32> pending;
     SmallVector<std::pair<unsigned, MDNode *>, 8> attachments;
-    function.getAllMetadata(attachments);
+    object.getAllMetadata(attachments);
     for (auto &entry:attachments) pending.push_back(entry.second);
-    for (auto &instruction:instructions(function)) {
+    if (auto *function=dyn_cast<Function>(&object))
+    for (auto &instruction:instructions(*function)) {
       attachments.clear();instruction.getAllMetadata(attachments);
       for (auto &entry:attachments) pending.push_back(entry.second);
       for (auto &operand:instruction.operands())
@@ -599,9 +600,11 @@ int main(int argc, char **argv) {
            globalIndex < references.globals.size()) {
       if (declarationIndex < references.nativeDeclarations.size()) {
         auto entry = references.nativeDeclarations[declarationIndex++];
-        if (auto *function = dyn_cast_or_null<Function>(entry.second))
+        if (auto *function = dyn_cast_or_null<Function>(entry.second)) {
+          sharedTypes.retain(*entry.first, mapping);
           ebpfos::native_set::preserveExtractedDeclaration(
               *entry.first, *function, mapping, &references);
+        }
         continue;
       }
       auto *original = references.globals[globalIndex].first;
@@ -612,6 +615,7 @@ int main(int argc, char **argv) {
       if (original->hasInitializer() && !global->hasInitializer())
         global->setInitializer(cast<Constant>(MapValue(original->getInitializer(), mapping, RF_None, nullptr, &references)));
       SmallVector<std::pair<unsigned, MDNode *>, 4> metadata;
+      sharedTypes.retain(*original, mapping);
       original->getAllMetadata(metadata);
       for (auto [kind, node] : metadata)
         global->addMetadata(kind, *MapMetadata(node, mapping, RF_None, nullptr, &references));
