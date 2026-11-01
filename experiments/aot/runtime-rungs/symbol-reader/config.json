@@ -1,0 +1,12 @@
+{
+  "question": "Retain the existing cold BPF symbol reader position safely during complete-image runtime loading",
+  "native_inputs": "/workspaces/link-inputs/symbol-reader-native",
+  "kernel_base": "ba2b57cb0798747280bc38d3e36f8e8dee6642a2",
+  "kernel_change": "kernel/kernel/bpf/core.c",
+  "guest_memory_mib": 2048,
+  "raw": "results/link-rung1-symbol-reader",
+  "host_command": "results/link-rung1-runtime/symbol-reader-unit-retry-command.json",
+  "kvm_command": "results/link-rung1-symbol-reader/kvm-syscall-command.json",
+  "identities": "results/link-rung1-symbol-reader/inputs.json",
+  "scope": "Cold symbol enumeration; no complete runtime publication or rollback claim"
+}

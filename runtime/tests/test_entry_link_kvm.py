@@ -137,6 +137,81 @@ int main(void)
                     '-o',tmp_path/'module-function'],check=True)
     subprocess.run([tmp_path/'module-function'],check=True)
 
+    # The same cold namespace includes JIT symbols. Exercise the actual
+    # reader and removal code, including seeks and a busy writer lock.
+    core = (root/'kernel/kernel/bpf/core.c').read_text()
+    def body(signature):
+        at = core.index(signature)
+        return core[at:core.index('\n}', at)+3]
+    reader = tmp_path/'jit-symbols.c'
+    reader.write_text(r'''
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+#include <linux/list.h>
+#define KSYM_NAME_LEN 128
+#define BPF_SYM_ELF_TYPE 't'
+struct bpf_ksym { struct list_head lnode; unsigned long start; char name[128]; int tnode; };
+static LIST_HEAD(bpf_kallsyms);
+static struct bpf_ksym *bpf_kallsyms_cursor;
+static unsigned int bpf_kallsyms_position;
+static int bpf_lock, bpf_tree, bpf_tree_ops;
+static bool busy, enabled = true, held;
+static unsigned visits;
+static bool bpf_jit_kallsyms_enabled(void) {return enabled;}
+#define rcu_read_lock() ((void)0)
+#define rcu_read_unlock() ((void)0)
+#define spin_trylock_irqsave(lock, flags) ((void)(lock), (flags)=0, busy ? false : (held=true))
+#define spin_unlock_irqrestore(lock, flags) do {(void)(lock);(void)(flags);assert(held);held=false;}while(0)
+#define list_entry_rcu(ptr,type,member) list_entry(ptr,type,member)
+#define list_for_each_entry_from_rcu(pos,head,member) \
+ for (; &pos->member != (head) && (++visits); pos=list_entry(pos->member.next,typeof(*pos),member))
+#define list_del_rcu(node) list_del(node)
+#define latch_tree_erase(node,tree,ops) ((void)(node),(void)(tree),(void)(ops))
+static void strscpy(char *out,const char *in,size_t size) {snprintf(out,size,"%s",in);}
+''' + body('static void __bpf_ksym_del(') + body('int bpf_get_kallsym(') + r'''
+static struct bpf_ksym *append(unsigned long value) {
+ struct bpf_ksym *node=calloc(1,sizeof(*node));assert(node);
+ node->start=value;snprintf(node->name,sizeof(node->name),"symbol_%lu",value);
+ list_add_tail(&node->lnode,&bpf_kallsyms);return node;
+}
+static void expect(unsigned index,unsigned long expected) {
+ unsigned long value=0;char type=0,name[128],wanted[128];
+ assert(!bpf_get_kallsym(index,&value,&type,name));
+ snprintf(wanted,sizeof(wanted),"symbol_%lu",expected);
+ assert(value==expected && type=='t' && !strcmp(name,wanted));
+}
+int main(void) {
+ struct bpf_ksym *nodes[512];
+ unsigned long value=0;char type=0,name[128];
+ assert(bpf_get_kallsym(0,&value,&type,name)==-ERANGE);
+ for(unsigned i=0;i<512;++i)nodes[i]=append(i+1000);
+ visits=0;for(unsigned i=0;i<512;++i)expect(i,i+1000);
+ assert(visits<=1024); /* A sequential read must not restart each search. */
+ expect(7,1007);expect(7,1007);expect(511,1511);
+ struct bpf_ksym *saved=bpf_kallsyms_cursor;
+ busy=true;expect(1,1001);assert(bpf_kallsyms_cursor==saved);busy=false;
+ __bpf_ksym_del(nodes[0]);free(nodes[0]);nodes[0]=NULL;
+ assert(!bpf_kallsyms_cursor);expect(0,1001);expect(510,1511);
+ __bpf_ksym_del(nodes[511]);free(nodes[511]);nodes[511]=NULL;
+ assert(!bpf_kallsyms_cursor);expect(509,1510);
+ struct bpf_ksym *tail=append(9000);expect(510,9000);
+ enabled=false;assert(bpf_get_kallsym(0,&value,&type,name)==-ERANGE);enabled=true;
+ for(unsigned i=1;i<511;++i){__bpf_ksym_del(nodes[i]);free(nodes[i]);}
+ __bpf_ksym_del(tail);free(tail);
+ assert(bpf_get_kallsym(0,&value,&type,name)==-ERANGE);
+ return 0;
+}
+''')
+    subprocess.run(['cc','-O1','-g','-fsanitize=address,undefined',
+                    '-Wall','-Wextra','-Werror','-I'+str(root/'kernel/tools/include'),
+                    reader,'-o',tmp_path/'jit-symbols'],check=True)
+    subprocess.run([tmp_path/'jit-symbols'],check=True)
+
 
 def test_view_text_updates(tmp_path):
     """Exercise the actual mirror loop across page edges and selected regions."""

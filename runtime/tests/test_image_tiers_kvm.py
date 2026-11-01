@@ -104,12 +104,56 @@ def test_empty_aot_export_is_valid_without_a_live_publication(request, tmp_path)
         pytest.skip('set EBPFOS_AOT_EXPORT to the production AOT exporter')
     plan = tmp_path/'image.tsv'
     plan.write_text('')
+    # Read the full namespace while real JIT symbols are live, and again
+    # after their owner closes. Keep this in the existing load/export check.
+    from tests.toolchain import ROOT, libbpf
+    probe = tmp_path/'symbols.bpf.c'
+    probe.write_text('''
+__attribute__((section("syscall"))) int symbol_left(void *ctx) { return 17; }
+__attribute__((section("syscall"))) int symbol_right(void *ctx) { return 29; }
+char LICENSE[] __attribute__((section("license"))) = "GPL";
+''')
+    obj = tmp_path/'symbols.o'
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',probe,'-o',obj],check=True)
+    source = tmp_path/'symbols.c'
+    source.write_text(r'''
+#include <bpf/libbpf.h>
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+static void scan(int live) {
+ char line[1024];int left=0,right=0;
+ FILE *file=fopen("/proc/kallsyms","r");assert(file);
+ while(fgets(line,sizeof(line),file)) {
+  if(!strstr(line,"[bpf]"))continue;
+  left|=strstr(line,"_symbol_left")!=NULL;
+  right|=strstr(line,"_symbol_right")!=NULL;
+ }
+ assert(!ferror(file));fclose(file);
+ if(live)assert(left&&right);
+}
+int main(void) {
+ scan(0);
+ for(unsigned cycle=0;cycle<8;++cycle) {
+  struct bpf_object *object=bpf_object__open_file("/symbols.o",NULL);
+  assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
+  scan(1);scan(1);bpf_object__close(object);scan(0);
+ }
+ puts("symbol_reader_pass");return 0;
+}
+''')
+    library = libbpf()
+    binary = tmp_path/'symbols'
+    subprocess.run(['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
+                    source,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     output = request.config.getoption('--guest-results')
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'),
-          {'image_export': Path(supplied), 'image.tsv': plan},
-          'set -e\n/image_export /image.tsv /output/objects\n', 'empty-export',
+          {'image_export': Path(supplied), 'image.tsv': plan,
+           'symbols': binary, 'symbols.o': obj},
+          'set -e\n/symbols > /output/symbols.stdout\n/image_export /image.tsv /output/objects\n', 'empty-export',
           memory_mib=2048, timeout_seconds=180, retire_staging=True)
     raw = output/'empty-export'
     assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip() == b'0'
+    assert gzip.decompress((raw/'symbols.stdout.gz').read_bytes()).strip() == b'symbol_reader_pass'
     table = gzip.decompress((raw/'objects/objects.csv.gz').read_bytes()).decode()
-    assert table == 'program,index,function,tier,error,file,bytes\n'
+    assert table == 'program,index,function,tier,error,file,bytes,jit_error\n'

@@ -3283,7 +3283,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_default_scope_compiler_kvm.py | [runtime/tests/test_default_scope_compiler_kvm.py](../runtime/tests/test_default_scope_compiler_kvm.py) | The production compiler selects E; native and BPF wait for the same producer. |
 | test_derived_source_obligations.py | [runtime/tests/test_derived_source_obligations.py](../runtime/tests/test_derived_source_obligations.py) | Check source graph, resource and scalar-user derivation, including renamed private writer copies. |
 | test_dynamic_epoch_kvm.py | [runtime/tests/test_dynamic_epoch_kvm.py](../runtime/tests/test_dynamic_epoch_kvm.py) | Dynamic live populations migrate through verified and native callbacks. |
-| test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry transactions and focused symbol/ABI, text ownership and Native code-result lifetime controls using the upstream BTF resolver. |
+| test_entry_link_kvm.py | [runtime/tests/test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) | Real BPF entry transactions and focused symbol/ABI, cold JIT symbol cursor, text ownership and Native code-result lifetime controls using the upstream BTF resolver. |
 | test_enum_epoch_kvm.py | [runtime/tests/test_enum_epoch_kvm.py](../runtime/tests/test_enum_epoch_kvm.py) | BTF enum conversions execute in entry-link epochs, with a separate Native oracle. |
 | test_enum_migration.py | [runtime/tests/test_enum_migration.py](../runtime/tests/test_enum_migration.py) | Declared enum meanings translate by BTF values, with a current-value inverse. |
 | test_epoch_capture.py | [runtime/tests/test_epoch_capture.py](../runtime/tests/test_epoch_capture.py) | Snapshot data buffers must not overwrite live data or another undo log. |
@@ -3306,7 +3306,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | test_image_rebuild.py | [runtime/tests/test_image_rebuild.py](../runtime/tests/test_image_rebuild.py) | Check image rebuild in tests. |
 | test_image_source.py | [runtime/tests/test_image_source.py](../runtime/tests/test_image_source.py) | Backend refusal is native; preparation failures are raised pipeline bugs. |
 | test_image_source_kvm.py | [runtime/tests/test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) | Trusted native entry calls execute an unmodified Linux function's BPF body. |
-| test_image_tiers_kvm.py | [runtime/tests/test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) | Normal verifier acceptance and privileged retry in one entry transaction. |
+| test_image_tiers_kvm.py | [runtime/tests/test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) | Normal verifier acceptance and privileged retry in one entry transaction; live JIT symbol enumeration and empty production export in KVM. |
 | test_image_workloads.py | [runtime/tests/test_image_workloads.py](../runtime/tests/test_image_workloads.py) | Keep workload comparisons separate from timing columns and compare binary character streams by port and cycle. |
 | test_image_workloads_kvm.py | [runtime/tests/test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) | The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. |
 | test_imports.py | [runtime/tests/test_imports.py](../runtime/tests/test_imports.py) | Observed missing imports may select checked declarations, never invent them. |

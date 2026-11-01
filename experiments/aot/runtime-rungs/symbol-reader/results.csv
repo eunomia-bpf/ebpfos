@@ -1,0 +1,5 @@
+check,verdict,seconds,evidence
+native-build,pass,456.231168564409,results/link-rung1-symbol-reader/build-status.json
+sanitized-symbol-reader,pass,0.39,results/link-rung1-runtime/symbol-reader-unit-retry.log
+jit-symbol-reader-and-empty-export-kvm,pass,9.505379622802138,results/link-rung1-symbol-reader/kvm-syscall-status.json
+preceding-complete-runtime,interrupted-before-publication-verdict,1401.7025649314746,results/link-rung1-native49-runtime/run-status.json
