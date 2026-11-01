@@ -92,3 +92,7 @@ rung1-matching-native49,KVM export,pass; final aggregate selects corrected full-
 rung1-matching-native49,link,pass: production Kbuild objtool BTF compression image50,results/verifier-rung1-current/function-check/link-01-minimal/0-status.json
 rung1-matching-native49,boot,failed: native launch0; AOT guest incomplete before Linux banner,results/verifier-rung1-current/function-check/boot-01-minimal/00-aot-serial.log.gz
 rung1-matching-native49,KVM frame diagnosis,confirmed: descriptor stored at aligned R12-20 but LGDT reads zero RBP-20; actual single-step loads zero GDT,results/rung1-minimal/native49-early-boot/gdt-step/after-lgdt.txt
+rung1-native49-frame-memory,prepare,pass: complete corpus reused into separate output; original source/prepared retained,results/rung1-minimal/native49-frame-memory/prepare-status.json
+rung1-native49-frame-memory,foreground binding,interrupted: owner disappeared with no terminal receipt; return code unknown,results/rung1-minimal/native49-frame-memory/foreground-interrupted.json
+rung1-native49-frame-memory,candidate binding,cancelled by IMAGE with SIGTERM after known broader compiler fixture regression and mutable producer publication; no native exception inferred,results/rung1-minimal/native49-frame-memory/cancelled-candidate-001/bind-status.json
+rung1-native49-frame-memory,qualified producer,published v5; production-packaged host controls pass; focused native/JIT KVM both return0 and result246; complete-rung retry pending,results/rung1-minimal/native49-frame-memory/backend-qualified.json

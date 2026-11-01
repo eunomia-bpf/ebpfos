@@ -238,5 +238,18 @@
     "source_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/completed-source-compilation.json",
     "reuse": "existing --reuse-prepared over the same complete compiled corpus; source compilation not replayed",
     "scope": "Preparation repaired; binding active. Full rung KVM export and AOT boot still pending."
+  },
+  "native_transfer_frame_refresh": {
+    "source_revision": "ea9c570143e1da2dbed330eb2d8a4e9803c5b61b",
+    "backend": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-506b0390ffd3b023",
+    "backend_sha256": "506b0390ffd3b023726d45a9a6dfce6fb9ee08bf66837f3dff1bd9c1c5fda0c1",
+    "publisher_repair": "d37641b87a553546483ff96e9f8ce2f13c369ff6",
+    "native_inputs": "/workspaces/VERIFIER-inputs/rung1-current",
+    "prepared": "/var/tmp/IMAGE/native49-frame-prepared",
+    "raw": "results/rung1-minimal/native49-frame-memory",
+    "focused_host": "results/test-20261101T034927Z",
+    "focused_kvm": "results/asm/native-local-base-transfer-v5-kvm",
+    "report": "experiments/p-compiler/native-transfer-frame/analysis.md",
+    "scope": "Qualified transfer-frame repair integrated through existing complete-corpus reemission; Source/preparation retained, repaired full-rung export/boot pending."
   }
 }

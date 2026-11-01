@@ -270,6 +270,7 @@ accounting remain in the retirement receipt.
 | Matching Native49 production preparation and export | Full preparation, binding and KVM export pass; aggregate selects the corrected CPU self-call object | `results/verifier-rung1-current/1-status.json`, `3-status.json`, `4-status.json`, `results/rung1-minimal/native49-image/aggregate-cpu-selection.json` |
 | Matching Native49 production image | Link passes; native workload completes, but AOT image #50 resets before the Linux banner | `results/verifier-rung1-current/function-check/link-01-minimal/0-status.json`, `boot-01-minimal/00-aot-serial.log.gz` |
 | Actual Native49 early-frame diagnosis in KVM | Stored descriptor uses aligned local frame; carried `lgdt` reads zeros through incoming frame and loads a zero GDT | `results/rung1-minimal/native49-early-boot/gdt-break/`, `gdt-step/after-lgdt.txt` |
+| Qualified transfer-frame backend integration | Retained IMAGE producer passes packaged address/output and frame controls; actual focused native/JIT execution both return the expected high-byte result | `results/rung1-minimal/native49-frame-memory/integration-unit.log`, `results/test-20261101T034927Z/`, `results/asm/native-local-base-transfer-v5-kvm/` |
 | Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
@@ -375,6 +376,27 @@ failing image and original source-class inputs are preserved in the existing
 IMAGE build directory; `native49-early-boot/retained-failing-inputs.json`
 records their paths. Native32 and Native49 remain separate, and neither
 cohort establishes a complete rung boot.
+
+COMPILER's [transfer-frame repair](../../../../p-compiler/native-transfer-frame/analysis.md)
+now supplies a published, versioned backend. Its compiler-owned transfer
+storage shares one aligned arena, high-byte memory addresses use encodable
+legacy registers, and a zero-byte compiler liveness marker keeps addresses
+separate from output captures. The same production-packaged high-register
+input and existing frame controls pass. Actual Native49 export, ordinary
+linking and focused native/JIT execution both return the expected result.
+Earlier allocation, encoding and execution failures remain separate; none
+becomes a native exception.
+
+The earlier IMAGE binding owner disappeared without a terminal receipt.
+The resumed first candidate was deliberately cancelled after its broader
+compiler regression, with SIGTERM recorded. Rebuilding that producer also
+mutated a hardlinked retained executable. The shared publisher repair
+`d37641b87a` replaces its output inode atomically; IMAGE retains the qualified
+v5 under a new versioned path. The existing complete-corpus binding/export/B
+commands now resume under a detached owner with file-backed output and no
+source or preparation replay. Original failure images, inputs and cancelled
+receipts remain retained. This integrates a qualified producer; the complete
+repaired image still needs its actual export and boot result.
 
 ## Conclusion
 
