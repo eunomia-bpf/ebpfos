@@ -8,3 +8,9 @@ singleton call baseline #47,wrong helper relocation; no recursive execution,10.8
 recursive call host guards,pass,19.43,results/verifier-rung1-self-recursive-unit.log
 recursive call final KVM #48,pass,8.76,results/verifier-rung1-self-recursive-final-guards.log
 actual frozen source on newer cohort,unresolved private symbol before verification,,results/verifier-rung1-self-recursive-actual.log
+current matching Native49 capture,pass,481.56,results/verifier-rung1-current/native-status.json
+Native32 versus current Native49 outputs,pass; both Native,9.84,results/verifier-rung1-current/native-baseline
+actual current source UNITS compile,compiled,2.09,results/verifier-rung1-current/focused-compile-status.json
+actual current recursive source KVM export,trusted load and correct self-call export; body not invoked,11.03,results/verifier-rung1-current/focused-export-kvm
+published packager repair on same focused input,same emitted input; cached successful verdict,1.36,results/verifier-rung1-current/focused-fixed-export-status.json
+existing orchestration unit,pass,0.28,results/verifier-rung1-current/recipe-unit.log

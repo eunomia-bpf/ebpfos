@@ -24,5 +24,21 @@
     "final_control": "results/verifier-rung1-self/recursive-final-guards/",
     "actual_new_cohort_setup_failure": "results/verifier-rung1-self/recursive-actual/",
     "limits": "No frozen source body execution; matching rung-1 kernel/export/boot repair remains necessary."
+  },
+  "current_matching_cohort": {
+    "inputs": "/workspaces/VERIFIER-inputs/rung1-current",
+    "kernel": "2145f9d7f175faab45921609747a2d2a9bf5f246 with recorded shared drafts",
+    "version": "Linux 7.1.8+ #49",
+    "native_image_sha256": "3d855e976a2a05f65fb58673d6e3102e2fc20b2766ac595d648286d03e22110f",
+    "native_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+    "source_modules": "/workspaces/VERIFIER-inputs/rung1-current/source-modules.json",
+    "compiler_profile": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+    "units": "/workspaces/UNITS-inputs/compiler/units",
+    "backend_sha256": "088846815072c5728261029b277d91f0a6b7aa55f0cc94f496bbd87c14ca1857",
+    "packager_fix": "1f475108cfb6adfc0a49b290bec6716208a45195",
+    "cache": "/var/tmp/ebpfos-source-cache",
+    "raw": "results/verifier-rung1-current",
+    "function_check_config": "/workspaces/VERIFIER-inputs/rung1-current/function-check.json",
+    "scope": "Current matching inputs and focused actual-source export validated. Full source command active; full load/AOT boot unfinished. Both images in native-baseline are Native."
   }
 }

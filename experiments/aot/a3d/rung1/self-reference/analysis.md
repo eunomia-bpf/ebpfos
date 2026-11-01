@@ -57,3 +57,27 @@ The repaired kernel is `2145f9d7f175faab45921609747a2d2a9bf5f246`, Linux 7.1.8+ 
 The actual prepared BPF object, frame table, source plan and original bad AOT object are retained under `build/rung1-self-inputs/recursive`; config.json records their hashes. The #48 SDK is a different Native cohort from the frozen #32 image, so the unresolved private string must not be rebound to an arbitrary global or counted as another source verifier rejection. The isolated control is the causal regression for this kernel extension; the original #32 source object establishes its relevance to the pending rung boot. The earlier native-frame entry changes also bypassed this shortcut for their supported entry class; this extension repairs the remaining singleton path without requiring that class.
 
 Rung 1 is still incomplete. Its matching full export and AOT boot need this call-fixup repair in their matching kernel inputs. Repackaging only a root's function-address operands leaves direct self-calls present, so successful load/export alone does not clear this observed bug. No full-rung, source-body execution or native/AOT equivalence claim is made here. Other ABI/planner work and rung 2 remain deferred.
+
+## Matching current-kernel inputs (2026-11-01)
+
+The frozen #32 body could not be re-exported using a newer unrelated SDK because its private string symbol had changed. To consume the landed call-boundary/JIT fixes coherently, the existing `tools.aot.build` now prepared a current-kernel minimal Native capture in VERIFIER's sole build directory. It starts from the rung-1 minimal configuration, captures the linked Native object and full optimized IR together, retains the separate startup modules, and uses the declared C4 Native encoder. The input directory is `/workspaces/VERIFIER-inputs/rung1-current`. The current kernel is `2145f9d7f175faab45921609747a2d2a9bf5f246` with the recorded shared linker-script and views drafts; this is a tested shared-tree capture, not a clean revision isolation claim. #48's image, Native vmlinux/config and map remain under `/workspaces/VERIFIER-inputs/abi-48`.
+
+The generic boot comparator compares original Native32 with new Native49 using the existing BusyBox and virtio workloads and both output streams/device bytes. Both arms are Native. The comparator's internal `aot` label names the Native49 candidate only in this preliminary control; it is not evidence of any AOT boot.
+
+UNITS extracted the actual current `__release_child_resources` definition from that same full-LTO source. Its existing reader/passes and shared cache compiled the focused input with the already validated current ABI backend. The current producer is needed because UNITS' older backend binary predates the landed ABI fixes; the shared UNITS directory was left unchanged. `reemit.pin` retains the backend in the local profile. The subsequently published COMPILER `1f475108cf` packager repair is also pinned there for future full preparation.
+
+| Matching-input check | Result | Time |
+|---|---|---:|
+| Resumed minimal Native/source capture | Exit 0, #49 image and matching Native/IR/modules retained | 481.56 s |
+| Original Native32 versus Native49 workload/device outputs | Match; both arms Native | 9.84 s |
+| Focused UNITS extraction | Exit 0 | 14.14 s |
+| Actual source compilation through shared cache/current backend | Compiled | 2.09 s |
+| Actual source verifier/JIT export in matching Native49 KVM | Trusted load 0, ordinary recursive-call rejection -22, export 0; PLT32 self-call -4 | 11.03 s |
+| Published constant-user packager repair on the focused input | Same emitted input; successful export verdict reused from the shared cache | 1.36 s for export/cache step |
+| Existing compile-to-load orchestration unit | Pass | 0.28 s |
+
+The actual exported body now calls `__release_child_resources` and `_printk`, with the expected PLT32 addends. The earlier unrelated-helper target is absent. The resource body itself is never invoked by this diagnostic. Raw receipts and commands are in `results/verifier-rung1-current/`; `focused-call-relocations.json` retains the ELF check. The first Native launcher was intentionally stopped before link and resumed through existing `run_step` so terminal status survived; that interruption is not a compiler rejection.
+
+`current-rung.json` hands these inputs to the existing rung-1 A/B tests, using the same UNITS source command/cache, producer, loader, JIT, exporter and AOT builder. No new runner, function selection, runtime adapter or pipeline is added. Canonical TEST/IMAGE recipes and the existing old32 work are unchanged. A full source command over every captured module is now active at `/var/tmp/VERIFIER-rung1-current/compiled`; its launch/terminal receipts use `all-source-*` under the same raw directory. The focused extraction is a regression control and is not supplied in place of that full command.
+
+This resolves the matching-input prerequisite for the observed call defect. The complete current-rung compiled load/export and AOT boot comparison remain unfinished. The old32 full population also remains incomplete, including its separately assigned packaging regression. Neither the Native comparison nor the focused source export establishes whole-rung A or B, broader verification or resource lifetime.
