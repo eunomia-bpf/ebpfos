@@ -5,14 +5,19 @@
 smoke work and the approved 270-test cleanup wait. No host tests have been
 deleted. The current A/B status is `/workspaces/.agent-state/full-test/functions.md`.
 
-**Latest rung 1 result, November 1.** The full matching Native49 source command,
-preparation, binding and real KVM load/export pass. The final aggregate selects
-the corrected CPU self-call body. The existing B function links its production
-image successfully, then its AOT guest exits before Linux output. The native
-control completes. This is a different failure from the retained Native32
-wrong-call panic.
+**Latest rung 1 result, November 1.** The initial matching Native49 source,
+preparation, binding and KVM export passed; its full AOT boot failed at the
+startup frame mismatch. The v5 repair passes focused native/JIT execution and
+full binding/re-emission, but its complete export retry encounters a real
+load failure: verified and trusted loading of `__free_event` both reject -22
+for duplicate BTF line-info instruction offset 18. The guest completes.
+Same-input prior/v5 emission confirms that only v5 emits the duplicate.
+COMPILER owns the generic metadata repair. IMAGE is stopping the remaining
+export work and retaining its actual interruption receipts; no partial final
+manifest or new B result is claimed. Source and successful preparation remain
+unchanged, and the Native49 canonical recipe draft stays unapplied.
 
-The proposed frame repair is not yet ready for a full retry. Its production-
+The initial frame candidate failed a focused host check. Its production-
 packaged high-register fixture compiles with the retained Native49 backend,
 but exits 8 with `bpf-codegen-frame-asm-63ca7ad53abe0021` at tested source
 `fb62f2689c`: `inline assembly requires more registers than available`.
@@ -121,7 +126,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **Pass for matching rung 1 Native49; higher rungs pending** | Production full-source command, preparation, binding and complete KVM export finish successfully. Raw `results/verifier-rung1-current/{all-source-status.json,1-status.json,3-status.json,4-status.json}`. Native32 diagnostic export also passed but retains a known call-target defect and is not substituted for the repaired cohort. |
+| Compile per rung | **Fail for rung 1 v5 retry; initial Native49 pass retained** | Full v5 binding passes in 875.7735s, then batch000 verified/trusted loading rejects duplicate BTF line-info offset18 (-22). Actual guest launch0/export1; same-input prior backend has no duplicate. Raw `results/rung1-minimal/native49-frame-memory/verification-kvm/batch-000/` and `results/test-20261101T041304Z/`. COMPILER owns metadata emission repair; overall export interruption receipts remain separate. |
 | Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
 | AOT boot per rung | **Fail for matching rung 1 Native49** | Production AOT link passes; native workload control exits 0. AOT serial ends after the bootloader with no guest completion. IMAGE real-KVM breakpoint isolates stores via aligned R12 but carried LGDT via RBP-20, reading a zero descriptor. Raw `results/verifier-rung1-current/function-check/boot-01-minimal/` and `results/rung1-minimal/native49-early-boot/gdt-break/`. COMPILER/ASM receives the generic local-frame address-selection class. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
@@ -172,11 +177,12 @@ No missing input is described as a verifier or compiler rejection.
 **Conclusion.** Real verification, runtime restoration, continuing-workload
 replacement, concurrent versions of an original AOT workload component, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
-Rung 1 matching Native49 compile/load passes; its AOT boot remains failed.
-The actual local-frame mismatch is assigned to COMPILER/ASM for a generic
-backend/JIT contract repair. Retained `load.bc` supports re-emission without
-repeating Source; IMAGE follows the image and boot path. Higher rungs wait
-for this repaired B verdict. The earlier interrupted TEST attempt remains
+The initial rung 1 Native49 compile/load passed and its AOT boot failed.
+The frame repair passes focused native/JIT execution, but the complete v5
+retry now fails loading malformed BTF line metadata. COMPILER/ASM owns the
+generic metadata repair; IMAGE owns the sole full re-emission/export/B
+continuation. Retained `load.bc` and successful source/preparation support
+repair without repeating Source. Higher rungs wait for an actual passing B. The earlier interrupted TEST attempt remains
 retained with actual exit unknown and assigned infrastructure status 125.
 The approved 270-test cleanup and its after-time remain unfinished while A/B
 take priority; no reduction or speedup is claimed.
