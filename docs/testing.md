@@ -91,7 +91,10 @@ The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
 singleton function-address and direct recursive-call relocations, including
 bounded execution of its call control. The actual rung source check also
 retains its call relocations: successful loading/export can hide an incorrect
-call target, as the Native32 recursion failure demonstrated.
+call target, as the Native32 recursion failure demonstrated. The retained boot-visible
+`do_clear_cpu_cap` case is also checked with the matching Native49 production
+exporter: its self-call relocations are correct, while full AOT boot remains
+pending ([case and raw evidence](../experiments/aot/a3d/rung1/self-reference/analysis.md)).
 
 Select the real-image checks with the `function_check` marker through the
 existing runner. The shared function-check input configuration is

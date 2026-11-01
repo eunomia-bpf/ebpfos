@@ -78,9 +78,9 @@ UNITS extracted the actual current `__release_child_resources` definition from t
 
 The actual exported body now calls `__release_child_resources` and `_printk`, with the expected PLT32 addends. The earlier unrelated-helper target is absent. The resource body itself is never invoked by this diagnostic. Raw receipts and commands are in `results/verifier-rung1-current/`; `focused-call-relocations.json` retains the ELF check. The first Native launcher was intentionally stopped before link and resumed through existing `run_step` so terminal status survived; that interruption is not a compiler rejection.
 
-`current-rung.json` hands these inputs to the existing rung-1 A/B tests, using the same UNITS source command/cache, producer, loader, JIT, exporter and AOT builder. No new runner, function selection, runtime adapter or pipeline is added. Canonical TEST/IMAGE recipes and the existing old32 work are unchanged. A full source command over every captured module is now active at `/var/tmp/VERIFIER-rung1-current/compiled`; its launch/terminal receipts use `all-source-*` under the same raw directory. The focused extraction is a regression control and is not supplied in place of that full command.
+`current-rung.json` hands these inputs to the existing rung-1 A/B tests, using the same UNITS source command/cache, producer, loader, JIT, exporter and AOT builder. No new runner, function selection, runtime adapter or pipeline is added. Canonical TEST/IMAGE recipes and the existing old32 work are unchanged. The full source command over every captured module completed with exit 0 at `/var/tmp/VERIFIER-rung1-current/compiled`; its launch/terminal receipts use `all-source-*` under the same raw directory. The existing complete preparation/export/AOT continuation is active. The focused extraction is a regression control and is not supplied in place of that full command.
 
-This resolves the matching-input prerequisite for the observed call defect. The complete current-rung compiled load/export and AOT boot comparison remain unfinished. The old32 full population also remains incomplete, including its separately assigned packaging regression. Neither the Native comparison nor the focused source export establishes whole-rung A or B, broader verification or resource lifetime.
+This resolves the matching-input prerequisite for the observed call defect. The complete current-rung compiled load/export and AOT boot comparison remain unfinished. The old32 packaging regression was repaired; its later full export and production AOT link complete successfully, but its AOT boot panics in the recursive-call case recorded below. Neither the Native comparison nor the focused source export establishes whole-rung A or B, broader verification or resource lifetime.
 
 TEST independently repeated the actual current-rung source export in a fresh
 Native49 KVM guest at `262e94679a`. The normal verifier rejects recursion
@@ -98,3 +98,47 @@ different matched Native cohorts; the controlled kernel counterexample above
 establishes the kernel fix. Neither actual resource body is invoked. The full
 Native49 source command and original Native32 binding/export continuation
 remain separate active work; no duplicate whole-rung job or AOT boot is run.
+
+## Boot-visible recursive source: do_clear_cpu_cap
+
+IMAGE's completed Native32 full-source export and production link produced an
+AOT #41 image that panicked before userspace: a NULL write at address 0x63,
+with `bpf_jit_alloc_exec_limit+0x2` called from `do_clear_cpu_cap`. Its exported
+object already contained the wrong helper targets before final link. The
+linker resolved those incorrect records faithfully. The question for this
+focused follow-up is whether the existing generic singleton-call repair also
+preserves this actual boot-visible function's self calls.
+
+The retained completed Native49 UNITS input is `compiled/0_1635/lowered.bc`.
+COMPILER pins it under `/workspaces/asm-inputs/build/boot-self-calls/0_1635` and
+uses the matching cohort's existing packager, backend, target bindings,
+production exporter, native object/configuration and Linux 7.1.8+ #49 guest.
+No source compilation is replayed and no production population is selected or
+restarted. The guest uses host CPU and 2048 MiB with sufficient available
+memory checked before launch. The existing shared verdict cache supplies a
+fresh guest result for this actual case; its raw objects/loads and kernel
+version are retained under `results/asm/boot-self-calls-kvm/`.
+
+| Boot-visible check | Result | Evidence |
+|---|---|---|
+| Supplied Native32 full-source AOT boot | Panics before userspace through wrong exported helper target | `results/rung1-minimal/constant-use-repair/aot-boot-panic.txt` |
+| Supplied Native32 export before final link | PLT32 targets `bpf_jit_alloc_exec_limit-2` at 0x72 and `bpf_prog_alloc_no_stats+0x1ab` at 0x190 | Same raw directory, `do-clear-export-relocations.txt` |
+| Matching Native49 retained-source package, LLVM verify, BPF emit and target binding | Pass | `results/asm/boot-self-calls-prepare.log` |
+| Matching Native49 real KVM load/export | Trusted load/export pass; normal verifier -13 retained; JIT/export errors zero | `results/asm/boot-self-calls-kvm/run-output.tar.gz` |
+| Native49 exported call relocations | `do_clear_cpu_cap-4` at the same 0x72 and 0x190 offsets | `results/asm/boot-self-calls-kvm.log` |
+
+The fresh guest takes 5.44s. The actual `do_clear_cpu_cap` body is loaded and
+exported, not invoked. Its Native49 source/oracle inputs differ from the old
+cohort, so this is an additional real-source regression control, not the
+controlled kernel causality experiment above. Raw exported executable bytes
+are not identical between cohorts, even after excluding relocation fields;
+`results/asm/boot-self-calls-text-comparison.json` retains that failed identity
+expectation. No instruction-equivalence claim follows from this comparison.
+The target assertions in the actual export check pass. No new compiler rule,
+wrapper, native fallback or host unit item is added.
+
+The generic upstream singleton-call repair produces correct original self-call
+relocations for the boot-visible case as well as the earlier resource case.
+This closes the focused target check, while complete matching Native49
+load/export and native/AOT boot acceptance remain pending. The Native32 boot
+panic remains a real failure and is not replaced by this focused export result.

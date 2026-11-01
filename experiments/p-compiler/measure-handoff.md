@@ -71,12 +71,15 @@ not change the valid earlier constant-user or self-address results.
 The concrete matching candidate and existing A/B commands are in
 [the current rung recipe](../aot/a3d/rung1/self-reference/current-rung.json),
 using `/workspaces/VERIFIER-inputs/rung1-current`. Its compiler profile contains
-the identical tested constant-user packager. The active source command uses
-the UNITS compiler and shared `/var/tmp/ebpfos-source-cache`; the existing
-continuation will package, bind, export and run the production AOT function
-check after source completion. Do not mix Native32 objects/oracle inputs with
-this candidate or start a duplicate source/full-rung run. No completed
-whole-rung load or matching AOT boot is supplied by either cohort yet.
+the identical tested constant-user packager. The source command completed using the UNITS compiler and shared
+`/var/tmp/ebpfos-source-cache`; the existing continuation is preparing all
+bodies before binding/export and the production AOT function check. Do not mix Native32 objects/oracle inputs with
+this candidate or start a duplicate source/full-rung run. Native32 completed full export and production link, but its AOT #41 boot
+panicked through the same wrong-call class in `do_clear_cpu_cap`. A fresh
+matching Native49 export of that retained UNITS body has correct self-call
+relocations at the boot-failing offsets; the linked report retains both the
+panic and focused success. Neither cohort supplies completed A/B acceptance
+yet.
 
 ## Historical ranking
 

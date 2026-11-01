@@ -78,5 +78,98 @@
     ],
     "result": "Trusted load/export pass, ordinary verifier -22; actual source PLT32 self-call -4; no body execution or completed whole-rung claim.",
     "seconds": 8.407987773418427
+  },
+  "boot_visible_recursive_source": {
+    "question": "Does the generic singleton-call repair preserve the actual boot-visible do_clear_cpu_cap self calls on matching Native49 inputs?",
+    "baseline_aot": "Native32-derived full-source AOT Linux 7.1.8 #41; actual IMAGE boot panics before userspace",
+    "baseline_context": "results/rung1-minimal/constant-use-repair/do-clear-boot-context.json",
+    "baseline_panic": "results/rung1-minimal/constant-use-repair/aot-boot-panic.txt",
+    "baseline_relocations": "results/rung1-minimal/constant-use-repair/do-clear-export-relocations.txt",
+    "source": "/workspaces/asm-inputs/build/boot-self-calls/0_1635/source.bc",
+    "source_sha256": "b468d939ae31cef38264a9da943126825596cd3d0f566820196973a0d71f2f38",
+    "native_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "native_version": "Linux 7.1.8+ #49 SMP PREEMPT Sun Nov 1 00:35:04 UTC 2026",
+    "package_command": [
+      "/workspaces/VERIFIER-inputs/rung1-current/compiler/census-unit",
+      "--native-entry",
+      ".text.do_clear_cpu_cap",
+      "/workspaces/asm-inputs/build/boot-self-calls/0_1635/source.bc",
+      "do_clear_cpu_cap",
+      "/workspaces/asm-inputs/build/boot-self-calls/0_1635/load.bc"
+    ],
+    "codegen_command": [
+      "/workspaces/VERIFIER-inputs/rung1-current/compiler/bpf-codegen",
+      "-mtriple=bpf",
+      "-mcpu=v4",
+      "-filetype=obj",
+      "-stack-size-section",
+      "/workspaces/asm-inputs/build/boot-self-calls/0_1635/load.bc",
+      "-o",
+      "/workspaces/asm-inputs/build/boot-self-calls/0_1635/program.o"
+    ],
+    "bindings_command": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "tools.aot.prepare_image_inputs",
+      "--inputs",
+      "/workspaces/asm-inputs/build/boot-self-calls/prepared",
+      "--names-tool",
+      "/workspaces/VERIFIER-inputs/rung1-current/compiler/constant-names",
+      "--bindings",
+      "results/verifier-rung1-current/2.log",
+      "--codegen",
+      "/workspaces/VERIFIER-inputs/rung1-current/compiler/bpf-codegen",
+      "--jobs",
+      "1"
+    ],
+    "export_command": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "tools.aot.export",
+      "--files",
+      "/workspaces/asm-inputs/build/boot-self-calls/prepared/export/files.json",
+      "--constant-pools",
+      "/workspaces/asm-inputs/build/boot-self-calls/prepared/export/pools.json",
+      "--driver",
+      "/workspaces/VERIFIER-inputs/rung1-current/exporter/image_export",
+      "--kernel-image",
+      "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+      "--run",
+      "results/asm/boot-self-calls-kvm",
+      "--output",
+      "/workspaces/asm-inputs/build/boot-self-calls/objects",
+      "--native",
+      "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+      "--objtool",
+      "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+      "--config",
+      "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+      "--source-config",
+      "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+      "--cache",
+      "/var/tmp/ebpfos-source-cache",
+      "--memory-mib",
+      "2048",
+      "--timeout-seconds",
+      "180"
+    ],
+    "actual_calls": [
+      [
+        114,
+        "do_clear_cpu_cap",
+        -4
+      ],
+      [
+        400,
+        "do_clear_cpu_cap",
+        -4
+      ]
+    ],
+    "guest_seconds": 5.435263875871897,
+    "raw": "results/asm/boot-self-calls-kvm/",
+    "output_manifest": "/workspaces/asm-inputs/build/boot-self-calls/objects/manifest.json",
+    "text_comparison": "results/asm/boot-self-calls-text-comparison.json",
+    "result": "Fresh matching Native49 trusted load/export succeeds; ordinary verifier -13; every emitted PLT32 call is do_clear_cpu_cap-4.",
+    "scope": "Retained completed UNITS lowered input packaged/emitted/bound/exported through existing production modules. No source compile replay, body invocation, new test item or whole-rung A/B completion."
   }
 }
