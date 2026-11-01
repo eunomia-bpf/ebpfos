@@ -2150,7 +2150,7 @@ Prepare configured source units and compiler inputs; shared image and evaluation
 | bpf_codegen.cpp | [tools/componentizer/whole_kernel/bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) | Emit through the modified upstream LLVM BPF target; bind target-image KOperations and request compiler-owned constant-pool metadata. |
 | bpf_spill_layout.h | [tools/componentizer/whole_kernel/bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) | Pack isolated four-byte BPF scalar spills after wide frame objects. |
 | btf_function_names.h | [tools/componentizer/whole_kernel/btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) | Measurement names distinguish LTO functions whose source debug names collide. |
-| build-native-backend.sh | [tools/componentizer/whole_kernel/build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) | Sourced by tools/compiler.py; build the modified upstream LLVM BPF target. |
+| build-native-backend.sh | [tools/componentizer/whole_kernel/build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) | Build and atomically publish the modified upstream LLVM BPF target while preserving hardlinked retained profiles. |
 | build-native-linkage.sh | [tools/componentizer/whole_kernel/build-native-linkage.sh](../tools/componentizer/whole_kernel/build-native-linkage.sh) | Sourced by tools/compiler.py. |
 | build-native-targets.sh | [tools/componentizer/whole_kernel/build-native-targets.sh](../tools/componentizer/whole_kernel/build-native-targets.sh) | Sourced by tools/compiler.py. |
 | build-source-image.sh | [tools/componentizer/whole_kernel/build-source-image.sh](../tools/componentizer/whole_kernel/build-source-image.sh) | Sourced by tools/compiler.py. Save the native image and its own full-LTO IR. |
@@ -2614,7 +2614,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_optional_catalogue.py | [tools/aot/test_optional_catalogue.py](../tools/aot/test_optional_catalogue.py) | Run the upstream resolver on optional and required kfunc catalogues; retain real entries and leave required missing IDs unchanged. |
 | test_pass_cache.py | [tools/aot/test_pass_cache.py](../tools/aot/test_pass_cache.py) | Identical compiler plugins must not invalidate every native Kbuild input. |
 | test_recover_constants.py | [tools/aot/test_recover_constants.py](../tools/aot/test_recover_constants.py) | Result codecs keep copied bytes or the actual native allocation. |
-| test_reemit.py | [tools/aot/test_reemit.py](../tools/aot/test_reemit.py) | A repaired backend must replace stale emission while retaining its IR. |
+| test_reemit.py | [tools/aot/test_reemit.py](../tools/aot/test_reemit.py) | Check retained IR/re-emission and runnable tool retention across backend publication, hardlinks and filesystem boundaries. |
 | test_refusal_screens.py | [tools/aot/test_refusal_screens.py](../tools/aot/test_refusal_screens.py) | Use real ELF linking to check removal of AOT admission predictions. |
 | test_report.py | [tools/aot/test_report.py](../tools/aot/test_report.py) | An intermediate tracing-model refusal must not hide the actual load error. |
 | test_result_driver.cpp | [tools/aot/test_result_driver.cpp](../tools/aot/test_result_driver.cpp) | Check result driver in aot. |

@@ -15,5 +15,15 @@ cmake -S "$compiler_root/tools/componentizer/whole_kernel/llvm_bpf" \
   -DCMAKE_CXX_COMPILER=clang++-18 -DCMAKE_C_COMPILER=clang-18 \
   -DLLVM_DIR="$(llvm-config-18 --cmakedir)" -DLLVM_BPF_SOURCE="$compiler_source"
 cmake --build "$compiler_build" --target bpf-codegen -j "$compiler_jobs"
-cp "$compiler_build/bpf-codegen" "$compiler_output"
+# Retained compiler profiles can hardlink the previous output. Replace its
+# directory entry rather than truncating that shared inode during a rebuild.
+compiler_staging=$(mktemp "$compiler_output.XXXXXX")
+if cp -p "$compiler_build/bpf-codegen" "$compiler_staging" &&
+   mv -fT "$compiler_staging" "$compiler_output"; then
+  :
+else
+  compiler_status=$?
+  rm -f "$compiler_staging"
+  return "$compiler_status"
+fi
 }

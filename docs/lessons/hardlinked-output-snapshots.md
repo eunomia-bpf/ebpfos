@@ -23,3 +23,15 @@ The historical snapshots were restored and compared with pre-trial values. [AGEN
 ## Notice it early
 
 Check filesystem identity when retaining a small control artifact, and identify whether its producer rewrites that file. Preserve the completed artifact before a trial rebuild; test the actual write behavior before relying on hardlinks as snapshots.
+
+## Backend publisher recurrence
+
+The Native49 AOT frame repair repeated this failure in the shared backend
+builder: its final `cp` rewrote an output inode held by the active IMAGE and
+compiler profiles. The observed backend hash changed while binding was
+running. The [backend-publication PoC](../../experiments/p-compiler/backend-publication/analysis.md)
+records the cancelled continuation, old-writer reproduction and real KVM
+controls. The existing `build-native-backend.sh` now copies to a fresh sibling
+and atomically replaces its output name, preserving executable mode and prior
+hardlinks. This protects future publications; it does not restore already
+mutated profiles or prove the pending frame-address repair.

@@ -109,7 +109,9 @@ def test_boot_reemit_owns_outputs_and_survives_producer_retirement(tmp_path):
 
 def test_cross_filesystem_pin_retains_a_runnable_tool_after_producer_retirement(tmp_path, monkeypatch):
     import errno
+    import os
     import shutil
+    import sys
     from tools.aot import reemit
     producer = tmp_path/'producer'
     producer.mkdir()
@@ -119,7 +121,26 @@ def test_cross_filesystem_pin_retains_a_runnable_tool_after_producer_retirement(
     output = tmp_path/'retained-tool'
     def cross_device(*args):
         raise OSError(errno.EXDEV, 'different filesystems')
-    monkeypatch.setattr(reemit.os, 'link', cross_device)
-    reemit.pin(tool, output)
+    with monkeypatch.context() as patch:
+        patch.setattr(reemit.os, 'link', cross_device)
+        reemit.pin(tool, output)
     shutil.rmtree(producer)
     assert subprocess.check_output([output]) == b'retained tool runs\n'
+    # Publishing a rebuilt backend must retain the old tool's inode/bytes,
+    # including ordinary hardlinked profiles still used by another run.
+    frozen = tmp_path/'frozen-tool'
+    reemit.pin(output, frozen)
+    build, commands = tmp_path/'build', tmp_path/'commands'
+    build.mkdir()
+    commands.mkdir()
+    (build/'bpf-codegen').write_text('#!/bin/sh\nprintf "rebuilt backend runs\\n"\n')
+    (build/'bpf-codegen').chmod(0o755)
+    cmake = commands/'cmake'
+    cmake.write_text('#!/bin/sh\nexit 0\n')
+    cmake.chmod(0o755)
+    root = Path(__file__).resolve().parents[2]
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'build-native-backend', output, 'auto', build, '1'], check=True,
+                   env={**os.environ, 'PATH': str(commands)+os.pathsep+os.environ['PATH']})
+    assert subprocess.check_output([output]) == b'rebuilt backend runs\n'
+    assert subprocess.check_output([frozen]) == b'retained tool runs\n'

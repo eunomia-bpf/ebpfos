@@ -1,0 +1,5 @@
+control,result,scope,raw
+observed active producer aliases,changed in place,rebuild changed the inode shared with retained profiles,results/rung1-minimal/native49-frame-memory/backend-mutated.json
+old publisher with extended existing unit,expected failure,retained runnable tool changes to rebuilt bytes,results/asm/backend-publication-before-unit.log
+repaired publisher and related re-emission controls,pass,new backend runnable; hardlinked previous tool unchanged; cross-filesystem retention intact,results/asm/backend-publication-unit.log
+old and repaired publishers in real KVM,pass,old overwrite reproduced; atomic replacement retains runnable previous tool after build input retirement,results/asm/backend-publication-kvm/
