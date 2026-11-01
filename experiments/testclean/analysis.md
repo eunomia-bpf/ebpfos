@@ -49,10 +49,26 @@ inputs, flags, final manifest and AOT bytes match the passing cohort
 and no additional guest was run. A queued synthetic recipe rerun was canceled
 before pytest started; it supplies no test result.
 
-**Rung 2 is active.** IMAGE's sole continuation2014007 uses the newly
-captured network oracle42, kernel34d129c5 with recorded shared drafts, the
-UNITS-based v6 profile and shared cache. Actual source-modules.json supplies
-its source list. Source2014011 is active; A/B2 have no terminal verdict.
+**Rung 2 A failed during Source extraction; B did not run.** The sole
+continuation2014007 used matching network capture42 (kernel34d129c5 with
+recorded shared drafts), the UNITS-based v6 profile, actual source-modules.json
+and shared cache. Source stage0 exits1 after 3342.6376s: the units reader died
+with SIGKILL9. A exits1 after 3342.9508s and the continuation exits1 after
+3342.9582s. No preparation, load/export or B ran. The cgroup OOM-kill counter
+rose from0 to1. This is a resource interruption, not a compiler/verifier
+refusal or a native-tier decision. A concurrent unrelated catalog held about
+3GiB while available memory was about4GiB; its contribution was observed,
+not established as the sole cause. No introducing code commit or previously
+passing matched-network Source baseline is asserted.
+
+Original terminal logs/statuses and partial compilation metadata are retained
+under `results/rung2-network/current-v6/test-first-source-interruption/`;
+central `20261101T053230Z.{log,rc}` records the failed attempt. Durable unit
+inputs/outputs and shared-cache results remain available. The catalog has
+since been deferred and available memory recovered. IMAGE owns the existing
+cache-based recovery and runner edits; COMPILER owns the generic extractor
+memory class. TEST starts no second Source pipeline, guest, memory cap or
+native exception. Recovery has no new A/B2 verdict yet.
 The earlier network35 image is not substituted. TEST's canonical rung 2 recipe now targets this current capture and profile.
 IMAGE's root-route update had made its runtime oracle current while the TEST
 A commands still named the earlier network capture. This data-only wiring
@@ -183,9 +199,9 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **Pass for complete rung 1 v6; higher rungs pending** | Completed UNITS source retained, full v6 binding0 and production KVM export0 with final manifest published. Raw `results/rung1-minimal/native49-frame-memory/v6-completed-export-status.json`. Earlier Native49/v5 failures remain separate. |
+| Compile per rung | **Rung1 passes; A2 fails during Source extraction** | Matching network Source reader died SIGKILL9; cgroup OOM-kill counter increased. Stage0/A/continuation exit1, with no preparation/load/export/B. Resource interruption, not a compiler/native-tier verdict. Partial/cache products retained. Raw `results/rung2-network/current-v6/test-first-source-interruption/`; IMAGE owns recovery, COMPILER owns memory class. |
 | Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
-| AOT boot per rung | **Pass for rung 1, native #49 / AOT #51; higher rungs pending** | Existing production builder consumes final full-export-line-info manifest, links0 and boots both workload arms0. BusyBox, console and block outputs match. Raw `results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/`. No network exercise in minimal configuration. |
+| AOT boot per rung | **Rung1 passes; B2 did not run** | Rung1 AOT51 matches Native49 for its configured BusyBox, console and block outputs. Network Source interruption prevented reaching A2 load/export and automatic B2. No network boot result is inferred. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Full Native9 attempt fails before publication; earlier finite controls pass** | The full native-image transaction loads bodies but cannot publish private target `entry_prepare` (-2). No linked workload/restoration occurs. LINK b080b29af7 separately passes private-call holder closure in host and Native49 KVM compiled export/link/execution; full holder-publication integration remains open. Raw `results/link-rung1-cursor-runtime/` and `results/link-rung1-private-imports/`. Earlier scoped continuing-worker controls remain finite passes. |
 | Live replacement and rollback | **Current AOT51 diagnostic fails before publication; earlier finite controls pass** | The matching `test_source_live_replace[aot-entry]` retry returns image-link ENOENT (-2), so replacement and rollback do not occur. LINK owns the unresolved diagnosis. Retained-unit component composition separately passes compiled export/link/native execution; it does not establish live publication/restoration. Raw `results/link-rung1-retained-components/`. Earlier scoped continuing-worker results remain bounded passes. |
@@ -267,8 +283,10 @@ neither all kernel paths nor networking in the minimal configuration.
 Full Native9 runtime publication and current AOT51 replacement remain
 incomplete and LINK-owned. Focused private-call/retained-component execution
 passes do not establish either full restoration or live replacement.
-Rung 2 is the next priority, using its own matching inputs and the same
-production UNITS/cache and A/B checks. No higher-rung result is inferred. The earlier interrupted TEST attempt remains
+Rung2's first matching Source attempt was interrupted by SIGKILL with OOM
+evidence before any load/boot check. Its cache and durable products are
+retained for the sole existing recovery. No network or higher-rung execution
+pass, native exception or compiler-code regression is inferred. The earlier interrupted TEST attempt remains
 retained with actual exit unknown and assigned infrastructure status 125.
 The approved 270-test cleanup and its after-time remain unfinished while A/B
 take priority; no reduction or speedup is claimed.
