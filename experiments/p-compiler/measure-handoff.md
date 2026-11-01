@@ -55,14 +55,28 @@ minimal #32 KVM guest. The original poll self-address object is byte-identical
 and reuses its successful actual export from the shared cache. These are
 finite load/export results, not completed rung-1 load or AOT boot.
 
-Refresh the producer selection without overwriting an active frozen profile,
-and resume ordinary all-root census using its existing `--reuse-prepared`
-path over the retained preparation. IMAGE has prepared that continuation;
-successful current products remain reusable, while failed packaging entries
-retry with the repaired producer. Preserve the existing native ELF/config,
-UNITS source compiler/cache and export cache. No source-compilation replay,
-individual-body production selection, new guest or duplicate full run is
-needed. IMAGE owns the pending complete export/link/boot continuation.
+The existing all-root `--reuse-prepared` continuation has now completed
+packaging successfully on Native32; successful preparation was retained.
+TEST independently repackaged both original failure inputs and freshly
+loaded/exported them on Native32 (`results/test-20261101T004859Z/`). These
+results close the constant-user packaging regression within that cohort.
+
+A separate recursive-call defect prevents treating successful Native32 export
+as a sufficient basis for rung boot: its retained actual-source export calls
+the wrong helper. VERIFIER repaired the upstream singleton call fixup. TEST
+independently confirms the original self-call relocation on matching Native49
+([actual-call report](../aot/a3d/rung1/self-reference/analysis.md)). This does
+not change the valid earlier constant-user or self-address results.
+
+The concrete matching candidate and existing A/B commands are in
+[the current rung recipe](../aot/a3d/rung1/self-reference/current-rung.json),
+using `/workspaces/VERIFIER-inputs/rung1-current`. Its compiler profile contains
+the identical tested constant-user packager. The active source command uses
+the UNITS compiler and shared `/var/tmp/ebpfos-source-cache`; the existing
+continuation will package, bind, export and run the production AOT function
+check after source completion. Do not mix Native32 objects/oracle inputs with
+this candidate or start a duplicate source/full-rung run. No completed
+whole-rung load or matching AOT boot is supplied by either cohort yet.
 
 ## Historical ranking
 

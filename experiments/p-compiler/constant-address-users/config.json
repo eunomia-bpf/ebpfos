@@ -91,5 +91,12 @@
     "180"
   ],
   "cache_scope": "Fresh actual guest loads/exports acpi_mp_setup_reset and common_cpu_up; byte-identical do_restart_poll reuses earlier actual matching-guest export.",
-  "guest_seconds": 9.230096174404025
+  "guest_seconds": 9.230096174404025,
+  "subsequent_evidence": {
+    "test_failure_class": "results/test-20261101T004859Z/",
+    "all_root_packaging_status": "results/rung1-minimal/constant-use-repair/1-status.json",
+    "recursive_call_report": "experiments/aot/a3d/rung1/self-reference/analysis.md",
+    "matching_candidate_recipe": "experiments/aot/a3d/rung1/self-reference/current-rung.json",
+    "scope": "Supplied TEST actual-source validation and production packaging receipt; no additional compiler/KVM execution by COMPILER."
+  }
 }

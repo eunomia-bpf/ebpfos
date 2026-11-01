@@ -5,3 +5,5 @@ repaired source-import controls,pass,existing test item extended; direct/private
 actual retained source inputs,pass,"package, LLVM verify and BPF emit for both original failures",results/asm/address-constant-actual-prepare.log
 matching native32 KVM,pass,both real failing bodies trusted load/export; original verifier -13 retained; poll actual cache reused,results/asm/address-constant-kvm/
 instruction and self-address preservation,pass,real failing bodies executable/native sections match successful old packager; poll complete ELF matches 43df repaired input,results/asm/address-constant-identity-retry.log
+independent TEST failure-class rerun,pass,actual original inputs package/verify/emit and fresh native32 trusted load/export; supplied TEST evidence,results/test-20261101T004859Z/
+all-root packaging continuation,pass,existing reuse path retains successful preparation; no whole-rung KVM or boot completion claimed,results/rung1-minimal/constant-use-repair/1-status.json

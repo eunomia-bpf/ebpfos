@@ -57,6 +57,8 @@ cohort. [config.json](config.json) records exact tools, commands and input hashe
 | Actual `acpi_mp_setup_reset` and `common_cpu_up` inputs | Package, LLVM verification and BPF emission pass | `results/asm/address-constant-actual-prepare.log` |
 | Actual matching-guest load/export of both failing bodies | Pass in trusted tier; original verifier -13 remains visible, JIT/export error is zero | `results/asm/address-constant-kvm/run-output.tar.gz` |
 | Original `do_restart_poll` self-address behavior | Correct symbol import retained; identical complete ELF, successful actual export reused from cache | `results/asm/address-constant-identity-retry.log` and KVM manifest |
+| Independent TEST rerun of original failure inputs | Package, LLVM verify, BPF emit and fresh Native32 KVM load/export pass; same trusted-tier scope | `results/test-20261101T004859Z/` |
+| Complete retained all-root preparation with existing reuse path | Packaging stage passes; successful earlier preparation retained | `results/rung1-minimal/constant-use-repair/1-status.json` |
 | Executable BPF sections and native sequence records of real failing bodies | Identical to successful earlier packager outputs | `results/asm/address-constant-identity-retry.log` |
 
 [results.csv](results.csv) retains the verdicts. The actual fresh guest contains
@@ -80,11 +82,21 @@ The actual ordinary verifier refusals remain trusted-tier outcomes. The
 successful instruction comparison establishes these retained inputs, not all
 LLVM constants. Block-address and ifunc unit controls validate IR only.
 
+The later all-root continuation passed packaging with the existing reuse
+path. A separate singleton recursive-call JIT defect remains in Native32's
+retained actual export despite successful export status. TEST's matching
+Native49 check confirms the repaired call target; matching source compilation
+and its production continuation remain unfinished. The
+[current handoff](../measure-handoff.md) identifies those inputs. The earlier
+focused Native32 constant-user results are not evidence against this separate
+observed call-target defect.
+
 ## Conclusion
 
 The generic importer once again lets LLVM rebuild shared constant users.
 Both real rung-1 packaging failures now package and emit successfully and
 load/export in the original matching KVM guest. The original-entry address
-repair remains intact. Resume complete preparation through the existing
-`--reuse-prepared` path so successful outputs survive, then complete the
-pending all-root export and matching AOT boot.
+repair remains intact. Complete preparation subsequently passed through the
+existing `--reuse-prepared` path without discarding successful outputs.
+All-root export and matching AOT boot remain pending on a cohort containing
+the separate recursive-call repair.
