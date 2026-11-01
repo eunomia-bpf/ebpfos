@@ -151,3 +151,7 @@ native49-frame-memory,rung1-v5-full-binding,pass,875.7735,results/rung1-minimal/
 native49-frame-memory,rung1-v5-actual-verified-and-trusted-load,fail,,results/rung1-minimal/native49-frame-memory/first-export-load-failure.json,ASM; __free_event; duplicate BTF line offset18; load -22; guest launch0/export1; no new B
 test-20261101T041304Z,same-input prior producer BTF line offsets,pass,0.0849,results/test-20261101T041304Z/results.json,Host emits0; no duplicate offsets; actual retained source input
 test-20261101T041304Z,same-input v5 producer BTF line offsets,fail,0.0646,results/test-20261101T041304Z/results.json,Host emits0 but duplicate records16/17 byte144; actual KVM rejects instruction18
+native49-frame-memory,rung1-v5-export-interruption-after-real-load-failure,interrupted,329.6186,results/rung1-minimal/native49-frame-memory/export-status.json,IMAGE SIGINT stage-2 after completed batch metadata rejection; controller1; no manifest or B
+test-20261101T042735Z,v6 exact retained source input emission,pass,0.0562,results/test-20261101T042735Z/results.json,5adb71385c; line offsets increase and executable bytes unchanged from v5
+test-20261101T042735Z,existing packaged address frame and BTF line-info controls,pass,0.6677,results/test-20261101T042735Z/host.xml,Focused host qualification; no new unit item
+asm-native-line-info-v6-kvm,actual retained failing-body KVM load and export,pass,4.9017,results/asm/native-line-info-v6-kvm/check-status.json,Native49; trusted load after normal verifier rejection; body not invoked; not full-rung A/B

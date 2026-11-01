@@ -106,6 +106,9 @@ failure. The focused KVM control uses the existing exporter, AOT linker and
 native/JIT execution comparison; it caught code that emitted successfully but
 crashed when its first output overwrote a still-needed address
 ([repair and execution evidence](../experiments/p-compiler/native-transfer-frame/analysis.md)).
+The same frame test requires increasing BTF source-line offsets; both verified
+and trusted loads rejected duplicate offsets in the full run
+([metadata repair evidence](../experiments/p-compiler/native-line-info/analysis.md)).
 These controls guard the frame mechanism used by A and B. The complete rung's
 startup instructions and workloads still require check B.
 

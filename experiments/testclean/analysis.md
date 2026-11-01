@@ -5,17 +5,17 @@
 smoke work and the approved 270-test cleanup wait. No host tests have been
 deleted. The current A/B status is `/workspaces/.agent-state/full-test/functions.md`.
 
-**Latest rung 1 result, November 1.** The initial matching Native49 source,
-preparation, binding and KVM export passed; its full AOT boot failed at the
-startup frame mismatch. The v5 repair passes focused native/JIT execution and
-full binding/re-emission, but its complete export retry encounters a real
-load failure: verified and trusted loading of `__free_event` both reject -22
-for duplicate BTF line-info instruction offset 18. The guest completes.
-Same-input prior/v5 emission confirms that only v5 emits the duplicate.
-COMPILER owns the generic metadata repair. IMAGE is stopping the remaining
-export work and retaining its actual interruption receipts; no partial final
-manifest or new B result is claimed. Source and successful preparation remain
-unchanged, and the Native49 canonical recipe draft stays unapplied.
+**Latest rung 1 result, November 1.** The initial Native49 A passed and its
+AOT boot failed at the startup frame mismatch. V5 repaired the focused frame
+execution case but its full export rejected duplicate BTF line-info offset18
+in both verified and trusted loading. IMAGE then deliberately interrupted the
+remainder (export -2, controller1); no final manifest or B was produced.
+Published v6 `5adb71385c` repairs that metadata emission: the same input now
+has increasing line offsets and unchanged executable bytes, existing host
+regressions pass, and actual failing-body KVM load/export passes. The body
+was not invoked. IMAGE's sole full v6 continuation, owner1908264, is active
+from retained Source/preparation. The canonical Native49 recipe draft now
+selects v6 in census and bind, but remains unapplied until actual B passes.
 
 The initial frame candidate failed a focused host check. Its production-
 packaged high-register fixture compiles with the retained Native49 backend,
@@ -126,7 +126,7 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **Fail for rung 1 v5 retry; initial Native49 pass retained** | Full v5 binding passes in 875.7735s, then batch000 verified/trusted loading rejects duplicate BTF line-info offset18 (-22). Actual guest launch0/export1; same-input prior backend has no duplicate. Raw `results/rung1-minimal/native49-frame-memory/verification-kvm/batch-000/` and `results/test-20261101T041304Z/`. COMPILER owns metadata emission repair; overall export interruption receipts remain separate. |
+| Compile per rung | **V5 load failed; full v6 retry active** | Initial Native49 A passed. V5 full binding passed, then verified/trusted loading rejected duplicate BTF line offset18 (-22). V6 fixes that exact-input metadata and passes real KVM load/export, without body invocation. Full v6 continuation owner1908264 is active; no repaired whole-rung result yet. Raw `results/test-20261101T042735Z/` and `results/rung1-minimal/native49-frame-memory/`. |
 | Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
 | AOT boot per rung | **Fail for matching rung 1 Native49** | Production AOT link passes; native workload control exits 0. AOT serial ends after the bootloader with no guest completion. IMAGE real-KVM breakpoint isolates stores via aligned R12 but carried LGDT via RBP-20, reading a zero descriptor. Raw `results/verifier-rung1-current/function-check/boot-01-minimal/` and `results/rung1-minimal/native49-early-boot/gdt-break/`. COMPILER/ASM receives the generic local-frame address-selection class. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
@@ -178,11 +178,11 @@ No missing input is described as a verifier or compiler rejection.
 replacement, concurrent versions of an original AOT workload component, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
 The initial rung 1 Native49 compile/load passed and its AOT boot failed.
-The frame repair passes focused native/JIT execution, but the complete v5
-retry now fails loading malformed BTF line metadata. COMPILER/ASM owns the
-generic metadata repair; IMAGE owns the sole full re-emission/export/B
-continuation. Retained `load.bc` and successful source/preparation support
-repair without repeating Source. Higher rungs wait for an actual passing B. The earlier interrupted TEST attempt remains
+The v5 full retry failed on malformed BTF line metadata. Published v6 fixes
+the focused metadata regression and actual failing-body KVM load/export;
+it does not establish body invocation or a completed rung. IMAGE owns the
+sole full v6 re-emission/export/B continuation with Source/preparation reused.
+Higher rungs wait for that actual full export and a passing B. The earlier interrupted TEST attempt remains
 retained with actual exit unknown and assigned infrastructure status 125.
 The approved 270-test cleanup and its after-time remain unfinished while A/B
 take priority; no reduction or speedup is claimed.
