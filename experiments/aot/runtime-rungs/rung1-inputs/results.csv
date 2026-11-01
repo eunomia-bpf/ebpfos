@@ -1,0 +1,9 @@
+check,verdict,evidence
+buffered-full-initramfs,stopped,results/link-rung1-runtime/run.rc
+compressed-full-initramfs,qemu-size-rejection,results/link-rung1-runtime/stream-kvm/linked-serial.log.gz
+input-disk-before-order-repair,native-block-checksum-failed,results/link-rung1-runtime/block-kvm/native/virtio.stdout.gz
+preserved-disk-Native-workload,pass,results/link-rung1-runtime/preserved-drive-kvm/native/virtio.stdout.gz
+complete-runtime-attempt,failed-EMFILE-before-publication,results/link-rung1-runtime/preserved-drive-kvm/linked/owner.stderr.gz
+focused-host-controls,pass,results/link-rung1-runtime/descriptor-unit.log
+Native-runtime-profile-build,pass,results/link-rung1-runtime/native-build-retry.log
+Native-profile-workloads-and-descriptor-reservation,pass,results/link-rung1-runtime/native-profile-run.log

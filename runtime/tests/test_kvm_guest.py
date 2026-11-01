@@ -226,10 +226,12 @@ class GuestInputFiles(unittest.TestCase):
             alias = root/'alias'
             alias.symlink_to(source)
             files = {'nested/payload with spaces': alias, 'other': source}
+            qemu_args = ['-drive', 'if=virtio,file=original,, disk,readonly=on',
+                         '-device', 'virtio-serial-pci']
             for block in (False, True):
                 fs = root/str(block)/'fs'
                 fs.mkdir(parents=True)
-                script, args = stage_inputs(fs, files, block=block)
+                script, args = stage_inputs(fs, files, block=block, qemu_args=qemu_args)
                 if block:
                     with tarfile.open(fs.parent/'inputs.tar') as archive:
                         self.assertEqual(set(archive.getnames()), set(files))
@@ -240,9 +242,14 @@ class GuestInputFiles(unittest.TestCase):
                             self.assertEqual(archive.extractfile(member).read(), path.read_bytes())
                     self.assertFalse((fs/'other').exists())
                     self.assertIn('ebpfos-inputs', script)
-                    self.assertIn('"read-only": true', args[1])
+                    self.assertIn('"read-only": true', args[-3])
+                    self.assertIn('if=none,file=original,, disk,readonly=on,', args[1])
+                    self.assertEqual(args[2:4], qemu_args[2:4])
+                    self.assertEqual(args[-2:], ['-device', 'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs'])
+                    self.assertEqual(args[4], '-device')
+                    self.assertTrue(args[5].startswith('virtio-blk-pci,drive='))
                 else:
-                    self.assertEqual((script, args), ('', []))
+                    self.assertEqual((script, args), ('', qemu_args))
                     for name, path in files.items():
                         self.assertEqual((fs/name).read_bytes(), path.read_bytes())
                         self.assertEqual((fs/name).stat().st_mode & 0o777, 0o755)

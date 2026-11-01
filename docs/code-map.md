@@ -2372,7 +2372,7 @@ runtime/link/api.py exposes catalogs, component versions and entry links. compon
 | image.md | [runtime/link/image.md](../runtime/link/image.md) | Documentation: Loading an eBPF image transaction |
 | image.py | [runtime/link/image.py](../runtime/link/image.py) | Package actual source function entries and prepare text/table plans through the common emitter and ELF frame reader. |
 | image_contracts.py | [runtime/link/image_contracts.py](../runtime/link/image_contracts.py) | Run shared compiler contract passes before component entry packaging. |
-| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source objects through verification, trusted retry and the upstream JIT with common libbpf program contexts; publish scoped Native targets and table fields in one transaction; supply the AOT export loader. |
+| image_link.c | [runtime/link/image_link.c](../runtime/link/image_link.c) | Load source objects through verification, trusted retry and the upstream JIT with common libbpf program contexts; publish scoped Native targets and table fields in one transaction; supply the AOT export loader. Reserve retained program descriptors from the complete plan even without sysctl. |
 | image_native.py | [runtime/link/image_native.py](../runtime/link/image_native.py) | List every native source member and its reason in a prepared image. |
 | image_rebuild.py | [runtime/link/image_rebuild.py](../runtime/link/image_rebuild.py) | Recompile a source failure class and prepare the complete image transaction. |
 | image_source.py | [runtime/link/image_source.py](../runtime/link/image_source.py) | Compile source components with the shared modified LLVM BPF backend by default, preserving direct C entry frames, and prepare their image transaction. |
@@ -2705,7 +2705,7 @@ run.py orchestrates compiler and guest work; it calls shared compiler and runtim
 | hub_checks.py | [tools/eval/whole_image/hub_checks.py](../tools/eval/whole_image/hub_checks.py) | Scoped, pushed-rule hub feedback; the separate full watcher stays running. |
 | hub_sources.py | [tools/eval/whole_image/hub_sources.py](../tools/eval/whole_image/hub_sources.py) | Capture committed compiler sources, native backend recipes, aliases and matching fixtures; build with the existing recipes. |
 | image_tiers.py | [tools/eval/whole_image/image_tiers.py](../tools/eval/whole_image/image_tiers.py) | Prepare a verifier-first image transaction in bounded component batches. |
-| image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop; capture and compare declared null character streams as binary host output. |
+| image_workloads.py | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) | Run native, AOT, entry-linked and baseline workload arms through one per-cycle comparison and timing loop; capture and compare declared null character streams as binary host output. Select the shared block-input transport for complete runtime inputs. |
 | kernel_comparison.py | [tools/eval/whole_image/kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) | Join audited stock/L1 measurements without reusing image-local bindings. |
 | kernel_transition.py | [tools/eval/whole_image/kernel_transition.py](../tools/eval/whole_image/kernel_transition.py) | Switch the sole controller at a completed stock boundary, freezing that arm. |
 | link_headline.py | [tools/eval/whole_image/link_headline.py](../tools/eval/whole_image/link_headline.py) | Keep the coordinator's link headline independent of application trial counts. |
@@ -2932,7 +2932,7 @@ All consumers can use GuestProcess for process lifetime control or guest() for s
 
 | Module | Path | Job |
 |---|---|---|
-| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Stage guest inputs in initramfs or a read-only virtio disk, launch QEMU, collect output and share pytest cleanup. |
+| __init__.py | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) | Stage guest inputs in initramfs or a read-only virtio disk, launch QEMU, collect output and share pytest cleanup. Stream initramfs construction and preserve existing virtio drive order when adding an input disk. |
 | __main__.py | [tools/kvm_guest/__main__.py](../tools/kvm_guest/__main__.py) | Launch a bounded guest: python3 -m tools.kvm_guest. |
 | export.c | [tools/kvm_guest/export.c](../tools/kvm_guest/export.c) | Export the guest output archive through the shared memory transport. |
 | memory.py | [tools/kvm_guest/memory.py](../tools/kvm_guest/memory.py) | Transport guest output through QEMU memory, retain shared serial framing after a RAM export failure, and supervise the existing guest process. |

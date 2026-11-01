@@ -23,6 +23,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
         assert ('image/program.o' in files) == label.endswith('-linked')
         assert ('image-link' in files) == label.endswith('-linked')
         assert ('--keep-native' in launch) == label.endswith('-linked')
+        assert kwargs['block_inputs'] is True
         out = raw/label
         out.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',
@@ -36,7 +37,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     bundle.mkdir()
     (bundle/'program.o').write_bytes(b'fixture')
     config = dict(kernel_image=str(tmp_path/'image'), loader=str(tmp_path/'loader'),
-                  bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True,
+                  bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True, block_inputs=True,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],
                       timing_csv='measurement.csv', elapsed_field='wall_ns', operations=1)])
     rows, comparisons = image_workloads.run(config, tmp_path/'raw', tmp_path/'work')
@@ -56,6 +57,7 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
     corrupt = False
 
     def guest(work, raw, image, files, launch, label, **kwargs):
+        assert kwargs['block_inputs'] is False
         folder = raw/label
         folder.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',

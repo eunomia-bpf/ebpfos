@@ -73,6 +73,11 @@ static bool reserve_file_descriptors(struct rlimit *original)
  if (getrlimit(RLIMIT_NOFILE, original)) return false;
  struct rlimit limit = *original;
  limit.rlim_cur = limit.rlim_max;
+ /* Retain one descriptor per planned entry and the process's existing
+  * headroom for loading each object. Minimal kernels need not expose sysctl. */
+ if ((rlim_t)count <= RLIM_INFINITY - limit.rlim_cur) {
+  limit.rlim_cur += count;limit.rlim_max = limit.rlim_cur;
+ }
  FILE *file = fopen("/proc/sys/fs/nr_open", "re");
  unsigned long long ceiling;
  if (file) {

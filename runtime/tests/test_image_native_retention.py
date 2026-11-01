@@ -100,24 +100,50 @@ def test_image_targets_share_one_program_loading_policy(tmp_path):
     subprocess.run(['sh','scripts/headers_install.sh','include/uapi/linux/bpf_kernel_rule.h',
                     str(uapi/'bpf_kernel_rule.h')],cwd=ROOT/'kernel',check=True)
     source=tmp_path/'targets.c'
-    source.write_text(r'''#define main image_link_main
+    source.write_text(r'''#define _GNU_SOURCE
+#include <stdio.h>
+#include <sys/resource.h>
+#include <assert.h>
+#include <string.h>
+static struct rlimit requested;
+static int real_limits;
+static int model_getrlimit(__rlimit_resource_t resource,struct rlimit *limit)
+{if(real_limits)return getrlimit(resource,limit);assert(resource==RLIMIT_NOFILE);*limit=(struct rlimit){128,256};return 0;}
+static int model_setrlimit(__rlimit_resource_t resource,const struct rlimit *limit)
+{if(real_limits)return setrlimit(resource,limit);assert(resource==RLIMIT_NOFILE);requested=*limit;return 0;}
+static FILE *model_fopen(const char *path,const char *mode)
+{return !real_limits&&!strcmp(path,"/proc/sys/fs/nr_open")?NULL:fopen(path,mode);}
+#define getrlimit model_getrlimit
+#define setrlimit model_setrlimit
+#define fopen model_fopen
+#define main image_link_main
 #include "runtime/link/image_link.c"
 #undef main
 #include <assert.h>
 int main(int argc, char **argv) {
  assert(argc==3);
  int rc=read_plan(argv[1]);
- if (atoi(argv[2])) {assert(rc==-EINVAL);return 0;}
+ if (atoi(argv[2])==1) {assert(rc==-EINVAL);return 0;}
+ if (atoi(argv[2])==2) {
+  struct rlimit original;assert(!rc);real_limits=1;
+  assert(reserve_file_descriptors(&original));
+  for(size_t i=0;i<count;++i)assert(open("/dev/null",O_RDONLY|O_CLOEXEC)>=0);
+  puts("descriptor_budget_pass");return 0;
+ }
  assert(!rc && count==3);
  assert(entries[0].load_index==0 && entries[1].load_index==0);
  assert(entries[2].load_index==2);
  assert(!strcmp(entries[0].target,"native_primary"));
  assert(!strcmp(entries[1].target,"native_peer"));
  assert(entries[0].object==entries[1].object);
+ struct rlimit original;
+ assert(reserve_file_descriptors(&original));
+ assert(original.rlim_cur==128 && original.rlim_max==256);
+ assert(requested.rlim_cur==256+count && requested.rlim_max==256+count);
 }
 ''')
     binary=tmp_path/'targets'
-    subprocess.run(['clang-18','-O2','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+    subprocess.run(['clang-18','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     '-I'+str(ROOT),'-I'+str(tmp_path/'uapi'),'-I'+str(WORK/'uapi'),
                     '-I'+str(ROOT/'kernel/tools/lib'),source,'-o',binary],check=True)
     first='one.o\troot\tnative_primary\tauto\t-\n'

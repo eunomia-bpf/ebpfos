@@ -154,15 +154,16 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def stage_inputs(fs, files, *, block=False):
+def stage_inputs(fs, files, *, block=False, qemu_args=()):
     """Stage all files in the rootfs or on a read-only virtio disk."""
     fs = Path(fs)
+    args = list(qemu_args)
     if not block:
         for name, source in files.items():
             (fs/name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, fs/name)
             (fs/name).chmod(0o755)
-        return '', []
+        return '', args
     archive = fs.parent/'inputs.tar'
     with tarfile.open(archive, 'w', dereference=True) as output:
         for name, source in files.items():
@@ -193,7 +194,24 @@ fi
 '''
     drive = {'driver': 'raw', 'node-name': 'ebpfos-inputs', 'read-only': True,
              'file': {'driver': 'file', 'filename': str(archive), 'read-only': True}}
-    return script, ['-blockdev', json.dumps(drive), '-device',
+    # QEMU instantiates explicit devices before implicit -drive devices.
+    # Reify the existing virtio drives after the original explicit devices,
+    # then append our input disk, preserving the workload's Linux disk names.
+    devices = []
+    for index, argument in enumerate(args[:-1]):
+        if argument != '-drive':
+            continue
+        options = args[index+1].replace(',,', '\0').split(',')
+        if 'if=virtio' not in options:
+            continue
+        options[options.index('if=virtio')] = 'if=none'
+        identity = next((item[3:] for item in options if item.startswith('id=')), None)
+        if identity is None:
+            identity = 'ebpfos-workload-drive-'+str(index)
+            options.append('id='+identity)
+        args[index+1] = ','.join(options).replace('\0', ',,')
+        devices.extend(['-device', 'virtio-blk-pci,drive='+identity])
+    return script, [*args, *devices, '-blockdev', json.dumps(drive), '-device',
                     'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs']
 
 
@@ -201,7 +219,8 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
-    input_script, input_args = stage_inputs(fs, files, block=block_inputs)
+    input_script, input_args = stage_inputs(fs, files, block=block_inputs,
+                                         qemu_args=list(map(str,extra_qemu_args)))
     clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
 attempt=0
@@ -241,16 +260,21 @@ echo RT_COMPONENT_COMPLETE
 /bin/busybox poweroff -f
 ''');(fs/'init').chmod(0o755)
     listing=subprocess.check_output(['find','.','-print0'],cwd=fs)
-    archive=subprocess.run(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,input=listing,capture_output=True,check=True)
     initrd=fs.parent/'initramfs.gz'
-    # Whole source images carry many BPF objects. Fast streaming compression
-    # avoids a second complete compressed buffer and long boot preparation.
-    with gzip.open(initrd,'wb',compresslevel=1) as stream:
-        stream.write(archive.stdout)
+    # Stream the complete source-image payload; buffering cpio stdout duplicates
+    # the whole uncompressed image before QEMU can start.
+    with (fs.parent/'cpio-inputs').open('w+b') as names, (fs.parent/'cpio.stderr').open('w+b') as errors:
+        names.write(listing);names.seek(0)
+        with subprocess.Popen(['cpio','--null','-o','-H','newc','--quiet'],cwd=fs,
+                              stdin=names,stdout=subprocess.PIPE,stderr=errors) as archive:
+            with gzip.open(initrd,'wb',compresslevel=1) as stream:
+                shutil.copyfileobj(archive.stdout,stream)
+            if archive.wait():
+                errors.seek(0)
+                raise subprocess.CalledProcessError(archive.returncode,archive.args,stderr=errors.read())
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
     args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' rootfstype=ramfs' if block_inputs else '')+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
-    args.extend(map(str,extra_qemu_args))
     args.extend(input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
