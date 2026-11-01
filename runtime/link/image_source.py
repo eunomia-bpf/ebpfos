@@ -6,6 +6,7 @@ The result lists both executable entries and the explicit native exceptions.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -36,9 +37,10 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
     including local allocations and source declarations absent in detached BTF.
     ``changed_members`` selects every component holding those source members.
     An update requires all holders to compile before its one L1 transaction.
-    ``units`` is the shared component linker's function/unit TSV of retained
-    per-root compiler products. With ``linker``, it replaces original-source
-    extraction and lowering; storage binding and publication stay shared.
+    ``units`` is the shared component linker's function/unit TSV, or UNITS'
+    compilation.json naming retained per-root compiler products. With
+    ``linker``, it replaces original-source extraction and lowering; storage
+    binding and publication stay shared.
     Supply lowered products before native import packaging, so member calls
     are still source calls rather than deliberately bound native imports.
     """
@@ -84,6 +86,17 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
         units = Path(units).resolve(strict=True)
         if linker is None:
             raise ValueError('retained units require the shared component linker')
+        if units.suffix == '.json':
+            compilation = units
+            units = out/'units.tsv'
+            with units.open('w', newline='') as stream:
+                writer = csv.writer(stream, delimiter='\t', lineterminator='\n')
+                writer.writerow(['function', 'unit'])
+                for row in json.loads(compilation.read_text()):
+                    # Keep every producer row. A unit's earlier backend result
+                    # does not decide emission of its new holder composition.
+                    writer.writerow([row['function'],
+                        compilation.parent/str(row['id'])/'lowered.bc'])
     def compile_component(item):
         with stage(out/f'component-{item[0]}', 'compile'):
             return compile_one(item)
@@ -192,7 +205,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,
-                        help='catalog, driver, packager; source_ir/extractor/lowering or retained units/linker; optional storage/codegen/environment/jobs')
+                        help='catalog, driver, packager; source_ir/extractor/lowering or retained units (TSV or compilation.json)/linker; optional storage/codegen/environment/jobs')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())

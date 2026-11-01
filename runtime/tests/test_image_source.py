@@ -138,6 +138,26 @@ def test_source_components_transaction(tmp_path):
     with pytest.raises(PipelineBug, match='compose: pipeline bug'):
         compile_components(Components(dict(components=components)), None, tmp_path/'missing-unit', **options)
     assert not (tmp_path/'missing-unit/image.tsv').exists()
+    # Consume the standard UNITS output directly, without another extraction
+    # or a hand-maintained index. Earlier emission failure is not a filter.
+    compiled = tmp_path/'compiled';compiled.mkdir()
+    records = []
+    for index, name in enumerate(('native', 'entry', 'holder')):
+        directory = compiled/str(index);directory.mkdir()
+        (directory/'lowered.bc').hardlink_to(tmp_path/(name+'.bc'))
+        records.append(dict(id=str(index), function=name,
+                            stage='codegen' if name=='native' else 'compiled'))
+    manifest = compiled/'compilation.json';manifest.write_text(json.dumps(records))
+    options['units'] = manifest
+    composed, native = compile_components(Components(dict(components=components)), None,
+                                         tmp_path/'from-manifest', **options)
+    assert not native and [e['target'] for e in composed] == ['native', 'entry', 'holder']
+    assert (tmp_path/'from-manifest/units.tsv').read_text().splitlines()[1].endswith('/0/lowered.bc')
+    manifest.write_text(json.dumps(records[:-1]))
+    with pytest.raises(PipelineBug, match='compose: pipeline bug'):
+        compile_components(Components(dict(components=components)), None,
+                           tmp_path/'missing-manifest-member', **options)
+    assert not (tmp_path/'missing-manifest-member/image.tsv').exists()
 
 
 def test_source_section_prefix_stays_in_bpf_text(tmp_path):
