@@ -37,6 +37,18 @@ the align2/8/32 local-frame test passes. Raw commands and diagnostics are in
 `/workspaces/TEST-inputs/frame-transfer-20261101T033812Z`. COMPILER received
 this follow-up; it is not attributed to a new committed change or to KVM.
 
+The uncommitted v3 producer clears the same host controls: the packaged
+high-register input emits, and both packaged native-sequence and local-frame
+checks pass (`results/test-20261101T034029Z/`). COMPILER's existing focused
+real-KVM control then supplies the decisive counterexample: native prints
+`high-byte result 246` and exits 0; the linked JIT body exits 139 with empty
+output. Its trusted export and link had succeeded. The run exits 1 after
+14.4787 seconds; raw `results/asm/native-local-base-transfer-kvm/` and central
+`20261101T034202Z.{log,rc}` retain that completed execution. TEST did not launch
+a duplicate guest. The producer remains unqualified, COMPILER owns repair,
+and IMAGE's full retry remains stopped. This does not attribute a new main
+regression or establish any repaired whole-image boot result.
+
 These focused host diagnostics support repair selection only. They leave the
 completed matching rung 1 A pass and actual KVM B failure unchanged.
 
