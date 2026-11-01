@@ -25,5 +25,93 @@
       "common_cpu_up",
       "/workspaces/repository/results/test-20261101T003413Z/0_1909-final.bc"
     ]
-  ]
+  ],
+  "repair_validation": {
+    "repair_commit": "1f475108cf",
+    "tested_head": "bf1a761120",
+    "producer": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+    "backend": "/workspaces/IMAGE-inputs/compiler-20261031-lazy/bpf-codegen",
+    "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "raw": "results/test-20261101T004859Z",
+    "commands": [
+      [
+        "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+        "--native-entry",
+        ".init.text.acpi_mp_setup_reset",
+        "/workspaces/TEST-inputs/rung1-packaging-failure/0_1829/source.bc",
+        "acpi_mp_setup_reset",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1829/load.bc"
+      ],
+      [
+        "opt-18",
+        "-passes=verify",
+        "-disable-output",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1829/load.bc"
+      ],
+      [
+        "/workspaces/IMAGE-inputs/compiler-20261031-lazy/bpf-codegen",
+        "-mtriple=bpf",
+        "-mcpu=v4",
+        "-filetype=obj",
+        "-stack-size-section",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1829/load.bc",
+        "-o",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1829/program.o"
+      ],
+      [
+        "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+        "--native-entry",
+        ".text.common_cpu_up",
+        "/workspaces/TEST-inputs/rung1-packaging-failure/0_1909/source.bc",
+        "common_cpu_up",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1909/load.bc"
+      ],
+      [
+        "opt-18",
+        "-passes=verify",
+        "-disable-output",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1909/load.bc"
+      ],
+      [
+        "/workspaces/IMAGE-inputs/compiler-20261031-lazy/bpf-codegen",
+        "-mtriple=bpf",
+        "-mcpu=v4",
+        "-filetype=obj",
+        "-stack-size-section",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1909/load.bc",
+        "-o",
+        "/workspaces/repository/results/test-20261101T004859Z/0_1909/program.o"
+      ],
+      [
+        "/workspaces/.agent-state/full-test/venv/bin/python",
+        "-m",
+        "tools.aot.export",
+        "--files",
+        "/workspaces/repository/results/test-20261101T004859Z/prepared/export/files.json",
+        "--driver",
+        "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+        "--kernel-image",
+        "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+        "--run",
+        "/workspaces/repository/results/test-20261101T004859Z/kvm",
+        "--output",
+        "/workspaces/repository/results/test-20261101T004859Z/objects",
+        "--native",
+        "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+        "--objtool",
+        "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
+        "--config",
+        "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+        "--source-config",
+        "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+        "--cache",
+        "/var/tmp/TEST/constant-user-verdict-20261101T004859Z",
+        "--memory-mib",
+        "2048",
+        "--timeout-seconds",
+        "180"
+      ]
+    ],
+    "scope": "Actual retained failure-class diagnostic; fresh guest loads/exports the bodies without invoking them. No full-corpus preparation or source compile is duplicated."
+  }
 }

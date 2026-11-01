@@ -4,3 +4,7 @@ run,check,profile,function,returncode,seconds,raw
 20261101T003413Z,retained-source-packaging,final,acpi_mp_setup_reset,-6,0.1864,results/test-20261101T003413Z/0_1829-final.log
 20261101T003413Z,retained-source-packaging,previous,common_cpu_up,0,0.1578,results/test-20261101T003413Z/0_1909-previous.log
 20261101T003413Z,retained-source-packaging,final,common_cpu_up,-11,0.3748,results/test-20261101T003413Z/0_1909-final.log
+20261101T004500Z,production-rung1-reuse-preparation,constant-users,,0,48.8155,results/rung1-minimal/constant-use-repair/1-status.json
+20261101T004859Z,package-verify-emit,constant-users,acpi_mp_setup_reset,0,0.1943,results/test-20261101T004859Z/0_1829
+20261101T004859Z,package-verify-emit,constant-users,common_cpu_up,0,0.2239,results/test-20261101T004859Z/0_1909
+20261101T004859Z,actual-rung1-load-export-kvm,constant-users,,0,13.6057,results/test-20261101T004859Z/kvm
