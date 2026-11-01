@@ -12,6 +12,25 @@ image successfully, then its AOT guest exits before Linux output. The native
 control completes. This is a different failure from the retained Native32
 wrong-call panic.
 
+The proposed frame repair is not yet ready for a full retry. Its production-
+packaged high-register fixture compiles with the retained Native49 backend,
+but exits 8 with `bpf-codegen-frame-asm-63ca7ad53abe0021` at tested source
+`fb62f2689c`: `inline assembly requires more registers than available`.
+This is a host compiler regression, not a verifier rejection. COMPILER owns
+the transfer-frame repair, and IMAGE owns the sole full continuation. IMAGE
+intentionally cancelled the earlier binding (exit -15); successful source and
+preparation remain reusable. No repaired B verdict is claimed.
+
+| Repair diagnostic | Result | Wall time | Raw evidence |
+|---|---|---:|---|
+| Atomic backend publication | Pass | 0.4071 s | `results/test-20261101T032527Z/` |
+| Init-frame and source-section preparation controls | Pass | 1.6140 s | `results/test-20261101T033201Z/host.xml` |
+| Packaged high-register input, retained Native49 backend | Pass, exit 0 | 0.0220 s | `results/test-20261101T033201Z/retained-command.json` |
+| Same input, proposed frame backend | Fail, exit 8 | 0.0185 s | `results/test-20261101T033201Z/frame-candidate-output.log` |
+
+These focused host diagnostics support repair selection only. They leave the
+completed matching rung 1 A pass and actual KVM B failure unchanged.
+
 **Question.** Do the eight requested design functions work on real images and
 workloads, and which host tests are needed to guard their mechanisms within
 the operator's limit of 300 pytest items plus lit cases?

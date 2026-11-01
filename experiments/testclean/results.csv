@@ -133,3 +133,7 @@ verifier-rung1-current,rung1-Native49-binding,pass,429.9546,results/verifier-run
 verifier-rung1-current,rung1-Native49-complete-kvm-load-export,pass,2627.0744,results/verifier-rung1-current/4-status.json,
 verifier-rung1-current,rung1-Native49-production-aot-boot,fail,134.1736,results/verifier-rung1-current/all-aot-status.json,ASM
 verifier-rung1-current,rung1-Native49-production-aot-link,pass,127.1550,results/verifier-rung1-current/function-check/link-01-minimal/0-status.json,
+test-20261101T032527Z,atomic backend publication focused unit,pass,0.4071,results/test-20261101T032527Z/,Host only; no new KVM verdict
+test-20261101T033201Z,init-frame and source-section preparation controls,pass,1.6140,results/test-20261101T033201Z/host.xml,Host only; tested fb62f2689c
+test-20261101T033201Z,packaged high-register retained Native49 backend,pass,0.0220,results/test-20261101T033201Z/retained-command.json,Host only; backend exit0
+test-20261101T033201Z,packaged high-register proposed frame backend,fail,0.0185,results/test-20261101T033201Z/frame-candidate-output.log,ASM; candidate63ca; unavailable registers; exit8; no repaired B run
