@@ -1,0 +1,4 @@
+check,result,seconds,evidence
+host-complete,pass,1.4000930711627007,results/link-dwarf-lifetime/host-complete-status.json
+kvm-static,pass,8.501781162805855,results/link-dwarf-lifetime/kvm-static-status.json
+initial-dynamic-reader-guest,interpreter-unavailable-reader-not-executed,5.976649133488536,results/link-dwarf-lifetime/kvm.log

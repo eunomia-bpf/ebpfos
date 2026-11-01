@@ -1,0 +1,8 @@
+{
+  "question": "Release copied Native DWARF inventory before independent storage discovery without invalidating source or holder identities.",
+  "module": "tools/componentizer/component_link/link_units.cpp",
+  "commands": "results/link-dwarf-lifetime/static-input-commands.json",
+  "inputs": "results/link-dwarf-lifetime/inputs.json",
+  "guest_memory_mib": 2048,
+  "scope": "Existing focused host/native-reader KVM controls; full catalog remains deferred for priority Source recovery."
+}

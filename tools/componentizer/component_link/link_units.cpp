@@ -227,6 +227,10 @@ int main(int argc,char **argv) {
   compilationUnit=name?path(directory?directory:"",name):"";
   visit(unit->getUnitDIE(false),{},{},false);
  }
+ // The inventory above owns its names, ranges and source identities. Do not
+ // keep the parsed DIE graph while later table-storage analysis opens its
+ // independent DWARF context over the same image.
+ dwarf.reset();
  // LLVM identities join declarations, never guessed numeric symbol suffixes.
  // Include IR provenance as well: later native optimization may elide ranges.
  std::set<std::string> locatedDefinitions;
