@@ -46,11 +46,11 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
         if flags.is_file():
             shutil.copy2(flags, image_inputs/flags.name)
     work = tmp_path/'build'
-    work.mkdir()
+    work.mkdir(exist_ok=True)
     for index, command in enumerate(recipe['commands']):
         command = [argument.replace('{work}', str(work)).replace('{raw}', str(raw))
                    for argument in command]
-        run_step(raw, str(index), command)
+        run_step(raw, str(index), command, resume=True)
 
 
 @pytest.mark.function_check
@@ -151,6 +151,10 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
 
 def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
     work = tmp_path/'build'
+    work.mkdir()
+    blocker = tmp_path/'unavailable'
+    blocker.touch()
+    calls = tmp_path/'source-calls'
     config = tmp_path/'config.json'
     runtime = tmp_path/'runtime.json'
     image = tmp_path/'image'
@@ -158,11 +162,13 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
     config.write_text(json.dumps({'rungs': {'1': {'name': 'fixture', 'config': str(runtime), 'compile_and_load': {
         'commands': [
             [sys.executable, '-c',
-             'from pathlib import Path; import sys; Path(sys.argv[1]).write_text("fresh")',
-             '{work}/compiled'],
+             'from pathlib import Path; import sys; Path(sys.argv[1]).write_text("fresh"); '
+             'p=Path(sys.argv[2]); p.write_text(p.read_text()+"compile\\n" if p.exists() else "compile\\n")',
+             '{work}/compiled', str(calls)],
             [sys.executable, '-c',
-             'from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text())',
-             '{work}/compiled']]}, 'aot_build': [[sys.executable, '-c',
+             'from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text()); '
+             'raise SystemExit(7 if Path(sys.argv[2]).exists() else 0)',
+             '{work}/compiled', str(blocker)]]}, 'aot_build': [[sys.executable, '-c',
              'from pathlib import Path; import sys; Path(sys.argv[2]).write_bytes(Path(sys.argv[1]).read_bytes())',
              str(work/'compiled'), str(image)]]}}}))
     boots = []
@@ -174,8 +180,16 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
         assert json.loads((prepared/'0-status.json').read_text())['returncode'] == 0
         assert json.loads((raw.parent/'link-fixture/0-status.json').read_text())['returncode'] == 0
     monkeypatch.setattr(boot, 'run', consume)
+    with pytest.raises(RuntimeError, match='1 exited 7'):
+        test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
+                                                   '--out', str(tmp_path/'raw')], 1)
+    assert calls.read_text() == 'compile\n'
+    blocker.unlink()
     test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
                                                '--out', str(tmp_path/'raw')], 1)
+    assert calls.read_text() == 'compile\n'
+    previous = tmp_path/'raw/compile-fixture/1-previous-000/1-status.json'
+    assert json.loads(previous.read_text())['returncode'] == 7
     assert not boots
     assert not image.exists()
     test_rung_aot_boot_matches_native(tmp_path, ['--config', str(config),

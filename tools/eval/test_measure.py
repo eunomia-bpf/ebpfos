@@ -90,6 +90,19 @@ class Measurement(unittest.TestCase):
             self.assertEqual((saved/'inventory.log').read_text(),'old inventory\n')
             self.assertEqual(json.loads((saved/'inventory-status.json').read_text())['returncode'],0)
             self.assertEqual((raw/'inventory.log').read_text(),'new source inventory\n')
+            unavailable=raw/'unavailable';unavailable.touch()
+            argv=[sys.executable,'-c',
+                  'from pathlib import Path; import sys; '
+                  'raise SystemExit(7 if Path(sys.argv[1]).exists() else 0)',str(unavailable)]
+            with self.assertRaisesRegex(RuntimeError,'retry exited 7'):
+                measure.run_step(raw,'retry',argv,resume=True,heavy=False)
+            unavailable.unlink()
+            measure.run_step(raw,'retry',argv,resume=True,heavy=False)
+            saved=raw/'retry-previous-000/retry-status.json'
+            self.assertEqual(json.loads(saved.read_text())['returncode'],7)
+            self.assertEqual(json.loads((raw/'retry-status.json').read_text())['returncode'],0)
+            measure.run_step(raw,'retry',argv,resume=True,heavy=False)
+            self.assertFalse((raw/'retry-previous-001').exists())
 
     def test_supplied_native_inputs_prepare_their_own_inventory_without_a_build(self):
         with tempfile.TemporaryDirectory() as directory:

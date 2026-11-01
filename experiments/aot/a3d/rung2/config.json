@@ -108,14 +108,23 @@
   "current_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "IMAGE",
-    "pid": 2014007,
+    "pid": 2287867,
     "command": "results/rung2-network/current-v6/all-aot-input-command.json",
     "config": "results/rung2-network/current-v6/function-check.json",
     "raw": "results/rung2-network/current-v6/function-check",
-    "status": "active; no Source or preparation replay/duplicate"
+    "status": "same profile/cache/output recovery active after catalog ended; full A/B2 incomplete",
+    "owner_record": "results/rung2-network/current-v6/source-recovery-owner.json"
   },
   "codegen": "/workspaces/asm-inputs/build/rung2-compiler-v6/bpf-codegen",
   "aot_packager": "/workspaces/asm-inputs/build/rung2-compiler-v6/census-unit",
   "cache": "/var/tmp/ebpfos-source-cache",
-  "codegen_source_revision": "5adb71385cc5b8132b59b27fe5c36c44160639c2"
+  "codegen_source_revision": "5adb71385cc5b8132b59b27fe5c36c44160639c2",
+  "source_interruption": {
+    "raw": "results/rung2-network/current-v6/source-oom-failure",
+    "source_returncode": 1,
+    "extractor_signal": "SIGKILL9",
+    "oom_counter": "0 -> 1",
+    "scope": "Resource interruption, not an unlowerable-function, verifier or Native-tier decision; no passing matching Source baseline or compiler-code regression established. Source products/cache retained."
+  },
+  "checkpoint_recovery_report": "experiments/aot/a3d/rung2/checkpoint-recovery/analysis.md"
 }

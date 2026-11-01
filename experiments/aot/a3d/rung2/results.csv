@@ -16,3 +16,5 @@ current network native capture,pass: matching image/object/IR/non-LTO modules/co
 current exporter GCC build,failed: allocation-size warning treated as error; producer fix73541e8b34 published separately,results/rung2-network/current-v6/exporter-build-status.json
 current exporter Clang build,pass: production exporter built; existing active A/B keeps these bytes,results/rung2-network/current-v6/exporter-clang-build-status.json
 current A/B recipe host integration,pass: existing compile-to-load recipe unit; 0.17s; no KVM verdict inferred,results/rung2-network/current-v6/recipe-unit.log
+current Source first attempt,resource interruption: extractor SIGKILL9; source1/A1 after3342.950786s; no prep/load/export/B,results/rung2-network/current-v6/source-oom-failure/A-status.json
+checkpoint recovery focused KVM,pass: actual retained Source load/export after failed-host-step retry; body not invoked; fullA/B2 incomplete,results/rung2-network/current-v6/recovery-kvm/status.json

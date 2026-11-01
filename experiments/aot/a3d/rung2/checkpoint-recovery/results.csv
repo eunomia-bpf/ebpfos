@@ -1,0 +1,6 @@
+case,result,raw
+retained-work/failure retry before,fail: FileExistsError and cached failed-step refusal,results/rung2-network/current-v6/recovery-before-unit.log
+existing focused orchestration units after,pass,results/rung2-network/current-v6/recovery-unit.log
+existing shared measure helper units,pass,results/rung2-network/current-v6/recovery-measure-unit.log
+real Native42 KVM recovery,pass: failed host stage7 retained; completed preparation reused; load/export0; 6.159903s; body not invoked,results/rung2-network/current-v6/recovery-kvm/status.json
+full rung2 Source first attempt,resource interrupted: units SIGKILL9; Source1/A1; B absent; no compiler/native refusal,results/rung2-network/current-v6/source-oom-failure/0-status.json

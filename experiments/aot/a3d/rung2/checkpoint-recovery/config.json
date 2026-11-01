@@ -1,0 +1,17 @@
+{
+  "question": "Can an explicit retry reopen retained production work, preserve failed receipts, reuse successful phases and continue to real KVM load/export after an external interruption?",
+  "kernel": "Linux7.1.8 network native42; kernel34d129c5 with recorded drafts",
+  "native_inputs": "/workspaces/IMAGE-inputs/02-network-current-v6",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-v6",
+  "actual_retained_input": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/compiled/0_1/lowered.bc",
+  "actual_function": "trace_raw_output_initcall_level",
+  "focused_recipe": "results/rung2-network/current-v6/recovery-kvm/config.json",
+  "focused_command": "results/rung2-network/current-v6/recovery-kvm/command.json",
+  "raw": "results/rung2-network/current-v6/recovery-kvm",
+  "host_before": "results/rung2-network/current-v6/recovery-before-unit.log",
+  "host_after": "results/rung2-network/current-v6/recovery-unit.log",
+  "host_shared_helper": "results/rung2-network/current-v6/recovery-measure-unit.log",
+  "original_source_failure": "results/rung2-network/current-v6/source-oom-failure",
+  "full_recovery": "results/rung2-network/current-v6/source-recovery-owner.json",
+  "limits": "Focused actual kernel Source load/export only; body not invoked, no partial image or complete rung2 A/B result."
+}

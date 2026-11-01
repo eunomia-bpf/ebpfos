@@ -66,12 +66,11 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None):
     same_command = resume and command_path.exists() and json.loads(command_path.read_text()) == argv
     if resume and status_path.exists() and same_command:
         status = json.loads(status_path.read_text())
-        if status['returncode']:
-            raise RuntimeError(f'{stage} exited {status["returncode"]}; see {raw / (stage+".log")}')
-        return
+        if not status['returncode']:
+            return
     if any((raw/(stage+suffix)).exists() for suffix in ('.log', '-status.json', '-command.json')):
-        # Keep an interrupted stage or a replaced input command's output,
-        # including its actual exit receipt when one exists.
+        # Keep failed or interrupted attempts and replaced commands, including
+        # their actual exit receipts, before an explicit retry.
         label = 'previous' if status_path.exists() else 'interrupted'
         index = 0
         while (raw/f'{stage}-{label}-{index:03d}').exists():
