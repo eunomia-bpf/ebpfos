@@ -79,6 +79,15 @@ next rung only after both results pass, replacing `1` with that rung number.
 The per-rung status and actual errors are in
 `/workspaces/.agent-state/full-test/functions.md`.
 
+The canonical rung 1 case uses the matching Native49 source/oracle and v6
+backend for preparation and binding. Its native inputs, final export manifest
+and passing AOT #51 image are populated under
+`/workspaces/TEST-inputs/rungs/01-minimal/`. Future A and B consume that same
+input/output chain. The completed real run matches BusyBox, console and block
+output; networking is disabled in this rung
+([results and limits](../experiments/testclean/analysis.md)). Coordinate use of
+the borrowed `/workspaces/VERIFIER-inputs/build` before a future B link.
+
 The existing `test_prepared_export_keeps_source_constant_sidecars` host check
 guards object-path and entry-label sidecars through selection and rebasing.
 The focused KVM check

@@ -42,7 +42,12 @@ Rung 1 disables networking, so this result contains no network exercise.
 The passing image/vmlinux pair is retained under
 `/workspaces/TEST-inputs/rung1-native49-aot-pass/`. Canonical TEST input paths
 are populated from this same cohort, retaining the prior Native32 files;
-the recipe update is awaiting its focused host check, without another B run.
+the canonical recipe now selects Native49 and v6 at both census and binding.
+Only rung 1 changes. A read-only handoff review confirms the copied native
+inputs, flags, final manifest and AOT bytes match the passing cohort
+(`results/test-20261101T050443Z/canonical-review.json`). No test code changed
+and no additional guest was run. A queued synthetic recipe rerun was canceled
+before pytest started; it supplies no test result.
 
 The initial frame candidate failed a focused host check. Its production-
 packaged high-register fixture compiles with the retained Native49 backend,
