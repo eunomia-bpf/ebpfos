@@ -259,6 +259,13 @@ inline const J::Object *pointedPointer(const J::Object *type) {
  auto *p=type?type->getObject("pointer_pointee"):nullptr;
  return p && p->getBoolean("pointer").value_or(false) && !p->getBoolean("volatile").value_or(false)?p:nullptr;
 }
+// The one read-only pointer-parameter rule: a proved private memory slot
+// with a non-volatile pointer pointee may be read but never written.
+inline void applyReadOnlySlots(ResourceBindings &bindings,const J::Object &cfg,
+  const std::set<unsigned> &pointers) {
+ if(auto *parameters=cfg.getArray("parameters"))for(auto index:pointers)
+  if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
+}
 inline bool samePointerStorage(const J::Object *a,const J::Object *b) {
  return a && b && a->getBoolean("pointer").value_or(false) && b->getBoolean("pointer").value_or(false) &&
   !a->getBoolean("volatile").value_or(false) && !b->getBoolean("volatile").value_or(false) &&
@@ -333,12 +340,16 @@ class SourceResources {
  // A source pointer footprint proves only typed direct accesses/forwarding.
  // Integer pointees permit typed access; pointer pointees permit reads only.
  // Unknown calls, writes to pointer slots, casts and publication revoke it.
- std::set<std::string> memoryEscapes(size_t owner) {
+ // The bindings the escape analysis and the substitution rule share: the
+ // ones from the source CFG plus the proved read-only pointer slots.
+ ResourceBindings escapeBindings(size_t owner) {
+  auto *cfg=functions[owner].source->getObject("derived_cfg");if(!cfg)return {};
+  auto bindings=resourceBindings(*cfg);applyReadOnlySlots(bindings,*cfg,memoryPointers[owner]);return bindings;
+ }
+ std::set<std::string> memoryEscapes(size_t owner,const ResourceBindings &bindings) {
   std::set<std::string> bad;auto *cfg=functions[owner].source->getObject("derived_cfg");
   auto *blocks=cfg?cfg->getArray("blocks"):nullptr;if(!blocks)return bad;
-  auto bindings=resourceBindings(*cfg);bool opaque=false;
-  if(auto *parameters=cfg->getArray("parameters"))for(auto index:memoryPointers[owner])
-   if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
+  bool opaque=false;
   auto forbid=[&](const J::Value &v){auto bound=bindResource(v,nullptr,&bindings);opaque |= opaquePointerValue(bound);auto origins=pointerOrigins(bound);bad.insert(origins.begin(),origins.end());};
   auto all=[&] {
    for(auto index:memoryPointers[owner])bad.insert("pointer:"+std::to_string(index));
@@ -404,17 +415,15 @@ class SourceResources {
   while(changed) {
    changed=false;
    for(size_t i=0;i<functions.size();i++) {
-    auto bad=memoryEscapes(i);auto before=memoryPointers[i];
+    auto bad=memoryEscapes(i,escapeBindings(i));auto before=memoryPointers[i];
     for(auto index:before)if(bad.count("pointer:"+std::to_string(index))){memoryPointers[i].erase(index);changed=true;}
    }
   }
  }
  ResourceBindings bindingsFor(size_t owner) {
   auto *cfg=functions[owner].source->getObject("derived_cfg");if(!cfg)return {};
-  auto bindings=resourceBindings(*cfg);auto bad=memoryEscapes(owner);
+  auto bindings=escapeBindings(owner);auto bad=memoryEscapes(owner,bindings);
   bindings.results=callResults[owner];
-  if(auto *parameters=cfg->getArray("parameters"))for(auto index:memoryPointers[owner])
-   if(index<parameters->size() && pointedPointer((*parameters)[index].getAsObject()))bindings.readOnlySlots.insert(index);
   if(auto *variables=cfg->getArray("pointer_variables"))for(auto &v:*variables)if(auto *o=v.getAsObject())
    if(o->getBoolean("address_trackable").value_or(false))if(auto *value=o->getObject("value"))if(auto id=value->getInteger("declaration_id"))
     if(!bad.count(storageOrigin(J::Object(*value))))if(auto *init=o->get("initializer")) {
@@ -674,7 +683,7 @@ public:
   }
   auto bindings=bindingsFor(index);
   s.entry=cfg->getInteger("entry").value_or(-1);
-  auto escaped=memoryEscapes(index);
+  auto escaped=memoryEscapes(index,escapeBindings(index));
   if(auto *variables=cfg->getArray("scalar_variables"))for(auto &v:*variables)
    if(auto *o=v.getAsObject())if(auto *value=o->get("value"))
     if(o->getBoolean("trackable").value_or(false) ||
