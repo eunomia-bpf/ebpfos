@@ -333,6 +333,21 @@ The KVM controls cover the observed source classes. Optional-function coverage i
 
 The supplied future rung recipes now name the composite producer with the new binding-capable backend; older control receipts retain their original compiler. The earlier binding control uses committed `71a2b57d61`; the subsequent pool controls use committed `c3866fa6f0` backend/packaging helpers and the repaired exporter. Source frontends remain `75a`. Each receipt retains its actual producer. No completed source compilation or measurement result is reassigned. Complete source compilation and build-time verification remain with MEASURE. The complete matching rung 1 export, AOT link and native/AOT boot comparison are still pending; these focused controls do not finish the rung.
 
+Native32's later actual recursive-source export exposes a separate kernel JIT
+bug: it reports success but names `bpf_jit_alloc_exec_limit+4` instead of the
+original direct self-call. The constant-user repair does not correct that
+kernel bug. Its remaining full export and any resulting image are retained
+as diagnostics, with no repaired rung result inferred from them. The
+[matching Native49 candidate](../self-reference/current-rung.json) has its own
+native object, source, oracle, exporter and existing A/B recipes. TEST's
+fresh Native49 load/export of the actual recursive source passes with the
+correct self-call and `_printk` relocations; raw
+`results/test-20261101T005651Z/` supplies that finite evidence. Its sole full
+UNITS source compile remains active. IMAGE's existing B command is prepared
+in `results/rung1-minimal/native49-image/test-command.json` and is not launched
+before that cohort's complete export. Native32 and Native49 inputs are not
+mixed, and neither cohort currently establishes a complete rung boot.
+
 ## Conclusion
 
 The shared snapshot retains the compiler's build assets and can repair an older incomplete cache without replacing retained source. The resulting producer builds and passes focused source/JIT KVM controls. The supplied ladder inputs can use the already published repairs through the existing pipeline. Target-image KOperation binding and constant-pool BTF emission now run in the frozen LLVM backend. The generic libbpf metadata fix also lets the refreshed startup class JIT, link and boot with matching native workload and console output. These focused results leave the complete configured rung open.

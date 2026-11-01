@@ -81,3 +81,4 @@ rung1-matching-full-source-binding,binding,pass,results/test-image-function-reru
 rung1-matching-full-source-KVM,KVM,failed after successful load: ENOENT; no native exception or completed image,results/test-image-function-rerun/aot/compile-01-minimal/4-status.json
 rung1-final-address-packager,prepare,failed: heap corruption and SIGSEGV before backend; successful preparation retained,results/rung1-minimal/self-address-repair/1-status.json
 rung1-constant-user-repair,prepare,pass: all compiled rows prepared through existing reuse path; original source and successful preparation retained,results/rung1-minimal/constant-use-repair/1-status.json
+rung1-native32-constant-user-repair,binding,"pass; diagnostic cohort retains known direct-self-call JIT bug, not a repaired rung result",results/rung1-minimal/constant-use-repair/3-status.json

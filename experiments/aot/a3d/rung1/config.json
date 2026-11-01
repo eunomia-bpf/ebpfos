@@ -170,5 +170,7 @@
   "completed_source_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/completed-source-compilation.json",
   "aot_packager": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
   "aot_packager_source_revision": "1f475108cf",
-  "current_continuation": "results/rung1-minimal/constant-use-repair"
+  "current_continuation": "results/rung1-minimal/constant-use-repair",
+  "current_matching_candidate": "experiments/aot/a3d/rung1/self-reference/current-rung.json",
+  "native32_limit": "Known wrong direct-self-call relocation despite export0; retained work is diagnostic and cannot establish the repaired whole-rung result. Do not mix it with matching Native49 inputs."
 }
