@@ -15,7 +15,13 @@
     "descriptor-unit-command": "results/link-rung1-runtime/descriptor-unit-command.json",
     "native-profile-run-command": "results/link-rung1-runtime/native-profile-run-command.json",
     "native-build-command": "results/link-rung1-runtime/native-build-command.json",
-    "source-units-compile-command": "results/link-rung1-runtime/source-units-compile-command.json"
+    "source-units-compile-command": "results/link-rung1-runtime/source-units-compile-command.json",
+    "source_resume": "results/link-rung1-runtime/source-resume-command.json",
+    "interrupted_runtime_retry": "results/link-rung1-runtime/fd-retention-command.json",
+    "next_native49_runtime": "results/link-rung1-runtime/native49-runtime-pending-command.json"
   },
-  "limits": "Descriptor KVM control consumes the actual plan but opens ordinary descriptors; it is not a BPF-body admission test. The complete runtime attempt fails EMFILE before publication; complete matching-source compilation and replacement remain unfinished."
+  "limits": "Complete original runtime attempt fails EMFILE before publication. Native descriptor control opens ordinary descriptors, not BPF bodies. Refreshed Source was interrupted for memory; the repaired-loader complete-input retry lost terminal status during interruption. Neither establishes complete admission. Reuse the active matching Native49 Source/preparation; its runtime transaction is not started.",
+  "next_matching_inputs": "/workspaces/VERIFIER-inputs/rung1-current",
+  "next_source_output": "/var/tmp/VERIFIER-rung1-current/compiled",
+  "next_runtime_config": "/workspaces/link-inputs/rung1-runtime/native49.json"
 }
