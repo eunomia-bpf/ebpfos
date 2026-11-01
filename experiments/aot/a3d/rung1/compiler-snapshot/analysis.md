@@ -320,9 +320,10 @@ IMAGE pins that tested producer separately and selects it for every rung's
 production census command. The existing address unit passes against the
 pinned binary. The original successful preparation is retained through the
 existing `--reuse-prepared` path over the same complete compiled corpus;
-there is no function selection or source-compilation replay. Preparation now
-exits successfully, and the binding/export/link/boot continuation is active
-under `results/rung1-minimal/constant-use-repair/`. The completed source
+there is no function selection or source-compilation replay. Preparation,
+binding, full KVM export and production image linking complete under
+`results/rung1-minimal/constant-use-repair/`. Its Native32 AOT image fails the
+paired boot as described below. The completed source
 manifest is retained beside the canonical inputs, and the rung config names
 the actual current compilation and preparation directories. These are
 producer integration and preparation results, not a completed rung boot.
@@ -336,16 +337,27 @@ The supplied future rung recipes now name the composite producer with the new bi
 Native32's later actual recursive-source export exposes a separate kernel JIT
 bug: it reports success but names `bpf_jit_alloc_exec_limit+4` instead of the
 original direct self-call. The constant-user repair does not correct that
-kernel bug. Its remaining full export and any resulting image are retained
-as diagnostics, with no repaired rung result inferred from them. The
+kernel bug. The full Native32 KVM export and production Kbuild link succeed,
+but AOT image #41 panics before guest init while its native control completes.
+The NULL write at `bpf_jit_alloc_exec_limit+2`, reached from
+`do_clear_cpu_cap+0x76`, matches the exported object's PLT32 relocation at
+offset `0x72` to that helper with addend `-2`. The original native body calls
+itself. Thus the wrong target precedes final image linking. Raw boot output,
+relocations and the native disassembly remain in
+`results/rung1-minimal/constant-use-repair/`; the original diagnostic is not
+replayed. Successful export alone does not establish correct code or a
+repaired rung. The
 [matching Native49 candidate](../self-reference/current-rung.json) has its own
 native object, source, oracle, exporter and existing A/B recipes. TEST's
 fresh Native49 load/export of the actual recursive source passes with the
 correct self-call and `_printk` relocations; raw
 `results/test-20261101T005651Z/` supplies that finite evidence. Its sole full
-UNITS source compile remains active. IMAGE's existing B command is prepared
-in `results/rung1-minimal/native49-image/test-command.json` and is not launched
-before that cohort's complete export. Native32 and Native49 inputs are not
+UNITS source compile completes successfully. Its existing continuation
+performs full preparation, binding and export, then schedules the existing B
+function through `results/verifier-rung1-current/all-aot-input-command.json`.
+IMAGE follows that continuation; the separately saved command in
+`results/rung1-minimal/native49-image/test-command.json` is not launched.
+Native32 and Native49 inputs are not
 mixed, and neither cohort currently establishes a complete rung boot.
 
 ## Conclusion

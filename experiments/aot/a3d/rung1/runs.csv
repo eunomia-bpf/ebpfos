@@ -82,3 +82,7 @@ rung1-matching-full-source-KVM,KVM,failed after successful load: ENOENT; no nati
 rung1-final-address-packager,prepare,failed: heap corruption and SIGSEGV before backend; successful preparation retained,results/rung1-minimal/self-address-repair/1-status.json
 rung1-constant-user-repair,prepare,pass: all compiled rows prepared through existing reuse path; original source and successful preparation retained,results/rung1-minimal/constant-use-repair/1-status.json
 rung1-native32-constant-user-repair,binding,"pass; diagnostic cohort retains known direct-self-call JIT bug, not a repaired rung result",results/rung1-minimal/constant-use-repair/3-status.json
+rung1-native32-constant-user-repair,KVM export,"exit0; known wrong direct-self-call remains, diagnostic only",results/rung1-minimal/constant-use-repair/4-status.json
+rung1-matching-native49,compiler,"pass; existing sole job complete, no source replay",results/verifier-rung1-current/all-source-status.json
+rung1-native32-full-source,link,pass: production Kbuild objtool BTF and compression; known JIT target bug remains,results/rung1-minimal/constant-use-repair/5-status.json
+rung1-native32-full-source,boot,"native passes; AOT #41 idle-task NULL-write panic at bpf_jit_alloc_exec_limit+2, wrong direct-self-call in exported do_clear_cpu_cap",results/rung1-minimal/constant-use-repair/boot/00-aot-serial.log.gz
