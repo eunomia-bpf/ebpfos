@@ -464,7 +464,7 @@ Read source effects and produce state/context obligations for the shared runtime
 | differential.h | [tools/componentizer/effects/differential.h](../tools/componentizer/effects/differential.h) | Paired source IR, forward dependence slicing, and the existing source resolver. |
 | field_authority.h | [tools/componentizer/effects/field_authority.h](../tools/componentizer/effects/field_authority.h) | Consume the shared source-effects result. No LLVM scan or alternative effects analysis lives here. Only exact scalar writes to direct arguments are currently representable as per-function component load permissions. |
 | field_certificate.h | [tools/componentizer/effects/field_certificate.h](../tools/componentizer/effects/field_certificate.h) | Shared field certificate definitions for effects. |
-| field_writes.cpp | [tools/componentizer/effects/field_writes.cpp](../tools/componentizer/effects/field_writes.cpp) | Whole-image source write declarations. No instruction or BTF is rewritten. |
+| field_writes.cpp | [tools/componentizer/effects/field_writes.cpp](../tools/componentizer/effects/field_writes.cpp) | Whole-image source write declarations; the one implementation, also built through the retained alias `tools/componentizer/idioms/field_write_table.cpp`. No instruction or BTF is rewritten. |
 | hints.py | [tools/componentizer/effects/hints.py](../tools/componentizer/effects/hints.py) | Check field proposals against the shared image's writes and initializers. |
 | history.py | [tools/componentizer/effects/history.py](../tools/componentizer/effects/history.py) | Compare complete upstream translation units with the shared effects checker. |
 | image.py | [tools/componentizer/effects/image.py](../tools/componentizer/effects/image.py) | Cache one source-effects CSV per IR/BTF image and shared analyzer build. |
@@ -617,7 +617,6 @@ Apply generic LLVM lowerings and emit source-derived verifier facts; stage tests
 | field_authority.h | [tools/componentizer/idioms/field_authority.h](../tools/componentizer/idioms/field_authority.h) | Shared field authority definitions for idioms. |
 | field_authority_load.c | [tools/componentizer/idioms/field_authority_load.c](../tools/componentizer/idioms/field_authority_load.c) | Implement field authority load in idioms. |
 | field_census.cpp | [tools/componentizer/idioms/field_census.cpp](../tools/componentizer/idioms/field_census.cpp) | Read-only source access inventory. BTF names fields; it grants no authority. |
-| field_write_table.cpp | [tools/componentizer/idioms/field_write_table.cpp](../tools/componentizer/idioms/field_write_table.cpp) | Generate source/BTF field-write tables and supporting evidence without rewriting instructions or BTF. |
 | finite-effect-loops-fixture.c | [tools/componentizer/idioms/finite-effect-loops-fixture.c](../tools/componentizer/idioms/finite-effect-loops-fixture.c) | Test input for idioms: finite effect loops fixture. |
 | finite_data_addresses.h | [tools/componentizer/idioms/finite_data_addresses.h](../tools/componentizer/idioms/finite_data_addresses.h) | Shared finite data addresses definitions for idioms. |
 | finite_effect_loops.h | [tools/componentizer/idioms/finite_effect_loops.h](../tools/componentizer/idioms/finite_effect_loops.h) | Expose small, exact-trip memory effects to ordinary LLVM alias analysis. |
