@@ -33,25 +33,28 @@ def test_compiler_stack_contract(tmp_path):
     compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
     if not compiler:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN to the C6 LLVM BPF target')
-    source, ir, output = tmp_path/'aligned.c', tmp_path/'aligned.bc', tmp_path/'aligned.o'
-    source.write_text('''unsigned long aligned(void *context) {
- unsigned long local __attribute__((aligned(32))) = *(unsigned long *)context;
- asm volatile("incq %0" : "+m"(local) : : "cc");
- return local;
-}
+    for alignment in (2, 8, 32):
+        folder = tmp_path/str(alignment)
+        folder.mkdir()
+        source, ir, output = folder/'aligned.c', folder/'aligned.bc', folder/'aligned.o'
+        source.write_text(f'''unsigned long aligned(void *context) {{
+ struct __attribute__((packed, aligned({alignment}))) {{unsigned long value;}} local = {{*(unsigned long *)context}};
+ asm volatile("incq %0" : "+m"(local.value) : : "cc");
+ return local.value;
+}}
 ''')
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
-                    '-c', source, '-o', ir], check=True)
-    subprocess.run([compiler, '-stack-size-section', ir, '-o', output], check=True)
-    image = ELF(output, machine=247)
-    btf = next(section.data for section in image.sections if section.name == '.BTF')
-    # The actual local extent and required alignment must reach the loader.
-    tag = f'bpf:stack-args:0:0:{frames(output)["aligned"]}:32'.encode() + b'\0'
-    assert tag in btf
-    native = next(section.data for section in image.sections if section.name == '.bpf.native')
-    # The native fragment receives an allocated address, independent of
-    # the JIT's choice of local-frame base for the aligned stack.
-    assert not struct.unpack_from('<H', native, 40)[0] & (1 << 10)
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', source, '-o', ir], check=True)
+        subprocess.run([compiler, '-stack-size-section', ir, '-o', output], check=True)
+        image = ELF(output, machine=247)
+        btf = next(section.data for section in image.sections if section.name == '.BTF')
+        # Native entry reserves ABI save slots even for ordinary/packed locals.
+        tag = f'bpf:stack-args:0:0:{frames(output)["aligned"]}:{max(8, alignment)}'.encode() + b'\0'
+        assert tag in btf
+        native = next(section.data for section in image.sections if section.name == '.bpf.native')
+        # Every local address must use an allocated carrier, independent of
+        # the JIT's BPF-frame register and the source object's alignment.
+        assert not struct.unpack_from('<H', native, 40)[0] & ((1 << 10) | (1 << 14))
 
 
 def test_explicit_alignstack_contract(tmp_path):

@@ -109,15 +109,16 @@
      // An IR unreachable terminator has no execution semantics. Its machine
      // block still needs an eBPF boundary instead of falling into the next
      // subprogram. Do this before frame lowering, including at -O0. Explicit
-@@ -189,6 +191,12 @@
+@@ -189,6 +191,13 @@
    }
 
    SDLoc DL(Op);
-+  // An aligned native frame can use a different hardware base from RBP.
-+  // Materialize its ordinary LLVM address before binding native asm bytes
-+  // to a fixed GPR, instead of embedding the virtual frame register.
++  // BTF functions carry native frame layout even at ordinary alignment.
++  // Legacy untyped fragments keep the stock base unless over-aligned.
++  // Materialize the LLVM address before binding native assembly bytes.
 +  if (isa<FrameIndexSDNode>(Op0) &&
-+      CurDAG->getMachineFunction().getFrameInfo().getMaxAlign()>Align(8))
++      (CurDAG->getMachineFunction().getFunction().getSubprogram() ||
++       CurDAG->getMachineFunction().getFrameInfo().getMaxAlign()>Align(8)))
 +    Op0=SDValue(CurDAG->getMachineNode(BPF::MOV_rr,DL,MVT::i64,Op0),0);
    SDValue AluOp = CurDAG->getTargetConstant(ISD::ADD, DL, MVT::i32);
    OutOps.push_back(Op0);
@@ -139,6 +140,7 @@
 +#include "BPFSubtarget.h"
 +#include "llvm/CodeGen/AsmPrinter.h"
 +#include "llvm/CodeGen/MachineFunction.h"
++#include "llvm/CodeGen/MachineInstrBuilder.h"
 +#include "llvm/CodeGen/MachineFrameInfo.h"
 +#include "llvm/IR/Constants.h"
 +#include "llvm/IR/InlineAsm.h"
@@ -872,24 +874,23 @@
 +  return Changed;
 +}
 +bool llvm::protectBPFNativeAsmAddresses(MachineFunction &MF) {
-+  if (MF.getFrameInfo().getMaxAlign()<=Align(8)) return false;
 +  bool Changed=false;
++  const auto &TII=*MF.getSubtarget<BPFSubtarget>().getInstrInfo();
 +  for (MachineBasicBlock &MBB:MF) for (MachineInstr &MI:MBB) {
 +    if (!MI.isInlineAsm() || !StringRef(MI.getOperand(0).getSymbolName()).starts_with(Prefix)) continue;
-+    auto Operands=nativeOperands(MI);
-+    if (none_of(Operands,[](const Operand &O) {return O.Flag.isMemKind();})) continue;
-+    // Address carriers remain live through the native sequence, including
-+    // generated output captures after the source instructions. Keep defs
-+    // from sharing those input registers before ordinary allocation.
-+    for (auto &O:Operands) if (O.Flag.isRegDefKind()) {
-+      InlineAsm::Flag Flag(InlineAsm::Kind::RegDefEarlyClobber,O.Count);
-+      unsigned RC;
-+      if (O.Flag.hasRegClassConstraint(RC)) Flag.setRegClass(RC);
-+      Flag.setRegMayBeFolded(O.Flag.getRegMayBeFolded());
-+      MI.getOperand(O.Begin-1).setImm(Flag);
-+      for (unsigned I=0;I<O.Count;++I) MI.getOperand(O.Begin+I).setIsEarlyClobber();
-+      Changed=true;
++    SmallVector<Register,4> Addresses;
++    for (const auto &O:nativeOperands(MI)) if (O.Flag.isMemKind()) {
++      const auto &MO=MI.getOperand(O.Begin);
++      if (MO.isReg() && MO.getReg().isVirtual() && !is_contained(Addresses,MO.getReg()))
++        Addresses.push_back(MO.getReg());
 +    }
++    if (Addresses.empty()) continue;
++    // Output captures inside the fragment still consume these addresses.
++    // Keep only those carriers live through its defs; fixed source inputs
++    // and outputs may intentionally overlap. KILL emits no instructions.
++    auto Live=BuildMI(MBB,std::next(MI.getIterator()),MI.getDebugLoc(),TII.get(TargetOpcode::KILL));
++    for (Register Address:Addresses) Live.addReg(Address,RegState::Kill);
++    Changed=true;
 +  }
 +  return Changed;
 +}

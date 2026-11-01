@@ -706,5 +706,25 @@
       "unit-first.log: negative test BTF builder ordering corrected",
       "kvm-first.rc -15: owned queued invocation cancelled before test child, no guest executed"
     ]
+  },
+  "native_frame_asm_addresses": {
+    "question": "Preserve carried local-memory addresses under the actual native-entry frame policy",
+    "baseline_boot": "results/rung1-minimal/native49-early-boot/gdt-break",
+    "native_inputs": "/workspaces/VERIFIER-inputs/rung1-current",
+    "native_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "native_version": "Linux7.1.8+ #49",
+    "failed_aot_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+    "failed_aot_version": "Linux7.1.8+ #50",
+    "producer_identity": "results/verifier-native-frame-asm/producer-identity-final.json",
+    "source": "/var/tmp/VERIFIER-rung1-current/prepared/1_1/load.bc",
+    "focused_units": "results/verifier-native-frame-asm/unit-final-contract.log",
+    "focused_kvm": "results/verifier-native-frame-asm/startup-final-kvm",
+    "assertions": "results/verifier-native-frame-asm/startup-final-assertions.json",
+    "repair_recipe": "results/rung1-minimal/native49-frame-memory/input.json",
+    "active_continuation": "results/rung1-minimal/native49-frame-memory/controller.json",
+    "scope": "Final generic native-frame operand repair passes existing units and fresh actual-source KVM; IMAGE owns resume of its retained full preparation/binding/export/B using immutable backend. Own redundant preparations stopped; no Source replay or repaired whole-rung claim.",
+    "backend": "/workspaces/VERIFIER-inputs/rung1-current/bpf-codegen-frame-asm-63ca7ad53abe0021",
+    "backend_sha256": "63ca7ad53abe0021100cdb7c743a397ec2398297e7e30bffd6e8c601a8d66f1e",
+    "handoff": "results/verifier-native-frame-asm/final-backend-handoff.json"
   }
 }

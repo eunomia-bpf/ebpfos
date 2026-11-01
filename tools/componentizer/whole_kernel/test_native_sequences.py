@@ -257,7 +257,11 @@ def test_backend_native_sequences(tmp_path):
     assert len(aligned['targets']) == 1
     assert not aligned['header'][11] & (1 << 10)
     assert aligned['header'][14] == 1 << 12
-    assert all(binding[3] & 8 for binding in aligned['bindings'] if binding[3] & 2)
+    # Captures still use their addresses after source outputs have been
+    # written. Check the allocation itself, independent of early-clobber flags.
+    addresses = {binding[1] for binding in aligned['bindings'] if binding[3] & 16}
+    outputs = {binding[1] for binding in aligned['bindings'] if binding[3] & 2}
+    assert addresses and outputs and addresses.isdisjoint(outputs)
     indirect = subprocess.run(['llvm-objdump-18', '-d', tmp_path/'indirect_call.o'],
                               check=True, capture_output=True, text=True).stdout
     assert 'callq\t*%' in indirect

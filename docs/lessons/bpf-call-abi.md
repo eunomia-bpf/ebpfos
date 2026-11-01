@@ -1450,3 +1450,17 @@ retains the bad exports without executing them and executes the corrected
 bounded recursion in KVM. A newer kernel cannot silently replace a frozen
 cohort with private symbol bindings; matching full-rung export and AOT boot
 remain separate unfinished checks.
+
+
+2026-11-01: LLVM local-object alignment does not describe the JIT's effective
+native frame. The full rung-1 AOT image reached its first compiled startup
+helper, stored a GDT descriptor through R12 and loaded zero bytes through RBP.
+The native-entry prologue now realigns every native frame, while the existing
+inline-assembly selector protected only alignments above eight. Materialize
+frame-index addresses for functions carrying the BTF native-frame contract,
+including packed and ordinary locals; preserve the stock binding of untyped
+raw fragments. Keep address carriers live through hidden captures with LLVM
+liveness, rather than blanket early-clobber constraints: fixed high/low source
+registers can intentionally overlap. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+retains the real boot breakpoint, the failing controls and final fresh KVM
+export; complete repaired rung boot remains a separate acceptance check.

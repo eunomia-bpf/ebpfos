@@ -216,3 +216,7 @@ pointer_bitfield_terminal_status,pass,results/verifier-mixed-record/kvm-final.rc
 pointer_bitfield_wall_seconds,48.90749985259026,results/verifier-mixed-record/kvm-final.seconds
 pointer_bitfield_pointer_negatives,pass,results/verifier-mixed-record/final/native-entry-stack/symbol-callx.csv.gz
 pointer_bitfield_existing_controls,pass,results/verifier-mixed-record/final/native-entry-stack/controls.csv.gz
+native_frame_asm_packed_before,assertion_fails,results/verifier-native-frame-asm/unit-before.log
+native_frame_asm_existing_units,pass,results/verifier-native-frame-asm/unit-final-contract.log
+native_frame_asm_fresh_startup_export,pass_no_body_invocation,results/verifier-native-frame-asm/startup-final-kvm
+native_frame_asm_final_operands,pass,results/verifier-native-frame-asm/startup-final-assertions.json

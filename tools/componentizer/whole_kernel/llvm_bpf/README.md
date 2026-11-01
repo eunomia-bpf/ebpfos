@@ -146,3 +146,11 @@ selection. Relocatable read-only constants remain read-only for libbpf. The
 Python native-data linker consumes these records without rewriting BPF or BTF.
 Focused object controls and real KVM export plus native/AOT execution are
 recorded in [the PoC](../../../../experiments/p-compiler/constant-pool-btf/analysis.md).
+
+Native inline-assembly local addresses follow the BTF native-frame contract,
+not only the source object's alignment. The x86 native-entry prologue may use
+R12 for ordinary or packed locals too. Materialize their frame-index addresses
+into allocated carriers before assembling the fragment; legacy untyped raw
+fragments retain their stock frame binding. LLVM liveness keeps memory-address
+carriers across hidden output captures without forcing every fixed source
+output to be early-clobber. The KILL bookkeeping emits no instructions.

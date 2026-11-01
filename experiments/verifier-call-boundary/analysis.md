@@ -2703,3 +2703,73 @@ entry. The focused executions establish the tested argument/result forms and
 call routes while preserving rejection of unproved return and storage facts.
 The same call-boundary task continues with broader actual native caller-context
 evidence, pointer-result contracts and typed variadic-tail contracts.
+
+
+2026-11-01 native-frame assembly addresses
+
+Question: can ordinary and packed local memory operands retain the native
+entry's actual frame base through carried inline assembly?
+
+The matching Native49 full-source compile, preparation, binding and complete
+KVM load/export passed. Its production AOT link also passed, producing #50,
+but that image stopped before a Linux banner. IMAGE's real KVM hardware
+breakpoint before the first compiled startup helper's LGDT found a valid
+10-byte descriptor at R12-20 and zero bytes at the actual operand RBP-20.
+Raw registers and memory are in
+`results/rung1-minimal/native49-early-boot/gdt-break/`. This is separate from
+the retained Native32 bad-self-call boot panic.
+
+The JIT's existing native-entry policy realigns every native frame, including
+ordinary alignment. The maintained upstream LLVM `native-sequences.patch`
+previously materialized frame-index assembly operands only above eight-byte
+alignment. It now follows the existing BTF native-frame eligibility as well;
+untyped raw fragments retain the stock frame binding. The shared address
+protection helper uses LLVM KILL liveness to keep address carriers available
+for hidden output captures. It emits no runtime instruction. Fixed source
+inputs and outputs may still overlap deliberately. No verifier/JIT rule,
+kernel image, runtime adapter, check, operation or budget changes.
+
+The existing stack-contract unit now covers packed, ordinary and over-aligned
+locals inside the same test item. The existing complete native-sequence
+fixture checks actual distinct allocated address/output registers instead of
+requiring a particular early-clobber encoding. No host test item is added.
+
+| Check | Result | Raw |
+|---|---|---|
+| Original producer, packed local frame operand | Retains BPF frame binding; focused assertion fails | `results/verifier-native-frame-asm/unit-before.log` |
+| Final existing source/frame/native-sequence controls | Pass, 4.88s | `results/verifier-native-frame-asm/unit-final-contract.log` |
+| Actual retained startup source, final producer, fresh Native49 KVM | Normal -13 retained; trusted load/export 0, 6.42s | `results/verifier-native-frame-asm/startup-final-kvm/` |
+| Actual final exported LGDT/LIDT operands | Allocated RDI addresses computed from R12; mismatched RBP operands absent | `results/verifier-native-frame-asm/startup-final-assertions.json` |
+
+Inputs and the candidate producer are under
+`/workspaces/VERIFIER-inputs/rung1-current/`; exact before/final producer
+identities and commands are in `results/verifier-native-frame-asm/`. The
+original Native49 source and failed #50 image remain retained. The focused
+export does not invoke the startup body or establish a repaired boot.
+
+An initial candidate applied output early-clobber protection too broadly;
+the existing fixed-high-register fixture failed register allocation. An
+intermediate liveness candidate still materialized legacy untyped fragments,
+which exposed their register pressure. Those failures and original-producer
+passing control remain raw. One intermediate unit invocation overlapped the
+producer copy and hit ETXTBSY; it is not final evidence. The incomplete first
+all-body re-emission was intentionally stopped before load/boot, with an
+explicit interruption receipt. No rejected or interrupted result is reported
+as a passing compilation or guest.
+
+The final generic rule repairs the observed frame operand mismatch. IMAGE's existing A/B continuation can now bind every retained lowered input
+through the final immutable backend, then export, link and boot using
+Native49. It reuses its completed preparation and source work without
+selecting a production population. The final backend handoff is retained in
+`results/verifier-native-frame-asm/final-backend-handoff.json`.
+Whole-rung acceptance remains pending; register-pressure and other unsupported
+source shapes still reach the ordinary backend decision.
+
+A redundant VERIFIER preparation was also stopped after IMAGE's ownership
+handoff showed its existing preparation was reusable. Both own interruption
+receipts remain raw; no additional full-rung job remains active from this
+lane. The immutable final producer is
+`/workspaces/VERIFIER-inputs/rung1-current/bpf-codegen-frame-asm-63ca7ad53abe0021`,
+SHA256 `63ca7ad53abe0021100cdb7c743a397ec2398297e7e30bffd6e8c601a8d66f1e`.
+The existing atomic producer publication repair preserves that inode across
+future builds. IMAGE owns the retained full-rung continuation and next link.
