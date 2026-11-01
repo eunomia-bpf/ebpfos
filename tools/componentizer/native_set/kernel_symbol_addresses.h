@@ -3,6 +3,8 @@
 #include "../btf_image.h"
 #include "../native_import_names.h"
 #include "llvm/IR/Instructions.h"
+#include "llvm/IR/GlobalAlias.h"
+#include "llvm/IR/GlobalIFunc.h"
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
@@ -32,20 +34,32 @@ inline void describeNativeSymbolAddress(llvm::GlobalVariable &global,
 }
 
 // A native function's address does not require a callable BTF prototype.
-// Keep direct calls on their existing typed declaration; move address operands
-// to a scalar symbol relocation, including assembly declarations with no DI.
-inline void importNativeFunctionAddresses(llvm::Module &module) {
+// An original entry retains that symbol identity even when its translated
+// definition is present. Keep direct calls on the existing typed function;
+// move address operands to scalar symbol relocations. Compiler-private
+// definitions retain their local BPF function references.
+inline void importNativeFunctionAddresses(llvm::Module &module,
+    llvm::ArrayRef<llvm::Function *> nativeDefinitions = {}) {
   using namespace llvm;
   DIBuilder debug(module,true);auto *file=debug.createFile("native-function-addresses","/");
   DICompileUnit *unit=nullptr;
   unsigned long long ordinal=0;
   for (Function &function:module) {
-    if (!function.isDeclaration() || function.isIntrinsic()) continue;
+    bool nativeDefinition=llvm::is_contained(nativeDefinitions,&function);
+    if (function.isIntrinsic() || (!function.isDeclaration() &&
+        !nativeDefinition)) continue;
     SmallVector<Use *,8> addresses;
-    for (Use &use:function.uses()) {
-      auto *call=dyn_cast<CallBase>(use.getUser());
-      if (!call || !call->isCallee(&use)) addresses.push_back(&use);
-    }
+    SmallVector<GlobalValue *,4> spellings{&function};
+    for (GlobalAlias &alias:module.aliases())
+      if (alias.getAliaseeObject()==&function) spellings.push_back(&alias);
+    for (GlobalValue *spelling:spellings)
+      for (Use &use:spelling->uses()) {
+        // Aliasees, resolvers and block owners are structural function
+        // operands. Address uses of aliases still name the native entry.
+        if (isa<GlobalAlias,GlobalIFunc,BlockAddress>(use.getUser())) continue;
+        auto *call=dyn_cast<CallBase>(use.getUser());
+        if (!call || !call->isCallee(&use)) addresses.push_back(&use);
+      }
     if (addresses.empty()) continue;
     std::string name;
     do { name="__ebpfos_native_address_"+std::to_string(ordinal++); }
@@ -55,11 +69,8 @@ inline void importNativeFunctionAddresses(llvm::Module &module) {
         GlobalValue::ExternalLinkage,nullptr,"__ebpfos_native_address");
     global->setSection(".ksyms");global->setAlignment(Align(1));
     describeNativeSymbolAddress(*global,debug,unit,file,"native function address",
-        ebpfos::nativeImportTarget(function));
-    function.replaceUsesWithIf(global, [](Use &use) {
-      auto *call=dyn_cast<CallBase>(use.getUser());
-      return !call || !call->isCallee(&use);
-    });
+        nativeDefinition?function.getName():ebpfos::nativeImportTarget(function));
+    for (Use *use:addresses) use->set(global);
   }
   debug.finalize();
 }

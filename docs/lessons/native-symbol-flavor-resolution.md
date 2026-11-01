@@ -75,3 +75,13 @@ remain unchanged; relinked oracle and export guest use the same image. The
 focused actual JIT/export and final address comparison pass under
 `results/section/device-symbols-kvm`; this does not establish the pending full
 configured AOT boot.
+
+Rung-1 AOT packaging also found address-taken original definitions emitted as
+local BPF subprogram references. A translated body does not change Linux's
+original function identity: reuse the shared address-import lowering for the
+entry already identified by native ELF packaging, including aliases. Preserve
+direct calls, private helper addresses and structural function operands.
+An original definition's literal triple underscores are not an import flavor.
+The [entry-address PoC](../../experiments/p-compiler/native-self-addresses/analysis.md)
+loads and exports the actual failing bodies in their matching retained KVM
+guest; it does not establish invocation or full-rung boot.

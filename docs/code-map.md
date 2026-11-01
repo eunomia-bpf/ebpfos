@@ -1341,7 +1341,7 @@ Retain original native symbol, type, argument, source and storage facts across c
 | kernel_linker_arrays.h | [tools/componentizer/native_set/kernel_linker_arrays.h](../tools/componentizer/native_set/kernel_linker_arrays.h) | Shared kernel linker arrays definitions for native set. |
 | kernel_percpu_storage.h | [tools/componentizer/native_set/kernel_percpu_storage.h](../tools/componentizer/native_set/kernel_percpu_storage.h) | Shared kernel percpu storage definitions for native set. |
 | kernel_storage_assembly.h | [tools/componentizer/native_set/kernel_storage_assembly.h](../tools/componentizer/native_set/kernel_storage_assembly.h) | Shared kernel storage assembly definitions for native set. |
-| kernel_symbol_addresses.h | [tools/componentizer/native_set/kernel_symbol_addresses.h](../tools/componentizer/native_set/kernel_symbol_addresses.h) | Share const-void native address descriptions for linker labels, storage and function-address operands; keep typed direct calls intact. |
+| kernel_symbol_addresses.h | [tools/componentizer/native_set/kernel_symbol_addresses.h](../tools/componentizer/native_set/kernel_symbol_addresses.h) | Share native-symbol address descriptions for storage, labels and original function entries/aliases; preserve direct calls, private functions and structural operands. |
 | kernel_symbol_driver.cpp | [tools/componentizer/native_set/kernel_symbol_driver.cpp](../tools/componentizer/native_set/kernel_symbol_driver.cpp) | Implement kernel symbol driver in native set. |
 | kernel_symbol_fixture.c | [tools/componentizer/native_set/kernel_symbol_fixture.c](../tools/componentizer/native_set/kernel_symbol_fixture.c) | Test input for native set: kernel symbol fixture. |
 | local_initializer_driver.cpp | [tools/componentizer/native_set/local_initializer_driver.cpp](../tools/componentizer/native_set/local_initializer_driver.cpp) | Implement local initializer driver in native set. |
@@ -2553,7 +2553,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | census.py | [tools/aot/census.py](../tools/aot/census.py) | Package shared compiler results with the common emitter and actual emitted entry names; supplied source callees rebuild retained packages before export. |
 | census_export.py | [tools/aot/census_export.py](../tools/aot/census_export.py) | Admit and export a census in bounded build guests, then join its manifests. |
 | census_report.py | [tools/aot/census_report.py](../tools/aot/census_report.py) | Rank all AOT census failures by the phase that actually refused a body. |
-| census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Restore native ABI and source sections; preserve exact function-address relocations and materialize missing native declaration metadata through the shared signature writer. |
+| census_unit.cpp | [tools/aot/census_unit.cpp](../tools/aot/census_unit.cpp) | Restore native ABI/sections; import original-entry address operands as exact native-symbol relocations and materialize native declaration metadata through shared writers. |
 | constant_names.cpp | [tools/aot/constant_names.cpp](../tools/aot/constant_names.cpp) | Read source constant-copy permissions through the shared LLVM helpers. |
 | constant_pools.py | [tools/aot/constant_pools.py](../tools/aot/constant_pools.py) | Link compiler-selected native ELF data pools and relocations; leave the entire BPF object and BTF unchanged. |
 | elf.py | [tools/aot/elf.py](../tools/aot/elf.py) | Small ELF64 relocatable editor used by the AOT section linker. Uses tools/aot/elf.py for section decoding and preserves NOBITS filtering. |
@@ -2623,7 +2623,7 @@ The build and rung tools prepare native source images. Preparation uses the shar
 | test_section_metadata.py | [tools/aot/test_section_metadata.py](../tools/aot/test_section_metadata.py) | Source sections survive extraction, BPF emission and JIT collection. |
 | test_section_refusals.py | [tools/aot/test_section_refusals.py](../tools/aot/test_section_refusals.py) | An export placement failure must never publish a partial native fallback. |
 | test_sections.py | [tools/aot/test_sections.py](../tools/aot/test_sections.py) | New init definitions keep their lifetime without freeing escaped helpers. |
-| test_source_imports.py | [tools/aot/test_source_imports.py](../tools/aot/test_source_imports.py) | Test native source closure, callable import names and constant-table function addresses without callable debug prototypes.; retain valid libbpf extern bookkeeping and address-only roles when the source has no 32-bit integer. |
+| test_source_imports.py | [tools/aot/test_source_imports.py](../tools/aot/test_source_imports.py) | Check native source closure/import names and address-only metadata, including original entry aliases, private/direct/structural uses, literal symbols and libbpf extern bookkeeping. |
 | test_storage_symbols.py | [tools/aot/test_storage_symbols.py](../tools/aot/test_storage_symbols.py) | The AOT producer keeps original local allocation names after full LTO. |
 | test_symbol_driver.cpp | [tools/aot/test_symbol_driver.cpp](../tools/aot/test_symbol_driver.cpp) | Check symbol driver in aot. |
 | test_symbols.py | [tools/aot/test_symbols.py](../tools/aot/test_symbols.py) | Native callers receive pointers after real census finite-result lowering. |

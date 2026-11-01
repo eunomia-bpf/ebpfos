@@ -35,6 +35,31 @@ coverage, configured-image boot or new performance result. The separate TEST
 function-check failure on missing rung recipes/AOT inputs likewise supplies
 no new backend rejection. Storage references remain delegated to STORAGE.
 
+## Current rung-1 load/export repair
+
+The operator's two priorities supersede the earlier task order: complete each
+rung's compiled-body KVM load and matching native/AOT boot, rung 1 first.
+The completed rung-1 source inputs remain usable through the existing UNITS
+cache; no source-compilation replay is needed for this packaging repair.
+
+The [original-entry address rule](native-self-addresses/analysis.md) is ready
+in `/workspaces/asm-inputs/build/native-self-addresses/census-unit-ready`.
+Refresh the producer's existing `census-unit` selection and repackage the
+retained compiled/lowered inputs through ordinary census preparation, keeping
+the existing native ELF/configuration and shared export cache. Use a fresh
+prepared output so preparation actually runs; a reuse-prepared shortcut can
+retain the old metadata. Do not overwrite an active frozen producer or its
+prepared inputs. Existing source `--compiler` selection and packaging-tool
+selection remain distinct.
+
+The actual `do_restart_poll` and `pcpu_get_vm_areas` bodies load and export on
+the original minimal #32 guest, and their AOT objects relocate their own
+addresses to the original native symbols. Final complete ELF bytes match the
+KVM-exported inputs. This requires no new guest or source compile. The actual
+finite load/export evidence does not finish complete rung 1 or its AOT boot.
+TEST's separate singleton-JIT repair can proceed independently; local helper
+addresses still use ordinary BPF function references.
+
 ## Historical ranking
 
 The [saved-result comparison](../measure/counting/analysis.md) finds these

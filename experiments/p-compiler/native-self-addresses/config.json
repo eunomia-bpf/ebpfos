@@ -1,0 +1,78 @@
+{
+  "question": "Preserve original entry addresses while packaging compiled rung bodies for AOT export.",
+  "source_base": "1248c2cd917db25dfd2ec4a34b3c0828a09d79a2",
+  "source_scope": "Shared working sources, including existing dependency drafts; not a clean HEAD cohort. Owned source deltas frozen in results/asm/native-self-address-owned-patches/.",
+  "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "kernel_version": "Linux 7.1.8 #32 SMP PREEMPT Sat Oct 31 01:16:31 UTC 2026",
+  "native": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+  "config": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+  "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+  "compiler": "/workspaces/asm-inputs/build/native-self-addresses/census-unit-ready",
+  "compiler_sha256": "1a1dea2babaa95bc4ccbd9c6f89f01088563805c721d5521fd11586062a248b8",
+  "backend": "/workspaces/asm-inputs/build/bpf-codegen",
+  "backend_identity": "Prepared modified upstream LLVM 18.1.3; no backend rebuild for this repair",
+  "cpu": "host",
+  "memory_mib": 2048,
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py::test_native_function_address_needs_no_callable_debug_prototype tools/aot/test_source_imports.py::test_native_import_debug_name_matches_elf",
+  "original_prepared": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/prepared",
+  "cases": {
+    "do_restart_poll": {
+      "input": "/workspaces/asm-inputs/build/native-self-addresses/do_restart_poll/before.bc",
+      "input_sha256": "cfa573f91225985397cd90f1d5c5a6ebd1f61b80557ee38b6390ba8394618661",
+      "final_object": "/workspaces/asm-inputs/build/native-self-addresses/do_restart_poll/program-ready.o",
+      "object_sha256": "3f40465c000fbafdbc3a42ab063c00c054d983c411344d8f9ec995ec73bbc777"
+    },
+    "pcpu_get_vm_areas": {
+      "input": "/workspaces/asm-inputs/build/native-self-addresses/pcpu_get_vm_areas/before.bc",
+      "input_sha256": "53cc010ae0148587b5e449daada0dfa701d63210161cdeae27e4e705b6d22e0a",
+      "final_object": "/workspaces/asm-inputs/build/native-self-addresses/pcpu_get_vm_areas/program-ready.o",
+      "object_sha256": "5f629ed59d9d5bfb1fac6878fa43d973befcac8decc6e7779834b7fb9532cf1c"
+    }
+  },
+  "package_command": [
+    "census-unit-ready",
+    "--native-entry",
+    ".text",
+    "before.bc",
+    "FUNCTION",
+    "load-ready.bc"
+  ],
+  "emit_command": [
+    "/workspaces/asm-inputs/build/bpf-codegen",
+    "-stack-size-section",
+    "load-ready.bc",
+    "-o",
+    "program-ready.o"
+  ],
+  "export_command": [
+    "/workspaces/.agent-state/full-test/venv/bin/python",
+    "-m",
+    "tools.aot.export",
+    "--files",
+    "/workspaces/asm-inputs/build/native-self-addresses/kvm-final/files.json",
+    "--driver",
+    "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "--kernel-image",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "--run",
+    "results/asm/native-self-address-rung1-final-retry-kvm",
+    "--output",
+    "/workspaces/asm-inputs/build/native-self-addresses/kvm-final/objects-retry",
+    "--native",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+    "--objtool",
+    "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
+    "--config",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+    "--source-config",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+    "--cache",
+    "/var/tmp/ebpfos-source-cache",
+    "--memory-mib",
+    "2048",
+    "--timeout-seconds",
+    "120"
+  ],
+  "cache_scope": "Final retry freshly loads/exports pcpu_get_vm_areas. do_restart_poll reuses identical successful actual first KVM export through the existing shared verdict cache.",
+  "related_unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py"
+}

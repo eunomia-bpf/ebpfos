@@ -213,17 +213,76 @@ def test_native_function_address_needs_no_callable_debug_prototype(tmp_path):
 ; Deliberately no debug prototype: the operand is an address, not a call.
 declare void @assembly_target(i64, ptr) section ".ksyms"
 @references = constant [2 x ptr] [ptr @assembly_target, ptr @assembly_target]
-define void @root() { store ptr @assembly_target, ptr @pointer
-ret void }
+@self_alias = internal alias void(i64), ptr @root
+define void @root(i64 %n) {
+ store ptr @assembly_target, ptr @pointer
+ store ptr @root, ptr @pointer
+ store ptr @self_alias, ptr @pointer
+ call void @private_helper()
+ %done = icmp eq i64 %n, 0
+ br i1 %done, label %end, label %recurse
+recurse:
+ %next = sub i64 %n, 1
+ call void @root(i64 %next)
+ call void @self_alias(i64 %next)
+ br label %end
+end:
+ ret void
+}
+define internal void @private_helper() {
+ store ptr @private_helper, ptr @pointer
+ ret void
+}
 ''')
-    subprocess.run([build('../aot/census_unit.cpp'), source, 'root', packaged], check=True)
+    for native_entry in (False, True):
+        subprocess.run([build('../aot/census_unit.cpp'),
+                        *(['--native-entry', '.text'] if native_entry else []),
+                        source, 'root', packaged], check=True)
+        text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+        assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
+        assert '!"ksym:name:assembly_target"' in text
+        assert 'declare void @assembly_target(' not in text
+        assert ('!"ksym:name:root"' in text) == native_entry
+        assert ('store ptr @root,' in text) != native_entry
+        assert ('store ptr @self_alias,' in text) != native_entry
+        assert 'store ptr @private_helper,' in text
+        assert '!"ksym:name:private_helper"' not in text
+        assert 'call void @root(i64 %next)' in text
+        assert 'call void @self_alias(i64 %next)' in text
+        assert '@self_alias = internal alias void (i64), ptr @root' in text
+        subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
+        symbols = subprocess.check_output(['llvm-nm-18', obj], text=True)
+        assert 'U __ebpfos_native_address' in symbols
+    # A block address names a location inside the translated body, not the
+    # original entry. Preserve its structural Function operand and leave
+    # actual block-address emission to the backend.
+    source.write_text(source.read_text().replace('store ptr @root,',
+        'store ptr blockaddress(@root, %end),'))
+    subprocess.run([build('../aot/census_unit.cpp'), '--native-entry', '.text',
+                    source, 'root', packaged], check=True)
     text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
-    assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
-    assert '!"ksym:name:assembly_target"' in text
-    assert 'declare void @assembly_target(' not in text
-    subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
-    symbols = subprocess.check_output(['llvm-nm-18', obj], text=True)
-    assert 'U __ebpfos_native_address' in symbols
+    assert 'blockaddress(@root, %end)' in text
+    # An ifunc resolver is also a structural function operand. Its selected
+    # private target keeps its local identity; this is IR validation only.
+    source.write_text('''target triple = "bpf"
+@indirect = ifunc void(), ptr @root
+define ptr @root() { ret ptr @private_target }
+define internal void @private_target() { ret void }
+''')
+    subprocess.run([build('../aot/census_unit.cpp'), '--native-entry', '.text',
+                    source, 'root', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert '@indirect = ifunc void (), ptr @root' in text
+    assert 'ret ptr @private_target' in text
+    # --native-entry already identifies an original ELF symbol. Literal
+    # triple underscores in that definition are not a CO-RE flavor suffix.
+    source.write_text('target triple = "bpf"\n'
+        'define ptr @root___literal() { ret ptr @root___literal }\n')
+    subprocess.run([build('../aot/census_unit.cpp'), '--native-entry', '.text',
+                    source, 'root___literal', packaged], check=True)
+    text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert '!"ksym:name:root___literal"' in text
+    assert '!"ksym:name:root"' not in text
 
 
 def test_native_address_aliases_resolve_every_operand(tmp_path):

@@ -1,0 +1,9 @@
+control,result,scope,raw
+old-packager-unit,expected failure,root native-symbol tag absent,results/asm/native-self-address-before-unit.log
+focused-unit,pass,declarations/original definitions/aliases/private helpers/direct calls/literal names; structural block/ifunc IR only,results/asm/native-self-address-unit-ready.log
+do_restart_poll,pass,actual trusted KVM load and AOT export; original-symbol relocation,results/asm/native-self-address-rung1-kvm/
+final-guest-setup,setup failure,QEMU rejected transient shared raw-drive serial syntax before guest start,results/asm/native-self-address-rung1-final-kvm.log
+pcpu_get_vm_areas,pass,actual trusted KVM load and AOT export; original-symbol relocation; do_restart_poll cache hit,results/asm/native-self-address-rung1-final-retry-kvm/
+instruction-preservation,pass,complete executable BPF sections and native-sequence records byte-identical,results/asm/native-self-address-final-body-identity.log
+final-producer,pass,complete final ELF equal to actual KVM-exported inputs,results/asm/native-self-address-ready-identity.log
+source-import-module,pass,existing native import/alias/closure/bookkeeping controls,results/asm/native-self-address-imports-unit.log

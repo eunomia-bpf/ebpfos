@@ -269,7 +269,9 @@ int main(int argc, char **argv) {
       ebpfos::renameNativeImport(function, name, ebpfos::nativeImportTarget(function));
     }
   }
-  ebpfos::native_set::importNativeFunctionAddresses(*module);
+  SmallVector<Function *, 1> nativeDefinitions;
+  if (nativeEntry) nativeDefinitions.push_back(root);
+  ebpfos::native_set::importNativeFunctionAddresses(*module,nativeDefinitions);
   for (Function &function : *module)
     if (!function.isIntrinsic() && function.isDeclaration() && !function.use_empty() &&
         component_link::describePrivateSubprogram(function, true))
