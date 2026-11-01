@@ -2797,3 +2797,44 @@ control. IMAGE owns the sole stopped binding/export/B continuation and will
 resume only with the tested replacement producer. VERIFIER starts no second
 backend edit, build, Source, preparation or B run. The previously labelled
 final backend handoff now explicitly records failed production qualification.
+
+
+Matching rung-one acceptance, 2026-11-01
+
+The existing complete Native49 continuation now passes both required checks.
+The sole IMAGE owner reused the retained Source and preparation, re-emitted
+all bodies with published V6, completed the production KVM load/export and
+linked the exact final aggregate through ordinary Kbuild. The resulting
+Linux 7.1.8+ AOT #51 then completed the same Native/AOT workload comparison.
+The existing test function and both guest completion records passed; BusyBox,
+virtio block/checksum/size and virtio-console bytes match the Native49 oracle.
+
+| Completed check | Result | Wall time | Raw |
+|---|---|---:|---|
+| Full V6 binding | Pass | 550.20s | `results/rung1-minimal/native49-frame-memory/bind-status.json` |
+| Complete production KVM load/export | Pass | 900.93s | Same directory, `export-status.json` and `verification-kvm-line-info/` |
+| Production AOT link | Pass | 167.07s | Same directory, `function-check/link-01-minimal/0-status.json` |
+| Existing AOT function, link and paired boot/workloads | Pass | 181.22s | Same directory, `aot-status.json` and `function-check/boot-01-minimal/comparison.csv` |
+
+The Native49 oracle remains unchanged. The final image is
+`/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage`, SHA256
+`64ce8d565d17dce54e9efa2fe0c3e20b2eac866be53a8ea8ad0ed9f147547764`.
+`results/verifier-native-frame-asm/rung1-completion.json` retains the exact
+images, banner and comparison. The original failed #50 image is separately
+pinned under `/workspaces/TEST-inputs/rung1-native49-boot-failure/`; the earlier
+Native32 bad-self-call boot and V5 metadata failure also remain retained.
+Successful replacement does not rewrite those failed receipts.
+
+This completes the matching rung-one load/boot milestone for the generic call
+and frame repairs. It does not prove all instruction behavior, whole-image
+semantic equivalence, all verified tiers, live publication/rollback or later
+rungs. Rung two is next, using the same UNITS/cache and one coordinated input
+set; no second Source or full-image job is started by this report. IMAGE owns
+canonical future recipe integration now that actual B passed. F8 and other
+unassigned work remain paused.
+
+At the coordinator's node-storage request, VERIFIER removed 4.28 GB of its own
+superseded scratch without moving it into the workspace. The small ledger
+`results/verifier-node-cleanup-20261101/cleanup.json` accounts for exclusive
+physical blocks and outside hardlinks. Active Source/preparation/export,
+cited inputs/results and the shared source cache remain untouched.

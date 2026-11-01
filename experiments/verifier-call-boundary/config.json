@@ -713,7 +713,7 @@
     "native_inputs": "/workspaces/VERIFIER-inputs/rung1-current",
     "native_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
     "native_version": "Linux7.1.8+ #49",
-    "failed_aot_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+    "failed_aot_image": "/workspaces/TEST-inputs/rung1-native49-boot-failure/aot.bzImage",
     "failed_aot_version": "Linux7.1.8+ #50",
     "producer_identity": "results/verifier-native-frame-asm/producer-identity-final.json",
     "source": "/var/tmp/VERIFIER-rung1-current/prepared/1_1/load.bc",
@@ -734,7 +734,35 @@
       "independent_raw": "results/test-20261101T033201Z/",
       "unit_draft_raw": "results/verifier-native-frame-asm/typed-transfer-before.log",
       "repair_owner": "COMPILER; existing transfer storage and C6 execution fixture",
-      "full_continuation_owner": "IMAGE; existing retained preparation/binding/export/B; stopped pending qualified producer"
+      "full_continuation_owner": "IMAGE; existing retained preparation/binding/export/B; stopped pending qualified producer",
+      "replacement": "COMPILER ea9c570143 transfer repair and 5adb71385c V6 BTF emission fix; qualified V6 completes matching rung-one A/B; original63ca failure remains historical."
     }
+  },
+  "rung1_acceptance": {
+    "native_image": {
+      "path": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+      "sha256": "3d855e976a2a05f65fb58673d6e3102e2fc20b2766ac595d648286d03e22110f"
+    },
+    "aot_image": {
+      "path": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+      "sha256": "64ce8d565d17dce54e9efa2fe0c3e20b2eac866be53a8ea8ad0ed9f147547764"
+    },
+    "aot_banner": "Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-tmjnr) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #51 SMP PREEMPT Sun Nov  1 04:49:39 UTC 2026\n",
+    "comparison": "cycle,workload,matched\n0,busybox,True\n0,virtio,True\n0,chardev:rungconsole,True\n",
+    "scope": "Same matching Native49 oracle and full v6-produced aggregate; actual production AOT boot/workloads completed. No coverage or whole-image semantic equivalence claim.",
+    "native_inputs": "/workspaces/VERIFIER-inputs/rung1-current",
+    "backend": "/workspaces/asm-inputs/build/native-local-base/bpf-codegen-native-lines-v6",
+    "backend_sha256": "14cafa4f78b1f0696804665d8b840bedc70b4d77b29780714bb42137d3b12c39",
+    "source_repair_commits": [
+      "fb62f2689ce168ba9d66ea65656bef689d11b2e4",
+      "ea9c570143e1da2dbed330eb2d8a4e9803c5b61b",
+      "5adb71385cc5b8132b59b27fe5c36c44160639c2"
+    ],
+    "full_manifest": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json",
+    "function_config": "results/rung1-minimal/native49-frame-memory/function-check.json",
+    "raw": "results/rung1-minimal/native49-frame-memory",
+    "continuation_status": "results/rung1-minimal/native49-frame-memory/continuation-status.json",
+    "next": "Rung2 actual load/boot failures; IMAGE owns one matching input set and future canonical recipe. No duplicated Source/preparation/B.",
+    "native_kernel": "2145f9d7f175faab45921609747a2d2a9bf5f246 with shared drafts recorded in matching Native49 capture"
   }
 }

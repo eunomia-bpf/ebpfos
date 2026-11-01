@@ -221,3 +221,8 @@ native_frame_asm_existing_units,pass,results/verifier-native-frame-asm/unit-fina
 native_frame_asm_fresh_startup_export,pass_no_body_invocation,results/verifier-native-frame-asm/startup-final-kvm
 native_frame_asm_final_operands,pass,results/verifier-native-frame-asm/startup-final-assertions.json
 native_frame_asm_production_typed_high_qualification,candidate63ca_backend8_baseline_compiles,results/test-20261101T033201Z/
+rung1_v6_full_binding,pass,results/rung1-minimal/native49-frame-memory/bind-status.json
+rung1_v6_complete_kvm_export,pass,results/rung1-minimal/native49-frame-memory/export-status.json
+rung1_v6_production_aot_link,pass,results/rung1-minimal/native49-frame-memory/function-check/link-01-minimal/0-status.json
+rung1_v6_actual_native_aot_workloads,match,results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/comparison.csv
+superseded_node_scratch_cleanup,4281966592_exclusive_bytes_freed,results/verifier-node-cleanup-20261101/cleanup.json
