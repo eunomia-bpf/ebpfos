@@ -5,16 +5,23 @@
 smoke work and the approved 270-test cleanup wait. No host tests have been
 deleted. The current A/B status is `/workspaces/.agent-state/full-test/functions.md`.
 
+**Latest rung 1 result, November 1.** The full matching Native49 source command,
+preparation, binding and real KVM load/export pass. The final aggregate selects
+the corrected CPU self-call body. The existing B function links its production
+image successfully, then its AOT guest exits before Linux output. The native
+control completes. This is a different failure from the retained Native32
+wrong-call panic.
+
 **Question.** Do the eight requested design functions work on real images and
 workloads, and which host tests are needed to guard their mechanisms within
 the operator's limit of 300 pytest items plus lit cases?
 
 **State.** TEST is now the standing test agent; it continues without a STOP
-file. The initial function-check pass has the failures below. Host-test
-deletion remains pending coordinator approval of `TESTCLEAN-KEEP` in
-`/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`. The proposed
-`keep.csv` and `candidates.csv` are in that same review directory. The
-270-test keep proposal is not an achieved reduction.
+file. The initial function checks and current priority results are below.
+`TESTCLEAN-KEEP` is approved for the 270 entries in
+`/workspaces/.agent-state/ebpfos-lanes/TEST/review/keep.csv`, together with KVM
+checks and their helpers. Deletion remains paused for the A/B priority. No
+unit-test reduction or speedup is claimed.
 
 **Setup.** The existing `make kvm-test` selects `function_check` tests. No
 measurement command runs and no kernel coverage totals are reported. The
@@ -49,9 +56,9 @@ This is not a claim that an unmodified upstream backend produced its output.
 
 | Requested function | Result | Evidence and owner of failure |
 |---|---|---|
-| Compile per rung | **Fail to complete**, latest TEST attempt interrupted | IMAGE supplied production compile-to-load recipes in `976cfd69e1`. The TEST attempt lost its process without an exit receipt; actual exit and cause are unknown. IMAGE already has the matching minimal-rung compilation active. No compiler rejection or completed rung is established. |
+| Compile per rung | **Pass for matching rung 1 Native49; higher rungs pending** | Production full-source command, preparation, binding and complete KVM export finish successfully. Raw `results/verifier-rung1-current/{all-source-status.json,1-status.json,3-status.json,4-status.json}`. Native32 diagnostic export also passed but retains a known call-target defect and is not substituted for the repaired cohort. |
 | Verification | **Pass**, coherent committed ABI rerun and source control | PCTX's requested committed-fixture run passes the existing Native-symbol, mixed-call and variadic controls. The earlier failing build captured a later provider draft and remains retained; no committed semantic regression is established. The primary source-verification check also passes. `results/test-20261031T224507Z/`. |
-| AOT boot per rung | **Fail to complete**, all six rung cases | The native arms ran; each requested AOT image is absent. The failures retain the exact missing paths. IMAGE owns the missing rung AOT artifacts. LIVEAOT and SECTION images are not substituted for these rungs. |
+| AOT boot per rung | **Fail for matching rung 1 Native49** | Production AOT link passes; native workload control exits 0. AOT serial ends after the bootloader with no guest completion. IMAGE real-KVM breakpoint isolates stores via aligned R12 but carried LGDT via RBP-20, reading a zero descriptor. Raw `results/verifier-rung1-current/function-check/boot-01-minimal/` and `results/rung1-minimal/native49-early-boot/gdt-break/`. COMPILER/ASM receives the generic local-frame address-selection class. |
 | Full-configuration AOT link and boot | **Pass**, fresh packaged image | Initial relinking failed on retired constant-pool inputs. IMAGE `3847324c8c` supplies durable recovered inputs. The stricter TEST check now runs the production builder and boots its fresh build #282 against native #280, with matching BusyBox output. `results/test-20261031T184149Z/aot/full-configuration/`. |
 | Runtime path | **Pass**, scoped continuing workload and supplied holder graph | The same worker stays inside the selected scope and sees original, published and restored entries while every result matches. `results/test-20261031T223554Z/live/runtime-view/`. The complete supplied holder graph separately passes publication and restoration at `results/test-20261031T212020Z/holders/`. |
 | Live replacement and rollback | **Pass**, continuing worker sees the selected version and rollback | The worker joins the selected cgroup in view modes; per-phase entry bytes prove it sees original, replacement and restored entries. Every recorded result and BusyBox/virtio output matches on the native and AOT paths. `results/test-20261031T223554Z/live/`. |
@@ -100,18 +107,14 @@ No missing input is described as a verifier or compiler rejection.
 **Conclusion.** Real verification, runtime restoration, continuing-workload
 replacement, concurrent versions of an original AOT workload component, fresh full-configuration
 link/boot and a native/AOT timing baseline pass within the stated scope.
-Per-rung compile/load and boot checks remain incomplete. IMAGE supplied their
-production recipes in `976cfd69e1`. TEST's minimal-rung attempt lost its process
-without an exit receipt; no cause or compiler rejection is established. Its
-assigned infrastructure status is 125, with actual exit status unknown.
-IMAGE's matching production compilation was already active, so TEST did not
-start another copy. The unit cleanup and its after-time remain unfinished
-until coordinator approval and central validation. The proposed keep set
-now has 269 tests: two redundant nonzero-return-code variants were replaced
-by the new named-word-width and native-input-permission controls, which pass
-their focused host and KVM checks. A redundant ordinary section-name variant
-was also replaced by the regression check that requires a recipe to consume
-its newly produced outputs.
+Rung 1 matching Native49 compile/load passes; its AOT boot remains failed.
+The actual local-frame mismatch is assigned to COMPILER/ASM for a generic
+backend/JIT contract repair. Retained `load.bc` supports re-emission without
+repeating Source; IMAGE follows the image and boot path. Higher rungs wait
+for this repaired B verdict. The earlier interrupted TEST attempt remains
+retained with actual exit unknown and assigned infrastructure status 125.
+The approved 270-test cleanup and its after-time remain unfinished while A/B
+take priority; no reduction or speedup is claimed.
 
 Standing TEST reran the function checks at HEAD `a8fa35d5ac` with shared drafts
 present. The same missing-input failures remain, and a newly added AOTDEMO
