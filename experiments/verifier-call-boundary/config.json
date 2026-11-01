@@ -722,9 +722,19 @@
     "assertions": "results/verifier-native-frame-asm/startup-final-assertions.json",
     "repair_recipe": "results/rung1-minimal/native49-frame-memory/input.json",
     "active_continuation": "results/rung1-minimal/native49-frame-memory/controller.json",
-    "scope": "Final generic native-frame operand repair passes existing units and fresh actual-source KVM; IMAGE owns resume of its retained full preparation/binding/export/B using immutable backend. Own redundant preparations stopped; no Source replay or repaired whole-rung claim.",
+    "scope": "Actual startup cold export/address assertions pass, but production-packaged high-register qualification fails. Candidate63ca is not ready for full resumption; COMPILER owns repair, IMAGE owns sole stopped full continuation. Original Native49 A pass/B failure retained.",
     "backend": "/workspaces/VERIFIER-inputs/rung1-current/bpf-codegen-frame-asm-63ca7ad53abe0021",
     "backend_sha256": "63ca7ad53abe0021100cdb7c743a397ec2398297e7e30bffd6e8c601a8d66f1e",
-    "handoff": "results/verifier-native-frame-asm/final-backend-handoff.json"
+    "handoff": "results/verifier-native-frame-asm/final-backend-handoff.json",
+    "qualification": {
+      "state": "failed; do not resume the full continuation with 63ca",
+      "input": "/workspaces/asm-inputs/build/native-local-base/typed-high.bc",
+      "baseline": "retained Native49 backend compiles identical packaged input",
+      "candidate": "63ca7ad53abe0021 returns backend status8 with register-pressure diagnostics",
+      "independent_raw": "results/test-20261101T033201Z/",
+      "unit_draft_raw": "results/verifier-native-frame-asm/typed-transfer-before.log",
+      "repair_owner": "COMPILER; existing transfer storage and C6 execution fixture",
+      "full_continuation_owner": "IMAGE; existing retained preparation/binding/export/B; stopped pending qualified producer"
+    }
   }
 }

@@ -220,3 +220,4 @@ native_frame_asm_packed_before,assertion_fails,results/verifier-native-frame-asm
 native_frame_asm_existing_units,pass,results/verifier-native-frame-asm/unit-final-contract.log
 native_frame_asm_fresh_startup_export,pass_no_body_invocation,results/verifier-native-frame-asm/startup-final-kvm
 native_frame_asm_final_operands,pass,results/verifier-native-frame-asm/startup-final-assertions.json
+native_frame_asm_production_typed_high_qualification,candidate63ca_backend8_baseline_compiles,results/test-20261101T033201Z/

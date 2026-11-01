@@ -2773,3 +2773,27 @@ lane. The immutable final producer is
 SHA256 `63ca7ad53abe0021100cdb7c743a397ec2398297e7e30bffd6e8c601a8d66f1e`.
 The existing atomic producer publication repair preserves that inode across
 future builds. IMAGE owns the retained full-rung continuation and next link.
+
+
+Production-packaged qualification correction, 2026-11-01
+
+The backend retained as `63ca7ad53abe0021` repairs the actual startup memory
+operand, but it is not qualified for the full population. COMPILER and TEST
+packaged the existing `fixed_high_registers` fixture through the production
+census unit, supplying DI/BTF and the native-frame contract. The retained
+Native49 producer compiles that exact input; `63ca` returns backend status 8
+with register-allocation diagnostics. The earlier passing untyped fixture did
+not expose this regression. Independent raw commands and outcomes are in
+`results/test-20261101T033201Z/` and
+`results/asm/native-local-base-typed-high-unit.log`. The existing unit's new
+packaged-contract draft reproduces the same failure in
+`results/verifier-native-frame-asm/typed-transfer-before.log`.
+
+The focused startup KVM load/export result remains valid within its stated
+scope; it is not evidence that this typed fixed-register body compiles or
+executes. No native exception is inferred from the introduced regression.
+COMPILER owns the shared transfer-storage repair and its existing C6 execution
+control. IMAGE owns the sole stopped binding/export/B continuation and will
+resume only with the tested replacement producer. VERIFIER starts no second
+backend edit, build, Source, preparation or B run. The previously labelled
+final backend handoff now explicitly records failed production qualification.
