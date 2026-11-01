@@ -213,9 +213,12 @@ def test_native_function_address_needs_no_callable_debug_prototype(tmp_path):
 ; Deliberately no debug prototype: the operand is an address, not a call.
 declare void @assembly_target(i64, ptr) section ".ksyms"
 @references = constant [2 x ptr] [ptr @assembly_target, ptr @assembly_target]
+@encoded_references = constant [2 x i64] [i64 ptrtoint (ptr @assembly_target to i64), i64 add (i64 ptrtoint (ptr @assembly_target to i64), i64 4096)]
 @self_alias = internal alias void(i64), ptr @root
 define void @root(i64 %n) {
  store ptr @assembly_target, ptr @pointer
+ %address_bits = add i64 ptrtoint (ptr @assembly_target to i64), add (i64 ptrtoint (ptr @assembly_target to i64), i64 4096)
+ store i64 %address_bits, ptr @pointer
  store ptr @root, ptr @pointer
  store ptr @self_alias, ptr @pointer
  call void @private_helper()

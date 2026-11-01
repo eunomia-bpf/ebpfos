@@ -80,3 +80,10 @@ load and export on their matching retained guest, with executable BPF/native
 sequence bytes unchanged. IMAGE can refresh packaging of retained UNITS
 inputs with this producer; complete rung-1 load and matching AOT boot remain
 pending.
+
+The subsequent all-root packaging continuation exposed a shared-constant
+mutation regression in this implementation. The
+[constant-user repair](../constant-address-users/analysis.md) records the
+actual crashes, corrects the generic operand replacement and retains the
+self-address behavior. The earlier producer is superseded; these original
+finite load/export results remain valid within their stated inputs.

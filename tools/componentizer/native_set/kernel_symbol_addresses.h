@@ -48,19 +48,19 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     bool nativeDefinition=llvm::is_contained(nativeDefinitions,&function);
     if (function.isIntrinsic() || (!function.isDeclaration() &&
         !nativeDefinition)) continue;
-    SmallVector<Use *,8> addresses;
     SmallVector<GlobalValue *,4> spellings{&function};
     for (GlobalAlias &alias:module.aliases())
       if (alias.getAliaseeObject()==&function) spellings.push_back(&alias);
-    for (GlobalValue *spelling:spellings)
-      for (Use &use:spelling->uses()) {
-        // Aliasees, resolvers and block owners are structural function
-        // operands. Address uses of aliases still name the native entry.
-        if (isa<GlobalAlias,GlobalIFunc,BlockAddress>(use.getUser())) continue;
-        auto *call=dyn_cast<CallBase>(use.getUser());
-        if (!call || !call->isCallee(&use)) addresses.push_back(&use);
-      }
-    if (addresses.empty()) continue;
+    auto isAddress=[](Use &use) {
+      // Aliasees, resolvers and block owners are structural function
+      // operands. Address uses of aliases still name the native entry.
+      if (isa<GlobalAlias,GlobalIFunc,BlockAddress>(use.getUser())) return false;
+      auto *call=dyn_cast<CallBase>(use.getUser());
+      return !call || !call->isCallee(&use);
+    };
+    if (!any_of(spellings,[&](GlobalValue *spelling) {
+          return any_of(spelling->uses(),isAddress);
+        })) continue;
     std::string name;
     do { name="__ebpfos_native_address_"+std::to_string(ordinal++); }
     while (module.getNamedValue(name));
@@ -70,7 +70,11 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     global->setSection(".ksyms");global->setAlignment(Align(1));
     describeNativeSymbolAddress(*global,debug,unit,file,"native function address",
         nativeDefinition?function.getName():ebpfos::nativeImportTarget(function));
-    for (Use *use:addresses) use->set(global);
+    // LLVM constants are uniqued: rebuild their users through Value's API
+    // rather than mutating cached operand Uses and corrupting the constant
+    // table (including nested expressions shared with debug metadata).
+    for (GlobalValue *spelling:spellings)
+      spelling->replaceUsesWithIf(global,isAddress);
   }
   debug.finalize();
 }

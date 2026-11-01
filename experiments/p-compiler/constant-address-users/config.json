@@ -1,0 +1,95 @@
+{
+  "question": "Repair native-address imports in LLVM shared constants without losing original-entry relocation semantics.",
+  "source_base": "6299cecda976fcca69e4008c3ad1f6bcc87d0f5f",
+  "source_scope": "Shared working sources with existing dependency drafts; owned repair is in kernel_symbol_addresses.h and the existing source-import test item.",
+  "baseline": "43df0040b1 producer selected in IMAGE1495fb11bc; TEST supplied same-input old/final packager comparison at results/test-20261101T003413Z/results.json",
+  "compiler": "/workspaces/asm-inputs/build/address-constant-uses/census-unit",
+  "compiler_sha256": "7eee87eb4a50e7d6900e5d43b1500ccbb52eb901504ac74600e4f46cc9361699",
+  "kernel_image": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "kernel_version": "Linux 7.1.8 #32 SMP PREEMPT Sat Oct 31 01:16:31 UTC 2026",
+  "native": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+  "config": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+  "driver": "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+  "backend": "/workspaces/asm-inputs/build/bpf-codegen",
+  "backend_identity": "Prepared modified upstream LLVM 18.1.3; unchanged for this repair",
+  "cpu": "host",
+  "memory_mib": 2048,
+  "cases": {
+    "0_1829": {
+      "source": "/workspaces/asm-inputs/build/address-constant-uses/0_1829/source.bc",
+      "source_sha256": "060424cabd3c4f303b9efe07b0fb2cfd8edf7058e21156c1b069384d2093b0ab",
+      "object": "/workspaces/asm-inputs/build/address-constant-uses/0_1829/program.o",
+      "object_sha256": "965391c7d1d4a49366c590f08cf08b8a34441035956168b9d04fdd8b64f8d257"
+    },
+    "0_1909": {
+      "source": "/workspaces/asm-inputs/build/address-constant-uses/0_1909/source.bc",
+      "source_sha256": "51c5b272bf45d4847bfc3c11006a9242590ae418f82a5af191a1c2d62a29ac72",
+      "object": "/workspaces/asm-inputs/build/address-constant-uses/0_1909/program.o",
+      "object_sha256": "2b4330232c20f5334324d005d8c7284d00d961621709fb49eb7cdda800625cb7"
+    },
+    "do_restart_poll": {
+      "source": "/workspaces/asm-inputs/build/address-constant-uses/do_restart_poll/source.bc",
+      "source_sha256": "cfa573f91225985397cd90f1d5c5a6ebd1f61b80557ee38b6390ba8394618661",
+      "object": "/workspaces/asm-inputs/build/address-constant-uses/do_restart_poll/program.o",
+      "object_sha256": "3f40465c000fbafdbc3a42ab063c00c054d983c411344d8f9ec995ec73bbc777"
+    }
+  },
+  "package_commands": [
+    [
+      "census-unit",
+      "--native-entry",
+      ".init.text.acpi_mp_setup_reset",
+      "/workspaces/asm-inputs/build/address-constant-uses/0_1829/source.bc",
+      "acpi_mp_setup_reset",
+      "/workspaces/asm-inputs/build/address-constant-uses/0_1829/load.bc"
+    ],
+    [
+      "census-unit",
+      "--native-entry",
+      ".text.common_cpu_up",
+      "/workspaces/asm-inputs/build/address-constant-uses/0_1909/source.bc",
+      "common_cpu_up",
+      "/workspaces/asm-inputs/build/address-constant-uses/0_1909/load.bc"
+    ],
+    [
+      "census-unit",
+      "--native-entry",
+      ".text",
+      "/workspaces/asm-inputs/build/address-constant-uses/do_restart_poll/source.bc",
+      "do_restart_poll",
+      "/workspaces/asm-inputs/build/address-constant-uses/do_restart_poll/load.bc"
+    ]
+  ],
+  "unit_command": "/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --noconftest tools/aot/test_source_imports.py",
+  "export_command": [
+    "/workspaces/.agent-state/full-test/venv/bin/python",
+    "-m",
+    "tools.aot.export",
+    "--files",
+    "/workspaces/asm-inputs/build/address-constant-uses/kvm/files.json",
+    "--driver",
+    "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+    "--kernel-image",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "--run",
+    "results/asm/address-constant-kvm",
+    "--output",
+    "/workspaces/asm-inputs/build/address-constant-uses/kvm/objects",
+    "--native",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.o",
+    "--objtool",
+    "/workspaces/IMAGE-inputs/build/tools/objtool/objtool",
+    "--config",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+    "--source-config",
+    "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/kernel.config",
+    "--cache",
+    "/var/tmp/ebpfos-source-cache",
+    "--memory-mib",
+    "2048",
+    "--timeout-seconds",
+    "180"
+  ],
+  "cache_scope": "Fresh actual guest loads/exports acpi_mp_setup_reset and common_cpu_up; byte-identical do_restart_poll reuses earlier actual matching-guest export.",
+  "guest_seconds": 9.230096174404025
+}

@@ -1,0 +1,7 @@
+control,result,scope,raw
+TEST original all-root packaging,fail,SIGABRT acpi_mp_setup_reset and SIGSEGV common_cpu_up; prior pinned packager succeeds on identical retained IR,results/test-20261101T003413Z/results.json
+reduced existing unit with 43df producer,expected crash,nested shared constant expressions plus instruction address users; SIGSEGV,results/asm/address-constant-before-unit.log
+repaired source-import controls,pass,existing test item extended; direct/private/alias/structural/literal-name controls retained,results/asm/address-constant-unit.log
+actual retained source inputs,pass,"package, LLVM verify and BPF emit for both original failures",results/asm/address-constant-actual-prepare.log
+matching native32 KVM,pass,both real failing bodies trusted load/export; original verifier -13 retained; poll actual cache reused,results/asm/address-constant-kvm/
+instruction and self-address preservation,pass,real failing bodies executable/native sections match successful old packager; poll complete ELF matches 43df repaired input,results/asm/address-constant-identity-retry.log

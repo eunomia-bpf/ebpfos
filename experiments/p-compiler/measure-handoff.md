@@ -42,23 +42,27 @@ rung's compiled-body KVM load and matching native/AOT boot, rung 1 first.
 The completed rung-1 source inputs remain usable through the existing UNITS
 cache; no source-compilation replay is needed for this packaging repair.
 
-The [original-entry address rule](native-self-addresses/analysis.md) is ready
-in `/workspaces/asm-inputs/build/native-self-addresses/census-unit-ready`.
-Refresh the producer's existing `census-unit` selection and repackage the
-retained compiled/lowered inputs through ordinary census preparation, keeping
-the existing native ELF/configuration and shared export cache. Use a fresh
-prepared output so preparation actually runs; a reuse-prepared shortcut can
-retain the old metadata. Do not overwrite an active frozen producer or its
-prepared inputs. Existing source `--compiler` selection and packaging-tool
-selection remain distinct.
+The [original-entry address rule](native-self-addresses/analysis.md) is
+retained by the [constant-user regression repair](constant-address-users/analysis.md).
+The corrected, focused-tested producer is
+`/workspaces/asm-inputs/build/address-constant-uses/census-unit`.
+The previous `native-self-addresses/census-unit-ready` producer can corrupt
+shared LLVM constants and must be superseded for continued packaging.
 
-The actual `do_restart_poll` and `pcpu_get_vm_areas` bodies load and export on
-the original minimal #32 guest, and their AOT objects relocate their own
-addresses to the original native symbols. Final complete ELF bytes match the
-KVM-exported inputs. This requires no new guest or source compile. The actual
-finite load/export evidence does not finish complete rung 1 or its AOT boot.
-TEST's separate singleton-JIT repair can proceed independently; local helper
-addresses still use ordinary BPF function references.
+TEST's actual retained `acpi_mp_setup_reset` and `common_cpu_up` inputs now
+package, verify and emit BPF successfully, then load/export in the original
+minimal #32 KVM guest. The original poll self-address object is byte-identical
+and reuses its successful actual export from the shared cache. These are
+finite load/export results, not completed rung-1 load or AOT boot.
+
+Refresh the producer selection without overwriting an active frozen profile,
+and resume ordinary all-root census using its existing `--reuse-prepared`
+path over the retained preparation. IMAGE has prepared that continuation;
+successful current products remain reusable, while failed packaging entries
+retry with the repaired producer. Preserve the existing native ELF/config,
+UNITS source compiler/cache and export cache. No source-compilation replay,
+individual-body production selection, new guest or duplicate full run is
+needed. IMAGE owns the pending complete export/link/boot continuation.
 
 ## Historical ranking
 
