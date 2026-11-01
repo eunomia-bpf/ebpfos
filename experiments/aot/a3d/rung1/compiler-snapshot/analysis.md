@@ -267,6 +267,9 @@ accounting remain in the retirement receipt.
 | Full preparation with `43df0040b1` | Heap corruption and segmentation fault; identical inputs pass the previous packager | `results/rung1-minimal/package-constant-crash/` |
 | Constant-aware packager | Pinned producer passes the existing address unit; COMPILER's actual-input emission and matching KVM export pass | `results/rung1-minimal/package-constant-crash/pinned-repaired-unit.log`, `experiments/p-compiler/constant-address-users/analysis.md` |
 | Complete-corpus preparation resumed | Pass through the existing reuse path; successful preparation and source compilation retained | `results/rung1-minimal/constant-use-repair/1-status.json` |
+| Matching Native49 production preparation and export | Full preparation, binding and KVM export pass; aggregate selects the corrected CPU self-call object | `results/verifier-rung1-current/1-status.json`, `3-status.json`, `4-status.json`, `results/rung1-minimal/native49-image/aggregate-cpu-selection.json` |
+| Matching Native49 production image | Link passes; native workload completes, but AOT image #50 resets before the Linux banner | `results/verifier-rung1-current/function-check/link-01-minimal/0-status.json`, `boot-01-minimal/00-aot-serial.log.gz` |
+| Actual Native49 early-frame diagnosis in KVM | Stored descriptor uses aligned local frame; carried `lgdt` reads zeros through incoming frame and loads a zero GDT | `results/rung1-minimal/native49-early-boot/gdt-break/`, `gdt-step/after-lgdt.txt` |
 | Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
@@ -352,13 +355,26 @@ native object, source, oracle, exporter and existing A/B recipes. TEST's
 fresh Native49 load/export of the actual recursive source passes with the
 correct self-call and `_printk` relocations; raw
 `results/test-20261101T005651Z/` supplies that finite evidence. Its sole full
-UNITS source compile completes successfully. Its existing continuation
-performs full preparation, binding and export, then schedules the existing B
-function through `results/verifier-rung1-current/all-aot-input-command.json`.
-IMAGE follows that continuation; the separately saved command in
-`results/rung1-minimal/native49-image/test-command.json` is not launched.
-Native32 and Native49 inputs are not
-mixed, and neither cohort currently establishes a complete rung boot.
+UNITS source compile, full preparation, binding and production KVM export
+complete successfully. The final aggregate selects the same corrected CPU
+object checked in the full production batch. The existing B continuation
+links AOT image #50, but its boot resets before a Linux banner while the
+matching native workload completes. The separately saved B command is not
+launched, and no source compilation is repeated.
+
+Hardware breakpoints in that actual AOT image reach its decompressed kernel
+entry and first compiled C body. Before `lgdt`, descriptor stores use
+`R12-20`, the aligned BPF local frame, while the carried native instruction
+reads `RBP-20`. The first location contains the initialized descriptor and
+the second contains zeros. Stepping the actual instruction loads a zero GDT.
+The JIT realigns native frames to at least sixteen bytes, whereas the
+backend's existing assembly-memory address materialization only covers
+LLVM frames aligned above eight bytes. This observed frame-contract mismatch
+has been handed to COMPILER and VERIFIER for a generic repair. The complete
+failing image and original source-class inputs are preserved in the existing
+IMAGE build directory; `native49-early-boot/retained-failing-inputs.json`
+records their paths. Native32 and Native49 remain separate, and neither
+cohort establishes a complete rung boot.
 
 ## Conclusion
 

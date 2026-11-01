@@ -86,3 +86,9 @@ rung1-native32-constant-user-repair,KVM export,"exit0; known wrong direct-self-c
 rung1-matching-native49,compiler,"pass; existing sole job complete, no source replay",results/verifier-rung1-current/all-source-status.json
 rung1-native32-full-source,link,pass: production Kbuild objtool BTF and compression; known JIT target bug remains,results/rung1-minimal/constant-use-repair/5-status.json
 rung1-native32-full-source,boot,"native passes; AOT #41 idle-task NULL-write panic at bpf_jit_alloc_exec_limit+2, wrong direct-self-call in exported do_clear_cpu_cap",results/rung1-minimal/constant-use-repair/boot/00-aot-serial.log.gz
+rung1-matching-native49,prepare,"pass; full retained source corpus, no duplicate compilation",results/verifier-rung1-current/1-status.json
+rung1-matching-native49,binding,pass; production preparation inputs feed existing KVM export,results/verifier-rung1-current/3-status.json
+rung1-matching-native49,KVM export,pass; final aggregate selects corrected full-production CPU self-call object,results/verifier-rung1-current/4-status.json
+rung1-matching-native49,link,pass: production Kbuild objtool BTF compression image50,results/verifier-rung1-current/function-check/link-01-minimal/0-status.json
+rung1-matching-native49,boot,failed: native launch0; AOT guest incomplete before Linux banner,results/verifier-rung1-current/function-check/boot-01-minimal/00-aot-serial.log.gz
+rung1-matching-native49,KVM frame diagnosis,confirmed: descriptor stored at aligned R12-20 but LGDT reads zero RBP-20; actual single-step loads zero GDT,results/rung1-minimal/native49-early-boot/gdt-step/after-lgdt.txt
