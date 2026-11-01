@@ -130,7 +130,7 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/asm-inputs/build/rung2-compiler-v6",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types",
             "--native",
             "/workspaces/IMAGE-inputs/02-network-current-v6/native.vmlinux",
             "--output",
@@ -155,9 +155,9 @@
             "--output",
             "{work}/prepared",
             "--compiler",
-            "/workspaces/asm-inputs/build/rung2-compiler-v6/census-unit",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/census-unit",
             "--codegen",
-            "/workspaces/asm-inputs/build/rung2-compiler-v6/bpf-codegen"
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
             "/workspaces/rung1-inputs/compiler/koperation-ids",
@@ -171,11 +171,11 @@
             "--inputs",
             "{work}/prepared",
             "--names-tool",
-            "/workspaces/asm-inputs/build/rung2-compiler-v6/constant-names",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/constant-names",
             "--bindings",
             "{raw}/2.log",
             "--codegen",
-            "/workspaces/asm-inputs/build/rung2-compiler-v6/bpf-codegen"
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",

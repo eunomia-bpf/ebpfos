@@ -68,7 +68,30 @@ inputs/outputs and shared-cache results remain available. The catalog has
 since been deferred and available memory recovered. IMAGE owns the existing
 cache-based recovery and runner edits; COMPILER owns the generic extractor
 memory class. TEST starts no second Source pipeline, guest, memory cap or
-native exception. Recovery has no new A/B2 verdict yet.
+native exception. Recovery has no new A/B2 verdict yet. The first warm-cache recovery2287867
+was deliberately stopped for a qualified producer handover, with actual
+A/all statuses1 (851.3664/851.3685s) and no producer-stage terminal receipt;
+that is not a second OOM or compiler rejection. Original interruption and
+intentional switch remain separate under `source-oom-failure/` and
+`global-types-profile-switch/`.
+
+The new sole recovery2294702 uses the qualified global-type profile
+`/workspaces/asm-inputs/build/rung2-compiler-global-types` (source7fea46a53d),
+with only the units reader changed. Lowering, packager and v6 backend are
+unchanged. Controlled cases preserve emitted unit bytes/manifests and reduce
+shared-global metadata memory; normal-verifier Native49 split-product/native
+comparison passes in5.3285s. This does not prove full-network memory use or
+completion. IMAGE's checkpoint recovery fix59a53f4d82 separately passes an
+actual retained Native42 body load/export after a controlled failed step
+(6.1599s), without invoking the body or completing A/B2.
+
+Both published changes are adopted by IMAGE36c9644b32 in the same existing
+A/B route, with the native42/source/output/cache unchanged and no old/new
+Source overlap. The canonical TEST profile now agrees with that active
+producer. The original SIGKILL remains a resource interruption; intentional
+handover and focused qualification are not new functional failures or a
+full A/B pass. Reports: [checkpoint recovery](../aot/a3d/rung2/checkpoint-recovery/analysis.md)
+and [global type sharing](../p-compiler/global-type-sharing/analysis.md).
 The earlier network35 image is not substituted. TEST's canonical rung 2 recipe now targets this current capture and profile.
 IMAGE's root-route update had made its runtime oracle current while the TEST
 A commands still named the earlier network capture. This data-only wiring

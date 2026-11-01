@@ -89,8 +89,8 @@ output; networking is disabled in this rung
 the borrowed `/workspaces/VERIFIER-inputs/build` before a future B link.
 
 The canonical rung 2 case targets the current matched network capture under
-`/workspaces/IMAGE-inputs/02-network-current-v6`, using the UNITS-based v6
-profile for Source, census and binding. Future TEST A/B share the output chain
+`/workspaces/IMAGE-inputs/02-network-current-v6`, using the UNITS-based global-types
+profile for Source, census and binding (the v6 downstream tools are unchanged). Future TEST A/B share the output chain
 under `/workspaces/TEST-inputs/rungs/02-network/`; no older manifest or AOT
 image is used in place of unfinished outputs. The active IMAGE run remains
 the sole continuation in the function table. Its IMAGE build directory is
