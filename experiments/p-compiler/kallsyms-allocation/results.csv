@@ -1,0 +1,5 @@
+check,verdict,seconds,raw
+original production GCC exporter,FAIL allocation-size warning,,results/rung2-network/current-v6/exporter-build.log
+existing alias/index unit with fatal GCC warning,PASS,4.67,results/asm/kallsyms-allocation-unit.log
+production exporter GCC build,PASS,13.680083271116018,results/asm/kallsyms-allocation/build-status.json
+new GCC-built exporter actual Native49 load/export,PASS trusted0 after ordinary-13; no body invocation,6.666372372768819,results/asm/kallsyms-allocation-kvm/check-status.json

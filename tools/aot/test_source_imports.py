@@ -294,8 +294,29 @@ def test_native_address_aliases_resolve_every_operand(tmp_path):
     root=Path(__file__).resolve().parents[2]
     library=libbpf()
     source=tmp_path/'aliases.c'
-    source.write_text('#include "'+str(root/'kernel/tools/lib/bpf/libbpf.c')+'"\n'+r'''
+    source.write_text(r'''
+#include <stdio.h>
+#include <string.h>
+static FILE *symbol_fopen(const char *, const char *);
+static int counted_strcmp(const char *, const char *);
+#define fopen symbol_fopen
+#define strcmp counted_strcmp
+'''+'#include "'+str(root/'kernel/tools/lib/bpf/libbpf.c')+'"\n'+r'''
+#undef fopen
+#undef strcmp
 #include <assert.h>
+static const char *symbol_rows;
+static unsigned long comparisons;
+static FILE *symbol_fopen(const char *path, const char *mode)
+{
+ if (!strcmp(path,"/proc/kallsyms"))
+  return fmemopen((void *)symbol_rows,strlen(symbol_rows),"r");
+ return fopen(path,mode);
+}
+static int counted_strcmp(const char *left,const char *right)
+{
+ ++comparisons;return strcmp(left,right);
+}
 int main(void)
 {
  struct btf *btf=btf__new_empty();
@@ -311,21 +332,51 @@ int main(void)
   {.type=EXT_KSYM,.name="literal___native",.btf_id=literal},
  };
  struct bpf_object object={.btf=btf,.externs=ext,.nr_extern=3};
- assert(!kallsyms_cb(0x111,'T',"native_target",&object));
+ symbol_rows="111 T native_target\n111 T native_target\n";
+ assert(!bpf_object__read_kallsyms_file(&object));
  assert(ext[0].is_set&&ext[1].is_set&&!ext[2].is_set);
  assert(ext[0].ksym.addr==0x111&&ext[1].ksym.addr==0x111);
- assert(!kallsyms_cb(0x222,'D',"literal",&object));
+ symbol_rows="222 D literal\n";assert(!bpf_object__read_kallsyms_file(&object));
  assert(!ext[2].is_set);
- assert(!kallsyms_cb(0x333,'D',"literal___native",&object));
+ symbol_rows="333 D literal___native\n";assert(!bpf_object__read_kallsyms_file(&object));
  assert(ext[2].is_set&&ext[2].ksym.addr==0x333);
- assert(kallsyms_cb(0x444,'T',"native_target",&object)==-EINVAL);
- btf__free(btf);return 0;
+ symbol_rows="444 T native_target\n";
+ assert(bpf_object__read_kallsyms_file(&object)==-EINVAL);
+ int proto=btf__add_func_proto(btf,0);
+ int function=btf__add_func(btf,"ignored_function",BTF_FUNC_GLOBAL,proto);
+ assert(proto>0&&function>0);
+ struct extern_desc ignored[]={
+  {.type=EXT_KSYM,.name="function",.essent_name="native_target",.btf_id=function},
+  {.type=EXT_KCFG,.name="config",.essent_name="native_target",.btf_id=first},
+  {.type=EXT_KSYM,.name="absent",.btf_id=first,.is_weak=true},
+ };
+ object.externs=ignored;object.nr_extern=3;symbol_rows="111 T native_target\n";
+ assert(!bpf_object__read_kallsyms_file(&object));
+ assert(!ignored[0].is_set&&!ignored[1].is_set&&!ignored[2].is_set);
+ /* Unrelated symbols must not scan every operand; exercise the actual
+  * index builder, parser and callback without a timing threshold. */
+ enum { size=1024 };
+ struct extern_desc *many=calloc(size,sizeof(*many));
+ char (*names)[32]=calloc(size,sizeof(*names));char *rows=NULL;size_t bytes=0;
+ FILE *stream=open_memstream(&rows,&bytes);assert(many&&names&&stream);
+ for(unsigned i=0;i<size;++i) {
+  snprintf(names[i],sizeof(names[i]),"needed_%04u",size-i);
+  many[i]=(struct extern_desc){.type=EXT_KSYM,.name=names[i],.btf_id=first};
+  fprintf(stream,"%x D unrelated_%04u\n",i+1,i);
+ }
+ assert(!fclose(stream));symbol_rows=rows;object.externs=many;object.nr_extern=size;
+ comparisons=0;assert(!bpf_object__read_kallsyms_file(&object));
+ assert(comparisons < size*size/4);
+ for(unsigned i=0;i<size;++i)assert(!many[i].is_set);
+ object.nr_extern=0;assert(!bpf_object__read_kallsyms_file(&object));
+ object.nr_extern=-1;assert(bpf_object__read_kallsyms_file(&object)==-ENOMEM);
+ free(rows);free(names);free(many);btf__free(btf);return 0;
 }
 ''')
     objects=[p for p in sorted((library.parent/'staticobjs').glob('*.o'))
              if p.name!='libbpf.o' and (root/'kernel/tools/lib/bpf'/(p.stem+'.c')).is_file()]
     assert objects
-    subprocess.run(['clang-18','-D_GNU_SOURCE','-O2',source,
+    subprocess.run(['gcc','-D_GNU_SOURCE','-O2','-Werror=alloc-size-larger-than=9223372036854775807',source,
         '-I'+str(library.parent.parent/'uapi'),'-I'+str(root/'kernel/tools/include'),
         '-I'+str(root/'kernel/tools/include/uapi'),'-I'+str(root/'kernel/tools/lib'),
         *objects,'-lelf','-lz','-lzstd','-o',tmp_path/'aliases'],check=True)

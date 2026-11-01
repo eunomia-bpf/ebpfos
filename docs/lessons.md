@@ -1,5 +1,7 @@
 # Lessons
 
+- [Signed counts reached a host allocation warning](lessons/signed-allocation-counts.md) — The existing checked-array allocator repairs the GCC exporter build while preserving native-symbol index semantics.
+
 - [Kernel LLVM passes in the vDSO](lessons/kernel-plugins-in-vdso.md) — Filter kernel pass plugins from userspace vDSO compilation; inherited entry instrumentation caused dynamic relocations.
 
 - [Kernel BTF resolution caches](lessons/kernel-btf-resolution-caches.md) — Qualified native members need modifier and size resolution that does not require user-BTF caches.
