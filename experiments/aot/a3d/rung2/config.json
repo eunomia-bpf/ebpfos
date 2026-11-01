@@ -74,7 +74,7 @@
     "raw_capture": "results/rung1-minimal/rung2-unix-native-matched-pahole-capture.log",
     "raw_kvm": "results/rung1-minimal/rung2-unix-kvm"
   },
-  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-v6",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/compiled",
   "source_recipe": "results/rung2-network/current-v6/function-check.json",
   "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",
@@ -108,15 +108,15 @@
   "current_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "IMAGE",
-    "pid": 2287867,
+    "pid": 2294702,
     "command": "results/rung2-network/current-v6/all-aot-input-command.json",
     "config": "results/rung2-network/current-v6/function-check.json",
     "raw": "results/rung2-network/current-v6/function-check",
-    "status": "same profile/cache/output recovery active after catalog ended; full A/B2 incomplete",
-    "owner_record": "results/rung2-network/current-v6/source-recovery-owner.json"
+    "status": "qualified global-type extractor recovery active; full network Source/A/B incomplete",
+    "owner_record": "results/rung2-network/current-v6/global-types-recovery-owner.json"
   },
-  "codegen": "/workspaces/asm-inputs/build/rung2-compiler-v6/bpf-codegen",
-  "aot_packager": "/workspaces/asm-inputs/build/rung2-compiler-v6/census-unit",
+  "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
+  "aot_packager": "/workspaces/asm-inputs/build/rung2-compiler-global-types/census-unit",
   "cache": "/var/tmp/ebpfos-source-cache",
   "codegen_source_revision": "5adb71385cc5b8132b59b27fe5c36c44160639c2",
   "source_interruption": {
@@ -126,5 +126,13 @@
     "oom_counter": "0 -> 1",
     "scope": "Resource interruption, not an unlowerable-function, verifier or Native-tier decision; no passing matching Source baseline or compiler-code regression established. Source products/cache retained."
   },
-  "checkpoint_recovery_report": "experiments/aot/a3d/rung2/checkpoint-recovery/analysis.md"
+  "checkpoint_recovery_report": "experiments/aot/a3d/rung2/checkpoint-recovery/analysis.md",
+  "previous_source_profile": "/workspaces/asm-inputs/build/rung2-compiler-v6",
+  "units_source_revision": "7fea46a53d",
+  "units_sha256": "fdf35a579ffd71244a4d3b3be706e0c8bf1d1013f4c23bce120f638263f5e94f",
+  "extractor_repair_report": "experiments/p-compiler/global-type-sharing/analysis.md",
+  "producer_handover": {
+    "raw": "results/rung2-network/current-v6/global-types-profile-switch",
+    "scope": "Old same-profile warm recovery intentionally stopped with SIGINT before new reader started. Actual cancellation receipts/partial products retained; not a new OOM or native-tier decision. Only units producer changed; lowering/packager/backend bytes and native/source/output/cache remain unchanged."
+  }
 }
