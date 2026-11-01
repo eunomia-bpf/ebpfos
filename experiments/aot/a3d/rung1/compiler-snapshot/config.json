@@ -225,5 +225,18 @@
     "full_continuation": "results/rung1-minimal/self-address-repair",
     "candidate_interruption": "results/rung1-minimal/self-address-repair-candidate/interruption.json",
     "scope": "Final committed packager selected for all rung census commands; actual failing-source KVM exports reused from the shared cache; full rung repackage/export/link/boot active, not a completed rung"
+  },
+  "constant_user_refresh": {
+    "packager": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+    "source_revision": "1f475108cf",
+    "packager_sha256": "7eee87eb4a50e7d6900e5d43b1500ccbb52eb901504ac74600e4f46cc9361699",
+    "previous_failed_packager": "43df0040b1",
+    "actual_input_comparison": "results/rung1-minimal/package-constant-crash",
+    "pinned_unit": "results/rung1-minimal/package-constant-crash/pinned-repaired-unit.log",
+    "actual_source_and_kvm_evidence": "experiments/p-compiler/constant-address-users/analysis.md",
+    "current_continuation": "results/rung1-minimal/constant-use-repair",
+    "source_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/completed-source-compilation.json",
+    "reuse": "existing --reuse-prepared over the same complete compiled corpus; source compilation not replayed",
+    "scope": "Preparation repaired; binding active. Full rung KVM export and AOT boot still pending."
   }
 }

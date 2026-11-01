@@ -83,13 +83,13 @@
     "prepared_archive": "/workspaces/IMAGE-inputs/01-minimal/prepared-before-matching.tar.gz",
     "prepared_recovery": "Extract the prepared archive into /var/tmp/IMAGE before reusing that closed old-source input set. Original lowered archives remain separately recoverable as described there."
   },
-  "source_compilation": "/var/tmp/IMAGE/dynamic-matched-compiled",
+  "source_compilation": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/compiled",
   "build_time_verification_recipe": "experiments/measure/ladder/supplied-inputs.json",
   "source_binding_file": "/workspaces/repository/results/measure-supplied-minimal-dynamic-matched-20261031/01-minimal-bindings.log",
   "full_export_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
   "source_compilation_archive": null,
-  "source_compilation_recovery": "New complete compilation is pending. The prior capture remains recoverable from its closed archive, recorded under previous_matched_capture.",
-  "full_prepared_inputs": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/full-prepared",
+  "source_compilation_recovery": "Completed original source compilation is retained. Restore compiled/ID/lowered.bc from /var/tmp/IMAGE/completed-compiler-lowered-inputs.tar.xz under the same build root if needed; copy completed-source-compilation.json to compiled/compilation.json. Original source/emission bytes remain in compiler-source-and-emission.tar.xz. Reuse UNITS cache; do not recompile solely for this packager repair.",
+  "full_prepared_inputs": "/var/tmp/IMAGE/function-check-resumed/test_rung_source_compiles_and_0/build/prepared",
   "native_asm_binding_repair": {
     "commit": "9a9ae598322b49e5b3bfd8c23b0496a1f3c8aa31",
     "codegen": "/workspaces/IMAGE-inputs/native-asm-binding-codegen",
@@ -165,5 +165,10 @@
     "kvm": "results/rung1-minimal/refreshed-startup-aot-kvm",
     "boot_status": "results/rung1-minimal/refreshed-startup-persistent-boot-status.json",
     "scope": "Complete captured non-LTO early PIC source class refreshed with the new producer; earlier same-native32 dispatcher companions retain their original producer. Focused control only, not complete configured AOT image."
-  }
+  },
+  "previous_source_compilation": "/var/tmp/IMAGE/dynamic-matched-compiled",
+  "completed_source_manifest": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/completed-source-compilation.json",
+  "aot_packager": "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+  "aot_packager_source_revision": "1f475108cf",
+  "current_continuation": "results/rung1-minimal/constant-use-repair"
 }

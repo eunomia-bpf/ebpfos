@@ -264,6 +264,9 @@ accounting remain in the retirement receipt.
 | Final self-address packager | Existing address, alias, structural-use and literal-name unit passes with the pinned producer | `results/rung1-minimal/packager-entry-integration/ready-unit.log` |
 | Production A/B command orchestration | Fresh compilation/build output consumption passes | `results/rung1-minimal/packager-entry-integration/orchestration-unit.log` |
 | Retained failing-source export | Existing matching KVM verdicts reused successfully; no new guest | `results/rung1-minimal/packager-entry-integration/source-export-status.json` |
+| Full preparation with `43df0040b1` | Heap corruption and segmentation fault; identical inputs pass the previous packager | `results/rung1-minimal/package-constant-crash/` |
+| Constant-aware packager | Pinned producer passes the existing address unit; COMPILER's actual-input emission and matching KVM export pass | `results/rung1-minimal/package-constant-crash/pinned-repaired-unit.log`, `experiments/p-compiler/constant-address-users/analysis.md` |
+| Complete-corpus preparation resumed | Pass through the existing reuse path; successful preparation and source compilation retained | `results/rung1-minimal/constant-use-repair/1-status.json` |
 | Superseded native frontend outputs | Retired; 0.237 GiB uniquely allocated blocks released, evidence retained | `results/rung1-minimal/unused-native-frontend-retirement.json` |
 
 The refreshed producer also passes a real kernel startup control. Every
@@ -300,8 +303,29 @@ A/B orchestration unit passes. The actual retained failing-source export
 command also succeeds using the existing shared matching KVM cache. This last
 check starts no new guest; COMPILER's cited raw runs supply the actual load
 and export evidence. The full production repackage, export, image link and
-native/AOT boot sequence remains active under
-`results/rung1-minimal/self-address-repair/`.
+native/AOT boot sequence started under
+`results/rung1-minimal/self-address-repair/`; its failure and resumed path are
+recorded below.
+
+That full preparation then exposed the constant-user regression in
+`43df0040b1`: retained `acpi_mp_setup_reset` aborts with heap corruption and
+`common_cpu_up` segfaults, while the prior packager succeeds on the same
+inputs. Both contain constant aggregates holding function addresses.
+COMPILER's [constant-aware replacement repair](../../../../p-compiler/constant-address-users/analysis.md)
+uses LLVM's replacement API instead of mutating uniqued constant operands.
+Its focused units, actual failing-input emission and matching native32 KVM
+export pass, retaining the original-entry address repair.
+
+IMAGE pins that tested producer separately and selects it for every rung's
+production census command. The existing address unit passes against the
+pinned binary. The original successful preparation is retained through the
+existing `--reuse-prepared` path over the same complete compiled corpus;
+there is no function selection or source-compilation replay. Preparation now
+exits successfully, and the binding/export/link/boot continuation is active
+under `results/rung1-minimal/constant-use-repair/`. The completed source
+manifest is retained beside the canonical inputs, and the rung config names
+the actual current compilation and preparation directories. These are
+producer integration and preparation results, not a completed rung boot.
 
 ## Limits
 

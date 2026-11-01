@@ -59,3 +59,6 @@ intermediate self-address candidate,failed structural block-address packaging; I
 committed self-address packager,pass existing address/alias/structural-use/literal-name unit with pinned producer,results/rung1-minimal/packager-entry-integration/ready-unit.log
 production A/B command orchestration,pass fresh compilation/build output consumption,results/rung1-minimal/packager-entry-integration/orchestration-unit.log
 matching retained source export,pass using existing successful matching KVM cache; no new guest claim,results/rung1-minimal/packager-entry-integration/source-export-status.json
+constant-user packager prior/current comparison,prior producer succeeds;43df aborts/segfaults on identical retained inputs,results/rung1-minimal/package-constant-crash
+constant-aware pinned producer unit,pass: original addresses constant users aliases structural operands literal names,results/rung1-minimal/package-constant-crash/pinned-repaired-unit.log
+constant-aware complete-corpus preparation,pass through existing reuse path; actual source KVM evidence supplied by COMPILER,results/rung1-minimal/constant-use-repair/1-status.json
