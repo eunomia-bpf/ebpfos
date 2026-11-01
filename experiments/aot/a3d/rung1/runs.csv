@@ -101,3 +101,7 @@ rung1-native49-v5,KVM load,failed: both verified/trusted -22 duplicate BTF line 
 rung1-native49-v5,export continuation,intentionally interrupted after actual load failure; aggregate absent and repaired B not run,results/rung1-minimal/native49-frame-memory/v5-line-info-failure/export-status.json
 rung1-native49-v6,bind,pass: complete retained corpus reemitted with generic BTF line-info fix; no Source/preparation replay,results/rung1-minimal/native49-frame-memory/bind-status.json
 superseded-native32-inputs,storage,relocated to durable workspace; original cited paths remain readable; node storage released,results/rung1-minimal/node-input-relocation/status.json
+rung1-native49-v6,KVM export,pass: complete repaired-corpus export and aggregate publication; production B starts with that manifest,results/rung1-minimal/native49-frame-memory/export-status.json
+rung1-native49-v6,production link,pass: final repaired aggregate linked through Kbuild and objtool; AOT51,results/rung1-minimal/native49-frame-memory/function-check/link-01-minimal/0-status.json
+rung1-native49-v6,KVM AOT/native comparison,pass: both launch/workloads exit0; BusyBox block and console bytes match,results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/comparison.csv
+superseded-uncited-IMAGE-scratch,storage,deleted 0.236 GiB of unused unshared scratch; no scratch moved to workspace,results/rung1-minimal/node-scratch-retirement/result.json
