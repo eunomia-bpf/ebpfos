@@ -53,8 +53,16 @@ before pytest started; it supplies no test result.
 captured network oracle42, kernel34d129c5 with recorded shared drafts, the
 UNITS-based v6 profile and shared cache. Actual source-modules.json supplies
 its source list. Source2014011 is active; A/B2 have no terminal verdict.
-The earlier network35 image is not substituted. The future TEST recipe is
-prepared and remains unapplied until actual A/B2 completion.
+The earlier network35 image is not substituted. TEST's canonical rung 2 recipe now targets this current capture and profile.
+IMAGE's root-route update had made its runtime oracle current while the TEST
+A commands still named the earlier network capture. This data-only wiring
+correction aligns both sides before future checks; the actual running IMAGE
+continuation was already coherent and remains unchanged. Current native
+input copies match the capture, older TEST outputs are retained separately,
+and no final manifest or AOT image is substituted. The existing focused
+A/B-output-consumption host check and actual-cohort review pass in 0.9836s
+(`results/test-20261101T060718Z/`). This is no A/B2 execution pass and starts
+no duplicate Source, preparation, guest or B.
 
 The separate GCC exporter allocation repair `73541e8b34` (userspace libbpf
 `af64aef842`) passes its existing alias/index unit and production build.

@@ -88,6 +88,14 @@ output; networking is disabled in this rung
 ([results and limits](../experiments/testclean/analysis.md)). Coordinate use of
 the borrowed `/workspaces/VERIFIER-inputs/build` before a future B link.
 
+The canonical rung 2 case targets the current matched network capture under
+`/workspaces/IMAGE-inputs/02-network-current-v6`, using the UNITS-based v6
+profile for Source, census and binding. Future TEST A/B share the output chain
+under `/workspaces/TEST-inputs/rungs/02-network/`; no older manifest or AOT
+image is used in place of unfinished outputs. The active IMAGE run remains
+the sole continuation in the function table. Its IMAGE build directory is
+reserved through that run's automatic B link. A/B2 are still incomplete.
+
 The existing `test_prepared_export_keeps_source_constant_sidecars` host check
 guards object-path and entry-label sidecars through selection and rebasing.
 The focused KVM check
