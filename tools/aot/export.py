@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import time
 
@@ -15,6 +16,9 @@ from tools.aot.elf import ELF
 from tools.aot.jit import finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest, wait_for_guest_memory
+
+# Verifier logs are CSV fields now; Python's small default is not their limit.
+csv.field_size_limit(sys.maxsize)
 
 
 def source_layout(source_config, image_config):

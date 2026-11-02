@@ -2,7 +2,7 @@
 
 ## Question and setup
 
-Why did the passing rung-1 AOT image retain 20,585 trusted functions? This table reuses the recorded Native49/AOT51 cohort, not a new measurement of the six image numbers. The source image is the retained November 1 01:50 AOT image. Exact paths and joins are in [config.json](config.json).
+Why did the passing rung-1 AOT image retain 20,585 trusted functions? This table reuses the recorded November 1 01:50 cohort, not a new measurement of the six image numbers. The source image is the retained November 1 01:50 AOT image. Exact paths and joins are in [config.json](config.json).
 
 Both final tier pages are required: their recorded partition is 849 verified, 20,585 trusted and 461 native. The export manifest has 802 verified and 20,583 trusted entries because aliases can share one exported body. Each final trusted row is associated with its actual exported body and the owning entry load, including compiler-created subprograms. All 20,585 rows have a recorded root rejection; none is inferred from EACCES alone. A subprogram inherits its containing program load rejection; that is not an independently checked failure in the subprogram.
 
@@ -36,10 +36,32 @@ The shared stateless parser ignores optional native-contract diagnostics when a 
 
 ## Validation and limits
 
-The instrumentation passes 29 focused host checks (export, cached root positions and diagnostic parsing), then the updated export file passes 16 host checks. The existing real KVM cache test now includes two accepted and one verifier-rejected program: cold export records the refusal and instruction, trusted JIT export succeeds with compiler-derived frame metadata, and warm reordered export reuses all three actual outputs without another boot. The second accepted control has 140,002 instructions: detailed tracing exhausts the initial log buffer even though verification succeeds. Matching libbpf's ENOSPC expansion retains its verified tier; inspecting string length cannot detect this case because successful proof cleanup discards the instruction text. The first saturation control exposes that bug, and the corrected KVM run passes in 66.16 seconds. The first control lacked trusted frame metadata and failed; the corrected fixture derives it from LLVM stack-size records. Raw results are under `results/verify-2026-11-02/`. No rejected body is executed.
+The instrumentation passes 29 focused host checks (export, cached root positions and diagnostic parsing), then the updated export file passes 16 host checks. The existing real KVM cache test now includes two accepted and one verifier-rejected program: cold export records the refusal and instruction, trusted JIT export succeeds with compiler-derived frame metadata, and warm reordered export reuses all three actual outputs without another boot. The second accepted control has 140,002 instructions: detailed tracing exhausts the initial log buffer even though verification succeeds. Matching libbpf's ENOSPC expansion retains its verified tier; inspecting string length cannot detect this case because successful proof cleanup discards the instruction text. The first saturation control exposes that bug, and the corrected KVM run passes in 66.16 seconds. The first control lacked trusted frame metadata and failed; the corrected fixture derives it from LLVM stack-size records. A further KVM control retains a rejecting trace above 128 KiB through the CSV path and cold/warm cache replay (34.49s, four roots). A prior 140,000-instruction rejecting control hit the existing guest timeout; the corrected rejecting control uses 10,000 instructions while keeping the 140,002-instruction accepted saturation control. Raw results are under `results/verify-2026-11-02/`. No rejected body is executed.
 
 The table is a complete first-terminal-cause partition, not proof that removing that cause will verify every affected function. Original stats-only logs can lack any terminal diagnostic; those rows remain explicitly no_diagnostic. Raw association records are retained under `/workspaces/verify-inputs/rung1-recorded/`. This step runs no whole-image export or NUMS measurement.
 
 ## Next mechanism
 
 Take register_initialization first. A focused level-5 replay shows the old image entering ordinary C functions with R1=ctx and uninitialized later arguments. Main already contains the generic native C-entry contract implementation; validate it in a kernel built with the original rung-1 configuration before claiming a gain. Native byte sequences remain trusted until their actual semantics are proved; do not remove that class by weakening verification.
+
+
+## Class replay in progress
+
+The baseline here is the operator's exact old artifact path, not the later
+Native49/AOT51 cohort retained under VERIFIER-inputs. No newer cohort replaces
+the table's baseline. A new main-kernel build matches the old source
+configuration after preserving the old disabled entry-link feature.
+
+The existing generic C-entry implementation is present on main already
+(kernel 953da4cd2 and subsequent repairs). Three original roots replayed from
+the retained pre-pool objects give one verified root and two later pointer
+rejections, rather than their former register-initialization errors. This
+confirms a mechanism; it is not a complete 5,669-function class result.
+
+The first full class replay cannot complete: retained compiled.o files
+precede the production constant-pool re-emission, and the new native image
+does not supply their old private extern names. No such load failure is
+classified native or credited as a verifier rejection. Restore the selected
+lowered LLVM from the retained archive, run the existing shared census and
+prepare_image_inputs path, then repeat export. The three-root packaging
+control has completed a fresh KVM export through that path.

@@ -313,11 +313,13 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     output.mkdir(parents=True, exist_ok=True)
     plan = tmp_path/'image.tsv'
     files = {'image.tsv':plan}
-    for name in ('units_first', 'units_second', 'units_log_growth'):
+    for name in ('units_first', 'units_second', 'units_log_growth', 'units_log_rejection'):
         source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
         body = 'return 9;' if name == 'units_first' else 'return *(volatile int *)(long)42;'
-        if name == 'units_log_growth':
+        if name in ('units_log_growth', 'units_log_rejection'):
             body = 'unsigned long v=0; asm volatile(".rept 140000\\n%0 += 1\\n.endr" : "+r"(v)); return v;'
+        if name == 'units_log_rejection':
+            body = body.replace('.rept 140000', '.rept 10000').replace('return v;', 'return *(volatile int *)(long)42;')
         source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{{body}}}\n'
                           'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
         subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section','-c',source,'-o',obj],check=True)
@@ -326,7 +328,7 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         sizes = tmp_path/(name+'.frames')
         sizes.write_text(''.join(f'{function}\t{size}\n' for function,size in frames(obj).items()))
         files[sizes.name] = sizes
-    rows = [f'{name}.o\t{name}\t{name}\tauto\t{name}.frames' for name in ('units_first', 'units_second', 'units_log_growth')]
+    rows = [f'{name}.o\t{name}\t{name}\tauto\t{name}.frames' for name in ('units_first', 'units_second', 'units_log_growth', 'units_log_rejection')]
     plan.write_text('\n'.join(rows)+'\n')
     config = tmp_path/'config';config.write_text('generic syscall control\n')
     args = SimpleNamespace(cache=tmp_path/'cache', run=output/'cold', memory_mib=1024,
@@ -347,8 +349,12 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     loads = list(csv.DictReader(io.StringIO(gzip.decompress(
         (args.run/'run/objects/loads.csv.gz').read_bytes()).decode())))
     assert {r['function']:r['tier'] for r in loads} == {
-        'units_first':'verified', 'units_second':'trusted', 'units_log_growth':'verified'}
-    rejected, = [r for r in loads if r['tier'] == 'trusted']
+        'units_first':'verified', 'units_second':'trusted', 'units_log_growth':'verified',
+        'units_log_rejection':'trusted'}
+    rejected = next(r for r in loads if r['function'] == 'units_second')
+    long_rejection = next(r for r in loads if r['function'] == 'units_log_rejection')
+    assert len(long_rejection['rejection']) > 128*1024
+    assert verifier_failure(long_rejection['rejection'])[1] >= 10000
     assert rejected['function'] == 'units_second' and rejected['verifier_log_level'] == '5'
     cause, instruction = verifier_failure(rejected['rejection'])
     assert 'invalid mem access' in cause and instruction is not None
@@ -363,5 +369,5 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     warm = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert sorted(cold.values()) == sorted(warm.values())
     metrics = json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))
-    assert metrics['operations']['aot_verdict_reused'] == 3
+    assert metrics['operations']['aot_verdict_reused'] == 4
     assert list((args.run/'run').glob('cached-*-export.stderr.gz'))
