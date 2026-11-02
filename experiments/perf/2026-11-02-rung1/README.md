@@ -35,7 +35,7 @@ for cycle in range(c['cycles']):
         args = list(c['extra_qemu_args'])
         capture = str((out/(label+'-chardev-rungconsole.bytes')).resolve())
         args[args.index('null,id=rungconsole')] = 'file,id=rungconsole,path='+capture
-        launch = '\n'.join(['/bin/busybox ln -s busybox /bin/sh', *c['setup'], '/bin/busybox sh /workloads.sh'])
+        launch = '\n'.join(['/bin/busybox ln -s busybox /bin/sh', *c.get('setup', []), '/bin/busybox sh /workloads.sh'])
         guest(work/label, out, Path(c[arm+'_image']), {'workloads.sh': script}, launch,
               label, memory_mib=c['memory_mib'], timeout_seconds=c['timeout_seconds'],
               extra_qemu_args=args, retire_staging=True, require_tsc=True)
@@ -44,4 +44,6 @@ PYRUN
 
 Read each exported `NAME.seconds.gz` and `NAME.rc.gz` with Python `gzip.decompress`; the former is already in seconds. Compare each pair's decompressed stdout using the existing `compare_output`, stderr by exact equality, return codes against zero, and console bytes by equality. `comparison.csv` is that compact extract. Timed run raw paths use `stable/`. Initial output-only timing attempts under `baseline/` are retained in `exploratory-results.csv`/`exploratory-comparison.csv`; clock transitions make that whole initial cohort ineligible for the performance table. No initial sample is silently replaced or pooled.
 
-`results.csv` has one row per image/workload/repetition with wall seconds and exit code. `comparison.csv` retains the original differential results. Raw compressed guest transcripts, commands, output archives and individually exported files remain under `results/perf-2026-11-02-rung1/`; controller logs are under the frozen input directory. Nothing uses the NUMS-owned six-number measurement command. This supporting experiment does not complete M3 or M5.
+`results.csv` uses `phase` to distinguish baseline, first-prompt and breadth cohorts, and has one row per image/workload/repetition with wall seconds and exit code. `comparison.csv` retains the original differential results. Raw compressed guest transcripts, commands, output archives and individually exported files remain under `results/perf-2026-11-02-rung1/`; controller logs are under the frozen input directory. Nothing uses the NUMS-owned six-number measurement command. This supporting experiment does not complete M3 or M5.
+
+For the breadth run, use the timed guest command above with `breadth-config.json`, two cycles, and fresh `breadth` work/output directories. Every case is run even if a previous case fails: the existing workload script saves each rc and finishes the set; the guest module still exports a nonzero launch result. Compare/save all cases, including failures, instead of letting the general image-workloads command stop after the first failed native case. Raw timing extracts are in `breadth/timings.csv`, and the committed rows are in `results.csv`. The six added definitions are independently reusable from `workloads.json`; the shared rung config was already dirty and was left intact.

@@ -1,0 +1,144 @@
+{
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/busybox.seconds",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/virtio.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    },
+    {
+      "name": "gzip",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/gzip.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-gzip; /bin/busybox dd if=/dev/zero of=/tmp/perf-gzip/input bs=4096 count=64 2>/dev/null; /bin/busybox gzip -nc /tmp/perf-gzip/input > /tmp/perf-gzip/input.gz; /bin/busybox gzip -dc /tmp/perf-gzip/input.gz > /tmp/perf-gzip/output; /bin/busybox cmp /tmp/perf-gzip/input /tmp/perf-gzip/output; echo gzip-ok"
+      ]
+    },
+    {
+      "name": "archive",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/archive.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-tar/source/sub /tmp/perf-tar/unpack; echo alpha > /tmp/perf-tar/source/one; echo beta > /tmp/perf-tar/source/sub/two; /bin/busybox ln -s sub/two /tmp/perf-tar/source/link; /bin/busybox tar -cf /tmp/perf-tar/archive.tar -C /tmp/perf-tar/source .; /bin/busybox tar -xf /tmp/perf-tar/archive.tar -C /tmp/perf-tar/unpack; /bin/busybox cmp /tmp/perf-tar/source/one /tmp/perf-tar/unpack/one; /bin/busybox cmp /tmp/perf-tar/source/sub/two /tmp/perf-tar/unpack/link; test \"$(/bin/busybox readlink /tmp/perf-tar/unpack/link)\" = sub/two; echo tar-ok"
+      ]
+    },
+    {
+      "name": "find",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/find.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-find/a/b /tmp/perf-find/c; echo one > /tmp/perf-find/a/one; echo two > /tmp/perf-find/a/b/two; echo hidden > /tmp/perf-find/c/.hidden; cd /tmp/perf-find; /bin/busybox find . -type f | /bin/busybox sort"
+      ]
+    },
+    {
+      "name": "awk",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/awk.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox seq 1 1000 | /bin/busybox awk '{s+=$1} END {if(NR!=1000 || s!=500500) exit 1; print NR,s}'"
+      ]
+    },
+    {
+      "name": "filesystem",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/filesystem.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-fs; /bin/busybox seq 1 10000 > /tmp/perf-fs/source; /bin/busybox cp /tmp/perf-fs/source /tmp/perf-fs/write; /bin/busybox ln /tmp/perf-fs/write /tmp/perf-fs/hard; /bin/busybox ln -s hard /tmp/perf-fs/sym; /bin/busybox mv /tmp/perf-fs/write /tmp/perf-fs/renamed; /bin/busybox sync; /bin/busybox cmp /tmp/perf-fs/source /tmp/perf-fs/renamed; /bin/busybox cmp /tmp/perf-fs/source /tmp/perf-fs/sym; /bin/busybox rm /tmp/perf-fs/renamed; /bin/busybox cmp /tmp/perf-fs/source /tmp/perf-fs/hard; echo filesystem-ok"
+      ]
+    },
+    {
+      "name": "http",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e",
+        "-o",
+        "/output/http.seconds",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-http; echo ebpfos-http-roundtrip > /tmp/perf-http/index.html; /bin/busybox ifconfig lo 127.0.0.1 up; /bin/busybox httpd -p 127.0.0.1:8080 -h /tmp/perf-http; trap '/bin/busybox killall httpd 2>/dev/null || :' EXIT; /bin/busybox wget -q -O /tmp/perf-http/fetched http://127.0.0.1:8080/index.html; /bin/busybox cmp /tmp/perf-http/index.html /tmp/perf-http/fetched; echo http-ok"
+      ]
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 2,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "setup": []
+}
