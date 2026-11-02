@@ -25,6 +25,16 @@ def classify(text):
         return 'btf_prototype'
     if re.match(r'math between \S+ pointer ', text):
         return 'pointer_provenance'
+    if text == 'Boolean result is not zero or one':
+        return 'return_abi'
+    if re.fullmatch(r'R\d+ native input has only its low \d+ bits initialized', text):
+        return 'native_argument_width'
+    if text == 'kernel global store requires a fixed scalar span':
+        return 'memory_bounds'
+    if text.startswith('kernel global store lacks source authority:'):
+        return 'field_authority'
+    if re.fullmatch(r"struct \S+ doesn't have field at offset \d+", text):
+        return 'btf_metadata'
     if text.startswith('callx requires a non-NULL'):
         return 'btf_metadata'
     if text.startswith('native sequence requires the privileged trusted kernel tier'):
@@ -147,6 +157,8 @@ def verifier_failure(text):
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
         r"is not a global function|arg\d+ in \S+\(\) is not a pointer to context|pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|only read is supported|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
+        r"^Boolean result is not zero or one$|^R\d+ native input has only its low \d+ bits initialized$|"
+        r"^kernel global store (?:requires|lacks)|^struct \S+ doesn't have field at offset \d+|"
         r"^callx requires a non-NULL|kfunc btf_id \d+ is not registered as a KOperation|"
         r"^native function \S+ requires a complete memory contract$|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"

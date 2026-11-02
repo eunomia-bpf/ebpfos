@@ -1,67 +1,91 @@
 {
   "observed_utc": "2026-11-02",
-  "question": "Which terminal verifier rejections account for the older pre-pass November 1 01:50 cohort?",
-  "source_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/aot.vmlinux",
-  "kernel_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.bzImage",
-  "native": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.o",
-  "kernel_config": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/kernel.config",
-  "tiers": [
-    "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers-001.csv",
-    "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers.csv"
+  "cohort": "passing_Native49_AOT51_NUMS_C_definitions",
+  "question": "Which verifier rejection causes account for the passing rung-1 cohort, and which largest generic class can gain verified programs?",
+  "source_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "kernel_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/native.o",
+  "kernel_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "manifest": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/manifest.json",
+  "NUMS_records": [
+    "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification-001.csv",
+    "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification-002.csv",
+    "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification-003.csv",
+    "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification.csv"
   ],
-  "manifest": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
-  "archived_logs": "results/rung1-minimal.tar.gz:rung1-minimal/constant-use-repair/verification-kvm/batch-*/run/*export.stderr.gz",
-  "raw_mapping": "/workspaces/verify-inputs/rung1-recorded/classified.json.gz",
+  "NUMS_reference_counts": {
+    "C_definitions": 21236,
+    "verified": 2042,
+    "trusted": 19194
+  },
+  "NUMS_snapshot": "/workspaces/verify-inputs/passing-recorded/NUMS-functions.csv.gz",
+  "raw_mapping": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "archived_logs": "results/rung1-minimal.tar.gz:rung1-minimal/native49-frame-memory/verification-kvm-line-info/batch-*/run/*export.stderr.gz",
+  "extraction_receipt": "/workspaces/verify-inputs/passing-recorded/extraction.json",
   "classifier": "tools/eval/whole_image/verifier_diagnostics.py",
-  "method": "Join both final tier CSV pages to the retained manifest by function, then native section for aliases; map each exported subprogram to its entry-N root through the original batch image.tsv; parse that root rejection from retained stderr. No export, compile, or load is rerun for this distribution.",
+  "method": "Use NUMS canonical C-definition rows; join each trusted function by exact name to the passing manifest and matching tier, then its entry-N slot to the owning original plan root, then recorded loads.csv errno to one unambiguous raw rejection. No compile, load, export or six-number measurement is rerun.",
   "original_log_level": 4,
-  "failure_instruction": "unknown when the original stats-only log omitted it",
-  "original_counts": {
-    "native": 461,
-    "trusted": 20585,
-    "verified": 849
-  },
-  "trusted_classification_rows": 20585,
-  "fresh_diagnostics": "results/verify-2026-11-02/",
-  "inputs": "/workspaces/verify-inputs",
-  "class_replays": {
-    "comparison": "Version transition using existing generic C-entry mechanism; not an isolated same-image A/B and not a whole-image NUMS result.",
-    "fresh_kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
-    "fresh_native": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/native.o",
-    "fresh_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
-    "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
-    "source_identity_map": "/workspaces/verify-inputs/source-identities/all-mapping.json",
-    "register_initialization": {
-      "inputs": "/workspaces/verify-inputs/matched-register/",
-      "root_count": 5488,
-      "function_count": 5669,
-      "raw_transitions": "results/verify-2026-11-02/register_initialization-transitions.csv.gz",
-      "receipts": "results/verify-2026-11-02/register_initialization-transitions.json",
-      "runs": [
-        "results/verify-2026-11-02/matched-register-2048/batch-001",
-        "results/verify-2026-11-02/matched-register-2048/batch-002",
-        "results/verify-2026-11-02/matched-register-retry64/batch-*"
-      ],
-      "status": "complete"
+  "failure_instruction": "unknown when the retained stats-only log omitted it",
+  "results_table": "results.csv",
+  "older_cohort": {
+    "observed_utc": "2026-11-02",
+    "question": "Which terminal verifier rejections account for the older pre-pass November 1 01:50 cohort?",
+    "source_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/aot.vmlinux",
+    "kernel_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.bzImage",
+    "native": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.o",
+    "kernel_config": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/kernel.config",
+    "tiers": [
+      "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers-001.csv",
+      "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers.csv"
+    ],
+    "manifest": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
+    "archived_logs": "results/rung1-minimal.tar.gz:rung1-minimal/constant-use-repair/verification-kvm/batch-*/run/*export.stderr.gz",
+    "raw_mapping": "/workspaces/verify-inputs/rung1-recorded/classified.json.gz",
+    "classifier": "tools/eval/whole_image/verifier_diagnostics.py",
+    "method": "Join both final tier CSV pages to the retained manifest by function, then native section for aliases; map each exported subprogram to its entry-N root through the original batch image.tsv; parse that root rejection from retained stderr. No export, compile, or load is rerun for this distribution.",
+    "original_log_level": 4,
+    "failure_instruction": "unknown when the original stats-only log omitted it",
+    "original_counts": {
+      "native": 461,
+      "trusted": 20585,
+      "verified": 849
     },
-    "program_context": {
-      "inputs": "/workspaces/verify-inputs/matched-context/",
-      "root_count": 1918,
-      "function_count": 1957,
-      "raw_transitions": "results/verify-2026-11-02/program_context-transitions.csv.gz",
-      "receipts": "results/verify-2026-11-02/program_context-transitions.json",
-      "runs": [
-        "results/verify-2026-11-02/matched-context-64/batch-*"
-      ],
-      "status": "complete"
-    }
-  },
-  "cohort": "older_2026-11-01_0150_pre_pass",
-  "coordinator_correction": {
-    "passing_cohort": "Native49/AOT51",
-    "NUMS_verified": 2042,
-    "NUMS_C_definitions": 21236,
-    "NUMS_record": "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification/analysis.md",
-    "prior_class_replays": "Historical older-to-Native49 version transitions, not new gains over the passing image."
+    "trusted_classification_rows": 20585,
+    "fresh_diagnostics": "results/verify-2026-11-02/",
+    "inputs": "/workspaces/verify-inputs",
+    "class_replays": {
+      "comparison": "Version transition using existing generic C-entry mechanism; not an isolated same-image A/B and not a whole-image NUMS result.",
+      "fresh_kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+      "fresh_native": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/native.o",
+      "fresh_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+      "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+      "source_identity_map": "/workspaces/verify-inputs/source-identities/all-mapping.json",
+      "register_initialization": {
+        "inputs": "/workspaces/verify-inputs/matched-register/",
+        "root_count": 5488,
+        "function_count": 5669,
+        "raw_transitions": "results/verify-2026-11-02/register_initialization-transitions.csv.gz",
+        "receipts": "results/verify-2026-11-02/register_initialization-transitions.json",
+        "runs": [
+          "results/verify-2026-11-02/matched-register-2048/batch-001",
+          "results/verify-2026-11-02/matched-register-2048/batch-002",
+          "results/verify-2026-11-02/matched-register-retry64/batch-*"
+        ],
+        "status": "complete"
+      },
+      "program_context": {
+        "inputs": "/workspaces/verify-inputs/matched-context/",
+        "root_count": 1918,
+        "function_count": 1957,
+        "raw_transitions": "results/verify-2026-11-02/program_context-transitions.csv.gz",
+        "receipts": "results/verify-2026-11-02/program_context-transitions.json",
+        "runs": [
+          "results/verify-2026-11-02/matched-context-64/batch-*"
+        ],
+        "status": "complete"
+      }
+    },
+    "cohort": "older_2026-11-01_0150_pre_pass",
+    "results_table": "older-results.csv"
   }
 }

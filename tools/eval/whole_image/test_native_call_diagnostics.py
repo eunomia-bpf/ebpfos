@@ -10,6 +10,19 @@ def test_native_call_contract_failure():
     assert classify(diagnostic) == 'native_call_contract'
     assert classify('calling kernel function read_span is not allowed') == 'native_call_permission'
 
+    for diagnostic, category in [
+        ('Boolean result is not zero or one', 'return_abi'),
+        ('R3 native input has only its low 32 bits initialized', 'native_argument_width'),
+        ('R2 native input has only its low 16 bits initialized', 'native_argument_width'),
+        ('kernel global store requires a fixed scalar span', 'memory_bounds'),
+        ('kernel global store lacks source authority: write:kernel_global:cell:0:1', 'field_authority'),
+        ("struct declared_record doesn't have field at offset 13", 'btf_metadata'),
+    ]:
+        raw = ('native function read_span requires a complete memory contract\n'
+               '7: (85) call pc+2\n' + diagnostic + '\nverification time 99 usec\n')
+        assert verifier_failure(raw) == (diagnostic, 7)
+        assert classify(diagnostic) == category
+
 
 def test_native_reference_requires_an_effect_contract():
     diagnostic = 'native prototype cannot transfer a modeled reference'

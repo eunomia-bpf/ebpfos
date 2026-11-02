@@ -8,15 +8,64 @@ the rung-1 pass. The passing cohort is **Native49/AOT51**, measured by NUMS as
 20,585 trusted / 461 native partition is historical and uses a different
 counting cohort. It is not the passing-image rejection distribution.
 
-The table below retains the older cohort. The earlier 841- and 191-function
+The older-cohort table below retains the November 1 01:50 data. The earlier 841- and 191-function
 class transitions in this report compare that older cohort with Native49;
 they are not new gains over the passing image. Current-cohort distribution
 and new generic fixes must start from the passing Native49/AOT51 records.
 Exact old paths and joins remain in [config.json](config.json).
 
-Both final tier pages are required: their recorded partition is 849 verified, 20,585 trusted and 461 native. The export manifest has 802 verified and 20,583 trusted entries because aliases can share one exported body. Each final trusted row is associated with its actual exported body and the owning entry load, including compiler-created subprograms. All 20,585 rows have a recorded root rejection; none is inferred from EACCES alone. A subprogram inherits its containing program load rejection; that is not an independently checked failure in the subprogram.
+For the older cohort, both final tier pages are required: their recorded partition is 849 verified, 20,585 trusted and 461 native. The export manifest has 802 verified and 20,583 trusted entries because aliases can share one exported body. Each final trusted row is associated with its actual exported body and the owning entry load, including compiler-created subprograms. All 20,585 rows have a recorded root rejection; none is inferred from EACCES alone. A subprogram inherits its containing program load rejection; that is not an independently checked failure in the subprogram.
 
 The shared stateless parser ignores optional native-contract diagnostics when a later terminal diagnostic exists. Verifier statistics delimit the log before stderr for subsequent loads. The baseline log level was 4; missing instruction indices remain unknown. Fresh exports make the unchanged original level-4 load first. Only after a rejection, a diagnostic retry requests level 5 for that rejected entry and retains the rotating instruction tail, original errno, root identity, terminal cause and class in every trusted manifest entry. The diagnostic retry never owns the tier verdict; entries with no detailed diagnostic retain their recorded level-4 evidence. Tier selection and the typed-store rule are unchanged.
+
+## Passing cohort distribution (Native49/AOT51)
+
+NUMS records 21,236 canonical C definitions: 2,042 verified and **19,194
+trusted**. All 21,236 names join the passing export manifest with matching
+tiers. Each trusted row then joins its exported entry slot, owning root,
+recorded load errno and exactly one retained rejection. No association is
+missing or ambiguous. These are the original passing-image loads, including
+logs restored from its recorded export cache; no export or measurement is
+rerun to make this table. Level-4 instruction positions remain unknown.
+
+[results.csv](results.csv) now holds this passing-cohort table. The older
+20,585-row table is preserved as [older-results.csv](older-results.csv).
+NUMS C-definition identities are snapshotted under verify-inputs; the 37
+retained diagnostic files and exact joins are named in config.json.
+
+| Class | Count | Example function | Example message |
+| --- | ---: | --- | --- |
+| native_sequence | 4956 | `bpf_for_each_array_elem` | native sequence requires the privileged trusted kernel tier; x86 bytes are not verified |
+| native_call_contract | 4887 | `bpf_free_backedges` | native function bpf_free_verifier_state requires a complete memory contract |
+| pointer_provenance | 3471 | `bpf_for_each_map_elem` | R1 invalid mem access 'scalar' |
+| native_variadic_abi | 2638 | `bpf_fmt_stack_mask` | The function snprintf with variable args is unsupported. |
+| btf_prototype | 1753 | `bpf_get_branch_snapshot` | failed to find BTF for kernel function |
+| memory_bounds | 480 | `bpf_insn_array_adjust` | access beyond struct bpf_map at off 340 size 4 |
+| no_diagnostic | 258 | `bpf_get_perf_event_read_value_proto` | no terminating verifier diagnostic |
+| memory_write_authority | 146 | `bpf_free_kfunc_btf_tab` | pointer store: destination is not writable |
+| offset_bounds | 131 | `bpf_mark_subprog_exc_cb` | value -1580547964928 makes untrusted_ptr_ pointer be out of bounds |
+| btf_metadata | 105 | `bpf_loop` | callx requires a non-NULL trusted BTF function pointer |
+| return_abi | 66 | `bpf_iter_num_next` | At subprogram exit R0 is not a scalar result (mem) |
+| verifier_limit | 61 | `bpf_jit_fill_hole_with_zero` | BPF program is too large. Processed 32000001 insn |
+| register_initialization | 61 | `bpf_log` | R3 !read_ok |
+| loop_bound | 55 | `bpf_link_inc_not_zero` | infinite loop detected at insn 10 |
+| call_structure | 48 | `bpf_native_classes` | recursive call from bpf_native_classes() to bpf_native_classes() |
+| program_context | 42 | `bpf_raw_tp_link_attach` | program must be sleepable to call sleepable kfunc strncpy_from_user |
+| native_argument_width | 15 | `emit_store_stack_imm64` | R3 native input has only its low 32 bits initialized |
+| ownership | 10 | `fwnode_get_child_node_count` | R1 must be referenced or trusted |
+| stack | 4 | `ip4_string` | invalid size of register spill |
+| pointer_member_access | 4 | `match_device` | cannot access ptr member name with moff 0 in struct pnp_driver with off 0 size 1 |
+| field_authority | 2 | `acpi_os_name_setup` | kernel global store lacks source authority: write:kernel_global:acpi_os_name:0:1 |
+| memory_alignment | 1 | `fwnode_init_without_drv` | misaligned access off (0x0; 0xffffffffffffffff)+56 size 4 |
+
+The shared parser now also recognizes Boolean-return, partial native-argument
+width, global-store span/authority and declared-field diagnostics. These
+messages were previously hidden behind optional contract notes or classified
+other. The existing focused tests were extended without adding a test; all
+26 focused tests pass. Every row above retains its actual passing-load errno
+and raw diagnostic source. The largest current class is native_sequence
+(4,956); native-call contracts follow at 4,887. These counts determine the
+next fix, rather than the older cohort's register-initialization distribution.
 
 ## Older cohort distribution (November 1 01:50; before the pass)
 
