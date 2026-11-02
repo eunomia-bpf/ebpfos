@@ -1360,3 +1360,11 @@ Asked 2026-11-01. The coordinator assessed parallelism against the host limits: 
 > 以后直接派, 不要问我, 你要主动推进, 记住
 
 Recorded 2026-11-02. Dispatching lanes, cleaning up data within the design rules and opening the next work item are the coordinator's own call; they are reported as done, not proposed. The lane cap stays the operator's number. The same day the operator corrected the rung-1 tier reading (verified 849, trusted 20,585, native 461 over 21,895 programs) and asked what separates native from trusted: native is only "the LLVM BPF backend cannot emit it or the JIT cannot emit it", and the VERIFY lane now pushes the verified share by recording rejection causes and fixing them by class.
+
+> 要我删那 341 个无引用归档吗？这个你自己决定
+
+Recorded 2026-11-02. The delegation covered uncited archives. The coordinator's check was wrong and deleted cited ones; see experiments/results-archive/analysis.md.
+
+> 去确保修一下
+
+Recorded 2026-11-02, after the coordinator listed its errors. It covers recovering the archives, restoring the shared contributor config, keeping the local lanes running, cleaning up leftovers and correcting the reports.
