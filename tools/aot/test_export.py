@@ -129,7 +129,12 @@ ret
     prior = 'native function helper requires a complete memory contract\n'
     raw = prior + 'R2 !read_ok\nverification time 10 usec\nlibbpf: failed to load next object\n'
     assert verifier_failure(raw) == ('R2 !read_ok', None)
+    assert classify(verifier_failure('verification time 1 usec\nprocessed 0 insns\n')[0]) == 'no_diagnostic'
     for message, category in [
+            ('R1 is not a scalar', 'scalar_argument'),
+            ('misaligned context access off 0+149 size 2', 'memory_alignment'),
+            ('recursive call from lock() to lock()', 'call_structure'),
+            ('The function writer arg1 type STRUCT is unsupported.', 'btf_prototype'),
             ('native sequence requires the privileged trusted kernel tier; x86 bytes are not verified', 'native_sequence'),
             ('eBPFOS component context range crosses a forbidden or differently-permissioned region', 'context_memory_contract')]:
         assert classify(verifier_failure(message+'\nverification time 1 usec\n')[0]) == category
@@ -308,9 +313,11 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     output.mkdir(parents=True, exist_ok=True)
     plan = tmp_path/'image.tsv'
     files = {'image.tsv':plan}
-    for name in ('units_first', 'units_second'):
+    for name in ('units_first', 'units_second', 'units_log_growth'):
         source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
         body = 'return 9;' if name == 'units_first' else 'return *(volatile int *)(long)42;'
+        if name == 'units_log_growth':
+            body = 'unsigned long v=0; asm volatile(".rept 140000\\n%0 += 1\\n.endr" : "+r"(v)); return v;'
         source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{{body}}}\n'
                           'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
         subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section','-c',source,'-o',obj],check=True)
@@ -319,7 +326,7 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         sizes = tmp_path/(name+'.frames')
         sizes.write_text(''.join(f'{function}\t{size}\n' for function,size in frames(obj).items()))
         files[sizes.name] = sizes
-    rows = [f'{name}.o\t{name}\t{name}\tauto\t{name}.frames' for name in ('units_first', 'units_second')]
+    rows = [f'{name}.o\t{name}\t{name}\tauto\t{name}.frames' for name in ('units_first', 'units_second', 'units_log_growth')]
     plan.write_text('\n'.join(rows)+'\n')
     config = tmp_path/'config';config.write_text('generic syscall control\n')
     args = SimpleNamespace(cache=tmp_path/'cache', run=output/'cold', memory_mib=1024,
@@ -339,6 +346,8 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     from tools.eval.whole_image.verifier_diagnostics import verifier_failure
     loads = list(csv.DictReader(io.StringIO(gzip.decompress(
         (args.run/'run/objects/loads.csv.gz').read_bytes()).decode())))
+    assert {r['function']:r['tier'] for r in loads} == {
+        'units_first':'verified', 'units_second':'trusted', 'units_log_growth':'verified'}
     rejected, = [r for r in loads if r['tier'] == 'trusted']
     assert rejected['function'] == 'units_second' and rejected['verifier_log_level'] == '5'
     cause, instruction = verifier_failure(rejected['rejection'])
@@ -354,5 +363,5 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     warm = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert sorted(cold.values()) == sorted(warm.values())
     metrics = json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))
-    assert metrics['operations']['aot_verdict_reused'] == 2
+    assert metrics['operations']['aot_verdict_reused'] == 3
     assert list((args.run/'run').glob('cached-*-export.stderr.gz'))

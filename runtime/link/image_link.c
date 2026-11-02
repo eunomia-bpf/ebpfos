@@ -31,6 +31,7 @@ struct object {
  size_t nframes;
  struct entry *loading;
  char *log;
+ uint32_t log_size;
  int load_error;
  int native_error;
  char *native_rejection;
@@ -385,7 +386,7 @@ static int load_object_attempt(struct object *object)
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic) {
-   bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
+   bpf_program__set_log_buf(program, object->log, object->log_size);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
    bpf_program__set_log_level(program, verifier_log_level);
@@ -492,12 +493,23 @@ static int load_object(struct object *object)
    rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
  if (rc) return rc;
- object->log = calloc(1, 4U * 1024U * 1024U);
+ object->log_size = 4U * 1024U * 1024U;
+ object->log = calloc(1, object->log_size);
  if (!object->log) return -ENOMEM;
  for (;;) {
   object->load_error = 0;
   rc = load_object_attempt(object);
   struct entry *failed = object->loading;
+  /* A diagnostic buffer shortage is not a verifier rejection. Match
+   * libbpf's ordinary growing-log retry before deciding the program tier. */
+  if (rc == -ENOSPC && failed && failed->automatic &&
+      object->log_size <= UINT_MAX / 2) {
+   char *grown = realloc(object->log, object->log_size * 2U);
+   if (!grown) {rc = -ENOMEM;break;}
+   object->log = grown;object->log_size *= 2U;
+   bpf_object__close(object->bpf);object->bpf = NULL;
+   continue;
+  }
   if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
    break;
   /* A failed automatic program-load attempt receives the privileged retry.

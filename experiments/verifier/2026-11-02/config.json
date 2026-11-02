@@ -1,0 +1,27 @@
+{
+  "observed_utc": "2026-11-02",
+  "question": "Which terminal verifier rejections account for the recorded rung-1 trusted image?",
+  "source_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/aot.vmlinux",
+  "kernel_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.bzImage",
+  "native": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.o",
+  "kernel_config": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/kernel.config",
+  "tiers": [
+    "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers-001.csv",
+    "/workspaces/rung1-inputs/01-minimal-dynamic-matched/tiers.csv"
+  ],
+  "manifest": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/full-export/manifest.json",
+  "archived_logs": "results/rung1-minimal.tar.gz:rung1-minimal/constant-use-repair/verification-kvm/batch-*/run/*export.stderr.gz",
+  "raw_mapping": "/workspaces/verify-inputs/rung1-recorded/classified.json.gz",
+  "classifier": "tools/eval/whole_image/verifier_diagnostics.py",
+  "method": "Join both final tier CSV pages to the retained manifest by function, then native section for aliases; map each exported subprogram to its entry-N root through the original batch image.tsv; parse that root rejection from retained stderr. No export, compile, or load is rerun for this distribution.",
+  "original_log_level": 4,
+  "failure_instruction": "unknown when the original stats-only log omitted it",
+  "original_counts": {
+    "native": 461,
+    "trusted": 20585,
+    "verified": 849
+  },
+  "trusted_classification_rows": 20585,
+  "fresh_diagnostics": "results/verify-2026-11-02/",
+  "inputs": "/workspaces/verify-inputs"
+}

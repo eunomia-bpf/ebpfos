@@ -15,12 +15,32 @@ def classify(text):
     # Their __wk_btf_ prefix previously turned unrelated call errors into
     # BTF-metadata failures solely because a function name was printed.
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
+    if text.startswith('recursive call '):
+        return 'call_structure'
+    if text.startswith('misaligned context access'):
+        return 'memory_alignment'
+    if re.search(r'invalid negative access|^negative offset ctx ptr', text):
+        return 'memory_bounds'
+    if re.match(r'The function \S+ arg\d+ type ', text):
+        return 'btf_prototype'
+    if re.match(r'math between \S+ pointer ', text):
+        return 'pointer_provenance'
     if text.startswith('native sequence requires the privileged trusted kernel tier'):
         return 'native_sequence'
     if text.startswith('eBPFOS component context range crosses'):
         return 'context_memory_contract'
     if text == 'Tracing programs must provide btf_id' or text.startswith('invalid bpf_context access'):
         return 'program_context'
+    if re.fullmatch(r'R\d+ is not a scalar', text):
+        return 'scalar_argument'
+    if text == 'invalid size of register spill':
+        return 'stack'
+    if text.startswith('BPF_ATOMIC stores into'):
+        return 'memory_write_authority'
+    if text.startswith('program must be sleepable'):
+        return 'program_context'
+    if text.startswith('math between ctx pointer'):
+        return 'pointer_provenance'
     if re.search(r'\bvariable args (?:is |are )?(?:unsupported|not supported)\b', text):
         return 'native_variadic_abi'
     if re.search(r'^pointer store: field authority\b', text, re.I):
@@ -157,4 +177,4 @@ def verifier_failure(text):
         opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[last_instruction_line])
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
         return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
-    return message(text), None
+    return message('\n'.join(lines)) or 'no terminating verifier diagnostic', None
