@@ -1,17 +1,20 @@
 # Formal theorem-to-implementation mapping (M7)
 
-Mapped so far: F1 one-buffer ordering and finite snapshot-copy plans. This is
-partial mapping, not closure of M7. The inventory is complete for
-`Core/InPlaceTransfer.lean`, `Core/InPlaceRecords.lean`,
-`Core/FiniteTransfer.lean` and `Core/FiniteRecords.lean`. Other modules still
-need declaration-by-declaration mapping. No proof or design is changed.
+Mapped so far: F1 one-buffer ordering, finite snapshot-copy plans and
+byte/word memory foundations. This is partial mapping, not closure of M7.
+The inventory is complete for `Core/InPlaceTransfer.lean`,
+`Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
+`Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
+`Core/WordPacking.lean`. Other modules still need declaration-by-declaration
+mapping. No proof or design is changed.
 
 ## Inventory and evidence boundary
 
 The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
-  one-buffer ordering; the sections below cover the last two parts.
+  one-buffer ordering; the sections below map foundations and finite transfers.
+  Running byte histories and local composition still need sections.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
 - F4: paper statements and positioning; references to proved declarations,
@@ -402,3 +405,279 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 
 Existing standalone converter and KVM test paths in the table identify their
 scope; they were not rerun here. No new KVM result or M7 closure is claimed.
+
+## F1: byte effects, word memory and packing
+
+This section inventories every theorem in `Bytes.lean`, `ByteEffects.lean`,
+`WordMemory.lean` and `WordPacking.lean`. Their namespaces are respectively
+`Replacement.Bytes`, `Replacement.ByteEffects` and `Replacement.WordMemory`
+(the last two files share that namespace).
+
+The byte semantics use four-byte little-endian reads/writes. Word cells are
+at mathematical addresses `4*cell`; source writes require static width facts.
+Byte effects include both changed memory and observed values. The value
+recorded for a write is the word written, not a C return from the void setter.
+The classification `byteRegions` and the total heap `encode/view` are proof
+interpretations; they are not installed memory wrappers or runtime tables.
+
+The actual native/BPF leaf source is `formal/Instances/Examples/field_readers.c`
+(lines 7-11), included unchanged by `runtime/tests/field_readers.bpf.c:10`.
+`fieldCertificate` in `tools/componentizer/effects/field_certificate.h:11`
+exports restricted LLVM/ELF field-function certificates; it accepts aligned
+ordinary i32 loads/stores and retains original argument/offset facts. Kernel
+`check_mem_access` and `check_component_field_authority` supply concrete memory
+checks; `__do_jit` emits the LDXW/STXW instructions. None of these alone proves
+the general native pointer, scope, compiler or x86 execution bridge.
+The instruction-class and generated-certificate theorem families will receive
+their own later sections; this section covers only the four Core files.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| Bytes.read_bound | Every four-byte little-endian read is less than 2^32. | `Replacement.Bytes.read_bound`; `formal/Core/Bytes.lean:17` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (unsigned and zero-extended reads) | BW1: this does not prove validity/lifetime of the caller pointer or the JIT. |
+| Bytes.read_toNat | Converting a modeled 32-bit read to Nat yields its mathematical little-endian value. | `Replacement.Bytes.read_toNat`; `formal/Core/Bytes.lean:25` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (same returned value and bytes) | BW1: BitVec.toNat is a proof interpretation, not a runtime conversion wrapper. |
+| Bytes.word_bytes | Reassembling the four extracted bytes reconstructs every 32-bit word. | `Replacement.Bytes.word_bytes`; `formal/Core/Bytes.lean:33` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (native object-byte checks) | BW5: finite native representations are checked; no whole-heap encoding/extraction theorem for product code. |
+| Bytes.write_read | Reading exactly where a four-byte word was written returns that word. | `Replacement.Bytes.write_read`; `formal/Core/Bytes.lean:40` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples; runtime/tests/field_readers_check.c:30, main (existing KVM controller, not rerun here) | BW1, BW2: supported instruction/source contracts; no arbitrary C/JIT refinement. |
+| Bytes.write_frame | A four-byte write preserves each byte outside its half-open extent. | `Replacement.Bytes.write_frame`; `formal/Core/Bytes.lean:51` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (record guards and private/retained fields) | BW2: the theorem is byte-exact; finite guard comparisons do not establish all-address framing. |
+| Bytes.read_frame | Agreement on all four read bytes implies the same read result. | `Replacement.Bytes.read_frame`; `formal/Core/Bytes.lean:59` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (same key, changed private field) | BW2: real alias/pointer/lifetime and complete four-byte read-footprint facts remain required. |
+| Bytes.record_value | Reading the retained word of a retained/private byte record returns its retained value. | `Replacement.Bytes.record_value`; `formal/Core/Bytes.lean:73` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (private writes preserve key) | BW2: exactly this two-word record is illustrated; no arbitrary representation decoder is inferred. |
+| Bytes.field_extent | offset+4<=size places every accessed byte inside the declared object extent. | `Replacement.Bytes.field_extent`; `formal/Core/Bytes.lean:79` | `kernel/kernel/bpf/verifier.c:7607`, `check_mem_access`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | tools/componentizer/effects/test_field_certificate.py (supported source offset/definition controls) | BW3: size and offset metadata require an original live-object/borrow contract; no general native allocator bridge. |
+| Bytes.address_no_wrap | A bounded 64-bit object and in-range four-byte field make base+offset nonwrapping. | `Replacement.Bytes.address_no_wrap`; `formal/Core/Bytes.lean:86` | none for a general native-object bound proof; counterparts: `kernel/kernel/bpf/verifier.c:7607`, `check_mem_access`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | none | BW3: concrete live native allocation and the mathematical 2^64 bound must be connected; fabricated boundary pointers would not test this premise. |
+| Bytes.record_compatible | Every provider decodes the same retained word despite arbitrary version-specific private words. | `Replacement.Bytes.record_compatible`; `formal/Core/Bytes.lean:97` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (private value changed while retained decode agrees) | BW4: no general queue encoder/decoder or all-provider format certificate is exported by a field load. |
+| ByteEffects.disjoint_symm | Complete four-byte range separation is symmetric. | `Replacement.ByteEffects.disjoint_symm`; `formal/Core/ByteEffects.lean:10` | none; this is algebra over static byte extents | none | BW6: no runtime predicate or implementing action to test; Lean checks the helper lemma. |
+| ByteEffects.write_congr_at | Equal initial bytes at a point remain equal there after the same four-byte store. | `Replacement.ByteEffects.write_congr_at`; `formal/Core/ByteEffects.lean:13` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (same key after private-field differences) | BW2: arbitrary per-point byte equality is not automatically derived for native heaps. |
+| ByteEffects.disjoint_read | A write to a fully separated four-byte field preserves an observed field read. | `Replacement.ByteEffects.disjoint_read`; `formal/Core/ByteEffects.lean:17` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (private write/retained read); runtime/tests/field_readers_check.c:30, main (existing KVM controller, not rerun here) | BW2: complete field separation is required, not just unequal starting addresses. |
+| ByteEffects.writes_commute | Separated four-byte stores commute with equality of the complete final byte heap. | `Replacement.ByteEffects.writes_commute`; `formal/Core/ByteEffects.lean:27` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (key/private stores in both orders) | BW2: finite native record equality is checked; overlapping/atomic/volatile effects are outside the certified class. |
+| ByteEffects.independent_symm | Observation-preserving command independence is symmetric. | `Replacement.ByteEffects.independent_symm`; `formal/Core/ByteEffects.lean:59` | none; symmetry of the semantic Independent predicate | none | BW6: an alternative test interpreter would duplicate the semantic model without testing product code. |
+| ByteEffects.reads_independent | Two reads preserve the heap and each other's original observation. | `Replacement.ByteEffects.reads_independent`; `formal/Core/ByteEffects.lean:65` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (ordinary key/private reads) | BW1, BW2: readable, stable original memory and ordinary nonvolatile access are assumed. |
+| ByteEffects.read_write_independent | A read and a fully separated write preserve both final bytes and original observations. | `Replacement.ByteEffects.read_write_independent`; `formal/Core/ByteEffects.lean:69` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (retained reads across private writes); runtime/tests/field_readers_check.c:30, main (existing KVM controller, not rerun here) | BW2: logical write observations are the stored values, not a return value from the void C setter. |
+| ByteEffects.writes_independent | Fully separated writes preserve final bytes and both original command results when swapped. | `Replacement.ByteEffects.writes_independent`; `formal/Core/ByteEffects.lean:74` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (both store orders) | BW2: the model records written values; this is not a claim that C void setters return a value. |
+| ByteEffects.different_same_field_writes_conflict | Writes of 1 and 2 to the same field are not independent. | `Replacement.ByteEffects.different_same_field_writes_conflict`; `formal/Core/ByteEffects.lean:79` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (opposite same-field store orders) | BW2: checked negative illustration; it is not a general deployed coexistence rejection rule. |
+| ByteEffects.write_visible_frame | If all four written bytes are invisible, every visible byte remains unchanged. | `Replacement.ByteEffects.write_visible_frame`; `formal/Core/ByteEffects.lean:89` | `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority`; `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (partial counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (private write/retained read only) | BW4: type/field authority is not the complete per-scope byte Visibility premise. |
+| ByteEffects.resource_read_preserved | A separated admitted resource action preserves every live peer's retained field. | `Replacement.ByteEffects.resource_read_preserved`; `formal/Core/ByteEffects.lean:119` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (per-field counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (one retained/private record) | BW4: no arbitrary members/allowed/retained family certificate or complete native behavior bridge. |
+| ByteEffects.resource_certificates | Separated resource actions supply own and peer representation-preservation certificates. | `Replacement.ByteEffects.resource_certificates`; `formal/Core/ByteEffects.lean:128` | none for arbitrary ResourceLocalCertificates; primitive counterpart: `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | none | BW4, BW6: individual load/store certificates do not construct the general separated-family evidence; adding a mock checker would not close it. |
+| ByteEffects.version_composition | Separated admitted resource executions preserve each live provider's initially accepted retained word. | `Replacement.ByteEffects.version_composition`; `formal/Core/ByteEffects.lean:137` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (restricted primitive counterpart) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (finite record histories only) | BW4: all-provider membership, allowed effects, initial invariants and actual execution correspondence remain premises. |
+| ByteEffects.protected_step | One admitted separated store preserves the retained word. | `Replacement.ByteEffects.protected_step`; `formal/Core/ByteEffects.lean:150` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (private-field stores) | BW2: admitted separation is static proof data and is not inferred from a successful arbitrary program load. |
+| ByteEffects.protected_history | Every finite history of admitted separated stores preserves the initial retained word. | `Replacement.ByteEffects.protected_history`; `formal/Core/ByteEffects.lean:155` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (finite sequence); runtime/tests/field_readers_check.c:30, main (existing KVM controller, not rerun here) | BW2, BW4: the native family's full history must contain only the certified separated effects. |
+| ByteEffects.protected_infinite | For every position of an infinite separated-store stream, the retained read equals its initial value. | `Replacement.ByteEffects.protected_infinite`; `formal/Core/ByteEffects.lean:161` | none for an infinite native/model execution bridge; primitive counterpart: `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602) | none | BW2, BW4: no finite test establishes infinite native correspondence or absence of unmodeled writers; liveness is not asserted. |
+| ByteEffects.unequal_starts_are_insufficient | Four-byte accesses starting at 0 and 1 are not disjoint. | `Replacement.ByteEffects.unequal_starts_are_insufficient`; `formal/Core/ByteEffects.lean:170` | none for a product range theorem; negative fixture uses ordinary byte copying | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (overlap fixture) | BW2: the fixture deliberately overlaps extents; no unaligned typed-pointer dereference is introduced. |
+| ByteEffects.overlapping_write_changes_read | Writing word 1 at offset 1 changes a zero word read at offset 0. | `Replacement.ByteEffects.overlapping_write_changes_read`; `formal/Core/ByteEffects.lean:173` | none for a product noninterference claim; negative fixture uses ordinary byte copying | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (offset-1 write, offset-0 read equals 256) | BW2: a deliberately invalid separation example, not a certified field operation. |
+| WordMemory.cells_disjoint | Distinct logical cells at addresses 4*cell have disjoint four-byte extents. | `Replacement.WordMemory.cells_disjoint`; `formal/Core/WordMemory.lean:10` | none; static address-map arithmetic; source-layout counterpart: `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | none | BW3, BW6: arbitrary native aliases/overlaps need an injective address-map certificate; no runtime cell mapper exists. |
+| WordMemory.view_write | Writing one aligned four-byte cell updates exactly that logical word in the decoded heap. | `Replacement.WordMemory.view_write`; `formal/Core/WordMemory.lean:15` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (key update and unaffected other field/guards) | BW1, BW3: logical cell coordinates and native pointer arguments still need a matching representation. |
+| WordMemory.direct_memory | With static Fits, byte-command effects/results refine the logical command on the decoded heap. | `Replacement.WordMemory.direct_memory`; `formal/Core/WordMemory.lean:37` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) (read/write counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples; tools/componentizer/effects/test_field_certificate.py | BW1: Fits is required for writes; pure/emit observations and general source/ISA/JIT bridges are separate contracts. |
+| WordMemory.aligned_address | For a four-byte-aligned physical Nat address, 4*(physical/4) is the original address. | `Replacement.WordMemory.aligned_address`; `formal/Core/WordMemory.lean:47` | none; static address arithmetic; counterpart alignment requirement: `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (ordinary i32 read/store class) | none | BW3, BW6: source alignment and original allocation must be supplied; this is not an accessor or dynamic address check. |
+| WordMemory.cell_visible | Every byte in a logical word has exactly its cell's scope visibility. | `Replacement.WordMemory.cell_visible`; `formal/Core/WordMemory.lean:56` | none; byteRegions is a ghost classification | none | BW4, BW6: no native regions-to-every-byte correspondence is established by a BTF type or field record. |
+| WordMemory.physical_noninterference | Access-certified commands on equal visible bytes give equal results and equal visible post-bytes. | `Replacement.WordMemory.physical_noninterference`; `formal/Core/WordMemory.lean:63` | `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority`; `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (partial) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (same key/different private word) | BW4: abstract scope Access/Visible hypotheses and complete native footprints remain open; no timing or scheduler noninterference is claimed. |
+| WordMemory.wide_write_is_not_source_write | Truncating 2^32 to a 32-bit cell disagrees with the logical unbounded write. | `Replacement.WordMemory.wide_write_is_not_source_write`; `formal/Core/WordMemory.lean:83` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (truncation illustration) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (wide argument explicitly narrows to zero) | BW1: this counterexample demonstrates the need for static width evidence; it does not prove all source writes satisfy Fits. |
+| WordMemory.view_bounded | Every decoded byte heap is a word heap bounded by 2^32. | `Replacement.WordMemory.view_bounded`; `formal/Core/WordPacking.lean:12` | `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW at 2691, STXW at 2602); `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (zero-extended reads) | BW5: finite native field reads are a counterpart; the general heap view is mathematical. |
+| WordMemory.encode_byte | Each byte of encoded cell data is the corresponding low-32-bit word byte. | `Replacement.WordMemory.encode_byte`; `formal/Core/WordPacking.lean:15` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) (native representation illustration) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (per-byte little-endian check) | BW5: whole-heap encode is not a product allocator/serializer; source ABI and extraction remain trusted. |
+| WordMemory.view_encode_word | Decoding an encoded cell yields that cell's value reduced modulo 2^32. | `Replacement.WordMemory.view_encode_word`; `formal/Core/WordPacking.lean:21` | `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (word round trip and explicit wide truncation) | BW1, BW5: unbounded source integers are not preserved without Bounded; finite checks are not a compiler proof. |
+| WordMemory.view_encode | Encoding then decoding a statically bounded word heap is exactly the same heap. | `Replacement.WordMemory.view_encode`; `formal/Core/WordPacking.lean:30` | none for whole-heap encode; native finite counterpart: `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (finite word/byte round trip) | BW5: no whole-heap transformer runs in the product, and infinite initialization is not implemented or implied. |
+| WordMemory.encode_view | Decoding then encoding any byte heap preserves every individual byte. | `Replacement.WordMemory.encode_view`; `formal/Core/WordPacking.lean:36` | none for whole-heap encode; native finite counterpart: `formal/Instances/Examples/field_readers.c:7`, `field_key32`, `:9`, `field_key64`, `:10`, `field_set_key32`, `:11`, `field_set_private32` (same source included by `runtime/tests/field_readers.bpf.c:10`) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (all eight record bytes compared) | BW5: finite record byte preservation does not certify arbitrary native heap representations, pointers or migration. |
+
+### Gaps for byte/word foundations
+
+- **BW1: scalar/source/ISA correspondence.** The certified field-function
+  class is restricted; the JIT and original frontend/ELF extraction are not
+  proved here. `WordMemory.Fits` is static: narrowing an unbounded source
+  value can change the logical effect. The negative width fixture narrows
+  2^32 to zero at an actual C field argument; it does not establish Fits for
+  arbitrary source code. Full-width loads can zero-extend a 32-bit result,
+  but that does not turn the stored field into a 64-bit field. General
+  `pure/emit` observations and native calling/lifetime contracts remain separate.
+- **BW2: complete effects and memory model.** Separation covers every byte of
+  a four-byte field. Different starting addresses are insufficient; the offset-1
+  fixture demonstrates overlap via defined `memcpy`, without manufacturing an
+  unaligned typed pointer. Ordinary private-field stores/readers provide finite
+  counterparts for framing and observation-preserving independence. Volatile,
+  atomic, overlapping/mixed-size effects and Linux weak memory are not covered
+  by these sequential-interleaving declarations. No finite run establishes an
+  infinite native/model execution bridge or excludes every hidden writer.
+- **BW3: native addresses and bounds.** Nat cell arithmetic, field extents and
+  no-wrap lemmas require concrete object capacity, alignment, nonaliasing and
+  lifetime/borrow correspondence. A pointer value alone is not proof of a live
+  allocation. A test with fabricated boundary pointers would not establish the
+  native object-bound premise and could introduce undefined C behavior; those
+  general mathematical interfaces therefore remain `none` in the test column.
+- **BW4: scopes and shared contracts.** Full `Access`, `Visible`, `Separated`,
+  membership/allowed behavior and initial resource invariants are hypotheses.
+  Current `check_component_field_authority` can admit source type authority
+  (lines 7044-7054); even an exact field record is not a proof of the modeled
+  byte-region map or every peer's semantic invariant. The general resource
+  certificate constructor and channel-format compatibility have no automatic
+  native-family bridge here. Timing, scheduler channels and arbitrary message
+  encoders are not inferred from unchanged retained-field reads.
+- **BW5: total encoding.** `encode/view` reason about complete mathematical
+  heaps, including every byte. There is no executing whole-heap packing helper
+  or implied infinite initialization. The short native test checks one finite
+  two-word record's byte representation and round trip; arbitrary native
+  layouts, pointers, aliasing and migration still require explicit bridges.
+- **BW6: proof-only helpers.** Symmetry, static cell-address arithmetic and
+  ghost visibility are not executable product mechanisms. Lean checks these
+  lemmas. A second interpreter, fabricated pointer test or mock region checker
+  would not exercise an existing implementation; no such test is added.
+
+### Exact byte/word declarations
+
+The signatures below retain all premises; only proof bodies are omitted.
+Each block names its file and namespace, including the shared WordMemory
+namespace of the packing extension.
+
+`formal/Core/Bytes.lean` (`Replacement.Bytes`):
+
+```lean
+theorem read_bound (memory : Memory) (address : Nat) : readNat memory address < 2^32
+
+theorem read_toNat (memory : Memory) (address : Nat) : (read memory address).toNat = readNat memory address
+
+theorem word_bytes (value : Word) :
+    (byte value 0).toNat + 256 * ((byte value 1).toNat +
+      256 * ((byte value 2).toNat + 256 * (byte value 3).toNat)) = value.toNat
+
+theorem write_read (memory : Memory) (address : Nat) (value : Word) : read (write memory address value) address = value
+
+theorem write_frame (memory : Memory) (address other : Nat) (value : Word)
+    (outside : other < address ∨ address + 4 ≤ other) : write memory address value other = memory other
+
+theorem read_frame (before after : Memory) (address : Nat)
+    (same : ∀ index, index < 4 → after (address + index) = before (address + index)) :
+    read after address = read before address
+
+theorem record_value (value privateWord : Word) : read (record value privateWord) 0 = value
+
+theorem field_extent (base size offset : Nat) (inside : offset + 4 ≤ size) :
+    ∀ index, index < 4 → base ≤ base + offset + index ∧ base + offset + index < base + size
+
+theorem address_no_wrap (base : BitVec 64) (offset size : Nat)
+    (objectBound : base.toNat + size ≤ 2^64) (inside : offset + 4 ≤ size) :
+    (base + BitVec.ofNat 64 offset).toNat = base.toNat + offset
+
+theorem record_compatible (privateWord : Provider → Word → Word) (writer reader : Provider) :
+    Channels.Compatible (recordFormat privateWord) writer reader
+```
+
+`formal/Core/ByteEffects.lean` (`Replacement.ByteEffects`):
+
+```lean
+theorem disjoint_symm {first second : Nat} (separate : Disjoint first second) : Disjoint second first
+
+theorem write_congr_at (before after : Memory) (address point : Nat) (value : Word)
+    (same : before point = after point) : write before address value point = write after address value point
+
+theorem disjoint_read (memory : Memory) (written observed : Nat) (value : Word)
+    (separate : Disjoint written observed) : read (write memory written value) observed = read memory observed
+
+theorem writes_commute (memory : Memory) (first second : Nat) (one two : Word)
+    (separate : Disjoint first second) :
+    write (write memory first one) second two = write (write memory second two) first one
+
+theorem independent_symm {first second : Command} (independent : Independent first second) :
+    Independent second first
+
+theorem reads_independent (first second : Nat) : Independent (.read first) (.read second)
+
+theorem read_write_independent (observed written : Nat) (value : Word)
+    (separate : Disjoint written observed) : Independent (.read observed) (.write written value)
+
+theorem writes_independent (first second : Nat) (one two : Word)
+    (separate : Disjoint first second) : Independent (.write first one) (.write second two)
+
+theorem different_same_field_writes_conflict (address : Nat) :
+    ¬ Independent (.write address 1) (.write address 2)
+
+theorem write_visible_frame (visible : Nat → Prop) (memory : Memory) (address : Nat) (value : Word)
+    (authority : ∀ index, index < 4 → ¬ visible (address + index)) :
+    ∀ point, visible point → write memory address value point = memory point
+
+theorem resource_read_preserved {members allowed retained expected p before event after}
+    (separate : Separated members allowed retained) (live : members p)
+    (action : (resource members allowed retained expected).behavior p before event after)
+    (q : Provider) (peer : members q) : read after (retained q) = read before (retained q)
+
+theorem resource_certificates {members allowed retained expected}
+    (separate : Separated members allowed retained) :
+    ResourceLocalCertificates (resource members allowed retained expected)
+
+theorem version_composition {members allowed retained expected before after trace}
+    (separate : Separated members allowed retained)
+    (initial : ResourceAccepted (resource members allowed retained expected) before)
+    (run : Execution (ResourceStep (resource members allowed retained expected)) before trace after) :
+    ∀ p, members p → read after (retained p) = expected p
+
+theorem protected_step {retained : Nat} {before after : Memory} {event}
+    (step : Step retained before event after) : read after retained = read before retained
+
+theorem protected_history {retained : Nat} {before after : Memory} {trace}
+    (run : Execution (Step retained) before trace after) : read after retained = read before retained
+
+theorem protected_infinite (retained : Nat) (states : Nat → Memory) (events : Nat → Option (Nat × Word))
+    (run : ∀ n, Step retained (states n) (events n) (states (n + 1))) :
+    ∀ n, read (states n) retained = read (states 0) retained
+
+theorem unequal_starts_are_insufficient : ¬ Disjoint 0 1
+
+theorem overlapping_write_changes_read :
+    read (write (fun _ => 0) 1 1) 0 ≠ read (fun _ => 0) 0
+```
+
+`formal/Core/WordMemory.lean` (`Replacement.WordMemory`):
+
+```lean
+theorem cells_disjoint {first second : Nat} (different : first ≠ second) :
+    ByteEffects.Disjoint (address first) (address second)
+
+theorem view_write (bytes : Bytes.Memory) (cell : Nat) (value : Bytes.Word) :
+    view (Bytes.write bytes (address cell) value) = put (view bytes) cell value.toNat
+
+theorem direct_memory (command : Command) (bytes : Bytes.Memory) (fits : Fits command) :
+    view (execute command bytes).1 = (Replacement.execute command (view bytes)).1 ∧
+    (execute command bytes).2 = (Replacement.execute command (view bytes)).2
+
+theorem aligned_address (physical : Nat) (aligned : physical % 4 = 0) :
+    address (physical / 4) = physical
+
+theorem cell_visible (regions : Regions) (scope : Scope) (cell index : Nat) (small : index < 4) :
+    Visible (byteRegions regions) scope (address cell + index) ↔ Visible regions scope cell
+
+theorem physical_noninterference (regions : Regions) (scope : Scope) (command : Command)
+    (before after : Bytes.Memory) (access : Access regions scope command)
+    (same : ∀ point, Visible (byteRegions regions) scope point → before point = after point) :
+    (execute command before).2 = (execute command after).2 ∧
+    ∀ point, Visible (byteRegions regions) scope point →
+      (execute command before).1 point = (execute command after).1 point
+
+theorem wide_write_is_not_source_write :
+    view (execute (.write 0 (2^32)) (fun _ => 0)).1 0 ≠
+      (Replacement.execute (.write 0 (2^32)) (view (fun _ => 0))).1 0
+```
+
+`formal/Core/WordPacking.lean` (`Replacement.WordMemory`):
+
+```lean
+theorem view_bounded (bytes : Bytes.Memory) : Bounded (view bytes)
+
+theorem encode_byte (heap : Heap) (cell index : Nat) (small : index < 4) :
+    encode heap (address cell + index) = Bytes.byte (BitVec.ofNat 32 (heap cell)) index
+
+theorem view_encode_word (heap : Heap) (cell : Nat) :
+    view (encode heap) cell = (BitVec.ofNat 32 (heap cell)).toNat
+
+theorem view_encode (heap : Heap) (bounded : Bounded heap) : view (encode heap) = heap
+
+theorem encode_view (bytes : Bytes.Memory) : encode (view bytes) = bytes
+```
+
+### Validation of the byte/word increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py tools/componentizer/effects/test_field_certificate.py`:
+  **5 passed**. The new 57-line host test calls the original native/BPF leaf
+  source for word/byte representation, retained/private framing, store-order
+  comparisons, same-field conflicts and width/partial-overlap counterexamples.
+  The existing source/object field-certificate controls also passed.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+
+The existing KVM controller is listed as an execution-test path; it was not
+run here. Pure arithmetic/ghost helpers and the infinite native bridge remain
+explicit gaps. No new runtime mechanism, KVM result or M7 closure is claimed.
