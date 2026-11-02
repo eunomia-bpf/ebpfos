@@ -90,3 +90,34 @@ QMP evidence actually showed a vCPU formatting kernel logs; the interruption
 cannot establish a boot fault or a memory-size A/B result. The current export
 continues its remaining batches. The one-root 2,048-MiB control completed, which
 establishes only that control's load path.
+
+
+## First completed register-class focused replay
+
+The fixed first 64 roots in the original register-class plan were selected
+before loading and exported cold through the final shared driver. They move
+from 0 verified / 64 trusted to **12 verified / 52 trusted**, with no native
+fallback. The actual manifest has 69 rows (12 verified / 57 trusted) because
+it also exports compiler-created helpers. Root counts and manifest counts
+are kept separate. The 12 newly verified roots are ordinary no-op entry
+functions plus `dmi_setup`, `perf_misc_flags` and
+`e820__register_nosave_regions`; the selection was the unchanged plan prefix,
+not a list of known successes. Per-root old and new causes are in
+[register-prefix64.csv](register-prefix64.csv).
+
+The fresh KVM guest takes 13.22 seconds and yields all 64 load records and
+69 exported manifest rows. Source/runtime changes already present on main
+supply the generic C-entry repair; this lane adds no duplicate per-function
+rule or annotation. This version-transition result establishes a real
+movement within the largest class, but does not isolate the contribution
+of one prior kernel commit or estimate all 5,669 old function rows. Remaining
+whole-class results are pending. Detailed output is retained in
+`results/verify-2026-11-02/matched-register-prefix64/` and
+`/workspaces/verify-inputs/matched-register/prefix64-export/`.
+
+Superseded legacy reconstruction inputs have been retired after preserving
+the original archive, mappings and successful three-root control. Three
+control source symlinks were materialized before deletion; active process
+arguments were checked. The receipt is
+`results/verify-2026-11-02/input-retirement.json`. No shared lane inputs were
+deleted.

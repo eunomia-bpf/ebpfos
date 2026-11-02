@@ -1,0 +1,65 @@
+old_root,fresh_root,before_tier,before_class,before_cause,after_tier,after_class,after_instruction,after_cause
+perf_event_ksymbol,perf_event_ksymbol,trusted,register_initialization,R4 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+perf_log_lost_samples,perf_log_lost_samples,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,48,native function __perf_event_header__init_id requires a complete memory contract
+perf_event_aux_event,perf_event_aux_event,trusted,register_initialization,R4 !read_ok,trusted,native_call_contract,50,native function __perf_event_header__init_id requires a complete memory contract
+perf_event_comm_output,perf_event_comm_output,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,56,native function __perf_event_header__init_id requires a complete memory contract
+perf_event_namespaces_output,perf_event_namespaces_output,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,56,native function __perf_event_header__init_id requires a complete memory contract
+perf_event_task,perf_event_task,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,3,R2 invalid mem access 'scalar'
+e820__register_nosave_regions,e820__register_nosave_regions,trusted,register_initialization,R0 !read_ok,verified,,,
+perf_event_header__init_id,perf_event_header__init_id,trusted,register_initialization,R3 !read_ok,trusted,memory_write_authority,6,pointer store: destination is not writable
+perf_instruction_pointer,perf_instruction_pointer,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,1,native function perf_arch_instruction_pointer requires a complete memory contract
+perf_misc_flags,perf_misc_flags,trusted,register_initialization,R2 !read_ok,verified,,,
+append_e820_table,append_e820_table,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,13,R8 invalid mem access 'scalar'
+perf_event_switch_output,perf_event_switch_output,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,38,R1 invalid mem access 'scalar'
+e820_search_gap,e820_search_gap,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,6,R1 invalid mem access 'scalar'
+perf_output_sample_regs,perf_output_sample_regs,trusted,register_initialization,R3 !read_ok,trusted,memory_bounds,67,access beyond struct pt_regs at off 168 size 8
+_perf_event_period,_perf_event_period,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,27,native function event_function_call requires a complete memory contract
+perf_install_in_context,perf_install_in_context,trusted,register_initialization,R3 !read_ok,trusted,native_call_contract,7,native function exclusive_event_installable requires a complete memory contract
+xwrite,xwrite,trusted,register_initialization,R3 !read_ok,trusted,native_call_contract,10,native function kernel_write requires a complete memory contract
+find_get_pmu_context,find_get_pmu_context,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,8,math between rdonly_mem pointer and register with unbounded min value is not allowed
+e820__range_update,e820__range_update,trusted,register_initialization,R4 !read_ok,trusted,pointer_provenance,6,R1 invalid mem access 'scalar'
+rotate_ctx,rotate_ctx,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,12,native function rb_erase requires a complete memory contract
+perf_pmu_nop_void,perf_pmu_nop_void,trusted,register_initialization,R0 !read_ok,verified,,,
+perf_pmu_nop_txn,perf_pmu_nop_txn,trusted,register_initialization,R0 !read_ok,verified,,,
+cpcompare,cpcompare,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,1,R4 invalid mem access 'scalar'
+perf_event_groups_insert,perf_event_groups_insert,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,10,R5 invalid mem access 'scalar'
+calc_timer_values,calc_timer_values,trusted,register_initialization,R4 !read_ok,trusted,pointer_provenance,9,R2 invalid mem access 'scalar'
+ctx_sched_in,ctx_sched_in,trusted,register_initialization,R3 !read_ok,trusted,native_sequence,unknown,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+perf_event_sched_in,perf_event_sched_in,trusted,register_initialization,R3 !read_ok,trusted,native_call_contract,5,native function ctx_sched_in requires a complete memory contract
+ctx_sched_out,ctx_sched_out,trusted,register_initialization,R3 !read_ok,trusted,native_sequence,unknown,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+e820__range_add,e820__range_add,trusted,register_initialization,R3 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+perf_event_set_state,perf_event_set_state,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,5,native function perf_event_update_time requires a complete memory contract
+perf_event_unthrottle_group,perf_event_unthrottle_group,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,10,native function perf_event_unthrottle requires a complete memory contract
+perf_ctx_unlock,perf_ctx_unlock,trusted,register_initialization,R2 !read_ok,trusted,memory_write_authority,12,pointer store: destination is not writable
+task_function_call,task_function_call,trusted,register_initialization,R3 !read_ok,trusted,btf_prototype,unknown,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+perf_remove_from_context,perf_remove_from_context,trusted,register_initialization,R2 !read_ok,trusted,native_sequence,unknown,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+retprobe_show,retprobe_show,trusted,register_initialization,R3 !read_ok,trusted,no_diagnostic,unknown,no terminating verifier diagnostic
+perf_event_stop,perf_event_stop,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,21,native function smp_call_function_single requires a complete memory contract
+ring_buffer_attach,ring_buffer_attach,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,8,native function _raw_spin_lock_irqsave requires a complete memory contract
+perf_addr_filters_splice,perf_addr_filters_splice,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,7,R1 invalid mem access 'scalar'
+e820__mapped_raw_any,e820__mapped_raw_any,trusted,register_initialization,R3 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+perf_event__output_id_sample,perf_event__output_id_sample,trusted,register_initialization,R3 !read_ok,trusted,native_call_contract,13,native function perf_output_copy requires a complete memory contract
+perf_log_throttle,perf_log_throttle,trusted,register_initialization,R2 !read_ok,trusted,no_diagnostic,6,no terminating verifier diagnostic (last instruction: instruction)
+perf_adjust_period,perf_adjust_period,trusted,register_initialization,R4 !read_ok,trusted,pointer_provenance,115,R1 invalid mem access 'scalar'
+perf_event_tid,perf_event_tid,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,4,R1 invalid mem access 'scalar'
+perf_event_pid,perf_event_pid,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,4,R1 invalid mem access 'scalar'
+clean_path,clean_path,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,29,native function init_stat requires a complete memory contract
+perf_swevent_overflow,perf_swevent_overflow,trusted,register_initialization,R4 !read_ok,trusted,native_call_contract,6,native function perf_swevent_set_period requires a complete memory contract
+perf_swevent_read,perf_swevent_read,trusted,register_initialization,R0 !read_ok,verified,,,
+__perf_tp_event_target_task,__perf_tp_event_target_task,trusted,register_initialization,R12 !read_ok,trusted,btf_prototype,unknown,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+static_call_site_swap,static_call_site_swap,trusted,register_initialization,R2 !read_ok,trusted,no_diagnostic,unknown,no terminating verifier diagnostic
+__static_call_init,__static_call_init,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,23,native function __sort_r requires a complete memory contract
+e820__mapped_any,e820__mapped_any,trusted,register_initialization,R3 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+boot_params_data_read,boot_params_data_read,trusted,register_initialization,R12 !read_ok,trusted,pointer_provenance,6,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first"
+get_setup_data_size,get_setup_data_size,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+get_setup_data_paddr,get_setup_data_paddr,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+setup_data_data_read,setup_data_data_read,trusted,register_initialization,R12 !read_ok,trusted,native_call_contract,8,native function kstrtoint requires a complete memory contract
+get_setup_data_total_num,get_setup_data_total_num,trusted,register_initialization,R2 !read_ok,trusted,native_call_contract,9,native function memremap requires a complete memory contract
+romchecksum,romchecksum,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,14,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+legacy_pic_int_noop,legacy_pic_int_noop,trusted,register_initialization,R0 !read_ok,verified,,,
+legacy_pic_noop,legacy_pic_noop,trusted,register_initialization,R0 !read_ok,verified,,,
+legacy_pic_uint_noop,legacy_pic_uint_noop,trusted,register_initialization,R0 !read_ok,verified,,,
+x86_wallclock_init,x86_wallclock_init,trusted,register_initialization,R0 !read_ok,verified,,,
+dmi_setup,dmi_setup,trusted,register_initialization,R0 !read_ok,verified,,,
+get_rtc_noop,get_rtc_noop,trusted,register_initialization,R0 !read_ok,verified,,,
+__probestub_initcall_start,__probestub_initcall_start,trusted,register_initialization,R0 !read_ok,verified,,,
