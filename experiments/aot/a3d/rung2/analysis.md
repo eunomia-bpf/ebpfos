@@ -2,7 +2,7 @@
 
 ## Question
 
-Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. Full native-storage refresh and re-emission completed successfully in 6724.478833 seconds; the subsequent binding attempt failed on shared-PVC exhaustion and is being recovered before fresh KVM export. B and A are pending. Earlier native-input and focused repair controls below are historical evidence, not full-rung acceptance.
+Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. Full native-storage refresh and re-emission completed successfully in 6724.478833 seconds; the subsequent binding retry succeeded in 1487.101863 seconds after recovering from shared-PVC exhaustion. Fresh complete Native42 KVM export is active. B and A are pending. Earlier native-input and focused repair controls below are historical evidence, not full-rung acceptance.
 
 ## Setup
 
@@ -64,6 +64,8 @@ The same failed batch reaches a later packaging defect at the census default of 
 Full native-storage refresh and re-emission exit 0 in 6724.478833 seconds. The retained Source compiler receipt is reused unchanged. Binding is now active; this preparation success alone is not a KVM load or boot verdict. The exact receipt is results/rung2-network/current-v6/function-check/compile-02-network/1-status.json.
 
 The first binding after this refresh exits 1 in 264.138419 seconds: LLVM explicitly reports No space left on device, and a simultaneous Git index write fails for the same reason. This is an infrastructure interruption, not a backend or verifier decision. RUNG2 retires only its own archived Source copies and completed binding duplicates, and temporarily relocates the prior binding archive to /var/tmp while preserving its original path by symlink. Source preparation is retained; binding resumes from original compiler objects restored from the new archive. Raw native-storage/binding-disk-full.json retains the incident and relocation/restore boundary.
+
+Binding retry exits 0 in 1487.101863 seconds. The failed disk-full binding receipt remains under function-check/compile-02-network/3-previous-000/. Fresh export now runs through the existing census entrypoint at its default 4096 MiB; the actual guest command confirms that memory. Original objects for a binding retry are retained in /workspaces/rung2-inputs/native-storage-unbound.tar.gz with tar --ignore-zeros restoration recorded in native-storage/binding-retention.json. The older binding archive is restored to its original PVC path and the temporary relocation is closed. Build directory remains about 38 GiB. Full export and A/B are still pending.
 
 ## Results
 

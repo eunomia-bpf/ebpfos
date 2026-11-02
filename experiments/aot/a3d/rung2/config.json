@@ -130,7 +130,7 @@
     "owner_pid": 596168,
     "command": "results/rung2-network/current-v6/native-storage/full-command.json",
     "log": "results/rung2-network/current-v6/native-storage/full.log",
-    "status": "Preparation and full re-emission exit0; subsequent binding failed on full shared PVC. Retained inputs being recovered before binding-only retry."
+    "status": "Complete: native-storage preparation and re-emission exit0 in 6724.478833s."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
@@ -139,7 +139,7 @@
     "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
   },
   "source_retention": "results/rung2-network/current-v6/native-storage/source-retention.json",
-  "binding_retention": "results/rung2-network/current-v6/private-imports/binding-retention.json",
+  "binding_retention": "results/rung2-network/current-v6/native-storage/binding-retention.json",
   "previous_image_continuation": {
     "owner": "IMAGE",
     "pid": 2294702,
@@ -152,11 +152,10 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": 596168,
-    "command": "results/rung2-network/current-v6/native-storage/full-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/full.log",
-    "status": "Preparation and full re-emission exit0; subsequent binding failed on full shared PVC. Retained inputs being recovered before binding-only retry.",
+    "owner_pid": 1226275,
+    "command": "results/rung2-network/current-v6/native-storage/binding-retry-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/binding-retry.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
-    "raw": "results/rung2-network/current-v6/function-check"
+    "status": "Binding retry exit0 in 1487.101863s; fresh complete Native42 KVM export active at census default4096MiB."
   }
 }
