@@ -449,6 +449,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
     for _ in range(2):
+        os.link(output/'7/program.o', output/'7/compiled.o')
         prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
                 '/usr/bin/llc-18', reuse_prepared=output,
                 providers=providers, native_symbols=tmp_path/'native-functions.txt')
@@ -456,6 +457,7 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         assert any(line.startswith('define ') and '@helper(' in line
                    for line in text.splitlines())
         assert not (output/'7/load.tmp.bc').exists()
+        assert not (output/'7/compiled.o').exists()
     # The same reusable directory also supports a no-change refresh.
     original = (output/'7/program.o').read_bytes()
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),

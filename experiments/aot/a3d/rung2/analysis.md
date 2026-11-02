@@ -55,6 +55,8 @@ The resumed constant/target binding exits 0 in 602.839317 seconds. The retained 
 
 The complete Source bytes are archived at /workspaces/rung2-inputs/source-complete.tar.gz after successful tar/gzip exit. Only the superseded expanded per-unit compiled directories were retired; their top-level manifests/metrics/logs remain, and preparation retained its required Source bytes by hard link. The reusable build, including Kbuild and the repaired exporter, occupies about 29 GiB after retirement. No cited result file was deleted.
 
+The repaired full export exposes a retained private-callee import in bpf_prog_test_run_skb: trusted loading cannot resolve convert___skb_to_skb___ebpfos_compiler. The existing generic source-import composition (b080b29af7) packages the private ABI callee from the retained provider modules. The actual failed caller then passes Native42 KVM load/export at results/rung2-network/current-v6/private-imports/. This is a focused control, not a full rung verdict. Preparing the complete import refresh exposed a stale compiled.o retained by binding after re-emission. census.py now discards that superseded binding input whenever it emits a new body; the existing in-place refresh test fails before this repair and passes afterward, together with retained-provider controls. Archived backend-refusal diagnostics were restored for complete census validation.
+
 ## Results
 
 | Control | Result |
@@ -73,8 +75,7 @@ The complete Source bytes are archived at /workspaces/rung2-inputs/source-comple
 
 This is a native boot-input control. No AOT rung2 execution, verifier admission
 or coverage result is claimed. MEASURE owns compilation and build-time
-verification for every rung. Full-source rung1 AOT boot comparison remains
-open; AOT boot comparisons stay in rung order. The corrected network input is
+verification for every rung. Rung1 A/B is complete; rung2 AOT boot comparison remains open. The corrected network input is
 separate from MEASURE's earlier incomplete snapshot, whose evidence remains.
 The shared work directory now contains network config and headers; later rung1
 links must request their saved minimal config, as the existing build supports.

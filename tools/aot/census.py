@@ -125,6 +125,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         except PipelineBug as error:
             record.update(status='package_failed', error=str(error))
             return record, None
+        # Binding must retain the refreshed compiler body on its next pass.
+        (folder/'compiled.o').unlink(missing_ok=True)
         try:
             emit(folder, load, obj, codegen=codegen, environment={'TMPDIR': '/var/tmp'})
         except BackendFailure as error:

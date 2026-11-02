@@ -28,3 +28,6 @@ RUNG2 full export before BTF initialization fix,fail: userspace exporter SIGSEGV
 RUNG2 actual failing Source export after BTF initialization,pass: Native42 KVM load and export; body not invoked,results/rung2-network/current-v6/table-btf-real/rc
 RUNG2 exporter host controls,pass,results/rung2-network/current-v6/table-btf-host.log
 RUNG2 production cold warm export cache KVM,pass,results/rung2-network/current-v6/table-btf-cache.log
+RUNG2 private import host controls,pass,results/rung2-network/current-v6/private-imports/host.log
+RUNG2 actual private callee Source KVM,pass: load and export; no full rung verdict,results/rung2-network/current-v6/private-imports/kvm/timing.json
+RUNG2 stale binding refresh regression,fails before repair; passes after repair,results/rung2-network/current-v6/private-imports/stale-bind-after.log
