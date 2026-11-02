@@ -1,16 +1,17 @@
 # Formal theorem-to-implementation mapping (M7)
 
-First increment: F1, one-buffer transfer and finite record ordering. This is a
-partial mapping, not closure of M7. The theorem inventory below is complete
-for `Core/InPlaceTransfer.lean` and `Core/InPlaceRecords.lean`; later sections
-still need declaration-by-declaration mapping. No proof or design is changed.
+Mapped so far: F1 one-buffer ordering and finite snapshot-copy plans. This is
+partial mapping, not closure of M7. The inventory is complete for
+`Core/InPlaceTransfer.lean`, `Core/InPlaceRecords.lean`,
+`Core/FiniteTransfer.lean` and `Core/FiniteRecords.lean`. Other modules still
+need declaration-by-declaration mapping. No proof or design is changed.
 
 ## Inventory and evidence boundary
 
 The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
-  one-buffer ordering; this increment covers only the last part.
+  one-buffer ordering; the sections below cover the last two parts.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
 - F4: paper statements and positioning; references to proved declarations,
@@ -24,9 +25,10 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
   because the milestone mentions only F1-F6.
 
 Statements below summarize the actual declarations, including their premises.
-The exact Lean signatures follow the table. All names are under
-`Replacement.InPlace`. A test exercises a finite implementation illustration;
-it does not discharge the universal theorem or a compiler/JIT premise.
+The exact Lean signatures follow each table. Names in the first section are
+under `Replacement.InPlace`; later sections state their namespace. A test
+exercises a finite implementation illustration; it does not discharge the
+universal theorem or a compiler/JIT premise.
 `none` means no implementing product mechanism or no applicable execution
 check was identified for that row, as qualified in its gap column.
 
@@ -92,7 +94,7 @@ they are not evidence for an arbitrary generated in-place loop.
 - **G5 ? tail semantics:** `inplace_compact` leaves unused tail bytes current;
   `rt_epoch_snapshot_write` explicitly zeroes `[target_bytes, storage_bytes)`.
   Do not map that product function to `compact_frame` without this difference.
-  The separate `InPlaceReturn` cleared-return theorems need the next section.
+  The separate `InPlaceReturn` cleared-return theorems still need mapping.
 
 ### Exact declarations
 
@@ -199,3 +201,204 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 No KVM execution, general product migration acceptance or milestone completion
 is claimed by this increment. Pure abstract-plan/cursor statements marked
 `none` remain proof-only; no surrogate runtime executor was added to test them.
+
+## F1: finite stopped copy plans and record populations
+
+This section inventories every theorem in `Core/FiniteTransfer.lean` and
+`Core/FiniteRecords.lean`, under `Replacement.FiniteTransfer`. The source is
+an immutable stopped snapshot in a separate buffer. `copy` performs one
+four-byte store per `Move`; the record specialization has two retained words
+and one added default. Pointer graphs, native allocation and general C/LLVM/JIT
+refinement are separate obligations.
+
+The concrete pipeline is `ComponentVersion.build_population_migration`
+(`runtime/link/component_version.py:288`), the `RT_EPOCH_ENTRY` source template
+(`runtime/link/epoch_population.bpf.c:21`), `VersionMigration::run`
+(`tools/componentizer/migrate/version_pass.cpp:208`) and the capture/commit
+adapters in `runtime/link/epoch_capture.h` / `epoch_snapshot.h`.
+This is a counterpart map, not an extracted implementation proof.
+The exact native record illustration is `epoch_forward_population` and
+`epoch_return_population` in `formal/Instances/Examples/finite_records.c`.
+
+Source-map discrepancy: `Instances/EBPFOS/README.md` lines 294-295 names
+`core_fields.cpp` / `side_fields.cpp` for these copies and the population
+converter. Current `tools/componentizer/migrate/core_fields.cpp:29`, `main`,
+relocates field accesses and explicitly reports "no side storage or epoch"
+at line 109. Its presence does not implement the finite-copy executor. The
+converter and population callback above are the actual relevant paths; the
+existing source-map/design/proof files are left unchanged.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| unwritten | A cell outside all plan destinations keeps its initial target word. | `Replacement.FiniteTransfer.unwritten`; `formal/Core/FiniteTransfer.lean:28` | `runtime/link/epoch_snapshot.h:42`, `rt_epoch_snapshot_copy_bytes`, and `:141`, `rt_epoch_snapshot_commit` (partial) | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (untouched words); runtime/tests/test_epoch_capture.py::test_enumerate_before_capture | FT1: concrete memcpy/clear extents must be included in the plan; whole-record clearing is not an arbitrary unwritten-word frame. |
+| written | With distinct destinations, each planned word equals its saved input or constant. | `Replacement.FiniteTransfer.written`; `formal/Core/FiniteTransfer.lean:39` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | tools/componentizer/migrate/test_version_pass.py::main (standalone converter test); tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication | FT1: arbitrary field widths, padding and preserved ranges have no exported four-byte-plan certificate. |
+| byte_frame | Every byte whose four-byte cell is not a destination remains unchanged. | `Replacement.FiniteTransfer.byte_frame`; `formal/Core/FiniteTransfer.lean:53` | `runtime/link/epoch_snapshot.h:42`, `rt_epoch_snapshot_copy_bytes` (partial); `formal/Instances/Examples/finite_records.c:4`, `epoch_forward_population` (illustration) | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (word guards); tools/componentizer/migrate/test_version_pass.py::main (standalone converter test) (outside-target bytes) | FT1: frame applies to enumerated writes, including zeroed padding/tail; finite guards do not cover all byte addresses. |
+| append | Copying concatenated plans equals copying the first plan then the second with the same immutable source. | `Replacement.FiniteTransfer.append`; `formal/Core/FiniteTransfer.lean:65` | `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` (sequential record loop counterpart) | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (two prepared one-record publications) | FT2: the test exercises sequential concrete writes; no product List Move concatenation or whole-loop refinement exists. |
+| commute | Distinct, disjoint destination plans on immutable sources commute with identical final bytes. | `Replacement.FiniteTransfer.commute`; `formal/Core/FiniteTransfer.lean:73` | `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit`; `runtime/link/epoch_capture.h:67`, `rt_epoch_snapshot_capture_all` supplies disjoint-capture checks | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (both commit orders, unchanged source frames) | FT2: tested only for prepared one-word disjoint records; complete concrete read/write footprints and ownership still require a bridge. |
+| terminates | A plan of N moves has a complete execution of exactly N modeled stores. | `Replacement.FiniteTransfer.terminates`; `formal/Core/FiniteTransfer.lean:107` | none for model Cursor/Steps; counterpart: `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY` conversion loop | none | FT3: conversion calls, memcpy and clearing need not have one native store per move; no native progress/count proof. |
+| exact | Distinct targets, correct planned values and correct untouched target words imply equality of the entire expected byte heap. | `Replacement.FiniteTransfer.exact`; `formal/Core/FiniteTransfer.lean:115` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run` (conversion/default counterpart); `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | tools/componentizer/migrate/test_version_pass.py::main (standalone converter test) (finite output bytes); tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication | FT1, FT4: no certificate establishes Valid and Ready for the full product heap; padding/tail writes must be represented. |
+| migrated_word | With fitting defaults, each mathematical epoch word equals its retained logical value or declared default. | `Replacement.FiniteTransfer.migrated_word`; `formal/Core/FiniteTransfer.lean:134` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run` (retained-field copies/default stores, lines 261-286) | tools/componentizer/migrate/test_version_pass.py::main (standalone converter test) | FT4: BTF offsets/defaults are concrete data, not a checked bridge to the complete Format address/decoded-state map. |
+| epoch | A distinct valid finite plan, ready untouched storage, fitting defaults and global operation quiescence construct the joined byte epoch. | `Replacement.FiniteTransfer.epoch`; `formal/Core/FiniteTransfer.lean:151` | `kernel/kernel/ebpfos/function_entry_epoch.h:65`, `entry_epoch_update`, and `:79`, `entry_epoch_apply`; `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here) | FT4: affected native stack checks are not the premise that every modeled thread is idle; full metadata, population and compiler correspondence remain open. |
+| remaining | Each modeled copy step reduces the pending-plan length by exactly one. | `Replacement.FiniteTransfer.remaining`; `formal/Core/FiniteTransfer.lean:164` | none for model Cursor; counterpart: `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY` loop index | none | FT3: no verified relation equates native loop state with the four-byte-plan cursor. |
+| completion_invariant | Taking one modeled step preserves the result of completing the remaining copy. | `Replacement.FiniteTransfer.completion_invariant`; `formal/Core/FiniteTransfer.lean:167` | none for model Step; counterpart: `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | none | FT3: no implementation exposes this cursor relation; testing a surrogate interpreter would not test production code. |
+| population_targets | Growth targets are exactly the contiguous range [targetBase,targetBase+3*count). | `Replacement.FiniteTransfer.population_targets`; `formal/Core/FiniteRecords.lean:12` | `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY` uses contiguous converted workspace records; `formal/Instances/Examples/finite_records.c:4`, `epoch_forward_population` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (finite record fields/guards) | FT5: native published object addresses can be scattered; the workspace range and live target population need separate correspondence. |
+| population_unique | Growth has no duplicate destination cells. | `Replacement.FiniteTransfer.population_unique`; `formal/Core/FiniteRecords.lean:17` | `runtime/link/epoch_capture.h:37`, `rt_epoch_snapshot_enumerate_add` checks live allocation disjointness; `formal/Instances/Examples/finite_records.c:4`, `epoch_forward_population` | runtime/tests/test_epoch_capture.py::test_enumerate_before_capture (capture overlap controls); tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication | FT5: address disjointness does not prove arbitrary generated field-plan completeness or native ownership/lifetime. |
+| population_length | The forward population plan has exactly 3*count moves. | `Replacement.FiniteTransfer.population_length`; `formal/Core/FiniteRecords.lean:22` | none for exact model count; counterpart: `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY` iterates count records | none | FT3: record iteration count is not the exact number of emitted/native four-byte stores. |
+| population_word | Every live grown record has the added word and both saved retained words at the specified offsets. | `Replacement.FiniteTransfer.population_word`; `formal/Core/FiniteRecords.lean:25` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY`; exact native illustration: `formal/Instances/Examples/finite_records.c:4`, `epoch_forward_population` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (existing example lines 24-32); tools/componentizer/migrate/test_version_pass.py::main (standalone converter test) | FT1, FT5: exact two-to-three-word schema is illustrated; arbitrary product schema/loop extraction and JIT are not proved. |
+| population_frame | Forward copying preserves every byte outside the three-word-per-record target arena. | `Replacement.FiniteTransfer.population_frame`; `formal/Core/FiniteRecords.lean:46` | `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` (per-owned-extent counterpart); `formal/Instances/Examples/finite_records.c:4`, `epoch_forward_population` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (existing example lines 25-27; source and target guards) | FT5: product frames include owned storage tail clears and possibly scattered objects, not necessarily a single contiguous 3*count arena. |
+| return_targets | Return targets are exactly [targetBase,targetBase+2*count). | `Replacement.FiniteTransfer.return_targets`; `formal/Core/FiniteRecords.lean:62` | `runtime/link/component_version.py:288`, `ComponentVersion.build_population_migration` sets reverse strides/symbol; `formal/Instances/Examples/finite_records.c:6`, `epoch_return_population` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (returned records/guards) | FT5: stride selection alone does not construct the logical contiguous destination range for every live native object. |
+| return_unique | Return has no duplicate destination cells. | `Replacement.FiniteTransfer.return_unique`; `formal/Core/FiniteRecords.lean:67` | `runtime/link/epoch_capture.h:37`, `rt_epoch_snapshot_enumerate_add`; `formal/Instances/Examples/finite_records.c:6`, `epoch_return_population` | runtime/tests/test_epoch_capture.py::test_enumerate_before_capture; tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication | FT5: disjoint supplied targets are checked; complete reverse population/field-plan and lifetime certificates remain open. |
+| return_length | The return population plan has exactly 2*count moves. | `Replacement.FiniteTransfer.return_length`; `formal/Core/FiniteRecords.lean:72` | none for exact model count; counterpart: `runtime/link/epoch_population.bpf.c:21`, `RT_EPOCH_ENTRY`, with reverse conversion | none | FT3: reverse conversion may also zero padding and managed tail; native stores are not counted by this theorem. |
+| return_word | Every returned field equals the current saved new-layout field at sourceBase+3*record+field+1. | `Replacement.FiniteTransfer.return_word`; `formal/Core/FiniteRecords.lean:75` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run` reverse generation; `formal/Instances/Examples/finite_records.c:6`, `epoch_return_population` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (existing example lines 35-51); tools/componentizer/migrate/test_version_pass.py::main (standalone converter test) | FT6: accepted return must recapture current data; `rt_epoch_snapshot_restore` uses a transaction backup and is not an implementation of this return theorem. |
+| return_frame | Return copying preserves every byte outside the two-word-per-record target arena. | `Replacement.FiniteTransfer.return_frame`; `formal/Core/FiniteRecords.lean:90` | `formal/Instances/Examples/finite_records.c:6`, `epoch_return_population` (illustration); different product extent: `runtime/link/epoch_snapshot.h:57`, `rt_epoch_snapshot_write` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (existing example lines 42-43) | FT5, FT6: product shrink also clears managed storage tail; it cannot inherit this tighter frame without an explicit clear plan. |
+
+### Gaps for finite copying
+
+- **FT1: complete effect extraction.** No exported theorem relates arbitrary
+  generated converter instructions, padding initialization, preserved byte
+  ranges and tail clearing to the finite four-byte plan. In particular,
+  `VersionMigration::run` clears the complete target record before field
+  copies/defaults; a plan that lists only named fields cannot claim all other
+  bytes remain untouched. The standalone converter test checks finite real
+  outputs, not that missing refinement certificate.
+- **FT2: composition.** The new short host test exercises the actual commit
+  helper in both orders for two prepared disjoint one-word records and checks
+  source-frame immutability. Arbitrary plan concatenation/commutation still
+  needs sound native footprints, separation and a loop/compiler bridge.
+- **FT3: modeled work.** Exact word-store counts, cursor decrease and remaining
+  completion are statements about `FiniteTransfer.Step`. No native cursor
+  relation or store-count/termination proof is supplied by a record-count loop.
+  Adding a replacement interpreter or synthetic counter would not test the
+  existing implementation, so these rows remain `none` with a documented gap.
+- **FT4: whole epoch.** `Valid`, `Ready`, fitting defaults and global modeled
+  quiescence are actual hypotheses. `Ready` concerns every uncovered target
+  word; copying does not initialize an infinite exterior. Native boundary/stack
+  checks must be connected to modeled operation footprints, and current
+  metadata, whole live populations and compiled formats must be related.
+  The existing KVM epoch fixture is named as a focused concrete counterpart;
+  it was not run in this documentation/host-test increment and is not promoted
+  to a general implementation certificate.
+- **FT5: record/arena correspondence.** The theorem uses aligned contiguous
+  four-byte fields and Nat offsets. Concrete allocation/lifetime, machine
+  address fit and completeness of possibly scattered native populations
+  remain explicit. The callback fails above its supplied temporary capacity;
+  its record bound is not proof that all owned objects were discovered.
+  Native guard examples do not prove all read/write bounds or allocator safety.
+- **FT6: current-data return.** Reverse generated migration reads a current
+  captured source. Failed-transaction backup restoration instead uses saved
+  bytes (`runtime/link/epoch_snapshot.h:150`, `rt_epoch_snapshot_restore`).
+  These operations cannot be interchanged. Product commit clears managed tail
+  bytes, whereas the finite return plan writes only its two retained words;
+  its tighter frame is established by the illustration, not that tail-clearing
+  helper. A full product plan must include every clear.
+
+### Exact finite-copy declarations
+
+Signatures below retain every premise and omit only the proof bodies. Their
+namespace is `Replacement.FiniteTransfer`.
+
+`formal/Core/FiniteTransfer.lean`:
+
+```lean
+theorem unwritten (source target : Bytes.Memory) (plan : List Move) (cell : Nat)
+    (outside : cell ∉ targets plan) :
+    WordMemory.view (copy source plan target) cell = WordMemory.view target cell
+
+theorem written (source target : Bytes.Memory) (plan : List Move)
+    (unique : (targets plan).Nodup) (move : Move) (member : move ∈ plan) :
+    WordMemory.view (copy source plan target) move.target = (move.input.value source).toNat
+
+theorem byte_frame (source target : Bytes.Memory) (plan : List Move) (point : Nat)
+    (outside : point / 4 ∉ targets plan) : copy source plan target point = target point
+
+theorem append (source target : Bytes.Memory) (first second : List Move) :
+    copy source (first ++ second) target = copy source second (copy source first target)
+
+theorem commute (sourceA sourceB target : Bytes.Memory) (first second : List Move)
+    (uniqueA : (targets first).Nodup) (uniqueB : (targets second).Nodup)
+    (separate : ∀ cell ∈ targets first, cell ∉ targets second) :
+    copy sourceB second (copy sourceA first target) = copy sourceA first (copy sourceB second target)
+
+theorem terminates (source target : Bytes.Memory) (plan : List Move) :
+    Evolution.Steps (Step source) plan.length ⟨plan, target⟩ [] ⟨[], copy source plan target⟩
+
+theorem exact (source target expected : Bytes.Memory) (plan : List Move)
+    (unique : (targets plan).Nodup)
+    (values : ∀ move ∈ plan, (move.input.value source).toNat = WordMemory.view expected move.target)
+    (ready : ∀ cell, cell ∉ targets plan → WordMemory.view target cell = WordMemory.view expected cell) :
+    copy source plan target = expected
+
+theorem migrated_word (s : EvolvingBytes.World) (format : EvolutionMemory.Format)
+    (defaults : EvolvingBytes.DefaultsFit format) (cell : Nat) :
+    WordMemory.view (EvolvingBytes.migrate s format).bytes cell = required s format cell
+
+theorem epoch {body certificate invariants layout held} (s : EvolvingBytes.World)
+    (format : EvolutionMemory.Format) (defaults : EvolvingBytes.DefaultsFit format)
+    (target : Bytes.Memory) (plan : List Move) (unique : (targets plan).Nodup)
+    (values : Valid s format plan) (ready : Ready s format target plan)
+    (quiet : ∀ thread, s.metadata.threads thread = none) :
+    @EvolvingBytes.Step body certificate invariants layout held s none
+      ⟨format, s.metadata, copy s.bytes plan target⟩
+
+theorem remaining {source before after event} (step : Step source before event after) :
+    after.pending.length + 1 = before.pending.length
+
+theorem completion_invariant {source before after event} (step : Step source before event after) :
+    copy source before.pending before.bytes = copy source after.pending after.bytes
+```
+
+`formal/Core/FiniteRecords.lean`:
+
+```lean
+theorem population_targets (count sourceBase targetBase : Nat) (added : Bytes.Word) :
+    targets (population count sourceBase targetBase added) = List.range' targetBase (3 * count)
+
+theorem population_unique (count sourceBase targetBase : Nat) (added : Bytes.Word) :
+    (targets (population count sourceBase targetBase added)).Nodup
+
+theorem population_length (count sourceBase targetBase : Nat) (added : Bytes.Word) :
+    (population count sourceBase targetBase added).length = 3 * count
+
+theorem population_word (source target : Bytes.Memory) (count sourceBase targetBase : Nat)
+    (added : Bytes.Word) (record field : Nat) (live : record < count) (inside : field < 3) :
+    WordMemory.view (copy source (population count sourceBase targetBase added) target)
+      (targetBase + 3 * record + field) =
+      if field = 0 then added.toNat else WordMemory.view source (sourceBase + 2 * record + (field - 1))
+
+theorem population_frame (source target : Bytes.Memory) (count sourceBase targetBase : Nat)
+    (added : Bytes.Word) (point : Nat)
+    (outside : point < WordMemory.address targetBase ∨ WordMemory.address (targetBase + 3 * count) ≤ point) :
+    copy source (population count sourceBase targetBase added) target point = target point
+
+theorem return_targets (count sourceBase targetBase : Nat) :
+    targets (returnPopulation count sourceBase targetBase) = List.range' targetBase (2 * count)
+
+theorem return_unique (count sourceBase targetBase : Nat) :
+    (targets (returnPopulation count sourceBase targetBase)).Nodup
+
+theorem return_length (count sourceBase targetBase : Nat) :
+    (returnPopulation count sourceBase targetBase).length = 2 * count
+
+theorem return_word (source target : Bytes.Memory) (count sourceBase targetBase : Nat)
+    (record field : Nat) (live : record < count) (inside : field < 2) :
+    WordMemory.view (copy source (returnPopulation count sourceBase targetBase) target)
+      (targetBase + 2 * record + field) = WordMemory.view source (sourceBase + 3 * record + field + 1)
+
+theorem return_frame (source target : Bytes.Memory) (count sourceBase targetBase point : Nat)
+    (outside : point < WordMemory.address targetBase ∨ WordMemory.address (targetBase + 2 * count) ≤ point) :
+    copy source (returnPopulation count sourceBase targetBase) target point = target point
+```
+
+### Validation of the finite-copy increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_finite_transfer.py runtime/tests/test_epoch_capture.py`:
+  **3 passed**. The new 47-line test runs the existing native finite-record
+  illustration and the actual snapshot commit helper in both disjoint orders;
+  existing capture/overlap controls pass as well. All run without KVM.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+
+Existing standalone converter and KVM test paths in the table identify their
+scope; they were not rerun here. No new KVM result or M7 closure is claimed.
