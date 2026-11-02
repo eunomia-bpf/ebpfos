@@ -1,0 +1,65 @@
+old_root,fresh_root,before_tier,before_class,before_cause,after_tier,after_class,after_instruction,after_cause
+end_page_writeback,end_page_writeback,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+mark_page_accessed,mark_page_accessed,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+set_page_dirty,set_page_dirty,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+set_page_dirty_lock,set_page_dirty_lock,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+set_page_writeback,set_page_writeback,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+wait_on_page_writeback,wait_on_page_writeback,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+bdi_get_max_bytes,bdi_get_max_bytes,trusted,program_context,invalid bpf_context access off=76 size=4,trusted,native_call_contract,6,native function global_dirty_limits requires a complete memory contract
+bdi_get_min_bytes,bdi_get_min_bytes,trusted,program_context,invalid bpf_context access off=72 size=4,trusted,native_call_contract,6,native function global_dirty_limits requires a complete memory contract
+wb_dirty_limits,wb_dirty_limits,trusted,program_context,invalid bpf_context access off=32 size=8,trusted,native_call_contract,3,native function __wb_calc_thresh requires a complete memory contract
+folio_wait_stable,folio_wait_stable,trusted,program_context,invalid bpf_context access off=48 size=4,trusted,pointer_provenance,9,R2 invalid mem access 'scalar'
+folio_mark_dirty,folio_mark_dirty,trusted,program_context,invalid bpf_context access off=48 size=4,trusted,pointer_provenance,25,R1 invalid mem access 'scalar'
+folio_clear_dirty_for_io,folio_clear_dirty_for_io,trusted,program_context,invalid bpf_context access off=48 size=4,trusted,pointer_provenance,11,R2 invalid mem access 'scalar'
+quirk_intel_brickland_xeon_ras_cap,quirk_intel_brickland_xeon_ras_cap,trusted,program_context,invalid bpf_context access off=164 size=4,trusted,native_call_contract,7,native function pci_bus_read_config_dword requires a complete memory contract
+filemap_end_dropbehind,filemap_end_dropbehind,trusted,program_context,invalid bpf_context access off=24 size=8,trusted,native_call_contract,14,native function folio_unmap_invalidate requires a complete memory contract
+generic_file_mmap_prepare,generic_file_mmap_prepare,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,3,R1 invalid mem access 'scalar'
+generic_file_readonly_mmap_prepare,generic_file_readonly_mmap_prepare,trusted,program_context,invalid bpf_context access off=48 size=8,trusted,native_call_contract,12,native function generic_file_mmap_prepare requires a complete memory contract
+filemap_check_errors,filemap_check_errors,trusted,program_context,invalid bpf_context access off=104 size=8,verified,,,
+__UNIQUE_ID_quirk_intel_purley_xeon_ras_cap_418,__UNIQUE_ID_quirk_intel_purley_xeon_ras_cap_418,trusted,program_context,invalid bpf_context access off=164 size=4,trusted,native_call_contract,8,native function pci_bus_read_config_dword requires a complete memory contract
+read_cache_folio,read_cache_folio,trusted,program_context,invalid bpf_context access off=56 size=4,trusted,btf_prototype,unknown,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+read_cache_page,read_cache_page,trusted,program_context,invalid bpf_context access off=56 size=4,trusted,btf_prototype,unknown,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+hw_breakpoint_event_init,hw_breakpoint_event_init,trusted,program_context,invalid bpf_context access off=216 size=4,trusted,native_call_contract,9,native function register_perf_hw_breakpoint requires a complete memory contract
+perf_mmap_to_page,perf_mmap_to_page,trusted,program_context,invalid bpf_context access off=200 size=4,trusted,pointer_provenance,15,R1 invalid mem access 'scalar'
+perf_output_skip,perf_output_skip,trusted,program_context,invalid bpf_context access off=40 size=8,trusted,pointer_provenance,16,R5 invalid mem access 'scalar'
+perf_output_copy,perf_output_copy,trusted,program_context,invalid bpf_context access off=40 size=8,trusted,pointer_provenance,13,R7 invalid mem access 'scalar'
+perf_output_wakeup,perf_output_wakeup,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+perf_get_aux,perf_get_aux,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,pointer_provenance,4,R1 invalid mem access 'scalar'
+sw_perf_event_destroy,sw_perf_event_destroy,trusted,program_context,invalid bpf_context access off=224 size=8,trusted,pointer_provenance,7,R2 invalid mem access 'scalar'
+perf_swevent_del,perf_swevent_del,trusted,program_context,invalid bpf_context access off=104 size=8,trusted,pointer_provenance,2,R2 invalid mem access 'scalar'
+perf_swevent_init,perf_swevent_init,trusted,program_context,invalid bpf_context access off=216 size=4,trusted,pointer_provenance,16,R1 invalid mem access 'scalar'
+perf_swevent_init_hrtimer,perf_swevent_init_hrtimer,trusted,program_context,invalid bpf_context access off=232 size=8,trusted,native_call_contract,9,native function hrtimer_setup requires a complete memory contract
+perf_swevent_start_hrtimer,perf_swevent_start_hrtimer,trusted,program_context,invalid bpf_context access off=232 size=8,trusted,native_call_contract,17,native function hrtimer_start_range_ns requires a complete memory contract
+perf_swevent_cancel_hrtimer,perf_swevent_cancel_hrtimer,trusted,program_context,invalid bpf_context access off=232 size=8,trusted,native_call_contract,9,native function __hrtimer_get_remaining requires a complete memory contract
+perf_get_event,perf_get_event,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,no_diagnostic,unknown,no terminating verifier diagnostic
+perf_mmap_pfn_mkwrite,perf_mmap_pfn_mkwrite,trusted,program_context,invalid bpf_context access off=16 size=8,verified,,,
+vm_flags_set,vm_flags_set,trusted,program_context,invalid bpf_context access off=40 size=4,trusted,pointer_provenance,1,R6 invalid mem access 'mem_or_null'
+perf_event__id_header_size,perf_event__id_header_size,trusted,program_context,invalid bpf_context access off=240 size=8,verified,,,
+perf_event_validate_size,perf_event_validate_size,trusted,program_context,invalid bpf_context access off=248 size=8,trusted,pointer_provenance,13,R2 invalid mem access 'scalar'
+perf_event_itrace_started,perf_event_itrace_started,trusted,program_context,invalid bpf_context access off=172 size=4,verified,,,
+perf_addr_filter_vma_adjust,perf_addr_filter_vma_adjust,trusted,program_context,invalid bpf_context access off=24 size=8,trusted,pointer_provenance,4,R4 invalid mem access 'scalar'
+context_equiv,context_equiv,trusted,program_context,invalid bpf_context access off=208 size=4,verified,,,
+perf_event_addr_filters_sync,perf_event_addr_filters_sync,trusted,program_context,invalid bpf_context access off=152 size=8,trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+free_perf_ctx_data,free_perf_ctx_data,trusted,program_context,invalid bpf_context access off=32 size=8,trusted,native_call_contract,3,native function kmem_cache_free requires a complete memory contract
+refcount_inc_not_zero,refcount_inc_not_zero,trusted,program_context,func 'refcount_inc_not_zero' size 4 must be 8,trusted,loop_bound,9,infinite loop detected at insn 10
+exclusive_event_init,exclusive_event_init,trusted,program_context,invalid bpf_context access off=152 size=8,trusted,pointer_provenance,2,R4 invalid mem access 'scalar'
+_perf_event_refresh,_perf_event_refresh,trusted,program_context,invalid bpf_context access off=256 size=8,trusted,native_call_contract,7,native function _perf_event_enable requires a complete memory contract
+exclusive_event_installable,exclusive_event_installable,trusted,program_context,invalid bpf_context access off=152 size=8,trusted,pointer_provenance,2,R3 invalid mem access 'scalar'
+__perf_pmu_remove,__perf_pmu_remove,trusted,program_context,Tracing programs must provide btf_id,trusted,no_diagnostic_store,4,no terminating verifier diagnostic (last instruction: memory store)
+pmu_dev_is_visible,pmu_dev_is_visible,trusted,program_context,invalid bpf_context access off=120 size=8,trusted,memory_bounds,0,access beyond struct kobject at off 120 size 8
+perf_event__header_size,perf_event__header_size,trusted,program_context,invalid bpf_context access off=248 size=8,trusted,pointer_provenance,26,R0 invalid mem access 'scalar'
+perf_event_unthrottle,perf_event_unthrottle,trusted,program_context,invalid bpf_context access off=168 size=4,trusted,pointer_provenance,7,R1 invalid mem access 'scalar'
+__free_perf_ctx_data_rcu,__free_perf_ctx_data_rcu,trusted,program_context,invalid bpf_context access off=32 size=8,trusted,memory_bounds,1,access beyond struct callback_head at off 32 size 8
+free_event_rcu,free_event_rcu,trusted,program_context,invalid bpf_context access off=88 size=8,trusted,memory_bounds,1,access beyond struct callback_head at off 88 size 8
+put_pmu_ctx,put_pmu_ctx,trusted,program_context,invalid bpf_context access off=8 size=8,trusted,native_call_contract,7,native function _atomic_dec_and_raw_lock_irqsave requires a complete memory contract
+idr_cmpxchg,idr_cmpxchg,trusted,program_context,Tracing programs must provide btf_id,trusted,btf_prototype,unknown,arg#2 reference type('UNKNOWN ') size cannot be determined: -22
+perf_event_throttle,perf_event_throttle,trusted,program_context,invalid bpf_context access off=168 size=4,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
+rb_free_rcu,rb_free_rcu,trusted,program_context,invalid bpf_context access off=128 size=8,trusted,memory_bounds,1,access beyond struct callback_head at off 128 size 8
+perf_tp_event_init,perf_tp_event_init,trusted,program_context,invalid bpf_context access off=216 size=4,trusted,native_call_contract,9,native function perf_trace_init requires a complete memory contract
+perf_event_groups_next,perf_event_groups_next,trusted,program_context,invalid bpf_context access off=48 size=8,trusted,loop_bound,11,infinite loop detected at insn 8
+_e820__mapped_any,_e820__mapped_any,trusted,program_context,func '_e820__mapped_any' size 4 must be 8,trusted,memory_bounds,7,"invalid access to memory, mem_size=2624 off=2640 size=4"
+static_call_site_cmp,static_call_site_cmp,trusted,program_context,invalid bpf_context access off=4 size=4,trusted,pointer_provenance,0,R1 invalid mem access 'mem_or_null'
+__x64_sys_mmap,__x64_sys_mmap,trusted,program_context,invalid bpf_context access off=64 size=8,trusted,native_call_contract,13,native function ksys_mmap_pgoff requires a complete memory contract
+match_id,match_id,trusted,program_context,invalid bpf_context access off=272 size=8,trusted,pointer_provenance,15,R4 invalid mem access 'scalar'
+enable_8259A_irq,enable_8259A_irq,trusted,program_context,invalid bpf_context access off=4 size=4,trusted,native_call_contract,1,native function unmask_8259A_irq requires a complete memory contract
+disable_8259A_irq,disable_8259A_irq,trusted,program_context,invalid bpf_context access off=4 size=4,trusted,native_call_contract,1,native function mask_8259A_irq requires a complete memory contract

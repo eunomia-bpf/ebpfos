@@ -121,3 +121,25 @@ control source symlinks were materialized before deletion; active process
 arguments were checked. The receipt is
 `results/verify-2026-11-02/input-retirement.json`. No shared lane inputs were
 deleted.
+
+
+## Next fixable class: program context
+
+The two larger remaining classes are not erased: native x86 sequences still
+require their actual semantics to be verified, and native variadic calls need
+an actual ABI/effect contract. Neither gets a privileged acceptance rule.
+The next class addressed by the existing generic C-entry mechanism is
+`program_context` (1,957 old function rows / 1,918 roots). All 1,918 C roots
+have a unique normalized declaration match in the retained matched inputs.
+
+The fixed first 64 roots in their unchanged prepared plan move from
+0 verified / 64 trusted to **5 verified / 59 trusted**, with no native fallback.
+The actual export has 68 manifest rows (5 verified / 63 trusted, including
+helpers). The 13.67-second cold KVM export verifies `context_equiv`,
+`filemap_check_errors`, `perf_mmap_pfn_mkwrite`,
+`perf_event__id_header_size` and `perf_event_itrace_started`.
+[context-prefix64.csv](context-prefix64.csv) records every root's before and
+after cause. This is the same explicit version-transition control as the
+register cohort, not an isolated causal estimate or a full-class count.
+Raw results are `results/verify-2026-11-02/matched-context-prefix64/`;
+owned inputs and actual objects are `/workspaces/verify-inputs/matched-context/`.
