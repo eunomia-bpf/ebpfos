@@ -105,16 +105,6 @@
   "aot_image": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/aot.bzImage",
   "full_prepared_inputs": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/prepared",
   "full_export_manifest": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/full-export/manifest.json",
-  "current_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
-  "current_continuation": {
-    "owner": "IMAGE",
-    "pid": 2294702,
-    "command": "results/rung2-network/current-v6/all-aot-input-command.json",
-    "config": "results/rung2-network/current-v6/function-check.json",
-    "raw": "results/rung2-network/current-v6/function-check",
-    "status": "qualified global-type extractor recovery active; full network Source/A/B incomplete",
-    "owner_record": "results/rung2-network/current-v6/global-types-recovery-owner.json"
-  },
   "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
   "aot_packager": "/workspaces/rung2-inputs/build/census-unit",
   "cache": "/var/tmp/ebpfos-source-cache",
@@ -149,5 +139,24 @@
     "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
   },
   "source_retention": "results/rung2-network/current-v6/private-imports/source-retention.json",
-  "binding_retention": "results/rung2-network/current-v6/private-imports/binding-retention.json"
+  "binding_retention": "results/rung2-network/current-v6/private-imports/binding-retention.json",
+  "previous_image_continuation": {
+    "owner": "IMAGE",
+    "pid": 2294702,
+    "command": "results/rung2-network/current-v6/all-aot-input-command.json",
+    "config": "results/rung2-network/current-v6/function-check.json",
+    "raw": "results/rung2-network/current-v6/function-check",
+    "status": "Historical IMAGE recovery; Source completed, owner ended. RUNG2 owns the retained continuation.",
+    "owner_record": "results/rung2-network/current-v6/global-types-recovery-owner.json"
+  },
+  "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
+  "current_continuation": {
+    "owner": "RUNG2",
+    "owner_pid": 596168,
+    "command": "results/rung2-network/current-v6/native-storage/full-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/full.log",
+    "status": "Full native-storage refresh and re-emission active; then binding and default-memory export.",
+    "config": "results/rung2-network/current-v6/rung2-function-check.json",
+    "raw": "results/rung2-network/current-v6/function-check"
+  }
 }

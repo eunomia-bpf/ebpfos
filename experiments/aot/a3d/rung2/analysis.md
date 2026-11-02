@@ -1,10 +1,8 @@
-# Network rung native input control
+# Network rung Source recovery and AOT acceptance
 
 ## Question
 
-Does the shared network fragment enable the requested network features,
-including Unix sockets, and retain native BusyBox and virtio behavior?
-This control prepares the native input; it does not complete the AOT rung.
+Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. Full native-storage refresh and re-emission remain active under RUNG2 owner596168; B and A are pending. Earlier native-input and focused repair controls below are historical evidence, not full-rung acceptance.
 
 ## Setup
 
@@ -79,15 +77,11 @@ The same failed batch reaches a later packaging defect at the census default of 
 
 ## Limits
 
-This is a native boot-input control. No AOT rung2 execution, verifier admission
-or coverage result is claimed. MEASURE owns compilation and build-time
-verification for every rung. Rung1 A/B is complete; rung2 AOT boot comparison remains open. The corrected network input is
+Focused real kernel bodies have passed KVM loading/export after the generic repairs. Complete rung2 A/B remains pending; none of those controls substitutes for the complete export and matched AOT boot. RUNG2 owns this acceptance continuation; TEST owns the suite and MEASURE owns measurement. Rung1 A/B is complete. The corrected network input is
 separate from MEASURE's earlier incomplete snapshot, whose evidence remains.
 The shared work directory now contains network config and headers; later rung1
 links must request their saved minimal config, as the existing build supports.
 
 ## Conclusion
 
-The reusable network fragment supplies the missing Unix-socket request and
-passes focused unit and KVM controls. The matching corrected native source
-capture is available for subsequent compilation, verification and AOT linking.
+The matching network Source recovery is complete. Full preparation, binding and KVM export must finish before the requested B boot comparison and final A acceptance receipt. The retained native controls and focused fixes do not establish that result.
