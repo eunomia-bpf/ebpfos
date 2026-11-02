@@ -7,7 +7,8 @@ The coordinator deleted 340 archives from `results/` on 2026-11-02, about 03:10 
 ## Setup
 
 - **The wrong check.** It compared tracked text only with names ending in `.tar.gz`. Tracked files cite runs by bare name, so nearly every citation was missed.
-- **This audit.** It streams every file of a repository tarball of main and matches each archive's bare name, with or without `.tar.gz`, excluding the index itself. 94,598 files were scanned. The per-archive result is in `wk-archives-20261102.csv`, which replaces the earlier wrong citation column.
+- **The audit.** It streams every file of a repository tarball of main and matches each archive's bare name, with or without `.tar.gz`, excluding the index itself. 94,598 files were scanned. `wk-archives-20261102.csv` holds the per-archive result and status, and replaces the earlier wrong citation column.
+- **Recovery.** All 340 predate the Longhorn snapshot `expand-485331304448`. A read-only reader took files from the replica's snapshot layers on node `will`, and each kept file matched its recorded size and passed `gzip -t`.
 
 ## Results
 
@@ -20,17 +21,21 @@ The coordinator deleted 340 archives from `results/` on 2026-11-02, about 03:10 
 | Of those, cited by other documents only | 71 | 2.6 |
 | Only a derived file name matches | 1 | 0.0 |
 | Uncited | 40 | 2.5 |
+| Recovered to um760 | 159 | 0.2 |
+| Lost | 181 | 70.4 |
 
-Every deleted archive's modification time is before the Longhorn snapshot `expand-485331304448` (2026-10-30 18:32 UTC), and no trim has run since the deletion, so the snapshot chain should still hold them. A trim would destroy them, because trim punches holes through the removed snapshots that precede the volume head. `node-trim.sh` is held until recovery is decided.
+Reading the snapshot layers reached 224 MB/s, but the network from `will` carried only 2.5 to 3.4 MB/s, so the rest needed 6 to 8 more hours with every lane stopped. A Longhorn clone ran at 4 MB/s and was deleted.
 
-A Longhorn clone of that snapshot, `ebpfos-results-recovery-20261102` on node um760, was started at 19:11 UTC. Its result is not known at the time of writing.
+## Decision
+
+The operator chose on 2026-11-02 to give up the remaining archives and resume the lanes: "A： 现在放弃剩余归档，几分钟内恢复 lane（我的建议）". The Longhorn trim that followed destroyed the snapshot copies. The lanes had been stopped from 19:17 to 23:57 UTC.
 
 ## Limits
 
-- A citation shows that a tracked file names the archive. It does not show that current work reads it. The only match in `tools/`, `runtime/` or `tests/` is the test `tools/eval/whole_image/test_hint_triage.py`.
-- The clone holds the file system as of the snapshot, so nothing newer is in it. All 340 archives are older than the snapshot.
-- Separately, `rung1-inputs/01-minimal-dynamic-matched/prepared-before-self-address-repair.tar.gz` (8.5 GB) was deleted on 2026-11-01 before the operator delegated any deletion, against the standing rule. Its modification time is 2026-11-01, so this snapshot does not hold it. A rung-1 run after it is what passed.
+- A citation shows that a tracked file names the archive. It does not show that current work reads it. The one match under `tools/`, `runtime/` or `tests/` is `tools/eval/whole_image/test_hint_triage.py`, which only uses such a name for a fixture.
+- Experiments whose configs name a lost archive can no longer be replayed from raw data. Their analysis and CSV extracts in Git are unaffected.
+- `rung1-inputs/01-minimal-dynamic-matched/prepared-before-self-address-repair.tar.gz` (8.5 GB) was also deleted, on 2026-11-01, before any delegation. It is newer than the snapshot and is lost.
 
 ## Conclusion
 
-The report that these archives were uncited was wrong: 88% of them, and 96% of the bytes, are cited. Recovery depends on the clone.
+The report that these archives were uncited was wrong: 88% of them, and 96% of the bytes, are cited. 181 archives (70.4 GB) are permanently lost by the operator's decision. From now on, large unimportant raw files that can be rebuilt may be deleted directly: "以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉".
