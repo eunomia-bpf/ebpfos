@@ -38,9 +38,11 @@ RUNG2 actual do_copy storage repair KVM,pass: Native42 load and export; body not
 RUNG2 prior full export cancellation,intentional after native-storage packaging failure and guest OOM; not an A/B pass,results/rung2-network/current-v6/native-storage/cancellation.json
 RUNG2 same failed batch at census default4GiB,no OOM observed; fails later on copied init_mm initializer; not full pass,results/rung2-network/current-v6/native-storage/memory-census-default/status.json
 RUNG2 actual compound global repair KVM,pass: Native42 vmemmap_p4d_populate load/export with same generic storage fix,results/rung2-network/current-v6/native-storage/compound-global/kvm/timing.json
-RUNG2 full native-storage refresh and re-emission,pass: exit0 in 6724.478833s; full export and A/B pending,results/rung2-network/current-v6/function-check/compile-02-network/1-status.json
+RUNG2 full native-storage refresh and re-emission,pass: exit0 in 6724.478833s; full export and A/B pending,results/rung2-network/current-v6/native-storage/preparation-status.json
 RUNG2 refreshed binding storage interruption,fail: exit1 in 264.138419s; shared PVC full; not compiler refusal,results/rung2-network/current-v6/native-storage/binding-disk-full.json
-RUNG2 native-storage binding retry,pass: exit0 in 1487.101863s; full KVM export active,results/rung2-network/current-v6/function-check/compile-02-network/3-status.json
+RUNG2 native-storage binding retry,pass: exit0 in 1487.101863s; full KVM export active,results/rung2-network/current-v6/native-storage/binding-status.json
 RUNG2 transitive native storage KVM repair,pass: actual failed mm_core_init_early load/export; full A/B pending,results/rung2-network/current-v6/native-storage/transitive/export-status.json
 RUNG2 address-significant readonly storage KVM,pass: actual arch_prepare_bpf_trampoline and emit_align export after generic composition fix,results/rung2-network/current-v6/native-storage/transitive/readonly/export-status.json
 RUNG2 same failed batch memory control,pass: 8192MiB guest after confirmed 4096MiB OOM; exact same batch inputs,results/rung2-network/current-v6/native-storage/transitive/memory-8g/export-status.json
+RUNG2 complete default-memory export,fail: transitive mutable/readonly storage copies and 4096MiB guest OOM; repairs qualified separately,results/rung2-network/current-v6/native-storage/export-status.json
+RUNG2 actual verifier caller storage repair,pass: check_helper_call and do_check_insn Native42 KVM export,results/rung2-network/current-v6/native-storage/transitive/verifier/export-status.json

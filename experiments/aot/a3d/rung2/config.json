@@ -127,10 +127,10 @@
   },
   "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
   "full_preparation": {
-    "owner_pid": 596168,
-    "command": "results/rung2-network/current-v6/native-storage/full-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/full.log",
-    "status": "Complete: native-storage preparation and re-emission exit0 in 6724.478833s."
+    "owner_pid": 1310061,
+    "command": "results/rung2-network/current-v6/native-storage/transitive/full-preparation-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/transitive/full-preparation.log",
+    "status": "Transitive-storage refresh active using qualified packager; retained Source reused. Restore unchanged binding originals before next binding."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
@@ -152,10 +152,11 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": 1226275,
-    "command": "results/rung2-network/current-v6/native-storage/binding-retry-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/binding-retry.log",
+    "owner_pid": 1310061,
+    "command": "results/rung2-network/current-v6/native-storage/transitive/full-preparation-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/transitive/full-preparation.log",
+    "status": "Transitive-storage refresh active using qualified packager; retained Source reused. Restore unchanged binding originals before next binding.",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
-    "status": "Binding retry exit0 in 1487.101863s; fresh complete Native42 KVM export active at census default4096MiB."
+    "raw": "results/rung2-network/current-v6/function-check"
   }
 }
