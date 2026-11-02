@@ -478,7 +478,8 @@ int main(int argc,char **argv) {
 
 
 @pytest.mark.parametrize('retained_definition', [False, True])
-def test_imported_native_storage_overrides_unused_source_witness(tmp_path, retained_definition):
+@pytest.mark.parametrize('readonly', [False, True])
+def test_imported_native_storage_overrides_unused_source_witness(tmp_path, retained_definition, readonly):
     root, helper = tmp_path/'root.ll', tmp_path/'helper.ll'
     root.write_text("""target triple = "x86_64-pc-linux-gnu"
 @slot = weak_odr dso_local global i64 0, section ".init.data"
@@ -504,16 +505,21 @@ define fastcc i64 @helper(i64 %x) {
         helper.write_text(helper.read_text().replace(
             '@slot = external global i64, section ".ksyms"',
             '@slot = weak_odr global i64 0, section ".ref.data"'))
+    if readonly:
+        root.write_text(root.read_text().replace('global i64', 'constant i64'))
+        helper.write_text(helper.read_text().replace('global i64', 'constant i64')
+                          .replace(' store i64 %x, ptr @slot'+chr(10), ''))
     providers, native = tmp_path/'providers.json', tmp_path/'native.txt'
     providers.write_text(json.dumps({'helper':str(helper)}))
     native.write_text('helper'+chr(10))
     output = tmp_path/'resolved.bc'
     subprocess.run([build('../aot/source_imports.cpp'), root, output, providers, native], check=True)
     text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
-    assert '@slot = external global i64, section ".ksyms"' in text
+    kind = 'constant' if readonly else 'global'
+    assert '@slot = external '+kind+' i64, section ".ksyms"' in text
     assert '.init.data' not in text and '.ref.data' not in text
     main = tmp_path/'main.c'
     main.write_text('unsigned long slot=19; extern unsigned long root(unsigned long); '
-                    'int main(void){return root(7)!=26 || slot!=7;}')
+                    'int main(void){return root(7)!=26 || slot!='+('19' if readonly else '7')+';}')
     subprocess.run(['clang-18', main, output, '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)
