@@ -58,6 +58,7 @@ static struct entry *entries;
 static size_t count;
 static int source_fd;
 static bool keep_native_components;
+static unsigned verifier_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
@@ -387,7 +388,7 @@ static int load_object_attempt(struct object *object)
    bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
-   bpf_program__set_log_level(program, 4);
+   bpf_program__set_log_level(program, verifier_log_level);
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {

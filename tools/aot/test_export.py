@@ -106,7 +106,9 @@ ret
     objects = raw/'run/objects'
     objects.mkdir(parents=True)
     (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
-    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\norphan,trusted,0,-13\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error,program,verifier_log_level,rejection\n'
+        b'orphan,trusted,0,-13,entry-0,5,"8: (79) r0 = *(u64 *)(r1 +0)\n'
+        b"R1 invalid mem access 'scalar'\nprocessed 9 insns (limit 1000000)\n" b'"\n'))
     (objects/'orphan.o.gz').write_bytes(gzip.compress(exported.read_bytes()))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
         ('program,index,function,tier,error,file,bytes\nentry-0,1,orphan,1,0,orphan.o,'+
@@ -122,6 +124,18 @@ ret
     for _ in range(2):
         entries = collect(raw, tmp_path/'objects', native, tool/'objtool', config,
                           constant_pools={'entry-0': str(pool)})
+    rejection = entries[0]['verifier_rejection']
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure, classify
+    prior = 'native function helper requires a complete memory contract\n'
+    raw = prior + 'R2 !read_ok\nverification time 10 usec\nlibbpf: failed to load next object\n'
+    assert verifier_failure(raw) == ('R2 !read_ok', None)
+    for message, category in [
+            ('native sequence requires the privileged trusted kernel tier; x86 bytes are not verified', 'native_sequence'),
+            ('eBPFOS component context range crosses a forbidden or differently-permissioned region', 'context_memory_contract')]:
+        assert classify(verifier_failure(message+'\nverification time 1 usec\n')[0]) == category
+    assert rejection == dict(function='orphan', error=-13, log_level=5, instruction=8,
+                             cause="R1 invalid mem access 'scalar'",
+                             **{'class': 'pointer_provenance'})
     retained = Path(entries[0]['data'])
     assert retained.parent == tmp_path/'objects'
     assert retained.read_bytes() == pool.read_bytes()
@@ -244,7 +258,9 @@ def test_cached_aot_verdicts_track_objects_settings_and_plan_positions(tmp_path,
             data = b'host cache fixture, not executable: '+inputs[row[0]].read_bytes()
             (raw/'objects'/(name+'.gz')).write_bytes(gzip.compress(data))
             objects.append(dict(program=f'entry-{index}',index='0',function=row[2],tier='0',error='0',file=name,bytes=str(len(data)),jit_error='0'))
-            loads.append(dict(function=row[2],tier='verified',load_error='0',verified_error='0'))
+            loads.append(dict(function=row[2],tier='trusted',load_error='0',verified_error='-13',
+                              program=f'entry-{index}',verifier_log_level='5',
+                              rejection="8: (79) r0 = *(u64 *)(r1 +0)\nR1 invalid mem access 'scalar'\n"))
         for name, records in [('objects', objects), ('loads', loads)]:
             stream = io.StringIO();writer = csv.DictWriter(stream, records[0]);writer.writeheader();writer.writerows(records)
             (raw/'objects'/(name+'.csv.gz')).write_bytes(gzip.compress(stream.getvalue().encode()))
@@ -259,6 +275,10 @@ def test_cached_aot_verdicts_track_objects_settings_and_plan_positions(tmp_path,
     plan.write_text('\n'.join(reversed(lines))+'\n')
     assert run('reordered')['aot_verdict_reused'] == 2
     assert len(calls) == 1
+    restored = list(csv.DictReader(io.StringIO(gzip.decompress(
+        (args.run/'run/objects/loads.csv.gz').read_bytes()).decode())))
+    assert {r['function']:r['program'] for r in restored} == {'first':'entry-1','second':'entry-0'}
+    assert all(r['verifier_log_level'] == '5' and "invalid mem access" in r['rejection'] for r in restored)
     assert gzip.decompress((args.run/'run/objects/entry-0-0.o.gz').read_bytes()).endswith(b'b.o')
     (tmp_path/'a.o').write_text('changed bytecode')
     stats = run('changed-object')
@@ -290,11 +310,16 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     files = {'image.tsv':plan}
     for name in ('units_first', 'units_second'):
         source, obj = tmp_path/(name+'.c'), tmp_path/(name+'.o')
-        source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{return 9;}}\n'
+        body = 'return 9;' if name == 'units_first' else 'return *(volatile int *)(long)42;'
+        source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{{body}}}\n'
                           'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
-        subprocess.run(['clang-18','-target','bpf','-O2','-g','-c',source,'-o',obj],check=True)
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section','-c',source,'-o',obj],check=True)
         files[obj.name] = obj
-    rows = [f'{name}.o\t{name}\t{name}\tauto\t-' for name in ('units_first', 'units_second')]
+        from tools.aot.frames import frames
+        sizes = tmp_path/(name+'.frames')
+        sizes.write_text(''.join(f'{function}\t{size}\n' for function,size in frames(obj).items()))
+        files[sizes.name] = sizes
+    rows = [f'{name}.o\t{name}\t{name}\tauto\t{name}.frames' for name in ('units_first', 'units_second')]
     plan.write_text('\n'.join(rows)+'\n')
     config = tmp_path/'config';config.write_text('generic syscall control\n')
     args = SimpleNamespace(cache=tmp_path/'cache', run=output/'cold', memory_mib=1024,
@@ -309,6 +334,15 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     args.run.mkdir()
     export.export_units(files, args, False)
     assert gzip.decompress((args.run/'run/export.rc.gz').read_bytes()).strip() == b'0'
+    import csv
+    import io
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
+    loads = list(csv.DictReader(io.StringIO(gzip.decompress(
+        (args.run/'run/objects/loads.csv.gz').read_bytes()).decode())))
+    rejected, = [r for r in loads if r['tier'] == 'trusted']
+    assert rejected['function'] == 'units_second' and rejected['verifier_log_level'] == '5'
+    cause, instruction = verifier_failure(rejected['rejection'])
+    assert 'invalid mem access' in cause and instruction is not None
     cold = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert cold
     for data in cold.values():

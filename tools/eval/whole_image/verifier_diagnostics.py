@@ -15,6 +15,12 @@ def classify(text):
     # Their __wk_btf_ prefix previously turned unrelated call errors into
     # BTF-metadata failures solely because a function name was printed.
     text = re.sub(r'__wk_btf_[0-9a-f]+', '<function>', text)
+    if text.startswith('native sequence requires the privileged trusted kernel tier'):
+        return 'native_sequence'
+    if text.startswith('eBPFOS component context range crosses'):
+        return 'context_memory_contract'
+    if text == 'Tracing programs must provide btf_id' or text.startswith('invalid bpf_context access'):
+        return 'program_context'
     if re.search(r'\bvariable args (?:is |are )?(?:unsupported|not supported)\b', text):
         return 'native_variadic_abi'
     if re.search(r'^pointer store: field authority\b', text, re.I):
@@ -91,7 +97,9 @@ def classify(text):
 
 def verifier_failure(text):
     """Find the terminating diagnostic, before verifier statistics."""
-    lines = text.splitlines()
+    # Statistics terminate the raw verifier log. Retained stderr can append
+    # libbpf messages for a subsequent program; those are not its rejection.
+    lines = re.split(r'^verification time ', text, maxsplit=1, flags=re.M)[0].splitlines()
     # BTF setup can print a failed optional argument description and still
     # continue verification. Static-call argument tags do this too. A later
     # instruction proves that such a diagnostic did not terminate the load.
@@ -104,7 +112,7 @@ def verifier_failure(text):
             last_instruction_line = n
             last_instruction = int(match[1])
             break
-    pattern = re.compile(r"invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
+    pattern = re.compile(r"native sequence requires|eBPFOS component context range crosses|Tracing programs must provide btf_id|invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
         r"too (?:many|large|complex)|out of bounds|not a scalar|exceeds|unbounded|must be|expected.*(?:type|pointer)|"
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
@@ -126,6 +134,11 @@ def verifier_failure(text):
         # Statistics-only logs can omit every instruction. This optional
         # argument-tag note then remains before the actual later rejection.
         # Keep it when it is the only diagnostic; do not hide a real refusal.
+        if re.match(r'^native function \S+ requires a complete memory contract$', line.strip()):
+            if any(pattern.search(later) and not re.match(r'^native function \S+ requires a complete memory contract$', later.strip())
+                   and not later.lstrip().startswith(';') and not re.match(r'^\s*\d+:', later)
+                   for later in tail[index + 1:]):
+                continue
         if re.match(r'^arg#\d+ type tag is not supported in static functions$', line.strip()):
             if any(pattern.search(later) and not re.match(r'^\s*\d+:', later)
                    and not re.match(r'^arg#\d+ type tag is not supported in static functions$', later.strip())

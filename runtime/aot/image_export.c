@@ -8,6 +8,17 @@
 #include <sys/stat.h>
 #include "export.h"
 
+/* CSV quoting preserves multiline verifier text without parsing it in C. */
+static void csv_text(FILE *file, const char *text)
+{
+ fputc('"', file);
+ for (const char *p = text ?: ""; *p; ++p) {
+  if (*p == '"') fputc('"', file);
+  fputc(*p, file);
+ }
+ fputc('"', file);
+}
+
 int main(int argc, char **argv)
 {
 	char path[2048];
@@ -28,7 +39,7 @@ int main(int argc, char **argv)
 	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
 	loads = fopen(path, "w");
 	if (!loads) return 2;
-	fprintf(loads, "function,tier,load_error,verified_error\n");
+	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection\n");
 	/* Shared table-entry resolution needs the same native BTF as live loading. */
 	source_fd = source_btf(NULL, &types);
 	if (source_fd < 0) {
@@ -36,6 +47,9 @@ int main(int argc, char **argv)
 		return 1;
 	}
 	source_types = types;
+ /* Keep the rotating instruction tail and statistics for rejected exports.
+  * This only records diagnostics; the production loader still owns tiers. */
+ verifier_log_level = 5;
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
@@ -46,9 +60,11 @@ int main(int argc, char **argv)
 		rc = load_object(object);
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
-			fprintf(loads, "%s,%s,%d,%d\n", entries[i].target,
+			fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
 				rc ? object->native_error ? "native" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? "verified" : "trusted",
-				rc, entries[i].verified_error);
+				rc, entries[i].verified_error, i, verifier_log_level);
+   csv_text(loads, entries[i].rejection);
+   fputc('\n', loads);
 		}
 		fflush(loads);
 		if (rc) {

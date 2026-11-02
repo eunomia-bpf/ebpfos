@@ -55,6 +55,18 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         if row['tier'] not in ('verified', 'trusted', 'native') or (
                 (row['tier'] == 'native') != (int(row['load_error']) < 0)):
             raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
+    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+    rejections = {}
+    for row in loads:
+        if row['tier'] != 'trusted':
+            continue
+        log = row.get('rejection', '')
+        cause, instruction = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
+        rejections[row.get('program') or row['function']] = dict(
+            function=row['function'], error=int(row['verified_error']),
+            log_level=int(row['verifier_log_level']) if row.get('verifier_log_level') else None,
+            instruction=instruction, cause=cause,
+            **{'class': classify(cause) if log else 'unrecorded'})
     # A source member can also be exported as another unit's subprogram.
     # Prefer an actual accepted export over a trusted copy of the same body.
     rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
@@ -117,6 +129,11 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             finish(source, destination, mapped, section=native_section)
             if not reason:
                 entry = dict(function=name, object=str(destination.resolve()), tier=tier)
+                if tier == 'trusted':
+                    entry['verifier_rejection'] = rejections.get(
+                        row['program'], rejections.get(name, dict(
+                            function=None, error=None, log_level=None, instruction=None,
+                            cause='unrecorded verifier rejection', **{'class': 'unrecorded'})))
                 if source_section is not None:
                     entry['section'] = native_section
                     entry['source_section'] = source_section
@@ -229,13 +246,17 @@ def export_units(files, args, block_inputs):
                     data = (raw/'objects'/(row['file']+'.gz')).read_bytes()
                     row['file'] = row['program']+'-'+row['index']+'.o'
                     bodies[row['file']] = data
+            for row in fresh_loads:
+                if row.get('program'):
+                    local = int(row['program'].removeprefix('entry-'))
+                    row['program'] = 'entry-'+str(pending[local])
             for name, data in bodies.items():
                 (raw/'objects'/(name+'.gz')).write_bytes(data)
             for obj, indices in groups.items():
                 if obj in restored or any(targets[plan[i][2]] != 1 for i in indices):
                     continue
                 names = {plan[i][2] for i in indices}
-                loads = [row for row in fresh_loads if row['function'] in names]
+                loads = [dict(row) for row in fresh_loads if row['function'] in names]
                 if len(loads) != len(indices) or any(
                         row['tier'] not in ('verified', 'trusted', 'native') or
                         int(row['load_error']) in (-4, -11, -12) or
@@ -253,6 +274,9 @@ def export_units(files, args, block_inputs):
                         data = gzip.decompress(bodies[row['file']])
                         row['file'] = slot+'-'+row['index']+'.o'
                         outputs[row['file']] = cache.blob(data)
+                for row in loads:
+                    if row.get('program'):
+                        row['program'] = slots[row['program']]
                 cache.put(keys[obj], dict(kind='aot-verdict-export', outputs=outputs,
                     objects=rows, loads=loads, origin=str(args.run),
                     logs={name:cache.blob((raw/name).read_bytes()) for name in
@@ -264,7 +288,11 @@ def export_units(files, args, block_inputs):
             for name, data in logs.items():
                 (raw/('cached-'+record['logs'][name]+'-'+name)).write_bytes(data)
             indices = groups[obj]
-            fresh_loads.extend(record['loads'])
+            for saved in record['loads']:
+                row = dict(saved)
+                if row.get('program'):
+                    row['program'] = 'entry-'+str(indices[int(row['program'])])
+                fresh_loads.append(row)
             for saved in record['objects']:
                 row = dict(saved)
                 row['program'] = 'entry-'+str(indices[int(row['program'])])
@@ -275,7 +303,7 @@ def export_units(files, args, block_inputs):
                 fresh_objects.append(row)
         for name, rows, fields in [('objects', fresh_objects,
                 ['program','index','function','tier','error','file','bytes','jit_error']),
-                ('loads', fresh_loads, ['function','tier','load_error','verified_error'])]:
+                ('loads', fresh_loads, ['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])]:
             text = io.StringIO()
             writer = csv.DictWriter(text, fields, lineterminator='\n', extrasaction='ignore')
             writer.writeheader();writer.writerows(rows)
