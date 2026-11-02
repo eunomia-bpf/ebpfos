@@ -52,3 +52,5 @@ RUNG2 repaired complete KVM export,pass: exit0 in5398.179153s; final manifest pu
 RUNG2 B first full AOT boot,fail: link0; AOT43 early queued_spin_lock_slowpath fault then panic; Native42 workloads complete,results/rung2-network/current-v6/function-check/B-status.json
 RUNG2 A complete compile and load,pass: exact-command resume of successful complete Source/preparation/binding/KVM export,results/rung2-network/current-v6/function-check/A-status.json
 RUNG2 composed native callback identity,host regression fails before; distinct and identical native target controls pass after; full repaired B pending,results/rung2-network/current-v6/function-address/identity-controls.log
+RUNG2 callback identity shared producer controls,pass: constant formal and optional native symbol behavior retained,results/rung2-network/current-v6/function-address/trusted-producer-controls.log
+RUNG2 original provider regeneration,pass: exit0 in878.293725s; complete composition still running,results/rung2-network/current-v6/function-address/base-preparation-status.json

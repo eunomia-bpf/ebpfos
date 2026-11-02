@@ -152,12 +152,12 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": null,
-    "command": "results/rung2-network/current-v6/native-storage/transitive/binding-export-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/transitive/binding-export.log",
+    "owner_pid": 1502229,
+    "command": "results/rung2-network/current-v6/function-address/preparation-controller-command.json",
+    "log": "results/rung2-network/current-v6/function-address/preparation-controller.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
     "raw": "results/rung2-network/current-v6/function-check",
-    "status": "Completed binding/export. Canonical B failed early boot after successful full link; canonical A passed by exact-command resume. No active build owner."
+    "status": "Callback identity repair247d244a39 passes focused host qualification. Original Source restored; standalone provider regeneration then full fresh composition running. Prior A pass and B43 failure are retained separately."
   },
   "acceptance": {
     "A": "results/rung2-network/current-v6/function-check/A-status.json",
@@ -165,5 +165,12 @@
     "complete_export": "results/rung2-network/current-v6/native-storage/transitive/complete-export-status.json",
     "failed_image": "results/rung2-network/current-v6/first-full-boot-inputs",
     "scope": "A passes complete repaired KVM export; B full link passes but AOT43 early boot faults. Diagnosis active."
+  },
+  "function_address_repair": {
+    "revision": "247d244a39",
+    "diagnosis": "results/rung2-network/current-v6/function-address/diagnosis.json",
+    "provider_regeneration": "results/rung2-network/current-v6/function-address/base-preparation-status.json",
+    "host_controls": "results/rung2-network/current-v6/function-address/trusted-producer-controls.log",
+    "qualified_packager": "/var/tmp/orgt-test-tools/content/up-aot-census_unit/569e07d89208652280226ab225992e5b215265c708cc16424d34b650992bce74/up-aot-census_unit"
   }
 }

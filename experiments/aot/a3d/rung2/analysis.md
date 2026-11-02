@@ -81,6 +81,8 @@ The complete repaired export exits0 in5398.179153 seconds and publishes its fina
 
 The AOT43 fault is traced to a wrong callback, not the spinlock implementation: create_worker passes idle_worker_timeout where native Linux passes worker_thread. The exported relocation is already wrong. Independently packaged providers used the same external __ebpfos_native_address spelling for different targets, and LLVM composition merged them. The existing native-function-address producer now uses an injective encoding of the actual target in its compiler symbol. The execution regression fails before and passes after; same-target identity and existing source-import controls also pass. This is host qualification only. Original Source inputs are restored before regenerating standalone providers and the complete closure, because old merged composites have lost the distinction. Raw function-address/diagnosis.json and before/after logs retain the evidence.
 
+Standalone provider regeneration completes with exit0 in878.293725 seconds using the qualified callback-identity packager. Full composition continues from those clean providers and retained original Source. The refreshed actual workqueue_init_topology composite now passes worker_thread to kthread_create_on_node; before/after LLVM artifacts and its exact packaging command are retained under function-address/. The shared trusted-component producer also passes its focused constant-formal and optional-symbol controls. No new KVM or boot verdict is inferred from these host results.
+
 ## Results
 
 | Control | Result |
