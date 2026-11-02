@@ -1356,3 +1356,7 @@ Recorded 2026-11-01. The hourly check, the daily and weekly reports, the lane ke
 > 能不能增加并行
 
 Asked 2026-11-01. The coordinator assessed parallelism against the host limits: the Workspace (16 CPU, 32 GiB on `will`) was about 15% busy with six assistant lanes and two contributor lanes; the bottleneck was build serialization and the assistant usage limit, not CPU. The one contributor lane runs on a different host (`g485` gateway). Awaiting the operator's decision on what kind of parallelism to add.
+
+> 以后直接派, 不要问我, 你要主动推进, 记住
+
+Recorded 2026-11-02. Dispatching lanes, cleaning up data within the design rules and opening the next work item are the coordinator's own call; they are reported as done, not proposed. The lane cap stays the operator's number. The same day the operator corrected the rung-1 tier reading (verified 849, trusted 20,585, native 461 over 21,895 programs) and asked what separates native from trusted: native is only "the LLVM BPF backend cannot emit it or the JIT cannot emit it", and the VERIFY lane now pushes the verified share by recording rejection causes and fixing them by class.
