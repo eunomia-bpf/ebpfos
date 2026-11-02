@@ -1,6 +1,6 @@
 {
   "kernel_source": "/workspaces/repository/kernel",
-  "work": "/workspaces/IMAGE-inputs/build",
+  "work": "/workspaces/rung2-inputs/build/kbuild",
   "native_image": "/workspaces/IMAGE-inputs/02-network-current-v6/native.bzImage",
   "extra_qemu_args": [
     "-device",
@@ -46,8 +46,8 @@
     }
   ],
   "rung": "02-network",
-  "owner": "IMAGE",
-  "scope": "Current matched network native capture complete. Sole production Source/load/export then AOT/native boot continuation is active; no rung2 A/B pass claimed. The prior Oct31 network oracle and native-only comparisons remain historical.",
+  "owner": "RUNG2",
+  "scope": "Retained Source recovery complete. Native42 private-callee and table-entry repairs pass focused KVM load/export. Complete generic import refresh, binding and KVM export remain active; full B then A still pending.",
   "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
   "fragments": [
     "configs/busybox-minimal.config",
@@ -61,7 +61,7 @@
   "pahole": "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole",
   "raw_capture": "results/rung2-network/current-v6/native-capture.log",
   "kernel_source_note": "Current kernel34d129c5dd1d9c740591bdea02a535227ba6aa82 with recorded shared drafts (raw kernel.patch). Native image/object/optimized IR/non-LTO modules/config captured together. Native build counter42 belongs to this network capture; it is not the old minimal Native32 cohort. No clean-source claim.",
-  "compilation_and_verification_owner": "IMAGE sole production A/B continuation, TEST independently tracks function results; MEASURE owns measurement",
+  "compilation_and_verification_owner": "RUNG2 continues retained Source recovery and priority B then A; TEST owns the suite; MEASURE owns measurement",
   "memory_mib": 2048,
   "timeout_seconds": 180,
   "previous_corrected_capture": {
@@ -75,8 +75,8 @@
     "raw_kvm": "results/rung1-minimal/rung2-unix-kvm"
   },
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
-  "census": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/compiled",
-  "source_recipe": "results/rung2-network/current-v6/function-check.json",
+  "census": "/workspaces/rung2-inputs/build/compiled",
+  "source_recipe": "results/rung2-network/current-v6/rung2-function-check.json",
   "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
@@ -116,7 +116,7 @@
     "owner_record": "results/rung2-network/current-v6/global-types-recovery-owner.json"
   },
   "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
-  "aot_packager": "/workspaces/asm-inputs/build/rung2-compiler-global-types/census-unit",
+  "aot_packager": "/workspaces/rung2-inputs/build/census-unit",
   "cache": "/var/tmp/ebpfos-source-cache",
   "codegen_source_revision": "5adb71385cc5b8132b59b27fe5c36c44160639c2",
   "source_interruption": {
@@ -134,5 +134,20 @@
   "producer_handover": {
     "raw": "results/rung2-network/current-v6/global-types-profile-switch",
     "scope": "Old same-profile warm recovery intentionally stopped with SIGINT before new reader started. Actual cancellation receipts/partial products retained; not a new OOM or native-tier decision. Only units producer changed; lowering/packager/backend bytes and native/source/output/cache remain unchanged."
-  }
+  },
+  "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
+  "full_preparation": {
+    "owner_pid": 354106,
+    "command": "results/rung2-network/current-v6/private-imports/full-command.json",
+    "log": "results/rung2-network/current-v6/private-imports/full.log",
+    "status": "preparation exit0; binding and export active"
+  },
+  "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
+  "private_imports": {
+    "providers": "results/rung2-network/current-v6/private-imports/providers.json",
+    "native_symbols": "results/rung2-network/current-v6/private-imports/native-symbols.txt",
+    "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
+  },
+  "source_retention": "results/rung2-network/current-v6/private-imports/source-retention.json",
+  "binding_retention": "results/rung2-network/current-v6/private-imports/binding-retention.json"
 }
