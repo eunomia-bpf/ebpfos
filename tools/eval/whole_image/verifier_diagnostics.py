@@ -25,6 +25,8 @@ def classify(text):
         return 'btf_prototype'
     if re.match(r'math between \S+ pointer ', text):
         return 'pointer_provenance'
+    if text.startswith('callx requires a non-NULL'):
+        return 'btf_metadata'
     if text.startswith('native sequence requires the privileged trusted kernel tier'):
         return 'native_sequence'
     if text.startswith('eBPFOS component context range crosses'):
@@ -138,7 +140,7 @@ def verifier_failure(text):
         r"unrecognized|unknown opcode|invalid func|invalid.*BTF|BTF.*invalid|callback function not static|last insn is not an exit or jmp|"
         r"is not a global function|arg\d+ in \S+\(\) is not a pointer to context|pointer store:|misaligned access|Possibly NULL pointer passed to trusted arg\d+|map is exclusively owned by another BPF program|write into map forbidden|only read is supported|"
         r"arg#\d+ pointer type .* must point to scalar, or struct with scalar|arg#\d+ nonzero byte count requires a non-NULL buffer|"
-        r"kfunc btf_id \d+ is not registered as a KOperation|"
+        r"^callx requires a non-NULL|kfunc btf_id \d+ is not registered as a KOperation|"
         r"^native function \S+ requires a complete memory contract$|"
         r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
         r"^Attaching tracing programs to function '.*' is rejected\.|"

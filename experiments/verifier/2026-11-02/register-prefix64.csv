@@ -39,7 +39,7 @@ ring_buffer_attach,ring_buffer_attach,trusted,register_initialization,R2 !read_o
 perf_addr_filters_splice,perf_addr_filters_splice,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,7,R1 invalid mem access 'scalar'
 e820__mapped_raw_any,e820__mapped_raw_any,trusted,register_initialization,R3 !read_ok,trusted,pointer_provenance,5,R1 invalid mem access 'scalar'
 perf_event__output_id_sample,perf_event__output_id_sample,trusted,register_initialization,R3 !read_ok,trusted,native_call_contract,13,native function perf_output_copy requires a complete memory contract
-perf_log_throttle,perf_log_throttle,trusted,register_initialization,R2 !read_ok,trusted,no_diagnostic,6,no terminating verifier diagnostic (last instruction: instruction)
+perf_log_throttle,perf_log_throttle,trusted,register_initialization,R2 !read_ok,trusted,btf_metadata,6,callx requires a non-NULL trusted BTF function pointer
 perf_adjust_period,perf_adjust_period,trusted,register_initialization,R4 !read_ok,trusted,pointer_provenance,115,R1 invalid mem access 'scalar'
 perf_event_tid,perf_event_tid,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,4,R1 invalid mem access 'scalar'
 perf_event_pid,perf_event_pid,trusted,register_initialization,R2 !read_ok,trusted,pointer_provenance,4,R1 invalid mem access 'scalar'

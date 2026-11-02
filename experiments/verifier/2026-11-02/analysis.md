@@ -143,3 +143,15 @@ after cause. This is the same explicit version-transition control as the
 register cohort, not an isolated causal estimate or a full-class count.
 Raw results are `results/verify-2026-11-02/matched-context-prefix64/`;
 owned inputs and actual objects are `/workspaces/verify-inputs/matched-context/`.
+
+
+The focused replay exposed a detailed indirect-call diagnostic omitted by the
+terminal parser: `callx requires a non-NULL trusted BTF function pointer`.
+The shared parser now records that actual cause and instruction 6 for
+`perf_log_throttle` instead of no_diagnostic. Both existing retained- and
+trusted-pointer wordings classify as BTF metadata, ahead of the broad
+BTF-prototype pattern. All 25 focused host checks pass; recollecting the two
+actual cold KVM exports preserves their tiers/counts and confirms the corrected
+instruction and cause without booting again. The original 20,585-row baseline
+table is unchanged. The failed first test expectation is retained in raw
+history; the final receipt is `callx-diagnostic-unit.log`.

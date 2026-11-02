@@ -22,3 +22,17 @@ def test_native_effects_cannot_hide_behind_a_global_call():
     raw = '6: (85) call pc+12\nFunc#1 is safe for any args\n' + diagnostic
     assert verifier_failure(raw) == (diagnostic, 6)
     assert classify(diagnostic) == 'native_call_context'
+
+
+def test_indirect_native_call_has_a_terminal_diagnostic():
+    # Real perf_log_throttle rejection from the class replay: optional direct
+    # call notes precede the callx failure, and statistics follow it.
+    for diagnostic in (
+        'callx requires a non-NULL trusted BTF function pointer',
+        'callx requires a non-NULL function pointer loaded from a trusted BTF field',
+    ):
+        raw = ('native function perf_output_begin requires a complete memory contract\n'
+               '5: (79) r1 = *(u64 *)(r6 +1008)\n6: (8d) callx r1\n' + diagnostic +
+               '\nverification time 3698 usec\nprocessed 6 insns (limit 32000000)\n')
+        assert verifier_failure(raw) == (diagnostic, 6)
+        assert classify(diagnostic) == 'btf_metadata'
