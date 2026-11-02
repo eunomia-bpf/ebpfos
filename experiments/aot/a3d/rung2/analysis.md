@@ -85,6 +85,8 @@ Standalone provider regeneration completes with exit0 in878.293725 seconds using
 
 Complete callback-identity composition exits0 in2860.106418 seconds. Both regeneration phases used the original Source archive and the qualified packager. Temporary Source copies are retired with exact archive members recorded in function-address/source-retention.json, leaving the single build at38GiB before binding. Owner1620415 now runs existing binding, fresh verification-kvm-function-address export, then canonical B and A. New boot/acceptance receipts use function-check-function-address/, preserving the earlier full A and failed AOT43 boot.
 
+The actual refreshed workqueue_init_topology composite passes Native42 KVM load/export in17.238087 seconds. Its exported create_worker relocation now names worker_thread, replacing the prior wrong idle_worker_timeout target; the before/after ELF objects and actual-create-worker-relocations.txt retain that evidence. Complete binding then exits0 in1273.587438 seconds. Superseded binding copies are retired while retaining load.bc and the qualified compiler; the build remains38GiB. Fresh complete verification-kvm-function-address export is active, followed automatically by B and A.
+
 ## Results
 
 | Control | Result |

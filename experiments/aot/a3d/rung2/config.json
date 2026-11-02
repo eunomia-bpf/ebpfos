@@ -156,7 +156,7 @@
     "log": "results/rung2-network/current-v6/function-address/acceptance-controller.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
     "raw": "results/rung2-network/current-v6/function-check-function-address",
-    "status": "Full callback-identity composition complete. Existing full binding then fresh KVM export then canonical B and A running. Earlier A pass and AOT43 boot failure remain historical."
+    "status": "Complete repaired binding0 (1273.587438s) and actual workqueue KVM repair0 (17.238087s). Fresh complete callback-identity KVM export active, then canonical B and A."
   },
   "acceptance": {
     "A": "results/rung2-network/current-v6/function-check/A-status.json",
@@ -170,6 +170,8 @@
     "diagnosis": "results/rung2-network/current-v6/function-address/diagnosis.json",
     "provider_regeneration": "results/rung2-network/current-v6/function-address/base-preparation-status.json",
     "host_controls": "results/rung2-network/current-v6/function-address/trusted-producer-controls.log",
-    "qualified_packager": "/var/tmp/orgt-test-tools/content/up-aot-census_unit/569e07d89208652280226ab225992e5b215265c708cc16424d34b650992bce74/up-aot-census_unit"
+    "qualified_packager": "/var/tmp/orgt-test-tools/content/up-aot-census_unit/569e07d89208652280226ab225992e5b215265c708cc16424d34b650992bce74/up-aot-census_unit",
+    "actual_kvm": "results/rung2-network/current-v6/function-address/actual-kvm-status.json",
+    "binding": "results/rung2-network/current-v6/function-address/binding-status.json"
   }
 }
