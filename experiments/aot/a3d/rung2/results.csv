@@ -38,3 +38,5 @@ RUNG2 actual do_copy storage repair KVM,pass: Native42 load and export; body not
 RUNG2 prior full export cancellation,intentional after native-storage packaging failure and guest OOM; not an A/B pass,results/rung2-network/current-v6/native-storage/cancellation.json
 RUNG2 same failed batch at census default4GiB,no OOM observed; fails later on copied init_mm initializer; not full pass,results/rung2-network/current-v6/native-storage/memory-census-default/status.json
 RUNG2 actual compound global repair KVM,pass: Native42 vmemmap_p4d_populate load/export with same generic storage fix,results/rung2-network/current-v6/native-storage/compound-global/kvm/timing.json
+RUNG2 full native-storage refresh and re-emission,pass: exit0 in 6724.478833s; full export and A/B pending,results/rung2-network/current-v6/function-check/compile-02-network/1-status.json
+RUNG2 refreshed binding storage interruption,fail: exit1 in 264.138419s; shared PVC full; not compiler refusal,results/rung2-network/current-v6/native-storage/binding-disk-full.json

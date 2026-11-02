@@ -2,7 +2,7 @@
 
 ## Question
 
-Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. Full native-storage refresh and re-emission remain active under RUNG2 owner596168; B and A are pending. Earlier native-input and focused repair controls below are historical evidence, not full-rung acceptance.
+Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. Full native-storage refresh and re-emission completed successfully in 6724.478833 seconds; the subsequent binding attempt failed on shared-PVC exhaustion and is being recovered before fresh KVM export. B and A are pending. Earlier native-input and focused repair controls below are historical evidence, not full-rung acceptance.
 
 ## Setup
 
@@ -60,6 +60,10 @@ The complete generic private-import refresh exits 0 in 2408.109397 seconds, usin
 The refreshed binding exits 0 in 1300.409057 seconds. Fresh KVM export then exposes two separate failures. In batch-000, do_copy composes xwrite, whose own retained package correctly imports wfile_pos from native storage. An unused weak initializer in the caller wins LLVM linking and recreates mutable .init.data, causing libbpf relocation failure before admission. The existing source composer now preserves each provider native-storage declaration and its metadata when replacing such a witness. The focused regression fails before this repair and passes afterward, including native-global read/write execution; the actual do_copy package also passes Native42 KVM load/export at results/rung2-network/current-v6/native-storage/. Batch-001 separately records guest OOM killing image_export. The inherited 2048 MiB export override is removed for the next run, restoring the existing 4096 MiB default. The old continuation is intentionally cancelled with its diagnostics retained; no complete A/B verdict is claimed. Original Source inputs are being restored from the complete archive through a temporary input cache for a full repaired refresh.
 
 The same failed batch reaches a later packaging defect at the census default of 4096 MiB, with no OOM in that control: a copied init_mm initializer retains init_top_pgt. Its provider already declares init_mm as native storage, so the same composer repair removes this unwanted initializer and dependency. The actual vmemmap_p4d_populate package passes Native42 KVM load/export with that repair. The direct exporter defaults to 2048 MiB, unlike the census entrypoint; an initial direct diagnostic with the mistaken default assumption was explicitly cancelled and retained before the 4096 MiB control. Source restoration completes in 696.370499 seconds through an ephemeral input cache, preserving the single build. Full repaired preparation and re-emission now runs as owner596168; it then binds and exports before B and A.
+
+Full native-storage refresh and re-emission exit 0 in 6724.478833 seconds. The retained Source compiler receipt is reused unchanged. Binding is now active; this preparation success alone is not a KVM load or boot verdict. The exact receipt is results/rung2-network/current-v6/function-check/compile-02-network/1-status.json.
+
+The first binding after this refresh exits 1 in 264.138419 seconds: LLVM explicitly reports No space left on device, and a simultaneous Git index write fails for the same reason. This is an infrastructure interruption, not a backend or verifier decision. RUNG2 retires only its own archived Source copies and completed binding duplicates, and temporarily relocates the prior binding archive to /var/tmp while preserving its original path by symlink. Source preparation is retained; binding resumes from original compiler objects restored from the new archive. Raw native-storage/binding-disk-full.json retains the incident and relocation/restore boundary.
 
 ## Results
 

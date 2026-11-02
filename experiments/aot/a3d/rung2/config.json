@@ -130,7 +130,7 @@
     "owner_pid": 596168,
     "command": "results/rung2-network/current-v6/native-storage/full-command.json",
     "log": "results/rung2-network/current-v6/native-storage/full.log",
-    "status": "Full native-storage refresh and re-emission active; then binding and default-memory export."
+    "status": "Preparation and full re-emission exit0; subsequent binding failed on full shared PVC. Retained inputs being recovered before binding-only retry."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
@@ -138,7 +138,7 @@
     "native_symbols": "results/rung2-network/current-v6/private-imports/native-symbols.txt",
     "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
   },
-  "source_retention": "results/rung2-network/current-v6/private-imports/source-retention.json",
+  "source_retention": "results/rung2-network/current-v6/native-storage/source-retention.json",
   "binding_retention": "results/rung2-network/current-v6/private-imports/binding-retention.json",
   "previous_image_continuation": {
     "owner": "IMAGE",
@@ -155,7 +155,7 @@
     "owner_pid": 596168,
     "command": "results/rung2-network/current-v6/native-storage/full-command.json",
     "log": "results/rung2-network/current-v6/native-storage/full.log",
-    "status": "Full native-storage refresh and re-emission active; then binding and default-memory export.",
+    "status": "Preparation and full re-emission exit0; subsequent binding failed on full shared PVC. Retained inputs being recovered before binding-only retry.",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
     "raw": "results/rung2-network/current-v6/function-check"
   }
