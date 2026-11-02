@@ -1,6 +1,6 @@
 {
   "observed_utc": "2026-11-02",
-  "question": "Which terminal verifier rejections account for the recorded rung-1 trusted image?",
+  "question": "Which terminal verifier rejections account for the older pre-pass November 1 01:50 cohort?",
   "source_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/aot.vmlinux",
   "kernel_image": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.bzImage",
   "native": "/workspaces/rung1-inputs/01-minimal-dynamic-matched/native.o",
@@ -55,5 +55,13 @@
       ],
       "status": "complete"
     }
+  },
+  "cohort": "older_2026-11-01_0150_pre_pass",
+  "coordinator_correction": {
+    "passing_cohort": "Native49/AOT51",
+    "NUMS_verified": 2042,
+    "NUMS_C_definitions": 21236,
+    "NUMS_record": "experiments/measure/rungs/01-minimal/2026-11-02/stages/verification/analysis.md",
+    "prior_class_replays": "Historical older-to-Native49 version transitions, not new gains over the passing image."
   }
 }

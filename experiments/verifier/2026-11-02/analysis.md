@@ -1,14 +1,24 @@
-# Rung-1 verifier rejection causes
+# Rung-1 verifier rejection causes by cohort
 
 ## Question and setup
 
-Why did the passing rung-1 AOT image retain 20,585 trusted functions? This table reuses the recorded November 1 01:50 cohort, not a new measurement of the six image numbers. The source image is the retained November 1 01:50 AOT image. Exact paths and joins are in [config.json](config.json).
+The coordinator corrected the baseline: the November 1 01:50 image predates
+the rung-1 pass. The passing cohort is **Native49/AOT51**, measured by NUMS as
+**2,042 verified C definitions out of 21,236**. The older image's 849 verified /
+20,585 trusted / 461 native partition is historical and uses a different
+counting cohort. It is not the passing-image rejection distribution.
+
+The table below retains the older cohort. The earlier 841- and 191-function
+class transitions in this report compare that older cohort with Native49;
+they are not new gains over the passing image. Current-cohort distribution
+and new generic fixes must start from the passing Native49/AOT51 records.
+Exact old paths and joins remain in [config.json](config.json).
 
 Both final tier pages are required: their recorded partition is 849 verified, 20,585 trusted and 461 native. The export manifest has 802 verified and 20,583 trusted entries because aliases can share one exported body. Each final trusted row is associated with its actual exported body and the owning entry load, including compiler-created subprograms. All 20,585 rows have a recorded root rejection; none is inferred from EACCES alone. A subprogram inherits its containing program load rejection; that is not an independently checked failure in the subprogram.
 
 The shared stateless parser ignores optional native-contract diagnostics when a later terminal diagnostic exists. Verifier statistics delimit the log before stderr for subsequent loads. The baseline log level was 4; missing instruction indices remain unknown. Fresh exports make the unchanged original level-4 load first. Only after a rejection, a diagnostic retry requests level 5 for that rejected entry and retains the rotating instruction tail, original errno, root identity, terminal cause and class in every trusted manifest entry. The diagnostic retry never owns the tier verdict; entries with no detailed diagnostic retain their recorded level-4 evidence. Tier selection and the typed-store rule are unchanged.
 
-## Recorded distribution
+## Older cohort distribution (November 1 01:50; before the pass)
 
 | Class | Count | Example function | Example message |
 | --- | ---: | --- | --- |
