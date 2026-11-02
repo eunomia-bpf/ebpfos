@@ -1,10 +1,10 @@
 path,record,metric,value,status,id,function,source,tier,cause,compiler_cause,compiled,running_ebpf,verified,live_replaceable,step_seconds
-aot,summary,definitions,21236,passed,,,,,,,,,,,6817.722531002015
-aot,summary,compiled,21236,passed,,,,,,,,,,,6817.722531002015
-aot,summary,running_ebpf_from_boot,21236,passed,,,,,,,,,,,6817.722531002015
-aot,summary,verified,2042,passed,,,,,,,,,,,6817.722531002015
-aot,summary,live_replaceable,,passed,,,,,,,,,,,6817.722531002015
-aot,summary,native,0,passed,,,,,,,,,,,6817.722531002015
+aot,summary,definitions,21236,passed,,,,,,,,,,,28928.838211803697
+aot,summary,compiled,21236,passed,,,,,,,,,,,28928.838211803697
+aot,summary,running_ebpf_from_boot,21236,passed,,,,,,,,,,,28928.838211803697
+aot,summary,verified,2042,passed,,,,,,,,,,,28928.838211803697
+aot,summary,live_replaceable,,passed,,,,,,,,,,,28928.838211803697
+aot,summary,native,0,passed,,,,,,,,,,,28928.838211803697
 aot,function,,,passed,BUG_func,BUG_func,/workspaces/repository/kernel/arch/x86/kernel/alternative.c,trusted,missing_recorded_diagnostic,,1,1,0,,
 aot,function,,,passed,IO_APIC_get_PCI_irq_vector,IO_APIC_get_PCI_irq_vector,/workspaces/repository/kernel/arch/x86/kernel/apic/io_apic.c,trusted,missing_recorded_diagnostic,,1,1,0,,
 aot,function,,,passed,I_BDEV,I_BDEV,/workspaces/repository/kernel/block/bdev.c,trusted,missing_recorded_diagnostic,,1,1,0,,

@@ -1,0 +1,147 @@
+{
+  "staged": true,
+  "measurement_rung": "01-minimal",
+  "definitions": [
+    "/workspaces/nums-inputs/build/inventory/0/functions.tsv",
+    "/workspaces/nums-inputs/build/inventory/1/functions.tsv",
+    "/workspaces/nums-inputs/build/inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/nums-inputs/build/compiled",
+  "compile": [
+    "python3",
+    "tools/compiler.py",
+    "whole-kernel",
+    "compile-source",
+    "--compiler",
+    "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+    "--native",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+    "--output",
+    "/workspaces/nums-inputs/build/compiled",
+    "--cache",
+    "/var/tmp/ebpfos-source-cache",
+    "--source",
+    "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+    "--source",
+    "/workspaces/VERIFIER-inputs/rung1-current/native-units/arch/x86/boot/startup/gdt_idt.pi.bc",
+    "--source",
+    "/workspaces/VERIFIER-inputs/rung1-current/native-units/arch/x86/boot/startup/map_kernel.pi.bc"
+  ],
+  "native_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+  "native_source_root": "/workspaces/repository/kernel",
+  "inventory_source_root": "repository/kernel",
+  "verification_records": [
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-000/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-001/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-002/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-003/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-004/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-005/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-006/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-007/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-008/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-009/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-010/objects/functions.csv"
+  ],
+  "input_scope": "Rung 1 Native49/AOT51 retained matching cohort; C definitions in each configured ELF, excluding assembly and compiler aliases. Original source scratch is absent; the existing compile-source command reconstructs a census under the retained compiler profile using the shared cache. This is a new compilation census, not restored original per-function receipts or a clean original compiler snapshot. The completed v6 export and AOT51 images are reused; no compiler, verifier, exporter or image is rebuilt. Runtime inputs are reconstructed from the same Native49 modules and retained compiler profile with the final v6 backend; the original per-function BPF inputs were absent.",
+  "kernel_identity": "Native49 captured kernel2145f9d7f175faab45921609747a2d2a9bf5f246 with recorded shared drafts; AOT51 consumes complete v6 export. Not a clean source snapshot.",
+  "build_retention": "One build at /workspaces/nums-inputs/build. After compilation publication, superseded unit source copies and old emission objects were retired; lowered IR, receipts/logs and prepared inputs remain. No build/input tarballs were created.",
+  "source_receipts": "results/rung1-minimal.tar.gz: native49-frame-memory/; restored receipt copies under /workspaces/nums-inputs/receipts/rung1-minimal/native49-frame-memory/ Runtime recipe: results/link-rung1-native49-runtime.tar.gz, config.json. Reconstruction: /workspaces/nums-inputs/receipts/runtime-inputs; original ENOSPC binding receipt is retained in bindings-previous-000/.",
+  "export_records": [
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-000/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-001/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-002/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-003/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-004/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-005/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-006/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-007/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-008/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-009/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-010/objects/functions.csv"
+  ],
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "aot_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+    "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux"
+  },
+  "runtime": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "memory_mib": 16384,
+    "timeout_seconds": 21600,
+    "cycles": 1,
+    "kernel_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "loader": "/workspaces/link-inputs/rung1-runtime/image-link",
+    "bundle": "/workspaces/nums-inputs/build/prepared/export",
+    "coverage": "runtime-rung1-native49",
+    "block_inputs": true,
+    "keep_native": true,
+    "files_manifest": "/workspaces/nums-inputs/build/prepared/export/files.json"
+  },
+  "preparation": "/workspaces/nums-inputs/build/prepared/preparation.csv",
+  "measurement_path": "runtime"
+}

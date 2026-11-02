@@ -1,2 +1,2 @@
-run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
-verification,verified,21236,21236,,2042,,0,6810.877119327895,/workspaces/repository/results/measure-nums-rung1-native49
+run,status,definitions,compiled,running_ebpf_runtime,verified,live_replaceable,native,step_seconds,raw
+runtime,failed,21236,21236,,,,,28928.838211803697,/workspaces/repository/results/measure-nums-rung1-native49

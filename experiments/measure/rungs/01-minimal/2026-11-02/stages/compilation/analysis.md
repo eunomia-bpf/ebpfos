@@ -2,7 +2,7 @@
 
 Path: build. Stage: compilation.
 
-Scope: Rung 1 Native49/AOT51 retained matching cohort; C definitions in each configured ELF, excluding assembly and compiler aliases. Original source scratch is absent; the existing compile-source command reconstructs a census under the retained compiler profile using the shared cache. This is a new compilation census, not restored original per-function receipts or a clean original compiler snapshot. The completed v6 export and AOT51 images are reused; no compiler, verifier, exporter or image is rebuilt.
+Scope: Rung 1 Native49/AOT51 retained matching cohort; C definitions in each configured ELF, excluding assembly and compiler aliases. Original source scratch is absent; the existing compile-source command reconstructs a census under the retained compiler profile using the shared cache. This is a new compilation census, not restored original per-function receipts or a clean original compiler snapshot. The completed v6 export and AOT51 images are reused; no compiler, verifier, exporter or image is rebuilt. Runtime inputs are reconstructed from the same Native49 modules and retained compiler profile with the final v6 backend; the original per-function BPF inputs were absent.
 
 Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?
 
