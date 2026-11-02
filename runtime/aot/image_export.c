@@ -49,7 +49,7 @@ int main(int argc, char **argv)
 	source_types = types;
  /* Keep the rotating instruction tail and statistics for rejected exports.
   * This only records diagnostics; the production loader still owns tiers. */
- verifier_log_level = 5;
+ rejection_log_level = 5;
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
@@ -62,7 +62,7 @@ int main(int argc, char **argv)
 			if (entries[i].object != object) continue;
 			fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
 				rc ? object->native_error ? "native" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? "verified" : "trusted",
-				rc, entries[i].verified_error, i, verifier_log_level);
+				rc, entries[i].verified_error, i, entries[i].rejection_log_level);
    csv_text(loads, entries[i].rejection);
    fputc('\n', loads);
 		}

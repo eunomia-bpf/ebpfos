@@ -6,7 +6,7 @@ Why did the passing rung-1 AOT image retain 20,585 trusted functions? This table
 
 Both final tier pages are required: their recorded partition is 849 verified, 20,585 trusted and 461 native. The export manifest has 802 verified and 20,583 trusted entries because aliases can share one exported body. Each final trusted row is associated with its actual exported body and the owning entry load, including compiler-created subprograms. All 20,585 rows have a recorded root rejection; none is inferred from EACCES alone. A subprogram inherits its containing program load rejection; that is not an independently checked failure in the subprogram.
 
-The shared stateless parser ignores optional native-contract diagnostics when a later terminal diagnostic exists. Verifier statistics delimit the log before stderr for subsequent loads. The baseline log level was 4; missing instruction indices remain unknown. Fresh exports use level 5 and retain the rotating instruction tail, errno, root identity, terminal cause and class in every trusted manifest entry. Tier selection and the typed-store rule are unchanged.
+The shared stateless parser ignores optional native-contract diagnostics when a later terminal diagnostic exists. Verifier statistics delimit the log before stderr for subsequent loads. The baseline log level was 4; missing instruction indices remain unknown. Fresh exports make the unchanged original level-4 load first. Only after a rejection, a diagnostic retry requests level 5 for that rejected entry and retains the rotating instruction tail, original errno, root identity, terminal cause and class in every trusted manifest entry. The diagnostic retry never owns the tier verdict; entries with no detailed diagnostic retain their recorded level-4 evidence. Tier selection and the typed-store rule are unchanged.
 
 ## Recorded distribution
 
@@ -36,7 +36,9 @@ The shared stateless parser ignores optional native-contract diagnostics when a 
 
 ## Validation and limits
 
-The instrumentation passes 29 focused host checks (export, cached root positions and diagnostic parsing), then the updated export file passes 16 host checks. The existing real KVM cache test now includes two accepted and one verifier-rejected program: cold export records the refusal and instruction, trusted JIT export succeeds with compiler-derived frame metadata, and warm reordered export reuses all three actual outputs without another boot. The second accepted control has 140,002 instructions: detailed tracing exhausts the initial log buffer even though verification succeeds. Matching libbpf's ENOSPC expansion retains its verified tier; inspecting string length cannot detect this case because successful proof cleanup discards the instruction text. The first saturation control exposes that bug, and the corrected KVM run passes in 66.16 seconds. The first control lacked trusted frame metadata and failed; the corrected fixture derives it from LLVM stack-size records. A further KVM control retains a rejecting trace above 128 KiB through the CSV path and cold/warm cache replay (34.49s, four roots). A prior 140,000-instruction rejecting control hit the existing guest timeout; the corrected rejecting control uses 10,000 instructions while keeping the 140,002-instruction accepted saturation control. Raw results are under `results/verify-2026-11-02/`. No rejected body is executed.
+The final diagnostic implementation passes 55 focused host checks (export, cache, source obligations and diagnostic parsing; 55 unrelated checks deselected), then the real KVM cache control passes in 71.39 seconds. The four roots contain two accepted programs and two rejected programs. An accepted program has 140,002 instructions; requesting detailed logs during the deciding load can exhaust the buffer even though its proof succeeds. The final implementation retains the original stats-only load for the verdict and requests instruction logs only after a rejection. The long rejected control also has over 140,000 instructions, retains original verified_error -13, and preserves a failure instruction beyond 140,000 through CSV and cold/warm cache replay. Cold export emits all four objects; warm reordered export reuses them without another boot. No rejected body is executed.
+
+Earlier recorded controls tested buffer growth and a 10,000-instruction rejected body. They are superseded by the rejection-only diagnostic retry and the final 140,000-instruction rejected control. The first frame fixture lacked compiler-derived trusted frame metadata and failed; the corrected fixture uses the existing LLVM stack-size metadata path. Raw results, including failed attempts, remain under `results/verify-2026-11-02/`; final checks are `original-verdict-unit.log` and `export-original-verdict-saturated-kvm.log`.
 
 The table is a complete first-terminal-cause partition, not proof that removing that cause will verify every affected function. Original stats-only logs can lack any terminal diagnostic; those rows remain explicitly no_diagnostic. Raw association records are retained under `/workspaces/verify-inputs/rung1-recorded/`. This step runs no whole-image export or NUMS measurement.
 
@@ -58,10 +60,33 @@ the retained pre-pool objects give one verified root and two later pointer
 rejections, rather than their former register-initialization errors. This
 confirms a mechanism; it is not a complete 5,669-function class result.
 
-The first full class replay cannot complete: retained compiled.o files
+The first full class replay did not complete: retained compiled.o files
 precede the production constant-pool re-emission, and the new native image
 does not supply their old private extern names. No such load failure is
 classified native or credited as a verifier rejection. Restore the selected
 lowered LLVM from the retained archive, run the existing shared census and
 prepare_image_inputs path, then repeat export. The three-root packaging
 control has completed a fresh KVM export through that path.
+
+
+## Matched version-transition replay
+
+The later Native49 image has matching prepared compiler inputs already retained
+by the NUMS lane. A physical copy of the 5,488 register-class root inputs and
+constant pools is owned here under `/workspaces/verify-inputs/matched-register/`.
+No shared owner inputs were edited. Existing source-identity tooling maps all
+5,488 C roots by normalized source file, source function and compilation unit;
+199 declaration lines moved and three verifier-internal helper prototypes
+changed. This is a version-transition replay, not an isolated same-image causal
+comparison or a replacement of the old six numbers. New compiler-created helper
+rows require their actual exported identities; a verified root cannot by itself
+credit an absent helper.
+
+The first 2,048-root batch of `matched-register-2048` reached the existing
+1,200-second guest timeout without a completion marker. It produced no
+manifest and receives no verified credit. A previous 4,096-MiB attempt was
+interrupted after an incorrect inference from quiet serial output. Read-only
+QMP evidence actually showed a vCPU formatting kernel logs; the interruption
+cannot establish a boot fault or a memory-size A/B result. The current export
+continues its remaining batches. The one-root 2,048-MiB control completed, which
+establishes only that control's load path.

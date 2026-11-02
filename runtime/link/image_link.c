@@ -29,9 +29,8 @@ struct object {
  struct bpf_object *bpf;
  struct frame *frames;
  size_t nframes;
- struct entry *loading;
+ struct entry *loading, *diagnostic;
  char *log;
- uint32_t log_size;
  int load_error;
  int native_error;
  char *native_rejection;
@@ -48,6 +47,7 @@ struct entry {
  bool fd_owned;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
  int verified_error;
+ unsigned rejection_log_level;
  char *rejection, *verification;
  uint32_t target_id;
  uint32_t program_id;
@@ -59,7 +59,7 @@ static struct entry *entries;
 static size_t count;
 static int source_fd;
 static bool keep_native_components;
-static unsigned verifier_log_level = 4;
+static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
 struct image_table {
@@ -386,10 +386,10 @@ static int load_object_attempt(struct object *object)
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
   if (entry->automatic) {
-   bpf_program__set_log_buf(program, object->log, object->log_size);
+   bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
-   bpf_program__set_log_level(program, verifier_log_level);
+   bpf_program__set_log_level(program, object->diagnostic == entry ? rejection_log_level : 4);
   }
   if (bpf_program__type(program) == BPF_PROG_TYPE_TRACING &&
       bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
@@ -449,6 +449,7 @@ static int load_object_attempt(struct object *object)
   entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
   if (entry != loaded) {
    entry->verified_error = loaded->verified_error;
+   entry->rejection_log_level = loaded->rejection_log_level;
    free(entry->rejection);free(entry->verification);
    entry->rejection = loaded->rejection ? strdup(loaded->rejection) : NULL;
    entry->verification = loaded->verification ? strdup(loaded->verification) : NULL;
@@ -493,23 +494,12 @@ static int load_object(struct object *object)
    rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
  if (rc) return rc;
- object->log_size = 4U * 1024U * 1024U;
- object->log = calloc(1, object->log_size);
+ object->log = calloc(1, 4U * 1024U * 1024U);
  if (!object->log) return -ENOMEM;
  for (;;) {
   object->load_error = 0;
   rc = load_object_attempt(object);
   struct entry *failed = object->loading;
-  /* A diagnostic buffer shortage is not a verifier rejection. Match
-   * libbpf's ordinary growing-log retry before deciding the program tier. */
-  if (rc == -ENOSPC && failed && failed->automatic &&
-      object->log_size <= UINT_MAX / 2) {
-   char *grown = realloc(object->log, object->log_size * 2U);
-   if (!grown) {rc = -ENOMEM;break;}
-   object->log = grown;object->log_size *= 2U;
-   bpf_object__close(object->bpf);object->bpf = NULL;
-   continue;
-  }
   if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
    break;
   /* A failed automatic program-load attempt receives the privileged retry.
@@ -517,8 +507,26 @@ static int load_object(struct object *object)
    * failures. Preserve the real first error; the trusted loader/JIT decides
    * whether the same compiled program can load without the safety proof. */
   failed->verified_error = rc;
+  failed->rejection_log_level = 4;
   failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
+  if (rejection_log_level != 4) {
+   /* The first load owns the tier verdict. A second normal load records
+    * only this rejected entry's rotating instruction tail; even ENOSPC
+    * here cannot turn a successful proof into a trusted program. */
+   bpf_object__close(object->bpf);object->bpf = NULL;
+   object->diagnostic = failed;
+   int diagnostic_rc = load_object_attempt(object);
+   object->diagnostic = NULL;
+   object->native_error = 0;
+   if (diagnostic_rc && object->loading == failed && *object->log) {
+    char *detail = strdup(object->log);
+    if (detail) {
+     free(failed->rejection);failed->rejection = detail;
+     failed->rejection_log_level = rejection_log_level;
+    }
+   }
+  }
   fprintf(stderr, "verified rejection\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
   failed->tier = BPF_PROG_TIER_TRUSTED;
   bpf_object__close(object->bpf);object->bpf = NULL;

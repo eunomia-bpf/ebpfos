@@ -319,7 +319,7 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         if name in ('units_log_growth', 'units_log_rejection'):
             body = 'unsigned long v=0; asm volatile(".rept 140000\\n%0 += 1\\n.endr" : "+r"(v)); return v;'
         if name == 'units_log_rejection':
-            body = body.replace('.rept 140000', '.rept 10000').replace('return v;', 'return *(volatile int *)(long)42;')
+            body = body.replace('return v;', 'return *(volatile int *)(long)42;')
         source.write_text(f'__attribute__((section("syscall"))) int {name}(void *ctx) {{{body}}}\n'
                           'char LICENSE[] __attribute__((section("license"))) = "GPL";\n')
         subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section','-c',source,'-o',obj],check=True)
@@ -354,7 +354,8 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     rejected = next(r for r in loads if r['function'] == 'units_second')
     long_rejection = next(r for r in loads if r['function'] == 'units_log_rejection')
     assert len(long_rejection['rejection']) > 128*1024
-    assert verifier_failure(long_rejection['rejection'])[1] >= 10000
+    assert int(long_rejection['verified_error']) == -13
+    assert verifier_failure(long_rejection['rejection'])[1] >= 140000
     assert rejected['function'] == 'units_second' and rejected['verifier_log_level'] == '5'
     cause, instruction = verifier_failure(rejected['rejection'])
     assert 'invalid mem access' in cause and instruction is not None
