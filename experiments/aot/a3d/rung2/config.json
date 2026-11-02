@@ -130,7 +130,7 @@
     "owner_pid": 1310061,
     "command": "results/rung2-network/current-v6/native-storage/transitive/full-preparation-command.json",
     "log": "results/rung2-network/current-v6/native-storage/transitive/full-preparation.log",
-    "status": "Transitive-storage refresh active using qualified packager; retained Source reused. Restore unchanged binding originals before next binding."
+    "status": "Complete: exit0 in 2461.610443s."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
@@ -138,8 +138,8 @@
     "native_symbols": "results/rung2-network/current-v6/private-imports/native-symbols.txt",
     "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
   },
-  "source_retention": "results/rung2-network/current-v6/native-storage/source-retention.json",
-  "binding_retention": "results/rung2-network/current-v6/native-storage/binding-retention.json",
+  "source_retention": "results/rung2-network/current-v6/native-storage/transitive/source-retention.json",
+  "binding_retention": "results/rung2-network/current-v6/native-storage/transitive/binding-retirement.json",
   "previous_image_continuation": {
     "owner": "IMAGE",
     "pid": 2294702,
@@ -152,11 +152,11 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": 1310061,
-    "command": "results/rung2-network/current-v6/native-storage/transitive/full-preparation-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/transitive/full-preparation.log",
-    "status": "Transitive-storage refresh active using qualified packager; retained Source reused. Restore unchanged binding originals before next binding.",
+    "owner_pid": 1358256,
+    "command": "results/rung2-network/current-v6/native-storage/transitive/binding-export-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/transitive/binding-export.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
-    "raw": "results/rung2-network/current-v6/function-check"
+    "raw": "results/rung2-network/current-v6/function-check",
+    "status": "Complete transitive preparation reused; existing IR-based binding active, then fresh8192MiB KVM export."
   }
 }

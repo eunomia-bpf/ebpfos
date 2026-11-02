@@ -46,3 +46,4 @@ RUNG2 address-significant readonly storage KVM,pass: actual arch_prepare_bpf_tra
 RUNG2 same failed batch memory control,pass: 8192MiB guest after confirmed 4096MiB OOM; exact same batch inputs,results/rung2-network/current-v6/native-storage/transitive/memory-8g/export-status.json
 RUNG2 complete default-memory export,fail: transitive mutable/readonly storage copies and 4096MiB guest OOM; repairs qualified separately,results/rung2-network/current-v6/native-storage/export-status.json
 RUNG2 actual verifier caller storage repair,pass: check_helper_call and do_check_insn Native42 KVM export,results/rung2-network/current-v6/native-storage/transitive/verifier/export-status.json
+RUNG2 complete transitive-storage preparation,pass: exit0 in 2461.610443s; existing full binding then fresh KVM export active,results/rung2-network/current-v6/native-storage/transitive/preparation-status.json
