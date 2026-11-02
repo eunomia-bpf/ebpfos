@@ -273,6 +273,16 @@ inline bool samePointerStorage(const J::Object *a,const J::Object *b) {
   a->getString("unqualified") && a->getString("unqualified")==b->getString("unqualified") &&
   a->getInteger("address_space")==b->getInteger("address_space") && a->getString("record_source")==b->getString("record_source");
 }
+// The one stable-typed-pointer-return rule: a call result or returned value
+// keeps the expected pointer type and one nonempty resource identity, and
+// every occurrence of it must be that same relation.
+inline bool stablePointerRelation(const J::Object *expected,J::Value &bound,
+  const std::string &unit,J::Value &candidate) {
+ auto *value=bound.getAsObject();
+ if(!samePointerStorage(expected,value?value->getObject("type"):nullptr) ||
+    resourceIdentity(bound,unit).empty() || (candidate.kind()!=J::Value::Null && candidate!=bound))return false;
+ candidate=std::move(bound);return true;
+}
 inline bool sameMemoryStorage(const J::Object *a,const J::Object *b) {
  return sameScalarStorage(pointedScalar(a),pointedScalar(b)) || samePointerStorage(pointedPointer(a),pointedPointer(b));
 }
@@ -459,10 +469,8 @@ class SourceResources {
       if(targets.size()!=1 || !arguments || !pointerReturns.count(targets[0])){valid=false;break;}
       J::Array actuals;
       for(auto &v:*arguments)actuals.push_back(scopedResource(bindResource(v,nullptr,&bindings),functions[owner].unit));
-      auto bound=bindResource(pointerReturns.at(targets[0]),actuals);auto *value=bound.getAsObject();
-      if(!samePointerStorage(result->getObject("type"),value?value->getObject("type"):nullptr) ||
-         resourceIdentity(bound,functions[owner].unit).empty() || (candidate.kind()!=J::Value::Null && candidate!=bound)) {valid=false;break;}
-      candidate=std::move(bound);
+      auto bound=bindResource(pointerReturns.at(targets[0]),actuals);
+      if(!stablePointerRelation(result->getObject("type"),bound,functions[owner].unit,candidate)) {valid=false;break;}
      }
      if(valid && candidate.kind()!=J::Value::Null) {
       bindings.results.emplace(id,J::Value(candidate));callResults[owner].emplace(id,std::move(candidate));changed=true;
@@ -481,10 +489,9 @@ class SourceResources {
      auto *b=found->second;bool returned=false;
      if(auto *events=b->getArray("events"))for(auto &v:*events)if(auto *e=v.getAsObject();e && e->getString("operation")=="return") {
       auto *expression=e->get("value");if(!expression){valid=false;break;}
-      auto bound=scopedResource(bindResource(*expression,nullptr,&bindings),functions[owner].unit);auto *value=bound.getAsObject();
-      if(!samePointerStorage(type,value?value->getObject("type"):nullptr) ||
-         resourceIdentity(bound,functions[owner].unit).empty() || (candidate.kind()!=J::Value::Null && candidate!=bound)) {valid=false;break;}
-      returned=true;candidate=std::move(bound);
+      auto bound=scopedResource(bindResource(*expression,nullptr,&bindings),functions[owner].unit);
+      if(!stablePointerRelation(type,bound,functions[owner].unit,candidate)){valid=false;break;}
+      returned=true;
      }
      if(!valid || returned)continue;
      auto *edges=b->getArray("successors");if(!edges || edges->empty()){valid=false;break;}
