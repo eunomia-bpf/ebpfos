@@ -21,3 +21,5 @@ checkpoint recovery focused KVM,pass: actual retained Source load/export after f
 same-profile cache recovery,intentionally interrupted for qualified extractor handover; not new OOM/native refusal; prior completed units retained,results/rung2-network/current-v6/global-types-profile-switch/cancellation.json
 qualified global-type full Source recovery,pass: exit0 in3073.164321s; complete=true; no full A/B verdict,results/rung2-network/current-v6/function-check/compile-02-network/0-status.json
 RUNG2 retained-work recovery units,pass: existing recipe and checkpoint resume controls,results/rung2-network/current-v6/rung2-resume-unit.log
+RUNG2 full Source packaging,pass: production preparation exit0 in779.791033s; no KVM verdict,results/rung2-network/current-v6/function-check/compile-02-network/1-status.json
+RUNG2 target-ID extraction,pass: exit0 in0.074648s,results/rung2-network/current-v6/function-check/compile-02-network/2-status.json
