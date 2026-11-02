@@ -31,8 +31,10 @@ RUNG2 production cold warm export cache KVM,pass,results/rung2-network/current-v
 RUNG2 private import host controls,pass,results/rung2-network/current-v6/private-imports/host.log
 RUNG2 actual private callee Source KVM,pass: load and export; no full rung verdict,results/rung2-network/current-v6/private-imports/kvm/timing.json
 RUNG2 stale binding refresh regression,fails before repair; passes after repair,results/rung2-network/current-v6/private-imports/stale-bind-after.log
-RUNG2 complete generic private import preparation,pass: exit0 in2408.109397s; full A/B still pending,results/rung2-network/current-v6/function-check/compile-02-network/1-status.json
-RUNG2 refreshed complete binding,pass: exit0 in1300.409057s,results/rung2-network/current-v6/function-check/compile-02-network/3-status.json
+RUNG2 complete generic private import preparation,pass: exit0 in2408.109397s; full A/B still pending,results/rung2-network/current-v6/function-check/compile-02-network/1-previous-001/1-status.json
+RUNG2 refreshed complete binding,pass: exit0 in1300.409057s,results/rung2-network/current-v6/function-check/compile-02-network/3-before-native-storage/3-status.json
 RUNG2 native storage composer regression,fails before repair; passes after with native-global execution,results/rung2-network/current-v6/native-storage/final-host.log
 RUNG2 actual do_copy storage repair KVM,pass: Native42 load and export; body not invoked,results/rung2-network/current-v6/native-storage/kvm/timing.json
 RUNG2 prior full export cancellation,intentional after native-storage packaging failure and guest OOM; not an A/B pass,results/rung2-network/current-v6/native-storage/cancellation.json
+RUNG2 same failed batch at census default4GiB,no OOM observed; fails later on copied init_mm initializer; not full pass,results/rung2-network/current-v6/native-storage/memory-census-default/status.json
+RUNG2 actual compound global repair KVM,pass: Native42 vmemmap_p4d_populate load/export with same generic storage fix,results/rung2-network/current-v6/native-storage/compound-global/kvm/timing.json

@@ -47,7 +47,7 @@
   ],
   "rung": "02-network",
   "owner": "RUNG2",
-  "scope": "Retained Source recovery complete. Native42 private-callee and table-entry repairs pass focused KVM load/export. Complete generic import refresh, binding and KVM export remain active; full B then A still pending.",
+  "scope": "Source recovery complete. Generic private-callee/native-storage fixes pass focused KVM controls. Complete repaired refresh and B then A remain pending.",
   "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
   "fragments": [
     "configs/busybox-minimal.config",
@@ -137,10 +137,10 @@
   },
   "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
   "full_preparation": {
-    "owner_pid": 354106,
-    "command": "results/rung2-network/current-v6/private-imports/full-command.json",
-    "log": "results/rung2-network/current-v6/private-imports/full.log",
-    "status": "preparation exit0; binding and export active"
+    "owner_pid": 596168,
+    "command": "results/rung2-network/current-v6/native-storage/full-command.json",
+    "log": "results/rung2-network/current-v6/native-storage/full.log",
+    "status": "Full native-storage refresh and re-emission active; then binding and default-memory export."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
