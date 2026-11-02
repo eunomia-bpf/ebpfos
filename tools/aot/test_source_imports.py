@@ -92,7 +92,7 @@ def test_native_import_debug_name_matches_elf(tmp_path, symbol, target, recorded
     name = re.search(r'@([\w.]+)\(', declaration).group(1)
     assert f'!DISubprogram(name: "{name}", linkageName: "{name}"' in text
     assert f'!"ksym:name:{target}"' in text
-    assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
+    assert re.search(r'@__ebpfos_native_address[^ ]* = external', text)
     assert f'call i64 @{name}(' in text
     subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', packaged, '-o', obj], check=True)
     names = subprocess.check_output([build('../aot/native_functions.c'), obj], text=True).splitlines()
@@ -257,7 +257,7 @@ define internal void @private_helper() {
                         *(['--native-entry', '.text'] if native_entry else []),
                         source, 'root', packaged], check=True)
         text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
-        assert re.search(r'@__ebpfos_native_address(?:[._]\d+)? = external', text)
+        assert re.search(r'@__ebpfos_native_address[^ ]* = external', text)
         assert '!"ksym:name:assembly_target"' in text
         assert 'declare void @assembly_target(' not in text
         assert ('!"ksym:name:root"' in text) == native_entry
@@ -522,4 +522,41 @@ define fastcc i64 @helper(i64 %x) {
     main.write_text('unsigned long slot=19; extern unsigned long root(unsigned long); '
                     'int main(void){return root(7)!=26 || slot!='+('19' if readonly else '7')+';}')
     subprocess.run(['clang-18', main, output, '-o', tmp_path/'check'], check=True)
+    subprocess.run([tmp_path/'check'], check=True)
+
+@pytest.mark.parametrize("right_target", ["native_right", "native_left"])
+def test_composed_native_function_addresses_keep_distinct_identities(tmp_path, right_target):
+    tool = build('../aot/census_unit.cpp')
+    providers = {}
+    for name in ('left', 'right'):
+        target = 'native_left' if name == 'left' else right_target
+        source, packaged = tmp_path/(name+'.ll'), tmp_path/(name+'.bc')
+        source.write_text(chr(10).join(['target triple = "bpf"',
+            'declare void @'+target+'()',
+            'define ptr @'+name+'() { ret ptr @'+target+' }', '']))
+        subprocess.run([tool, source, name, packaged], check=True)
+        providers[name] = str(packaged)
+    paths = tmp_path/'providers.json'
+    paths.write_text(json.dumps(providers))
+    native = tmp_path/'native.txt'
+    native.write_text('')
+    source, output = tmp_path/'root.ll', tmp_path/'root.bc'
+    source.write_text(chr(10).join(['target triple = "bpf"',
+        'declare ptr @left()', 'declare ptr @right()', 'define i32 @root() {',
+        ' %a = call ptr @left()', ' %b = call ptr @right()',
+        ' %same = icmp eq ptr %a, %b', ' %r = zext i1 %same to i32',
+        ' ret i32 %r', '}', '']))
+    subprocess.run([tool, '--imports', paths, native, source, 'root', output],
+                   check=True)
+    text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
+    symbols = re.findall(r'^@([^ ]+) = external global i8, section ".ksyms"', text, re.M)
+    # Bind distinct native address relocations, then execute the composed body.
+    main = tmp_path/'main.c'
+    main.write_text(chr(10).join(
+        ['extern int root(void); int main(void) { return root() != '+
+         str(int(right_target == 'native_left'))+'; }']+
+        ['char address'+str(i)+' __asm__("'+symbol+'");'
+         for i, symbol in enumerate(symbols)]+['']))
+    subprocess.run(['clang-18', '-Wno-override-module', main, output,
+                    '-o', tmp_path/'check'], check=True)
     subprocess.run([tmp_path/'check'], check=True)

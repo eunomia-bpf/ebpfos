@@ -51,3 +51,4 @@ RUNG2 complete transitive-storage binding,pass: exit0 in1792.361025s; fresh8192M
 RUNG2 repaired complete KVM export,pass: exit0 in5398.179153s; final manifest published,results/rung2-network/current-v6/native-storage/transitive/complete-export-status.json
 RUNG2 B first full AOT boot,fail: link0; AOT43 early queued_spin_lock_slowpath fault then panic; Native42 workloads complete,results/rung2-network/current-v6/function-check/B-status.json
 RUNG2 A complete compile and load,pass: exact-command resume of successful complete Source/preparation/binding/KVM export,results/rung2-network/current-v6/function-check/A-status.json
+RUNG2 composed native callback identity,host regression fails before; distinct and identical native target controls pass after; full repaired B pending,results/rung2-network/current-v6/function-address/identity-controls.log

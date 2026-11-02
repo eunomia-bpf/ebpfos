@@ -8,6 +8,7 @@
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/Module.h"
 #include "llvm/Object/ELFObjectFile.h"
@@ -43,7 +44,6 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
   using namespace llvm;
   DIBuilder debug(module,true);auto *file=debug.createFile("native-function-addresses","/");
   DICompileUnit *unit=nullptr;
-  unsigned long long ordinal=0;
   for (Function &function:module) {
     bool nativeDefinition=llvm::is_contained(nativeDefinitions,&function);
     if (function.isIntrinsic() || (!function.isDeclaration() &&
@@ -61,15 +61,17 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     if (!any_of(spellings,[&](GlobalValue *spelling) {
           return any_of(spelling->uses(),isAddress);
         })) continue;
-    std::string name;
-    do { name="__ebpfos_native_address_"+std::to_string(ordinal++); }
-    while (module.getNamedValue(name));
+    StringRef target=nativeDefinition?function.getName():ebpfos::nativeImportTarget(function);
+    // Independently packaged providers share LLVM's external symbol namespace.
+    // Preserve the actual address identity when those providers are composed.
+    // Hex spelling is injective and cannot overlap LLVM's numeric suffixes.
+    std::string name="__ebpfos_native_address_"+toHex(target);
     auto *global=new GlobalVariable(module,Type::getInt8Ty(module.getContext()),false,
         function.hasExternalWeakLinkage() ? GlobalValue::ExternalWeakLinkage :
-        GlobalValue::ExternalLinkage,nullptr,"__ebpfos_native_address");
+        GlobalValue::ExternalLinkage,nullptr,name);
     global->setSection(".ksyms");global->setAlignment(Align(1));
     describeNativeSymbolAddress(*global,debug,unit,file,"native function address",
-        nativeDefinition?function.getName():ebpfos::nativeImportTarget(function));
+        target);
     // LLVM constants are uniqued: rebuild their users through Value's API
     // rather than mutating cached operand Uses and corrupting the constant
     // table (including nested expressions shared with debug metadata).
