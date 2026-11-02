@@ -197,3 +197,37 @@ is preserved by the normalized declaration join, but source/runtime versions
 changed and three verifier-internal helper prototypes changed; this is not
 isolated causal credit for a single patch. No all-image verified share or
 NUMS number is inferred from the class result.
+
+
+## Complete context-class replay
+
+All **1,918 roots / 1,957 original function rows** have completed fresh cold
+loads and identity-matched exports. Function rows move from **0 verified /
+1,957 trusted** to **191 verified / 1,766 trusted**. Root programs move from
+0 / 1,918 to **185 verified / 1,733 trusted**. There are no native transfers,
+unmatched rows or pending roots. Thirty complete guests supply the receipts;
+the final parser recollects their actual outputs without another boot.
+[context-transitions.csv](context-transitions.csv) records every successor
+class. Pointer provenance (731) and native-call contracts (595) dominate;
+15 original rows still reject for program context.
+
+| Original class | Original function rows | Before verified | After verified | After trusted | Native or unmatched |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| register_initialization | 5,669 | 0 | 841 | 4,828 | 0 |
+| program_context | 1,957 | 0 | 191 | 1,766 | 0 |
+
+The two disjoint original classes account for **1,032 newly verified function
+identities** in this version-transition replay. This does not update an
+all-image count: original verified functions, other trusted classes, aliases
+and source/runtime changes outside these cohorts have not been remeasured.
+The NUMS lane retains ownership of the six image numbers. The typed-store
+rule and tier decision are unchanged, and no function-specific rule or
+annotation was introduced to obtain these counts.
+
+The remaining generic work is native memory/effect contract derivation and
+pointer/range reasoning. Across these two replayed cohorts, 2,451 remaining
+function rows reject for native-call contracts and 2,255 for pointer provenance.
+Native x86 sequences and variadic ABI failures remain trusted until their
+semantics/contracts are actually proved. No class is removed by relabeling
+functions native. Raw context joins and receipts are named in config.json;
+all successful class inputs remain owned under verify-inputs.

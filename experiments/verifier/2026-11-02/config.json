@@ -43,6 +43,17 @@
         "results/verify-2026-11-02/matched-register-retry64/batch-*"
       ],
       "status": "complete"
+    },
+    "program_context": {
+      "inputs": "/workspaces/verify-inputs/matched-context/",
+      "root_count": 1918,
+      "function_count": 1957,
+      "raw_transitions": "results/verify-2026-11-02/program_context-transitions.csv.gz",
+      "receipts": "results/verify-2026-11-02/program_context-transitions.json",
+      "runs": [
+        "results/verify-2026-11-02/matched-context-64/batch-*"
+      ],
+      "status": "complete"
     }
   }
 }
