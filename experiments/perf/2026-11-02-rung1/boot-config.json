@@ -1,0 +1,32 @@
+{
+  "workloads": [
+    {
+      "name": "prompt",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox printf '/bin/busybox cat /proc/uptime > /output/boot-first-prompt.uptime\\nexit\\n' | /bin/busybox sh -i > /output/prompt.transcript 2>&1; echo prompt-ok"
+      ]
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 5,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux"
+}

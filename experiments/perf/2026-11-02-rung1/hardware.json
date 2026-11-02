@@ -1,0 +1,12 @@
+{
+  "observed_utc": "2026-11-02T03:48:39Z",
+  "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
+  "cpu": "AMD EPYC 7R12",
+  "visible_cpus": 16,
+  "pcid": false,
+  "invpcid": false,
+  "parent_commit": "907c6aeb26a7f599f7c88a8b159a74f6c31d748a",
+  "kernel_commit_recorded": "2145f9d7f175faab45921609747a2d2a9bf5f246",
+  "kernel_identity": "Native49/AOT51 retained matching cohort with shared drafts; not a clean source snapshot",
+  "host_boot_id_after_baseline": "c0563a71-0de8-48b4-ac17-c576bc815757"
+}
