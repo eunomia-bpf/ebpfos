@@ -2,7 +2,7 @@
 
 ## Question
 
-Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. The subsequent full export failed; the generic transitive-storage repair and 8192 MiB resource recovery pass actual KVM controls. Complete repaired preparation exits0 in 2461.610443 seconds. RUNG2 owner1358256 now binds and then exports at8192MiB. B and A remain pending; historical and focused controls below do not substitute for full-rung acceptance.
+Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. The subsequent full export failed; the generic transitive-storage repair and 8192 MiB resource recovery pass actual KVM controls. Complete repaired preparation exits0 in 2461.610443 seconds. Full repaired binding exits0 in1792.361025 seconds; RUNG2 owner1358256 now runs the fresh complete8192MiB Native42 KVM export. B and A remain pending; historical and focused controls below do not substitute for full-rung acceptance.
 
 ## Setup
 
@@ -74,6 +74,8 @@ Later export diagnostics separate another storage case from resource exhaustion.
 The complete default-memory export exits 1 in 5175.245481 seconds. Its remaining diagnostics include another guest OOM and readonly table-copy ENOENT in check_helper_call/do_check_insn; both actual composite bodies pass Native42 KVM after the same generic storage repair, at native-storage/transitive/verifier/. Original Source restoration exits 0 in 220.578912 seconds. Owner1310061 now refreshes the complete preparation with the qualified packager, retaining unchanged codegen outputs. Before binding, archived unbound originals must be restored only where the current object was not re-emitted; the final export uses a fresh run directory and the demonstrated 8192 MiB setting.
 
 The complete transitive-storage preparation exits0 in 2461.610443 seconds. An attempted restoration of historical unbound copies finds a missing archive member (0_1310/compiled.o). Inspection of the current binding implementation and its recorded backend command establishes that this path always re-emits retained load.bc with target bindings and pool namespace; it does not consume compiled.o bytes, and the caller recreates that path when absent. The earlier restore prerequisite was unnecessary for this implementation. The diagnostic remains in native-storage/transitive/binding-restore-status.json. Owner1358256 continues the existing full binding and fresh8GiB export. Superseded binding copies can be retired after their bound object is complete while retaining source IR and the qualified compiler.
+
+Full repaired binding exits0 in1792.361025 seconds, using retained LLVM with the qualified backend. Its stable receipt is native-storage/transitive/binding-status.json. The fresh verification-kvm-transitive-storage export is now active at8192MiB; full A/B remains pending.
 
 ## Results
 

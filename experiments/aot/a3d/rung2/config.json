@@ -157,6 +157,6 @@
     "log": "results/rung2-network/current-v6/native-storage/transitive/binding-export.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
     "raw": "results/rung2-network/current-v6/function-check",
-    "status": "Complete transitive preparation reused; existing IR-based binding active, then fresh8192MiB KVM export."
+    "status": "Full repaired binding exits0 in1792.361025s; fresh complete8192MiB Native42 KVM export active."
   }
 }
