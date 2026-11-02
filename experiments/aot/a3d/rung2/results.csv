@@ -19,3 +19,5 @@ current A/B recipe host integration,pass: existing compile-to-load recipe unit; 
 current Source first attempt,resource interruption: extractor SIGKILL9; source1/A1 after3342.950786s; no prep/load/export/B,results/rung2-network/current-v6/source-oom-failure/A-status.json
 checkpoint recovery focused KVM,pass: actual retained Source load/export after failed-host-step retry; body not invoked; fullA/B2 incomplete,results/rung2-network/current-v6/recovery-kvm/status.json
 same-profile cache recovery,intentionally interrupted for qualified extractor handover; not new OOM/native refusal; prior completed units retained,results/rung2-network/current-v6/global-types-profile-switch/cancellation.json
+qualified global-type full Source recovery,pass: exit0 in3073.164321s; complete=true; no full A/B verdict,results/rung2-network/current-v6/function-check/compile-02-network/0-status.json
+RUNG2 retained-work recovery units,pass: existing recipe and checkpoint resume controls,results/rung2-network/current-v6/rung2-resume-unit.log
