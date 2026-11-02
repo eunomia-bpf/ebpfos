@@ -1,0 +1,13 @@
+{
+  "inputs": "/workspaces/perf-inputs/2026-11-02-rung1/view",
+  "source": "/workspaces/ptview-pcid-inputs",
+  "kernel_commit": "f49e4002861a9e364005abf5bbb3a8ec94350035",
+  "cpu": "host",
+  "pti": [
+    "on",
+    "off"
+  ],
+  "recipe": "tools.eval.ptview_pcid",
+  "raw": "results/perf-2026-11-02-rung1/view-pti-{on,off}",
+  "scope": "Separate retained L8b prototype, not rung1 AOT. Existing runner adds mitigations=off; record as a recipe limitation. No new tuning or implementation."
+}

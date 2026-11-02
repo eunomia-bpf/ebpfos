@@ -8,5 +8,6 @@
   "parent_commit": "907c6aeb26a7f599f7c88a8b159a74f6c31d748a",
   "kernel_commit_recorded": "2145f9d7f175faab45921609747a2d2a9bf5f246",
   "kernel_identity": "Native49/AOT51 retained matching cohort with shared drafts; not a clean source snapshot",
-  "host_boot_id_after_baseline": "c0563a71-0de8-48b4-ac17-c576bc815757"
+  "host_boot_id_after_baseline": "c0563a71-0de8-48b4-ac17-c576bc815757",
+  "host_boot_id_after_all_runs": "c0563a71-0de8-48b4-ac17-c576bc815757"
 }
