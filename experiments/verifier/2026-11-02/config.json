@@ -23,5 +23,26 @@
   },
   "trusted_classification_rows": 20585,
   "fresh_diagnostics": "results/verify-2026-11-02/",
-  "inputs": "/workspaces/verify-inputs"
+  "inputs": "/workspaces/verify-inputs",
+  "class_replays": {
+    "comparison": "Version transition using existing generic C-entry mechanism; not an isolated same-image A/B and not a whole-image NUMS result.",
+    "fresh_kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "fresh_native": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/native.o",
+    "fresh_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+    "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+    "source_identity_map": "/workspaces/verify-inputs/source-identities/all-mapping.json",
+    "register_initialization": {
+      "inputs": "/workspaces/verify-inputs/matched-register/",
+      "root_count": 5488,
+      "function_count": 5669,
+      "raw_transitions": "results/verify-2026-11-02/register_initialization-transitions.csv.gz",
+      "receipts": "results/verify-2026-11-02/register_initialization-transitions.json",
+      "runs": [
+        "results/verify-2026-11-02/matched-register-2048/batch-001",
+        "results/verify-2026-11-02/matched-register-2048/batch-002",
+        "results/verify-2026-11-02/matched-register-retry64/batch-*"
+      ],
+      "status": "complete"
+    }
+  }
 }

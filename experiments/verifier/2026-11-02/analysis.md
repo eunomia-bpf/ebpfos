@@ -42,12 +42,12 @@ Earlier recorded controls tested buffer growth and a 10,000-instruction rejected
 
 The table is a complete first-terminal-cause partition, not proof that removing that cause will verify every affected function. Original stats-only logs can lack any terminal diagnostic; those rows remain explicitly no_diagnostic. Raw association records are retained under `/workspaces/verify-inputs/rung1-recorded/`. This step runs no whole-image export or NUMS measurement.
 
-## Next mechanism
+## Entry mechanism
 
-Take register_initialization first. A focused level-5 replay shows the old image entering ordinary C functions with R1=ctx and uninitialized later arguments. Main already contains the generic native C-entry contract implementation; validate it in a kernel built with the original rung-1 configuration before claiming a gain. Native byte sequences remain trusted until their actual semantics are proved; do not remove that class by weakening verification.
+The register_initialization class comes first. A focused level-5 replay shows the old image entering ordinary C functions with R1=ctx and uninitialized later arguments. Main already contains the generic native C-entry contract implementation; The original-config build and matched version-transition controls below distinguish mechanism evidence from an isolated causal estimate. Native byte sequences remain trusted until their actual semantics are proved; do not remove that class by weakening verification.
 
 
-## Class replay in progress
+## Earlier replay attempts
 
 The baseline here is the operator's exact old artifact path, not the later
 Native49/AOT51 cohort retained under VERIFIER-inputs. No newer cohort replaces
@@ -63,9 +63,7 @@ confirms a mechanism; it is not a complete 5,669-function class result.
 The first full class replay did not complete: retained compiled.o files
 precede the production constant-pool re-emission, and the new native image
 does not supply their old private extern names. No such load failure is
-classified native or credited as a verifier rejection. Restore the selected
-lowered LLVM from the retained archive, run the existing shared census and
-prepare_image_inputs path, then repeat export. The three-root packaging
+classified native or credited as a verifier rejection. The selected lowered LLVM was restored from the retained archive through the existing shared census and prepare_image_inputs path. These attempts remain historical; the completed matched replay below supplies the final class result. The three-root packaging
 control has completed a fresh KVM export through that path.
 
 
@@ -87,8 +85,7 @@ The first 2,048-root batch of `matched-register-2048` reached the existing
 manifest and receives no verified credit. A previous 4,096-MiB attempt was
 interrupted after an incorrect inference from quiet serial output. Read-only
 QMP evidence actually showed a vCPU formatting kernel logs; the interruption
-cannot establish a boot fault or a memory-size A/B result. The current export
-continues its remaining batches. The one-root 2,048-MiB control completed, which
+cannot establish a boot fault or a memory-size A/B result. The remaining large batches completed; the first batch was replayed through the same existing census exporter in 64-root groups and also completed. The one-root 2,048-MiB control completed, which
 establishes only that control's load path.
 
 
@@ -110,8 +107,7 @@ The fresh KVM guest takes 13.22 seconds and yields all 64 load records and
 supply the generic C-entry repair; this lane adds no duplicate per-function
 rule or annotation. This version-transition result establishes a real
 movement within the largest class, but does not isolate the contribution
-of one prior kernel commit or estimate all 5,669 old function rows. Remaining
-whole-class results are pending. Detailed output is retained in
+of one prior kernel commit or estimate all 5,669 old function rows. The whole-class results below are now complete. Detailed output is retained in
 `results/verify-2026-11-02/matched-register-prefix64/` and
 `/workspaces/verify-inputs/matched-register/prefix64-export/`.
 
@@ -168,3 +164,36 @@ correction. Validation banners also cannot be rejection text, and a new body
 that fails before its first instruction cannot inherit the previous body's
 instruction index. The expanded 26 focused checks pass, and these cases were
 observed in actual class loads, without changing any load verdict.
+
+
+## Complete register-class replay
+
+All **5,488 roots / 5,669 original function rows** have now completed fresh
+loads and identity-matched exports. Function rows move from **0 verified /
+5,669 trusted** to **841 verified / 4,828 trusted**. Root programs independently
+move from 0 / 5,488 to **818 verified / 4,670 trusted**. There are no native
+transfers, unmatched rows or pending roots. Compiler-created helpers are
+credited only when their actual exported function appears under the matched
+owning root; no helper is credited merely because its root verified.
+
+[class-results.csv](class-results.csv) contains the before/after totals and
+[register-transitions.csv](register-transitions.csv) partitions the remaining
+rejections: 1,856 native-call-contract, 1,524 pointer-provenance and 701
+BTF-prototype rows are the largest successors. Five rows still reject for
+register initialization. Cause removal is therefore not confused with safety
+acceptance: only the 841 actual verified rows receive verified credit.
+
+The two successful original large guests cover 3,440 roots; 32 complete
+64-root guests cover the first 2,048 roots after its initial timeout. Every
+completed batch has loads, exported objects, a manifest, timing and command
+receipts. Recollection with the final parser uses those actual load outputs
+and performs no new load. The detailed join is retained at
+`results/verify-2026-11-02/register_initialization-transitions.csv.gz`; batch
+receipts are listed in the adjacent JSON and [config.json](config.json).
+
+This validates the existing generic entry-contract repair already present
+on main. This lane does not add a duplicate semantic rule. Source identity
+is preserved by the normalized declaration join, but source/runtime versions
+changed and three verifier-internal helper prototypes changed; this is not
+isolated causal credit for a single patch. No all-image verified share or
+NUMS number is inferred from the class result.
