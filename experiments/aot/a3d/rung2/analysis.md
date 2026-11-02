@@ -2,7 +2,7 @@
 
 ## Question
 
-The complete repaired network Source pipeline passes KVM export (5398.179153 seconds), and canonical A passes by resuming those exact successful receipts. Canonical B links the full AOT image successfully (170.055797 seconds), but AOT43 faults during early boot in queued_spin_lock_slowpath and later panics. Native42 completes its workloads. RUNG2 is diagnosing this real B failure; no matched AOT boot is claimed.
+The complete repaired network Source pipeline passes KVM export (5398.179153 seconds), and canonical A passes by resuming those exact successful receipts. Canonical B links the full AOT image successfully (170.055797 seconds), but AOT43 faults during early boot in queued_spin_lock_slowpath and later panics. Native42 completes its workloads. The callback-identity repair passes focused qualification and complete regenerated preparation. New binding/export/B/A is active; no repaired matched boot is claimed.
 
 ## Setup
 
@@ -82,6 +82,8 @@ The complete repaired export exits0 in5398.179153 seconds and publishes its fina
 The AOT43 fault is traced to a wrong callback, not the spinlock implementation: create_worker passes idle_worker_timeout where native Linux passes worker_thread. The exported relocation is already wrong. Independently packaged providers used the same external __ebpfos_native_address spelling for different targets, and LLVM composition merged them. The existing native-function-address producer now uses an injective encoding of the actual target in its compiler symbol. The execution regression fails before and passes after; same-target identity and existing source-import controls also pass. This is host qualification only. Original Source inputs are restored before regenerating standalone providers and the complete closure, because old merged composites have lost the distinction. Raw function-address/diagnosis.json and before/after logs retain the evidence.
 
 Standalone provider regeneration completes with exit0 in878.293725 seconds using the qualified callback-identity packager. Full composition continues from those clean providers and retained original Source. The refreshed actual workqueue_init_topology composite now passes worker_thread to kthread_create_on_node; before/after LLVM artifacts and its exact packaging command are retained under function-address/. The shared trusted-component producer also passes its focused constant-formal and optional-symbol controls. No new KVM or boot verdict is inferred from these host results.
+
+Complete callback-identity composition exits0 in2860.106418 seconds. Both regeneration phases used the original Source archive and the qualified packager. Temporary Source copies are retired with exact archive members recorded in function-address/source-retention.json, leaving the single build at38GiB before binding. Owner1620415 now runs existing binding, fresh verification-kvm-function-address export, then canonical B and A. New boot/acceptance receipts use function-check-function-address/, preserving the earlier full A and failed AOT43 boot.
 
 ## Results
 

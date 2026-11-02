@@ -47,7 +47,7 @@
   ],
   "rung": "02-network",
   "owner": "RUNG2",
-  "scope": "A passes complete repaired KVM export; B full link passes but AOT43 early boot faults. Diagnosis active.",
+  "scope": "Prior complete A passes; AOT43 B fails on callback collision. Repair247d244a39 passes focused host controls and full regenerated preparation; new binding/export/B/A active.",
   "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
   "fragments": [
     "configs/busybox-minimal.config",
@@ -127,10 +127,9 @@
   },
   "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
   "full_preparation": {
-    "owner_pid": 1310061,
-    "command": "results/rung2-network/current-v6/native-storage/transitive/full-preparation-command.json",
-    "log": "results/rung2-network/current-v6/native-storage/transitive/full-preparation.log",
-    "status": "Complete: exit0 in 2461.610443s."
+    "owner_pid": 1502229,
+    "command": "results/rung2-network/current-v6/function-address/full-preparation-command.json",
+    "status": "Complete: exit0 in2860.106418s; standalone provider regeneration separately passed."
   },
   "source_archive": "/workspaces/rung2-inputs/source-complete.tar.gz",
   "private_imports": {
@@ -138,8 +137,8 @@
     "native_symbols": "results/rung2-network/current-v6/private-imports/native-symbols.txt",
     "focused_kvm": "results/rung2-network/current-v6/private-imports/kvm/timing.json"
   },
-  "source_retention": "results/rung2-network/current-v6/native-storage/transitive/source-retention.json",
-  "binding_retention": "results/rung2-network/current-v6/native-storage/transitive/binding-retirement.json",
+  "source_retention": "results/rung2-network/current-v6/function-address/source-retention.json",
+  "binding_retention": "results/rung2-network/current-v6/function-address/binding-retirement.json",
   "previous_image_continuation": {
     "owner": "IMAGE",
     "pid": 2294702,
@@ -152,12 +151,12 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": 1502229,
-    "command": "results/rung2-network/current-v6/function-address/preparation-controller-command.json",
-    "log": "results/rung2-network/current-v6/function-address/preparation-controller.log",
+    "owner_pid": 1620415,
+    "command": "results/rung2-network/current-v6/function-address/acceptance-controller-command.json",
+    "log": "results/rung2-network/current-v6/function-address/acceptance-controller.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
-    "raw": "results/rung2-network/current-v6/function-check",
-    "status": "Callback identity repair247d244a39 passes focused host qualification. Original Source restored; standalone provider regeneration then full fresh composition running. Prior A pass and B43 failure are retained separately."
+    "raw": "results/rung2-network/current-v6/function-check-function-address",
+    "status": "Full callback-identity composition complete. Existing full binding then fresh KVM export then canonical B and A running. Earlier A pass and AOT43 boot failure remain historical."
   },
   "acceptance": {
     "A": "results/rung2-network/current-v6/function-check/A-status.json",

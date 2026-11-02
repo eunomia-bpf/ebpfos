@@ -54,3 +54,4 @@ RUNG2 A complete compile and load,pass: exact-command resume of successful compl
 RUNG2 composed native callback identity,host regression fails before; distinct and identical native target controls pass after; full repaired B pending,results/rung2-network/current-v6/function-address/identity-controls.log
 RUNG2 callback identity shared producer controls,pass: constant formal and optional native symbol behavior retained,results/rung2-network/current-v6/function-address/trusted-producer-controls.log
 RUNG2 original provider regeneration,pass: exit0 in878.293725s; complete composition still running,results/rung2-network/current-v6/function-address/base-preparation-status.json
+RUNG2 complete callback-identity composition,pass: exit0 in2860.106418s; binding/export/B/A continuation active,results/rung2-network/current-v6/function-address/full-preparation-status.json
