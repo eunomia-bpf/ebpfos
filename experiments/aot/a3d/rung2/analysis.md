@@ -2,7 +2,7 @@
 
 ## Question
 
-Do the network rung compiled bodies load in KVM (A), and does its complete AOT image boot and match native (B)? Source recovery is complete. The subsequent full export failed; the generic transitive-storage repair and 8192 MiB resource recovery pass actual KVM controls. Complete repaired preparation exits0 in 2461.610443 seconds. Full repaired binding exits0 in1792.361025 seconds; RUNG2 owner1358256 now runs the fresh complete8192MiB Native42 KVM export. B and A remain pending; historical and focused controls below do not substitute for full-rung acceptance.
+The complete repaired network Source pipeline passes KVM export (5398.179153 seconds), and canonical A passes by resuming those exact successful receipts. Canonical B links the full AOT image successfully (170.055797 seconds), but AOT43 faults during early boot in queued_spin_lock_slowpath and later panics. Native42 completes its workloads. RUNG2 is diagnosing this real B failure; no matched AOT boot is claimed.
 
 ## Setup
 
@@ -77,10 +77,14 @@ The complete transitive-storage preparation exits0 in 2461.610443 seconds. An at
 
 Full repaired binding exits0 in1792.361025 seconds, using retained LLVM with the qualified backend. Its stable receipt is native-storage/transitive/binding-status.json. The fresh verification-kvm-transitive-storage export is now active at8192MiB; full A/B remains pending.
 
+The complete repaired export exits0 in5398.179153 seconds and publishes its final manifest. B then exits1 in177.656136 seconds after successful full production link; the AOT43 early spinlock fault precedes guest completion. A subsequently exits0 in2.905983 seconds by reusing the successful Source/preparation/binding/KVM export commands. The first failed image is retained under results/rung2-network/current-v6/first-full-boot-inputs/. During receipt collection, two focused export receipts were accidentally overwritten; their exact original values and command were restored from the recorded session, independently checked against the retained readonly command, and the full receipts now use complete-export-* names. Raw native-storage/transitive/receipt-restoration.json records that correction.
+
 ## Results
 
 | Control | Result |
 | --- | --- |
+| Rung2 A: complete compiled bodies load in KVM | Pass; function-check/A-status.json resumes the complete successful export |
+| Rung2 B: complete AOT boots and matches native | Fail; full link passes, AOT43 early boot faults; function-check/B-status.json and boot-02-network/00-aot-serial.log.gz |
 | Qualified global-type Source recovery | Complete: exit 0; exact receipt at results/rung2-network/current-v6/function-check/compile-02-network/0-status.json |
 | Existing retained-work recovery tests | Pass; results/rung2-network/current-v6/rung2-resume-unit.log |
 | Earlier supplied network native boot | BusyBox and virtio-net/TCP work; Unix sockets missing |
@@ -93,11 +97,8 @@ Full repaired binding exits0 in1792.361025 seconds, using retained LLVM with the
 
 ## Limits
 
-Focused real kernel bodies have passed KVM loading/export after the generic repairs. Complete rung2 A/B remains pending; none of those controls substitutes for the complete export and matched AOT boot. RUNG2 owns this acceptance continuation; TEST owns the suite and MEASURE owns measurement. Rung1 A/B is complete. The corrected network input is
-separate from MEASURE's earlier incomplete snapshot, whose evidence remains.
-The shared work directory now contains network config and headers; later rung1
-links must request their saved minimal config, as the existing build supports.
+A establishes complete production compilation-to-load/export acceptance for the retained Native42 cohort. It does not assert every body was verifier-admitted or invoked. B currently fails: successful linking and the completed native workloads do not establish an AOT boot. TEST still owns the suite and MEASURE owns measurement; neither is run here. The source capture retains its recorded shared drafts and is not a clean source snapshot.
 
 ## Conclusion
 
-The matching network Source recovery is complete. Full preparation, binding and KVM export must finish before the requested B boot comparison and final A acceptance receipt. The retained native controls and focused fixes do not establish that result.
+Source recovery and A are complete. Repairing the diagnosed AOT43 startup fault and completing the matching B workload comparison remain.

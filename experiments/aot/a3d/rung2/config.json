@@ -47,7 +47,7 @@
   ],
   "rung": "02-network",
   "owner": "RUNG2",
-  "scope": "Source recovery complete. Generic private-callee/native-storage fixes pass focused KVM controls. Complete repaired refresh and B then A remain pending.",
+  "scope": "A passes complete repaired KVM export; B full link passes but AOT43 early boot faults. Diagnosis active.",
   "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
   "fragments": [
     "configs/busybox-minimal.config",
@@ -152,11 +152,18 @@
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
     "owner": "RUNG2",
-    "owner_pid": 1358256,
+    "owner_pid": null,
     "command": "results/rung2-network/current-v6/native-storage/transitive/binding-export-command.json",
     "log": "results/rung2-network/current-v6/native-storage/transitive/binding-export.log",
     "config": "results/rung2-network/current-v6/rung2-function-check.json",
     "raw": "results/rung2-network/current-v6/function-check",
-    "status": "Full repaired binding exits0 in1792.361025s; fresh complete8192MiB Native42 KVM export active."
+    "status": "Completed binding/export. Canonical B failed early boot after successful full link; canonical A passed by exact-command resume. No active build owner."
+  },
+  "acceptance": {
+    "A": "results/rung2-network/current-v6/function-check/A-status.json",
+    "B": "results/rung2-network/current-v6/function-check/B-status.json",
+    "complete_export": "results/rung2-network/current-v6/native-storage/transitive/complete-export-status.json",
+    "failed_image": "results/rung2-network/current-v6/first-full-boot-inputs",
+    "scope": "A passes complete repaired KVM export; B full link passes but AOT43 early boot faults. Diagnosis active."
   }
 }
