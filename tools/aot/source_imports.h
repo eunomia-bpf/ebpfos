@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../componentizer/native_import_names.h"
+#include "../componentizer/native_set/native_symbol_relocations.h"
 #include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
@@ -147,6 +148,13 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
       progress = true;
     }
   }
+  // A retained provider may itself contain an older composed initializer.
+  // Rebind newly reached Linux allocations after closing the entire body,
+  // independent of the order in which provider modules are refreshed.
+  // Source-permitted constant pools retain their existing copy semantics.
+  auto storage = ebpfos::native_set::importNativeSymbolRelocations(
+      target, nullptr, /*preserveConstantPools=*/true);
+  if (imported && !storage.empty()) *imported = true;
   return !verifyModule(target, &errs());
 }
 }

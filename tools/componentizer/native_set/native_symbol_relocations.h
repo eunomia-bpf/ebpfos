@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "typed_kernel_globals.h"
+#include "../idioms/constant_copy_bytes.h"
 
 namespace ebpfos::native_set {
 // A missing typed view is not a compilation failure. Use the upstream
@@ -10,7 +11,7 @@ namespace ebpfos::native_set {
 // Linux owns every original initializer, including those of section-placed
 // objects and statics. Never emit a private copy in the BPF object.
 inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
-    const char *imagePath) {
+    const char *imagePath, bool preserveConstantPools = false) {
   using namespace llvm;
   auto uses=kernelStorageUses(module);
   StaticDataIdentities allocations(imagePath);
@@ -20,9 +21,10 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
   DICompileUnit *unit=nullptr;
   SmallPtrSet<DIGlobalVariableExpression *,16> removed;
   json::Array rows;
-  auto privateStorage=[](GlobalVariable &global) {
+  auto privateStorage=[preserveConstantPools](GlobalVariable &global) {
     return global.getSection()==".maps" || global.getSection()=="license" ||
         global.getName().starts_with("llvm.") ||
+        (preserveConstantPools && ebpfos::permitsConstantPoolCopy(global)) ||
         ebpfos::isProgramStorage(global) || ebpfos::isBPFFieldRelocation(global) ||
         ebpfos::isSideStorage(global);
   };

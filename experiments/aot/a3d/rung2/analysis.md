@@ -67,6 +67,8 @@ The first binding after this refresh exits 1 in 264.138419 seconds: LLVM explici
 
 Binding retry exits 0 in 1487.101863 seconds. The failed disk-full binding receipt remains under function-check/compile-02-network/3-previous-000/. Fresh export now runs through the existing census entrypoint at its default 4096 MiB; the actual guest command confirms that memory. Original objects for a binding retry are retained in /workspaces/rung2-inputs/native-storage-unbound.tar.gz with tar --ignore-zeros restoration recorded in native-storage/binding-retention.json. The older binding archive is restored to its original PVC path and the temporary relocation is closed. Build directory remains about 38 GiB. Full export and A/B are still pending.
 
+The fresh export passes batch-000, then batch-001 exposes a transitive retained-provider defect: mm_core_init_early imports an older free_area_init package containing a copied contig_page_data initializer. The leaf provider now has the correct native declaration, but a caller can consume its older composite before refresh. Source composition now reuses the existing native-symbol relocation implementation after closing the complete body, while preserving LLVM-permitted constant-pool copies. The retained-definition regression fails before and passes after; existing constant-copy, private-call, native-name and default relocation controls pass. The actual failed mm_core_init_early body passes Native42 KVM load/export in 9.946224 seconds at native-storage/transitive/. The ongoing full export is retained for other diagnostics; this focused result is not full A/B acceptance.
+
 ## Results
 
 | Control | Result |
