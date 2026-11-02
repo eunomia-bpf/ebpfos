@@ -122,6 +122,7 @@ def verifier_failure(text):
     # Statistics terminate the raw verifier log. Retained stderr can append
     # libbpf messages for a subsequent program; those are not its rejection.
     lines = re.split(r'^verification time ', text, maxsplit=1, flags=re.M)[0].splitlines()
+
     # BTF setup can print a failed optional argument description and still
     # continue verification. Static-call argument tags do this too. A later
     # instruction proves that such a diagnostic did not terminate the load.
@@ -133,6 +134,12 @@ def verifier_failure(text):
         if match := re.match(r'^\s*(\d+): \([0-9a-f]+\)', lines[n]):
             last_instruction_line = n
             last_instruction = int(match[1])
+            break
+    # A new body can fail argument preparation before its first instruction.
+    # Its banner is not an error, and the preceding body's PC is not its PC.
+    for n in range(len(lines) - 1, last_instruction_line, -1):
+        if lines[n].lstrip().startswith('Validating '):
+            last_instruction_line, last_instruction = n, None
             break
     pattern = re.compile(r"native sequence requires|eBPFOS component context range crosses|Tracing programs must provide btf_id|invalid mem access|invalid access to|access beyond|type=.*expected=|invalid bpf_context|"
         r"not allowed|disallowed|prohibited|unsupported|unreleased reference|recursive call|infinite loop|back-edge|"
@@ -175,8 +182,8 @@ def verifier_failure(text):
                 continue
         if pattern.search(line) and not re.match(r'^\s*\d+:', line):
             return line.strip(), last_instruction
-    if last_instruction_line >= 0:
+    if last_instruction is not None:
         opcode = re.match(r'^\s*\d+: \(([0-9a-f]+)\)',lines[last_instruction_line])
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
         return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
-    return message('\n'.join(lines)) or 'no terminating verifier diagnostic', None
+    return message('\n'.join(tail)) or 'no terminating verifier diagnostic', None

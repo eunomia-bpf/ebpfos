@@ -18,7 +18,7 @@ The shared stateless parser ignores optional native-contract diagnostics when a 
 | program_context | 1957 | `bpf_prog_stream_init` | invalid bpf_context access off=80 size=8 |
 | native_call_contract | 1841 | `bpf_map_area_alloc` | native function __bpf_map_area_alloc requires a complete memory contract |
 | pointer_provenance | 1569 | `bpf_get_file_flag` | R1 32-bit pointer arithmetic prohibited |
-| btf_prototype | 832 | `bpf_check_uarg_tail_zero` | Arg#0 type STRUCT in bpf_check_uarg_tail_zero() is not supported yet. |
+| btf_prototype | 831 | `bpf_check_uarg_tail_zero` | Arg#0 type STRUCT in bpf_check_uarg_tail_zero() is not supported yet. |
 | context_memory_contract | 617 | `bpf_free_kfunc_btf_tab` | eBPFOS component context range crosses a forbidden or differently-permissioned region |
 | no_diagnostic | 62 | `bpf_stream_stage_printk` | no terminating verifier diagnostic |
 | call_structure | 42 | `pci_bus_add_devices` | recursive call from pci_bus_add_devices() to pci_bus_add_devices() |
@@ -28,9 +28,9 @@ The shared stateless parser ignores optional native-contract diagnostics when a 
 | pointer_member_access | 9 | `xas_init_marks` | cannot access ptr member xa with moff 0 in struct xa_state with off 4 size 4 |
 | memory_write_authority | 7 | `bpf_link_inc_not_zero` | BPF_ATOMIC stores into R1 ctx is not allowed |
 | stack | 7 | `acpi_map_cpuid` | invalid size of register spill |
+| btf_metadata | 4 | `parse_monolithic_mount_data` | callx requires a non-NULL function pointer loaded from a trusted BTF field |
 | memory_alignment | 4 | `acpi_pci_choose_state` | misaligned context access off 0+149 size 2 |
 | attachment | 4 | `__x64_sys_exit` | Attaching fexit/fsession/fmod_ret to __noreturn function '__x64_sys_exit' is rejected. |
-| btf_metadata | 3 | `sysfs_kf_bin_open` | callx requires a non-NULL function pointer loaded from a trusted BTF field |
 | loop_bound | 2 | `__get_random_u32_below` | infinite loop detected at insn 12 |
 | offset_bounds | 1 | `put_callchain_entry` | R0 is ptr___percpu_layout invalid variable offset: off=0, var_off=(0x22c00; 0x3ff) |
 
@@ -152,6 +152,19 @@ The shared parser now records that actual cause and instruction 6 for
 trusted-pointer wordings classify as BTF metadata, ahead of the broad
 BTF-prototype pattern. All 25 focused host checks pass; recollecting the two
 actual cold KVM exports preserves their tiers/counts and confirms the corrected
-instruction and cause without booting again. The original 20,585-row baseline
-table is unchanged. The failed first test expectation is retained in raw
+instruction and cause without booting again. A subsequent full raw-log reparse corrects one baseline diagnostic, recorded below. The failed first test expectation is retained in raw
 history; the final receipt is `callx-diagnostic-unit.log`.
+
+
+A complete reparse of all 20,585 original rows with the corrected shared
+parser changes exactly one cause: `parse_monolithic_mount_data` has a later
+terminal `callx requires a non-NULL function pointer loaded from a trusted BTF
+field`; its earlier optional UNKNOWN-reference warning is not the rejection.
+The published table therefore corrects btf_prototype 832 to **831** and
+btf_metadata 3 to **4**. All other 20,584 rows and all three original tiers
+are unchanged. The earlier statement that the table was unchanged was
+premature; `results/verify-2026-11-02/baseline-reparse.json` records the exact
+correction. Validation banners also cannot be rejection text, and a new body
+that fails before its first instruction cannot inherit the previous body's
+instruction index. The expanded 26 focused checks pass, and these cases were
+observed in actual class loads, without changing any load verdict.

@@ -36,3 +36,12 @@ def test_indirect_native_call_has_a_terminal_diagnostic():
                '\nverification time 3698 usec\nprocessed 6 insns (limit 32000000)\n')
         assert verifier_failure(raw) == (diagnostic, 6)
         assert classify(diagnostic) == 'btf_metadata'
+
+
+def test_entry_validation_banner_cannot_explain_a_silent_refusal():
+    for name in ('format_decode', 'bpf_arch_text_invalidate'):
+        raw = (f'Validating {name}() func#0...\nverification time 99 usec\n'
+               'stack depth 0\nprocessed 5 insns (limit 32000000)\n')
+        assert verifier_failure(raw) == ('no terminating verifier diagnostic', None)
+        assert classify(verifier_failure(raw)[0]) == 'no_diagnostic'
+        assert verifier_failure('10: (95) exit\n' + raw) == ('no terminating verifier diagnostic', None)
