@@ -7,14 +7,7 @@
 
 namespace ebpfos::native_set {
 inline bool sleepableRegistration(const Row &row) {
-  llvm::SmallVector<llvm::StringRef,8> flags;
-  if(row.arguments.empty())return false;
-  llvm::StringRef(row.arguments.back()).split(flags,'|');
-  for(auto flag:flags) {
-    flag=flag.trim();uint64_t bits;
-    if(flag=="KF_SLEEPABLE" || (!flag.getAsInteger(0,bits) && (bits & (1ULL<<5))))return true;
-  }
-  return false;
+  return kfuncFlagSet(row,KfuncSleepable);
 }
 
 // These are entry preconditions only. A positive stock registration can

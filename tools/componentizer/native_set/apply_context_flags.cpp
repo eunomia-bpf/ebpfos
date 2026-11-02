@@ -4,6 +4,7 @@
 // reference. Acquire/nullable results come from the recorded stock contract.
 // Native instructions, prototypes, existing flags and IDs retain.
 #include "../btf_image.h"
+#include "declarations.h"
 #include "llvm/Object/ObjectFile.h"
 #include "llvm/Support/Endian.h"
 #include "llvm/Support/FileSystem.h"
@@ -25,8 +26,8 @@ int main(int argc,char **argv) {
   auto *o=value.getAsObject();auto name=o?o->getString("function"):std::nullopt;
   if(!name)return 3;
   unsigned flags=0;
-  if(o->getBoolean(complete?"require_sleepable":"add_sleepable")==true)flags|=1u<<5;
-  if(o->getBoolean(complete?"require_rcu_protected":"add_rcu_protected")==true)flags|=1u<<11;
+  if(o->getBoolean(complete?"require_sleepable":"add_sleepable")==true)flags|=ebpfos::native_set::KfuncSleepable;
+  if(o->getBoolean(complete?"require_rcu_protected":"add_rcu_protected")==true)flags|=ebpfos::native_set::KfuncRcuProtected;
   if(o->getBoolean(complete?"require_release":"add_release")==true)flags|=1u<<1;
   if(o->getBoolean(complete?"require_acquire":"add_acquire")==true)flags|=1u;
   if(o->getBoolean(complete?"require_ret_null":"add_ret_null")==true)flags|=1u<<2;

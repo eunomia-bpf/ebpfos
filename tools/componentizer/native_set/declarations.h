@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 // Parse the shared X-macro list as data; do not generate source/prototypes.
+#include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/StringRef.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include <cctype>
 #include <map>
@@ -8,6 +10,23 @@
 #include <vector>
 namespace ebpfos::native_set {
 struct Row { std::string macro; std::vector<std::string> arguments; };
+// The one kfunc context-flag spelling rule. Stock values are the kernel's
+// (include/linux/btf.h); a registration row carries the flag name or a
+// numeric flag word.
+constexpr unsigned KfuncSleepable = 1u << 5, KfuncRcuProtected = 1u << 11;
+inline llvm::StringRef kfuncFlagName(unsigned bit) {
+  if (bit==KfuncSleepable) return "KF_SLEEPABLE";
+  if (bit==KfuncRcuProtected) return "KF_RCU_PROTECTED";
+  return {};
+}
+inline bool kfuncFlagSet(const Row &row,unsigned bit) {
+  if (row.arguments.empty()) return false;
+  auto name=kfuncFlagName(bit);llvm::SmallVector<llvm::StringRef,8> flags;
+  llvm::StringRef(row.arguments.back()).split(flags,'|');
+  for(auto flag:flags) {uint64_t value=0;flag=flag.trim();
+    if((!name.empty() && flag==name) || (!flag.getAsInteger(0,value) && (value&bit)))return true;}
+  return false;
+}
 struct List {
   std::map<std::string,std::string> sources;
   std::map<std::string,Row> entries;

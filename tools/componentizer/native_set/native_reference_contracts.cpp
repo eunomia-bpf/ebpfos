@@ -18,8 +18,10 @@
 using namespace llvm;
 using namespace llvm::object;
 namespace {
-constexpr unsigned Acquire = 1u, Release = 1u << 1, RetNull = 1u << 2,
- Sleepable = 1u << 5, RcuProtected = 1u << 11;
+constexpr unsigned Acquire = 1u, Release = 1u << 1, RetNull = 1u << 2;
+using ebpfos::native_set::kfuncFlagSet;
+using ebpfos::native_set::KfuncRcuProtected;
+using ebpfos::native_set::KfuncSleepable;
 Function *forwardedReference(Function &function,bool acquire)
 {
  if (function.isDeclaration() || function.isVarArg() || function.isInterposable() ||
@@ -97,8 +99,8 @@ int main(int argc,char **argv)
  // Reapply the complete supported requirement set, including on repetition.
  for (auto &[name,row] : registry.entries) {
   StringRef bits = row.arguments.back();
-  if (bits.contains("KF_SLEEPABLE")) require(name,"require_sleepable");
-  if (bits.contains("KF_RCU_PROTECTED")) require(name,"require_rcu_protected");
+  if (kfuncFlagSet(row,KfuncSleepable)) require(name,"require_sleepable");
+  if (kfuncFlagSet(row,KfuncRcuProtected)) require(name,"require_rcu_protected");
   if (bits.contains("KF_RELEASE")) require(name,"require_release");
   if (bits.contains("KF_ACQUIRE")) require(name,"require_acquire");
   if (bits.contains("KF_RET_NULL")) require(name,"require_ret_null");
@@ -109,7 +111,7 @@ int main(int argc,char **argv)
   auto *root = image.type(id);if (!root || !btf_is_func(root)) return 3;
   auto name = image.name(id);
   if ((bits & (Acquire | Release)) == (Acquire | Release) ||
-      (bits & ~((acquire ? Acquire | RetNull : Release) | Sleepable | RcuProtected))) {
+      (bits & ~((acquire ? Acquire | RetNull : Release) | KfuncSleepable | KfuncRcuProtected))) {
    refused.push_back(json::Object{{"stock_function",name},{"reason","additional stock effects require separate modeling"}});
    continue;
   }
@@ -166,11 +168,12 @@ int main(int argc,char **argv)
     // Native declaration. Never infer them from a release or discard them
     // while following another forwarding edge. The complete requirements
     // above reapply these existing declaration flags to retained images.
-    StringRef native=registry.entries.at(target->getName().str()).arguments.back();
+    const auto &nativeRow=registry.entries.at(target->getName().str());
+    StringRef native=nativeRow.arguments.back();
     if ((acquire && native.contains("KF_RELEASE")) || (!acquire && native.contains("KF_ACQUIRE")))
      reason="Native reference effect conflicts with stock contract";
-    else if (((bits & Sleepable) && !native.contains("KF_SLEEPABLE")) ||
-        ((bits & RcuProtected) && !native.contains("KF_RCU_PROTECTED")))
+    else if (((bits & KfuncSleepable) && !kfuncFlagSet(nativeRow,KfuncSleepable)) ||
+        ((bits & KfuncRcuProtected) && !kfuncFlagSet(nativeRow,KfuncRcuProtected)))
      reason="additional stock contexts absent from Native contract";
    }
    if (!reason.empty()) {

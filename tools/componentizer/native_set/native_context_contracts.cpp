@@ -128,7 +128,7 @@ int main(int argc,char **argv) {
    }
   for(auto &[name,row]:catalog.entries) {
    if(sleepableRegistration(row))sleepBindings.insert(name);
-   if(StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED"))rcuBindings.insert(name);
+   if(kfuncFlagSet(row,KfuncRcuProtected))rcuBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RELEASE"))releaseBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_ACQUIRE"))acquireBindings.insert(name);
    if(StringRef(row.arguments.back()).contains("KF_RET_NULL"))nullableBindings.insert(name);
@@ -201,7 +201,7 @@ int main(int argc,char **argv) {
       {"registration_permitted",false},{"reason","actual C interface still required"}});
   bool existing=sleepableRegistration(row);
   bool rcu=(f && requiresRcu.count(f)) || sourceRcu;
-  bool existingRcu=StringRef(row.arguments.back()).contains("KF_RCU_PROTECTED");
+  bool existingRcu=kfuncFlagSet(row,KfuncRcuProtected);
   bool newSleep=(declaredSleep.count(name) || (inferSleep && positive)) && !existing;
   bool newRcu=(declaredRcu.count(name) || (inferRcu && rcu)) && !existingRcu;
   bool existingRelease=StringRef(row.arguments.back()).contains("KF_RELEASE");
