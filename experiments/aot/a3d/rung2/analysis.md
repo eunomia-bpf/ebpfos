@@ -51,6 +51,10 @@ The current production exporter built successfully with Clang. Its original GCC 
 
 The cumulative native BPF control later exposed varying BusyBox `Terminated` diagnostics while waiting for deliberately stopped HTTP/syslog servers. All network workload configurations now redirect those expected `wait` diagnostics at their source; server output and all other workload errors remain compared. The earlier corrected and current matching network images pass both-stream KVM comparison with this cleanup (`results/rung5-bpf/network-cleanup-paired-kvm`). The failed cumulative raw attempts remain in the BPF report.
 
+The resumed constant/target binding exits 0 in 602.839317 seconds. The retained export command first rejects its unsupported --cache argument before KVM; the retry uses the current CLI and its existing default shared cache. The first complete KVM export then exits 1 because image_export segfaults in btf__type_cnt while resolving a table entry. The exporter included the shared loader but had not initialized its native source_types. It now calls the existing source_btf initialization once and releases that BTF after export. The actual failing Source object, prepared/0_11838/program.o, loads and exports successfully in Native42 KVM at results/rung2-network/current-v6/table-btf-real/. Existing exporter host controls and the original cold/warm verdict-cache KVM control pass. Synthetic component fixtures tried during diagnosis lacked production entry metadata and remain failed diagnostics; no such fixture or new test was added. The complete repaired export is a separate pending run.
+
+The complete Source bytes are archived at /workspaces/rung2-inputs/source-complete.tar.gz after successful tar/gzip exit. Only the superseded expanded per-unit compiled directories were retired; their top-level manifests/metrics/logs remain, and preparation retained its required Source bytes by hard link. The reusable build, including Kbuild and the repaired exporter, occupies about 29 GiB after retirement. No cited result file was deleted.
+
 ## Results
 
 | Control | Result |

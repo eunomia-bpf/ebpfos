@@ -23,3 +23,8 @@ qualified global-type full Source recovery,pass: exit0 in3073.164321s; complete=
 RUNG2 retained-work recovery units,pass: existing recipe and checkpoint resume controls,results/rung2-network/current-v6/rung2-resume-unit.log
 RUNG2 full Source packaging,pass: production preparation exit0 in779.791033s; no KVM verdict,results/rung2-network/current-v6/function-check/compile-02-network/1-status.json
 RUNG2 target-ID extraction,pass: exit0 in0.074648s,results/rung2-network/current-v6/function-check/compile-02-network/2-status.json
+RUNG2 complete target binding,pass: exit0 in602.839317s,results/rung2-network/current-v6/function-check/compile-02-network/3-status.json
+RUNG2 full export before BTF initialization fix,fail: userspace exporter SIGSEGV139; guest completion is not export success,results/rung2-network/current-v6/function-check/compile-02-network/4-previous-001/4-status.json
+RUNG2 actual failing Source export after BTF initialization,pass: Native42 KVM load and export; body not invoked,results/rung2-network/current-v6/table-btf-real/rc
+RUNG2 exporter host controls,pass,results/rung2-network/current-v6/table-btf-host.log
+RUNG2 production cold warm export cache KVM,pass,results/rung2-network/current-v6/table-btf-cache.log

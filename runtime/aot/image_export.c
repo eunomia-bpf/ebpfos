@@ -12,6 +12,7 @@ int main(int argc, char **argv)
 {
 	char path[2048];
 	struct rlimit original;
+	struct btf *types = NULL;
 	FILE *records, *loads;
 	int rc, result = 0;
 
@@ -28,6 +29,13 @@ int main(int argc, char **argv)
 	loads = fopen(path, "w");
 	if (!loads) return 2;
 	fprintf(loads, "function,tier,load_error,verified_error\n");
+	/* Shared table-entry resolution needs the same native BTF as live loading. */
+	source_fd = source_btf(NULL, &types);
+	if (source_fd < 0) {
+		fprintf(stderr, "source BTF: %d\n", source_fd);
+		return 1;
+	}
+	source_types = types;
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);
@@ -61,6 +69,7 @@ int main(int argc, char **argv)
 		bpf_object__close(object->bpf); object->bpf = NULL;
 	}
 	fclose(loads);
+	btf__free(types);
 	fclose(records);
 	return result;
 }
