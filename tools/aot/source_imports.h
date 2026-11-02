@@ -123,6 +123,20 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
         if (!license->use_empty()) return false;
         license->eraseFromParent();
       }
+      // The caller can retain unused source initializers as witnesses. A
+      // composed callee's native storage declaration must not bind to such
+      // a private copy merely because LLVM prefers a definition at link.
+      for (GlobalVariable &global : source->globals()) {
+        if (!global.isDeclaration() || global.getSection() != ".ksyms") continue;
+        auto *witness = module->getGlobalVariable(global.getName(), true);
+        if (!witness || !witness->hasInitializer()) continue;
+        witness->setInitializer(nullptr);
+        witness->setLinkage(global.getLinkage());
+        witness->copyAttributesFrom(&global);
+        witness->setComdat(nullptr);
+        witness->clearMetadata();
+        witness->copyMetadata(&global, 0);
+      }
       if (name != essential) definition->setName(name);
       if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
         return false;
