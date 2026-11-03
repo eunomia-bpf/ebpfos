@@ -55,3 +55,18 @@ not establish a clean-commit rung result. Existing raw records may have been
 retired by other lanes; absence is recorded rather than replaced by invented
 execution. Final numbers still need the owning rung/measurement lane to run
 from one clean commit after the owner handoffs close.
+
+## Source population dependency closure
+
+Ten existing static-root and source-population host controls pass (2.97s).
+The source reader preserves symbolic dimensions and layout/lifetime obligations;
+the static-root compiler binds original allocations, and the runtime enumerates
+those spans through the existing epoch. The shared source_identity header is
+already included by current layout_flow/source_population drafts.
+
+These old untracked files are committed as one dependency closure, without
+staging the recent LINK caller edits. Historical source-populations results
+record Native and verified KVM passes on 2026-10-30. Its prepared layout-inputs
+and source image are absent today; TREE claims no fresh KVM execution and no
+whole-image or live-heap result. The same real KVM test/preparation sources are
+retained for the owning lane's existing mechanism path.
