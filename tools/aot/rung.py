@@ -25,7 +25,7 @@ def configure(source, work, fragments):
 
 
 
-def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
+def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools.aot.build import compile_pass
     from tools.eval.measure import run_step
@@ -64,13 +64,13 @@ def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
         (provenance/(label+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
     (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
     def step(stage, module, *args):
-        run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
+        run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=False)
     config = inputs/'kernel.config'
     configure(source, work, fragments)
     config.write_bytes((work/'.config').read_bytes())
     # Kbuild uses the existing maintained encoder, built here from its pinned source.
     run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
-                           str(inputs/'pahole')], resume=resume, heavy=False)
+                           str(inputs/'pahole')], resume=False, heavy=False)
     encoder = inputs/'pahole/build/pahole'
     os.environ['PAHOLE_BINARY'] = str(encoder)
     step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
@@ -92,7 +92,7 @@ def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
     for index, module in enumerate(modules):
         inventory = inputs/'inventory'/str(index)
         run_step(raw, 'inventory-'+str(index), [str(tools/'units'), '--input', module,
-                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
+                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=False)
         inventories.append(str(inventory/'functions-0.tsv'))
     step('compile', 'tools.compiler', 'whole-kernel', 'compile-source',
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
@@ -102,7 +102,7 @@ def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
          '--native', inputs/'native.o', '--output', inputs/'prepared',
          '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs)
     run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
-                              str(inputs/'native.vmlinux')], resume=resume)
+                              str(inputs/'native.vmlinux')], resume=False)
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
          '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
          '--codegen', tools/'bpf-codegen', '--jobs', jobs)
@@ -111,17 +111,13 @@ def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
          '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
          '--kernel-image', inputs/'native.bzImage', '--run', raw/'verification-kvm',
          '--output', exported, '--native', inputs/'native.o',
-         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
-         *(['--resume'] if resume else []))
+         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config)
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
     with block.open('wb') as stream:
         stream.write(b'EBPFOS rung 1 virtio block\n')
         stream.truncate(1048576)
-    workload = json.loads((ROOT/'experiments/aot/a3d/rung2/config.json').read_text())
-    if level == 1:
-        workload['workloads'] = [row for row in workload['workloads'] if row['name'] != 'network']
-        workload['extra_qemu_args'] = workload['extra_qemu_args'][:-4]
+    workload = json.loads((ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json').read_text())
     workload['extra_qemu_args'] = [arg.replace('/workspaces/rung1-inputs/virtio-block.raw', str(block))
                                    for arg in workload['extra_qemu_args']]
     boot = {key: workload[key] for key in ('workloads', 'extra_qemu_args')}

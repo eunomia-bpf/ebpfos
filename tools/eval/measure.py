@@ -878,8 +878,8 @@ def main(argv=None):
         from tools.aot.rung import rebuild
         raw = args.raw or ROOT/'results'/('repro-'+args.rung)
         config = rebuild(args.rung, args.work or Path('/workspaces/measure-inputs')/args.rung,
-                         raw, jobs=args.jobs, resume=args.resume, source=args.kernel_source)
-        return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw, resume=args.resume)
+                         raw, jobs=args.jobs, source=args.kernel_source)
+        return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
     if 'rungs' in config:
