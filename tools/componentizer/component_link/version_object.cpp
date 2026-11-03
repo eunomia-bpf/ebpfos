@@ -6,6 +6,7 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/ADT/SmallVector.h"
+#include "llvm/ADT/DenseMap.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
@@ -29,6 +30,7 @@ int main(int argc, char **argv) {
  // These are producer assumptions, not inferred invariants or admission.
  // Keep the entry ABI: only uses in the existing source body become constants.
  // The publisher must bind a scope satisfying them and retire before mutation.
+ llvm::DenseMap<llvm::Argument *,int64_t> assumed;
  for(auto option:constants) {
   auto named=option.split(':');auto argument=named.second.split(':');
   unsigned index;int64_t value;
@@ -39,6 +41,10 @@ int main(int argc, char **argv) {
    llvm::errs()<<"invalid scalar argument assumption: "<<option<<'\n';return 2;
   }
   auto *input=function->getArg(index);
+  auto previous=assumed.try_emplace(input,value);
+  if(!previous.second && previous.first->second!=value) {
+   llvm::errs()<<"conflicting scalar argument assumption: "<<option<<'\n';return 2;
+  }
   input->replaceAllUsesWith(llvm::ConstantInt::getSigned(input->getType(),value));
   llvm::errs()<<"ASSUMED_ARGUMENT "<<named.first<<' '<<index<<' '<<value<<'\n';
  }
