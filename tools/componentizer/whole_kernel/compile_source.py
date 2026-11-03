@@ -24,14 +24,18 @@ from runtime.link.pipeline import PipelineBug
 
 
 def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
-                   resume_extracted=None, cache=None):
+                   cache=None):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
     sources = [Path(path).resolve() for path in sources]
     compiler, output = map(lambda p: Path(p).resolve(), (compiler, output))
     output.mkdir(parents=True, exist_ok=True)
-    previous = json.loads((output/'compilation.json').read_text()) if reemit_codegen else None
+    manifest = output/'compilation.json'
+    previous = json.loads(manifest.read_text()) if reemit_codegen and manifest.is_file() else None
+    partial = output/'compilation.partial.jsonl'
+    completed_rows = ({row['id']: row for row in map(json.loads, partial.read_text().splitlines())}
+                      if reemit_codegen and previous is None and partial.is_file() else {})
     (output/'compilation.json').unlink(missing_ok=True)
     from cache import Cache, InvalidBlob, key
     cache = Cache(cache or os.environ.get('EBPFOS_SOURCE_CACHE',
@@ -57,26 +61,9 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
     from compile_results import CompileResults
-    outcomes = (CompileResults(runner, compiler) if not reemit_codegen and
+    outcomes = (CompileResults(runner, compiler) if previous is None and
                 runner.stages(compiler, None, None) else None)
     def units():
-        if resume_extracted:
-            # Resume the retained inputs of this fixed compiler/native/source
-            # cohort. Completed lowering inputs still reach the backend again.
-            extracted_root = Path(resume_extracted).resolve()
-            for index, source in enumerate(sources):
-                extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
-                with (extracted/'functions-0.tsv').open() as stream:
-                    for row in csv.DictReader(stream, delimiter='\t'):
-                        row['input'] = extracted/(row['id']+'.bc')
-                        if len(sources) != 1:
-                            row['id'] = f'{index}_{row["id"]}'
-                        if not row['input'].is_file():
-                            # Completed scratch units already have their durable
-                            # source copy, including units stopped before codegen.
-                            row['input'] = output/row['id']/'source.bc'
-                        yield row
-            return
         # Read cached units without starting another whole-image extractor.
         # A cache miss streams scratch units into durable worker inputs.
         extracted_root = None
@@ -164,13 +151,21 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
 
     wait_for_guest_memory('AOT source class')
     def one(row):
-        if reemit_codegen and row['stage'] not in ('compiled', 'codegen'):
+        saved = completed_rows.get(row['id'])
+        if saved is not None and saved['function'] == row['function'] and outcomes is not None:
+            # Reuse the existing source/pass identity, excluding only the
+            # backend being repaired. IDs/names alone do not bind old IR.
+            identity = outcomes.identity(cache.file(row['input']), outcomes.prefixes[-2])
+            if saved.get('lowering_cache_key') == identity:
+                row = saved
+        if reemit_codegen and 'stage' in row and row['stage'] not in ('compiled', 'codegen'):
             checkpoint.write((json.dumps(row)+'\n').encode())
             return row  # A backend retry cannot repair an earlier source failure.
         folder = output/row['id']
         folder.mkdir(exist_ok=True)
         planned = runner.stages(compiler, folder/'source.bc', folder)
-        if reemit_codegen or (resume_extracted and (folder/'lowered.bc').is_file()):
+        if reemit_codegen and row.get('stage') in ('compiled', 'codegen') and (
+                previous is not None or (folder/'lowered.bc').is_file()):
             # Reuse the actual input of every completed backend attempt. This
             # is the same terminal stage, without replaying source extraction
             # or earlier LLVM transformations after a backend-only repair.
@@ -189,12 +184,13 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             # time after compilation: retain bytes here, never a scratch link.
             # Atomic replacement also preserves earlier hard-linked snapshots.
             source = folder/'source.bc'
-            if source != row['input']:
-                retained = cache.atomic(source, lambda temporary: shutil.copyfile(row['input'], temporary))
-                if retained and not resume_extracted:
+            original = row.get('input', source)
+            if source != original:
+                retained = cache.atomic(source, lambda temporary: shutil.copyfile(original, temporary))
+                if retained:
                     # This producer owns fresh scratch. Keep one durable source
                     # copy instead of retaining a duplicate for every unit.
-                    row['input'].unlink()
+                    original.unlink()
         restored = False
         input_hash = cache.file(folder/'source.bc') if planned else None
         try:
@@ -239,6 +235,10 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 (folder/(name+'.bc')).unlink(missing_ok=True)
         result = dict(id=row['id'], function=row['function'], stage=stage,
                       object=str(obj) if obj else '', error=message)
+        if outcomes is not None and planned:
+            result['lowering_cache_key'] = outcomes.identity(input_hash, outcomes.prefixes[-2])
+        elif 'lowering_cache_key' in row:
+            result['lowering_cache_key'] = row['lowering_cache_key']
         # One raw write keeps each completed record intact while the input
         # iterator is still extracting later units. No shared text buffer.
         checkpoint.write((json.dumps(result)+'\n').encode())
@@ -275,7 +275,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
             with ThreadPoolExecutor(max_workers=jobs) as pool:
                 pending = {pool.submit(one, row): index for index, row in enumerate(
-                    previous if reemit_codegen else units())}
+                    previous if previous is not None else units())}
                 for completed in as_completed(pending):
                     row = completed.result()
                     records[pending[completed]] = row
@@ -309,11 +309,9 @@ def main(argv=None):
                         help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
-    parser.add_argument('--resume-extracted', type=Path,
-                        help='continue retained units of the same fixed source/native/compiler cohort; rerun completed backend inputs and lower unfinished units')
     args = parser.parse_args(argv)
     compile_source(args.source, args.compiler, args.native, args.output, args.jobs,
-                   args.reemit_codegen, args.resume_extracted, args.cache)
+                   args.reemit_codegen, args.cache)
 
 
 if __name__ == '__main__':

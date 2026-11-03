@@ -77,20 +77,27 @@ def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path,
     root = Path(__file__).resolve().parents[2]
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
     import run as runner
-    units, output = tmp_path/'units', tmp_path/'compiled'
-    units.mkdir()
-    if multiple_modules:
-        for index, name in enumerate(('first','second')):
-            folder=units/str(index);folder.mkdir()
-            (folder/'functions-0.tsv').write_text('id\tfunction\n0\t'+name+'\n')
-            (folder/'0.bc').write_bytes(b'retained module fixture')
-    else:
-        (units/'functions-0.tsv').write_text('id\tfunction\n0\tfirst\n1\tsecond\n')
-        for index in ('0', '1'):
-            (units/(index+'.bc')).write_bytes(b'retained unit fixture')
-    source, native = tmp_path/'source.bc', tmp_path/'native'
-    source.write_bytes(b'source fixture');native.write_bytes(b'native fixture')
-    sources=[source, source] if multiple_modules else source
+    output = tmp_path/'compiled'
+    compiler = tmp_path/'compiler';compiler.mkdir()
+    reader = compiler/'units'
+    reader.write_text(f'''#!{sys.executable}
+from pathlib import Path
+import sys
+source = Path(sys.argv[sys.argv.index('--input')+1])
+out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True,exist_ok=True)
+names = [source.stem] if {multiple_modules} else ['first','second']
+with (out/'functions-0.tsv').open('w') as stream:
+    stream.write('id\\tfunction\\n')
+    for index, name in enumerate(names):
+        stream.write(str(index)+'\\t'+name+'\\n');stream.flush()
+        (out/(str(index)+'.bc')).write_bytes(b'retained controller fixture')
+        print(index, flush=True)
+''')
+    reader.chmod(0o755)
+    native = tmp_path/'native';native.write_bytes(b'native fixture')
+    sources = [tmp_path/(name+'.bc') for name in
+               (('first', 'second') if multiple_modules else ('source',))]
+    for source in sources:source.write_bytes(b'source fixture')
     release = threading.Event()
     monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
@@ -102,8 +109,8 @@ def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path,
         return 'compiled', '', obj
     monkeypatch.setattr(runner, 'lower', lower)
     with ThreadPoolExecutor(max_workers=1) as host:
-        future = host.submit(producer.compile_source, sources, tmp_path, native,
-                             output, jobs=2, resume_extracted=units)
+        future = host.submit(producer.compile_source, sources, compiler, native,
+                             output, jobs=2, cache=tmp_path/'cache')
         try:
             deadline = time.monotonic()+5  # Fixture deadline, never a compiler limit.
             while time.monotonic() < deadline:
@@ -165,6 +172,7 @@ unsigned long setup_value(unsigned long x) { return x+7; }
 __attribute__((noinline,used))
 unsigned invalid_source(unsigned x) { return x+9; }
 ''')
+    (tmp_path/'feature-bits.tsv').write_text('')  # This source fixture has no alternatives.
     native, ir = tmp_path/'native.o', tmp_path/'source.bc'
     for output, flags in ((native, []), (ir, ['-emit-llvm'])):
         subprocess.run(['clang-18', '-O2', '-g', '-gdwarf-4', *flags,
@@ -237,10 +245,9 @@ no:
     extractor.write_text(extractor_text)
     extractor.chmod(0o755)
 
-    # An interrupted producer may have no final manifest. Continue its real
-    # extracted units, retaining completed lowering and redoing its backend;
-    # unfinished inputs still run the complete compiler pipeline.
-    extracted = next(scratch.glob('compiler-source-*'))
+    # An interrupted producer may have only some completed journal rows.
+    # Use the same backend-repair path and cached source list: completed
+    # lowerings stay intact, while unfinished units reach the full pipeline.
     lowered = output/completed[0]['id']/'lowered.bc'
     retained = lowered.read_bytes()
     source_receipt = output/completed[0]['id']/'logs/source-control.gz'
@@ -249,11 +256,13 @@ no:
     (unfinished/'lowered.bc').unlink()
     Path(completed[1]['object']).unlink()
     (output/'compilation.json').unlink()
-    extractor.unlink()
+    checkpoint = output/'compilation.partial.jsonl'
+    checkpoint.write_text(''.join(json.dumps(row)+'\n' for row in rows
+                                   if row['id'] != completed[1]['id']))
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
                     'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output,
-                    '--resume-extracted', extracted], cwd=root, check=True, timeout=45)
+                    '--native', native, '--output', output, '--reemit-codegen'],
+                   cwd=root, check=True, timeout=45)
     resumed = json.loads((output/'compilation.json').read_text())
     assert {r['function']:r['stage'] for r in resumed} == {r['function']:r['stage'] for r in rows}
     assert lowered.read_bytes() == retained
@@ -305,6 +314,29 @@ no:
                     'compile-source', '--source', ir, '--compiler', compiler,
                     '--native', native, '--output', output, '--reemit-codegen'],
                    cwd=root, check=True, timeout=45)
+
+    # The partial journal cannot select an old lowering just because the
+    # source still exposes the same function ID and name.
+    prior = json.loads((output/'compilation.json').read_text())
+    old = next(row for row in prior if row['function'] == 'read_value')
+    old_unit = output/old['id']
+    old_lowered = (old_unit/'lowered.bc').read_bytes()
+    old_stamp = (old_unit/'logs/source-control.gz').stat().st_mtime_ns
+    updated = subprocess.check_output(['llvm-dis-18', ir, '-o', '-'], text=True)
+    assert 'load i64,' in updated
+    updated = updated.replace('load i64,', 'load volatile i64,', 1)
+    subprocess.run(['llvm-as-18', '-o', ir], input=updated, text=True, check=True)
+    (output/'compilation.json').unlink()
+    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
+                    'compile-source', '--source', ir, '--compiler', compiler,
+                    '--native', native, '--output', output, '--reemit-codegen'],
+                   cwd=root, check=True, timeout=45)
+    changed = next(row for row in json.loads((output/'compilation.json').read_text())
+                   if row['function'] == 'read_value')
+    assert changed['id'] == old['id'] and changed['stage'] == 'compiled'
+    assert changed['lowering_cache_key'] != old['lowering_cache_key']
+    assert (old_unit/'lowered.bc').read_bytes() != old_lowered
+    assert (old_unit/'logs/source-control.gz').stat().st_mtime_ns != old_stamp
 
 
 def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):

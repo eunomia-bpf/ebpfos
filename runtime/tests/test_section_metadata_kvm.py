@@ -117,6 +117,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     assert versions[0][1]['members'][-1]['offset'] == 64
     assert versions[1][1]['members'][-1]['offset'] == 256
     assert Path(versions[1][1]['file']).name == 'layout.h'
+    (tmp_path/'feature-bits.tsv').write_text('')  # This source fixture has no alternatives.
     native, lowered, load, obj = (tmp_path/name for name in
         ('native.o', 'lowered.bc', 'load.bc', 'program.o'))
     other=tmp_path/'other.c'
@@ -135,9 +136,9 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     checkpoint = [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()]
     assert {row['id']: row for row in checkpoint} == {row['id']: row for row in rows}
     unit = compiled/next(row['id'] for row in rows if row['function']=='section_header_layout')
-    extracted = (unit/'source.bc').resolve().parent.parent
+    (compiled/'compilation.json').unlink()
     rows = compile_source(modules, compiler, native, compiled,
-                          jobs=1, resume_extracted=extracted)
+                          jobs=1, reemit_codegen=True)
     assert all(row['stage'] == 'compiled' for row in rows)
     subprocess.run([build('../aot/census_unit.cpp'), unit/'lowered.bc', 'section_header_layout', load], check=True)
     subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
