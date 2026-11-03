@@ -6,3 +6,5 @@ kvm-current,fail-before-publication,12.880732484161854,results/link-rung1-retain
 kvm-matching,fail-before-publication,12.43150850571692,results/link-rung1-retained-components/kvm-matching-status.json
 manifest-host,pass,2.1885426742956042,results/link-unit-manifest-intake/host-status.json
 manifest-kvm,pass,14.42666607350111,results/link-unit-manifest-intake/kvm-status.json
+repaired-native2-manifest-host,pass,98.91501835547388,results/link-nums-runtime-repair/catalog/retained-host-status.json
+repaired-native2-manifest-kvm,pass,116.46302569843829,results/link-nums-runtime-repair/catalog/retained-kvm-status.json
