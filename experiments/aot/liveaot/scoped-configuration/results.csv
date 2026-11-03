@@ -2,3 +2,6 @@ check,result,evidence
 work_and_fragment_arguments,pass,tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache
 two_flag_fragment_autobind_default,disabled,results/live-scope/scoped-rung1/configure.log
 three_flag_fragment_resolved,CGROUPS=y;EBPFOS_PTVIEW=y;EBPFOS_AUTOBIND=y;STACKTRACE=y;UNWINDER_ORC=y,results/live-scope/scoped-rung1/configure-autobind.log
+scratch_loss_recovery_controls,2_passed_7.31s,results/live-scope/scoped-rung1/scratch-recovery-controls.log
+matching_native7_feature_capture,passed_142.47s,results/live-scope/scoped-rung1/features-status.json
+corrected_source_resume,pending,results/live-scope/scoped-rung1/source-corrected-resume-memory.txt

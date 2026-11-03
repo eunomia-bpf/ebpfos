@@ -6,3 +6,4 @@ existing_packager_scope_transport_control,passed,5.44
 generated_scalar_origin_kvm,passed,51.09
 generated_scalar_packager_control,passed,1.28
 shared_binding_origin_controls,2 passed,8.26
+superseded_metadata_cleanup,passed,
