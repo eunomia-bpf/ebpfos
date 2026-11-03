@@ -110,8 +110,14 @@
     "features_command": "results/rung4-isolation/full-source/features-command.json",
     "features_status": "results/rung4-isolation/full-source/features-status.json",
     "source_interruption": "results/rung4-isolation/full-source/source-input-interruption.json",
-    "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json"
+    "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
+    "export_kernel_status": "results/rung4-isolation/full-source/export-kernel-matched-status.json",
+    "export_kernel_scope": "results/rung4-isolation/full-source/export-kernel-matched-scope.json",
+    "phase": "Full Source retry active; frozen-source matching export kernel43 host build complete; full KVM A and AOT B pending"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
-  "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md"
+  "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
+  "full_export_manifest": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
+  "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
+  "link_preparation": "results/rung4-isolation/full-source/build-inputs.json"
 }

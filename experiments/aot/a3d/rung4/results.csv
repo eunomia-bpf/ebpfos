@@ -4,3 +4,4 @@ cumulative Kconfig unit,pass: IPC dependency and preceding features preserved,re
 matching native source capture,pass: image/object/IR/modules retained together,results/rung4-isolation/native-capture.log
 native cgroup namespace control,pass: membership and namespace isolation; parent unchanged,results/rung4-isolation/native-control-kvm
 native inherited workload control,pass: both streams match preceding reference,results/rung4-isolation/native-control-kvm/comparison.csv
+matched singleton-JIT export kernel build,pass: host build only; configuration equals Native37; full A/B pending,results/rung4-isolation/full-source/export-kernel-matched-status.json
