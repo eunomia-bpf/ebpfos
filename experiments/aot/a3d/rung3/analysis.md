@@ -185,3 +185,21 @@ receipt or full manifest exists yet. export-current-progress.json records
 the current process tree,9GiB available RAM and71GiB free PVC space.
 Full export remains pending, and no canonical A or B pass is inferred.
 Continue the sole export, then production link/B and canonical A.
+
+The operator requests another cleanup before other work2026-11-03
+10:37UTC. This turn reclaims0bytes: owned input roots contain the
+current prepared/census/Kbuild/exporter paths, with no older trial/profile
+directory left. Current configs and the running full export name those
+inputs. The current rung2 A command names its function-check result root;
+the remaining larger native-storage diagnostic IR is cited by committed
+analysis/results and is retained. No active/config-named input or cited
+result is deleted. disk-cleanup-20261103T103709.json records protected
+references, zero deletions and live disk space; the previous successful
+retirement remains a separate event and is not counted again.
+
+The initial live volume observation is85% used with75,154,804,736bytes
+available, rather than the stale94% figure in the cleanup request.
+Coder agent connectivity briefly drops and recovers. Read-only checks of
+the original Pod show no new restart (restartCount1 is still the earlier
+05:10 OOM), nodeReady, and the original export983363 remains active.
+No Workspace/node/service restart or configuration mutation is issued.

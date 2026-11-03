@@ -30,3 +30,4 @@ Native36 full binding complete,pass: exit0 in6329.352465s; complete KVM export/B
 Native36 superseded input retirement,pass: bound outputs and results retained; single build36.8GB,results/rung3-filesystems/full-source/bound-rebuildable-retention.json
 Native36 complete KVM export,pending: sole owner983363; fresh available RAM13GiB before launch,results/rung3-filesystems/full-source/export-owner.json
 Native36 full export continuation 2026-11-03 10:34 UTC,pending after full1800s original window; completed guest and subsequent active guest; no A/B verdict,results/rung3-filesystems/full-source/export-first-window-check.json
+Owned disk cleanup 2026-11-03 10:37 UTC,0 bytes reclaimed this turn: current consumers/configs and cited results protected,results/rung3-filesystems/full-source/disk-cleanup-20261103T103709.json
