@@ -241,12 +241,15 @@ class TerminalCompilation(unittest.TestCase):
 
     def test_missing_or_damaged_outputs_and_transient_failures_are_not_reused(self):
         row = self.row(False)
-        for rc in [-2, -9, -15, 124]:
-            self.assertFalse(self.plan().save(row, None, None, self.logs(False, rc)))
+        for rc, diagnostic in [(-2, 'interrupted'), (-9, 'interrupted'), (-15, 'interrupted'),
+                               (124, 'interrupted'), (1, 'LLVM ERROR: IO failure on output stream: No space left on device')]:
+            logs = self.logs(False, rc)
+            logs['early.gz'] = gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\n'+diagnostic.encode())
+            self.assertFalse(self.plan().save(row, None, None, logs))
             plan = self.plan()
             identity = plan.identity(row['input_ir_hash'], plan.prefixes[0])
             self.cache.put(identity, dict(kind='function-compilation', row=row, outputs={},
-                                          origin='older interrupted producer'), self.logs(False, rc))
+                                          origin='older interrupted producer'), logs)
             self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'retry'))
         plan = self.plan(); row = self.row()
         self.assertTrue(plan.save(row, b'ELF body', b'typed IR', self.logs()))
@@ -259,22 +262,23 @@ class TerminalCompilation(unittest.TestCase):
         self.assertIsNone(plan.restore(row['input_ir_hash'], 7, 'body', self.root/'restored'))
 
     def test_interrupted_commands_are_executed_again(self):
-        for rc in [-2, -9, -15, 124]:
+        for rc, diagnostic in [(-2, 'interrupted'), (-9, 'interrupted'), (-15, 'interrupted'),
+                               (124, 'interrupted'), (1, 'No space left on device')]:
             with self.subTest(rc=rc):
                 calls = []
                 log = self.root/'interrupted.log.gz'
                 def interrupted(argv, output_log, env, timeout, input_bytes):
                     calls.append(argv)
                     Path(output_log).write_bytes(gzip.compress(
-                        (json.dumps(dict(rc=rc))+'\ninterrupted').encode()))
-                    return rc, 'interrupted'
+                        (json.dumps(dict(rc=rc))+'\n'+diagnostic).encode()))
+                    return rc, diagnostic
                 recipe = dict(kind='test/compiler-interruption', observed_exit=rc)
                 self.cache.put(key(recipe), dict(rc=rc, outputs={}),
-                    {'log.gz': gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\ninterrupted')})
+                    {'log.gz': gzip.compress(json.dumps(dict(rc=rc)).encode()+b'\n'+diagnostic.encode())})
                 for _ in range(2):
                     result = self.cache.command(recipe, ['compiler'], log,
                         dict(unit=self.root/'absent.bc'), interrupted)
-                    self.assertEqual(result, (rc, 'interrupted'))
+                    self.assertEqual(result, (rc, diagnostic))
                 self.assertEqual(len(calls), 2)
 
     def test_settings_and_midrun_binary_changes_invalidate_results(self):

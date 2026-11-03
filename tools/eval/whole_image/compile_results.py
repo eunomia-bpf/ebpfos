@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import shutil
 
-from cache import InvalidBlob, TRANSIENT_EXITS, key
+from cache import InvalidBlob, transient_failure, key
 
 
 class CompileResults:
@@ -133,7 +133,7 @@ class CompileResults:
             if not record['row']['compiled']:
                 terminal = record['row']['compiler_stage']
                 status = json.loads(gzip.decompress(logs[terminal+'.gz']).split(b'\n', 1)[0])['rc']
-                if status in TRANSIENT_EXITS:
+                if transient_failure(status, gzip.decompress(logs[terminal+'.gz']).decode(errors='replace')):
                     continue  # Retry cancellation receipts written by older producers.
             try:
                 outputs = {label: self.cache.read_packed_blob(value)
@@ -179,7 +179,7 @@ class CompileResults:
         payload = {name+'.gz': logs[name+'.gz'] for name in names[:count]}
         exits = [json.loads(gzip.decompress(payload[name+'.gz']).split(b'\n', 1)[0])['rc']
                  for name in names[:count]]
-        if any(exits[:-1]) or exits[-1] in TRANSIENT_EXITS:
+        if any(exits[:-1]) or transient_failure(exits[-1], gzip.decompress(payload[terminal+'.gz']).decode(errors='replace')):
             return False
         if bool(exits[-1] == 0) != bool(row['compiled']):
             return False

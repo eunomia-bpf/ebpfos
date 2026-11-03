@@ -22,6 +22,11 @@ MAX_CACHE_BYTES = DEFAULT_BYTES
 TRANSIENT_EXITS = frozenset({-2, -9, -15, 124})
 
 
+def transient_failure(rc, diagnostic=''):
+    """Resource exhaustion is not a deterministic compiler outcome."""
+    return rc in TRANSIENT_EXITS or bool(rc and 'No space left on device' in diagnostic)
+
+
 @contextmanager
 def gc_guard(root, exclusive=False):
     with (Path(root)/'gc.lock').open('a') as stream:
@@ -511,7 +516,7 @@ class Cache:
         name = recipe['kind']
         keep_outputs = self.command_outputs or name in self.retained_commands
         saved = self.read(identity) if keep_outputs or not outputs else None
-        if saved is not None and saved[0].get('rc') in TRANSIENT_EXITS:
+        if saved is not None and transient_failure(saved[0].get('rc'), gzip.decompress(saved[1]['log.gz']).decode(errors='replace')):
             saved = None  # Older producers may have retained an interrupted command.
         if saved:
             record, payload = saved
@@ -541,7 +546,7 @@ class Cache:
         if not keep_outputs and outputs and not rc:
             return rc, text
         # Resource failures are not deterministic compiler results.
-        if rc not in TRANSIENT_EXITS and (validate is None or validate()):
+        if not transient_failure(rc, text) and (validate is None or validate()):
             record = dict(rc=rc, outputs={}, origin=str(self.run), recipe=recipe)
             if not rc:
                 record['outputs'] = {label:self.blob(Path(path).read_bytes()) for label,path in outputs.items()}
