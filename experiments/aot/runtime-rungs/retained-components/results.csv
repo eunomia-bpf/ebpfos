@@ -19,3 +19,5 @@ task-view-multimodule-kvm,pass,1252.063879049383,results/link-nums-runtime-repai
 runtime-view-native-build,pass,486.3005481818691,results/link-nums-runtime-repair/runtime-native/native-build-status.json
 runtime-native-model-merge,fail-code-model-conflict,164.26289695873857,results/link-nums-runtime-repair/runtime-catalog/source-link-status.json
 runtime-view-unpadded-hex,fail-unbound-entry,7.172182369045913,results/link-nums-runtime-repair/runtime-native/view-control-status.json
+runtime-manifest-runner-host,pass,22.655932444147766,results/link-nums-runtime-repair/syscall-bindings/runner-host-status.json
+runtime-source-syscall-kvm,pass,41.034320254810154,results/link-nums-runtime-repair/syscall-bindings/runner-kvm-status.json

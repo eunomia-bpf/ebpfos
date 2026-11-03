@@ -54,7 +54,25 @@ def run(config, raw, work):
     if not aot:
         bundle = Path(config['bundle']).resolve()
         transaction_files['image-link'] = Path(config['loader']).resolve()
-        transaction_files.update({'image/'+path.name: path for path in bundle.iterdir() if path.is_file()})
+        # Measurement can expand the producer manifest into its reserved
+        # image/ namespace. Those are still transaction inputs, so preserve
+        # that exact selection and keep them out of native comparison arms.
+        declared = {name: path for name, path in files.items() if name.startswith('image/')}
+        files = {name: path for name, path in files.items() if name not in declared}
+        if config.get('files_manifest'):
+            prepared = json.loads(Path(config['files_manifest']).read_text())
+            declared.update({'image/'+name: Path(path).resolve()
+                             for name, path in prepared.items()})
+        if config.get('files_manifest') or declared:
+            transaction_files.update(declared)
+        else:
+            transaction_files.update({'image/'+path.name: path for path in bundle.iterdir() if path.is_file()})
+        # Export plans name objects and frames; live transactions also
+        # consume the producer's member and operations sidecars.
+        for name in ('functions.tsv', 'operations.tsv'):
+            path = bundle/name
+            if path.is_file():
+                transaction_files['image/'+name] = path
     script = work/'workloads.sh'
     script.write_text(workload_script(config['workloads']))
     files['workloads.sh'] = script
@@ -77,6 +95,7 @@ def run(config, raw, work):
                 command = ['/image-link', '--result', '/output/tiers.json',
                            *(['--keep-native'] if config.get('keep_native') else []),
                            *(['--module', config['module']] if config.get('module') else []),
+                           *(['--cgroup', config['cgroup']] if config.get('cgroup') else []),
                            '/image/image.tsv', '--', *command]
             if aot:
                 launch.append(shlex.join(command))

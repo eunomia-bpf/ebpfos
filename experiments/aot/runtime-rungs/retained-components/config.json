@@ -33,6 +33,8 @@
     "reader": "/workspaces/nums-inputs/build/runtime-reader-static",
     "catalog_command": "results/link-nums-runtime-repair/runtime-catalog/planned-discover-command.json",
     "focused_raw": "results/link-nums-runtime-repair/syscall-bindings",
-    "scope": "Matching runtime-only cohort; canonical Native49/AOT51 unchanged. Same agent repairs and will measure. Full runtime and six-number publication pending."
+    "scope": "Matching runtime-only cohort; canonical Native49/AOT51 unchanged. Same agent repairs and will measure. Full runtime and six-number publication pending.",
+    "focused_runtime_config": "/workspaces/nums-inputs/build/runtime-syscall-control/config.json",
+    "focused_runtime_receipt": "results/link-nums-runtime-repair/syscall-bindings/runner-kvm/linked/tiers.json.gz"
   }
 }

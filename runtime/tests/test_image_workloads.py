@@ -13,6 +13,7 @@ def test_timing_does_not_hide_output_mismatch():
 def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     """Distinct outputs per cycle expose an accidental cross-cycle comparison."""
     import gzip
+    import json
     from tools.eval.whole_image import image_workloads
 
     observed = []
@@ -20,9 +21,12 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     def guest(work, raw, image, files, launch, label, **kwargs):
         cycle = int(label[1:3])
         observed.append(label)
-        assert ('image/program.o' in files) == label.endswith('-linked')
+        assert ('image/program.o' in files) == (mode != 'empty-manifest' and label.endswith('-linked'))
         assert ('image-link' in files) == label.endswith('-linked')
         assert ('--keep-native' in launch) == label.endswith('-linked')
+        assert ('--cgroup /sys/fs/cgroup/canary' in launch) == (mode != 'directory' and label.endswith('-linked'))
+        assert ('image/analysis.bin' in files) == (mode == 'directory' and label.endswith('-linked'))
+        assert ('image/functions.tsv' in files) == label.endswith('-linked')
         assert kwargs['block_inputs'] is True
         out = raw/label
         out.mkdir()
@@ -36,15 +40,34 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     bundle = tmp_path/'bundle'
     bundle.mkdir()
     (bundle/'program.o').write_bytes(b'fixture')
+    (bundle/'functions.tsv').write_text('member metadata')
+    (bundle/'operations.tsv').write_text('binding metadata')
+    (bundle/'analysis.bin').write_bytes(b'analysis, not a guest input')
+    declared = tmp_path/'files.json'
+    declared.write_text(json.dumps({'program.o': str(bundle/'program.o')}))
     config = dict(kernel_image=str(tmp_path/'image'), loader=str(tmp_path/'loader'),
                   bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True, block_inputs=True,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],
                       timing_csv='measurement.csv', elapsed_field='wall_ns', operations=1)])
-    rows, comparisons = image_workloads.run(config, tmp_path/'raw', tmp_path/'work')
-    assert observed == ['c00-native', 'c00-linked', 'c00-reference',
-                        'c01-linked', 'c01-reference', 'c01-native']
-    assert all(row['matched'] for row in comparisons)
-    assert [row['nanoseconds'] for row in rows] == list(range(101, 107))
+    for mode in ('directory', 'manifest', 'expanded', 'empty-manifest'):
+        observed.clear()
+        selected = dict(config)
+        if mode != 'directory':
+            selected['cgroup'] = '/sys/fs/cgroup/canary'
+        if mode == 'manifest':
+            selected['files_manifest'] = str(declared)
+        elif mode == 'empty-manifest':
+            empty = tmp_path/'empty.json'
+            empty.write_text('{}')
+            selected['files_manifest'] = str(empty)
+        elif mode == 'expanded':
+            selected['files'] = {'image/program.o': str(bundle/'program.o')}
+        rows, comparisons = image_workloads.run(
+            selected, tmp_path/('raw-'+mode), tmp_path/('work-'+mode))
+        assert observed == ['c00-native', 'c00-linked', 'c00-reference',
+                            'c01-linked', 'c01-reference', 'c01-native']
+        assert all(row['matched'] for row in comparisons)
+        assert [row['nanoseconds'] for row in rows] == list(range(101, 107))
 
 
 def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tmp_path):
