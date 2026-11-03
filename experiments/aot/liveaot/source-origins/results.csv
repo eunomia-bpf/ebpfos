@@ -12,3 +12,4 @@ complete_native2_source_role_comparison,zero_false_to_true_promotions,
 existing_copy_join_host_controls,21 passed;4 subtests,35.45
 existing_changed_role_lto_controls,20 passed;4 subtests,61.15
 existing_copy_join_kvm,passed,51.30
+clang_ast_declared_dependency,restored,

@@ -29,6 +29,7 @@ RUN apt-get update \
         jq \
         kmod \
         libcap-dev \
+        libclang-18-dev \
         libdw-dev \
         libelf-dev \
         libiberty-dev \
