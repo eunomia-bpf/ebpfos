@@ -180,3 +180,22 @@ The same error reproduces with two real Clang18 BPF compile units: an always-inl
 The KVM setup uses the matching `/workspaces/nums-inputs/build/runtime-native/native.bzImage`, production Native-ABI backend and existing image exporter. Its retained private helper includes a real earlier inline from a separate compile unit. The initial host assertion expected basenames while Clang emitted absolute source paths; that failed assertion is retained under `host-previous-000/` and corrected without changing the compiler repair. Lock-wait time is included in the outer CSV timings; pytest execution timings remain in the raw logs. No test node is added.
 
 Conclusion: the generic packaging defect is repaired and qualified. The qualified packager is retained under the existing runtime-tools input tree, and only that tool path changes in the existing full-composition recipe. Complete runtime publication, workload parity and restoration remain pending. LINK now solely owns runtime repair; MEASURE owns the numbers after it passes, and LIVE owns AOT live replacement. Earlier same-agent measurement language above records the superseded assignment.
+
+
+## Retain completed component results across interruption, 2026-11-03
+
+Question: can an interrupted complete runtime composition continue without losing its completed compiler results?
+
+The full retry clears the cross-unit debug failure, packages the large retained holders and emits their real BPF objects. The worker and node scratch then disappear with the session; no terminal composition receipt exists. The surviving objects and stage logs do not establish a completed runtime transaction. The interruption is recorded with an unknown return code, without assigning a compiler/verifier refusal or inferring its cause. Earlier command/log data remain in `results/link-runtime-takeover-20261103/composition-interrupted-000/`; the owner/input records and interruption extract are under `resume/`.
+
+The existing `runtime.link.image_source` compiler now atomically saves each component's returned entry records and actual backend exception after its output objects have been retained. Explicit `resume=True` reuses those records only for continuation of the same unchanged inputs and compiler recipe. An absent referenced object sends that component through the compiler again. Interrupted components have no completion receipt. Fresh compilation removes any older receipt first. This extends the existing compiler module; it adds no producer, pipeline, JIT cache, runtime checks or tier rule. Legacy objects without these receipts rebuild once.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Existing host component packaging case | Passes completed-result reuse, real recompilation after object removal, and original packaging/LLVM verification checks | `resume/host-status.json`, `resume/host.log` |
+| Existing matching Native1 private-callee KVM case | Passes reuse without recompilation, real kernel export and native/compiled execution equality | `resume/kvm-status.json`, `resume/kvm/` |
+| Complete retained runtime retry | Active on the same Native1/Source/catalog/tools; new completion receipts are retained | `resume/retry-inputs.json`, `composition-owner.json` |
+
+The host and guest checks waited on the shared test lock held by the RUNG3 KVM run. Their outer CSV timings include that wait; actual pytest timings remain in their logs. No test node is added. The restarted full composition begins after12GB available, using the existing workspace build directory and retained unit cache. There is no competing runtime writer. No Source extraction, compiler flags, native image or frozen tool identity changes.
+
+Conclusion: completed compiler results now survive a same-run interruption, and the existing host and real KVM controls pass. Complete RT_COMPONENT_COMPLETE, workload parity and entry publication/restoration are still required. MEASURE owns the numbers after the runtime path passes; LIVE continues to own AOT live replacement.

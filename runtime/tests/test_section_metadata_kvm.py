@@ -908,11 +908,18 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     native, units = prepare_opaque_source_units(tmp_path)
     component = dict(id='function:root', members=[row['function'] for row in json.loads(units.read_text())], entry_points=['root'],
                      entry_bindings=[dict(function='root', target='root')])
-    entries, exceptions = compile_components(Components(dict(components=[component])), None,
-        tmp_path/'component', units=units, linker=build('component_link/link.cpp'),
+    options = dict(units=units, linker=build('component_link/link.cpp'),
         driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'),
         codegen=codegen)
+    catalog = Components(dict(components=[component]))
+    entries, exceptions = compile_components(catalog, None, tmp_path/'component', **options)
     assert not exceptions and [e['target'] for e in entries] == ['root']
+    from unittest.mock import patch
+    with patch('runtime.link.image_source.compile_trusted',
+               side_effect=AssertionError('completed component was recompiled')):
+        resumed, refused = compile_components(catalog, None, tmp_path/'component', resume=True, **options)
+    assert resumed == entries and refused == exceptions
+    entries = resumed
     output = request.config.getoption('--guest-results')/'guest-import-closure'
     output.mkdir(parents=True, exist_ok=True)
     kernel = request.config.getoption('--kernel-image')

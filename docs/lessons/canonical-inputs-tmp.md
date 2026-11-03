@@ -1,5 +1,16 @@
 # Canonical inputs disappeared from /tmp
 
+The [November3 runtime composition](../../experiments/aot/runtime-rungs/retained-components/analysis.md#retain-completed-component-results-across-interruption-2026-11-03)
+retains emitted objects in the workspace, but loses its worker and scratch
+before the final entry plan is written. No terminal receipt means no complete
+compiler run or runtime success may be inferred. The shared source-component
+compiler now atomically retains each completed component's entry records and
+actual backend exception beside its objects. Explicit unchanged-run resume
+reuses those records; missing objects recompile, and incomplete components
+have no completion receipt. Existing host and matching Native1 KVM controls
+pass, including actual compiled execution after reuse. This repairs recovery;
+full runtime publication and restoration remain pending.
+
 After the October30 workspace volume recovery, STORAGE's uncommitted
 [storage results CSV](../../experiments/p-compiler/storage-symbols/results.csv)
 contained a zero-filled record while its surviving surrounding rows remained

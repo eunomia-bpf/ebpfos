@@ -24,7 +24,7 @@ def compilation_entries(component):
 def compile_components(catalog, source, out, *, extractor=None, lowering=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
-                       jobs=1, changed_members=None, units=None, linker=None):
+                       jobs=1, changed_members=None, units=None, linker=None, resume=False):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -41,6 +41,9 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
     compilation.json naming retained per-root compiler products. With
     ``linker``, it replaces original-source extraction and lowering; storage
     binding and publication stay shared.
+    ``resume`` reuses completed component results only for an explicit same-run
+    continuation with unchanged inputs and compiler recipe. Missing objects
+    are compiled again; an interrupted component has no completion receipt.
     Supply lowered products before native import packaging, so member calls
     are still source calls rather than deliberately bound native imports.
     """
@@ -64,12 +67,12 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
             lowering=lowering, storage=storage, driver=driver, packager=packager,
             codegen=codegen, environment=environment, target_resolver=target_resolver,
             image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
-            units=units, linker=linker)
+            units=units, linker=linker, resume=resume)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker):
+                        units, linker, resume):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
@@ -98,8 +101,21 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                     writer.writerow([row['function'],
                         compilation.parent/str(row['id'])/'lowered.bc'])
     def compile_component(item):
-        with stage(out/f'component-{item[0]}', 'compile'):
-            return compile_one(item)
+        directory = out/f'component-{item[0]}'
+        completed = directory/'result.json'
+        with stage(directory, 'compile'):
+            if resume and completed.is_file():
+                result = json.loads(completed.read_text())
+                if all(Path(entry['object']).is_file() for entry in result['entries']):
+                    return result['entries'], result['native']
+            # An interrupted replacement must never expose a previous result
+            # as completion of this compilation.
+            completed.unlink(missing_ok=True)
+            compiled, refusal = compile_one(item)
+            temporary = completed.with_suffix('.json.tmp')
+            temporary.write_text(json.dumps(dict(entries=compiled, native=refusal))+'\n')
+            temporary.replace(completed)
+            return compiled, refusal
 
     def compile_one(item):
         ordinal, component = item

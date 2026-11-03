@@ -54,3 +54,6 @@ runtime-member-retention-kvm,pass,24.793914671987295,results/link-nums-runtime-r
 runtime-full-composition-before-debug-rebase,fail,1638.8470997745171,results/link-runtime-takeover-20261103/debug-cu/composition-status.json
 runtime-cross-unit-debug-host,pass,66.23405563645065,results/link-runtime-takeover-20261103/debug-cu/host-status.json
 runtime-cross-unit-debug-kvm,pass,132.96297291200608,results/link-runtime-takeover-20261103/debug-cu/kvm-status.json
+runtime-full-composition-session-loss,interrupted,,results/link-runtime-takeover-20261103/resume/interruption.json
+runtime-component-resume-host,pass,1194.8576959427446,results/link-runtime-takeover-20261103/resume/host-status.json
+runtime-component-resume-kvm,pass,1112.0567284766585,results/link-runtime-takeover-20261103/resume/kvm-status.json

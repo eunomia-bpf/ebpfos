@@ -82,5 +82,12 @@
     "recipe": "/workspaces/nums-inputs/runtime-components.json",
     "kernel": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
     "scope": "Cross-compile-unit debug rebasing qualified on host and KVM. Complete matching runtime publication, workload parity and restoration remain pending."
+  },
+  "same_run_component_resume": {
+    "raw": "results/link-runtime-takeover-20261103/resume",
+    "runtime": "runtime/link/image_source.py:compile_components(resume=True)",
+    "completion": "component-*/result.json, atomically published after compiler results and object retention",
+    "recipe": "/workspaces/nums-inputs/runtime-components.json",
+    "scope": "Explicit continuation of unchanged inputs and compiler recipe; missing objects are rebuilt. Lost predecessor has no terminal receipt. Full runtime publication/parity/restoration remain pending."
   }
 }
