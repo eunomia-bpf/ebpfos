@@ -1,0 +1,45 @@
+# Application comparison and current cost attribution
+
+All ten guest archives completed between 2026-11-02 19:11:28 and 19:16:03 UTC, before the coordinator-declared 19:17-23:57 Workspace pause. The pause creates no guest failures in this cohort. All 170 case rows have rc=0; all 90 comparisons (17 cases plus console per pair) pass. Every complete set retains TSC before/after. Guest archive times, compact outputs and recorded host rusage/load are the execution evidence.
+
+| Case | Native wall median [min,max] s | AOT wall median [min,max] s | Ratio of medians | Median paired ratio | Native user/system median s | AOT user/system median s |
+|---|---:|---:|---:|---:|---:|---:|
+| busybox-batch256 | 0.89 [0.79,1.04] | 0.99 [0.91,1.26] | 1.112x | 1.112x | 0.95/0.26 | 1.05/0.30 |
+| virtio-batch256 | 1.30 [1.23,1.47] | 1.47 [1.45,1.74] | 1.131x | 1.169x | 1.22/0.25 | 1.31/0.44 |
+| external-true | 0.28 [0.23,0.55] | 0.38 [0.26,0.75] | 1.357x | 1.261x | 0.18/0.11 | 0.20/0.21 |
+| nested-shell | 0.29 [0.24,0.85] | 0.41 [0.26,0.62] | 1.414x | 1.083x | 0.19/0.11 | 0.22/0.19 |
+| cat-pipeline | 0.58 [0.49,0.63] | 0.65 [0.57,0.83] | 1.121x | 1.143x | 0.50/0.15 | 0.56/0.19 |
+| sort-pipeline | 0.54 [0.48,0.67] | 0.70 [0.58,0.79] | 1.296x | 1.204x | 0.63/0.14 | 0.72/0.24 |
+| block-read | 0.37 [0.30,0.42] | 0.44 [0.35,0.65] | 1.189x | 1.190x | 0.20/0.13 | 0.23/0.21 |
+| block-checksum | 0.58 [0.49,0.65] | 0.64 [0.62,0.71] | 1.103x | 1.148x | 0.62/0.14 | 0.70/0.20 |
+| console-write | 0.32 [0.29,0.76] | 0.42 [0.34,0.54] | 1.312x | 1.077x | 0.20/0.12 | 0.23/0.22 |
+| sysfs-read | 0.24 [0.23,0.46] | 0.27 [0.25,0.46] | 1.125x | 1.087x | 0.19/0.07 | 0.20/0.09 |
+| syscall-cost | 0.06 [0.05,0.16] | 0.07 [0.06,0.07] | 1.167x | 1.167x | 0.02/0.04 | 0.02/0.04 |
+| page-fault | 0.02 [0.00,0.07] | 0.02 [0.00,0.02] | 1.000x | unresolved | 0.00/0.02 | 0.00/0.01 |
+| context-switch | 0.00 [0.00,0.00] | 0.00 [0.00,0.00] | unresolved | unresolved | 0.00/0.00 | 0.00/0.00 |
+| gzip-roundtrip | 2.11 [1.50,2.58] | 1.84 [1.66,2.69] | 0.872x | 0.976x | 1.30/0.73 | 1.25/0.58 |
+| archive-tree | 0.71 [0.37,0.87] | 0.75 [0.44,0.90] | 1.056x | 0.981x | 0.06/0.65 | 0.06/0.66 |
+| sort-uniq | 3.29 [2.99,4.08] | 3.10 [2.45,4.12] | 0.942x | 0.993x | 1.32/2.12 | 1.23/1.87 |
+| log-query | 0.61 [0.60,0.91] | 0.65 [0.61,0.75] | 1.066x | 1.016x | 0.56/0.06 | 0.58/0.06 |
+
+The four larger applications all match independent byte/count oracles. Gzip/sort ratios of medians below 1 do not establish an AOT speedup: their median paired ratios are 0.976x/0.993x, and their per-boot ranges overlap strongly. Application windows process eight full 8-MiB gzip/sort/query jobs or four full tree archive/extract jobs, including their result checks.
+
+## What the original slowdown means now
+
+The identical original 256-job batches now have medians 0.89/0.99 s (BusyBox native/AOT) and 1.30/1.47 s (virtio native/AOT), versus 3.00/7.75 s and 3.12/9.57 s in the parent run. Their current AOT/native ratios are 1.112x and 1.131x; the historical 2.583x/3.067x ratios are not reproduced. The frozen images and disk are unchanged, and the host boot-id remains the same. The original load observation was 45.79/41.13/35.19; current per-boot load is recorded in host.csv. This supports substantial execution-environment sensitivity, not a fixed threefold cost of AOT compilation.
+
+Both historical and current refined TSC frequencies are approximately 2199.95 MHz. Their clocksource readbacks are stable TSC, so no threefold frequency/calibration discrepancy is observed. Current cgroup cpu.max is max 100000, nr_throttled=0 and throttled_usec=0; this run has no observed cgroup CPU quota throttling. Those current readings do not reconstruct historical host scheduling.
+
+The component controls locate current costs in process-heavy work: 256 external true jobs cost 0.28/0.38 s, nested shells 0.29/0.41 s, cat pipelines 0.58/0.65 s and sort pipelines 0.54/0.70 s. The original BusyBox job contains a nested shell and both pipeline patterns; virtio additionally includes a small block read, checksum pipeline, console write and sysfs read. These controls share work and run with different concurrency, so their durations must not be added to reconstruct the original job.
+
+For the serial nested-shell control, the displayed median user/system times are 0.19/0.11 s native and 0.22/0.19 s AOT, approximately its 0.29/0.41 s wall. Thus its current excess is predominantly accounted execution time, with a larger system component, rather than a large unaccounted wall-only wait. The full BusyBox user/system medians are 0.95/0.26 s native and 1.05/0.30 s AOT; virtio is 1.22/0.25 s versus 1.31/0.44 s. These are independently computed sampled medians, not additive elapsed-time partitions.
+
+The bare syscall and pinned context-switch controls do not by themselves reproduce a threefold penalty. Short displayed CPU/wall readings are quantized; the low-level workload also retains its own nanosecond window for analysis. High minor-fault counts in process-heavy controls reflect repeated executable address spaces, not equivalent counts of uniquely touched source functions. No coverage claim follows.
+
+Historical per-task CPU time, runnable delay and host steal were not captured. Therefore the historical excess cannot be fully assigned to scheduling or a specific kernel function. Shared-host contention is consistent with the load change and the non-reproduction, but remains an inference. Independent sampled profiling is still needed to assign current execution cost to actual kernel paths; profiled walls will stay separate from this table.
+
+## Limits and next dependency
+
+The source cohort includes shared drafts, and the current shared guest-helper revision differs from the historical execution environment. Raw command receipts preserve actual QEMU arguments. Case order and arm order are controlled within each pair, but the experiment is not a dedicated-machine performance claim. Aggregate child CPU can exceed elapsed wall for parallel pipelines; CONFIG_HZ=250 and BusyBox 10-ms displays limit small-child accounting. Guest /proc/stat lacks a reliable paravirtual steal breakdown in this configuration. Host rusage spans complete guest invocations, including boot/export, and is not substituted for workload CPU.
+
+Rung-2 B is checked from its owning TEST/RUNG2 records, not inferred from a completed export or native network boot. Network reuse remains pending a real B pass. PERF does not run the NUMS measurement command or change shared runner/kernel/design paths.

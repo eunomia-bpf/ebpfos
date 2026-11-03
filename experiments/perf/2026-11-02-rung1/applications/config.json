@@ -1,0 +1,329 @@
+{
+  "workloads": [
+    {
+      "name": "busybox-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/busybox-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "virtio-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/virtio-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec 'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "external-true",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/external-true.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox true; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "nested-shell",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/nested-shell.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c ':'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "cat-pipeline",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/cat-pipeline.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec 'echo EBPFOS | /bin/busybox cat'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "sort-pipeline",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/sort-pipeline.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec '/bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "block-read",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/block-read.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "block-checksum",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/block-checksum.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec '/bin/busybox printf '\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"' | /bin/busybox sha256sum -c -'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "console-write",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/console-write.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "sysfs-read",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/sysfs-read.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox cat /sys/block/vda/size; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "syscall-cost",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/syscall-cost.metrics",
+        "/low-level",
+        "syscall-cost"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "page-fault",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/page-fault.metrics",
+        "/low-level",
+        "page-fault"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "context-switch",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/context-switch.metrics",
+        "/low-level",
+        "context-switch"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "gzip-roundtrip",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/gzip-roundtrip.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox gzip -nc /corpus.txt > /tmp/app.gz; /bin/busybox gzip -dc /tmp/app.gz > /tmp/app.out; /bin/busybox cmp /corpus.txt /tmp/app.out; echo gzip-ok; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    },
+    {
+      "name": "archive-tree",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/archive-tree.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox tar -cf /tmp/app.tar -C /app-tree .; /bin/busybox rm -rf /tmp/app-unpack; /bin/busybox mkdir /tmp/app-unpack; /bin/busybox tar -xf /tmp/app.tar -C /tmp/app-unpack; /bin/busybox diff -r /app-tree /tmp/app-unpack; echo archive-ok; i=$((i+1)); done"
+      ],
+      "operations": 4,
+      "unit": "complete-job"
+    },
+    {
+      "name": "sort-uniq",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/sort-uniq.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox sort /corpus.txt > /tmp/app.sorted; /bin/busybox cmp /sorted.expected /tmp/app.sorted; /bin/busybox uniq -c /tmp/app.sorted | /bin/busybox awk '{rows++;total+=$1} END {if(rows!=4096 || total!=65536) exit 1; print rows,total}'; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    },
+    {
+      "name": "log-query",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/log-query.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox awk '$2==\"status=500\" {count++; bytes+=substr($3,7)} END {print count,bytes}' /corpus.txt > /tmp/app.query; /bin/busybox cmp /query.expected /tmp/app.query; /bin/busybox cat /tmp/app.query; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 5,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "setup": [
+    "/bin/busybox mkdir /app-tree",
+    "/bin/busybox tar -xf /tree.tar -C /app-tree",
+    "/bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null",
+    "/bin/busybox cat /proc/stat > /output/proc-stat-before",
+    "/bin/busybox cat /proc/uptime > /output/uptime-before"
+  ],
+  "files": {
+    "corpus.txt": "/workspaces/perf-inputs/2026-11-02-rung1/applications/corpus.txt",
+    "sorted.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/sorted.expected",
+    "query.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/query.expected",
+    "tree.tar": "/workspaces/perf-inputs/2026-11-02-rung1/applications/tree.tar",
+    "low-level": "/workspaces/perf-inputs/2026-11-02-rung1/applications/low-level"
+  }
+}

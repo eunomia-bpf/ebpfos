@@ -1,0 +1,21 @@
+{
+  "parent_experiment": "../analysis.md",
+  "kernel_identity": "same frozen Native49/AOT51 kernel2145f9d plus shared drafts",
+  "input_bytes": 8388608,
+  "lines": 65536,
+  "unique_lines": 4096,
+  "tree_files": 128,
+  "tree_file_bytes": 65536,
+  "query_expected": [
+    9376,
+    4795824
+  ],
+  "scope": "Application comparisons and batch attribution; no six-number measurement",
+  "rung2_B": "fail at queued_spin_lock_slowpath, recorded TEST state2026-11-02 17:27 UTC; network cases deferred pending real B pass",
+  "guest_archive_first_utc": "2026-11-02T19:11:28Z",
+  "guest_archive_last_utc": "2026-11-02T19:16:03Z",
+  "pause_window_utc": "2026-11-02T19:17:00Z/2026-11-02T23:57:00Z",
+  "pause_affects_this_cohort": false,
+  "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
+  "cpu_max": "max 100000"
+}
