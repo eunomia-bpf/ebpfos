@@ -383,16 +383,6 @@ struct Graph {
   }
   json::Object report() {
     json::Array nodes,links;
-    std::map<std::string,size_t> indices;
-    for(auto &[name,definition]:definitions)indices.emplace(name,indices.size());
-    for(auto &edge:edges) {
-      if(!indices.count(edge.from))indices.emplace(edge.from,indices.size());
-      if(!indices.count(edge.to))indices.emplace(edge.to,indices.size());
-    }
-    std::vector<unsigned> contexts(indices.size());std::vector<std::set<size_t>> closureEdges(indices.size());
-    for(auto &[name,value]:roots)if(indices.count(name))contexts[indices.at(name)]|=value;
-    for(auto &edge:edges)closureEdges[indices.at(edge.from)].insert(indices.at(edge.to));
-    ebpfos::binding_domains::propagate(contexts,closureEdges);
     for(auto &[name,definition]:definitions) {
      std::string source=module.getSourceFileName(),sourceName=name;
      if(auto *f=module.getFunction(name))if(auto *debug=f->getSubprogram()) {
@@ -406,7 +396,7 @@ struct Graph {
       }
      }
      nodes.push_back(json::Object{{"function",name},{"definition",definition},
-      {"roots",roots[name]},{"reachable_contexts",contexts[indices.at(name)]},{"global_root",globalRoots.count(name)!=0},{"address_taken",addressTaken.count(name)!=0},
+      {"roots",roots[name]},{"global_root",globalRoots.count(name)!=0},{"address_taken",addressTaken.count(name)!=0},
       {"context_complete",false},{"entry_contexts",json::Array{}},
       {"source",source},{"source_name",sourceName},
       {"indirect_sites",unresolved[name]},{"assembly_sites",assembly[name]}});
