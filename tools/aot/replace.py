@@ -53,6 +53,10 @@ def remap_addrsig(data, symbols):
     return bytes(output)
 
 
+def runtime_group(name):
+    return name.startswith(('runtime_ptr_', 'runtime_shift_'))
+
+
 def runtime_sites(image):
     """Attribute original or JIT runtime patch operands to their functions."""
     bodies = {}
@@ -63,7 +67,7 @@ def runtime_sites(image):
         if rel.header[1] != 4:
             continue
         group = image.sections[rel.header[7]].name
-        if not group.startswith(('runtime_ptr_', 'runtime_shift_')):
+        if not runtime_group(group):
             continue
         for _, info, addend in relocations(rel):
             symbol = info >> 32
@@ -85,7 +89,7 @@ def remove_native_sites(image, replaced, record_sizes, decoder, consumed_sites=N
             continue
         target_index = rel.header[7]
         target = image.sections[target_index]
-        runtime_capture = target.name.startswith(('runtime_ptr_', 'runtime_shift_'))
+        runtime_capture = runtime_group(target.name)
         if target.name not in SITE_RECORDS and not runtime_capture:
             continue
         width = record_sizes.get(target.name, SITE_RECORDS.get(target.name, 4))
