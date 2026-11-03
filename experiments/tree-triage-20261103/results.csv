@@ -52,3 +52,5 @@ ownership closing,expanded parent/kernel status includingstagedrenames,165 entri
 hostbudget closing,collectiononly;47litdriverignores,230host+57lit=287<=300;no suitepassclaim,results/tree-triage-20261103/close/collection.log
 private build cleanup,terminal014/018/019 private outputs; holder scans empty,014/018 about124MiB;019 1183350784allocatedbytes removed;sharedinputs retained,results/tree-triage-20261103/review-018-022/cleanup.json;results/tree-triage-20261103/review-019/cleanup.json
 ownership continuation,all current paths mtime/history and approvedqueue checked,135recent;0olderorphans;060-063 concreteownerhandoffs;no new executionclaim,decisions.csv
+retired transport harnesses,current callers/discovery/history/provenance/process inspection,4cleanoldfiles;240lines;15735bytes removed;production preserved,results/tree-triage-20261103/deadcode-transport
+hostbudget continuation,collectiononly;47Pythonlitdriverignores,230host+57lit=287<=300;289guest deselected;no suitepassclaim,results/tree-triage-20261103/resume/collection.log

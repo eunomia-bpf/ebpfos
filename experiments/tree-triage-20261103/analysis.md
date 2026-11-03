@@ -723,3 +723,36 @@ TESTCUT d5724826bb: the duplicate guest case was removed while its prepare helpe
 remains, and test_btf_method_slots.py and its duplicated harnesses were deleted.
 No new implementation, host-test execution or KVM pass is claimed for this
 queue refresh.
+
+
+The next retired manual group landed in b7811060d3: test_native_argument_capture.cpp
+(34 lines/2517 bytes, 249.82 hours old), test_native_pointer_transport.cpp
+(57/3835, 251.84 hours), test_native_result_returns.cpp (37/1921, 243.58 hours)
+and test_native_call_transport.cpp (112/7462, 439.58 hours), all under
+component_link. All four were clean HEAD-equal standalone mains before deletion.
+Current filename/stem/dash searches, explicit build sources, pytest Python-only
+discovery, lit suffix/manifest registration and running processes find no caller.
+All 28 experiment references are CSV inventory/source/provenance/retirement
+metadata, not current commands or configuration. Full nonshallow code history
+finds registration/removal of a related Python/lit pointer route; that Python
+called entry_abi, not this C++ harness, so it is not claimed as a deleted direct
+caller. No current direct caller for these four C++ mains was identified.
+
+Production image_link.cpp DOES exist and remains untouched, as do the live
+native_pointer_transport.h users entry_abi.cpp/native_entry_pointees.h and kernel
+native_result_returns.h through koperation_native_results.h. An initial unverified
+commentary assumption about the image_link.cpp include was corrected before any
+deletion; its supposed absence is not part of the reachability justification.
+The removal is four files, 240 lines and 15735 bytes; no live module moves or
+renames, no test registration or production behavior changes. Independent source
+and reachability review found no blocker. Raw receipts and historical reference
+schemas: results/tree-triage-20261103/deadcode-transport/.
+
+Closing collection-only inspection remains 230 host pytest plus 57 lit = 287,
+with 47 Python lit drivers excluded and 289 guest tests deselected; no full-suite
+or KVM execution is claimed for removing unreachable code. Raw:
+results/tree-triage-20261103/resume/collection.log. All TREE jobs are terminal.
+Recent owners' working files remain in place; additional changed/new entries
+since the all-path snapshot are appended to decisions.csv. The checkout remains
+shared and dirty, so a clean final measurement commit is still pending owner
+publication, rather than achieved by discarding drafts.
