@@ -1,0 +1,90 @@
+{
+  "measurement_rung": "02-network",
+  "staged": true,
+  "definitions": [
+    "/workspaces/nums-inputs/build/rung2-inventory/0/functions.tsv",
+    "/workspaces/nums-inputs/build/rung2-inventory/1/functions.tsv",
+    "/workspaces/nums-inputs/build/rung2-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/IMAGE-inputs/build/rung2-source-aot/build/compiled",
+  "native_vmlinux": "/workspaces/IMAGE-inputs/02-network-current-v6/native.vmlinux",
+  "native_source_root": "/workspaces/repository/kernel",
+  "inventory_source_root": "repository/kernel",
+  "verification_records": [
+    "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/tiers.csv",
+    "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/tiers-001.csv"
+  ],
+  "export_records": [
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-000/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-001/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-002/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-003/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-004/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-005/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-006/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-007/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-008/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-009/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-010/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-011/objects/functions.csv",
+    "/workspaces/rung1-inputs/02-network-current-v6/aot-inputs/full-export/batch-012/objects/functions.csv"
+  ],
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      },
+      {
+        "name": "network",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up\n/bin/busybox ping -c 1 -W 2 10.0.2.2 >/dev/null\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" 2>/dev/null || :\nwait \"$log\" 2>/dev/null || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+      "-netdev",
+      "user,id=rungnet",
+      "-device",
+      "virtio-net-pci,netdev=rungnet"
+    ],
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/IMAGE-inputs/02-network-current-v6/native.bzImage",
+    "aot_image": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/aot.bzImage",
+    "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
+    "scope": "Current matched network native oracle versus complete source-backed AOT image after production export/link; no identity substitution or selected-body image.",
+    "mode": "aot",
+    "aot_vmlinux": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs/aot.vmlinux"
+  },
+  "input_scope": "Rung2 Native42/AOT45 matching network cohort after passing canonical A and B. Fresh module inventory, original completed Source census and actual completed export provide stage evidence; configured C ELF/DWARF definitions exclude assembly and compiler aliases. Runtime/live controls have no completed matching receipt and remain unknown. No Source, exporter or image build is replayed here.",
+  "kernel_identity": "Current kernel34d129c5dd1d9c740591bdea02a535227ba6aa82 with recorded shared drafts (raw kernel.patch). Native image/object/optimized IR/non-LTO modules/config captured together. Native build counter42 belongs to this network capture; it is not the old minimal Native32 cohort. No clean-source claim. Passing pair is Native42/AOT45 with callback repair247d244a39; earlier AOT43/AOT44 failures remain separate.",
+  "compiler_identity": "Qualified global-types/v6 profile /workspaces/asm-inputs/build/rung2-compiler-global-types; RUNG2-owned provider recomposition preserves original native callback identities. This agent measures that completed cohort, without claiming its implementation.",
+  "source_receipts": "{\"A\": \"results/rung2-network/current-v6/function-check-function-address/A-status.json\", \"B\": \"results/rung2-network/current-v6/function-check-function-address/B-status.json\", \"complete_export\": \"results/rung2-network/current-v6/function-address/complete-export-status.json\", \"failed_image\": \"results/rung2-network/current-v6/first-full-boot-inputs\", \"scope\": \"A and B pass for Native42/AOT45. BusyBox, virtio console/block and real network/TCP/Unix outputs match. Original AOT43 failure and AOT44 pre-guest setup failure retained.\"}; Source census authority results/rung2-network/current-v6/function-check/compile-02-network/0-command.json and0-status.json. Selected production-link tiers are the preboot corpus authority. Broad batch files include unselected trusted helper copies; initial diagnostic snapshot retained at results/measure-nums-rung2-native42/unselected-helper-diagnostic. No verifier or tier-rule change.",
+  "build_retention": "Only fresh inventory metadata created under the existing single NUMS build root. Protected rung2 inputs and completed Source/export/images remain unchanged."
+}
