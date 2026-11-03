@@ -9,7 +9,7 @@ import subprocess
 import pytest
 
 from runtime.link.image import prepare
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, RELA
 from tools.aot.export import collect
 from tools.aot.frames import frames
 from tools.aot.link import link
@@ -63,15 +63,29 @@ def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, const
                    derived_sections=derived_sections)
 
 
-def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None):
+def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_script=None, pie=False):
     check = tmp_path/'check.c'
     check.write_text(source)
+    if pie:
+        # Kernel address tables relocate before protection. Give only fixture
+        # data with absolute address relocations the write permission a user
+        # PIE's startup relocator needs; executable sections stay unchanged.
+        image = ELF(linked)
+        for section in image.sections:
+            if section.header[1] != 4:
+                continue
+            target = image.sections[section.header[7]]
+            if target.header[2] & 6 == 2 and any(
+                    info & 0xffffffff == 1 for _, info, _ in RELA.iter_unpack(section.data)):
+                target.header[2] |= 1
+        image.write(linked)
     thunk = tmp_path/'return.S'
     thunk.write_text('.text\n.globl __x86_return_thunk\n__x86_return_thunk: ret\n'
                      '.section .note.GNU-stack,"",@progbits\n')
     for label, obj in [('native', native), ('jit', linked)]:
         flags = ['-Wl,-T,'+str(linker_script)] if linker_script else []
-        subprocess.run(['clang-18', '-static', *flags, check, obj, thunk, '-o', tmp_path/label], check=True)
+        subprocess.run(['clang-18', '-static-pie' if pie else '-static', *flags, check, obj, thunk, '-o', tmp_path/label], check=True)
+        assert not pie or int.from_bytes((tmp_path/label).read_bytes()[16:18], 'little') == 3
     guest(tmp_path/'execution-guest', output/'execution', kernel,
           {label: tmp_path/label for label in ('native', 'jit')},
           '/native > /output/native.stdout\necho $? > /output/native.rc\n'
@@ -886,7 +900,7 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('kind', ['global', 'function'])
+@pytest.mark.parametrize('kind', ['global', 'function', 'pic-global', 'pic-function'])
 def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen=os.environ.get('WK_NATIVE_CODEGEN')
@@ -898,6 +912,7 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     kernel=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')/('weak-'+kind)
     output.mkdir(parents=True,exist_ok=True)
+    pic=kind.startswith('pic-');kind=kind.removeprefix('pic-')
     source=tmp_path/'source.c'
     declaration=('extern unsigned long __section_optional_native __attribute__((weak));\n'
                  if kind=='global' else
@@ -909,6 +924,8 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
         'unsigned long section_weak_import(void){return '+expression+';}\n')
     native,original,cut,load,obj=(tmp_path/n for n in ('native.o','source.bc','cut.bc','load.bc','program.o'))
     flags=['clang-18','-O2','-g','-mno-sse','-mno-sse2','-mno-mmx','-mno-80387']
+    if pic:flags.append('-fpie')
+    relocated='volatile unsigned long base=(unsigned long)__ehdr_start;if(!base)return 2;' if pic else ''
     subprocess.run([*flags,'-ffunction-sections','-c',source,'-o',native],check=True)
     subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
     subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
@@ -925,8 +942,19 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
         [dict(object=str(obj),program='__wk_load_test',target='section_weak_import',tier='auto')])
     linked=tmp_path/'linked.o';link(native,linked,tmp_path/'tiers.csv',replacements=entries)
     execute_pair(tmp_path,output,kernel,native,linked,
-        '#include <stdio.h>\nextern unsigned long section_weak_import(void);\n'
-        'int main(void){if(section_weak_import()!=17)return 1;puts("optional native import retains source guard");return 0;}\n')
+        '#include <stdio.h>\nextern char __ehdr_start[];\nextern unsigned long section_weak_import(void);\n'
+        'int main(void){'+relocated+'if(section_weak_import()!=17)return 1;puts("optional native import retains source guard");return 0;}\n',pie=pic)
+    # Export once while the weak import is absent, then let the final native
+    # link supply it. Re-exporting against that definition would hide a lost
+    # relocation in the first object.
+    late=tmp_path/'late-defined';late.mkdir()
+    definition=('unsigned long __section_optional_native=99;\n' if kind=='global'
+                else 'unsigned long __section_optional_native(void){return 99;}\n')
+    expected=99 if kind=='global' else 23
+    execute_pair(late,output/'late-defined',kernel,native,linked,
+        '#include <stdio.h>\nextern char __ehdr_start[];\nextern unsigned long section_weak_import(void);\n'+definition+
+        'int main(void){'+relocated+'if(section_weak_import()!='+str(expected)+')return 1;'
+        'puts("optional native import binds at the final link");return 0;}\n',pie=pic)
 
 
 @pytest.mark.guest

@@ -432,8 +432,9 @@ def test_extern_bookkeeping_without_a_source_int_type(tmp_path, kind):
     from tools.componentizer.tests.test_abi_frame_types import btf_types
     source, obj = tmp_path/'source.c', tmp_path/'source.o'
     declarations = {
-        'address': ('extern const void native_symbol __attribute__((section(".ksyms")));',
-                    '(unsigned long)&native_symbol'),
+        'address': ('extern const void native_symbol __attribute__((section(".ksyms")));'
+                    'extern const void optional_symbol __attribute__((section(".ksyms"),weak));',
+                    '(unsigned long)&native_symbol + (unsigned long)&optional_symbol'),
         'typed': ('extern unsigned long native_symbol __attribute__((section(".ksyms")));',
                   'native_symbol'),
         'function': ('extern unsigned long native_symbol(unsigned long) __attribute__((section(".ksyms")));',
@@ -453,7 +454,8 @@ int main(int argc,char **argv) {
  struct bpf_object *object=bpf_object__open_file(argv[1],NULL);
  assert(!libbpf_get_error(object));
  const struct btf *types=bpf_object__btf(object);
- int function=!strcmp(argv[2],"function"), scalar=0;
+ int function=!strcmp(argv[2],"function"), scalar=0, weak=0;
+ int optional=btf__find_by_name_kind(types,"optional_symbol",BTF_KIND_VAR);
  int id=btf__find_by_name_kind(types,function?"dummy_ksym":"native_symbol",BTF_KIND_VAR);
  assert(id>0);
  const struct btf_type *variable=btf__type_by_id(types,id);
@@ -466,8 +468,13 @@ int main(int argc,char **argv) {
   const struct btf_type *tag=btf__type_by_id(types,i);
   if(btf_is_decl_tag(tag) && tag->type==(unsigned)symbol &&
      !strcmp(btf__name_by_offset(types,tag->name_off),"ksym:scalar"))scalar=1;
+  if(btf_is_decl_tag(tag) && tag->type==(unsigned)optional &&
+     !strcmp(btf__name_by_offset(types,tag->name_off),"ksym:weak"))weak=1;
+  if(btf_is_decl_tag(tag) && tag->type==(unsigned)symbol)
+   assert(strcmp(btf__name_by_offset(types,tag->name_off),"ksym:weak"));
  }
  assert(scalar==!strcmp(argv[2],"address"));
+ assert(weak==!strcmp(argv[2],"address"));
  bpf_object__close(object);return 0;
 }
 ''')

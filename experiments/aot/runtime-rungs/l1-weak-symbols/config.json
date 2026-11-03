@@ -15,5 +15,16 @@
     "image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
     "results": "results/link-weak-final-definition/execution-results.json",
     "scope": "Same exported object with absent and final-link-defined weak imports; actual late-definition failures, no repair"
+  },
+  "temporary_link_repair": {
+    "date": "2026-11-03",
+    "kernel_commit": "e2fae03aae401c1c2b7c2e9270c352c6748f1afc",
+    "native_inputs": "/workspaces/nums-inputs/build/repaired-native",
+    "native_build": 2,
+    "exporter": "/workspaces/nums-inputs/build/exporter/image_export",
+    "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+    "raw": "results/link-nums-runtime-repair/weak",
+    "scope": "Generic scalar weak identity, final ELF binding and relocated PIC execution. Full matched-cohort runtime/AOT/live measurement follows; original Native49/AOT51 preserved.",
+    "measurement_owner": "Same temporary LINK/NUMS agent repairs and performs the requested measurement."
   }
 }

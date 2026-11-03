@@ -6,3 +6,7 @@ component-catalog,deferred-SIGTERM-not-a-compiler-verdict,746.515681732446,resul
 weak-final-link-KVM,fails-late-definition-native-passes-absent-controls-pass,40.10950723011047,results/link-weak-final-definition/check-status.json
 weak-global-same-export,absent-native0-jit0-late-defined-native0-jit1,,results/link-weak-final-definition/kvm/weak-global
 weak-function-same-export,absent-native0-jit0-late-defined-native0-jit1,,results/link-weak-final-definition/kvm/weak-function
+temporary-LINK-native-build,pass,293.9049957608804,results/link-nums-runtime-repair/weak/native-build-status.json
+temporary-LINK-exporter-build,pass,6.614277221262455,results/link-nums-runtime-repair/weak/exporter-build-status.json
+temporary-LINK-host-metadata,pass,2.893859401345253,results/link-nums-runtime-repair/weak/host-metadata-status.json
+temporary-LINK-kvm,pass,100.64885716512799,results/link-nums-runtime-repair/weak/kvm-status.json
