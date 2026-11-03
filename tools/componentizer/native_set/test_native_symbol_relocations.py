@@ -69,6 +69,37 @@ def test_native_symbol_relocations(tmp_path, case):
         env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(tmp_path/'native')})
     run('repeat-identical',['llvm-diff-18',tmp_path/'bound.bc',tmp_path/'repeat.bc'])
 
+    if case == 'no-debug':
+        # A retained fallback can acquire a typed view only from its original
+        # source witness and a complete matching allocation in the new image.
+        target = tmp_path/'target-native'
+        (tmp_path/'target.c').write_text('unsigned long target=17; int main(void){return 0;}\n')
+        run('target-native',['clang-18','-O0','-g','-no-pie',tmp_path/'target.c','-o',target])
+        vocabulary = build('native_set/test_runtime_capture_storage.cpp')
+        run('target-types',[vocabulary,target,'unsigned',tmp_path/'target.btf'])
+        image = tmp_path/'target-image'
+        run('target-image',['llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'target.btf'),target,image])
+        for label,kind,debug,annotation,expected in [
+            ('retained','unsigned long','-g','',True),
+            ('missing-source','unsigned long','-g0','',False),
+            ('wrong-width','unsigned','-g','',False),
+            ('pointer-bits','unsigned long *','-g','',False),
+            ('variable-contract','unsigned long','-g',' __attribute__((btf_decl_tag("storage:optional")))',False)]:
+            folder=tmp_path/label;folder.mkdir()
+            (folder/'source.c').write_text(kind+' target'+annotation+'=0; unsigned long reader(void){return (unsigned long)target;}\n')
+            run(label+'-source',['clang-18',debug,'-O0','-target','bpf','-emit-llvm','-c',folder/'source.c','-o',folder/'source.bc'])
+            run(label+'-fallback',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/'source.bc','-o',folder/'fallback.bc'],
+                env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(tmp_path/'native')})
+            rebound=json.loads(run(label+'-rebind',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/'fallback.bc','-o',folder/'bound.bc'],
+                env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(image)}))
+            typed=any(row.get('symbol')=='target' and row['status']=='typed kernel symbol' for row in rebound['bindings'])
+            assert typed==expected,(label,rebound)
+            run(label+'-unchanged',['llvm-diff-18',folder/'fallback.bc',folder/'bound.bc','reader'])
+            run(label+'-codegen',['llc-18','-march=bpf','-filetype=obj',folder/'bound.bc','-o',folder/'program.o'])
+            run(label+'-again',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/'bound.bc','-o',folder/'again.bc'],
+                env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(image)})
+            run(label+'-idempotent',['llvm-diff-18',folder/'bound.bc',folder/'again.bc'])
+
 
 @pytest.mark.parametrize('case', ['extent', 'variable-contract'])
 def test_unavailable_allocation_metadata_does_not_abort_preparation(tmp_path, case):

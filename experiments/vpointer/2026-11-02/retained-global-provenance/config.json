@@ -1,0 +1,60 @@
+{
+  "observed_utc": "2026-11-03T03:55:21.754708+00:00",
+  "source_parent": "7da92220ac6fbcfbaed9f3eea46d10659c049257",
+  "original_cohort": "Native49/AOT51 passing rung-1 definitions",
+  "original_class_functions": 3471,
+  "selection": "Same 32 name-prefix roots plus same 12 scalar-address-choice roots as the parent experiments; fixed before these loads",
+  "selection_configs": [
+    "experiments/vpointer/2026-11-02/config.json",
+    "experiments/vpointer/2026-11-02/scalar-address-choices/config.json"
+  ],
+  "source_image": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "native_types": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "kernel_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "kernel_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+  "codegen": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "before_plugin": "/workspaces/vpointer-inputs/globals-before.so",
+  "after_plugin": "/workspaces/vpointer-inputs/globals-after.so",
+  "replay_script": "/workspaces/vpointer-inputs/replay-globals.py",
+  "raw": "results/vpointer-2026-11-02",
+  "unit_raw": "results/vpointer-2026-11-02/retained-global-provenance",
+  "compile_jobs": 2,
+  "memory_mib": 2048,
+  "whole_image_measurement": false,
+  "summary": {
+    "before_classes": {
+      "pointer_provenance": 35,
+      "field_authority": 4,
+      "no_diagnostic": 2,
+      "memory_write_authority": 2,
+      "native_call_contract": 1
+    },
+    "before_tiers": {
+      "trusted": 44
+    },
+    "after_classes": {
+      "pointer_provenance": 31,
+      "field_authority": 4,
+      "native_call_contract": 2,
+      "no_diagnostic": 3,
+      "memory_write_authority": 2,
+      "memory_bounds": 2
+    },
+    "after_tiers": {
+      "trusted": 44
+    },
+    "roots": 44,
+    "unchanged_executable_sections": 44,
+    "changed_diagnostics": [
+      "__alloc_disk_node",
+      "evtsel_ext_is_visible",
+      "intel_pmu_has_pebs_counter_group",
+      "pirq_get_dev_info",
+      "umask2_show"
+    ],
+    "new_verified": 0
+  }
+}

@@ -288,11 +288,30 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     SmallVector<DIGlobalVariableExpression *,2> source;
     ebpfos::sourceGlobalDebug(global,source);
     auto originalSource=source;
+    // An earlier unresolved symbol retains its real source witness separately
+    // from the const-void loader descriptor. Recheck it when native storage
+    // facts become available; explicit or already typed externs stay intact.
+    SmallVector<DIGlobalVariableExpression *,2> loaderSource;
+    bool retainedAddress=false;
+    if(global.getSection()==".ksyms" && global.isDeclaration() &&
+        global.hasExternalLinkage() &&
+        ebpfos::sourceGlobalMetadata(global,"ebpfos.source.global.debug")) {
+      global.getDebugInfo(loaderSource);
+      if(loaderSource.size()==1) {
+        auto *variable=loaderSource.front()->getVariable();
+        auto *type=dyn_cast_or_null<DIDerivedType>(variable->getType());
+        retainedAddress=!loaderSource.front()->getExpression()->getNumElements() &&
+            variable->getAnnotations().empty() && type &&
+            type->getTag()==dwarf::DW_TAG_const_type && !type->getBaseType() &&
+            type->getAnnotations().empty();
+      }
+    }
     SourceStaticVariables::sourceDeclarations(global,source);
     // Opaque assembly can still name a source allocation after its last
     // ordinary IR use disappears. The liveness check retains that obligation;
     // bind it to the real object under the same layout/allocation checks.
-    if(source.empty() || (global.use_empty() && !storageUses.opaque) || global.getSection()==".ksyms" ||
+    if(source.empty() || (global.use_empty() && !storageUses.opaque) ||
+        (global.getSection()==".ksyms" && !retainedAddress) ||
         global.getSection().contains("percpu") || global.getSection()==".maps" ||
         ebpfos::isSideStorage(global))return;
     if(!inspected.insert({&global,true}).second)return;
@@ -398,6 +417,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});return;
     }
     GlobalVariable *bound=&global;
+    if(retainedAddress)for(auto *old:loaderSource)removed.insert(old);
     if(view) {
       if(encoded) {
         SmallVector<Metadata *,4> witness(source.begin(),source.end());
@@ -422,7 +442,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       for(auto [kind,node]:metadata)replacement->setMetadata(kind,node);
       replacement->takeName(&global);global.replaceAllUsesWith(replacement);
       global.eraseFromParent();bound=replacement;
-    } else if(source.size()!=originalSource.size()) {
+    } else if(retainedAddress || source.size()!=originalSource.size()) {
       global.eraseMetadata(LLVMContext::MD_dbg);
       for(auto *description:source)global.addDebugInfo(description);
       for(auto *old:originalSource)if(!is_contained(source,old))removed.insert(old);
