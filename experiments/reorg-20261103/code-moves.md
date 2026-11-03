@@ -183,3 +183,24 @@ available before the serial host checks was 21 GiB. Collection passes:
 The original 33-file inventory now has 16 moved, 2 intentional root entry
 points and 15 deferred integrations. Retained Source jobs and reusable inputs
 keep their paths. No wrapper, duplicate implementation or behavior was added.
+
+### Shared native-section interface after caller drafts landed
+
+`native_sections.h` now lives in `sections/`, unchanged. Its seven clean
+compiler/AOT include callers follow the new path. Current native commands,
+mapped files and open-file inodes showed no reader of the header or changing
+callers; no process was unreadable. The current refusal inventory contains no
+coordinate for this header. Historical source labels and snapshots stay fixed;
+the archived module-map hyperlink follows the move.
+
+Two actual callers rebuilt as ELF through the existing test toolchain:
+`tools/aot/source_sections.cpp` (69,712 bytes) and
+`whole_kernel/batch_units.cpp` (5,625,584 bytes). Peak child RSS was 854,288 KiB;
+19 GiB was available before the serial checks. Collection passes: 230/519,
+289 deselected (29.95 seconds). These are host build checks, not a KVM or
+behavioral execution result. No whole-source/measurement job was started.
+
+The inventory is now 17 moved, 2 root entry points and 14 deferred. The image-
+types interface is clean but its image-layout/native-readonly callers have
+foreign drafts. The BTF pass source is also clean but its active whole-image
+PASS recipe remains dirty. Their CSV reasons now name those real dependencies.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
-#include "../native_sections.h"
+#include "../sections/native_sections.h"
 #include "../native_import_names.h"
 #include "../abi/discarded_result_abi.h"
 #include "../linker_data_aliases.h"

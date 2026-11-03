@@ -224,7 +224,7 @@ REORG has made no AGENTS or protected-design edit.
 | Default entry point | README aligned with `tools/aot/README.md`; no measurement command executed |
 | Implementation | Rung1/2 complete; rung3 export active with A/B pending; fresh REPRO Source and runtime/live work remain unaccepted |
 | AGENTS audit | Both earlier findings resolved; no remaining retired-path/tool instruction found |
-| Loose interfaces | 16 of the original 33 moved, 2 intentional root entry points, 15 deferred by foreign work/callers/current inventory |
+| Loose interfaces | 17 of the original 33 moved, 2 intentional root entry points, 14 deferred by foreign callers/current inventory |
 | Validation | Three LLVM18 header syntax checks, actual source-return plugin build and existing linker-alias adapter pass; collection 230/519, 289 deselected |
 
 No compiler body or runtime behavior changed. Current profiles, configured
@@ -295,6 +295,19 @@ The original inventory now has 16 moved, 2 root entry points and 15 deferred;
 remaining source/caller drafts stay with their owners. Full KVM execution and
 measurement were not repeated. The current README, short schedule and AGENTS
 audit retain their already-published acceptance boundaries.
+
+### Shared section interface grouped
+
+The unchanged native-section interface moved to its existing `sections/`
+module after all seven include callers became clean. Fresh command/fd/map
+checks found no reader, and the current refusal inventory has no coordinate
+for this header. The actual section reader and whole-kernel batch-unit tool
+rebuilt as ELF; collection passes (230/519, 289 deselected). Peak child RSS
+was 854,288 KiB with 19 GiB available. These host builds make no KVM or
+behavioral claim. The inventory now has 17 moved files, 2 root entry points
+and 14 deferred. Newly clean BTF files still have other dirty consumers;
+the CSV now records their actual caller dependencies. No running input path,
+C++ body, protected document or other lane draft changed.
 
 ## Disk-pressure priority
 

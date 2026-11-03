@@ -55,7 +55,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Object packaging | `package/` | Package compiled objects and their metadata for the common loader. |
 | Planning | `plan/` | Construct component and source preparation plans. |
 | Verification scope | `scope/` | Derive typed argument, context and verifier-scope metadata. |
-| Sections and bindings | `sections/` | Preserve source section roles, boot lifetimes and native binding metadata. |
+| Sections and bindings | `sections/` | Preserve source section roles, inherited section metadata, boot lifetimes and native bindings; own the shared native-section interface. |
 | Static calls | `static_calls/` | Represent Linux static-call sites and mutable bindings. |
 | Whole-source compilation | `whole_kernel/` | Extract and compile source definitions through the shared passes; retain explicit backend outcomes. |
 | Compiler fixtures | `fixtures/` | Input fixtures used by the compiler controls. |

@@ -4,7 +4,7 @@
 #include "../native_set/native_entry_convention.h"
 #include "../native_set/native_alias.h"
 #include "../debug_linkage.h"
-#include "../native_sections.h"
+#include "../sections/native_sections.h"
 #include "../native_import_names.h"
 #include "../native_set/kernel_symbol_addresses.h"
 #include "../component_link/parameter_debug.h"

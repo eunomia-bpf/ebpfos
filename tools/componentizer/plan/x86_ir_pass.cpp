@@ -43,7 +43,7 @@
 #include "asm_direction_flag.h"
 #include "asm_user_window.h"
 #include "asm_irq_exports.h"
-#include "../native_sections.h"
+#include "../sections/native_sections.h"
 #include "mc_bit_update.h"
 #include "asm_inline_requirements.h"
 #include "mc_locked_bit_update.h"

@@ -3,7 +3,7 @@
 #include "../componentizer/whole_kernel/trusted_entry.h"
 #include "../componentizer/whole_kernel/btf_function_names.h"
 #include "../componentizer/debug_linkage.h"
-#include "../componentizer/native_sections.h"
+#include "../componentizer/sections/native_sections.h"
 #include "../componentizer/native_import_names.h"
 #include "native_cursor_abi.h"
 #include "native_result_abi.h"

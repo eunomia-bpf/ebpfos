@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Per-function compilation units, or complete source closures for diagnostics.
 #include "../native_set/extracted_declarations.h"
-#include "../native_sections.h"
+#include "../sections/native_sections.h"
 #include "../component_link/code_dependencies.h"
 #include "../idioms/stock_helper_reads.h"
 #include "llvm/ADT/DenseSet.h"

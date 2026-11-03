@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Recover original section metadata before the BPF admission object repacks it.
 #include "llvm/IR/Function.h"
-#include "../componentizer/native_sections.h"
+#include "../componentizer/sections/native_sections.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
