@@ -1317,7 +1317,7 @@ Conclusion: TEST's canonical rung4 recipe now follows the actual current
 recovery inputs. Complete A/B remains pending and will be updated only from
 its real terminal KVM receipts.
 
-## Current production verification after the shared assembly update, November 3
+## Current production verification after shared compiler/verifier updates, November 3
 
 Question: after `c12b1f3236` changes the shared assembly/write-footprint code,
 does the current source compiler still produce a protocol-tagged program
@@ -1335,6 +1335,7 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 |---|---|---|
 | First invocation | Fails during pytest scratch setup, before a guest; TEST's parent directory was absent | `results/test-20261103T234237Z/status.json` |
 | Same existing KVM item after parent creation | Pass; outer191.3248s, pytest190.28s including current tool builds | `results/test-20261103T234333Z/status.json` |
+| Same item on VABI argument-result candidate kernel after `333ade69fc` | Pass; outer53.7386s, pytest53.42s | `results/test-20261103T235408Z/receipt-summary.json` |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
 | Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
@@ -1344,6 +1345,19 @@ The setup failure is TEST-owned and remains terminal2 at central
 changed to fix it: TEST recreated its private scratch parent. The actual KVM
 retry is terminal0 at central `20261103T234333Z.{log,rc}`. The function table
 now records that completed current-source verification result.
+
+After VABI `333ade69fc` and shared Boolean-witness `5ad61d133c` landed, TEST
+also runs the same existing function check on the prepared VABI candidate
+`/workspaces/vabi-inputs/return-2026-11-03/after.bzImage`. Its published kernel
+implementation is `24aa2544afaef02ed26423131d099904ef644b19`; the owner's input
+record explicitly retains peer kernel edits, so this names the actual prepared
+image rather than claiming a clean-commit reconstruction. Current source tools
+again reject the untagged program, accept and execute the verified program,
+and match native return7 with the expected protocol mapping. Central
+`20261103T235408Z.{log,rc}` is0. This is a regression smoke for the existing
+verification function, separate from VABI's published argument-result fixture
+qualification. Different tool rebuilds, kernels and shared-host windows prevent
+a performance comparison between these functional-check timings.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an
