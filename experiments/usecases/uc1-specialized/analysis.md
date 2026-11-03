@@ -63,3 +63,19 @@ At 2026-11-03 05:10:37 UTC the existing Workspace container was OOMKilled and au
 ## Independent functional checks
 
 `results/uc1-specialized/functional/checks/` uses the separate `probe-checks` binary with no timed trials. All generic/specialized cases pass real KVM. Selected writes change the shared file to v; the unselected peer reads v and restores u. Read/write preserve EFAULT and EBADF, local RPC preserves EFAULT and EPIPE, and metadata operations preserve ENOENT and EFAULT on both workers. The actual sync descriptor observes the same inode/device/PFN. The diagnostic retains TSC, reports no kernel fault markers, and returns to the original BPF object set by its five-second observation. [functional.csv](functional.csv) and [retirement.csv](retirement.csv) retain the extracts. These checks leave the frozen performance probe from `434615cd48` unchanged and do not add timed instrumentation.
+
+## Completed matched-support control cohort
+
+This cohort is complete: seven paired native-support/AOT boots, with the interrupted prefix retained separately. It is not the pristine-stock comparison. Each numeric latency below is the median of seven boot medians for worker a; the final column is the median of seven within-cycle specialized/generic ratios. Marginal medians cannot be divided to obtain that paired statistic under the observed host/load variation.
+
+| Operation | Support-native ns/op | Plain AOT-image ns/op | Generic-loaded ns/op | Specialized-loaded ns/op | Paired specialized/generic [range] | Faster pairs |
+|---|---:|---:|---:|---:|---:|---:|
+| read | 287.35 | 383.05 | 435.88 | 274.99 | 0.9936 [0.6137, 2.0657] | 4/7 |
+| write | 304.96 | 271.05 | 254.74 | 252.78 | 0.9967 [0.7036, 2.3519] | 4/7 |
+| rpc | 121028.21 | 111490.23 | 129746.52 | 112285.81 | 0.8346 [0.3046, 1.2396] | 4/7 |
+| stat | 388.80 | 387.79 | 387.69 | 386.93 | 1.0061 [0.9260, 1.0182] | 3/7 |
+| sync | 87.40 | 86.74 | 86.62 | 86.03 | 0.9923 [0.9603, 1.4264] | 5/7 |
+
+Full boot-median IQR/extrema and both workers are in [support-summary.csv](support-summary.csv); all paired ratios and pre/post-OOM strata are in [support-comparisons.csv](support-comparisons.csv). [support-results.csv](support-results.csv) retains each timed window and the excluded interruption row. [support-controls.csv](support-controls.csv) retains actual publish/detach intervals. The shared-host variation prevents interpreting marginal medians or isolated favorable pairs as a robust causal speedup. The stock comparison remains pending.
+
+The normal verifier rejection is a native-instruction sequence for read/write/RPC/sync, and an incomplete native memory contract for do_getname in stat. Trusted logs additionally name incomplete rw_verify_area, put_pid and ovl_path_type contracts. These are compiler/contract boundaries, not scope-selection failures.

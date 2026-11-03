@@ -1,0 +1,16 @@
+{
+  "start": 1793684650.0257628,
+  "stock_tag": "v7.1.8",
+  "stock_commit": "25c76bea853d0db65b51fb4697a47cbfd9e35e76",
+  "source": "/workspaces/uc1-inputs/stock-source",
+  "build": "/workspaces/uc1-inputs/stock-build",
+  "source_edits": false,
+  "method": "immutable git archive; no clone, worktree or branch",
+  "config_base": "/workspaces/AOTDEMO-inputs/kernel.config",
+  "optimization": "restore upstream default CC_OPTIMIZE_FOR_PERFORMANCE instead of inherited size optimization",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+  "linker": "Ubuntu LLD 18.1.3 (compatible with GNU linkers)\n",
+  "finished": 1793685491.9236574,
+  "wall_seconds": 841.8978946208954,
+  "image": "/workspaces/uc1-inputs/stock-build/arch/x86/boot/bzImage"
+}
