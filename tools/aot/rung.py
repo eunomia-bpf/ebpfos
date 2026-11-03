@@ -81,9 +81,14 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
          '--pahole', ROOT/'scripts/pahole-globals.sh', '--native-only', '--jobs', jobs)
     capture_state("native-built")
     compiler.KERNEL_BUILD = work
-    compiler.CACHE = None
+    from tools.eval.whole_image.cache import Cache
+    compiler.CACHE = Cache(inputs/'cache', tools)
     compiler.FROZEN_STAGES = None
-    compiler.build_all(tools, raw/'compiler', jobs)
+    try:
+        compiler.build_all(tools, raw/'compiler', jobs)
+    finally:
+        compiler.CACHE.close()
+        compiler.CACHE = None
     for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
                         ('split', '../componentizer/whole_kernel/split.cpp')]:
         compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',))
@@ -155,7 +160,10 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
                   link=dict(kernel_source=str(source), work=str(work), inputs=str(inputs),
                             config=str(config), manifest=str(exported/'manifest.json'),
                             pahole=str(ROOT/'scripts/pahole-globals.sh'), link_only=True, jobs=jobs),
-                  boot=boot, source_state=str(provenance/'source-state.json'))
+                  boot=boot, source_state=str(provenance/'source-state.json'),
+                  input_scope='Fresh source rebuild in '+str(inputs)+
+                              '; source commits and concurrent drafts retained under '+str(raw)+
+                              '. No canonical retained compiler, export or image is substituted.')
     (inputs/'measurement.json').write_text(json.dumps(recipe, indent=2)+'\n')
     return recipe
 
