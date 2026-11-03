@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1192 @@
+@@ -0,0 +1,1200 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -303,8 +303,9 @@
 +  if (Code.getAsInteger(10,N) || N>=Count) return std::nullopt;
 +  return NativeValueRegister{File,Bits,Count,int(N)};
 +}
-+std::string transferKey(StringRef Name,unsigned Width) {
-+  return Name.starts_with("st")?Name.str()+":"+std::to_string(Width):Name.str();
++std::string transferKey(const NativeValueRegister &R,unsigned Width) {
++  auto Key=std::to_string(R.File)+":"+std::to_string(R.Bits)+":"+std::to_string(R.Fixed);
++  return R.File==2?Key+":"+std::to_string(Width):Key;
 +}
 +// LLVM's generic inline-asm coercion only has simple integer MVTs. Preserve
 +// an extended floating value in a padded integer, then restore its source
@@ -485,7 +486,8 @@
 +  }
 +  auto Constraints=Asm.ParseConstraints();
 +  selectAlternatives(Constraints,Call);
-+  json::Array Widths, Properties, PhysicalOperands, NativeClobbers, ValueOperands;
++  json::Array Widths, Properties, PhysicalOperands, NativeClobbers;
++  SmallVector<std::optional<NativeValueRegister>,16> ValueOperands;
 +  std::array<uint64_t,3> ValueClobbers{},ValueInputs{},ValueOutputs{},ValueEarly{},
 +                         FixedInputs{},FixedOutputs{},FixedEarly{},ValueTied{};
 +  std::map<std::pair<unsigned,Value *>,unsigned> InputValues;
@@ -545,7 +547,7 @@
 +      if (C.hasMatchingInput()) {ValueInputs[F]|=Bit;ValueTied[F]|=Bit;}
 +      if (C.isEarlyClobber) ValueEarly[F]|=Bit;
 +    } else {ValueInputs[F]|=Bit;InputValues[{F,Input}]=N;}
-+    return R.name(N);
++    R.Fixed=N;return R;
 +  };
 +  std::string NewConstraints, Clobbers, Suffix;
 +  unsigned Argument=0, Output=0, Operand=0, PhysicalClobbers=0, Scratch=0;
@@ -582,7 +584,7 @@
 +    }
 +    if (C.Type==InlineAsm::isLabel) {
 +      append("!i"); Widths.push_back(0);Properties.push_back(0);
-+      PhysicalOperands.push_back(-1);ValueOperands.push_back("");++Operand;continue;
++      PhysicalOperands.push_back(-1);ValueOperands.push_back(std::nullopt);++Operand;continue;
 +    }
 +    Type *Ty=nullptr;Value *Input=nullptr;
 +    if (C.Type==InlineAsm::isOutput && !C.isIndirect) {
@@ -604,7 +606,7 @@
 +      Property|=32;
 +      if (C.Type==InlineAsm::isOutput) FixedGPROutputs|=(1u<<0)|(1u<<2);
 +    }
-+    std::string Selected,ValueReg;int Physical=-1;
++    std::string Selected;std::optional<NativeValueRegister> ValueReg;int Physical=-1;
 +    if (Code.starts_with("{@cc") && Code.ends_with("}")) {
 +      StringRef CC=Code.drop_front(4).drop_back();
 +      // Flag outputs use the allocated result register after the statement.
@@ -644,11 +646,8 @@
 +      unsigned Match;
 +      if (Code.getAsInteger(10,Match) || Match>=PhysicalOperands.size()) fail("invalid tied operand");
 +      Physical=PhysicalOperands[Match].getAsInteger().value_or(-1);
-+      ValueReg=ValueOperands[Match].getAsString().value_or("").str();
-+      if (!ValueReg.empty()) {
-+        auto R=valueRegister("{"+ValueReg+"}",0).value();
-+        InputValues[{R.File,inputBits(Input)}]=R.Fixed;
-+      }
++      ValueReg=ValueOperands[Match];
++      if (ValueReg) InputValues[{ValueReg->File,inputBits(Input)}]=ValueReg->Fixed;
 +    } else if (C.isIndirect) Selected="m";
 +    else if (acceptsImmediate(Code,Input)) Selected="i";
 +    else if (Code=="Q" || Code=="R" || Code=="A") Selected=Code.str();
@@ -681,7 +680,7 @@
 +    Arguments.push_back(Slot);ParameterTypes.push_back(Slot->getType());
 +    append("*m");Widths.push_back(64);Properties.push_back(17);
 +    PhysicalOperands.push_back(-1);
-+    ValueOperands.push_back("");
++    ValueOperands.push_back(std::nullopt);
 +    PhysicalClobbers|=1u<<N;
 +    // An existing fixed low/full output already declares this whole GPR
 +    // written. Otherwise expose the high-byte setup and source writes to RA.
@@ -689,10 +688,9 @@
 +  }
 +  json::Object ValueSlots;
 +  unsigned SourceOperands=ValueOperands.size();
-+  auto addValueSlot=[&](StringRef Name,unsigned Width) {
-+    auto Key=transferKey(Name,Width);
++  auto addValueSlot=[&](const NativeValueRegister &R,unsigned Width) {
++    auto Key=transferKey(R,Width);
 +    if (ValueSlots.get(Key)) return;
-+    auto R=valueRegister("{"+Name.str()+"}",0).value();
 +    auto *&Slot=ValueStorage[Key];
 +    if (!Slot) {
 +      Slot=Entry.CreateAlloca(ArrayType::get(Entry.getInt64Ty(),divideCeil(R.Bits,64u)),nullptr,"asm.value.transfer");
@@ -702,23 +700,28 @@
 +    SlotArguments.push_back({Arguments.size(),Slot->getAllocatedType()});
 +    Arguments.push_back(Slot);ParameterTypes.push_back(Slot->getType());
 +    append("*m");Widths.push_back(64);Properties.push_back(17);
-+    PhysicalOperands.push_back(-1);ValueOperands.push_back("");
++    PhysicalOperands.push_back(-1);ValueOperands.push_back(std::nullopt);
 +  };
 +  for (unsigned N=0;N<SourceOperands;++N) {
-+    std::string Name=ValueOperands[N].getAsString().value_or("").str();
-+    if (Name.empty()) continue;
++    auto R=ValueOperands[N];
++    if (!R) continue;
 +    unsigned Width=Widths[N].getAsInteger().value();
-+    bool Stack=StringRef(Name).starts_with("st");
-+    if (Width>64 || Stack) addValueSlot(Name,Width);
-+    if (Stack && (Properties[N].getAsInteger().value()&2)) addValueSlot(Name,80);
++    bool Stack=R->File==2;
++    if (Width>64 || Stack) addValueSlot(*R,Width);
++    if (Stack && (Properties[N].getAsInteger().value()&2)) addValueSlot(*R,80);
 +  }
 +  if (HighRegisters && !(Flags&2)) {Flags|=2;clobber("~{memory}");}
 +  if (!ValueSlots.empty() && !(Flags&2)) {Flags|=2;clobber("~{memory}");}
 +  if (!Clobbers.empty()) append(Clobbers);
++  json::Array RegisterFacts;
++  for (auto &R:ValueOperands)
++    if (R) RegisterFacts.push_back(json::Object{{"file",R->File},{"bits",R->Bits},
++                                               {"count",R->Count},{"fixed",R->Fixed}});
++    else RegisterFacts.push_back(nullptr);
 +  json::Object Metadata{{"widths",std::move(Widths)}, {"properties",std::move(Properties)},
 +      {"physical",std::move(PhysicalOperands)}, {"flags",Flags},
 +      {"high_slots",std::move(HighSlots)},
-+      {"value_registers",std::move(ValueOperands)}, {"value_slots",std::move(ValueSlots)},
++      {"value_registers",std::move(RegisterFacts)}, {"value_slots",std::move(ValueSlots)},
 +      {"x87_pops",ValueClobbers[2]},
 +      {"clobbers",PhysicalClobbers}, {"scratch",Scratch},
 +      {"native_clobbers",std::move(NativeClobbers)},
@@ -985,7 +988,14 @@
 +  auto *Widths=Meta.getArray("widths"), *Properties=Meta.getArray("properties");
 +  auto *PhysicalOperands=Meta.getArray("physical");
 +  auto *HighSlots=Meta.getArray("high_slots");
-+  auto *ValueRegisters=Meta.getArray("value_registers");
++  SmallVector<std::optional<NativeValueRegister>,16> ValueRegisters;
++  if (auto *Facts=Meta.getArray("value_registers")) for (auto &Fact:*Facts) {
++    if (auto *R=Fact.getAsObject())
++      ValueRegisters.push_back(NativeValueRegister{unsigned(R->getInteger("file").value()),
++          unsigned(R->getInteger("bits").value()),unsigned(R->getInteger("count").value()),
++          int(R->getInteger("fixed").value())});
++    else ValueRegisters.push_back(std::nullopt);
++  }
 +  auto *ValueSlots=Meta.getObject("value_slots");
 +  bool Intel=Meta.getBoolean("intel").value_or(false);
 +  const auto &TRI=*MI.getMF()->getSubtarget().getRegisterInfo();
@@ -1010,7 +1020,7 @@
 +    if ((*PhysicalOperands)[N].getAsInteger().value_or(-1)>=0 &&
 +        (Flag.isRegDefKind() || Flag.isRegDefEarlyClobberKind()))
 +      CaptureGotos=true;
-+    if (ValueRegisters && !(*ValueRegisters)[N].getAsString().value_or("").empty() &&
++    if (!ValueRegisters.empty() && ValueRegisters[N] &&
 +        (Flag.isRegDefKind() || Flag.isRegDefEarlyClobberKind())) CaptureGotos=true;
 +  }
 +  auto gotoName=[&](unsigned N) {
@@ -1053,19 +1063,19 @@
 +    if (MO.isReg()) {
 +      std::string Prefix=Modifier=="A"?"*":"";
 +      if (Modifier=="A" || Modifier=="c" || Modifier=="P") Modifier=StringRef();
-+      auto Name=ValueRegisters?(*ValueRegisters)[N].getAsString().value_or(""):StringRef();
-+      if (!Name.empty()) {
-+        std::string Register=Name.str();
-+        if (Name.starts_with("st")) {
-+          if (Modifier=="y" && Name=="st") Register="st(0)";
++      if (auto R=ValueRegisters.empty()?std::nullopt:ValueRegisters[N]) {
++        std::string Register=R->name(R->Fixed);
++        if (R->File==2) {
++          if (Modifier=="y" && R->Fixed==0) Register="st(0)";
 +          else if (!Modifier.empty() && Modifier!="V" && Modifier!="y")
 +            fail("unsupported x87 register modifier "+Modifier);
 +          return Prefix+(Intel || Modifier=="V"?Register:"%"+Register);
 +        }
 +        if (!Modifier.empty() && Modifier!="V") {
-+          if (Name.starts_with("mm") || (Modifier!="x" && Modifier!="t" && Modifier!="g"))
++          if (R->File==1 || (Modifier!="x" && Modifier!="t" && Modifier!="g"))
 +            fail("unsupported native value register modifier "+Modifier);
-+          Register=(Modifier=="x"?"xmm":Modifier=="t"?"ymm":"zmm")+Name.drop_front(3).str();
++          R->Bits=Modifier=="x"?128:Modifier=="t"?256:512;
++          Register=R->name(R->Fixed);
 +        }
 +        return Prefix+(Intel || Modifier=="V"?Register:"%"+Register);
 +      }
@@ -1148,13 +1158,13 @@
 +  auto move=[&](StringRef Opcode,StringRef From,StringRef To) {
 +    return Opcode.str()+" "+(Intel?To.str()+","+From.str():From.str()+","+To.str())+"\n";
 +  };
-+  if (ValueRegisters) for (unsigned N=0;N<Operands.size();++N) {
-+    auto Name=(*ValueRegisters)[N].getAsString().value_or("");
-+    if (Name.empty()) continue;
++  if (!ValueRegisters.empty()) for (unsigned N=0;N<Operands.size();++N) {
++    auto Value=ValueRegisters[N];
++    if (!Value) continue;
++    const auto &R=*Value;
 +    const auto &O=Operands[N];unsigned Width=(*Widths)[N].getAsInteger().value();
-+    if (O.Flag.isRegUseKind() && !ValueInputsCopied.insert({Name.str(),Width}).second) continue;
-+    if (Name.starts_with("st")) {
-+      auto R=valueRegister("{"+Name.str()+"}",Width).value();
++    if (O.Flag.isRegUseKind() && !ValueInputsCopied.insert({transferKey(R,Width),Width}).second) continue;
++    if (R.File==2) {
 +      if (O.Flag.isRegUseKind()) {
 +        auto I=StackInputs.find(R.Fixed);
 +        if (I==StackInputs.end() || Width>(*Widths)[I->second].getAsInteger().value())
@@ -1168,16 +1178,14 @@
 +    auto Native=print(N,"");
 +    if (Width<=64) {
 +      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin),TRI)),Width<=32?32:64,false,Intel);
-+      unsigned Index=0;Name.drop_front(3).getAsInteger(10,Index);
-+      std::string Opcode=Name.starts_with("mm") || Index<16?"":"v";
++      std::string Opcode=R.File==1 || R.Fixed<16?"":"v";
 +      Opcode+=Width<=32?"movd":"movq";
 +      if (O.Flag.isRegUseKind()) ValueSetup+=move(Opcode,Carrier,Native);
 +      else ValueLoads+=move(Opcode,Native,Carrier);
 +    } else {
-+      auto R=valueRegister("{"+Name.str()+"}",Width).value();
 +      if (Width>R.Bits || O.Count!=divideCeil(Width,64u))
 +        fail("native value carrier group changed width");
-+      unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++      unsigned Slot=ValueSlots->getInteger(transferKey(R,Width)).value();
 +      std::string Opcode=R.Bits==128?"movdqu":R.Bits==256?"vmovdqu":"vmovdqu64";
 +      if (R.Fixed>=16) Opcode="vmovdqu64";
 +      for (unsigned Part=0;Part<O.Count;++Part) {
@@ -1191,8 +1199,8 @@
 +      else ValueStores+=move(Opcode,Native,memory(Slot));
 +    }
 +  }
-+  auto stackMemory=[&](StringRef Name,unsigned Width) {
-+    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++  auto stackMemory=[&](const NativeValueRegister &R,unsigned Width) {
++    unsigned Slot=ValueSlots->getInteger(transferKey(R,Width)).value();
 +    auto Text=memory(Slot);
 +    if (Intel) Text=(Width==32?"dword ptr ":Width==64?"qword ptr ":"tbyte ptr ")+Text;
 +    return Text;
@@ -1210,33 +1218,33 @@
 +  if (Remaining+llvm::popcount(Outputs)>8) fail("x87 stack operands exceed the native stack");
 +  for (auto I=StackInputs.rbegin();I!=StackInputs.rend();++I) {
 +    unsigned N=I->second,Width=(*Widths)[N].getAsInteger().value();
-+    const auto &O=Operands[N];auto Name=(*ValueRegisters)[N].getAsString().value();
++    const auto &O=Operands[N];const auto &R=ValueRegisters[N].value();
 +    if (Width!=32 && Width!=64 && Width!=80) fail("unsupported x87 value width");
-+    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++    unsigned Slot=ValueSlots->getInteger(transferKey(R,Width)).value();
 +    for (unsigned Part=0;Part<O.Count;++Part) {
 +      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin+Part),TRI)),Width<=32?32:64,false,Intel);
 +      auto Address=memory(Slot,Part*8);
 +      if (Intel) Address=(Width<=32?"dword ptr ":"qword ptr ")+Address;
 +      StackSetup+=move(Intel?"mov":Width<=32?"movl":"movq",Carrier,Address);
 +    }
-+    StackSetup+=stackOp("fld",Width)+" "+stackMemory(Name,Width)+"\n";
++    StackSetup+=stackOp("fld",Width)+" "+stackMemory(R,Width)+"\n";
 +  }
 +  // Save each distinct result at full precision before dropping dead inputs.
 +  // Typed reloads then round each output independently, including aliases.
 +  for (auto &[R,Ops]:StackOutputs) {
-+    auto Name=(*ValueRegisters)[Ops.front()].getAsString().value();
-+    StackStores+=stackOp("fstp",80)+" "+stackMemory(Name,80)+"\n";
++    const auto &Value=ValueRegisters[Ops.front()].value();
++    StackStores+=stackOp("fstp",80)+" "+stackMemory(Value,80)+"\n";
 +  }
 +  for (unsigned I=0;I<Remaining;++I) StackStores+=Intel?"fstp st(0)\n":"fstp %st(0)\n";
 +  std::set<std::string> Rounded;
 +  for (auto &[R,Ops]:StackOutputs) for (unsigned N:Ops) {
-+    auto Name=(*ValueRegisters)[N].getAsString().value();
++    const auto &Value=ValueRegisters[N].value();
 +    unsigned Width=(*Widths)[N].getAsInteger().value();const auto &O=Operands[N];
 +    if (Width!=32 && Width!=64 && Width!=80) fail("unsupported x87 value width");
-+    if (Width!=80 && Rounded.insert(transferKey(Name,Width)).second)
-+      StackStores+=stackOp("fld",80)+" "+stackMemory(Name,80)+"\n"+
-+                   stackOp("fstp",Width)+" "+stackMemory(Name,Width)+"\n";
-+    unsigned Slot=ValueSlots->getInteger(transferKey(Name,Width)).value();
++    if (Width!=80 && Rounded.insert(transferKey(Value,Width)).second)
++      StackStores+=stackOp("fld",80)+" "+stackMemory(Value,80)+"\n"+
++                   stackOp("fstp",Width)+" "+stackMemory(Value,Width)+"\n";
++    unsigned Slot=ValueSlots->getInteger(transferKey(Value,Width)).value();
 +    for (unsigned Part=0;Part<O.Count;++Part) {
 +      auto Carrier=registerText(nativeFromBPF(regNumber(MI.getOperand(O.Begin+Part),TRI)),Width<=32?32:64,false,Intel);
 +      auto Address=memory(Slot,Part*8);

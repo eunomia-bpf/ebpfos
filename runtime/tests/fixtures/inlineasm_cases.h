@@ -201,13 +201,16 @@ INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_bytes(void *context)
 	return input->words[0] ^ input->words[1];
 }
 
-INLINEASM_SSE INLINEASM_FN inlineasm_case_vector_operands(void *context)
+__attribute__((target("sse2,mmx"))) INLINEASM_FN inlineasm_case_vector_operands(void *context)
 {
 	struct inlineasm_input *input = context;
+	unsigned long packed = input->value, delta = input->counter;
+	asm volatile("paddq %1,%0" : "+y"(packed) : "y"(delta));
+	asm volatile("emms");
 	register inlineasm_vector value asm("xmm3") = {input->value, input->words[1]};
 	inlineasm_vector other = {0xfedcba9876543211UL, 0x1020304050607080UL};
 	asm volatile("paddq %1,%0" : "+x"(value) : "x"(other) : "xmm0");
-	input->words[0] = value[0];
+	input->words[0] = value[0] ^ packed;
 	input->words[1] = value[1];
 	return input->words[0] ^ input->words[1];
 }
