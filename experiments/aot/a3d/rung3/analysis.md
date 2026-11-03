@@ -528,3 +528,23 @@ until the corrected complete image is actually linked and compared.
 Shared-main IMAGE commits213b544594/cabc44d1c0/ebcd4cd388 establish
 rung4 ownership and Source/export preparation. RUNG2 takes rung5 after
 rung3 acceptance, preserving IMAGE's rung4 work. Reclaimed bytes remain0.
+
+B first stops before guest launch: link1/164.462435s and B1/164.654283s
+because the recorded frontend path in Native36 KCFLAGS is missing.
+The retained network frontend plugin is byte-identical to Native36's
+retained LTO plugin and rung1-current's frontend plugin. Copying those
+same bytes back to the recorded path restores this build input; no
+compiler flag, source, prepared body or oracle changes. A focused Clang
+load and explicit init-section placement check passes. Raw
+missing-init-plugin-recovery.json retains the failure and restoration.
+
+The same canonical B retries with25GiB available. Production link0
+takes183.939855s; B0 takes194.592367s. The final image is AOT50,
+compared against Native36. BusyBox, virtio/block, TCP/Unix networking,
+ext4/overlay/proc/sysfs stdout and stderr match, and console bytes match.
+rung3-acceptance.json retains the terminal A/export/link/B receipts,
+actual ELF version strings and comparison rows. Earlier AOT46/AOT47
+and missing-plugin failures remain raw. This completes both priority
+checks for rung3; it is not a coverage or all-body-execution measurement.
+No artifact is deleted in this turn; reclaimed bytes0. IMAGE's rung4
+Source/export work remains its own; RUNG2 proceeds to rung5.

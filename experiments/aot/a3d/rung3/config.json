@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Matched frozen-source Native49 engine completes full export and canonical rung3 A; same Native36 Source/oracle retained. Last full B remains failed AOT47; corrected B awaiting shared-node memory.",
+  "scope": "Rung3 complete corrected canonical A and B pass: unchanged Native36 Source/oracle with matched Native49 export engine and AOT50; BusyBox/virtio/network/filesystems/console match. IMAGE owns rung4; RUNG2 proceeds to rung5.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -161,8 +161,18 @@
   "workspace_eviction_recovery": "results/rung3-filesystems/full-source/workspace-eviction-20261103-recovery.json",
   "active_function_recipe": "/workspaces/repository/results/test-20261103T203124Z/function-check-retry.json",
   "canonical_B_continuation": {
-    "state": "waiting for memory before launch",
-    "available_gib_observed": 6,
-    "observed_utc": "2026-11-03T22:01:12.489618+00:00"
-  }
+    "pid": 31738,
+    "started_utc": "2026-11-03T22:33:21.139085+00:00",
+    "available_gib_before_launch": 25,
+    "command": "/workspaces/repository/results/rung3-filesystems/full-source/B-command.json",
+    "status": "/workspaces/repository/results/rung3-filesystems/full-source/B-status.json",
+    "manifest": "/workspaces/rung3-inputs/image/full-export-matched-jit/manifest.json",
+    "repair": "/workspaces/repository/results/rung3-filesystems/full-source/missing-init-plugin-recovery.json",
+    "scope": "same canonical B after byte-identical missing original compiler-plugin restoration; no Source or build-flag changes",
+    "state": "complete B pass"
+  },
+  "acceptance_receipt": "results/rung3-filesystems/full-source/rung3-acceptance.json",
+  "canonical_B_acceptance": "results/rung3-filesystems/full-source/B-status.json",
+  "missing_frontend_plugin_recovery": "results/rung3-filesystems/full-source/missing-init-plugin-recovery.json",
+  "workspace_restart_before_B": "results/rung3-filesystems/full-source/workspace-restart-20261103T222154.json"
 }

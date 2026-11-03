@@ -535,3 +535,13 @@ sources, prepared images and commands remain under
 `/var/tmp`. The lane config names the reusable SDK archive explicitly.
 
 The October 31 [AOT input handoff](../../experiments/aot/a3d/input-handoff/analysis.md) finds durable JIT exports whose `data` references still name retired preparation scratch. The existing export collector must pin sidecars beside the objects before publishing its manifest. SECTION's saved relocatable image retains the compiler-created pool sections, so upstream objcopy can recover their exact data and relocations without inventing pool contents. The initial repaired full production link and saved-image boot comparison pass. TEST then rebuilds the full image through Kbuild and boots the newly packaged output successfully in `20261031T184149Z`; this closes the fresh-build evidence gap for that cohort, without identifying who removed the scratch or claiming an ordered A3d rung.
+
+The [rung3 acceptance and CSV](../../experiments/aot/a3d/rung3/analysis.md)
+records a retained Native36 link whose KCFLAGS still named the older
+minimal-rung frontend plugin. That file was absent, so the first corrected
+B stopped before guest launch despite a complete export and passing A.
+A retained network frontend binary matched the Native36 LTO plugin and
+rung1-current frontend byte for byte. Restoring those bytes at the
+recorded path, then running a focused Clang load/section check, allowed
+the unchanged production link and Native36/AOT50 KVM comparison to pass.
+The earlier missing-input failure remains in the raw run.
