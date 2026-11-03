@@ -26,3 +26,5 @@ explicit-code-model-kvm,pass,26.171752042137086,results/link-nums-runtime-repair
 catalog-shared-identifiers-host,pass,3.560406094416976,results/link-nums-runtime-repair/syscall-bindings/host-shared-strings-status.json
 catalog-shared-identifiers-kvm,pass,38.480404642410576,results/link-nums-runtime-repair/syscall-bindings/kvm-shared-strings-status.json
 catalog-shared-identifiers-full-read,pass,263.39633695129305,results/link-nums-runtime-repair/syscall-bindings/full-shared-strings-status.json
+runtime-source-pipeline,pass,7111.91364424862,results/link-nums-runtime-repair/runtime-source/compile-source-status.json
+runtime-mixed-modules-full-catalog,pass,1507.2755236783996,results/link-nums-runtime-repair/runtime-catalog/discover-status.json
