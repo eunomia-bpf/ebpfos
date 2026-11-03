@@ -1,0 +1,31 @@
+% AI-GENERATED WORKING DRAFT. The human authors must rewrite this text before submission.
+\section{Introduction}
+\label{sec:intro}
+
+A running Linux kernel is one program shared by everything on the machine. A database that issues the same 4~KiB read a billion times and a shell that touches a thousand small files take the same \texttt{vfs\_read}. Each path pays for checks, indirections and features that only some callers need, because the code cannot differ between callers. Two things would change if it could. A kernel function could be specialized for one request, one file or one process, using facts that hold only there~\cite{synthesis,synthetix}. And a process, including an agent writing kernel code for itself, could change the kernel's implementation for its own scope, with static admission catching its bugs before the change runs and other processes unaffected~\cite{schedcp}.
+
+Both uses need the same thing: several versions of ordinary kernel functions running at once, directly on the same kernel objects. Existing mechanisms each supply part of it. eBPF checks and runs new kernel code, but only at prepared hooks and through narrow interfaces, so it cannot replace \texttt{vfs\_read} with a variant that touches the same \texttt{struct file}. Live patching replaces ordinary functions, but globally, in native code, one reviewed patch at a time~\cite{ksplice,livepatch}. Per-application kernel views give processes different code over shared data, but they choose among native builds of one kernel, with no static check on the code~\cite{multik,facechange}. Rewriting the kernel in a safer form gets the structure right by giving up Linux~\cite{theseus,sel4}.
+
+We ask whether unmodified Linux can itself be expressed in the form that eBPF already checks, links and replaces. If the kernel's own functions were eBPF programs, then a new version of any function would be just another program: the same compiler produces it, the same verifier judges it, and the same link machinery publishes and retires it. This paper reports how far that idea reaches today on a real kernel.
+
+Three design decisions make the attempt feasible.
+
+\emph{The verifier's verdict chooses a tier; it never decides whether code runs.} Linux C was not written for a verifier, so requiring a proof first would mean no bootable kernel for years. In \sys{}, every function is compiled, and the verifier then classifies it. Accepted functions are \tier{verified}. Rejected functions still run as \tier{trusted} eBPF, loaded with the verifier's fixups but no safety claim. A function stays \tier{native} only if the compiler backend or JIT cannot emit it. The kernel therefore boots first, and the verified share grows afterwards through generic compiler and verifier rules, without ever breaking the running system or inflating its claims.
+
+\emph{The JIT's output is an ordinary link input.} The upstream verifier and JIT run at build time inside a matching KVM guest. Their machine code, with relocations, becomes relocatable ELF that replaces the native function bodies in the normal kernel link. The machine boots that image and runs eBPF-compiled code from the first C function. There is no loader, handoff from a native kernel, or interpreter, and a native build of the same source runs separately as the comparison oracle.
+
+\emph{Selection uses dispatch Linux already has, and data stays in place.} All versions read and write the same objects in one memory, typed by BTF, so nothing is marshaled per call. A verified rule chooses a version set for a logical operation once, at its outermost binding point; ordinary direct calls then run at full speed through a per-scope kernel mapping or an existing operations pointer. Nothing is inserted on a call path that the original function did not run.
+
+\paragraph{Results and limits.} In KVM on Linux 7.1.8, a minimal configuration installs all \RoneDefinitions{} C function definitions as eBPF and a network configuration all \RtwoDefinitions{}, with no native C bodies, and both match native Linux on BusyBox, block, console and network workloads (\S\ref{sec:eval-coverage}). The filesystem configuration compiles and loads, but its image does not yet boot to a match, and the container configuration is in progress \todo{refresh rungs 3 and 4 at the freeze}. The verifier accepts \RoneVerifiedShare{} and \RtwoVerifiedShare{}. A uniform sample of 250 rejected functions shows that most need several independent mechanisms; under stated assumptions we project about 17\% in the near term, and about 81\% only if every mechanism through native-object ownership lands (\S\ref{sec:eval-verified}). Performance on application workloads is within measurement noise of native, while process-heavy work costs 8--41\% depending on the workload and statistic (\S\ref{sec:eval-perf}). Two containers run different versions of a real overlayfs function over shared pages, switch while running, and roll back (\S\ref{sec:eval-scope}).
+
+Other results are not there yet, and we say so throughout. Live replacement of the complete image does not yet succeed, specialization has not yet beaten stock Linux, and none of the 103 real kernel fixes we replayed separates its bug from its fix (\S\ref{sec:eval-usecases}). Trusted code carries no safety claim. Admission catches bugs, not malice, and a scope is not an isolation boundary.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item A compiler and build path that turn every C function of a configured, unmodified Linux into eBPF and boot the result with no native C bodies (\S\ref{sec:compile}, \S\ref{sec:aot}).
+\item A tiered model that separates what runs from what is proved, with a measurement discipline that keeps them apart (\S\ref{sec:background}).
+\item Per-scope kernel code over shared objects, with no added work on ordinary calls and with switching and rollback (\S\ref{sec:scope}).
+\item A mechanized model of these guarantees, mapped to the code with its gaps stated (\S\ref{sec:safety}).
+\item A whole-kernel measurement of what stops real kernel functions from verifying, including why the barriers are conjunctive (\S\ref{sec:eval-verified}).
+\end{itemize}
