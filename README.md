@@ -1,48 +1,90 @@
 # eBPFOS
 
-eBPFOS aims to compile unmodified Linux source into statically verified eBPF
-and replace components while the kernel runs. The end state leaves only
-single-instruction KOperations outside compiled eBPF. Objects stay in place,
-with typed access and no added checks on ordinary call paths.
+eBPFOS compiles unmodified Linux C source into eBPF and builds the kernel image
+**ahead of time**. The production pipeline compiles the configured source,
+loads the resulting programs through the kernel verifier and x86 JIT, and
+links their emitted machine code into the boot image through Kbuild. Each
+function retains its verified, trusted or native tier and the evidence for
+that decision. The compiler, verifier and JIT decide which bodies they accept.
 
-The current stages start with dyn link of the running kernel, then grow the
-compiled and verified tiers. Verified eBPF, trusted eBPF and native code are
-reported separately. Components start as individual functions; functions
-that cannot be replaced alone are attached to their component. Native Linux
-runs separately as the differential oracle.
+The same component identities support live replacement, scoped versions and
+rollback. The design keeps original native objects in place and adds no check
+to an ordinary call path. This is a research prototype; boot acceptance,
+verification coverage and live-update acceptance are separate results.
 
-See the [current design](docs/design/README.md), the
-[frozen end-state design](docs/design.md), and the
-[current work](docs/implementation.md). The formal design is in
-[formal/design.md](formal/design.md), and its paper is in
-`formal/paper/`. Current results are in
-[WK STATUS](experiments/wk-whole-kernel/STATUS.md).
-This is a research prototype.
+## Current results
 
-## Build and test in KVM
+As of 2026-11-03, the configuration ladder has these results:
+
+| Configuration | Compiled bodies load/export in KVM (A) | AOT boot matches native workloads (B) |
+|---|---|---|
+| Minimal | Pass | Pass: Native49/AOT51; BusyBox, virtio block and console |
+| Networking | Pass | Pass: Native42/AOT45; preceding workloads plus networking |
+| Filesystems | Pending; source compilation and full composition completed | Pending; binding/export/link and boot acceptance remain |
+| Isolation, BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
+
+See the [minimal](experiments/aot/a3d/rung1/analysis.md) and
+[network](experiments/aot/a3d/rung2/analysis.md) reports for exact inputs and
+limits. Focused live-replacement and scoped-version controls pass, but current
+full-image live publication/restoration remains open. Paired
+[performance results](experiments/perf/2026-11-02-rung1/analysis.md) are supporting
+measurements on retained images, with shared-host and PCID limits.
+
+The [results index](docs/results-index.md) identifies each report's scope;
+[implementation status](docs/implementation.md) tracks the remaining work.
+The live A/B rung table is
+`/workspaces/.agent-state/full-test/functions.md` in the owning Workspace.
+Historical prepared-image demonstrations are not substitutes for this ladder.
+
+## Build and test
+
+Use the matching Linux Workspace with the pinned `kernel/` submodule, LLVM/Clang
+18 and its development headers, the dependencies in
+[testing.md](docs/testing.md), and a Python environment containing
+`requirements-test.txt`. Real execution checks require `/dev/kvm`, QEMU, cpio
+and static BusyBox. The shared Workspace's prepared Python environment is
+`/workspaces/.agent-state/full-test/venv/bin/python`.
+
+Use the existing Make/pytest path and the rung recipes in
+[experiments/testclean/config.json](experiments/testclean/config.json).
+Check A runs the production source/preparation/load/export commands; check B
+runs the AOT builder and compares native/AOT workloads. In the shared checkout,
+coordinate with the owner in the rung table and reuse its configured inputs;
+do not start a second build against an active build directory.
 
 ```sh
-git clone --recurse-submodules https://github.com/eunomia-bpf/ebpfos.git
-cd ebpfos
-make kvm-test
+export PYTHON=/workspaces/.agent-state/full-test/venv/bin/python
+make test
+PYTEST_ADDOPTS='-m function_check -k "rung_source_compiles_and_loads and 1"' \
+  make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
+PYTEST_ADDOPTS='-m function_check -k "rung_aot_boot_matches_native and 1"' \
+  make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
 ```
 
-Execution results count only from a real 4-vCPU KVM guest; raw runs are
-written under `results/`.
+The standing TEST lane owns `make test` and serializes it through the Makefile's
+existing lock. The operator's current priority pauses other smoke work until
+the rung checks complete. Change the rung number only after A and B pass for
+the preceding rung. See [testing.md](docs/testing.md#function-checks) for input
+preparation, selecting an existing case and interpreting skipped cases.
+Raw guest outputs and status receipts go under untracked `results/`.
 
 ## Repository layout
 
-| Path | Contents |
+| Path | Purpose |
 |---|---|
-| `tools/componentizer/` | Shared compiler and LLVM passes, dispatched by `tools/compiler.py`. |
-| `tools/aot/` | Ahead-of-time native section replacement and image build. |
-| `tools/eval/`, `tools/kvm_guest/` | Evaluation libraries and shared KVM transport. |
-| `runtime/` | Component loading/linking, native versions, observations and runtime tests. |
-| `kernel/` | Pinned Linux submodule and upstream verifier/JIT implementation. |
-| `tests/`, `formal/` | Integration fixtures and the formal model. |
-| `experiments/` | Active work and retained configured inputs; [directory index](experiments/README.md). |
-| `experiments/archive/` | Finished reports grouped by family, with their analysis and CSVs. |
-| `docs/` | Current documentation and the [module map](docs/code-map.md). |
-| `docs/lessons/`, `docs/history/` | Indexed lessons and finished historical records. |
-| `docs/paper/` | Paper lane documents and archives. |
-| `results/` | Untracked raw execution output; reusable external inputs keep their configured `/workspaces` paths. |
+| `kernel/` | Pinned Linux source and the verifier/JIT/link support |
+| `tools/compiler.py`, `tools/componentizer/` | Shared source compiler, component discovery and packaging |
+| `tools/aot/` | Build-time export, native/AOT linking and image construction |
+| `tools/eval/`, `tools/kvm_guest/` | Evaluation commands, workloads and KVM transport |
+| `runtime/` | Component/native interfaces, observations and runtime tests |
+| `tests/`, `configs/`, `scripts/` | Shared tests, kernel fragments and build support |
+| `formal/` | Lean models, proofs and their documented assumptions |
+| `experiments/` | Current lanes and shared inputs; [directory index](experiments/README.md) |
+| `experiments/archive/` | Finished experiment reports, grouped by family |
+| `docs/` | Current design, implementation, results and [module map](docs/code-map.md) |
+| `docs/lessons/`, `docs/history/` | Indexed lessons and retained historical detail |
+| `docs/paper/` | Paper lane's writing and supporting material |
+| `results/`, `/workspaces/*-inputs/` | Untracked raw outputs and configured, reusable build inputs |
+
+Start with the [design index](docs/design/README.md),
+[execution design](docs/design.md) and [formal design](formal/design.md).

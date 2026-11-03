@@ -145,3 +145,19 @@ future owners may still need a historical path; retired external artifacts may r
 Finished reports are grouped by family; current readers keep their paths.
 Input cleanup and documentation are complete. Code moves remain proposals pending final numbers. Code under
 `tools/` and `runtime/` stays in place while final numbers are pending.
+
+## Project organization continuation
+
+The follow-up question is whether project entry points, the implementation
+schedule and loose compiler files can be organized without changing execution
+behavior. Results were checked against `docs/results-index.md` and the live
+A/B table, including rung3 composition completion at 2026-11-03 07:33 UTC.
+
+| Step | Result | Limits |
+|---|---|---|
+| Project README | Current AOT pipeline, separate A/B results, layout and the existing Make/pytest recipe path | Rungs 1/2 pass; rung3 composition passes but A/B remain pending; full-image live replacement remains open |
+
+Collection passes (236 selected, 525 total, 289 deselected) after the README
+change. This is a collection check on the current shared tree, not execution
+acceptance or a comparison of the other lanes' ongoing test consolidation.
+The README was clean before this change; only REORG paths are committed.
