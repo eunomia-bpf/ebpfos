@@ -29,3 +29,7 @@ available before a job likely to use more than 8 GB.
 Next: call the existing rebuild with `config.json` values, qualify the full
 AOT image against its native workloads, and run the complete entry and scope
 transactions. The whole-image live-replaceable numbers remain unknown.
+
+During the subsequent active scoped build, a diagnostic incorrectly loaded the 3,089,285,538-byte Native2 catalog with Python before inspecting its size. That bypassed the required memory pre-read for a likely >8 GiB parser. The exact diagnostic returned exit 0; its PID and peak allocation were not captured. Source process 1296910 and its workers remained alive with no recorded compiler errors. The namespace cgroup counter was oom_kill=4, already recorded before this diagnostic by TREE commit 0097fbb609 at 12:16:45 UTC following its 12:11 link loss; no new counter increment was observed. This does not erase the earlier OOM or establish an unmeasured parser peak. Follow-up metadata inspection streamed with jq using approximately 3.2 MiB RSS and completed normally; no service restart or foreign-job interruption occurred. Raw observation: results/live-scope/scoped-rung1/diagnostic-memory.json.
+
+Operator cleanup-first inventory found no abandoned owned output left to remove: reclaimed PVC bytes 0, node bytes 0. Active Native7, compiler/cache, captured inputs, and ongoing membership test artifacts remained protected; other agents' trial outputs and patches were not touched.

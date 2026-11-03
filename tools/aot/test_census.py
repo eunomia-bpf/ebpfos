@@ -46,7 +46,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     entries = json.loads((output/'entries.json').read_text())
     assert [entry['target'] for entry in entries] == ['boot']
     assert entries[0]['source_sections'] == ['.init.text']
-    origins = entries[0]['source_origins']
+    origins = entries[0]['scope_records']['boot']['source_origins']
     assert any(record['definition'] and record['definition']['name'] == 'boot'
                for record in origins.values())
     assert any(member['name'] == 'source_add' and member['file'] == str(source)
@@ -54,6 +54,8 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert all('instructions_without_location' in record and
                'locations_without_source_scope' in record for record in origins.values())
     assert (output/'image.tsv').read_text().strip().split('\t')[-2:] == ['0', 'table']
+    scope = json.loads((output/'functions.tsv').read_text().strip().split('\t')[-1])
+    assert scope['source_origins'] == origins
     assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
     assert (output/'export/files.json').is_file()
     assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')

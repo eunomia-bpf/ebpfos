@@ -197,7 +197,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     records = [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
                 'text_target': entry['target'] in callable_functions,
-                'source_origins': read_source_origins(entry['object'])}
+                'scope_records': {entry['target']: dict(source_origins=read_source_origins(entry['object']))}}
                for _, entry in results if entry]
     write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
