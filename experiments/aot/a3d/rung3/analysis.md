@@ -121,3 +121,13 @@ space38GiB. binding-blocking-check.json and binding-progress.json retain
 these observations. No binding failure, KVM verdict or boot pass is
 inferred. Preserve the live load.bc and objects; after binding completes,
 retire superseded intermediates before full export and B/A.
+
+The next requested binding check waits the full1800seconds
+(2026-11-03 08:37:11-09:07:11UTC). Owner469251 and child469254
+continue without a terminal stage3 receipt. Fresh codegen workers at
+09:07:38 confirm progress. binding-followup-check.json and
+binding-followup-progress.json retain the observations. Available RAM
+briefly reaches11GiB during the wait and recovers to14GiB at the final
+snapshot; no new memory-heavy job starts. The PVC has25GiB free then.
+Binding remains pending; preserve its load.bc and objects until it ends,
+then retire superseded intermediates before complete KVM export/B/A.
