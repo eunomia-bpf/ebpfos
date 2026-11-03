@@ -11,6 +11,8 @@
 #include "llvm/IR/Module.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
+#include <map>
+#include <set>
 
 namespace component_link {
 // Choosing caller-state verification or inlining must not erase a source
@@ -74,6 +76,7 @@ inline void inlineStackPointerResults(
     const llvm::SmallPtrSetImpl<llvm::Function *> &eligible) {
   for (;;) {
     llvm::SmallPtrSet<llvm::Function *, 32> selected;
+    std::map<std::string, std::set<std::string>> callers;
     for (llvm::Function &caller : module)
       for (llvm::Instruction &instruction : llvm::instructions(caller)) {
         auto *call = llvm::dyn_cast<llvm::CallBase>(&instruction);
@@ -81,8 +84,10 @@ inline void inlineStackPointerResults(
         auto *callee = llvm::dyn_cast<llvm::Function>(
             call->getCalledOperand()->stripPointerCasts());
         if (!callee || !eligible.contains(callee) ||
-            callee->hasFnAttribute(llvm::Attribute::AlwaysInline) ||
-            !callerStatePreservesContracts(*callee)) continue;
+            (!callee->hasFnAttribute(llvm::Attribute::AlwaysInline) &&
+             !callerStatePreservesContracts(*callee))) continue;
+        callers[callee->getName().str()].insert(caller.getName().str());
+        if (callee->hasFnAttribute(llvm::Attribute::AlwaysInline)) continue;
         for (llvm::Value *argument : call->args())
           if (argument->getType()->isPointerTy() &&
               llvm::isa<llvm::AllocaInst>(llvm::getUnderlyingObject(argument))) {
@@ -99,6 +104,15 @@ inline void inlineStackPointerResults(
     llvm::legacy::PassManager passes;
     passes.add(llvm::createAlwaysInlinerLegacyPass());
     passes.run(module);
+    // A removed private definition has become code in these actual callers.
+    // Preserve that compiler fact across later DCE and component packaging.
+    for (const auto &[name, holders] : callers)
+      if (!module.getFunction(name))
+        for (const auto &holder : holders)
+          module.getOrInsertNamedMetadata("ebpfos.inlined.calls")->addOperand(
+            llvm::MDNode::get(module.getContext(), {
+              llvm::MDString::get(module.getContext(), name),
+              llvm::MDString::get(module.getContext(), holder)}));
   }
 }
 // A retained object writer can require the actual caller state even when

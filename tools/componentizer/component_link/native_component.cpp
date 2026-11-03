@@ -134,23 +134,6 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   }
   for (auto *function : remove) function->eraseFromParent();
   if (roots.size()!=entries.size()) {errs()<<"one existing ABI entry program required per entry point\n";return 2;}
-  for (auto &name : members) {
-    if (nativeEntries.count(name) || inlinedMembers.count(name)) continue;
-    auto *function = module->getFunction(name);
-    if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
-    if (!entries.count(name) || roots[name] != function) function->setSection(".text");
-    function->setLinkage(GlobalValue::ExternalLinkage);
-    function->removeFnAttr(Attribute::AlwaysInline);function->addFnAttr(Attribute::NoInline);
-    if (auto *s = function->getSubprogram();s && s->isLocalToUnit()) {
-      auto flags = DISubprogram::DISPFlags(s->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
-      auto *replacement = DISubprogram::getDistinct(context,s->getScope(),s->getName(),s->getLinkageName(),
-        s->getFile(),s->getLine(),s->getType(),s->getScopeLine(),s->getContainingType(),s->getVirtualIndex(),
-        s->getThisAdjustment(),s->getFlags(),flags,s->getUnit(),s->getTemplateParams(),s->getDeclaration(),
-        s->getRetainedNodes(),s->getThrownTypes(),s->getAnnotations(),s->getTargetFuncName());
-      ValueToValueMapTy map;map.MD()[s]=TrackingMDRef(replacement);
-      RemapFunction(*function,map,RF_IgnoreMissingLocals);
-    }
-  }
   // Keep other components behind their existing imported declarations. Their
   // bodies must not be emitted as unrelated resident subprograms.
   std::set<Function *> programs;
@@ -178,6 +161,45 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       } else if (auto *constant = dyn_cast<Constant>(value)) {
         for (auto &operand : constant->operands()) operands.push_back(operand.get());
       }
+    }
+  }
+  // Earlier compiler inlining can erase a member before this packager sees
+  // it. Resolve its actual caller chain to a body retained in this object.
+  std::set<std::string> holders = inlinedMembers;
+  for (Function *function : resident) holders.insert(function->getName().str());
+  if (auto *calls = module->getNamedMetadata("ebpfos.inlined.calls")) {
+    bool added;
+    do {
+      added = false;
+      for (MDNode *call : calls->operands()) {
+        if (call->getNumOperands() != 2) continue;
+        auto *member = dyn_cast<MDString>(call->getOperand(0));
+        auto *caller = dyn_cast<MDString>(call->getOperand(1));
+        if (member && caller && holders.count(caller->getString().str()))
+          added |= holders.insert(member->getString().str()).second;
+      }
+    } while (added);
+    for (const auto &name : members) {
+      auto *function = module->getFunction(name);
+      if (!entries.count(name) && holders.count(name) &&
+          (!function || function->isDeclaration())) inlinedMembers.insert(name);
+    }
+  }
+  for (auto &name : members) {
+    if (nativeEntries.count(name) || inlinedMembers.count(name)) continue;
+    auto *function = module->getFunction(name);
+    if (!function || function->isDeclaration()) {errs()<<"missing member body: "<<name<<"\n";return 2;}
+    if (!entries.count(name) || roots[name] != function) function->setSection(".text");
+    function->setLinkage(GlobalValue::ExternalLinkage);
+    function->removeFnAttr(Attribute::AlwaysInline);function->addFnAttr(Attribute::NoInline);
+    if (auto *s = function->getSubprogram();s && s->isLocalToUnit()) {
+      auto flags = DISubprogram::DISPFlags(s->getSPFlags() & ~DISubprogram::SPFlagLocalToUnit);
+      auto *replacement = DISubprogram::getDistinct(context,s->getScope(),s->getName(),s->getLinkageName(),
+        s->getFile(),s->getLine(),s->getType(),s->getScopeLine(),s->getContainingType(),s->getVirtualIndex(),
+        s->getThisAdjustment(),s->getFlags(),flags,s->getUnit(),s->getTemplateParams(),s->getDeclaration(),
+        s->getRetainedNodes(),s->getThrownTypes(),s->getAnnotations(),s->getTargetFuncName());
+      ValueToValueMapTy map;map.MD()[s]=TrackingMDRef(replacement);
+      RemapFunction(*function,map,RF_IgnoreMissingLocals);
     }
   }
   for (auto &function : *module) if (!function.isDeclaration() &&

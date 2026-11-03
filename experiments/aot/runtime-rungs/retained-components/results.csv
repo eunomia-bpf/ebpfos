@@ -42,3 +42,7 @@ runtime-llvm-assembler-production-parity,pass,28.213641385547817,results/link-nu
 runtime-llvm-assembler-host,pass,7.75377303455025,results/link-nums-runtime-repair/runtime-components/large-type-control/host-status.json
 runtime-llvm-assembler-kvm,pass,48.153082406148314,results/link-nums-runtime-repair/runtime-components/large-type-control/kvm-status.json
 runtime-full-composition-before-incremental,superseded,5588.691137081943,results/link-nums-runtime-repair/runtime-components/compile-previous-001/compile-status.json
+runtime-full-composition-before-inline-receipts,fail,1877.2774447044358,results/link-nums-runtime-repair/runtime-components/failed-package-20261103/compile-status.json
+runtime-inline-member-before,expected-fail,4.126617840491235,results/link-nums-runtime-repair/runtime-components/inline-members/before-status.json
+runtime-inline-member-host,pass,2.9729347620159388,results/link-nums-runtime-repair/runtime-components/inline-members/host-status.json
+runtime-inline-member-kvm,pass,30.90175901632756,results/link-nums-runtime-repair/runtime-components/inline-members/kvm-status.json

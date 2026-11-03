@@ -47,7 +47,8 @@ def prepare_opaque_source_units(tmp_path):
     source.write_text('struct opaque;\n'
         '__attribute__((noinline)) long helper(long x,struct opaque *p,_Bool b)'
         '{return x*13+(p?1:0)+(b?0:1);}\n'
-        'long root(long x){return helper(x,0,1)+7;}\n')
+        'static __attribute__((noinline)) long *stack_view(long * volatile *p){return *p;}\n'
+        'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7;}\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18','-O1','-g','-ffunction-sections','-c',source,'-o',native],check=True)
     debug = """
@@ -64,16 +65,28 @@ def prepare_opaque_source_units(tmp_path):
 !8 = !{!3, !3, !5, !6}
 !9 = !DISubroutineType(types: !13)
 !13 = !{!3, !3}
+!20 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !3, size: 64)
+!21 = !DISubroutineType(types: !22)
+!22 = !{!20, !25}
+!25 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !20, size: 64)
 !11 = distinct !DISubprogram(name: "root", scope: !2, file: !2, line: 2, type: !9, scopeLine: 2, spFlags: DISPFlagDefinition, unit: !0)
 !12 = !DILocation(line: 2, column: 1, scope: !11)
 """
     caller = """declare !dbg !10 fastcc i64 @helper(i64, ptr, i1 zeroext)
+declare !dbg !23 ptr @stack_view(ptr)
 define i64 @root(i64 %x) !dbg !11 {
- %v = call fastcc i64 @helper(i64 %x, ptr null, i1 zeroext true), !dbg !12
+ %slot = alloca i64
+ store i64 %x, ptr %slot
+ %holder = alloca ptr
+ store ptr %slot, ptr %holder
+ %view = call ptr @stack_view(ptr %holder), !dbg !12
+ %value = load i64, ptr %view
+ %v = call fastcc i64 @helper(i64 %value, ptr null, i1 zeroext true), !dbg !12
  %r = add i64 %v, 7
  ret i64 %r
 }
 !10 = !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, spFlags: 0)
+!23 = !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, spFlags: 0)
 """
     provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
  %v = mul i64 %x, 13
@@ -87,13 +100,20 @@ define i64 @root(i64 %x) !dbg !11 {
 }
 !10 = distinct !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
 """
+    pointer = """define ptr @stack_view(ptr %p) !dbg !23 {
+ %result = load volatile ptr, ptr %p
+ ret ptr %result, !dbg !24
+}
+!23 = distinct !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !0)
+!24 = !DILocation(line: 3, column: 1, scope: !23)
+"""
     compiled = tmp_path/'compiled';compiled.mkdir()
-    for name,body in [('root',caller),('helper',provider)]:
+    for name,body in [('root',caller),('helper',provider),('stack_view',pointer)]:
         folder=compiled/name;folder.mkdir()
         ir=folder/'input.ll';ir.write_text('target triple = "bpf"\n'
             'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+debug)
         subprocess.run(['llvm-as-18',ir,'-o',folder/'lowered.bc'],check=True)
     manifest=compiled/'compilation.json'
     manifest.write_text(json.dumps([dict(id=name,function=name,stage='compiled')
-                                   for name in ('root','helper')]))
+                                   for name in ('root','helper','stack_view')]))
     return native, manifest

@@ -862,7 +862,7 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     from runtime.link.components import Components
     from runtime.link.image_source import compile_components
     native, units = prepare_opaque_source_units(tmp_path)
-    component = dict(id='function:root', members=['root', 'helper'], entry_points=['root'],
+    component = dict(id='function:root', members=[row['function'] for row in json.loads(units.read_text())], entry_points=['root'],
                      entry_bindings=[dict(function='root', target='root')])
     entries, exceptions = compile_components(Components(dict(components=[component])), None,
         tmp_path/'component', units=units, linker=build('component_link/link.cpp'),

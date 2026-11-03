@@ -60,6 +60,11 @@
       "scope": "Qualified host/KVM and exact actual-unit IR/call-graph parity pass; full matching-input composition active with retained LLVM Linker state. Full runtime and same-agent standard measurement pending.",
       "commit": "bc87972be7",
       "retry": "results/link-nums-runtime-repair/runtime-components/incremental-retry.json"
+    },
+    "inlined_member_receipts": {
+      "raw": "results/link-nums-runtime-repair/runtime-components/inline-members",
+      "failure": "results/link-nums-runtime-repair/runtime-components/failed-package-20261103/failure.json",
+      "scope": "Focused host and real Native1 KVM pass. Complete composition, runtime publication/restoration and same-agent measurement pending."
     }
   }
 }

@@ -80,7 +80,7 @@ def main():
         table.write_text('function\tunit\n'+''.join(
             row['function']+'\t'+str(manifest.parent/row['id']/'lowered.bc')+'\n'
             for row in products))
-        (opaque/'members').write_text('root\nhelper\n')
+        (opaque/'members').write_text(''.join(row['function']+'\n' for row in products))
         invocation = [args.linker.resolve(), '--units', table, '--compiled-units',
                       '--members', opaque/'members', '--entry', 'root',
                       '--out', opaque/'linked.bc', '--graph', opaque/'calls.tsv']
@@ -89,6 +89,30 @@ def main():
         run('clang', '-Wno-override-module', opaque/'driver.c', opaque/'linked.bc',
             '-o', opaque/'execute')
         run(opaque/'execute')
+        linked = run('llvm-dis', opaque/'linked.bc', '-o', '-')
+        assert not any(line.startswith('define ') and '@stack_view(' in line for line in linked.splitlines())
+        assert '!ebpfos.inlined.calls =' in linked and '!"stack_view"' in linked
+        # Exercise the packaging proof with the actual erased-body IR.
+        from tests.toolchain import build
+        lines = linked.splitlines()
+        index = next(i for i,line in enumerate(lines) if line.startswith('define ') and '@root(' in line)
+        assert 'section ".text"' in lines[index]
+        lines[index] = lines[index].replace('section ".text"', 'section "component/root"')
+        package_ir = '\n'.join(lines)+'\n'
+        (opaque/'package.ll').write_text(package_ir)
+        run('llvm-as', opaque/'package.ll', '-o', opaque/'package-input.bc')
+        description = opaque/'component.json'
+        description.write_text(json.dumps(dict(members=[row['function'] for row in products],
+                                              entry_points=['root'])))
+        packager = build('component_link/native_component.cpp')
+        packaging = [packager,'--ir',description,opaque/'package-input.bc',opaque/'packaged.bc']
+        run(*packaging)
+        (opaque/'package.ll').write_text('\n'.join(
+            line for line in lines if not line.startswith('!ebpfos.inlined.calls ='))+'\n')
+        run('llvm-as', opaque/'package.ll', '-o', opaque/'package-input.bc')
+        refused_member = subprocess.run(list(map(str,packaging)),capture_output=True,text=True)
+        (args.out/'inlined-member-refusal.log').write_text(refused_member.stdout+refused_member.stderr)
+        assert refused_member.returncode and 'missing member body: stack_view' in refused_member.stderr
         helper = next(row for row in products if row['function']=='helper')
         product = manifest.parent/helper['id']/'lowered.bc'
         text = run('llvm-dis', product, '-o', '-')
