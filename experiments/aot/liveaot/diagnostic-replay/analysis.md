@@ -49,9 +49,46 @@ The candidate also contains the already-committed object-buffer release and
 current shared loader/SDK changes. No timing gain is attributed solely to
 these three deleted source lines.
 
-The entire original batch remains in progress. No full-batch, AOT boot,
+At the first publication the entire original batch remained in progress.
+That focused subset established no full-batch, AOT boot,
 publication, rollback, per-scope or live-replaceable count is established by
 this focused export. Canonical AOT51 and the current rung-2 image remain
 separate acceptance targets. Raw commands, original binary, both terminal
 failures, QMP samples and completed subset receipts are under
 `results/live-aot-batch003-diagnostic/`.
+
+## Completed recovery, 2026-11-03
+
+All 32 production transport groups now finish with rc 0. An exact join of
+actual load receipts against the original plan retains all 2,048 target rows,
+with no missing or extra target receipt and no transport failure. These are
+export-plan rows, not a running or live-replaceable definition total.
+
+The expensive SHA/CRC class still reaches the upstream 32,000,000-instruction
+budget and returns its actual -7 at 32,000,001 processed instructions.
+The integer parser still records its actual 65,537-jump complexity refusal.
+Their first errors and statistics remain at log level 4, followed by the
+actual successful trusted loads and exports. No budget or proof was relaxed.
+
+The existing outer `tools.aot.census_export --resume` then restores all 2,048
+recovered per-object cache receipts without a new guest. Already completed
+outer groups use their existing collect path. The standard aggregator ends
+with rc 0, an empty transport-failure list and the complete durable manifest:
+`/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/manifest.json`.
+Every referenced object and constant-data file is present. No custom manifest
+merger or second pipeline is used. The old incomplete guest directories and
+original verbose exporter remain retained.
+
+Raw completion, exact-row join, cache operations and canonical validation are
+under `candidate-partitioned/` and `canonical-resume/` in the cited raw root.
+The cache-only export phase labels elapsed materialization as `guest_seconds`;
+that label does not imply a new KVM execution. Memory waits and a transient
+Coder-agent disconnect are retained separately; the original controller
+survived and current cgroup OOM counters were zero. No disconnect cause is
+assigned from that observation.
+
+Conclusion: the full failed source-export batch is recovered with the shared
+logging default, and the complete canonical source-export artifact is handed
+off for the existing AOT link and real workload checks. AOT boot, entry
+publication, rollback, per-scope selection and the live-replaceable number
+remain separate acceptance tasks. No isolated timing ratio is claimed.

@@ -11,5 +11,6 @@
   "memory_mib": 4096,
   "timeout_seconds": 3600,
   "raw": "results/live-aot-batch003-diagnostic",
-  "state": "first focused subset passed; complete original batch pending"
+  "state": "all original rows exported and canonical full source manifest complete",
+  "canonical_manifest": "/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/manifest.json"
 }
