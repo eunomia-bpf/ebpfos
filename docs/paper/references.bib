@@ -115,3 +115,41 @@
  booktitle={ACM Symposium on Principles of Programming Languages}, year={2008},
  url={https://www.cs.ucr.edu/~neamtiu/pubs/popl08neamtiu.pdf}
 }
+
+% VERIFIED: yes for cited passages; REAL: primary author manuscript.
+% PDF: https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf
+% Alternate: https://dominoweb.draco.res.ibm.com/reports/rc24204.pdf
+% ABSTRACT: screened; USED_FOR: Section 3 adaptive function cloning/handlers,
+% usage counters and Figure 2 synchronized non-quiescent updates.
+% Direct PDF retrieval failed; inspected indexed text from those primary hosts.
+% No full-paper reading, SMP absence claim or artifact replay is asserted.
+@inproceedings{dynamos,
+ author={Kristis Makris and Kyung Dong Ryu},
+ title={Dynamic and Adaptive Updates of Non-Quiescent Subsystems in Commodity Operating System Kernels},
+ booktitle={EuroSys}, year={2007}, doi={10.1145/1272996.1273031},
+ url={https://files.mkgnu.net/files/dynamos/doc/papers/dynamos_eurosys_07.pdf}
+}
+% VERIFIED: yes; REAL: author-maintained project documentation, not paper body.
+% PDF: not applicable; ABSTRACT: not applicable.
+% USED_FOR: README How it works, Boundary Extraction, Compile and install;
+% configured scheduler extraction, native modules, state rebuild/layout limits.
+% The ASPLOS paper DOI 10.1145/3582016.3582054 returned 403 during retrieval;
+% this entry deliberately cites the inspected author artifact instead.
+@misc{plugschedartifact,
+ author={{Plugsched contributors}},
+ title={{Plugsched}: live update Linux kernel scheduler},
+ howpublished={Author-maintained project documentation},
+ url={https://github.com/aliyun/plugsched},
+ note={Accessed during the current paper revision}
+}
+% VERIFIED: yes; REAL: primary author project documentation, not a paper.
+% PDF: not applicable; ABSTRACT: not applicable.
+% USED_FOR: README History/Parts/Future, Linux architecture port and host runtime,
+% NOMMU execution target. No claim that all mechanisms were exhaustively read.
+@misc{linuxwasm,
+ author={Joel Severin},
+ title={Scripts for Building a {Linux/Wasm} Operating System},
+ howpublished={Author-maintained project documentation},
+ url={https://github.com/joelseverin/linux-wasm},
+ note={Accessed during the current paper revision}
+}

@@ -51,3 +51,28 @@ The stale model and title are replaced, with compilation, binding, formal bounda
 Final PDF review after the last rebuild passed: all nine pages rendered; contact-sheet and full-size opening/formal-page inspection found no clipping or overlap. The first two pages contain the problem, binding insight and the measured tier-separated result. PDF pages are US letter; text and metadata contain no author, institution, project identity or private repository URL. References and cross-references resolve with no undefined markers. Bibliography-rerun and underfull-box warnings remain recorded rather than suppressed.
 
 The validated paper sources landed and were pushed in `1d8261dd5ed00d1200d4ed31761fc3f9f6e9f438` (`PAPER: replace stale draft with AOT Linux-to-eBPF story`). This record, build instructions and the early abstract follow as the documentation step.
+
+## Follow-up: committed use cases and application evidence
+
+### Question and setup
+
+At the next PAPER turn, can the draft replace its unnamed use-case placeholders and incomplete performance discussion with the coordinator's actual milestones and the experiment lanes' committed evidence? Entry HEAD was `434615cd48fbe50ec8697253f8d9889e3b28e760`; the paper tree was clean. Work remains in the same shared main checkout and changes only docs/paper. No measurement, compiler build, kernel test or new guest was run.
+
+### Results
+
+| Item | Source | Paper update and limits |
+|---|---|---|
+| Coordinator's target and primary scenarios | `c9bbe8467d2c89dcb516fe75fe8f2e2ff966ac62`, docs/paper-milestones.md | M2 uses the delegated freeze target rather than claiming it is unset. UC1 and UC2 map to M8/M9. Actual image coverage is unchanged. |
+| UC1 | `434615cd48fbe50ec8697253f8d9889e3b28e760`, experiments/usecases/uc1-specialized/plan.md, plan-review.md, compilation.csv, preflight.csv | Describes source argument specialization and identical-route generic control, peer/shared objects and externally maintained invalidation. Committed preflight bodies are trusted; diagnostics outside the specialization promise and unproven sync engagement are kept separate. Final M8 analysis and benefit are absent. |
+| UC2 | `f650ac7cda54c443589b99f07745227da734f016`, experiments/usecases/uc2-agent-self-change/plan.md, plan-review.md, config.json | Describes process-proposed changes, the narrow identity/credential family, harmful proposals and distinct compile/verify/effects/publication outcomes. Final M9 admission/benefit results are absent. Other lanes' untracked proposal/runner work is preserved. |
+| Repeated original batches | `6fb1370c62c1e4b4ad8e376c982103802436f0bb`, experiments/perf/2026-11-02-rung1/applications/results.csv, comparison.csv, analysis.md | The same frozen images do not reproduce the original large batch ratio. Table 3 keeps this unprofiled cohort separate. Existing successful rows/comparisons and raw application directory were checked. |
+| Actual OpenSSL/Git/bzip2 commands | `1661a86f6ae5f3a6f5b739d0cd04da260f900594`, applications/extended-results.csv, extended-comparison.csv, extended-config.json | Added medians, full ranges and median paired ratios. Recomputed from the existing CSV and checked against its pinned Git blob. Synthetic workloads, shared load, expected Git difference status and overlapping ranges preclude a broad speedup claim. |
+| Matched software sampling | `6fb1370c62c1e4b4ad8e376c982103802436f0bb`, applications/analysis.md, sampled-results.csv, callchain-results.csv | Qualitative allocation/fault/process-memory explanation; no sampling share is promoted to a latency partition or historical scheduling-delay measurement. |
+| Closest work | DynAMOS primary Section 3/Figure 2 passages; Plugsched author README; Joel Severin Linux/Wasm author README | Added credited mechanisms and scoped comparisons. Direct DynAMOS PDF retrieval and the Plugsched paper fetch failed; indexed primary passages and author documentation are labeled honestly in bibliography comments. No uninspected absence or universal priority claim added. |
+| Final build and render | Existing Makefile and Tectonic | Ten total US-letter pages including references, no undefined citations/references, no overfull boxes. All pages rendered; opening pages and both result-table pages inspected. First two pages retain the problem, insight and actual tier-separated counts. Text and PDF metadata reveal no project/author identity. |
+
+Coverage remains the original named measurement cohorts. The table values were checked against the exact committed timing CSVs; the PAPER lane did not rerun experiments. Source-scenario descriptions introduce no unmeasured numeric result. All new empirical table values have adjacent commit/path comments. Main and standalone abstracts agree about the concrete use-case questions while leaving their results open.
+
+### Limits and conclusion
+
+This refresh makes the primary use cases concrete and corrects the incomplete performance discussion. It does not certify trusted UC1 bodies, finish M8/M9, establish autonomous assumption invalidation, close full-image replacement or prove broad native-relative performance. Full source reproduction and the mapped native/proof bridge remain open. The next update should consume the use-case owners' finished analyses and accepted/rejected results, then the next complete canonical image measurement. Existing running lanes, dirty files and artifacts were preserved.

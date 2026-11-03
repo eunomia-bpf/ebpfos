@@ -16,8 +16,26 @@ code generations with shared writable memory and local
 quiescence~\cite{wfpatch}. Neither version coexistence nor avoiding a global
 update barrier is new here. The intended difference concerns the checked
 source-to-component route, original object-bound calls and explicit state and
-retirement obligations. \todo{M7/related work: finish primary-paper reading
-of DynAMOS and Plugsched before any detailed claim about their limits.}
+retirement obligations.
+
+DynAMOS selects among function editions with user-provided adaptation
+handlers and supports synchronized updates of non-quiescent
+subsystems~\cite{dynamos}. Context-selected native versions and updating
+blocking kernel code therefore predate this work. Our question additionally
+requires automatic eBPF compilation and verified-tier admission while
+keeping the ordinary call path free of a new adaptation handler.
+% Comparison uses indexed primary Section 3 and Figure 2, not a claimed
+% full reading; both primary PDF hosts failed direct retrieval in this refresh.
+
+Plugsched's author-maintained SDK extracts a configured scheduler boundary
+into a native module, combines stack inspection with state rebuild, and
+supports rollback~\cite{plugschedartifact}. Its documented layout and
+field-meaning restrictions illustrate why replacing a subsystem and admitting
+a compatible implementation change are distinct problems. We seek
+source-wide checked admission and supported layout evolution with explicit
+proof obligations. \todo{M7/related work: complete the full manuscript and
+artifact comparison; the present Plugsched comparison uses author
+documentation and the DynAMOS comparison uses primary-paper passages.}
 
 \paragraph{Kernel views and specialization.}
 FACE-CHANGE uses hypervisor-controlled views of native kernel text and
@@ -47,8 +65,13 @@ and binary-level results for a deliberately verifiable
 microkernel~\cite{sel4}. Our verifier-accepted subset and conditional
 switching model are not equivalent guarantees. They do not prove functional
 correctness of all Linux C or of its compiler/JIT translation.
-\todo{M7/related work: verify the primary whole-kernel WebAssembly work and
-current extension-verifier systems before making any first-of-kind claim.}
+Linux/Wasm already compiles a ported Linux kernel for a WebAssembly
+host~\cite{linuxwasm}. The author documentation describes architecture
+support, a host runtime and a NOMMU configuration. Compiling Linux into
+bytecode is therefore not itself the distinction. Our target combines native
+AOT boot with typed admission and scope-selected evolution over shared
+kernel objects. \todo{M7/related work: finish comparison with current
+extension-verifier systems before any first-of-kind claim.}
 
 \paragraph{Formal foundations.}
 Transactional version consistency already requires designated operations to
