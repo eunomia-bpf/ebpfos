@@ -46,3 +46,4 @@ runtime-full-composition-before-inline-receipts,fail,1877.2774447044358,results/
 runtime-inline-member-before,expected-fail,4.126617840491235,results/link-nums-runtime-repair/runtime-components/inline-members/before-status.json
 runtime-inline-member-host,pass,2.9729347620159388,results/link-nums-runtime-repair/runtime-components/inline-members/host-status.json
 runtime-inline-member-kvm,pass,30.90175901632756,results/link-nums-runtime-repair/runtime-components/inline-members/kvm-status.json
+runtime-full-composition-missing-driver,launch-fail,291.04350025579333,results/link-nums-runtime-repair/runtime-components/missing-driver-20261103/compile-status.json

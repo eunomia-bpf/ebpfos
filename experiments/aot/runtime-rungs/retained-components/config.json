@@ -65,6 +65,8 @@
       "raw": "results/link-nums-runtime-repair/runtime-components/inline-members",
       "failure": "results/link-nums-runtime-repair/runtime-components/failed-package-20261103/failure.json",
       "scope": "Focused host and real Native1 KVM pass. Complete composition, runtime publication/restoration and same-agent measurement pending."
-    }
+    },
+    "durable_runtime_tools": "results/link-nums-runtime-repair/runtime-components/durable-runtime-tools.json",
+    "composition_retry": "results/link-nums-runtime-repair/runtime-components/durable-tools-retry.json"
   }
 }
