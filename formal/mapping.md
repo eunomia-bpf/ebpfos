@@ -4,7 +4,7 @@ Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
 foundations with live admission, dependency lifecycles, staged switching and
 object lifetimes with coupled leases, joined code-family evolution and
-scheduled controller work.
+scheduled controller work, conditional fair completion and observed responses.
 This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
@@ -14,7 +14,8 @@ The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
 `Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
 `Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
-`Core/ObjectSystem.lean`, `Core/Evolution.lean` and `Core/EvolutionProgress.lean`.
+`Core/ObjectSystem.lean`, `Core/Evolution.lean`, `Core/EvolutionProgress.lean`,
+`Core/FairProgress.lean`, `Core/EvolutionFair.lean` and `Core/EvolutionResponse.lean`.
 The first seven `Core/Availability.lean` theorems are mapped; its five
 patch/inverse/return declarations remain for F2. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
@@ -2471,3 +2472,273 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 Only `formal/mapping.md` and the new focused host test change in this increment.
 No native controller-work bound, scheduling guarantee, full publication proof
 or M7 closure is inferred from these controls.
+
+## F1: fair completion and observed controller responses
+
+This section exhausts `Core/FairProgress.lean`, `Core/EvolutionFair.lean`
+and `Core/EvolutionResponse.lean`. These theorems distinguish a request slot
+becoming absent in one episode from observing that episode's response while
+later execution, including identifier reuse, continues. Completion may abort;
+no theorem here promises that every proposed switch commits.
+
+`WeaklyFair` assumes an eventually productive turn whenever the chosen work
+measure stays unfinished. `BoundedTurns` assumes a productive turn inside each
+unfinished scheduling window. Merely scheduling a native thread is not yet a
+proof that it performs productive finite work. The gap is a number of model
+transitions, not elapsed time. No new scheduler, cap, timeout or runtime
+observation flag is introduced to enforce these premises.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| rank_le | A nonincreasing natural rank at any later time is at most its rank at the chosen start. | `Replacement.FairProgress.rank_le`; `formal/Core/FairProgress.lean:15` | none; arithmetic induction on a state-stream rank | none | FC1: no native rank/progress certificate. |
+| eventually_zero | Nonincrease, strict productive decrease and WeaklyFair imply rank reaches zero. | `Replacement.FairProgress.eventually_zero`; `formal/Core/FairProgress.lean:22` | none; generic conditional scheduler/rank theorem | none | FC1, FC2: productive fairness is assumed, not proved for Linux. |
+| bounded_zero | With BoundedTurns gap, such a rank reaches zero by initial rank times gap. | `Replacement.FairProgress.bounded_zero`; `formal/Core/FairProgress.lean:41` | none; conditional bounded-scheduling rank theorem | none | FC1, FC2: gap counts model transitions; no native or wall-clock gap bound. |
+| episode_actual | Every episode work/foreign step is an actual retained joined-machine step. | `Replacement.Evolution.episode_actual`; `formal/Core/EvolutionFair.lean:17` | none; erasure from EpisodeStep to RetainedStep | none | FC3: actual denotes the Lean relation; native execution bridge remains open. |
+| episode_nonincrease | Episode work decreases fuel; foreign steps preserving the request cannot increase it. | `Replacement.Evolution.episode_nonincrease`; `formal/Core/EvolutionFair.lean:24` | none; case analysis over the modeled episode relation | none | FC1, FC3: no extracted native request fuel or per-transition classification. |
+| fuel_zero | Episode fuel is zero exactly when its request slot is absent. | `Replacement.Evolution.fuel_zero`; `formal/Core/EvolutionFair.lean:31` | none; equation for the proof request-map measure | none | FC1, FC4: no runtime request-slot representation or fuel counter is required. |
+| work_enabled | Any outstanding well-formed request has work available: abort if pending, respond if decided. | `Replacement.Evolution.work_enabled`; `formal/Core/EvolutionFair.lean:39` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`, and `kernel/kernel/ebpfos/operations.c:549`, `bpf_operations_global_release`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `runtime/link/component_version.c:651`, `update_link` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (private-candidate diagnostic); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (generation-state diagnostic) | FC2, FC3: private cleanup and API return are partial analogues; existence does not imply native scheduling or termination. |
+| fair_completion | A WeaklyFair episode run eventually has no request in its chosen slot. | `Replacement.Evolution.fair_completion`; `formal/Core/EvolutionFair.lean:64` | none for native fair completion; related `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | FC2, FC3: closure can abort and assumes a one-episode stream; no arbitrary Linux scheduler guarantee. |
+| bounded_completion | With BoundedTurns, that request is absent by initial work fuel times gap. | `Replacement.Evolution.bounded_completion`; `formal/Core/EvolutionFair.lean:75` | none for a native transition bound; related `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | FC1, FC2: native private-step cost and productive scheduling gaps are unproved. |
+| fair_running_system | The same well-formed fair episode stream preserves joined infinite safety and eventually closes its request. | `Replacement.Evolution.fair_running_system`; `formal/Core/EvolutionFair.lean:88` | none for the full safety/liveness conjunction; related `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | FC2, FC3: explicit scheduler assumption plus all native safety/retention bridges are still required. |
+| actual_step | Erasing any Watch transition yields its actual retained running step. | `Replacement.Evolution.Response.actual_step`; `formal/Core/EvolutionResponse.lean:33` | none; proof-observation erasure | none | FC3, FC4: Watch is ghost evidence; no native observation bridge. |
+| preservation | A valid Watch transition preserves that an uncompleted watch has a pending request. | `Replacement.Evolution.Response.preservation`; `formal/Core/EvolutionResponse.lean:41` | none; validity invariant of the ghost observation | none | FC4: this is not a new runtime acceptance check. |
+| zero_completed | For a valid watch, zero watch fuel implies the watched episode completed. | `Replacement.Evolution.Response.zero_completed`; `formal/Core/EvolutionResponse.lean:53` | none; proof-observation fuel lemma | none | FC1, FC4: ghost completion/fuel have no product counter or stored bit. |
+| fuel_le | Watch fuel never exceeds its underlying request fuel. | `Replacement.Evolution.Response.fuel_le`; `formal/Core/EvolutionResponse.lean:60` | none; arithmetic fact for the ghost completion flag | none | FC1, FC4: no native fuel representation to test. |
+| productive_decreases | Productive work before completion strictly decreases watch fuel. | `Replacement.Evolution.Response.productive_decreases`; `formal/Core/EvolutionResponse.lean:63` | none; proof-measure comparison for WorkStep | none | FC1, FC4: not a termination certificate for native private work. |
+| nonincrease | Every watch step is nonincreasing in watch fuel, including arbitrary later execution. | `Replacement.Evolution.Response.nonincrease`; `formal/Core/EvolutionResponse.lean:71` | none; case analysis over ghost watch transitions | none | FC1, FC4: later requests may change; the observed episode stays completed. |
+| newly_completed | A false-to-true completion step has an explicit matching success-or-abort response event. | `Replacement.Evolution.Response.newly_completed`; `formal/Core/EvolutionResponse.lean:78` | none for Watch/event correspondence; synchronous-return analogue `runtime/link/component_version.c:651`, `update_link` | none | FC4, FC5: no full kernel execution-to-response-label/identifier bridge. |
+| completed_step | Once completed, the watch stays completed across any subsequent allowed execution. | `Replacement.Evolution.Response.completed_step`; `formal/Core/EvolutionResponse.lean:90` | none; persistence of a past-event ghost observation | none | FC4: identifier reuse does not erase past responses; no persistent runtime latch is needed. |
+| valid_history | Every state of a watch run remains Valid from a Valid initial watch. | `Replacement.Evolution.Response.valid_history`; `formal/Core/EvolutionResponse.lean:101` | none; induction over ghost watch validity | none | FC3, FC4: general native annotated-history correspondence is missing. |
+| response_before | A watch completed after starting incomplete has a matching response strictly earlier in its trace. | `Replacement.Evolution.Response.response_before`; `formal/Core/EvolutionResponse.lean:109` | none for the full event-history statement; related `runtime/link/component_version.c:651`, `update_link` | none | FC4, FC5: syscall return controls do not prove all model response traces. |
+| fair_response | Starting incomplete and pending, a WeaklyFair watch run contains an actual matching response event. | `Replacement.Evolution.Response.fair_response`; `formal/Core/EvolutionResponse.lean:126` | none for native fair response; related `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `runtime/link/component_version.c:651`, `update_link` | none | FC2, FC3, FC5: response may report abort; productive fairness and native progress remain assumptions. |
+| bounded_response | With BoundedTurns, that response occurs strictly before initial request fuel times gap. | `Replacement.Evolution.Response.bounded_response`; `formal/Core/EvolutionResponse.lean:140` | none for native bounded response; related `runtime/link/component_version.c:651`, `update_link` | none | FC1, FC2, FC5: model event bound, with no Linux time/scheduling or step-cost guarantee. |
+| fair_running_system | The same well-formed fair Watch stream preserves joined infinite safety and contains a matching response. | `Replacement.Evolution.Response.fair_running_system`; `formal/Core/EvolutionResponse.lean:156` | none for the complete native safety/response theorem; related `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | FC2, FC3, FC4: admitted contracts, ownership, native execution and fairness bridges remain explicit. |
+| unfair_stutter | A well-formed pending machine has a constant silent Watch run that is not WeaklyFair for productive work. | `Replacement.Evolution.Response.unfair_stutter`; `formal/Core/EvolutionResponse.lean:178` | none; checked infinite starvation counterexample in the calculus | none | FC6: no assertion that a particular Linux run starves; finite idle tests cannot prove an infinite counterexample. |
+
+### Gaps
+
+- **FC1 - native progress measure:** the decreasing natural ranks and
+  `workFuel`/watch fuel are mathematical certificates. There is no identified
+  extraction relating every native preparation, cleanup, lock wait and return
+  to a terminating productive model step. These arithmetic/erasure lemmas have
+  no product counter or second executor to test. Forward safety simulation
+  alone permits infinite native stuttering and does not establish progress.
+- **FC2 - productive scheduling:** no mechanism in the inspected runtime,
+  componentizer, eBPFOS kernel or AOT paths establishes these `WeaklyFair` or
+  `BoundedTurns` premises for all actual native histories. Existing Linux
+  scheduling and an eventual finite test return do not supply that certificate.
+  `bounded_zero`/`bounded_completion` use a non-strict upper bound for the
+  state reaching zero/closure; `bounded_response` places the response event
+  strictly before initial fuel times the scheduling gap. None is a wall-clock
+  deadline. Work may end in abort without ever enabling successful commit.
+- **FC3 - actual joined execution:** `EpisodeStep` classifies one invoked
+  episode's work and request-preserving foreign transitions. Its `actual`
+  projection is the Lean `RetainedStep`, not a complete native execution bridge.
+  Existing operations candidate release, generation-state failure handling and
+  `bpf_entry_link_update` cleanup/return paths implement parts of that intent.
+  They do not discharge arbitrary object/lease/scoped-memory histories, held
+  rollback ownership, native step termination or the shared binding-store
+  correspondence needed by the full safety/liveness conjunction. The synchronous
+  `bpf_entry_link_update` API exposes no resumable model request or separate
+  per-request abort operation; error cleanup alone does not prove enabled abort
+  or response from every intermediate native state.
+- **FC4 - observation, not mediation:** `Watch.completed`, validity and watch
+  fuel are proof observations of one episode. After completion, arbitrary actual
+  work and identifier reuse can continue while the old response remains an
+  observed fact. No stored native flag or new request registry is required by
+  these ghost lemmas. This module's annotated-run relation is a premise; the
+  canonical trace-derived annotation and equivalence are established separately
+  in `Core/EvolutionObserve.lean`, still pending mapping.
+- **FC5 - returned result and response event:** runtime `update_link` propagates
+  `bpf_link_update` results and frees its temporary arrays; kernel
+  `bpf_entry_link_update` cleans up private preparation and returns its error.
+  These synchronous success/error paths are only analogues of model responses.
+  There is no general source-to-native event labelling/episode identity bridge
+  proving every actual response and its trace position. Existing KVM controller
+  return-code checks and host helper controls cannot establish productive
+  fairness or the quantified response bound. Poisoned publication errors are
+  not an assumption-free private abort.
+- **FC6 - starvation counterexample:** `unfair_stutter` constructs an admissible
+  infinite silent model run with a pending request and refutes productive weak
+  fairness on that stream. It rules out unconditional liveness from these
+  static safety conditions. A finite host sleep, forced scheduling fixture or
+  timeout would neither exercise a product implementation of this mathematical
+  stream nor establish its infinite claim; its test entry remains `none`.
+
+No new test is added. Existing focused controls exercise the identified private
+cleanup and generation-result mechanisms. The remaining `none` entries are
+conditional scheduler results, ghost observations, arithmetic helpers or missing
+progress/event-refinement certificates; an under-80-line fixture assuming those
+relations would not test their implementation.
+
+### Exact statements checked in this section
+
+`formal/Core/FairProgress.lean`, namespace `Replacement.FairProgress`:
+
+```lean
+theorem rank_le (rank : Nat → Nat) (decreases : ∀ n, rank (n + 1) ≤ rank n)
+    {start time : Nat} (after : start ≤ time) : rank time ≤ rank start
+
+theorem eventually_zero (rank : Nat → Nat) (work : Nat → Prop)
+    (nonincrease : ∀ n, rank (n + 1) ≤ rank n)
+    (productive : ∀ n, work n → rank (n + 1) < rank n)
+    (fair : WeaklyFair rank work) : ∃ time, rank time = 0
+
+theorem bounded_zero (rank : Nat → Nat) (work : Nat → Prop) (gap : Nat)
+    (nonincrease : ∀ n, rank (n + 1) ≤ rank n)
+    (productive : ∀ n, work n → rank (n + 1) < rank n)
+    (scheduled : BoundedTurns rank work gap) :
+    ∃ time, time ≤ rank 0 * gap ∧ rank time = 0
+```
+
+`formal/Core/EvolutionFair.lean`, namespace `Replacement.Evolution`:
+
+```lean
+theorem episode_actual {body certificate invariants layout held id s u event}
+    (step : @EpisodeStep body certificate invariants layout held id s event u) :
+    RetainedStep certificate invariants layout held s event u
+
+theorem episode_nonincrease {body certificate invariants layout held id s u event}
+    (step : @EpisodeStep body certificate invariants layout held id s event u) :
+    workFuel u id ≤ workFuel s id
+
+theorem fuel_zero (s : Machine) (id : Nat) : workFuel s id = 0 ↔ s.requests id = none
+
+theorem work_enabled {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (id : Nat) (outstanding : s.requests id ≠ none) :
+    ∃ event u, WorkStep certificate invariants layout held id s event u
+
+theorem fair_completion {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (run : Run (@EpisodeStep body certificate invariants layout held id) states labels)
+    (fair : FairProgress.WeaklyFair (fun n => workFuel (states n) id)
+      (Productive certificate invariants layout held id states labels)) :
+    ∃ time, (states time).requests id = none
+
+theorem bounded_completion {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (gap : Nat)
+    (run : Run (@EpisodeStep body certificate invariants layout held id) states labels)
+    (scheduled : FairProgress.BoundedTurns (fun n => workFuel (states n) id)
+      (Productive certificate invariants layout held id states labels) gap) :
+    ∃ time, time ≤ workFuel (states 0) id * gap ∧ (states time).requests id = none
+
+theorem fair_running_system {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (id : Nat)
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (wf : WellFormed certificate invariants layout (states 0))
+    (run : Run (EpisodeStep certificate invariants layout held id) states labels)
+    (fair : FairProgress.WeaklyFair (fun n => workFuel (states n) id)
+      (Productive certificate invariants layout held id states labels)) :
+    (∀ n, WellFormed certificate invariants layout (states n)) ∧
+    InfiniteVersionConsistent body (fun n => (states n).system.world.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    Run AtomicStep (fun n => atomic (states n)) (fun n => (labels n).bind switchObservation) ∧
+    (∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (states n).system.world.machine)
+      (fun n => scopeLabel scope ((labels n).bind operationObservation))) ∧
+    (∃ time, (states time).requests id = none)
+```
+
+`formal/Core/EvolutionResponse.lean`, namespace `Replacement.Evolution.Response`:
+
+```lean
+theorem actual_step {body certificate invariants layout held id s u event}
+    (step : @Step body certificate invariants layout held id s event u) :
+    RetainedStep certificate invariants layout held s.running event u.running
+
+theorem preservation {body certificate invariants layout held id s u event}
+    (valid : Valid s id) (step : @Step body certificate invariants layout held id s event u) : Valid u id
+
+theorem zero_completed (s : Watch) (id : Nat) (valid : Valid s id) (zero : fuel s id = 0) : s.completed = true
+
+theorem fuel_le (s : Watch) (id : Nat) : fuel s id ≤ workFuel s.running id
+
+theorem productive_decreases {body certificate invariants layout held id s u event}
+    (unfinished : s.completed = false)
+    (work : @WorkStep body certificate invariants layout held id s.running event u.running) :
+    fuel u id < fuel s id
+
+theorem nonincrease {body certificate invariants layout held id s u event}
+    (step : @Step body certificate invariants layout held id s event u) : fuel u id ≤ fuel s id
+
+theorem newly_completed {body certificate invariants layout held id s u event}
+    (step : @Step body certificate invariants layout held id s event u)
+    (before : s.completed = false) (after : u.completed = true) :
+    ∃ decision, event = some (.switching (.response id decision))
+
+theorem completed_step {body certificate invariants layout held id s u event}
+    (step : @Step body certificate invariants layout held id s event u)
+    (closed : s.completed = true) : u.completed = true
+
+theorem valid_history {body certificate invariants layout held id}
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation) (initial : Valid (states 0) id)
+    (run : Run (@Step body certificate invariants layout held id) states labels) : ∀ n, Valid (states n) id
+
+theorem response_before {body certificate invariants layout held id}
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation)
+    (initial : (states 0).completed = false)
+    (run : Run (@Step body certificate invariants layout held id) states labels)
+    (time : Nat) (completed : (states time).completed = true) :
+    ∃ turn decision, turn < time ∧ labels turn = some (.switching (.response id decision))
+
+theorem fair_response {body certificate invariants layout held id}
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation)
+    (initial : (states 0).completed = false) (pending : (states 0).running.requests id ≠ none)
+    (run : Run (@Step body certificate invariants layout held id) states labels)
+    (fair : FairProgress.WeaklyFair (fun n => fuel (states n) id)
+      (Productive certificate invariants layout held id states labels)) :
+    ∃ turn decision, labels turn = some (.switching (.response id decision))
+
+theorem bounded_response {body certificate invariants layout held id}
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation) (gap : Nat)
+    (initial : (states 0).completed = false) (pending : (states 0).running.requests id ≠ none)
+    (run : Run (@Step body certificate invariants layout held id) states labels)
+    (scheduled : FairProgress.BoundedTurns (fun n => fuel (states n) id)
+      (Productive certificate invariants layout held id states labels) gap) :
+    ∃ turn decision, turn < workFuel (states 0).running id * gap ∧
+      labels turn = some (.switching (.response id decision))
+
+theorem fair_running_system {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (id : Nat)
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation)
+    (wf : WellFormed certificate invariants layout (states 0).running)
+    (initial : (states 0).completed = false) (pending : (states 0).running.requests id ≠ none)
+    (run : Run (Step certificate invariants layout held id) states labels)
+    (fair : FairProgress.WeaklyFair (fun n => fuel (states n) id)
+      (Productive certificate invariants layout held id states labels)) :
+    (∀ n, WellFormed certificate invariants layout (states n).running) ∧
+    InfiniteVersionConsistent body (fun n => (states n).running.system.world.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    Run AtomicStep (fun n => atomic (states n).running) (fun n => (labels n).bind switchObservation) ∧
+    (∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (states n).running.system.world.machine)
+      (fun n => scopeLabel scope ((labels n).bind operationObservation))) ∧
+    (∃ turn decision, labels turn = some (.switching (.response id decision)))
+
+theorem unfair_stutter {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (id : Nat) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (pending : s.requests id ≠ none) :
+    Run (Step certificate invariants layout held id) (fun _ => ⟨s, false⟩) (fun _ => none) ∧
+    ¬ FairProgress.WeaklyFair (fun _ => fuel ⟨s, false⟩ id)
+      (Productive certificate invariants layout held id (fun _ => ⟨s, false⟩) (fun _ => none))
+```
+
+### Validation of the fair-completion/response increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py`:
+  **2 passed in 2.12s** after shared compiler-tool setup. These existing host
+  controls exercise actual private-selection preparation/release bodies and
+  generation-state result handling with controlled backends. They do not test
+  scheduler fairness, infinite runs or native response-event correspondence.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 3 `FairProgress`, 7 `EvolutionFair` and 14 `EvolutionResponse`
+  declarations have exactly one row, their source locations and complete
+  signatures, including all scheduling, initial-state and run premises.
+- `git diff --check`: passed for `formal/mapping.md`.
+
+Only the mapping changes. No new test, KVM execution, runtime scheduler rule,
+observation latch, native completion bound or M7 closure is inferred.
