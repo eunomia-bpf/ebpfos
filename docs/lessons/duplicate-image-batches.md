@@ -31,6 +31,15 @@ The retained shell reproducer and structured `/proc` argv readback under
 match from the sole real watcher, PID 4042110. The correction changes no
 compiler/KVM result and starts no second whole-image run.
 
+TEST repeated the process-inventory trap on November3 while following the
+shared rung3 export. A different lane's QEMU exit was mistaken for the
+rung3 guest reaching host finalization. A/B remained pending throughout; no
+passing execution was inferred. The recorded owner and exact `-kernel` argv
+identify the continuing guest correctly. The raw observation is
+`results/test-20261103T184002Z/rung3-exact-guest.json`; terminal A/B receipts
+remain authoritative. This is a monitoring correction, with no guest replay
+or new compiler, verifier or JIT check.
+
 ## Related lessons
 
 The [TRAP compression diagnostic/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)

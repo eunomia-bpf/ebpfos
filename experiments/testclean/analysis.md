@@ -909,3 +909,14 @@ same previously failing assembly input passes unchanged with that sidecar
 not a compiler rule; Source restarts on its original cache. Full rung4 A/B
 remain pending. TEST adopted these actual receipts without duplicating the
 owner jobs; the central function table retains their separate verdicts.
+
+Fresh rung1 reproduction is tracked separately from retained Native49/AOT51.
+REPRO's attempt006 Source failed after18274.1453 s when a queued scratch unit
+was gone before worker retention; the remover is unknown. The [queued-input
+repair](../aot/a3d/repro/queued-inputs/analysis.md) `115cf17438` passes host
+controls, not a new full A. Attempt007's native build then failed after
+1021.2067 s on Clang's `-.i` argument during empty-input BTF generation. The
+[actual-command BTF replay](../aot/a3d/repro/btf-input/analysis.md) passes after
+`fe5b39fee0`/kernel `edebd4e75c`; a full native/Source/A/B retry still needs
+its terminal receipts. No current-rebuild pass or blame for scratch removal is
+inferred. The historical pair's passing execution remains separately retained.
