@@ -306,3 +306,68 @@ compiler-private holder closure repair would reproduce the known binding
 failure, so no full repeat was launched. The next full candidate must retain
 all source definitions and use its repaired holder composition through the
 existing shared loader and measurement path.
+
+
+## Real scoped network Native#8 capture and oracle
+
+The owning rung-2 fragments (`busybox-minimal.config`, `aot-minimal.config`,
+`aot-network.config`) plus the existing `liveaot/scoped.config` were resolved
+through the existing `tools.aot.rung` producer. They enable CGROUPS, PTVIEW and
+AUTOBIND alongside the base ORC/stacktrace support, IPv4/TCP, Unix sockets and
+virtio-net. No feature was added solely for a test. The existing native-only
+`tools.aot.build` phase completed as Native#8 in 1818 seconds, using the owning
+rung's two-job default in the one `/workspaces/LIVEAOT-inputs/build` directory.
+
+The active Source7 compiler reads retained `scoped-rung1` source modules,
+Native ELF and frozen compiler tools, not Kbuild frontend inputs. Its observed
+active child file descriptors had no Kbuild reference. The existing build
+module supports reuse: a later retained AOT link restores its requested
+configuration and bypasses native frontend archives through `reuse_native`.
+Source7's retained input inodes, sizes and modification times stayed unchanged
+across this build. Its deferred libbpf/objtool helpers remain available. No
+second Source7 owner or new Kbuild tree was created.
+
+The complete matching Native#8 cohort is retained under
+`/workspaces/LIVEAOT-inputs/scoped-rung2`: original pre-objtool native object,
+Native ELF/image, optimized whole-source IR, separate non-LTO C modules and
+their producer list, actual config/build flags, matching core observer, boot
+feature table and owning workload recipe. Its allocated size is 648,032,256
+bytes at the recorded handoff. Start and native-built source commits plus
+concurrent drafts/untracked source are retained under
+`results/live-scope/scoped-rung2-native`; no clean-source claim is made.
+
+The existing native function oracle passes in 16.16 seconds on this image.
+The original BusyBox, virtio console/block and network workloads pass across
+all three observation phases, including virtio-net packet exchange, loopback
+HTTP/TCP and Unix-socket syslog delivery. Every scalar observation remains
+correct. This is the real scoped-network Native oracle, not AOT or per-view
+replacement acceptance. No Source2 expansion, AOT export or AOT image has yet
+been produced for this cohort. Shared PVC free space was 18 GB at handoff,
+while Source7 and the existing holder intake continued; another full Source
+expansion requires resource coordination rather than duplicating those jobs.
+
+The core no-instr guard is present in this Native build, and the real
+`smp_text_poke_int3_handler` lies inside its no-instr range. The native image
+has only undefined weak entry-table symbols and no function tracing entries.
+A native-only refusal therefore cannot distinguish the guard from missing
+patch space. Module BTF is disabled in the owning config, so the existing
+module call-site test is inapplicable. No module-BTF feature, new control mode
+or false guard-runtime qualification was added. That qualification remains
+pending a real AOT candidate with the handler reservation.
+
+## Boot-feature completion tolerates reboot console interleaving
+
+The matching Native#8 feature helper read every feature word and returned zero,
+but the first host parse rejected a split shell end marker: reboot printk
+appeared between `FEATURE_GU` and `EST_END`. The actual data were complete.
+The existing capture producer now closes the result using its existing helper
+status, terminal QEMU status and complete unique feature-word set; redundant
+begin/end console markers are no longer acceptance conditions. No sleep,
+new transport, wrapper, model or program selection was introduced.
+
+The same real Native#8 capture then passed. Replaying the exact existing
+parser against the original failed guest log also passed and produced a byte
+identical complete feature table. Failed and successful raw logs and the replay
+receipt remain under `results/live-scope/scoped-rung2-native`. The cgroup
+OOM-kill counter remained 4 before and after the Native build. No M4 total is
+inferred from this Native capture or these feature transport checks.
