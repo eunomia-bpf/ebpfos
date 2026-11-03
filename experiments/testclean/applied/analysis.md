@@ -123,3 +123,31 @@ draft was modified. Final default collection succeeds with 229 host pytest items
 plus 57 lit cases, **286 total**, including 16 remaining foreign draft items.
 All 24 marked KVM function checks remain in the collected guest set; none was
 rerun as part of this follow-up. No kept test body or assertion changed.
+
+## Recount after concurrent additions, November 3
+
+The reported 244-host snapshot was superseded by the subsequent cleanup and
+other lanes' changes. This follow-up's initial default collection at
+`59c731ccd6` succeeds with **228 host pytest items + 57 lit = 285**. Every
+approved keep entry remains. Relative to the earlier 243-host record, the added
+nodes are `tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache`
+(introduced by `3b353bdb46`) and
+`tools/componentizer/native_set/test_native_memory_contracts.py::test_scalar_fragment_read_contract`
+(an uncommitted foreign draft). The 17-item cleanup in `d6bf0902e4` remains
+applied: 243 - 17 + 2 = 228. No further deletion is needed for this snapshot.
+
+Correction to the previous follow-up's attribution: its three extra host items
+were the two nodes above and the one syscall-binding case, rather than three
+syscall tests. That syscall case is no longer collected. This correction does
+not change either historical collection log or any test result.
+
+Current host execution uses the recovered real epoch input bundle and the native
+compiler/encoder paths from the existing call-boundary configuration. Execution and the pre-publication count extracts are in `results.csv`.
+A fresh post-publication collection is retained under `results/testcut-recount/`
+before this follow-up ends.
+Other lanes' pending tests and implementation edits are preserved.
+
+This full host run passes all 228 items with zero skips and four passing
+subtests; all 57 lit cases also pass. The run uses the documented real inputs
+without modifying tests or source. The final end-of-turn count is checked again
+after publication rather than inferred from these execution results.

@@ -14,3 +14,8 @@ utc,check,result,evidence
 2026-11-03T09:32:16.307181+00:00,host_budget_after_followup,229 pytest + 57 lit = 286;16 foreign draft items preserved,results/testcut-epoch/collection.log
 2026-11-03T09:32:16.307181+00:00,function_checks_after_followup,24 preserved and collected; KVM not rerun,results/testcut-epoch/post-cut-guest.log
 2026-11-03T09:32:16.307181+00:00,epoch_input_identity,legacy85862476d8; SDKdd63794408; current working checkout9d1a95d499,results/testcut-epoch/inputs.json
+2026-11-03T09:39:16.189749+00:00,recount_initial_default,228 pytest + 57 lit = 285,results/testcut-recount/initial-collection.log
+2026-11-03T10:03:54.046156+00:00,added_committed_test,test_source_rebuild_keeps_one_cohort_and_valid_tool_cache,3b353bdb46:tools/aot/test_rung.py
+2026-11-03T10:03:54.046156+00:00,added_foreign_draft,test_scalar_fragment_read_contract,tools/componentizer/native_set/test_native_memory_contracts.py
+2026-11-03T10:03:54.046156+00:00,full_host_with_real_inputs,228 passed;0 skipped;4 subtests passed,results/testcut-recount/host.xml
+2026-11-03T10:03:54.046156+00:00,full_lit_recount,57 passed,results/testcut-recount/lit.log
