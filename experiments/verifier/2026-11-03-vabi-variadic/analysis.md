@@ -1,70 +1,127 @@
 # Retained variadic source bodies
 
-## Question and repair
+The complete 2,638-root replay produces **verified 0 -> 0**. The generic
+compiler repair clears the variadic model notes, but adds no newly verified
+canonical function. The focused existing fixture verifies 0 -> 1; that fixture
+is separate from the canonical class and receives no M2 credit. The recorded
+2,042/21,236 whole-image reference remains unchanged.
 
-Can an available variadic C implementation pass through the ordinary compiler
-and verifier instead of losing its body at extraction and immediately needing
-an unavailable Native tail/effect contract?
+## Repair and focused validation
 
-The shared extractor retains exact direct variadic definitions as
-`available_externally` bodies. The existing SysV integer/pointer specializer
-now runs before x86-to-BPF retargeting. It replaces a direct call with the same
-body and actual fixed operands, materializing the source register/overflow
-areas. Unknown, interposable and unsupported calls retain their original
-symbol boundary. This adds no wrapper, runtime check or function-specific
-annotation, changes no verifier permission, and grants no memory/effect
-contract to an external callee.
+The extractor retains exact direct variadic definitions as available_externally
+bodies. The existing SysV integer/pointer specializer now runs before retargeting
+and Native va_list lowering. A fixed-signature internal variant executes the
+same C body with the actual call operands in its source GP/overflow areas.
+Unknown, interposable and unsupported calls keep their original boundary.
+Nothing adds an external effect certificate, pointer authority or runtime
+check. No function-specific production rule or annotation is used.
 
-The previously disconnected specializer needed two emission repairs: internal
-function symbols must remain present for stack-size records, and specialized
-BTF must retain the actual linkage name and named fixed parameters. Only actual
-operand bytes initialize the argument areas; missing operands and promoted-int
-padding receive no fabricated initialized-byte facts.
+Internal symbols remain available for frame records. Revised BTF retains the
+actual linkage name and named fixed formals. Only actual operand bytes initialize
+the source argument areas; promoted-int padding and absent operands gain no
+initialized-byte facts. Native calls and the typed-store rule are unchanged.
 
-## Setup and focused result
+The existing extraction host regression passes, including lazy/eager parity,
+ordinary declaration retention and the interposable-provider boundary. The
+existing variadic KVM control uses the same validator in both arms and compares
+4096 inputs with five fields against its unchanged Native C oracle: zero
+mismatches in each arm. Its baseline is trusted; its candidate is normally
+verified. The final KVM test requires tier 0 and successful BTF loading.
 
-Both guests use the same retained minimal validator image with kernel fix
-59b5faca14a6b39f40b6755859fdf054d98d8d44. The unchanged Native C oracle and
-existing `native_varargs_fixture.c` exercise GP and stack arguments, six/eight
-named formals, copied lists, promoted signed/unsigned integers and pointers.
-The baseline uses the ordinary original source body and earlier lowering;
-the candidate also goes through per-root extraction and specialization.
-This is a focused mechanism control, not a canonical-cohort admission count.
+## Complete class result
 
-| Population | Before verified / trusted | After verified / trusted | Execution result |
-| --- | --- | --- | --- |
-| Existing variadic fixture, one root | 0 / 1 | 1 / 0 | Both arms: 4096 inputs, five fields, zero mismatches |
+Both arms compile all 2638 selected definitions. Each arm has 2638 root load
+receipts, zero unattempted roots and no Native transfer. Objects, frames and
+pools are retained. The original normal load owns the tier; a successful
+trusted fallback remains trusted.
 
-The host extraction regression passes, including lazy/eager parity and the
-interposable-provider boundary. The final existing KVM test passes and now
-requires normal verification and successful BTF loading. Early attempts found
-missing function symbols and invalid unnamed BTF parameters; their failure
-logs remain in raw history. Separate final output directories prevent old
-trusted-retry files from being mistaken for the final normal load. A transient
-pytest argument/config setup failure receives no validation credit.
+| Outcome | Before | After |
+| --- | ---: | ---: |
+| Verified | 0 | 0 |
+| Trusted | 2376 | 2374 |
+| Pipeline failure | 262 | 264 |
+| Native | 0 | 0 |
+| Root logs containing the variadic model note | 2624 | 0 |
+| Terminating variadic category | 2 | 0 |
 
-## Whole-class replay and limits
+There are 2374 paired normal tier outcomes, zero newly verified roots and no
+lost verified root. The full per-root join is [class-results.csv](class-results.csv).
+Its cause fields are diagnostic extracts capped at 240 characters; full raw
+logs and receipt paths remain under the configured raw class directory.
 
-All 2638 distinct canonical `native_variadic_abi` roots are selected, including
-`bpf_fmt_stack_mask`. The matched baseline and candidate compiler inputs differ
-by the generic repair. Both arms use the same frozen source, Native49 type
-image, source/config layout, constants-only providers and validator. Current
-foreign declaration-debug drafts are excluded from both extractor snapshots.
-The preparation and original-verdict class replay are still running; no
-whole-class verified gain is claimed yet. The focused fixture adds no canonical
-root and does not change the recorded 2042/21236 whole-image measurement.
+A tracing argument-model refusal can recover through the Native ABI model
+before a later instruction or contract fails. Statistics-only logs omit PCs,
+so the shared diagnostic parser now recognizes that recovered variadic prelude
+when a later diagnostic proves the attempt continued. It preserves a sole or
+last variadic refusal and ignores text after the first verifier statistics.
+This reporting correction changes no load result. All 16 focused export host
+tests pass, including the recovered and still-terminal cases.
 
-Clearing the variadic boundary need not verify a caller: fixed downstream
-Native calls such as `vsnprintf` still need their actual contracts. The deciding
-load owns the tier; diagnostic retries only explain rejected loads. Pipeline
-failures and actual compiler failures will remain explicit in the class join.
+The two actual pre-repair variadic refusals are calls to verbose:
+check_reg_type_with_state next rejects a Native incoming-area/prototype mismatch;
+process_irq_flag next reaches the source-BTF extern trusted-tier boundary.
+Clearing either refusal does not verify its caller.
 
-VERIFY currently owns read-only Native body import/effect work; VPOINTER owns
-scalar storage/provenance recovery. Those mechanisms are not duplicated here.
-The remaining call-side dynptr refusals cannot be bypassed by treating opaque
-carrier words as pointer or resource capabilities.
+The candidate's largest trusted successor groups are 888 Native call contracts,
+728 pointer-provenance failures and 468 Native sequences. Other groups are
+118 memory bounds, 49 BTF prototypes, 37 scalar arguments, 24 register
+initialization, 14 offsets, 13 call structures, 11 write authority, 10 BTF
+metadata and 14 remaining failures. These are rejection outcomes, not gains.
 
-Superseded frozen-compiler preparation was stopped after its inputs were
-replaced by the matched arms. Removing 7885 regenerable files reclaimed
-1219608576 allocated file bytes; its command/partial receipts remain compressed
-under the raw result directory. Current named replay inputs were preserved.
+Two additional pipeline failures must remain visible. cacheinfo_cpu_online
+previously loaded trusted and now fails before a normal load on unresolved
+strong extern __ebpfos_native_address (-3). early_init_intel previously loaded
+trusted and now returns ENOTSUPP (-524) on its trusted fallback after the normal
+Native-sequence rejection. Neither is relabeled Native or credited as progress;
+focused investigation continues. The other 262 pipeline failures are shared
+between arms.
+
+## Collection and reproducibility limits
+
+The exporter originally stopped at the first pipeline failure in a batch.
+VABI c056fcdfca keeps its failure receipt and nonzero result, releases the
+object and attempts the remaining independent objects. Both final class arms
+were rerun with the same retained exporter binary; earlier aborting runs are
+excluded. All three existing Native argument KVM cases pass, including a
+malformed object followed by an independently verified load. Existing source,
+pointer, bounds and typed-store negative controls retain their expected tiers.
+An earlier broad context test used unsupported network families in the retained
+minimal validator; it receives no validation credit.
+
+Both compiler arms use the frozen recorded source/type image, validator and
+SDK, with matched extractor/pass snapshots that exclude foreign declaration
+drafts. The one long-lived compiler controller retained the earlier committed
+environment recipe in memory when REPRO changed environment discovery during
+the run. Both arms therefore use that same earlier machine-feature/static-call
+recipe. The experiment does not evaluate that REPRO change, a fresh full-image
+build or replacement execution of these Linux functions.
+
+## BTF follow-up and ownership
+
+The prior 1753-root BTF replay's twenty dynptr tag conflicts next produced
+three verified, eleven call-side dynptr protocol, three pointer-provenance and
+three Native-contract outcomes. Current source still routes registered dynptr
+calls through process_dynptr_func; accepting a C entry supplies neither a
+managed handle nor its payload lifetime/provenance. Untagged internal helpers
+such as __bpf_dynptr_data and __bpf_dynptr_size provide no such resource proof.
+
+VERIFY already owns Native body/effect/contract derivation (including the
+read-only body work in e40cb68700); VPOINTER owns carrier/scalar provenance and
+source declaration recovery (4838dd6dff, 8810141d8b and subsequent work). The
+three pointer and three contract successors stay with those owners. No
+call-side dynptr bypass or opaque-word-to-pointer capability is introduced.
+VABI's remaining work stays on actual ABI/prototype emission and the two
+newly exposed pipeline failures. This class is one zero-gain admission repair
+after the preceding dynptr repair's +3; diagnostic/collection fixes add no
+admission gain.
+
+## Storage
+
+Deleting superseded preparation, consumed per-arm IR/objects, duplicate provider
+maps and the compilation cache reclaimed **22460272640 allocated file bytes**
+this turn, including consumed replay intermediates. Deletions checked active
+descriptors and preserved every current export object/frame/pool reference.
+Owned retained usage before the small regression rebuild was 6010195968 bytes,
+below 15 GB. Frozen source, SDK, kernels, prepared replay objects and raw verdict
+receipts remain; consumed compiler intermediates must be regenerated to package
+again. Config records every retirement receipt and its byte count.

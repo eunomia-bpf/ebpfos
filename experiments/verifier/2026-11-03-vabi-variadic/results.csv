@@ -1,3 +1,5 @@
-population,arm,roots,verified,trusted,execution_inputs,fields_per_input,errors,jit_bytes,receipt
-focused existing variadic fixture,before,1,0,1,4096,5,0,1934,results/vabi-variadic-2026-11-03/baseline-control/native-varargs
-focused existing variadic fixture,after,1,1,0,4096,5,0,1205,results/vabi-variadic-2026-11-03/controls-final/native-varargs
+population,arm,roots,verified,trusted,execution_inputs,fields_per_input,errors,jit_bytes,receipt,pipeline_failures,native,variadic_note_roots
+focused existing variadic fixture,before,1,0,1,4096,5,0,1934,results/vabi-variadic-2026-11-03/baseline-control/native-varargs,,,
+focused existing variadic fixture,after,1,1,0,4096,5,0,1205,results/vabi-variadic-2026-11-03/controls-final/native-varargs,,,
+canonical native_variadic_abi whole class,before,2638,0,2376,,,,,results/vabi-variadic-2026-11-03/class-complete/baseline,262,0,2624
+canonical native_variadic_abi whole class,after,2638,0,2374,,,,,results/vabi-variadic-2026-11-03/class-complete/candidate,264,0,0

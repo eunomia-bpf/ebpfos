@@ -129,6 +129,13 @@ ret
     prior = 'native function helper requires a complete memory contract\n'
     raw = prior + 'R2 !read_ok\nverification time 10 usec\nlibbpf: failed to load next object\n'
     assert verifier_failure(raw) == ('R2 !read_ok', None)
+    model = 'The function formatter with variable args is unsupported.\n'
+    assert verifier_failure(model + raw) == ('R2 !read_ok', None)
+    assert verifier_failure(model + prior + 'verification time 1 usec\nstack depth 8\nprocessed 8 insns\n') == (prior.strip(), None)
+    # A sole/last refusal remains real; a later program's log is not evidence
+    # that this attempt recovered through the Native ABI model.
+    assert verifier_failure(model + 'verification time 1 usec\nprocessed 0 insns\n' + raw) == (model.strip(), None)
+    assert verifier_failure(model + 'verification time 1 usec\nprocessed 0 insns\n') == (model.strip(), None)
     assert classify(verifier_failure('verification time 1 usec\nprocessed 0 insns\n')[0]) == 'no_diagnostic'
     for message, category in [
             ('R1 is not a scalar', 'scalar_argument'),

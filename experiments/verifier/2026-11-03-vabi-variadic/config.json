@@ -1,6 +1,6 @@
 {
-  "observed_utc": "2026-11-03T11:50:07.985085+00:00",
-  "population": "Focused existing fixture; canonical 2638-root class replay remains running",
+  "observed_utc": "2026-11-03T16:18:14.284580+00:00",
+  "population": "All 2638 canonical native_variadic_abi roots; focused fixture remains separate",
   "source_base": {
     "root_head": "b57832db7f0ec0c68e31843e0528c4bf5b42c2a9",
     "paths": [
@@ -14,10 +14,10 @@
   "kernel": "/workspaces/vabi-inputs/daily-2026-11-03/after.bzImage",
   "selection": "/workspaces/vabi-inputs/variadic-2026-11-03/selection.json",
   "class_controller": "/workspaces/vabi-inputs/variadic-2026-11-03/run-class.py",
-  "class_replay": "/workspaces/vabi-inputs/variadic-2026-11-03/replay-class.py",
+  "class_replay": "/workspaces/vabi-inputs/variadic-2026-11-03/replay-complete.py",
   "raw": "results/vabi-variadic-2026-11-03",
   "class_count": 2638,
-  "full_class_result_pending": true,
+  "full_class_result_pending": false,
   "whole_image_measurement_run": false,
   "focused_results": [
     {
@@ -45,5 +45,282 @@
       "receipt": "results/vabi-variadic-2026-11-03/controls-final/native-varargs"
     }
   ],
-  "cleanup_file_bytes_reclaimed": 1219608576
+  "cleanup_file_bytes_reclaimed": 22460272640,
+  "class_raw": "results/vabi-variadic-2026-11-03/class-complete",
+  "class_summary": {
+    "before": {
+      "tiers": {
+        "trusted": 2376,
+        "pipeline_bug": 262
+      },
+      "classes": {
+        "native_call_contract": 980,
+        "pointer_provenance": 679,
+        "memory_bounds": 119,
+        "btf_prototype": 48,
+        "native_sequence": 470,
+        "pipeline_bug": 262,
+        "memory_write_authority": 10,
+        "btf_metadata": 8,
+        "register_initialization": 24,
+        "offset_bounds": 14,
+        "native_variadic_abi": 2,
+        "other": 3,
+        "call_structure": 13,
+        "loop_bound": 3,
+        "native_argument_width": 1,
+        "pointer_member_access": 1,
+        "verifier_limit": 1
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 2374,
+        "pipeline_bug": 264
+      },
+      "classes": {
+        "native_call_contract": 888,
+        "pointer_provenance": 728,
+        "memory_bounds": 118,
+        "btf_prototype": 49,
+        "native_sequence": 468,
+        "pipeline_bug": 264,
+        "memory_write_authority": 11,
+        "btf_metadata": 10,
+        "register_initialization": 24,
+        "scalar_argument": 37,
+        "offset_bounds": 14,
+        "other": 3,
+        "call_structure": 13,
+        "loop_bound": 3,
+        "native_argument_width": 1,
+        "no_diagnostic": 4,
+        "unresolved_symbol": 1,
+        "pointer_member_access": 1,
+        "verifier_limit": 1
+      }
+    },
+    "variadic_note_roots": {
+      "baseline": 2624,
+      "candidate": 0
+    },
+    "selection_size": 2638,
+    "paired_normal_tier_verdicts": 2374,
+    "new_verified_roots": [],
+    "lost_verified_roots": [],
+    "new_verified_count": 0,
+    "transitions": [
+      {
+        "before": "native_call_contract",
+        "after": "native_call_contract",
+        "count": 887
+      },
+      {
+        "before": "pointer_provenance",
+        "after": "pointer_provenance",
+        "count": 675
+      },
+      {
+        "before": "native_sequence",
+        "after": "native_sequence",
+        "count": 467
+      },
+      {
+        "before": "pipeline_bug",
+        "after": "pipeline_bug",
+        "count": 262
+      },
+      {
+        "before": "memory_bounds",
+        "after": "memory_bounds",
+        "count": 117
+      },
+      {
+        "before": "native_call_contract",
+        "after": "pointer_provenance",
+        "count": 51
+      },
+      {
+        "before": "btf_prototype",
+        "after": "btf_prototype",
+        "count": 48
+      },
+      {
+        "before": "native_call_contract",
+        "after": "scalar_argument",
+        "count": 37
+      },
+      {
+        "before": "register_initialization",
+        "after": "register_initialization",
+        "count": 24
+      },
+      {
+        "before": "offset_bounds",
+        "after": "offset_bounds",
+        "count": 14
+      },
+      {
+        "before": "call_structure",
+        "after": "call_structure",
+        "count": 13
+      },
+      {
+        "before": "memory_write_authority",
+        "after": "memory_write_authority",
+        "count": 10
+      },
+      {
+        "before": "btf_metadata",
+        "after": "btf_metadata",
+        "count": 8
+      },
+      {
+        "before": "other",
+        "after": "other",
+        "count": 3
+      },
+      {
+        "before": "loop_bound",
+        "after": "loop_bound",
+        "count": 3
+      },
+      {
+        "before": "native_call_contract",
+        "after": "btf_metadata",
+        "count": 2
+      },
+      {
+        "before": "memory_bounds",
+        "after": "pointer_provenance",
+        "count": 2
+      },
+      {
+        "before": "pointer_provenance",
+        "after": "no_diagnostic",
+        "count": 2
+      },
+      {
+        "before": "native_sequence",
+        "after": "no_diagnostic",
+        "count": 2
+      },
+      {
+        "before": "native_call_contract",
+        "after": "pipeline_bug",
+        "count": 1
+      },
+      {
+        "before": "native_variadic_abi",
+        "after": "btf_prototype",
+        "count": 1
+      },
+      {
+        "before": "native_sequence",
+        "after": "pipeline_bug",
+        "count": 1
+      },
+      {
+        "before": "native_argument_width",
+        "after": "native_argument_width",
+        "count": 1
+      },
+      {
+        "before": "native_variadic_abi",
+        "after": "unresolved_symbol",
+        "count": 1
+      },
+      {
+        "before": "pointer_member_access",
+        "after": "pointer_member_access",
+        "count": 1
+      },
+      {
+        "before": "pointer_provenance",
+        "after": "memory_bounds",
+        "count": 1
+      },
+      {
+        "before": "pointer_provenance",
+        "after": "native_call_contract",
+        "count": 1
+      },
+      {
+        "before": "native_call_contract",
+        "after": "memory_write_authority",
+        "count": 1
+      },
+      {
+        "before": "native_call_contract",
+        "after": "native_sequence",
+        "count": 1
+      },
+      {
+        "before": "verifier_limit",
+        "after": "verifier_limit",
+        "count": 1
+      }
+    ]
+  },
+  "class_table": "class-results.csv",
+  "exporter": "/workspaces/vabi-inputs/variadic-2026-11-03/image_export",
+  "exporter_identity": "/workspaces/vabi-inputs/variadic-2026-11-03/exporter-identity.json",
+  "normal_load_log_level": 4,
+  "diagnostic_causes": "Shared parser; recovered tracing-model variadic notes do not replace a later terminating diagnostic",
+  "cleanup_receipts": {
+    "baseline-intermediate-retirement.json": {
+      "files": 15828,
+      "allocated_file_bytes_reclaimed": 4190568448,
+      "preserved_export_maps": true,
+      "open_fd_check": true
+    },
+    "input-retirement.json": {
+      "observed_utc": "2026-11-03T11:24:29.809211+00:00",
+      "reason": "superseded frozen-compiler preparation; matched baseline/candidate uses separate inputs",
+      "allocated_file_bytes_reclaimed": 1219608576,
+      "files": 7885,
+      "targets": [
+        "/workspaces/vabi-inputs/variadic-2026-11-03/compiled",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/cache",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/extracted",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/providers.bc",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/probe",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/probe.cpp",
+        "/workspaces/vabi-inputs/variadic-2026-11-03/prepare.py"
+      ],
+      "current_controller": "/workspaces/vabi-inputs/variadic-2026-11-03/run-class.py"
+    },
+    "candidate-intermediate-retirement.json": {
+      "files": 36955,
+      "allocated_file_bytes_reclaimed": 5954764800,
+      "preserved_export_maps": 15773,
+      "open_fd_check": true,
+      "preparation_completed": true,
+      "removed": "candidate extracted/compiled intermediates, prepared LLVM IR, and consumed matched-arm compilation cache"
+    },
+    "baseline-provider-retirement.json": {
+      "files": 2638,
+      "allocated_file_bytes_reclaimed": 5547810816,
+      "reason": "consumed duplicate per-root provider maps; original shared provider authority retained; no replay input uses these maps"
+    },
+    "candidate-provider-retirement.json": {
+      "files": 2638,
+      "allocated_file_bytes_reclaimed": 5547520000,
+      "reason": "consumed duplicate per-root provider maps; program object emitted and no open descriptor"
+    }
+  },
+  "retained_owned_allocated_bytes_before_regression_rebuild": 6010195968,
+  "recipe_limit": "Both compilation arms retained the pre-0e737755f814 run.environment implementation in one process. Native type image is the recorded Native49 image; static-call and machine-feature inputs retain that recorded recipe. This is not a replay of REPRO environment changes or a new whole-image M2 measurement.",
+  "unresolved_new_pipeline_failures": [
+    {
+      "function": "cacheinfo_cpu_online",
+      "error": -3,
+      "cause": "unresolved strong extern __ebpfos_native_address before a normal load"
+    },
+    {
+      "function": "early_init_intel",
+      "error": -524,
+      "cause": "trusted load ENOTSUPP after normal native-sequence rejection; investigation continuing"
+    }
+  ]
 }

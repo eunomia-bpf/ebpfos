@@ -180,6 +180,13 @@ def verifier_failure(text):
                    and not later.lstrip().startswith(';') and not re.match(r'^\s*\d+:', later)
                    for later in tail[index + 1:]):
                 continue
+        # The tracing model can refuse variadic arguments, then the Native
+        # ABI model succeeds. A later diagnostic in this same verifier log
+        # proves that the tracing-model note did not terminate the attempt.
+        if re.match(r'^The function \S+ with variable args is unsupported\.$', line.strip()):
+            if any(pattern.search(later) and not later.lstrip().startswith(';')
+                   and not re.match(r'^\s*\d+:', later) for later in tail[index + 1:]):
+                continue
         if re.match(r'^arg#\d+ type tag is not supported in static functions$', line.strip()):
             if any(pattern.search(later) and not re.match(r'^\s*\d+:', later)
                    and not re.match(r'^arg#\d+ type tag is not supported in static functions$', later.strip())
