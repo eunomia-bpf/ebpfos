@@ -22,7 +22,7 @@ composition completion alone passes neither check.
 |---|---|---|---|
 | 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
 | 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
-| 3 filesystems | **In progress** | **Pending** | Native36 Source/full composition complete; retained KVM export still active at 12:37 UTC. Final manifest and canonical A/B remain pending; [input control](../experiments/aot/a3d/rung3/analysis.md) |
+| 3 filesystems | **In progress** | **Pending** | Native36 Source/full composition complete; canonical A resumes incomplete KVM transports at 13:10 UTC. Final manifest and B remain pending; [input control](../experiments/aot/a3d/rung3/analysis.md) |
 | 4 isolation | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
@@ -35,7 +35,7 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | IMAGE/TEST route; existing rung3 complete-export continuation retained while cluster owners are limited | Rung3 A/B, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
+| A3d: configured source ladder | IMAGE/TEST route; rung3 canonical A resumes the retained cohort while cluster owners are limited | Rung3 A/B, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
 | Runtime component publication | Temporary LINK/NUMS ownership; same agent repairs and measures under the explicit operator exception | Runtime-only Source/composition and holder-publication work continues on the matching retained cohort. Earlier native-entry failures remain recorded. Full publication/restoration and same-cohort runtime measurement remain unproved |
 | AOT live replacement | LIVE owns this work after the 07:50 UTC handoff | Repaired inputs and a full AOT-entry retry are retained; no completed repaired publication/restoration result is recorded. Earlier canonical AOT51 and Native9 failures remain separate from focused weak-symbol/cursor controls |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |

@@ -20,7 +20,7 @@ As of 2026-11-03, the configuration ladder has these results:
 |---|---|---|
 | Minimal | Pass | Pass: Native49/AOT51; BusyBox, virtio block and console |
 | Networking | Pass | Pass: Native42/AOT45; preceding workloads plus networking |
-| Filesystems | Pending; full composition complete and KVM export active | Pending; final export manifest, AOT link and boot acceptance remain |
+| Filesystems | Pending; full composition complete and canonical A export resume active | Pending; final export manifest, AOT link and boot acceptance remain |
 | Isolation, BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
 
 See the [minimal](experiments/aot/a3d/rung1/analysis.md) and
