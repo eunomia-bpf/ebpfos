@@ -134,7 +134,7 @@ class NativeReadonlyBodies {
 public:
   NativeReadonlyBodies(llvm::Module &output,ebpfos::ImageTypes &image,const char *path,const char *btf=nullptr):output(output),image(image) {
     llvm::SMDiagnostic error;
-    native=path ? llvm::getLazyIRFileModule(path,error,output.getContext()) :
+    native=path ? llvm::getLazyIRFileModule(path,error,output.getContext(),true) :
         ebpfos::native_set::readNativeHelperIR(btf,"kernel/ebpfos/native_inline.o","",output.getContext());
     if(!native) {error.print("native-readonly-bodies",llvm::errs());return;}
     const auto &a=output.getDataLayout(),&b=native->getDataLayout();
