@@ -1,6 +1,6 @@
 {
   "kernel_source": "/workspaces/aotinit-inputs/source",
-  "work": "/workspaces/rung1-inputs/build",
+  "work": "/workspaces/rung3-inputs/build",
   "extra_qemu_args": [
     "-device",
     "virtio-serial-pci",
@@ -58,7 +58,7 @@
   "pahole": "/workspaces/IMAGE-inputs/pahole",
   "memory_mib": 2048,
   "timeout_seconds": 180,
-  "owner": "IMAGE",
+  "owner": "RUNG2",
   "rung": "03-filesystems",
   "inputs": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
   "native_image": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.bzImage",
@@ -66,10 +66,10 @@
   "source_ir": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
-  "census": "/var/tmp/IMAGE/filesystems-dynamic-matched-compiled",
-  "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
-  "scope": "Native input control only; full source compilation and build-time verification belong to MEASURE, AOT boot comparisons remain ordered from rung1.",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+  "census": "/workspaces/rung3-inputs/build/compiled",
+  "source_recipe": "results/rung3-filesystems/full-source/source-command.json",
+  "scope": "Priority continuation after rung2 A/B pass: Native36 full Source compilation running. No rung3 A/B verdict yet; native control and retained source capture remain the rung3 cohort.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -84,5 +84,14 @@
   "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
-  "console_native_control": "results/rung1-minimal/console-native-ladder/rung3"
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung3",
+  "priority_source": {
+    "owner": 1903045,
+    "started_utc": "2026-11-03T01:19:21.045523+00:00",
+    "command": "results/rung3-filesystems/full-source/source-command.json",
+    "status": "results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json",
+    "native_version": "7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-8bvgn) #36 SMP PREEMPT Sat Oct 31 02:12:49 UTC 2026",
+    "cache": "/var/tmp/ebpfos-source-cache",
+    "packager_for_next_phase": "/workspaces/rung2-inputs/build/census-unit"
+  }
 }

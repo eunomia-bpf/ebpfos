@@ -34,3 +34,9 @@ The ext4 lower image is immutable and overlay changes live only in guest tmpfs. 
 ## Conclusion
 
 The shared filesystem fragment preserves the cumulative feature set, and the matching native/source capture passes the filesystem and inherited workload checks. It is ready for MEASURE's complete compilation and verification; later AOT boot acceptance remains open.
+
+## Priority continuation: 2026-11-03 01:22 UTC
+
+Rung2 now passes both complete KVM load/export and Native42/AOT45 boot comparison (8124df8b52). RUNG2 continues with this rung's own retained Native36 image, object, LTO IR and startup modules. The original native workload/control evidence above remains unchanged.
+
+Source owner1903045 runs the existing compile-source command in /workspaces/repository on main, using the qualified global-type profile at /workspaces/asm-inputs/build/rung2-compiler-global-types and the shared cache /var/tmp/ebpfos-source-cache. There is one build at /workspaces/rung3-inputs/build. Exact command and owner are retained under results/rung3-filesystems/full-source/; compile-03-filesystems/0-command.json and 0-status.json record the actual stage. The process has created unit outputs and remains active. Source completion, A and B are pending; this is no admission, coverage or boot claim. After Source, continue standalone preparation, derive providers and native function names from the actual census/ELF, compose with the qualified callback-identity packager, bind, perform complete KVM export and run the rung's own full native comparison.

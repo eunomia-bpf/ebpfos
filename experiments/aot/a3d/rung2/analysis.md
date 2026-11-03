@@ -95,6 +95,8 @@ The complete callback-identity KVM export succeeds and publishes its final manif
 
 The first rebuilt candidate, AOT44, links successfully (187.499995s), but B exits before launching its AOT guest because the prior failed guest left the shared boots work directory. The setup failure and link receipt are preserved under function-address/boot-workdir-*. After confirming no running process reads that ended work, only this lane's boots scratch is retired. The unchanged canonical B/A commands then produce AOT45: full link0 in204.524408s, B0 in220.019208s and subsequent A0 in5.933695s. Native42 and AOT45 match BusyBox, virtio block, network stdout/stderr and virtio console bytes. The network workload includes actual virtio-net traffic, loopback TCP and Unix-socket delivery. Raw function-check-function-address/ retains the completed checks and comparison.csv. Source recovery and both priority checks are now complete; rung3 is next.
 
+After the replacement cohort passes A/B, superseded transitive-storage guest output archives are retired. Their CSVs, exit status, stderr and kernel logs remain adjacent to the original receipts; the current passing KVM outputs and image inputs remain. The same rebuildable-retirement.json records each retired archive.
+
 ## Results
 
 | Control | Result |

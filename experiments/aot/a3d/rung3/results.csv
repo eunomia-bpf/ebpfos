@@ -5,3 +5,4 @@ matching native source capture,pass: image/object/IR/modules retained together,r
 native BusyBox/virtio/network,pass: both streams match prior native network reference,results/rung3-filesystems/native-control-kvm
 native filesystem operations,pass: both streams match prior filesystem native reference,results/rung3-filesystems/native-control-kvm
 supplied-rung handoff unit,pass: independent new rung stage paths,results/rung3-filesystems/handoff-unit.log
+priority full Source compile,pending: Native36; active qualified global-type compiler; A/B not yet run,results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json
