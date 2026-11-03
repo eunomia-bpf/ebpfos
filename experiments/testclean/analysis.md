@@ -844,7 +844,7 @@ inputs, with the UNITS cache selected for future source work. The next task is
 the matching rung-1 JIT/export repair and full-source AOT boot; higher rungs wait.
 
 
-## Current scoped-version function check, 2026-11-03
+## Current scoped-version and verification function checks, 2026-11-03
 
 Question: does the existing component-AOT scoped-version function still select
 different versions over shared data and restore both entries with current test
@@ -877,3 +877,20 @@ the owner lanes continue their full attempts.
 Conclusion: scoped version selection, shared-page execution and rollback still
 pass on the retained component AOT image. Full-rung runtime and replacement
 acceptance remain open; neither finite control substitutes for them.
+
+The independent existing `test_default_scope_compiler` also passes through
+`make kvm-test` and the shared test lock at `213b544594` (83.3800 s). It uses
+the current production compiler and libbpf with retained Native49: the untagged
+program rejects, while native and the tagged verified program both return 7.
+The test checks the actual verifier protocol-option log and caller metadata.
+Available memory was 14 GiB before launch; the guest uses its existing 2 GiB.
+Raw `results/test-20261103T184002Z/default-scope-compiler/` and central
+`20261103T184002Z.{log,rc}` retain this finite source-protocol pass. It does
+not establish full-image admission or broader lifetime contracts.
+
+The completed rung2 A/B receipts were read from the lossless raw archive
+`results/rung2-network.tar.gz` without rerunning Source or a guest. The complete
+export, canonical A and B statuses are zero, and BusyBox, virtio, network and
+console comparisons match. Small status/comparison extracts are retained under
+`results/test-20261103T183318Z/rung2-archived-receipts/`; central
+`20261103T184023Z.{log,rc}` records receipt adoption, not a new execution.

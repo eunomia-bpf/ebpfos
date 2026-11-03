@@ -66,8 +66,9 @@ milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1
-first, then rung 2 and upward. Run only those checks until both pass for a rung;
-other smoke checks wait; the approved host cleanup is applied separately. Check A ends after the
+first, then rung 2 and upward. Reuse the active owner run for each rung. TEST also
+keeps runtime, replacement and scoped-version checks current when their code
+changes; TESTCUT owns host-unit cleanup. Check A ends after the
 production compile/load/export commands. Check B runs the existing production
 AOT builder and then compares that rung's native/AOT workloads. Its result no
 longer determines check A's result. The source recipes use the UNITS compiler
@@ -99,10 +100,12 @@ the borrowed `/workspaces/VERIFIER-inputs/build` before a future B link.
 The canonical rung 2 case targets the current matched network capture under
 `/workspaces/IMAGE-inputs/02-network-current-v6`, using the UNITS-based global-types
 profile for Source, census and binding (the v6 downstream tools are unchanged). Future TEST A/B share the output chain
-under `/workspaces/TEST-inputs/rungs/02-network/`; no older manifest or AOT
-image is used in place of unfinished outputs. The active IMAGE run remains
-the sole continuation in the function table. Its IMAGE build directory is
-reserved through that run's automatic B link. A/B2 are still incomplete.
+under `/workspaces/TEST-inputs/rungs/02-network/`. The completed owner recipe is
+[the rung2 configuration](../experiments/aot/a3d/rung2/config.json): callback-repaired
+A and Native42/AOT45 B both pass, including network output and console bytes.
+Original raw is retained in `results/rung2-network.tar.gz` at its original member
+paths. Rung3's matched-JIT continuation and IMAGE's rung4 work remain separate;
+use their existing owner runs rather than starting duplicate Source or export jobs.
 
 The retained KVM check
 `runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`
