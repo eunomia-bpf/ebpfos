@@ -280,15 +280,24 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                           'missing_current_compile_receipt' if source is None else
                           source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
                           if not source['compiled'] else '')
-        replaceable = ''
+        outcome = live.get(name) if isinstance(live, dict) else (1 if live is not None and name in live else None)
+        replaceable, live_cause = '', outcome['cause'] if isinstance(outcome, dict) else ''
         if live is not None and booted and tier != 'unknown':
-            replaceable = (0 if tier == 'native' else live.get(name, 0)
-                           if isinstance(live, dict) else int(name in live))
+            if tier == 'native':
+                replaceable, live_cause = 0, 'not_running_as_ebpf'
+            elif isinstance(outcome, dict):
+                replaceable, live_cause = outcome['value'], outcome['cause']
+            else:
+                replaceable = outcome if outcome is not None else ''
+                if replaceable != 1:
+                    live_cause = 'missing_same_image_transaction_receipt'
+        elif booted and tier in ('verified', 'trusted'):
+            live_cause = 'missing_same_image_transaction_receipt'
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
                    tier=tier if booted or admitted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,
                    running_ebpf=int(tier in ('verified', 'trusted')) if booted and tier != 'unknown' else '',
                    verified=int(tier == 'verified') if (booted or admitted) and tier != 'unknown' else '',
-                   live_replaceable=replaceable)
+                   live_replaceable=replaceable, live_cause=live_cause)
 
 
 def summary_rows(rows, status):
@@ -304,15 +313,39 @@ def summary_rows(rows, status):
     return result
 
 
-def publication_state(row):
-    """Require actual publication and restoration for every required copy."""
-    copies = row['copies']
-    loads = [copy['load'] for copy in copies if copy.get('load')]
-    published = bool(copies) and len(loads) == len(copies) and all(
-        load.get('program_id') and load.get('target_btf_id') and
-        (load.get('publication') or {}).get('mechanism') in ('entry_link', 'kernel_rule') and
-        load['publication'].get('published') for load in loads)
-    return published, published and all(load['publication'].get('restored') for load in loads)
+def publication_outcome(row):
+    """Keep missing evidence distinct from an observed incomplete transaction."""
+    causes = []
+    copies = row.get('copies', [])
+    published = bool(copies)
+    restored = bool(copies)
+    if not copies:
+        causes.append('missing_required_copy_records')
+    for copy in copies:
+        load = copy.get('load')
+        publication = (load or {}).get('publication')
+        cause = ''
+        if not load:
+            cause = copy.get('reason') or 'missing_load_record'
+        elif load.get('native_error'):
+            cause = 'native_load_error:'+str(load['native_error'])
+        elif not load.get('program_id'):
+            cause = 'missing_loaded_program_id'
+        elif not publication:
+            cause = 'missing_publication_record'
+        elif publication.get('mechanism') not in ('entry_link', 'kernel_rule'):
+            cause = 'unrecognized_publication_mechanism'
+        elif not load.get('target_btf_id'):
+            cause = 'missing_publication_target_btf_id'
+        elif not publication.get('published'):
+            cause = 'publication_not_completed'
+        if cause:
+            published = restored = False
+            causes.append(cause)
+        elif not publication.get('restored'):
+            restored = False
+            causes.append('restoration_not_completed')
+    return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes)))
 
 
 def replacement_rows(spec, raw, arm, boot_command, definitions):
@@ -326,6 +359,11 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
     native = json.loads(read(raw/'boot/00-native-command.json.gz'))['image_sha256']
     if json.loads(read(baseline/'run-command.json.gz'))['image_sha256'] != native:
         raise ValueError('replacement oracle differs from the measured native image')
+    receipt = json.loads(read(selected/'run/transaction.json.gz'))
+    if receipt['returncode']:
+        raise RuntimeError('replacement transaction failed: returncode='+str(receipt['returncode'])+
+            ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
+            ', restoration_error='+str(receipt.get('restoration_error', 'unrecorded'))+'; see '+str(selected))
     comparisons = []
     for folder in (baseline, selected):
         if read(folder/'run/launch.rc.gz').strip() != '0':
@@ -338,14 +376,11 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
     write_tiers(selected/'measurement-comparison.csv', comparisons)
     if not comparisons or not all(row['matched'] for row in comparisons):
         raise RuntimeError('replacement/native output mismatch; see '+str(selected))
-    receipt = json.loads(read(selected/'run/transaction.json.gz'))
-    if receipt['returncode']:
-        raise RuntimeError('replacement transaction failed; see '+str(selected))
     tiers, live = {}, {}
     for row in receipt['functions']:
-        published, restored = publication_state(row)
+        published, outcome = publication_outcome(row)
         tiers[row['function']] = dict(row, tier=row['tier'] if published else 'unknown')
-        live[row['function']] = 1 if restored else ''
+        live[row['function']] = outcome
     # The runtime baseline is native Linux: definitions outside the actual
     # transaction keep their native body, without a compiler rejection claim.
     runtime_tiers = [tiers.get(row['function'], dict(function=row['function'], tier='native'))
@@ -700,14 +735,17 @@ def measure(config, output, raw, *, completed=None, resume=False):
                         copies = [copy['load'] for copy in row['copies'] if 'load' in copy]
                         published = copies and all(copy.get('publication') and copy['publication']['published'] for copy in copies)
                         runtime_tiers.append(dict(row, tier=row['tier'] if published or row['tier'] == 'native' else 'unknown'))
-                        _, restored = publication_state(row)
-                        cycle_live[row['function']] = 1 if restored else ''
+                        cycle_live[row['function']] = publication_outcome(row)[1]
                     runtime_publications.append(cycle_live)
                 runtime_status = 'passed'
             except (OSError, ValueError, RuntimeError) as failure:
                 runtime_error = str(failure)
-            runtime_live = {name: 1 if all(cycle.get(name) == 1 for cycle in runtime_publications) else ''
-                            for name in {name for cycle in runtime_publications for name in cycle}}
+            runtime_live = {}
+            for name in {name for cycle in runtime_publications for name in cycle}:
+                outcomes = [cycle.get(name, dict(value='', cause='missing_cycle_transaction_receipt'))
+                            for cycle in runtime_publications]
+                runtime_live[name] = dict(value=1 if all(row['value'] == 1 for row in outcomes) else '',
+                    cause=';'.join(dict.fromkeys(row['cause'] for row in outcomes if row['cause'])))
             runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config),
                                 booted=runtime_status == 'passed', live=runtime_live))
             publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
@@ -752,8 +790,14 @@ def measure(config, output, raw, *, completed=None, resume=False):
                             list(definition_rows(definitions, compiled, tiers, cause_rows(config), booted=True)),
                             status, '', stage, definition_image, completed)
         try:
-            run_step(raw, 'live', [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']],
-                     resume=resume, env=dict(os.environ, **spec.get('env', {})))
+            command_error = ''
+            try:
+                run_step(raw, 'live', [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']],
+                         resume=resume, env=dict(os.environ, **spec.get('env', {})))
+            except (OSError, ValueError, RuntimeError) as failure:
+                # A failed arm must not discard another arm's complete receipt,
+                # or hide the actual atomic publication error behind exit 1.
+                command_error = str(failure)
             for path, arm in spec['arms'].items():
                 live_error, live_status, confirmed = '', 'passed', None
                 runtime_tiers = []
@@ -764,6 +808,10 @@ def measure(config, output, raw, *, completed=None, resume=False):
                         native_definitions if path == 'runtime' else definitions)
                 except (OSError, ValueError, RuntimeError, KeyError) as failure:
                     live_status, live_error = 'failed', str(failure)
+                    if command_error:
+                        live_error += '; live command: '+command_error
+                    confirmed = {row['function']: dict(value='', cause=live_error)
+                                 for row in (native_definitions if path == 'runtime' else definitions)}
                 if path == 'runtime':
                     live_rows = list(definition_rows(native_definitions, compiled, runtime_tiers,
                         cause_rows(config), booted=live_status == 'passed', live=confirmed))
@@ -774,9 +822,16 @@ def measure(config, output, raw, *, completed=None, resume=False):
                 publish_measurement(dict(config, measurement_path=path), report/'stages'/('runtime.csv' if path == 'runtime' else 'aot-live.csv'),
                                     raw, live_rows, live_status, live_error, 'live', config['native_vmlinux'] if path == 'runtime' else definition_image, completed)
         except (OSError, ValueError, RuntimeError) as failure:
-            publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
-                list(definition_rows(definitions, compiled, [], cause_rows(config))),
-                'failed', str(failure), 'live', definition_image, completed)
+            for path in spec['arms']:
+                selected_definitions = native_definitions if path == 'runtime' else definitions
+                failed_live = {row['function']: dict(value='', cause=str(failure)) for row in selected_definitions}
+                if path != 'runtime':
+                    live = failed_live
+                publish_measurement(dict(config, measurement_path=path),
+                    report/'stages'/('runtime.csv' if path == 'runtime' else 'aot-live.csv'), raw,
+                    list(definition_rows(selected_definitions, compiled, [] if path == 'runtime' else tiers,
+                                         cause_rows(config), booted=path != 'runtime', live=failed_live)),
+                    'failed', str(failure), 'live', definition_image, completed)
     if status == 'passed' and config.get('live_replacements'):
         # This is a completed publication/restore list for this measured image,
         # not a component catalog's estimate of patchable entries.
@@ -800,7 +855,7 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     seconds = sum(timings) if timings else ''
     path = config.get('measurement_path', 'aot' if stage == 'image-tiers' else 'build')
     fields = ['path', 'record', 'metric', 'value', 'status', 'id', 'function', 'source', 'tier',
-              'cause', 'compiler_cause', 'compiled', 'running_ebpf', 'verified', 'live_replaceable', 'step_seconds']
+              'cause', 'compiler_cause', 'compiled', 'running_ebpf', 'verified', 'live_replaceable', 'live_cause', 'step_seconds']
     summary = summary_rows(rows, status)
     if config.get('measurement_path') == 'runtime':
         for row in summary:

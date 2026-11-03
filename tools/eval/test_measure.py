@@ -215,19 +215,32 @@ class Measurement(unittest.TestCase):
             args=(spec,raw,'aot-view',raw/'boot/00-aot-command.json.gz',definitions)
             tiers,live=measure.replacement_rows(*args)
             self.assertEqual([r['tier'] for r in tiers],['trusted','native'])
-            self.assertEqual(live,{'f':''})
+            self.assertEqual(live,{'f':dict(value='',cause='restoration_not_completed')})
             rows=list(measure.definition_rows(definitions,{},[dict(function='f',tier='trusted'),dict(function='n',tier='native')],{},booted=True,live=live))
             self.assertEqual([r['live_replaceable'] for r in rows],['',0])
+            self.assertEqual([r['live_cause'] for r in rows],['restoration_not_completed','not_running_as_ebpf'])
+            missing=list(measure.definition_rows([dict(id='g',function='g')],{},
+                [dict(function='g',tier='trusted')],{},booted=True,live=live))
+            self.assertEqual(missing[0]['live_replaceable'],'')
+            self.assertEqual(missing[0]['live_cause'],'missing_same_image_transaction_receipt')
+            self.assertEqual(next(r['value'] for r in measure.summary_rows(rows+missing,'passed')
+                                 if r['metric']=='live_replaceable'),'')
             receipt['functions'][0]['copies'][1]['load']['publication']['restored']=True
             put('live/aot-view/run/transaction.json.gz',receipt)
-            self.assertEqual(measure.replacement_rows(*args)[1],{'f':1})
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value=1,cause='')})
             receipt['functions'][0]['copies'].append({})
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[0][0]['tier'],'unknown')
-            self.assertEqual(measure.replacement_rows(*args)[1],{'f':''})
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_load_record')})
             receipt['functions'][0]['copies']=[dict(load=dict(load,publication=None))]
             put('live/aot-view/run/transaction.json.gz',receipt)
-            self.assertEqual(measure.replacement_rows(*args)[1],{'f':''})
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_publication_record')})
+            receipt.update(returncode=-2,publication_error=-2,restoration_error=0)
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            with self.assertRaisesRegex(RuntimeError,'publication_error=-2, restoration_error=0'):
+                measure.replacement_rows(*args)
+            receipt['returncode']=0
+            put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
             with self.assertRaisesRegex(RuntimeError,'output mismatch'):measure.replacement_rows(*args)
             put('live/aot-view/run-command.json.gz',dict(image_sha256='another-image'))
@@ -245,7 +258,9 @@ class Measurement(unittest.TestCase):
             def evidence(spec,raw,arm,*args):
                 if arm=='runtime-view':raise FileNotFoundError('workload stderr missing')
                 return [dict(function='f',tier='trusted')],{'f'}
-            with patch.object(measure,'run_step'),patch.object(measure,'compare_stderr'), \
+            def step(raw,stage,*args,**kwargs):
+                if stage=='live':raise RuntimeError('live exited 1')
+            with patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'), \
                  patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
                  patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]), \
                  patch.object(measure,'replacement_rows',side_effect=evidence):
@@ -256,6 +271,11 @@ class Measurement(unittest.TestCase):
             self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'1')
             rows=list(csv.DictReader((p/'today/stages/aot-boot.csv').open()))
             self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+            rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
+            failed=next(r for r in rows if r['record']=='function')
+            self.assertEqual(failed['live_replaceable'],'')
+            self.assertIn('workload stderr missing',failed['live_cause'])
+            self.assertIn('live exited 1',failed['live_cause'])
 
     def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],

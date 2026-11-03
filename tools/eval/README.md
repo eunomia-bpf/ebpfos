@@ -21,7 +21,14 @@ winning-definition mismatch without changing which programs reach the tools.
 `link.manifest` then selects its retained full manifest. `preparation` and
 `export_records` name actual failure CSVs. `live_replacements`, if supplied,
 is the completed same-image publication/restore list. Without that evidence
-the live-replaceable count stays unknown. The command calls the shared AOT
+the live-replaceable count stays unknown. A missing running definition in a
+partial transaction also stays unknown, so a passing selected component cannot
+produce a whole-image total. The per-definition `live_cause` keeps missing
+copy/load/publication evidence separate from observed unpublished or unrestored
+copies. Failed atomic transactions record their publication and restoration
+errors without treating every loaded function as intrinsically unreplaceable.
+The live command's exit failure does not hide the individual arm receipts; an
+AOT failure and a complete runtime result are reported independently. The command calls the shared AOT
 export, link and KVM comparison tools and adds no admission decision. After
 the paired outputs match, it reads tiers from the final ELF's embedded table.
 

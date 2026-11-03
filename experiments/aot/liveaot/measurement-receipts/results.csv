@@ -1,0 +1,13 @@
+case,function,returncode,publication_error,restoration_error,published,restored,live_cause,raw
+success,entry_target_a,0,0,0,1,1,,results/live-aot-receipts/kvm-qualified/success/tiers/tiers.json.gz
+success,entry_target_b,0,0,0,1,1,,results/live-aot-receipts/kvm-qualified/success/tiers/tiers.json.gz
+success,native_only,0,0,0,0,0,not lowerable,results/live-aot-receipts/kvm-qualified/success/tiers/tiers.json.gz
+success,retired_init,0,0,0,0,0,missing_publication_record,results/live-aot-receipts/kvm-qualified/success/tiers/tiers.json.gz
+failed-workload,entry_target_a,7,0,0,1,1,,results/live-aot-receipts/kvm-qualified/failed-workload/tiers/tiers.json.gz
+failed-workload,entry_target_b,7,0,0,1,1,,results/live-aot-receipts/kvm-qualified/failed-workload/tiers/tiers.json.gz
+failed-workload,native_only,7,0,0,0,0,not lowerable,results/live-aot-receipts/kvm-qualified/failed-workload/tiers/tiers.json.gz
+failed-workload,retired_init,7,0,0,0,0,missing_publication_record,results/live-aot-receipts/kvm-qualified/failed-workload/tiers/tiers.json.gz
+failed-publication,entry_target_a,-91,-91,0,0,0,publication_not_completed,results/live-aot-receipts/kvm-qualified/failed-publication/tiers/tiers.json.gz
+failed-publication,entry_target_b,-91,-91,0,0,0,publication_not_completed,results/live-aot-receipts/kvm-qualified/failed-publication/tiers/tiers.json.gz
+failed-publication,native_only,-91,-91,0,0,0,not lowerable,results/live-aot-receipts/kvm-qualified/failed-publication/tiers/tiers.json.gz
+failed-publication,retired_init,-91,-91,0,0,0,missing_publication_record,results/live-aot-receipts/kvm-qualified/failed-publication/tiers/tiers.json.gz
