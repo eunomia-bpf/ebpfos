@@ -1368,3 +1368,11 @@ Recorded 2026-11-02. The delegation covered uncited archives. The coordinator's 
 > 去确保修一下
 
 Recorded 2026-11-02, after the coordinator listed its errors. It covers recovering the archives, restoring the shared contributor config, keeping the local lanes running, cleaning up leftovers and correcting the reports.
+
+> * A： 现在放弃剩余归档，几分钟内恢复 lane（我的建议）
+
+Recorded 2026-11-02. The operator chose to give up the remaining WK archives and resume the lanes. See experiments/results-archive/analysis.md.
+
+> 以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉
+
+Recorded 2026-11-02 in AGENTS.md. It covers large, unimportant raw experiment files that a rebuild can regenerate.

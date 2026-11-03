@@ -91,7 +91,7 @@ diagnostics) with raw output under `results/<run>/` (untracked). Each run append
 data (verdicts, timings, focused-test results) to the lane's CSV, at most 1 MB per file.
 One analysis.md is written when a PoC or schedule item finishes; there are no
 per-step reports, and numbers are reported only when a task is finished (operator, 2026-10-28). The daily and weekly reports in `docs/reports/` are kept (operator, 2026-10-29). Raw output is
-deleted only after its analysis and extract are pushed. Add no check,
+deleted only after its analysis and extract are pushed, except that unimportant large raw files that can be rebuilt may be deleted directly (operator, 2026-11-02: "以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉"). Add no check,
 gate, signature, identity binding or provenance list that does not protect a
 real safety property or catch a real observed bug; delete such checks when
 found. No tool refuses a compiled function or component before the compiler,
