@@ -7,5 +7,7 @@
   "original_initcall_bytes": 15253,
   "host_control": "tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache",
   "raw": "results/live-aot-rung1-repaired/retained-link-control",
-  "state": "native retained graph repaired; full ELF linked; required boot archive recovery pending"
+  "state": "complete Native2/AOT4 retained link and paired workload boot passed; entry replacement separate",
+  "boot_link_recipe": "/workspaces/nums-inputs/build/kbuild/arch/x86/boot/compressed/.vmlinux.cmd",
+  "boot_comparison": "results/live-aot-rung1-repaired/boot-01-minimal/comparison.csv"
 }

@@ -200,6 +200,14 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         # inputs. Keep Kbuild's final link and objtool without recompiling
         # unused archives when this build last served another image input.
         subprocess.run([*make, 'outputmakefile'], env=env, check=True)
+        boot_recipe = work/'arch/x86/boot/compressed/.vmlinux.cmd'
+        if boot_recipe.is_file():
+            libraries = [os.path.relpath(work/arg, work)
+                         for arg in recipe_commands(boot_recipe)[0]
+                         if not arg.startswith('-') and Path(arg).suffix == '.a'
+                         and not (work/arg).is_file()]
+            if libraries:
+                subprocess.run([*make, *dict.fromkeys(libraries)], env=env, check=True)
         link_make = [*make]
         # -o is not inherited by recursive make. Start in Kbuild's prepared
         # output directory and suppress its directory-printing re-exec so

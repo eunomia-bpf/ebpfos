@@ -314,9 +314,16 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     source, prepared, retained = (tmp_path/name for name in ('source', 'prepared', 'retained'))
     for folder in (source, prepared, retained):
         folder.mkdir()
-    (source/'Makefile').write_text('outputmakefile:\n\t@:\n')
-    (prepared/'Makefile').write_text('bzImage: vmlinux\n\t@mkdir -p arch/x86/boot; cp vmlinux arch/x86/boot/bzImage\nvmlinux: vmlinux_o\n\t@cp vmlinux.o vmlinux\n.PHONY: vmlinux_o\nvmlinux_o:\n\t@$(MAKE) -f retained.mk\n')
+    (source/'Makefile').write_text('outputmakefile:\n\t@:\nearly/lib.a:\n\t$(AR) crs $(O)/early/lib.a $(O)/early/member.o\n')
+    (prepared/'Makefile').write_text('bzImage: vmlinux early/lib.a\n\t@mkdir -p arch/x86/boot; cp vmlinux arch/x86/boot/bzImage\nvmlinux: vmlinux_o\n\t@cp vmlinux.o vmlinux\n.PHONY: vmlinux_o\nvmlinux_o:\n\t@$(MAKE) -f retained.mk\n')
     (prepared/'retained.mk').write_text("__default: vmlinux.o\n.tmp_initcalls.lds: vmlinux.a FORCE\n\t@printf 'regenerated' > $@\nvmlinux.o: .tmp_initcalls.lds vmlinux.a FORCE\n\t@printf 'linked retained object' > $@\n.PHONY: FORCE\nFORCE:\n")
+    boot = prepared/'arch/x86/boot/compressed'
+    boot.mkdir(parents=True)
+    (boot/'.vmlinux.cmd').write_text('savedcmd_vmlinux := ld -o vmlinux early/lib.a\n')
+    early = prepared/'early'
+    early.mkdir()
+    (early/'member.s').write_text('.text\n.globl boot_support\nboot_support: ret\n')
+    subprocess.run(['clang-18', '-c', early/'member.s', '-o', early/'member.o'], check=True)
     order = b'.initcall1.init : { KEEP(*(__initcall_second)) KEEP(*(__initcall_first)) }\n'
     (prepared/'.tmp_initcalls.lds').write_bytes(order)
     (prepared/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld -r -o vmlinux.o -T .tmp_initcalls.lds vmlinux.a\n')
@@ -326,6 +333,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     (retained/'counts.json').write_text('{}')
     monkeypatch.setattr(build, 'wait_for_guest_memory', lambda: None)
     build.build(source, prepared, retained, prepared/'.config', link_only=True)
+    assert subprocess.check_output(['ar', 't', early/'lib.a']) == b'member.o\n'
     assert not (prepared/'vmlinux.a').exists()
     assert (prepared/'.tmp_initcalls.lds').read_bytes() == order
     assert (retained/'native.o').read_bytes() == b'retained source input'
