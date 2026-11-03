@@ -62,11 +62,15 @@ int main(int argc,char**argv) {
  }
  std::set<uint64_t> sites;
  auto start=symbols.find("__start_mcount_loc"),end=symbols.find("__stop_mcount_loc");
- if(start==symbols.end() || end==symbols.end() || start->second.size()!=1 || end->second.size()!=1)return 5;
- uint64_t begin=start->second[0].value.st_value,limit=end->second[0].value.st_value;
+ if((start==symbols.end())!=(end==symbols.end()))return 5;
+ uint64_t begin=0,limit=0;
+ if(start!=symbols.end()){
+  if(start->second.size()!=1 || end->second.size()!=1)return 5;
+  begin=start->second[0].value.st_value;limit=end->second[0].value.st_value;
+ }
  if(limit<begin || (limit-begin)%8)return 5;
  scn=nullptr;
- while((scn=elf_nextscn(elf,scn))){GElf_Shdr sh;gelf_getshdr(scn,&sh);
+ while(limit>begin && (scn=elf_nextscn(elf,scn))){GElf_Shdr sh;gelf_getshdr(scn,&sh);
   if(sh.sh_type!=SHT_PROGBITS || begin<sh.sh_addr || limit>sh.sh_addr+sh.sh_size)continue;
   auto *data=elf_getdata(scn,nullptr);if(!data || limit-sh.sh_addr>data->d_size)return 5;
   for(uint64_t i=begin-sh.sh_addr;i<limit-sh.sh_addr;i+=8){uint64_t ip;memcpy(&ip,(char*)data->d_buf+i,8);sites.insert(ip);}

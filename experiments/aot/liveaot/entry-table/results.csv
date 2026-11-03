@@ -1,0 +1,8 @@
+check,result,evidence
+existing AOT and identity host controls,2 passed,results/live-aot-rung1-repaired/review045/host-relocations.log
+minimal HEAD canonical decoder,15 existing controls plus 2 actual linked-table variants passed,results/live-aot-rung1-repaired/review045/canonical-reader-host.json
+actual full AOT table through production reader,rc0; no compatible functions asserted,results/live-aot-rung1-repaired/review045/canonical-reader-full.json
+all declared table sites,22054 distinct addresses; original NOP bytes match,results/live-aot-rung1-repaired/review045/table-validation.json
+whole AOT5 build and owning workload parity,PASS native2/AOT5 BusyBox virtio and console,results/live-aot-rung1-repaired/review045/boot-01-minimal/comparison.csv
+existing entry regression on full AOT5,PASS 7.29s; cross-capture control only,experiments/aot/liveaot/current-rungs/results.csv
+M4 whole definition replacement and scope,unproved,experiments/aot/liveaot/current-rungs/analysis.md

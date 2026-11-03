@@ -1,0 +1,10 @@
+{
+  "review": "REVIEW-045",
+  "native_inputs": "/workspaces/nums-inputs/build/repaired-native",
+  "original_manifest": "/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/manifest.json",
+  "aot_inputs": "/workspaces/LIVEAOT-inputs/single-entry-table",
+  "raw": "results/live-aot-rung1-repaired/review045",
+  "entry_control": "results/live-scope/current-rungs/review045-control",
+  "scope": "One immutable reservation table; no whole-image live_replaceable count",
+  "pending": "Kernel duplicate-reader removal is captured in Native8 but parent pin and valid-site guard execution remain separate"
+}

@@ -52,12 +52,13 @@ inline std::set<uint64_t> reservedNativeEntries(
   std::set<uint64_t> sites;
   const unsigned char endbr[] = {0xf3, 0x0f, 0x1e, 0xfa};
   for (unsigned index=0;index<functions.size();++index) {
-    uint64_t function=functions[index];unsigned offset=positions[index];
+    uint64_t function=functions[index];unsigned offset=positions[index] & ENTRY_NATIVE_OFFSET_MASK;
     unsigned char code[sizeof(endbr) + sizeof(entry_native_nop)];
     if ((offset&&offset!=sizeof(endbr))||
         !read(function, code, offset+sizeof(entry_native_nop), NativeEntryRegion::Text) ||
         (offset&&std::memcmp(code, endbr, sizeof(endbr))) ||
-        std::memcmp(code + offset, entry_native_nop, sizeof(entry_native_nop))) fail();
+        std::memcmp(code + offset, (positions[index] & ENTRY_NATIVE_CANONICAL_NOP) ?
+            entry_native_emulation : entry_native_nop, sizeof(entry_native_nop))) fail();
     sites.insert(function + offset);
   }
   return sites;

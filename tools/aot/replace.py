@@ -355,6 +355,99 @@ def remove_native_jump_tables(image, replaced):
             rel.data = b''
 
 
+def replace_entry_table(image, entry_sites, replaced):
+    """Keep native reservations and retained JIT NOPs in the same table."""
+    fields = ('ebpfos_native_entry_functions', 'ebpfos_native_entry_offsets',
+              'ebpfos_native_entry_function_count')
+    definitions = {}
+    indices = {name: [] for name in fields}
+    for index, symbol in enumerate(image.symbols):
+        name = image.symbol_name(symbol)
+        if name not in indices:
+            continue
+        indices[name].append(index)
+        if image.symbol_sections[index]:
+            if name in definitions:
+                raise ValueError('Ambiguous native entry table: '+name)
+            definitions[name] = index
+    records = {}
+
+    def data(position, size):
+        section, offset = position
+        if not 0 < section < len(image.sections) or offset < 0:
+            raise ValueError('Invalid native entry table position')
+        payload = image.sections[section].data
+        if offset + size > len(payload):
+            raise ValueError('Truncated native entry table')
+        return payload[offset:offset+size]
+
+    def position(index, addend=0):
+        return image.symbol_sections[index], image.symbols[index][4]+addend
+
+    def pointer(at):
+        data(at, 8)
+        if at[0] not in records:
+            rows = records[at[0]] = {}
+            for section in image.sections:
+                if (section.header[1] == 4 and section.header[6] == image.symtab
+                        and section.header[7] == at[0]):
+                    for offset, info, addend in relocations(section):
+                        rows.setdefault(offset, []).append((info, addend))
+        rows = records[at[0]].get(at[1], [])
+        if len(rows) != 1 or rows[0][0] & 0xffffffff != 1:
+            raise ValueError('Native entry pointer needs one absolute relocation')
+        info, addend = rows[0]
+        return info >> 32, addend
+
+    sites = []
+    count = definitions.get(fields[2])
+    if count is not None:
+        number, = struct.unpack('<I', data(position(count), 4))
+        if number:
+            if fields[0] not in definitions:
+                raise ValueError('Native entry table has no functions pointer')
+            table = position(*pointer(position(definitions[fields[0]])))
+            data(table, number*8)
+            offsets = bytes([4])*number
+            if fields[1] in definitions:
+                offsets = data(position(*pointer(position(definitions[fields[1]]))), number)
+            for index, offset in enumerate(offsets):
+                symbol, addend = pointer((table[0], table[1]+index*8))
+                if position(symbol, addend) not in replaced:
+                    sites.append((symbol, addend, offset))
+    elif definitions:
+        raise ValueError('Native entry table has no count')
+    sites.extend((symbol, 0, offset | 0x80) for symbol, offset, _ in entry_sites)
+    if not sites and not definitions and not entry_sites:
+        return
+    # Pointer globals retain their identity so existing weak references and
+    # both kernel/compiler readers see the same immutable combined arrays.
+    slots = len(sites)*8
+    globals_at = (slots+len(sites)+7) & ~7
+    payload = b'\0'*slots + bytes(offset for _, _, offset in sites)
+    payload += b'\0'*(globals_at-len(payload)+16)+struct.pack('<I', len(sites))
+    section = image.add_section('.rodata.ebpfos.native.entries', payload, flags=2, align=8)
+    base = len(image.symbols)
+    image.symbols.append([0, 3, 0, section if section < 0xff00 else 0xffff, 0, 0])
+    image.symbol_sections.append(section)
+    relocations_out = [RELA.pack(index*8, (symbol << 32)|1, addend)
+                       for index, (symbol, addend, _) in enumerate(sites)]
+    relocations_out.extend((RELA.pack(globals_at, (base << 32)|1, 0),
+                            RELA.pack(globals_at+8, (base << 32)|1, slots)))
+    image.add_section('.rela.rodata.ebpfos.native.entries', b''.join(relocations_out),
+                      kind=4, link=image.symtab, info=section, align=8, entsize=RELA.size)
+    for name, at, size in zip(fields, (globals_at, globals_at+8, globals_at+16), (8, 8, 4)):
+        if not indices[name]:
+            image.add_global(name, section, at, size)
+            indices[name].append(len(image.symbols)-1)
+        for index in indices[name]:
+            symbol = image.symbols[index]
+            symbol[1] = 0x11  # STB_GLOBAL, STT_OBJECT
+            symbol[3] = section if section < 0xff00 else 0xffff
+            symbol[4:6] = [at, size]
+            image.symbol_sections[index] = section
+
+
 def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
@@ -426,7 +519,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
         if any(s.name == '.bpf.aot.offsets' for s in jit.sections):
             code = jit.sections[root_section].data
             offset = 4 if code.startswith(b'\xf3\x0f\x1e\xfa') else 0
-            if code[offset:offset+5] == b'\x0f\x1f\x44\x00\x00':
+            if size >= offset+5 and code[offset:offset+5] == b'\x0f\x1f\x44\x00\x00':
                 entry_sites.append((native_index, offset, size))
         old.header[8] = max(old.header[8], jit.sections[root_section].header[8])
         for index, _, _, _ in aliases:
@@ -510,16 +603,8 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
                 image.sections[mapped].data = remap_addrsig(jit.sections[number].data, symbol_map)
                 image.sections[mapped].header[6] = image.symtab
     strings.data = bytes(strings.data)
+    replace_entry_table(image, entry_sites, planned)
     if entry_sites:
-        data = b''.join(struct.pack('<QII', 0, offset, size) for _, offset, size in entry_sites)
-        section = image.add_section('.rodata.ebpfos.aot.entries', data+struct.pack('<I', len(entry_sites)),
-                                    flags=2, align=8)
-        image.add_global('ebpfos_aot_entry_sites', section, size=len(data))
-        image.add_global('ebpfos_aot_entry_site_count', section, len(data), size=4)
-        image.add_section('.rela.rodata.ebpfos.aot.entries',
-                          b''.join(RELA.pack(i*16, (symbol << 32)|1, 0)
-                                   for i, (symbol, _, _) in enumerate(entry_sites)),
-                          kind=4, link=image.symtab, info=section, align=8, entsize=RELA.size)
         # The same exclusion used by native reservations prevents another
         # patch owner from placing a breakpoint inside the JIT's instruction.
         blacklist = image.add_section('_kprobe_blacklist', b'\0'*(8*len(entry_sites)), flags=2, align=8)
