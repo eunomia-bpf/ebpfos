@@ -2022,3 +2022,7 @@ observed_utc,path,status,mtime_utc,age_hours,owner_inference,recent_commit,decis
 2026-11-03T14:15:06.733765+00:00,host-test-budget,,,,TREE,,protect_existing_count,Collectiononly230pytest+57lit=287;47Pythonlitdriverignores;noaddedregisteredtests,
 2026-11-03T14:31:09.746696+00:00,REVIEW-043,,,,TREE,,landed,Existing common source-type module enumeration;schemas/filters preserved;registereddriverpass;focusedKVM1passed24.91s;nonewtests,c8c6f1cb9d
 2026-11-03T14:31:09.746696+00:00,REVIEW-014,,,,TREE,,landed,Shared register parser/map;52objects;9baseline-negative matches;existingnativeKVM368comparisonsmatch;actualtargetnet+23,6b10f641b986d4060892c8931b98f7b829cdd406
+2026-11-03T15:24:37.069614+00:00,tools/componentizer/component_link/test_native_untrusted_address.cpp,D,,374.12,TREE; retired manual harness,,delete_unreachable_clean,No current build/test/config/command/process caller; full available history and unchanged baseline arity failure; raw deadcode-untrusted,3478fdd1e6
+2026-11-03T15:24:37.069614+00:00,REVIEW-015 five named asm clobber sites,,,,AUDIT,81f812260e,landed_existing_reconciled,All five candidate sites call existing asmPseudoClobber; explicit memory-effect exception retained,81f812260e
+2026-11-03T15:24:37.069614+00:00,REVIEW-031/032 kernel/kernel/bpf/btf.c,,,,VABI,,leave_recent_owner,Coherent reader merge requires recent VABI btf.c edit; do not take old header alone,
+2026-11-03T15:24:37.069614+00:00,REVIEW-016 namespace_private_bodies.cpp,,,,,,leave_recent_owner,Shared debug-path merge intersects recent working source,

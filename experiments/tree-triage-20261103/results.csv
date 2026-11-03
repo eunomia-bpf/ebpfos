@@ -42,3 +42,5 @@ REVIEW-043 KVM,existing headerlayout refresh export/native/JIT,1 passed24.91s,re
 REVIEW-014 build,existing modified-BPF target build,47stepscompleted;no fullLLVM/image build,results/tree-triage-20261103/review-014/build.log
 REVIEW-014 compiler,actual32/64aliasread/write+baseline negatives,52objects pass;9negative baseline matches,results/tree-triage-20261103/review-014/register-matrix.csv
 REVIEW-014 KVM,existing native-sequence driver,368comparisonrowsmatch;load/check/negative/unload/launch passed,results/tree-triage-20261103/review-014/kvm
+retired untrusted harness,current callers plus full available registration history,60 lines removed; baseline stale arity confirmed; registered test delta0,results/tree-triage-20261103/deadcode-untrusted
+REVIEW-015 reconciliation,five candidate sites and existing commit inspected,already landed81f812260e; no new execution claim,current source and git history

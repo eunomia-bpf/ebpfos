@@ -572,3 +572,32 @@ controls and module load/check/unload/launch complete as expected; trusted code
 actually executes through the JIT. No test function was added or removed. Raw:
 results/tree-triage-20261103/review-014/. No whole-image run or coverage result is
 claimed. Private build cleanup follows retained evidence publication.
+
+
+The remaining unregistered untrusted-address harness was removed in 3478fdd1e6:
+tools/componentizer/component_link/test_native_untrusted_address.cpp, 60 lines,
+2974 bytes, clean and 374.12 hours old. Filename/stem and registration searches,
+full available -S history across code/tests/Makefile/conftest, current process
+arguments and current experiment commands found no executable caller. Twenty
+experiment references were historical inventories/provenance rather than commands.
+Its four-argument invocation also fails against HEAD's five-argument API, identically
+in the unchanged baseline; that stale private harness was not repaired or registered.
+The production native_untrusted_address.h remains reachable through native entry
+ABI/address headers. Raw: results/tree-triage-20261103/deadcode-untrusted/.
+Together with the three prior manual harnesses this follow-up removes four files,
+294 lines and 20137 bytes, with no change to registered test count.
+
+REVIEW-015 is reconciled as already landed in 81f812260e, rather than partially
+open: all five sites named by the candidate now call asmPseudoClobber in the
+existing asm_lifter helper. hardware_fences, percpu_local_bits,
+percpu_local_effects, percpu_current_offset and whole_kernel/native_sequence_inputs
+share that predicate. The current-offset idiom keeps its explicit memory-effect
+exception. This is a scope correction from live source/history inspection, not
+a new implementation or test result. Unrelated backend internals are outside
+that candidate's five-site scope.
+
+REVIEW-031/032 remain with VABI: kernel/kernel/bpf/btf.c has a recent VABI path
+commit and a November 3 working edit. The older native_abi.h counterpart cannot
+be changed alone to satisfy the coherent shared-reader candidate. REVIEW-016
+likewise intersects the recent namespace_private_bodies.cpp draft. TREE preserves
+these current owners' edits; the handoff is recorded in this commit.
