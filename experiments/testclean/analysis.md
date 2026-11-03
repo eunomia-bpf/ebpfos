@@ -1054,3 +1054,41 @@ Conclusion: fresh rung1 reproduction remains incomplete. REPRO owns the
 ordinary native retry through the exact retained `native-command.json`;
 TEST is not duplicating that build. The central function row now records
 the interruption instead of implying a known active native command.
+
+
+## Workspace eviction during rung3 recovery, November 3
+
+Question: did TEST's existing `function_check` checkpoint recovery finish
+before the Workspace replacement?
+
+Setup: run `results/test-20261103T203124Z/` reused the exact matching
+completed Source/preparation and successful batch checkpoints. The existing
+serial capture window was extended to3600 seconds after retained batch012
+showed exporter return0 but incomplete serial output. Memory preflight passed
+with18GiB available. No compiler/kernel implementation or body set changed.
+
+| Observation | Result |
+|---|---|
+| Original TEST terminal receipt | Absent; numeric process exit unrecorded |
+| Old pod termination | Evicted for node ephemeral-storage pressure |
+| Existing successful checkpoints | Retained and reused by the replacement continuation |
+| Current full A/B | RUNG2 recovery active; no new acceptance yet |
+
+RUNG2's event record `results/rung3-filesystems/full-source/workspace-eviction-20261103-recovery.json`
+identifies the old/new pod and replacement start at21:26:44UTC. Its own
+`A-post-eviction-owner.json` records owner12559 and the same TEST serial3600
+recipe on the same retained Source, preparation, native oracle and matched
+export engine. Its recorded launch preflight is27GiB. TEST follows that
+existing guest rather than launching another.
+
+Limits: no exit code is inferred for the original wrapper. The central
+`20261103T203124Z.rc` explicitly contains `unknown`; the JSON status records
+`returncode=null` and `interrupted_workspace_eviction`. A new process namespace
+also reset its cgroup counters, so those counters are not compared across
+the replacement to infer OOM. This interruption establishes no compiler,
+verifier, JIT or new workload failure.
+
+Conclusion: TEST's interrupted invocation did not complete. The real recovery
+continues under RUNG2 with preserved inputs and checkpoints, and its actual
+terminal A receipt remains required before B. The central
+`20261103T214511Z.log` adopts that distinct current continuation.
