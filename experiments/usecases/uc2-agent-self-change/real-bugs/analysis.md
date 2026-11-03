@@ -355,3 +355,7 @@ expected admission gain.
 ## Original write authority: complete class replay
 
 [W whole-class replay](w-authority/analysis.md) records the matched original-table ablation and the common-exporter repair: post-fix verifier + DE 1→1/103; complete native-call-class roots 14→14/4,887, newly verified 0 and lost 0. No defect-attributed pre-fix verifier catch or whole-image share gain is established.
+
+## Original wide-RMW authority on current main
+
+[W wide-RMW replay](w-rmw/analysis.md) reduces field-authority first diagnostics 5 → 3 in the complete 4,887-root class. Verified roots remain 14 → 14, newly 0 / lost 0; post-fix verifier-plus-effects admission remains 1 → 1/103, with 0 established defect-attributed old refusals. The original decoder supplies 548 function scopes with additional exact write spans; no authority or stored-value check is bypassed.

@@ -1516,7 +1516,8 @@ static bool liftXchg(CallBase *call, InlineAsm *assembly,
 
 static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
                           std::string *liftedOpcode = nullptr,
-                          std::string *requirement = nullptr) {
+                          std::string *requirement = nullptr,
+                          AtomicWriteFootprint *footprint = nullptr) {
   if (!isa<CallInst>(call) ||
       (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy(8)))
     return false;
@@ -1697,6 +1698,14 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
     } else if (!encoded.isImm() || (source && !sourceImmediate)) {
       return false;
     }
+  }
+  // Query the exact decoded original destination without requiring an
+  // emission binding or changing IR. CPU-instance selection is not carried
+  // by this footprint, so GS remains outside this query's contract.
+  if (footprint) {
+    if (gs) return false;
+    *footprint = {memory, bits / 8, locked};
+    return true;
   }
   std::string descriptor = nativeArithmetic ? "atomic" + std::to_string(bits) :
       !locked ? "local_add" + std::to_string(bits) : "";

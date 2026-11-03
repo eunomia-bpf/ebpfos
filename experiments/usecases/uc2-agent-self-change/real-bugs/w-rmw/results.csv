@@ -1,0 +1,10 @@
+metric,before,after,population
+postfix_verifier,1,1,103
+postfix_verifier_and_differential_effects,1,1,103
+established_defect_attributed_old_refusals,0,0,103
+class_verified,14,14,4887
+class_field_authority_first_diagnostic,5,3,4887
+class_newly_verified,,0,4887
+class_lost_verified,,0,4887
+original_authority_rows,1829263,1852599,
+upstream_negative_cases_refused,,4,4

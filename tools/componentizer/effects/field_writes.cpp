@@ -110,7 +110,8 @@ static std::optional<asm_lifter::AtomicWriteFootprint> sourceAtomicStore(Instruc
   auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
   asm_lifter::AtomicWriteFootprint result{};
   if(!assembly || (!asm_lifter::liftCmpxchg(call,assembly,nullptr,nullptr,&result) &&
-      !asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result)))return {};
+      !asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result) &&
+      !asm_lifter::liftMemoryRmw(call,assembly,nullptr,nullptr,&result)))return {};
   return result;
 }
 // A declaration names one scalar member and precisely the source access span.

@@ -1,0 +1,191 @@
+{
+  "question": "Recover original wide memory-RMW write scope without weakening authority",
+  "main_snapshot": "39238799500ddf0e5effa7357050b16ab4748859",
+  "code_diff": "12 added and2 removed lines in existing decoder/extractor",
+  "original_class": {
+    "roots": 4887,
+    "source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+    "btf": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+    "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "files": "/workspaces/uc2-inputs/w-authority-01/full-after-files.json",
+    "driver": "/workspaces/uc2-inputs/w-scope-02/image-main-export",
+    "source_table_delta": {
+      "before_rows": 1829263,
+      "after_rows": 1852599,
+      "added_rows": 23336,
+      "removed_rows": 0,
+      "functions_adding": 548,
+      "remaining_roots": {
+        "___free_pages": [
+          [
+            "___free_pages",
+            "49415",
+            "52",
+            "1"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "52",
+            "2"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "52",
+            "4"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "53",
+            "1"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "53",
+            "2"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "54",
+            "1"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "54",
+            "2"
+          ],
+          [
+            "___free_pages",
+            "49415",
+            "55",
+            "1"
+          ]
+        ],
+        "_perf_event_refresh": [
+          [
+            "_perf_event_refresh",
+            "50896",
+            "908",
+            "1"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "908",
+            "2"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "908",
+            "4"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "909",
+            "1"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "909",
+            "2"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "910",
+            "1"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "910",
+            "2"
+          ],
+          [
+            "_perf_event_refresh",
+            "50896",
+            "911",
+            "1"
+          ]
+        ],
+        "tear_down_vmas": [],
+        "vfs_open": [],
+        "folio_end_writeback_no_dropbehind": [],
+        "blk_mq_start_stopped_hw_queue": []
+      }
+    }
+  },
+  "pairs": {
+    "total": 103,
+    "members": 206,
+    "source_context": "results/uc2/real-bugs/call-declaration-activation/original-authority/context.json",
+    "source_image": "/workspaces/uc2-inputs/validator-current/native.vmlinux",
+    "kernel": "/workspaces/uc2-inputs/validator-current/native.bzImage",
+    "table_delta": {
+      "before_rows": 4266,
+      "after_rows": 4266,
+      "byte_identical": true
+    },
+    "postfix_verified": [
+      1,
+      1
+    ],
+    "postfix_joint_verifier_and_DE": [
+      1,
+      1
+    ],
+    "established_defect_attributed_pre_fix_refusals": [
+      0,
+      0
+    ]
+  },
+  "raw": "results/uc2/w-scope-02",
+  "threat_model": "Modeled bugs, not malice; field/object/value/lifetime checks remain",
+  "stopped_native48_reader_excluded": true,
+  "whole_class_status": "complete",
+  "counts": {
+    "postfix_verified": [
+      1,
+      1
+    ],
+    "postfix_verified_and_effects": [
+      1,
+      1
+    ],
+    "established_defect_attributed_old_refusals": [
+      0,
+      0
+    ],
+    "class_verified": [
+      14,
+      14
+    ],
+    "newly_verified": 0,
+    "lost_verified": 0,
+    "field_authority_rejections": [
+      5,
+      3
+    ]
+  },
+  "manual_cleanup_allocated_bytes_lower_bound": 75431936,
+  "source_scratch_lost_at_restart_not_credited": true,
+  "independent_result_review": "VALID supporting scope repair; no blockers; complete raw root/pair/table/input recount, source authority checks and code-growth review passed",
+  "comparison": {
+    "same_driver": true,
+    "same_BPF_frames_pools_kernel": true,
+    "only_changed_guest_input": "field-authority.tsv",
+    "before_complete_raw": "results/uc2/w-scope-02/class-before-complete",
+    "after_raw": "results/uc2/w-scope-02/class-after",
+    "duplicate_before_dispatch": "same inputs; no additional scientific or timing credit; completed verdicts agree"
+  },
+  "inputs_allocated_upper_bound_bytes": 15031308288,
+  "inputs_bound_derivation": "Prior whole-UC2 conservative14795636736 plus entire current W directory235671552; only W directory grew, old archived caches were deleted."
+}
