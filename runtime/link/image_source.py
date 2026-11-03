@@ -74,7 +74,7 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
     description = out/'catalog.json'
-    description.write_text(json.dumps(catalog.catalog)+'\n')
+    catalog.write(description)
     if units is None:
         source = Path(source).resolve(strict=True)
         extraction = [str(extractor), '--catalog', str(source), str(description), str(work)]
@@ -180,7 +180,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     out.mkdir(parents=True, exist_ok=True)
     (out/'image.tsv').unlink(missing_ok=True)
     native = list(native)
-    (out/'catalog.json').write_text(json.dumps(catalog.catalog)+'\n')
+    catalog.write(out/'catalog.json')
     (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     if target_resolver:

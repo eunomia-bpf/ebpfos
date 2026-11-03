@@ -6,9 +6,12 @@ the entry-replacement bpf_link. No existing journal is modified by listing it.
 import argparse
 import csv
 import gzip
+import io
 import json
+from contextlib import ExitStack
 import sys
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,8 +24,9 @@ class Components:
     @classmethod
     def open(cls, path):
         path = Path(path)
-        data = path.read_bytes()
-        return cls(json.loads(gzip.decompress(data) if path.suffix == '.gz' else data))
+        opener = gzip.open if path.suffix == '.gz' else open
+        with opener(path, 'rt', encoding='utf-8') as stream:
+            return cls(json.load(stream))
 
     @classmethod
     def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
@@ -42,7 +46,10 @@ class Components:
                 command.extend(['--per-view-change',member])
             if after_initmem:
                 command.append("--after-initmem")
-            return json.loads(subprocess.check_output(command))
+            with tempfile.TemporaryFile(mode='w+', encoding='utf-8', dir=work) as output:
+                subprocess.run(command, stdout=output, check=True)
+                output.seek(0)
+                return json.load(output)
 
         if build is None:
             return cls(discover_module(ir))
@@ -169,8 +176,14 @@ class Components:
 
     def write(self, path):
         path = Path(path)
-        data = (json.dumps(self.catalog, separators=(',', ':')) + '\n').encode()
-        path.write_bytes(gzip.compress(data, mtime=0) if path.suffix == '.gz' else data)
+        with ExitStack() as stack:
+            stream = stack.enter_context(path.open('wb'))
+            if path.suffix == '.gz':
+                stream = stack.enter_context(gzip.GzipFile(filename='', mode='wb',
+                    fileobj=stream, mtime=0))
+            text = stack.enter_context(io.TextIOWrapper(stream, encoding='utf-8'))
+            json.dump(self.catalog, text, separators=(',', ':'))
+            text.write('\n')
 
     def report(self, out):
         out = Path(out)

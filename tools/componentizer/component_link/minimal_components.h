@@ -176,8 +176,9 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  // Retain disconnected private cycles as explicit native exceptions.
  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
- json::Array components,assignments;
- for(auto &[group,ids]:groups) {
+ json::Array components;
+ for(auto &[group,stored]:groups) {
+  auto ids=std::move(stored); // Release each consumed closure after its component owns the membership.
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
   const json::Object *ownedTable=tableGroups.count(group)?tableGroups[group]:nullptr;
   bool missing=!assemblyComplete,boot=ownedTable?true:nodes[group].boot;unsigned indirect=0,assembly=0;
@@ -218,7 +219,6 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
   std::string name=(ownedTable?"operations:":"function:")+rootName;
   std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
-  for(auto &member:members)assignments.push_back(json::Object{{"function",member},{"component",name}});
   json::Array tables,bindings,tableRefusals,entryBindings,callableBindings;
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
@@ -297,7 +297,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  std::set<std::string> neededNames;
  for(auto id:needed)neededNames.insert(nodes[id].name);
- return json::Object{{"components",std::move(components)},{"component_assignments",std::move(assignments)},
+ return json::Object{{"components",std::move(components)},
   {"source_units",strings(sourceUnits)},{"needed_members",strings(neededNames)},
   {"binding_scope",viewChanges.empty()?"global":"per-view"},{"changed_members",strings(viewChanges)},
   {"component_rule",viewChanges.empty()?"one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders":"private needed caller paths to existing per-view holders; unchanged callees retain their Native boundary"},

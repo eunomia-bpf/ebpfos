@@ -14,5 +14,10 @@
     "tools": "results/link-nums-runtime-repair/catalog/tools.json",
     "raw": "results/link-nums-runtime-repair/catalog",
     "scope": "Same-agent repair and measurement disclosed. Focused retained-intake controls pass; full runtime unaccepted."
+  },
+  "catalog_memory_repair": {
+    "raw": "results/link-nums-runtime-repair/catalog-memory",
+    "incident": "spark-manage47f76637",
+    "scope": "Focused host/KVM and API/roundtrip pass; graph-only diagnostic is not a full catalog. Same agent repairs and measures."
   }
 }
