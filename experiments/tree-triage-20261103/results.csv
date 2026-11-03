@@ -13,3 +13,6 @@ retired-standalone-tools,current filename/stem/config/command scan,11 clean exec
 REVIEW-051,full existing L6 KVM with matched profile,1 passed37.28s,results/tree-triage-20261103/review-051/kvm-libbpf-convention
 L6 fixture libbpf convention,primary implementation plus same complete KVM,2 exact expectations fixed;no check removed,fba3b4efa4
 REVIEW-058,complete existing L6 KVM with fresh module/Core,1 passed30.71s,results/tree-triage-20261103/review-058/kvm
+REVIEW-036 clients,existing scoped producer host tests,6 passed,a5856a026f
+REVIEW-036 clients,complete existing L6 KVM on scoped API,1 passed36.54s,results/tree-triage-20261103/review-036/client-kvm
+REVIEW-036 C clients,existing static controller link recipes,linked with Wall/Wextra/Werror,private review-036 host logs

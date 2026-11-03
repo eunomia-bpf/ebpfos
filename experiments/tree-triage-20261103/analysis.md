@@ -248,3 +248,31 @@ state; it caused no duplicate build. A diagnostic shell initially matched
 its own process pattern, which was corrected before any restart. No OOM was
 attributed from that transport failure. The same AUTOBIND=n scope and
 concurrent CODEGEN draft limits apply; this is not final clean-commit coverage.
+
+## REVIEW-036 safe client migration completed; decoder still pending
+
+a5856a026f pushes the five positive-client migrations and the existing contract
+paragraph before retiring the decoder. The original REVIEW listed three source
+files; current generated_operations_check and NativeABI stack_link_driver also
+used positive bare arrays. All now use the already-supported scoped records.
+The malformed old-format negative remains deliberate. Current image_link.c,
+stack.c and recent Python wrappers are untouched. Six owned files change by
+21 additions/14 deletions; stack members are reused instead of a new helper.
+
+Six component-version host tests pass. All changed C paths have real linked
+controller builds, including the existing generated/autobind static recipe with
+-Wall -Wextra -Werror. The complete existing L6 client KVM passes in36.54s under
+the current dual-decoder Core; raw review-036/client-kvm validates migration
+through the existing scoped path. This is not yet acceptance of decoder removal.
+
+Independent source review finds no blocker across all clients and proposed
+decoder/UAPI removal: Core/module scope, descriptor lifetime, copied control/
+disjoint targets, cleanup and knownflag behavior remain; the layout is unchanged.
+The combined proposed change is net-8 lines without new tests or helpers.
+
+The new Core build is paused when shared memory is below12GiB. Extra complete
+integrations are not claimed: the NativeABI isolated baseline/current attempts
+both fail on the preexisting _Bool declarations, and current module_rules lacks
+legitimate renamed-scoped.o/renamed-step.o. No compatibility shim, fabricated
+alias, changed assertion, source checkout or foreign-output mutation substitutes
+for these. Decoder validation and the final kernel pin remain pending.
