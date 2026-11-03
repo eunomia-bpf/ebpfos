@@ -102,6 +102,23 @@ The existing content-cache path in the frozen c7b SDK resumed the same source mo
 
 The status names no image coverage, admission or performance result. This recovery establishes continued input preparation, not completion of the whole source cohort or a speedup. No additional disk reclamation is claimed in this step.
 
+## Workspace eviction and persistent compiler cache
+
+Question: can the completed common inputs be retained across a Workspace container replacement? The saved common-cache-recovery status records completion at2026-11-03T19:56:37Z. Later Kubernetes reports the previous ebpfos-dev pod Evicted for ephemeral-storage pressure; its replacement was created at20:50:02Z and running at21:26:44Z on the same host, will. The replacement retains /workspaces, both REVIEW-063 exporters, the compiler profile and the KVM device, but neither /var/tmp/uc1-codegen nor /var/tmp/ebpfos-source-cache. Therefore the completed intermediate objects and final manifest are unavailable. The saved completion status does not substitute for those artifacts, and no AOT arm was exported or timed.
+
+Recovery uses the existing compile_source cache argument, with compressed cache records under /workspaces/uc1-inputs/codegen/source-cache. The frozen c7b Python SDK and original source modules are now retained in the same approved input tree. The shared original native.o matched the retained Native49 object before copying the three source modules unchanged. Generated worker outputs remain node scratch; compiler results and extraction blobs now have persistent cache backing. No compiler rule, function selection, dispatch, Workspace setting, node setting or storage authority was changed, and no exporter kernel rebuild was needed.
+
+The replacement job starts at21:39:58Z with8 workers after an actual22GiB available-memory preflight. The recorded preflight field is the launch measurement; the free-text reason also mentions an earlier27GiB observation. The prior4-worker job's observed peak was3041558528 bytes. During this wait the owned process tree used about3.4GB at the inspected instant; global available memory varied with shared work. The thirty-minute wait ends with compilation still progressing through machine_emergency_restart and no final manifest. The last persistent-input allocation is8927457280 bytes, below the20GB allowance.
+
+| Observation | Result | Evidence under owned inputs |
+| --- | --- | --- |
+| Old common reconstruction | completed; container-local outputs subsequently lost | common-cache-recovery-status.json, pod-eviction.json |
+| Same-Workspace access | Kubernetes execution works; original Coder SSH still reports agent shutting down | identified replacement pod; no restart or reconfiguration performed |
+| Persistent-cache rebuild | running; final manifest absent | common-durable-cache-status.json, common-durable-cache.log |
+| Closed ABI build retirement | 697876480 allocated bytes reclaimed | pod-eviction-cleanup.json; exact ABI .config and verdict logs retained |
+
+The inactive abi-build tree was no longer named by the current input configs and had no open file descriptors. Only this generated tree was deleted; the old input recipe was saved before removing its closed ABI-control entry. cleanup.json records the path and byte accounting. This is recovery of input preparation, not a performance result, verified admission, whole-image coverage or proof that the frame cost is largest. Next restore a complete common manifest, export through both REVIEW-063 kernels and run the five paired workloads.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.

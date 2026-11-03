@@ -219,5 +219,11 @@
       }
     ],
     "reclaimed_allocated_bytes": 124653568
+  },
+  "pod_eviction_recovery": {
+    "utc": "2026-11-03T21:54:36.407198+00:00",
+    "path": "/workspaces/uc1-inputs/codegen/abi-build",
+    "allocated_bytes": 697876480,
+    "reason": "Closed failed-before ABI setup; no current experiment input config or open FD uses this generated tree. Exact .config retained, source and ABI config diff retained; raw verdict logs remain. No source job uses it."
   }
 }
