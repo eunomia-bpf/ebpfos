@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include "component_link/native_readonly_bodies.h"
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
@@ -1862,6 +1863,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
+    // Expose supported source readers before argument/address recovery. The
+    // assembly stage has already retargeted this IR to BPF; it is still the
+    // source interface, not the late, physically decoded Native boundary.
+    component_link::inlineNativeReadonlyBodies(module,true);
     // The ordinary all-source path does not select a NativeSet. Its bound
     // source globals still have the same stock typed-read proof.
     unsigned stockReads=ebpfos::native_set::importStockCurrentTaskReads(module,path,types);

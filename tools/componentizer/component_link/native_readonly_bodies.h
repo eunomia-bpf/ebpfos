@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
+#include "../native_set/stock_helper_reads.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -131,43 +132,43 @@ class NativeReadonlyBodies {
     return fresh;
   }
 public:
-  NativeReadonlyBodies(llvm::Module &output,ebpfos::ImageTypes &image,const char *path):output(output),image(image) {
+  NativeReadonlyBodies(llvm::Module &output,ebpfos::ImageTypes &image,const char *path,const char *btf=nullptr):output(output),image(image) {
     llvm::SMDiagnostic error;
-    native=llvm::getLazyIRFileModule(path,error,output.getContext());
+    native=path ? llvm::getLazyIRFileModule(path,error,output.getContext()) :
+        ebpfos::native_set::readNativeHelperIR(btf,"kernel/ebpfos/native_inline.o","",output.getContext());
     if(!native) {error.print("native-readonly-bodies",llvm::errs());return;}
     const auto &a=output.getDataLayout(),&b=native->getDataLayout();
     if(!llvm::Triple(native->getTargetTriple()).isX86() || !a.isLittleEndian() || !b.isLittleEndian() ||
         a.getPointerSizeInBits()!=64 || b.getPointerSizeInBits()!=64)native.reset();
   }
-  unsigned run() {
+  unsigned run(bool source=false) {
     using namespace llvm;
-    if(!native || !Triple(output.getTargetTriple()).isBPF())return 0;
+    if(!native || !(Triple(output.getTargetTriple()).isBPF() ||
+        (source && Triple(output.getTargetTriple()).getArch()==Triple::x86_64)))return 0;
     SmallVector<std::pair<CallInst *,Function *>,16> selected;
     for(Function &function:output)if(!function.isDeclaration())for(Instruction &instruction:instructions(function)) {
       auto *call=dyn_cast<CallInst>(&instruction);auto *callee=call?call->getCalledFunction():nullptr;
-      if(!callee || !callee->isDeclaration() || callee->getSection()!=".ksyms" ||
+      if(!callee || !callee->isDeclaration() || (!source && callee->getSection()!=".ksyms") ||
           call->isMustTailCall() || call->hasOperandBundles() ||
           call->getFunctionType()!=callee->getFunctionType() || call->getCallingConv()!=CallingConv::C)continue;
-      auto *record=callee->getMetadata("ebpfos.native.entry");
-      if(!record || record->getNumOperands()!=4 || call->getMetadata("ebpfos.native.entry")!=record)continue;
-      auto *name=dyn_cast<MDString>(record->getOperand(1));
-      auto *id=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-      auto *proto=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
-      auto ids=image.image.find(BTF_KIND_FUNC,callee->getName());
-      if(!name || name->getString()!=callee->getName() || !id || !proto || ids.size()!=1 ||
-          id->getZExtValue()!=ids[0] || proto->getZExtValue()!=image.image.type(ids[0])->type)continue;
-      // This is the observed unsized-void boundary class. Ordinary scalar
-      // pointer imports keep their existing interface: expanding them late
-      // previously regressed decoded address arguments (see the lesson).
-      auto *signature=image.image.type(proto->getZExtValue());bool opaque=false;
-      for(unsigned i=0;i<btf_vlen(signature);++i) {
-        auto *pointer=image.image.type(image.image.strip(btf_params(signature)[i].type));
-        opaque |= pointer && btf_is_ptr(pointer) && !image.image.strip(pointer->type);
+      if(!source) {
+        auto *record=callee->getMetadata("ebpfos.native.entry");
+        if(!record || record->getNumOperands()!=4 || call->getMetadata("ebpfos.native.entry")!=record)continue;
+        auto *name=dyn_cast<MDString>(record->getOperand(1));
+        auto *id=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
+        auto *proto=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+        auto ids=image.image.find(BTF_KIND_FUNC,callee->getName());
+        if(!name || name->getString()!=callee->getName() || !id || !proto || ids.size()!=1 ||
+            id->getZExtValue()!=ids[0] || proto->getZExtValue()!=image.image.type(ids[0])->type)continue;
+        // Late expansion retains the existing unsized-void interface. Typed
+        // readers must be imported before address and argument lowering.
+        auto *signature=image.image.type(proto->getZExtValue());bool opaque=false;
+        for(unsigned i=0;i<btf_vlen(signature);++i) {
+          auto *pointer=image.image.type(image.image.strip(btf_params(signature)[i].type));
+          opaque |= pointer && btf_is_ptr(pointer) && !image.image.strip(pointer->type);
+        }
+        if(!opaque || !any_of(call->args(),[](Value *arg){return arg->getType()->isPointerTy();}))continue;
       }
-      if(!opaque)continue;
-      // Counts and spans remain the actual source values. Their normal memory
-      // accesses must verify; importing a reader supplies no dynamic bound.
-      if(!any_of(call->args(),[](Value *arg){return arg->getType()->isPointerTy();}))continue;
       auto *body=native->getFunction(callee->getName());
       if(!body || body->getFunctionType()!=callee->getFunctionType() || !reader(*body))continue;
       selected.push_back({call,body});
@@ -194,19 +195,20 @@ public:
     return selected.size();
   }
 };
-inline unsigned inlineNativeReadonlyBodies(llvm::Module &module) {
+inline unsigned inlineNativeReadonlyBodies(llvm::Module &module,bool source=false) {
+  // A leaf with no source import has nothing to expose. Avoid reopening the
+  // whole Native provider merely for LLVM debug/lifetime intrinsics.
+  bool calls=false;
+  for(llvm::Function &function:module)for(llvm::Instruction &instruction:llvm::instructions(function))
+    if(auto *call=llvm::dyn_cast<llvm::CallInst>(&instruction))
+      if(auto *callee=call->getCalledFunction();callee && callee->isDeclaration() && !callee->isIntrinsic())calls=true;
+  if(!calls)return 0;
   const char *body=std::getenv("EBPFOS_NATIVE_BODY_IR");
   const char *btf=std::getenv("EBPFOS_TYPE_BTF");
-  if(!btf || !llvm::Triple(module.getTargetTriple()).isBPF())return 0;
-  llvm::SmallString<256> local;
-  if(!body) {
-    local=btf;llvm::sys::path::remove_filename(local);
-    llvm::sys::path::append(local,"kernel","ebpfos","native_inline.o");
-    if(!llvm::sys::fs::exists(local))return 0;
-    body=local.c_str();
-  }
+  source |= llvm::Triple(module.getTargetTriple()).getArch()==llvm::Triple::x86_64;
+  if(!btf || !(source || llvm::Triple(module.getTargetTriple()).isBPF()))return 0;
   ebpfos::ImageTypes image(btf,module.getDataLayout());
-  NativeReadonlyBodies importer(module,image,body);
-  return importer.run();
+  NativeReadonlyBodies importer(module,image,body,btf);
+  return importer.run(source);
 }
 } // namespace component_link
