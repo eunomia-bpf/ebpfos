@@ -10,7 +10,7 @@ We ask five questions. Which configurations boot and match native Linux (\S\ref{
 \subsection{Coverage}
 \label{sec:eval-coverage}
 % Sources: experiments/measure/rungs/01-minimal/2026-11-02-02.csv; experiments/measure/rungs/02-network/2026-11-03.csv;
-% experiments/aot/a3d/rung1/analysis.md; experiments/aot/a3d/rung2/analysis.md; rung 3 row of the function table.
+% experiments/measure/rungs/03-filesystems/2026-11-03.csv; experiments/aot/a3d/rung1/analysis.md; experiments/aot/a3d/rung2/analysis.md; experiments/aot/a3d/rung3/analysis.md.
 
 \begin{table}[t]
 \centering
@@ -22,7 +22,7 @@ Rung & Defs & Compiled & Running & Verified & Live & Native\\
 \midrule
 1 minimal & \RoneDefinitions & \RoneCompiled & \RoneRunning & \RoneVerified & ? & \RoneNative\\
 2 network & \RtwoDefinitions & \RtwoCompiled & \RtwoRunning & \RtwoVerified & ? & \RtwoNative\\
-3 filesystems & \multicolumn{6}{c}{\todo{A passed; B fails}}\\
+3 filesystems & \RthreeDefinitions & \RthreeCompiled & \RthreeRunning & \RthreeVerified & ? & \RthreeNative\\
 4 containers & \multicolumn{6}{c}{\todo{Source running}}\\
 \bottomrule
 \end{tabular}
@@ -32,9 +32,9 @@ Rung & Defs & Compiled & Running & Verified & Live & Native\\
 
 Table~\ref{tab:coverage} gives the published numbers. On rung 1, the AOT image and its native oracle both exit cleanly and match on a BusyBox pipeline, a virtio block check and the virtio console. Further paired runs also match on gzip, tar, find, awk and filesystem operations. On rung 2, they also match on virtio-net traffic to the host gateway, TCP HTTP over loopback and Unix-socket syslog delivery. All of these bodies are in place, with zero native C bodies in the denominator; assembly-source code remains native.
 
-On rung 3, the complete compiled corpus loads and exports in KVM (check A), but the image fails check B: during device initialization it reads a NULL-derived address in \texttt{virtqueue\_add}, reached from \texttt{virtcons\_probe}, while the native image completes. We traced one cause to a singleton recursive function whose self-call bound to the wrong target, and the repaired JIT produces the correct self-relocation in a focused KVM run. Whether this fixes the boot awaits a complete re-export \todo{rung 3 B verdict and numbers}. Rung 4's complete source compilation is in progress \todo{rung 4 A and B and numbers}. Rungs 5 and 6 have not been attempted with complete bodies. An earlier full-configuration image linked and booted with a small control set, which does not establish full-kernel coverage.
+On rung 3, the image also matches on ext4, overlayfs, proc and sysfs workloads, added to the rung 2 set. It took two more repairs (\S\ref{sec:aot}), after which the corrected image passed on its next complete export. Rung 3's verified count needs an explanation: it fell to \RthreeVerified{}, and 1,448 functions verified on rung 1 lost that tier on rung 3, including trivial ones, while rung 2 lost 165. We do not yet know why, and a larger configuration should not change a function's verdict this much \todo{cause of the rung 3 verified drop, and the corrected number if it is a defect}. Rung 4's complete source compilation is in progress \todo{rung 4 A and B and numbers}. Rungs 5 and 6 have not been attempted with complete bodies. An earlier full-configuration image linked and booted with a small control set, which does not establish full-kernel coverage.
 
-These cost hours per rung on the shared machine: 550~s to bind, 901~s to load and export, and 167~s to link for rung 1, and for rung 3 6,329~s to bind and 401~s to link. We treat these as observations rather than a build benchmark.
+These cost hours per rung on the shared machine: 550~s to bind, 901~s to load and export, and 167~s to link for rung 1, and for rung 3 6,329~s to bind, 1,499~s to export and 184~s to link. We treat these as observations rather than a build benchmark.
 
 \subsection{Why So Few Functions Verify}
 \label{sec:eval-verified}
@@ -53,7 +53,7 @@ First rejection class & Functions & Verified after repair\\
 \midrule
 Native sequence & 4,956 & 0 $\to$ 14\\
 Native-call contract & 4,887 & 0 $\to$ 14\\
-Pointer provenance & 3,471 & 14 $\to$ 137\\
+Pointer provenance & 3,471 & 14 $\to$ 138\\
 Variadic native ABI & 2,638 & 0 $\to$ 0\\
 BTF prototype & 1,753 & 17 $\to$ 20\\
 All others & 1,489 & not replayed\\
@@ -63,7 +63,7 @@ All others & 1,489 & not replayed\\
 \label{tab:classes}
 \end{table}
 
-We expected to work through these classes largest-first. Whole-class replays showed why that fails. Our generic repair for one class of native-call contracts cleared the first error for 141 of 4,887 functions, and only 14 of them verified; the other 127 failed on something else. Recovering scalar storage cleared 42 pointer failures in a focused replay of 60 functions, and 4 verified, while the rest moved to native-call contracts (20), field authority (12), and return ABI (5). Carrying write authority through the AOT path dropped field-authority rejections from 157 to 6 across a 4,887-function class, with no newly verified function \todo{ADMIT commit pending}. A rejection class is the first symptom a function shows, not its cause.
+We expected to work through these classes largest-first. Whole-class replays showed why that fails. Our generic repair for one class of native-call contracts cleared the first error for 141 of 4,887 functions, and only 14 of them verified; the other 127 failed on something else. Recovering scalar storage cleared 42 pointer failures in a focused replay of 60 functions, and 4 verified, while the rest moved to native-call contracts (20), field authority (12), and return ABI (5). Carrying write authority through the AOT path dropped field-authority rejections from 157 to 6 across a 4,887-function class, with no newly verified function. Typed callback targets moved focused controls from 5 to 7 verified of 16, and left the whole class of 310 at 7. A rejection class is the first symptom a function shows, not its cause.
 
 To see past first errors, we drew a uniform sample of 250 functions from the \RoneTrusted{} rejected ones and listed every barrier that each would need cleared, reading its source, its compiled form, its direct callees and its provider chains. Each barrier belongs to one generic mechanism, and the sample contains 100 functions with their own inline assembly and 150 without. The barriers overlap heavily: 196 functions need complete memory contracts for native functions they reach, 192 need native machine, atomic or context effects, 181 need typed callback targets, 177 need pointer capability propagation, 177 are affected by mutable static-call targets, 168 need native returned-object ownership and lifetime, and 115 need field and write-scope authority. The chain behind a call can be long: \texttt{free\_pgt\_page} reaches \texttt{memblock\_free} and eventually \texttt{panic} through \texttt{vpanic}, and every step needs a contract.
 
@@ -204,4 +204,4 @@ Table~\ref{tab:uc1} shows that specialization does not beat stock on these paths
 
 \paragraph{A process changing its own kernel code.} A guest process writes a C change, and the path compiles it, runs a real verifier and JIT load without publishing, compares source effects with the original, publishes to the process's cgroup only, and later restores it. We ran this on five system calls, including one proposal generated by a locally hosted model. Every published version is verified, and from proposal to first active result takes 4.1--5.5~s with prepared inputs. Effects checks refuse a constant \texttt{getpid} or \texttt{gettid}, because each deletes a real call containing RCU operations. The experiment also shows what admission does not catch: a \texttt{getuid} returning a wrong constant is admitted and stays confined to its scope, and a constant \texttt{geteuid} becomes wrong for a child after \texttt{setresuid}. These are memory-safe, so this is the threat model working as stated. Four known-bad upstream verifier selftests stay refused. The constants bring no speed benefit (paired ratios 0.97--1.02), so this establishes the path and not its usefulness.
 
-As a benchmark for admission, we replayed 103 pairs of pre-fix and post-fix functions from 79 real Linux fixes. Of the 206 versions, 2 stopped in the compiler, 33 stopped at binding, 149 were refused before the first instruction, 20 were refused during instruction verification, and 2 were admitted. No pair has its pre-fix version refused and its post-fix version admitted because of the defect. The two admitted versions form a pair with a real logic bug, which passes the verifier as expected. Thus, today's limits are in imports, contracts and representation, which reject good code as well as bad, so this result does not yet measure bug catching at all \todo{post-repair counts on the 103 pairs}.
+As a benchmark for admission, we replayed 103 pairs of pre-fix and post-fix functions from 79 real Linux fixes. Of the 206 versions, 2 stopped in the compiler, 33 stopped at binding, 149 were refused before the first instruction, 20 were refused during instruction verification, and 2 were admitted. No pair has its pre-fix version refused and its post-fix version admitted because of the defect. The two admitted versions form a pair with a real logic bug, which passes the verifier as expected. Thus, today's limits are in imports, contracts and representation, which reject good code as well as bad, so this result does not yet measure bug catching at all. After the write-authority repair, post-fix versions admitted by the verifier and the effects check remain 1 of 103 \todo{final counts on the 103 pairs}.
