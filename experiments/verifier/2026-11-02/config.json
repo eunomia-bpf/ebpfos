@@ -87,5 +87,37 @@
     },
     "cohort": "older_2026-11-01_0150_pre_pass",
     "results_table": "older-results.csv"
+  },
+  "current_generic_fix": {
+    "class": "native_sequence",
+    "recorded_class_members": 4956,
+    "recorded_verified": 0,
+    "mechanism": "Expose existing exact native-helper MC/type/storage/effect proof to ordinary TypeRecovery; find retained native IR through canonical image link.json; consume original retained source debug descriptions. Native helper bodies load lazily.",
+    "inputs": "/workspaces/verify-inputs/native-sequence-current",
+    "compiler_snapshot": "/workspaces/verify-inputs/native-sequence-current/compiler-inputs.json",
+    "focused_results": "current-sequence-focused.csv",
+    "focused_counts": {
+      "functions": 4,
+      "before_verified": 0,
+      "after_verified": 1,
+      "before_trusted": 4,
+      "after_trusted": 3,
+      "native_before": 0,
+      "native_after": 0
+    },
+    "focused_controls": {
+      "initializer_assertions": 202,
+      "pointer_controls": 37,
+      "scalar_controls": 11,
+      "compiled_KVM_matches": 256,
+      "native_KVM_observations": 256
+    },
+    "raw_results": "results/verify-2026-11-02/current-sequence-final-focused/",
+    "focused_export_manifests": {
+      "before": "/workspaces/verify-inputs/native-sequence-current/probe-export-before/manifest.json",
+      "after": "/workspaces/verify-inputs/native-sequence-current/final-probe-export-after/manifest.json"
+    },
+    "full_class_replay": "All 4956 exact source IDs extracted and matched; paired compilation running. No complete class-wide gain is claimed yet.",
+    "observed_utc": "2026-11-03T03:02:27.154028+00:00"
   }
 }

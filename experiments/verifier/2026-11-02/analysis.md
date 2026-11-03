@@ -67,6 +67,60 @@ and raw diagnostic source. The largest current class is native_sequence
 (4,956); native-call contracts follow at 4,887. These counts determine the
 next fix, rather than the older cohort's register-initialization distribution.
 
+## Current generic fix: typed current-task reads
+
+The largest passing-cohort class is native_sequence (4,956). Its source
+inventory contains many GS reads, but an opcode spelling alone is insufficient
+for verification. The existing stock current-task model already compares the
+complete native helper body, decoded MC operands, storage symbol, effects and
+complete task_struct pointer layout. It was reachable only through optional
+NativeSet selection, and its per-TU lookup did not find the retained linked IR.
+Late .ksyms binding also exposed synthetic loader debug types while the original
+source descriptions were already retained in metadata.
+
+The shared normal TypeRecovery path now consumes that existing proof. Helper
+lookup follows the canonical image and its existing link.json native_ir when
+the per-TU provider has been retired. It materializes only the helper body.
+Source descriptions prefer the saved source witness, including an explicitly
+empty witness. A bound source declaration must match the native BTF VAR and
+complete pointer type; an owned native definition can provide the reference.
+The complete MC/body/effect checks remain. Unsupported variants retain their
+assembly for the compiler/verifier/JIT decision. The typed-store rule and tier
+selection are unchanged; no source function receives an annotation.
+
+The focused cold export uses four members of the current class, identical
+Native49 IR/kernel/backend and a common captured compiler SDK. The before/after
+compiler difference is this generic source/type/helper-discovery repair.
+
+| Focused current-class set | Functions | Verified | Trusted | Native |
+| --- | ---: | ---: | ---: | ---: |
+| Before repair | 4 | 0 | 4 | 0 |
+| After repair | 4 | 1 | 3 | 0 |
+
+[current-sequence-focused.csv](current-sequence-focused.csv) retains individual
+verdicts. bpf_get_current_pid_tgid verifies. Two pointer-return examples clear
+the native-sequence failure and encounter a return_abi rejection; the raw-CPU
+negative control retains native_sequence. The exported current-task code uses
+the existing inlined helper operation, with no ordinary helper call or added
+runtime check. These four results establish the repair; they are not a count
+for all 4,956 class members or an update to NUMS's six numbers.
+
+Focused validation passes 202 initializer/source-debug assertions, 37 pointer
+proof/discovery controls, 11 scalar-reader controls, and real KVM execution:
+256 compiled PID observations match, with 256 separate native observations.
+The original-priority unit fails before the source-debug repair. Raw logs and
+manifests are named in config.json. No new pytest/lit test was added.
+
+All 4,956 exact current-class source IDs are extracted, including the three
+non-LTO boot roots; a paired full-class rerun is in progress. An earlier attempt
+read an unfinished extraction manifest and is invalid, not verifier evidence.
+The November 2 19:17-23:57 build pause and a later DNS/SSH interruption are also
+excluded from failure conclusions. The volume later reached 18 MB free;
+rebuildable owned outputs were retired (2,207,699,060 bytes initially and
+1,499,691,864 bytes after the failed partial attempt). Analysis, CSVs, receipts,
+rejection logs and protected passing/rung-2 inputs were retained. Subsequent
+shared cleanup restored room for the complete comparison.
+
 ## Older cohort distribution (November 1 01:50; before the pass)
 
 | Class | Count | Example function | Example message |

@@ -1841,6 +1841,10 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     const char *path=std::getenv("EBPFOS_TYPE_BTF");
     if (!path)report_fatal_error("ebpfos-btf-types requires EBPFOS_TYPE_BTF");
     ImageTypes types(path,module.getDataLayout());
+    // The ordinary all-source path does not select a NativeSet. Its bound
+    // source globals still have the same stock typed-read proof.
+    unsigned stockReads=ebpfos::native_set::importStockCurrentTaskReads(module,path,types);
+    if(stockReads)outs()<<"{\"stock_current_task_reads\":"<<stockReads<<"}\n";
     unsigned globalIdentities=ebpfos::native_set::importNativeGlobalIdentities(module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);},path);
     // Capture complete byte-copy contracts before native field-width lowering

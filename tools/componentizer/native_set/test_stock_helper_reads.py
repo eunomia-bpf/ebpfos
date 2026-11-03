@@ -3,6 +3,7 @@
 """Match source scalar reads against the selected kernel's actual helper IR."""
 import argparse
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -62,7 +63,7 @@ def main():
         # Missing retained helper bodies leave the source and its metadata alone.
         plain = work / 'descriptor'
         plain.mkdir()
-        (plain / 'vmlinux').symlink_to(args.vmlinux.absolute())
+        shutil.copyfile(args.vmlinux, plain / 'vmlinux')
         source = work / 'exact.bc'
         output = work / 'missing-provider.bc'
         run(['opt-18', '-load-pass-plugin=' + str(args.plugin.absolute()),

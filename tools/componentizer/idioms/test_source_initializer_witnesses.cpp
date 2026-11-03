@@ -33,6 +33,7 @@ int main(int argc,char **argv) {
     auto *objectDebug=debug.createGlobalVariableExpression(file,"object","object",file,1,
         debug.createPointerType(type,64),false,true);
     auto *leafDebug=debug.createGlobalVariableExpression(file,"leaf","leaf",file,1,type,false,true);
+    auto *bindingDebug=debug.createGlobalVariableExpression(file,"object","object",file,1,type,false,false);
     object->addDebugInfo(objectDebug);leaf->addDebugInfo(leafDebug);debug.finalize();
     if(control==1)appendToCompilerUsed(module,{object});
     if(control==2)appendToUsed(module,{leaf});
@@ -77,6 +78,19 @@ int main(int argc,char **argv) {
     expect(leafDescriptions.size()==1 && leafDescriptions[0]==leafDebug);
     SmallVector<DIGlobalVariableExpression *,2> emitted;
     object->getDebugInfo(emitted);expect(emitted.empty()==rootAvailable);
+    if(control==0) {
+      // A linker descriptor may acquire its own public debug type after
+      // source retention. It cannot replace the original source witness.
+      object->addDebugInfo(bindingDebug);objectDescriptions.clear();
+      ebpfos::sourceGlobalDebug(*object,objectDescriptions);
+      expect(objectDescriptions.size()==1 && objectDescriptions[0]==objectDebug);
+      auto *saved=ebpfos::sourceGlobalMetadata(*object,"ebpfos.source.global.debug");
+      object->setMetadata("ebpfos.source.global.debug",MDNode::get(context,{}));
+      objectDescriptions.clear();ebpfos::sourceGlobalDebug(*object,objectDescriptions);
+      expect(objectDescriptions.empty());
+      object->setMetadata("ebpfos.source.global.debug",saved);
+      object->eraseMetadata(LLVMContext::MD_dbg);
+    }
     expect(!verifyModule(module,&errs()));
     expect(ebpfos::preserveInitializerWitnesses(module)==0);
     if(control==7) {

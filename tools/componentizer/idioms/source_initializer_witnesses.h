@@ -21,12 +21,15 @@ inline llvm::MDNode *sourceGlobalMetadata(const llvm::GlobalVariable &global,llv
 }
 inline void sourceGlobalDebug(const llvm::GlobalVariable &global,
     llvm::SmallVectorImpl<llvm::DIGlobalVariableExpression *> &out) {
-  global.getDebugInfo(out);
-  if(!out.empty())return;
-  if(auto *node=sourceGlobalMetadata(global,"ebpfos.source.global.debug"))
+  // Bound descriptors can expose a synthetic loader type. A retained
+  // source witness, including an explicitly empty one, remains the source.
+  if(auto *node=sourceGlobalMetadata(global,"ebpfos.source.global.debug")) {
     for(auto &operand:node->operands())
       if(auto *description=llvm::dyn_cast_or_null<llvm::DIGlobalVariableExpression>(operand))
         out.push_back(description);
+    return;
+  }
+  global.getDebugInfo(out);
 }
 // A retained initializer is compiler evidence, not another allocation. LLVM's
 // available_externally linkage keeps its source definition without emitting

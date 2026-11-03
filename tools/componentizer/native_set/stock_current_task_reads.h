@@ -1,12 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "stock_helper_reads.h"
+#include "../idioms/source_initializer_witnesses.h"
 #include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"
 #include "../btf_object_layout.h"
 #include "../component_link/exception_paths.h"
-#include "llvm/IRReader/IRReader.h"
-#include "llvm/Support/Path.h"
-#include "llvm/Support/FileSystem.h"
 
 namespace ebpfos::native_set {
 // Use the stock typed helper only for the exact read performed by the
@@ -23,12 +22,11 @@ inline unsigned importStockCurrentTaskReads(llvm::Module &module,const char *ima
   if(auto *call=dyn_cast<CallInst>(&instruction);call && call->isInlineAsm() &&
       call->getType()->isIntegerTy(64) && call->arg_size()==1)
    if(auto *global=dyn_cast<GlobalVariable>(call->getArgOperand(0));global &&
-       global->getValueType()->isPointerTy() && global->getSection().starts_with(".data..percpu"))candidate=true;
+       global->getValueType()->isPointerTy() &&
+       (global->getSection().starts_with(".data..percpu") || global->getSection()==".ksyms"))candidate=true;
  if(!candidate)return 0;
- SmallString<256> path(image);sys::path::remove_filename(path);
- sys::path::append(path,"kernel","trace","bpf_trace.o");
- if(!sys::fs::exists(path))return 0;
- LLVMContext context;SMDiagnostic error;auto reference=parseIRFile(path,error,context);
+ LLVMContext context;
+ auto reference=readNativeHelperIR(image,"kernel/trace/bpf_trace.o","bpf_get_current_task_btf",context);
  if(!reference || Triple(reference->getTargetTriple()).getArch()!=Triple::x86_64)return 0;
  auto *helper=reference->getFunction("bpf_get_current_task_btf");
  auto ids=types.image.find(BTF_KIND_FUNC,"bpf_get_current_task_btf");
@@ -46,11 +44,12 @@ inline unsigned importStockCurrentTaskReads(llvm::Module &module,const char *ima
  auto *read=dyn_cast<CallInst>(body[0]);auto *ret=dyn_cast<ReturnInst>(body[1]);
  if(!read || !ret || ret->getReturnValue()!=read)return 0;
  auto object=[&](GlobalVariable &global)->unsigned {
-  if(!global.isDeclaration() || !global.isDSOLocal() || !global.hasExternalLinkage() || global.hasComdat() || global.isConstant() ||
+  if(!global.isDeclaration() || (!global.isDSOLocal() && global.getSection()!=".ksyms") ||
+      !global.hasExternalLinkage() || global.hasComdat() || global.isConstant() ||
       global.isThreadLocal() || global.getAddressSpace() ||
       !global.getValueType()->isPointerTy() ||
-      !global.getSection().starts_with(".data..percpu"))return 0;
-  SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
+      !(global.getSection().starts_with(".data..percpu") || global.getSection()==".ksyms"))return 0;
+  SmallVector<DIGlobalVariableExpression *,2> descriptions;ebpfos::sourceGlobalDebug(global,descriptions);
   unsigned result=0;
   for(auto *description:descriptions) {
    if(description->getExpression()->getNumElements())return 0;
@@ -60,6 +59,14 @@ inline unsigned importStockCurrentTaskReads(llvm::Module &module,const char *ima
    auto targets=types.image.find(BTF_KIND_STRUCT,"task_struct");
    if(!pointer || !btf_is_ptr(pointer) || targets.size()!=1 ||
        types.image.strip(pointer->type)!=targets.front())return 0;
+   // Late global binding turns the source slot into .ksyms. Retain the
+   // exact native VAR and complete pointer type instead of inferring a
+   // per-CPU capability from that generic section spelling.
+   if(global.getSection()==".ksyms") {
+    auto variables=types.image.find(BTF_KIND_VAR,global.getName());
+    if(variables.size()!=1 || types.image.strip(types.image.type(variables.front())->type,false)!=
+        types.image.strip(id,false))return 0;
+   }
    result=id;
   }
   return result;
@@ -113,7 +120,12 @@ inline unsigned importStockCurrentTaskReads(llvm::Module &module,const char *ima
  // Native DWARF need not describe an extern used by inline assembly. The
  // helper's stock result contract supplies task_struct; the source side
  // must still describe that complete native layout before it can use it.
- if(!native || !native->isDeclaration() || !native->isDSOLocal() || !native->hasExternalLinkage() || native->hasComdat() ||
+ // A retained linked module owns the actual slot definition, whereas a
+ // per-TU provider describes it as extern. Both bind the same native symbol;
+ // source callers still require declarations in object() above.
+ if(!native || (!native->isDeclaration() &&
+      (!native->hasDefinitiveInitializer() || native->isExternallyInitialized())) ||
+     !native->isDSOLocal() || !native->hasExternalLinkage() || native->hasComdat() ||
      native->isConstant() || native->isThreadLocal() || native->getAddressSpace() ||
      !native->getValueType()->isPointerTy() ||
      !native->getSection().starts_with(".data..percpu"))return 0;
@@ -122,7 +134,8 @@ inline unsigned importStockCurrentTaskReads(llvm::Module &module,const char *ima
   auto *call=dyn_cast<CallInst>(&instruction);if(!call || !call->isInlineAsm())continue;
   std::string actual;auto *global=decode(*call,actual);
   if(global && actual==expected && global->getName()==native->getName() &&
-      global->getSection()==native->getSection() && object(*global))selected.push_back(call);
+      (global->getSection()==native->getSection() || global->getSection()==".ksyms") &&
+      object(*global))selected.push_back(call);
  }
  SmallPtrSet<Function *,16> changed;
  for(auto *source:selected) {

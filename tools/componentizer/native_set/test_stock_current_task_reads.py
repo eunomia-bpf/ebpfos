@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -19,6 +20,7 @@ def main():
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--image',type=Path)
     parser.add_argument('--libbpf',type=Path)
+    parser.add_argument('--native-ir',type=Path)
     args=parser.parse_args()
     for name in ['work','out']:getattr(args,name).mkdir(parents=True,exist_ok=True)
     args.work=args.work.resolve();args.out=args.out.resolve();events=[]
@@ -58,7 +60,7 @@ def main():
             run(name+'-'+arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),
                 '-passes=ebpfos-native-set,globaldce,verify',before,'-o',output])
             ir=run(name+'-'+arm+'-IR',['llvm-dis-18',output,'-o','-'])
-            assert ('!ebpfos.stock.pointer.read' in ir)==(arm=='after' and accepted),(name,arm)
+            assert ('!ebpfos.stock.pointer.read' in ir)==accepted,(name,arm)
             if arm=='after' and accepted:
                 assert 'inttoptr (i64 158 to ptr)()'in ir
                 lowered=args.work/(name+'-lowered.bc')
@@ -77,14 +79,53 @@ def main():
     # Keep the descriptor but omit its neighbouring native body.
     missing=args.work/'missing-provider';missing.mkdir(exist_ok=True)
     descriptor=missing/'vmlinux'
-    if not descriptor.exists():descriptor.symlink_to((args.build/'vmlinux').resolve())
+    if not descriptor.exists():shutil.copyfile(args.build/'vmlinux',descriptor)
     previous=env['EBPFOS_TYPE_BTF'];env['EBPFOS_TYPE_BTF']=str(descriptor)
     output=args.work/'missing-provider.bc'
     run('missing-provider',['opt-18','-load-pass-plugin='+str(args.after.resolve()),
         '-passes=ebpfos-native-set,verify',args.work/'exact.bc','-o',output])
     assert '!ebpfos.stock.pointer.read'not in run('missing-provider-IR',['llvm-dis-18',output,'-o','-'])
     env['EBPFOS_TYPE_BTF']=previous
-    result=dict(controls=2*len(cases)+3,positive_cases=3,negative_cases=len(cases),
+    added=0
+    # The all-source path has no NativeSet selection; its normal type pass
+    # must consume the same stock proof rather than retaining raw GS bytes.
+    env.pop('EBPFOS_NATIVE_SET')
+    for arm,plugin in [('before',args.before),('after',args.after)]:
+        target=args.work/('ordinary-types-'+arm+'.bc')
+        run('ordinary-types-'+arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),
+            '-passes=ebpfos-btf-object-types,verify',args.work/'exact.bc','-o',target])
+        text=run('ordinary-types-'+arm+'-IR',['llvm-dis-18',target,'-o','-'])
+        assert ('!ebpfos.stock.pointer.read'in text)==(arm=='after'),arm
+        added+=1
+    env['EBPFOS_NATIVE_SET']=str(native.resolve())
+    alias=args.work/'canonical-alias';alias.mkdir(exist_ok=True)
+    (alias/'vmlinux').unlink(missing_ok=True)
+    (alias/'vmlinux').symlink_to((args.build/'vmlinux').resolve())
+    retained=args.work/'retained-provider';retained.mkdir(exist_ok=True)
+    shutil.copyfile(args.build/'vmlinux',retained/'vmlinux')
+    provider=args.native_ir.resolve() if args.native_ir else (args.build/'kernel/trace/bpf_trace.o').resolve()
+    (retained/'provider.bc').unlink(missing_ok=True)
+    (retained/'provider.bc').symlink_to(provider)
+    for name,image,recipe,accepted in [
+        ('canonical',alias/'vmlinux',None,True),
+        ('retained',retained/'vmlinux',{'native_ir':'provider.bc'},True),
+        ('missing_ir',retained/'vmlinux',{'native_ir':'absent.bc'},False),
+        ('wrong_body',retained/'vmlinux',{'native_ir':str(args.work/'exact.bc')},False),
+        ('invalid_recipe',retained/'vmlinux','invalid JSON',False),
+    ]:
+        if recipe is not None:
+            (retained/'link.json').write_text(recipe if isinstance(recipe,str) else json.dumps(recipe))
+        env['EBPFOS_TYPE_BTF']=str(image)
+        for arm,plugin in [('before',args.before),('after',args.after)]:
+            target=args.work/(name+'-'+arm+'.bc')
+            run(name+'-'+arm,['opt-18','-load-pass-plugin='+str(plugin.resolve()),
+                '-passes=ebpfos-native-set,globaldce,verify',args.work/'exact.bc','-o',target])
+            text=run(name+'-'+arm+'-IR',['llvm-dis-18',target,'-o','-'])
+            assert ('!ebpfos.stock.pointer.read'in text)==(arm=='after' and accepted),(name,arm)
+            added+=1
+    env['EBPFOS_TYPE_BTF']=previous
+    result=dict(controls=2*len(cases)+3+added,positive_controls=8,
+        negative_controls=2*len(cases)+3+added-8,
         native_helper='kernel/trace/bpf_trace.o:bpf_get_current_task_btf')
     if args.image:
         assert args.libbpf

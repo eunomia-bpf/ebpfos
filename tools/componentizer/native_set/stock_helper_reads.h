@@ -6,9 +6,41 @@
 #include "llvm/Support/Path.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos::native_set {
+// Captured images retain their source IR in the existing link recipe even
+// after the original per-TU Kbuild objects are retired. Both stock readers
+// use that owner record; their body/type/effect proofs below remain unchanged.
+inline std::unique_ptr<llvm::Module> readNativeHelperIR(const char *image,
+    llvm::StringRef object, llvm::StringRef helper, llvm::LLVMContext &context) {
+  using namespace llvm;
+  SmallString<256> directory(image),canonical;
+  if(!sys::fs::real_path(image,canonical))directory=canonical;
+  sys::path::remove_filename(directory);
+  SmallString<256> path(directory);sys::path::append(path,object);
+  if (!sys::fs::exists(path)) {
+    SmallString<256> recipe(directory);sys::path::append(recipe,"link.json");
+    auto file=MemoryBuffer::getFile(recipe);if(!file)return nullptr;
+    auto parsed=json::parse((*file)->getBuffer());
+    if(!parsed){consumeError(parsed.takeError());return nullptr;}
+    auto *record=parsed->getAsObject();
+    auto source=record?record->getString("native_ir"):std::nullopt;
+    if(!source || source->empty())return nullptr;
+    path=*source;
+    if(!sys::path::is_absolute(path)) {
+      path=directory;sys::path::append(path,*source);
+    }
+  }
+  SMDiagnostic diagnostic;
+  auto module=getLazyIRFileModule(path,diagnostic,context,true);
+  if(!module)return nullptr;
+  if(auto *body=module->getFunction(helper))
+    if(auto error=body->materialize()){consumeError(std::move(error));return nullptr;}
+  return module;
+}
 // Match a stock zero-argument scalar helper's entire body, including its data
 // binding and return conversion. Source function names are not selection rules.
 inline unsigned importStockHelperReads(llvm::Module &module, const char *image,
@@ -16,16 +48,13 @@ inline unsigned importStockHelperReads(llvm::Module &module, const char *image,
   using namespace llvm;
   if(Triple(module.getTargetTriple()).getArch()!=Triple::x86_64 ||
       module.getDataLayout().getPointerSizeInBits()!=64)return 0;
-  SmallString<256> path(image);sys::path::remove_filename(path);
-  sys::path::append(path,"kernel","bpf","helpers.o");
-  if(!sys::fs::exists(path))return 0;
   bool candidate=false;
   for(Function &function:module)for(Instruction &instruction:instructions(function))
     if(auto *call=dyn_cast<CallInst>(&instruction);call && call->isInlineAsm() &&
         call->getType()->isIntegerTy(32))candidate=true;
   if(!candidate)return 0;
-  LLVMContext referenceContext;SMDiagnostic diagnostic;
-  auto reference=parseIRFile(path,diagnostic,referenceContext);
+  LLVMContext referenceContext;
+  auto reference=readNativeHelperIR(image,"kernel/bpf/helpers.o","bpf_get_smp_processor_id",referenceContext);
   if(!reference || Triple(reference->getTargetTriple()).getArch()!=Triple::x86_64)return 0;
   auto *helper=reference->getFunction("bpf_get_smp_processor_id");
   auto ids=btf.find(BTF_KIND_FUNC,"bpf_get_smp_processor_id");

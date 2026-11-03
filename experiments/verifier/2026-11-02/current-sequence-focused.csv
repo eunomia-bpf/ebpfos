@@ -1,0 +1,5 @@
+function,before_tier,after_tier,before_class,after_class,after_message
+bpf_get_current_pid_tgid,trusted,verified,native_sequence,,
+bpf_get_current_task,trusted,trusted,native_sequence,return_abi,At subprogram exit R0 is not a scalar result (trusted_ptr_)
+bpf_get_current_task_btf,trusted,trusted,native_sequence,return_abi,At subprogram exit R0 is not a scalar result (trusted_ptr_)
+bpf_get_raw_cpu_id,trusted,trusted,native_sequence,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
