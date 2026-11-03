@@ -1215,6 +1215,27 @@ environment are retained in each run's `command.json`.
 |---|---|---|
 | `test_source_live_replace[aot-entry]` | Pass; outer16.1998s, pytest15.20s | `results/test-20261103T230426Z/` |
 | `test_per_scope_versions_on_aot_image` | Pass; outer44.4093s, pytest43.72s | `results/test-20261103T230515Z/` |
+| `test_source_live_replace[runtime-view]` and `[aot-view]` with cgroup-disabled entry pair | Fail before publication; outer32.1619s | `results/test-20261103T231058Z/input-failure.json` |
+| Same scoped modes with retained cgroup-capable native/AOT pair | Pass; outer34.0662s, pytest31.41s combined | `results/test-20261103T231414Z/` |
+
+The runtime/AOT scoped follow-up initially reused the entry-only Native2/AOT5
+configuration. Both real guests failed before publication when creating
+`/sys/fs/cgroup`; the captured native configuration disables `CGROUPS`. This
+is TEST's input-selection error, with no changed compiler/verifier commit
+identified. The exact error, configuration flags and rerun command receipt
+remain in `results/test-20261103T231058Z/input-failure.json`. No product code or test assertion was
+changed to make the retry pass.
+
+The corrected follow-up uses the original cgroup-capable LIVEAOT native/AOT
+images (historically Native5/AOT6), with their original observer and loader.
+Both existing scoped items pass. The continuing selected worker sees original,
+replacement and restored entry bytes, the unselected peer stays native, and
+the real kernel-rule publication/restoration and workloads match. TEST retains
+`live-scoped-control.json` and the separate `live-entry-control.json` under
+`/workspaces/TEST-inputs`; these reusable inputs select different captured
+cohorts. The native/AOT scoped result is a finite mechanism check, not the
+complete current Native1 runtime or Native2 producer. Central
+`20261103T231058Z.{log,rc}` remains failed2; `20261103T231414Z.{log,rc}` is0.
 
 The live workload continues through before/during/restored phases with equal
 BusyBox and virtio results. Actual per-copy load receipts show resident
@@ -1234,6 +1255,6 @@ Rung4 Source46554 and LINK's matching Native1 full composition still have no
 terminal acceptance receipt; neither job was duplicated or interrupted.
 Timings describe these functional checks and are not a performance comparison.
 
-Conclusion: current origin-preparation code preserves both real KVM control
-behaviors. Full-rung A/B and full-producer runtime/live acceptance remain
+Conclusion: current origin-preparation code preserves the real entry, scoped
+replacement and per-scope KVM control behaviors. Full-rung A/B and full-producer runtime/live acceptance remain
 separate open results.

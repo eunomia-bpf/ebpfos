@@ -174,6 +174,16 @@ do not replace a missing rung with another configuration.
 | Per-scope versions | `runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image` | Two containers share lower-file pages while selecting different versions of an actual AOT overlay fsync body, continue reading through switch and rollback, and retire their BPF programs, links and maps. The check requires the workload component in the linked AOT entry records. Full-source conversion remains a separate check. The older `test_ptview[views]` remains the Native mapping control. |
 | Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | Times the same syscall workload on the matched native/AOT images, retains both times in `timings.csv`, and compares functional output. There is no performance threshold. |
 
+The retained live controls use different image pairs. For `aot-entry`, set
+`EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
+`runtime-view` and `aot-view`, set
+`EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-scoped-control.json`.
+Both use `EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs`. The scoped pair
+has cgroups enabled; using the entry-only Native2/AOT5 pair fails before
+publication because `/sys/fs/cgroup` is unavailable. These existing checks
+exercise continuing selected workers, an unselected peer, matching workloads
+and rollback. Full-producer acceptance remains a separate function result.
+
 The applied host keep set maps 213 pytest items and 57 lit cases to their
 mechanisms in [experiments/testclean/keep.csv](../experiments/testclean/keep.csv).
 The October 31 `TESTCLEAN-KEEP` approval was applied on November 3: cases outside
