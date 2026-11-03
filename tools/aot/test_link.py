@@ -318,10 +318,10 @@ ret
     execute('clang-18', '-c', str(source), '-o', str(native))
     source.write_text(assembly.replace('.quad 19', '.quad 23'))
     execute('clang-18', '-c', str(source), '-o', str(jit))
-    # Earlier finished exports left an empty PROGBITS metadata section.
-    # It is consumed transport metadata, not a final kernel section.
+    # Saved exports can retain consumed transport metadata as PROGBITS.
+    # The final linker retires it by identity, independently of payload bytes.
     image = ELF(jit)
-    image.add_section('.bpf.aot.native', b'', align=8)
+    image.add_section('.bpf.aot.native', b'consumed transport', align=8)
     image.write(jit)
     assert runtime_sites(ELF(jit)) == {'changed': {group}}
     prepared = tmp_path/'prepared'

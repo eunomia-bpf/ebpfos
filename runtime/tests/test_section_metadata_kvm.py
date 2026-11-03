@@ -199,10 +199,9 @@ unsigned long section_runtime_word(void) {
     assert any(row.get('runtime_captures') == ['runtime_ptr_test_word'] for row in entries)
     for row in entries:
         image = ELF(row['object'])
-        for section in image.sections:
-            if section.name == '.bpf.aot.native':
-                assert not section.data
-                section.header[1] = 1  # legacy consumed metadata representation
+        # Current exports already consumed their native-sequence payload.
+        assert all(not section.data for section in image.sections if section.name == '.bpf.aot.native')
+        image.add_section('.bpf.aot.native', b'consumed transport', align=8)
         image.write(row['object'])
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=entries)
