@@ -1,0 +1,15 @@
+function,source_id,before_cause
+acpi_enforce_resources_setup,17510,native function strcmp requires a complete memory contract
+acpi_tb_get_rsdp_length,18592,native function strncmp requires a complete memory contract
+acpi_tb_validate_rsdp,18593,native function strncmp requires a complete memory contract
+acpi_ut_is_pci_root_bridge,18665,native function strcmp requires a complete memory contract
+btf_is_module,9570,native function strcmp requires a complete memory contract
+btf_is_projection_of,9545,native function strcmp requires a complete memory contract
+fw_devlink_setup,19769,native function strcmp requires a complete memory contract
+io_delay_param,1251,native function strcmp requires a complete memory contract
+license_is_gpl_compatible,8389,native function strcmp requires a complete memory contract
+nonx32_setup,2367,native function strcmp requires a complete memory contract
+parse_pci,1775,native function strcmp requires a complete memory contract
+rdrand_cmdline,1680,native function strcmp requires a complete memory contract
+regs_query_register_offset,1399,native function strcmp requires a complete memory contract
+serial_base_match,19463,native function strncmp requires a complete memory contract

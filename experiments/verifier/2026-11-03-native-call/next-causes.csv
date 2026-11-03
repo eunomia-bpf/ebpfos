@@ -1,0 +1,13 @@
+next_outcome,count,example_function,example_message
+pointer_provenance,74,__bdi_set_max_ratio,"R1 type=untrusted_ptr_ expected=ptr_, trusted_ptr_, rcu_ptr_"
+verified,14,acpi_enforce_resources_setup,accepted by the verifier
+field_authority,14,__hrtimer_get_next_event,pointer store: field authority missing for func#0 type=44760 off=56 size=1
+verifier_limit,9,acpi_handle_list_equal,The sequence of 65537 jumps is too complex.
+memory_bounds,8,btf_record_equal,access beyond the end of member cnt (mend:4) in struct btf_record with off 0 size 8
+btf_prototype,6,__free_pages_memory,Caller passes invalid args into func#1 ('memblock_setclr_flag')
+no_diagnostic,4,acpi_get_subtable_type,no terminating verifier diagnostic
+memory_write_authority,3,queue_wc_store,pointer store: destination is not writable
+offset_bounds,3,kstrdup,"R1 unbounded memory access, make sure to bounds check any such access"
+native_argument_width,2,__within_kprobe_blacklist,R0 native input has only its low 8 bits initialized
+pointer_member_access,2,regex_match_front,cannot access ptr member match with moff 264 in struct regex with off 264 size 1
+loop_bound,2,compare_pnp_id,infinite loop detected at insn 46

@@ -1,0 +1,147 @@
+{
+  "observed_utc": "2026-11-03T14:47:41.669505+00:00",
+  "cohort": "passing Native49/AOT51; NUMS canonical C definitions",
+  "failure_class": "native_call_contract",
+  "functions": 4887,
+  "passing_reference": {
+    "verified": 2042,
+    "C_definitions": 21236,
+    "owner": "NUMS; unchanged by this experiment"
+  },
+  "source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/native.o",
+  "kernel_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "selection": "/workspaces/verify-inputs/native-call-current/selection.json",
+  "source_identity": "/workspaces/verify-inputs/native-call-current/extracted/functions-0.tsv",
+  "compiler_source_capture": "/workspaces/verify-inputs/native-call-current/compiler-sources",
+  "profiles": {
+    "before": "/workspaces/verify-inputs/native-call-current/profile-before",
+    "after": "/workspaces/verify-inputs/native-call-current/profile-after"
+  },
+  "manifests": {
+    "before": "/workspaces/verify-inputs/native-call-current/export-before/manifest.json",
+    "after": "/workspaces/verify-inputs/native-call-current/export-after/manifest.json"
+  },
+  "compiled": {
+    "before": "/workspaces/verify-inputs/native-call-current/compiled-before/compilation.json",
+    "after": "/workspaces/verify-inputs/native-call-current/compiled-after/compilation.json"
+  },
+  "mechanism_commits": [
+    "e40cb68700",
+    "07b1d9c89c"
+  ],
+  "compiler_difference": "Same captured compiler source and common plugins; before omits the early importer invocation. After exposes supported actual read-only C bodies before type/address recovery. Lazy retained-provider metadata parsing changes no eligibility or facts.",
+  "provider": {
+    "file": "/workspaces/verify-inputs/native-call-current/reader-bodies.bc",
+    "eligible_definitions": 263,
+    "method": "Every definition accepted by the existing production predicate over the complete Native IR; retain function code, attributes, debug variables and referenced compile units unchanged. Remove only rejected definitions and unused input roots. No per-function annotation or count-selected provider.",
+    "derivation": "/workspaces/verify-inputs/native-call-current/provider-proof",
+    "receipt": "results/verify-2026-11-03-native-call/provider-compact.json",
+    "equivalence": "results/verify-2026-11-03-native-call/provider-equivalence.json",
+    "focused_BPF_BTF_object_identical": true
+  },
+  "counts": [
+    {
+      "cohort": "Native49_AOT51",
+      "failure_class": "native_call_contract",
+      "variant": "before",
+      "functions": 4887,
+      "verified": 0,
+      "trusted": 4887,
+      "native": 0,
+      "newly_verified": 0,
+      "lost_verified": 0
+    },
+    {
+      "cohort": "Native49_AOT51",
+      "failure_class": "native_call_contract",
+      "variant": "after",
+      "functions": 4887,
+      "verified": 14,
+      "trusted": 4873,
+      "native": 0,
+      "newly_verified": 14,
+      "lost_verified": 0
+    }
+  ],
+  "remaining": {
+    "native_call_contract": 4297,
+    "pointer_provenance": 289,
+    "memory_write_authority": 3,
+    "verifier_limit": 11,
+    "field_authority": 161,
+    "offset_bounds": 3,
+    "memory_bounds": 14,
+    "loop_bound": 3,
+    "no_diagnostic": 43,
+    "no_diagnostic_store": 2,
+    "btf_prototype": 37,
+    "native_argument_width": 6,
+    "pointer_member_access": 4
+  },
+  "newly_verified": [
+    "acpi_enforce_resources_setup",
+    "acpi_tb_get_rsdp_length",
+    "acpi_tb_validate_rsdp",
+    "acpi_ut_is_pci_root_bridge",
+    "btf_is_module",
+    "btf_is_projection_of",
+    "fw_devlink_setup",
+    "io_delay_param",
+    "license_is_gpl_compatible",
+    "nonx32_setup",
+    "parse_pci",
+    "rdrand_cmdline",
+    "regs_query_register_offset",
+    "serial_base_match"
+  ],
+  "lost_verified": [],
+  "unit_controls": {
+    "executed": 19,
+    "receipt": "/workspaces/verify-inputs/native-call-current/unit-lazy/checks.json",
+    "saved_source": "/workspaces/verify-inputs/native-call-current/reader-unit.py",
+    "log": "results/verify-2026-11-03-native-call/reader-unit-lazy.log"
+  },
+  "KVM_controls": {
+    "summary": "results/verify-2026-11-03-native-call/compact-kvm/summary.json",
+    "native_source_body_oracle_matches": 256,
+    "unsafe_rejected": 2,
+    "before_verified": 0,
+    "after_verified": 1
+  },
+  "raw": "results/verify-2026-11-03-native-call",
+  "memory": "free -g checked; four class compiler workers, sequential 2048 MB export guests; no whole-kernel build",
+  "recovery": "One missing before row retried after a transient plugin symlink replacement during input retention; all 4887 emitted in both arms. See before-repair.json. Controller interruption and SSH loss are not verifier failures.",
+  "cleanup": "results/verify-2026-11-03-native-call/cleanup-old-sequence.json",
+  "image_promotion": "Not performed; old Native49 emitter objects are load-verification evidence, not a newly linked passing image.",
+  "fresh_before_causes": {
+    "native_call_contract": 4413,
+    "memory_bounds": 6,
+    "btf_prototype": 35,
+    "pointer_provenance": 230,
+    "field_authority": 153,
+    "no_diagnostic": 39,
+    "no_diagnostic_store": 2,
+    "loop_bound": 1,
+    "verifier_limit": 2,
+    "native_argument_width": 4,
+    "pointer_member_access": 2
+  },
+  "paired_native_contract_cleared": 141,
+  "paired_cleared_outcomes": {
+    "verified": 14,
+    "memory_write_authority": 3,
+    "pointer_provenance": 74,
+    "memory_bounds": 8,
+    "native_argument_width": 2,
+    "offset_bounds": 3,
+    "no_diagnostic": 4,
+    "field_authority": 14,
+    "verifier_limit": 9,
+    "btf_prototype": 6,
+    "pointer_member_access": 2,
+    "loop_bound": 2
+  },
+  "paired_other_to_native_contract": 25
+}

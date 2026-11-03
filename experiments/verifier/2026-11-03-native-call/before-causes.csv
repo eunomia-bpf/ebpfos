@@ -1,0 +1,12 @@
+failure_class,count,example_function,example_message
+native_call_contract,4413,devm_arch_io_reserve_memtype_wc,native function __devres_alloc_node requires a complete memory contract
+pointer_provenance,230,devm_kfree_strarray,R2 invalid mem access 'trusted_ptr_or_null_'
+field_authority,153,rhashtable_walk_enter,pointer store: field authority missing for func#0 type=54749 off=0 size=8
+no_diagnostic,39,match_strdup,no terminating verifier diagnostic (last instruction: instruction)
+btf_prototype,35,kstrtoull,Caller passes invalid args into func#1 ('_kstrtoull')
+memory_bounds,6,kstrtoll,"invalid access to memory, mem_size=1 off=1 size=1"
+native_argument_width,4,n_tty_receive_buf_closing,R0 native input has only its low 8 bits initialized
+no_diagnostic_store,2,bio_copy_data,no terminating verifier diagnostic (last instruction: memory store)
+verifier_limit,2,early_serial8250_write,The sequence of 65537 jumps is too complex.
+pointer_member_access,2,acquire_reference_state,cannot access ptr member used_maps with moff 88 in struct bpf_verifier_env with off 92 size 4
+loop_bound,1,push_dl_tasks,infinite loop detected at insn 3

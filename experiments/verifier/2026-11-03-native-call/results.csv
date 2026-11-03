@@ -1,0 +1,3 @@
+cohort,failure_class,variant,functions,verified,trusted,native,newly_verified,lost_verified
+Native49_AOT51,native_call_contract,before,4887,0,4887,0,0,0
+Native49_AOT51,native_call_contract,after,4887,14,4873,0,14,0

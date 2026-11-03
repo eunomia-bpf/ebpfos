@@ -1,0 +1,14 @@
+failure_class,count,example_function,example_message
+native_call_contract,4297,kstrdup_quotable,native function string_escape_mem requires a complete memory contract
+pointer_provenance,289,strim,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+field_authority,161,cmdline_proc_show,pointer store: field authority missing for func#0 type=55395 off=24 size=8
+no_diagnostic,43,vmalloc_array_noprof,no terminating verifier diagnostic (last instruction: instruction)
+btf_prototype,37,memblock_mark_hotplug,Caller passes invalid args into func#1 ('memblock_setclr_flag')
+memory_bounds,14,lookup_constant,access beyond struct constant_table at off 16 size 8
+verifier_limit,11,kernfs_name_hash,BPF program is too large. Processed 32000001 insn
+native_argument_width,6,n_tty_receive_buf_closing,R0 native input has only its low 8 bits initialized
+pointer_member_access,4,regex_match_front,cannot access ptr member match with moff 264 in struct regex with off 264 size 1
+memory_write_authority,3,queue_wc_store,pointer store: destination is not writable
+offset_bounds,3,show_vfsmnt_opts,"R3 unbounded memory access, make sure to bounds check any such access"
+loop_bound,3,simple_xattr_space,infinite loop detected at insn 2
+no_diagnostic_store,2,tsc_enable_sched_clock,no terminating verifier diagnostic (last instruction: memory store)
