@@ -872,3 +872,24 @@ or claiming it as a TREE execution. 060/061 still belong to REPRO. 062 remains
 coherent owner work: image_link.c is now clean but its latest source commit is
 ADMIT e8394cd6e3 at 16:18, replacing the earlier dirty-LIVE observation. No approval
 beyond 063 was present at the last queue refresh.
+
+
+The remaining cold standalone-main frontier was checked against working and
+indexed full/bare/dash aliases, paired Python drivers, current lane commands,
+205 selected canonical recipes and active processes. Historical CSV provenance
+was distinguished from executable callers; ambiguous bodies, manual validators
+and generation counterparts remain. No registered test or implementation API
+was removed. Source-only static reachability, not KVM execution, justifies:
+
+- c6f563ffb9: atomic-footprints, 5 files, 257 lines, 15754 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/atomic-footprints.json`.
+- ecb2cb720a: cold-metadata, 6 files, 344 lines, 23713 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/cold-metadata.json`.
+- 49dcab1d04: field-effects, 6 files, 281 lines, 18913 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/field-effects.json`.
+- 61d1bf927c: pointer-fixtures, 6 files, 252 lines, 13924 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/pointer-fixtures.json`.
+
+2b59964528 removes the buffer-cursors group: 6 files, 347 lines, 19422 bytes; proof in `results/tree-triage-20261103/deadcode-remaining/groups/buffer-cursors.json`. No registered test removed.
+
+b8ee0c7843 removes the cold-scalar-abi group: 4 files, 363 lines, 20781 bytes; proof in `results/tree-triage-20261103/deadcode-remaining/groups/cold-scalar-abi.json`. No registered test removed.
+
+a16c00daf9 removes the pointer-source group: 6 files, 270 lines, 14953 bytes; proof in `results/tree-triage-20261103/deadcode-remaining/groups/pointer-source.json`. No registered test removed.
+
+New coordinator approvals at 2026-11-03T17:58:56.159438+00:00: REVIEW-062 explicitly transfers the coherent scoped-function flag retirement to TREE; its ten source/client paths were clean before editing, the unrelated kernel function_entry_slots.h draft remains untouched. Existing component-version host controls pass six cases; fresh-kernel KVM is still pending. REVIEW-064 overlaps LIVE source_bindings.h drafts; LIVE should place the transparent anonymous-path helper beside its owning ordinal minting and call it from binding_domains. BACKLOG-003 overlaps LINK section-metadata KVM drafts; LINK should connect device-table symbol choice to actual prepared inputs/current recipe, preserving the device-table KVM coverage. These are concrete approved owner handoffs, not permission requests. BACKLOG-001/002 are under current VERIFY-overlap inspection; BACKLOG-004 uses the existing native-slot module and existing tests.
