@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/source-command.json",
-  "scope": "Priority continuation after rung2 A/B pass: Native36 full Source compilation running. No rung3 A/B verdict yet; native control and retained source capture remain the rung3 cohort.",
+  "scope": "Native36 full Source cache recovery after PVC ENOSPC; compiler verdict and A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -86,12 +86,15 @@
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
   "console_native_control": "results/rung1-minimal/console-native-ladder/rung3",
   "priority_source": {
-    "owner": 1903045,
-    "started_utc": "2026-11-03T01:19:21.045523+00:00",
+    "owner": 2382450,
+    "started_utc": "2026-11-03T03:05:34.682835+00:00",
     "command": "results/rung3-filesystems/full-source/source-command.json",
     "status": "results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json",
     "native_version": "7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-8bvgn) #36 SMP PREEMPT Sat Oct 31 02:12:49 UTC 2026",
     "cache": "/var/tmp/ebpfos-source-cache",
-    "packager_for_next_phase": "/workspaces/rung2-inputs/build/census-unit"
+    "packager_for_next_phase": "/workspaces/rung2-inputs/build/census-unit",
+    "previous_owner": 1903045,
+    "interruption": "/workspaces/repository/results/rung3-filesystems/full-source/source-interruption.json",
+    "recovery_owner": "/workspaces/repository/results/rung3-filesystems/full-source/source-recovery-owner.json"
   }
 }

@@ -6,3 +6,5 @@ native BusyBox/virtio/network,pass: both streams match prior native network refe
 native filesystem operations,pass: both streams match prior filesystem native reference,results/rung3-filesystems/native-control-kvm
 supplied-rung handoff unit,pass: independent new rung stage paths,results/rung3-filesystems/handoff-unit.log
 priority full Source compile,pending: Native36; active qualified global-type compiler; A/B not yet run,results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json
+Native36 Source interrupted,unknown compiler verdict: PVC ENOSPC; empty final status; reproducible outputs retired with no readers,results/rung3-filesystems/full-source/source-interruption.json
+Native36 Source cache recovery,pending: same command/profile/cache; owner2382450,results/rung3-filesystems/full-source/source-recovery-owner.json
