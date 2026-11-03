@@ -415,7 +415,7 @@ struct Graph {
 
     return json::Object{{"nodes",std::move(nodes)},{"edges",std::move(links)},{"root_evidence",std::move(witnesses)},
       {"callback_tables",std::move(tableFacts)},
-      {"object_tables",json::Object{}},{"scope","LLVM direct calls plus exact field pools and escaped-function signature candidates; not points-to or object-ownership proof"}};
+      {"scope","LLVM direct calls plus exact field pools and escaped-function signature candidates; not points-to or object-ownership proof"}};
   }
 };
 }
