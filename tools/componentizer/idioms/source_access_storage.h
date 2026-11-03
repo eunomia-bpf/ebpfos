@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "source_write_identity.h"
 #include "llvm/ADT/StringMap.h"
 #include "llvm/ADT/ScopeExit.h"

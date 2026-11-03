@@ -2,7 +2,7 @@
 // Audit the native register ABI of a linked library without changing it.
 // An erased scalar formal can receive a pointer-sized word without a cast,
 // memory capability or executable adapter. Packet arguments remain distinct.
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../native_set/native_value_abi.h"
 #include "../idioms/percpu_symbol_types.h"
 #include "opaque_address.h"

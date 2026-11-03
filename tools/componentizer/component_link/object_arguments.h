@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_debug_types.h"
+#include "../btf/btf_debug_types.h"
 #include "../native_set/forwarded_trusted_arguments.h"
 #include <cstdlib>
 

@@ -224,7 +224,7 @@ REORG has made no AGENTS or protected-design edit.
 | Default entry point | README aligned with `tools/aot/README.md`; no measurement command executed |
 | Implementation | Rung1/2 complete; rung3 export active with A/B pending; fresh REPRO Source and runtime/live work remain unaccepted |
 | AGENTS audit | Both earlier findings resolved; no remaining retired-path/tool instruction found |
-| Loose interfaces | 17 of the original 33 moved, 2 intentional root entry points, 14 deferred by foreign callers/current inventory |
+| Loose interfaces | 19 of the original 33 moved, 2 intentional root entry points, 12 deferred by foreign callers/current inventory |
 | Validation | Three LLVM18 header syntax checks, actual source-return plugin build and existing linker-alias adapter pass; collection 230/519, 289 deselected |
 
 No compiler body or runtime behavior changed. Current profiles, configured
@@ -308,6 +308,19 @@ behavioral claim. The inventory now has 17 moved files, 2 root entry points
 and 14 deferred. Newly clean BTF files still have other dirty consumers;
 the CSV now records their actual caller dependencies. No running input path,
 C++ body, protected document or other lane draft changed.
+
+### BTF debug and object-layout integration grouped
+
+Two more BTF interfaces moved into `btf/` after all 37 code/fixture callers
+became clean. An initial scan found actual compiler readers; both finished
+before a fresh scan cleared the move. C++ bodies remain unchanged apart from
+includes. Existing array-layout (28 controls) and native-storage-member
+controls pass after rebuilding, and collection passes (230/519, 289 deselected).
+Peak child RSS was 333,532 KiB, with 18 GiB available before the serial checks.
+The original inventory now has 19 moved, 2 root entry points and 12 deferred.
+Current native-readonly caller drafts still prevent moving the image-types
+interface. Historical source snapshots and all running inputs stay unchanged;
+no KVM or whole-image acceptance is inferred from these host controls.
 
 ## Disk-pressure priority
 

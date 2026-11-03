@@ -3,7 +3,7 @@
 #include "writable_source_record_arguments.h"
 #include "checked_pointer_reads.h"
 #include "address_value_arguments.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../debug_linkage.h"
 #include "llvm/IR/DIBuilder.h"
 

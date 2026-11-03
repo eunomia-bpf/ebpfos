@@ -3,7 +3,7 @@
 // No executable IR, image type ID, prototype or native binding is changed.
 #include "declarations.h"
 #include "forwarded_user_contracts.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../idioms/user_address_values.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"

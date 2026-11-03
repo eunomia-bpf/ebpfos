@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
-#include "../btf_debug_types.h"
+#include "../btf/btf_debug_types.h"
 #include "../plan/koperation_binding.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"

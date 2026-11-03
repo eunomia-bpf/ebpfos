@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image_types.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../idioms/object_writes.h"
 #include "../idioms/checked_pointer_reads.h"
 #include "call_witness.h"

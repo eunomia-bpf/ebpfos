@@ -2,7 +2,7 @@
 // Describe real strong ELF objects through their configured C typeof witnesses.
 // COMMON descriptions resolve to those objects; they supply no new storage.
 #include "data_descriptions.h"
-#include "../btf_debug_types.h"
+#include "../btf/btf_debug_types.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/DebugInfo.h"

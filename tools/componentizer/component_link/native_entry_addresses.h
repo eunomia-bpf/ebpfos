@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../idioms/address_value_arguments.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "native_untrusted_address.h"
 
 namespace component_link {

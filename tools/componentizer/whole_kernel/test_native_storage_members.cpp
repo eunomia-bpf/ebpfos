@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "native_storage_inputs.h"
-#include "../btf_debug_types.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_debug_types.h"
+#include "../btf/btf_object_layout.h"
 #include <cassert>
 #include <fstream>
 #include <cstdio>

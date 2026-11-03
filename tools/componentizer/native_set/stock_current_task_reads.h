@@ -4,7 +4,7 @@
 #include "../idioms/source_initializer_witnesses.h"
 #include "../plan/asm_barrier.h"
 #include "../plan/asm_lifter.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../component_link/exception_paths.h"
 
 namespace ebpfos::native_set {

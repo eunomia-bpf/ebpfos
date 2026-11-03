@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Private bytes, with the actual sched_rt_entity source layout for two fields.
-#include "tools/componentizer/btf_debug_types.h"
+#include "tools/componentizer/btf/btf_debug_types.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

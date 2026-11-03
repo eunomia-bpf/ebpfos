@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read-only diagnostic exports, not replacements for Linux functions.
 #include "tools/componentizer/btf_image_types.h"
-#include "tools/componentizer/btf_debug_types.h"
-#include "tools/componentizer/btf_object_layout.h"
+#include "tools/componentizer/btf/btf_debug_types.h"
+#include "tools/componentizer/btf/btf_object_layout.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"

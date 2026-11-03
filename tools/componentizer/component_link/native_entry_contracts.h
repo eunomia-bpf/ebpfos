@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../native_set/forwarded_trusted_arguments.h"
 
 namespace component_link {

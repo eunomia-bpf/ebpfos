@@ -3,12 +3,12 @@
 // Recover source type descriptions from matching-image BTF. These descriptions
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
-#include "btf_debug_types.h"
+#include "btf/btf_debug_types.h"
 #include "native_set/call_witness.h"
 #include "native_set/call_sites.h"
 #include "native_set/source_boundary_calls.h"
 #include "whole_kernel/btf_function_names.h"
-#include "btf_object_layout.h"
+#include "btf/btf_object_layout.h"
 #include "debug_linkage.h"
 #include "component_link/promoted_pointer_debug.h"
 #include "component_link/transport_abi.h"

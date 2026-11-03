@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "native_scalar_record_abi.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/IR/InstIterator.h>
 

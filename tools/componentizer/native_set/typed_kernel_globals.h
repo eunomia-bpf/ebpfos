@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_debug_types.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_debug_types.h"
+#include "../btf/btf_object_layout.h"
 #include "global_storage_views.h"
 #include "read_globals.h"
 #include "static_data_identity.h"

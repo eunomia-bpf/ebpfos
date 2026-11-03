@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "readonly_argument_contracts.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 
 namespace ebpfos::readonly_arguments {
 // A read of the incoming object does not require writable byte memory. Keep

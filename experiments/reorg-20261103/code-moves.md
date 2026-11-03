@@ -204,3 +204,25 @@ The inventory is now 17 moved, 2 root entry points and 14 deferred. The image-
 types interface is clean but its image-layout/native-readonly callers have
 foreign drafts. The BTF pass source is also clean but its active whole-image
 PASS recipe remains dirty. Their CSV reasons now name those real dependencies.
+
+### BTF debug and object-layout interfaces after integration
+
+`btf_debug_types.h` and `btf_object_layout.h` now live in `btf/`.
+Their C++ definitions are unchanged apart from relative include paths.
+Thirty-seven clean code/retained-fixture callers now use the owning paths.
+The first pre-move scan found two active BTF compiler processes; no file moved
+until those readers finished. A fresh command/fd/map scan then found no reader
+or unreadable process. The current refusal inventory names neither header.
+
+The existing array-layout executable rebuilt and passed 28 controls; the
+existing native-storage-member executable rebuilt and passed its 3 paths,
+8 exclusions and full-parent-layout control. Peak child RSS was 333,532 KiB;
+18 GiB was available before the serial host checks. Collection passes:
+230/519, 289 deselected (11.16 seconds). No KVM, whole-source or measurement
+job was started. Historical dependency snapshots retain their observed paths;
+the archived map's actual hyperlinks follow the new locations.
+
+The original inventory is now 19 moved, 2 root entry points and 12 deferred.
+The image-types interface still depends on the dirty native-readonly caller;
+its CSV reason no longer lists the now-clean and moved layout interface.
+No wrapper, alias, duplicate function or ordinary call-path change was added.

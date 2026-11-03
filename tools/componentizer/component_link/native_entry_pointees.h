@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_object_layout.h"
-#include "../btf_debug_types.h"
+#include "../btf/btf_object_layout.h"
+#include "../btf/btf_debug_types.h"
 #include "../debug_linkage.h"
 #include "native_array_shapes.h"
 #include "native_pointer_transport.h"

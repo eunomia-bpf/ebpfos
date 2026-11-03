@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "btf_image_types.h"
+#include "../btf_image_types.h"
 #include "llvm/IR/DIBuilder.h"
 namespace ebpfos {
 // Use normal LLVM debug nodes so recovered prototypes reach LLVM's BTF

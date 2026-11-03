@@ -3,7 +3,7 @@
 #include "static_data_identity.h"
 #include "global_storage_views.h"
 #include "read_globals.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 
 namespace ebpfos::native_set {
 // A source-less linker declaration can still read the exact bits of a

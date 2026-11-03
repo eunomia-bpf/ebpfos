@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "static_data_identity.h"
-#include "../btf_debug_types.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_debug_types.h"
+#include "../btf/btf_object_layout.h"
 #include "llvm/Analysis/LoopInfo.h"
 #include "llvm/IR/Dominators.h"
 #include "llvm/IR/IRBuilder.h"

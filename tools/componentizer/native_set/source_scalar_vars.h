@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "computed_scalar_vars.h"
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"

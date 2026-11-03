@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "percpu_area_types.h"
 #include "source_initializer_witnesses.h"
 #include "llvm/IR/Operator.h"

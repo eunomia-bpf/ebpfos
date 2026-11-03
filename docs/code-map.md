@@ -37,7 +37,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Driver and shared interfaces | `driver.py`, root headers and Python modules | Command discovery, shared compiler data and pass interfaces. |
 | Architecture descriptions | `arch/` | Target-specific source and machine conventions shared by lowering. |
 | ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces, including variadic calls, discarded results and native constant-formal interfaces. |
-| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own source-return, array-segment and BTF storage-layout interfaces, BTF build recipes and recovery notes. |
+| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own source-return, debug/object-layout, array-segment and BTF storage-layout interfaces, BTF build recipes and recovery notes. |
 | Change analysis | `changes/` | Compare source effects and describe changed implementations. |
 | Component link preparation | `component_link/` | Build component ELF inputs, preserve compiler-local function identities and retain original native entry records. |
 | Composition | `compose/` | Assemble component members and their dependency/closure information. |

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../idioms/checked_address_identity.h"
 #include "../native_set/pointer_argument_layout.h"
 #include <llvm/ADT/SmallPtrSet.h>

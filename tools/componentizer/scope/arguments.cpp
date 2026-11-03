@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Experimental argument contracts for the approved verifier scopes. This tool
 // does not change the default compiler pipeline or insert executable checks.
-#include "../btf_object_layout.h"
+#include "../btf/btf_object_layout.h"
 #include "../idioms/image_nonnull_arguments.h"
 #include "../idioms/writable_source_record_arguments.h"
 #include "tiers.h"

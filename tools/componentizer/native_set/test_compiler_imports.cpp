@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "compiler_imports.h"
 #include "call_witness.h"
-#include "../btf_debug_types.h"
+#include "../btf/btf_debug_types.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
 #include <fstream>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "btf_image_types.h"
-#include "idioms/source_initializer_witnesses.h"
+#include "../btf_image_types.h"
+#include "../idioms/source_initializer_witnesses.h"
 namespace ebpfos {
 // Retained SROA locations describe a scalar member inside the original C
 // object. Project only an exact integer member; keep the full witness intact.

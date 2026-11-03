@@ -13,7 +13,7 @@
 #include "../component_link/native_query_scopes.h"
 #include "../component_link/unused_argument.h"
 #include "../component_link/native_entry_contracts.h"
-#include "../btf_debug_types.h"
+#include "../btf/btf_debug_types.h"
 #include "../idioms/writable_byte_arguments.h"
 #include "../idioms/readonly_argument_contracts.h"
 #include "../idioms/readonly_record_arguments.h"
