@@ -329,5 +329,31 @@ latter lacks legitimate renamed input objects. No shim/alias or skipped check
 substituted for these. This is focused shared-tree evidence with concurrent
 CODEGEN draft captured, not clean-commit final measurement.
 
-TESTCUT d5724826bb supersedes REVIEW-039/059 by removing their complete old
-host-test modules. Other recent lane drafts remain owned and protected.
+TESTCUT d5724826bb supersedes REVIEW-039 by removing the duplicate guest
+test (the helper-only source still exists), and059 by removing its old file. Other recent lane drafts remain owned and protected.
+
+## Final observation and handoff
+
+At2026-11-03T12:51:31.896462+00:00, 147 parent dirty entries and 1 nested dirty source
+remain. They are preserved and individually recorded in the final observation
+rows; no new old non-directory orphan was found. The14 archive patches all
+passed a fresh forward apply check. No TREE job remains running.
+
+All47 approved review IDs were refreshed against current source/history:
+27 landed,3 superseded,1 withdrawn,16 still open. No additional closure among
+those16 was found at12:45:47UTC (parent8d0b34bf93/kernel771829d). The canonical
+CSV gives exact current code and owner constraints. In particular, clean recent
+files are described as clean/recent, old clean ABI/backend work is not falsely
+called dirty, source-identity header retention is not adoption completion, and
+the W6 paragraph is still only an owner draft. No demonstrated safe old-clean
+small candidate remains; broader shared mechanisms keep their existing owners.
+
+TREE saved83small source/config/build receipts under results/.../build-receipts
+and removed only the inactive private kbuild directory after exact-path and
+active-writer checks:1,167,773,696 allocated tree bytes. All KVM raw outputs and
+failed-run diagnostics remain. No source, retained foreign input, weight, data
+volume or active process was deleted.
+
+The shared tree is NOT clean. Existing owners must commit the actual drafts
+used by passing rungs; final numbers must then come from one clean commit.
+Focused host/KVM passes here are not final whole-image or coverage acceptance.

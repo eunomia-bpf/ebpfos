@@ -18,3 +18,6 @@ REVIEW-036 clients,complete existing L6 KVM on scoped API,1 passed36.54s,results
 REVIEW-036 C clients,existing static controller link recipes,linked with Wall/Wextra/Werror,private review-036 host logs
 REVIEW-036 first decoder link,native Kbuild link,killed137/build2;no decoder rejection,/var/tmp/tree-review036/kernel-build.log
 REVIEW-036 decoder,fresh Core/module/controller complete L6 KVM,1 passed25.87s,results/tree-triage-20261103/review-036/decoder-kvm
+final archive check,forward apply check,14 passed,patches/
+TREE cache cleanup,private path and active writer check,1167773696 allocated tree bytes removed;raw retained,results/tree-triage-20261103/build-receipts
+final ownership,2026-11-03T12:51:31.896462+00:00,147 parent dirty;1 nested dirty preserved,decisions.csv
