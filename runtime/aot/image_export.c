@@ -47,9 +47,6 @@ int main(int argc, char **argv)
 		return 1;
 	}
 	source_types = types;
- /* Keep the rotating instruction tail and statistics for rejected exports.
-  * This only records diagnostics; the production loader still owns tiers. */
- rejection_log_level = 5;
 	rc = read_plan(argv[1]);
 	if (rc) return 2;
 	reserve_file_descriptors(&original);

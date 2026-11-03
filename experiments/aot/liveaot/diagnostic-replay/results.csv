@@ -1,0 +1,4 @@
+case,planned_rows,rejection_log_level,transport_timeout_seconds,returncode,scope,evidence
+verbose-diagnostic,2048,5,1200,1,incomplete,results/live-aot-batch003-diagnostic/status.json
+verbose-ordinary,2048,5,3600,1,incomplete,results/live-aot-batch003-diagnostic/long-window/status.json
+shared-default-first-subset,64,4,3600,0,complete transport subset,results/live-aot-batch003-diagnostic/candidate-partitioned/first-subset-validation.json

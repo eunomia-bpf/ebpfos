@@ -1,0 +1,15 @@
+{
+  "question": "Can the full repaired rung-1 failed export batch complete without repeating rejected proofs solely for instruction diagnostics?",
+  "files": "/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/batch-003/files.json",
+  "pools": "/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/batch-003/pools.json",
+  "kernel_image": "/workspaces/nums-inputs/build/repaired-native/native.bzImage",
+  "native": "/workspaces/nums-inputs/build/repaired-native/native.o",
+  "original_exporter": "/workspaces/repository/results/live-aot-batch003-diagnostic/original-image_export",
+  "candidate_exporter": "/workspaces/LIVEAOT-inputs/build/exporter/image_export",
+  "original_plan_rows": 2048,
+  "candidate_transport_rows": 64,
+  "memory_mib": 4096,
+  "timeout_seconds": 3600,
+  "raw": "results/live-aot-batch003-diagnostic",
+  "state": "first focused subset passed; complete original batch pending"
+}
