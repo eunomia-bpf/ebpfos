@@ -1,0 +1,48 @@
+function,before_tier,before_class,before_instruction,before_cause,after_tier,after_class,after_instruction,after_cause
+amd_nb_num,verified,,,,verified,,,
+default_swiotlb_base,verified,,,,verified,,,
+get_max_files,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+get_rcu_tasks_gp_kthread,trusted,return_abi,3,At subprogram exit R0 is not a scalar result (ptr_or_null_),trusted,return_abi,3,At subprogram exit R0 is not a scalar result (ptr_or_null_)
+irq_get_default_domain,trusted,return_abi,3,At subprogram exit R0 is not a scalar result (untrusted_ptr_or_null_),trusted,return_abi,3,At subprogram exit R0 is not a scalar result (untrusted_ptr_or_null_)
+is_tracing_stopped,verified,,,,verified,,,
+memblock_get_current_limit,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+memblock_has_mirror,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+memblock_phys_mem_size,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+memblock_reserved_size,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+pci_ats_disabled,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+printk_percpu_data_ready,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+rcu_exp_batches_completed,verified,,,,verified,,,
+rcu_get_gp_seq,verified,,,,verified,,,
+rcu_inkernel_boot_has_ended,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+trace_probe_log_clear,trusted,field_authority,2,pointer store: field authority missing for func#0 type=59087 off=16 size=4,trusted,field_authority,2,pointer store: field authority missing for func#0 type=59087 off=16 size=4
+tracefs_initialized,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+x86_default_get_root_pointer,verified,,,,verified,,,
+check_tsc_unstable,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+clear_bss,trusted,pointer_provenance,18,R3 invalid mem access 'scalar',trusted,pointer_provenance,18,R3 invalid mem access 'scalar'
+default_swiotlb_limit,verified,,,,verified,,,
+is_console_locked,trusted,pointer_provenance,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,2,R1 invalid mem access 'scalar'
+is_swiotlb_allocated,verified,,,,verified,,,
+jiffies_read,verified,,,,verified,,,
+tty_default_fops,trusted,field_authority,3,pointer store: field authority missing for func#0 type=43183 off=0 size=8,trusted,field_authority,3,pointer store: field authority missing for func#0 type=43183 off=0 size=8
+special_mapping_name,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+test_intel,verified,,,,verified,,,
+acpi_ps_get_parent_scope,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+blk_mq_rq_cpu,trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_'
+bpf_is_kfunc_pkt_changing,trusted,pointer_provenance,2,R2 invalid mem access 'scalar',trusted,pointer_provenance,2,R2 invalid mem access 'scalar'
+prog_fd_array_sys_lookup_elem,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+rcu_segcblist_get_seglen,trusted,pointer_provenance,3,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,3,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+srcu_batches_completed,trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_'
+kthread_data,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+tick_is_broadcast_device,verified,,,,verified,,,
+bpf_allow_tail_call_in_subprogs,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+kernfs_super_ns,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+boot_params_data_read,trusted,pointer_provenance,3,math between ptr_ pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,3,math between ptr_ pointer and register with unbounded min value is not allowed
+disk_live,trusted,pointer_provenance,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,1,R1 invalid mem access 'scalar'
+tl_smt_mask,trusted,pointer_provenance,5,math between rdonly_mem pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,5,math between rdonly_mem pointer and register with unbounded min value is not allowed
+bpf_jit_get_prog_name,trusted,pointer_provenance,3,R1 invalid mem access 'scalar',trusted,pointer_provenance,3,R1 invalid mem access 'scalar'
+file_bdev,trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,1,R1 invalid mem access 'untrusted_ptr_or_null_'
+test_aperfmperf,verified,,,,verified,,,
+test_irperf,verified,,,,verified,,,
+test_ptsc,verified,,,,verified,,,
+test_therm_status,verified,,,,verified,,,
+amd_branches_is_visible,verified,,,,verified,,,
