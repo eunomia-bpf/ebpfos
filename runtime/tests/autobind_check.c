@@ -303,8 +303,10 @@ static struct l9_rules install(uint64_t group, const struct l9_status *state)
  int policy = rt_kernel_rule_load(code, sizeof(code)/sizeof(code[0]), log, sizeof(log), "l9_cgroup");
  if (policy < 0) fprintf(stderr, "%s\n", log);
  require("verified_rule", policy >= 0, 1);
+ struct bpf_kernel_rule_function entry_target = {.btf_id = entry_id, .prog_fd = entry_program};
  struct bpf_kernel_rule_version version = {.operations_count = 1, .operations_fds = (uintptr_t)maps,
-  .function_count = data_only ? 0 : 1, .function_btf_ids = (uintptr_t)&entry_id, .function_prog_fds = (uintptr_t)&entry_program};
+  .function_count = data_only ? 0 : 1, .function_flags = BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
+  .function_btf_ids = (uintptr_t)&entry_target};
  rules.links[0] = rt_kernel_rule_link(policy, &version, 1, 0);require("publish_rule", rules.links[0] >= 0, 1);
  version.operations_count = map_count - 1;version.operations_fds = (uintptr_t)(maps + 1);
  version.function_count = 0;

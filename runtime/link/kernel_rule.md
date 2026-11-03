@@ -8,9 +8,10 @@ The kernel implementation is `kernel/kernel/ebpfos/kernel_rule.c`.
 A rule reads a read-only context of scalar identities and returns a prepared
 set ID: zero or an unlisted ID is the empty set, and ID `i` selects entry
 `i-1`. A set contains generated operations maps and optional syscall graphs.
-For a syscall graph, `function_btf_ids` names actual vmlinux functions and
-`function_prog_fds` supplies their versions. The existing entry ABI checks
-admit the complete graph; syscall roots fill the task table and ordinary
+For a syscall graph, `function_btf_ids` points to `bpf_kernel_rule_function`
+records containing the target BTF source, function ID and program FD; a zero
+BTF source denotes vmlinux and `function_prog_fds` is zero. The existing
+entry ABI checks admit the complete graph; syscall roots fill the task table and ordinary
 stock function entries use the existing text view. `bpf` itself cannot be
 replaced. Private members are republished through their holders. Versions
 have no cgroup or object attachment. Alternative sets within one rule may

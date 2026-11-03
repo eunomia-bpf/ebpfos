@@ -158,8 +158,8 @@ static unsigned task_context_check(const char *path,const char *directory,btf *n
   int unsafe=rt_kernel_rule_link(rule,&escaped,1,0);
   check("private_member_gets_no_task_context",unsafe<0&&errno==EOPNOTSUPP);if(unsafe>=0)close(unsafe);
   bpf_kernel_rule_version version{};version.function_count=1;
-  version.function_btf_ids=reinterpret_cast<unsigned long>(&target);
-  version.function_prog_fds=reinterpret_cast<unsigned long>(&fd);
+  version.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+  version.function_btf_ids=reinterpret_cast<unsigned long>(members);
   long before=syscall(SYS_getpgid,0);
   int link=rt_kernel_rule_link(rule,&version,1,0);check("task_context_bound",link>=0);
   if(link>=0) {

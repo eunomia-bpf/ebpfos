@@ -90,9 +90,10 @@ static void context_checks(struct btf *base, struct btf *types, int btf,
                             "/output/process-query-verifier.log");
  int body = rt_native_program_load(btf, btf__find_by_name_kind(types, "l6_task_canary", BTF_KIND_FUNC), "ctx_syscall");
  check("context_syscall_body", body >= 0, 1);
+ struct bpf_kernel_rule_function target = {.btf_id = syscall_id, .prog_fd = body};
  struct bpf_kernel_rule_version version = *operations;
- version.function_count = 1;version.function_btf_ids = (uintptr_t)&syscall_id;
- version.function_prog_fds = (uintptr_t)&body;
+ version.function_count = 1;version.function_flags = BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+ version.function_btf_ids = (uintptr_t)&target;
  int link = rt_kernel_rule_link(program, &version, 1, 0);
  check("context_subtree_rule", link >= 0, 1);
  check("context_subtree_peer", syscall(SYS_getpgid, 0), native);

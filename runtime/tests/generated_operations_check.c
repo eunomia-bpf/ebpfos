@@ -771,9 +771,9 @@ int main(int argc,char **argv) {
     .function_btf_ids=(uintptr_t)ids[m],.function_prog_fds=(uintptr_t)programs};
    errno=0;int unscoped=rt_cgroup_rule_create(groups[m],&legacy,1,NULL,0);
    check("legacy_does_not_guess_module",unscoped<0&&errno==EINVAL);
-   uint32_t root_id=root_targets[m].btf_id,root_fd=roots[m];
    struct bpf_kernel_rule_version original_root={.function_count=1,
-    .function_btf_ids=(uintptr_t)&root_id,.function_prog_fds=(uintptr_t)&root_fd};
+    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
+    .function_btf_ids=(uintptr_t)&root_targets[m]};
    int legacy_link=rt_cgroup_rule_create(groups[m],&original_root,1,NULL,0);
    check("legacy_vmlinux_root",legacy_link>=0);
    check("legacy_root_detach",!bpf_link_detach(legacy_link));close(legacy_link);

@@ -241,9 +241,10 @@ int main(void)
  check("syscall_source",syscall_source>0,1);uint32_t syscall_id=syscall_source;
  int task_program=rt_native_program_load(btf,btf__find_by_name_kind(types,"l6_task_canary",BTF_KIND_FUNC),"l6_syscall");
  check("syscall_version",task_program>=0,1);
+ struct bpf_kernel_rule_function task_target={.btf_id=syscall_id,.prog_fd=task_program};
  struct bpf_kernel_rule_version task_version=version;
- task_version.function_count=1;task_version.function_btf_ids=(uintptr_t)&syscall_id;
- task_version.function_prog_fds=(uintptr_t)&task_program;
+ task_version.function_count=1;task_version.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+ task_version.function_btf_ids=(uintptr_t)&task_target;
  long native_group=syscall(SYS_getpgid,0);
  link=rt_kernel_rule_link(cg_rule,&task_version,1, 0);check("task_rule_create",link>=0,1);
  epoch=link_info(link).kernel_rule.epoch;
@@ -254,8 +255,9 @@ int main(void)
  check("task_overlap_preserves_epoch",link_info(link).kernel_rule.epoch,epoch);
  int control_source=btf__find_by_name_kind(base,"__x64_sys_bpf",BTF_KIND_FUNC);
  check("task_control_source",control_source>0,1);uint32_t control_id=control_source;
+ struct bpf_kernel_rule_function control_target=task_target;control_target.btf_id=control_id;
  struct bpf_kernel_rule_version control_version=task_version;
- control_version.operations_count=0;control_version.function_btf_ids=(uintptr_t)&control_id;
+ control_version.operations_count=0;control_version.function_btf_ids=(uintptr_t)&control_target;
  check("task_control_replacement_refused",rt_kernel_rule_link(cg_rule,&control_version,1, 0),-1);
  check("task_control_replacement_errno",errno,EBUSY);
  check("task_peer_native",syscall(SYS_getpgid,0),native_group);
@@ -312,8 +314,9 @@ int main(void)
  int other_source=btf__find_by_name_kind(base,"__x64_sys_getsid",BTF_KIND_FUNC);
  check("task_disjoint_source",other_source>0,1);uint32_t other_syscall_id=other_source;
  long native_session=syscall(SYS_getsid,0);
+ struct bpf_kernel_rule_function other_target=task_target;other_target.btf_id=other_syscall_id;
  struct bpf_kernel_rule_version other_task_version=task_version;
- other_task_version.operations_count=0;other_task_version.function_btf_ids=(uintptr_t)&other_syscall_id;
+ other_task_version.operations_count=0;other_task_version.function_btf_ids=(uintptr_t)&other_target;
  int other_task_link=rt_kernel_rule_link(cg_rule,&other_task_version,1, 0);
  check("task_disjoint_rule",other_task_link>=0,1);
  check("task_disjoint_syscall",syscall(SYS_getsid,0),100001);
