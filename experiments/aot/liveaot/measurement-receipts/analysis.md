@@ -41,3 +41,23 @@ metric definitions, denominator and the six reported metrics are unchanged.
 
 Conclusion: the existing measurement path preserves honest unknowns and
 per-definition causes. Full real AOT transaction qualification remains pending.
+
+## Compiler-confirmed init lifetime
+
+The additional real KVM receipts under
+`results/live-scope/current-rungs/packed-tiers-qualified/` carry the existing
+compiler-derived `retired_init_text` reason alongside each loaded init copy.
+The scope lane ran the same three KVM tier cases (37.34 seconds); this
+measurement step replays those receipts without a new guest.
+
+A source definition whose every copy is positively loaded and compiler-confirmed
+retired init text has known live value zero and cause `retired_init_text`.
+For mixed init and resident copies, only the resident copies must publish and
+restore; all program loads remain required. A missing load/program ID or an
+ordinary null publication remains unknown. Existing controls cover mixed
+copies and missing-load cases, while the actual reason-bearing receipts
+qualify the all-init case. All 19 existing measurement controls pass.
+
+This lifetime evidence does not make a failed atomic transaction or a failed
+workload acceptable. The current full AOT transaction and workload qualification
+remain required before publishing a whole-image live-replaceable number.

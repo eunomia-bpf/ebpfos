@@ -25,7 +25,10 @@ the live-replaceable count stays unknown. A missing running definition in a
 partial transaction also stays unknown, so a passing selected component cannot
 produce a whole-image total. The per-definition `live_cause` keeps missing
 copy/load/publication evidence separate from observed unpublished or unrestored
-copies. Failed atomic transactions record their publication and restoration
+copies. Positively loaded copies marked `retired_init_text` by the compiler
+are omitted from resident replacement requirements; a definition with only
+retired init copies has live value zero with that cause. Failed atomic
+transactions record their publication and restoration
 errors without treating every loaded function as intrinsically unreplaceable.
 The live command's exit failure does not hide the individual arm receipts; an
 AOT failure and a complete runtime result are reported independently. The command calls the shared AOT

@@ -319,11 +319,15 @@ def publication_outcome(row):
     copies = row.get('copies', [])
     published = bool(copies)
     restored = bool(copies)
+    retired = 0
     if not copies:
         causes.append('missing_required_copy_records')
     for copy in copies:
         load = copy.get('load')
         publication = (load or {}).get('publication')
+        if copy.get('reason') == 'retired_init_text' and load and load.get('program_id'):
+            retired += 1
+            continue
         cause = ''
         if not load:
             cause = copy.get('reason') or 'missing_load_record'
@@ -345,6 +349,8 @@ def publication_outcome(row):
         elif not publication.get('restored'):
             restored = False
             causes.append('restoration_not_completed')
+    if retired and retired == len(copies):
+        return False, dict(value=0, cause='retired_init_text')
     return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes)))
 
 
@@ -744,7 +750,8 @@ def measure(config, output, raw, *, completed=None, resume=False):
             for name in {name for cycle in runtime_publications for name in cycle}:
                 outcomes = [cycle.get(name, dict(value='', cause='missing_cycle_transaction_receipt'))
                             for cycle in runtime_publications]
-                runtime_live[name] = dict(value=1 if all(row['value'] == 1 for row in outcomes) else '',
+                runtime_live[name] = dict(value=1 if all(row['value'] == 1 for row in outcomes) else
+                    0 if all(row['value'] == 0 for row in outcomes) else '',
                     cause=';'.join(dict.fromkeys(row['cause'] for row in outcomes if row['cause'])))
             runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config),
                                 booted=runtime_status == 'passed', live=runtime_live))

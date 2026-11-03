@@ -235,6 +235,18 @@ class Measurement(unittest.TestCase):
             receipt['functions'][0]['copies']=[dict(load=dict(load,publication=None))]
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_publication_record')})
+            retired=dict(reason='retired_init_text',load=dict(load,publication=None))
+            mixed=dict(function='f',copies=[retired,dict(load=load)])
+            self.assertEqual(measure.publication_outcome(mixed),(True,dict(value=1,cause='')))
+            mixed['copies']=[retired]
+            self.assertEqual(measure.publication_outcome(mixed),(False,dict(value=0,cause='retired_init_text')))
+            missing_init=dict(reason='retired_init_text',load=dict(load,program_id=0,publication=None))
+            mixed['copies']=[retired,missing_init]
+            self.assertEqual(measure.publication_outcome(mixed),
+                             (False,dict(value='',cause='missing_loaded_program_id')))
+            mixed['copies']=[retired,dict(load=dict(load,publication=None))]
+            self.assertEqual(measure.publication_outcome(mixed),
+                             (False,dict(value='',cause='missing_publication_record')))
             receipt.update(returncode=-2,publication_error=-2,restoration_error=0)
             put('live/aot-view/run/transaction.json.gz',receipt)
             with self.assertRaisesRegex(RuntimeError,'publication_error=-2, restoration_error=0'):
