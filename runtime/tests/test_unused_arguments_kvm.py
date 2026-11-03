@@ -96,3 +96,72 @@ def test_unused_argument_attachments(request,unused_objects):
     assert [r['verdict']for r in rows]==['accepted','rejected','rejected','accepted']
     assert 'R1 !read_ok'in read('attach-2.verifier')
     assert 'has no input contract'in read('attach-3.verifier')
+
+
+@pytest.mark.guest
+def test_native_opaque_arguments(request,tmp_path):
+    """An opaque C address grants no byte extent, even after a NULL check."""
+    from tests.toolchain import build
+    from tools.aot.frames import frames
+    codegen=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    if not codegen:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
+    image=request.config.getoption('--kernel-image')
+    output=request.config.getoption('--guest-results')
+    library=libbpf();packager=build('../aot/census_unit.cpp')
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+              '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi')]
+    exporter=tmp_path/'exporter'
+    subprocess.run(['cc','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+                    *includes,ROOT/'runtime/aot/image_export.c',ROOT/'runtime/link/entry_bpf.c',
+                    library,'-lelf','-lz','-lzstd','-o',exporter],check=True)
+    source=tmp_path/'opaque.c'
+    source.write_text('''struct file;
+volatile unsigned long observed;
+#if CASE == 3
+void fput(struct file *p) { observed = p != 0; }
+#else
+void bpf_map_area_free(void *p) {
+#if CASE == 0
+ observed = p != 0;
+#elif CASE == 1
+ if(p) observed = *(volatile unsigned char *)p;
+#else
+ if(p) *(volatile unsigned char *)p = 17;
+#endif
+}
+#endif
+''')
+    files={'exporter':exporter};launch=''
+    for case in range(4):
+        bc=tmp_path/f'opaque-{case}.bc';load=tmp_path/f'load-{case}.bc';obj=tmp_path/f'opaque-{case}.o'
+        subprocess.run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',
+                        '-emit-llvm','-c',source,'-o',bc],check=True)
+        name='fput'if case==3 else'bpf_map_area_free'
+        subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],check=True)
+        subprocess.run([codegen,'-mtriple=bpf','-mcpu=v4','-filetype=obj','-stack-size-section',load,'-o',obj],check=True)
+        frame=tmp_path/f'opaque-{case}.frames'
+        frame.write_text(''.join(f'{name}\t{size}\n'for name,size in frames(obj).items()))
+        files[obj.name]=obj;files[frame.name]=frame
+        table=tmp_path/f'opaque-{case}.tsv'
+        table.write_text(f'/{obj.name}\t{name}\t{name}\tauto\t/{frame.name}\n')
+        files[table.name]=table
+        launch+=f'/exporter /{table.name} /output/export-{case} > /output/stdout-{case} 2> /output/stderr-{case}\necho $? > /output/rc-{case}\n'
+    arms={'candidate':image}
+    baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
+    if baseline:arms['baseline']=Path(baseline)
+    for arm,kernel in arms.items():
+        guest(tmp_path/arm,output,kernel,files,
+              launch,
+              'native-opaque-'+arm,memory_mib=2048,timeout_seconds=180,retire_staging=True)
+        raw=output/('native-opaque-'+arm)
+        def read(name):return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+        rows=[]
+        for case in range(4):
+            assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')
+            rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
+        assert len(rows)==4,rows
+        assert [r['tier']for r in rows]==(['verified','trusted','trusted','verified']if arm=='candidate'else['trusted']*4),rows
+        assert all(r['load_error']=='0'for r in rows),rows
+        if arm=='candidate':
+            assert all('size cannot be determined'not in r['rejection']for r in rows)
+            assert all('invalid access to memory' in rows[i]['rejection']for i in [1,2]),rows

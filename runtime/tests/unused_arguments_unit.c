@@ -25,6 +25,8 @@ struct bpf_insn_aux_data {uint16_t live_regs_before;};
 struct bpf_verifier_env {struct bpf_prog *prog;struct bpf_insn_aux_data *insn_aux_data;};
 #define btf_type_by_id btf__type_by_id
 #define btf_type_is_type_tag btf_is_type_tag
+#define btf_type_is_void btf_is_void
+#define btf_type_is_fwd btf_is_fwd
 #include "unused_functions.h"
 int main(void) {
  struct btf *btf=btf__new_empty();assert(btf);
@@ -75,5 +77,14 @@ int main(void) {
  functions[1].verified=true;
  assert(btf_global_pointer_arg_unused(&prog,1,&sub,NULL,p,0));
  assert(!btf_global_pointer_arg_unused(&prog,1,&sub,NULL,p,1));
+ int opaque=btf__add_fwd(btf,"opaque",BTF_FWD_STRUCT);
+ sub.native_frame=true;
+ assert(btf_native_opaque_arg(&sub,btf__type_by_id(btf,0)));
+ assert(btf_native_opaque_arg(&sub,btf__type_by_id(btf,opaque)));
+ assert(!btf_native_opaque_arg(&sub,btf__type_by_id(btf,integer)));
+ assert(!btf_native_opaque_arg(&sub,p));
+ sub.native_frame=false;
+ assert(!btf_native_opaque_arg(&sub,btf__type_by_id(btf,0)));
+ assert(!btf_native_opaque_arg(&sub,btf__type_by_id(btf,opaque)));
  btf__free(btf);return 0;
 }

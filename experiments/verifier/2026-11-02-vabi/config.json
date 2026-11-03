@@ -1,0 +1,75 @@
+{
+  "observed_utc": "2026-11-03",
+  "source_cohort": "passing Native49/AOT51; fixed lexicographic prefixes",
+  "source_IR": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "source_compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+  "canonical_rows": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "owned_inputs": "/workspaces/vabi-inputs",
+  "opaque_selection": "/workspaces/vabi-inputs/selection.json",
+  "variadic_selection": "/workspaces/vabi-inputs/variadic-selection.json",
+  "opaque_before_image": "/workspaces/vabi-inputs/paired-before.bzImage",
+  "after_image": "/workspaces/vabi-inputs/after.bzImage",
+  "variadic_before_image": "/workspaces/vabi-inputs/before.bzImage",
+  "before_BTF": "/workspaces/vabi-inputs/before.vmlinux",
+  "source_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "export_driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "opaque_plan": "/workspaces/vabi-inputs/final-prepared/export/files.json",
+  "variadic_plan": "/workspaces/vabi-inputs/variadic-prepared/export/files.json",
+  "raw": "results/vabi-2026-11-02",
+  "guest_memory_mib": 2048,
+  "jobs": 2,
+  "summary": {
+    "opaque32": {
+      "before": {
+        "tiers": {
+          "trusted": 32
+        },
+        "classes": {
+          "btf_prototype": 32
+        }
+      },
+      "after": {
+        "tiers": {
+          "trusted": 32
+        },
+        "classes": {
+          "native_call_contract": 24,
+          "pointer_provenance": 6,
+          "loop_bound": 1,
+          "memory_bounds": 1
+        }
+      }
+    },
+    "variadic16": {
+      "before": {
+        "tiers": {
+          "trusted": 16
+        },
+        "classes": {
+          "native_call_contract": 11,
+          "native_sequence": 2,
+          "pointer_provenance": 3
+        }
+      },
+      "after": {
+        "tiers": {
+          "trusted": 16
+        },
+        "classes": {
+          "native_call_contract": 11,
+          "native_sequence": 2,
+          "pointer_provenance": 3
+        }
+      }
+    }
+  },
+  "shared_parser_note": "Two variadic16 logs have an optional tracing-ABI refusal before a literal terminal native-sequence rejection; results retain parser_class and actual terminal class separately.",
+  "kernel_fix_commit": "65ac744976216fe3eeb7224abdc067381736ad4b",
+  "whole_image_measurement_run": false,
+  "validation": {
+    "unit": "6 passed",
+    "paired_KVM": "1 passed; 8 loads",
+    "opaque_class": "32 complete root loads per arm",
+    "variadic_class": "16 complete root loads per arm"
+  }
+}
