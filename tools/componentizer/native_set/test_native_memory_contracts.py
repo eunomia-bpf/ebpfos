@@ -172,6 +172,7 @@ def test_scalar_fragment_read_contract(tmp_path):
         assert result.returncode == 0, result.stdout + result.stderr
         return result.stdout
 
+    assert json.loads(run(reader,'graph-cache'))['graph_cache_pairs'] > 0
     source = tmp_path / 'fragments.c'
     source.write_text('''struct fragment_opaque { unsigned long value; };
 struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) fragment_inner { unsigned long first, second; };
@@ -326,3 +327,56 @@ int main(void){return 0;}
     run(encoder,stripped,raw_def,tmp_path/'definition-wrong.btf','--retained-storage','--source-storage='+str(wrong))
     run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-wrong.btf'),stripped,tmp_path/'definition-wrong-image')
     assert 'ready'not in {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-wrong-image'))}
+
+    # Missing native DWARF locations retain exact Native-IR encoding evidence.
+    encoded_source=Path(__file__).with_name('encoded_value_fixture.c')
+    encoded_native=tmp_path/'encoded-native';encoded_plain=tmp_path/'encoded-plain'
+    encoded_ir=tmp_path/'encoded.ll';encoded_vocab=tmp_path/'encoded-vocabulary.btf'
+    run('clang-18','-O2','-g','-DENCODED_EXECUTABLE','-no-pie',encoded_source,'-o',encoded_native)
+    run('llvm-objcopy-18','--strip-debug',encoded_native,encoded_plain)
+    run('clang-18','-O2','-g','-S','-emit-llvm',encoded_source,'-o',encoded_ir)
+    encoded_text=encoded_ir.read_text()
+    for name in ['ordinary','inverse','offset','negative','wide']:
+        encoded_text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
+                            r'\1 linkageName: "'+name+'",',encoded_text)
+    encoded_ir.write_text(encoded_text)
+    run(reader,'vocabulary',encoded_plain,'source-definitions',encoded_vocab)
+    encoded_btf=tmp_path/'encoded.btf';encoded_image=tmp_path/'encoded-image'
+    run(encoder,encoded_plain,encoded_vocab,encoded_btf,'--retained-storage','--source-storage='+str(encoded_ir))
+    run('llvm-objcopy-18','--add-section=.BTF='+str(encoded_btf),encoded_plain,encoded_image)
+    described=json.loads(run(reader,'read',encoded_image))
+    assert len(described)==5 and all(r['encoded_contracts']==1 and r['bytes']==1 for r in described)
+    encoded_bound=tmp_path/'encoded-bound.bc'
+    bindings=json.loads(run(binder,encoded_ir,encoded_image,encoded_bound,'--require-bound'))
+    assert sum(bool(r.get('encoded_value')) for r in bindings)==5,bindings
+    wider=tmp_path/'encoded-uncomposed.ll'
+    wide_text=re.sub(r'(@ordinary = [^\n]*global )i1 false',r'\1i8 0',encoded_text)
+    loaded=re.search(r'(%[0-9]+) = load i1, ptr @ordinary',wide_text);assert loaded
+    wide_text=wide_text.replace('load i1, ptr @ordinary','load i8, ptr @ordinary')
+    wide_text=wide_text.replace('zext i1 '+loaded[1]+' to i32','zext i8 '+loaded[1]+' to i32')
+    wide_text=wide_text.replace('store i1 false, ptr @ordinary','store i8 0, ptr @ordinary')
+    wide_text=wide_text.replace('store i1 true, ptr @ordinary','store i8 1, ptr @ordinary')
+    wider.write_text(wide_text)
+    rows=json.loads(run(binder,wider,encoded_image,tmp_path/'encoded-uncomposed-bound.bc'))
+    assert not any(r.get('symbol')=='ordinary'and r.get('encoded_value')for r in rows),rows
+    # Every part of the native value/declaration witness must match. Extra
+    # contracts, wider physical source users and escaped cells still refuse.
+    variants={
+        'value':encoded_text.replace('DW_OP_constu, 10','DW_OP_constu, 11'),
+        'identity':encoded_text.replace('encoded_value_fixture.c','different_source.c'),
+        'escape':encoded_text.replace('define dso_local void @encoded_first',
+            'declare void @escape(ptr)\ndefine dso_local void @encoded_first').replace(
+            'store i1 false, ptr @ordinary','call void @escape(ptr @ordinary)\n  store i1 false, ptr @ordinary'),
+    }
+    for label,value in variants.items():
+        assert value!=encoded_text,label
+        changed=tmp_path/('encoded-'+label+'.ll');changed.write_text(value)
+        rows=json.loads(run(binder,changed,encoded_image,tmp_path/('encoded-'+label+'.bc')))
+        refused={r.get('symbol')for r in rows if r.get('status')!='typed kernel symbol'}
+        assert {'value':'offset','identity':'ordinary','escape':'ordinary'}[label] in refused,rows
+    for where in ['var','wrapper','physical']:
+        tagged=tmp_path/('encoded-tag-'+where+'.btf');image=tagged.with_suffix('.image')
+        run(reader,'contract',encoded_image,tagged,where)
+        run('llvm-objcopy-18','--update-section=.BTF='+str(tagged),encoded_image,image)
+        rows=json.loads(run(binder,encoded_ir,image,tmp_path/('encoded-tag-'+where+'.bc')))
+        assert not any(r.get('symbol')=='ordinary'and r.get('status')=='typed kernel symbol'for r in rows),rows

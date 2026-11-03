@@ -102,23 +102,61 @@ public:
         else {source.clear();return;}
     } else sourceGlobalDebug(global,source);
   }
+  // The Native IR producer records the complete declaration/value witness,
+  // not a permission bit. A source user must reproduce every field exactly.
+  static std::optional<std::string> sourceContract(llvm::StringRef symbol,
+      llvm::ArrayRef<llvm::DIGlobalVariableExpression *> source) {
+    using namespace llvm;
+    auto key=SourceStaticVariables::sourceKey(source,true,symbol,true);if(!key)return {};
+    std::optional<std::string> result;
+    for(auto *description:source) {
+      auto *variable=description->getVariable();
+      auto *logical=dyn_cast_or_null<DIBasicType>(variable->getType());
+      if(!logical || !variable->getAnnotations().empty() || !variable->isDefinition() ||
+          (logical->getSizeInBits()!=8 && logical->getSizeInBits()!=16 &&
+           logical->getSizeInBits()!=32 && logical->getSizeInBits()!=64) ||
+          (logical->getEncoding()!=dwarf::DW_ATE_signed && logical->getEncoding()!=dwarf::DW_ATE_unsigned &&
+           logical->getEncoding()!=dwarf::DW_ATE_signed_char && logical->getEncoding()!=dwarf::DW_ATE_unsigned_char))return {};
+      std::vector<StorageValueOperation> operations;
+      for(auto op:description->getExpression()->expr_ops())
+        operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+      auto expression=scalarStorageExpression(operations);
+      if(!expression || expression->bytes!=1 || !expression->factor)return {};
+      std::string value="ebpfos.storage.encoded_source:";
+      auto append=[&](StringRef field){value+=std::to_string(field.size())+":"+field.str();};
+      append(std::get<0>(*key));append(std::to_string(std::get<1>(*key)));
+      append(std::get<2>(*key));append(std::get<3>(*key));
+      append(logical->getName());append(std::to_string(logical->getSizeInBits()));
+      append(std::to_string(logical->getEncoding()));
+      append(std::to_string(expression->factor));append(std::to_string(expression->constant));
+      if(result && *result!=value)return {};
+      result=std::move(value);
+    }
+    return result;
+  }
   bool matchesDeclaration(llvm::GlobalVariable &global,llvm::StringRef symbol,
       ImageTypes &types,unsigned variable,unsigned value,
       llvm::ArrayRef<llvm::DIGlobalVariableExpression *> source) {
     using namespace llvm;
     auto tags=types.image.storageDeclTags.find(variable);
-    if(tags==types.image.storageDeclTags.end() || tags->second.size()!=1 ||
-        std::get<0>(*tags->second.begin()) || std::get<1>(*tags->second.begin())!=-1 ||
-        std::get<2>(*tags->second.begin())!="ebpfos.storage.encoded_value")return false;
+    if(tags==types.image.storageDeclTags.end())return false;
+    bool encoded=false;std::optional<std::string> retained;
+    for(auto &[flags,index,name]:tags->second) {
+      if(flags || index!=-1)return false;
+      if(name=="ebpfos.storage.encoded_value")encoded=true;
+      else if(StringRef(name).starts_with("ebpfos.storage.encoded_source:") && !retained)retained=name;
+      else return false;
+    }
+    if(!encoded)return false;
     auto *physical=types.image.type(value);
     if(types.declarationTags.count(types.image.type(variable)->type) ||
         !physical || !btf_is_int(physical) || btf_int_offset(physical) ||
         (btf_int_encoding(physical)&~BTF_INT_CHAR) ||
         btf_int_bits(physical)!=physical->size*8 || types.declarationTags.count(value))return false;
-    auto key=SourceStaticVariables::sourceKey(source,true,symbol);if(!key)return false;
+    auto key=SourceStaticVariables::sourceKey(source,true,symbol,bool(retained));if(!key)return false;
     for(auto &other:global.getParent()->globals())if(&other!=&global) {
       SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceDescriptions(other,descriptions);
-      if(SourceStaticVariables::sourceKey(descriptions,true,symbol)==key)return false;
+      if(SourceStaticVariables::sourceKey(descriptions,true,symbol,bool(retained))==key)return false;
     }
     std::optional<ScalarStorageExpression> expression;
     for(auto *description:source) {
@@ -132,6 +170,11 @@ public:
       expression=parsed;
     }
     if(!expression)return false;
+    if(retained) {
+      auto witness=sourceContract(symbol,source);
+      return witness && *witness==*retained && expression->bytes==1 &&
+          allocations.namedAllocation(symbol,physical->size).has_value();
+    }
     if(!loaded)load(*global.getParent(),*key);
     auto found=descriptions.find(*key);
     if(found==descriptions.end() || conflicts.count(*key))return false;

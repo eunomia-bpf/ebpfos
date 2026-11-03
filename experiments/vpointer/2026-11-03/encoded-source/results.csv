@@ -1,0 +1,40 @@
+function,before_tier,before_class,after_tier,after_class,after_cause
+check_tsc_unstable,trusted,pointer_provenance,verified,,
+is_console_locked,trusted,pointer_provenance,verified,,
+clear_sched_clock_stable,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+clocksource_unbind,trusted,native_call_contract,trusted,native_call_contract,native function clocksource_select_watchdog requires a complete memory contract
+console_flush_on_panic,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+crash_smp_send_stop,trusted,pointer_provenance,trusted,btf_metadata,callx requires a non-NULL trusted BTF function pointer
+ctrl_alt_del,trusted,pointer_provenance,trusted,native_call_contract,native function queue_work_on requires a complete memory contract
+event_trace_enable,trusted,pointer_provenance,trusted,pointer_provenance,R9 invalid mem access 'scalar'
+find_unlink_vmap_area,trusted,pointer_provenance,trusted,pointer_provenance,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+find_vmap_area,trusted,pointer_provenance,trusted,pointer_provenance,"R7 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+find_vmap_area_exceed_addr_lock,trusted,pointer_provenance,trusted,pointer_provenance,"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+force_gpt_fn,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+free_vmap_area_noflush,trusted,field_authority,trusted,field_authority,pointer store: field authority missing for func#0 type=30496 off=0 size=8
+hvc_kick,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+hvc_unthrottle,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+hvc_write,trusted,native_call_contract,trusted,native_call_contract,native function _raw_spin_lock_irqsave requires a complete memory contract
+in_intr,trusted,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+init_tsc_clocksource,trusted,pointer_provenance,trusted,native_call_contract,native function clocksource_unregister requires a complete memory contract
+oops_may_print,trusted,pointer_provenance,verified,,
+pci_create_sysfs_dev_files,trusted,pointer_provenance,trusted,native_call_contract,native function pci_create_resource_files requires a complete memory contract
+pci_enable_acs,trusted,pointer_provenance,trusted,native_call_contract,native function __pci_config_acs requires a complete memory contract
+pci_remove_sysfs_dev_files,trusted,pointer_provenance,trusted,native_call_contract,native function pci_remove_resource_files requires a complete memory contract
+pci_request_acs,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+pci_sysfs_init,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+perf_pmu_free,trusted,pointer_provenance,trusted,pointer_provenance,R3 invalid mem access 'scalar'
+proc_root_init,trusted,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar'
+set_nohugeiomap,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+set_proc_pid_nlink,trusted,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar'
+setup_noreplace_smp,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+trace_printk_start_comm,trusted,pointer_provenance,trusted,native_call_contract,native function tracing_start_sched_switch requires a complete memory contract
+trace_printk_start_stop_comm,trusted,pointer_provenance,trusted,native_call_contract,native function tracing_start_sched_switch requires a complete memory contract
+unsynchronized_tsc,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+vmap_page_range,trusted,pointer_provenance,trusted,native_call_contract,native function vmap_range_noflush requires a complete memory contract
+vmstat_cpu_online,trusted,pointer_provenance,trusted,offset_bounds,"R2 unbounded memory access, make sure to bounds check any such access"
+__initstub__kmod_blk_timeout__433_99_blk_timeout_init7,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+__initstub__kmod_vmstat__470_2231_vmstat_late_init7,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+apic_is_clustered_box,trusted,pointer_provenance,trusted,field_authority,pointer store: field authority missing for func#0 type=73831 off=0 size=1
+blk_add_timer,trusted,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+blk_rq_timeout,trusted,pointer_provenance,verified,,

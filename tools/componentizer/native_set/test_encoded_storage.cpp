@@ -59,6 +59,7 @@ int main(int argc,char **argv) {
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
     if(mode=="values") {
+      btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
       unsigned cookie=btf__add_int(image,"unsigned long long",8,0);
       unsigned prototype=btf__add_func_proto(image,0);btf__add_func_param(image,"cookie",cookie);
       btf__add_func(image,"bpf_throw",BTF_FUNC_GLOBAL,prototype);

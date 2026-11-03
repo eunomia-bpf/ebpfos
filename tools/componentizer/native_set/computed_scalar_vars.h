@@ -15,7 +15,7 @@ namespace ebpfos::native_set {
 // contract must be composed before any source allocation can bind to them.
 inline constexpr const char *encodedStorageContract="ebpfos.storage.encoded_value";
 struct ComputedScalar { StaticAllocation allocation; unsigned type; bool direct=false,encoded=false;
-  unsigned linkage=BTF_VAR_STATIC; std::vector<SourceStorageType> shape; };
+  unsigned linkage=BTF_VAR_STATIC; std::vector<SourceStorageType> shape; std::string encodedSource; };
 inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF &image,
     const StaticDataIdentities &allocations) {
   int fd=open(path,O_RDONLY);if(fd<0)return {};

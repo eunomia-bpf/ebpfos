@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import pytest
@@ -35,9 +36,18 @@ def test_encoded_storage_values(guest_arguments):
     encoder = build('native_set/append_static_vars.cpp')
     run('vocabulary', [reader, 'vocabulary', work / 'native', 'values', work / 'old.btf'])
     run('image', ['llvm-objcopy-18', '--add-section=.BTF=' + str(work / 'old.btf'), work / 'native', work / 'image'])
-    run('encode', [encoder, work / 'image', work / 'old.btf', work / 'native.btf'])
-    run('typed-image', ['llvm-objcopy-18', '--update-section=.BTF=' + str(work / 'native.btf'), work / 'image', work / 'typed-image'])
     run('source', [*flags, '-emit-llvm', '-c', source, '-o', work / 'source.bc'])
+    # Exercise the missing-location route with exact original Native IR,
+    # including the linkage spelling retained by the real whole-image LTO.
+    text = run('native-ir', ['llvm-dis-18', work / 'source.bc', '-o', '-']).stdout.decode()
+    for name in ['ordinary', 'inverse', 'offset', 'negative', 'wide']:
+        text = re.sub(r'(!DIGlobalVariable\(name: "' + name + r'",)(?! linkageName:)',
+                      r'\1 linkageName: "' + name + '",', text)
+    (work / 'native-source.ll').write_text(text)
+    run('drop-locations', ['llvm-objcopy-18', '--strip-debug', work / 'image', work / 'no-locations'])
+    run('encode', [encoder, work / 'no-locations', work / 'old.btf', work / 'native.btf',
+                   '--retained-storage', '--source-storage=' + str(work / 'native-source.ll')])
+    run('typed-image', ['llvm-objcopy-18', '--update-section=.BTF=' + str(work / 'native.btf'), work / 'no-locations', work / 'typed-image'])
     binder = build('native_set/typed_kernel_globals.cpp')
     bindings = json.loads(run('bind', [binder, work / 'source.bc', work / 'typed-image', work / 'bound.bc', '--require-bound']).stdout)
     assert sum(bool(row.get('encoded_value')) for row in bindings) == 5

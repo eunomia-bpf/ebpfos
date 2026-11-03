@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "computed_scalar_vars.h"
+#include "encoded_storage_values.h"
 #include "../btf/btf_object_layout.h"
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/IRReader/IRReader.h"
@@ -62,6 +63,36 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
         (!global.isDeclaration() && !localDefinition && !allocations.externalAllocation(global.getName(),bytes)))continue;
     if(!allocation)continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceGlobalDebug(global,descriptions);
+    // Native LLVM retains the exact one-bit physical allocation and affine
+    // C value expression even when final DWARF drops its location. Preserve
+    // both facts; the importer must compose the same declaration/expression.
+    if(integer && integer->getBitWidth()==1 && !global.isDeclaration())
+      if(auto contract=EncodedStorageValues::sourceContract(global.getName(),descriptions)) {
+        bool logical=true;
+        for(auto *description:descriptions) {
+          auto *variable=description->getVariable();
+          auto name=variable->getLinkageName().empty()?variable->getName():variable->getLinkageName();
+          logical&=name==global.getName() &&
+              (!variable->isLocalToUnit() || !variable->getLinkageName().empty());
+          auto *meaning=variable->getType();bool found=false;
+          for(unsigned id:types.image.find(BTF_KIND_INT,meaning->getName())) {
+            std::set<std::pair<unsigned,DIType *>> seen;
+            found|=types.describes(id,meaning,seen,false,true);
+          }
+          logical&=found;
+        }
+        unsigned cell=0;
+        if(logical)for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+          auto *type=types.image.type(id);
+          if(btf_is_int(type) && type->size==1 && btf_int_bits(type)==8 &&
+              !btf_int_offset(type) && !(btf_int_encoding(type)&~BTF_INT_CHAR) &&
+              !types.declarationTags.count(id)){cell=id;break;}
+        }
+        if(cell) {
+          result.push_back({*allocation,cell,false,true,localDefinition?BTF_VAR_STATIC:BTF_VAR_GLOBAL_ALLOCATED,{},*contract});
+          continue;
+        }
+      }
     SmallVector<DIType *,2> declarations;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();

@@ -16,7 +16,7 @@ using ebpfos::Address;
 #include "../btf/btf_storage_types.h"
 using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false;
-  std::vector<ebpfos::native_set::SourceStorageType> shape; };
+  std::vector<ebpfos::native_set::SourceStorageType> shape; std::string encodedSource; };
 int main(int argc,char **argv) {
   bool freshStorage=argc>=5 && llvm::StringRef(argv[4])=="--fresh-storage";
   bool retainedStorage=argc>=5 && llvm::StringRef(argv[4])=="--retained-storage";
@@ -198,7 +198,7 @@ int main(int argc,char **argv) {
     if(std::any_of(retained[sec].begin(),retained[sec].end(),overlaps) ||
         std::any_of(additions[sec].begin(),additions[sec].end(),overlaps))continue;
     unsigned id=total+cells.size();
-    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,scalar.linkage,scalar.encoded,scalar.shape});
+    cells.push_back({a.name,scalar.type,unsigned(a.bytes),unsigned(a.offset),id,scalar.linkage,scalar.encoded,scalar.shape,scalar.encodedSource});
     additions[sec].push_back({id,unsigned(a.offset),unsigned(a.bytes)});selected.insert(a.name);
     printf("%s\t%u\t%s\t%llu\t%llu\t%u\n",a.name.c_str(),id,a.section.c_str(),
         (unsigned long long)a.offset,(unsigned long long)a.bytes,scalar.type);
@@ -258,6 +258,8 @@ int main(int argc,char **argv) {
   // binding still runs.
   for(auto c:cells)if(c.encoded)
     if(btf__add_decl_tag(out,native_set::encodedStorageContract,c.id,-1)<0)return 5;
+  for(auto &cell:cells)if(!cell.encodedSource.empty())
+    if(btf__add_decl_tag(out,cell.encodedSource.c_str(),cell.id,-1)<0)return 5;
   // Retained VAR schemas already describe compiled users; wrap only new VARs.
   if(native_set::describeGlobalStorageViews(out,retainedStorage?total:1)<0)return 6;
   if(freshStorage && native_set::finalizeBtf(out))return 6;

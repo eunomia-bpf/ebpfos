@@ -1,0 +1,230 @@
+{
+  "mechanism": "exact native LLVM one-bit storage and original C affine value witness retained in native BTF",
+  "native_machine_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "original_native_ir": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "before_compilation": "/workspaces/vpointer-inputs/ir-fragment-class3471/compilation-3471.json",
+  "candidate_compilation": "/workspaces/vpointer-inputs/encoded-source-focus39/compilation-39.json",
+  "native_cells_added": 43,
+  "surveyed_candidate_modules": 39,
+  "modules_referencing_actual_added_cells": 37,
+  "focused_load_receipts": [
+    {
+      "arm": "before",
+      "batch": 0,
+      "roots": [
+        "check_tsc_unstable",
+        "is_console_locked",
+        "clear_sched_clock_stable",
+        "clocksource_unbind",
+        "console_flush_on_panic",
+        "crash_smp_send_stop",
+        "ctrl_alt_del",
+        "event_trace_enable",
+        "find_unlink_vmap_area",
+        "find_vmap_area",
+        "find_vmap_area_exceed_addr_lock",
+        "force_gpt_fn",
+        "free_vmap_area_noflush",
+        "hvc_kick",
+        "hvc_unthrottle",
+        "hvc_write",
+        "in_intr",
+        "init_tsc_clocksource",
+        "oops_may_print",
+        "pci_create_sysfs_dev_files",
+        "pci_enable_acs",
+        "pci_remove_sysfs_dev_files",
+        "pci_request_acs",
+        "pci_sysfs_init",
+        "perf_pmu_free",
+        "proc_root_init",
+        "set_nohugeiomap",
+        "set_proc_pid_nlink",
+        "setup_noreplace_smp",
+        "trace_printk_start_comm",
+        "trace_printk_start_stop_comm",
+        "unsynchronized_tsc",
+        "vmap_page_range",
+        "vmstat_cpu_online",
+        "__initstub__kmod_blk_timeout__433_99_blk_timeout_init7",
+        "__initstub__kmod_vmstat__470_2231_vmstat_late_init7",
+        "apic_is_clustered_box",
+        "blk_add_timer",
+        "blk_rq_timeout"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/encoded-source-focus39-before-000",
+      "output": "/workspaces/vpointer-inputs/encoded-source-focus39/encoded-source-focus39-before-000-export",
+      "verified": 0,
+      "trusted": 39,
+      "native": 0
+    },
+    {
+      "arm": "after",
+      "batch": 0,
+      "roots": [
+        "check_tsc_unstable",
+        "is_console_locked",
+        "clear_sched_clock_stable",
+        "clocksource_unbind",
+        "console_flush_on_panic",
+        "crash_smp_send_stop",
+        "ctrl_alt_del",
+        "event_trace_enable",
+        "find_unlink_vmap_area",
+        "find_vmap_area",
+        "find_vmap_area_exceed_addr_lock",
+        "force_gpt_fn",
+        "free_vmap_area_noflush",
+        "hvc_kick",
+        "hvc_unthrottle",
+        "hvc_write",
+        "in_intr",
+        "init_tsc_clocksource",
+        "oops_may_print",
+        "pci_create_sysfs_dev_files",
+        "pci_enable_acs",
+        "pci_remove_sysfs_dev_files",
+        "pci_request_acs",
+        "pci_sysfs_init",
+        "perf_pmu_free",
+        "proc_root_init",
+        "set_nohugeiomap",
+        "set_proc_pid_nlink",
+        "setup_noreplace_smp",
+        "trace_printk_start_comm",
+        "trace_printk_start_stop_comm",
+        "unsynchronized_tsc",
+        "vmap_page_range",
+        "vmstat_cpu_online",
+        "__initstub__kmod_blk_timeout__433_99_blk_timeout_init7",
+        "__initstub__kmod_vmstat__470_2231_vmstat_late_init7",
+        "apic_is_clustered_box",
+        "blk_add_timer",
+        "blk_rq_timeout"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/encoded-source-focus39-after-000",
+      "output": "/workspaces/vpointer-inputs/encoded-source-focus39/encoded-source-focus39-after-000-export",
+      "verified": 4,
+      "trusted": 35,
+      "native": 0
+    }
+  ],
+  "focused_summary": {
+    "gained": [
+      "check_tsc_unstable",
+      "is_console_locked",
+      "oops_may_print",
+      "blk_rq_timeout"
+    ],
+    "before": {
+      "pointer_provenance": 36,
+      "native_call_contract": 2,
+      "field_authority": 1
+    },
+    "after": {
+      "": 4,
+      "field_authority": 14,
+      "native_call_contract": 10,
+      "btf_metadata": 1,
+      "pointer_provenance": 9,
+      "offset_bounds": 1
+    }
+  },
+  "native_type_check": {
+    "datasec_rebased": 0,
+    "lost_or_changed_non_datasec_types": 0,
+    "retained_types": 73701
+  },
+  "producer": "/workspaces/vpointer-inputs/encoded-source/append",
+  "producer_arguments": [
+    "native image",
+    "/workspaces/vpointer-inputs/encoded-source/retained.btf",
+    "output",
+    "--retained-storage",
+    "--source-storage=/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc"
+  ],
+  "consumer_sdk": "/workspaces/vpointer-inputs/encoded-source/globals.ii",
+  "unit_results": [
+    "/workspaces/vpointer-inputs/encoded-source/unit-final5.log"
+  ],
+  "whole_image_measurement": false,
+  "cleanup_receipts": [
+    "/workspaces/vpointer-inputs/cleanup-encoded-step.json",
+    "/workspaces/vpointer-inputs/encoded-source/diagnostic-cleanup.json",
+    "/workspaces/vpointer-inputs/encoded-source/failed-setup-cleanup.json",
+    "/workspaces/vpointer-inputs/encoded-source/completed-link-cleanup.json"
+  ],
+  "kvm_test_log": "/workspaces/vpointer-inputs/encoded-source/guest-test-final.log",
+  "kvm_execution_raw": "results/vpointer-2026-11-03/encoded-values-execution/encoded-values",
+  "execution": {
+    "comparisons": 4096,
+    "errors": 0,
+    "tier": "ordinary"
+  },
+  "whole_class": {
+    "summary": {
+      "before": {
+        "tiers": {
+          "verified": 133,
+          "trusted": 3338
+        },
+        "rejections": {
+          "return_abi": 18,
+          "pointer_provenance": 2063,
+          "field_authority": 289,
+          "native_call_contract": 399,
+          "memory_write_authority": 89,
+          "memory_bounds": 51,
+          "no_diagnostic": 16,
+          "btf_metadata": 335,
+          "offset_bounds": 57,
+          "no_diagnostic_store": 10,
+          "loop_bound": 7,
+          "other": 2,
+          "pointer_member_access": 1,
+          "program_context": 1
+        }
+      },
+      "after": {
+        "tiers": {
+          "verified": 137,
+          "trusted": 3334
+        },
+        "rejections": {
+          "return_abi": 18,
+          "pointer_provenance": 2036,
+          "field_authority": 302,
+          "native_call_contract": 407,
+          "memory_write_authority": 89,
+          "memory_bounds": 51,
+          "no_diagnostic": 16,
+          "btf_metadata": 336,
+          "offset_bounds": 58,
+          "no_diagnostic_store": 10,
+          "loop_bound": 7,
+          "other": 2,
+          "pointer_member_access": 1,
+          "program_context": 1
+        }
+      }
+    },
+    "deltas": {
+      "before__after": {
+        "new_verified": [
+          "check_tsc_unstable",
+          "is_console_locked",
+          "oops_may_print",
+          "blk_rq_timeout"
+        ],
+        "lost_verified": []
+      }
+    },
+    "compiler_reuse": {
+      "no reference to new storage; retained schemas and binder behavior unchanged": 3432,
+      "compiled changed module": 37,
+      "identical original module": 2
+    },
+    "executable_sections_equal": 3449
+  },
+  "reclaimed_allocated_bytes": 1051389952
+}
