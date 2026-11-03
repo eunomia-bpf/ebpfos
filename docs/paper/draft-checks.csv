@@ -1,0 +1,10 @@
+check,status,evidence,limit
+storyline,pass,main.tex and section inputs,working draft with milestone TODOs
+coverage_sources,pass,numbers.tex canonical committed CSVs,no new census
+raw_boot_comparisons,pass,existing rung1 and rung2 boot comparison records,finite runs on retained captures
+formal_scope,partial,model.tex and formal/mapping.md,native correspondence remains open
+references,pass,references.bib primary-source annotations,partial primary readings
+workspace_build,pass,Makefile with existing Tectonic,typesetting and bibliography-rerun warnings retained
+pdf_review,pass,all nine pages rendered after final rebuild,first two pages and formal page checked at full size
+usecases,pending,evaluation.tex UC1 and UC2,no published experimental reports
+clean_source_reproduction,pending,retained cohort recipes,shared drafts in source captures
