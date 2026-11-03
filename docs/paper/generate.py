@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""Author-support figures/tables from pinned committed records; no experiments."""
+import csv
+import io
+import json
+import re
+import statistics
+import subprocess
+import textwrap
+from pathlib import Path
+
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).with_name('figures')
+SNAPSHOT = 'ac191b6b54f2a4c124c7a49f73415146b20ae9ea'
+MINIMAL = '5e5f4d082562f5e44739e3fec47c65e6b1e66455'
+NETWORK = '9c095139d4a1cb008ce951779da48d75d66cb21d'
+PERF = '6887b1da5c612702ccbfd6721894b70385de0711'
+APPS = '6fb1370c62c1e4b4ad8e376c982103802436f0bb'
+EXTENDED = '1661a86f6ae5f3a6f5b739d0cd04da260f900594'
+NETPERF = '03f8ee2539cbe1494a3d5b5013b13c896fbd8532'
+FORMAL = '79e6557723b7e0907d94d03063bd001dc7b78d22'
+UC1 = '434615cd48fbe50ec8697253f8d9889e3b28e760'
+UC2 = 'f650ac7cda54c443589b99f07745227da734f016'
+SOURCES = set()
+plt.rcParams.update({'font.size': 10, 'svg.fonttype': 'none',
+                     'svg.hashsalt': 'paper-author-support'})
+
+
+def committed(revision, path):
+    SOURCES.add((revision, path))
+    return subprocess.check_output(['git', 'show', f'{revision}:{path}'],
+                                   cwd=ROOT, text=True)
+
+
+def records(revision, path):
+    return list(csv.DictReader(io.StringIO(committed(revision, path))))
+
+
+def write_csv(name, rows):
+    fields = list(dict.fromkeys(k for row in rows for k in row))
+    with (OUT / (name + '.csv')).open('w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def tex(value):
+    return str(value).translate(str.maketrans({
+        '\\': r'\textbackslash{}', '&': r'\&', '%': r'\%', '$': r'\$',
+        '#': r'\#', '_': r'\_', '{': r'\{', '}': r'\}',
+        '~': r'\textasciitilde{}', '^': r'\textasciicircum{}'}))
+
+
+def write_table(name, rows, columns, specification=None):
+    lines = ['% Generated author-support data table; not manuscript prose.',
+             '% Required packages: booktabs, longtable.',
+             r'\providecommand{\todo}[1]{\textbf{TODO: #1}}',
+             r'\begin{longtable}{' + (specification or 'l' * len(columns)) + '}',
+             r'\toprule', ' & '.join(tex(label) for key, label in columns) + r' \\',
+             r'\midrule']
+    for row in rows:
+        lines.append('% source commit ' + row['commit'] + ': ' + row['evidence_path'])
+        values = []
+        for key, label in columns:
+            value = row.get(key, 'unknown')
+            if value in ['', 'unknown']:
+                values.append(r'\todo{' + tex(row.get('milestone', 'M4/M5')) + ': unmeasured}')
+            else:
+                values.append(tex(value))
+        lines.append(' & '.join(values) + r' \\')
+    lines += [r'\bottomrule', r'\end{longtable}']
+    (OUT / (name + '.tex')).write_text('\n'.join(lines) + '\n')
+
+
+def save(fig, name):
+    fig.savefig(OUT / (name + '.svg'), bbox_inches='tight', metadata={'Date': None})
+    fig.savefig(OUT / (name + '.pdf'), bbox_inches='tight',
+                metadata={'Creator': 'Matplotlib author-support data display',
+                          'CreationDate': None, 'ModDate': None})
+    fig.savefig(OUT / (name + '.png'), bbox_inches='tight', dpi=150)
+    plt.close(fig)
+
+
+def table_plot(name, rows, columns, title, widths, footer='', wrap=None):
+    wrap = wrap or [24] * len(columns)
+    cells = [[textwrap.fill(str(r.get(k, 'unknown')), w,
+                            break_on_hyphens=False) for (k, _), w in zip(columns, wrap)]
+             for r in rows]
+    counts = [max(x.count('\n') + 1 for x in row) for row in cells]
+    height = max(3.0, 1.6 + sum(n * .17 + .12 for n in counts))
+    fig, ax = plt.subplots(figsize=(13, height))
+    ax.axis('off')
+    tab = ax.table(cellText=cells, colLabels=[v for k, v in columns],
+                   colWidths=widths, loc='center', cellLoc='left')
+    tab.auto_set_font_size(False)
+    tab.set_fontsize(8)
+    for (i, j), cell in tab.get_celld().items():
+        cell.set_height(.35 / height if i == 0 else (counts[i - 1] * .17 + .12) / height)
+        cell.set_edgecolor('#888888')
+        if i == 0:
+            cell.set_facecolor('#eeeeee')
+            cell.set_text_props(weight='bold')
+    ax.set_title(title, pad=16)
+    fig.text(.03, .01, footer, fontsize=8, wrap=True)
+    save(fig, name)
+
+
+def rung_data():
+    result = []
+    metrics = ['definitions', 'compiled', 'running_ebpf_from_boot', 'verified',
+               'live_replaceable', 'native']
+    for number, name, revision, path in [
+        (1, 'minimal', MINIMAL, 'experiments/measure/rungs/01-minimal/2026-11-02-02.csv'),
+        (2, 'network', NETWORK, 'experiments/measure/rungs/02-network/2026-11-03.csv')]:
+        values = {r['metric']: r['value'] or 'unknown' for r in records(revision, path)
+                  if r['record'] == 'summary' and r['path'] == 'aot'}
+        row = dict(rung=number, configuration=name, **{k: values.get(k, 'unknown') for k in metrics})
+        row.update(status='partial', milestone='M4', commit=revision, evidence_path=path,
+                   limit='Retained matched cohort; C-definition denominator excludes assembly/aliases; shared source drafts; live count unknown.')
+        result.append(row)
+    for n, directory, name in [(3, '03-filesystems', 'filesystems'),
+                               (4, '04-isolation', 'containers'),
+                               (5, '05-bpf', 'BPF subsystem (optional)'),
+                               (6, '06-full', 'full configuration (stretch)')]:
+        path = 'experiments/measure/rungs/' + directory + '/config.json'
+        json.loads(committed(SNAPSHOT, path))
+        result.append(dict(rung=n, configuration=name, **{k: 'unknown' for k in metrics},
+                           status='open', milestone='M3' if n < 5 else 'M6',
+                           commit=SNAPSHOT, evidence_path=path,
+                           limit='Recipe only; no completed matching running-tier cohort selected; older build totals not promoted.'))
+    return result
+
+
+def performance_data():
+    result = []
+    sources = [
+        ('rung1-initial', PERF, 'experiments/perf/2026-11-02-rung1/results.csv', {'baseline', 'boot'}),
+        ('rung1-application-repeat', APPS, 'experiments/perf/2026-11-02-rung1/applications/results.csv', None),
+        ('rung1-application-extension', EXTENDED, 'experiments/perf/2026-11-02-rung1/applications/extended-results.csv', None),
+        ('rung2-network', NETPERF, 'experiments/perf/2026-11-03-rung2/results.csv', {'comparison'})]
+    for cohort, revision, path, phases in sources:
+        groups = {}
+        for r in records(revision, path):
+            if phases is not None and r.get('phase') not in phases:
+                continue
+            if r['image'] in ['native', 'aot']:
+                groups.setdefault((r['workload'], r['image']), []).append(r)
+        for workload in sorted({w for w, arm in groups}):
+            native = groups.get((workload, 'native'), [])
+            aot = groups.get((workload, 'aot'), [])
+            n = [float(r['seconds']) for r in native]
+            a = [float(r['seconds']) for r in aot]
+            if not n or not a:
+                continue
+            ns = {r['repetition']: float(r['seconds']) for r in native}
+            pairs = [float(r['seconds']) / ns[r['repetition']] for r in aot
+                     if r['repetition'] in ns and ns[r['repetition']] > 0]
+            nm, am = statistics.median(n), statistics.median(a)
+            row = dict(cohort=cohort, workload=workload, native_n=len(n), aot_n=len(a),
+                       native_median_s=f'{nm:.6g}', native_min_s=f'{min(n):.6g}', native_max_s=f'{max(n):.6g}',
+                       aot_median_s=f'{am:.6g}', aot_min_s=f'{min(a):.6g}', aot_max_s=f'{max(a):.6g}',
+                       ratio_of_medians=f'{am / nm:.6g}' if nm else 'unknown',
+                       median_paired_ratio=f'{statistics.median(pairs):.6g}' if pairs else 'unknown',
+                       nonzero_rc=sum(r['rc'] != '0' for r in native + aot),
+                       commit=revision, evidence_path=path, milestone='M5',
+                       limit='Full workflow wall time; separate retained cohort; shared load; min/max not confidence interval; short jobs quantized.')
+            result.append(row)
+    return result
+
+
+def formal_data():
+    path = 'formal/mapping.md'
+    text = committed(FORMAL, path)
+    table = text[text.index('| guarantee |'):].split('\n\n', 1)[0].splitlines()
+    result = []
+    for line in table[2:]:
+        cells = [x.strip() for x in line.strip('|').split('|')]
+        if len(cells) != 5:
+            raise ValueError('Unexpected formal summary row: ' + line)
+        result.append(dict(zip(['guarantee', 'theorem', 'implementation', 'test', 'gap'], cells),
+                           commit=FORMAL, evidence_path=path, milestone='M7', status='partial'))
+    return result
+
+
+def usecase_data():
+    path = 'experiments/usecases/uc1-specialized/preflight.csv'
+    result = []
+    for r in records(UC1, path):
+        result.append(dict(usecase='UC1', operation=r['operation'], mode=r['mode'], stage='scoped preflight', rc=r['rc'],
+                           executed_tier=r['tier'], verifier_errno=r['verified_error'],
+                           selected_diagnostic=r['selected_witness'], peer_diagnostic=r['peer_witness'],
+                           control=r['control'], publish_ns=r['publish_ns'], restore_ns=r['restore_ns'],
+                           status='partial', milestone='M8', commit=UC1, evidence_path=path,
+                           limit='Trusted execution only; engagement diagnostics violate specialization promise and are excluded from correctness/timing; sync engagement unproven; not final benefit.'))
+    for name, revision, directory, milestone in [('UC1', UC1, 'uc1-specialized', 'M8'),
+                                                ('UC2', UC2, 'uc2-agent-self-change', 'M9')]:
+        path = 'experiments/usecases/' + directory + '/plan.md'
+        committed(revision, path)
+        result.append(dict(usecase=name, operation='completed safety/benefit matrix', mode='unknown', stage='open',
+                           executed_tier='unknown', verifier_errno='unknown', selected_diagnostic='unknown',
+                           peer_diagnostic='unknown', control='unknown', publish_ns='unknown', restore_ns='unknown',
+                           status='open', milestone=milestone, commit=revision, evidence_path=path,
+                           limit='Committed plan; no completed result analysis selected; in-progress/untracked files are not a published result.'))
+    return result
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rungs = rung_data()
+    write_csv('rungs', rungs)
+    columns = [('rung','Rung'), ('configuration','Configuration'), ('definitions','C definitions'),
+               ('compiled','Compiled'), ('running_ebpf_from_boot','Boot-image eBPF'),
+               ('verified','Verified'), ('native','Native'), ('live_replaceable','Live replaceable')]
+    write_table('rungs', rungs, columns)
+    table_plot('rungs', rungs, columns, 'Retained AOT cohorts; unknown is not zero',
+               [.04,.19,.12,.12,.14,.12,.10,.17],
+               'C definitions exclude assembly and aliases. Installed image bodies are not a dynamic function-invocation count.',
+               [4,23,12,12,14,12,10,17])
+    tiers=[]
+    for r in rungs[:2]:
+        total=int(r['running_ebpf_from_boot']); verified=int(r['verified'])
+        for tier,count in [('verified',verified),('trusted',total-verified),('native',int(r['native']))]:
+            tiers.append(dict(rung=r['rung'],tier=tier,count=count,commit=r['commit'],evidence_path=r['evidence_path'],
+                              limit='Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.'))
+    write_csv('tiers',tiers)
+    write_table('tiers',tiers,[('rung','Rung'),('tier','Execution tier'),('count','C definitions')])
+    fig,ax=plt.subplots(figsize=(7,3.4))
+    for i,r in enumerate(rungs[:2]):
+        v=int(r['verified']); t=int(r['running_ebpf_from_boot'])-v
+        ax.barh(i,v,color='.3',label='Verified' if i==0 else None)
+        ax.barh(i,t,left=v,color='.85',hatch='///',label='Trusted' if i==0 else None)
+        ax.text(v/2,i,str(v),ha='center',va='center',color='white')
+        ax.text(v+t/2,i,str(t),ha='center',va='center')
+    ax.set_yticks([0,1],['Minimal','Network']); ax.set_xlabel('Installed C-function definitions');ax.legend()
+    ax.set_title('Safety claim restricted to verified bodies; native C bodies: zero')
+    save(fig,'tiers')
+    path='experiments/verifier/2026-11-02/results.csv'
+    rejects=[]
+    for r in records(SNAPSHOT,path):
+        rejects.append(dict(rejection_class=r['class'],count=int(r['count']),commit=SNAPSHOT,evidence_path=path,
+                            limit='Original Native49/AOT51 trusted cohort; not post-remediation gains; diagnostic classes not independent root causes.'))
+    assert sum(r['count'] for r in rejects)==19194
+    write_csv('rejections',rejects)
+    write_table('rejections',rejects,[('rejection_class','Recorded rejection class'),('count','Bodies')])
+    fig,ax=plt.subplots(figsize=(9,7.5))
+    ax.barh([r['rejection_class'] for r in rejects][::-1],[r['count'] for r in rejects][::-1],color='.5')
+    ax.set_xlabel('Trusted C-function definitions');ax.set_title('Original minimal-image rejection distribution')
+    save(fig,'rejections')
+    perf=performance_data();write_csv('performance',perf)
+    pcols=[('cohort','Cohort'),('workload','Workload'),('native_n','Native n'),('aot_n','AOT n'),
+           ('native_median_s','Native median s'),('aot_median_s','AOT median s'),
+           ('ratio_of_medians','Median ratio'),('median_paired_ratio','Paired ratio')]
+    write_table('performance',perf,pcols)
+    selected=[r for r in perf if
+              (r['cohort']=='rung1-initial' and r['workload'] in ['busybox-batch256','virtio-batch256']) or
+              (r['cohort']=='rung1-application-repeat' and r['workload'] in ['busybox-batch256','virtio-batch256']) or
+              (r['cohort']=='rung1-application-extension' and r['workload'] not in ['busybox-batch256','virtio-batch256']) or
+              (r['cohort']=='rung2-network' and r['workload'] in ['http-bulk','http-small-batch'])]
+    fig,ax=plt.subplots(figsize=(10,max(4,len(selected)*.48)))
+    labels=[r['cohort']+' / '+r['workload'] for r in selected]
+    ax.barh(labels[::-1],[float(r['ratio_of_medians']) for r in selected][::-1],color='.6')
+    ax.axvline(1,color='black',linestyle='--');ax.set_xlabel('AOT/native ratio of median workflow wall times')
+    ax.set_title('Selected workloads; cohorts kept separate; complete data in performance.csv')
+    save(fig,'performance')
+    path='experiments/perf/2026-11-02-rung1/view-summary.csv'
+    views=[]
+    for r in records(PERF,path):
+        row=dict(r)
+        row.update(ns_per_iteration=r['ns_per_iteration'] or 'unknown',
+                   iterations=r['iterations'] or 'unknown',commit=PERF,evidence_path=path,milestone='M4/M5',
+                   limit=('Separate L8b guest; selected-global-selected micro iteration includes calls/loads; modes/boots differ; no PCID or isolated-switch result.'
+                          if r['kind']=='micro' else
+                          'Separate read workload; one recorded read iteration, not a switch; container/control identities retained; modes/boots differ; no causal PTI inference.'))
+        views.append(row)
+    write_csv('view-switch',views)
+    write_table('view-switch',views,[('run','Run'),('kind','Kind'),('mode','Mode'),('arm','Arm'),('container','Container'),('verdict','Verdict'),
+                                     ('ns_per_iteration','ns/iteration'),('iterations','Iterations')])
+    measured=[r for r in views if r['kind']=='micro' and r['ns_per_iteration']!='unknown']
+    fig,ax=plt.subplots(figsize=(10,4.8))
+    ax.barh([r['run']+' / '+r['mode']+' / '+r['arm'] for r in measured][::-1],
+            [float(r['ns_per_iteration']) for r in measured][::-1],color='.6')
+    ax.set_xscale('log');ax.set_xlabel('Median ns per recorded iteration (log scale)')
+    ax.set_title('Microbenchmarks only; not isolated switch latency; PCID disabled')
+    save(fig,'view-switch')
+    formal=formal_data();write_csv('formal-mapping',formal)
+    fcols=[('guarantee','Modeled property'),('theorem','Lean statement'),('gap','Correspondence gap')]
+    write_table('formal-mapping',formal,fcols,'p{.18\\textwidth}p{.30\\textwidth}p{.45\\textwidth}')
+    table_plot('formal-mapping',formal,fcols,'Conditional model guarantees and implementation gaps',
+               [.20,.30,.50],'Source: formal/mapping.md; no end-to-end Linux implementation proof.',[28,42,72])
+    usecases=usecase_data();write_csv('usecases',usecases)
+    ucols=[('usecase','Use case'),('operation','Operation'),('mode','Mode'),('stage','Stage'),
+           ('executed_tier','Tier'),('verifier_errno','Verifier errno'),('status','Status')]
+    write_table('usecases',usecases,ucols)
+    table_plot('usecases',usecases,ucols,'Use-case preflight observations and open outcomes',
+               [.07,.28,.11,.18,.10,.14,.12],
+               'UC1: trusted preflights; invalid-promise diagnostics excluded from timing/correctness. UC2: plan only.',
+               [8,38,14,22,12,18,12])
+    lines=['# Generated author-support displays','',
+           '- Rebuild: `make PYTHON=/path/to/python`; requires pinned matplotlib in ../requirements.txt.',
+           '- Source: committed CSVs and formal mapping, read with git show; no measurements launched.',
+           '- Every numeric TeX row has a source-commit/path comment; CSVs carry the same provenance.',
+           '- Unknown cells remain visible milestone TODOs; no missing value becomes zero.',
+           '- Performance: separate cohorts; all raw observations retained in source; medians/min/max and paired ratios have distinct columns.',
+           '- Views: micro composite iterations and separate read iterations distinguished by kind/container; chart micro only; failed preflight retained; no isolated-switch, PCID, or causal PTI claim.',
+           '- Formal mapping: conditional modeled properties and their stated gaps, not a whole-kernel proof.',
+           '- Use cases: diagnostic/preflight observations only; no completed benefit claim.',
+           '- PDFs/SVGs/PNGs are data displays for human review; TeX tables require author selection and typesetting.',
+           '- Internal paths, commit IDs and project-specific names can identify authors: review before anonymous submission.',
+           '', '## Pinned inputs','']
+    lines += ['- `'+rev+'` — `'+path+'`' for rev,path in sorted(SOURCES)]
+    (OUT/'README.md').write_text('\n'.join(lines)+'\n')
+    print(f'Generated seven table families; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
+
+
+if __name__=='__main__':
+    main()

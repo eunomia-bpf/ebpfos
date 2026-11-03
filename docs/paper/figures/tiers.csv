@@ -1,0 +1,7 @@
+rung,tier,count,commit,evidence_path,limit
+1,verified,2042,5e5f4d082562f5e44739e3fec47c65e6b1e66455,experiments/measure/rungs/01-minimal/2026-11-02-02.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.
+1,trusted,19194,5e5f4d082562f5e44739e3fec47c65e6b1e66455,experiments/measure/rungs/01-minimal/2026-11-02-02.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.
+1,native,0,5e5f4d082562f5e44739e3fec47c65e6b1e66455,experiments/measure/rungs/01-minimal/2026-11-02-02.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.
+2,verified,2179,9c095139d4a1cb008ce951779da48d75d66cb21d,experiments/measure/rungs/02-network/2026-11-03.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.
+2,trusted,23698,9c095139d4a1cb008ce951779da48d75d66cb21d,experiments/measure/rungs/02-network/2026-11-03.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.
+2,native,0,9c095139d4a1cb008ce951779da48d75d66cb21d,experiments/measure/rungs/02-network/2026-11-03.csv,Safety proof covers verified tier only; trusted derived by subtraction; native C-definition count excludes assembly.

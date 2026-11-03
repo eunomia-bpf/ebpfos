@@ -1,0 +1,25 @@
+% Generated author-support data table; not manuscript prose.
+% Required packages: booktabs, longtable.
+\providecommand{\todo}[1]{\textbf{TODO: #1}}
+\begin{longtable}{p{.18\textwidth}p{.30\textwidth}p{.45\textwidth}}
+\toprule
+Modeled property & Lean statement & Correspondence gap \\
+\midrule
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+State/version consistency (F1, F3, F6) & [running\_system\_guarantees](Core/Composition.lean\#L119); [RuleSelection.guarantee\_one](Core/RuleSelection.lean\#L336) & General bodies and complete native/queued-work refinement remain open. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Per-scope refinement (F1, F3) & [per\_scope\_refinement](Core/Separation.lean\#L238); [EBPFOS.certified\_entry\_guarantees](Instances/EBPFOS/Entry.lean\#L98) & Scalar fragment; full source footprints and native platform contracts remain. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Cross-scope non-interference (F1) & [local\_noninterference](Core/Separation.lean\#L56) & Equal visible input + permitted access; declared shared interactions remain. No blanket isolation theorem. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Switch linearizability (F1, F5) & [switch\_linearizability](Core/Linearization.lean\#L106); [X86Switch.switch\_linearizability](Core/X86Switch.lean\#L181) & Normal TSO/serialization and complete boundaries/participants; patch/compiler/JIT bridge open. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Rollback of code/current state (F2, F3, F6) & [EvolvingBytes.complete\_return](Core/EvolvingByteReturn.lean\#L111); [RuleTransfer.retained\_graph](Core/RuleTransfer.lean\#L151) & Retained code/storage, boundaries, leases and complete drain required; current data/past I/O kept. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+State transfer / continuation (F1-F3, F5-F6) & [InPlace.available\_future](Core/InPlaceReturn.lean\#L48); [PointerTransfer.native\_transfer](Core/PointerTransfer.lean\#L174) & No arbitrary loop/allocator/root-discovery proof; spare-tail exactness is conditional. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Local composition (F1, F3, F6) & [two\_version\_composition](Core/TwoVersion.lean\#L109); [RuleSelection.mixed\_composition](Core/RuleSelection.lean\#L359) & Local certificates and trusted/native peer contracts are premises, not inferred from finite tests. \\
+% source commit 79e6557723b7e0907d94d03063bd001dc7b78d22: formal/mapping.md
+Paper correspondence (F4) & none additional; paper cites F1-F3 guarantees & Theorem/claim correspondence, not a new semantic or implementation theorem. \\
+\bottomrule
+\end{longtable}
