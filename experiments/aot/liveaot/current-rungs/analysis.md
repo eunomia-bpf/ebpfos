@@ -371,3 +371,21 @@ identical complete feature table. Failed and successful raw logs and the replay
 receipt remain under `results/live-scope/scoped-rung2-native`. The cgroup
 OOM-kill counter remained 4 before and after the Native build. No M4 total is
 inferred from this Native capture or these feature transport checks.
+
+
+## Full entry check follows actual publication placement
+
+The existing LIVE test now reads the actual prepared entry and operations
+plans when checking transaction receipts. Every loaded standalone private or
+retired init root still requires a real program ID, but its unbound load does
+not require publication. Actual direct and table bindings still require both
+publication and restoration. This follows producer placement without dropping
+any input or treating successful loading as source-instance replaceability;
+private definitions need their actual holder-copy evidence in measurement.
+
+The unchanged canonical function control passes on the real full AOT#5 image
+in 13.50 seconds with this check. This qualifies the shared assertion change,
+not a new source cohort or M4 total. Raw results are under
+`results/live-scope/current-rungs/placement-plan-control`. The corrected full
+Native2 intake is still owned by Entry and will use this same runner after its
+whole producer transaction is complete.

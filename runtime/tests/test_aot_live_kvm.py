@@ -35,7 +35,7 @@ def test_source_live_replace(request, tmp_path, mode):
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
     resources = document.get('runtime', rung) if full and mode != 'native' else rung
-    emitted = {}
+    placement = {}
     if mode != 'native':
         loader = inputs/'image-link'
         if not loader.is_file():
@@ -52,11 +52,20 @@ def test_source_live_replace(request, tmp_path, mode):
             # Current producer entries already own the complete transaction.
             entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
                        if entry['target'] in manifest else entry for entry in sources]
-        emitted = {entry['target']: entry.get('source_sections', []) for entry in entries}
         prepared = inputs/'image.tsv'
         plan = prepared.resolve() if prepared.is_file() else prepare(
             entries, tmp_path/'image', pack_objects=full)
         files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
+        # The actual prepared plan owns publication placement. Standalone
+        # private roots and retired init loads need not bind an entry; their
+        # source members only become replaceable through real holder copies.
+        operations = plan.parent/'operations.tsv'
+        methods = {(row[0], row[3]) for line in operations.read_text().splitlines()
+                   if (row := line.split('\t')) and len(row) >= 4} if operations.is_file() else set()
+        for line in plan.read_text().splitlines():
+            row = line.split('\t')
+            bound = not (len(row) > 6 and row[6] == 'table') or (row[0], row[1]) in methods
+            placement.setdefault((row[1], row[2]), set()).add(bound)
     view = mode.endswith('view')
 
     def workloads(phase):
@@ -207,11 +216,11 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
                     assert load['native_error'] < 0 and load['native_rejection']
                     assert load['publication'] is None
                     continue
-                sections = emitted.get(function['function'], [])
-                if sections and all(section == '.init.text' or section.startswith('.init.text.')
-                                    for section in sections):
-                    assert copy['load']['program_id'] > 0
-                    assert copy['load']['publication'] is None
+                assert load['program_id'] > 0
+                expected = placement[(load['program'], load['target'])]
+                if load['publication'] is None:
+                    assert False in expected, (function['function'], load)
                     continue
-                assert copy['load']['publication'] == dict(
+                assert True in expected, (function['function'], load)
+                assert load['publication'] == dict(
                     mechanism='kernel_rule' if view else 'entry_link', published=True, restored=True)
