@@ -276,3 +276,24 @@ both fail on the preexisting _Bool declarations, and current module_rules lacks
 legitimate renamed-scoped.o/renamed-step.o. No compatibility shim, fabricated
 alias, changed assertion, source checkout or foreign-output mutation substitutes
 for these. Decoder validation and the final kernel pin remain pending.
+
+## Shared-memory link termination during REVIEW-036
+
+At12:11UTC the native ld.lld process was killed: make137/build rc2.
+The new decoder had compiled; this is not a compiler/verifier/JIT rejection.
+The observed cgroup counters were oom_kill4/oom_group_kill0; denied dmesg means
+no per-PID OOM attribution is available. Other source/opt workloads were active.
+The Workspace and compiled cache survived. Older complete image artifacts
+remain the prior058 result and are not evidence for the new decoder.
+
+Only TREE's own make schedulers were paused/resumed as memory changed; no
+other lane process or resource setting was altered. One same-command cached
+link retry began after a fresh17GiB headroom observation. Initial and retry
+logs remain separate. An absent optional /usr/bin/time launcher started no
+build; it was removed without installing anything or changing compiler flags.
+
+Resource-owning lanes: please use this same-window evidence when coordinating
+ongoing heavy work; no new concurrency policy or forced interruption is added.
+Final decoder execution and pin remain pending until the new build and KVM
+actually complete. This record does not promote the previous image or a
+successful trigger into acceptance.
