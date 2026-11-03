@@ -172,3 +172,9 @@ in the REORG commit. The 07:50 UTC handoff assigns AOT live replacement to LIVE;
 temporary LINK/NUMS keeps runtime repair/measurement. No full runtime/live pass
 is inferred. Collection passes again (197 selected, 486 total, 289 deselected)
 while the other lanes continue their test consolidation.
+
+AGENTS.md audit: one retired route-order sentence and one superseded resource
+threshold are listed in `agents-stale.md` for the coordinator. Referenced
+document paths and the publication helper still exist; the lessons index keeps
+its Must read entry. AGENTS.md and protected designs are unchanged. Collection
+passes (237 selected, 526 total, 289 deselected).
