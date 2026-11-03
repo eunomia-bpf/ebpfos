@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1180 @@
+@@ -0,0 +1,1192 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -182,15 +182,9 @@
 +#include <map>
 +#include <set>
 +using namespace llvm;
-+namespace {
-+constexpr StringLiteral Prefix = "# BPF_NATIVE_SEQ ";
-+// Internal operand tag, distinct from native register encodings 0..15.
-+constexpr int HighByteTag = 16;
-+[[noreturn]] void fail(const Twine &Message) {
-+  report_fatal_error("x86 native sequence: " + Message, false);
-+}
++namespace llvm {
 +// Native architectural register numbers, in x86 encoding order.
-+int nativeRegister(StringRef Name) {
++int nativeRegister(StringRef Name, unsigned *Bits) {
 +  Name.consume_front("{"); Name.consume_back("}");
 +  std::string Lower=Name.lower();Name=Lower;
 +  static const char *Names[][5] = {
@@ -198,22 +192,40 @@
 +    {"rdx","edx","dx","dl","dh"}, {"rbx","ebx","bx","bl","bh"},
 +    {"rsp","esp","sp","spl",""}, {"rbp","ebp","bp","bpl",""},
 +    {"rsi","esi","si","sil",""}, {"rdi","edi","di","dil",""}};
-+  for (unsigned I=0;I<8;++I) for (auto Alias:Names[I])
-+    if (!Name.empty() && Name==Alias) return I;
++  static const unsigned Widths[] = {64,32,16,8,8};
++  for (unsigned I=0;I<8;++I) for (unsigned A=0;A<5;++A)
++    if (!Name.empty() && Name==Names[I][A]) {
++      if (Bits) *Bits=Widths[A];
++      return I;
++    }
 +  if (Name.consume_front("r")) {
-+    Name.consume_back("d"); Name.consume_back("w"); Name.consume_back("b");
++    unsigned Width=64;
++    if (Name.consume_back("d")) Width=32;
++    else if (Name.consume_back("w")) Width=16;
++    else if (Name.consume_back("b")) Width=8;
 +    unsigned N;
-+    if (!Name.getAsInteger(10,N) && N>=8 && N<=15) return N;
++    if (!Name.getAsInteger(10,N) && N>=8 && N<=15) {
++      if (Bits) *Bits=Width;
++      return N;
++    }
 +  }
 +  return -1;
-+}
-+bool highByteRegister(StringRef Name) {
-+  return Name.equals_insensitive("{ah}") || Name.equals_insensitive("{bh}") ||
-+         Name.equals_insensitive("{ch}") || Name.equals_insensitive("{dh}");
 +}
 +int bpfRegister(unsigned Native) {
 +  static const int Map[] = {0,4,3,6,11,14,2,1,5,12,-1,-1,-1,7,8,9};
 +  return Map[Native];
++}
++} // namespace llvm
++namespace {
++constexpr StringLiteral Prefix = "# BPF_NATIVE_SEQ ";
++// Internal operand tag, distinct from native register encodings 0..15.
++constexpr int HighByteTag = 16;
++[[noreturn]] void fail(const Twine &Message) {
++  report_fatal_error("x86 native sequence: " + Message, false);
++}
++bool highByteRegister(StringRef Name) {
++  return Name.equals_insensitive("{ah}") || Name.equals_insensitive("{bh}") ||
++         Name.equals_insensitive("{ch}") || Name.equals_insensitive("{dh}");
 +}
 +unsigned nativeFromBPF(unsigned BPFReg) {
 +  static const unsigned Map[] = {0,7,6,2,1,8,3,13,14,15,5,4,9,4,5};
@@ -1319,7 +1331,7 @@
 +}
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.h
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 +#ifndef LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
 +#define LLVM_LIB_TARGET_BPF_NATIVESEQUENCE_H
@@ -1329,6 +1341,8 @@
 +class AsmPrinter;
 +class Module;
 +class MachineFunction;
++int nativeRegister(StringRef Name, unsigned *Bits = nullptr);
++int bpfRegister(unsigned Native);
 +bool prepareBPFNativeInlineAsm(Module &M);
 +bool protectBPFNativeAsmAddresses(MachineFunction &MF);
 +bool selectBPFNativeSequences(MachineFunction &MF);

@@ -1,6 +1,28 @@
 --- a/llvm/lib/Target/BPF/BPFISelLowering.cpp
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.cpp
-@@ -323,9 +323,35 @@
+@@ -14,3 +14,4 @@
+ #include "BPFISelLowering.h"
++#include "BPFNativeSequence.h"
+ #include "BPFMachineFunctionInfo.h"
+ #include "BPF.h"
+@@ -323,9 +324,52 @@
++Register BPFTargetLowering::getRegisterByName(const char *RegName, LLT,
++                                            const MachineFunction &MF) const {
++  unsigned Bits;
++  int Native = nativeRegister(RegName, &Bits);
++  if (Native >= 0 && (Bits == 32 || Bits == 64)) {
++    int Encoding = bpfRegister(Native);
++    if (Encoding >= 0) {
++      const auto &Class = Bits == 32 ? BPF::GPR32RegClass : BPF::GPRRegClass;
++      const auto *Registers = MF.getSubtarget().getRegisterInfo();
++      for (MCPhysReg Reg : Class)
++        if (Registers->getEncodingValue(Reg) == unsigned(Encoding))
++          return Reg;
++    }
++  }
++  report_fatal_error("Named registers not implemented for this target", false);
++}
++
  SDValue BPFTargetLowering::LowerOperation(SDValue Op, SelectionDAG &DAG) const {
    switch (Op.getOpcode()) {
    default:
@@ -39,7 +61,7 @@
    case ISD::VASTART:
 --- a/llvm/lib/Target/BPF/BPFISelLowering.h
 +++ b/llvm/lib/Target/BPF/BPFISelLowering.h
-@@ -38,6 +38,20 @@
+@@ -38,6 +38,11 @@
 
    // Provide custom lowering hooks for some operations.
    SDValue LowerOperation(SDValue Op, SelectionDAG &DAG) const override;
@@ -47,16 +69,7 @@
 +  // Keep the native x86 named-register intrinsic ABI under the JIT's fixed
 +  // mapping. Unsupported names are ordinary body-emission failures.
 +  Register getRegisterByName(const char *RegName, LLT,
-+                             const MachineFunction &) const override {
-+    StringRef Name(RegName);
-+    if (Name == "rsp") return BPF::R11;
-+    if (Name == "esp") return BPF::W11;
-+    if (Name == "rbp") return BPF::R14;
-+    if (Name == "ebp") return BPF::W14;
-+    if (Name == "r14") return BPF::R8;
-+    if (Name == "r15") return BPF::R9;
-+    report_fatal_error("Named registers not implemented for this target", false);
-+  }
++                             const MachineFunction &) const override;
 
    // The native x86 ABI supports unaligned scalar word accesses. Keep their
    // instruction width, including volatile MMIO, without strengthening the
