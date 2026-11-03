@@ -21,3 +21,7 @@ REVIEW-036 decoder,fresh Core/module/controller complete L6 KVM,1 passed25.87s,r
 final archive check,forward apply check,14 passed,patches/
 TREE cache cleanup,private path and active writer check,1167773696 allocated tree bytes removed;raw retained,results/tree-triage-20261103/build-receipts
 final ownership,2026-11-03T12:51:31.896462+00:00,147 parent dirty;1 nested dirty preserved,decisions.csv
+REVIEW-048,existing immutable callback complete KVM,1 passed32.07s,results/tree-triage-20261103/review-048
+REVIEW-048 geometry,current producer/shared reader scratch diagnostics,anonymous/nested/packed/multidimensional and negative controls passed,results/tree-triage-20261103/review-048/geometry.log
+REVIEW-049,existing consolidated context harness host case,1 passed4.64s;test delta0;net-42lines,results/tree-triage-20261103/review-049/pytest.log
+REVIEW-047,recent source ownership,VERIFIER VLA drafts preserved;handoff in commit,decisions.csv

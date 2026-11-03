@@ -357,3 +357,41 @@ volume or active process was deleted.
 The shared tree is NOT clean. Existing owners must commit the actual drafts
 used by passing rungs; final numbers must then come from one clean commit.
 Focused host/KVM passes here are not final whole-image or coverage acceptance.
+
+
+## Coordinator follow-up: REVIEW-047/048/049/055
+
+The coordinator approved these four candidates after the initial triage. LIVE owns
+045, 046 and 050; TREE leaves them alone. TESTCUT has stopped. This follow-up
+preserves the existing collected cases and the 300-host-test ceiling.
+
+REVIEW-047 still holds: the CFG reader emits `atomic` for AtomicExpr but not the
+other source spellings. Its file and the source-obligation fixture contain the
+VERIFIER parameter-VLA work, modified at 11:00 UTC on November 3 (about two hours
+old at inspection). Their diff changes CFG construction and pointer traversal;
+TREE leaves those bytes unchanged. Owner handoff through this commit: extend the
+same CFG event classifier for AtomicExpr, __sync builtins and atomic-qualified
+accesses, and run the existing atomic consumer controls. Approval does not make
+that overlapping recent draft an orphan.
+
+REVIEW-048 removes SourceDomains::cell's second offset/stride calculation. The
+source access now matches the concrete slot path already derived by SourceBindings;
+anonymous member ordinals are transparent while array indices remain explicit.
+The table size/address space, exact definition, constness, volatile/pointer/cast,
+prototype and unique-target requirements remain. The complete existing
+`test_immutable_source_callback_dispatch` passed in real KVM in 32.07 seconds using
+the retained AOTDEMO image. This exercises source metadata and its context
+certificates, not a newly built image or final measurement. Independent diff
+review found no blocker. Additional scratch-only diagnostics cover anonymous
+members, anonymous arrays, multidimensional arrays, packed/nested storage and
+out-of-range/unknown/pointer/cast/mutable/volatile cases. Perturbing redundant
+binding offsets does not affect results. No collected test was added; code +20/-13.
+Raw: results/tree-triage-20261103/review-048/.
+
+REVIEW-049 landed as 7bda2bf3d795a50d2475535c4e6cfd7fbab9726a. The existing pytest
+case now compiles/runs the existing C++ harness; its duplicate stubs and generated
+checker are gone. All native-sequence/trust/callx restrictions moved to that
+harness beside its existing RCU/pure/graph controls. The same one host case passes
+in 4.64 seconds; two files +44/-86. Independent diff review found no blocker.
+No production or kernel code changed, so no new KVM execution is claimed.
+Raw: results/tree-triage-20261103/review-049/pytest.log.

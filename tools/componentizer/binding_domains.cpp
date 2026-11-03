@@ -51,32 +51,30 @@ class SourceDomains {
  std::map<std::string,std::vector<size_t>> external;
  std::map<std::pair<std::string,std::string>,std::vector<size_t>> local;
  json::Array callbackTables;
- struct Cell {const json::Object *global;int64_t offset;};
+ struct Cell {const json::Object *global;std::string path;};
  // Project typed direct object storage only. A pointer-valued base, cast,
  // volatile access or unknown subscript is not an immutable callback cell.
  static std::optional<Cell> cell(const json::Object &value) {
   auto *type=value.getObject("type");if(!type || type->getBoolean("volatile").value_or(true))return {};
-  auto bits=type->getInteger("bits");if(!bits || *bits<=0)return {};
   auto root=value.getString("root");
   if(root=="global") {
    if(!type->getBoolean("const").value_or(false))return {};
-   return Cell{&value,0};
+   return Cell{&value,""};
   }
   auto *base=value.getObject("base");auto *baseType=base?base->getObject("type"):nullptr;
-  auto baseBits=baseType?baseType->getInteger("bits"):std::nullopt;
-  if(!baseBits || *baseBits<*bits || baseType->getBoolean("pointer").value_or(true))return {};
-  int64_t offset=0;
+  if(!baseType || baseType->getBoolean("pointer").value_or(true))return {};
+  std::string suffix;
   if(root=="member" && !value.getBoolean("arrow").value_or(true)) {
-   auto member=value.getInteger("offset_bits");if(!member)return {};offset=*member;
+   auto field=value.getString("field");if(!field)return {};suffix=field->str();
   } else if(root=="element" && baseType->getBoolean("array").value_or(false)) {
    auto *index=value.getObject("index_value");auto constant=index?index->getString("constant"):std::nullopt;
    uint64_t position;
-   if(!constant || constant->getAsInteger(10,position) || *baseBits%*bits || position>=uint64_t(*baseBits / *bits))return {};
-   offset=int64_t(position)* *bits;
+   if(!constant || constant->getAsInteger(10,position))return {};
+   suffix="["+std::to_string(position)+"]";
   } else return {};
-  if(offset<0 || offset>*baseBits-*bits)return {};
   auto parent=cell(*base);if(!parent)return {};
-  parent->offset+=offset;return parent;
+  if(!parent->path.empty() && !suffix.empty() && suffix.front()!='[')parent->path+=".";
+  parent->path+=suffix;return parent;
  }
  std::vector<size_t> callbackTargets(size_t caller,const json::Object &call) const {
   auto *target=call.getObject("target");auto *type=target?target->getObject("type"):nullptr;
@@ -97,8 +95,17 @@ class SourceDomains {
      table->getInteger("address_space")!=globalType->getInteger("address_space"))return {};
   auto *bindings=table->getArray("bindings");if(!bindings)return {};
   std::set<std::string> names;
-  for(auto &v:*bindings)if(auto *binding=v.getAsObject())if(binding->getInteger("bit_offset")==storage->offset) {
-   if(auto name=binding->getString("function"))names.insert(name->str());
+  for(auto &v:*bindings)if(auto *binding=v.getAsObject())if(auto slot=binding->getString("slot")) {
+   // Anonymous source members are transparent; shared geometry names them
+   // @<ordinal> to distinguish overlapping physical slots.
+   std::string path;
+   SmallVector<StringRef> fields;slot->split(fields,'.');
+   for(auto field:fields) {
+    if(field.starts_with("@"))field=field.drop_front().ltrim("0123456789");
+    if(field.empty())continue;
+    if(!path.empty() && field.front()!='[')path+=".";path+=field.str();
+   }
+   if(path==storage->path)if(auto name=binding->getString("function"))names.insert(name->str());
   }
   if(names.size()!=1)return {};
   auto *definitions=table->getArray("exact_definitions");bool exact=false;
