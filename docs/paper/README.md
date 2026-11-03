@@ -3,6 +3,7 @@ AI-generated working material; must not be submitted or pasted into the submissi
 # Human-author support packet
 
 - Coordinator correction, 2026-11-03: human authors write submitted text and abstract; factual support only in this directory.
+- `draft/`: complete working draft by assistant, in the official USENIX LaTeX template, on the operator's direction of 2026-11-03. The authors rewrite it before submitting.
 - `notes/`: preserved historical AI manuscript/abstract, archived build recipe and visibly labeled PDF; prohibited for submission or copy/paste.
 - `outline.md`: section/point notes, opening-page checklist, evaluation questions and limitations.
 - `claims.csv`: candidate claim → exact committed evidence → status → limit; one candidate ledger, no acceptance inferred from status.
