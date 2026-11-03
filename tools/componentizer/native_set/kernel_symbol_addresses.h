@@ -15,6 +15,7 @@
 #include "llvm/Support/JSON.h"
 
 namespace ebpfos::native_set {
+inline constexpr llvm::StringLiteral NativeSymbolRelocationProducer="native symbol relocation";
 // The const-void ksym form denotes address bits without any memory extent or
 // callable contract. All native address producers share this description.
 inline void describeNativeSymbolAddress(llvm::GlobalVariable &global,

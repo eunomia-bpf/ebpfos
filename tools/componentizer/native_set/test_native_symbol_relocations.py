@@ -140,6 +140,17 @@ def test_native_symbol_relocations(tmp_path, case):
                 run(label+'-'+origin+'-idempotent',['llvm-diff-18',bound,folder/'again.bc'])
 
 
+        # The same const-void shape from another frontend is an authored
+        # description, not evidence that the compiler lost a source witness.
+        text=run('authored-ir',['llvm-dis-18',tmp_path/'alias-read/fallback.bc','-o','-'])
+        assert 'producer: "native symbol relocation"' in text
+        (tmp_path/'authored.ll').write_text(text.replace('producer: "native symbol relocation"','producer: "source frontend"'))
+        rebound=json.loads(run('authored-bind',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',tmp_path/'authored.ll','-o',tmp_path/'authored-bound.bc'],
+            env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(image)}))
+        assert not any(row['status']=='typed kernel symbol' for row in rebound['bindings']),rebound
+        run('authored-preserved',['llvm-diff-18',tmp_path/'authored.ll',tmp_path/'authored-bound.bc'])
+
+
 @pytest.mark.parametrize('case', ['extent', 'variable-contract'])
 def test_unavailable_allocation_metadata_does_not_abort_preparation(tmp_path, case):
     from tools.componentizer.tests.test_elf_types import sections

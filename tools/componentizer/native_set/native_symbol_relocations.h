@@ -37,7 +37,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
       for(auto *old:source)removed.insert(old);
     }
     global.eraseMetadata(LLVMContext::MD_dbg);
-    describeNativeSymbolAddress(global,debug,unit,file,"native symbol relocation");
+    describeNativeSymbolAddress(global,debug,unit,file,NativeSymbolRelocationProducer);
     auto linkage=global.hasExternalWeakLinkage()?GlobalValue::ExternalWeakLinkage:
         GlobalValue::ExternalLinkage;
     global.setInitializer(nullptr);global.setLinkage(linkage);

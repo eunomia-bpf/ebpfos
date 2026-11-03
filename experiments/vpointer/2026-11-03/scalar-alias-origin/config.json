@@ -1,0 +1,170 @@
+{
+  "observed_utc": "2026-11-03T06:57:42.342075+00:00",
+  "source_parent": "c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16",
+  "cohort": "same fixed 47 Native49/AOT51 original pointer_provenance roots as scalar-alias-reads",
+  "selection_record": "/workspaces/vpointer-inputs/leaf-focus-selection.json",
+  "before_plugin": "/workspaces/vpointer-inputs/globals-after-alias.so",
+  "after_plugin": "/workspaces/vpointer-inputs/globals-origin-fixed.so",
+  "after_build": "current shared source with source-origin guard; before is captured alias repair SDK; no isolated clean-tree claim",
+  "raw_receipts": [
+    {
+      "arm": "before",
+      "batch": 0,
+      "roots": [
+        "amd_nb_num",
+        "default_swiotlb_base",
+        "get_max_files",
+        "get_rcu_tasks_gp_kthread",
+        "irq_get_default_domain",
+        "is_tracing_stopped",
+        "memblock_get_current_limit",
+        "memblock_has_mirror",
+        "memblock_phys_mem_size",
+        "memblock_reserved_size",
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_exp_batches_completed",
+        "rcu_get_gp_seq",
+        "rcu_inkernel_boot_has_ended",
+        "trace_probe_log_clear",
+        "tracefs_initialized",
+        "x86_default_get_root_pointer",
+        "check_tsc_unstable",
+        "clear_bss",
+        "default_swiotlb_limit",
+        "is_console_locked",
+        "is_swiotlb_allocated",
+        "jiffies_read",
+        "tty_default_fops",
+        "special_mapping_name",
+        "test_intel",
+        "acpi_ps_get_parent_scope",
+        "blk_mq_rq_cpu",
+        "bpf_is_kfunc_pkt_changing",
+        "prog_fd_array_sys_lookup_elem",
+        "rcu_segcblist_get_seglen",
+        "srcu_batches_completed",
+        "kthread_data",
+        "tick_is_broadcast_device",
+        "bpf_allow_tail_call_in_subprogs",
+        "kernfs_super_ns",
+        "boot_params_data_read",
+        "disk_live",
+        "tl_smt_mask",
+        "bpf_jit_get_prog_name",
+        "file_bdev",
+        "test_aperfmperf",
+        "test_irperf",
+        "test_ptsc",
+        "test_therm_status",
+        "amd_branches_is_visible"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/alias-origin47-before-000",
+      "output": "/workspaces/vpointer-inputs/alias-origin47/alias-origin47-before-000-export",
+      "verified": 15,
+      "trusted": 32,
+      "native": 0
+    },
+    {
+      "arm": "after",
+      "batch": 0,
+      "roots": [
+        "amd_nb_num",
+        "default_swiotlb_base",
+        "get_max_files",
+        "get_rcu_tasks_gp_kthread",
+        "irq_get_default_domain",
+        "is_tracing_stopped",
+        "memblock_get_current_limit",
+        "memblock_has_mirror",
+        "memblock_phys_mem_size",
+        "memblock_reserved_size",
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_exp_batches_completed",
+        "rcu_get_gp_seq",
+        "rcu_inkernel_boot_has_ended",
+        "trace_probe_log_clear",
+        "tracefs_initialized",
+        "x86_default_get_root_pointer",
+        "check_tsc_unstable",
+        "clear_bss",
+        "default_swiotlb_limit",
+        "is_console_locked",
+        "is_swiotlb_allocated",
+        "jiffies_read",
+        "tty_default_fops",
+        "special_mapping_name",
+        "test_intel",
+        "acpi_ps_get_parent_scope",
+        "blk_mq_rq_cpu",
+        "bpf_is_kfunc_pkt_changing",
+        "prog_fd_array_sys_lookup_elem",
+        "rcu_segcblist_get_seglen",
+        "srcu_batches_completed",
+        "kthread_data",
+        "tick_is_broadcast_device",
+        "bpf_allow_tail_call_in_subprogs",
+        "kernfs_super_ns",
+        "boot_params_data_read",
+        "disk_live",
+        "tl_smt_mask",
+        "bpf_jit_get_prog_name",
+        "file_bdev",
+        "test_aperfmperf",
+        "test_irperf",
+        "test_ptsc",
+        "test_therm_status",
+        "amd_branches_is_visible"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/alias-origin47-after-000",
+      "output": "/workspaces/vpointer-inputs/alias-origin47/alias-origin47-after-000-export",
+      "verified": 15,
+      "trusted": 32,
+      "native": 0
+    }
+  ],
+  "unit_command": "PYTHONPATH=/workspaces/vpointer-inputs/python-deps:/workspaces/repository python3 -m pytest --confcutdir=/workspaces/repository/tools/componentizer/native_set -q tools/componentizer/native_set/test_native_symbol_relocations.py --basetemp=/workspaces/vpointer-inputs/alias-origin-unit",
+  "unit_result": ".........                                                                [100%]\n9 passed in 30.05s",
+  "before_negative_control": {
+    "bindings": [
+      {
+        "linker_alias": true,
+        "source_symbol": "visible",
+        "status": "typed kernel symbol",
+        "storage": 28,
+        "storage_view": true,
+        "symbol": "target",
+        "value": 1,
+        "var": 7
+      }
+    ],
+    "native_kernel_storage": true
+  },
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 32,
+        "verified": 15
+      },
+      "rejections": {
+        "pointer_provenance": 28,
+        "return_abi": 2,
+        "field_authority": 2
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 32,
+        "verified": 15
+      },
+      "rejections": {
+        "pointer_provenance": 28,
+        "return_abi": 2,
+        "field_authority": 2
+      }
+    }
+  },
+  "executable_sections_equal": 47,
+  "whole_image_measurement": false
+}

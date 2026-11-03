@@ -292,7 +292,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     // from the const-void loader descriptor. Recheck it when native storage
     // facts become available; explicit or already typed externs stay intact.
     SmallVector<DIGlobalVariableExpression *,2> loaderSource;
-    bool addressOnly=false;
+    bool addressOnly=false,generatedAddress=false;
     if(global.getSection()==".ksyms" && global.isDeclaration() &&
         global.hasExternalLinkage()) {
       global.getDebugInfo(loaderSource);
@@ -303,12 +303,15 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
             variable->getAnnotations().empty() && type &&
             type->getTag()==dwarf::DW_TAG_const_type && !type->getBaseType() &&
             type->getAnnotations().empty();
+        auto *scope=dyn_cast_or_null<DICompileUnit>(variable->getScope());
+        generatedAddress=addressOnly && !variable->getLine() && scope &&
+            scope->getProducer()==NativeSymbolRelocationProducer;
       }
     }
     bool retainedAddress=addressOnly &&
         ebpfos::sourceGlobalMetadata(global,"ebpfos.source.global.debug");
     std::optional<std::string> scalarAlias;
-    if(source.empty() || (addressOnly && !retainedAddress)) {
+    if(source.empty() || (generatedAddress && !retainedAddress)) {
       scalarAlias=scalarLinkerAlias(global,types,locals);
       if(!scalarAlias || global.getMetadata("ebpfos.runtime.capture") ||
           !scalarLinkerAliasReads(global))return;
