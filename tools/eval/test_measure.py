@@ -504,12 +504,14 @@ class Measurement(unittest.TestCase):
             (p/'preparation.json').write_text(json.dumps(dict(inventory=[str(p/'definitions.tsv')])))
             (p/'files.json').write_text(json.dumps({'object.o':'/source/body.o','frames.tsv':'/source/frames.tsv'}))
             config=dict(staged=True,definitions_manifest=str(p/'preparation.json'),census=str(p),native_vmlinux='native',runtime=dict(cycles=1,files_manifest=str(p/'files.json')))
+            load=dict(program_id=7,target_btf_id=42,
+                      publication=dict(mechanism='entry_link',published=True,restored=True))
             def step(raw,stage,*args,**kwargs):
                 if stage=='runtime':
                     forwarded=json.loads((raw/'runtime.json').read_text())
                     self.assertEqual(forwarded['files'],{'image/object.o':'/source/body.o','image/frames.tsv':'/source/frames.tsv'})
-                    folder=raw/'runtime/linked';folder.mkdir(parents=True)
-                    receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',copies=[dict(load=dict(publication=dict(published=True,restored=True)))])])
+                    folder=raw/'runtime/linked';folder.mkdir(parents=True,exist_ok=True)
+                    receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',copies=[dict(load=load)])])
                     (folder/'tiers.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode()))
             with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr') as comparison:
                 self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
@@ -517,7 +519,22 @@ class Measurement(unittest.TestCase):
                 self.assertEqual(comparison.call_args.args[1],p/'raw/runtime')
             rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
             self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
-            self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+            self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'1')
+            for damaged in ('restored','mechanism','program_id','target_btf_id'):
+                with self.subTest(damaged=damaged):
+                    invalid={**load,'publication':dict(load['publication'])}
+                    if damaged in invalid['publication']:
+                        invalid['publication'][damaged]=False if damaged=='restored' else 'unrecognized'
+                    else:
+                        invalid[damaged]=0
+                    original=load
+                    load=invalid
+                    with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'):
+                        self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
+                    rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
+                    self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
+                    self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+                    load=original
 
     def test_runtime_failure_does_not_suppress_aot_and_sets_command_failure(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -304,6 +304,17 @@ def summary_rows(rows, status):
     return result
 
 
+def publication_state(row):
+    """Require actual publication and restoration for every required copy."""
+    copies = row['copies']
+    loads = [copy['load'] for copy in copies if copy.get('load')]
+    published = bool(copies) and len(loads) == len(copies) and all(
+        load.get('program_id') and load.get('target_btf_id') and
+        (load.get('publication') or {}).get('mechanism') in ('entry_link', 'kernel_rule') and
+        load['publication'].get('published') for load in loads)
+    return published, published and all(load['publication'].get('restored') for load in loads)
+
+
 def replacement_rows(spec, raw, arm, boot_command, definitions):
     """Join LIVEAOT's per-copy publication/restore records and native outputs."""
     root = raw/'live'
@@ -332,14 +343,9 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
         raise RuntimeError('replacement transaction failed; see '+str(selected))
     tiers, live = {}, {}
     for row in receipt['functions']:
-        copies = row['copies']
-        loads = [copy['load'] for copy in copies if copy.get('load')]
-        published = bool(copies) and len(loads) == len(copies) and all(
-            load.get('program_id') and load.get('target_btf_id') and
-            (load.get('publication') or {}).get('mechanism') in ('entry_link', 'kernel_rule') and
-            load['publication'].get('published') for load in loads)
+        published, restored = publication_state(row)
         tiers[row['function']] = dict(row, tier=row['tier'] if published else 'unknown')
-        live[row['function']] = (1 if published and all(load['publication'].get('restored') for load in loads) else '')
+        live[row['function']] = 1 if restored else ''
     # The runtime baseline is native Linux: definitions outside the actual
     # transaction keep their native body, without a compiler rejection claim.
     runtime_tiers = [tiers.get(row['function'], dict(function=row['function'], tier='native'))
@@ -679,6 +685,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
             runtime_config = raw/'runtime.json'
             runtime_config.write_text(json.dumps(runtime, indent=2)+'\n')
             runtime_status, runtime_error, runtime_tiers = 'failed', '', []
+            runtime_publications = []
             try:
                 run_step(raw, stage, command('tools.eval', dict(config=runtime_config, out=raw/'runtime'), 'image-workloads'), resume=resume)
                 compare_stderr(runtime, raw/'runtime', runtime=True)
@@ -688,14 +695,21 @@ def measure(config, output, raw, *, completed=None, resume=False):
                     receipt = json.loads(read(raw/'runtime'/label/'tiers.json.gz'))
                     if receipt['returncode']:
                         raise RuntimeError('runtime transaction failed; see '+str(raw/'runtime'/label))
+                    cycle_live = {}
                     for row in receipt['functions']:
                         copies = [copy['load'] for copy in row['copies'] if 'load' in copy]
                         published = copies and all(copy.get('publication') and copy['publication']['published'] for copy in copies)
                         runtime_tiers.append(dict(row, tier=row['tier'] if published or row['tier'] == 'native' else 'unknown'))
+                        _, restored = publication_state(row)
+                        cycle_live[row['function']] = 1 if restored else ''
+                    runtime_publications.append(cycle_live)
                 runtime_status = 'passed'
             except (OSError, ValueError, RuntimeError) as failure:
                 runtime_error = str(failure)
-            runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config), booted=runtime_status == 'passed'))
+            runtime_live = {name: 1 if all(cycle.get(name) == 1 for cycle in runtime_publications) else ''
+                            for name in {name for cycle in runtime_publications for name in cycle}}
+            runtime_rows = list(definition_rows(definitions, compiled, runtime_tiers, cause_rows(config),
+                                booted=runtime_status == 'passed', live=runtime_live))
             publish_measurement(dict(config, measurement_path='runtime'), report/'stages/runtime.csv', raw,
                                 runtime_rows, runtime_status, runtime_error, stage, definition_image, completed)
             if runtime_status != 'passed':
