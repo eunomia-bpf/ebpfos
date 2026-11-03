@@ -263,3 +263,14 @@ controls still prove publication and restoration. Raw results are under
 qualification, not a full-rung replacement claim. The original full-image loader
 binary and matching full inputs are retained while the newly built control loader
 lives in its own temporary qualification directory.
+
+
+The binding receipt implementation and qualification landed in
+`44b4e90512fcf92fb4b4662070979aca59612792`. Its exact code patch excluded the
+foreign field-authority edits in `image_link.c` and `image.py`; those remained
+uncommitted and intact. That commit also included a preexisting 13-line
+field-authority paragraph in the shared `runtime/link/image.md`, because the
+document patch was taken against HEAD rather than its pre-edit snapshot. This
+was an ownership mistake in documentation only. Its text is retained and its
+actual commit location is disclosed here; history is not rewritten and the
+field-authority implementation was not staged by this lane.
