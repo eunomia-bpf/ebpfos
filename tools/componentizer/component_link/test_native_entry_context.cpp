@@ -7,6 +7,7 @@
 #include <iostream>
 #include <vector>
 #define BPF_PSEUDO_KOP_CALL 4
+#define MAX_BPF_FUNC_ARGS 12
 #define BPF_TAIL_CALL 0xf0
 #define GFP_KERNEL 0
 #define pr_warn(...) ((void)0)
@@ -18,6 +19,7 @@ struct bpf_prog_aux {
  bool exception_boundary = false, tail_call_reachable = false;
  bool exception_cb = false, requires_rcu = false;
  bool trusted_kernel = false;
+ bool ebpfos_component = false, native_frame = false, native_callx_context = false;
  void *priv_stack_ptr = nullptr;
 };
 struct bpf_prog {
@@ -26,6 +28,8 @@ struct bpf_prog {
  bool jited = true;
  unsigned len = 0;
  bpf_insn insnsi[16]{};
+ bpf_prog_type type = BPF_PROG_TYPE_UNSPEC;
+ bpf_attach_type expected_attach_type = static_cast<bpf_attach_type>(0);
 };
 static unsigned *kvmalloc_array(unsigned n, unsigned size, int) { return static_cast<unsigned *>(malloc(n * size)); }
 static bool *kvcalloc(unsigned n, unsigned size, int) { return static_cast<bool *>(calloc(n, size)); }
@@ -45,6 +49,8 @@ struct bpf_verifier_env {
 static bool bpf_pseudo_call(const bpf_insn *p)
 { return p->code == (BPF_JMP | BPF_CALL) && p->src_reg == BPF_PSEUDO_CALL; }
 using u32 = unsigned;
+using u8 = __u8;
+using s8 = __s8;
 #include "../../../kernel/kernel/bpf/native_rcu_requirements.h"
 #include "../../../kernel/kernel/ebpfos/function_native_context.h"
 int main()
@@ -134,6 +140,38 @@ int main()
  functions[1].len=0;aux[1].requires_rcu=true;pure(false);aux[1].requires_rcu=false;
  pure(true);
  std::cout << "pure object context closure: " << pure_checks << " controls passed\n";
+ // Native sequences and callx retain source trust, never pure-binding status.
+ for (unsigned i=0;i<4;++i) {aux[i]={};functions[i]={&aux[i],100*(i+1)};}
+ aux[0].func=graph;aux[0].func_cnt=aux[0].real_func_cnt=4;
+ aux[0].trusted_kernel=true;functions[1].len=1;
+ functions[1].insnsi[0]={.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_NATIVE_SEQ};
+ assert(entry_context(&functions[0],200));assert(!entry_context_pure(&functions[0],200));
+ aux[0].trusted_kernel=false;assert(!entry_context(&functions[0],200));
+ aux[0].trusted_kernel=true;aux[1].requires_rcu=true;
+ assert(!entry_context(&functions[0],200));aux[1].requires_rcu=false;
+ functions[1].len=2;functions[1].insnsi[1]={.code=BPF_JMP|BPF_CALL,.imm=99};
+ assert(!entry_context(&functions[0],200));functions[1].len=1;
+ functions[1].insnsi[0].src_reg=15;assert(!entry_context(&functions[0],200));
+ functions[1].insnsi[0].src_reg=BPF_PSEUDO_NATIVE_SEQ;
+ // A native component is itself func_info[0], with no diagnostic caller.
+ aux[1].func=graph+1;aux[1].func_cnt=aux[1].real_func_cnt=1;
+ aux[1].trusted_kernel=aux[1].ebpfos_component=aux[1].native_frame=true;
+ functions[1].type=BPF_PROG_TYPE_TRACING;functions[1].expected_attach_type=BPF_TRACE_REPLACE;
+ assert(entry_context(&functions[1],200));assert(!entry_context_pure(&functions[1],200));
+ aux[1].trusted_kernel=false;assert(!entry_context(&functions[1],200));
+ functions[1].insnsi[0]={.code=BPF_JMP|BPF_CALL|BPF_X};
+ assert(!entry_context(&functions[1],200));aux[1].native_callx_context=true;
+ assert(entry_context(&functions[1],200));assert(!entry_context_pure(&functions[1],200));
+ aux[1].native_callx_context=false;assert(!entry_context(&functions[1],200));
+ aux[1].trusted_kernel=true;
+ assert(entry_context(&functions[1],200));assert(!entry_context_pure(&functions[1],200));
+ // The summary belongs to each reachable function, not the whole object.
+ aux[1].trusted_kernel=false;aux[1].native_callx_context=true;
+ aux[1].func_cnt=aux[1].real_func_cnt=2;
+ functions[1].insnsi[0]={.code=BPF_JMP|BPF_CALL,.src_reg=BPF_PSEUDO_CALL,.off=1};
+ functions[2].len=1;functions[2].insnsi[0]={.code=BPF_JMP|BPF_CALL|BPF_X};
+ assert(!entry_context(&functions[1],200));aux[2].native_callx_context=true;
+ assert(entry_context(&functions[1],200));assert(!entry_context_pure(&functions[1],200));
  // Exhaust all three-node graphs: missing evidence, safe/unsafe direct
  // edges and address edges. A path oracle independently visits only edges
  // that do not discharge the incoming requirement, including cyclic graphs.
