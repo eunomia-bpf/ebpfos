@@ -58,5 +58,15 @@
   "observed_checkout_kernel_revision": "411bfe1cf0b151506fdd7e27148220b4816f457d",
   "image_recorded_kernel_revision": "69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0",
   "image_source_limit": "AOTDEMO retained eBPFOS support-kernel image and native optimized source; not a pristine whole upstream kernel or the current dirty checkout. No UC1 handwritten kernel body.",
-  "original_source_check": "git diff --quiet v7.1.8 69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0 -- fs/read_write.c fs/stat.c fs/overlayfs/file.c net/unix/af_unix.c: exit 0"
+  "original_source_check": "git diff --quiet v7.1.8 69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0 -- fs/read_write.c fs/stat.c fs/overlayfs/file.c net/unix/af_unix.c: exit 0",
+  "performance_probe_source_revision": "434615cd48",
+  "performance_probe": "/workspaces/uc1-inputs/probe",
+  "functional_probe": "/workspaces/uc1-inputs/probe-checks",
+  "functional_raw": "results/uc1-specialized/functional/checks",
+  "retirement": "BPF program enumeration equals baseline at 5-second observation; one program remained at 1-second observation",
+  "interruption_record": "interruption.json",
+  "pair_strata": {
+    "00-02": "before Workspace OOM",
+    "03-06": "after Workspace OOM; 03-aot interrupted prefix excluded"
+  }
 }

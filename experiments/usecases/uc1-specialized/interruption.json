@@ -1,0 +1,18 @@
+{
+  "event": "Workspace container OOMKilled",
+  "finished_utc": "2026-11-03T05:10:37Z",
+  "restarted_utc": "2026-11-03T05:10:39Z",
+  "pod": "coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-25xc5",
+  "node": "will",
+  "completed_boots": [
+    "00-native",
+    "00-aot",
+    "01-aot",
+    "01-native",
+    "02-native",
+    "02-aot"
+  ],
+  "interrupted_boot": "03-aot",
+  "action": "Preserve complete cycles; resume missing labels using existing Workspace, frozen inputs and a fresh guest staging directory. No host/Workspace restart or resource boundary change by UC1.",
+  "cause_attribution": "OOMKilled observed; originating allocation not established"
+}

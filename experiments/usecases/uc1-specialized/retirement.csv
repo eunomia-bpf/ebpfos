@@ -1,0 +1,5 @@
+observation,programs,links,maps,raw
+before,,,,results/uc1-specialized/functional/checks/bpf-before.csv
+immediate,27;41;48;55;62;69;70,,,results/uc1-specialized/functional/checks/bpf-after.csv
+after-1s,48,,,results/uc1-specialized/functional/checks/bpf-after-1s.csv
+after-5s,,,,results/uc1-specialized/functional/checks/bpf-after-5s.csv

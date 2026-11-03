@@ -204,8 +204,8 @@ static int containers(void)
  * retains its own process view over the same retained file and page cache. */
 struct uc1_state {
  _Atomic int command, done, ready, error;
- int witness;
- uint64_t ns, inode, device, pfn;
+ int witness, error_observations[4];
+ uint64_t ns, inode, device, pfn, sync_inode, sync_device, sync_pfn;
 };
 static void uc1_wait(_Atomic int *value, int expected)
 { while (atomic_load(value) != expected) usleep(100); }
@@ -220,13 +220,60 @@ static void uc1_worker(struct uc1_state *state, const char *operation,
  if (mapping == MAP_FAILED || *(volatile char *)mapping != 'u') _exit(3);
  int pagemap = open("/proc/self/pagemap", O_RDONLY);
  if (pagemap < 0) _exit(3);
- state->pfn = shared_pfn(pagemap, mapping);close(pagemap);
+ state->pfn = shared_pfn(pagemap, mapping);
+ if(fstat(overlay,&identity)) _exit(3);
+ state->sync_inode=identity.st_ino;state->sync_device=identity.st_dev;
+ void *sync_mapping=mmap(NULL,8192,PROT_READ,MAP_SHARED,overlay,0);
+ if(sync_mapping==MAP_FAILED || *(volatile char *)sync_mapping!='a') _exit(3);
+ state->sync_pfn=shared_pfn(pagemap,sync_mapping);close(pagemap);
+ int write_only=open("/lower/data/uc1work",O_WRONLY);if(write_only<0) _exit(3);
+ int dead[2];if(socketpair(AF_UNIX,SOCK_STREAM,0,dead)) _exit(3);close(dead[1]);
  atomic_store(&state->ready, 1);
  int previous = 0;
  for (;;) {
   int command;while ((command = atomic_load(&state->command)) == previous) usleep(100);
   previous = command;
   if (command == -1) break;
+  if(command==12) {
+   int failed=0;
+   if(!strcmp(operation,"read")) {
+    errno=0;state->error_observations[0]=pread(file,(void *)(uintptr_t)1,64,0);state->error_observations[1]=errno;
+    errno=0;state->error_observations[2]=pread(write_only,buffer,64,0);state->error_observations[3]=errno;
+    failed=state->error_observations[0]!=-1 || state->error_observations[1]!=EFAULT || state->error_observations[2]!=-1 || state->error_observations[3]!=EBADF;
+   } else if(!strcmp(operation,"write")) {
+    errno=0;state->error_observations[0]=pwrite(file,(void *)(uintptr_t)1,64,0);state->error_observations[1]=errno;
+    errno=0;state->error_observations[2]=pwrite(overlay,buffer,64,0);state->error_observations[3]=errno;
+    failed=state->error_observations[0]!=-1 || state->error_observations[1]!=EFAULT || state->error_observations[2]!=-1 || state->error_observations[3]!=EBADF;
+   } else if(!strcmp(operation,"stat")) {
+    struct stat value;errno=0;
+    state->error_observations[0]=syscall(SYS_newfstatat,AT_FDCWD,"/lower/data/uc1-missing",&value,0);state->error_observations[1]=errno;
+    errno=0;state->error_observations[2]=syscall(SYS_newfstatat,AT_FDCWD,(void *)(uintptr_t)1,&value,0);state->error_observations[3]=errno;
+    failed=state->error_observations[0]!=-1 || state->error_observations[1]!=ENOENT || state->error_observations[2]!=-1 || state->error_observations[3]!=EFAULT;
+   } else if(!strcmp(operation,"rpc")) {
+    errno=0;state->error_observations[0]=send(rpc,(void *)(uintptr_t)1,64,MSG_NOSIGNAL);state->error_observations[1]=errno;
+    errno=0;state->error_observations[2]=send(dead[0],buffer,64,MSG_NOSIGNAL);state->error_observations[3]=errno;
+    failed=state->error_observations[0]!=-1 || state->error_observations[1]!=EFAULT || state->error_observations[2]!=-1 || state->error_observations[3]!=EPIPE;
+   }
+   if(failed) atomic_store(&state->error,1);
+   atomic_store(&state->done,command);continue;
+  }
+  if (command == 9 || command == 10) {
+   int failed=0;
+   if(command==9) {
+    memset(buffer,'v',64);failed=pwrite(file,buffer,64,0)!=64;
+   } else {
+    failed=pread(file,buffer,64,0)!=64;
+    for(int j=0;j<64 && !failed;++j) failed=buffer[j]!='v';
+    memset(buffer,'u',sizeof(buffer));
+    if(pwrite(file,buffer,64,0)!=64) failed=1;
+   }
+   if(failed) atomic_store(&state->error,1);
+   memset(buffer,'u',sizeof(buffer));atomic_store(&state->done,command);continue;
+  }
+  if(command==11) {
+   if(fdatasync(overlay)) atomic_store(&state->error,1);
+   atomic_store(&state->done,command);continue;
+  }
   if (command == 8) {
    /* Untimed, deliberately outside the producer's argument promise. Buffers
     * have 8192 bytes; observe the actual returned count, never wait for 65. */
@@ -287,7 +334,7 @@ static void uc1_worker(struct uc1_state *state, const char *operation,
   }
   atomic_store(&state->done, command);
  }
- munmap(mapping, 8192);close(file);close(overlay);close(rpc);close(transfer);_exit(0);
+ close(write_only);close(dead[0]);munmap(mapping, 8192);munmap(sync_mapping,8192);close(file);close(overlay);close(rpc);close(transfer);_exit(0);
 }
 static int uc1(const char *operation, int active)
 {
@@ -323,12 +370,32 @@ static int uc1(const char *operation, int active)
  struct owner owner={};uint64_t publish_ns=0,restore_ns=0;
  if(active) {uint64_t start=now();owner=publish(0);publish_ns=now()-start;}
  printf("operation,active,trial,worker,iterations,nanoseconds,inode,device,pfn\n");
- for(int trial=1;trial<=7;++trial) for(int position=0;position<2;++position) {
+ for(int trial=1;trial<=(active==3?0:7);++trial) for(int position=0;position<2;++position) {
   int i=(position+trial)%2;atomic_store(&state[i].command,trial);uc1_wait(&state[i].done,trial);
   need(!atomic_load(&state[i].error),"ordinary workload output");
   printf("%s,%d,%d,%c,20000,%llu,%llu,%llu,%llu\n",operation,active,trial,'a'+i,
    (unsigned long long)state[i].ns,(unsigned long long)state[i].inode,
    (unsigned long long)state[i].device,(unsigned long long)state[i].pfn);
+ }
+ if(active==3 && strcmp(operation,"sync")) {
+  for(int i=0;i<2;++i) {
+   atomic_store(&state[i].command,12);uc1_wait(&state[i].done,12);
+   fprintf(stderr,"UC1_ERRNO operation=%s worker=%c return1=%d errno1=%d return2=%d errno2=%d\n",operation,'a'+i,state[i].error_observations[0],state[i].error_observations[1],state[i].error_observations[2],state[i].error_observations[3]);
+   need(!atomic_load(&state[i].error),"original fault/error behavior at stable arguments");
+  }
+  fprintf(stderr,"UC1_ERRORS operation=%s selected_and_peer=1 original_errno_oracles=1 PASS\n",operation);
+ }
+ if(!strcmp(operation,"write")) {
+  atomic_store(&state[0].command,9);uc1_wait(&state[0].done,9);
+  atomic_store(&state[1].command,10);uc1_wait(&state[1].done,10);
+  need(!atomic_load(&state[0].error) && !atomic_load(&state[1].error),"selected write visible to unselected peer");
+  fputs("UC1_WRITE_EFFECT selected_pattern=v peer_readback=v restored_pattern=u PASS\n",stderr);
+ }
+ if(!strcmp(operation,"sync")) {
+  need(state[0].sync_inode==state[1].sync_inode && state[0].sync_device==state[1].sync_device &&
+       state[0].sync_pfn && state[0].sync_pfn==state[1].sync_pfn,"same actual sync descriptor inode and page");
+  for(int i=0;i<2;++i) {atomic_store(&state[i].command,11);uc1_wait(&state[i].done,11);need(!atomic_load(&state[i].error),"sync descriptor operation");}
+  fprintf(stderr,"UC1_SYNC_IDENTITY inode=%llu device=%llu pfn=%llu both_workers=1 PASS\n",(unsigned long long)state[0].sync_inode,(unsigned long long)state[0].sync_device,(unsigned long long)state[0].sync_pfn);
  }
  if(strcmp(operation,"sync")) {
   for(int i=0;i<2;++i) {atomic_store(&state[i].command,8);uc1_wait(&state[i].done,8);}

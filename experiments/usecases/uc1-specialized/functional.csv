@@ -1,0 +1,11 @@
+operation,mode,rc,tier,verified_error,errno_oracles,changed_write_peer_readback,actual_sync_identity,selected_witness,peer_witness,restoration_and_transfer,raw
+read,generic,0,trusted,-13,PASS,not-applicable,not-applicable,65,65,PASS,results/uc1-specialized/functional/checks/read-generic
+read,specialized,0,trusted,-13,PASS,not-applicable,not-applicable,64,65,PASS,results/uc1-specialized/functional/checks/read-specialized
+write,generic,0,trusted,-13,PASS,PASS,not-applicable,65,65,PASS,results/uc1-specialized/functional/checks/write-generic
+write,specialized,0,trusted,-13,PASS,PASS,not-applicable,64,65,PASS,results/uc1-specialized/functional/checks/write-specialized
+rpc,generic,0,trusted,-13,PASS,not-applicable,not-applicable,65,65,PASS,results/uc1-specialized/functional/checks/rpc-generic
+rpc,specialized,0,trusted,-13,PASS,not-applicable,not-applicable,64,65,PASS,results/uc1-specialized/functional/checks/rpc-specialized
+stat,generic,0,trusted,-13,PASS,not-applicable,not-applicable,40960,40960,PASS,results/uc1-specialized/functional/checks/stat-generic
+stat,specialized,0,trusted,-13,PASS,not-applicable,not-applicable,32768,40960,PASS,results/uc1-specialized/functional/checks/stat-specialized
+sync,generic,0,trusted,-13,not-applicable,not-applicable,PASS,unproven,unproven,PASS,results/uc1-specialized/functional/checks/sync-generic
+sync,specialized,0,trusted,-13,not-applicable,not-applicable,PASS,unproven,unproven,PASS,results/uc1-specialized/functional/checks/sync-specialized
