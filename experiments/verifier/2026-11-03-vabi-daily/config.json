@@ -1,0 +1,152 @@
+{
+  "observed_utc": "2026-11-03T06:58:10.388295+00:00",
+  "reference": "Recorded Native49/AOT51: 2042/21236 verified; whole image not remeasured",
+  "selection": "All 1753 canonical btf_prototype roots",
+  "canonical_rows": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "kernel_fix_commit": "59b5faca14a6b39f40b6755859fdf054d98d8d44",
+  "baseline_delta": "Remove only the early Native-frame return in btf_is_dynptr_ptr; preserve signature and callers",
+  "source_layout": "Matched minimal source and validator configs; source_layout passed",
+  "raw": "results/vabi-daily-2026-11-03",
+  "jobs": 2,
+  "batch_size": 32,
+  "guest_memory_mib": 2048,
+  "whole_image_measurement_run": false,
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 1714,
+        "pipeline_bug": 22,
+        "verified": 17
+      },
+      "classes": {
+        "btf_prototype": 764,
+        "pointer_provenance": 336,
+        "native_call_contract": 550,
+        "memory_bounds": 18,
+        "return_abi": 5,
+        "pipeline_bug": 22,
+        "memory_write_authority": 5,
+        "native_argument_width": 3,
+        "offset_bounds": 1,
+        "register_initialization": 4,
+        "verified": 17,
+        "btf_metadata": 15,
+        "program_context": 2,
+        "no_diagnostic_store": 4,
+        "stack": 1,
+        "no_diagnostic": 4,
+        "loop_bound": 2
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 1711,
+        "pipeline_bug": 22,
+        "verified": 20
+      },
+      "classes": {
+        "btf_prototype": 755,
+        "pointer_provenance": 339,
+        "native_call_contract": 553,
+        "memory_bounds": 18,
+        "return_abi": 5,
+        "pipeline_bug": 22,
+        "memory_write_authority": 5,
+        "native_argument_width": 3,
+        "offset_bounds": 1,
+        "register_initialization": 4,
+        "verified": 20,
+        "btf_metadata": 15,
+        "program_context": 2,
+        "no_diagnostic_store": 4,
+        "stack": 1,
+        "no_diagnostic": 4,
+        "loop_bound": 2
+      }
+    },
+    "selection_size": 1753,
+    "paired_load_receipts": 1753,
+    "new_verified_roots": [
+      "bpf_dynptr_clone",
+      "bpf_dynptr_is_null",
+      "bpf_dynptr_is_rdonly"
+    ],
+    "lost_verified_roots": [],
+    "paired_normal_tier_verdicts": 1731,
+    "new_verified_count": 3,
+    "observed_verified_by_original_family": {
+      "before": {
+        "callback": 7,
+        "opaque_address": 10
+      },
+      "after": {
+        "callback": 7,
+        "opaque_address": 10,
+        "dynptr_tags": 3
+      }
+    }
+  },
+  "pipeline_failures": [
+    "btf_parse_struct_metas",
+    "cap_inode_getsecurity",
+    "cell_abi_type_alignment",
+    "cell_abi_value_alignment.11220",
+    "cell_record_type_tags.11159",
+    "cell_register_type",
+    "cpu_device_create",
+    "entry_program_address",
+    "event_trace_init",
+    "irqentry_exit",
+    "kfunc_pointer_flags",
+    "operations_storage_symbol",
+    "pidfs_add_pid",
+    "remap_vmalloc_range_partial",
+    "rt_mutex_slowlock",
+    "simple_xattr_add",
+    "simple_xattr_set",
+    "__rhashtable_init_noprof",
+    "__smp_call_single_queue",
+    "acpi_ev_install_space_handler",
+    "acpi_install_notify_handler",
+    "acpi_ns_attach_data"
+  ],
+  "selection_snapshot": "/workspaces/vabi-inputs/daily-2026-11-03/selection.json",
+  "source_IR": "/workspaces/vabi-inputs/daily-2026-11-03/linked-ir.bc",
+  "compiler": "/workspaces/vabi-inputs/daily-2026-11-03/compiler",
+  "source_type_image": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "source_config": "/workspaces/vabi-inputs/daily-2026-11-03/source.config",
+  "kernel_config": "/workspaces/vabi-inputs/daily-2026-11-03/kernel.config",
+  "baseline_source": "/workspaces/vabi-inputs/daily-2026-11-03/baseline-source/btf.c",
+  "before_image": "/workspaces/vabi-inputs/daily-2026-11-03/before.bzImage",
+  "after_image": "/workspaces/vabi-inputs/daily-2026-11-03/after.bzImage",
+  "files": "/workspaces/vabi-inputs/daily-2026-11-03/prepared/export/files.json",
+  "constant_pools": "/workspaces/vabi-inputs/daily-2026-11-03/prepared/export/pools.json",
+  "driver": "/workspaces/vabi-inputs/daily-2026-11-03/image_export",
+  "native": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o",
+  "objtool": "/workspaces/vabi-inputs/daily-2026-11-03/objtool",
+  "replay": "/workspaces/vabi-inputs/daily-2026-11-03/replay.py",
+  "collection": "/workspaces/vabi-inputs/daily-2026-11-03/collect.py",
+  "workspace_restart": "/workspaces/vabi-inputs/daily-2026-11-03/workspace-restart.json",
+  "superseded_preparation": "/workspaces/vabi-inputs/daily-2026-11-03/superseded-preparation.json",
+  "type_comparison": "/workspaces/vabi-inputs/daily-2026-11-03/source-type-comparison.json",
+  "validation": {
+    "unit_host": "unit-host.log: 6 passed",
+    "paired_KVM": "controls.log: 1 passed; ten loads, candidate 2 verified/3 trusted, baseline 5 trusted",
+    "class_loads": "1753 emissions and root receipts per arm; 1731 paired normal tier outcomes"
+  },
+  "notes": [
+    "Original verdict owns tier; diagnostic retries only supply detail.",
+    "Only canonical roots count; controls and helpers add no roots.",
+    "22 pipeline failures remain explicit, including failed trusted fallbacks.",
+    "Continuation guests offered every driver-aborted unattempted entry.",
+    "Initial lowering with a different historical type image was discarded. Final objects use recorded Native49 types.",
+    "Opaque-address 10 and callback 7 already verify in the baseline; latest matched gain is 3."
+  ],
+  "cleanup": {
+    "observed_before_cleanup_owned_bytes": 9233055744,
+    "removed_generated_IR_files": 3506,
+    "retained_replay_inputs": "all file-map objects, frames and constant pools remain",
+    "kernel_build_cache_removed": true,
+    "retained_total_owned_bytes": 2135379968
+  }
+}
