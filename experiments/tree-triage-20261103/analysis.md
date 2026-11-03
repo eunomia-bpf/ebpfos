@@ -143,3 +143,19 @@ a retain/commit or reversible archive decision; 14 archive patches pass a
 forward apply check. New recent entries are included as protected. The shared
 tree therefore remains unclean until owner commits close. Final rung numbers
 still require one clean commit; no new numerical result is claimed here.
+
+## Support left behind by the approved TESTCUT
+
+TESTCUT d5724826bb removed test_results.py, test_symbols.py and
+test_recover_constants.py, including their last explicit builds of
+tools/aot/test_result_driver.cpp and test_symbol_driver.cpp. Both remaining
+helpers are clean, older than 24 hours and have standalone diagnostic main
+functions. No current Makefile, tools, runtime, tests or .github source names
+either driver; build() requires an explicit source, and pytest/lit do not
+discover these C++ files. TREE removes just these helpers, retaining the
+production headers they exercised. No executable behavior is reachable by
+their deletion and no additional tests or modules are added.
+
+The transient stale staged test entries observed after TESTCUT have cleared
+through the owner path without TREE altering any foreign index entry. The
+current working-tree difference is back to the active lanes' recent drafts.
