@@ -1,0 +1,7 @@
+case,result,instances,evidence
+old_source_queued_scratch_loss,failed_as_expected,2,single and multiple modules; FileNotFoundError
+candidate_controller_controls,passed,6,queued loss; extraction failure; live checkpoint; cache reuse
+3349 __usermodehelper_disable,compiled,1,same receipt; source; final LLVM; BPF object after scratch loss
+3350 trace_raw_output_workqueue_queue_work,compiled,1,same receipt; source; final LLVM; BPF object after scratch loss
+3351 trace_raw_output_workqueue_execute_start,compiled,1,same receipt; source; final LLVM; BPF object after scratch loss
+complete_existing_compile_class_module,passed,9,225.17seconds; real stages; keyed cache and reemit behavior

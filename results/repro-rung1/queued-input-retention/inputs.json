@@ -1,0 +1,20 @@
+{
+  "extraction_record": "/workspaces/repro-inputs/cache/records/6e/6e33885cf0323fbaa545af93840c803c3e497ad044cca287348b023f8b6ea4ff.zip",
+  "rows": [
+    {
+      "id": "3349",
+      "function": "__usermodehelper_disable",
+      "blob": "c79335acb9bacd183bc2f71f80db270c51e4020cb1920b537f6dd30888248534"
+    },
+    {
+      "id": "3350",
+      "function": "trace_raw_output_workqueue_queue_work",
+      "blob": "5cc028cff1e92007a4d0c1af7a742ddf5548a79496e1b9c472e25c67249d3d79"
+    },
+    {
+      "id": "3351",
+      "function": "trace_raw_output_workqueue_execute_start",
+      "blob": "6fa2bc99c677f02a6ef55e4c646d1143c1822e264182844c76269d5e34ded1b3"
+    }
+  ]
+}

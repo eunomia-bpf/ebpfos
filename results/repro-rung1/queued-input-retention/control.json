@@ -1,0 +1,29 @@
+[
+  {
+    "id": "3349",
+    "function": "__usermodehelper_disable",
+    "stage": "compiled",
+    "error": "",
+    "source": "c79335acb9bacd183bc2f71f80db270c51e4020cb1920b537f6dd30888248534",
+    "lowered": "84b9c9c6a1df75fe5da2a0a9d7e057d08f3fcd87f66204617001362fec9cfecc",
+    "object": "f519946a28231f96a24ff78aba461e14ce384374d861e72095ac9ba9fc45781e"
+  },
+  {
+    "id": "3350",
+    "function": "trace_raw_output_workqueue_queue_work",
+    "stage": "compiled",
+    "error": "",
+    "source": "5cc028cff1e92007a4d0c1af7a742ddf5548a79496e1b9c472e25c67249d3d79",
+    "lowered": "223dc6bfe0e5af70d125db917f29105420ff3cbcd426cebed3ca26752b3427b0",
+    "object": "e479f43834ea41926f97d395735956edc109449ff4fcc91988983764bde67a5d"
+  },
+  {
+    "id": "3351",
+    "function": "trace_raw_output_workqueue_execute_start",
+    "stage": "compiled",
+    "error": "",
+    "source": "6fa2bc99c677f02a6ef55e4c646d1143c1822e264182844c76269d5e34ded1b3",
+    "lowered": "af8ca2a5da223ee34d3441818dd65bf06847a44f43b67cdd4bc7d6c063297e20",
+    "object": "f0ce751c95191857ddf58a7e603657af9c5dc3e44663af2799467dea0951979d"
+  }
+]

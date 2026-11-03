@@ -439,3 +439,79 @@ def test_ir_only_unit_cache_tracks_ir_compiler_options_and_not_unused_btf(tmp_pa
         assert cache.counts['lower/source-control_executed'] == 4
     finally:
         cache.close()
+
+
+@pytest.mark.parametrize('multiple_modules', [False, True])
+def test_queued_units_survive_extractor_scratch_loss(tmp_path, monkeypatch, multiple_modules):
+    """Ready input belongs to the run before a blocked worker can consume it."""
+    from concurrent.futures import ThreadPoolExecutor
+    import shutil
+    import threading
+    from tools.componentizer.whole_kernel import compile_source as producer
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'eval/whole_image'))
+    import run as runner
+
+    scratch = tmp_path/'scratch'; scratch.mkdir()
+    monkeypatch.setenv('TMPDIR', str(scratch))
+    compiler = tmp_path/'compiler'; compiler.mkdir()
+    reader = compiler/'units'
+    reader.write_text(f'''#!{sys.executable}
+from pathlib import Path
+import sys
+source = Path(sys.argv[sys.argv.index('--input')+1])
+out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True,exist_ok=True)
+names = [source.stem] if {multiple_modules} else ['first','second','third']
+with (out/'functions-0.tsv').open('w') as stream:
+    stream.write('id\\tfunction\\n')
+    for index,name in enumerate(names):
+        stream.write(str(index)+'\\t'+name+'\\n');stream.flush()
+        (out/(str(index)+'.bc')).write_bytes(name.encode())
+        print(index,flush=True)
+''')
+    reader.chmod(0o755)
+    sources = [tmp_path/(name+'.bc') for name in
+               (('first','second','third') if multiple_modules else ('module',))]
+    for source in sources: source.write_bytes(source.stem.encode())
+    native = tmp_path/'native'; native.write_bytes(b'controller fixture')
+    queued, release = threading.Event(), threading.Event()
+    class Queue(ThreadPoolExecutor):
+        submitted = 0
+        def submit(self, *args, **kwargs):
+            future = super().submit(*args, **kwargs)
+            self.submitted += 1
+            if self.submitted == 3: queued.set()
+            return future
+    monkeypatch.setattr(producer, 'ThreadPoolExecutor', Queue)
+    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
+    monkeypatch.setattr(runner, 'stages', lambda *args: [])
+    def lower(compiler, source, folder, logs, stages):
+        assert release.wait(10), 'test fixture worker was not released'
+        obj = folder/'program.o'; obj.write_bytes(source.read_bytes())
+        return 'compiled', '', obj
+    monkeypatch.setattr(runner, 'lower', lower)
+    output = tmp_path/'compiled'
+    # Also exercise cached extraction: no second extractor may be required to
+    # recover the published source list after the scratch tree disappeared.
+    with ThreadPoolExecutor(max_workers=1) as host:
+        future = host.submit(producer.compile_source, sources, compiler, native,
+                             output, jobs=1, cache=tmp_path/'cache')
+        try:
+            assert queued.wait(10), 'fixture units were not queued'
+            shutil.rmtree(scratch)
+        finally:
+            release.set()
+        rows = future.result(timeout=10)
+    # Keep the extractor content identity; a cache hit must not execute it.
+    popen = subprocess.Popen
+    def cached_only(argv, *args, **kwargs):
+        assert str(argv[0]) != str(reader), 'complete extraction should have been cached'
+        return popen(argv, *args, **kwargs)
+    monkeypatch.setattr(producer.subprocess, 'Popen', cached_only)
+    assert producer.compile_source(sources, compiler, native, output,
+                                   jobs=1, cache=tmp_path/'cache') == rows
+    assert [row['function'] for row in rows] == ['first','second','third']
+    assert all((output/row['id']/'source.bc').read_bytes() == row['function'].encode()
+               and Path(row['object']).read_bytes() == row['function'].encode() for row in rows)
+    assert [json.loads(line) for line in
+            (output/'compilation.partial.jsonl').read_text().splitlines()] == rows
+    assert json.loads((output/'compilation-metrics.json').read_text())['complete'] is True

@@ -9,7 +9,6 @@ from contextlib import ExitStack
 import csv
 import json
 import os
-import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -124,13 +123,22 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                             (extracted/'functions-0.tsv').open()), delimiter='\t')
                     row = next(manifest)
                     snapshot.append(dict(row))
-                    unit_hashes[row['id']] = cache.blob((extracted/(row['id']+'.bc')).read_bytes())
+                    original = extracted/(row['id']+'.bc')
+                    data = original.read_bytes()
+                    unit_hashes[row['id']] = cache.blob(data)
                     cache.count('source_unit', False)
                     if row['id'] in restored_ids:
                         continue  # Repair the split without recompiling restored rows twice.
-                    row['input'] = extracted/(row['id']+'.bc')
                     if len(sources) != 1:
                         row['id'] = f'{index}_{row["id"]}'
+                    # A ready unit can wait behind the entire extraction in
+                    # the worker queue. Own its bytes in the run directory
+                    # before submission; scratch may disappear while it waits.
+                    # Use the bytes already read for the content cache, so no
+                    # second scratch read is needed after publication.
+                    row['input'] = output/row['id']/'source.bc'
+                    cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
+                    original.unlink(missing_ok=True)
                     yield row
                 code = process.wait()
                 if code:
@@ -179,18 +187,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                     log.rename(log.with_name('before-'+stamp+'-'+name))
             planned = []
         else:
-            # The requested output is the durable workspace input for later
-            # preparation/retries. Scratch extraction may be collected at any
-            # time after compilation: retain bytes here, never a scratch link.
-            # Atomic replacement also preserves earlier hard-linked snapshots.
             source = folder/'source.bc'
-            original = row.get('input', source)
-            if source != original:
-                retained = cache.atomic(source, lambda temporary: shutil.copyfile(original, temporary))
-                if retained:
-                    # This producer owns fresh scratch. Keep one durable source
-                    # copy instead of retaining a duplicate for every unit.
-                    original.unlink()
         restored = False
         input_hash = cache.file(folder/'source.bc') if planned else None
         try:
