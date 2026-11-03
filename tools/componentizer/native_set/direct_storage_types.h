@@ -2,6 +2,7 @@
 #pragma once
 #include "../btf_image.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/Support/SaveAndRestore.h"
 #include <elfutils/libdw.h>
 #include <dwarf.h>
 #include <cstdint>
@@ -18,7 +19,7 @@ class DirectStorageTypes {
   std::vector<std::pair<Dwarf_Die,unsigned>> records;
   struct Comparison { Dwarf_Die die; unsigned id; bool anchored,pointerTarget; };
   std::vector<Comparison> pending;
-  bool checking=false;
+  bool checking=false,scalarProjection=false;
   static bool number(Dwarf_Die die,unsigned attr,Dwarf_Word &value) {
     Dwarf_Attribute record;
     return dwarf_attr(&die,attr,&record) && !dwarf_formudata(&record,&value);
@@ -90,9 +91,28 @@ class DirectStorageTypes {
     }
     return matches(element,id,anchored);
   }
+  bool projectionTags(unsigned id) const {
+    auto found=image.storageDeclTags.find(id);
+    if(found==image.storageDeclTags.end())return true;
+    if(!scalarProjection)return false;
+    for(auto [flag,index,text]:found->second) {
+      unsigned alignment=cell_abi_alignment_tag(text.c_str());
+      if(flag || index!=-1 || !alignment || alignment==~0u)return false;
+    }
+    return cell_abi_type_alignment(image.data,id)!=~0u;
+  }
+  bool projectionAnnotation(Dwarf_Die die,unsigned id) const {
+    if(!scalarProjection || dwarf_tag(&die)!=llvm::dwarf::DW_TAG_LLVM_annotation ||
+        dwarf_haschildren(&die))return false;
+    const char *kind=dwarf_diename(&die);Dwarf_Attribute attribute;
+    const char *text=dwarf_attr(&die,DW_AT_const_value,&attribute)?dwarf_formstring(&attribute):nullptr;
+    unsigned alignment=text?cell_abi_alignment_tag(text):0;
+    return kind && llvm::StringRef(kind)=="btf_decl_tag" && alignment && alignment!=~0u &&
+        alignment==cell_abi_type_alignment(image.data,id);
+  }
   bool compare(Dwarf_Die die,unsigned id,bool anchored,bool pointerTarget) {
     auto *type=image.type(id);
-    if(!type || image.storageDeclTags.count(id))return false;
+    if(!type || !projectionTags(id))return false;
     unsigned tag=dwarf_tag(&die),kind=btf_kind(type);
     const char *raw=dwarf_diename(&die);std::string name=raw?raw:"";
     Dwarf_Word bytes=0;
@@ -146,8 +166,13 @@ class DirectStorageTypes {
       unsigned expected=tag==DW_TAG_typedef?BTF_KIND_TYPEDEF:
           tag==DW_TAG_const_type?BTF_KIND_CONST:tag==DW_TAG_volatile_type?BTF_KIND_VOLATILE:
           tag==DW_TAG_restrict_type?BTF_KIND_RESTRICT:BTF_KIND_PTR;
-      if(kind!=expected || (tag!=DW_TAG_pointer_type && dwarf_haschildren(&die)) ||
-          (tag==DW_TAG_typedef && name!=image.name(id)))return false;
+      if(kind!=expected || (tag==DW_TAG_typedef && name!=image.name(id)))return false;
+      if(tag!=DW_TAG_pointer_type && dwarf_haschildren(&die)) {
+        Dwarf_Die annotation;
+        if(dwarf_child(&die,&annotation))return false;
+        do {if(!projectionAnnotation(annotation,id))return false;}
+        while(!dwarf_siblingof(&annotation,&annotation));
+      }
       unsigned target=type->type;
       if(tag==DW_TAG_pointer_type) {
         // Clang represents pointer type tags as annotation children. Match
@@ -172,6 +197,9 @@ class DirectStorageTypes {
         if(!dwarf_diecu(&die,&unit,&addressSize,nullptr) || addressSize!=8 ||
             dwarf_attr(&die,DW_AT_address_class,&addressClass) ||
             (number(die,DW_AT_byte_size,bytes) && bytes!=8))return false;
+        // Scalar projection checks the enclosing layout and pointer slot's
+        // annotations/width, but never exports a pointer or pointee proof.
+        if(scalarProjection)return true;
       }
       // A unique named alias fixes its native child ID, including an
       // anonymous record. Carry that identity along the matched type edge.
@@ -245,6 +273,7 @@ class DirectStorageTypes {
       // occupy no field slot; every actual member still follows DW_AT_type
       // into the complete comparison, including these anonymous records.
       unsigned memberTag=dwarf_tag(&member);
+      if(projectionAnnotation(member,id))continue;
       if(memberTag==DW_TAG_structure_type || memberTag==DW_TAG_union_type ||
           memberTag==DW_TAG_enumeration_type)continue;
       if(memberTag!=DW_TAG_member || dwarf_haschildren(&member) ||
@@ -304,6 +333,36 @@ class DirectStorageTypes {
   }
 public:
   explicit DirectStorageTypes(BTF &types):image(types) {}
+  // A split location denotes one complete scalar subobject, never padding,
+  // pointer bits, a union alternative or part of an integer/bitfield.
+  unsigned scalarFragment(unsigned id,uint64_t offset,uint64_t bytes,
+      std::set<unsigned> seen={}) {
+    if(!id || !seen.insert(id).second || !projectionTags(id))return 0;
+    auto *type=image.type(id);if(!type)return 0;
+    if(btf_is_typedef(type))return scalarFragment(type->type,offset,bytes,seen);
+    if(btf_is_int(type))return !offset && type->size==bytes &&
+        !btf_int_offset(type) && btf_int_bits(type)==bytes*8 &&
+        !(btf_int_encoding(type)&BTF_INT_BOOL) ? id:0;
+    if(btf_is_array(type)) {
+      auto *array=btf_array(type);auto size=btf__resolve_size(image.data,array->type);
+      if(size<=0 || offset/size>=array->nelems)return 0;
+      return scalarFragment(array->type,offset%size,bytes,seen);
+    }
+    if(!btf_is_struct(type) || offset>type->size || bytes>type->size-offset)return 0;
+    unsigned result=0,covering=0;
+    for(unsigned i=0;i<btf_vlen(type);++i) {
+      auto member=btf_members(type)[i];auto size=btf__resolve_size(image.data,member.type);
+      unsigned bits=btf_member_bit_offset(type,i);
+      if(bits%8 || size<=0 || bits/8>offset || offset-bits/8>=uint64_t(size))continue;
+      if(++covering!=1 || btf_member_bitfield_size(type,i))return 0;
+      result=scalarFragment(member.type,offset-bits/8,bytes,seen);
+    }
+    return result;
+  }
+  unsigned scalarFragment(Dwarf_Die die,uint64_t offset,uint64_t bytes) {
+    llvm::SaveAndRestore<bool> projection(scalarProjection,true);
+    return scalarFragment(find(die),offset,bytes);
+  }
   unsigned find(Dwarf_Die die) {
     unsigned tag=dwarf_tag(&die),kind=0;
     switch(tag) {

@@ -46,7 +46,7 @@ int main(int argc,char **argv) {
     return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
   }
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
-    btf *image=btf__new_empty();std::string mode=argv[3];
+    btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
@@ -55,12 +55,39 @@ int main(int argc,char **argv) {
       unsigned prototype=btf__add_func_proto(image,0);btf__add_func_param(image,"cookie",cookie);
       btf__add_func(image,"bpf_throw",BTF_FUNC_GLOBAL,prototype);
     }
+    if(StringRef(mode).starts_with("fragments")) {
+      unsigned half=btf__add_int(image,"unsigned short",2,0);
+      unsigned word=btf__add_int(image,"unsigned long",8,0);
+      unsigned pointer=btf__add_ptr(image,0);
+      unsigned inner=btf__add_struct(image,"fragment_inner",16);
+      btf__add_field(image,"first",word,0,0);btf__add_field(image,"second",word,64,0);
+      unsigned record=btf__add_struct(image,"fragment_record",32);
+      btf__add_field(image,"number",half,0,0);btf__add_field(image,"inner",inner,64,0);
+      btf__add_field(image,"pointer",pointer,192,0);
+      btf__add_decl_tag(image,"bpf:abi-align:8",inner,-1);
+      btf__add_decl_tag(image,"bpf:abi-align:8",record,-1);
+      if(mode=="fragments-contract")btf__add_decl_tag(image,"extra-value-contract",record,0);
+      unsigned array=btf__add_array(image,1,word,2);
+      legacy=btf__add_var(image,"legacy_words",BTF_VAR_GLOBAL_ALLOCATED,array);
+    }
     elf_version(EV_CURRENT);int fd=open(argv[2],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t strings;
     if(!elf || elf_getshdrstrndx(elf,&strings))return 3;
+    uint64_t legacyAddress=0;
+    if(legacy)for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
+      GElf_Shdr h;gelf_getshdr(section,&h);if(h.sh_type!=SHT_SYMTAB)continue;
+      auto *data=elf_getdata(section,nullptr);
+      for(unsigned i=0;i<h.sh_size/h.sh_entsize;++i) {
+        GElf_Sym symbol;if(!gelf_getsym(data,i,&symbol))return 3;
+        if(!strcmp(elf_strptr(elf,h.sh_link,symbol.st_name),"legacy_words"))legacyAddress=symbol.st_value;
+      }
+    }
     for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
       GElf_Shdr h;if(!gelf_getshdr(section,&h))return 3;
-      if(h.sh_flags&SHF_ALLOC && !(h.sh_flags&(SHF_EXECINSTR|SHF_TLS)) && h.sh_size)
+      if(h.sh_flags&SHF_ALLOC && !(h.sh_flags&(SHF_EXECINSTR|SHF_TLS)) && h.sh_size) {
         if(btf__add_datasec(image,elf_strptr(elf,strings,h.sh_name),h.sh_size)<0)return 3;
+        if(legacy && legacyAddress>=h.sh_addr && legacyAddress-h.sh_addr<h.sh_size)
+          if(btf__add_datasec_var_info(image,legacy,legacyAddress-h.sh_addr,16)<0)return 3;
+      }
     }
     unsigned size;auto *data=btf__raw_data(image,&size);FILE *out=fopen(argv[4],"wb");
     if(!out || fwrite(data,1,size,out)!=size || fclose(out))return 3;

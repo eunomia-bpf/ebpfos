@@ -236,6 +236,37 @@ bool matchesFlexibleKernelStorage(llvm::GlobalVariable &global,ImageTypes &types
   return matches(prefix,value);
 }
 
+// Retained SROA locations describe a scalar member inside the original C
+// object. Project only an exact integer member; keep the full witness intact.
+inline llvm::DIType *scalarSourceFragment(llvm::DIType *type,uint64_t offset,
+    uint64_t bits,std::set<llvm::DIType *> seen={}) {
+  using namespace llvm;
+  if(!type || !seen.insert(type).second)return nullptr;
+  if(auto *derived=dyn_cast<DIDerivedType>(type)) {
+    if(derived->getTag()!=dwarf::DW_TAG_typedef || ImageTypes::hasOtherTypeAnnotations(derived) ||
+        derived->getDWARFAddressSpace())return nullptr;
+    return scalarSourceFragment(derived->getBaseType(),offset,bits,seen);
+  }
+  if(auto *integer=dyn_cast<DIBasicType>(type)) {
+    auto encoding=integer->getEncoding();
+    return !offset && integer->getSizeInBits()==bits &&
+        (encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
+         encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char)?type:nullptr;
+  }
+  auto *record=dyn_cast<DICompositeType>(type);
+  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type ||
+      record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record) ||
+      offset>record->getSizeInBits() || bits>record->getSizeInBits()-offset)return nullptr;
+  DIType *result=nullptr;unsigned covering=0;
+  for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element)) {
+    if(member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
+        member->getOffsetInBits()>offset || offset-member->getOffsetInBits()>=member->getSizeInBits())continue;
+    if(++covering!=1 || member->isBitField() || !member->getAnnotations().empty())return nullptr;
+    result=scalarSourceFragment(member->getBaseType(),offset-member->getOffsetInBits(),bits,seen);
+  }
+  return result;
+}
+
 // Binding storage is independent of its consumers. The original allocation,
 // complete physical/source layout and lifetime must match; the ordinary
 // verifier then checks every access, pointer store and native call. No loaded
@@ -356,6 +387,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     }
     unsigned id=0,value=0,storage=0;
     std::optional<EncodedStorageValues::Proof> encoded;
+    bool fragmentView=false;
     auto spelling=sourceSpellings.find(&global);
     std::string sourceSymbol=spelling==sourceSpellings.end()?global.getName().str():spelling->second;
     bool renamed=spelling!=sourceSpellings.end() || scalarAlias.has_value(),linkerAlias=scalarAlias.has_value();
@@ -388,6 +420,15 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       else if(tail && !flexibleKernelStorageUses(global,tail->bytes))refusal="unproved flexible allocation access";
       else if(!encoded)for(auto *description:source) {
         auto *type=description->getVariable()->getType();
+        bool fragment=false;
+        auto *expressionNode=description->getExpression();
+        if(auto part=expressionNode->getFragmentInfo();part && expressionNode->getNumElements()==3 &&
+            expressionNode->getElement(0)==dwarf::DW_OP_LLVM_fragment &&
+            global.getValueType()->isIntegerTy(part->SizeInBits) &&
+            !storageUses.opaque && scalarLinkerAliasReads(global))
+          if(auto *projected=scalarSourceFragment(type,part->OffsetInBits,part->SizeInBits)) {
+            type=projected;fragment=true;fragmentView=true;
+          }
         if(capture && global.getMetadata("ebpfos.runtime.native"))
           if(auto *view=dyn_cast_or_null<DICompositeType>(type);
               view && view->getName().starts_with("__btf_global_storage_runtime_") &&
@@ -405,7 +446,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
             type && type->getSizeInBits()==uint64_t(bytes)*8;
         bool identity=global.getValueType()->isIntegerTy() &&
             identityScalarStorage(expression,bytes);
-        if((description->getExpression()->getNumElements() && !identity) ||
+        if((description->getExpression()->getNumElements() && !identity && !fragment) ||
             !description->getVariable()->getAnnotations().empty() ||
             !(addressOnly || (linkerAlias ? scalarLinkerAliasLayout(types,value,type) :
                 objectParameterLayout(types,value,type,btf_is_ptr(native))))) {
@@ -433,6 +474,10 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
           MDNode::get(module.getContext(),ArrayRef<Metadata *>{}));
       if(!module.getModuleFlag("Debug Info Version"))
         module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    }
+    if(fragmentView && !ebpfos::sourceGlobalMetadata(global,"ebpfos.source.global.debug")) {
+      SmallVector<Metadata *,4> witness(originalSource.begin(),originalSource.end());
+      global.setMetadata("ebpfos.source.global.debug",MDNode::get(module.getContext(),witness));
     }
     if(retainedAddress)for(auto *old:loaderSource)removed.insert(old);
     if(view) {

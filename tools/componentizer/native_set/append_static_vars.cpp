@@ -258,7 +258,8 @@ int main(int argc,char **argv) {
   // binding still runs.
   for(auto c:cells)if(c.encoded)
     if(btf__add_decl_tag(out,native_set::encodedStorageContract,c.id,-1)<0)return 5;
-  if(native_set::describeGlobalStorageViews(out)<0)return 6;
+  // Retained VAR schemas already describe compiled users; wrap only new VARs.
+  if(native_set::describeGlobalStorageViews(out,retainedStorage?total:1)<0)return 6;
   if(freshStorage && native_set::finalizeBtf(out))return 6;
   raw=btf__raw_data(out,&size);FILE *file=fopen(argv[3],"wb");
   if(!file || fwrite(raw,1,size,file)!=size || fclose(file))return 6;

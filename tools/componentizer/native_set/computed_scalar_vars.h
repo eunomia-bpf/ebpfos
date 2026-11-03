@@ -62,8 +62,39 @@ inline std::vector<ComputedScalar> computedScalarVariables(const char *path,BTF 
     if(dwarf_tag(&die)==DW_TAG_variable && !dwarf_haschildren(&die)) {
       Dwarf_Attribute location,typeAttr;Dwarf_Die type;Dwarf_Op *ops;size_t count;
       if(dwarf_attr(&die,DW_AT_location,&location) &&
-          !dwarf_getlocation(&location,&ops,&count) && (count==1 || count>=3) &&
+          !dwarf_getlocation(&location,&ops,&count) && count>0 &&
           dwarf_attr(&die,DW_AT_type,&typeAttr) && dwarf_formref_die(&typeAttr,&type)) {
+        bool pieces=false;
+        for(size_t i=0;i<count;++i)pieces|=ops[i].atom==DW_OP_piece;
+        if(pieces) {
+          Dwarf_Word extent=0;
+          uint64_t offset=0;bool valid=!dwarf_aggregate_size(&type,&extent) && extent>0;
+          std::vector<ComputedScalar> fragments;
+          for(size_t i=0;valid && i<count;++i) {
+            std::optional<Dwarf_Addr> address;
+            if(ops[i].atom==DW_OP_addr)address=ops[i++].number;
+            else if(ops[i].atom==DW_OP_addrx) {
+              Dwarf_Attribute absolute;Dwarf_Addr value;
+              if(!dwarf_getlocation_attr(&location,&ops[i],&absolute) &&
+                  !dwarf_formaddr(&absolute,&value))address=value;
+              else valid=false;
+              ++i;
+            }
+            if(!valid || i>=count || ops[i].atom!=DW_OP_piece || !ops[i].number ||
+                offset>uint64_t(extent) || ops[i].number>uint64_t(extent)-offset) {valid=false;break;}
+            auto bytes=ops[i].number;
+            if(address && (bytes==1 || bytes==2 || bytes==4 || bytes==8))
+              if(unsigned id=directTypes.scalarFragment(type,offset,bytes))
+                if(auto allocation=allocations.allocationAt(*address,bytes))
+                  fragments.push_back({*allocation,id,true,false});
+            offset+=bytes;
+          }
+          if(valid && offset==uint64_t(extent))for(auto fragment:fragments) {
+            auto [entry,inserted]=selected.emplace(fragment.allocation.name,fragment);
+            if(!inserted && (entry->second.type!=fragment.type || entry->second.encoded))
+              ambiguous.insert(fragment.allocation.name);
+          }
+        }
         Dwarf_Addr address=0;bool located=false;
         if(ops[0].atom==DW_OP_addr){address=ops[0].number;located=true;}
         else if(ops[0].atom==DW_OP_addrx) {

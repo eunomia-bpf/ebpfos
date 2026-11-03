@@ -31,7 +31,7 @@ inline unsigned globalStorageRecord(const btf *image,unsigned value) {
 // allocated object. Describe its storage with one field at offset zero so
 // stock typed-structure accesses retain the actual field type. No bytes,
 // symbols, pointee types, function prototypes or lifetime tags are changed.
-inline int describeGlobalStorageViews(btf *image) {
+inline int describeGlobalStorageViews(btf *image,unsigned firstVariable=1) {
   std::set<unsigned> variables;
   unsigned total=btf__type_cnt(image);
   for(unsigned id=1;id<total;++id) {
@@ -46,6 +46,7 @@ inline int describeGlobalStorageViews(btf *image) {
   }
   std::map<unsigned,unsigned> views;int count=0;
   for(unsigned id:variables) {
+    if(id<firstVariable)continue;
     const auto *variable=btf__type_by_id(image,id);
     if(!variable || !btf_is_var(variable) ||
         btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)continue;

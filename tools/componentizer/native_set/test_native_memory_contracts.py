@@ -157,3 +157,72 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
     run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
          '-S', no_debug, '-o', again])
     assert 'native:memory_contract' not in again.read_text()
+
+
+def test_scalar_fragment_read_contract(tmp_path):
+    """Native pieces retain integer meaning without pointer or write rights."""
+    import json
+    from tests.toolchain import build
+    encoder = build('native_set/append_static_vars.cpp')
+    reader = build('native_set/test_encoded_storage.cpp')
+    binder = build('native_set/typed_kernel_globals.cpp')
+
+    def run(*argv):
+        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
+        assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout
+
+    source = tmp_path / 'fragments.c'
+    source.write_text('''struct fragment_opaque { unsigned long value; };
+struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) fragment_inner { unsigned long first, second; };
+struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) fragment_record { unsigned short number; struct fragment_inner inner; struct fragment_opaque *pointer; };
+static struct fragment_record record;
+struct fragment_record whole;
+unsigned long legacy_words[2];
+unsigned short read_fragment(void) { return record.number; }
+unsigned long read_nested(void) { return record.inner.second; }
+void *read_pointer(void) { return record.pointer; }
+void write_fragment(unsigned short x) { record.number=x; }
+void write_inner(unsigned long x, unsigned long y) { record.inner.first=x;record.inner.second=y; }
+void write_pointer(void *p) { record.pointer=p; }
+int main(void) { return 0; }
+''')
+    native, vocab, image, completed = (tmp_path / n for n in ('native','old.btf','image','completed.btf'))
+    run('clang-18','-O2','-g','-gdwarf-5','-no-pie',source,'-o',native)
+    run(reader,'vocabulary',native,'fragments',vocab)
+    run('llvm-objcopy-18','--add-section=.BTF='+str(vocab),native,image)
+    run(encoder,image,vocab,completed,'--retained-storage')
+    run('llvm-objcopy-18','--update-section=.BTF='+str(completed),image,tmp_path/'typed-image')
+    run(reader,'compare',image,tmp_path/'typed-image')
+    variables = {x['symbol']: x for x in json.loads(run(reader,'read',tmp_path/'typed-image'))}
+    assert variables and 'whole' not in variables and variables['legacy_words']['bytes']==16 and all(x['bytes'] in (2,8) for n,x in variables.items()if n!='legacy_words'), variables
+    run(reader,'vocabulary',native,'fragments-contract',tmp_path/'contract.btf')
+    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'contract.btf'),image,tmp_path/'contract-image')
+    run(encoder,tmp_path/'contract-image',tmp_path/'contract.btf',tmp_path/'contract-completed.btf','--retained-storage')
+    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'contract-completed.btf'),image,tmp_path/'contract-completed-image')
+    assert {x['symbol']for x in json.loads(run(reader,'read',tmp_path/'contract-completed-image'))}=={'legacy_words'}
+    original = tmp_path/'source.bc'
+    run('clang-18','-O2','-g','-gdwarf-5','-emit-llvm','-c',source,'-o',original)
+    results = {}
+    for name in ('read_fragment','read_nested','read_pointer','write_fragment'):
+        unit, bound = tmp_path/(name+'.bc'), tmp_path/(name+'-bound.bc')
+        run('opt-18','--internalize-public-api-list='+name,'-passes=internalize,globaldce,verify',original,'-o',unit)
+        rows = json.loads(run(binder,unit,tmp_path/'typed-image',bound))
+        results[name] = [r for r in rows if r['status']=='typed kernel symbol']
+        run('llvm-diff-18',unit,bound,name)
+        run(binder,bound,tmp_path/'typed-image',tmp_path/(name+'-again.bc'))
+        run('llvm-diff-18',bound,tmp_path/(name+'-again.bc'))
+    assert results['read_fragment'] and results['read_nested'], results
+    assert not results['read_pointer'] and not results['write_fragment'], results
+    text = run('llvm-dis-18',tmp_path/'read_fragment.bc','-o','-')
+    assert 'DW_OP_LLVM_fragment, 0, 16' in text
+    symbol = results['read_fragment'][0]['symbol']
+    escaped = re.sub(r'(^define[^\n]+@read_fragment[^\n]*\{\n)',
+        lambda m:m[0]+'  call void @escape(ptr @'+symbol+')\n',text,flags=re.M)
+    escaped += '\ndeclare void @escape(ptr)\n'
+    for label, changed in [('offset',text.replace('DW_OP_LLVM_fragment, 0, 16','DW_OP_LLVM_fragment, 1, 16')),
+                           ('width',text.replace('DW_OP_LLVM_fragment, 0, 16','DW_OP_LLVM_fragment, 0, 8')),
+                           ('escape',escaped)]:
+        path=tmp_path/(label+'.ll');path.write_text(changed)
+        rows=json.loads(run(binder,path,tmp_path/'typed-image',tmp_path/(label+'.bc')))
+        assert not any(r['status']=='typed kernel symbol' for r in rows), (label,rows)

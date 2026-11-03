@@ -1,0 +1,379 @@
+{
+  "observed_utc": "2026-11-03T10:45:26.709228+00:00",
+  "publication_parent": "bcb00cf49060c52a0fd11ed611f3655eb01b125c",
+  "cohort": "fixed 47-root pointer-provenance diagnostic set; whole-class replay reported separately",
+  "ordered_names": "/workspaces/vpointer-inputs/leaf-focus-selection.json",
+  "common_source_parent": "/workspaces/vpointer-inputs/global-class3471/after",
+  "compilation": "/workspaces/vpointer-inputs/fragment-compatible47/compilation-47.json",
+  "before_sdk": "/workspaces/vpointer-inputs/fragment/globals-before.ii",
+  "after_sdk": "/workspaces/vpointer-inputs/fragment/globals-after.ii",
+  "native_completion_sdk": "/workspaces/vpointer-inputs/fragment/append-compatible.ii",
+  "kernel_image": "/workspaces/vpointer-inputs/fragment/kernel-compatible/arch/x86/boot/bzImage",
+  "kernel_relink_arguments": [
+    "--base",
+    "/workspaces/VERIFIER-inputs/build",
+    "--source",
+    "/workspaces/repository/kernel",
+    "--native-set",
+    "/workspaces/vpointer-inputs/fragment/native-set.def",
+    "--output",
+    "/workspaces/vpointer-inputs/fragment/kernel-compatible",
+    "--raw",
+    "/workspaces/repository/results/vpointer-2026-11-03/fragments-native-compatible",
+    "--machine-object",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+    "--btf-source",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux"
+  ],
+  "common_native_machine_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "common_native_btf": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "codegen": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "receipts": [
+    {
+      "arm": "before",
+      "batch": 0,
+      "roots": [
+        "amd_nb_num",
+        "default_swiotlb_base",
+        "get_max_files",
+        "get_rcu_tasks_gp_kthread",
+        "irq_get_default_domain",
+        "is_tracing_stopped",
+        "memblock_get_current_limit",
+        "memblock_has_mirror",
+        "memblock_phys_mem_size",
+        "memblock_reserved_size",
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_exp_batches_completed",
+        "rcu_get_gp_seq",
+        "rcu_inkernel_boot_has_ended",
+        "trace_probe_log_clear",
+        "tracefs_initialized",
+        "x86_default_get_root_pointer",
+        "check_tsc_unstable",
+        "clear_bss",
+        "default_swiotlb_limit",
+        "is_console_locked",
+        "is_swiotlb_allocated",
+        "jiffies_read",
+        "tty_default_fops",
+        "special_mapping_name",
+        "test_intel",
+        "acpi_ps_get_parent_scope",
+        "blk_mq_rq_cpu",
+        "bpf_is_kfunc_pkt_changing",
+        "prog_fd_array_sys_lookup_elem",
+        "rcu_segcblist_get_seglen",
+        "srcu_batches_completed",
+        "kthread_data",
+        "tick_is_broadcast_device",
+        "bpf_allow_tail_call_in_subprogs",
+        "kernfs_super_ns",
+        "boot_params_data_read",
+        "disk_live",
+        "tl_smt_mask",
+        "bpf_jit_get_prog_name",
+        "file_bdev",
+        "test_aperfmperf",
+        "test_irperf",
+        "test_ptsc",
+        "test_therm_status",
+        "amd_branches_is_visible"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/fragment-compatible47-before-000",
+      "output": "/workspaces/vpointer-inputs/fragment-compatible47/fragment-compatible47-before-000-export",
+      "verified": 15,
+      "trusted": 32,
+      "native": 0
+    },
+    {
+      "arm": "after",
+      "batch": 0,
+      "roots": [
+        "amd_nb_num",
+        "default_swiotlb_base",
+        "get_max_files",
+        "get_rcu_tasks_gp_kthread",
+        "irq_get_default_domain",
+        "is_tracing_stopped",
+        "memblock_get_current_limit",
+        "memblock_has_mirror",
+        "memblock_phys_mem_size",
+        "memblock_reserved_size",
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_exp_batches_completed",
+        "rcu_get_gp_seq",
+        "rcu_inkernel_boot_has_ended",
+        "trace_probe_log_clear",
+        "tracefs_initialized",
+        "x86_default_get_root_pointer",
+        "check_tsc_unstable",
+        "clear_bss",
+        "default_swiotlb_limit",
+        "is_console_locked",
+        "is_swiotlb_allocated",
+        "jiffies_read",
+        "tty_default_fops",
+        "special_mapping_name",
+        "test_intel",
+        "acpi_ps_get_parent_scope",
+        "blk_mq_rq_cpu",
+        "bpf_is_kfunc_pkt_changing",
+        "prog_fd_array_sys_lookup_elem",
+        "rcu_segcblist_get_seglen",
+        "srcu_batches_completed",
+        "kthread_data",
+        "tick_is_broadcast_device",
+        "bpf_allow_tail_call_in_subprogs",
+        "kernfs_super_ns",
+        "boot_params_data_read",
+        "disk_live",
+        "tl_smt_mask",
+        "bpf_jit_get_prog_name",
+        "file_bdev",
+        "test_aperfmperf",
+        "test_irperf",
+        "test_ptsc",
+        "test_therm_status",
+        "amd_branches_is_visible"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/fragment-compatible47-after-000",
+      "output": "/workspaces/vpointer-inputs/fragment-compatible47/fragment-compatible47-after-000-export",
+      "verified": 16,
+      "trusted": 31,
+      "native": 0
+    }
+  ],
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 32,
+        "verified": 15
+      },
+      "rejections": {
+        "pointer_provenance": 28,
+        "return_abi": 2,
+        "field_authority": 2
+      }
+    },
+    "after": {
+      "tiers": {
+        "verified": 16,
+        "trusted": 31
+      },
+      "rejections": {
+        "pointer_provenance": 27,
+        "return_abi": 2,
+        "field_authority": 2
+      }
+    }
+  },
+  "new_verified": [
+    "amd_nb_num"
+  ],
+  "lost_verified": [],
+  "executable_comparison": [
+    {
+      "function": "amd_nb_num",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "default_swiotlb_base",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "get_max_files",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "get_rcu_tasks_gp_kthread",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "irq_get_default_domain",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "is_tracing_stopped",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "memblock_get_current_limit",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "memblock_has_mirror",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "memblock_phys_mem_size",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "memblock_reserved_size",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "pci_ats_disabled",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "printk_percpu_data_ready",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_exp_batches_completed",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_get_gp_seq",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_inkernel_boot_has_ended",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "trace_probe_log_clear",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tracefs_initialized",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "x86_default_get_root_pointer",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "check_tsc_unstable",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "clear_bss",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "default_swiotlb_limit",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "is_console_locked",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "is_swiotlb_allocated",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "jiffies_read",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tty_default_fops",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "special_mapping_name",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "test_intel",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ps_get_parent_scope",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "blk_mq_rq_cpu",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "bpf_is_kfunc_pkt_changing",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "prog_fd_array_sys_lookup_elem",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_segcblist_get_seglen",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "srcu_batches_completed",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "kthread_data",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tick_is_broadcast_device",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "bpf_allow_tail_call_in_subprogs",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "kernfs_super_ns",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "boot_params_data_read",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "disk_live",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tl_smt_mask",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "bpf_jit_get_prog_name",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "file_bdev",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "test_aperfmperf",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "test_irperf",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "test_ptsc",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "test_therm_status",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "amd_branches_is_visible",
+      "executable_sections_unchanged": true
+    }
+  ],
+  "unit_log": "/workspaces/vpointer-inputs/fragment/unit-compatible.log",
+  "unit_result": "2 passed in 57.09s",
+  "native_source_read_check": {
+    "checked_allocated_sections": 40,
+    "differences": [],
+    "shared_elf_size": 90263408,
+    "source": "retained original Native49 bzImage",
+    "note": "dump-section unexpectedly rewrote shared ELF metadata; loadable bytes, virtual addresses, flags and extents checked against boot payload"
+  },
+  "whole_image_measurement": false,
+  "memory_mib_per_guest": 2048
+}
