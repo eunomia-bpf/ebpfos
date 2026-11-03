@@ -1026,3 +1026,31 @@ using its existing exporter command; no new guest was started for this
 analysis. Raw `results/test-20261103T184002Z/rung3-batch012-failure/partial-output-diagnostic/`
 and the updated central failure logs retain the refinement. The transport
 root cause and first introducing commit remain unestablished.
+
+
+## REPRO handoff: later native-link interruption, November 3
+
+Question: did the native retry after the BTF-command repair produce the
+fresh kernel needed for ordinary-command Source/A/B?
+
+Setup: read the existing `results/repro-rung1/native-command.json` and
+`native.log`; no kernel build or guest is started by this observation.
+The existing root log ends with `Terminated` while linking `vmlinux.o`,
+and `native-status.json` is absent. A small terminal-tail copy is retained
+in `results/test-20261103T203124Z/repro-native-link-tail.txt`.
+
+| Check | Result |
+|---|---|
+| New native link completion | Not established; interrupted output |
+| Numeric exit/signaller | Unrecorded/unknown |
+| Fresh Source and A/B acceptance | No new completion receipt |
+
+Limits: this does not identify who stopped the link, a new compiler bug, or
+a failing KVM workload. The earlier focused BTF-command repair remains
+qualified within its own scope. No numeric exit status is invented for
+this later attempt.
+
+Conclusion: fresh rung1 reproduction remains incomplete. REPRO owns the
+ordinary native retry through the exact retained `native-command.json`;
+TEST is not duplicating that build. The central function row now records
+the interruption instead of implying a known active native command.
