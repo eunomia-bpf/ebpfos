@@ -9,9 +9,12 @@ from runtime.link.image import prepare
 from tools.aot.sections import read_entry_program
 from tools.componentizer.effects.contract import compare,checker
 
-p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');p.add_argument('--real-fixes',action='store_true');p.add_argument('--source-c',action='store_true');p.add_argument('--compiler',type=Path);p.add_argument('--reuse-compiled');p.add_argument('--packager',type=Path);p.add_argument('--source-constants',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');p.add_argument('--real-fixes',action='store_true');p.add_argument('--source-c',action='store_true');p.add_argument('--image-inputs',type=Path);p.add_argument('--compiler',type=Path);p.add_argument('--reuse-compiled');p.add_argument('--packager',type=Path);p.add_argument('--source-constants',action='store_true');args=p.parse_args()
 inputs=Path('/workspaces/uc2-inputs');aot=Path('/workspaces/AOTDEMO-inputs');out=ROOT/'results/uc2'/args.run;out.mkdir(parents=True)
 work=inputs/args.run;work.mkdir(parents=True)
+context=args.image_inputs or aot
+image_types=context/('native.vmlinux'if args.image_inputs else'component-aot-fixed.vmlinux')
+image_kernel=context/('native.bzImage'if args.image_inputs else'component-aot-fixed.bzImage')
 (out/'workload.c.gz').write_bytes(gzip.compress(Path(__file__).with_name('proposal.c').read_bytes()))
 (out/'driver.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
 commands=[];cases={};buffer=b''
@@ -95,7 +98,7 @@ if args.real_fixes:
         if args.compiler:
             sources=[row['source']for row in sorted((r for r in members if 'module'in r),key=lambda r:r['module'])]
             compiled=work/'compiled'
-            compilation=compile_source(sources,args.compiler,aot/'component-aot-fixed.vmlinux',compiled,resume_extracted=previous/'extracted')
+            compilation=compile_source(sources,args.compiler,image_types,compiled,resume_extracted=previous/'extracted')
     else:
         sources=[];members=[];extracted=work/'extracted'
         for ident,pair in enumerate(pairs):
@@ -108,11 +111,11 @@ if args.real_fixes:
                     if args.source_c:
                         metadata=json.loads(gzip.decompress((front/pair['commit']/'frontend.json.gz').read_bytes()))
                         declaration=next(f for f in metadata['functions']if f['function']==pair['function'])
-                        original=ROOT/'kernel'/declaration['path']
+                        original=(context/'build/source').resolve()/declaration['path']
                         c=d/'source.c';c.write_bytes(gzip.decompress((front/artifact.parent/(version+'-source.c.gz')).read_bytes()))
-                        recipe=aot/'build'/declaration['recipe'];row['recipe_kind']='matching_unit'
+                        recipe=context/'build'/declaration['recipe'];row['recipe_kind']='matching_unit'
                         if not recipe.exists():
-                            recipe=aot/'build/kernel/.sys.o.cmd';row['recipe_kind']='common_AOT_configuration'
+                            recipe=context/'build/kernel/.sys.o.cmd';row['recipe_kind']='common_AOT_configuration'
                         native=compiler_command(recipe)
                         if row['recipe_kind']=='common_AOT_configuration':
                             native=[a for a in native if not a.startswith(('-DKBUILD_','-D__KBUILD_'))]
@@ -121,10 +124,10 @@ if args.real_fixes:
                         overlay=d/'source-overlay.json'
                         overlay.write_text(json.dumps({'version':0,'roots':[{'type':'file','name':str(original),'external-contents':str(c),'use-external-name':False}]}))
                         command=[*native,'-ivfsoverlay',str(overlay),'-emit-llvm','-c',str(original),'-o',str(source)]
-                        command=source_type_command(command,[pair['function']],aot/'source-declarations.so',d/'declarations')
-                        run(f'{ident}-{version}-C-frontend',command,cwd=aot/'build')
+                        command=source_type_command(command,[pair['function']],(args.compiler/'source-declarations.so')if args.compiler and(args.compiler/'source-declarations.so').exists()else aot/'source-declarations.so',d/'declarations')
+                        run(f'{ident}-{version}-C-frontend',command,cwd=context/'build')
                     module=len(sources)
-                    run(f'{ident}-{version}-extract',[Path('/workspaces/rung1-inputs/compiler-20261031-lazy/units'),'--input',source,'--out',extracted/str(module),'--native-pointer-results','--select-function='+pair['function']])
+                    run(f'{ident}-{version}-extract',[(args.compiler or Path('/workspaces/rung1-inputs/compiler-20261031-lazy'))/'units','--input',source,'--out',extracted/str(module),'--native-pointer-results','--select-function='+pair['function']])
                     manifest=list(csv.DictReader((extracted/str(module)/'functions-0.tsv').open(),delimiter='\t'))
                     if not manifest:
                         row.update(stage='source_root_unavailable',error='source extractor emitted no selected root')
@@ -133,8 +136,8 @@ if args.real_fixes:
                 except Exception as error:row.update(stage='C_frontend_or_extraction_failed'if args.source_c else'extraction_failed',error=str(error))
                 members.append(row)
                 (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
-        compiler=Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
-        compilation=compile_source(sources,compiler,aot/'component-aot-fixed.vmlinux',work/'compiled',resume_extracted=extracted)
+        compiler=args.compiler or Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
+        compilation=compile_source(sources,compiler,image_types,work/'compiled',resume_extracted=extracted)
         by_module={int(r['id'].split('_')[0]):r for r in compilation}
         compiled=work/'compiled'
     by_module={int(r['id'].split('_')[0]):r for r in compilation}
@@ -150,7 +153,7 @@ if args.real_fixes:
             (unit/'lowered.bc').symlink_to(compiled/r['id']/'lowered.bc')
             if args.source_constants:(unit/'source.bc').symlink_to(compiled/r['id']/'source.bc')
             (census/'compilation.json').write_text(json.dumps([r]))
-            prepare_census(census,aot/'native.o',d/'prepared',args.packager or aot/'census-unit',aot/'bpf-codegen')
+            prepare_census(census,context/'native.o',d/'prepared',args.packager or aot/'census-unit',aot/'bpf-codegen')
             entries=json.loads((d/'prepared/entries.json').read_text())
             prepare([{**entry,'tier':'verified'}for entry in entries],d/'package')
             row['stage']='packaged'
@@ -167,7 +170,7 @@ if args.real_fixes:
     launch=control.format(tag='before')+launch+control.format(tag='after')+'echo UC2_REAL_FIXES_COMPLETE > /output/complete\n'
     (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
     (out/'guest-launch.sh').write_text(launch)
-    guest(work/'guest',out,aot/'component-aot-fixed.bzImage',files,launch,'admission',memory_mib=2048,retire_staging=True,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
+    guest(work/'guest',out,image_kernel,files,launch,'admission',memory_mib=2048,retire_staging=True,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
     raw=out/'admission'
     for label in ['positive-before','positive-after']:
         rc=gzip.decompress((raw/(label+'.rc.gz')).read_bytes()).decode().strip()
@@ -211,7 +214,7 @@ if args.negative_only:
             for f in package.iterdir():
                 if f.is_file():files[name+'/'+f.name]=f
             launch+=f'cd /{name}\n/image-export image.tsv /output/{name} > /output/{name}.stdout 2> /output/{name}.stderr\necho $? > /output/{name}.rc\n'
-    guest(work,out,aot/'component-aot-fixed.bzImage',files,launch,'negative',memory_mib=2048,retire_staging=True,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
+    guest(work,out,image_kernel,files,launch,'negative',memory_mib=2048,retire_staging=True,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
     print('upstream admission negatives completed',flush=True)
     sys.exit(0)
 
@@ -223,7 +226,7 @@ set -e
 /bin/busybox mkdir -p /sys/fs/cgroup
 /proposal '''+('--witness' if args.witness_only else '--preflight' if args.preflight else '')+''' > /output/controller.stdout
 '''
-guest(work,out,aot/'component-aot-fixed.bzImage',files,launch,'uc2',memory_mib=2048,retire_staging=True,on_serial=serial,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
+guest(work,out,image_kernel,files,launch,'uc2',memory_mib=2048,retire_staging=True,on_serial=serial,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
 launch_rc=gzip.decompress((out/'uc2/launch.rc.gz').read_bytes()).decode().strip()
 print('launch rc',launch_rc,flush=True)
 if launch_rc!='0':raise RuntimeError('guest workload failed: '+launch_rc)

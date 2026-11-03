@@ -240,8 +240,8 @@ public:
   for(auto *declaration:group)aliases.TraverseDecl(declaration);
   return true;
  }
+ // Selected definitions also need the actual C types of extern objects.
  bool VisitVarDecl(VarDecl *variable) {
-  if(definitionsOnly)return true;
   auto *array=dyn_cast_or_null<IncompleteArrayType>(
       compiler.getASTContext().getAsArrayType(variable->getType()));
   bool completeElement=array && !array->getElementType()->isIncompleteType();

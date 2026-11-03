@@ -34,6 +34,7 @@
 #include "field_ranges.h"
 #include "default_scope.h"
 #include "../native_set/extracted_declarations.h"
+#include "../native_set/source_declaration_debug.h"
 #include "../native_set/call_witness.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallPtrSet.h"
@@ -335,6 +336,8 @@ int main(int argc, char **argv) {
   auto source = lazy ? getLazyIRFileModule(Input, error, context)
                      : parseIRFile(Input, error, context);
   if (!source) { error.print(argv[0], errs()); return 1; }
+  // Attach real source types before extraction removes declaration witnesses.
+  ebpfos::native_set::sourceDeclarationDebug(*source);
   ebpfos::rememberNativeSections(*source);
   if (NativePointerResults) ebpfos::useNativePointerResults(*source);
   ebpfos::resolveLinkerDataAliases(*source, LinkerMap);

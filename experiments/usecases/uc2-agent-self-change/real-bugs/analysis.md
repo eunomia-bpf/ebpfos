@@ -6,7 +6,7 @@ For the change study's existing 100-fix collection, does normal static admission
 
 The operator's 2026-11-03 threat model is **bug detection, not protection against malicious authors**. Logic mistakes remain possible after verification, as do locking and lifetime mistakes outside the modeled contracts. No unsafe code was authored, mutated into new variants, requested from a model, published, or invoked for this study. All pre-fix code is existing archived Linux material.
 
-**Result:** all 103 preserved function pairs were attempted, with zero defect-attributed old-refused/new-admitted pairs. Most outcomes expose import, contract and representation limitations that also reject fixed code. The actual pre-fix `ring_buffer_iter_dropped` logic bug passes the normal verifier; the subsequent effects checker refuses both regression and fix directions. This is useful boundary evidence, not a bug-catch rate or successful fix-deployment result.
+**Preserved-IR baseline result:** all 103 preserved function pairs were attempted, with zero defect-attributed old-refused/new-admitted pairs. Most outcomes expose import, contract and representation limitations that also reject fixed code. The actual pre-fix `ring_buffer_iter_dropped` logic bug passes the normal verifier; the subsequent effects checker refuses both regression and fix directions. This is useful boundary evidence, not a bug-catch rate or successful fix-deployment result.
 
 ## Setup
 
@@ -119,38 +119,6 @@ The source set is a preserved configured, patch-projected subset rather than all
 The bounded UC2 compile?normal verify/JIT?effects?scope?rollback mechanism remains demonstrated by the parent experiment. Five useful process improvements remain unestablished by its timing results. This real-fix continuation supplies an honest limit: the current path admits an actual logic bug at normal verification and largely refuses both sides of other real changes for broader representation reasons. The next useful work is to make existing generic native-import memory/context contracts checkable and then revisit defect-specific pairs under matching source/image contexts; adding bug-specific screens, weakening normal verification, or counting generic failures as bug catches is unsupported.
 
 
-## Real-change admission direction and completed path repairs, 2026-11-03
-
-The operator redirected this lane to ordinary real-kernel change admission, stopped additional constant-return demonstrations, and changed the commit prefix to ADMIT. The historical experiment above is retained. This continuation uses all 103 pairs as its denominator and distinguishes actual post-fix admission from clearing an earlier refusal.
-
-### Source-context control
-
-The unchanged retained C snapshots were recompiled through their matching saved AOT Kbuild recipes and current configured headers, preserving source paths with Clang VFS and retaining selected static definitions through the existing declaration plugin. All 206 versions found matching-unit recipes. This is a frontend/context change, not an isolated configuration repair or a clean historical-tree replay. Ten fixed and eleven pre-fix versions fail frontend/extraction; both arena versions still stop in codegen. No source was ported or altered to make it compile. The __sched_fork preflight retains the patch's added deadline-state initialization and reaches actual instruction verification on both sides, rather than the saved-IR zero-instruction stop.
-
-The C-context pair 87 differs from the original-IR record: both versions still pass normal verification, while the fixed proposal **passes differential effects** and the regression proposal refuses. The fixed body removes the old query's state-clearing store; its remaining read is unaffected. The original-IR comparison had reported its candidate read as affected and uncovered. Therefore the historical both-directions refusal must not be applied to this C-context result. No verifier defect catch follows: the old logic bug still verifies. The fix has other selected roots that do not admit and an incomplete recorded footprint; this is one root, not an admitted whole fix.
-
-### Generic source-constant discovery
-
-The production AOT packager now derives available source constants from the compiler unit's retained original source.bc and calls the existing source importer. The original LLVM definition must be immutable and globally unnamed-address; mutable and address-significant storage keep their Linux bindings. Discovery is per source unit, so identical private spellings across translation units do not form a shared provider catalog. No native callable body, verifier permission, runtime operation, function exception or new checker is introduced.
-
-The matched comparison reuses identical C-context lowered units, the same packager executable, original AOTDEMO image, backend and exporter. Only supplying source constants differs. A separate current-packager control gives unchanged outcomes, preventing its unrelated adoption from being credited to constant discovery. The alloc_pid preflight advances from unresolved .str to unresolved address-significant alloc_pid.__key; that object is deliberately not copied.
-
-| Completed phase, all 103 pairs | Post-fix verifier admitted | Post-fix verifier + effects admitted | Post-fix binding stops | Post-fix verifier refused | Post-fix frontend/backend stops | Defect-attributed pre-fix verifier refusal |
-|---|---:|---:|---:|---:|---:|---:|
-| Preserved original IR | 1 | 0 | 17 | 84 | 1 | 0 |
-| Recompiled C context | 1 | 1 | 15 | 76 | 11 | 0 |
-| Current packager control | 1 | 1 | 15 | 76 | 11 | 0 |
-| Automatic source constants | 1 | 1 | 5 | 86 | 11 | 0 |
-
-[repairs.csv](repairs.csv) and [repair-pairs.csv](repair-pairs.csv) preserve the phase and every pair. Constant discovery clears ten fixed-version binding stops, with no admitted gains or losses. The five remaining binding stops retain address-significant lock-class keys or an unavailable native function address. Eight newly reachable fixed versions reach instruction checks and two stop at verifier prechecks. This is a completed production-path repair with **zero measured admission gain**, not evidence of greater whole-image verified share.
-
-### Controls, limits and next mechanism
-
-Effects are now scheduled for every verifier-admitted proposed half, independently of the partner's verifier outcome; the earlier old-only scheduling could miss the desired old-refused/new-admitted case. The replay retains both the effects reader and comparator executable, avoiding a live shared-header comparator changing inside a phase. Each load matrix completes in real KVM, includes verified controls before and after, and never publishes or executes a pre-fix body. Full raw receipts and exact input paths are in repair-config.json and the raw run directories. The complete benchmark denominator remains 103 even when source context prevents compilation.
-
-VERIFY's passing-cohort ranking identifies native_sequence first (4,956) and native_call_contract second (4,887), followed by pointer provenance. Its generic current-task proof and VABI's entry ABI fixes already exist; the lane reuses those instead of duplicating them. Constant recovery is prerequisite integration, not a claim to have repaired the largest verifier class. The next comparison adopts the existing compiler on the same extracted inputs; a newer minimal-config validator cannot silently substitute for this full-config image. Whole-image measurement and its six totals remain with MEASURE. The threat model remains bugs, not malice; logic, locking and lifetime errors outside the modeled facts can pass.
-
-
 ## Real-change admission repairs, 2026-11-03
 
 The operator redirected UC2 to real-kernel change admission, stopped additional constant-return demonstrations, and changed the commit prefix to ADMIT. All 103 pairs remain the denominator. Earlier records above describe the preserved-IR run, not this source-context control or repair.
@@ -184,6 +152,40 @@ There are **zero defect-attributed verifier catches**. Separately, one normally 
 
 Focused actual-input host controls confirm frozen-packager compatibility, source-local precedence over a conflicting catalog, native binding for the mutable lock-class key, and normal reuse reaching refresh-imports. The first control oracle incorrectly expected package.json to be an object/log field; correcting it to its existing argv-list format passes without changing product behavior. An interrupted production attempt and an argparse attempt during shared-checkout refresh have no completion receipts and are excluded. The final reviewer checks all183 cells, executable identities, markers, controls and counts and reports no remaining code blocker. Core repair adb37b2a21 is pushed.
 
-VERIFY's passing-cohort order is native_sequence4956, native_call_contract4887, then pointer provenance3471. Current-task and read-only source-body proofs, Native provider contracts and VABI interfaces already exist and are reused rather than duplicated. The next concrete input gap is that AOTDEMO's link.json omits native_ir despite retaining native-opt.bc; existing body discovery therefore cannot engage without its existing input setting. A matched discovery replay is pending and contributes no result here. A current full-config validator with the existing provider-inference pass has also been built, without substituting a minimal image or claiming its unexecuted outcomes.
+VERIFY's passing-cohort order is native_sequence 4,956, native_call_contract 4,887, then pointer provenance 3,471. This lane reuses its current-task and source-reader proofs rather than introducing another importer or granting native writers broader permissions. A matching current compiler/full-config integration control now activates the existing source-reader input and still admits only pair 87; it changes compiler, source context and validator together, so it is not an isolated mechanism-gain claim. The earlier VABI SDK had no consumer for the explicit reader input. Three later mixed-plugin replays crashed before export and are excluded from all verifier counts. Running each pass separately succeeded; a coherent five-pass type group then passed the same crashing input and the complete source compiler preflight.
 
-Owned inputs were5.3GiB before that pending replay, within20GB. A replay launch mistakenly continued after free reported11GiB; only its own tree was paused and resumed when14.1GiB was available. Subsequent phases explicitly wait for the requested12GiB before compilation. No foreign job or Workspace was stopped. Whole-image measurement remains with MEASURE. Bug detection does not imply malicious-author protection; logic, locking and lifetime errors outside the modeled facts can remain admitted.
+The memory requirement applies before heavy jobs. One earlier replay mistakenly continued after free reported 11 GiB; only its own tree was paused and resumed at 14.1 GiB. The matched phases below recorded free memory and waited for 12 GiB before compilation. No foreign process or Workspace was stopped.
+
+## Selected-root source declaration repair
+
+### Question and setup
+
+Does preserving the actual C types of extern objects let real fixed code advance through the largest native-sequence class without changing verifier permissions? Selected-definition mode had skipped those object witnesses even though it retained root function types. The existing Clang producer now retains them, and the existing unit extractor invokes sourceDeclarationDebug before discarding debug inventories. The reader keeps genuine definitions/descriptions authoritative, retains alias ambiguity and respects explicit empty source metadata. It removes its declaration globals and used-list/CU entries. No runtime code, new permission, fallback, function screen or unsafe C is added.
+
+The two profiles use the same frozen compiler SDK (main 560ae9bb588ccb7aeeb87ca9e91847e96483a918), with a coherent type-pass group and the existing source-reader input. Only units and source-declarations.so differ. Both arms use the immutable full-config validator under /workspaces/uc2-inputs/validator-current: main d5724826bb08309d6f855fb8ca15e4c442421b34, kernel 48d5ee7c7070f5f77ed7f67f4f5d75e1815d54ef. The original configured C snapshots are compiled against that validator's saved Kbuild recipes and headers. Native IR, image, source constants, packaging, guest options and both effects executables are identical between arms. All 206 retained C inputs are byte-identical. This remains the patch-projected collection, not clean historical source trees.
+
+### Results, denominator 103
+
+| Post-fix outcome | Before | After |
+|---|---:|---:|
+| Normal verifier admitted | 1 | 1 |
+| Verifier plus differential effects admitted | 1 | 1 |
+| Binding stop | 9 | 9 |
+| Zero-instruction verifier refusal | 27 | 20 |
+| Instruction-check refusal | 55 | 62 |
+| Frontend/backend stop | 11 | 11 |
+| Defect-attributed pre-fix verifier refusal | 0 | 0 |
+
+Seven fixed versions reach instruction checking: setattr_prepare, __perf_event_disable, rhashtable_walk_start_check, dentry_create, srcu_gp_start_if_needed, irq_work_sync and bpf_bprintf_prepare. Their next barriers are nullable/scalar pointers, native-input initialization and an incomplete strnchr memory contract. Eight pre-fix versions advance, additionally including __perf_remove_from_context; old precheck refusals fall 29 to 21 and instruction refusals rise 52 to 60. None becomes admitted. This is representation progress, with **zero admission gains or losses**. The verified-share objective remains unmet.
+
+Only pair 87 admits on both halves. Its fixed proposal passes effects and its old regression refuses against the fixed footprint, unchanged from the C-context result. There are zero defect-attributed verifier catches in every recorded bug-kind stratum; kinds remain joined by pair/commit in pairs.csv and fixes.csv. Logic errors still admit, and these runs establish no locking or lifetime guarantee. Trusted versions count as refused here, never as safely admitted.
+
+### Validation and limits
+
+The real-C futex control restores __preempt_count's genuine source debug type, removes all declaration witnesses from the extracted unit, and preserves the executable root body (llvm-diff rc 0). The existing extraction regression checks pass against the frozen SDK; a later live variadic expectation belongs to another lane and is absent from that snapshot. Existing per-CPU instruction/effect controls pass 558 assertions. Four unchanged upstream selftests remain refused in the current KVM validator: out-of-bounds stack write, uninitialized R2, uninitialized return R0 and invalid R15. The historical ten-control getter diagnostic expects an obsolete helper absent from the current image; its retired fixtures and historical receipt are not claimed as a current pass.
+
+Both matrices complete with 183 packaged versions, verified controls before/after, launch return 0, end markers and no recorded kernel warning. Every manifest explicitly requests verified tier. No pre-fix body is published or executed. Independent review checks all 206 rows, every raw receipt, identical packaging arguments/native inventories, compiler deltas and effects identities. The small tables are in repairs.csv and repair-pairs.csv; exact context and excluded attempts are in repair-config.json.
+
+The repair clears seven fixed-code prechecks but establishes no whole-image verified-share gain. MEASURE retains whole-image measurement. A separate plan review rejects another prototype-only replay: existing image-BTF recovery and source-reader importing already work, while signatures cannot supply missing writer, memory, context or lifetime proofs. The next focused candidate reuses the already implemented decoded-CALL declaration restorer in the ordinary assembly path; it is not part of these results. The threat model remains bugs, not malicious authors.
+
+Owned inputs observed after this replay and the next SDK capture: 9,814,583,048 apparent bytes, below the 20 GB limit. No corpus job remains running.

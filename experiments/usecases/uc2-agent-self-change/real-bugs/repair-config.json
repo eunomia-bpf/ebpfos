@@ -6,7 +6,9 @@
     "source-constants-01",
     "compiler-current-01",
     "production-before-03",
-    "production-constants-03"
+    "production-constants-03",
+    "source-types-before-01",
+    "source-types-after-01"
   ],
   "denominator": 103,
   "primary_repair_contrast": [
@@ -29,7 +31,47 @@
     "production-before-02"
   ],
   "whole_image_measurement": false,
-  "whole_image_gain": "not measured; no benchmark admission gain from constant discovery",
-  "inputs_observation": "5.3GiB before pending discovery replay; 20GB bound",
-  "memory_correction": "A later replay launched after free showed11GiB. Only its own process tree was paused and resumed at14.1GiB; subsequent phases now wait for12GiB explicitly."
+  "whole_image_gain": "not measured; no cohort admission gain from constant discovery or source declarations",
+  "inputs_observation": "9814583048 apparent bytes after the matched source-declaration replays and next SDK capture; below 20 GB",
+  "memory_correction": "A later replay launched after free showed11GiB. Only its own process tree was paused and resumed at14.1GiB; subsequent phases now wait for12GiB explicitly.",
+  "source_declaration_contrast": {
+    "before": "source-types-before-01",
+    "after": "source-types-after-01",
+    "SDK_context": "/workspaces/uc2-inputs/source-global-types/context.json",
+    "image_inputs": "/workspaces/uc2-inputs/validator-current",
+    "compiler_profiles": "/workspaces/uc2-inputs/source-global-types/{before,after}",
+    "native_body_ir": "/workspaces/uc2-inputs/validator-current/native-opt.bc",
+    "frozen_compiler_delta": [
+      "units",
+      "source-declarations.so"
+    ],
+    "postfix_precheck_refusals": [
+      27,
+      20
+    ],
+    "postfix_instruction_refusals": [
+      55,
+      62
+    ],
+    "postfix_verified": [
+      1,
+      1
+    ],
+    "postfix_verified_and_effects": [
+      1,
+      1
+    ],
+    "defect_attributed_verifier_catches": [
+      0,
+      0
+    ],
+    "controls": "results/uc2/real-bugs/source-global-types",
+    "negative_controls": "results/uc2/real-bugs/source-types-negative-01/negative"
+  },
+  "excluded_compiler_integration_runs": {
+    "native-body-discovery-01": "SDK had no consumer of requested input; interrupted",
+    "reader-before-01": "mixed plugin group SIGSEGV",
+    "reader-body-01": "mixed plugin group SIGSEGV",
+    "matched-current-01": "mixed plugin group SIGSEGV"
+  }
 }
