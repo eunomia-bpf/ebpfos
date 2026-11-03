@@ -3,3 +3,7 @@ retained_source_provider_modes,2 passed in 4.57s,results/live-aot-rung1-repaired
 composed_provider_KVM,both objects trusted/JIT export succeeded,results/live-aot-rung1-repaired/noinstr-holder-repair/provider-kvm-final-status.json,focused compiler control; no live replacement claim
 kernel_saved_clang_compile,returncode0;584652bytes,results/live-aot-rung1-repaired/noinstr-holder-repair/kernel-compile-status.json,new kernel execution and parent pin pending
 full_private_holder_publication,pending,baseline Native2 fails target lookup before publication,no replacement count claimed
+rung_original_private_boundary,1 passed in 19.94s,results/live-aot-native2-holder-intake-20261103/rung-private-boundary-control.log,metadata orchestration; unchanged composition already KVM qualified
+native2_source_namespace,465 private roles;333 BTF names removed;namespace equal,results/live-aot-native2-holder-intake-20261103/rung-private-boundary-authority.json,original Source ABI facts only; physical AOT placement ignored
+native2_full_preparation,returncode0;21236 prepared roots;7655.93s,results/live-aot-native2-holder-intake-20261103/private-refresh-receipt-summary.json,compiler preparation only; every Source root retained
+native2_pool_binding,returncode0;21236 plan rows;3866.56s,results/live-aot-native2-holder-intake-20261103/pools-receipt-summary.json,canonical command and entry/pool equality; publication and restoration pending

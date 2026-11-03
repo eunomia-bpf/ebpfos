@@ -135,10 +135,25 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
          *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
     run_step(raw, 'native-symbols', [str(tools/'native-functions'),
              str(inputs/'native.vmlinux')], resume=resume, heavy=False)
+    # Source BTF does not describe compiler-private calling conventions.
+    # Reuse the original Native/Source planner's role authority; physical AOT
+    # entry sites do not turn a private body into a public call boundary.
+    if not (tools/'link-units').exists():
+        compile_pass(ROOT/'tools/componentizer/component_link/link_units.cpp',
+                     tools/'link-units', plugin=False, libraries=('all',),
+                     extra_flags=('-fexceptions',))
+    run_step(raw, 'native-entry-roles', [str(tools/'link-units'), modules[0],
+             str(inputs/'native.vmlinux'),
+             *[arg for module in modules[1:] for arg in ('--source-module', module)]], resume=resume)
+    roles = json.loads((raw/'native-entry-roles.log').read_text())['entries']
+    private = {entry['symbol'] for entry in roles if entry.get('private_to_holders')}
+    callable_names = set((raw/'native-symbols.log').read_text().splitlines())-private
+    namespace = inputs/'native-callable-symbols.txt'
+    namespace.write_text(''.join(name+'\n' for name in sorted(callable_names)))
     step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
          '--native', inputs/'native.o', '--output', inputs/'prepared',
          '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs,
-         '--native-symbols', raw/'native-symbols.log')
+         '--native-symbols', namespace)
     run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
                               str(inputs/'native.vmlinux')], resume=resume)
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',

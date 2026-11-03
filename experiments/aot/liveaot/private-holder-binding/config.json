@@ -1,12 +1,15 @@
 {
-  "question": "Preserve actual native callable namespaces and compose ordinary-C no-instr bodies into source callers without dropping any compile root.",
+  "question": "Compose private Source bodies into their holders using original compiler ABI facts and actual native BTF boundaries without dropping a compile root.",
   "source_modules": [
     "tools/aot/census.py",
     "kernel/kernel/ebpfos/function_entry_calls.h",
-    "kernel/kernel/ebpfos/function_entries.c"
+    "kernel/kernel/ebpfos/function_entries.c",
+    "tools/aot/rung.py"
   ],
   "control": "tools/aot/test_census.py::test_retained_package_closes_new_source_providers",
   "raw": "results/live-aot-rung1-repaired/noinstr-holder-repair",
   "kernel_compile_output": "/var/tmp/live-core-noinstr-79ug1vxy/function_entries.o",
-  "kernel_execution": "pending; frozen Native2/AOT4 and Source7 captures predate this change"
+  "kernel_execution": "pending; frozen Native2/AOT4 and Source7 captures predate this change",
+  "rung_control": "tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache",
+  "full_native2_receipts": "results/live-aot-native2-holder-intake-20261103"
 }

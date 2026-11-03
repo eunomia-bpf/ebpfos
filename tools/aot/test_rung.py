@@ -258,11 +258,21 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         if stage.startswith('inventory-'):
             assert Path(argv[0]).name == 'split'
             assert argv[-2:] == ['--selection-file', '/dev/null']
+        if stage == 'native-symbols':
+            (folder/'native-symbols.log').write_text('public\nprivate_abi\nnoinstr\n')
+        if stage == 'native-entry-roles':
+            assert argv == [str(inputs/'compiler/link-units'), str(inputs/'linked-ir.bc'),
+                            str(inputs/'native.vmlinux'), '--source-module', str(inputs/'startup-a.bc'),
+                            '--source-module', str(inputs/'startup-b.bc')]
+            (folder/'native-entry-roles.log').write_text(json.dumps(dict(entries=[
+                dict(symbol='public'), dict(symbol='private_abi', private_to_holders=True),
+                dict(symbol='noinstr', entry_kind='noinstr') ])))
 
     monkeypatch.setattr(subprocess, 'check_output', output)
     monkeypatch.setattr(subprocess, 'run', lambda *args, **kwargs: None)
     monkeypatch.setattr(rung, 'configure', configure)
     def build_aot_tool(source, binary, **options):
+        binary.touch()
         if binary.name == 'census-unit':
             assert '-I'+str(tmp_path/'kernel/tools/lib') in options['extra_flags']
             assert str(inputs/'build/tools/bpf/resolve_btfids/libbpf/libbpf.a') in options['extra_flags']
@@ -278,7 +288,9 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
     assert calls['native-symbols'] == [str(inputs/'compiler/native-functions'),
                                        str(inputs/'native.vmlinux')]
-    assert calls['prepare'][calls['prepare'].index('--native-symbols')+1] == str(raw/'native-symbols.log')
+    assert calls['prepare'][calls['prepare'].index('--native-symbols')+1] == str(inputs/'native-callable-symbols.txt')
+    # No second noinstr rule: the existing census owns its section handling.
+    assert (inputs/'native-callable-symbols.txt').read_text() == 'noinstr\npublic\n'
     assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
     assert recipe['link']['manifest'] == str(inputs/'export/manifest.json')
     assert recipe['link']['work'] == str(inputs/'build')
@@ -343,6 +355,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert (prepared/'.tmp_initcalls.lds').read_bytes() == order
     assert (retained/'native.o').read_bytes() == b'retained source input'
     assert (retained/'aot.bzImage').read_bytes() == b'linked retained object'
+
 
     # Native copy evidence must come from the compiler that emitted the
     # object: retain both per-TU and LTO remarks with their actual inputs.
