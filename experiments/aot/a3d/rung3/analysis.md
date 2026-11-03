@@ -232,3 +232,20 @@ incomplete guest through the existing recipe before B/A.
 export-followup-20261103T1053-check.json,
 export-followup-20261103T1053-progress.json and
 export-batch001-incomplete-observation.json retain the evidence.
+
+The next requested blocking check runs for1800.605398seconds from
+11:34:28 to12:04:29UTC on2026-11-03. Original export983363/983375
+continues; batch-007 completes and batch-009 is active at12:04:40.
+Incomplete guests001/006/008 remain transport failures, without a
+complete result archive or a compiler/verifier/JIT verdict. Guest001
+begins serialization; guest006 stops before result framing. Raw serials
+and the marker observations are retained in
+export-incomplete-followup-20261103T1157.json. The final manifest and
+stage4 terminal receipt remain absent, so A and B stay pending.
+No second whole-kernel job, changed configuration, or code patch is
+started. Available memory is7GiB at12:04:40. After this export ends,
+resume unfinished guests through the existing command, then run the
+canonical A/B checks. Fetched origin/main contains no IMAGE commit
+after the requested2026-11-04 login switch; rung4 is next after rung3
+acceptance, with ownership checked again before launch. No files are
+retired in this followup: reclaimed bytes this turn are0.
