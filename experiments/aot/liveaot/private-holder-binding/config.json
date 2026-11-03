@@ -1,0 +1,12 @@
+{
+  "question": "Preserve actual native callable namespaces and compose ordinary-C no-instr bodies into source callers without dropping any compile root.",
+  "source_modules": [
+    "tools/aot/census.py",
+    "kernel/kernel/ebpfos/function_entry_calls.h",
+    "kernel/kernel/ebpfos/function_entries.c"
+  ],
+  "control": "tools/aot/test_census.py::test_retained_package_closes_new_source_providers",
+  "raw": "results/live-aot-rung1-repaired/noinstr-holder-repair",
+  "kernel_compile_output": "/var/tmp/live-core-noinstr-79ug1vxy/function_entries.o",
+  "kernel_execution": "pending; frozen Native2/AOT4 and Source7 captures predate this change"
+}

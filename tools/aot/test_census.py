@@ -386,12 +386,13 @@ int main(void) {
     assert result.returncode and 'unrestored native cursor ABI: writer' in result.stderr
 
 
-def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private=False):
+def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private=False, noinstr=False):
     tmp_path.mkdir(parents=True, exist_ok=True)
     source = tmp_path/'source.c'
     source.write_text('extern long helper(long); long root(long x) { return helper(x)+7; }\n')
     helper = tmp_path/'helper.c'
-    helper.write_text('long helper(long x) { return x*13; }\n')
+    helper.write_text(('__attribute__((section(".noinstr.text.helper"))) ' if noinstr else '')+
+                      'long helper(long x) { return x*13; }\n')
     native = tmp_path/'native.o'
     for c_source, obj in ((source, tmp_path/'root.native.o'), (helper, tmp_path/'helper.native.o')):
         subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c',
@@ -420,7 +421,7 @@ def prepare_retained_source_provider(tmp_path, refresh_symbols=False, *, private
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'helper':str(tmp_path/'helper-load.bc')}))
     native_functions = tmp_path/'native-functions.txt'
-    native_functions.write_text('helper\n' if private else '')
+    native_functions.write_text('helper\n' if private or noinstr else '')
     output = tmp_path/'closed'
     prepare(census, native, output, compiler, '/usr/bin/llc-18', jobs=1,
             reuse_prepared=previous, providers=providers, native_symbols=native_functions,
@@ -437,9 +438,41 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     assert 'helper' in names(output/'7/program.o')
     assert not (output/'7/load.bc').is_symlink()
     assert not (output/'7/program.o').is_symlink()
+    boundary = tmp_path/'native-functions.txt'
+    boundary.write_text('root\nhelper\n')
+    native_calls = tmp_path/'native-calls'
+    prepare(tmp_path/'census', native, native_calls, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', jobs=1, providers=tmp_path/'providers.json', native_symbols=boundary)
+    assert 'helper' not in names(native_calls/'7/program.o')
     _, before, closed = prepare_retained_source_provider(tmp_path/'private', refresh_symbols, private=True)
     assert 'helper' not in names(before/'7/program.o')
     assert 'helper' in names(closed/'7/program.o')
+    native, before, closed = prepare_retained_source_provider(tmp_path/'noinstr', refresh_symbols, noinstr=True)
+    assert 'helper' not in names(before/'7/program.o')
+    assert 'helper' in names(closed/'7/program.o')
+    assert 'helper' not in (closed/'native-symbols.txt').read_text().splitlines()
+    # A supplied callable namespace remains authoritative when the packager
+    # builds its own provider map. Every root still compiles independently.
+    folder = tmp_path/'noinstr'
+    unit = folder/'census/8'
+    unit.mkdir()
+    (unit/'lowered.bc').write_bytes((folder/'helper.bc').read_bytes())
+    (folder/'census/compilation.json').write_text(json.dumps([
+        dict(id='7', function='root', stage='compiled'),
+        dict(id='8', function='helper', stage='compiled')]))
+    boundary = folder/'native-functions.txt'
+    boundary.write_text('root\n')
+    automatic = folder/'automatic'
+    prepare(folder/'census', native, automatic, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', jobs=1, native_symbols=boundary)
+    assert 'helper' in names(automatic/'7/program.o')
+    assert {row['target'] for row in json.loads((automatic/'entries.json').read_text())} == {'root', 'helper'}
+    assert (automatic/'native-symbols.txt').read_text() == 'root\n'
+    entries = json.loads((automatic/'entries.json').read_text())
+    assert {row['target']: row['text_target'] for row in entries} == {'root': True, 'helper': False}
+    helper_row, = [line.split('\t') for line in (automatic/'image.tsv').read_text().splitlines()
+                   if line.split('\t')[2] == 'helper']
+    assert helper_row[-2:] == ['0', 'table']
 
 
 def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path):

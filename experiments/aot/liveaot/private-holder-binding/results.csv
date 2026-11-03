@@ -1,0 +1,5 @@
+check,result,evidence,limit
+retained_source_provider_modes,2 passed in 4.57s,results/live-aot-rung1-repaired/noinstr-holder-repair/host-control-final.log,host actual body composition and native-boundary control
+composed_provider_KVM,both objects trusted/JIT export succeeded,results/live-aot-rung1-repaired/noinstr-holder-repair/provider-kvm-final-status.json,focused compiler control; no live replacement claim
+kernel_saved_clang_compile,returncode0;584652bytes,results/live-aot-rung1-repaired/noinstr-holder-repair/kernel-compile-status.json,new kernel execution and parent pin pending
+full_private_holder_publication,pending,baseline Native2 fails target lookup before publication,no replacement count claimed

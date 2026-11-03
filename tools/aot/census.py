@@ -32,6 +32,19 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     functions = {}
     for _, name, section, _, _ in image.functions():
         functions.setdefault(name, []).append(image.sections[section].name)
+    # No-instrumentation bodies have no independent publication entry. They
+    # remain compilation inputs, but their compiled definitions belong in each
+    # caller/holder rather than at an ordinary native call boundary.
+    private = {name for name, sections in functions.items()
+               if any(section == '.noinstr.text' or section.startswith('.noinstr.text.')
+                      for section in sections)}
+    native_functions = set(functions)-private
+    if native_symbols is not None and private:
+        names = set(Path(native_symbols).read_text().splitlines())-private
+        native_symbols = output/'native-symbols.txt'
+        native_symbols.write_text('\n'.join(sorted(names))+'\n')
+    callable_functions = (set(Path(native_symbols).read_text().splitlines())
+                          if native_symbols is not None else native_functions)
     compilation = census/'compilation.json'
     if compilation.is_file():
         rows = json.loads(compilation.read_text())
@@ -84,7 +97,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 source_providers.write_text(json.dumps(available)+'\n')
                 if not source_symbols:
                     source_symbols = folder/'native-symbols.txt'
-                    source_symbols.write_text(''.join(name+'\n' for name in sorted(functions)))
+                    source_symbols.write_text(''.join(name+'\n' for name in sorted(native_functions)))
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
         # A supplied source closure changes the compiler input even when the
         # root's retained package succeeded. Reuse its source, then link those
@@ -177,11 +190,13 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             providers = output/'providers.json'
             providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
                                              for row in selected}, indent=2)+'\n')
-            native_symbols = output/'native-symbols.txt'
-            native_symbols.write_text('\n'.join(sorted(functions))+'\n')
+            if native_symbols is None:
+                native_symbols = output/'native-symbols.txt'
+                native_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
-    entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], [])))}
+    entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
+                'text_target': entry['target'] in callable_functions}
                for _, entry in results if entry]
     write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
