@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../native_set/native_alias.h"
 #include <llvm/Analysis/ValueTracking.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/IntrinsicInst.h>
@@ -62,15 +63,13 @@ struct BodyScope {
         else stop("nonprivate_memory");
       } else if(auto *call=dyn_cast<CallBase>(&instruction)) {
         if(call->isInlineAsm()){stop("inline_assembly");continue;}
-        Value *target=call->getCalledOperand()->stripPointerCasts();
-        bool interposable=false;
-        while(auto *alias=dyn_cast<GlobalAlias>(target)) {
-          interposable |= alias->isInterposable();
-          target=alias->getAliasee()->stripPointerCasts();
-        }
-        auto *callee=dyn_cast<Function>(target);
+        auto chain=native_set::nativeAliasChain(call->getCalledOperand());
+        if(chain.interposable) {stop("interposable_call");continue;}
+        // An alias with no body in this module is an external binding.
+        if(chain.declaration||chain.cycle) {stop("external_call");continue;}
+        auto *callee=dyn_cast<Function>(chain.target);
         if(!callee){stop("indirect_or_numeric_call");continue;}
-        if(interposable || callee->isInterposable()) {stop("interposable_call");continue;}
+        if(callee->isInterposable()) {stop("interposable_call");continue;}
         if(callee->isIntrinsic()) {
           auto id=callee->getIntrinsicID();
           if(isa<DbgInfoIntrinsic>(call))continue;

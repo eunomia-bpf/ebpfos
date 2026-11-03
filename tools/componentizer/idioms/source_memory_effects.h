@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/IntrinsicInst.h"
-#include "llvm/IR/GlobalAlias.h"
+#include "../native_set/native_alias.h"
 #include "source_assembly_value_effects.h"
 
 namespace ebpfos {
@@ -17,14 +16,9 @@ inline bool sourceCallNeedsWriterProof(llvm::CallBase &call) {
   // Inspect each binding before following it. Stripping aliases at once
   // erases a weak alias's replacement point: its local body cannot account
   // for the writes of the definition selected by the linker.
-  Value *target=call.getCalledOperand()->stripPointerCasts();
-  SmallPtrSet<Value *,8> seen;
-  while(auto *alias=dyn_cast<GlobalAlias>(target)) {
-    if(alias->isInterposable() || alias->isDeclarationForLinker() ||
-        !seen.insert(alias).second)return true;
-    target=alias->getAliasee()->stripPointerCasts();
-  }
-  auto *callee=dyn_cast<Function>(target);
+  auto chain=native_set::nativeAliasChain(call.getCalledOperand());
+  if(chain.unresolved())return true;
+  auto *callee=dyn_cast<Function>(chain.target);
   if (!callee || call.getFunctionType()!=callee->getFunctionType() ||
       call.getCallingConv()!=callee->getCallingConv())return true;
   if (callee->isIntrinsic()) {

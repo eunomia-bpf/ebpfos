@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include <llvm/ADT/SmallPtrSet.h>
 #include <llvm/IR/GlobalAlias.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IR/Function.h>
@@ -24,6 +25,28 @@ inline llvm::Function *nativeAliasDefinition(llvm::GlobalAlias &alias) {
 inline llvm::Function *nativeAliasTarget(llvm::GlobalAlias &alias) {
  if(!alias.hasExternalLinkage() || alias.isInterposable())return nullptr;
  return nativeAliasDefinition(alias);
+}
+// The one alias-chain rule for a call or operand target: follow aliases and
+// stop at an interposable alias, a declaration for the linker or a visited
+// alias. `target` is where the walk stopped, so a chain that does not resolve
+// never reads as the body behind it. The component cutter, the source effects
+// reader and the body scope resolve one operand the same way.
+struct NativeAliasChain {
+ llvm::Value *target;
+ bool interposable=false,declaration=false,cycle=false;
+ bool unresolved()const{return interposable||declaration||cycle;}
+};
+inline NativeAliasChain nativeAliasChain(llvm::Value *value) {
+ using namespace llvm;
+ SmallPtrSet<GlobalAlias *,8> seen;
+ Value *target=value->stripPointerCasts();
+ while(auto *alias=dyn_cast<GlobalAlias>(target)) {
+  if(alias->isInterposable())return {alias,true,false,false};
+  if(alias->isDeclarationForLinker())return {alias,false,true,false};
+  if(!seen.insert(alias).second)return {alias,false,false,true};
+  target=alias->getAliasee()->stripPointerCasts();
+ }
+ return {target,false,false,false};
 }
 inline llvm::Function *materializeNativeAlias(llvm::Module &module,llvm::StringRef name) {
  auto *alias=module.getNamedAlias(name);if(!alias)return nullptr;

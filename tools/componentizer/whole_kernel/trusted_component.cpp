@@ -2,6 +2,7 @@
 // Cut a discovered component from native source IR. Calls leaving the group
 // keep their original ABI and bind to the native entry, not a per-call adapter.
 #include "../native_set/native_entry_convention.h"
+#include "../native_set/native_alias.h"
 #include "../debug_linkage.h"
 #include "../native_sections.h"
 #include "../native_import_names.h"
@@ -54,12 +55,8 @@ public:
       // A non-interposable alias of a private member denotes that private
       // body, including when its address is stored for later callbacks.
       // Other aliases retain their original Native binding and ABI.
-      Value *target=alias;
-      while (auto *next=dyn_cast<GlobalAlias>(target->stripPointerCasts())) {
-        if (next->isInterposable()) break;
-        target=next->getAliasee();
-      }
-      if (auto *function=dyn_cast<Function>(target->stripPointerCasts()))
+      auto chain=ebpfos::native_set::nativeAliasChain(alias);
+      if (auto *function=dyn_cast<Function>(chain.target))
         if (members.count(function->getName().str()))
           if (auto found=map.find(function);found!=map.end())
             return ConstantExpr::getPointerCast(cast<Constant>(found->second),alias->getType());
