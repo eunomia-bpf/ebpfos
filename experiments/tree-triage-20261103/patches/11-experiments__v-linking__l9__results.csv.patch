@@ -1,0 +1,44 @@
+diff --git a/experiments/v-linking/l9/results.csv b/experiments/v-linking/l9/results.csv
+new file mode 100644
+index 0000000000..6543efc42e
+--- /dev/null
++++ b/experiments/v-linking/l9/results.csv
+@@ -0,0 +1,38 @@
++run,phase,result,raw
++discovery-kvm,guest_btf_discovery,failed_source_alias_expectation,results/autobind-l9/discovery-kvm.log
++discovery-kvm-retry,guest_btf_discovery,pass,results/autobind-l9/discovery-kvm-retry.log
++discovery-source-kvm,guest_btf_and_source_discovery,pass,results/autobind-l9/discovery-source-kvm.log
++bindings-kvm-1,automatic_shared_object_binding,incomplete_quiet_console_no_method_verdict,results/autobind-l9/bindings-kvm-1.log
++boot-diagnostic,verbose_native_boot,pass,results/autobind-l9/boot-diagnostic
++bindings-kvm-2,automatic_shared_object_binding,incomplete_no_method_verdict,results/autobind-l9/bindings-kvm-2.log
++bindings-kvm-3,automatic_shared_object_binding,incomplete_no_method_verdict,results/autobind-l9/bindings-kvm-3.log
++bindings-kvm-4,automatic_shared_object_binding,incomplete_no_method_verdict,results/autobind-l9/bindings-kvm-4.log
++bindings-kvm-5,automatic_shared_object_binding,missing_native_fadvise_syscall,results/autobind-l9/bindings-kvm-5.log
++bindings-kvm-6,automatic_shared_object_binding,read_uses_readahead_not_read_folio,results/autobind-l9/bindings-kvm-6.log
++bindings-kvm-7-native,separate_native_control,pass,results/autobind-l9/bindings-kvm-7/native
++bindings-kvm-7-views,automatic_shared_object_binding,methods_and_deferred_pass_last_rule_rollback_fails,results/autobind-l9/bindings-kvm-7/views
++make-test-discovery,repository_tests,failed_concurrent_assembly_test_edit,results/autobind-l9/make-test-discovery.log
++make-test-retry,repository_tests,pass,results/autobind-l9/make-test-retry.log
++source-focused,binding_discovery_and_source_pass,pass,results/autobind-l9/source-focused.log
++deferred-boundaries-unit,publication_and_dispatch_require_each_other,pass,results/autobind-l9/deferred-boundaries-unit.log
++bindings-kvm-8-native,separate_native_control,pass,results/autobind-l9/bindings-kvm-8/native
++bindings-kvm-8-views,automatic_shared_object_binding,methods_deferred_and_rollback_pass_module_release_fails,results/autobind-l9/bindings-kvm-8/views
++bindings-lifetime-debug,deferred_reference_diagnostic,canceled_stack_timer_and_real_writeback_retain_view,results/autobind-l9/bindings-lifetime-debug/views
++deferred-lifetime-unit,embedded_allocation_lifetime,pass,results/autobind-l9/deferred-lifetime-unit.log
++make-test-lifetime,repository_tests,failed_foreign_entry_layout_missing_got_section,results/autobind-l9/make-test-lifetime.log
++wk-entry-layout-retry,shared_test_dependency,pass,results/autobind-l9/wk-entry-layout-retry.log
++preparation-lifetime,matched_image_build,interrupted_at_link_no_guest_claim,results/autobind-l9/preparation-lifetime.log
++discovery-arrays-kvm,btf_array_callbacks_and_real_socket_operations,pass,results/autobind-l9/discovery-arrays-kvm.log
++discovery-storage-holders,btf_source_discovery,pass,results/autobind-l9/discovery-storage-holders-kvm
++preparation-takeover,matched_image_build,BTF_disabled_by_missing_encoder_no_guest_claim,results/autobind-l9/preparation-takeover.log
++bindings-link-native,real_paths_native_control,pass,results/autobind-l9/bindings-link-kvm/native
++bindings-link-views,automatic_nested_bindings,failed_module_variable_missing,results/autobind-l9/bindings-link-kvm/views
++bindings-link-w2-native,real_paths_native_control,pass,results/autobind-l9/bindings-link-w2-kvm/native
++bindings-link-w2-views,real_paths_nested_bindings_and_rollback,pass_module_release_failed,results/autobind-l9/bindings-link-w2-kvm/views
++cold-restart,guest_native_and_storage,pass,results/autobind-l9/cold-restart-kvm
++holder-restart,guest_private_callback_holder_discovery,pass,results/autobind-l9/holder-restart-kvm
++committed-cold-retry,guest_native_and_storage,pass,results/autobind-l9/committed-cold-retry-kvm
++before-land,focused_btf_and_holder_controls,pass,results/autobind-l9/focused-before-land.log
++holder-before-land,guest_private_callback_holder_discovery,pass,results/autobind-l9/holder-before-land-kvm
++mapping-without-hooks,synchronous_real_methods_and_release,pass,results/autobind-l9/mapping-without-hooks-kvm
++mapping-deferred-scope,deferred_origin_without_instrumentation,failed_native_choice,results/autobind-l9/mapping-deferred-scope-kvm/views

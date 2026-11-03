@@ -1,0 +1,8 @@
+diff --git a/experiments/refusals/claims.csv b/experiments/refusals/claims.csv
+new file mode 100644
+index 0000000000..eac4c23125
+--- /dev/null
++++ b/experiments/refusals/claims.csv
+@@ -0,0 +1,2 @@
++item,owner,scope,status
++R1,NOREFUSE,shared compiler stage outcomes and image loader native decision,in_progress

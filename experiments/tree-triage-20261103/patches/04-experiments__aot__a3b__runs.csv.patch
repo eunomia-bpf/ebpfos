@@ -1,0 +1,282 @@
+diff --git a/experiments/aot/a3b/runs.csv b/experiments/aot/a3b/runs.csv
+new file mode 100644
+index 0000000000..8867d97c79
+--- /dev/null
++++ b/experiments/aot/a3b/runs.csv
+@@ -0,0 +1,276 @@
++trial,verdict,first_bad_behaviour,phase,phase_seconds,raw
++native,passed,,guest,12.961,results/aotbisect-a3b/baseline/native
++native,passed,,guest,15.421,results/aotbisect-a3b/pass1/native
++trial-0000,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass1/config.json', '--build']' returned non-zero exit status 1.",link,120.864,results/aotbisect-a3b/pass1/trial-0000
++native,passed,,guest,11.533,results/aotbisect-a3b/pass2/native
++trial-0000,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass2/config.json', '--build']' returned non-zero exit status 1.",link,124.544,results/aotbisect-a3b/pass2/trial-0000
++native,passed,,guest,11.376,results/aotbisect-a3b/pass3/native
++trial-0000,link-error,ValueError: Live native reference to a replaced instruction: .altinstr_aux,link,124.35,results/aotbisect-a3b/pass3/trial-0000
++native,passed,,guest,18.292,results/aotbisect-a3b/pass4/native
++trial-0000,link-error,ValueError: JIT operand is absent or ambiguous in the native image: analyze_subprog,link,310.003,results/aotbisect-a3b/pass4/trial-0000
++native,passed,,guest,13.892,results/aotbisect-a3b/pass5/native
++trial-0000,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass5/config.json', '--build']' returned non-zero exit status 1.",link,521.08,results/aotbisect-a3b/pass5/trial-0000
++native,passed,,guest,20.23,results/aotbisect-a3b/pass6/native
++trial-0000,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass6/config.json', '--build']' returned non-zero exit status 1.",link,115.09,results/aotbisect-a3b/pass6/trial-0000
++native,passed,,guest,4.163,results/aotbisect-a3b/pass7/native
++trial-0000,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass7/config.json', '--build']' returned non-zero exit status 1.",link,44.384,results/aotbisect-a3b/pass7/trial-0000
++native,passed,,guest,5.7,results/aotbisect-a3b/pass8/native
++trial-0000,link-error,ERROR: modpost: Section mismatches detected.,link,58.936,results/aotbisect-a3b/pass8/trial-0000
++native,passed,,guest,8.776,results/aotbisect-a3b/pass9/native
++trial-0000,hang,trial-0000 guest incomplete,guest,90.364,results/aotbisect-a3b/pass9/trial-0000
++trial-0001,hang,trial-0001 guest incomplete,guest,5.206,results/aotbisect-a3b/pass9/trial-0001
++trial-0002,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,12.723,results/aotbisect-a3b/pass9/trial-0002
++trial-0003,hang,trial-0003 guest incomplete,guest,90.492,results/aotbisect-a3b/pass9/trial-0003
++trial-0004,hang,trial-0004 guest incomplete,guest,4.64,results/aotbisect-a3b/pass9/trial-0004
++trial-0005,hang,trial-0005 guest incomplete,guest,90.384,results/aotbisect-a3b/pass9/trial-0005
++trial-0006,hang,trial-0006 guest incomplete,guest,90.397,results/aotbisect-a3b/pass9/trial-0006
++trial-0007,hang,trial-0007 guest incomplete,guest,90.583,results/aotbisect-a3b/pass9/trial-0007
++trial-0008,hang,trial-0008 guest incomplete,guest,90.721,results/aotbisect-a3b/pass9/trial-0008
++trial-0009,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.227,results/aotbisect-a3b/pass9/trial-0009
++trial-0010,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.177,results/aotbisect-a3b/pass9/trial-0010
++trial-0011,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.224,results/aotbisect-a3b/pass9/trial-0011
++trial-0012,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.319,results/aotbisect-a3b/pass9/trial-0012
++trial-0013,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.245,results/aotbisect-a3b/pass9/trial-0013
++trial-0014,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.217,results/aotbisect-a3b/pass9/trial-0014
++trial-0015,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.293,results/aotbisect-a3b/pass9/trial-0015
++trial-0016,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.158,results/aotbisect-a3b/pass9/trial-0016
++trial-0017,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.256,results/aotbisect-a3b/pass9/trial-0017
++trial-0018,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/pass9/config.json', '--build']' returned non-zero exit status 1.",link,0.14,results/aotbisect-a3b/pass9/trial-0018
++trial-0000,host-error,Guest timeout expired while the launcher waited for host memory; no firmware ran,host,110.708,results/aotbisect-a3b/identity-control/trial-0000
++identity,passed,,guest,64.468,results/aotbisect-a3b/identity-retry/identity
++trial-0000,panic,"BUG: kernel NULL pointer dereference, address: 0000000000000000",guest,26.266,results/aotbisect-a3b/class-controls/trial-0000
++trial-0001,passed,,guest,24.791,results/aotbisect-a3b/class-controls/trial-0001
++trial-0002,hang,trial-0002 guest incomplete,guest,91.423,results/aotbisect-a3b/class-controls/trial-0002
++trial-0003,passed,,guest,25.549,results/aotbisect-a3b/class-controls/trial-0003
++trial-0004,hang,trial-0004 guest incomplete,guest,90.782,results/aotbisect-a3b/class-controls/trial-0004
++trial-0005,passed,,guest,21.415,results/aotbisect-a3b/class-controls/trial-0005
++trial-0006,hang,trial-0006 guest incomplete,guest,90.492,results/aotbisect-a3b/class-controls/trial-0006
++trial-0007,hang,trial-0007 guest incomplete,guest,105.677,results/aotbisect-a3b/class-controls/trial-0007
++trial-0008,passed,,guest,36.996,results/aotbisect-a3b/class-controls/trial-0008
++trial-0009,hang,trial-0009 guest incomplete,guest,90.783,results/aotbisect-a3b/class-controls/trial-0009
++trial-0010,passed,,guest,12.289,results/aotbisect-a3b/class-controls/trial-0010
++trial-0011,host-error,"timing clock requirement blocked workload: trial-0011 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,79.415,results/aotbisect-a3b/class-controls/trial-0011
++trial-0012,hang,trial-0012 guest incomplete,guest,90.492,results/aotbisect-a3b/class-controls/trial-0012
++trial-0013,passed,,guest,23.429,results/aotbisect-a3b/class-controls/trial-0013
++trial-0014,host-error,"timing clock requirement blocked workload: trial-0014 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,78.647,results/aotbisect-a3b/class-controls/trial-0014
++trial-0015,host-error,"timing clock requirement blocked workload: trial-0015 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,69.376,results/aotbisect-a3b/class-controls/trial-0015
++trial-0016,panic,Kernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,8.709,results/aotbisect-a3b/class-controls/trial-0016
++trial-0017,passed,,guest,9.166,results/aotbisect-a3b/class-controls/trial-0017
++trial-0018,host-error,"timing clock requirement blocked workload: trial-0018 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,71.909,results/aotbisect-a3b/class-controls/trial-0018
++trial-0019,host-error,"timing clock requirement blocked workload: trial-0019 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,65.896,results/aotbisect-a3b/class-controls/trial-0019
++trial-0020,passed,,guest,6.79,results/aotbisect-a3b/class-controls/trial-0020
++trial-0021,panic,Kernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,3.179,results/aotbisect-a3b/class-controls/trial-0021
++trial-0022,passed,,guest,4.275,results/aotbisect-a3b/class-controls/trial-0022
++trial-0023,passed,,guest,4.383,results/aotbisect-a3b/class-controls/trial-0023
++trial-0024,panic,Kernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,2.6,results/aotbisect-a3b/class-controls/trial-0024
++trial-0025,host-error,"timing clock requirement blocked workload: trial-0025 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,63.306,results/aotbisect-a3b/class-controls/trial-0025
++trial-0026,hang,trial-0026 guest incomplete,guest,90.15,results/aotbisect-a3b/class-controls/trial-0026
++trial-0027,host-error,"timing clock requirement blocked workload: trial-0027 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,63.133,results/aotbisect-a3b/class-controls/trial-0027
++trial-0028,passed,,guest,3.597,results/aotbisect-a3b/class-controls/trial-0028
++trial-0029,passed,,guest,4.069,results/aotbisect-a3b/class-controls/trial-0029
++trial-0030,host-error,"timing clock requirement blocked workload: trial-0030 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,63.131,results/aotbisect-a3b/class-controls/trial-0030
++trial-0031,host-error,"timing clock requirement blocked workload: trial-0031 did not retain TSC: ['tsc-early', 'tsc-early']",fixture,63.517,results/aotbisect-a3b/class-controls/trial-0031
++trial-0032,passed,,guest,4.136,results/aotbisect-a3b/class-controls/trial-0032
++trial-0033,passed,,guest,10.263,results/aotbisect-a3b/class-controls/trial-0033
++trial-0034,hang,trial-0034 guest incomplete,guest,90.318,results/aotbisect-a3b/class-controls/trial-0034
++trial-0035,hang,trial-0035 guest incomplete,guest,90.75,results/aotbisect-a3b/class-controls/trial-0035
++trial-0036,passed,,guest,26.012,results/aotbisect-a3b/class-controls/trial-0036
++trial-0037,passed,,guest,13.48,results/aotbisect-a3b/class-controls/trial-0037
++trial-0038,hang,trial-0038 guest incomplete,guest,90.513,results/aotbisect-a3b/class-controls/trial-0038
++native,passed,,guest,16.319,results/aotbisect-a3b/repaired/native
++trial-0000,link-error,ValueError: Native section contains multiple bodies: parse_header,link,43.962,results/aotbisect-a3b/repaired/trial-0000
++native,passed,,guest,7.66,results/aotbisect-a3b/repaired-sections/native
++trial-0000,link-error,ValueError: Replaced runtime patch lacks a bound compiler capture: runtime_ptr___filp_cache,link,29.681,results/aotbisect-a3b/repaired-sections/trial-0000
++native,passed,,guest,11.249,results/aotbisect-a3b/output-clock-control/native
++trial-0000,passed,,guest,13.738,results/aotbisect-a3b/output-clock-control/trial-0000
++native,passed,,guest,8.268,results/aotbisect-a3b/repaired-captures/native
++trial-0000,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,11.232,results/aotbisect-a3b/repaired-captures/trial-0000
++trial-0003,hang,trial-0003 guest incomplete,guest,6.387,results/aotbisect-a3b/repaired-captures/trial-0003
++trial-0004,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 000000000000001e",guest,18.894,results/aotbisect-a3b/repaired-captures/trial-0004
++trial-0005,panic,Kernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,12.686,results/aotbisect-a3b/repaired-captures/trial-0005
++trial-0006,hang,trial-0006 guest incomplete,guest,12.201,results/aotbisect-a3b/repaired-captures/trial-0006
++trial-0007,hang,trial-0007 guest incomplete,guest,91.872,results/aotbisect-a3b/repaired-captures/trial-0007
++trial-0008,hang,trial-0008 guest incomplete,guest,91.809,results/aotbisect-a3b/repaired-captures/trial-0008
++trial-0009,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000ffffffff,guest,21.807,results/aotbisect-a3b/repaired-captures/trial-0009
++trial-0010,hang,trial-0010 guest incomplete,guest,90.609,results/aotbisect-a3b/repaired-captures/trial-0010
++trial-0011,passed,,guest,20.018,results/aotbisect-a3b/repaired-captures/trial-0011
++trial-0012,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000ffffffff,guest,17.193,results/aotbisect-a3b/repaired-captures/trial-0012
++trial-0013,passed,,guest,12.903,results/aotbisect-a3b/repaired-captures/trial-0013
++trial-0014,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000ffffffff,guest,16.11,results/aotbisect-a3b/repaired-captures/trial-0014
++trial-0016,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,49.297,results/aotbisect-a3b/repaired-captures/trial-0016
++trial-0015,passed,,guest,18.253,results/aotbisect-a3b/repaired-captures/trial-0015
++trial-0017,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,47.771,results/aotbisect-a3b/repaired-captures/trial-0017
++trial-0018,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,31.923,results/aotbisect-a3b/repaired-captures/trial-0018
++trial-0019,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,37.428,results/aotbisect-a3b/repaired-captures/trial-0019
++trial-0020,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,39.654,results/aotbisect-a3b/repaired-captures/trial-0020
++trial-0021,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,59.014,results/aotbisect-a3b/repaired-captures/trial-0021
++trial-0022,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,44.486,results/aotbisect-a3b/repaired-captures/trial-0022
++trial-0023,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,66.222,results/aotbisect-a3b/repaired-captures/trial-0023
++trial-0024,link-error,"Command '['/usr/bin/python3', '-m', 'tools.aot.boot_bisect', '--config', 'results/aotbisect-a3b/repaired-captures/resume-config-0003.json', '--build']' returned non-zero exit status 1.",link,83.409,results/aotbisect-a3b/repaired-captures/trial-0024
++trial-0000,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000ffffffff,guest,13.715,/workspaces/repository/results/aotbisect-a3b/layout-and-call-control/trial-0000
++trial-0001,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,14.724,/workspaces/repository/results/aotbisect-a3b/layout-and-call-control/trial-0001
++trial-0002,passed,,guest,37.887,/workspaces/repository/results/aotbisect-a3b/layout-and-call-control/trial-0002
++trial-0000,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,15.718,results/aotbisect-a3b/unmasked-layout/trial-0000
++trial-0000,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,17.56,results/aotbisect-a3b/backend-repaired/trial-0000
++trial-0001,hang,trial-0001 guest incomplete,guest,11.445,results/aotbisect-a3b/backend-repaired/trial-0001
++trial-0002,panic,c[?7l[2JOops: invalid opcode: 0000 [#1] SMP,guest,15.626,results/aotbisect-a3b/backend-repaired/trial-0002
++native,passed,,guest,23.949,results/aotbisect-a3b/snapshot-control-old/native
++trial-0000,passed,,guest,36.371,results/aotbisect-a3b/snapshot-control-old/trial-0000
++native,passed,,guest,18.235,results/aotbisect-a3b/snapshot-control-fresh/native
++trial-0000,passed,,guest,14.992,results/aotbisect-a3b/snapshot-control-fresh/trial-0000
++native,passed,,guest,13.965,results/aotbisect-a3b/fresh-class/native
++trial-0000,link-error,ValueError: Replaced runtime patch lacks a bound compiler capture: runtime_ptr___filp_cache,link,87.999,results/aotbisect-a3b/fresh-class/trial-0000
++trial-0001,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,13.224,results/aotbisect-a3b/fresh-class/trial-0001
++trial-0002,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,16.926,results/aotbisect-a3b/fresh-class/trial-0002
++trial-0003,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,13.423,results/aotbisect-a3b/fresh-class/trial-0003
++trial-0004,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,35.675,results/aotbisect-a3b/fresh-class/trial-0004
++trial-0005,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,49.19,results/aotbisect-a3b/fresh-class/trial-0005
++trial-0000,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,17.023,results/aotbisect-a3b/all-supplied-repairs/trial-0000
++trial-0001,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,9.906,results/aotbisect-a3b/all-supplied-repairs/trial-0001
++trial-0002,panic,"c[?7l[2JOops: general protection fault, probably for non-canonical address 0x5c415d5bdc094978: 0000 [#1] SMP",guest,20.353,results/aotbisect-a3b/all-supplied-repairs/trial-0002
++trial-0003,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,18.471,results/aotbisect-a3b/all-supplied-repairs/trial-0003
++trial-0004,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,29.457,results/aotbisect-a3b/all-supplied-repairs/trial-0004
++trial-0005,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,11.176,results/aotbisect-a3b/all-supplied-repairs/trial-0005
++trial-0006,hang,trial-0006 guest incomplete,guest,90.73,results/aotbisect-a3b/all-supplied-repairs/trial-0006
++trial-0007,passed,,guest,20.999,results/aotbisect-a3b/all-supplied-repairs/trial-0007
++trial-0008,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,11.347,results/aotbisect-a3b/all-supplied-repairs/trial-0008
++trial-0009,passed,,guest,7.286,results/aotbisect-a3b/all-supplied-repairs/trial-0009
++trial-0010,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,6.766,results/aotbisect-a3b/all-supplied-repairs/trial-0010
++trial-0011,passed,,guest,8.832,results/aotbisect-a3b/all-supplied-repairs/trial-0011
++trial-0012,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,11.802,results/aotbisect-a3b/all-supplied-repairs/trial-0012
++trial-0013,passed,,guest,8.933,results/aotbisect-a3b/all-supplied-repairs/trial-0013
++trial-0014,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,7.548,results/aotbisect-a3b/all-supplied-repairs/trial-0014
++trial-0015,passed,,guest,10.767,results/aotbisect-a3b/all-supplied-repairs/trial-0015
++trial-0016,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,9.82,results/aotbisect-a3b/all-supplied-repairs/trial-0016
++trial-0017,passed,,guest,40.795,results/aotbisect-a3b/all-supplied-repairs/trial-0017
++trial-0018,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,22.021,results/aotbisect-a3b/all-supplied-repairs/trial-0018
++trial-0019,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,21.021,results/aotbisect-a3b/all-supplied-repairs/trial-0019
++trial-0020,passed,,guest,12.385,results/aotbisect-a3b/all-supplied-repairs/trial-0020
++trial-0021,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,10.534,results/aotbisect-a3b/all-supplied-repairs/trial-0021
++trial-0022,passed,,guest,31.577,results/aotbisect-a3b/all-supplied-repairs/trial-0022
++trial-0023,passed,,guest,5.488,results/aotbisect-a3b/all-supplied-repairs/trial-0023
++trial-0024,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,3.812,results/aotbisect-a3b/all-supplied-repairs/trial-0024
++trial-0025,passed,,guest,3.645,results/aotbisect-a3b/all-supplied-repairs/trial-0025
++trial-0026,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,2.74,results/aotbisect-a3b/all-supplied-repairs/trial-0026
++trial-0027,panic,c[?7l[2JKernel panic - not syncing: IO-APIC + timer doesn't work!  Boot with apic=debug and send a report.  Then try booting with the 'noapic' option.,guest,2.458,results/aotbisect-a3b/all-supplied-repairs/trial-0027
++trial-0028,passed,,guest,2.812,results/aotbisect-a3b/all-supplied-repairs/trial-0028
++trial-0029,passed,,guest,2.606,results/aotbisect-a3b/all-supplied-repairs/trial-0029
++trial-0030,hang,trial-0030 guest incomplete,guest,90.184,results/aotbisect-a3b/all-supplied-repairs/trial-0030
++trial-0031,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff035f8570,guest,2.166,results/aotbisect-a3b/all-supplied-repairs/trial-0031
++trial-0032,hang,trial-0032 guest incomplete,guest,90.165,results/aotbisect-a3b/all-supplied-repairs/trial-0032
++trial-0033,passed,,guest,2.821,results/aotbisect-a3b/all-supplied-repairs/trial-0033
++trial-0034,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff0364ee10,guest,2.595,results/aotbisect-a3b/all-supplied-repairs/trial-0034
++trial-0035,panic,"c[?7l[2JOops: general protection fault, probably for non-canonical address 0x759d046fccb9952c: 0000 [#1] SMP",guest,2.209,results/aotbisect-a3b/all-supplied-repairs/trial-0035
++trial-0036,passed,,guest,2.718,results/aotbisect-a3b/all-supplied-repairs/trial-0036
++trial-0037,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff035a2430,guest,2.62,results/aotbisect-a3b/all-supplied-repairs/trial-0037
++trial-0038,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,2.595,results/aotbisect-a3b/all-supplied-repairs/trial-0038
++trial-0039,passed,,guest,2.667,results/aotbisect-a3b/all-supplied-repairs/trial-0039
++trial-0040,panic,"c[?7l[2JOops: general protection fault, probably for non-canonical address 0xcdc3d157f1a63338: 0000 [#1] SMP",guest,2.211,results/aotbisect-a3b/all-supplied-repairs/trial-0040
++trial-0041,passed,,guest,2.625,results/aotbisect-a3b/all-supplied-repairs/trial-0041
++trial-0042,passed,,guest,2.608,results/aotbisect-a3b/all-supplied-repairs/trial-0042
++trial-0043,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,2.266,results/aotbisect-a3b/all-supplied-repairs/trial-0043
++trial-0044,passed,,guest,2.608,results/aotbisect-a3b/all-supplied-repairs/trial-0044
++trial-0045,passed,,guest,2.681,results/aotbisect-a3b/all-supplied-repairs/trial-0045
++trial-0046,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,2.669,results/aotbisect-a3b/all-supplied-repairs/trial-0046
++trial-0047,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,3.32,results/aotbisect-a3b/all-supplied-repairs/trial-0047
++trial-0048,passed,,guest,2.139,results/aotbisect-a3b/all-supplied-repairs/trial-0048
++trial-0049,hang,trial-0049 guest incomplete,guest,2.094,results/aotbisect-a3b/all-supplied-repairs/trial-0049
++trial-0050,passed,,guest,2.117,results/aotbisect-a3b/all-supplied-repairs/trial-0050
++trial-0051,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,2.596,results/aotbisect-a3b/all-supplied-repairs/trial-0051
++trial-0052,passed,,guest,2.669,results/aotbisect-a3b/all-supplied-repairs/trial-0052
++trial-0053,passed,,guest,2.106,results/aotbisect-a3b/all-supplied-repairs/trial-0053
++trial-0054,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000000",guest,3.359,results/aotbisect-a3b/all-supplied-repairs/trial-0054
++trial-0055,passed,,guest,2.14,results/aotbisect-a3b/all-supplied-repairs/trial-0055
++trial-0056,hang,trial-0056 guest incomplete,guest,90.167,results/aotbisect-a3b/all-supplied-repairs/trial-0056
++trial-0057,hang,trial-0057 guest incomplete,guest,90.173,results/aotbisect-a3b/all-supplied-repairs/trial-0057
++trial-0058,passed,,guest,2.108,results/aotbisect-a3b/all-supplied-repairs/trial-0058
++trial-0059,passed,,guest,2.098,results/aotbisect-a3b/all-supplied-repairs/trial-0059
++trial-0060,hang,trial-0060 guest incomplete,guest,90.167,results/aotbisect-a3b/all-supplied-repairs/trial-0060
++trial-0061,passed,,guest,2.104,results/aotbisect-a3b/all-supplied-repairs/trial-0061
++trial-0062,hang,trial-0062 guest incomplete,guest,90.173,results/aotbisect-a3b/all-supplied-repairs/trial-0062
++trial-0063,passed,,guest,2.106,results/aotbisect-a3b/all-supplied-repairs/trial-0063
++trial-0064,hang,trial-0064 guest incomplete,guest,90.169,results/aotbisect-a3b/all-supplied-repairs/trial-0064
++trial-0065,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000331916a0,guest,2.809,results/aotbisect-a3b/all-supplied-repairs/trial-0065
++trial-0066,hang,trial-0066 guest incomplete,guest,90.165,results/aotbisect-a3b/all-supplied-repairs/trial-0066
++trial-0067,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000382616b0,guest,2.209,results/aotbisect-a3b/all-supplied-repairs/trial-0067
++trial-0068,passed,,guest,2.666,results/aotbisect-a3b/all-supplied-repairs/trial-0068
++trial-0069,passed,,guest,2.099,results/aotbisect-a3b/all-supplied-repairs/trial-0069
++trial-0070,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000193d06a0,guest,2.266,results/aotbisect-a3b/all-supplied-repairs/trial-0070
++trial-0071,panic,c[?7l[2JBUG: unable to handle page fault for address: 00000000127226a0,guest,2.267,results/aotbisect-a3b/all-supplied-repairs/trial-0071
++trial-0072,passed,,guest,2.124,results/aotbisect-a3b/all-supplied-repairs/trial-0072
++trial-0073,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 00000000000000e0",guest,2.206,results/aotbisect-a3b/all-supplied-repairs/trial-0073
++trial-0074,hang,trial-0074 guest incomplete,guest,90.162,results/aotbisect-a3b/all-supplied-repairs/trial-0074
++trial-0075,passed,,guest,2.098,results/aotbisect-a3b/all-supplied-repairs/trial-0075
++trial-0076,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 00000000000000e0",guest,2.209,results/aotbisect-a3b/all-supplied-repairs/trial-0076
++trial-0077,passed,,guest,2.11,results/aotbisect-a3b/all-supplied-repairs/trial-0077
++trial-0078,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 00000000000000e0",guest,2.26,results/aotbisect-a3b/all-supplied-repairs/trial-0078
++trial-0079,hang,trial-0079 guest incomplete,guest,90.164,results/aotbisect-a3b/all-supplied-repairs/trial-0079
++trial-0080,passed,,guest,2.099,results/aotbisect-a3b/all-supplied-repairs/trial-0080
++trial-0081,hang,trial-0081 guest incomplete,guest,90.177,results/aotbisect-a3b/all-supplied-repairs/trial-0081
++trial-0082,hang,trial-0082 guest incomplete,guest,90.173,results/aotbisect-a3b/all-supplied-repairs/trial-0082
++trial-0083,passed,,guest,2.097,results/aotbisect-a3b/all-supplied-repairs/trial-0083
++trial-0084,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.101,results/aotbisect-a3b/all-supplied-repairs/trial-0084
++trial-0085,passed,,guest,2.134,results/aotbisect-a3b/all-supplied-repairs/trial-0085
++trial-0086,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.103,results/aotbisect-a3b/all-supplied-repairs/trial-0086
++trial-0087,passed,,guest,2.615,results/aotbisect-a3b/all-supplied-repairs/trial-0087
++trial-0088,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.103,results/aotbisect-a3b/all-supplied-repairs/trial-0088
++trial-0089,passed,,guest,2.131,results/aotbisect-a3b/all-supplied-repairs/trial-0089
++trial-0090,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.101,results/aotbisect-a3b/all-supplied-repairs/trial-0090
++trial-0091,passed,,guest,2.104,results/aotbisect-a3b/all-supplied-repairs/trial-0091
++trial-0092,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.107,results/aotbisect-a3b/all-supplied-repairs/trial-0092
++trial-0093,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.106,results/aotbisect-a3b/all-supplied-repairs/trial-0093
++trial-0094,passed,,guest,2.167,results/aotbisect-a3b/all-supplied-repairs/trial-0094
++trial-0095,passed,,guest,2.108,results/aotbisect-a3b/all-supplied-repairs/trial-0095
++trial-0096,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.123,results/aotbisect-a3b/all-supplied-repairs/trial-0096
++trial-0097,passed,,guest,2.12,results/aotbisect-a3b/all-supplied-repairs/trial-0097
++trial-0098,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.094,results/aotbisect-a3b/all-supplied-repairs/trial-0098
++trial-0099,passed,,guest,2.618,results/aotbisect-a3b/all-supplied-repairs/trial-0099
++trial-0100,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.123,results/aotbisect-a3b/all-supplied-repairs/trial-0100
++trial-0101,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.099,results/aotbisect-a3b/all-supplied-repairs/trial-0101
++trial-0102,passed,,guest,2.159,results/aotbisect-a3b/all-supplied-repairs/trial-0102
++trial-0103,passed,,guest,2.618,results/aotbisect-a3b/all-supplied-repairs/trial-0103
++trial-0104,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.098,results/aotbisect-a3b/all-supplied-repairs/trial-0104
++trial-0105,panic,"c[?7l[2JBUG: kernel NULL pointer dereference, address: 0000000000000008",guest,7.104,results/aotbisect-a3b/all-supplied-repairs/trial-0105
++trial-0106,passed,,guest,2.162,results/aotbisect-a3b/all-supplied-repairs/trial-0106
++trial-0107,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.201,results/aotbisect-a3b/all-supplied-repairs/trial-0107
++trial-0108,passed,,guest,2.617,results/aotbisect-a3b/all-supplied-repairs/trial-0108
++trial-0109,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.206,results/aotbisect-a3b/all-supplied-repairs/trial-0109
++trial-0110,passed,,guest,2.159,results/aotbisect-a3b/all-supplied-repairs/trial-0110
++trial-0111,passed,,guest,2.115,results/aotbisect-a3b/all-supplied-repairs/trial-0111
++trial-0112,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.212,results/aotbisect-a3b/all-supplied-repairs/trial-0112
++trial-0113,passed,,guest,2.136,results/aotbisect-a3b/all-supplied-repairs/trial-0113
++trial-0114,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.26,results/aotbisect-a3b/all-supplied-repairs/trial-0114
++trial-0115,panic,"c[?7l[2JOops: general protection fault, probably for non-canonical address 0x8228e5bbd9d3cea1: 0000 [#1] SMP",guest,7.106,results/aotbisect-a3b/all-supplied-repairs/trial-0115
++trial-0116,passed,,guest,2.101,results/aotbisect-a3b/all-supplied-repairs/trial-0116
++trial-0117,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.714,results/aotbisect-a3b/all-supplied-repairs/trial-0117
++trial-0118,panic,"c[?7l[2JOops: general protection fault, probably for non-canonical address 0x21a80e0141c7e1aa: 0000 [#1] SMP",guest,2.211,results/aotbisect-a3b/all-supplied-repairs/trial-0118
++trial-0119,passed,,guest,2.132,results/aotbisect-a3b/all-supplied-repairs/trial-0119
++trial-0120,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.204,results/aotbisect-a3b/all-supplied-repairs/trial-0120
++trial-0121,panic,BUG: unable to handle page fault for address: ffffffffffffffff,guest,2.091,results/aotbisect-a3b/all-supplied-repairs/trial-0121
++trial-0122,passed,,guest,2.097,results/aotbisect-a3b/all-supplied-repairs/trial-0122
++trial-0123,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.207,results/aotbisect-a3b/all-supplied-repairs/trial-0123
++trial-0124,passed,,guest,2.095,results/aotbisect-a3b/all-supplied-repairs/trial-0124
++trial-0125,passed,,guest,2.102,results/aotbisect-a3b/all-supplied-repairs/trial-0125
++trial-0126,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.203,results/aotbisect-a3b/all-supplied-repairs/trial-0126
++trial-0127,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.205,results/aotbisect-a3b/all-supplied-repairs/trial-0127
++trial-0128,passed,,guest,2.6,results/aotbisect-a3b/all-supplied-repairs/trial-0128
++trial-0129,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,3.314,results/aotbisect-a3b/all-supplied-repairs/trial-0129
++trial-0130,passed,,guest,2.163,results/aotbisect-a3b/all-supplied-repairs/trial-0130
++trial-0131,passed,,guest,2.127,results/aotbisect-a3b/all-supplied-repairs/trial-0131
++trial-0132,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffffffffffff,guest,2.207,results/aotbisect-a3b/all-supplied-repairs/trial-0132
++trial-0133,passed,,guest,2.619,results/aotbisect-a3b/all-supplied-repairs/trial-0133
++trial-0134,passed,,guest,2.103,results/aotbisect-a3b/all-supplied-repairs/trial-0134
++trial-0135,hang,trial-0135 guest incomplete,guest,90.158,results/aotbisect-a3b/all-supplied-repairs/trial-0135
++trial-0136,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff0364bf70,guest,2.6,results/aotbisect-a3b/all-supplied-repairs/trial-0136
++trial-0137,passed,,guest,2.603,results/aotbisect-a3b/all-supplied-repairs/trial-0137
++trial-0138,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff037cea50,guest,2.71,results/aotbisect-a3b/all-supplied-repairs/trial-0138
++trial-0139,passed,,guest,2.101,results/aotbisect-a3b/all-supplied-repairs/trial-0139
++trial-0140,panic,c[?7l[2JBUG: unable to handle page fault for address: 0000000000003f48,guest,2.763,results/aotbisect-a3b/all-supplied-repairs/trial-0140
++trial-0141,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff0371ba90,guest,2.099,results/aotbisect-a3b/all-supplied-repairs/trial-0141
++trial-0142,passed,,guest,2.097,results/aotbisect-a3b/all-supplied-repairs/trial-0142
++trial-0143,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff0378d5e0,guest,2.087,results/aotbisect-a3b/all-supplied-repairs/trial-0143
++trial-0144,panic,c[?7l[2JBUG: unable to handle page fault for address: 000000023a4ca3f8,guest,2.093,results/aotbisect-a3b/all-supplied-repairs/trial-0144
++trial-0145,passed,,guest,2.166,results/aotbisect-a3b/all-supplied-repairs/trial-0145
++trial-0146,panic,BUG: unable to handle page fault for address: fffffffed8721b60,guest,2.099,results/aotbisect-a3b/all-supplied-repairs/trial-0146
++trial-0147,panic,c[?7l[2JBUG: unable to handle page fault for address: ffffffff04647210,guest,2.097,results/aotbisect-a3b/all-supplied-repairs/trial-0147
++trial-0148,passed,,guest,2.098,results/aotbisect-a3b/all-supplied-repairs/trial-0148

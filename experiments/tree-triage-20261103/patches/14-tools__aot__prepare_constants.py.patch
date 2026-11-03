@@ -1,0 +1,53 @@
+diff --git a/tools/aot/prepare_constants.py b/tools/aot/prepare_constants.py
+new file mode 100644
+index 0000000000..af50e5bb22
+--- /dev/null
++++ b/tools/aot/prepare_constants.py
+@@ -0,0 +1,47 @@
++"""Add source constant pools to already emitted census objects."""
++import argparse
++from concurrent.futures import ThreadPoolExecutor
++import json
++from pathlib import Path
++import subprocess
++
++from runtime.link.image import prepare as prepare_image
++from tools.aot.constant_pools import pool
++from tools.aot.frames import frames
++from tools.aot.prepare import prepare as prepare_export
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    for name in ('entries', 'source-inputs', 'names-tool', 'output'):
++        parser.add_argument('--'+name, type=Path, required=True)
++    parser.add_argument('--jobs', type=int, default=4)
++    args = parser.parse_args()
++    args.output.mkdir(parents=True, exist_ok=True)
++    original = json.loads(args.entries.read_text())
++
++    def one(item):
++        index, entry = item
++        # Prepared entry order is stable; source unit ID comes from its object.
++        source = Path(entry['object'])
++        unit = source.parent.name
++        folder = args.output/unit
++        folder.mkdir(exist_ok=True)
++        names = json.loads(subprocess.check_output([args.names_tool, args.source_inputs/unit/'load.bc']))
++        obj, sidecar = folder/'program.o', folder/'constants.o'
++        present = pool(source, obj, sidecar, names, unit)
++        return {**entry, 'object': str(obj.resolve()),
++                **({'constant_pool': str(sidecar.resolve())} if present else {})}, str(sidecar.resolve()) if present else None
++
++    with ThreadPoolExecutor(max_workers=args.jobs) as workers:
++        results = list(workers.map(one, enumerate(original)))
++    entries = [entry for entry, _ in results]
++    pools = {entry['object']: sidecar for entry, sidecar in results if sidecar}
++    (args.output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
++    (args.output/'pools.json').write_text(json.dumps(pools, indent=2)+'\n')
++    prepare_image(entries, args.output, frame_reader=frames)
++    prepare_export(args.output, args.output/'export')
++
++
++if __name__ == '__main__':
++    main()

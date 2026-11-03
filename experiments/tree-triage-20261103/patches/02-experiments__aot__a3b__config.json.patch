@@ -1,0 +1,168 @@
+diff --git a/experiments/aot/a3b/config.json b/experiments/aot/a3b/config.json
+new file mode 100644
+index 0000000000..242a3db170
+--- /dev/null
++++ b/experiments/aot/a3b/config.json
+@@ -0,0 +1,162 @@
++{
++  "manifest": "/workspaces/aotbisect-inputs/manifest-all-supplied-captured.json",
++  "inputs": "/workspaces/aotbisect-inputs",
++  "build": "/workspaces/aotbisect-inputs/build",
++  "scratch": "/var/tmp/aotbisect/guests",
++  "kernel_source": "/workspaces/aotall-inputs/source",
++  "kernel_config": "/workspaces/aotbisect-inputs/kernel.config",
++  "function_pass": "/workspaces/aotall-inputs/compiler/init-sections.so",
++  "pahole": "/workspaces/v-inputs/l2-bindings/pahole",
++  "native_image": "/workspaces/aotbisect-inputs/native.bzImage",
++  "jobs": 2,
++  "guests": 3,
++  "timeout_seconds": 90,
++  "workloads": [
++    {
++      "name": "busybox",
++      "argv": [
++        "/bin/busybox",
++        "sh",
++        "-c",
++        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
++      ]
++    },
++    {
++      "name": "syscalls",
++      "argv": [
++        "/low-level",
++        "syscall"
++      ],
++      "stable_csv_columns": [
++        0,
++        1,
++        2
++      ],
++      "elapsed_column": 3,
++      "operations": 32769,
++      "unit": "ns/syscall-workload-operation"
++    },
++    {
++      "name": "page-faults",
++      "argv": [
++        "/low-level",
++        "page-fault"
++      ],
++      "stable_csv_columns": [
++        0,
++        1,
++        2
++      ]
++    },
++    {
++      "name": "context-switches",
++      "argv": [
++        "/low-level",
++        "context-switch"
++      ],
++      "stable_csv_columns": [
++        0,
++        1,
++        2
++      ]
++    }
++  ],
++  "files": {
++    "low-level": "/workspaces/wk-inputs/w3/low-level"
++  },
++  "owner": "AOTBISECT",
++  "export_owner": "AOTALL",
++  "complete_manifest": "/workspaces/aotbisect-inputs/fresh-placed/manifest.json",
++  "open_defects": [
++    {
++      "function": "bpf_prog_test_run_syscall",
++      "cause_class": "source definition binding mismatch",
++      "owner": "AOTALL",
++      "reason": "The census input is the header fallback returning -524; the winning native implementation has argument checks and USER_PTR_MAX. AOTALL owns obtaining the winning source definition. This remains an open source-binding defect, not a compiler miscompile or a completed native-fallback fix.",
++      "prepared_ir": "/workspaces/aotall-inputs/native-symbols-resolved/8509/source.bc",
++      "census_ir": "results/aotbisect-a3b/diagnostics/canonical-bpf-test-run.ll.gz",
++      "newer_comparison_ir": "results/aotbisect-a3b/diagnostics/original-bpf-test-run.ll.gz"
++    }
++  ],
++  "compiler": "/workspaces/aotall-inputs/compiler-symbol-abi-v2/census-unit",
++  "codegen": "/workspaces/aotall-inputs/compiler/bpf-codegen",
++  "exporter": "/workspaces/aotall-inputs/drivers-detached-all/image_export",
++  "census": "results/wk-20261029T024158Z",
++  "source_config": "/workspaces/wk-inputs/w2-context/kernel.config",
++  "source_sections": "/workspaces/aotbisect-inputs/source-sections.json",
++  "source_sections_ir": "/workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc",
++  "section_exports": "/workspaces/aotall-inputs/export-symbol-census",
++  "source_sections_tool": "/workspaces/aotbisect-inputs/source-sections",
++  "observed_boot_classes": [
++    {
++      "cause_class": "compiler/native calling convention",
++      "owner": "COMPILE2",
++      "function": "mas_alloc_cyclic",
++      "behaviour": "panic: NULL store through the sixth-argument R9 after calls",
++      "raw": "results/aotbisect-a3b/pass9/trial-0002",
++      "status": "Original mas_alloc_cyclic singleton panics; mtree singleton passes this workload. Generic fix committed by COMPILE2 as 9a05de1a69; large-cohort recompile pending.",
++      "llvm_detail": "Census BPF JAL/JALX clobber definitions omit R12, the fixed sixth-argument register mapped to native R9."
++    },
++    {
++      "cause_class": "compiler output: MMIO access width",
++      "owner": "COMPILE2",
++      "functions": [
++        "hpet_clkevt_set_state_periodic",
++        "native_apic_mem_write"
++      ],
++      "behaviour": "periodic HPET mode panics; APIC word write times out; both exported bodies split MMIO word operations into bytes",
++      "raw": "results/aotbisect-a3b/class-controls",
++      "status": "Generic COMPILE2 backend and complete supplied class exports pass focused paired KVM; restored to current bisection input. Full prepared-class refresh belongs to AOTALL."
++    },
++    {
++      "cause_class": "compiler output: source/native record extent relocation",
++      "owner": "P/AOTALL",
++      "function": "fpu_flush_thread",
++      "behaviour": "singleton task_view_request_free page fault at 0x00000000ffffffff",
++      "raw": "results/aotbisect-a3b/layout-and-call-control/trial-0000",
++      "status": "open; native task extent changed but materialized old source sizeof survived"
++    }
++  ],
++  "frozen_inputs": "/workspaces/aotbisect-inputs/fresh-export",
++  "input_recovery_raw": "results/aotall-a3/symbol-census-export",
++  "export_scope": "Pinned AOTALL prepared body set with its full supplied call-clobber repair, the supplied COMPILE2 MMIO-width group and the complete regenerated AOTINIT boot/ref group. Recomputed source lifetime and runtime-capture metadata. The split domain remains the recorded prior body set; this is not final image tier policy.",
++  "source_sections_ir_config": "/workspaces/canonical/20261006-2d3e88d9f/kernel.config",
++  "arg6_reproducer": "results/aotbisect-a3b/diagnostics/arg6-live.ll",
++  "arg6_reproducer_output": "results/aotbisect-a3b/diagnostics/arg6-live-lowered.json",
++  "mmio_reproducer": "results/aotbisect-a3b/diagnostics/mmio-width.ll",
++  "mmio_reproducer_output": "results/aotbisect-a3b/diagnostics/mmio-width-output.json",
++  "assembly_scope": "AOTALL A3 C-definition scope, via tools.aot.native_scope and the retained census assembly report; exported assembly bodies remain declared native separately.",
++  "codegen_class_repair": "/workspaces/compile2-inputs/native-call-clobber-codegen",
++  "codegen_class_exports": "/workspaces/aotbisect-inputs/call-clobber-fixed/manifest.json",
++  "native_section_repair": "AOTALL regenerated native baseline after splitting section names again following LTO renaming. Prior baseline retained under /workspaces/aotbisect-inputs/original-native.",
++  "clock_policy": "Output-only comparisons do not require the TSC timing clock. Older clock-not-ready archives skipped their workloads and are fixture-blocked, not semantic hang evidence.",
++  "clock_fixture_correction": {
++    "functions": [
++      "hpet_restart_counter",
++      "hpet_counting"
++    ],
++    "original": "timing fixture skipped workloads before launch; not a boot hang",
++    "retry": "joined two-body KVM retry passes all four stable native comparisons with require_tsc=False",
++    "raw": "results/aotbisect-a3b/output-clock-control"
++  },
++  "measurement": "No coverage census or counts: MEASURE owns tools.eval measure. These are output bisections only.",
++  "diagnostic_subset": "The backend-repaired split restores all supplied repaired MMIO bodies and omits only the confirmed fpu_flush_thread layout failure to unmask other defects. The complete manifest retains that emitted body; this diagnostic selection is not image tier policy.",
++  "resolved_defects": [
++    {
++      "functions_file": "results/aotbisect-a3b/open-imports.json",
++      "cause_class": "JIT export: missing callee relocation",
++      "owner": "AOTALL/P",
++      "reason": "Whole-image link reached unresolved analyze_subprog. The real KVM export records load_error=0, export_errno=2 for that callee; callers with this open defect temporarily stay native.",
++      "evidence": "results/aotbisect-a3b/pass4/trial-0000/build.log;results/aotall-a3/symbol-census-export/batch-003/run/objects/objects.csv.gz",
++      "status": "resolved in regenerated AOTALL exports: ordinary complete-set link reaches KVM; no caller omission in complete manifest"
++    }
++  ],
++  "codegen_refresh_control": "/workspaces/aotbisect-inputs/reemit-device-create/commands.json",
++  "codegen_class_mmio_exports": "/workspaces/aotbisect-inputs/mmio-fixed/manifest.json",
++  "codegen_class_mmio_control": "results/compile2-word-memory/aot-full-v2-after/trial-0000/result.json",
++  "snapshot_repair": "Existing copied object and constant-pool destinations are replaced on each prepare invocation. The old backend-repaired split was stopped after internal_create_group retained the earlier R9 output.",
++  "runtime_capture_repair": "Bind by the actual target instruction address and native function extent; a shared .text section does not give every neighbour the same runtime capture.",
++  "runtime_capture_command": "python3 -m tools.aot.capture_sites --native /workspaces/aotbisect-inputs/native.o --prepared /workspaces/aotall-inputs/native-symbols-resolved --manifest /workspaces/aotbisect-inputs/manifest-fresh-capture-input.json --compiler /workspaces/aotall-inputs/compiler-symbol-abi-v2/census-unit --output /workspaces/aotbisect-inputs/manifest-fresh-class-captured.json",
++  "codegen_class_mmio_boot_exports": "/workspaces/aotbisect-inputs/init-width-supplied/manifest.json",
++  "codegen_class_mmio_boot_producer": "/workspaces/aotinit-inputs/word-placed/manifest.json"
++}

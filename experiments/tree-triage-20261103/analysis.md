@@ -90,3 +90,15 @@ source population and W6 entry records accompany the general mechanisms whose
 existing host controls passed here. Their JSON and rectangular CSV data parse;
 W6 results only change CRLF to LF, preserving decoded cells. They retain dated
 failures and unresolved work. Old input/raw absence is not a current pass.
+
+## Unverified orphan archive
+
+The remaining old untracked sources/records lack a completed current focused
+check or a demonstrated passing-image dependency. Their complete original
+additions are saved under patches, checked in reverse before removing the
+untracked file and checked forward afterward. No tracked or recent-owner path
+is restored. This keeps unfinished A3b/minimal/L9/refusal claims and standalone
+capture/constant-pool drafts recoverable without presenting them as accepted
+current mechanisms. INDEX's recent source-inputs row and historical PCTX/
+refusal references still name some archived drafts; those owners should use the
+archive and their existing active route rather than assume the draft is live.

@@ -1,0 +1,8 @@
+diff --git a/experiments/aot/a3b/runtime-capture-refusals.csv b/experiments/aot/a3b/runtime-capture-refusals.csv
+new file mode 100644
+index 0000000000..be03d90685
+--- /dev/null
++++ b/experiments/aot/a3b/runtime-capture-refusals.csv
+@@ -0,0 +1,2 @@
++function,reason,required,bound
++bpf_prog_test_run_syscall,native runtime patch absent from bound source,runtime_ptr_USER_PTR_MAX,

@@ -1,0 +1,18 @@
+diff --git a/experiments/refusals/source-check-controls.csv b/experiments/refusals/source-check-controls.csv
+new file mode 100644
+index 0000000000..26b04ad105
+--- /dev/null
++++ b/experiments/refusals/source-check-controls.csv
+@@ -0,0 +1,12 @@
++control,scope,result,seconds,raw
++tools/componentizer/native_set/test_source_registers.py,host,pass,46.15750813484192,results/norefuse/export-arity.log
++tools/componentizer/native_set/test_retained_code.py,host,pass,59.12601637840271,results/norefuse/export-arity.log
++tools/componentizer/native_set/test_scalar_loads.py,host,pass,33.72892498970032,results/norefuse/export-arity.log
++tools/componentizer/native_set/test_promoted_pointer_fields.py,host,pass,6.31230354309082,results/norefuse/export-arity.log
++tools/componentizer/native_set/test_promoted_scalar_fields.py,host,pass,4.570383787155151,results/norefuse/export-arity.log
++occupied import names,host,pass,,results/norefuse/import-collisions.log
++private C entry with seven arguments,host,pass,,results/norefuse/private-arity.log
++open source graph controller and assembler,host,pass,,results/norefuse/hub-open-graph-controls.log
++tail and ordinary narrow results,host,pass,,results/norefuse/tail-result-controls.log
++prototype requests without a probe,host,pass,,results/norefuse/prototype-probe-controls.log
++current shared layout and weak-provider checks,host,pass,3.741364002227783,results/norefuse/shared-expectations.log

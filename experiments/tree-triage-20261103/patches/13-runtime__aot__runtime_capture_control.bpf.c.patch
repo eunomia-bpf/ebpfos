@@ -1,0 +1,19 @@
+diff --git a/runtime/aot/runtime_capture_control.bpf.c b/runtime/aot/runtime_capture_control.bpf.c
+new file mode 100644
+index 0000000000..7fd4a4cdd4
+--- /dev/null
++++ b/runtime/aot/runtime_capture_control.bpf.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0-only
++struct __btf_global_storage_runtime_ptr_USER_PTR_MAX { unsigned long __value; };
++extern volatile struct __btf_global_storage_runtime_ptr_USER_PTR_MAX
++    __ebpfos_captured_runtime_ptr_USER_PTR_MAX
++    __attribute__((section(".ksyms")));
++extern volatile unsigned long USER_PTR_MAX __attribute__((section(".ksyms")));
++__attribute__((section("capture_control"), used))
++unsigned capture_initialized(void *context)
++{
++  unsigned long captured = __ebpfos_captured_runtime_ptr_USER_PTR_MAX.__value;
++  return captured != 0 && captured == USER_PTR_MAX;
++}
++char capture_license[] __attribute__((section("license"), used)) = "GPL";

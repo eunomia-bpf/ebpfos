@@ -1,0 +1,10 @@
+diff --git a/experiments/aot/a3d/minimal/claims.csv b/experiments/aot/a3d/minimal/claims.csv
+new file mode 100644
+index 0000000000..908fd4cbdc
+--- /dev/null
++++ b/experiments/aot/a3d/minimal/claims.csv
+@@ -0,0 +1,4 @@
++class,status,owner,evidence,next
++minimal configuration and native boot,in progress,AOTINIT,results/aotinit-minimal,configure tinyconfig with KVM BusyBox devices; retain native IR; reuse one build
++source section preservation,in progress,AOTALL,experiments/aot/a3/claims.csv,consume generic source-family placement for every body and generated helper
++minimal source compilation and AOT boot,in progress,AOTINIT,results/aotinit-minimal,compile every definition with the current shared pipeline then link all emitted bodies and compare BusyBox

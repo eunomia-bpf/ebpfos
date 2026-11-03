@@ -1,0 +1,35 @@
+diff --git a/experiments/v-linking/l9/config.json b/experiments/v-linking/l9/config.json
+new file mode 100644
+index 0000000000..5a21a53c08
+--- /dev/null
++++ b/experiments/v-linking/l9/config.json
+@@ -0,0 +1,29 @@
++{
++  "item": "L9",
++  "lane": "AUTOBIND",
++  "status": "in_progress",
++  "inputs": "/workspaces/autobind-inputs",
++  "build": "/workspaces/autobind-inputs/build",
++  "source": "/var/tmp/autobind-l9-source",
++  "compiler": "Clang/LLVM/LLD 18.1.3",
++  "discovery": "C++ libbpf BTF reader plus configured LLVM source modules; no interface-name allowlist",
++  "discovery_guest_image": "/workspaces/ptview-pcid-inputs/bzImage",
++  "discovery_guest_cpu": "host,pcid=off,la57=off",
++  "discovery_guest_test": "runtime/tests/test_binding_points_kvm.py",
++  "functional_guest_test": "runtime/tests/test_autobind_kvm.py",
++  "functional_kernel_config": [
++    "EBPFOS_PTVIEW",
++    "EBPFOS_AUTOBIND",
++    "UNIX",
++    "ADVISE_SYSCALLS"
++  ],
++  "functional_build": "runtime/tests/prepare_autobind.sh; source pass applied by Kbuild to every configured C translation unit",
++  "functional_guest_clock": "No TSC gate or timing measurement; diagnostic lpj=8797868 comes from the same image's successful native boot",
++  "program_tiers": "Selection rule verified eBPF; diagnostic replacement bodies and kernel are Native staged code",
++  "scope": "Focused discovery and mechanism tests. No whole-image measurement or coverage claim.",
++  "raw": "results/autobind-l9",
++  "kernel_source_base": "450481c2964aa758cf69d688596027169d228311",
++  "source_scope": "Retained L6/L8 Native 7.1.8 source plus the AUTOBIND changes; not the current whole-image AOT build",
++  "functional_controls": "Native boot; cgroup-selected canary and Native peer over shared file/inode/socket; independent rule composition; queued work/timer after removal; ordinary socket sendmsg and rollback; module release",
++  "source_lifetime": "Compiler allocation lifetime ends retire pending records, including embedded callback objects. General cancellation/requeue and heap/static-object lifetime remain open."
++}

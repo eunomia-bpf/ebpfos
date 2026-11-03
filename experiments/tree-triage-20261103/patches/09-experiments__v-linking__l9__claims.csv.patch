@@ -1,0 +1,12 @@
+diff --git a/experiments/v-linking/l9/claims.csv b/experiments/v-linking/l9/claims.csv
+new file mode 100644
+index 0000000000..595681ace2
+--- /dev/null
++++ b/experiments/v-linking/l9/claims.csv
+@@ -0,0 +1,6 @@
++item,lane,status,scope
++L9,AUTOBIND,in_progress,"BTF/source discovery landed 9d172ba6e5; automatic task views and deferred inheritance in focused KVM. No whole-image measurement."
++validation,AUTOBIND,passed,"Full make test and focused source controls passed; raw results/autobind-l9/make-test-retry.log and source-focused.log."
++guest,AUTOBIND,repairing,"Real ext4/socket/scheduler and inherited callbacks plus last-rule rollback pass in bindings-kvm-8; old module view stays retained. Tracing deferred lifetime before acceptance."
++test_dependency,AUTOBIND,focused_retry,"Later make test fails WK tools/aot/test_entries.py: its freestanding layout omitted a .got output section for undefined weak references. Added that one fixture section, preserving orphan errors and all read-only checks; WK owns this untracked file and its publication. Raw make-test-lifetime.log and wk-entry-layout-retry.log."
++lifetime,AUTOBIND,validating,"Source lifetime ends now retire pending records for embedded records and arrays; capture deduplicates concurrent publishers. The prior long-running build/test processes disappeared before completion; resumed jobs retain separate raw logs. No completed mechanism claim yet."
