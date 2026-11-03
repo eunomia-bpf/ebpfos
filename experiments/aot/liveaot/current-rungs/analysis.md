@@ -509,3 +509,22 @@ loader, not a new kernel header/guard or a whole-image live count.
 The complete corrected transaction is next after recovery of its typed-holder
 catalog. It reuses the cleared `native2-live/image` directory and the existing
 full entry runner, preserving every root and actual publication role.
+
+
+## Retiring superseded originals after successful pool preparation
+
+After the canonical full pool command succeeded, the existing retirement module
+removed 35,094 obsolete phase-1 `program.o` and phase-2 `compiled.o` paths
+covering 21,236 unique inodes. It reclaimed exactly 16,447,127,552 allocated PVC
+bytes, with no skipped candidates and no node-byte credit. Open descriptors and
+inode ownership were checked before retirement. Current programs, constant
+pools, frames, IR, providers, source and transaction metadata remain intact.
+The actual receipt is
+`results/live-aot-native2-holder-intake-20261103/prepack-obsolete-object-cleanup.json`.
+
+Together with the explicit retirements already recorded above, the current
+cleanup reclaimed 32,326,950,912 allocated PVC bytes. Automatic scratch loss
+from the storage eviction contributes zero cleanup credit. The observed volume
+then had 41,476,157,440 bytes free (92% usage); concurrent writes make this a
+snapshot rather than a promised remaining capacity. Full publication and
+rollback are still pending.
