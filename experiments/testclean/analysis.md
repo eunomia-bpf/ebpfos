@@ -1278,6 +1278,7 @@ keeps the existing owner running.
 | B commands/image and consumed boot fields versus IMAGE recipe | Equal; native oracle and all configured workloads retained | `results/test-20261103T232700Z/rung4-candidate-review.json` |
 | Existing recipe/retry orchestration host control | Pass; pytest9.73s, outer10.1342s | `results/test-20261103T233254Z/status.json` |
 | Existing Native37 machine-feature KVM preparation | Pass; exit0 | `results/rung4-isolation/full-source/features-status.json` |
+| Current Native37 workload and console oracle | Guest pass; host collector exits1 after completion | `results/test-20261103T233842Z/adoption.json` |
 | Complete rung4 A/B | Pending; Source still active | `results/rung4-isolation/full-source/` |
 
 The old canonical entry selected the earlier compiler/exporter, generic TEST
@@ -1288,6 +1289,23 @@ are unchanged. Continue with the original raw output directory so successful
 stage receipts remain reusable. The focused host item needs no global compiler
 fixtures; it runs unchanged through pytest with `--noconftest` under the shared
 test lock. Central `20261103T233254Z.{log,rc}` is terminal0.
+
+IMAGE `55b2cce43d` subsequently records a fresh current Native37 KVM oracle:
+BusyBox, block, TCP/Unix, filesystems, isolation and the expected console stream
+all pass. The command then exits1 in the native-only comparison collector:
+`IndexError: list index out of range` at `image_workloads.py`'s `rows[0]`.
+This invocation supplies `aot_images={}` through an existing uncommitted
+multi-image draft. The CSV assumption dates to `9aee26115a2`; there is no
+preceding passing native-only baseline or identified breaking production
+commit. The first observed invocation belongs to IMAGE. Existing two-arm
+AOT comparisons have comparison rows and remain a separate check.
+
+TEST retains the complete host failure and the actual successful guest
+receipts at `results/test-20261103T233842Z/`, with central
+`20261103T233842Z.{log,rc}` terminal1. The exact rerun command is retained in
+`rerun.txt` and `native-oracle-command.json` there. The failure is handed to
+IMAGE through its lane record; no foreign workload-runner draft is changed
+and no duplicate native guest or Source is launched by TEST.
 
 Limits: this is recipe alignment and preparation qualification. It is not a
 new compiled-body load, AOT boot or complete rung4 result. No Source, link or
