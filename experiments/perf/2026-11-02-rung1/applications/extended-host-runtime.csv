@@ -1,11 +1,11 @@
 image,repetition,status,observed_seconds,common_thread_cpu_seconds,common_vcpu_seconds,common_threads,lost_threads,added_threads,begin_callback_gap_seconds,end_callback_gap_seconds,runnable_delay
 native,1,missing-end,,,,,,,,,unavailable
 aot,1,missing-end,,,,,,,,,unavailable
-native,2,observed,18.515066938,20.089779847,0.0,8,1,0,14.010723694,18.515066938,unavailable
-aot,2,observed,20.519530454,22.219796977,0.0,8,1,0,4.502541559,20.519530454,unavailable
-native,3,observed,20.017652935,22.193418447,0.0,8,1,1,4.502764796,20.017652935,unavailable
+native,2,observed,18.515066938,20.089779847,unavailable,8,1,0,14.010723694,18.515066938,unavailable
+aot,2,observed,20.519530454,22.219796977,unavailable,8,1,0,4.502541559,20.519530454,unavailable
+native,3,observed,20.017652935,22.193418447,unavailable,8,1,1,4.502764796,20.017652935,unavailable
 aot,3,missing-end,,,,,,,,,unavailable
-native,4,observed,19.513976297,21.454242266,0.0,8,1,1,4.503249537,19.513976297,unavailable
-aot,4,observed,18.514758602,20.501815457,0.0,8,1,1,5.199546369,18.514758602,unavailable
+native,4,observed,19.513976297,21.454242266,unavailable,8,1,1,4.503249537,19.513976297,unavailable
+aot,4,observed,18.514758602,20.501815457,unavailable,8,1,1,5.199546369,18.514758602,unavailable
 native,5,missing-end,,,,,,,,,unavailable
 aot,5,missing-end,,,,,,,,,unavailable

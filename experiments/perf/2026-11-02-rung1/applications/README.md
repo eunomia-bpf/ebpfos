@@ -81,4 +81,15 @@ with tarfile.open(p/'tree.tar','w') as out:
 
 The OpenSSL/Git/bzip2 extension is in extended-config.json, extended-results.csv and extended-comparison.csv. Replay with the same concrete staged-files command above, selecting extended-config.json and fresh paths. The fixed cipher reference is generated with the exact OpenSSL enc command from that config on the host; modified.expected replaces status=500 with status=503 in the frozen corpus. extended-setup.json records executable/library source versions, and its files map points to the snapshotted bytes. No package installation or new repository is involved. Git expected rc=1 is retained in raw git-diff.returncodes; the case returns zero only after the count/output oracle succeeds.
 
-Set-level host observation uses the existing on_serial hook and reads /proc/<QEMU descendant>/task/<tid>/schedstat runtime_ns with host monotonic timestamps at PERF_SET_BEGIN/END. JSON preserves original observations; CSV joins only common tids. It does not enable host scheduler stats or infer runnable delay. Missing initial end markers, actual callback gaps and thread churn remain explicit. Primary performance replay does not require this optional observer and includes the same corpus/application commands.
+Set-level host observation uses the existing on_serial hook and reads /proc/<QEMU descendant>/task/<tid>/schedstat runtime_ns with host monotonic timestamps at PERF_SET_BEGIN/END. JSON preserves original observations; CSV joins only common tids. It does not enable host scheduler stats or infer runnable delay. All five missing end markers, actual callback gaps and thread churn remain explicit. vCPU identity is unavailable because the captured comm values do not identify vCPU threads; common_vcpu_seconds is not a measured zero. Primary performance replay does not require this optional observer and includes the same corpus/application commands.
+
+Matched sampled-config.json runs three pairs with the direct-build CLI below. The first raw pair uses native/aot labels; later pairs use 01-/02- labels. callchain-config.json runs one additional -g pair and exports perf script stacks. Reports request all self rows (--percent-limit 0) and retain samples/nominal periods. Use the same existing guest/files/setup replay with fresh sampled or callchain raw paths; do not pool these records into clean timing CSVs.
+
+```sh
+mkdir -p /var/tmp/ebpfos-perf-tool-20261103
+make -C kernel/tools/perf -f Makefile.perf O=/var/tmp/ebpfos-perf-tool-20261103/ -j$(nproc) LDFLAGS=-static NO_LIBPYTHON=1 NO_JEVENTS=1 feature-eventfd=0
+cp /var/tmp/ebpfos-perf-tool-20261103/perf /workspaces/perf-inputs/2026-11-02-rung1/applications/extended/perf
+strip --strip-debug /workspaces/perf-inputs/2026-11-02-rung1/applications/extended/perf
+```
+
+The direct Makefile entry is necessary: the top wrapper lost the hyphenated feature variable and produced feature-eventfd=1. The actual direct-build FEATURE-DUMP reports 0. This selects an existing upstream recorder path for the guest's missing eventfd; it does not patch the tool or kernel. Both completed object trees were removed after readers exited; the passing CLI remains an input. Missing schedstat and all sample-loss/stack limitations remain literal in the analysis.

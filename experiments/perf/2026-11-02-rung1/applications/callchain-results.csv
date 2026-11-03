@@ -1,0 +1,5 @@
+image,workload,rc,samples,lost_samples,chains_with_page_init,page_init_with_allocation,page_init_with_clone,page_init_with_fault,chains_with_unknown_kernel_labels,chains_with_repeated_kernel_labels,payload_matched,console_matched
+native,busybox-batch256,0,240,0,78,78,54,24,0,12,True,True
+native,virtio-batch256,0,242,0,17,17,6,11,0,3,True,True
+aot,busybox-batch256,0,286,0,68,68,49,19,0,37,True,True
+aot,virtio-batch256,0,360,0,27,27,11,16,0,31,True,True

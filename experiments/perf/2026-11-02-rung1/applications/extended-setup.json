@@ -22,5 +22,19 @@
   "perf_build_entry": "kernel/tools/perf/Makefile.perf",
   "preflight_observer_missing_end": true,
   "preflight_observer_reason": "end marker dropped before search when retaining only final1024bytes of large export chunk; clean workload results unchanged",
-  "deleted_rebuildable_object_bytes": 216893792
+  "deleted_rebuildable_object_bytes": 216893792,
+  "observer_missing_end_labels": [
+    "00-native",
+    "00-aot",
+    "02-aot",
+    "04-native",
+    "04-aot"
+  ],
+  "observer_complete_intervals": 5,
+  "observer_vcpu_identity": "unavailable",
+  "host_sched_schedstats_observed": "0",
+  "last_observed_utc": "2026-11-03T01:10:31.427481+00:00",
+  "sampled_pairs": 3,
+  "sampled_cases": 24,
+  "callchain_cases": 4
 }

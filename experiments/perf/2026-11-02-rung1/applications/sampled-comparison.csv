@@ -1,0 +1,16 @@
+repetition,workload,matched
+1,busybox-batch256,True
+1,virtio-batch256,True
+1,nested-shell,True
+1,archive-tree,True
+2,busybox-batch256,True
+2,virtio-batch256,True
+2,nested-shell,True
+2,archive-tree,True
+3,busybox-batch256,True
+3,virtio-batch256,True
+3,nested-shell,True
+3,archive-tree,True
+1,console,True
+2,console,True
+3,console,True
