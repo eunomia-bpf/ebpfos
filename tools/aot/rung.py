@@ -81,6 +81,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
          '--pahole', ROOT/'scripts/pahole-globals.sh', '--native-only', '--jobs', jobs)
     capture_state("native-built")
     compiler.KERNEL_BUILD = work
+    previous = raw/'compiler'
+    if previous.exists():
+        previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
     from tools.eval.whole_image.cache import Cache
     compiler.CACHE = Cache(inputs/'cache', tools)
     compiler.FROZEN_STAGES = None
