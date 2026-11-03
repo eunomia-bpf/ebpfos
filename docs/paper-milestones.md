@@ -2,6 +2,10 @@
 
 A result goes into the paper only when it meets every criterion below (operator, 2026-10-31: "这套标准和里程碑可以, 写进去"). Each milestone has a card. Fill in the card's evidence when the milestone is reached; until then its status says what is missing.
 
+## Deadline
+
+OSDI '27: abstract registration 2026-12-01 22:59 UTC, full paper 2026-12-08 22:59 UTC, both hard ([preliminary call for papers](https://www.usenix.org/node/321091)). The call says reviewers may first read only the opening pages, with details published at least a month before the deadline.
+
 ## Criteria for a paper claim
 
 1. **One source of numbers.** The numbers are the six numbers of [measurement.md](measurement.md), from the one measurement command, for a named kernel commit and configuration rung. No hand-picked subset of functions is used.

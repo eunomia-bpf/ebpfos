@@ -1376,3 +1376,7 @@ Recorded 2026-11-02. The operator chose to give up the remaining WK archives and
 > 以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉
 
 Recorded 2026-11-02 in AGENTS.md. It covers large, unimportant raw experiment files that a rebuild can regenerate.
+
+> ebpfos 这个你得思考一下, 怎么投入更多 agent, 更快准备 OSDI
+
+Recorded 2026-11-03. The coordinator split the verified-share work by rejection class (VERIFY, VPOINTER, VABI), restored the free contributor lanes through a lane-only provider file, and recorded the OSDI dates in docs/paper-milestones.md.
