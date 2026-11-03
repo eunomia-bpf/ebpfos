@@ -3,3 +3,6 @@ existing_private_layout_control,1_passed_28.13s,results/live-source-origins/entr
 full_source_native_and_aot5_metadata,exit_0,results/live-source-origins/entry-placement/full.rc
 original_private_abi_roles,unchanged,results/live-source-origins/entry-placement/qualification.json
 actual_aot5_core_entry_transaction,publication_and_restore_join_passed,results/live-scope/current-rungs/review045-control/aot-entry/run/transaction.json.gz
+actual_aot5_typed_holder_planner,exit_0_1967.27s,results/live-source-origins/entry-placement/typed-holders-status.json
+original_private_abi_with_typed_namespace,unchanged,results/live-source-origins/entry-placement/typed-qualification.json
+existing_typed_binding_and_paired_input_control,1_passed_8.84s,results/live-source-origins/entry-placement/typed-paired-controls.log

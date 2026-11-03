@@ -25,9 +25,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  std::map<std::string,std::string> kinds;
  for (auto &value:entries) if (auto *entry=value.getAsObject()) {
   auto kind=entry->getString("entry_kind").value_or("");
+  bool holderPrivate=entry->getBoolean("private_to_holders").value_or(false)||
+   !entry->getBoolean("publication_binding_available").value_or(true);
   kinds[entry->getString("symbol").value_or("").str()]=
-   entry->getBoolean("private_to_holders").value_or(false)&&kind!="discarded_text"?
-    "holder_private":kind.str();
+   holderPrivate&&kind!="discarded_text"?"holder_private":kind.str();
  }
  auto names=[](const json::Object &object,StringRef key) {
   std::set<std::string> result;

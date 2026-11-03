@@ -57,6 +57,26 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
                   for c in placed['components'])==sorted(
         (c['root_function'],c['private_members'],c['entry_bindings'])
         for c in catalog['components'])
+    # A reserved instruction without a kernel callable record is an unbound
+    # publication target, independently of the original calling convention.
+    names=tmp_path/'native-symbols.txt'
+    names.write_text('rt_users_read\nrt_users_offset\n')
+    unbound=json.loads(subprocess.check_output([reader,tmp_path/'source.bc',tmp_path/'native',
+        '--entry-image',placement,'--native-symbols',names,'--components']))
+    entry=next(e for e in unbound['entries']if e['symbol']=='rt_users_add')
+    assert entry['entry_kind']=='reserved_instruction'
+    assert not entry['publication_binding_available']
+    assert not entry.get('private_to_holders')
+    assert all(binding['target']!='rt_users_add'for component in unbound['components']
+               for binding in component['entry_bindings'])
+    # The paired-input option is sufficient to consume its actual remarks;
+    # repeating the same path positionally must not count the module twice.
+    remarks=tmp_path/'empty.opt.yaml'; remarks.write_text('')
+    paired=[reader,tmp_path/'source.bc',tmp_path/'native','--inline-input',remarks,tmp_path/'source.bc']
+    for argv in (paired,[*paired,remarks]):
+        observed=json.loads(subprocess.check_output(argv))
+        assert observed['inline_record_input_modules']==1
+        assert observed['optimization_inline_records']==0
     assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
     assert 'layout_sum'in plan['users'] and len(plan['components'])==3
     # This isolates the private member's closure: holders must be included even

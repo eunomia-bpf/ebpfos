@@ -22,6 +22,7 @@
 #include <llvm/Remarks/RemarkParser.h>
 #include <llvm/Remarks/Remark.h>
 #include <functional>
+#include <fstream>
 #include <asm/unistd.h>
 #include <map>
 #include <optional>
@@ -107,12 +108,19 @@ static bool nativeRead(ObjectFile &image,uint64_t address,void *out,uint64_t siz
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--entry-image LINKED_AOT_ELF] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
- std::vector<std::string> recordPaths,sourceModules;std::string entryImage;
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
+ std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath;
  std::map<std::string,std::vector<std::string>> recordInputs;
+ auto addRecord=[&](const std::string &record) {
+  if(std::find(recordPaths.begin(),recordPaths.end(),record)==recordPaths.end())recordPaths.push_back(record);
+ };
  bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--native-symbols") {
+   if(index+1>=argc){errs()<<"native symbols requires a callable-name file\n";return 2;}
+   nativeSymbolsPath=argv[++index];continue;
+  }
   if(StringRef(argv[index])=="--entry-image") {
    if(index+1>=argc){errs()<<"entry image requires an ELF path\n";return 2;}
    entryImage=argv[++index];continue;
@@ -127,11 +135,17 @@ int main(int argc,char **argv) {
    components=true;viewChanges.insert(argv[++index]);continue;
   }
   if(StringRef(argv[index])=="--after-initmem") {afterInitmem=true;continue;}
-  if(StringRef(argv[index])!="--inline-input") {recordPaths.emplace_back(argv[index]);continue;}
+  if(StringRef(argv[index])!="--inline-input") {addRecord(argv[index]);continue;}
   if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
-  std::string record=argv[++index],input=argv[++index];recordInputs[record].push_back(input);
+  std::string record=argv[++index],input=argv[++index];addRecord(record);recordInputs[record].push_back(input);
  }
  LLVMContext context;SMDiagnostic diagnostic;
+ std::set<std::string> callableNames;
+ if(!nativeSymbolsPath.empty()) {
+  std::ifstream input(nativeSymbolsPath);
+  if(!input){errs()<<"cannot read native callable names\n";return 1;}
+  for(std::string name;std::getline(input,name);)if(!name.empty())callableNames.insert(name);
+ }
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  // The reader analyzes Source; it never emits this merged IR. Independently
@@ -613,6 +627,10 @@ int main(int argc,char **argv) {
   if(residentAddresses[n.name].size()>1 || privateConventions.count(n.name) ||
      (globals.count("__this_module") && n.binding!=ELF::STB_GLOBAL && n.binding!=ELF::STB_WEAK))
    entry["private_to_holders"]=true;
+  // A real physical instruction and a typed publication target are distinct.
+  // Missing kernel callable metadata closes through the existing holders; it
+  // does not turn Source into Native or change its original calling convention.
+  if(!nativeSymbolsPath.empty())entry["publication_binding_available"]=bool(callableNames.count(n.name));
   if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
   Function *target=nullptr;std::string aliasKind;
   if(auto *alias=module->getNamedAlias(n.name)) {
@@ -756,6 +774,7 @@ int main(int argc,char **argv) {
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}};
  if(!entryImage.empty())result["entry_image"]=entryImage;
+ if(!nativeSymbolsPath.empty())result["native_symbols"]=nativeSymbolsPath;
  for(auto &field:catalog)result[field.first]=std::move(field.second);
  for(auto &field:result)output.attribute(field.first,field.second);
  output.objectEnd();
