@@ -10,3 +10,5 @@ retired-helper,static command and build reachability,no current caller;107 lines
 retired-aot-drivers,current reachability and removed-caller check,2 unreachable clean helpers removed,no runtime path
 retired-compiler-fixtures,current callers and registrations checked,4 unreachable clean fixtures removed,no runtime path
 retired-standalone-tools,current filename/stem/config/command scan,11 clean executables unreachable;69200 bytes removed,no runtime path
+REVIEW-051,full existing L6 KVM with matched profile,1 passed37.28s,results/tree-triage-20261103/review-051/kvm-libbpf-convention
+L6 fixture libbpf convention,primary implementation plus same complete KVM,2 exact expectations fixed;no check removed,fba3b4efa4

@@ -186,3 +186,39 @@ The deletion explicitly excludes test_static_storage_vars.cpp (current
 documented compile command), test_ops_bindings.cpp (command documentation),
 test_flexible_kernel_uses.cpp and test_retained_storage.cpp (config stems).
 All production headers remain. No current module was renamed or moved.
+
+## REVIEW-051 completed with real focused execution
+
+Kernel 4ec1d9d8fb618a6249daa8e417b355b8e5fe0be3 is pushed before this parent
+pin. task_view_prepare retains task_view_slot's checked result in the existing
+binding, discovers all bindings against one Native snapshot, then writes from
+those slots. The second NR_syscalls-by-bindings mapping is removed. Scope,
+uniqueness and protected-control decisions remain in their original owner;
+no ordinary Linux call path changes. Two files change by 5 additions/7 deletions.
+
+The full existing test_kernel_rule_decisions passed: 1 passed in37.28s, raw
+results/tree-triage-20261103/review-051/kvm-libbpf-convention/. It covers actual
+task-rule creation, protected bpf slot, overlap rejection, disjoint/composed
+syscall selection, rollback, fork inheritance, sleeping-frame updates and
+subtree behavior. No new test or assertion skip was used.
+
+Four prior real failures are preserved under the same review-051 raw directory:
+missing fixture VAR from an older encoder; a dynamic bpftool missing its guest
+loader; the explicit-cache L6 assertion under AUTOBIND=y; then a stale raw -1
+expectation after the target syscall checks had already passed. Existing
+REPRO-maintained pahole, statically linked real bpftool and fresh module/Core
+resolve the first two. The matching L6 profile differs from the seeded profile
+only by AUTOBIND=n; ENTRY_LINK/PTVIEW and other options are unchanged.
+
+Current libbpf bpf_link_create returns negative errno, not raw syscall -1.
+The two old controller expectations now require -EOPNOTSUPP while retaining
+the errno EOPNOTSUPP checks. fba3b4efa4 pushes that two-line fixture repair
+separately; every existing KVM check still executes.
+
+Heavy compilation/linking followed the operator's memory condition. The
+existing TREE process paused only its own make schedulers when shared memory
+fell below12GiB, then resumed at20GiB; no other lane was interrupted. All build
+and fixture outputs are private scratch, not new retained runtime configuration.
+Concurrent CODEGEN JIT draft bytes are recorded. This focused result does not
+establish a clean-commit final measurement or validate AUTOBIND=y's old cache
+assertion; final numbers still require owner commits and the measurement lane.
