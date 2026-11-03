@@ -494,3 +494,37 @@ and consumers in batch_driver.cpp/compiled_imports.cpp remain. The deletion is
 234 lines / 17163 source bytes, with no registered-test or runtime change, so no
 unrelated KVM run was added. Raw reachability and input metadata:
 results/tree-triage-20261103/deadcode-followup/.
+
+
+REVIEW-042 landed as 8d9d509b6f using the coordinator-approved saved-export
+alternative. Current jit.finish calls merge_native, which consumes the actual
+native payload and marks its section kind zero. Final relinking now retires the
+transport section by its whole name regardless of legacy PROGBITS contents.
+Existing host and KVM cases carry a nonempty legacy note, rather than requiring
+an empty spelling; the KVM case also checks current export consumption before
+adding that legacy form. Two existing host parameter cases pass in 1.41 seconds;
+the original focused runtime-immediate KVM passes in 17.30 seconds, with export,
+native and JIT return codes zero and equal native/JIT output. Three files +7/-9;
+no new test functions. Independent final-diff review found no blocker. Raw:
+results/tree-triage-20261103/review-042/.
+
+A second ownership snapshot at 14:02 UTC includes 140 expanded dirty sources,
+all still under 24 hours, including new VPOINTER storage tests and LIVE private
+holder records. Some earlier drafts have meanwhile been committed by their
+owners. All recent foreign sources remain untouched. Collection-only budget
+refresh: 230 host pytest plus 57 lit cases = 287, unchanged; 47 Python lit-driver
+paths excluded as in the normal conftest. This executes no full suite and makes
+no suite-pass claim. Raw: results/tree-triage-20261103/refresh-final/collection.log.
+
+Owner handoffs remain concrete: REVIEW-024 repeats callback FUNC/layout selection
+in operations.c and function_entries.c; LIVE changed the latter in kernel
+0bd8f9552 at 13:30 UTC, so TREE preserves it. Its eventual validator merge needs
+the existing generated_operations[unions] control (and prototype/null boundaries),
+not only the L6 rule check. REVIEW-047 remains with the recent VERIFIER CFG/VLA
+work; REVIEW-044 is the recent REORG/shared lesson draft and remains in place.
+045/046/050 stay LIVE-owned. REVIEW-019's third reader actually consumes LLVM DI
+annotations rather than BTF, so a BTF-only helper is not a drop-in replacement;
+its common-reader feasibility is being checked separately without touching
+current sources. Clean approved compiler/layout items are being implemented in
+their existing modules, rather than treated as owner-blocked solely because they
+need coherent multi-file changes.
