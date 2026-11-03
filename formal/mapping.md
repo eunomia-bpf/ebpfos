@@ -2,7 +2,8 @@
 
 Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
-foundations with live admission, dependency lifecycles and staged switching.
+foundations with live admission, dependency lifecycles, staged switching and
+object lifetimes with coupled leases.
 This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
@@ -11,7 +12,8 @@ The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/Composition.lean`, `Core/TwoVersion.lean`, `Core/Soundness.lean`,
 `Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
 `Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
-`Core/Staged.lean` and `Core/CertifiedStaged.lean`. The first eight theorems in
+`Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
+`Core/ObjectSystem.lean`. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
 remain for F2. Other modules still need declaration-by-declaration mapping.
 No proof or design is changed.
@@ -22,7 +24,7 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  The remaining evolving-system, object and controller extensions still need
+  The remaining evolving-system and controller extensions still need
   sections before moving to F2.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
@@ -1695,3 +1697,361 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 Only the mapping and the new focused host test changed. Existing KVM paths
 remain test references, with no new guest result, actual patch-atomicity claim
 or M7 closure inferred from this increment.
+
+## F1: object lifetimes and coupled dependency leases
+
+This section exhausts `Core/Objects.lean` and `Core/ObjectSystem.lean`.
+Names below are in `Replacement.Objects`. The modeled descriptor/reference
+maps describe existing native ownership; they are not new per-call tables or
+counters. `ordinary_object_frame` applies to the calculus's ordinary step,
+which excludes rebinding a live object's methods.
+
+The existing `runtime/tests/object_factory_check.c` controller exercises two
+method generations, factory return, `dup`, version-handle close and detach.
+No current pytest runner referencing this controller was identified. It is
+listed as an existing test source, without a new execution claim. The separate
+operations-entry KVM test checks immutable tables/prototypes and a held frame;
+it is not a proof of arbitrary object-layout migration.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| patch_at | Equal initial bindings at one key remain equal after the same patch. | `Replacement.Objects.patch_at`; `formal/Core/Objects.lean:36` | none; functional binding-update lemma | none | OL1: no product Patch interpreter or general patch-refinement certificate. |
+| foreign_frame | An object-scoped patch leaves every other scope unchanged. | `Replacement.Objects.foreign_frame`; `formal/Core/Objects.lean:44` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL3: retained object table is local; arbitrary address/scope framing is unproved. |
+| quiet_object | No active users of an object imply quiescence for its scoped patch. | `Replacement.Objects.quiet_object`; `formal/Core/Objects.lean:51` | none; static lifetime implication | none | OL2: creation derives freshness; this is not a new allocation-time stack scan. |
+| publication_preserves | Quiescent publication with resident targets preserves machine well-formedness. | `Replacement.Objects.publication_preserves`; `formal/Core/Objects.lean:59` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL2: native initialization and publication synchronization are explicit contracts. |
+| ordinary_object_frame | An ordinary admissible machine step cannot change any object binding. | `Replacement.Objects.ordinary_object_frame`; `formal/Core/Objects.lean:104` | `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/operations.c:545`, `bpf_operations_global_publish` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL3: factory switches leave retained tables; the model excludes live-object rebinds. |
+| inverse_scoped | The inverse of an object-scoped patch is scoped to the same object. | `Replacement.Objects.inverse_scoped`; `formal/Core/Objects.lean:112` | none; functional inverse-patch lemma | none | OL1: logical removal is not an entry transaction run at object free. |
+| remove_empty | Removing a coherent descriptor clears all bindings for that object. | `Replacement.Objects.remove_empty`; `formal/Core/Objects.lean:118` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | none | OL4: native free drops ownership; no live logical-key map is cleared by an inverse patch. |
+| remove_resident | Every binding remaining after object removal still targets resident code. | `Replacement.Objects.remove_resident`; `formal/Core/Objects.lean:128` | `kernel/kernel/ebpfos/operations.c:360`, `operations_release`, and `:372`, `operations_free` | tests/test_operations_retirement.py::test_operations_wait_for_stack_drain (controlled stack backend) | OL4: host control checks release decisions, not complete binding/stack correspondence. |
+| preservation | Every allowed lifetime step preserves machine, descriptor and reference well-formedness. | `Replacement.Objects.preservation`; `formal/Core/Objects.lean:139` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL2, OL4: native allocation, borrow, publication and retirement bridge remains assumed. |
+| fixed_step | Every well-formed object-world step projects to a fixed-configuration machine step. | `Replacement.Objects.fixed_step`; `formal/Core/Objects.lean:216` | none; semantic projection over object lifetimes | none | OL1: no whole native execution-to-Step bridge. |
+| simulation | A finite lifetime trace preserves well-formedness and simulates fixed configurations. | `Replacement.Objects.simulation`; `formal/Core/Objects.lean:229` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1: finite controller illustration does not certify arbitrary native histories. |
+| version_consistency | Every finite well-formed object lifetime trace is version consistent. | `Replacement.Objects.version_consistency`; `formal/Core/Objects.lean:238` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL2: every native call/borrow must correspond to the modeled operation boundary. |
+| descriptor_fixed | A descriptor live before and after one step is unchanged. | `Replacement.Objects.descriptor_fixed`; `formal/Core/Objects.lean:243` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL3: holds for the modeled retained-table lifetime; destruction/reuse is a fresh identity. |
+| descriptor_history | A descriptor survives unchanged across steps that keep that object live. | `Replacement.Objects.descriptor_history`; `formal/Core/Objects.lean:262` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL3: same-layout kernel example; arbitrary lifetime and address-reuse correspondence open. |
+| method_resident | A live descriptor method has resident provider code. | `Replacement.Objects.method_resident`; `formal/Core/Objects.lean:275` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL4: operations maps retain programs; complete escaping pointer inventory is assumed. |
+| retained_reference | A held reference can be copied to a fresh reference without changing descriptors. | `Replacement.Objects.retained_reference`; `formal/Core/Objects.lean:281` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL2: bpf map references retain code; Linux object reference transfer is a separate native contract. |
+| reference_keeps_object | An existing reference prevents removal in the next lifetime step. | `Replacement.Objects.reference_keeps_object`; `formal/Core/Objects.lean:289` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL2: test duplicates a file reference; no generic reference-map/native ownership proof. |
+| call_has_owner | An object begin event requires a held reference and live descriptor. | `Replacement.Objects.call_has_owner`; `formal/Core/Objects.lean:309` | none; EntryReference premise of the native borrow contract | none | OL2: no generic lifetime checker exports EntryReference; a stub would assume the claim. |
+| invariant_step | A covered body preserves the accepted heap invariant across any lifetime step. | `Replacement.Objects.invariant_step`; `formal/Core/Objects.lean:324` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer` | runtime/tests/test_state_contract.py::test_derived_state_admission (restricted scalar contract) | OL5: scalar intervals only; initialization and destruction bookkeeping are abstracted. |
+| scope_step | A lifetime step projects to the chosen isolated scope step. | `Replacement.Objects.scope_step`; `formal/Core/Objects.lean:335` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL3, OL5: general region/heap projection and full source effects are not extracted. |
+| scoped_history | A certified lifetime trace projects to its filtered isolated-scope trace. | `Replacement.Objects.scoped_history`; `formal/Core/Objects.lean:348` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL5: controller observations do not establish all scoped histories. |
+| accepted_history | A covered certified lifetime trace preserves its accepted heap invariant. | `Replacement.Objects.accepted_history`; `formal/Core/Objects.lean:363` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer` | runtime/tests/test_state_contract.py::test_derived_state_admission (restricted scalar contract) | OL5: no universal byte-heap invariant or LocalCertificates exporter. |
+| running_system | Local certificates give finite lifetime consistency, all representations and isolated scope histories. | `Replacement.Objects.running_system`; `formal/Core/Objects.lean:373` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL2, OL5: all local effects, borrow and scope premises remain conditional. |
+| active_keeps_descriptor | An in-flight object operation prevents descriptor removal even without external references. | `Replacement.Objects.active_keeps_descriptor`; `formal/Core/Objects.lean:392` | `kernel/kernel/ebpfos/operations.c:360`, `operations_release`, and `:372`, `operations_free` | tests/test_operations_retirement.py::test_operations_wait_for_stack_drain (controlled stack backend) | OL2, OL4: the helper defers code/table free; native borrow and stack completeness are not proved. |
+| action_binding | An admissible action uses the provider currently bound at its scoped entry. | `Replacement.Objects.action_binding`; `formal/Core/Objects.lean:407` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1: action semantics assume the actual stored-table call corresponds to this entry. |
+| selected_method | An object action selects its live descriptor method, independently of caller view. | `Replacement.Objects.selected_method`; `formal/Core/Objects.lean:415` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL3: resolve runs at installation; later direct calls must use the retained pointer. |
+| removal_available | With no references or callers, removal is available, clears methods and keeps current heap. | `Replacement.Objects.removal_available`; `formal/Core/Objects.lean:425` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | tests/test_operations_retirement.py::test_operations_wait_for_stack_drain (controlled stack backend) | OL4: release is delayed/RCU; deallocation writes allocator metadata outside modeled current data. |
+| infinite_running_system | Every certified infinite lifetime run preserves configurations, representations and scope runs. | `Replacement.Objects.infinite_running_system`; `formal/Core/Objects.lean:440` | none; infinite-run lifting of the certified lifetime calculus | none | OL1, OL5: no infinite native-history bridge; finite stress cannot establish this result. |
+| object_prevents_retirement | A live method binding makes its provider non-unreferenced. | `Replacement.Objects.object_prevents_retirement`; `formal/Core/Objects.lean:470` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL4: map/code retention implements the intent; all escaped native pointers must be included. |
+| fresh_has_no_users | CallsLive plus absent descriptor imply no active users of that identity. | `Replacement.Objects.fresh_has_no_users`; `formal/Core/Objects.lean:486` | none; static implication from the existing allocator/borrow contract | none | OL2: no scan is required or added; native freshness/ABA correctness remains assumed. |
+| machine_calls_preserved | An ordinary step preserves live-call ownership given valid references and entry borrow. | `Replacement.Objects.machine_calls_preserved`; `formal/Core/Objects.lean:493` | none; native ownership premise, not a product dynamic check | none | OL2: no source/verifier proof covers arbitrary allocation, borrow and free paths. |
+| calls_preserved | Every lifetime step preserves CallsLive from a well-formed CallsLive state. | `Replacement.Objects.calls_preserved`; `formal/Core/Objects.lean:524` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL2: finite file reference transfer does not prove all active borrows. |
+| lifetime_history | A finite lifetime history preserves well-formedness and CallsLive. | `Replacement.Objects.lifetime_history`; `formal/Core/Objects.lean:543` | `kernel/kernel/ebpfos/operations.c:591`, `ebpfos_operations_get`, `:594`, `ebpfos_operations_put`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL1, OL2: no whole native lifetime execution refinement. |
+| creation_available | A fresh identity/reference with scoped resident methods has an available safe creation step. | `Replacement.Objects.creation_available`; `formal/Core/Objects.lean:551` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL2: allocator freshness and initialized storage required; no byte allocator correctness proof. |
+| layouts_preserved | Checking only fresh descriptors preserves method-layout validity in one typed step. | `Replacement.Objects.layouts_preserved`; `formal/Core/Objects.lean:580` | `kernel/kernel/ebpfos/operations.c:254`, `bpf_operations_update`; `kernel/kernel/ebpfos/function_contract.h:245`, `cell_callable` | runtime/tests/test_operations_entry_kvm.py::test_operations_entry_transactions (KVM) | OL6: BTF/prototype checks are partial evidence, not arbitrary object-layout Fits. |
+| layouts_history | Typed lifetime histories preserve every live descriptor method-layout match. | `Replacement.Objects.layouts_history`; `formal/Core/Objects.lean:590` | `kernel/kernel/ebpfos/operations.c:254`, `bpf_operations_update`; `kernel/kernel/ebpfos/function_contract.h:245`, `cell_callable` | runtime/tests/test_operations_entry_kvm.py::test_operations_entry_transactions (KVM) | OL6: kernel controller changes methods at one layout; arbitrary differing layouts open. |
+| method_layout_after_history | A selected method after any typed history expects exactly the retained object layout. | `Replacement.Objects.method_layout_after_history`; `formal/Core/Objects.lean:598` | `kernel/kernel/ebpfos/operations.c:254`, `bpf_operations_update`; `kernel/kernel/ebpfos/function_contract.h:245`, `cell_callable` | runtime/tests/test_operations_entry_kvm.py::test_operations_entry_transactions (KVM) | OL3, OL6: compiled field offsets, owned-storage extent and lifetime must match the retained layout. |
+| system_preservation | A coupled object/lease step preserves both world and registry well-formedness. | `Replacement.Objects.system_preservation`; `formal/Core/ObjectSystem.lean:22` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL7: one semantic table couples both models; no complete native dependency registry bridge. |
+| stutter | A well-formed world admits a silent step leaving it unchanged. | `Replacement.Objects.stutter`; `formal/Core/ObjectSystem.lean:32` | none; ghost erasure helper | none | OL1: proof stutter requires no product transaction or new runtime operation. |
+| system_world_step | Every coupled step projects to a world step; lease-only work stutters. | `Replacement.Objects.system_world_step`; `formal/Core/ObjectSystem.lean:37` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL7: native map leases are partial, not RegistryStep correspondence. |
+| system_simulation | A coupled finite history preserves well-formedness and projects to a world history. | `Replacement.Objects.system_simulation`; `formal/Core/ObjectSystem.lean:43` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL7: no shared native world/registry refinement to test under 80 lines without assumptions. |
+| object_system_soundness | A well-formed coupled lifetime/lease history is version consistent. | `Replacement.Objects.object_system_soundness`; `formal/Core/ObjectSystem.lean:54` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL1, OL7: full binding-store/lease/operation correspondence missing. |
+| certified_world_history | A certified coupled history projects to a certified object-world history. | `Replacement.Objects.certified_world_history`; `formal/Core/ObjectSystem.lean:66` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL5, OL7: no general native certificate or coupled trace exporter. |
+| object_system_guarantees | Local certificates jointly preserve leases, object versions, representations and isolated histories. | `Replacement.Objects.object_system_guarantees`; `formal/Core/ObjectSystem.lean:77` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL5, OL7: individual map ownership and scalar admission do not discharge the conjunction. |
+| fresh_object_no_dependents | Fresh absent object keys have no active or unloading registry dependents. | `Replacement.Objects.fresh_object_no_dependents`; `formal/Core/ObjectSystem.lean:99` | none; static consequence of shared-store well-formedness | none | OL2, OL7: fresh identity and complete native dependency inventory are required. |
+| system_creation_available | Fresh creation has a coupled well-formed step preserving CallsLive without consumer scans. | `Replacement.Objects.system_creation_available`; `formal/Core/ObjectSystem.lean:114` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `:648`, `ebpfos_operations_resolve` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified) | OL2, OL7: allocation exists; complete shared-registry publication correspondence remains open. |
+| object_system_call_safety | A coupled finite history preserves well-formedness and live object calls. | `Replacement.Objects.object_system_call_safety`; `formal/Core/ObjectSystem.lean:130` | none for the complete coupled registry; related `kernel/kernel/ebpfos/operations.c:669`, `operations_owner_rcu` | none | OL2, OL7: no arbitrary native borrow/dependency-history proof. |
+
+### Gaps
+
+- **OL1 - semantic bridge:** patch algebra and the fixed-step/trace projections
+  are proved in Lean. There is no arbitrary native execution-to-world bridge,
+  including publication synchronization, allocation/destruction bookkeeping
+  and private-scope heap projection. Those ghost lemmas need no replacement
+  interpreter tests. Finite controller observations do not prove arbitrary or
+  infinite executions.
+- **OL2 - object ownership:** `EntryReference` and `CallsLive` assume the native
+  allocator and reference discipline cover all calls, escaped pointers and
+  callbacks. Linux reference transfers are not new operations-map call counters.
+  Freshness is a logical lifetime identity, including reuse of a byte address;
+  the calculus does not recover stale pointers or establish an allocator/ABA
+  theorem. Generic source/verifier borrow and final-free correctness is open.
+  Testing assumed references in a surrogate map would not close it.
+- **OL3 - retained bindings:** reserve captures the creation-time global/rule
+  selection; resolve retains the matching operations map and releases selection
+  sets. Its `resolved` guard returns the caller's supplied original pointer on
+  subsequent calls, so the caller must install the selected table once and use
+  that retained table. The model forbids a caller-view switch from mutating an
+  extant descriptor. A general correspondence from original object field stores
+  and direct calls to that invariant is still required.
+- **OL4 - draining:** owner release uses RCU, then map release defers while
+  `ebpfos_code_quiescent` reports busy code. The new host control executes the
+  actual `operations_free`/`operations_release` bodies with a controlled stack
+  backend and resource-release shims. It checks scheduling and release branches;
+  it does not execute RCU, scan real stacks, prove pointer-inventory completeness
+  or establish a bounded wall-clock drain. Logical key removal and heap equality
+  abstract away allocator metadata writes and do not describe a runtime inverse
+  transaction at final free. Native concurrency needs KVM and platform proofs,
+  not another under-80-line mock.
+- **OL5 - local contracts:** accepted-state/scoped composition assumes full
+  `LocalCertificates` and `ScopeCertificate` facts for every involved body.
+  Scalar state interval checks cover a restricted mechanism. They do not
+  generate general byte-heap framing, all shared effect commutations or source
+  histories for object constructors, methods and destructors.
+- **OL6 - layout typing:** operations-map BTF storage and method prototype
+  checks exist (`operations_alloc`, `bpf_operations_update`, `cell_callable`).
+  They are not a general proof that every compiled method accesses exactly its
+  retained owned-object representation. The kernel factory controller retains
+  one object layout; source field offsets, storage extents, fresh initialization
+  and coexistence of arbitrary old/new layouts need further correspondence.
+- **OL7 - one shared dependency store:** the model couples object bindings and
+  a complete scoped active/unloading lease registry by equality. Native map,
+  rule and program references implement parts of retention, but no complete
+  extraction maps every dependency and object publication/removal to that
+  registry's transitions. A short host fixture assuming that coupling would
+  not exercise its missing implementation. The coupled `none` entries stay
+  gaps; no consumer scan or extra runtime mechanism is added.
+
+### Exact statements checked in this section
+
+All premises and conclusions are reproduced verbatim from their declarations;
+namespace: `Replacement.Objects`.
+
+`formal/Core/Objects.lean`:
+
+```lean
+theorem patch_at (patch : Patch) (a b : Bindings) (key : Key) (same : a key = b key) :
+    applyPatch patch a key = applyPatch patch b key
+
+theorem foreign_frame (patch : Patch) (id : Nat) (scopeOk : ScopedObject patch id)
+    (bindings : Bindings) (key : Key) (different : key.scope ≠ .object id) :
+    applyPatch patch bindings key = bindings key
+
+theorem quiet_object (s : State) (id : Nat) (patch : Patch)
+    (scopeOk : ScopedObject patch id) (quiet : NoUsers s id) : Quiescent s patch
+
+theorem publication_preserves (s : State) (patch : Patch) (wf : Replacement.WellFormed s)
+    (quiet : Quiescent s patch)
+    (resident : ∀ key provider, applyPatch patch s.bindings key = some provider → s.resident provider) :
+    Replacement.WellFormed { s with bindings := applyPatch patch s.bindings }
+
+theorem ordinary_object_frame {body s u event} (actual : AdmissibleStep body s event u) (id entry : Nat) :
+    u.bindings ⟨.object id, entry⟩ = s.bindings ⟨.object id, entry⟩
+
+theorem inverse_scoped (patch : Patch) (id : Nat) (scopeOk : ScopedObject patch id) :
+    ScopedObject (inversePatch patch empty) id
+
+theorem remove_empty (s : World) (id : Nat) (descriptor : Descriptor)
+    (coherent : ∀ entry, s.machine.bindings ⟨.object id, entry⟩ = methods descriptor id entry) :
+    ∀ entry, (remove s id descriptor).machine.bindings ⟨.object id, entry⟩ = none
+
+theorem remove_resident (s : World) (id : Nat) (descriptor : Descriptor) (wf : Replacement.WellFormed s.machine) :
+    ∀ key provider, (remove s id descriptor).machine.bindings key = some provider → s.machine.resident provider
+
+theorem preservation {body : Body} {s u : World} {event : Option Event}
+    (wf : WellFormed s) (step : Step body s event u) : WellFormed u
+
+theorem fixed_step {body s u event} (wf : WellFormed s) (step : Step body s event u) :
+    Replacement.Step body .fixed s.machine event u.machine
+
+theorem simulation {body s u trace} (wf : WellFormed s) (run : Execution (Step body) s trace u) :
+    WellFormed u ∧ Execution (Replacement.Step body .fixed) s.machine trace u.machine
+
+theorem version_consistency {body s u trace} (wf : WellFormed s) (run : Execution (Step body) s trace u) :
+    VersionConsistent body s.machine trace
+
+theorem descriptor_fixed {body s u event} (step : Step body s event u) (id : Nat)
+    (before after : Descriptor) (live : s.objects id = some before) (kept : u.objects id = some after) :
+    before = after
+
+theorem descriptor_history {body id s u trace} (descriptor : Descriptor)
+    (live : s.objects id = some descriptor) (run : Execution (SurvivingStep body id) s trace u) :
+    u.objects id = some descriptor
+
+theorem method_resident (s : World) (wf : WellFormed s) (id : Nat) (descriptor : Descriptor)
+    (live : s.objects id = some descriptor) (entry : Entry) (provider : Provider)
+    (method : methods descriptor id entry = some provider) : s.machine.resident provider
+
+theorem retained_reference (s : World) (old reference id : Nat)
+    (found : s.references old = some id) (fresh : s.references reference = none) (body : Body) :
+    ∃ u, Step body s none u ∧ u.references reference = some id ∧ u.objects = s.objects
+
+theorem reference_keeps_object {body s u event} (wf : WellFormed s) (step : Step body s event u)
+    (reference id : Nat) (held : s.references reference = some id) :
+    ∃ descriptor, s.objects id = some descriptor ∧ u.objects id = some descriptor
+
+theorem call_has_owner {body s u thread id kind} (wf : WellFormed s)
+    (step : Step body s (some (.begin thread (.object id) kind)) u) :
+    ∃ reference descriptor, s.references reference = some id ∧ s.objects id = some descriptor
+
+theorem invariant_step {body s u event} (env : Envelope) (covered : Covered body env)
+    (published : ∀ key provider, s.machine.bindings key = some provider → env.members provider)
+    (accepted : env.invariant s.machine.heap) (step : Step body s event u) : env.invariant u.machine.heap
+
+theorem scope_step {body s u event} (certificate : ScopeCertificate body) (scope : Scope)
+    (wf : WellFormed s) (admitted : ScopeAdmitted certificate s.machine) (step : Step body s event u) :
+    IsolatedStep body certificate.regions scope (scopeView certificate.regions scope s.machine)
+      (scopeLabel scope event) (scopeView certificate.regions scope u.machine)
+
+theorem scoped_history {body s u trace} (certificate : ScopeCertificate body) (env : Envelope)
+    (wf : WellFormed s) (run : Execution (CertifiedStep certificate env) s trace u) :
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope) (scopeView certificate.regions scope s.machine)
+      (trace.filter (fun event => eventScope event == scope)) (scopeView certificate.regions scope u.machine)
+
+theorem accepted_history {body s u trace} (certificate : ScopeCertificate body) (env : Envelope)
+    (covered : Covered body env) (accepted : env.invariant s.machine.heap)
+    (run : Execution (CertifiedStep certificate env) s trace u) : env.invariant u.machine.heap
+
+theorem running_system {body s u trace} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (localCertificates : LocalCertificates body invariants members)
+    (wf : WellFormed s) (accepted : allRepresentations members invariants s.machine.heap)
+    (run : Execution (CertifiedStep certificate (representationEnvelope members invariants)) s trace u) :
+    WellFormed u ∧ VersionConsistent body s.machine trace ∧ allRepresentations members invariants u.machine.heap ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope) (scopeView certificate.regions scope s.machine)
+      (trace.filter (fun event => eventScope event == scope)) (scopeView certificate.regions scope u.machine)
+
+theorem active_keeps_descriptor {body s u event} (step : Step body s event u) (id thread : Nat)
+    (operation : Operation) (descriptor : Descriptor) (active : s.machine.threads thread = some operation)
+    (scope : operation.scope = .object id) (live : s.objects id = some descriptor) :
+    u.objects id = some descriptor
+
+theorem action_binding {body s u thread scope entry provider command result}
+    (actual : AdmissibleStep body s (some (.action thread scope entry provider command result)) u) :
+    s.bindings ⟨scope, entry⟩ = some provider
+
+theorem selected_method {body s u thread id entry provider command result}
+    (wf : WellFormed s) (descriptor : Descriptor) (live : s.objects id = some descriptor)
+    (step : Step body s (some (.action thread (.object id) entry provider command result)) u) :
+    methods descriptor id entry = some provider
+
+theorem removal_available (body : Body) (s : World) (id : Nat) (descriptor : Descriptor)
+    (wf : WellFormed s) (live : s.objects id = some descriptor)
+    (unreferenced : ∀ reference, s.references reference ≠ some id) (quiet : NoUsers s.machine id) :
+    ∃ u, Step body s none u ∧ WellFormed u ∧ u.objects id = none ∧ u.machine.heap = s.machine.heap ∧
+      ∀ entry, u.machine.bindings ⟨.object id, entry⟩ = none
+
+theorem infinite_running_system {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (localCertificates : LocalCertificates body invariants members)
+    (states : Nat → World) (labels : Nat → Option Event)
+    (wf : WellFormed (states 0)) (accepted : allRepresentations members invariants (states 0).machine.heap)
+    (run : Run (CertifiedStep certificate (representationEnvelope members invariants)) states labels) :
+    (∀ n, WellFormed (states n)) ∧
+    InfiniteVersionConsistent body (fun n => (states n).machine) labels ∧
+    (∀ n, allRepresentations members invariants (states n).machine.heap) ∧
+    ∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (states n).machine) (fun n => scopeLabel scope (labels n))
+
+theorem object_prevents_retirement (s : World) (wf : WellFormed s) (id : Nat)
+    (descriptor : Descriptor) (live : s.objects id = some descriptor) (entry : Entry) (provider : Provider)
+    (method : methods descriptor id entry = some provider) : ¬ Unreferenced s.machine provider
+
+theorem fresh_has_no_users (s : World) (calls : CallsLive s) (id : Nat) (fresh : s.objects id = none) :
+    NoUsers s.machine id
+
+theorem machine_calls_preserved (objects : Nat → Option Descriptor) (references : Nat → Option Nat)
+    (validReferences : ∀ reference id, references reference = some id → ∃ descriptor, objects id = some descriptor)
+    {body : Body} {before after : State} {event : Option Event}
+    (calls : CallsLive ⟨before, objects, references⟩) (actual : AdmissibleStep body before event after)
+    (borrowed : EntryReference ⟨before, objects, references⟩ event) : CallsLive ⟨after, objects, references⟩
+
+theorem calls_preserved {body s u event} (wf : WellFormed s) (calls : CallsLive s)
+    (step : Step body s event u) : CallsLive u
+
+theorem lifetime_history {body s u trace} (wf : WellFormed s) (calls : CallsLive s)
+    (run : Execution (Step body) s trace u) : WellFormed u ∧ CallsLive u
+
+theorem creation_available (body : Body) (s : World) (id reference : Nat) (patch : Patch) (layout : Nat)
+    (wf : WellFormed s) (calls : CallsLive s) (fresh : s.objects id = none)
+    (freshReference : s.references reference = none) (scopeOk : ScopedObject patch id)
+    (resident : ∀ key provider, applyPatch patch s.machine.bindings key = some provider → s.machine.resident provider) :
+    ∃ u, Step body s none u ∧ WellFormed u ∧ CallsLive u ∧ u.objects id = some ⟨patch, layout⟩
+
+theorem layouts_preserved {body layout s u event} (valid : LayoutsValid layout s)
+    (step : TypedStep body layout s event u) : LayoutsValid layout u
+
+theorem layouts_history {body layout s u trace} (valid : LayoutsValid layout s)
+    (run : Execution (TypedStep body layout) s trace u) : LayoutsValid layout u
+
+theorem method_layout_after_history {body layout s u trace thread id entry provider command result next}
+    (wf : WellFormed s) (valid : LayoutsValid layout s)
+    (run : Execution (TypedStep body layout) s trace u) (descriptor : Descriptor)
+    (live : u.objects id = some descriptor)
+    (call : Step body u (some (.action thread (.object id) entry provider command result)) next) :
+    layout provider entry = descriptor.layout
+```
+
+`formal/Core/ObjectSystem.lean`:
+
+```lean
+theorem system_preservation {body s u event} (wf : SystemWellFormed s)
+    (step : SystemStep body s event u) : SystemWellFormed u
+
+theorem stutter (body : Body) (s : World) (wf : WellFormed s) : Step body s none s
+
+theorem system_world_step {body s u event} (wf : SystemWellFormed s)
+    (step : SystemStep body s event u) : Step body s.world event u.world
+
+theorem system_simulation {body s u trace} (wf : SystemWellFormed s)
+    (run : Execution (SystemStep body) s trace u) :
+    SystemWellFormed u ∧ Execution (Step body) s.world trace u.world
+
+theorem object_system_soundness {body s u trace} (wf : SystemWellFormed s)
+    (run : Execution (SystemStep body) s trace u) :
+    SystemWellFormed u ∧ VersionConsistent body s.world.machine trace
+
+theorem certified_world_history {body s u trace} (certificate : ScopeCertificate body) (env : Envelope)
+    (wf : SystemWellFormed s) (run : Execution (CertifiedSystemStep certificate env) s trace u) :
+    Execution (CertifiedStep certificate env) s.world trace u.world
+
+theorem object_system_guarantees {body s u trace} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (localCertificates : LocalCertificates body invariants members)
+    (wf : SystemWellFormed s) (accepted : allRepresentations members invariants s.world.machine.heap)
+    (run : Execution (CertifiedSystemStep certificate (representationEnvelope members invariants)) s trace u) :
+    SystemWellFormed u ∧ VersionConsistent body s.world.machine trace ∧
+    allRepresentations members invariants u.world.machine.heap ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope)
+      (scopeView certificate.regions scope s.world.machine)
+      (trace.filter (fun event => eventScope event == scope))
+      (scopeView certificate.regions scope u.world.machine)
+
+theorem fresh_object_no_dependents (s : System) (wf : SystemWellFormed s) (id : Nat)
+    (fresh : s.world.objects id = none) (patch : Patch) (scopeOk : ScopedObject patch id) :
+    DependentsGone s.registry patch
+
+theorem system_creation_available (body : Body) (s : System) (id reference : Nat) (patch : Patch) (layout : Nat)
+    (wf : SystemWellFormed s) (calls : CallsLive s.world) (fresh : s.world.objects id = none)
+    (freshReference : s.world.references reference = none) (scopeOk : ScopedObject patch id)
+    (resident : ∀ key provider, applyPatch patch s.world.machine.bindings key = some provider → s.world.machine.resident provider) :
+    ∃ u, SystemStep body s none u ∧ SystemWellFormed u ∧ CallsLive u.world ∧
+      u.world.objects id = some ⟨patch, layout⟩
+
+theorem object_system_call_safety {body s u trace} (wf : SystemWellFormed s) (calls : CallsLive s.world)
+    (run : Execution (SystemStep body) s trace u) : SystemWellFormed u ∧ CallsLive u.world
+```
+
+### Validation of the object-lifetime increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_retirement.py`:
+  **1 passed in 0.71s**. The 61-line test executes the current
+  `operations_free` and `operations_release` bodies. It checks initial deferred
+  work, busy-stack deferral without resource release, release after drain,
+  skipping absent program slots and the unready-map cleanup branch. The stack
+  query, work scheduler and resource-release backends are controlled shims.
+  Repository pytest configuration rebuilt its shared compiler tools before
+  running this focused host test; no guest ran.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 37 `Objects` and 10 `ObjectSystem` theorem declarations have one row,
+  their exact Lean names/source locations and their complete source signatures.
+  Record-update assignments inside statements are retained.
+- `git diff --check`: passed for the owned mapping and test paths.
+
+Only `formal/mapping.md` and the new focused host test change in this increment.
+Existing KVM/controller sources remain test references, without a new guest
+execution claim, a native ownership/layout proof or M7 closure.
