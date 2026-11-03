@@ -39,3 +39,61 @@ module asm "ret"
     output = tmp_path/'resolved.bc'
     subprocess.run([build('../aot/source_imports.cpp'), source, output, providers, native], check=True)
     return source, provider, providers, native, output
+
+
+def prepare_opaque_source_units(tmp_path):
+    """Typed retained packets normalize i1 without interpreting opaque data."""
+    source = tmp_path/'opaque.c'
+    source.write_text('struct opaque;\n'
+        '__attribute__((noinline)) long helper(long x,struct opaque *p,_Bool b)'
+        '{return x*13+(p?1:0)+(b?0:1);}\n'
+        'long root(long x){return helper(x,0,1)+7;}\n')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18','-O1','-g','-ffunction-sections','-c',source,'-o',native],check=True)
+    debug = """
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!1}
+!0 = distinct !DICompileUnit(language: DW_LANG_C99, file: !2, producer: "retained packet", isOptimized: true, runtimeVersion: 0, emissionKind: FullDebug)
+!1 = !{i32 2, !"Debug Info Version", i32 3}
+!2 = !DIFile(filename: "opaque.c", directory: "/source")
+!3 = !DIBasicType(name: "long", size: 64, encoding: DW_ATE_signed)
+!4 = !DICompositeType(tag: DW_TAG_structure_type, name: "opaque", file: !2, line: 1, flags: DIFlagFwdDecl)
+!5 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !4, size: 64)
+!6 = !DIBasicType(name: "_Bool", size: 8, encoding: DW_ATE_boolean)
+!7 = !DISubroutineType(types: !8)
+!8 = !{!3, !3, !5, !6}
+!9 = !DISubroutineType(types: !13)
+!13 = !{!3, !3}
+!11 = distinct !DISubprogram(name: "root", scope: !2, file: !2, line: 2, type: !9, scopeLine: 2, spFlags: DISPFlagDefinition, unit: !0)
+!12 = !DILocation(line: 2, column: 1, scope: !11)
+"""
+    caller = """declare !dbg !10 fastcc i64 @helper(i64, ptr, i1 zeroext)
+define i64 @root(i64 %x) !dbg !11 {
+ %v = call fastcc i64 @helper(i64 %x, ptr null, i1 zeroext true), !dbg !12
+ %r = add i64 %v, 7
+ ret i64 %r
+}
+!10 = !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, spFlags: 0)
+"""
+    provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
+ %v = mul i64 %x, 13
+ %nonnull = icmp ne ptr %p, null
+ %a = zext i1 %nonnull to i64
+ %not = xor i1 %b, true
+ %c = zext i1 %not to i64
+ %sum = add i64 %v, %a
+ %r = add i64 %sum, %c
+ ret i64 %r
+}
+!10 = distinct !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
+"""
+    compiled = tmp_path/'compiled';compiled.mkdir()
+    for name,body in [('root',caller),('helper',provider)]:
+        folder=compiled/name;folder.mkdir()
+        ir=folder/'input.ll';ir.write_text('target triple = "bpf"\n'
+            'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+debug)
+        subprocess.run(['llvm-as-18',ir,'-o',folder/'lowered.bc'],check=True)
+    manifest=compiled/'compilation.json'
+    manifest.write_text(json.dumps([dict(id=name,function=name,stage='compiled')
+                                   for name in ('root','helper')]))
+    return native, manifest

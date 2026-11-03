@@ -858,17 +858,10 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     if not supplied or not codegen:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
     from tests.toolchain import build
-    from tools.aot.test_census import prepare_retained_source_provider
+    from tools.aot.test_source_imports import prepare_opaque_source_units
     from runtime.link.components import Components
     from runtime.link.image_source import compile_components
-    native, _, _ = prepare_retained_source_provider(tmp_path, private=True)
-    compiled = tmp_path/'compiled';compiled.mkdir()
-    for index, product in [('7', tmp_path/'census/7/lowered.bc'), ('8', tmp_path/'helper.bc')]:
-        directory=compiled/index;directory.mkdir()
-        (directory/'lowered.bc').symlink_to(product)
-    units = compiled/'compilation.json'
-    units.write_text(json.dumps([dict(id=index,function=name,stage='compiled')
-                                for index,name in [('7','root'),('8','helper')]]))
+    native, units = prepare_opaque_source_units(tmp_path)
     component = dict(id='function:root', members=['root', 'helper'], entry_points=['root'],
                      entry_bindings=[dict(function='root', target='root')])
     entries, exceptions = compile_components(Components(dict(components=[component])), None,

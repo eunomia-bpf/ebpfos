@@ -435,7 +435,7 @@ inline Function *adapt(Function &declaration,Function &provider) {
  // changes its pointer identity. Its full source/transport comparison requires
  // identical retained forward declarations, not equal names or guessed layouts.
  // Keep incomplete interfaces excluded from native boundaries and from the
- // unused-word, result and extension adaptations below.
+ // unused-word and result adaptations below.
  if(!complete && (!completeArgumentRecords(declaration,true) || !completeArgumentRecords(provider,true) ||
     declaration.getSection()==".ksyms" || provider.getSection()==".ksyms" ||
     !Triple(declaration.getParent()->getTargetTriple()).isBPF() ||
@@ -446,6 +446,15 @@ inline Function *adapt(Function &declaration,Function &provider) {
  // existing restoration check the physical erasure markers and register ABI.
  // This gives no memory contract to an observed or native input.
  if(!complete){
+  // Normalizing a narrow scalar input changes no pointer transport or
+  // pointee contract. The physical signature must stay exact, and opaque
+  // source declarations must be the identical retained nodes.
+  std::set<std::pair<DIType *,DIType *>> extensions;
+  if(declaration.getFunctionType()==provider.getFunctionType() &&
+     component_link::sameSourceType(logicalSignature(declaration),
+       logicalSignature(provider),extensions,false,true) &&
+     normalizeArgumentExtensions(declaration,provider))
+   return &declaration;
   bool unobserved=true;
   for(auto &argument:provider.args())for(auto *user:argument.users())
    if(!isa<DbgInfoIntrinsic>(user))unobserved=false;

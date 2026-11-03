@@ -2,6 +2,7 @@
 """Per-function/source-closure extraction and compiled linking; host only."""
 import argparse
 import csv
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -71,4 +72,30 @@ def main():
         run('opt', '-passes=verify', closure['unit'], '-disable-output')
         run('clang', work / 'driver.c', closure['unit'], '-o', work / 'closure-oracle')
         run(work / 'closure-oracle')
-    print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen; 201 inputs per form; KVM unmeasured')
+        from tools.aot.test_source_imports import prepare_opaque_source_units
+        opaque = work/'opaque';opaque.mkdir()
+        _, manifest = prepare_opaque_source_units(opaque)
+        products = json.loads(manifest.read_text())
+        table = opaque/'units.tsv'
+        table.write_text('function\tunit\n'+''.join(
+            row['function']+'\t'+str(manifest.parent/row['id']/'lowered.bc')+'\n'
+            for row in products))
+        (opaque/'members').write_text('root\nhelper\n')
+        invocation = [args.linker.resolve(), '--units', table, '--compiled-units',
+                      '--members', opaque/'members', '--entry', 'root',
+                      '--out', opaque/'linked.bc', '--graph', opaque/'calls.tsv']
+        assert 'compiled_argument_extensions helper attributes=1' in run(*invocation)
+        (opaque/'driver.c').write_text(DRIVER.replace('6*x+15','13*x+7'))
+        run('clang', '-Wno-override-module', opaque/'driver.c', opaque/'linked.bc',
+            '-o', opaque/'execute')
+        run(opaque/'execute')
+        helper = next(row for row in products if row['function']=='helper')
+        product = manifest.parent/helper['id']/'lowered.bc'
+        text = run('llvm-dis', product, '-o', '-')
+        assert 'name: "opaque"' in text
+        (opaque/'wrong.ll').write_text(text.replace('name: "opaque"', 'name: "different"'))
+        run('llvm-as', opaque/'wrong.ll', '-o', product.resolve())
+        refused = subprocess.run(list(map(str,invocation)),capture_output=True,text=True)
+        (args.out/'opaque-refusal.log').write_text(refused.stdout+refused.stderr)
+        assert refused.returncode and 'component unit ABI mismatch' in refused.stderr, refused.stderr
+    print('FUNCTION_UNITS_HOST_PASS alias canonicalization, one body/unit, full closure, three compiled calls, BPF codegen, opaque identity and narrow-input normalization; 201 inputs per form; KVM unmeasured')
