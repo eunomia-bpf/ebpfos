@@ -306,3 +306,27 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     with pytest.raises(Configured):
         rung.rebuild('02-network', inputs, raw, source=tmp_path/'kernel',
                      work=tmp_path/'shared-kbuild', fragments=[tmp_path/'scope.config'])
+
+
+    # The same retained cohort must link after regenerable archives are
+    # cleaned. Exercise real recursive GNU make, not copied flag assertions.
+    monkeypatch.undo()
+    source, prepared, retained = (tmp_path/name for name in ('source', 'prepared', 'retained'))
+    for folder in (source, prepared, retained):
+        folder.mkdir()
+    (source/'Makefile').write_text('outputmakefile:\n\t@:\n')
+    (prepared/'Makefile').write_text('bzImage: vmlinux\n\t@mkdir -p arch/x86/boot; cp vmlinux arch/x86/boot/bzImage\nvmlinux: vmlinux_o\n\t@cp vmlinux.o vmlinux\n.PHONY: vmlinux_o\nvmlinux_o:\n\t@$(MAKE) -f retained.mk\n')
+    (prepared/'retained.mk').write_text("__default: vmlinux.o\n.tmp_initcalls.lds: vmlinux.a FORCE\n\t@printf 'regenerated' > $@\nvmlinux.o: .tmp_initcalls.lds vmlinux.a FORCE\n\t@printf 'linked retained object' > $@\n.PHONY: FORCE\nFORCE:\n")
+    order = b'.initcall1.init : { KEEP(*(__initcall_second)) KEEP(*(__initcall_first)) }\n'
+    (prepared/'.tmp_initcalls.lds').write_bytes(order)
+    (prepared/'.vmlinux.o.cmd').write_text('savedcmd_vmlinux.o := ld -r -o vmlinux.o -T .tmp_initcalls.lds vmlinux.a\n')
+    (prepared/'.config').write_text('CONFIG_LTO_CLANG_FULL=y\n')
+    (retained/'native.o').write_bytes(b'retained source input')
+    (retained/'native-kcflags.txt').write_text('-ffunction-sections\n')
+    (retained/'counts.json').write_text('{}')
+    monkeypatch.setattr(build, 'wait_for_guest_memory', lambda: None)
+    build.build(source, prepared, retained, prepared/'.config', link_only=True)
+    assert not (prepared/'vmlinux.a').exists()
+    assert (prepared/'.tmp_initcalls.lds').read_bytes() == order
+    assert (retained/'native.o').read_bytes() == b'retained source input'
+    assert (retained/'aot.bzImage').read_bytes() == b'linked retained object'

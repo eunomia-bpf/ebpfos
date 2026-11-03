@@ -1,0 +1,4 @@
+case,scope,returncode,result,evidence
+before,complete Native2 B function,1,missing native frontend archive before LD,results/live-aot-rung1-repaired/link-01-minimal/0-previous-000/0.log
+recursive-make-control,host dependency behavior,0,preserved original ordering with archive absent,results/live-aot-rung1-repaired/retained-link-control/host-final.log
+after-retained-graph,complete Native2 B function,1,main ELF linked; required decompressor archive still missing,results/live-aot-rung1-repaired/retained-link-control/actual-elf-link-boot-library-failure.log

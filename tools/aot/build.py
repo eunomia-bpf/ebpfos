@@ -207,19 +207,22 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         link_make[2] = str(work)
         # Cached linker scripts and module lists also depend on Kbuild's
         # phony whole-source frontend. They belong to this prepared build.
-        link_make += ['--no-print-directory', '-o', '.']
+        old_inputs = ['--no-print-directory', '-o', '.']
         ignored = {'vmlinux.a'}
         recipe = work/'.vmlinux.o.cmd'
         if recipe.is_file():
             command = recipe_commands(recipe)[0]
             result = command[command.index('-o')+1] if '-o' in command else ''
             ignored.update(arg for arg in command if not arg.startswith('-')
-                           and arg != result and Path(arg).suffix in ('.a', '.o'))
+                           and arg != result and Path(arg).suffix in ('.a', '.o', '.lds'))
         for name in sorted(ignored):
             dependency = Path(name)
             if dependency.is_absolute() and dependency.is_relative_to(work):
                 name = str(dependency.relative_to(work))
-            link_make += ['-o', name]
+            old_inputs += ['-o', name]
+        # Kbuild recurses again for vmlinux.o; GNU make drops -o from
+        # MAKEFLAGS. Keep the retained graph in those invocations too.
+        link_make += [*old_inputs, 'MAKE='+shlex.join([make[0], *old_inputs])]
     # The manifest/JSON contents are not Kbuild prerequisites. Force the
     # wrapper to consume this invocation's inputs even when LD is unchanged.
     (work/'vmlinux.o').unlink(missing_ok=True)

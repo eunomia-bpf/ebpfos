@@ -1,0 +1,11 @@
+{
+  "work": "/workspaces/nums-inputs/build/kbuild",
+  "native": "/workspaces/nums-inputs/build/repaired-native/native.o",
+  "manifest": "/workspaces/nums-inputs/build/repaired-native/aot-inputs/full-export/manifest.json",
+  "native_link_recipe": "/workspaces/nums-inputs/build/kbuild/.vmlinux.o.cmd",
+  "initcall_order": "/workspaces/nums-inputs/build/kbuild/.tmp_initcalls.lds",
+  "original_initcall_bytes": 15253,
+  "host_control": "tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache",
+  "raw": "results/live-aot-rung1-repaired/retained-link-control",
+  "state": "native retained graph repaired; full ELF linked; required boot archive recovery pending"
+}
