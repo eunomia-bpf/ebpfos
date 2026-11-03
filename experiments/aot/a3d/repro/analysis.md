@@ -371,3 +371,45 @@ The complete fifth compiler manifest and selected record metadata are retained
 as `attempt-005-compiler-manifest.json.gz` and
 `attempt-005-compiler-records.json.gz` under the raw root before the next build
 replaces the current cache manifest.
+
+## Sixth complete invocation (in progress)
+
+The ordinary source command was launched again after `free -g` observed
+15 GiB available. Native capture passes in 856.032943 s, followed by the owned
+guest feature capture in 8.744030 s. Compiler/exporter/inventory complete and
+the full Source command is running. At 2026-11-03T12:46:38.145456Z its partial
+log contains 63 records, all at `compiled`. These are partial records only;
+there is no fresh complete Source, A or B verdict yet.
+
+Sixth snapshots are `source-start-1793708157419256253` (parent `6cef8b8fce`,
+kernel `d10a192db409545cc726e7ea699cfe5cc8f68d6d`),
+`source-native-built-1793709047563830998` (parent `614f184f7421`,
+kernel `771829d85356573050785c889c30af5af76d7dc0`), and
+`source-tools-built-1793709469317864451` (parent `30bb1b1dc0bf`, same kernel).
+The initial kernel drafts `include/uapi/linux/bpf_kernel_rule.h` and
+`kernel/ebpfos/views.c` became committed during native building. The JIT
+alignment draft remains at native-built/tools-built. No single clean source
+snapshot is claimed for this concurrent build.
+
+The compiler manifest has 38 selected records; all exist and their outputs
+match the actual tools, covering 368 source paths. Nine confirmed draft inputs
+(relative to `tools/componentizer/`) are `btf_image_types.h`;
+`native_set/{bound_object_consumers,cpu_storage_calls,global_object_uses,kernel_linker_arrays,static_data_identity,typed_kernel_globals}.h`;
+and `whole_kernel/{llvm_bpf/stack-args.patch,native_scalar_results.h}`.
+The owned identity-reuse change is under paired real-corpus validation;
+its ordinary tool build uses changed-header dependency keys.
+
+The actual `types.so` has no selected cache source receipt. Its full exact
+source-input receipt remains unknown. Physical identity is stronger than an
+assumption about tool paths: `types.so` and `subprograms.so` are each
+byte-identical to the consistent candidate pair used in the paired replay.
+This rules out that replay's old/new `ImageTypes` layout mix for these two
+actual plugins; it does not invent a missing source receipt. Metadata is kept
+in `attempt-006-compiler-{manifest,records}.json.gz` under the raw root.
+Actual Source processes have owned BTF/features, absent legacy static-call/table
+variables, and no canonical path in the inspected compiler control variables.
+
+Ended fifth extraction scratch was removed after checking no open users,
+retiring 6,844,376,313 bytes. Its three function manifests and the cleanup record
+remain under `attempt-005-extraction/` and `attempt-005-scratch-retired.json`.
+The diagnostic optimizer comparison uses independently pinned inputs.

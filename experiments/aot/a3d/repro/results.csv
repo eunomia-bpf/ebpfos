@@ -12,11 +12,17 @@ fix,download-recovery,passed,0,download-recovery/checks.json,5 controls and actu
 004,native,passed,0,native-previous-003/native-status.json,1275.761741 seconds; not A
 004,compiler-entry,failed,1,compile-previous-000/compile-status.json,module invocation failed import before function compilation; fixed by9089f11912
 fix,compiler-entry,passed,0,unit-script-entry.log,script entry and string argv regression; real --help also passed
-005,native,passed,0,native-status.json,816.094067 seconds; not A
-005,compiler-toolkit,passed,0,compiler/build/bpf-codegen.gz,own current source tools; not body-load proof
+005,native,passed,0,native-previous-004/native-status.json,816.094067 seconds; not A
+005,compiler-toolkit,passed,0,compiler-previous-004/build/bpf-codegen.gz,own current source tools; not body-load proof
 005,source,interrupted-invalid-cohort,-15,attempt-005-interruption.json,568 completed Source rows; retained canonical feature table invalidates independence
 005,A,pending,,,requires complete source and packaging before load/export
 005,B,pending,,,requires fresh A manifest and production link before guest comparison
 fix,matching-native-features,passed,0,matching-native-feature-capture/guest.log,24 words768bits; bit122 differs from canonical; not A or B
 fix,feature-wiring,passed,0,unit-feature-wiring.log,same native image ELF and owned feature directory
 005,compiler-source-audit,passed,0,attempt-005-compiler-records.json.gz,39 output matches;403 source inputs; exactly2 consumed drafts
+006,native,passed,0,native-status.json,856.032943 seconds; not A
+006,matching-native-features,passed,0,features-status.json,8.744030 seconds; default command captures own768bits
+006,compiler-records,passed-with-unknown,,attempt-006-compiler-records.json.gz,38 outputs match; types full input receipt unknown; actual type/subprograms binaries equal coherent candidate
+006,source,running,,compile-command.json,2026-11-03T12:46:38.145456Z:63 completed records; not whole-source verdict
+006,A,pending,,,requires complete source and packaging
+006,B,pending,,,requires A manifest and production link
