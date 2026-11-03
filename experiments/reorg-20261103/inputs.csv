@@ -1,0 +1,51 @@
+path,action,reference_count,process_ids,reason,example_reference,removed_utc
+/workspaces/AOTDEMO-inputs,retain,5,55332;55362;55395,Observed in use before OOM; retained across owner recovery,experiments/usecases/uc1-specialized/config.json,
+/workspaces/AUDIT-inputs,retain,1,,,tests/test_build_scripts.py,
+/workspaces/CLEANUP-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:12:59.052892+00:00
+/workspaces/IMAGE-inputs,retain,56,36238,Existing input alias; path preserved,experiments/measure/rungs/01-minimal-matched-source/2026-10-30/config.json,
+/workspaces/IMG-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:12:59.070821+00:00
+/workspaces/LIVEAOT-inputs,retain,54,,,experiments/measure/rungs/05-bpf/config.json,
+/workspaces/SECTION-inputs,retain,3,,,experiments/aot/a3d/input-handoff/analysis.md,
+/workspaces/STORAGE-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:07.923088+00:00
+/workspaces/TEST-inputs,retain,4,,,experiments/aot/a3d/input-handoff/config.json,
+/workspaces/TESTCLEAN-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:07.944383+00:00
+/workspaces/UNITS-inputs,retain,4,,,experiments/aot/a3d/rung1/self-reference/config.json,
+/workspaces/VERIFIER-inputs,retain,76,49942;53594;54673;54674;54702;59018;59074;59133;59137;59140,,experiments/measure/rungs/01-minimal/config.json,
+/workspaces/allbpf-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:16.538458+00:00
+/workspaces/aotbisect-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:19.070141+00:00
+/workspaces/aotinit-inputs,retain,244,,,experiments/measure/rungs/01-minimal-matched-source/config.json,
+/workspaces/asm-inputs,retain,20,36238,,experiments/measure/rungs/01-minimal/2026-11-03/config.json,
+/workspaces/asmjit-inputs,retain,3,,,experiments/aot/a3d/rung1/startup-source/analysis.md,
+/workspaces/autobind-inputs,retain,0,,Existing input alias; path preserved,,
+/workspaces/cleanup-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:19.121293+00:00
+/workspaces/compile2-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:36.468275+00:00
+/workspaces/conform-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:37.782185+00:00
+/workspaces/context-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:37.819301+00:00
+/workspaces/cover-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:13:37.850972+00:00
+/workspaces/ebpfos-callx-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.499057+00:00
+/workspaces/ebpfos-orgc-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.573421+00:00
+/workspaces/ebpfos-p-inputs,retain,4,,,experiments/aot/a3d/rung1/self-reference/config.json,
+/workspaces/fm-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.596311+00:00
+/workspaces/formal-inputs,retain,3,,,tools/componentizer/effects/scalar.md,
+/workspaces/inlineasm-inputs,retain,3,,,experiments/aot/a3d/rung1/startup-source/analysis.md,
+/workspaces/layout-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.653784+00:00
+/workspaces/link-inputs,retain,6,,Top-level Workspace symlink /workspaces/autobind-inputs,tools/eval/commands.py,
+/workspaces/lnk-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.677166+00:00
+/workspaces/measure-inputs,retain,144,,,tools/eval/test_measure.py,
+/workspaces/norefuse-inputs,retain,1,,Current experiment code/configuration experiments/refusals/config.json,experiments/refusals/config.json,
+/workspaces/nums-inputs,retain,34,,,experiments/measure/rungs/01-minimal/config.json,
+/workspaces/onecode-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.708996+00:00
+/workspaces/perf-inputs,retain,19,,Observed in use before OOM; retained across owner recovery,experiments/perf/2026-11-02-rung1/config.json,
+/workspaces/ptview-inputs,retain,1,,,runtime/link/ptview.md,
+/workspaces/ptview-pcid-inputs,retain,2,,,runtime/link/ptview.md,
+/workspaces/rung1-inputs,retain,96,36238,Top-level Workspace symlink /workspaces/IMAGE-inputs,experiments/measure/rungs/01-minimal-matched-source/config.json,
+/workspaces/rung2-inputs,retain,3,,,experiments/aot/a3d/rung3/config.json,
+/workspaces/rung3-inputs,retain,3,36238,,experiments/aot/a3d/rung3/analysis.md,
+/workspaces/screen-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:04.757045+00:00
+/workspaces/uc1-inputs,retain,2,48499;55332;55362;55395,,experiments/usecases/uc1-specialized/config.json,
+/workspaces/uc2-inputs,retain,3,,Current experiment code/configuration experiments/usecases/uc2-agent-self-change/config.json,experiments/usecases/uc2-agent-self-change/config.json,
+/workspaces/vabi-inputs,retain,3,47395;59135;59136,,experiments/verifier/2026-11-02-vabi/config.json,
+/workspaces/verify-inputs,retain,8,49942;53594;54853;59133;59137;59140,Observed in use before OOM; retained across owner recovery,experiments/verifier/2026-11-02-vabi/config.json,
+/workspaces/verify2-inputs,removed,0,,"No checked code/config reference, live process or in-use symlink",,2026-11-03T07:14:15.457065+00:00
+/workspaces/verify3-inputs,retain,1,,Current experiment code/configuration experiments/refusals/config.json,experiments/refusals/config.json,
+/workspaces/vpointer-inputs,retain,4,38846;39801;59018;59074,,experiments/vpointer/2026-11-03/scalar-alias-reads/config.json,

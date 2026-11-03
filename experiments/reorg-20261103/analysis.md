@@ -18,12 +18,23 @@ The reader check is repeated to retain dependencies of retained directories.
 Tracked Markdown links are rebased to their new locations; repository-relative
 references are updated. Foreign document hunks remain uncommitted.
 
+Input references were checked in the requested source/test/rung roots and
+full-test function table, then refreshed against live use-case, performance,
+verifier, pointer, test-cleanup, units and refusal configurations/code. Process
+command lines, cwd, open files, mappings and environment path references were
+checked without recording environment values. Links were traversed in the
+repository, agent state, active results and in-use input trees, including
+outgoing links of newly protected targets. Existing `IMAGE-inputs` and
+`autobind-inputs` aliases retain their paths. UC1/UC2 and current verifier inputs
+are preserved. [Input decisions](inputs.csv), [link edges](input-symlinks.csv)
+and [per-tree completion times](input-scans.csv) retain the evidence.
+
 ## Results
 
 | Operation | Result |
 |---|---|
 | Finished experiment directories archived | 211 |
-| Input cleanup | Symlink/input checks still running; nothing deleted yet. |
+| Input paths inspected / removed / retained | 50 / 19 / 31 |
 | Code-directory moves | None; [proposals only](code-moves.md). |
 | Code map | 9,186 bytes; old per-file map preserved in `docs/history/code-map-2026-11-03.md`. |
 | Lessons | 5,911-byte entry index; original entries preserved in seven topic catalogs under `docs/lessons/`. |
@@ -70,6 +81,41 @@ active rungs, testing inputs and protected documents keep their paths.
 Historical references are rebound rather than treated as active runtime
 configuration. The top-level index now has 92 directories.
 
+### Removed input directories
+
+| Directory | Reason |
+|---|---|
+| `/workspaces/CLEANUP-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/IMG-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/STORAGE-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/TESTCLEAN-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/allbpf-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/aotbisect-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/cleanup-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/compile2-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/conform-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/context-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/cover-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/ebpfos-callx-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/ebpfos-orgc-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/fm-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/layout-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/lnk-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/onecode-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/screen-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+| `/workspaces/verify2-inputs` | No checked current code/config reference, live reader or link from an in-use tree. |
+
+### Historical input-reference review
+
+A strict post-removal text scan also found older `aot/a3b` and
+`p-compiler/c5-varargs` records naming `aotbisect-inputs` and `compile2-inputs`.
+The actual current test reference is the `p-compiler/c6/aot-results.csv` output;
+there are no code/test callers to `a3b` or `c5-varargs`. The a3b record also
+names aotall, v and wk inputs already retired before this run. These references
+are historical replay metadata. Their paths do not assert current artifact
+availability. The initial text-match warning and its caller review are
+recorded separately from the passing collection result.
+
 ## Validation
 
 - Baseline pytest collection: 2,483/2,772 collected, 289 deselected, exit 0.
@@ -84,16 +130,18 @@ configuration. The top-level index now has 92 directories.
 
 - Follow-up archive collection passed: 2483/2773 collected, 290 deselected. Moved-path Git status was checked.
 
+- Input-removal collection passed: 2,483/2,773 collected, 290 deselected, exit 0. Moved/input-decision Git status was checked.
+
 ## Limits
 
 A historical report can contain an incomplete scientific result even when its
 recorded experiment is finished. Archival does not promote any claim to an
 acceptance pass. Retention checks are conservative and describe this window;
-future owners may still need a historical path. Protected design documents,
+future owners may still need a historical path; retired external artifacts may require rebuilding for a historical replay. Disk free-space samples include concurrent writers and are not attributed solely to this cleanup. Protected design documents,
 `docs/paper/`, active inputs and unrelated drafts are preserved.
 
 ## Conclusion
 
 Finished reports are grouped by family; current readers keep their paths.
-Input cleanup and the documentation steps continue separately. Code under
+Input cleanup and documentation are complete. Code moves remain proposals pending final numbers. Code under
 `tools/` and `runtime/` stays in place while final numbers are pending.
