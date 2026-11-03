@@ -620,7 +620,7 @@ static int create_link(struct rt_component_version *v, const char *module, int c
   .entry.operations_count = v->table_count,.entry.operations_fds = tables);
  if (cgroup >= 0) {
   struct bpf_kernel_rule_version version = {.function_count=count,
-   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)functions,
+   .function_btf_ids=(uintptr_t)functions,
    .operations_count=v->table_count,.operations_fds=(uintptr_t)tables};
   error = rt_cgroup_rule_create(cgroup, &version, 1, NULL, 0);
   if (error < 0) error = -errno;

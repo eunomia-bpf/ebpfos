@@ -153,12 +153,11 @@ static unsigned task_context_check(const char *path,const char *directory,btf *n
   members[1].btf_obj_fd=callback_fd;members[1].prog_fd=fd;
   members[1].btf_id=btf__find_by_name_kind(callbacks,"native_sleep_context_callback",BTF_KIND_FUNC);
   if(!members[1].btf_id)return 1;
-  bpf_kernel_rule_version escaped{};escaped.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+  bpf_kernel_rule_version escaped{};
   escaped.function_count=2;escaped.function_btf_ids=reinterpret_cast<unsigned long>(members);
   int unsafe=rt_kernel_rule_link(rule,&escaped,1,0);
   check("private_member_gets_no_task_context",unsafe<0&&errno==EOPNOTSUPP);if(unsafe>=0)close(unsafe);
   bpf_kernel_rule_version version{};version.function_count=1;
-  version.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
   version.function_btf_ids=reinterpret_cast<unsigned long>(members);
   long before=syscall(SYS_getpgid,0);
   int link=rt_kernel_rule_link(rule,&version,1,0);check("task_context_bound",link>=0);

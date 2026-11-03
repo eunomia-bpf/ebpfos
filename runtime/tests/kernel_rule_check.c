@@ -243,8 +243,11 @@ int main(void)
  check("syscall_version",task_program>=0,1);
  struct bpf_kernel_rule_function task_target={.btf_id=syscall_id,.prog_fd=task_program};
  struct bpf_kernel_rule_version task_version=version;
- task_version.function_count=1;task_version.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+ task_version.function_count=1;
  task_version.function_btf_ids=(uintptr_t)&task_target;
+ struct bpf_kernel_rule_version bad_flags=task_version;bad_flags.function_flags=1;
+ errno=0;int rejected_flags=rt_kernel_rule_link(cg_rule,&bad_flags,1,0);
+ check("reserved_function_flags",rejected_flags<0&&errno==EINVAL,1);
  long native_group=syscall(SYS_getpgid,0);
  link=rt_kernel_rule_link(cg_rule,&task_version,1, 0);check("task_rule_create",link>=0,1);
  epoch=link_info(link).kernel_rule.epoch;

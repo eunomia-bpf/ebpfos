@@ -214,7 +214,7 @@ static int inherited_syscall_functions(struct rt_component_version *version,
  }
  int group=open(group_path,O_RDONLY|O_DIRECTORY);check("inherited_function_group",group>=0);
  struct bpf_kernel_rule_version selected={.function_count=count,
-  .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets};
+  .function_btf_ids=(uintptr_t)targets};
  struct bpf_prog_info info={};uint32_t bytes=sizeof(info);
  check("function_provider_info",!bpf_prog_get_info_by_fd(targets[0].prog_fd,&info,&bytes));
  int core=bpf_btf_get_fd_by_id(info.attach_btf_obj_id);check("function_core_fd",core>=0);
@@ -564,7 +564,7 @@ static void function_views(int scoped)
   int program=rt_component_version_program(versions[i],0);
   check("function_program_verified",!bpf_prog_get_info_by_fd(program,&info,&size)&&info.tier==BPF_PROG_TIER_VERIFIED);
   targets[i]=(struct bpf_kernel_rule_function){.btf_obj_fd=source,.btf_id=id,.prog_fd=program};
-  choices[i]=(struct bpf_kernel_rule_version){.function_count=1,.function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
+  choices[i]=(struct bpf_kernel_rule_version){.function_count=1,
    .function_btf_ids=(uintptr_t)&targets[i]};
   if(scoped) {
    tables[i]=rt_component_version_table_fd(versions[i],0);check("function_scope_table",tables[i]>=0);
@@ -772,19 +772,18 @@ int main(int argc,char **argv) {
    errno=0;int unscoped=rt_cgroup_rule_create(groups[m],&legacy,1,NULL,0);
    check("legacy_does_not_guess_module",unscoped<0&&errno==EINVAL);
    struct bpf_kernel_rule_version original_root={.function_count=1,
-    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
     .function_btf_ids=(uintptr_t)&root_targets[m]};
    int legacy_link=rt_cgroup_rule_create(groups[m],&original_root,1,NULL,0);
    check("legacy_vmlinux_root",legacy_link>=0);
    check("legacy_root_detach",!bpf_link_detach(legacy_link));close(legacy_link);
    struct bpf_kernel_rule_function bad={.btf_obj_fd=sources[m],.btf_id=bad_id,.prog_fd=programs[0]};
    struct bpf_kernel_rule_version rejected={.function_count=1,
-    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)&bad};
+    .function_btf_ids=(uintptr_t)&bad};
    errno=0;int refused=rt_cgroup_rule_create(groups[m],&rejected,1,NULL,0);
    check("module_wrong_export_rejected",refused<0&&errno==EPROTOTYPE);
    targets[m][2]=root_targets[m];
    struct bpf_kernel_rule_version set={.function_count=3,
-    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets[m]};
+    .function_btf_ids=(uintptr_t)targets[m]};
    links[m]=rt_cgroup_rule_create(groups[m],&set,1,NULL,0);
    check(m?"independent_module_rule":"first_module_rule",links[m]>=0);
   }
@@ -793,7 +792,7 @@ int main(int argc,char **argv) {
   check("same_programs_reused",targets[0][0].prog_fd==targets[1][0].prog_fd&&
         targets[0][1].prog_fd==targets[1][1].prog_fd);
   struct bpf_kernel_rule_version duplicate={.function_count=3,
-   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)targets[0]};
+   .function_btf_ids=(uintptr_t)targets[0]};
   errno=0;int conflict=rt_cgroup_rule_create(groups[0],&duplicate,1,NULL,0);
   check("same_native_address_conflicts",conflict<0&&errno==EBUSY);
   for(unsigned m=0;m<2;++m) {
@@ -801,7 +800,7 @@ int main(int argc,char **argv) {
   }
   struct bpf_kernel_rule_function mixed[]={targets[0][0],targets[1][1],root_targets[2]};
   struct bpf_kernel_rule_version combined={.function_count=3,
-   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)mixed};
+   .function_btf_ids=(uintptr_t)mixed};
   int mixed_link=rt_cgroup_rule_create(groups[0],&combined,1,NULL,0);
   check("mixed_scopes_in_one_set",mixed_link>=0);
   for(unsigned i=0;i<2;++i)rt_component_version_close(versions[i]);

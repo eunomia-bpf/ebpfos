@@ -92,7 +92,7 @@ static void context_checks(struct btf *base, struct btf *types, int btf,
  check("context_syscall_body", body >= 0, 1);
  struct bpf_kernel_rule_function target = {.btf_id = syscall_id, .prog_fd = body};
  struct bpf_kernel_rule_version version = *operations;
- version.function_count = 1;version.function_flags = BPF_KERNEL_RULE_SCOPED_FUNCTIONS;
+ version.function_count = 1;
  version.function_btf_ids = (uintptr_t)&target;
  int link = rt_kernel_rule_link(program, &version, 1, 0);
  check("context_subtree_rule", link >= 0, 1);

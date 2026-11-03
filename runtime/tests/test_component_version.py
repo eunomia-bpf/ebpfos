@@ -141,7 +141,7 @@ static size_t target_count(const struct rt_component_version *v) {
 static int publish(int cgroup,const struct bpf_kernel_rule_version *versions,
  uint32_t count,char *log,uint32_t size) {
  (void)log;(void)size;assert(cgroup==8&&count==1);
- assert(versions->function_flags==BPF_KERNEL_RULE_SCOPED_FUNCTIONS&&!versions->function_prog_fds);
+ assert(!versions->function_flags&&!versions->function_prog_fds);
  assert(versions->function_count==3);
  const struct bpf_kernel_rule_function *f=(void *)(uintptr_t)versions->function_btf_ids;
  assert(f[0].btf_obj_fd==0&&f[0].btf_id==3&&f[0].prog_fd==10);
