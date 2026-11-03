@@ -41,6 +41,12 @@
     "workload_config": "/workspaces/nums-inputs/runtime-run.json",
     "workload_preparation_receipt": "results/link-nums-runtime-repair/runtime-components/workload-recipe.json",
     "measurement_config": "/workspaces/nums-inputs/runtime-native1-measure.json",
-    "measurement_resume_plan": "results/link-nums-runtime-repair/runtime-components/measurement-resume-plan.json"
+    "measurement_resume_plan": "results/link-nums-runtime-repair/runtime-components/measurement-resume-plan.json",
+    "measurement_inventories": [
+      "/workspaces/nums-inputs/build/runtime-measure-inventory/0/functions.tsv",
+      "/workspaces/nums-inputs/build/runtime-measure-inventory/1/functions.tsv",
+      "/workspaces/nums-inputs/build/runtime-measure-inventory/2/functions.tsv"
+    ],
+    "measurement_inventory_receipt": "results/link-nums-runtime-repair/runtime-measure-inventory/measurement-input-correction.json"
   }
 }
