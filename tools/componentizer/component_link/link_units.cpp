@@ -112,6 +112,7 @@ int main(int argc,char **argv) {
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--inline-inputs NATIVE_LINK_JSON] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
  std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath,inlineInputs;
  std::map<std::string,std::vector<std::string>> recordInputs;
+ std::map<std::pair<std::string,std::string>,std::set<std::string>> inputPrefixes;
  auto addRecord=[&](const std::string &record) {
   if(std::find(recordPaths.begin(),recordPaths.end(),record)==recordPaths.end())recordPaths.push_back(record);
  };
@@ -170,7 +171,13 @@ int main(int argc,char **argv) {
     if(!available(remarks)){inlineGaps.push_back("missing_optimizer_remarks:"+owner);valid=false;}
     if(frontend&&!available(command)){inlineGaps.push_back("missing_producer_command:"+owner);valid=false;}
     if(!valid)return false;
-    addInput(remarks->str(),input->str());retainedPairs.emplace(remarks->str(),input->str());return true;
+    addInput(remarks->str(),input->str());retainedPairs.emplace(remarks->str(),input->str());
+    if(frontend) {
+     auto prefix=record->getString("symbol_prefix");
+     if(prefix)inputPrefixes[{remarks->str(),input->str()}].insert(prefix->str());
+     else inlineGaps.push_back("missing_native_symbol_prefix:"+owner);
+    } else inputPrefixes[{remarks->str(),input->str()}].insert("");
+    return true;
    };
    auto *frontend=inputs->getArray("frontend");
    if(!frontend||frontend->empty())inlineGaps.push_back("missing_frontend_producer_universe");
@@ -494,9 +501,16 @@ int main(int argc,char **argv) {
      // WeakAny definitions cannot be inlined as exact definitions before
      // link resolution. Address-taking can retain a separate body identity;
      // conservatively leave those definitions unresolved.
-     if(function.hasWeakAnyLinkage()&&!function.hasAddressTaken())
-      weakInputDefinitions[declaration].insert(function.getName().str());
-     else otherInputDefinitions.insert(declaration);
+     if(function.hasWeakAnyLinkage()&&!function.hasAddressTaken()) {
+      // Remarks still name the original optimizer globals. Only the final
+      // winner lookup crosses the object's actual native symbol namespace.
+      auto prefixes=inputPrefixes.find({record,input});
+      if(prefixes!=inputPrefixes.end())
+       for(auto &prefix:prefixes->second)
+        weakInputDefinitions[declaration].insert(prefix+function.getName().str());
+      else if(!retainedPairs.count({record,input}))
+       weakInputDefinitions[declaration].insert(function.getName().str());
+     } else otherInputDefinitions.insert(declaration);
     }
    }
    for(auto &caller:*inputModule)if(!caller.isDeclaration()) {

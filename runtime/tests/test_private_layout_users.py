@@ -90,6 +90,47 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
     assert evidence['expected_frontend']==2 and evidence['observed_frontend']==1
     assert evidence['observed_lto']==0 and evidence['consumed_pairs']==1
     assert 'missing_optimizer_input:missing.o' in evidence['gaps']
+    # Paired remarks retain raw optimizer names while the physical object
+    # namespace comes from the actual producer, including discarded weak C.
+    import shlex
+    pref=tmp_path/'paired-prefix'; pref.mkdir()
+    header=pref/'inner.h'
+    header.write_text('static __attribute__((always_inline)) inline long inner(long x) { return x*7+11; }\n')
+    bodies=dict(weak='#include "inner.h"\n__attribute__((weak)) long selected(long x) { return inner(x); }\n',
+        strong='#include "inner.h"\n__attribute__((noinline)) long selected(long x) { return x*3+19; }\nlong (*volatile keep_inner)(long)=inner;\n',
+        caller='extern long selected(long); extern long (*volatile keep_inner)(long);\nint main(int n,char **v) { return selected(n)+keep_inner(n); }\n')
+    frontend=[]
+    for name,text in bodies.items():
+        source=pref/(name+'.c'); source.write_text(text)
+        argv=['clang-18','-O2','-g','-save-temps=obj','-fsave-optimization-record',
+            '-foptimization-record-passes=inline','-c','-o',str(pref/(name+'.o')),str(source)]
+        subprocess.run(argv,cwd=pref,check=True)
+        command=pref/(name+'.cmd');command.write_text(shlex.join(argv)+'\n')
+        frontend.append(dict(object=name+'.o',symbol_prefix='relocated_',command=str(command),
+            input=str(pref/(name+'.bc')),remarks=str(pref/(name+'.opt.yaml'))))
+    subprocess.run(['llvm-link-18',*[pref/(name+'.bc') for name in bodies],'-o',pref/'combined.bc'],check=True)
+    subprocess.run(['opt-18','-passes=globaldce',pref/'combined.bc','-o',pref/'source.bc'],check=True)
+    subprocess.run(['clang-18','-O2','-g','-fno-pie','-no-pie','-ffunction-sections','-fdata-sections',
+        '-Wl,--gc-sections',pref/'source.bc','-o',pref/'native'],check=True)
+    subprocess.run(['llvm-objcopy-18','--prefix-symbols=relocated_',pref/'native',pref/'native-prefixed'],check=True)
+    namespace=build('native_set/namespace_private_bodies.cpp')
+    subprocess.run([namespace,'--prefix',pref/'source.bc','relocated_',pref/'prefixed.bc'],check=True)
+    archive=pref/'vmlinux.a'
+    subprocess.run(['llvm-ar-18','rcsT',archive,*[pref/(name+'.o') for name in bodies]],check=True)
+    receipt=pref/'native-link.json'
+    receipt.write_text(json.dumps(dict(native_inline_inputs=dict(source_archive=str(archive),frontend=frontend,lto=None))))
+    namespaced=json.loads(subprocess.check_output([reader,pref/'prefixed.bc',pref/'native-prefixed',
+        '--inline-inputs',receipt]))
+    discarded=namespaced['discarded_weak_inline_owners']
+    assert any(row['symbol']=='relocated_selected' and row['file']==str(pref/'weak.c') and
+               row['winning_file']==str(pref/'strong.c') for row in discarded)
+    assert namespaced['optimization_inline_records']>0
+    del frontend[0]['symbol_prefix']
+    receipt.write_text(json.dumps(dict(native_inline_inputs=dict(source_archive=str(archive),frontend=frontend,lto=None))))
+    unknown=json.loads(subprocess.check_output([reader,pref/'prefixed.bc',pref/'native-prefixed',
+        '--inline-inputs',receipt]))
+    assert 'missing_native_symbol_prefix:weak.o' in unknown['inline_input_coverage']['gaps']
+    assert not any(row['symbol']=='relocated_selected' for row in unknown['discarded_weak_inline_owners'])
     assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
     assert 'layout_sum'in plan['users'] and len(plan['components'])==3
     # This isolates the private member's closure: holders must be included even
