@@ -8,7 +8,10 @@
     "production-before-03",
     "production-constants-03",
     "source-types-before-01",
-    "source-types-after-01"
+    "source-types-after-01",
+    "call-admission-before-01",
+    "call-admission-after-01",
+    "field-authority-after-01"
   ],
   "denominator": 103,
   "primary_repair_contrast": [
@@ -31,7 +34,7 @@
     "production-before-02"
   ],
   "whole_image_measurement": false,
-  "whole_image_gain": "not measured; no cohort admission gain from constant discovery or source declarations",
+  "whole_image_gain": "not measured; no 103-pair admission gain from source constants, source declarations, CALL declarations or original authority transport",
   "inputs_observation": "9814583048 apparent bytes after the matched source-declaration replays and next SDK capture; below 20 GB",
   "memory_correction": "A later replay launched after free showed11GiB. Only its own process tree was paused and resumed at14.1GiB; subsequent phases now wait for12GiB explicitly.",
   "source_declaration_contrast": {
@@ -73,5 +76,47 @@
     "reader-before-01": "mixed plugin group SIGSEGV",
     "reader-body-01": "mixed plugin group SIGSEGV",
     "matched-current-01": "mixed plugin group SIGSEGV"
+  },
+  "call_and_field_contrast": {
+    "phases": [
+      "call-admission-before-01",
+      "call-admission-after-01",
+      "field-authority-after-01"
+    ],
+    "compiler_profiles": "/workspaces/uc2-inputs/call-declaration-activation/{before,after}",
+    "image_contexts": "/workspaces/uc2-inputs/call-declaration-activation/image-context-{baseline,calls,authority}",
+    "original_field_table": "/workspaces/uc2-inputs/call-declaration-activation/original-field-authority.tsv",
+    "distinct_original_roots": 97,
+    "original_rows": 4266,
+    "original_row_owners": 69,
+    "postfix_verified": [
+      1,
+      1,
+      1
+    ],
+    "postfix_verified_and_effects": [
+      1,
+      1,
+      1
+    ],
+    "zero_instruction_refusals": [
+      20,
+      12,
+      12
+    ],
+    "instruction_refusals": [
+      66,
+      74,
+      74
+    ],
+    "defect_attributed_verifier_catches": [
+      0,
+      0,
+      0
+    ],
+    "producer_snapshot_limit": "transport-source.tar.gz predates live census metadata additions; observed producer snapshot and per-cell actual artifacts retained, not claimed byte-identical producer for whole matrix",
+    "excluded_setup_attempt": "cohort-replay.log: existing compile-output directory raised FileExistsError before guest; fresh call-admission run directories used",
+    "raw": "results/uc2/real-bugs/call-declaration-activation",
+    "replay": "python3 experiments/usecases/uc2-agent-self-change/run.py --real-fixes --source-constants --reuse-compiled real-bugs/call-metadata-{before,after}-01 --image-inputs /workspaces/uc2-inputs/call-declaration-activation/image-context-{baseline,calls,authority} --run real-bugs/PHASE; exact per-phase argv in results/uc2/real-bugs/call-declaration-activation/PHASE-command.json"
   }
 }

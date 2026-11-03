@@ -63,12 +63,12 @@ inline std::map<unsigned,unsigned> registeredKfuncFlags(ObjectFile &object)
    report_fatal_error("truncated kfunc set");
   const auto *p = reinterpret_cast<const uint8_t *>(bytes->data() + offset);
   unsigned count = support::endian::read32le(p);
-  // BTF_SET8_KFUNCS distinguishes actual kfunc contracts from other sets.
-  if (support::endian::read32le(p + 4) != 1) continue;
+  // BTF_SET8_KFUNCS is a bit: optional sets retain the same kfunc pairs.
+  if (!(support::endian::read32le(p + 4) & 1)) continue;
   if (count > (size - 8) / 8) report_fatal_error("truncated kfunc pairs");
   for (unsigned i = 0; i < count; ++i)
-   result[support::endian::read32le(p + 8 + i * 8)] |=
-    support::endian::read32le(p + 12 + i * 8);
+   if (unsigned id=support::endian::read32le(p + 8 + i * 8))
+    result[id] |= support::endian::read32le(p + 12 + i * 8);
  }
  return result;
 }

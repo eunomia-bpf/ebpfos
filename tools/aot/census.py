@@ -199,6 +199,12 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 'text_target': entry['target'] in callable_functions,
                 'scope_records': {entry['target']: dict(source_origins=read_source_origins(entry['object']))}}
                for _, entry in results if entry]
+    # Baseline source authority accompanies the original native image. Never
+    # derive permissions from this census's proposed replacement bodies.
+    authority = Path(native).absolute().parent/'field-authority.tsv'
+    if authority.is_file():
+        for entry in entries:
+            entry['field_authority'] = str(authority)
     write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
     if packaging_bugs:

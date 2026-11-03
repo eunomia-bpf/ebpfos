@@ -55,6 +55,9 @@ def prepare(source, output):
         plan.append('\t'.join((obj, program, function, 'auto', frames, *binding)))
         if entry.get('constant_pool'):
             pools[f'entry-{index}'] = entry['constant_pool']
+    authority = source/'field-authority.tsv'
+    if authority.is_file():
+        files[authority.name] = str(authority)
     (output/'image.tsv').write_text(''.join(row+'\n' for row in plan))
     files['image.tsv'] = str(output/'image.tsv')
     (output/'files.json').write_text(json.dumps(files, indent=2)+'\n')

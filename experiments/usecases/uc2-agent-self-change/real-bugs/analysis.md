@@ -210,3 +210,123 @@ The small extract is `storage-cleanup.csv`; the raw receipt is
 not the shared volume's before/after free-space delta. Other lanes changed the volume
 concurrently. No admission result changed. Rebuilding either deleted directory requires
 rerunning its historical compilation/profile assembly; it is not a current replay input.
+
+## CALL declaration activation and original field-authority transport
+
+### Question and setup
+
+Can two missing connections in the existing production compiler and loader
+increase admission of the complete real-fix collection? The first activates the
+existing decoded-CALL declaration restorer in the ordinary assembly pass, using
+the actual image BTF and registered kfunc set. It preserves the existing List
+caller, unique void/no-argument prototype requirement, instruction decoding,
+stack and clobber checks. BTF_SET8_KFUNCS is a bit: combined-flags sets must also
+be read. No symbol-name exception, new prototype invention or native permission
+is introduced.
+
+The second connects the existing original-source field-authority table to AOT
+preparation, batching and the final loader. The canonical binder sees final
+program BTF and func_info before load flags are recorded. Missing sidecars keep
+legacy behavior; a source image supplies one table. Batch inputs and the
+existing export cache retain its bytes. Rights come from the original image,
+never from the candidate's new stores. This is transport of existing option F,
+not a new verifier rule or runtime check. Its existing type-wide permission is
+broader than a particular four-byte counter store; value, bounds and modeled
+lifetime checks remain necessary.
+
+All 103 pairs remain in each denominator. They refer to **97 distinct roots**,
+all present in the original image; original compilation succeeds for all 97.
+The shared immutable validator is the full-config image described above. The
+CALL arms use one coherent SDK; only assembly.so differs, with the changed
+NativeSet API caller also independently built. The field arm reuses the CALL
+arm's compiled inputs and changes the loader plus original table. All arms use
+the same CPU mask, collected feature table, packaging tools and source effects
+reader/comparator. This newly established common baseline differs from the
+older source-types phase, so only these adjacent three arms are causal
+comparisons. No whole-image coverage command is run.
+
+For the original table, linking the extracted sources stopped on duplicate
+init_uts_ns definitions. Source linkage was not changed. The existing
+terminal_authority.supplement instead reads original native units followed by
+original lowered units, filtered to each unit's own root. There are 3,870
+source rows plus 396 terminal rows: 4,266 rows, 69 owners among those 97 roots,
+no unrelated owner additions, no complete-image or all-writer claim. Native
+image and metadata remain trusted inputs under the bugs-not-malice model.
+
+### Results, denominator 103
+
+| Post-fix outcome | Before CALL repair | After CALL repair | After authority transport |
+| --- | ---: | ---: | ---: |
+| Normal verifier load admitted | 1 | 1 | 1 |
+| Verifier plus differential effects admitted | 1 | 1 | 1 |
+| Binding stop | 5 | 5 | 5 |
+| Zero-instruction verifier refusal | 20 | 12 | 12 |
+| Instruction-check refusal | 66 | 74 | 74 |
+| Frontend/backend stop | 11 | 11 | 11 |
+| Defect-attributed pre-fix verifier refusal | 0 | 0 | 0 |
+
+The CALL repair clears nine first native-sequence failures; eight fixed versions
+reach instruction checks and release_task reaches a missing native contract
+before instruction checks. Authority transport clears four first field-authority
+failures, exposing two pointer failures and two missing native contracts.
+ftrace_find_rec_direct remains refused: its original image body does not write
+the counter, so another function's rights must not be granted to its proposal.
+The small extracts are call-authority-causes.csv,
+call-authority-transitions.csv and call-authority-bug-kinds.csv; repairs.csv and repair-pairs.csv retain all
+three phases and all 309 paired decisions.
+
+The final first-refusal distribution includes 41 pointer-provenance, 30 native
+call-contract, five BTF-prototype, two call-structure, two memory-bounds and two
+native-sequence failures; smaller classes remain in the CSV. Pair 87 remains
+the sole admitted root, on both halves. Its fixed proposal passes effects; its
+counter-clearing regression exceeds the fixed footprint. This is not verifier
+recognition of its logic defect. There is no selective old-refused/new-admitted
+verifier outcome, no defect-attributed verifier catch in any bug-kind stratum,
+and no complete multi-root fix newly admitted. Logic, locking and lifetime
+correctness beyond modeled checks remain unproved.
+
+### Validation, limits and conclusion
+
+Thirty host controls pass through both existing declaration callers, including
+the existing downstream set-DF refusal. The focused KVM authority matrix has
+eight real-function loads, two verified positive controls, and eight loads of
+four unchanged upstream negative programs. The original rawspin body advances
+from a field-authority refusal through 21 processed instructions, then fails
+the existing post-verifier callable ABI check with EPROTOTYPE (-91). It is
+**not** a successful executable admission. Its context_release:lock annotation
+cannot substitute for the required verified context-transfer implementation
+summary. No context, field, locking or lifetime restriction was weakened to
+turn that result into a pass. The ftrace proposal remains correctly refused.
+The original uninitialized R2/R0, invalid R15 and out-of-bounds stack cases
+stay refused in both exporter arms, without execution or trusted retry.
+
+All three full guests finish with 206 member records, 183 packaged versions,
+normal verified controls before and after, launch status zero and completion
+markers. No pre-fix body is published or executed. The raw directory is
+results/uc2/real-bugs/call-declaration-activation, with separate completed phase
+directories beside it. One initial invocation used an existing compilation
+output directory and stopped with FileExistsError before any guest; it is
+excluded, with its log retained.
+
+The early transport-source.tar.gz predates concurrent census source-section and
+scope-record metadata changes. It is not an exact producer snapshot for the
+entire matrix. The observed census producer and actual per-cell artifacts are
+retained separately; comparisons rely on those actual inputs. Independent review
+checks all 183 cells: the after-CALL and authority load.bc, program.o and
+packaged object-0.o files are byte-identical. Every authority sidecar matches
+the original table. All normalized entry records match across arms after
+removing only the authority path. Before/after CALL share the same 185 source
+paths (124,327,512 bytes), stages and native inputs; 160 compiled/package sets
+are byte-identical and 23 differ. All arms' actual entries carry the same
+text_target and scope_records metadata shape. Historical
+compiler, source projection and incomplete-fix limits above still apply.
+
+VERIFY's existing passing-cohort ranking identifies native sequences and
+native contracts as the large classes; its later reachable-share study also
+identifies original write scope and pointer capability as dependencies, not
+measured gains. This lane reuses its mechanisms. These two repairs remove real
+pipeline omissions but deliver **zero final admission gain** in this benchmark.
+No increase in whole-image verified share is established. The objective of
+admitting more real kernel changes remains open; the next repair must target
+an actual remaining proof or representation barrier rather than more constant
+proposals or a weaker admission policy.

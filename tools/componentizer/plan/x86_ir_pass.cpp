@@ -6,6 +6,8 @@
 #include "../idioms/frame_addresses.h"
 #include "../idioms/native_va_lists.h"
 #include "../native_set/native_memory_contracts.h"
+#include "../native_set/call_declarations.h"
+#include "../native_set/stock_kfuncs.h"
 #include "../idioms/koperation_descriptors.h"
 #include "../scope/callx.h"
 #include "llvm/IR/InlineAsm.h"
@@ -1177,6 +1179,19 @@ struct Lower : PassInfoMixin<Lower> {
         }
     }
     const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
+    // Inline-asm CALL relocations do not retain their C declarations. Reuse
+    // the image's actual registration identities; downstream MC proofs still
+    // decide register, DF, memory and stack effects.
+    if (x86Source) if (const char *path=std::getenv("EBPFOS_TYPE_BTF")) {
+      ebpfos::BTF image(path);
+      auto object=llvm::object::ObjectFile::createObjectFile(path);
+      if (!object) consumeError(object.takeError());
+      else if (image.data) {
+        auto registered=ebpfos::native_set::registeredKfuncFlags(*object->getBinary());
+        ebpfos::native_set::materializeNativeVoidCallDeclarations(M,image,
+            [&](StringRef,unsigned id){return registered.count(id)!=0;});
+      }
+    }
     // Direct source-component compilation can reach these intrinsics without
     // the earlier whole-image descriptor pass. Use that same ABI matcher;
     // a supplied binding table remains authoritative, including missing IDs.

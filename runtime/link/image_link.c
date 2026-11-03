@@ -23,6 +23,9 @@
 #include "entry_bpf.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"
+/* Share the same binder with the whole-image loader, including embedded users. */
+#include "../../tools/componentizer/idioms/field_authority.c"
+#include "../../tools/componentizer/idioms/field_authority_load.c"
 
 struct frame { char *name; uint32_t size; };
 struct object {
@@ -57,6 +60,7 @@ struct entry {
  int fd;
  uint32_t *sizes;
 };
+static struct ebpfos_field_authority *field_authority;
 static struct object *objects;
 static struct entry *entries;
 static size_t count;
@@ -120,6 +124,10 @@ static int prepare_program(struct bpf_program *program,
      bpf_program__expected_attach_type(program) == BPF_TRACE_REPLACE) {
   opts->attach_btf_id = entry->target_id;
   opts->attach_btf_obj_fd = rt_btf_callable_source(source_types, source_fd, entry->target_id);
+ }
+ if (field_authority) {
+  int rc = ebpfos_field_authority_prepare(bpf_object__btf(object->bpf), opts, field_authority);
+  if (rc) return rc;
  }
  entry->program_type = bpf_program__type(program);
  entry->attach_type = opts->expected_attach_type;
@@ -254,7 +262,18 @@ static int read_plan(const char *path)
   if (!entries[count-1].program || !entries[count-1].target) {rc = -ENOMEM;break;}
  }
  if (ferror(file)) rc = -EIO;
- free(line);fclose(file);return rc;
+ free(line);fclose(file);
+ if (!rc) {
+  char *authority_path = NULL;
+  const char *slash = strrchr(path, '/');
+  if (asprintf(&authority_path, "%.*sfield-authority.tsv",
+               slash ? (int)(slash-path+1) : 0, path) < 0) return -ENOMEM;
+  ebpfos_field_authority_close(field_authority);field_authority = NULL;
+  rc = ebpfos_field_authority_open(authority_path, &field_authority);
+  free(authority_path);
+  if (rc == -ENOENT) rc = 0; /* Legacy plans carry no source declarations. */
+ }
+ return rc;
 }
 
 /* The image manifest carries the compiler's table fields, not a second layout
@@ -734,6 +753,7 @@ done:
   if (report && !rc) rc = report;
  }
  free_function_members();
+ ebpfos_field_authority_close(field_authority);field_authority = NULL;
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);free(object->data);
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);

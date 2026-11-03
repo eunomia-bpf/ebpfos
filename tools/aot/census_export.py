@@ -31,7 +31,8 @@ def run(args):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
         lines = plan[start:start + args.batch_size]
-        inputs = {}
+        inputs = ({'field-authority.tsv': files['field-authority.tsv']}
+                  if 'field-authority.tsv' in files else {})
         for index, line in enumerate(lines):
             fields = line.split('\t')
             for name in (fields[0], fields[4]):

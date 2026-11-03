@@ -14,15 +14,48 @@ from tools.aot.frames import frames
 from tools.aot.census import prepare
 
 
-def test_aot_plan_keeps_the_production_target_binding(tmp_path):
+def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from tools.aot.prepare import prepare as prepare_export
     source, output = tmp_path/'source', tmp_path/'export'
     source.mkdir()
     (source/'entries.json').write_text(json.dumps([
         dict(object=str(source/'body.o'), program='entry', target='body')]))
     (source/'image.tsv').write_text('body.o\tentry\tbody\ttrusted\tframes.tsv\t123\n')
+    authority = source/'field-authority.tsv'
+    authority.write_text('function\tbtf_id\toffset\tsize\nbody\t1\t0\t4\n')
     prepare_export(source, output)
+    assert json.loads((output/'files.json').read_text())[authority.name] == str(authority)
     assert (output/'image.tsv').read_text() == 'body.o\tentry\tbody\tauto\tframes.tsv\t123\n'
+    from runtime.link.image import prepare as prepare_image
+    (source/'body.o').write_bytes(b'transport-only object fixture')
+    entries = [dict(object=str(source/'body.o'), program='entry', target='body', tier='verified')]
+    retained = tmp_path/'retained'
+    entries[0]['field_authority'] = str(authority)
+    prepare_image(entries, retained)
+    assert (retained/authority.name).read_bytes() == authority.read_bytes()
+    entries[0].pop('field_authority')
+    prepare_image(entries, retained)
+    assert not (retained/authority.name).exists()
+    # Census partitioning must preserve the same pre-load source metadata.
+    from types import SimpleNamespace
+    from tools.aot import census_export
+    def export_batch(command, **kwargs):
+        manifest = Path(command[command.index('--files')+1])
+        batch = json.loads(manifest.read_text())
+        assert Path(batch[authority.name]).read_bytes() == authority.read_bytes()
+        destination = Path(command[command.index('--output')+1])
+        destination.mkdir()
+        (destination/'manifest.json').write_text('[]')
+        return subprocess.CompletedProcess(command, 0)
+    with monkeypatch.context() as patch:
+        patch.setattr(census_export, 'ELF', lambda _: SimpleNamespace(functions=lambda: []))
+        patch.setattr(census_export.subprocess, 'run', export_batch)
+        options = dict(files=output/'files.json', output=tmp_path/'batches',
+                       run=tmp_path/'batch-logs', constant_pools=None, batch_size=1,
+                       collect_only=False, resume=False, memory_mib=2048, timeout_seconds=1200)
+        options.update({name: tmp_path/name for name in
+                        ['native','driver','kernel_image','objtool','config','source_config']})
+        census_export.run(SimpleNamespace(**options))
 
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):

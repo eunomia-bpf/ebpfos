@@ -110,8 +110,11 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     objects = {}
+    authorities = set()
     targets = set()
     for entry in entries:
+        if entry.get('field_authority'):
+            authorities.add(Path(entry['field_authority']).resolve(strict=True))
         if entry['tier'] not in ('verified', 'trusted', 'auto'):
             raise ValueError('image entries must be compiled eBPF')
         sections = entry.get('source_sections', [])
@@ -198,6 +201,14 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
                 if any(any(c in field for c in '\t\r\n') for field in row):
                     raise ValueError('invalid table binding manifest field')
                 tables.append('\t'.join(row) + '\n')
+    # Rights belong to the original image, never inferred from proposed writes.
+    authority = out/'field-authority.tsv'
+    if len(authorities) > 1:
+        raise ValueError('one source image must supply one original field-authority table')
+    if not authorities:
+        authority.unlink(missing_ok=True)
+    elif next(iter(authorities)) != authority:
+        shutil.copyfile(next(iter(authorities)), authority)
     plan = out / 'image.tsv'
     plan.write_text(''.join(lines))
     (out/'operations.tsv').write_text(''.join(tables))

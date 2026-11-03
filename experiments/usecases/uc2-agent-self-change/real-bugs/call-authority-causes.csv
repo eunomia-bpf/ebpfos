@@ -1,0 +1,46 @@
+phase,postfix_outcome,count,example_function,example_message
+call-admission-before-01,pointer_provenance,38,hid_set_field,R1 invalid mem access 'untrusted_ptr_or_null_'
+call-admission-before-01,native_call_contract,24,futex_pivot_pending,native function mutex_lock requires a complete memory contract
+call-admission-before-01,native_sequence,11,futex_private_hash_put,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+call-admission-before-01,C_frontend_or_extraction_failed,10,check_mem_reg,
+call-admission-before-01,binding,5,alloc_pid,
+call-admission-before-01,btf_prototype,5,__perf_remove_from_context,failed to find BTF for kernel function
+call-admission-before-01,call_structure,2,eventfs_remove_rec,recursive call from eventfs_remove_rec() to eventfs_remove_rec()
+call-admission-before-01,memory_bounds,2,proc_ns_get_link,R2 is ptr_inode invalid negative access: off=-8
+call-admission-before-01,codegen,1,arena_alloc_pages,"call to __compiletime_assert_580 marked ""dontcall-error"": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error
+"
+call-admission-before-01,field_authority,1,event_enable_trigger_free,pointer store: field authority missing for func#0 type=49477 off=8 size=4
+call-admission-before-01,loop_bound,1,regex_match_full,infinite loop detected at insn 9
+call-admission-before-01,native_argument_width,1,srcu_gp_start_if_needed,R3 native input has only its low 32 bits initialized
+call-admission-before-01,return_abi,1,get_data,At subprogram exit R0 is not a scalar result (map_value)
+call-admission-before-01,verified,1,ring_buffer_iter_dropped,
+call-admission-after-01,pointer_provenance,39,hid_set_field,R1 invalid mem access 'untrusted_ptr_or_null_'
+call-admission-after-01,native_call_contract,28,futex_pivot_pending,native function mutex_lock requires a complete memory contract
+call-admission-after-01,C_frontend_or_extraction_failed,10,check_mem_reg,
+call-admission-after-01,binding,5,alloc_pid,
+call-admission-after-01,btf_prototype,5,__perf_remove_from_context,failed to find BTF for kernel function
+call-admission-after-01,field_authority,5,futex_private_hash_put,pointer store: field authority missing for func#0 type=35081 off=81964 size=4
+call-admission-after-01,call_structure,2,eventfs_remove_rec,recursive call from eventfs_remove_rec() to eventfs_remove_rec()
+call-admission-after-01,memory_bounds,2,proc_ns_get_link,R2 is ptr_inode invalid negative access: off=-8
+call-admission-after-01,native_sequence,2,trace_user_fault_read,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+call-admission-after-01,codegen,1,arena_alloc_pages,"call to __compiletime_assert_580 marked ""dontcall-error"": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error
+"
+call-admission-after-01,loop_bound,1,regex_match_full,infinite loop detected at insn 9
+call-admission-after-01,native_argument_width,1,srcu_gp_start_if_needed,R3 native input has only its low 32 bits initialized
+call-admission-after-01,return_abi,1,get_data,At subprogram exit R0 is not a scalar result (map_value)
+call-admission-after-01,verified,1,ring_buffer_iter_dropped,
+field-authority-after-01,pointer_provenance,41,futex_private_hash_put,"R1 type=scalar expected=percpu_ptr_, percpu_rcu_ptr_, percpu_trusted_ptr_"
+field-authority-after-01,native_call_contract,30,futex_pivot_pending,native function mutex_lock requires a complete memory contract
+field-authority-after-01,C_frontend_or_extraction_failed,10,check_mem_reg,
+field-authority-after-01,binding,5,alloc_pid,
+field-authority-after-01,btf_prototype,5,__perf_remove_from_context,failed to find BTF for kernel function
+field-authority-after-01,call_structure,2,eventfs_remove_rec,recursive call from eventfs_remove_rec() to eventfs_remove_rec()
+field-authority-after-01,memory_bounds,2,proc_ns_get_link,R2 is ptr_inode invalid negative access: off=-8
+field-authority-after-01,native_sequence,2,trace_user_fault_read,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+field-authority-after-01,codegen,1,arena_alloc_pages,"call to __compiletime_assert_580 marked ""dontcall-error"": min(page_cnt, (1UL << (12 + 1)) / sizeof(struct page *)) signedness error
+"
+field-authority-after-01,field_authority,1,ftrace_find_rec_direct,pointer store: field authority missing for func#0 type=35081 off=81964 size=4
+field-authority-after-01,loop_bound,1,regex_match_full,infinite loop detected at insn 9
+field-authority-after-01,native_argument_width,1,srcu_gp_start_if_needed,R3 native input has only its low 32 bits initialized
+field-authority-after-01,return_abi,1,get_data,At subprogram exit R0 is not a scalar result (map_value)
+field-authority-after-01,verified,1,ring_buffer_iter_dropped,

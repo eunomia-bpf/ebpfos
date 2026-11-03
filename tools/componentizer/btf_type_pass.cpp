@@ -744,7 +744,11 @@ struct NativeSet : PassInfoMixin<NativeSet> {
     unsigned nativeConstantFormals=ebpfos::native_set::bindConstantFormalCalls(module,list,types,
         [](ImageTypes &types,Type *value,unsigned id){return matches(types,value,id);});
     if(nativeConstantFormals)outs()<<"{\"native_constant_formals\":"<<nativeConstantFormals<<"}\n";
-    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,list,types.image);
+    unsigned assemblyDeclarations=ebpfos::native_set::materializeNativeVoidCallDeclarations(module,types.image,
+        [&](StringRef name,unsigned) {
+          auto entry=list.sources.find(name.str());
+          return entry!=list.sources.end() && entry->second==name && list.entries.count(name.str());
+        });
     std::set<std::string> nativeSources;
     for(auto &mapping:list.sources)nativeSources.insert(mapping.first);
     unsigned discardedAddressability=ebpfos::native_set::discardNativeAddressability(

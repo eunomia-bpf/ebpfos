@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "declarations.h"
 #include "../btf_image.h"
 #include "../plan/asm_inline_constraints.h"
 #include "../plan/asm_object_assembler.h"
 #include "../plan/asm_register_results.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/ADT/STLFunctionalExtras.h"
 
 namespace ebpfos::native_set {
 // Inline assembly does not keep a C declaration alive in LLVM IR. Restore
@@ -13,7 +13,7 @@ namespace ebpfos::native_set {
 // from its actual image prototype. Leave all machine instructions, register
 // outputs, DF, memory effects and stack proofs to the existing CALL machinery.
 inline unsigned materializeNativeVoidCallDeclarations(llvm::Module &module,
-    const List &list,const BTF &image) {
+    const BTF &image,llvm::function_ref<bool(llvm::StringRef,unsigned)> registeredIdentity) {
  using namespace llvm;
  using namespace asm_lifter;
  SmallVector<CallInst *,16> calls;
@@ -51,10 +51,9 @@ inline unsigned materializeNativeVoidCallDeclarations(llvm::Module &module,
  for (const auto &name:targets) {
   // A conflicting existing ABI is not repaired by replacing its declaration.
   if (module.getFunction(name))continue;
-  auto mapping=list.sources.find(name);
-  if (mapping==list.sources.end() || mapping->second!=name || !list.entries.count(name))continue;
   auto ids=image.find(BTF_KIND_FUNC,name);
   if (ids.size()!=1)continue;
+  if (!registeredIdentity(name,ids.front()))continue;
   auto *function=image.type(ids.front());auto *prototype=image.type(function->type);
   if (!prototype || !btf_is_func_proto(prototype) || prototype->type || btf_vlen(prototype))continue;
   Function::Create(FunctionType::get(Type::getVoidTy(module.getContext()),false),

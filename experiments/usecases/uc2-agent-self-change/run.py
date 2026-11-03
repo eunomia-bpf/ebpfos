@@ -141,7 +141,8 @@ if args.real_fixes:
         by_module={int(r['id'].split('_')[0]):r for r in compilation}
         compiled=work/'compiled'
     by_module={int(r['id'].split('_')[0]):r for r in compilation}
-    files={'image-export':aot/'build/image_export'};launch='';loaded=[]
+    exporter=context/'image_export'
+    files={'image-export':exporter if exporter.is_file() else aot/'build/image_export'};launch='';loaded=[]
     for row in members:
         if 'module' not in row:continue
         r=by_module[row['module']];row.update(stage=r['stage'],compiler_error=r['error'])

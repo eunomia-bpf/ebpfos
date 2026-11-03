@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Host binding controls only: original native functions are never executed.
 #include "call_declarations.h"
+#include "declarations.h"
+#include "stock_kfuncs.h"
+#include "../plan/asm_inline_lifter.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/IR/Verifier.h"
@@ -9,6 +12,9 @@ int main(int argc,char **argv) {
  if (argc!=3)return 2;
  ebpfos::BTF image(argv[1]);if(!image.data)return 3;
  auto list=ebpfos::native_set::read(argv[2]);
+ auto object=llvm::object::ObjectFile::createObjectFile(argv[1]);
+ if(!object){consumeError(object.takeError());return 8;}
+ auto registered=ebpfos::native_set::registeredKfuncFlags(*object->getBinary());
  struct Case {const char *name,*target,*assembly,*declaration;unsigned expected;bool selected;};
  Case cases[]={
   {"ordinary","preempt_schedule_thunk","call preempt_schedule_thunk","",1,true},
@@ -27,7 +33,7 @@ int main(int argc,char **argv) {
   {"stack-from-argument","preempt_schedule_thunk","call preempt_schedule_thunk","",0,true},
   {"narrow-stack","preempt_schedule_thunk","call preempt_schedule_thunk","",0,true},
  };
- for(auto &test:cases) {
+ for(bool imageIdentity:{false,true})for(auto &test:cases) {
   LLVMContext context;auto module=std::make_unique<Module>(test.name,context);
   module->setDataLayout("e-p:64:64");auto *signature=FunctionType::get(Type::getVoidTy(context),false);
   bool argument=StringRef(test.name)=="stack-from-argument",narrow=StringRef(test.name)=="narrow-stack";
@@ -46,7 +52,12 @@ int main(int argc,char **argv) {
   if(StringRef(test.declaration).starts_with("declare void"))Function::Create(signature,GlobalValue::ExternalLinkage,test.target,*module);
   else if(StringRef(test.declaration).starts_with("declare i64"))Function::Create(FunctionType::get(builder.getInt64Ty(),{builder.getInt32Ty()},false),GlobalValue::ExternalLinkage,test.target,*module);
   auto selection=list;if(!test.selected){selection.sources.clear();selection.entries.clear();}
-  auto actual=ebpfos::native_set::materializeNativeVoidCallDeclarations(*module,selection,image);
+  auto identity=[&](StringRef name,unsigned id) {
+   if(imageIdentity)return test.selected && registered.count(id)!=0;
+   auto entry=selection.sources.find(name.str());
+   return entry!=selection.sources.end() && entry->second==name && selection.entries.count(name.str());
+  };
+  auto actual=ebpfos::native_set::materializeNativeVoidCallDeclarations(*module,image,identity);
   if(actual!=test.expected || call->getCalledOperand()!=assembly || call->getArgOperand(0)!=stack ||
      assembly->getAsmString()!=test.assembly || call->use_empty() || stack->use_empty())return 4;
   if(actual) {
@@ -55,8 +66,14 @@ int main(int argc,char **argv) {
       target->getCallingConv()!=CallingConv::C || target->hasFnAttribute(Attribute::ReadNone) ||
       target->getAttributes().hasFnAttr("ebpfos.asm.stack-identity"))return 5;
   }
-  if(ebpfos::native_set::materializeNativeVoidCallDeclarations(*module,selection,image))return 6;
+  if(ebpfos::native_set::materializeNativeVoidCallDeclarations(*module,image,identity))return 6;
   if(verifyModule(*module,&errs()))return 7;
-  outs()<<test.name<<" PASS\n";
+  if(StringRef(test.name)=="set-DF") {
+   std::string diagnostic;
+   if(asm_lifter::liftInlineComputation(call,assembly,&diagnostic,nullptr,nullptr,true))return 9;
+   outs()<<"set-DF downstream refusal: "<<diagnostic<<'\n';
+   if(verifyModule(*module,&errs()))return 10;
+  }
+  outs()<<(imageIdentity?"image/":"selection/")<<test.name<<" PASS\n";
  }
 }
