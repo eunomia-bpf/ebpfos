@@ -170,3 +170,18 @@ with the canonical stage4 command and qualified8192MiB export setting.
 export-owner.json and compile-03-filesystems/4-status.json own the phase.
 No partial batch, host binding result or running process is an A/B pass;
 complete KVM export, production link, B and canonical A remain pending.
+
+The full KVM export check waits the requested1800seconds in its original
+window2026-11-03 10:04:29-10:34:29UTC. SSH disconnects with255 and
+ws.sh reconnects through its fallback; only a replayed read-only monitor
+is stopped143. The export controller983363 is neither restarted nor
+duplicated. export-monitor-reconnection.json and
+export-first-window-check.json retain that recovery and original window.
+
+At10:34:59, the original controller and a subsequent QEMU guest remain
+active. The completed earlier guest has published its batch manifest;
+transport-failures.json is empty at this observation. No final stage4
+receipt or full manifest exists yet. export-current-progress.json records
+the current process tree,9GiB available RAM and71GiB free PVC space.
+Full export remains pending, and no canonical A or B pass is inferred.
+Continue the sole export, then production link/B and canonical A.
