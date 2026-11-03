@@ -1,0 +1,4 @@
+scope,files_removed,allocated_bytes,df_before_bytes,df_after_bytes,reason
+AOTDEMO/source-compiled compiler originals,13307,4762161152,47358803968,56081256448,Interrupted diagnostic attempt; retained lowered IR and all receipts
+MEASURE/05-bpf abandoned compiled products,42703,21680050176,47623704576,73661440000,Current ladder uses compiled-lazy; old definitions-stage snapshots are historical; native inputs and logs retained
+unreferenced small build products,60,274669568,73452650496,73728622592,"No full-path, relative-path or component-name reader; ELF/LLVM/build image only; sources and receipts retained"

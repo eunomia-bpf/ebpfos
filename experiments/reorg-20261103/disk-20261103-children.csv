@@ -1,0 +1,657 @@
+child,bounded_du_bytes,du_exit,removed_files,removed_allocated_bytes,decision,reference_or_retention_basis
+/workspaces/TEST-inputs/current-verification-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-packaging-diagnostic-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/implementation-owned.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/last-reviewed-commit,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/attribution-earlier-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-noclass-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/rungs,1099825152,0,0,0,retain-referenced,"experiments/testclean/config.json:80:            ""/workspaces/TEST-inputs/rungs/01-minimal/full-export"",
+"
+/workspaces/TEST-inputs/rung1-v5-line-info-failure,1523712,0,0,0,retain-referenced,"experiments/p-compiler/native-line-info/config.json:6:  ""actual_input"": ""/workspaces/TEST-inputs/rung1-v5-line-info-failure/load.bc"",
+"
+/workspaces/TEST-inputs/followup-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-abi.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/followup.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/rung1-native49-boot-failure,101838848,0,0,0,retain-referenced,"experiments/verifier-call-boundary/config.json:716:    ""failed_aot_image"": ""/workspaces/TEST-inputs/rung1-native49-boot-failure/aot.bzImage"",
+"
+/workspaces/TEST-inputs/rung1-export-failure,40960,0,0,0,retain-referenced,"/workspaces/TEST-inputs/rung1-export-failure/files.json:2:  ""image.tsv"": ""/workspaces/TEST-inputs/rung1-export-failure/image.tsv"",
+"
+/workspaces/TEST-inputs/current-noclass.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/lesson-owned.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/guest-cases.json,4096,,0,0,retain-referenced,"/workspaces/.agent-state/full-test/20261031T182344Z.triage.md:11:(`/workspaces/TEST-inputs/guest-cases.json` maps `tools/aot` to it).
+"
+/workspaces/TEST-inputs/current-rung-phase-check-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/last-live-scope-commit,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-coherent-holder.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-asm.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/testcut-epoch-host,1622016,0,4,1617920,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/TEST-inputs/current-full-cpu-export-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/full-run.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/frame-transfer-20261101T034927Z,33628160,,0,0,retain-referenced,"experiments/p-compiler/native-line-info/config.json:5:  ""baseline"": ""/workspaces/TEST-inputs/frame-transfer-20261101T034927Z"",
+"
+/workspaces/TEST-inputs/current-keep-collection-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-register-entry-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-verifier.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-frame-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/testing-owned.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-link-unit-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-callback.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/pool-host-diagnostic.log,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/priority-analysis.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-asm-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/pool-host-export-diagnostic.log,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/scope-followup-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-rung-frame-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-transfer-qualification-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-pool-compat.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-native-result-verifier.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-current-verifier.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-keep-validation.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-rung-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/priority-testing.patch,8192,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-abi-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-focused-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-function-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/coherent-abi-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-constant-repair-test-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-register-entry.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/full-configuration,303464448,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:29:    ""aot_image"": ""/workspaces/TEST-inputs/full-configuration/aot.bzImage"",
+"
+/workspaces/TEST-inputs/current-rung1-export.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-frame.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-source-verification-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-canonical-rung1-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/assembly-0329,8511488,0,8,8273920,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/TEST-inputs/current-line-qualification-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-link-kvm-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/attribution-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-unit-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/final-scope.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/coherent-provider-lesson.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/rung1-packaging-failure,1421312,0,0,0,retain-referenced,"experiments/testclean/rung1-packaging-regression/config.json:7:  ""retained_inputs"": ""/workspaces/TEST-inputs/rung1-packaging-failure"",
+"
+/workspaces/TEST-inputs/frame-transfer-20261101T033812Z,33619968,,0,0,retain-referenced,"/workspaces/.agent-state/full-test/20261101T033812Z.triage.md:5:`/workspaces/TEST-inputs/frame-transfer-20261101T033812Z`
+"
+/workspaces/TEST-inputs/current-canonical-global-profile-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-rung2-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/frame-transfer-20261101T034029Z,33624064,,0,0,retain-referenced,"/workspaces/.agent-state/full-test/functions.md:48:The subsequent uncommitted `transfer-frame-v3` passes independent host qualification at `20261101T034029Z.{log,rc}` (exit 0): the identical packaged high-register input emits, and the existing production-packaged native-sequence/local-frame tests pass. Exact tested producer retained at `/workspaces/TEST-inputs/frame-transfer-20261101T034029Z`; raw `results/test-20261101T034029Z/`. This clears these focused host regressions only. COMPILER owns the focused KVM/publication handoff and IMAGE owns the sole full reemit/export/B retry. No repaired whole-rung KVM export or boot verdict is claimed.
+"
+/workspaces/TEST-inputs/current-source-verification.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/live-worker-scope-gap.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-native-assembly-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-pool-compat-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-aot-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-focused.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/rung1-boot-failure,65536,0,0,0,retain-referenced,"experiments/testclean/rung1-packaging-regression/config.json:155:    ""retained_failing_inputs"": ""/workspaces/TEST-inputs/rung1-boot-failure"",
+"
+/workspaces/TEST-inputs/frame-lines-20261101T042735Z,33624064,,1,33624064,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/TEST-inputs/current-direct-source-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-live-scope.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-holder.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-canonical-rung1-review-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-transfer-kvm-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-keep-validation-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-packed-abi.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-live-scope-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-coherent-holder-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-line-info-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-recipe-module-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-direct-source.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/scope-followup.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-focused-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-latest-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-link-unit-rerun.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/frame-transfer-20261101T034417Z,33624064,,0,0,retain-referenced,"/workspaces/.agent-state/full-test/20261101T034417Z.triage.md:5:`/workspaces/TEST-inputs/frame-transfer-20261101T034417Z`
+"
+/workspaces/TEST-inputs/transfer-v3-execution-failure,24576,0,0,0,retain-referenced,"/workspaces/.agent-state/full-test/functions.md:46:Independent uncommitted v4 host qualification at `20261101T034417Z.{log,rc}` still fails the strengthened existing native-sequence test: the shared memory address register is also an output (BPFreg1). Emission and local-alignment controls pass; no v4 guest was started. Raw `results/test-20261101T034417Z/`; COMPILER/PCTX/IMAGE informed. The failed v3 linked object is retained at `TEST-inputs/transfer-v3-execution-failure/`. Its output capture at 0x93 writes EDI while later captures still use RDI as their shared address; exact disassembly is `results/test-20261101T034029Z/v3-linked-disassembly.txt`. This explains a concrete address/output over"
+/workspaces/TEST-inputs/current-verification.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-latest.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-packed-abi-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/build,,124,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:33:      ""work"": ""/workspaces/TEST-inputs/build"",
+"
+/workspaces/TEST-inputs/current-recursive-call-test-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/active-full-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-frame-qualification-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/repaired-abi-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-full.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-native-assembly.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-holder-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/verifier-guest-cases.json,4096,,0,0,retain-referenced,"experiments/verifier-call-boundary/config.json:508:    ""requested_guest_config"": ""/workspaces/TEST-inputs/verifier-guest-cases.json"",
+"
+/workspaces/TEST-inputs/current-rung1-export-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-publisher-test-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/native-result-verifier.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/rung1-native49-aot-pass,193863680,0,0,0,retain-referenced,"experiments/aot/runtime-rungs/l1-weak-symbols/config.json:3:  ""guest_image"": ""/workspaces/TEST-inputs/rung1-native49-aot-pass/aot.bzImage"",
+"
+/workspaces/TEST-inputs/active-verifier-run.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-full-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/final-scope-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/holder-bindings.btf,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-workdir-before-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/recipe-module.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-keep-collection.pid,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-callback-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/TEST-inputs/current-canonical-rung2-stamp,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/startup-export,45056,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:25:  ""startup_manifest"": ""/workspaces/AOTDEMO-inputs/startup-export/manifest.json"",
+"
+/workspaces/AOTDEMO-inputs/init-sections.so,135168,,0,0,retain-referenced,"/workspaces/uc2-inputs/native-command.json:1:[""clang-18"", ""-nostdinc"", ""-I/workspaces/repository/kernel/arch/x86/include"", ""-I./arch/x86/include/generated"", ""-I/workspaces/repository/kernel/include"", ""-I./include"", ""-I/workspaces/repository/kernel/arch/x86/include/uapi"", ""-I./arch/x86/include/generated/uapi"", ""-I/workspaces/repository/kernel/include/uapi"", ""-I./include/generated/uapi"", ""-include"", ""/workspaces/repository/kernel/include/linux/compiler-version.h"", ""-include"", ""/workspaces/repository/kernel/include/linux/kconfig.h"", ""-include"", ""/workspaces/repository/kernel/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""--target=x86_64-linux-gnu"", ""-fintegrated-as"", ""-Werror=unknown-warning"
+/workspaces/AOTDEMO-inputs/source-resume.json,4096,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:28:  ""source_resume"": ""/workspaces/AOTDEMO-inputs/source-resume.json"",
+"
+/workspaces/AOTDEMO-inputs/startup-aot.bzImage,5484544,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:23:  ""startup_aot_image"": ""/workspaces/AOTDEMO-inputs/startup-aot.bzImage"",
+"
+/workspaces/AOTDEMO-inputs/native.bzImage,5193728,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:19:  ""native_image"": ""/workspaces/AOTDEMO-inputs/native.bzImage"",
+"
+/workspaces/AOTDEMO-inputs/placed-component,8192,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/fixed-startup-compiled,389120,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:44:  ""startup_compilation"": ""/workspaces/AOTDEMO-inputs/fixed-startup-compiled"",
+"
+/workspaces/AOTDEMO-inputs/source-declarations.so,1044480,,0,0,retain-referenced,"/workspaces/uc2-inputs/native-command.json:1:[""clang-18"", ""-nostdinc"", ""-I/workspaces/repository/kernel/arch/x86/include"", ""-I./arch/x86/include/generated"", ""-I/workspaces/repository/kernel/include"", ""-I./include"", ""-I/workspaces/repository/kernel/arch/x86/include/uapi"", ""-I./arch/x86/include/generated/uapi"", ""-I/workspaces/repository/kernel/include/uapi"", ""-I./include/generated/uapi"", ""-include"", ""/workspaces/repository/kernel/include/linux/compiler-version.h"", ""-include"", ""/workspaces/repository/kernel/include/linux/kconfig.h"", ""-include"", ""/workspaces/repository/kernel/include/linux/compiler_types.h"", ""-D__KERNEL__"", ""--target=x86_64-linux-gnu"", ""-fintegrated-as"", ""-Werror=unknown-warning"
+/workspaces/AOTDEMO-inputs/fixed-component-captures.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/fixed-component-captures.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/fixed-component-export/entry-0-0.o"",
+"
+/workspaces/AOTDEMO-inputs/component-aot.bzImage,5476352,,1,5476352,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/AOTDEMO-inputs/runtime-captures,4096,0,0,0,retain-referenced,"{'file': 'tools/aot/capture_sites.py', 'line': 19, 'text': ""    folder = Path(output).parent/'runtime-captures'""}"
+/workspaces/AOTDEMO-inputs/startup-prepared,282624,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/startup-prepared/entries.json:3:    ""object"": ""/workspaces/AOTDEMO-inputs/startup-prepared/0_0/program.o"",
+"
+/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage,5476352,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:15:    ""kvm"": ""EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/aotdemo/final -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"",
+"
+/workspaces/AOTDEMO-inputs/native.o,214761472,,0,0,retain-referenced,"/workspaces/uc1-inputs/admission-20261103/inputs.json:11:  ""native_symbols"": ""/workspaces/AOTDEMO-inputs/native.o"",
+"
+/workspaces/AOTDEMO-inputs/component-export,20480,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/component-captures.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/component-export/entry-0-0.o"",
+"
+/workspaces/AOTDEMO-inputs/native-kcflags.txt,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/component-captures.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/component-captures.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/component-export/entry-0-0.o"",
+"
+/workspaces/AOTDEMO-inputs/component-source,3207168,0,1,3194880,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/AOTDEMO-inputs/kernel.config,61440,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:14:    ""native_build"": ""python3 -m tools.aot.build --kernel-source kernel --work /workspaces/AOTDEMO-inputs/build --inputs /workspaces/AOTDEMO-inputs --config /workspaces/AOTDEMO-inputs/kernel.config --native-ir /workspaces/AOTDEMO-inputs/native-opt.bc --native-only --pahole /workspaces/IMAGE-inputs/pahole --jobs 6"",
+"
+/workspaces/AOTDEMO-inputs/native-opt.bc,259854336,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:14:    ""native_build"": ""python3 -m tools.aot.build --kernel-source kernel --work /workspaces/AOTDEMO-inputs/build --inputs /workspaces/AOTDEMO-inputs --config /workspaces/AOTDEMO-inputs/kernel.config --native-ir /workspaces/AOTDEMO-inputs/native-opt.bc --native-only --pahole /workspaces/IMAGE-inputs/pahole --jobs 6"",
+"
+/workspaces/AOTDEMO-inputs/tiers-002.csv,356352,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/fixed-component-prepared,1961984,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:47:  ""component_prepared"": ""/workspaces/AOTDEMO-inputs/fixed-component-prepared"",
+"
+/workspaces/AOTDEMO-inputs/lower.img,0,,0,0,retain-alias,Keep input path identity
+/workspaces/AOTDEMO-inputs/fixed-component-manifest.json,4096,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:16:    ""aot_link"": ""python3 -m tools.aot.build --kernel-source kernel --work /workspaces/AOTDEMO-inputs/build --inputs /workspaces/AOTDEMO-inputs --config /workspaces/AOTDEMO-inputs/kernel.config --manifest /workspaces/AOTDEMO-inputs/fixed-component-manifest.json --link-only --pahole /workspaces/IMAGE-inputs/pahole --jobs 4"",
+"
+/workspaces/AOTDEMO-inputs/btf-ids,1597440,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/link.json:7:  ""btf_ids_tool"": ""/workspaces/AOTDEMO-inputs/btf-ids"",
+"
+/workspaces/AOTDEMO-inputs/source-prefix.tsv,6963200,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:29:  ""source_prefix"": ""/workspaces/AOTDEMO-inputs/source-prefix.tsv"",
+"
+/workspaces/AOTDEMO-inputs/fixed-component-export,20480,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/fixed-component-captures.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/fixed-component-export/entry-0-0.o"",
+"
+/workspaces/AOTDEMO-inputs/bpf-codegen,0,,0,0,retain-referenced,"experiments/usecases/uc2-agent-self-change/real-bugs/config.json:15:  ""codegen"": ""/workspaces/AOTDEMO-inputs/bpf-codegen"",
+"
+/workspaces/AOTDEMO-inputs/canary-probe,847872,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/fixed-component-source,3203072,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:43:  ""original_component_source"": ""/workspaces/AOTDEMO-inputs/fixed-component-source/19829.bc"",
+"
+/workspaces/AOTDEMO-inputs/tiers.csv,1003520,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/link.json:3:  ""tiers_csv"": ""/workspaces/AOTDEMO-inputs/tiers.csv"",
+"
+/workspaces/AOTDEMO-inputs/component-prepared,1957888,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/component-prepared/entries.json:3:    ""object"": ""/workspaces/AOTDEMO-inputs/component-prepared/0/program.o"",
+"
+/workspaces/AOTDEMO-inputs/namespace-private-bodies,151552,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/tiers-001.csv,1003520,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/startup-aot.vmlinux,130768896,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:24:  ""startup_aot_btf"": ""/workspaces/AOTDEMO-inputs/startup-aot.vmlinux"",
+"
+/workspaces/AOTDEMO-inputs/component-aot.vmlinux,130768896,,1,130768896,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/AOTDEMO-inputs/startup-compiled,397312,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/startup-compiled/compilation.json:6:    ""object"": ""/workspaces/AOTDEMO-inputs/startup-compiled/0_0/program.o"",
+"
+/workspaces/AOTDEMO-inputs/native-units,176128,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/source-modules.json:3:  ""/workspaces/AOTDEMO-inputs/native-units/arch/x86/boot/startup/gdt_idt.pi.bc"",
+"
+/workspaces/AOTDEMO-inputs/fixed-startup-export,45056,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/fixed-component-manifest.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/fixed-startup-export/entry-2-0.o"",
+"
+/workspaces/AOTDEMO-inputs/native.vmlinux,128667648,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:20:  ""native_btf"": ""/workspaces/AOTDEMO-inputs/native.vmlinux"",
+"
+/workspaces/AOTDEMO-inputs/source-compiled,,124,13307,4762161152,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/AOTDEMO-inputs/source-modules.json,4096,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:21:  ""source_modules"": ""/workspaces/AOTDEMO-inputs/source-modules.json"",
+"
+/workspaces/AOTDEMO-inputs/aot.vmlinux,130768896,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/fixed-placed-component,4096,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/fixed-startup-captures.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/fixed-startup-captures.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/fixed-startup-export/entry-2-0.o"",
+"
+/workspaces/AOTDEMO-inputs/census-unit,0,,0,0,retain-referenced,"experiments/usecases/uc2-agent-self-change/real-bugs/config.json:14:  ""entry_compiler"": ""/workspaces/AOTDEMO-inputs/census-unit"",
+"
+/workspaces/AOTDEMO-inputs/component-manifest.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/component-manifest.json:4:    ""object"": ""/workspaces/AOTDEMO-inputs/startup-export/entry-2-0.o"",
+"
+/workspaces/AOTDEMO-inputs/image-link,0,,0,0,retain-alias,Keep input path identity
+/workspaces/AOTDEMO-inputs/fixed-startup-prepared,368640,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:46:  ""startup_prepared"": ""/workspaces/AOTDEMO-inputs/fixed-startup-prepared"",
+"
+/workspaces/AOTDEMO-inputs/aot.bzImage,5480448,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/build,,124,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:4:  ""build"": ""/workspaces/AOTDEMO-inputs/build"",
+"
+/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux,130768896,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:15:    ""kvm"": ""EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux /workspaces/wk-inputs/w1/venv/bin/python -m pytest --guest --kernel-image=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage --guest-results=results/aotdemo/final -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"",
+"
+/workspaces/AOTDEMO-inputs/native-insn.so,65536,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/link.json:9:  ""x86_decoder"": ""/workspaces/AOTDEMO-inputs/native-insn.so""
+"
+/workspaces/AOTDEMO-inputs/probe,847872,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AOTDEMO-inputs/link.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/link.json:2:  ""native_object"": ""/workspaces/AOTDEMO-inputs/native.o"",
+"
+/workspaces/AOTDEMO-inputs/fixed-component-compiled,4235264,0,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:45:  ""component_compilation"": ""/workspaces/AOTDEMO-inputs/fixed-component-compiled"",
+"
+/workspaces/AOTDEMO-inputs/component-compiled,4235264,0,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/component-compiled/compilation.json:6:    ""object"": ""/workspaces/AOTDEMO-inputs/component-compiled/0/program.o"",
+"
+/workspaces/AOTDEMO-inputs/counts.json,4096,,0,0,retain-referenced,"/workspaces/AOTDEMO-inputs/link.json:4:  ""counts_json"": ""/workspaces/AOTDEMO-inputs/counts.json"",
+"
+/workspaces/AOTDEMO-inputs/source-suffix-interrupted-01.tsv,696320,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-assembly-refreshed,7200768,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-assembly-refreshed/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/refreshed-exports,1495040,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/raw-section-assembly-exports,98304,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/raw-section-assembly-exports/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/raw-section-assembly-exports/batch-000/objects/entry-8-1.o"",
+"
+/workspaces/SECTION-inputs/source-refresh-compiler,83050496,0,0,0,retain-referenced,"experiments/aot/section/config.json:189:      ""from tests.compiler.run_case import run; run('tools/componentizer/whole_kernel/test_source_ownership.py', ['/workspaces/SECTION-inputs/source-refresh-compiler/source-reader'])""
+"
+/workspaces/SECTION-inputs/run-full-link.py,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/run-full-link.py:2:build('/workspaces/aotall-inputs/source', '/workspaces/SECTION-inputs/build',
+"
+/workspaces/SECTION-inputs/apic-site.gdb,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/boot-refreshed.json,4096,,0,0,retain-referenced,"experiments/aot/section/config.json:83:      ""/workspaces/SECTION-inputs/boot-refreshed.json"",
+"
+/workspaces/SECTION-inputs/native-preopt-sections.json,786432,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/prepare-changed-source-class.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/guest-import-refresh-records.json,4030464,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refreshed-retained-exports,995328,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/symbol-refreshed-captures.json,3293184,,0,0,retain-referenced,"/workspaces/SECTION-inputs/symbol-refreshed-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/refreshed-retained-baseline/batch-000/objects/entry-2038-1.o"",
+"
+/workspaces/SECTION-inputs/matched-source-modules.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/matched-source-modules.json:2:  ""/workspaces/SECTION-inputs/matched-native-opt.bc"",
+"
+/workspaces/SECTION-inputs/native.bzImage,3493888,,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:28:    ""native_image"": ""/workspaces/SECTION-inputs/native.bzImage"",
+"
+/workspaces/SECTION-inputs/placed-symbol-refreshed,5013504,0,0,0,retain-referenced,"experiments/aot/section/config.json:349:  ""symbol_refreshed_manifest"": ""/workspaces/SECTION-inputs/placed-symbol-refreshed/manifest.json"",
+"
+/workspaces/SECTION-inputs/predecessor-commits.txt,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-complete-manifest.json,5844992,,0,0,retain-referenced,"experiments/aot/section/config.json:9:  ""manifest"": ""/workspaces/SECTION-inputs/matched-complete-manifest.json"",
+"
+/workspaces/SECTION-inputs/dynamic-source-sections-0.json,782336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/raw-section-final-source-exports,6307840,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/raw-section-final-source-exports/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/raw-section-final-source-exports/batch-011/objects/entry-197-1.o"",
+"
+/workspaces/SECTION-inputs/native-sequence-jit.patch,53248,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/runtime-captures,102400,0,0,0,retain-referenced,"{'file': 'tools/aot/capture_sites.py', 'line': 19, 'text': ""    folder = Path(output).parent/'runtime-captures'""}"
+/workspaces/SECTION-inputs/matched-native.vmlinux,81289216,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/owned-patches.json,8192,,0,0,retain-referenced,"/workspaces/SECTION-inputs/prepare-commit.py:52:Path('/workspaces/SECTION-inputs/owned-patches.json').write_text(json.dumps(patches,indent=2)+'\n')
+"
+/workspaces/SECTION-inputs/unreachable.txt,151552,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/reviewed-files.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refreshed-supplement-exports,57344,0,0,0,retain-referenced,"experiments/aot/section/config.json:307:  ""refreshed_supplement_exports"": ""/workspaces/SECTION-inputs/refreshed-supplement-exports"",
+"
+/workspaces/SECTION-inputs/placed-pic-refreshed,7241728,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-pic-refreshed/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/record-matching-manifest.json,3588096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/record-matching-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/record-matching-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/configured-cohort-source-exports,9715712,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/configured-cohort-source-exports/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/configured-cohort-source-exports/batch-003/objects/entry-2031-1.o"",
+"
+/workspaces/SECTION-inputs/scalar-native-bound-inputs,2932736,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/scalar-native-bound-inputs/pools.json:2:  ""/workspaces/SECTION-inputs/scalar-native-bound-inputs/object-26.o"": ""/workspaces/SECTION-inputs/reemitted/20661/constants.o"",
+"
+/workspaces/SECTION-inputs/init-file-retained.ll,1785856,,1,1785856,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/runtime-records-captures.json,3592192,,0,0,retain-referenced,"/workspaces/SECTION-inputs/runtime-records-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/runtime-records-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/native.o,129658880,,0,0,retain-referenced,"experiments/aot/section/config.json:6:  ""native_object"": ""/workspaces/SECTION-inputs/native.o"",
+"
+/workspaces/SECTION-inputs/before-constant-import-entries.json,4194304,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/source-sections.json,782336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-layouts.jsonl,1916928,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-varargs-guest.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/native-varargs-guest.json:1:{""tools/componentizer/whole_kernel"": [""--work"", ""/workspaces/SECTION-inputs/build/native-varargs"", ""--out"", ""/workspaces/repository/results/section/trusted-variadic-frames-kvm"", ""--image"", ""/workspaces/SECTION-inputs/export-guest.bzImage"", ""--codegen"", ""/workspaces/SECTION-inputs/source-refresh-compiler/bpf-codegen""]}
+"
+/workspaces/SECTION-inputs/refresh-supplement,3985408,0,0,0,retain-referenced,"experiments/aot/section/config.json:306:  ""refreshed_supplement_inputs"": ""/workspaces/SECTION-inputs/refresh-supplement/files.json"",
+"
+/workspaces/SECTION-inputs/native-kcflags.txt,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/lto-sections.so,135168,,0,0,retain-referenced,"/workspaces/SECTION-inputs/matched-native-link.json:4:  ""lto_pass"": ""/workspaces/SECTION-inputs/lto-sections.so"",
+"
+/workspaces/SECTION-inputs/matched-source,159633408,0,0,0,retain-referenced,"experiments/aot/section/config.json:8:  ""source_sections"": ""/workspaces/SECTION-inputs/matched-source-sections.json"",
+"
+/workspaces/SECTION-inputs/matched-native-opt.bc,156102656,,0,0,retain-referenced,"experiments/aot/section/config.json:288:    ""/workspaces/SECTION-inputs/matched-native-opt.bc"",
+"
+/workspaces/SECTION-inputs/link-refreshed-symbols.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-native-c-body-keys.json,270336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refreshed-manifest-captures.json,3293184,,0,0,retain-referenced,"experiments/aot/section/config.json:142:      ""/workspaces/SECTION-inputs/refreshed-manifest-captures.json"",
+"
+/workspaces/SECTION-inputs/pic-refreshed-captures.json,6107136,,0,0,retain-referenced,"/workspaces/SECTION-inputs/pic-refreshed-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/package-changed-source.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/kernel.config,53248,,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:35:      ""config"": ""/workspaces/SECTION-inputs/kernel.config"",
+"
+/workspaces/SECTION-inputs/scalar-matching-exports,45056,0,0,0,retain-referenced,"{'file': '/workspaces/SECTION-inputs/refresh-native-scalar-on-matching-guest.py', 'line': 14, 'text': ""subprocess.run(['python3','-m','tools.aot.census_export','--files',o/'files.json','--constant-pools',o/'pools.json','--driver',b/'build/section-export/image_export','--kernel-image',b/'export-guest.bzImage','--run','results/section/scalar-matching-export','--output',b/'scalar-matching-exports','--native',b/'native.o','--objtool',b/'build/tools/objtool/objtool','--config',b/'kernel.config','--source-config','/workspaces/wk-inputs/w2-context/kernel.config','--memory-mib','4096','--timeout-seconds'""}"
+/workspaces/SECTION-inputs/native-opt.bc,156102656,,0,0,retain-referenced,"experiments/aot/section/config.json:339:    ""native_ir"": ""/workspaces/SECTION-inputs/native-opt.bc"",
+"
+/workspaces/SECTION-inputs/dynamic-source-sections-1.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/configured-native-bindings-exports,16994304,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/configured-native-bindings-exports/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/configured-native-bindings-exports/batch-001/objects/entry-2041-1.o"",
+"
+/workspaces/SECTION-inputs/source-sections-current-0.json,782336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-captures.json,5861376,,0,0,retain-referenced,"/workspaces/SECTION-inputs/matched-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/matched-source-exports/batch-000/objects/entry-2006-1.o"",
+"
+/workspaces/SECTION-inputs/assembly-refreshed-capture-inputs,2777088,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/scalar-native-refresh-exports,40960,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/retry-inputs,12288,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/reemitted,,124,0,0,retain-referenced,"experiments/aot/section/config.json:92:      ""/workspaces/SECTION-inputs/reemitted/retained-image/files.json"",
+"
+/workspaces/SECTION-inputs/export-guest-native-functions.txt,507904,,0,0,retain-referenced,"experiments/aot/section/config.json:703:    ""guest_names"": ""/workspaces/SECTION-inputs/export-guest-native-functions.txt"",
+"
+/workspaces/SECTION-inputs/matched-native-link.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/matched-native-link.json:2:  ""native_object"": ""/workspaces/SECTION-inputs/matched-native.o"",
+"
+/workspaces/SECTION-inputs/btf-ids,1585152,,0,0,retain-referenced,"experiments/testclean/config.json:770:    ""btf_ids_tool"": ""/workspaces/SECTION-inputs/btf-ids"",
+"
+/workspaces/SECTION-inputs/matched-native-command.json,4096,,0,0,retain-referenced,"experiments/aot/section/config.json:761:    ""command"": ""/workspaces/SECTION-inputs/matched-native-command.json"",
+"
+/workspaces/SECTION-inputs/native-abi-matching-ram-exports,741376,0,0,0,retain-referenced,"experiments/aot/section/config.json:460:    ""current_output"": ""/workspaces/SECTION-inputs/native-abi-matching-ram-exports""
+"
+/workspaces/SECTION-inputs/assembly-refreshed-captures.json,6107136,,0,0,retain-referenced,"/workspaces/SECTION-inputs/assembly-refreshed-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/matched-assembly-bindings.csv,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/raw-section-assembly-guest-bindings.csv,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-complete-capture-inputs,2314240,0,0,0,retain-referenced,"{'file': '/workspaces/SECTION-inputs/final-source-integration.py', 'line': 29, 'text': ""prepared=b/'matched-complete-capture-inputs';prepared.mkdir(exist_ok=True);rows={}""}"
+/workspaces/SECTION-inputs/scalar-matching-batches-exports,139264,0,0,0,retain-referenced,"experiments/aot/section/config.json:334:    ""output"": ""/workspaces/SECTION-inputs/scalar-matching-batches-exports/manifest.json"",
+"
+/workspaces/SECTION-inputs/record-matching-source-exports,2232320,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/record-matching-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/record-matching-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/placed,5951488,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:4:  ""original_manifest"": ""/workspaces/SECTION-inputs/placed/manifest.json"",
+"
+/workspaces/SECTION-inputs/init-file-configured.ll,53415936,,1,53415936,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/final-source-integration.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/source-sections-final.json,921600,,0,0,retain-referenced,"experiments/aot/section/config.json:28:      ""/workspaces/SECTION-inputs/source-sections-final.json"",
+"
+/workspaces/SECTION-inputs/matched-native-functions.txt,507904,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/raw-section-source-exports,5808128,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/tiers.csv,1003520,,0,0,retain-referenced,"experiments/testclean/config.json:766:    ""tiers_csv"": ""/workspaces/SECTION-inputs/tiers.csv"",
+"
+/workspaces/SECTION-inputs/record-matching-capture-inputs,1699840,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/scalar-matching-inputs,2940928,0,0,0,retain-referenced,"experiments/aot/section/config.json:333:    ""inputs"": ""/workspaces/SECTION-inputs/scalar-matching-inputs/files.json"",
+"
+/workspaces/SECTION-inputs/probe.o,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refreshed-input-captures.json,2621440,,0,0,retain-referenced,"/workspaces/SECTION-inputs/refreshed-input-captures.json:4:    ""object"": ""/workspaces/measure-inputs/placed-exports/00000.o"",
+"
+/workspaces/SECTION-inputs/refreshed-retained-baseline,168960000,0,0,0,retain-referenced,"experiments/aot/section/config.json:102:      ""/workspaces/SECTION-inputs/refreshed-retained-baseline"",
+"
+/workspaces/SECTION-inputs/refreshed-result-abi-exports,40960,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/guest-import-changed-entries.json,98304,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/namespace-private-bodies,151552,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-source-sections-0.json,782336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-function-address-class-exports,626688,0,0,0,retain-referenced,"experiments/aot/section/config.json:433:    ""full_export_output"": ""/workspaces/SECTION-inputs/native-function-address-class-exports"",
+"
+/workspaces/SECTION-inputs/init-file-configured.bc,10387456,,1,10387456,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/changed-source-compiled,0,,0,0,retain-referenced,"experiments/aot/section/config.json:232:      ""/workspaces/SECTION-inputs/changed-source-compiled"",
+"
+/workspaces/SECTION-inputs/raw-section-current-guest-bindings.csv,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/tiers-001.csv,647168,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/pic-full-capture-inputs,2723840,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/startup-native,12288,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-refreshed,4997120,0,0,0,retain-referenced,"experiments/aot/section/config.json:150:      ""/workspaces/SECTION-inputs/placed-refreshed""
+"
+/workspaces/SECTION-inputs/prepare-scalar-refresh.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-units,159744,0,4,81920,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/deletion-commit,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/guest-closed-source-exports,5808128,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/changed-source-exports,618496,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/scalar-native-inputs,24576,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/scalar-native-bound-inputs/files.json:64:  ""image.tsv"": ""/workspaces/SECTION-inputs/scalar-native-inputs/image.tsv""
+"
+/workspaces/SECTION-inputs/pic-source-exports,40960,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/pic-refreshed-captures.json:164121:    ""object"": ""/workspaces/SECTION-inputs/pic-source-exports/batch-000/objects/entry-2-1.o"",
+"
+/workspaces/SECTION-inputs/matched-native-units,159744,0,0,0,retain-referenced,"experiments/aot/section/config.json:289:    ""/workspaces/SECTION-inputs/matched-native-units/arch/x86/boot/startup/gdt_idt.pi.bc"",
+"
+/workspaces/SECTION-inputs/trusted-variadic-frames.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/assembly-full-capture-inputs,2723840,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native.vmlinux,81289216,,0,0,retain-referenced,"experiments/aot/section/config.json:230:      ""/workspaces/SECTION-inputs/native.vmlinux"",
+"
+/workspaces/SECTION-inputs/before-module-asm-retry-records.json,4501504,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/dynamic-source-sections-2.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/scalar-native-bound-exports,45056,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-matched,5869568,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-matched/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/matched-source-exports/batch-000/objects/entry-2006-1.o"",
+"
+/workspaces/SECTION-inputs/matched-native.bzImage,3493888,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/trusted-variadic-prefix-exports,626688,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/source-modules.json,4096,,0,0,retain-referenced,"experiments/aot/section/config.json:443:    ""source_modules"": ""/workspaces/SECTION-inputs/source-modules.json"",
+"
+/workspaces/SECTION-inputs/changed-source-prepared,0,,0,0,retain-referenced,"experiments/aot/section/config.json:353:  ""changed_source_prepared"": ""/workspaces/SECTION-inputs/changed-source-prepared"",
+"
+/workspaces/SECTION-inputs/native-abi-matching-source-exports,548864,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/runtime-records-source-exports,2232320,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/runtime-records-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/runtime-records-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/apic-watch-port,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-import-debug-exports,626688,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/guest-import-package-failure-class.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/deletion-patches.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/mechanism-commit,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/reemitted-retries,36048896,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/symbol-refreshed-captures.json:90850:    ""data"": ""/workspaces/SECTION-inputs/reemitted-retries/21027/constants.o""
+"
+/workspaces/SECTION-inputs/aot.vmlinux,85217280,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/module-asm-failure-class.json,114688,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/bind-final-source.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refresh-native-scalar-on-matching-guest.py,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/runtime-records-capture-inputs,1699840,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/prepare-commit.py,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/prepare-commit.py:52:Path('/workspaces/SECTION-inputs/owned-patches.json').write_text(json.dumps(patches,indent=2)+'\n')
+"
+/workspaces/SECTION-inputs/native-cohort-sections-0.json,782336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-dynamic-callee,7245824,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-dynamic-callee/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/trusted-variadic-prefix.patch,12288,,0,0,retain-referenced,"experiments/aot/section/config.json:406:    ""kernel_patch"": ""/workspaces/SECTION-inputs/trusted-variadic-prefix.patch"",
+"
+/workspaces/SECTION-inputs/changed-source-prototypes-exports,622592,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/refreshed-manifest.json,3293184,,0,0,retain-referenced,"/workspaces/SECTION-inputs/refreshed-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/refreshed-retained-baseline/batch-000/objects/entry-2038-1.o"",
+"
+/workspaces/SECTION-inputs/matched-source-exports,,124,0,0,retain-referenced,"experiments/aot/section/config.json:804:    ""export_manifest"": ""/workspaces/SECTION-inputs/matched-source-exports/manifest.json"",
+"
+/workspaces/SECTION-inputs/guest-import-all-entries.json,4194304,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/apic-watch.gdb,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/assembly-entry-source-exports,40960,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/assembly-refreshed-captures.json:30629:    ""object"": ""/workspaces/SECTION-inputs/assembly-entry-source-exports/batch-000/objects/entry-8-1.o"",
+"
+/workspaces/SECTION-inputs/metadata.log,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/probe.ll,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-source-sections.json,872448,,0,0,retain-referenced,"experiments/aot/section/config.json:8:  ""source_sections"": ""/workspaces/SECTION-inputs/matched-source-sections.json"",
+"
+/workspaces/SECTION-inputs/matching-source-class-exports,626688,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/dynamic-callee-captures.json,6107136,,0,0,retain-referenced,"/workspaces/SECTION-inputs/dynamic-callee-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/assembly-refreshed-manifest.json,6094848,,0,0,retain-referenced,"/workspaces/SECTION-inputs/assembly-refreshed-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/symbol-refreshed-manifest.json,3293184,,0,0,retain-referenced,"/workspaces/SECTION-inputs/symbol-refreshed-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/refreshed-retained-baseline/batch-000/objects/entry-2038-1.o"",
+"
+/workspaces/SECTION-inputs/export-guest-native.o,129654784,,0,0,retain-referenced,"/workspaces/SECTION-inputs/export-guest-link.json:1:{""native_object"": ""/workspaces/SECTION-inputs/export-guest-native.o"", ""capture_native"": true, ""lto_pass"": ""/workspaces/SECTION-inputs/lto-sections.so""}
+"
+/workspaces/SECTION-inputs/focused.log,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/startup-aot,5726208,0,3,2961408,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/native-sequence-transport.patch,16384,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/export-guest.bzImage,3493888,,0,0,retain-referenced,"experiments/aot/section/config.json:197:      ""--kernel-image=/workspaces/SECTION-inputs/export-guest.bzImage"",
+"
+/workspaces/SECTION-inputs/apic-site-port,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-varargs-prefix-guest.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/native-varargs-prefix-guest.json:1:{""tools/componentizer/whole_kernel"": [""--work"", ""/workspaces/SECTION-inputs/build/native-varargs"", ""--out"", ""/workspaces/repository/results/section/trusted-variadic-prefix-frames-kvm"", ""--image"", ""/workspaces/SECTION-inputs/export-guest.bzImage"", ""--codegen"", ""/workspaces/SECTION-inputs/source-refresh-compiler/bpf-codegen""]}
+"
+/workspaces/SECTION-inputs/native-function-address.patch,8192,,0,0,retain-referenced,"experiments/aot/section/config.json:426:    ""kernel_patch"": ""/workspaces/SECTION-inputs/native-function-address.patch"",
+"
+/workspaces/SECTION-inputs/apic-callback.gdb,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/runtime-records-manifest.json,3588096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/runtime-records-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/runtime-records-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/aot.bzImage,3915776,,0,0,retain-referenced,"experiments/aot/aotdemo/config.json:6:  ""original_aot_image"": ""/workspaces/SECTION-inputs/aot.bzImage"",
+"
+/workspaces/SECTION-inputs/scalar-refresh-exports,45056,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-runtime-records,5263360,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-runtime-records/manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/runtime-records-source-exports/batch-000/objects/entry-734-1.o"",
+"
+/workspaces/SECTION-inputs/build,,124,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:3:  ""source"": ""/workspaces/SECTION-inputs/build/vmlinux.o"",
+"
+/workspaces/SECTION-inputs/native-cohort-sections-2.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/empty-manifest.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/before-guest-import-entries.json,4194304,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/startup-probe,12288,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-final,3522560,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-final/manifest.json:4:    ""object"": ""/workspaces/measure-inputs/placed-exports/00000.o"",
+"
+/workspaces/SECTION-inputs/scalar-inputs,364544,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/scalar-native-inputs/scope.json:3:  ""inputs"": ""/workspaces/SECTION-inputs/scalar-inputs/source-inputs.json""
+"
+/workspaces/SECTION-inputs/current-source-providers.json,3289088,,0,0,retain-referenced,"experiments/aot/section/config.json:702:    ""providers"": ""/workspaces/SECTION-inputs/current-source-providers.json"",
+"
+/workspaces/SECTION-inputs/native-cohort-sections-1.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/native-insn.so,65536,,0,0,retain-referenced,"experiments/testclean/config.json:772:    ""x86_decoder"": ""/workspaces/SECTION-inputs/native-insn.so""
+"
+/workspaces/SECTION-inputs/export-guest.vmlinux,81289216,,0,0,retain-referenced,"experiments/aot/section/config.json:392:    ""native_elf"": ""/workspaces/SECTION-inputs/export-guest.vmlinux"",
+"
+/workspaces/SECTION-inputs/source-sections-current-1.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-source-sections-1.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/boot.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/boot.json:2:  ""native_image"": ""/workspaces/SECTION-inputs/native.bzImage"",
+"
+/workspaces/SECTION-inputs/reviewed.patch,102400,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/link.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/link.json:2:  ""native_object"": ""/workspaces/SECTION-inputs/native.o"",
+"
+/workspaces/SECTION-inputs/pic-refreshed-capture-inputs,2777088,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/changed-source-census,5431296,0,0,0,retain-referenced,"{'file': '/workspaces/SECTION-inputs/package-changed-source.py', 'line': 5, 'text': ""b=Path('/workspaces/SECTION-inputs');source=b/'changed-source-compiled';view=b/'changed-source-census';view.mkdir(exist_ok=True)""}"
+/workspaces/SECTION-inputs/matched-native.o,129658880,,0,0,retain-referenced,"/workspaces/SECTION-inputs/matched-native-link.json:2:  ""native_object"": ""/workspaces/SECTION-inputs/matched-native.o"",
+"
+/workspaces/SECTION-inputs/native-declaration-prototype-class-exports,741376,0,0,0,retain-referenced,"experiments/aot/section/config.json:470:    ""class_output"": ""/workspaces/SECTION-inputs/native-declaration-prototype-class-exports""
+"
+/workspaces/SECTION-inputs/dispatcher-kfunc-control,88203264,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/dispatcher-kfunc-control/entries.json:3:    ""object"": ""/workspaces/SECTION-inputs/dispatcher-kfunc-control/program.o"",
+"
+/workspaces/SECTION-inputs/dynamic-callee-manifest.json,6094848,,0,0,retain-referenced,"/workspaces/SECTION-inputs/dynamic-callee-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/scalar-probe,126976,0,3,16384,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/SECTION-inputs/dynamic-callee-capture-inputs,2224128,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/placed-configured,3477504,0,0,0,retain-referenced,"/workspaces/SECTION-inputs/placed-configured/manifest.json:4:    ""object"": ""/workspaces/measure-inputs/placed-exports/00000.o"",
+"
+/workspaces/SECTION-inputs/pic-refreshed-manifest.json,6094848,,0,0,retain-referenced,"/workspaces/SECTION-inputs/pic-refreshed-manifest.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/dynamic-callee-source-exports,,124,0,0,retain-referenced,"/workspaces/SECTION-inputs/pic-refreshed-captures.json:4:    ""object"": ""/workspaces/SECTION-inputs/dynamic-callee-source-exports/batch-001/objects/entry-393-1.o"",
+"
+/workspaces/SECTION-inputs/current-native-c-body-keys.json,270336,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/apic-callback-port,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-assembly-exports,98304,0,0,0,retain-referenced,"experiments/aot/section/config.json:782:      ""output"": ""/workspaces/SECTION-inputs/matched-assembly-exports"",
+"
+/workspaces/SECTION-inputs/export-guest-link.json,4096,,0,0,retain-referenced,"/workspaces/SECTION-inputs/export-guest-link.json:1:{""native_object"": ""/workspaces/SECTION-inputs/export-guest-native.o"", ""capture_native"": true, ""lto_pass"": ""/workspaces/SECTION-inputs/lto-sections.so""}
+"
+/workspaces/SECTION-inputs/before-constant-source-providers.json,2162688,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/counts.json,4096,,0,0,retain-referenced,"experiments/testclean/config.json:767:    ""counts_json"": ""/workspaces/SECTION-inputs/counts.json"",
+"
+/workspaces/SECTION-inputs/native-sequence-lifecycle.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/matched-source-sections-2.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/SECTION-inputs/source-sections-current-2.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/UNITS-inputs/disk-pressure.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/UNITS-inputs/compiler,5591040,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/self-reference/config.json:36:    ""units"": ""/workspaces/UNITS-inputs/compiler/units"",
+"
+/workspaces/UNITS-inputs/build,4096,0,0,0,retain-referenced,"experiments/units/config.json:11:  ""build"": ""/workspaces/UNITS-inputs/build"",
+"
+/workspaces/UNITS-inputs/continuation.md,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/UNITS-inputs/guest.json,4096,,0,0,retain-referenced,"/workspaces/UNITS-inputs/guest.json:1:{""tools/componentizer/whole_kernel"": [""--work"", ""/workspaces/UNITS-inputs/build/control"", ""--image"", ""/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage"", ""--codegen"", ""/workspaces/IMAGE-inputs/compiler-20261031/bpf-codegen""]}
+"
+/workspaces/UNITS-inputs/lazy-comparison.json,4096,,0,0,retain-referenced,"/workspaces/UNITS-inputs/lazy-comparison.json:1:{""tools/componentizer/whole_kernel/test_lazy_units.py"": [""--tool"", ""/workspaces/UNITS-inputs/compiler/units"", ""--before"", ""/workspaces/IMAGE-inputs/compiler-20261031/units""]}
+"
+/workspaces/UNITS-inputs/lazy-final.json,4096,,0,0,retain-referenced,"/workspaces/UNITS-inputs/lazy-final.json:1:{""tools/componentizer/whole_kernel/test_lazy_units.py"": [""--tool"", ""/workspaces/UNITS-inputs/compiler/units""]}
+"
+/workspaces/UNITS-inputs/progress-row.txt,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/UNITS-inputs/final-row.txt,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/UNITS-inputs/exporter,23523328,0,31,23064576,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/AUDIT-inputs/implementation.after,81920,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/derived_source_cfg.asm,45056,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/derived_source_cfg.after,45056,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/derived_source_cfg.before,45056,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/implementation.before,77824,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/review-013-recipes.json,4096,,0,0,retain-referenced,"/workspaces/AUDIT-inputs/review-013-recipes.json:11:      ""IMAGE c4e789232cf722476650fe0ec24aee3dd3ed7263 and cd7bd49718c9f82ceb8902004e9c6742997defd7; experiments/aot/a3d/rung1/startup-source/analysis.md; raw results/rung1-minimal/matching-cohort-full-source-compile.log; archived /workspaces/IMAGE-inputs/01-minimal-matched/source-compiled-and-extracted.tar.gz""
+"
+/workspaces/AUDIT-inputs/asm-additional-paths.json,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/AUDIT-inputs/build,3342336,0,0,0,retain-referenced,"experiments/audit/2026-10-31/audit-003/config.json:22:  ""durable_diagnostic_inputs"": ""/workspaces/AUDIT-inputs/build/audit003-source"",
+"
+/workspaces/AUDIT-inputs/review-030,4096,0,0,0,retain-referenced,"{'file': 'experiments/audit/review-030/config.json', 'line': 7, 'text': '  ""raw"": ""results/review-030""'}"
+/workspaces/rung1-inputs/section-handoff,5898240,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:5:  ""manifest"": ""/workspaces/IMAGE-inputs/section-handoff/manifest.json"",
+"
+/workspaces/rung1-inputs/01-minimal-dynamic-control,468582400,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:26:    ""manifest"": ""/workspaces/IMAGE-inputs/01-minimal-dynamic-control/refreshed-startup-export/manifest.json"",
+"
+/workspaces/rung1-inputs/trusted-koperation-lookup.patch,4096,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/rung1-inputs/compiler-matched,70631424,0,0,0,retain-referenced,"experiments/aot/liveaot/config.json:23:  ""startup_compiler"": ""/workspaces/IMAGE-inputs/compiler-matched"",
+"
+/workspaces/rung1-inputs/inlineasm-committed,3289088,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/rung1-inputs/02-network-dynamic-matched,557289472,0,0,0,retain-referenced,"experiments/aot/a3d/rung2/config.json:87:    ""native_image"": ""/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.bzImage"",
+"
+/workspaces/rung1-inputs/exporter-pools,3850240,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:48:    ""driver"": ""/workspaces/IMAGE-inputs/exporter-pools/image_export"",
+"
+/workspaces/rung1-inputs/02-network-current-v6,,124,0,0,retain-referenced,"experiments/aot/a3d/rung2/checkpoint-recovery/config.json:4:  ""native_inputs"": ""/workspaces/IMAGE-inputs/02-network-current-v6"",
+"
+/workspaces/rung1-inputs/filesystems.raw,4317184,,0,0,retain-referenced,"experiments/aot/a3d/rung3/config.json:18:    ""if=virtio,format=raw,file=/workspaces/IMAGE-inputs/filesystems.raw,readonly=on""
+"
+/workspaces/rung1-inputs/jit-diagnostic-guest,147456,0,0,0,retain-referenced,"/workspaces/rung1-inputs/jit-diagnostic-guest/link.json:1:{""native_object"": ""/workspaces/rung1-inputs/jit-diagnostic-guest/native.o"", ""capture_native"": true, ""lto_pass"": ""/workspaces/rung1-inputs/jit-diagnostic-guest/lto-sections.so""}
+"
+/workspaces/rung1-inputs/compiler-20261031-volatile,74178560,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:123:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-volatile"",
+"
+/workspaces/rung1-inputs/compiler-20261031-lazy,78123008,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:176:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-lazy"",
+"
+/workspaces/rung1-inputs/01-minimal-matched,17546522624,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/config.json:92:    ""inputs"": ""/workspaces/IMAGE-inputs/01-minimal-matched/full-prepared-native-bindings"",
+"
+/workspaces/rung1-inputs/01-minimal-dynamic-matched,,124,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:47:    ""kernel_image"": ""/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage"",
+"
+/workspaces/rung1-inputs/transport-payload.bin,1048576,,0,0,retain-referenced,"experiments/aot/a3d/rung1/startup-source/config.json:31:    ""input"": ""/workspaces/IMAGE-inputs/transport-payload.bin"",
+"
+/workspaces/rung1-inputs/compiler-20261031-koperations,71114752,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:36:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-koperations"",
+"
+/workspaces/rung1-inputs/bpf-controls,1146880,0,0,0,retain-referenced,"experiments/aot/a3d/rung5/config.json:105:    ""native-subsystems"": ""/workspaces/IMAGE-inputs/bpf-controls/probe""
+"
+/workspaces/rung1-inputs/03-filesystems-dynamic-matched,603549696,0,0,0,retain-referenced,"experiments/aot/a3d/rung3/config.json:63:  ""inputs"": ""/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched"",
+"
+/workspaces/rung1-inputs/inlineasm-x87,3166208,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/rung1-inputs/compiler-20261031-derived,74178560,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:160:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-derived"",
+"
+/workspaces/rung1-inputs/pahole,614400,,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:36:      ""pahole"": ""/workspaces/IMAGE-inputs/pahole"",
+"
+/workspaces/rung1-inputs/compiler-20261031,71102464,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:3:  ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031"",
+"
+/workspaces/rung1-inputs/virtio-block.raw,4096,,0,0,retain-referenced,"experiments/aot/a3d/rung1/config.json:21:    ""if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on""
+"
+/workspaces/rung1-inputs/01-minimal,,124,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:47:    ""kernel_image"": ""/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage"",
+"
+/workspaces/rung1-inputs/export-guest,87625728,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/config.json:69:    ""export_kernel_image"": ""/workspaces/IMAGE-inputs/export-guest/native.bzImage"",
+"
+/workspaces/rung1-inputs/02-network,557424640,0,0,0,retain-referenced,"experiments/aot/a3d/rung2/checkpoint-recovery/config.json:4:  ""native_inputs"": ""/workspaces/IMAGE-inputs/02-network-current-v6"",
+"
+/workspaces/rung1-inputs/inlineasm-alignment,5816320,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/rung1-inputs/01-minimal-empty-control,372809728,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/empty-inputs/config.json:10:  ""fixture_inputs"": ""/workspaces/IMAGE-inputs/01-minimal-empty-control"",
+"
+/workspaces/rung1-inputs/compiler-dynamic-matched,74428416,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:11:  ""previous_compiler"": ""/workspaces/IMAGE-inputs/compiler-dynamic-matched"",
+"
+/workspaces/rung1-inputs/inlineasm-control,3104768,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/rung1-inputs/compiler,165400576,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:3:  ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031"",
+"
+/workspaces/rung1-inputs/04-isolation-dynamic-matched,627822592,0,0,0,retain-referenced,"experiments/aot/a3d/rung4/config.json:72:  ""inputs"": ""/workspaces/IMAGE-inputs/04-isolation-dynamic-matched"",
+"
+/workspaces/rung1-inputs/build,1319014400,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:50:    ""objtool"": ""/workspaces/IMAGE-inputs/build/tools/objtool/objtool"",
+"
+/workspaces/rung1-inputs/compiler-20261031-physical-btf,72527872,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:101:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-physical-btf"",
+"
+/workspaces/rung1-inputs/contract-guest,2998272,0,0,0,retain-referenced,"/workspaces/rung1-inputs/contract-guest/link.json:1:{""native_object"": ""/workspaces/rung1-inputs/contract-guest/native.o"", ""capture_native"": true, ""lto_pass"": ""/workspaces/rung1-inputs/contract-guest/lto-sections.so""}
+"
+/workspaces/rung1-inputs/dynamic-callee-guest,87621632,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/dynamic-callees/config.json:5:  ""tool_guest"": ""/workspaces/IMAGE-inputs/dynamic-callee-guest/native.bzImage"",
+"
+/workspaces/rung1-inputs/exporter,31199232,0,0,0,retain-referenced,"experiments/aot/a3d/input-handoff/config.json:48:    ""driver"": ""/workspaces/IMAGE-inputs/exporter-pools/image_export"",
+"
+/workspaces/rung1-inputs/compiler-final,4096,0,0,0,retain-referenced,"experiments/p-compiler/storage-symbols/config.json:158:    ""selection_command"": ""ln -sfn /workspaces/STORAGE-inputs/build/kernel-globals.so /workspaces/IMAGE-inputs/compiler-final/kernel-globals.so"",
+"
+/workspaces/rung1-inputs/compiler-next,4096,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/config.json:66:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-next"",
+"
+/workspaces/rung1-inputs/compiler-20261031-pools,71069696,0,0,0,retain-referenced,"experiments/aot/a3d/rung1/compiler-snapshot/config.json:68:    ""compiler"": ""/workspaces/IMAGE-inputs/compiler-20261031-pools"",
+"
+/workspaces/rung1-inputs/native-asm-binding-codegen,37367808,,0,0,retain-referenced,"experiments/aot/a3d/rung1/config.json:90:    ""codegen"": ""/workspaces/IMAGE-inputs/native-asm-binding-codegen"",
+"
+/workspaces/measure-inputs/builds,4096,0,0,0,retain-referenced,"experiments/measure/ladder/config.json:270:          ""/workspaces/measure-inputs/builds/03-filesystems"",
+"
+/workspaces/measure-inputs/current-exports,3391488,0,0,0,retain-referenced,"experiments/measure/2026-10-30/config.json:26:    ""manifest"": ""/workspaces/measure-inputs/current-exports/manifest.json""
+"
+/workspaces/measure-inputs/rungs,32894976,0,0,0,retain-referenced,"experiments/measure/ladder/01-minimal-compile.json:2:  ""inputs"": ""/workspaces/measure-inputs/rungs/01-minimal"",
+"
+/workspaces/measure-inputs/staged-rungs,,124,42703,21680050176,pruned-products-kept-inputs-and-records,See products CSV and removed-path manifest; current consumers retained
+/workspaces/measure-inputs/manifest.json,2621440,,0,0,retain-referenced,"experiments/aot/section/config.json:24:      ""/workspaces/measure-inputs/manifest.json"",
+"
+/workspaces/measure-inputs/kernel.config,53248,,0,0,retain-referenced,"experiments/measure/2026-10-29/config.json:21:    ""config"": ""/workspaces/measure-inputs/kernel.config"",
+"
+/workspaces/measure-inputs/control-v9,4096,0,0,0,retain-referenced,"experiments/measure/embedded-tiers/config-v9.json:57:  ""native_image"": ""/workspaces/measure-inputs/control-v9/native.bzImage"",
+"
+/workspaces/measure-inputs/btf-ids,1581056,,0,0,retain-referenced,"/workspaces/measure-inputs/link.json:7:  ""btf_ids_tool"": ""/workspaces/measure-inputs/btf-ids"",
+"
+/workspaces/measure-inputs/tiers.csv,1003520,,0,0,retain-referenced,"experiments/measure/2026-10-29/config.json:89:    ""tiers_csv"": ""/workspaces/measure-inputs/tiers.csv""
+"
+/workspaces/measure-inputs/supplied-matched-rungs,8306688,0,0,0,retain-referenced,"experiments/measure/rungs/01-minimal-matched-source/2026-10-30/config.json:3:    ""/workspaces/measure-inputs/supplied-matched-rungs/01-minimal/source-inventory/0/functions.tsv"",
+"
+/workspaces/measure-inputs/tiers-001.csv,679936,,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/measure-inputs/test-python,16142336,0,0,0,retain-referenced,"experiments/measure/ladder/config.json:12:          ""/workspaces/measure-inputs/test-python/bin/python"",
+"
+/workspaces/measure-inputs/exports,487424,0,0,0,retain-input-or-record,"No proven large rebuildable unused product; keep recipes, source, CSV/JSON and hardlinked canonical inputs"
+/workspaces/measure-inputs/supplied-rungs,32346112,0,0,0,retain-referenced,"experiments/measure/rungs/01-minimal/2026-10-30-02/config.json:4:    ""/workspaces/measure-inputs/supplied-rungs/01-minimal/source-inventory/0/functions.tsv"",
+"
+/workspaces/measure-inputs/placed-exports,487424,0,0,0,retain-referenced,"experiments/measure/2026-10-29/config.json:98:  ""export_reuse"": ""The complete retained AOTALL prepared manifest, including native capture sites and source section placement, is copied from /workspaces/aotall-inputs/export-symbol-census/placed/manifest.json. All referenced objects/data are retained in /workspaces/measure-inputs/placed-exports. No second verifier census is run."",
+"
+/workspaces/measure-inputs/build,909312,0,0,0,retain-referenced,"experiments/measure/2026-10-30/config.json:19:    ""work"": ""/workspaces/measure-inputs/build"",
+"
+/workspaces/measure-inputs/live-rungs,2146304,0,0,0,retain-referenced,"experiments/measure/ladder/live-inputs.json:4:  ""inputs"": ""/workspaces/measure-inputs/live-rungs"",
+"
+/workspaces/measure-inputs/objtool,946176,0,0,0,retain-referenced,"experiments/measure/ladder/config.json:103:          ""/workspaces/measure-inputs/objtool/objtool"",
+"
+/workspaces/measure-inputs/link.json,4096,,0,0,retain-referenced,"/workspaces/measure-inputs/link.json:3:  ""tiers_csv"": ""/workspaces/measure-inputs/tiers.csv"",
+"
+/workspaces/measure-inputs/control,4096,0,0,0,retain-referenced,"experiments/measure/embedded-tiers/config-v9.json:57:  ""native_image"": ""/workspaces/measure-inputs/control-v9/native.bzImage"",
+"
+/workspaces/measure-inputs/counts.json,4096,,0,0,retain-referenced,"/workspaces/measure-inputs/link.json:4:  ""counts_json"": ""/workspaces/measure-inputs/counts.json"",
+"

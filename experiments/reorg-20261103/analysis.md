@@ -214,3 +214,15 @@ checks, per-file removal reasons and final target status are in
 [disk-20261103.md](disk-20261103.md), with the small
 [removal ledger](disk-20261103.csv). That record owns the disk outcome;
 organization work does not override its retained-input and owner boundaries.
+
+### Direct cleanup for limited owners
+
+The question was whether unused children in seven owner input roots could
+restore 100 GB free. The [disk ledger](disk-20261103.md) records process/config/link checks, reproduction basis, byte tables
+and limits. All 548 immediate children were checked with bounded `du`;
+56,070 unused compiler/build products totaling 26,716,880,896 allocated bytes
+were removed. The current ladder uses `compiled-lazy`; obsolete partial
+compiler binary products were retired while native inputs and all receipts
+remain. AOTDEMO compiler originals were retired while lowered IR remains.
+Collection passed: 230/519 collected, 289 deselected. The 100 GB target
+remains unmet at this checkpoint; currently referenced inputs are retained.
