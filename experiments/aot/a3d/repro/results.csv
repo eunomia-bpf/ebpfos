@@ -1,0 +1,14 @@
+attempt,stage,status,returncode,raw_under_results_repro_rung1,scope
+001,native,passed,0,native-previous-000/native-status.json,949.810041 seconds; not A
+001,compiler-bootstrap,failed,1,compiler-previous-000/build/bpf-codegen.gz,curl28; no function verdict
+002,native,passed,0,native-previous-001/native-status.json,491.216008 seconds; not A
+002,compiler-context,pipeline_bug,,attempt-002.log,missing Cache.context before tool compilation
+003,native,passed,0,native-status.json,772.816972 seconds; not A
+003,compiler-toolkit,passed,0,compiler/build/bpf-codegen.gz,full backend/tool build; not body-load proof
+003,aot-tool-build,failed,1,attempt-003.log,missing native SDK header
+fix,aot-tool-build,passed,0,aot-tool-build.log,three existing tools compile
+fix,host-rung,passed,0,unit-host.log,8 checks; --noconftest; global setup failure retained
+fix,download-recovery,passed,0,download-recovery/checks.json,5 controls and actual pinned-file fetch
+latest,launch,waiting,,launch-memory.log,await >=12 GiB before next complete invocation
+latest,A,pending,,,full source and complete load/export not run
+latest,B,pending,,,fresh AOT/native comparison not run

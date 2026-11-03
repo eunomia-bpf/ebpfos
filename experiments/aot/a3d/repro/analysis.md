@@ -11,8 +11,8 @@ Audit observation: 2026-11-03 08:05 UTC. The published rung-1 Native49/AOT51
 and rung-2 Native42/AOT45 comparisons passed. Neither passing cohort was a
 clean-commit source build: both retained shared drafts and composite compiler
 profiles. The fresh rung-1 proof is running in `/workspaces/repro-inputs`, with
-raw commands/output under `results/repro-rung1/`. Its native build is active;
-fresh A and B are pending. Rung 2 has no fresh rebuild proof here, and higher
+raw commands/output under `results/repro-rung1/`. Its native build was active at the initial audit;
+fresh A and B were pending. Later attempt/resource observations are below. Rung 2 has no fresh rebuild proof here, and higher
 rungs remain unproven. Host tests below do not supply either guest verdict.
 
 ## Published cohorts and exact evidence
@@ -199,3 +199,81 @@ production edit and appended regression were committed; foreign test drafts
 were preserved. The remaining acceptance work is completion of the fresh
 rung-1 source build, complete A export, production link and real B comparison,
 followed by recording differences from the historical pair.
+
+## Implementation attempts and remaining acceptance
+
+Observation: 2026-11-03T09:44:58.317765+00:00.
+
+The source entrypoint is
+`python3 -m tools.eval measure --rung 01-minimal --work /workspaces/repro-inputs --out experiments/measure/repro --raw results/repro-rung1`.
+It builds the maintained encoder, native source/IR and current compiler tools,
+packages all providers, binds and exports through A, then passes that exact
+aggregate manifest to the existing AOT builder and B measurement. The block
+input is rebuilt inside the same input directory. Later-rung filesystem and
+BPF probe inputs are also produced there; no fresh higher-rung pass is claimed.
+Source/build work uses the existing content cache, rather than reusing
+successful command receipts merely because their paths match.
+
+The first native capture passed, then the pinned LLVM download failed with
+curl 28. `attempt-001.log` and
+`compiler-previous-000/build/bpf-codegen.gz` retain that failure. Commit
+`7c5a7ab9df` puts CMake's normal transient-download retry policy in the existing
+fetch loop. Five focused controls pass, and its real fetch of the failing file
+succeeds. The third attempt subsequently builds the full backend from source.
+
+The second native capture passed, then the new cache caller failed because it
+omitted the required LLVM identity. `attempt-002.log` and
+`compiler-previous-001/build/source-control.so.pipeline-bug.json` retain this
+orchestration error. Commit `3b353bdb46` initializes that identity and adds one
+focused orchestration regression.
+
+The third native capture and compiler toolkit pass. Packaging-tool compilation
+then exposes missing native-SDK headers. `attempt-003.log` retains the exact
+`bpf/btf.h` error. Existing `compile_pass` now accepts the necessary flags and
+the packaging tool links matching native Kbuild libbpf. All three AOT tools
+compile in `aot-tool-build.log`. Eight host rung checks pass in `unit-host.log`.
+These checks used `--noconftest`: concurrent global test setup failed on another
+draft's `llvm::json::Array::erase` in `minimal_components.h`; that failure
+remains in `unit-tool-build-internal-error.log`.
+
+After packaging and binding, the new path retires only rebuildable
+`compiled/*/{source.bc,program.o}` copies through the existing retention
+function. Main source modules, lowered units, final BPF products, compiler
+receipts and actual guest outputs remain. This avoids a duplicate corpus.
+
+No A or B has run in this fresh cohort yet. The next complete invocation is
+waiting for the operator's 12 GiB available-memory boundary; `free -g` showed 8 GiB at 2026-11-03 09:38:41 UTC. Later observations are retained in
+`launch-memory.log`. The earlier brief pause of attempt 003 is recorded in
+`memory-wait.json`. Resource waits establish no compiler/verifier verdict.
+
+## Differences already established
+
+Current minimal fragments request ORC and reliable stack traces. Native49 used
+the guessed unwinder. The resolved config difference is
+`CONFIG_HAVE_RELIABLE_STACKTRACE=y`, `CONFIG_UNWINDER_ORC=y` and
+`CONFIG_UNWINDER_GUESS` disabled. The authority is the current
+`configs/aot-minimal.config`, rather than a copied historical resolved config.
+Kernel/compiler/BTF changes are concurrent too, so an eventual numeric
+difference cannot be attributed to this unwinder choice alone.
+
+Third-attempt start:
+`results/repro-rung1/source-start-1793695425751319001/source-state.json`,
+repository `3b353bdb465777ff01af1494f5b7c420ea2853d6`,
+kernel `48d5ee7c7070f5f77ed7f67f4f5d75e1815d54ef`.
+The JIT alignment draft is recorded before/after its reused object's build.
+`views.o` explicitly depends on `function_binding.h`; its debug metadata
+contains the draft's `syscall_slot` at offset 320. Its source command and object
+timestamp establish use of `views.c`. These are compiled dependencies, not
+guest execution witnesses. Plugin path/symbols support inclusion of the dirty
+`function_sections.cpp` implementation, not exact pass execution.
+
+The run spans concurrent changes and reused Kbuild objects. Stage-boundary
+source-state, patch and untracked-source archives do not freeze one immutable
+commit-plus-patch snapshot. Historical Native49 linker/task-entry drafts and
+Native42 indexed libbpf lookup are committed in the new kernel baseline.
+Clean-commit acceptance remains for the freeze.
+
+Commit `55bf013458` accidentally captured another lane's optional
+`work/fragments` API and test. Forward correction `59c731ccd6` removes only
+those foreign hunks from the committed snapshot while preserving their exact
+working-tree bytes for their owner. SDK and retirement fixes remain committed.
