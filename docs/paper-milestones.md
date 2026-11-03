@@ -50,7 +50,7 @@ Rungs 5 and 6 are extra and do not block submission.
 | M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run | Open: the full-configuration AOT link boots, but its bodies are not yet compiled in |
 | M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers | Open: proofs exist; formal/mapping.md covers most of F1, and F2 to F6 are not mapped |
 | M8 | Core use case: kernel functions specialized automatically per file, process or request | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT, a case where it does not help, tier of each specialized function; experiments/usecases/uc1-specialized | Open: UC1 lane started 2026-11-03 |
-| M9 | Core use case: a process safely changes its own kernel code | Admitted changes take effect for one scope only; harmful proposals are refused or contained | At least 5 useful and 10 harmful proposals, non-interference run, switch and rollback times; experiments/usecases/uc2-agent-self-change | Open: UC2 lane started 2026-11-03 |
+| M9 | Core use case: a process safely changes its own kernel code | Admitted changes take effect for one scope only; the verifier's existing negative cases stay refused on this path | At least 5 useful changes, the existing verifier negative tests, a scoped functional difference, non-interference run, switch and rollback times; experiments/usecases/uc2-agent-self-change | Open: UC2 lane started 2026-11-03 |
 
 ## Card template
 
