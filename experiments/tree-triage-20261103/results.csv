@@ -37,3 +37,8 @@ REVIEW-042 host,existing runtime patch relocation parameter cases,2 passed1.41s,
 REVIEW-042 KVM,existing runtime immediate export/native/JIT,1 passed17.30s;allrc0;outputs equal,results/tree-triage-20261103/review-042/kvm
 ownership secondrefresh,14:02UTC expandedstatus includingnestedkernel,140 recent;0 older;preserved,decisions.csv
 hostbudget secondrefresh,collectiononly;47Pythonlitdriverignores,230host+57lit=287<=300,results/tree-triage-20261103/refresh-final/collection.log
+REVIEW-043 host,existing registered sourceownership driver+actuallayoutclassifier,passed;newrecordpopulationassertions;nonewcase,results/tree-triage-20261103/review-043/host.log
+REVIEW-043 KVM,existing headerlayout refresh export/native/JIT,1 passed24.91s,results/tree-triage-20261103/review-043/kvm
+REVIEW-014 build,existing modified-BPF target build,47stepscompleted;no fullLLVM/image build,results/tree-triage-20261103/review-014/build.log
+REVIEW-014 compiler,actual32/64aliasread/write+baseline negatives,52objects pass;9negative baseline matches,results/tree-triage-20261103/review-014/register-matrix.csv
+REVIEW-014 KVM,existing native-sequence driver,368comparisonrowsmatch;load/check/negative/unload/launch passed,results/tree-triage-20261103/review-014/kvm

@@ -528,3 +528,47 @@ its common-reader feasibility is being checked separately without touching
 current sources. Clean approved compiler/layout items are being implemented in
 their existing modules, rather than treated as owner-blocked solely because they
 need coherent multi-file changes.
+
+
+REVIEW-043 landed as c8c6f1cb9d. The existing component_link/unit_types.h now
+owns complete source-record enumeration; source_ownership and migrate/layout_types
+reuse it. The helper preserves record order, duplicates, zero-sized records and
+forward-declaration exclusion. Each caller keeps its original schema and filters:
+source ownership includes anonymous structs/classes/unions/inheritance, while
+migration keeps its named-struct policy. local_layouts remains unchanged because
+it walks local-variable/BTF relations, a different population. No CLI substitution
+or new module is introduced. The existing registered source-ownership driver
+passes with added checks for these differing record populations and the actual
+layout-types classifier's existing side/epoch behavior. The original header-layout
+refresh KVM passes in 24.91 seconds using a freshly built existing exporter and
+retained SECTION image/UNITS compiler/asm codegen. Production +19/-16; existing
+fixture +37/-1; no new registered case. Independent diff review found no blocker.
+Raw: results/tree-triage-20261103/review-043/. Two terminal private test/exporter
+directories, 25554944 allocated bytes, were removed after retaining receipts;
+shared caches and input trees remain.
+
+REVIEW-014 landed as 6b10f641b986d4060892c8931b98f7b829cdd406. Native sequence
+and named-register lowering now share the existing nativeRegister/bpfRegister
+parser and mapping. The parser also returns alias width; LLVM chooses GPR/GPR32
+and resolves the physical register by encoding, rather than confusing encoding
+indices with LLVM enum values or adding another native mapping table. The existing
+reserved stack/frame registers and all supported aliases retain their behavior.
+Unmapped names are still decided by actual backend emission, without a preflight
+filter. Two authoritative patch files change, +57/-30 patch text; actual target
+source grows by 23 lines for shared width decoding and safe LLVM register lookup.
+This growth is needed to replace the private six-name list with the common rule.
+
+The existing build-native-backend route rebuilt only the modified BPF target
+(47 steps) against the installed LLVM SDK, with a private output and read-only
+pinned upstream inputs, no clone or modification of active REPRO products.
+52 real 32/64-bit read/write objects pass; nine unsupported/unmapped names match
+the baseline backend's body-error exit 8, diagnostic and zero-byte output. Initial
+probe setup errors (missing required DataLayout; an incorrect expectation that
+fatal emission unlinks its empty output) are retained as preparation errors, not
+compiler regressions or native-tier results. The unchanged existing native-sequence
+KVM driver passes all 368 return/memory/saved-register/IRQ comparison rows, including
+eight named-register stack/frame alias/self-write rows. Normal-tier/frame negative
+controls and module load/check/unload/launch complete as expected; trusted code
+actually executes through the JIT. No test function was added or removed. Raw:
+results/tree-triage-20261103/review-014/. No whole-image run or coverage result is
+claimed. Private build cleanup follows retained evidence publication.

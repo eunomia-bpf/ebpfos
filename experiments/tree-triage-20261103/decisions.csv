@@ -2020,3 +2020,5 @@ observed_utc,path,status,mtime_utc,age_hours,owner_inference,recent_commit,decis
 2026-11-03T14:15:06.733765+00:00,REVIEW-047,,,,VERIFIER,,leave_recent_owner,CFG/VLA drafts recent;atomic spelling classifier handoff remains committed,
 2026-11-03T14:15:06.733765+00:00,REVIEW-044,,,,REORG/shared lesson owner,,leave_recent_owner,W6paragraph still inrecent dirty sharedlesson;preserved,
 2026-11-03T14:15:06.733765+00:00,host-test-budget,,,,TREE,,protect_existing_count,Collectiononly230pytest+57lit=287;47Pythonlitdriverignores;noaddedregisteredtests,
+2026-11-03T14:31:09.746696+00:00,REVIEW-043,,,,TREE,,landed,Existing common source-type module enumeration;schemas/filters preserved;registereddriverpass;focusedKVM1passed24.91s;nonewtests,c8c6f1cb9d
+2026-11-03T14:31:09.746696+00:00,REVIEW-014,,,,TREE,,landed,Shared register parser/map;52objects;9baseline-negative matches;existingnativeKVM368comparisonsmatch;actualtargetnet+23,6b10f641b986d4060892c8931b98f7b829cdd406
