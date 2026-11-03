@@ -48,6 +48,10 @@ int main(int argc,char **argv) {
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
     btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
+    if(mode=="source-definitions") {
+      btf__add_int(image,"_Bool",1,BTF_INT_BOOL);
+      btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
+    }
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
     if(mode=="values") {

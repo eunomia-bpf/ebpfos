@@ -8,8 +8,9 @@
 
 namespace ebpfos::native_set {
 // Assembly-defined storage may have a real, sized ELF allocation and a C
-// extern declaration, but no native DWARF variable location. Its declaration
-// supplies scalar or array meaning; the ELF supplies identity/extent, never its name
+// extern declaration, but no native DWARF variable location. A matching native
+// source definition can retain that C meaning after optimization drops its
+// location. The C witness supplies meaning; the ELF supplies identity/extent, never its name
 // alone. A physical LLVM scalar placeholder supplies no C declaration.
 // Array elements must match an existing native C type. Do not infer storage
 // types from the bytes of an untyped allocation.
@@ -18,29 +19,55 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
     const char *typePath,const StaticDataIdentities &allocations,StorageMatches storageMatches) {
   using namespace llvm;
   LLVMContext context;SMDiagnostic error;
-  auto source=parseIRFile(sourcePath,error,context);
+  auto source=getLazyIRFileModule(sourcePath,error,context);
   if(!source) {error.print("source storage",errs());report_fatal_error("cannot read storage declarations");}
   ImageTypes types(typePath,source->getDataLayout());std::vector<ComputedScalar> result;
   DIBuilder debug(*source,true);
   for(GlobalVariable &global:source->globals()) {
     Type *physical=global.getValueType();auto *integer=dyn_cast<IntegerType>(physical);
     bool array=isa<ArrayType>(physical);
-    if((!integer && !array) || !global.isDeclaration() || !global.hasExternalLinkage() ||
+    if((!integer && !array) || (array && !global.isDeclaration()) ||
+        (!global.hasExternalLinkage() && !(global.hasInternalLinkage() && !global.isDeclaration())) ||
         global.isThreadLocal() || global.getAddressSpace() ||
         sourceGlobalMetadata(global,"ebpfos.runtime.capture") ||
         !types.image.find(BTF_KIND_VAR,global.getName()).empty())continue;
     uint64_t bytes=integer?types.layout.getTypeAllocSize(integer).getFixedValue():0;
-    if(integer && ((bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) || integer->getBitWidth()!=bytes*8))continue;
+    if(integer && ((bytes!=1 && bytes!=2 && bytes!=4 && bytes!=8) || (integer->getBitWidth()!=bytes*8 && integer->getBitWidth()!=1)))continue;
     auto allocation=array?allocations.externalAllocation(global.getName()):
-        allocations.externalAllocation(global.getName(),bytes);
+        global.isDeclaration()?allocations.externalAllocation(global.getName(),bytes):
+        allocations.namedAllocation(global.getName(),bytes);
+    bool localDefinition=!global.isDeclaration() && allocations.contains(global.getName(),bytes);
+    if((global.hasInternalLinkage() && !localDefinition) ||
+        (!global.isDeclaration() && !localDefinition && !allocations.externalAllocation(global.getName(),bytes)))continue;
     if(!allocation)continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceGlobalDebug(global,descriptions);
     SmallVector<DIType *,2> declarations;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();
       StringRef name=variable->getLinkageName().empty()?variable->getName():variable->getLinkageName();
-      if(variable->isLocalToUnit() || name!=global.getName() ||
-          description->getExpression()->getNumElements() || !variable->getAnnotations().empty()) {
+      auto *meaning=variable->getType();SmallPtrSet<DIType *,8> aliases;
+      while(auto *alias=dyn_cast_or_null<DIDerivedType>(meaning)) {
+        if(alias->getTag()!=dwarf::DW_TAG_typedef || !alias->getAnnotations().empty() ||
+            !aliases.insert(meaning).second){meaning=nullptr;break;}
+        meaning=alias->getBaseType();
+      }
+      auto *boolean=dyn_cast_or_null<DIBasicType>(meaning);
+      bool bit=integer && integer->getBitWidth()==1;
+      const uint64_t widening[]={dwarf::DW_OP_LLVM_convert,1,dwarf::DW_ATE_unsigned,
+          dwarf::DW_OP_LLVM_convert,8,dwarf::DW_ATE_unsigned,dwarf::DW_OP_stack_value};
+      std::vector<StorageValueOperation> operations;
+      for(auto op:description->getExpression()->expr_ops())
+        operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+      bool representation=description->getExpression()->getNumElements()==0 ||
+          (!global.isDeclaration() && identityScalarStorage(operations,bytes)) ||
+          (bit && description->getExpression()->getElements()==ArrayRef<uint64_t>(widening));
+      // Promoted locals retain their concrete linkage spelling. An arbitrary
+      // TU-local definition cannot identify a same-named whole-image object.
+      if((global.isDeclaration() && (variable->isLocalToUnit() || name!=global.getName())) ||
+          (!global.isDeclaration() && (!variable->isDefinition() || name!=global.getName() ||
+            (variable->isLocalToUnit() && variable->getLinkageName().empty()))) ||
+          !representation || (bit && (!boolean || boolean->getEncoding()!=dwarf::DW_ATE_boolean ||
+            boolean->getSizeInBits()!=8)) || !variable->getAnnotations().empty()) {
         declarations.clear();break;
       }
       declarations.push_back(variable->getType());
@@ -118,7 +145,7 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
       if(selected && !types.equivalent(selected,id)){ambiguous=true;break;}
       if(!selected)selected=id;
     }
-    if(selected && !ambiguous)result.push_back({*allocation,selected,true,false,BTF_VAR_GLOBAL_ALLOCATED});
+    if(selected && !ambiguous)result.push_back({*allocation,selected,true,false,localDefinition?BTF_VAR_STATIC:BTF_VAR_GLOBAL_ALLOCATED});
   }
   debug.finalize();return result;
 }

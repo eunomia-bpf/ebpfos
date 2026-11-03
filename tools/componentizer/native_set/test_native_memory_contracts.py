@@ -226,3 +226,62 @@ int main(void) { return 0; }
         path=tmp_path/(label+'.ll');path.write_text(changed)
         rows=json.loads(run(binder,path,tmp_path/'typed-image',tmp_path/(label+'.bc')))
         assert not any(r['status']=='typed kernel symbol' for r in rows), (label,rows)
+
+    # Matching source definitions retain scalar storage even without native
+    # DWARF locations. Model the native LTO linker's explicit local spelling.
+    definitions=tmp_path/'definitions.c'
+    definitions.write_text("""static _Bool ready;
+static int count, compressed;
+int public_count;
+void *pointer_state;
+__attribute__((weak)) int replaceable;
+void set_values(_Bool b,int n){ready=b;count=n;compressed=!!n;public_count=n;}
+int read_ready(void){return ready;}
+int read_count(void){return count;}
+int read_compressed(void){return compressed;}
+int main(void){return 0;}
+""")
+    native_def, stripped, raw_def, src_def=(tmp_path/n for n in ('definition-native','definition-plain','definition.btf','definition.bc'))
+    run('clang-18','-O2','-g','-no-pie',definitions,'-o',native_def)
+    run('llvm-objcopy-18','--strip-debug',native_def,stripped)
+    run(reader,'vocabulary',stripped,'source-definitions',raw_def)
+    run('clang-18','-O2','-g','-emit-llvm','-c',definitions,'-o',src_def)
+    text=run('llvm-dis-18',src_def,'-o','-')
+    for name in ('ready','count','compressed'):
+        text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
+                    r'\1 linkageName: "'+name+'",',text)
+    run(encoder,stripped,raw_def,tmp_path/'definition-local.btf','--retained-storage','--source-storage='+str(src_def))
+    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-local.btf'),stripped,tmp_path/'definition-local-image')
+    assert {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-local-image'))}=={'public_count'}
+    promoted=tmp_path/'definition-promoted.ll';promoted.write_text(text)
+    run(encoder,stripped,raw_def,tmp_path/'definition-completed.btf','--retained-storage','--source-storage='+str(promoted))
+    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-completed.btf'),stripped,tmp_path/'definition-image')
+    variables={r['symbol']:r for r in json.loads(run(reader,'read',tmp_path/'definition-image'))}
+    assert set(variables)=={'ready','count','compressed','public_count'},variables
+    assert variables['ready']['bytes']==1 and variables['count']['bytes']==4
+    observed=tmp_path/'definition-reader.bc'
+    run('opt-18','--internalize-public-api-list=read_ready','-passes=internalize,globaldce,verify',src_def,'-o',observed)
+    bound=tmp_path/'definition-reader-bound.bc'
+    rows=json.loads(run(binder,observed,tmp_path/'definition-image',bound))
+    assert any(r['symbol']=='ready'and r['status']=='typed kernel symbol'for r in rows),rows
+    run('llvm-diff-18',observed,bound,'read_ready')
+    # A one-bit physical cell is not a C Boolean without its Boolean witness.
+    count_variable=re.search(r'!DIGlobalVariable\(name: "count",[^\n]*type: !(\d+)',text);assert count_variable
+    fake=re.sub(r'(!DIGlobalVariable\(name: "ready",[^\n]*type: !)\d+',
+                lambda m:m[1]+count_variable[1],text)
+    logical=tmp_path/'definition-logical.ll';logical.write_text(fake)
+    run(encoder,stripped,raw_def,tmp_path/'definition-logical.btf','--retained-storage','--source-storage='+str(logical))
+    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-logical.btf'),stripped,tmp_path/'definition-logical-image')
+    assert 'ready'not in {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-logical-image'))}
+    # A non-identity decoder cannot assert the native scalar value contract.
+    match=re.search(r'@ready = [^\n]*!dbg !(\d+)',text);assert match
+    expression='!'+match[1]+' = !DIGlobalVariableExpression'
+    lines=text.splitlines()
+    for i,line in enumerate(lines):
+        if line.startswith(expression):
+            lines[i]=re.sub(r'expr: !DIExpression\([^)]*\)',
+                'expr: !DIExpression(DW_OP_deref_size, 1, DW_OP_constu, 2, DW_OP_mul, DW_OP_stack_value)',line)
+    wrong=tmp_path/'definition-wrong.ll';wrong.write_text('\n'.join(lines)+'\n')
+    run(encoder,stripped,raw_def,tmp_path/'definition-wrong.btf','--retained-storage','--source-storage='+str(wrong))
+    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-wrong.btf'),stripped,tmp_path/'definition-wrong-image')
+    assert 'ready'not in {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-wrong-image'))}

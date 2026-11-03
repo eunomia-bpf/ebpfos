@@ -1,0 +1,458 @@
+{
+  "observed_utc": "2026-11-03T14:35:35.832553+00:00",
+  "publication_parent": "baa62aa8ebc803c5a8669502256c93ec20240885",
+  "cohort": "all 60 original-class roots referencing one of 166 newly described scalar definitions; no verifier filter",
+  "selection": "/workspaces/vpointer-inputs/source-definitions/candidate-names.json",
+  "selection_rule": "llvm-nm of each retained class source module intersects new native VAR names",
+  "compilation": "/workspaces/vpointer-inputs/source-definition-final60/compilation-60.json",
+  "source_parent": "/workspaces/vpointer-inputs/fragment-class3471/compilation-3471.json",
+  "common_globals_sdk": "/workspaces/vpointer-inputs/fragment/globals-after.ii",
+  "native_completion_sdk": "/workspaces/vpointer-inputs/source-definitions/append-native-final.ii",
+  "storage_source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "kernel_image": "/workspaces/vpointer-inputs/source-definitions/kernel-native-final/arch/x86/boot/bzImage",
+  "kernel_relink_arguments": [
+    "--base",
+    "/workspaces/VERIFIER-inputs/build",
+    "--source",
+    "/workspaces/repository/kernel",
+    "--native-set",
+    "/workspaces/vpointer-inputs/fragment/native-set.def",
+    "--output",
+    "/workspaces/vpointer-inputs/source-definitions/kernel-native-final",
+    "--raw",
+    "/workspaces/repository/results/vpointer-2026-11-03/source-definitions-native-final",
+    "--machine-object",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+    "--btf-source",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+    "--storage-source",
+    "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc"
+  ],
+  "common_native_machine_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "codegen": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "receipts": [
+    {
+      "arm": "before",
+      "batch": 0,
+      "roots": [
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_inkernel_boot_has_ended",
+        "tracefs_initialized",
+        "device_block_probing",
+        "device_unblock_probing",
+        "driver_probe_device",
+        "find_vmap_area",
+        "hpet_late_init",
+        "hpet_legacy_clockevent_register",
+        "hw_breakpoint_is_used",
+        "init_dynamic_event",
+        "init_kprobe_trace",
+        "init_rootfs",
+        "init_trace_printk_function_export",
+        "is_hpet_enabled",
+        "legacy_pic_pcat_compat",
+        "mds_cmdline",
+        "mmio_select_mitigation",
+        "mmio_stale_data_parse_cmdline",
+        "nbcon_atomic_flush_unsafe",
+        "nbcon_get_cpu_emergency_nesting",
+        "nonmi_ipi_setup",
+        "orderly_poweroff",
+        "pci_bridge_d3_possible",
+        "pci_configure_ari",
+        "pci_enable_acs",
+        "pcibios_retrieve_fw_addr",
+        "rcu_end_inkernel_boot",
+        "rfds_select_mitigation",
+        "ring3mwait_disable",
+        "rootfs_init_fs_context",
+        "setup_slab_merge",
+        "setup_slab_nomerge",
+        "slab_args_unmergeable",
+        "slab_unmergeable",
+        "spec_ctrl_disable_kernel_rrsba",
+        "taa_select_mitigation",
+        "tracer_init_tracefs",
+        "tracing_init_dentry",
+        "tsx_async_abort_parse_cmdline",
+        "wq_update_node_max_active",
+        "__initstub__kmod_alternative__428_2475_free_smp_locks3",
+        "__initstub__kmod_dd__337_371_deferred_probe_initcall7",
+        "__initstub__kmod_percpu__564_3388_percpu_enable_async4",
+        "__reserve_bp_slot",
+        "acpi_ex_release_all_mutexes",
+        "acpi_ex_system_signal_event",
+        "acpi_graph_ignore_port",
+        "acpi_install_interface",
+        "acpi_remove_interface",
+        "acpi_scan_table_notify",
+        "acpi_update_interfaces",
+        "acpi_ut_acquire_read_lock",
+        "acpi_ut_acquire_write_lock",
+        "acpi_ut_initialize_interfaces",
+        "acpi_ut_interface_terminate",
+        "acpi_ut_osi_implementation",
+        "acpi_ut_release_read_lock",
+        "acpi_ut_release_write_lock"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/source-def-matched-control60-before-000",
+      "output": "/workspaces/vpointer-inputs/source-definition-final60/source-def-matched-control60-before-000-export",
+      "verified": 0,
+      "trusted": 60,
+      "native": 0
+    },
+    {
+      "arm": "after",
+      "batch": 0,
+      "roots": [
+        "pci_ats_disabled",
+        "printk_percpu_data_ready",
+        "rcu_inkernel_boot_has_ended",
+        "tracefs_initialized",
+        "device_block_probing",
+        "device_unblock_probing",
+        "driver_probe_device",
+        "find_vmap_area",
+        "hpet_late_init",
+        "hpet_legacy_clockevent_register",
+        "hw_breakpoint_is_used",
+        "init_dynamic_event",
+        "init_kprobe_trace",
+        "init_rootfs",
+        "init_trace_printk_function_export",
+        "is_hpet_enabled",
+        "legacy_pic_pcat_compat",
+        "mds_cmdline",
+        "mmio_select_mitigation",
+        "mmio_stale_data_parse_cmdline",
+        "nbcon_atomic_flush_unsafe",
+        "nbcon_get_cpu_emergency_nesting",
+        "nonmi_ipi_setup",
+        "orderly_poweroff",
+        "pci_bridge_d3_possible",
+        "pci_configure_ari",
+        "pci_enable_acs",
+        "pcibios_retrieve_fw_addr",
+        "rcu_end_inkernel_boot",
+        "rfds_select_mitigation",
+        "ring3mwait_disable",
+        "rootfs_init_fs_context",
+        "setup_slab_merge",
+        "setup_slab_nomerge",
+        "slab_args_unmergeable",
+        "slab_unmergeable",
+        "spec_ctrl_disable_kernel_rrsba",
+        "taa_select_mitigation",
+        "tracer_init_tracefs",
+        "tracing_init_dentry",
+        "tsx_async_abort_parse_cmdline",
+        "wq_update_node_max_active",
+        "__initstub__kmod_alternative__428_2475_free_smp_locks3",
+        "__initstub__kmod_dd__337_371_deferred_probe_initcall7",
+        "__initstub__kmod_percpu__564_3388_percpu_enable_async4",
+        "__reserve_bp_slot",
+        "acpi_ex_release_all_mutexes",
+        "acpi_ex_system_signal_event",
+        "acpi_graph_ignore_port",
+        "acpi_install_interface",
+        "acpi_remove_interface",
+        "acpi_scan_table_notify",
+        "acpi_update_interfaces",
+        "acpi_ut_acquire_read_lock",
+        "acpi_ut_acquire_write_lock",
+        "acpi_ut_initialize_interfaces",
+        "acpi_ut_interface_terminate",
+        "acpi_ut_osi_implementation",
+        "acpi_ut_release_read_lock",
+        "acpi_ut_release_write_lock"
+      ],
+      "raw": "/workspaces/repository/results/vpointer-2026-11-03/source-def-final60-after-000",
+      "output": "/workspaces/vpointer-inputs/source-definition-final60/source-def-final60-after-000-export",
+      "verified": 4,
+      "trusted": 56,
+      "native": 0
+    }
+  ],
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 60
+      },
+      "rejections": {
+        "pointer_provenance": 49,
+        "field_authority": 4,
+        "native_call_contract": 4,
+        "memory_write_authority": 3
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 56,
+        "verified": 4
+      },
+      "rejections": {
+        "return_abi": 5,
+        "field_authority": 16,
+        "pointer_provenance": 7,
+        "native_call_contract": 24,
+        "memory_write_authority": 3,
+        "no_diagnostic": 1
+      }
+    }
+  },
+  "new_verified": [
+    "is_hpet_enabled",
+    "slab_args_unmergeable",
+    "slab_unmergeable",
+    "tracing_init_dentry"
+  ],
+  "lost_verified": [],
+  "executable_comparison": [
+    {
+      "function": "pci_ats_disabled",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "printk_percpu_data_ready",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_inkernel_boot_has_ended",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tracefs_initialized",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "device_block_probing",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "device_unblock_probing",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "driver_probe_device",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "find_vmap_area",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "hpet_late_init",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "hpet_legacy_clockevent_register",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "hw_breakpoint_is_used",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "init_dynamic_event",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "init_kprobe_trace",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "init_rootfs",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "init_trace_printk_function_export",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "is_hpet_enabled",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "legacy_pic_pcat_compat",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "mds_cmdline",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "mmio_select_mitigation",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "mmio_stale_data_parse_cmdline",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "nbcon_atomic_flush_unsafe",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "nbcon_get_cpu_emergency_nesting",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "nonmi_ipi_setup",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "orderly_poweroff",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "pci_bridge_d3_possible",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "pci_configure_ari",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "pci_enable_acs",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "pcibios_retrieve_fw_addr",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rcu_end_inkernel_boot",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rfds_select_mitigation",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "ring3mwait_disable",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "rootfs_init_fs_context",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "setup_slab_merge",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "setup_slab_nomerge",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "slab_args_unmergeable",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "slab_unmergeable",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "spec_ctrl_disable_kernel_rrsba",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "taa_select_mitigation",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tracer_init_tracefs",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tracing_init_dentry",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "tsx_async_abort_parse_cmdline",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "wq_update_node_max_active",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "__initstub__kmod_alternative__428_2475_free_smp_locks3",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "__initstub__kmod_dd__337_371_deferred_probe_initcall7",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "__initstub__kmod_percpu__564_3388_percpu_enable_async4",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "__reserve_bp_slot",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ex_release_all_mutexes",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ex_system_signal_event",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_graph_ignore_port",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_install_interface",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_remove_interface",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_scan_table_notify",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_update_interfaces",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_acquire_read_lock",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_acquire_write_lock",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_initialize_interfaces",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_interface_terminate",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_osi_implementation",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_release_read_lock",
+      "executable_sections_unchanged": true
+    },
+    {
+      "function": "acpi_ut_release_write_lock",
+      "executable_sections_unchanged": true
+    }
+  ],
+  "unit_log": "/workspaces/vpointer-inputs/source-definitions/unit-native-local.log",
+  "unit_result": "2 passed in 12.34s",
+  "whole_image_measurement": false,
+  "memory_mib_per_guest": 2048
+}
