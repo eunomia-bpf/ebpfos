@@ -962,3 +962,12 @@ processing later batches. Central `20261103T200131Z.{log,rc}` records the
 completed batch failure, while `20261103T191516Z.log` follows the ongoing
 aggregate. Small retained diagnostics are under
 `results/test-20261103T184002Z/rung3-batch012-failure/`.
+
+Terminal update: the sole full RUNG2 controller has now ended with exit1 in
+12409.8423 s; its export stage exits1 in12391.4597 s. The remaining batches
+finished, but batch012 remains the recorded transport failure. No final
+manifest is published and B was not rerun. Central
+`20261103T191516Z.{log,rc}` is now terminal1; `A-status.json` and
+`export-status.json` are copied into the retained failure directory.
+The earlier running state above records the initial handoff; recovery
+remains with RUNG2 through `bb4fbfdef2`. TEST has no surviving test job.
