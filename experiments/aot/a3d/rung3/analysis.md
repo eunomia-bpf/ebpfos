@@ -438,3 +438,20 @@ error is observed in completed guest stderr; this does not imply a full
 cohort verdict. The continuation, process commands, guest timing and
 actual memory/disk state are retained in A-matched-jit-progress.json.
 B remains the last failed Native36/AOT47 run. Rung4/5 is not started.
+
+The followup waits the full1800seconds and ends17:41:09UTC.
+Owner2013850 remains active; batch000 through batch004 complete with
+no observed source-extern pipeline error in their guest stderr.
+The final manifest and refreshed canonical A receipt are still absent.
+The recorded guest/finishing timings and actual resource state are in
+A-matched-jit-followup-20261103T1710-progress.json. No full A/B pass
+is inferred from this partial continuation.
+
+The original AOT47 image/debug image and both boot result/work
+directories are preserved before the next B retry. The raw guest
+directory is now boot-03-filesystems-aot47-failed and its work directory
+is build/boots-aot47-failed. aot47-failure-retention.json maps the old
+paths and preserves the terminal B1 receipt. Canonical B output/work
+paths are now available for a fresh run after full A completes.
+No B retry or rung4/5 build starts while full A runs. This followup
+reclaims0 bytes; the earlier434663424-byte retirement is not recounted.
