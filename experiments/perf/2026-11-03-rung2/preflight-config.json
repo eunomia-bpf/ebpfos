@@ -1,0 +1,106 @@
+{
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/busybox.metrics",
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/virtio.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    },
+    {
+      "name": "network",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/network.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up\n/bin/busybox ping -c 1 -W 2 10.0.2.2 >/dev/null\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" 2>/dev/null || :\nwait \"$log\" 2>/dev/null || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+      ]
+    },
+    {
+      "name": "http",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/http.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-http; echo ebpfos-http-roundtrip > /tmp/perf-http/index.html; /bin/busybox ifconfig lo 127.0.0.1 up; /bin/busybox httpd -p 127.0.0.1:8080 -h /tmp/perf-http; trap '/bin/busybox killall httpd 2>/dev/null || :' EXIT; /bin/busybox wget -q -O /tmp/perf-http/fetched http://127.0.0.1:8080/index.html; /bin/busybox cmp /tmp/perf-http/index.html /tmp/perf-http/fetched; echo http-ok"
+      ]
+    },
+    {
+      "name": "http-bulk",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/http-bulk.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox httpd -p 127.0.0.1:18081 -h /www\ntrap '/bin/busybox killall httpd 2>/dev/null || :' EXIT\ni=0\nwhile [ \"$i\" -lt 8 ]; do\n /bin/busybox wget -q -O /tmp/download http://127.0.0.1:18081/payload\n /bin/busybox cmp /www/payload /tmp/download\n i=$((i+1))\ndone\necho HTTP-8x8MiB-OK\n"
+      ],
+      "operations": 8,
+      "unit": "8MiB-response"
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-03-rung2/virtio-block.raw,readonly=on",
+    "-netdev",
+    "user,id=rungnet",
+    "-device",
+    "virtio-net-pci,netdev=rungnet"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-03-rung2/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-03-rung2/aot.bzImage",
+  "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
+  "scope": "Current matched network native oracle versus complete source-backed AOT image after production export/link; no identity substitution or selected-body image.",
+  "mode": "aot",
+  "cycles": 5,
+  "files": {
+    "www/payload": "/workspaces/perf-inputs/2026-11-03-rung2/payload.bin"
+  }
+}
