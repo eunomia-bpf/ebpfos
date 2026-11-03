@@ -274,3 +274,35 @@ document patch was taken against HEAD rather than its pre-edit snapshot. This
 was an ownership mistake in documentation only. Its text is retained and its
 actual commit location is disclosed here; history is not rewritten and the
 field-authority implementation was not staged by this lane.
+
+
+## REVIEW-045 regression on the real full AOT image
+
+The existing canonical function control passes on the versioned full Native2
+AOT#5 image in 7.29 seconds. This is the same historical four-body control
+owned by `experiments/aot/liveaot/config.json`, unchanged: three startup bodies
+and `hex_to_bin`. Its capture predates Native2; no new body selection, new
+source body or reduced candidate producer was created. Only the image recipe
+points to the existing full AOT#5 and its native workload authority, and the
+observer is the matching previously qualified Native2 core observer. This is
+a cross-capture mechanism regression for the consolidated entry-site table,
+not full-producer acceptance or measurement number 5.
+
+The actual receipt has four trusted programs loaded, two resident entries
+published and restored, and return/publication/restoration error zero.
+`hex_to_bin` and `__pi_startup_64_load_idt` carry actual entry-link publication
+and restoration. The two compiler-confirmed retired init bodies stay loaded
+but unpublished with their lifetime reason. The existing test validates all
+256 scalar results, every continuous phase-associated observation, entry-byte
+restoration, and the owning BusyBox/virtio outputs across the transaction.
+The native oracle was already qualified in 7.76 seconds against this unchanged
+Native2 image, observer and workload authority; it was not redundantly rerun.
+
+Raw results: `results/live-scope/current-rungs/review045-control`. The real
+full image remains `/workspaces/LIVEAOT-inputs/single-entry-table/aot.bzImage`;
+AOT#4 and its failed full transaction are preserved. The only complete matched
+Native2 producer is still the 21,236-entry intake. Repeating it before the
+compiler-private holder closure repair would reproduce the known binding
+failure, so no full repeat was launched. The next full candidate must retain
+all source definitions and use its repaired holder composition through the
+existing shared loader and measurement path.
