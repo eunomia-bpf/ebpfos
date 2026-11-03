@@ -20,5 +20,20 @@
     "Fixtures containing native instruction records execute in trusted tier; normal tier refuses them.",
     "Direct boundary suite is native-sequence comparison, not the failed-before full stack/scope test.",
     "Workload boot exercises native Linux plus the changed JIT boundary separately; common-input AOT performance is pending."
-  ]
+  ],
+  "review063": {
+    "kernel_commit": "d470a07b2",
+    "source_kernel": "af64aef8427a36e96eb2b1fa9ee3165cfee23129",
+    "patch": "/workspaces/uc1-inputs/codegen/review063/kernel.patch",
+    "images": {
+      "before": "/workspaces/uc1-inputs/codegen/exporter-review063-before/bzImage",
+      "after": "/workspaces/uc1-inputs/codegen/exporter-review063-after/bzImage"
+    },
+    "control": "The before shared helper retains the old floor16; after/product uses floor8. Both verifier and JIT use that helper.",
+    "inputs": "/workspaces/uc1-inputs/codegen/review063/inputs",
+    "raw": "results/uc1-codegen/review063",
+    "normal_tier_budget_check": "Load-only full configured local stack with alignments8/16/32; require verified JIT for8 and stack-budget rejection for16/32.",
+    "host_check": "python3 -m pytest -q -s runtime/tests/test_native_sequence_format.py",
+    "before_expected_result": "check.rc1 only from the full-budget8 assertion; observed charge8216. All368 execution comparisons and missing-frame rejection pass."
+  }
 }

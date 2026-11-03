@@ -8,3 +8,9 @@ process-batch256,pass,native workload,output equals EBPFOS/1/2/3 repeated256 tim
 source-alignment-standard,pass,compiler contract,native minimum alignment 16,/workspaces/uc1-inputs/codegen/alignment-contract/standard.o
 source-alignment-kernel,pass,compiler contract,native minimum alignment 8,/workspaces/uc1-inputs/codegen/alignment-contract/kernel.o
 copy_mm-package-alignment,pass,compiler contract,unmodified Linux body retains native minimum alignment8 through actual AOT packaging,/var/tmp/uc1-codegen/alignment-package-check/result.json
+review063-shared-alignment-host,pass,host unit,floor8; flag8 bump16; wider32; subprogram bounds; existing harness null-module stub corrected,/workspaces/uc1-inputs/codegen/review063/host-tests.log
+review063-budget-before,expected rejection,verified-tier load request,old-floor control: local8192 alignment8 charged8216 and refused; check.rc1 is the expected regression assertion,results/uc1-codegen/review063/before/run/check.stdout.gz
+review063-budget-after,pass,verified,local8192 alignment8 admitted and JIT-compiled; alignment16/32 refused at combined8216/8232,results/uc1-codegen/review063/after/run/check.stdout.gz
+review063-execution-before,pass,trusted_kernel,368 return/memory/register/IRQ comparisons; missing-frame rejection; unload unsupported,results/uc1-codegen/review063/before/run
+review063-execution-after,pass,trusted_kernel,368 return/memory/register/IRQ comparisons; missing-frame rejection; unload unsupported,results/uc1-codegen/review063/after/run
+review063-cleanup,complete,own inactive outputs,124653568 allocated bytes reclaimed from14 inactive Kbuild link temporaries; no open FDs,experiments/usecases/uc1-specialized/codegen/cleanup.json

@@ -143,5 +143,81 @@
       "allocated_bytes": 8192,
       "logical_bytes": 6214
     }
-  ]
+  ],
+  "review063": {
+    "reason": "Inactive regenerable Kbuild link temporaries after both REVIEW-063 exporter images were copied; no open file descriptors. No current experiment input names these paths.",
+    "files": [
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2",
+        "allocated_bytes": 14245888,
+        "size": 17329152
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1",
+        "allocated_bytes": 77959168,
+        "size": 82254488
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.syms",
+        "allocated_bytes": 0,
+        "size": 0
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.S",
+        "allocated_bytes": 9740288,
+        "size": 9733086
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux.nm-sort",
+        "allocated_bytes": 3158016,
+        "size": 3151980
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.BTF_ids",
+        "allocated_bytes": 4096,
+        "size": 2736
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.syms",
+        "allocated_bytes": 1814528,
+        "size": 1811596
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.S",
+        "allocated_bytes": 9732096,
+        "size": 9724837
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.btf.o",
+        "allocated_bytes": 2461696,
+        "size": 2459952
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.o",
+        "allocated_bytes": 1855488,
+        "size": 1854128
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.o",
+        "allocated_bytes": 1855488,
+        "size": 1854128
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.o",
+        "allocated_bytes": 4096,
+        "size": 1648
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.syms",
+        "allocated_bytes": 1814528,
+        "size": 1811596
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.S",
+        "allocated_bytes": 8192,
+        "size": 6214
+      }
+    ],
+    "reclaimed_allocated_bytes": 124653568
+  }
 }

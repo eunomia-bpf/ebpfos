@@ -24,6 +24,43 @@ static void *read_file(const char *path, size_t *size)
 	if (!data || fread(data,1,length,file)!=(size_t)length) {free(data); data=NULL;}
 	fclose(file); return data;
 }
+/* Load only: a full-budget native frame must fit at alignment 8, while
+ * realigned 16/32-byte frames still need their saved base and padding.
+ */
+static int check_frame_budget(void)
+{
+#ifdef CONFIG_BPF_STACK_SHIFT
+	const unsigned int budget = 1U << CONFIG_BPF_STACK_SHIFT;
+#else
+	const unsigned int budget = 512;
+#endif
+	struct bpf_insn code[] = {{.code=BPF_ALU64|BPF_MOV|BPF_K}, {.code=BPF_JMP|BPF_EXIT}};
+	int failed=0;
+
+	for (unsigned int align=8; align<=32; align*=2) {
+		struct btf *types=btf__new_empty();
+		struct bpf_func_info fn={}; char tag[80], log[32768]={};
+		int integer=btf__add_int(types,"int",4,BTF_INT_SIGNED);
+		btf__add_func_proto(types,integer);
+		fn.type_id=btf__add_func(types,"frame_budget",BTF_FUNC_GLOBAL,integer+1);
+		snprintf(tag,sizeof(tag),"bpf:stack-args:0:0:%u:%u",budget,align);
+		btf__add_decl_tag(types,tag,fn.type_id,-1);
+		if (btf__load_into_kernel(types)) return 1;
+		LIBBPF_OPTS(bpf_prog_load_opts,opts,.prog_flags=BPF_F_EBPFOS_COMPONENT,
+			.prog_btf_fd=btf__fd(types),.func_info=&fn,.func_info_cnt=1,
+			.func_info_rec_size=sizeof(fn),.log_level=1,.log_buf=log,.log_size=sizeof(log));
+		int fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"frame_budget","GPL",code,2,&opts);
+		struct bpf_prog_info info={}; uint32_t length=sizeof(info);
+		int verified=fd>=0 && !bpf_prog_get_info_by_fd(fd,&info,&length) &&
+			info.tier==BPF_PROG_TIER_VERIFIED && info.jited_prog_len;
+		int match=align==8 ? verified : fd<0 && strstr(log,"Too large");
+		printf("frame-budget alignment=%u local=%u accepted=%d match=%d log=%s\n",align,budget,fd>=0,match,log);
+		failed|=!match;
+		if (fd>=0) close(fd);
+		btf__free(types);
+	}
+	return failed;
+}
 int main(int argc, char **argv)
 {
 	char path[512], name[64]; unsigned int frame; size_t record_size=0;
@@ -36,6 +73,7 @@ int main(int argc, char **argv)
 	device=open(aot ? "/dev/inlineasm_codegen_aot" : "/dev/inlineasm_codegen",O_RDWR);
 	if (!manifest || device<0) return 2;
 	if (!aot) {
+		failed|=check_frame_budget();
 		snprintf(path,sizeof(path),"%s/records",argv[1]); records=read_file(path,&record_size);
 		exports=fopen("/output/exports.csv","w");
 		if (!records || !exports) return 2;

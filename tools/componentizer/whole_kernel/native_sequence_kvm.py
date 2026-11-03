@@ -71,7 +71,9 @@ def build(compiler, kernel_build, output, work):
     shutil.copy2(work / 'Module.symvers', output / 'Module.symvers')
     for name, source in [('check', 'inlineasm_codegen_check.c'),
                          ('stack-reject', 'native_sequence_check.c')]:
-        subprocess.run(['cc', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
+        subprocess.run(['cc', '-O2', '-static', '-include',
+                        kernel_build / 'include/generated/autoconf.h',
+                        '-I' + str(ROOT / 'kernel/tools/lib'),
                         '-I' + str(ROOT / 'kernel/tools/include/uapi'),
                         ROOT / 'runtime/tests' / source,
                         kernel_build / 'asmjit-libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
