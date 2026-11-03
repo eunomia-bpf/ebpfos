@@ -687,3 +687,39 @@ actual module BTF, commands, failure and passing guest receipts remain under
 results/tree-triage-20261103/review-019/. Shared callback-context inputs and all
 foreign builds remain. No TREE jobs are left running; owned implementation paths
 are committed and pushed. The final source state still contains foreign lane drafts.
+
+
+The next TREE continuation refresh at 2026-11-03 15:44 UTC finds 135 expanded
+parent/kernel dirty entries, down from the prior 165-entry snapshot; 32 prior
+entries are no longer dirty and eight entries have new/changed working bytes.
+Every remaining edit is under 24 hours old. Current mtime and latest path commit
+were checked for every entry; unchanged entries retain their earlier decisions,
+and the eight changed/new rows are appended below. New reachable-verifier records
+belong to VERIFY by their path and related working source, while unconfirmed
+individual writers remain marked as inferred. No older orphan was restored or
+archived in this refresh. Raw snapshot: /var/tmp/tree-refresh-resume-20261103.json.
+The previous staged live header moves have been committed by REORG; TREE did not
+rename or move them.
+
+Four newly approved candidates, REVIEW-060 through 063, still hold and are
+handed to current owners through this commit. REPRO: 060 intersects the current
+run.py draft; let all consumers use the feature table its environment selected.
+061 is a two-line duplicated bpftool build recipe, but capture-features.sh was
+just landed by REPRO in 6cef8b8fce; its current producer work remains with REPRO.
+LIVE/LINK: 062 needs one coherent retirement of the scoped-functions flag across
+kernel and every client; image_link.c is a recent LIVE draft, and changing only
+the definition or reserved-field test would break compilation/publication.
+CODEGEN/VERIFY: 063 concerns the differing native-frame alignment calculations;
+JIT bc6f7d279 uses floor eight plus the record flag bump, whereas verifier
+f92b76f8f retains floor sixteen. Both are recent owner paths. TREE does not
+change one side alone or start another whole-image run.
+
+Existing holds remain concrete: 016 intersects both LINK's dirty link_units.cpp
+and REORG's recently committed source_static_variables.h; 031's planner now uses
+cell_function_parameters but btf.c retains its own ellipsis decoder; 032's wide
+entry still lacks a nonzero named-parameter model. Their coherent source/ABI
+changes remain with the current owners. 039 and 059 are confirmed superseded by
+TESTCUT d5724826bb: the duplicate guest case was removed while its prepare helper
+remains, and test_btf_method_slots.py and its duplicated harnesses were deleted.
+No new implementation, host-test execution or KVM pass is claimed for this
+queue refresh.
