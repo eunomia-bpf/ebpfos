@@ -26,6 +26,7 @@ FORMAL = '79e6557723b7e0907d94d03063bd001dc7b78d22'
 UC1 = '434615cd48fbe50ec8697253f8d9889e3b28e760'
 UC1_RESULTS = '156285c28b0c0b26455d486e25133d24e03a34a0'
 REPAIRED = '2db948562082fd9dee6def9a5a60bdb6a45f9826'
+RUNG3_SOURCE = '3d07fff25f846afa3c0296da8ea644f3a3f608bb'
 REPLAYS = '4c7e3149861b36da8bb74416eafa8f6036aa0e74'
 UC2 = 'f650ac7cda54c443589b99f07745227da734f016'
 SOURCES = set()
@@ -132,11 +133,18 @@ def rung_data():
                                (5, '05-bpf', 'BPF subsystem (optional)'),
                                (6, '06-full', 'full configuration (stretch)')]:
         path = 'experiments/measure/rungs/' + directory + '/config.json'
-        json.loads(committed(SNAPSHOT, path))
+        revision=SNAPSHOT
+        limit='Recipe only; no completed matching running-tier cohort selected; older build totals not promoted.'
+        if n==3:
+            revision=RUNG3_SOURCE
+            path='experiments/aot/a3d/rung3/results.csv'
+            records(revision,path)
+            limit='Usable Source stage completed; backend decisions retained; preparation pending at this record. No matching AOT boot/tier/live cohort or complete compiled-function count promoted.'
+        else:
+            json.loads(committed(revision, path))
         result.append(dict(rung=n, configuration=name, **{k: 'unknown' for k in metrics},
                            status='open', milestone='M3' if n < 5 else 'M6',
-                           commit=SNAPSHOT, evidence_path=path,
-                           limit='Recipe only; no completed matching running-tier cohort selected; older build totals not promoted.'))
+                           commit=revision, evidence_path=path,limit=limit))
     return result
 
 

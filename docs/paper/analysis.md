@@ -36,5 +36,5 @@
 ## Conclusion
 
 - AI prose quarantined; factual author packet and data displays available for human review/writing.
-- Refresh before final delivery: newly committed UC1 functional/retirement checks, repaired minimal compilation, verifier class/focused replays included as separate cohorts; no completed benefit promoted.
+- Refresh before final delivery: newly committed UC1 functional/retirement checks, repaired minimal compilation, verifier class/focused replays and rung3 usable-Source status included as separate cohorts; no completed benefit promoted.
 - Next evidence dependencies: clean frozen image, wider boot cohorts, complete-image runtime replacement, UC1/UC2 completed reports and missing primary paper access.
