@@ -1316,3 +1316,39 @@ cohorts and current finite live/scope controls remain separate.
 Conclusion: TEST's canonical rung4 recipe now follows the actual current
 recovery inputs. Complete A/B remains pending and will be updated only from
 its real terminal KVM receipts.
+
+## Current production verification after the shared assembly update, November 3
+
+Question: after `c12b1f3236` changes the shared assembly/write-footprint code,
+does the current source compiler still produce a protocol-tagged program
+that the real verifier accepts and executes like native?
+
+Setup: TEST runs the existing `test_default_scope_compiler` through
+`make kvm-test` and `function_check`, under the shared test lock. Current
+checkout `cf395c702e` builds source extraction, lowering and BPF code generation
+from the current files; the guest is retained Native49. The existing fixture
+compares the native producer/waiter with its compiled program and retains the
+actual verifier log and runtime-scope mapping. The rerun preflight records
+15GiB available; each guest uses2GiB.
+
+| Check | Result | Evidence |
+|---|---|---|
+| First invocation | Fails during pytest scratch setup, before a guest; TEST's parent directory was absent | `results/test-20261103T234237Z/status.json` |
+| Same existing KVM item after parent creation | Pass; outer191.3248s, pytest190.28s including current tool builds | `results/test-20261103T234333Z/status.json` |
+| Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
+| Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
+| Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
+
+The setup failure is TEST-owned and remains terminal2 at central
+`20261103T234237Z.{log,rc}`. No product code, kernel, fixture or assertion was
+changed to fix it: TEST recreated its private scratch parent. The actual KVM
+retry is terminal0 at central `20261103T234333Z.{log,rc}`. The function table
+now records that completed current-source verification result.
+
+Limits: this is the existing finite source-protocol control. It is not a
+class-specific RMW write-authority proof, a complete rung load, or an
+all-verified kernel claim. The full rung jobs keep their recorded frozen
+compiler snapshots; no duplicate Source or AOT boot is started.
+
+Conclusion: current production source tools retain the protocol rejection,
+verified load and native-equivalent execution behavior on the real guest.
