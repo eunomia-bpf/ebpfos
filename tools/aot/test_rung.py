@@ -248,6 +248,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         assert tools == inputs/'compiler'
 
     def step(folder, stage, argv, **options):
+        assert all(isinstance(argument, str) for argument in argv)
         calls[stage] = argv
         assert not options.get('resume')
         if stage == 'native':
@@ -269,6 +270,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     monkeypatch.setattr(measure, 'run_step', step)
     recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
     compile_argv = calls['compile']
+    assert compile_argv[:3] == [sys.executable, str(rung.ROOT/'tools/compiler.py'), 'whole-kernel']
     assert [compile_argv[i+1] for i, arg in enumerate(compile_argv) if arg == '--source'] == [
         str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
     assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')

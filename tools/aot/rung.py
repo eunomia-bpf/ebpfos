@@ -116,10 +116,10 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
         run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
                  '--out', str(inventory), '--selection-file', '/dev/null'], resume=False)
         inventories.append(str(inventory/'functions.tsv'))
-    step('compile', 'tools.compiler', 'whole-kernel', 'compile-source',
+    run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
          '--cache', inputs/'cache', '--jobs', jobs,
-         *[arg for module in modules for arg in ('--source', module)])
+         *[arg for module in modules for arg in ('--source', module)]])), resume=False)
     step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
          '--native', inputs/'native.o', '--output', inputs/'prepared',
          '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs)
