@@ -1384,3 +1384,7 @@ Recorded 2026-11-03. The coordinator split the verified-share work by rejection 
 > 有哪些是没有必要的? 过去的已经完成的内容盘点过了吗? 11-04 切换集群登录到 yusen356 ... 去做. 接下来的高优先级的事情是什么? 代码整理的咋样了?
 
 Recorded 2026-11-03. The cluster login switches to yusen356 after its 2026-11-04 06:35 UTC reset. Inventory had not been done: milestone statuses were stale and there was no results index, so the INDEX lane now builds docs/results-index.md and the milestone table was updated. Test and tree cleanup are assigned to TEST and IMAGE for when the cluster lanes return.
+
+> 有没有多几个 lane, 现在的 lane 有没有意义? 论文起草、M2 及格线和核心用例。这些你自己去决定? 我说的先做, 现在还差啥? 方案是啥? 文件夹组织能不能也整理一下?
+
+Recorded 2026-11-03. The coordinator took the delegated decisions: the PAPER lane drafts docs/paper; M2's threshold is 30% of running definitions on rung 1, with 50% as the stretch; the core use cases are the operator's own two ("对每个 request / 每个文件和进程的组合定义特定的内核 function", "允许 agent 进程自己安全的修改自己的内核代码"), as M8 and M9. New lanes UC1, UC2, PAPER and REORG started; PERF paused until the final numbers.
