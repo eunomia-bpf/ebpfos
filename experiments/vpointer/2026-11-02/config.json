@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-11-03T01:17:32Z",
+  "cohort": "Native49/AOT51 passing NUMS C definitions",
+  "original_class": "pointer_provenance",
+  "class_functions": 3471,
+  "selection": "First 32 pointer_provenance roots sorted by function name; selected before loads",
+  "selection_record": "/workspaces/vpointer-inputs/selection32.json",
+  "source_image": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "kernel_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "kernel_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+  "codegen": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "isolated_before": "/workspaces/vpointer-inputs/units-before.ii",
+  "isolated_after": "/workspaces/vpointer-inputs/units-after.ii",
+  "isolation": "Same captured preprocessed translation unit with only normalizePrivateParameters(*copy) removed for before; 30 extracted roots identical and two differ only in debug ABI; all 32 LLVM bodies and final BPF executable sections match",
+  "before_plan": "/workspaces/vpointer-inputs/prepared32-before-current/export/files.json",
+  "after_plan": "/workspaces/vpointer-inputs/prepared32-after/export/files.json",
+  "raw": "results/vpointer-2026-11-02",
+  "scratch": "/workspaces/vpointer-inputs",
+  "memory_mib": 2048,
+  "compile_jobs": 2,
+  "summary": {
+    "roots": 32,
+    "before_classes": {
+      "pointer_provenance": 32
+    },
+    "after_classes": {
+      "pointer_provenance": 30,
+      "no_diagnostic": 2
+    },
+    "after_tiers": {
+      "trusted": 32
+    }
+  },
+  "whole_image_measurement": false,
+  "new_verified": 0,
+  "instruction_equality": "/workspaces/vpointer-inputs/instruction-equality.json"
+}

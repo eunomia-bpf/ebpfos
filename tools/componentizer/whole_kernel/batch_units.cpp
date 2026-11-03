@@ -566,6 +566,10 @@ int main(int argc, char **argv) {
     if (!PreserveRootInlining) {
       copy->removeFnAttr(Attribute::AlwaysInline); copy->addFnAttr(Attribute::NoInline);
     }
+    // Extraction exports a private root. Project its existing physical ABI
+    // while the cloned source scope still records its private origin; clearing
+    // that flag first hides promoted scalar inputs behind stale pointer DI.
+    component_link::normalizePrivateParameters(*copy);
     ebpfos::normalizeDebugLinkage(*copy);
     ModuleAnalysisManager analyses;
     // GlobalDCE itself needs no registered analyses.

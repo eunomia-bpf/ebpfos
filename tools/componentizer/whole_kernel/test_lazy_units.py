@@ -180,3 +180,33 @@ word data_root(word n) { return data_alias[n & 1]; }
             assert products[0] == products[1], 'global type contracts or unit bytes changed'
             assert peaks[1] < peaks[0], peaks
         print('global_types peak_kib='+str(peaks), flush=True)
+
+        # Native LTO can promote a private pointer input to a scalar without
+        # changing its arity. Exporting that root must describe the physical
+        # value before its source-private flag is cleared.
+        promoted = work/'promoted.c'
+        promoted.write_text('struct bits { unsigned value; };\n'
+            'static __attribute__((noinline)) unsigned promoted_scalar(const struct bits *p, unsigned salt) { return (p->value >> 3) ^ salt; }\n'
+            'unsigned promoted_caller(const struct bits *p, unsigned salt) { return promoted_scalar(p, salt); }\n')
+        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', promoted,
+                        '-o', work/'promoted-source.bc'], check=True)
+        subprocess.run(['opt-18', '-passes=cgscc(argpromotion),verify',
+                        work/'promoted-source.bc', '-o', work/'promoted.bc'], check=True)
+        projected = []
+        for lazy in (False, True):
+            dest = work/('promoted-'+str(lazy))
+            subprocess.run([tool, '--input', work/'promoted.bc', '--out', dest,
+                '--select-function=promoted_scalar', '--lazy-input='+str(lazy).lower()],
+                check=True, capture_output=True)
+            unit, = dest.glob('*.bc')
+            ir = subprocess.check_output(['llvm-dis-18', unit, '-o', '-'], text=True)
+            assert re.search(r'define.*@promoted_scalar\(i32', ir), ir
+            assert 'DIBasicType(name: "__ebpfos_bits32"' in ir, ir
+            assert 'ebpfos.source.value-abi' in ir
+            assert 'arg:trusted' not in ir and 'arg:nonnull' not in ir
+            subprocess.run(['opt-18', '-passes=verify', unit, '-disable-output'], check=True)
+            subprocess.run(['llvm-diff-18', work/'promoted.bc', unit,
+                            'promoted_scalar'], check=True)
+            projected.append(unit.read_bytes())
+        assert projected[0] == projected[1], 'promoted root depends on lazy input'
+        print('promoted_scalar ABI PASS', flush=True)

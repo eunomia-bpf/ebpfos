@@ -1,0 +1,33 @@
+function,before_tier,before_errno,before_class,before_instruction,before_cause,after_tier,after_errno,after_class,after_instruction,after_cause
+___p4d_free_tlb,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+___pmd_free_tlb,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+___pud_free_tlb,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+__absent_pages_in_range,trusted,-13,pointer_provenance,5,R5 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R5 invalid mem access 'scalar'
+__account_locked_vm,trusted,-13,pointer_provenance,15,R2 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,15,R2 invalid mem access 'untrusted_ptr_or_null_'
+__acpi_osi_setup_darwin,trusted,-13,pointer_provenance,7,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,7,R2 invalid mem access 'scalar'
+__acpi_pci_root_release_info,trusted,-13,pointer_provenance,9,R7 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,9,R7 invalid mem access 'untrusted_ptr_or_null_'
+__alloc_disk_node,trusted,-13,pointer_provenance,4,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,4,R1 invalid mem access 'scalar'
+__bio_add_page,trusted,-13,pointer_provenance,4,R0 invalid mem access 'scalar',trusted,-13,pointer_provenance,4,R0 invalid mem access 'scalar'
+__bio_advance,trusted,-13,pointer_provenance,33,R0 invalid mem access 'scalar',trusted,-13,pointer_provenance,33,R0 invalid mem access 'scalar'
+__bio_alloc_cache_prune,trusted,-13,pointer_provenance,6,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,6,R1 invalid mem access 'scalar'
+__bio_clone,trusted,-13,pointer_provenance,0,R1 invalid mem access 'mem_or_null',trusted,-91,no_diagnostic,,no terminating verifier diagnostic
+__bitmap_clear,trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+__bitmap_set,trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+__bitmap_shift_left,trusted,-13,pointer_provenance,15,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,15,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+__bitmap_shift_right,trusted,-13,pointer_provenance,39,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,39,R4 invalid mem access 'scalar'
+__blk_mq_alloc_map_and_rqs,trusted,-13,pointer_provenance,11,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,11,R2 invalid mem access 'scalar'
+__blk_mq_get_tag,trusted,-13,pointer_provenance,1,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,1,R3 invalid mem access 'scalar'
+__blk_mq_issue_directly,trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar'
+__blk_mq_tag_busy,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+__blkdev_issue_zeroout,trusted,-13,pointer_provenance,1,R0 invalid mem access 'scalar',trusted,-13,pointer_provenance,1,R0 invalid mem access 'scalar'
+__bpf_dynptr_size,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+__bpf_dynptr_write,trusted,-13,pointer_provenance,8,R6 invalid mem access 'scalar',trusted,-13,pointer_provenance,8,R6 invalid mem access 'scalar'
+__bpf_free_used_maps,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+__bpf_hash_map_seq_show,trusted,-13,pointer_provenance,5,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R3 invalid mem access 'scalar'
+__bpf_list_del,trusted,-13,pointer_provenance,14,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,14,R2 invalid mem access 'scalar'
+__bpf_lru_list_rotate,trusted,-13,pointer_provenance,11,R8 invalid mem access 'scalar',trusted,-13,pointer_provenance,11,R8 invalid mem access 'scalar'
+__bpf_lru_list_shrink,trusted,-13,pointer_provenance,14,R7 invalid mem access 'scalar',trusted,-13,pointer_provenance,14,R7 invalid mem access 'scalar'
+__bpf_prog_free,trusted,-13,pointer_provenance,3,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,3,R1 invalid mem access 'scalar'
+__bpf_prog_map_compatible,trusted,-13,pointer_provenance,5,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R2 invalid mem access 'scalar'
+__btf_type_int_is_regular,trusted,-13,pointer_provenance,10,R1 32-bit pointer arithmetic prohibited,trusted,-91,no_diagnostic,,no terminating verifier diagnostic
+__cleanup_nmi,trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar'
