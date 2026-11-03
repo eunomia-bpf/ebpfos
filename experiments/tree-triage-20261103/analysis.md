@@ -966,3 +966,74 @@ command is make kernel-image KERNEL_OUT=/var/tmp/tree-review062/kbuild with
 PAHOLE_BINARY=/workspaces/repro-inputs/pahole/build/pahole and make-command-line
 PAHOLE=/workspaces/repository/scripts/pahole-globals.sh; followed by make modules
 and the existing test_kernel_rule_decisions prepared-input route.
+
+
+The remaining production-source frontier is closed through seven source-only commits:
+
+- 6e01bc0c2d: retired-export-catalogs, 3 files, 284 lines, 15115 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/retired-export-catalogs.json`.
+- fc0fbda76f: retired-module-clients, 3 files, 175 lines, 7972 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/retired-module-clients.json`.
+- 95117cf731: retired-native-refresh, 3 files, 425 lines, 27003 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/retired-native-refresh.json`.
+- d056b2d0eb: retired-unit-passes, 2 files, 130 lines, 5015 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/retired-unit-passes.json`.
+- fcec74d103: unused-idiom-inventories, 3 files, 243 lines, 13442 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/unused-idiom-inventories.json`.
+- ee273491e8: unused-native-censuses, 3 files, 314 lines, 14556 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/unused-native-censuses.json`.
+- 1310890088: unused-native-diagnostics, 4 files, 186 lines, 10222 bytes; raw `results/tree-triage-20261103/deadcode-production-frontier/groups/unused-native-diagnostics.json`.
+
+These21 files total1757 lines/93325 bytes. Nine have exact TESTCUT deleted
+source-build/catalog/Python/lit callers; two named LLVM parsing-only passes lost
+the old whole_kernel/run.py build/pipeline in de120ad550. Ten other standalone
+commands have current-negative source/config/manual/canonical/lane/process closure;
+no deleted caller is invented for them. The scans distinguish actual invocations
+from dated experiment prose, command outputs listing archives, raw source grep
+results and unrelated guest CSV labels. Full/bare/dash paths, actual named pass
+selectors and untracked current source were included. The bounded known corpus
+contains205 canonical text recipes and1104 selected lane text records, not every
+possible external archive. Current code-map has no exact removed-module rows.
+
+f242c5bba0 then removes178 lines/10568 bytes from record_calls.h after its sole
+CPP caller is actually absent. Root read the full header; only anonymous helpers
+and inline bindRecordCalls exist, with no initializer/plugin/body endpoint.
+The523-header closure finds no additional unrooted multi-file SCC. Actual
+owned-heap/layout-callback bodies, fixed-writer APIs and atomic generated-family
+inputs remain. The documented loaded-export API and two actual README CLI routes
+remain; unregistered/old alone was never sufficient for removal. Current-turn
+deletion totals are147 source/header files,10197 lines,608799 bytes, combining
+the initial32-file2649-line cut,92 cold mains,21 production commands and2 orphan
+headers. No live module was renamed/moved and no design file was edited.
+
+Final test-budget collection is232 host nodes plus57 lit source files matching
+both configured suffixes (55 .test and2 .ll), total289<=300. The first rough
+commentary said287 by omitting .ll; it was corrected explicitly before this
+record. Earlier230+57=287 remains a historical observation. Final pytest collection
+passes12.65s with47 Python lit-driver ignores and289 guest nodes deselected.
+No full suite was executed; TREE's own changes add zero registered tests.
+
+The final dirty snapshot is an observation window beginning18:38:10UTC, not an
+atomic clean-tree proof. It finds141 expanded foreign parent/kernel entries,
+31 changed/new against the preceding close and21 prior paths no longer dirty.
+Every extant file is younger than24h; five AD paths have no working file and
+therefore no observable file mtime: loop_backedge_exit.h, scalar_input_layout.h,
+scalar_result_arguments.h, scalar_result_layout.h and scalar_shift_domain.h.
+Their latest committed state is TREE's b39248db9f deletion, but the index contains
+unattributed staged resurrections. Their current index owner must resolve that
+intent; TREE did not discard foreign staged contents. All other drafts remain
+with their inferred owners; no older orphan edit was identified in this window.
+Current per-path mtime/history and uncertainty are in final-tree/snapshot.json;
+only changed/new decisions were appended to the existing per-path CSV.
+
+All focused builds/guests finished before cleanup. After review records5b3332f23c
+were pushed and active-path checks found no user, TREE removed only its finished
+private062 kernel, modified-backend build and Bflags tools/cohort duplicate,
+reclaiming1351823118 bytes. Exact final kernel.config/tool versions, KVM outputs,
+source/input deltas and small proof records remain; the reused051 bpftool and
+all foreign/canonical inputs remain. The shared tree is still dirty, so no final
+clean-commit paper numbers are claimed. Next owners must publish their active
+drafts, resolve the five staged entries, and complete the approved overlapping
+REVIEW-064/BACKLOG-003 handoffs already committed in c2e91990d3.
+
+A final handoff refresh finds both source_bindings.h and section-metadata KVM
+source clean after LIVE bb86fb9528 at18:26. REVIEW-064 still has the local ordinal
+decoder and no shared anonymousTransparentPath helper; BACKLOG-003 still skips
+when SECTION_DEVICE_TABLE_SYMBOL is absent. Both paths remain within LIVE
+ownership under the24-hour rule, so the initial dirty/LINK observation is now
+historical: LIVE is asked through this commit to finish both approved fixes.
+The clean source state is not mistaken for a landed candidate.

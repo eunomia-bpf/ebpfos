@@ -86,3 +86,14 @@ nonnullclosure,all4inlineAPIs+currentrecipe+callerretirement,bde5018c27 removes1
 BACKLOG-004,existingunit+existingcontextslotKVM+maintainedbackendbuild,PASS;4KVM66.87s;47CMakebuildtargets;testnode_delta0,results/tree-triage-20261103/backlog004
 BACKLOG-001/002,productiontoolhost+existinginferenceKVM namednumeric21witnessparity,PASS;1KVM13.55s;testnode_delta0,results/tree-triage-20261103/backlog001-002
 REVIEW-062,hostcomponentversion+freshL6Core/module+existingruleKVM,PASS;6host14.19s;1KVM49.37s;reservedflagnegativeincluded;testnode_delta0,results/tree-triage-20261103/review062
+retired-export-catalogs,fresholdclean/currentcommandandrecipeclosure,6e01bc0c2d removes3files284lines15115bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/retired-export-catalogs.json
+retired-module-clients,fresholdclean/currentcommandandrecipeclosure,fc0fbda76f removes3files175lines7972bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/retired-module-clients.json
+retired-native-refresh,fresholdclean/currentcommandandrecipeclosure,95117cf731 removes3files425lines27003bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/retired-native-refresh.json
+retired-unit-passes,fresholdclean/currentcommandandrecipeclosure,d056b2d0eb removes2files130lines5015bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/retired-unit-passes.json
+unused-idiom-inventories,fresholdclean/currentcommandandrecipeclosure,fcec74d103 removes3files243lines13442bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/unused-idiom-inventories.json
+unused-native-censuses,fresholdclean/currentcommandandrecipeclosure,ee273491e8 removes3files314lines14556bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/unused-native-censuses.json
+unused-native-diagnostics,fresholdclean/currentcommandandrecipeclosure,1310890088 removes4files186lines10222bytes;testdelta0,results/tree-triage-20261103/deadcode-production-frontier/groups/unused-native-diagnostics.json
+recordcallheaderclosure,soleCPPcut+API+523headergraph,f242c5bba0 removes178lines10568bytes;body/prototype/generationboundariesheld,results/tree-triage-20261103/deadcode-record-calls
+finaltestbudget,pytestcollectonly+allconfiguredlitsuffixes,232host+57lit=289<=300;47Pythondriverignores;pytest12.65s;correctsinitialrough287(.ll2omitted),results/tree-triage-20261103/final-collection
+finalsharedtree,perpathmtime+history refreshed;observationwindow,141foreignexpandedentries;31changednew;21priornolonger;0knownold;5ADunknownmtimepreserved,results/tree-triage-20261103/final-tree/snapshot.json
+finishedoutputcleanup,ownedpaths/noactiveprocess;records5b333alreadyremote,1351823118bytesreclaimed;rawconfigs/KVM/proofs/reusedinputsretained,results/tree-triage-20261103/cleanup-current.json
