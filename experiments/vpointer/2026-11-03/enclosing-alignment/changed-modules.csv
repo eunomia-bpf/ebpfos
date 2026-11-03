@@ -1,0 +1,21 @@
+function,before_class,after_class,before_cause,after_cause
+evtsel_ext_is_visible,memory_bounds,no_diagnostic,access beyond struct kobject at off 120 size 8,no terminating verifier diagnostic
+htab_map_check_btf,native_call_contract,native_call_contract,native function __kmalloc_cache_noprof requires a complete memory contract,native function __kmalloc_cache_noprof requires a complete memory contract
+is_visible,memory_bounds,btf_metadata,access beyond struct attribute at off 40 size 8,callx requires a non-NULL trusted BTF function pointer
+platform_remove,pointer_provenance,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'untrusted_ptr_or_null_'
+platform_shutdown,pointer_provenance,memory_bounds,R2 invalid mem access 'scalar',R2 is ptr_device_driver invalid negative access: off=-24
+rht_deferred_irq_work,native_call_contract,native_call_contract,native function queue_work_on requires a complete memory contract,native function queue_work_on requires a complete memory contract
+serial_base_ctrl_release,pointer_provenance,btf_metadata,R1 invalid mem access 'scalar',callx requires a non-NULL trusted BTF function pointer
+serial_base_port_release,pointer_provenance,btf_metadata,R1 invalid mem access 'scalar',callx requires a non-NULL trusted BTF function pointer
+show_vfsmnt,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',R7 invalid mem access 'untrusted_ptr_or_null_'
+show_vfsstat,pointer_provenance,pointer_provenance,R7 invalid mem access 'scalar',R7 invalid mem access 'untrusted_ptr_or_null_'
+transport_configure,pointer_provenance,pointer_provenance,R4 invalid mem access 'scalar',R4 invalid mem access 'untrusted_ptr_or_null_'
+transport_remove_classdev,pointer_provenance,pointer_provenance,R8 invalid mem access 'scalar',R8 invalid mem access 'untrusted_ptr_or_null_'
+transport_setup_classdev,pointer_provenance,pointer_provenance,R4 invalid mem access 'scalar',R4 invalid mem access 'untrusted_ptr_or_null_'
+virtio_dev_shutdown,pointer_provenance,memory_bounds,R1 invalid mem access 'scalar',access beyond struct device_driver at off 264 size 8
+__pnp_bus_suspend,pointer_provenance,btf_metadata,R7 invalid mem access 'mem_or_null',callx requires a non-NULL trusted BTF function pointer
+arena_free_irq,native_call_contract,native_call_contract,native function queue_work_on requires a complete memory contract,native function queue_work_on requires a complete memory contract
+array_map_free_internal_structs,pointer_provenance,native_call_contract,R1 invalid mem access 'scalar',native function bpf_map_free_internal_structs requires a complete memory contract
+auxiliary_bus_probe,pointer_provenance,pointer_provenance,R1 invalid mem access 'scalar',R1 invalid mem access 'untrusted_ptr_or_null_'
+auxiliary_bus_remove,pointer_provenance,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'untrusted_ptr_or_null_'
+auxiliary_bus_shutdown,pointer_provenance,memory_bounds,R2 invalid mem access 'scalar',R2 is ptr_device_driver invalid negative access: off=-32

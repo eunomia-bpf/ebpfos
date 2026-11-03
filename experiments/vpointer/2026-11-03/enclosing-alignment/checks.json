@@ -1,0 +1,25 @@
+{
+  "host_tests": {
+    "command": "PYTHONPATH=tools/componentizer python3 -m pytest tools/componentizer/native_set/test_native_memory_contracts.py -q",
+    "passed": 2,
+    "seconds": 145.98,
+    "log": "/workspaces/vpointer-inputs/enclosing-alignment/unit-final.log"
+  },
+  "production_build": {
+    "command": "tests.toolchain.build('btf_type_pass.cpp',plugin=True)",
+    "passed": true,
+    "log": "/workspaces/vpointer-inputs/enclosing-alignment/production-build.log",
+    "binary_before_container_replacement": "/var/tmp/vpointer-ir-fragment-tools/content/btf_type_pass/19ade7f3fe6094a74f1188abcc27017707779615d211cc5afce1b158681c103d/btf_type_pass.so"
+  },
+  "load_test": {
+    "roots": 3471,
+    "batches": 55,
+    "kernel": "/workspaces/vpointer-inputs/encoded-source/kernel/arch/x86/boot/bzImage",
+    "passed": true,
+    "log": "/workspaces/vpointer-inputs/enclosing-alignment/export-class.log"
+  },
+  "source_instructions_equal": 3471,
+  "bpf_executable_sections_equal": 3471,
+  "normal_path_instructions_added": 0,
+  "container_recovery": "Replacement Workspace pod started 2026-11-03T21:26:44Z on will. All preparation and replay receipts were complete on retained volume. No restart or runtime mutation performed by this lane."
+}

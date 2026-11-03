@@ -55,6 +55,7 @@ inline bool hasContainerArgumentContracts(const BTF &image) {
   }
   return true;
 }
+inline llvm::DIType *containerArgumentSource(llvm::Argument &argument);
 // A source view describes an argument's required enclosing object. It supplies
 // no allocation or trust: the emitted global contract checks both at every call.
 inline unsigned markContainerArguments(llvm::Module &module) {
@@ -66,7 +67,14 @@ inline unsigned markContainerArguments(llvm::Module &module) {
     SmallVector<Metadata *,4> entries;bool required=false;
     for(Argument &argument:function.args()) {
       auto *source=scalarArgumentSource(argument);
-      auto view=sourceEnclosingWriterView(argument,source);
+      // A prior compiler role can hide the original member declaration.
+      // Recover that saved source only for inferred roles; explicit source
+      // protocols must never become a stronger enclosing-object contract.
+      auto attributes=function.getAttributes();unsigned index=argument.getArgNo();
+      if(!source && (attributes.hasParamAttr(index,"ebpfos.inferred.memory.contract") ||
+          attributes.hasParamAttr(index,"ebpfos.inferred.read.object")))
+        source=containerArgumentSource(argument);
+      auto view=sourceEnclosingWriterView(argument,source,true);
       if(!view || view->memberOffset>INT32_MAX || view->record->getSizeInBits()/8>INT32_MAX)continue;
       // A closed ordinary reader checks each load without claiming the
       // enclosing allocation's native identity. Keep that existing ABI;
@@ -142,7 +150,9 @@ inline std::optional<ContainerArgument> containerArgument(llvm::Argument &argume
 }
 inline unsigned containerObject(ImageTypes &types,ContainerArgument view) {
   unsigned id=types.one(BTF_KIND_STRUCT,view.record->getName(),view.record->getSizeInBits());
-  return id && objectParameterLayout(types,id,view.record) ? id : 0;
+  if(!id || types.declarationTags.count(id) || !objectParameterLayout(types,id,view.record))return 0;
+  unsigned native=types.abiAlignment(id),source=ImageTypes::sourceAlignment(view.record);
+  return native!=~0u && source!=~0u && (!native || !source || native==source) ? id : 0;
 }
 // Keep the physical address equal to the original member pointer. The enclosing
 // pointee plus arg:offset describes its verifier state; no cast or rebasing code

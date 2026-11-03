@@ -380,3 +380,49 @@ int main(void){return 0;}
         run('llvm-objcopy-18','--update-section=.BTF='+str(tagged),encoded_image,image)
         rows=json.loads(run(binder,encoded_ir,image,tmp_path/('encoded-tag-'+where+'.bc')))
         assert not any(r.get('symbol')=='ordinary'and r.get('status')=='typed kernel symbol'for r in rows),rows
+
+    # Enclosing-object layout retains known ABI alignment and exact offsets.
+    containers=build('idioms/test_container_vocabulary.cpp')
+    container_c=tmp_path/'containers.c'
+    container_c.write_text('''struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) source_split { int unused; unsigned long value; };
+struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) source_container { unsigned long head; struct source_split member; unsigned long tail; };
+unsigned long enclosing_read(struct source_split *p) { struct source_container *whole=(void *)((char *)p-8);return whole->tail; }
+''')
+    container_ir=tmp_path/'containers.ll'
+    run('clang-18','-O2','-g','-S','-emit-llvm',container_c,'-o',container_ir)
+    output=tmp_path/'containers.bc'
+    assert run(containers,tmp_path/'definition-image',container_ir,output).strip()=='1 1'
+    run('llvm-diff-18',container_ir,output,'enclosing_read')
+    decoded=run('llvm-dis-18',output,'-o','-')
+    assert 'arg:offset:8'in decoded and 'arg:trusted'in decoded
+    for mode in ['source-definitions-offset','source-definitions-container-align','source-definitions-container-contract']:
+        vocabulary=tmp_path/(mode+'-container.btf')
+        run(reader,'vocabulary',stripped,mode,vocabulary)
+        assert run(containers,vocabulary,container_ir,tmp_path/(mode+'-container.bc')).strip()=='1 0'
+    unknown=tmp_path/'containers-unknown.c'
+    unknown.write_text(container_c.read_text().replace('btf_decl_tag("bpf:abi-align:8"))) source_container',
+        'btf_decl_tag("bpf:abi-align:8"), btf_decl_tag("unknown-view"))) source_container'))
+    unknown_ir=unknown.with_suffix('.ll')
+    run('clang-18','-O2','-g','-S','-emit-llvm',unknown,'-o',unknown_ir)
+    assert run(containers,tmp_path/'definition-image',unknown_ir,tmp_path/'containers-unknown.bc').strip()=='1 0'
+    # An explicit source protocol cannot be replaced by an enclosing contract.
+    tagged=tmp_path/'containers-protocol.c'
+    tagged.write_text(container_c.read_text().replace('source_split *p)',
+        'source_split *p __attribute__((btf_decl_tag("arg:untrusted"))))'))
+    tagged_ir=tagged.with_suffix('.ll')
+    run('clang-18','-O2','-g','-S','-emit-llvm',tagged,'-o',tagged_ir)
+    assert run(containers,tmp_path/'definition-image',tagged_ir,tmp_path/'containers-protocol.bc').strip()=='1 0'
+    # A compiler-inferred role can hide the retained original signature.
+    text=tagged_ir.read_text()
+    metadata=dict(re.findall(r'^!(\d+) = (.+)$',text,re.M))
+    scope=re.search(r'^define .*?@enclosing_read[^\n]*!dbg !(\d+)',text,re.M)
+    signature=re.search(r'type: !(\d+)',metadata[scope[1]])[1]
+    saved=max(map(int,metadata))+1
+    text=re.sub(r'(^define .*?@enclosing_read\(ptr )',
+        r'\1"ebpfos.inferred.memory.contract" ',text,count=1,flags=re.M)
+    text=re.sub(r'(^define .*?@enclosing_read[^\n]*)( \{)$',
+        lambda m:m[1]+' !ebpfos.source.value-abi !'+str(saved)+m[2],text,count=1,flags=re.M)
+    text+='!'+str(saved)+' = !{!'+signature+'}\n'
+    inferred=tmp_path/'containers-inferred.ll';inferred.write_text(text)
+    assert run(containers,tmp_path/'definition-image',inferred,tmp_path/'containers-inferred.bc').strip()=='1 1'
+    run('llvm-diff-18',inferred,tmp_path/'containers-inferred.bc','enclosing_read')

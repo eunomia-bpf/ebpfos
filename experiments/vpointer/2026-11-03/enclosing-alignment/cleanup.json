@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-11-03T21:30:27.115679+00:00",
+  "allocated_bytes_reclaimed": 32104448,
+  "earlier_this_step": 30547968,
+  "last_removed": [
+    "/workspaces/vpointer-inputs/enclosing-alignment/unit"
+  ],
+  "last_reclaimed": 1556480,
+  "scope": "own superseded trial outputs only; current replay inputs and final test output retained"
+}

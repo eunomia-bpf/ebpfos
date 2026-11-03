@@ -48,13 +48,20 @@ int main(int argc,char **argv) {
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
     btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0,storageRecord=0;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
-    if(mode=="source-definitions" || mode=="source-definitions-offset" || mode=="source-definitions-contract") {
+    if(StringRef(mode).starts_with("source-definitions")) {
       btf__add_int(image,"_Bool",1,BTF_INT_BOOL);
       unsigned word=btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
       unsigned parent=btf__add_struct(image,"source_split",16);
       btf__add_field(image,"unused",1,0,0);
       btf__add_field(image,"value",word,mode=="source-definitions-offset"?32:64,0);
       if(mode=="source-definitions-contract")btf__add_decl_tag(image,"unknown-storage-contract",parent,-1);
+      unsigned container=btf__add_struct(image,"source_container",32);
+      btf__add_field(image,"head",word,0,0);btf__add_field(image,"member",parent,64,0);
+      btf__add_field(image,"tail",word,192,0);
+      btf__add_decl_tag(image,mode=="source-definitions-container-align"?"bpf:abi-align:16":"bpf:abi-align:8",container,-1);
+      if(mode=="source-definitions-container-contract")btf__add_decl_tag(image,"unknown-container-contract",container,-1);
+      btf__add_struct(image,"bpf_subprog_arg_info",8);
+      btf__add_field(image,"has_btf_offset",1,0,0);btf__add_field(image,"btf_offset",1,32,0);
     }
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
