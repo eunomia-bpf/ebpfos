@@ -112,7 +112,11 @@
     "phase": "full provider composition",
     "pid": 280048,
     "owner_record": "results/rung3-filesystems/full-source/full-composition-owner.json",
-    "memory_before_launch": "results/rung3-filesystems/full-source/full-composition-memory.txt"
+    "memory_before_launch": "results/rung3-filesystems/full-source/full-composition-memory.txt",
+    "last_blocking_check": "results/rung3-filesystems/full-source/full-composition-blocking-check.json",
+    "last_checked_utc": "2026-11-03T06:47:26.545651+00:00",
+    "verdict_at_check": "pending after full1800s; original sole full composition preserved",
+    "resource_observation": "results/rung3-filesystems/full-source/full-composition-resource-observation.json"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json"
