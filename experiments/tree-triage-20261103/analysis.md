@@ -222,3 +222,29 @@ and fixture outputs are private scratch, not new retained runtime configuration.
 Concurrent CODEGEN JIT draft bytes are recorded. This focused result does not
 establish a clean-commit final measurement or validate AUTOBIND=y's old cache
 assertion; final numbers still require owner commits and the measurement lane.
+
+## REVIEW-058 completed with the same real fixture
+
+Kernel d10a192db409545cc726e7ea699cfe5cc8f68d6d is pushed before this pin.
+ebpfos_module_symbol owns one module kallsyms walk; the existing function
+entry reuses it with the same GLOBAL/WEAK, defined FUNC and resident MOD_TEXT
+rules. Storage reuses it with the same OBJECT/minimum-size rule, then the
+existing operations_storage_range alone owns its resident data bounds. The
+change is 10 additions/21 deletions, confined to the original two modules.
+
+The complete existing L6 KVM passed again: 1 passed in30.71s; raw
+results/tree-triage-20261103/review-058/kvm/. Fresh module BTF identifies Native
+canaries as ELF GLOBAL HIDDEN FUNC and l6_original as LOCAL OBJECT16B.
+The current controller loads both canaries with the module BTF FD and creates
+the operations map with that FD and l6_original VAR. These execute both
+function and named storage lookup paths, plus all existing rule/task/syscall,
+lifetime and rollback controls. No new fixture, test or assertion change.
+Weak-function and duplicate-name negatives were not newly executed; their
+predicates are preserved by direct code review.
+
+Memory was checked before object and global build phases. One interrupted
+SSH wait was recovered only after checking actual source, cache and process
+state; it caused no duplicate build. A diagnostic shell initially matched
+its own process pattern, which was corrected before any restart. No OOM was
+attributed from that transport failure. The same AUTOBIND=n scope and
+concurrent CODEGEN draft limits apply; this is not final clean-commit coverage.
