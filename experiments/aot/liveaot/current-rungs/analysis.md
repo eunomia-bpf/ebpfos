@@ -84,3 +84,32 @@ was reset, reverted or rewritten; the following LIVE commit records the
 actual ownership and qualification forward-only. I exposed my staged work
 by using the main shared index during the retry; the existing private-index
 commit_selected helper is used for subsequent changes.
+
+
+## Packing performance and continuation
+
+A real completed 20,916,112-byte input object took 0.64 seconds to read,
+0.049 seconds to decode frames and 14.29 seconds to compress with gzip's
+standard level. The current three largest completed objects supplied six
+paired timings (two repetitions per object). Default compression took
+65.31 seconds in total; level 1 took 4.85 seconds (13.47 times
+faster), with 13.14% more packed bytes. Every result decompressed
+byte-for-byte to its original ELF; `compression.csv` retains the full pairs.
+These are actual producer-input diagnostics, not an end-to-end throughput or
+coverage claim. They justify level 1 in the one shared packing implementation.
+
+The same implementation now reuses a completed packed object only when a
+streaming comparison restores every original byte, including end-of-file.
+Partial or stale staging is regenerated from the original input, with no hash
+or refusal of the program. The existing success KVM case covers reuse without
+rewriting, deliberately truncated staging followed by recovery, normal/trusted
+loading, publication and rollback; it passes in 6.38 seconds. A temporary
+Python list-refactor syntax error was corrected before any guest started; its
+collector failure is retained in the raw syntax log.
+
+The default-level owner was stopped with SIGINT after this qualification and
+A/B, preserving its completed objects in place. The same complete current
+rung-2 producer is continuing under the qualified packer; no competing writer
+or selected subset was started. Its final packed size and any real full-image
+transaction remain pending at this checkpoint. Canonical input objects remain
+tied to Native42/AOT45 and cannot qualify a different scoped kernel variant.

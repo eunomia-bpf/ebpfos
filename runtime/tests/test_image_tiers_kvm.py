@@ -39,13 +39,22 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     bundle = tmp_path/'image'
     bundle.mkdir()
     (bundle/'native.json').write_text(json.dumps([dict(members=['native_only'], reason='not lowerable')]))
-    prepare([dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
+    entries = ([dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
                   tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')] +
             [dict(object=str(obj), program='load_init', target='entry_version_a1', tier='auto',
-                  source_sections=['.init.text'], members=['retired_init'])], bundle,
-            pack_objects=outcome != 'failed-publication')
+                  source_sections=['.init.text'], members=['retired_init'])])
+    prepare(entries, bundle, pack_objects=outcome != 'failed-publication')
     if outcome != 'failed-publication':
-        assert gzip.decompress((bundle/'object-0.o.gz').read_bytes()) == obj.read_bytes()
+        packed = bundle/'object-0.o.gz'
+        assert gzip.decompress(packed.read_bytes()) == obj.read_bytes()
+        if outcome == 'success':
+            previous = packed.stat().st_mtime_ns
+            prepare(entries, bundle, pack_objects=True)
+            assert packed.stat().st_mtime_ns == previous
+            with packed.open('r+b') as stream:
+                stream.truncate(packed.stat().st_size//2)
+            prepare(entries, bundle, pack_objects=True)
+            assert gzip.decompress(packed.read_bytes()) == obj.read_bytes()
     if outcome == 'failed-publication':
         # Programs still reach the verifier/JIT. The ordinary kernel entry
         # transaction then diagnoses this actual incompatible target ABI.

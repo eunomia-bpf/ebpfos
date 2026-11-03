@@ -8,3 +8,5 @@ aot45-first-host,canonical AOT45 full producer,interrupted,358.77,aot45.log,Own 
 aot45-block-queued,canonical AOT45 full producer,cancelled_before_start,,aot45-block.log,Queued owner had no children; cancelled because raw object payload totals 21336663984 bytes and block tar still extracts into guest RAM.,
 packed-tiers-native2,Native2 fixture diagnostic,invalid_inputs,46.28,packed-tiers.log,Module BTF unavailable; -2 occurs before loading. Separate from packed loader qualification.,
 packed-tiers-qualified,matched historical native image and module,pass,37.34,packed-tiers-qualified.log,Three existing KVM outcomes pass; gzip success/workload failure and raw ABI publication failure; init reason retains actual loaded program.,651363522f2d93cc05faa5c49db4174ce198b2cd
+packed-resume-syntax,host collection,corrected_collection_error,0.41,packed-resume-syntax.log,Own temporary Python list syntax error; fixed before any guest started.,
+packed-resume-qualified,matched historical native image and module,pass,6.38,packed-resume-qualified.log,"Level1 gzip, byte-matched reuse and truncated-input recovery; verifier/trusted load, publication and rollback.",

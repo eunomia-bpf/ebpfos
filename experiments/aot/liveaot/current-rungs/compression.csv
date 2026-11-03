@@ -1,0 +1,13 @@
+index,source,repeat,compression,input_bytes,packed_bytes,seconds,restores_original
+1153,/workspaces/rung2-inputs/build/prepared/0_11034/program.o,0,default,20916112,5475987,14.067963331006467,True
+1153,/workspaces/rung2-inputs/build/prepared/0_11034/program.o,0,level1,20916112,6182562,2.6982283731922507,True
+1153,/workspaces/rung2-inputs/build/prepared/0_11034/program.o,1,default,20916112,5475987,9.13884063065052,True
+1153,/workspaces/rung2-inputs/build/prepared/0_11034/program.o,1,level1,20916112,6182562,0.44164878129959106,True
+1197,/workspaces/rung2-inputs/build/prepared/0_11074/program.o,0,default,20421704,5301392,11.312017387710512,True
+1197,/workspaces/rung2-inputs/build/prepared/0_11074/program.o,0,level1,20421704,6009247,0.23647090420126915,True
+1197,/workspaces/rung2-inputs/build/prepared/0_11074/program.o,1,default,20421704,5301392,11.61101387348026,True
+1197,/workspaces/rung2-inputs/build/prepared/0_11074/program.o,1,level1,20421704,6009247,0.262096312828362,True
+1121,/workspaces/rung2-inputs/build/prepared/0_11005/program.o,0,default,16455080,4283768,11.666318663395941,True
+1121,/workspaces/rung2-inputs/build/prepared/0_11005/program.o,0,level1,16455080,4847799,0.3557061133906245,True
+1121,/workspaces/rung2-inputs/build/prepared/0_11005/program.o,1,default,16455080,4283768,7.5097130835056305,True
+1121,/workspaces/rung2-inputs/build/prepared/0_11005/program.o,1,level1,16455080,4847799,0.8554564770311117,True

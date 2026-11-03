@@ -31,7 +31,11 @@ holders of a changed member use the default strict transaction. The shared
 
 For whole-source runtime inputs, `python3 -m runtime.link.image ENTRIES.json
 --out image --pack-objects` retains every object as gzip in the same plan.
-The loader reads ordinary and packed objects through the same libbpf path,
+Packing uses gzip level 1 after the real-input A/B in
+`experiments/aot/liveaot/current-rungs/compression.csv`. An unchanged packed
+object is reused by comparing its decompressed stream with the current source;
+partial or stale output is rebuilt. The loader reads ordinary and packed
+objects through the same libbpf path,
 opening the original ELF bytes in memory. It retains that buffer across normal
 verification and trusted retries, then releases it after closing the object
 and retaining its program descriptors. AOT exporter inputs remain ordinary
