@@ -99,5 +99,6 @@
     "last_blocking_check": "results/rung3-filesystems/full-source/source-recovery-check.json",
     "last_checked_utc": "2026-11-03T03:36:55.299618+00:00",
     "verdict_at_check": "pending after requested1800s; actual units extractor active"
-  }
+  },
+  "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json"
 }
