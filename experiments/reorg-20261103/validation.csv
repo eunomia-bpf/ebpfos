@@ -17,3 +17,4 @@ componentizer_build_checks,0,,,,shell syntax plus driver registry plus clang LLV
 source_identity_followup,0,244,533,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Rechecked clean header against foreign-only migration includes; retained paths and corrected move-blocker evidence; no source edits.
 disk_handoff,3,,,,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Shared minimal_components.h LLVM18 Array erase compile error; no REORG source edits.
 disk_retirement,0,228,517,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Six unused old output archives removed; current consumers and live lane inputs retained.
+disk_free_target,1,,,,python3 statvfs target assertion,available_bytes=72200916992; target_bytes=100000000000; owner reclamation still required.

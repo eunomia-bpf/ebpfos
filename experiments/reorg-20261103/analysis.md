@@ -206,3 +206,11 @@ The follow-up collection passes (244 selected, 533 total, 289 deselected).
 The BTF pass draft has also landed; its retained root path is now classified
 as a compiler/image dependency rather than foreign work. No large build or
 KVM job was started, and all REORG checks have ended.
+
+## Disk-pressure priority
+
+The separate disk-recovery question, bounded size scans, process/reference
+checks, per-file removal reasons and final target status are in
+[disk-20261103.md](disk-20261103.md), with the small
+[removal ledger](disk-20261103.csv). That record owns the disk outcome;
+organization work does not override its retained-input and owner boundaries.
