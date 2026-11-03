@@ -54,10 +54,24 @@ inline json::Object interface(Function &function) {
       active.clear();reader.overlapTypes(type,"",details,active,false,false);
     }
   }
-  std::string attributes;raw_string_ostream out(attributes);function.getAttributes().print(out);
+  // Body inference is checked by the dependence/effect graph below. It is
+  // not a caller ABI: changing a body from readonly to pure must not fail
+  // solely because LLVM inferred memory(none), willreturn or nocapture.
+  // Keep ABI/precondition attributes (including argument noundef, noalias, alignment,
+  // byval and pointer contracts) and all source/context annotations exact.
+  auto abi=function.getAttributes();auto &context=function.getContext();
+  for(auto kind:{Attribute::NoFree,Attribute::NoRecurse,Attribute::NoSync,
+                 Attribute::MustProgress,Attribute::WillReturn,Attribute::Memory})
+    abi=abi.removeFnAttribute(context,kind);
+  for(unsigned i=0;i<function.arg_size();++i)
+    for(auto kind:{Attribute::NoCapture,Attribute::ReadNone,Attribute::ReadOnly,Attribute::WriteOnly})
+      abi=abi.removeParamAttribute(context,i,kind);
+  // A stronger defined-result guarantee changes no caller precondition.
+  abi=abi.removeRetAttribute(context,Attribute::NoUndef);
+  std::string attributes;raw_string_ostream out(attributes);abi.print(out);
   json::Object extras{{"linkage",unsigned(function.getLinkage())},{"visibility",unsigned(function.getVisibility())},
     {"section",function.getSection()},{"alignment",function.getAlign().valueOrOne().value()},
-    {"unnamed_address",unsigned(function.getUnnamedAddr())},{"dso_local",function.isDSOLocal()}};
+    {"dso_local",function.isDSOLocal()}};
   if(function.hasPersonalityFn())extras["personality"]=source::codeConstant(function.getPersonalityFn());
   if(function.hasPrefixData())extras["prefix"]=source::codeConstant(function.getPrefixData());
   if(function.hasPrologueData())extras["prologue"]=source::codeConstant(function.getPrologueData());
@@ -135,6 +149,7 @@ struct Graph {
       if(control)controls[to].insert(found->second);
     };
     PostDominatorTree post(function);
+    source::Reader assemblyReader(*function.getParent(),{function.getName().str(),true,false,{},{},{},{}});
     for(unsigned i=0;i<nodes.size();++i) {
       auto &instruction=*nodes[i];
       for(auto &operand:instruction.operands())if(auto *input=dyn_cast<Instruction>(operand.get()))add(input,i);
@@ -144,6 +159,19 @@ struct Graph {
       if(auto *call=dyn_cast<CallBase>(&instruction)) {
         auto *target=call->getCalledFunction();
         effect|=!target || !target->isIntrinsic() || call->mayHaveSideEffects() || call->mayReadOrWriteMemory();
+        // A decoded single MOV load has the same shared effect as an ordinary
+        // nonvolatile source read. Retain its data dependencies, but not a
+        // protocol effect solely because Linux spelled this read in asm.
+        // Unknown instructions, CPU-state operations, ordering and writes
+        // never qualify. Decoding the complete MOV also establishes termination;
+        // LLVM mayHaveSideEffects alone conservatively lacks willreturn for asm. The MC decoder and source binding are shared.
+        if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+           assembly && !assembly->hasSideEffects() && !call->mayReadOrWriteMemory()) {
+          auto &mutableCall=*const_cast<CallBase *>(call);
+          auto *decoded=assemblyReader.decodedAssembly(mutableCall);
+          if(decoded && decoded->pointerRead && !decoded->writes && !decoded->unknownWrites &&
+             !decoded->requiresNoRedZone && ebpfos::assemblyPointerReadAddress(mutableCall,*decoded))effect=false;
+        }
       }
       if(auto *returned=dyn_cast<ReturnInst>(&instruction))if(auto *value=returned->getReturnValue())
         {SmallPtrSet<const Value *,32> seen;effect|=escaped || !value->getType()->isIntegerTy() || undefined(value,seen);}

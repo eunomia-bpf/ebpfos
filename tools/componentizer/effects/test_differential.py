@@ -122,9 +122,9 @@ def main():
  def run(label,argv,data=None):
   argv=list(map(str,argv));p=subprocess.run(argv,input=data,capture_output=True,text=True)
   commands.append(dict(label=label,argv=argv,rc=p.returncode,stdout=p.stdout,stderr=p.stderr));(out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));p.check_returncode();return p.stdout
- def model(name,source):
+ def model(name,source,optimized=False):
   work=out/name;work.mkdir(exist_ok=True);(work/'source.c').write_text(source)
-  run(name+'-compile',['clang-18','-O1','-g','-fno-discard-value-names','-Xclang','-disable-llvm-passes','-emit-llvm','-c',work/'source.c','-o',work/'frontend.bc'])
+  run(name+'-compile',['clang-18','-O1','-g','-fno-discard-value-names',*([] if optimized else ['-Xclang','-disable-llvm-passes']),'-emit-llvm','-c',work/'source.c','-o',work/'frontend.bc'])
   run(name+'-promote',['opt-18','-passes=function(sroa,mem2reg,simplifycfg),inferattrs',work/'frontend.bc','-o',work/'source.bc'])
   if name.startswith('extern-inline-'):
    definition=run(name+'-linkage',['llvm-dis-18',work/'source.bc','-o','-'])
@@ -224,6 +224,24 @@ def main():
                    before_allowed=''if before is None else int(before['allowed']),before_checkable=''if before is None else int(before['checkable'])))
   with(out/'controls.csv').open('w')as f:
    writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n');writer.writeheader();writer.writerows(rows)
+ asm_read='void *slot __attribute__((section(".data..percpu.test"))); int entry(void){unsigned long p;asm("movq %%gs:%a1,%0":"=r"(p):"i"(&slot));return p&7;}\n'
+ for label,source,expected in [('decoded-load',asm_read,True),('volatile-load',asm_read.replace('asm(', 'asm volatile('),False)]:
+  before=model(label+'-old',source,True)
+  after=model(label+'-new','int entry(void){return 7;}\n'+'void *slot __attribute__((section(".data..percpu.test")));\n',True)
+  payload=json.dumps(dict(old=before,new=after));actual=json.loads(run(label+'-checker',[args.checker],payload));host=json.loads(run(label+'-host',[args.host],payload))
+  assert actual['allowed']==host['allowed']==expected,(label,actual,host)
+  rows.append(dict(case=label,allowed=int(expected),checkable=int(actual['checkable']),reason=actual['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
+ # Recompilation changes inferred memory/capture/termination guarantees.
+ # The effect graph still rejects a new store; caller ABI stays exact.
+ optimized='struct state {unsigned value;}; int entry(struct state *p){return p->value;}\n'
+ before=model('optimized-read',optimized,True)
+ for label,source,expected in [('optimized-pure',optimized.replace('p->value','7'),True),
+     ('optimized-write',optimized.replace('return p->value;','p->value=7;return 7;'),False),
+     ('optimized-noalias',optimized.replace('state *p','state *restrict p'),False)]:
+  after=model(label,source,True);payload=json.dumps(dict(old=before,new=after))
+  actual=json.loads(run(label+'-checker',[args.checker],payload));host=json.loads(run(label+'-host',[args.host],payload))
+  assert actual['allowed']==host['allowed']==expected,(label,actual,host)
+  rows.append(dict(case=label,allowed=int(expected),checkable=int(actual['checkable']),reason=actual['reason'],affected_old='',affected_new='',passed=1,kvm_runs=0))
  # Every actual resident participates; checking only the global original
  # would wrongly allow a widening relative to the narrower resident.
  base=reports['base'];narrow=json.loads((out/'narrow/model.json').read_text())
