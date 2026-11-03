@@ -1,0 +1,16 @@
+{
+  "item": "W6 entry reservations",
+  "scope": "Focused entry-link fixtures; MEASURE owns whole-image evaluation.",
+  "build": "/workspaces/wk-inputs/w6",
+  "native_control_image": "/workspaces/v-inputs/l1/bzImage",
+  "kernel_source": "/workspaces/wk-inputs/w6/kernel-input",
+  "kernel_config": "/workspaces/v-inputs/l1/kernel.config",
+  "units": "Clang/LLVM 18 function entry reservations, ELF registration, native/JIT NOP restoration",
+  "raw": "results/w6/entries",
+  "unit_command": "python3 -m pytest --confcutdir=tools/aot -q tools/aot/test_entries.py tools/aot/test_entry_instruction_formats.py tools/aot/test_function_sections.py tools/aot/test_link.py",
+  "kvm_command": "AOT_ENTRY_BUILD=/workspaces/wk-inputs/w6 AOT_ENTRY_SOURCE=/workspaces/wk-inputs/w6/kernel-input AOT_ENTRY_CONTROLS=/workspaces/v-inputs/l1/reserved python3 -m pytest --guest --kernel-image=/workspaces/wk-inputs/w6/arch/x86/boot/bzImage --guest-results=results/w6/entries/jit-syscall-kvm -q runtime/tests/test_entry_reservations_kvm.py",
+  "status": "focused_checks_passed_full_test_pending",
+  "source_capture": "results/w6/entries/source-capture.json",
+  "compiler": "Ubuntu clang/LLVM/LLD 18.1.3",
+  "make_test": "results/w6/entries/make-test-final.log"
+}

@@ -1,0 +1,24 @@
+control,scope,verdict,raw
+native_module_release,KVM module load,failed: build release suffix differed,results/w6/entries/kvm
+late_metadata,KVM native entry transaction,failed: registration after objtool sealing,results/w6/entries/kvm-release
+native_automatic_reservations,KVM native entry transaction,pass,results/w6/entries/kvm-pre-objtool
+metadata_and_instruction_formats,focused host tests,pass,results/w6/entries/unit-current.log
+pre_symbol_padding,focused host test,pass,results/w6/entries/prefix.log
+canonical_format_test_setup,focused host tests,failed: compared string table rather than code; corrected,results/w6/entries/unit-formats.log
+current_producer_and_formats,focused host tests,pass,results/w6/entries/unit-final.log
+aot_link_registration,focused host tests,pass,results/w6/entries/link-registration.log
+shared_source_kernel_build,host native kernel build,failed: SIGBUS in source checksum reader,results/w6/entries/kernel-build.log
+linux_rodata_orphan,focused linker test,failed: unplaced reservation section under strict orphan handling,results/w6/entries/rodata-strict-before.log
+linux_rodata_and_entries,focused host tests,pass,results/w6/entries/rodata-and-entry-controls.log
+immutable_kernel,host native kernel build,pass,results/w6/entries/kernel-rodata-build.log
+native_current_reservations,KVM native entry transactions,pass,results/w6/entries/native-current-kvm
+socket_fixture_type,KVM export setup,failed: socket-filter type unavailable with CONFIG_NET disabled,results/w6/entries/jit-kvm
+jit_current_reservations,KVM verifier/JIT export and live transactions,pass,results/w6/entries/jit-syscall-kvm
+repository_checks_attempt,make test,failed: source JSON and layout-plan controls,results/w6/entries/make-test-final.log
+settled_source_controls,focused host tests,pass,results/w6/entries/source-gate-controls.log
+large_elf_section_indices,focused host tests,pass,results/w6/entries/large-section-controls.log
+builtin_weak_lto_setup,focused host tests,failed: host PIE generated a GOT orphan in the kernel-layout fixture,results/w6/entries/builtin-and-large-elf-controls.log
+builtin_weak_lto_and_large_indices,focused host tests,pass with kernel no-PIE flags,results/w6/entries/builtin-kernel-flags-controls.log
+repository_checks_retry,make test,failed: a private-layout expectation changed during the run,results/w6/entries/make-test-delivery.log
+current_private_layout,focused host test,pass,results/w6/entries/private-layout-current-controls.log
+current_source_json_ownership,focused host tests with allocator perturbation,pass,results/w6/entries/source-json-ownership-controls.log

@@ -1,0 +1,26 @@
+{
+  "lane": "LNK",
+  "date": "2026-10-30",
+  "predecessors": [
+    "V",
+    "AUTOBIND",
+    "PTVIEW"
+  ],
+  "compiler": "Clang/LLVM/LLD 18.1.3",
+  "inputs": "/workspaces/lnk-inputs",
+  "raw": "results/lnk-takeover",
+  "discovery": {
+    "image": "/workspaces/ptview-pcid-inputs/bzImage",
+    "source": "runtime/tests/binding_source.c",
+    "tool": "tools/componentizer/btf/binding_points.cpp",
+    "cpu": "host,pcid=off,la57=off",
+    "guest": "runtime/tests/test_binding_points_kvm.py"
+  },
+  "populations": {
+    "image": "/workspaces/v-inputs/l5-module-args/bzImage",
+    "source": "runtime/tests/layout_population_source.h",
+    "fixture": "runtime/tests/layout_callback_fixture.c",
+    "guest": "runtime/tests/test_layout_populations_kvm.py"
+  },
+  "scope": "Focused discovery and static storage geometry; no live heap enumeration, full automatic mapping, migration or coverage claim"
+}

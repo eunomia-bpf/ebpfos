@@ -81,3 +81,12 @@ describe that ordinary Kbuild route and matching BusyBox/virtio behavior.
 TREE commits this consumed input, pushes the kernel's existing pinned
 ebpfos/v7.1.8 branch first, then advances the parent gitlink. This stages no
 other kernel file and starts no new build or guest.
+
+## Historical record completion
+
+The missing cold-view lesson is already linked from the recent catalog; its
+text records an executed failure and explicitly pending retest. LNK takeover,
+source population and W6 entry records accompany the general mechanisms whose
+existing host controls passed here. Their JSON and rectangular CSV data parse;
+W6 results only change CRLF to LF, preserving decoded cells. They retain dated
+failures and unresolved work. Old input/raw absence is not a current pass.

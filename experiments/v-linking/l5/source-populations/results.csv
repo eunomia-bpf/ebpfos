@@ -1,0 +1,6 @@
+utc,control,verdict,seconds,raw,scope
+2026-10-30T05:56:36.555518+00:00,native,passed,7.834,/workspaces/repository/results/layout-source-epoch/kvm-confirmed/native,source-derived static enumeration; inherited representation and publication controls
+2026-10-30T05:56:43.002218+00:00,verified,passed,6.447,/workspaces/repository/results/layout-source-epoch/kvm-confirmed/verified,source-derived static enumeration; inherited representation and publication controls
+2026-10-30T05:51:54.350318+00:00,native-initial,passed,,results/layout-source-epoch/kvm/native,initial static-span compiler; inherited representation and publication controls
+2026-10-30T05:52:04.110526+00:00,verified-initial,passed,,results/layout-source-epoch/kvm/verified,initial static-span compiler; inherited representation and publication controls
+2026-10-30T05:55:00+00:00,source-host,passed,,results/layout-source-epoch/focused-fixed.log,static spans and source geometry including stale-offset and source-unit controls

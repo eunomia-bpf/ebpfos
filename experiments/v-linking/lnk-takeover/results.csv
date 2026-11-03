@@ -1,0 +1,6 @@
+item,control,verdict,raw
+L9,source binding and deferred protocol controls,pass,results/lnk-takeover/binding-source.log
+L9,real kernel BTF and source array geometry in KVM,pass,results/lnk-takeover/discovery-kvm
+L5,source population geometry and private-holder closure,pass,results/lnk-takeover/layout-source.log
+L5,native embedded population addresses in KVM,pass,results/lnk-takeover/populations-kvm
+validation,initial make test,collection failed during shared pipeline interface edit,results/lnk-takeover/make-test.log
