@@ -1,0 +1,10 @@
+{
+  "raw": "results/live-source-origins",
+  "input_receipt": "native2-copy-join-qualification.json",
+  "role_receipt": "native2-publication-role-comparison.json",
+  "controls": {
+    "host": "source-copy-final-controls.log",
+    "changed_host": "source-copy-role-controls.log",
+    "kvm": "source-copy-kvm.log"
+  }
+}

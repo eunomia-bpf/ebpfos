@@ -77,6 +77,19 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
         observed=json.loads(subprocess.check_output(argv))
         assert observed['inline_record_input_modules']==1
         assert observed['optimization_inline_records']==0
+    # Missing records remain explicit expected-unit gaps, while the available
+    # empty remark stream and input still pass through the same parser.
+    command=tmp_path/'unit.cmd'; command.write_text('clang-18 -g -O2 -emit-llvm -c type_user_functions.c')
+    receipt=tmp_path/'native-link.json'
+    receipt.write_text(json.dumps(dict(native_inline_inputs=dict(frontend=[
+        dict(object='unit.o',command=str(command),input=str(tmp_path/'source.bc'),remarks=str(remarks)),
+        dict(object='missing.o',command=None,input=None,remarks=None)],lto=None))))
+    observed=json.loads(subprocess.check_output([reader,tmp_path/'source.bc',tmp_path/'native',
+        '--inline-inputs',receipt]))
+    evidence=observed['inline_input_coverage']
+    assert evidence['expected_frontend']==2 and evidence['observed_frontend']==1
+    assert evidence['observed_lto']==0 and evidence['consumed_pairs']==1
+    assert 'missing_optimizer_input:missing.o' in evidence['gaps']
     assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
     assert 'layout_sum'in plan['users'] and len(plan['components'])==3
     # This isolates the private member's closure: holders must be included even

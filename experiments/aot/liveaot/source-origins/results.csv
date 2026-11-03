@@ -7,3 +7,8 @@ generated_scalar_origin_kvm,passed,51.09
 generated_scalar_packager_control,passed,1.28
 shared_binding_origin_controls,2 passed,8.26
 superseded_metadata_cleanup,passed,
+whole_native2_observed_copy_join,passed,7.51
+complete_native2_source_role_comparison,zero_false_to_true_promotions,
+existing_copy_join_host_controls,21 passed;4 subtests,35.45
+existing_changed_role_lto_controls,20 passed;4 subtests,61.15
+existing_copy_join_kvm,passed,51.30

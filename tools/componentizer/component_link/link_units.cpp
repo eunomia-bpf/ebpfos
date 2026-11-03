@@ -19,6 +19,7 @@
 #include <llvm/Support/Path.h>
 #include <llvm/Support/SourceMgr.h>
 #include <llvm/Support/raw_ostream.h>
+#include <llvm/Support/FileSystem.h>
 #include <llvm/Remarks/RemarkParser.h>
 #include <llvm/Remarks/Remark.h>
 #include <functional>
@@ -108,15 +109,23 @@ static bool nativeRead(ObjectFile &image,uint64_t address,void *out,uint64_t siz
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
- std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath;
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--inline-inputs NATIVE_LINK_JSON] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
+ std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath,inlineInputs;
  std::map<std::string,std::vector<std::string>> recordInputs;
  auto addRecord=[&](const std::string &record) {
   if(std::find(recordPaths.begin(),recordPaths.end(),record)==recordPaths.end())recordPaths.push_back(record);
  };
+ auto addInput=[&](const std::string &record,const std::string &input) {
+  addRecord(record);auto &inputs=recordInputs[record];
+  if(std::find(inputs.begin(),inputs.end(),input)==inputs.end())inputs.push_back(input);
+ };
  bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--inline-inputs") {
+   if(index+1>=argc){errs()<<"inline inputs requires the owning native link receipt\n";return 2;}
+   inlineInputs=argv[++index];continue;
+  }
   if(StringRef(argv[index])=="--native-symbols") {
    if(index+1>=argc){errs()<<"native symbols requires a callable-name file\n";return 2;}
    nativeSymbolsPath=argv[++index];continue;
@@ -137,7 +146,41 @@ int main(int argc,char **argv) {
   if(StringRef(argv[index])=="--after-initmem") {afterInitmem=true;continue;}
   if(StringRef(argv[index])!="--inline-input") {addRecord(argv[index]);continue;}
   if(index+2>=argc){errs()<<"inline input requires a record and its compiler input\n";return 2;}
-  std::string record=argv[++index],input=argv[++index];addRecord(record);recordInputs[record].push_back(input);
+  std::string record=argv[++index],input=argv[++index];addInput(record,input);
+ }
+ std::vector<std::string> inlineGaps;
+ std::set<std::pair<std::string,std::string>> retainedPairs,consumedPairs;
+ size_t expectedFrontend=0,observedFrontend=0;bool observedLTO=false;
+ if(!inlineInputs.empty()) {
+  auto bytes=MemoryBuffer::getFile(inlineInputs);
+  if(!bytes){errs()<<"cannot read native inline-input receipt\n";return 1;}
+  auto parsed=json::parse((*bytes)->getBuffer());
+  if(!parsed){errs()<<toString(parsed.takeError())<<'\n';return 1;}
+  auto *root=parsed->getAsObject();auto *inputs=root?root->getObject("native_inline_inputs"):nullptr;
+  if(!inputs)inlineGaps.push_back("missing_native_inline_inputs");
+  else {
+   if(inputs->getString("source_archive").value_or("").empty())inlineGaps.push_back("missing_native_source_archive");
+   auto addPair=[&](json::Object *record,const std::string &owner,bool frontend) {
+    auto input=record?record->getString("input"):std::nullopt;
+    auto remarks=record?record->getString("remarks"):std::nullopt;
+    auto command=record?record->getString("command"):std::nullopt;
+    bool valid=true;
+    auto available=[&](auto path){return path&&!path->empty()&&sys::fs::is_regular_file(*path);};
+    if(!available(input)){inlineGaps.push_back("missing_optimizer_input:"+owner);valid=false;}
+    if(!available(remarks)){inlineGaps.push_back("missing_optimizer_remarks:"+owner);valid=false;}
+    if(frontend&&!available(command)){inlineGaps.push_back("missing_producer_command:"+owner);valid=false;}
+    if(!valid)return false;
+    addInput(remarks->str(),input->str());retainedPairs.emplace(remarks->str(),input->str());return true;
+   };
+   auto *frontend=inputs->getArray("frontend");
+   if(!frontend||frontend->empty())inlineGaps.push_back("missing_frontend_producer_universe");
+   else for(auto &value:*frontend) {
+    ++expectedFrontend;auto *record=value.getAsObject();
+    auto owner=record?record->getString("object").value_or("unknown-object"):StringRef("unknown-object");
+    observedFrontend+=addPair(record,owner.str(),true);
+   }
+   observedLTO=addPair(inputs->getObject("lto"),"lto",false);
+  }
  }
  LLVMContext context;SMDiagnostic diagnostic;
  std::set<std::string> callableNames;
@@ -467,6 +510,7 @@ int main(int argc,char **argv) {
     }
    }
    ++inputModules;
+   if(retainedPairs.count({record,input}))consumedPairs.emplace(record,input);
   }
   auto buffer=MemoryBuffer::getFile(record);
   if(!buffer){errs()<<"cannot read inlining records: "<<record<<'\n';return 1;}
@@ -773,6 +817,13 @@ int main(int argc,char **argv) {
   {"inline_record_failures",std::move(recordFailures)},
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}};
+ if(!inlineInputs.empty()) {
+  json::Array gaps;for(auto &gap:inlineGaps)gaps.push_back(gap);
+  result["inline_input_coverage"]=json::Object{{"producer",inlineInputs},
+   {"expected_frontend",int64_t(expectedFrontend)},{"observed_frontend",int64_t(observedFrontend)},
+   {"expected_lto",int64_t(1)},{"observed_lto",int64_t(observedLTO)},
+   {"consumed_pairs",int64_t(consumedPairs.size())},{"gaps",std::move(gaps)}};
+ }
  if(!entryImage.empty())result["entry_image"]=entryImage;
  if(!nativeSymbolsPath.empty())result["native_symbols"]=nativeSymbolsPath;
  for(auto &field:catalog)result[field.first]=std::move(field.second);

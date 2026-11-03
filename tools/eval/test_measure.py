@@ -206,9 +206,15 @@ class Measurement(unittest.TestCase):
                 put('live/'+arm+'/run/during.bin.gz',b'different-prefix!'+b'source output')
                 put('live/'+arm+'/run/during.stderr.gz',b'')
             publication=dict(mechanism='kernel_rule',published=True,restored=True)
-            load=dict(program_id=7,target_btf_id=42,publication=publication)
+            load=dict(target='f',program_id=7,target_btf_id=42,publication=publication)
+            def covered(copies):
+                for copy in copies:
+                    copy['scope_record']=dict(source_copy=dict(holder='f',target='f',observed=True,candidate_only=False))
+                copies[0]['scope_record']['source_copy_coverage']=dict(required=[dict(holder='f',target='f')],gaps=[],
+                    baseline=dict(inline_input_coverage=dict(expected_frontend=1,observed_frontend=1,expected_lto=1,observed_lto=1,consumed_pairs=2,gaps=[])))
+                return copies
             receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',
-                copies=[dict(load=load),dict(load=dict(load,publication=dict(publication,restored=False)))])])
+                copies=covered([dict(load=load),dict(load=dict(load,publication=dict(publication,restored=False)))]))])
             put('live/aot-view/run/transaction.json.gz',receipt)
             spec=dict(native_arm='native',outputs=[dict(file='during.bin',offset=17),dict(file='during.stderr')])
             definitions=[dict(id='f',function='f'),dict(id='n',function='n')]
@@ -229,13 +235,35 @@ class Measurement(unittest.TestCase):
             receipt['functions'][0]['copies'][1]['load']['publication']['restored']=True
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value=1,cause='')})
+            coverage=receipt['functions'][0]['copies'][0]['scope_record']['source_copy_coverage']
+            coverage['required'].append(dict(holder='other_holder',target='other_target'))
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            self.assertIn('required_holder_copy_mismatch',measure.replacement_rows(*args)[1]['f']['cause'])
+            coverage['required'].pop()
+            capture=coverage['baseline']['inline_input_coverage']
+            capture['expected_lto']=2
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            self.assertIn('incomplete_baseline_optimization_inputs',measure.replacement_rows(*args)[1]['f']['cause'])
+            capture['expected_lto']=1
             receipt['functions'][0]['copies'].append({})
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[0][0]['tier'],'unknown')
-            self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_load_record')})
-            receipt['functions'][0]['copies']=[dict(load=dict(load,publication=None))]
+            self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_load_record;missing_source_copy_binding')})
+            receipt['functions'][0]['copies']=covered([dict(load=dict(load,publication=None))])
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value='',cause='missing_publication_record')})
+            candidate=dict(load=dict(load,publication=None),scope_record=dict(
+                source_copy=dict(holder='f',target='f',observed=True,candidate_only=True),
+                source_copy_coverage=dict(required=[dict(holder='holder',target='target')],gaps=[],
+                    baseline=dict(inline_input_coverage=dict(expected_frontend=1,observed_frontend=1,expected_lto=1,
+                        observed_lto=1,consumed_pairs=2,gaps=[])))))
+            active=dict(load=dict(load,target='target'),scope_record=dict(source_copy=dict(
+                holder='holder',target='target',observed=True,candidate_only=False)))
+            self.assertEqual(measure.publication_outcome(dict(copies=[candidate,active]),require_copy_coverage=True),
+                             (True,dict(value=1,cause='')))
+            unbound=measure.publication_outcome(dict(copies=[candidate]),require_copy_coverage=True)[1]
+            self.assertEqual(unbound['value'],'')
+            self.assertIn('required_holder_copy_mismatch',unbound['cause'])
             retired=dict(reason='retired_init_text',load=dict(load,publication=None))
             mixed=dict(function='f',copies=[retired,dict(load=load)])
             self.assertEqual(measure.publication_outcome(mixed),(True,dict(value=1,cause='')))

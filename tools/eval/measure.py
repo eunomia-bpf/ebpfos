@@ -21,6 +21,7 @@ import time
 
 from tools.aot.link import read_tiers, write_tiers
 from tools.aot.elf import ELF
+from runtime.link.image import baseline_input_gaps
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -309,13 +310,14 @@ def summary_rows(rows, status):
     return result
 
 
-def publication_outcome(row):
+def publication_outcome(row, *, require_copy_coverage=False):
     """Keep missing evidence distinct from an observed incomplete transaction."""
     causes = []
     copies = row.get('copies', [])
     published = bool(copies)
     restored = bool(copies)
     retired = 0
+    candidates = 0
     if not copies:
         causes.append('missing_required_copy_records')
     for copy in copies:
@@ -331,6 +333,9 @@ def publication_outcome(row):
             cause = 'native_load_error:'+str(load['native_error'])
         elif not load.get('program_id'):
             cause = 'missing_loaded_program_id'
+        elif (copy.get('scope_record') or {}).get('source_copy', {}).get('candidate_only'):
+            candidates += 1
+            continue
         elif (load.get('target_binding') or {}).get('error'):
             cause = 'target_binding_error:'+str(load['target_binding']['error'])
         elif not publication:
@@ -347,8 +352,39 @@ def publication_outcome(row):
         elif not publication.get('restored'):
             restored = False
             causes.append('restoration_not_completed')
-    if retired and retired == len(copies):
+    coverage = [(copy.get('scope_record') or {}).get('source_copy_coverage') for copy in copies]
+    coverage = [record for record in coverage if record is not None]
+    if require_copy_coverage or coverage:
+        coverage_causes = []
+        if len(coverage) != 1:
+            coverage_causes.append('missing_unique_source_copy_coverage')
+        else:
+            witness = coverage[0]
+            coverage_causes.extend(witness.get('gaps', []))
+            coverage_causes.extend(baseline_input_gaps(witness.get('baseline', {})))
+            required = {(item['holder'], item['target']) for item in witness.get('required', [])}
+            observed = set()
+            for copy in copies:
+                source = (copy.get('scope_record') or {}).get('source_copy')
+                if source is None:
+                    coverage_causes.append('missing_source_copy_binding')
+                elif source.get('target') != (copy.get('load') or {}).get('target'):
+                    coverage_causes.append('source_copy_target_mismatch')
+                elif not source.get('candidate_only'):
+                    if not source.get('observed'):
+                        coverage_causes.append('missing_emitted_source_copy')
+                    else:
+                        observed.add((source['holder'], source['target']))
+            if required != observed:
+                coverage_causes.append('required_holder_copy_mismatch')
+        if coverage_causes:
+            published = restored = False
+            causes.extend(coverage_causes)
+    if retired and retired + candidates == len(copies) and not causes:
         return False, dict(value=0, cause='retired_init_text')
+    if candidates == len(copies):
+        published = restored = False
+        causes.append('missing_running_source_copy')
     return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes)))
 
 
@@ -374,7 +410,7 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
         # unknown; an aborted atomic transaction proves no complete replacement.
         live = {}
         for row in receipt['functions']:
-            _, outcome = publication_outcome(row)
+            _, outcome = publication_outcome(row, require_copy_coverage=True)
             live[row['function']] = dict(value='', cause=';'.join(filter(None,
                 (outcome['cause'], transaction_error))))
         tiers = [dict(function=row['function'], tier='unknown') for row in definitions]
@@ -393,7 +429,7 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
         raise RuntimeError('replacement/native output mismatch; see '+str(selected))
     tiers, live = {}, {}
     for row in receipt['functions']:
-        published, outcome = publication_outcome(row)
+        published, outcome = publication_outcome(row, require_copy_coverage=True)
         tiers[row['function']] = dict(row, tier=row['tier'] if published else 'unknown')
         live[row['function']] = outcome
     # The runtime baseline is native Linux: definitions outside the actual

@@ -101,8 +101,139 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
     return prepared
 
 
-def prepare(entries, out, *, frame_reader=frames, pack_objects=False):
+def retired_init_text(sections):
+    """Only complete compiler section evidence establishes a retired copy."""
+    return bool(sections) and all(section == '.init.text' or section.startswith('.init.text.')
+                                  for section in sections)
+
+
+def baseline_input_gaps(baseline):
+    """Evaluate the existing reader's actual optimizer-input observations."""
+    capture = baseline.get('inline_input_coverage')
+    gaps = []
+    if not capture:
+        gaps.append('missing_baseline_optimization_inputs' if not baseline.get('inline_record_input_modules')
+                    else 'unproven_baseline_optimization_input_coverage')
+    elif (not capture.get('expected_frontend') or capture.get('gaps') or capture.get('gap_count') or
+          capture.get('observed_frontend') != capture.get('expected_frontend') or
+          capture.get('expected_lto') is None or capture.get('observed_lto') != capture['expected_lto'] or
+          capture.get('consumed_pairs') != capture['expected_frontend'] + capture['expected_lto']):
+        gaps.append('incomplete_baseline_optimization_inputs')
+    if baseline.get('unresolved_inline_record_owners') or baseline.get('inline_record_failures'):
+        gaps.append('unresolved_baseline_inline_origins')
+    return gaps
+
+
+def source_copies(entries, catalog):
+    """Join emitted C owners to the existing native holder/binding graph.
+
+    Candidate programs remain load inputs. Only actual emitted owners become
+    member copies, and missing observations remain required-copy evidence gaps.
+    """
+    if not isinstance(catalog, dict):
+        catalog = json.loads(Path(catalog).read_text())
+    definitions = {row['function']: row for row in catalog['functions']
+                   if row.get('native_definitions')}
+    def identity(row, name):
+        return (row.get('file'), row.get('line'), row.get(name), row.get('unit'))
+    sources = {}
+    for name, row in definitions.items():
+        for origin in row.get('native_definition_sources', []):
+            key = identity(origin, 'source_function')
+            if all(key): sources.setdefault(key, set()).add(name)
+    placement = {row['symbol']: row for row in catalog['entries']}
+    holders, roots = {}, {}
+    for component in catalog['components']:
+        bindings = {(row['function'], row['target']) for row in component.get('entry_bindings', [])}
+        for function, target in bindings:
+            roots.setdefault(function, set()).add((function, target))
+        for member in component['members']:
+            holders.setdefault(member, set()).update(bindings)
+    required, gaps = {}, {}
+    for name, row in definitions.items():
+        required[name], gaps[name] = set(), set()
+        for native in row.get('native_copies', []):
+            entry = placement.get(native)
+            if entry and retired_init_text([entry.get('section', '')]):
+                continue
+            bindings = holders.get(native, set())
+            required[name].update(bindings)
+            if not bindings:
+                gaps[name].add('missing_native_holder_binding:'+native)
+        if row.get('unresolved_native_ranges') or row.get('unresolved_inline_records'):
+            gaps[name].add('unresolved_native_copy_origins')
+    annotated, observed = [], {}
+    for original in entries:
+        holder = original['target']
+        origins = original.get('scope_records', {}).get(holder, {}).get('source_origins', {})
+        members, origin_gaps = set(), set()
+        if not origins: origin_gaps.add('missing_emitted_source_origins')
+        for symbol, record in origins.items():
+            owners = ([record['definition']] if record.get('definition') else [])
+            owners += record.get('inlined', []) + record.get('source_owners', [])
+            if record.get('compiler_generated') and not record.get('source_owners'):
+                origin_gaps.add('missing_generated_source_owners')
+            if record.get('instructions_without_location') or record.get('locations_without_source_scope'):
+                origin_gaps.add('incomplete_emitted_source_locations')
+            for origin in owners:
+                names = sources.get(identity(origin, 'name'), set())
+                if len(names) == 1: members.update(names)
+                elif len(names) > 1:
+                    for name in names: gaps[name].add('ambiguous_emitted_source_identity')
+        bindings = roots.get(holder, set())
+        # The same existing planner owns physical publication targets. A
+        # standalone private program still reaches the loader/JIT below.
+        targets = sorted(bindings) or [(holder, original['target'])]
+        for binding_index, (program, target) in enumerate(targets):
+            entry = dict(original, target=target,
+                         text_target=original.get('text_target', True) and bool(bindings) and
+                         not retired_init_text(original.get('source_sections', [])))
+            if binding_index:
+                entry['operations_bindings'] = []
+            bound = (entry['text_target'] or bool(entry.get('operations_bindings'))) and not retired_init_text(original.get('source_sections', []))
+            entry['members'] = sorted(members | {holder})
+            scopes = {name: dict(value) for name, value in original.get('scope_records', {}).items()}
+            entry['scope_records'] = scopes
+            for name in entry['members']:
+                scope = scopes.setdefault(name, {})
+                scope['source_copy'] = dict(holder=holder, target=target,
+                    candidate_only=not bound, observed=name in members)
+                if name in definitions:
+                    observed.setdefault(name, []).append(entry)
+                    if bound and name in members:
+                        required[name].add((holder, target))
+                    if name in members:
+                        gaps[name].update(origin_gaps)
+            annotated.append(entry)
+    # One carrier per definition avoids repeating a large required set in
+    # every holder copy. A carrier is evidence storage, never a success flag.
+    for name, copies in observed.items():
+        found = {(copy['scope_records'][name]['source_copy']['holder'], copy['target'])
+                 for copy in copies if not copy['scope_records'][name]['source_copy']['candidate_only'] and
+                 copy['scope_records'][name]['source_copy']['observed']}
+        for holder, target in required[name]-found:
+            gaps[name].add('missing_emitted_holder_copy:'+holder+'/'+target)
+        baseline = {key: catalog.get(key) for key in ('optimization_inline_records',
+            'inline_record_input_modules', 'unresolved_inline_record_owners',
+            'ir_instructions_without_location', 'inline_record_failures')}
+        capture = catalog.get('inline_input_coverage')
+        if capture:
+            baseline['inline_input_coverage'] = {key: capture.get(key) for key in (
+                'producer', 'expected_frontend', 'observed_frontend', 'expected_lto', 'observed_lto', 'consumed_pairs')}
+            baseline['inline_input_coverage']['gap_count'] = len(capture.get('gaps', []))
+        gaps[name].update(baseline_input_gaps(baseline))
+        carrier = next((copy for copy in copies
+                        if copy['scope_records'][name]['source_copy']['holder'] == name), copies[0])
+        carrier['scope_records'][name]['source_copy_coverage'] = dict(
+            required=[dict(holder=holder, target=target) for holder, target in sorted(required[name])],
+            gaps=sorted(gaps[name]), baseline=baseline)
+    return annotated
+
+
+def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None):
     with stage(out, 'image-prepare'):
+        if component_catalog is not None:
+            entries = source_copies(entries, component_catalog)
         return _prepare(entries, out, frame_reader=frame_reader, pack_objects=pack_objects)
 
 
@@ -118,8 +249,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         if entry['tier'] not in ('verified', 'trusted', 'auto'):
             raise ValueError('image entries must be compiled eBPF')
         sections = entry.get('source_sections', [])
-        if sections and all(section == '.init.text' or section.startswith('.init.text.')
-                            for section in sections):
+        if retired_init_text(sections):
             # Linux has freed these native bodies after boot. Keep their
             # compiled programs in the load transaction, without a live patch.
             entry = {**entry, 'text_target': False}
@@ -219,9 +349,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     for path, group in objects.items():
         for entry in group:
             sections = entry.get('source_sections', [])
-            reason = 'retired_init_text' if sections and all(
-                section == '.init.text' or section.startswith('.init.text.')
-                for section in sections) else ''
+            reason = 'retired_init_text' if retired_init_text(sections) else ''
             for name in entry.get('members', [entry['target']]):
                 scope = entry.get('scope_records', {}).get(name)
                 members.append((name, names[path], entry['program'], reason,
@@ -239,6 +367,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('entries', type=Path, help='JSON array: object, program, target, tier')
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--component-catalog', type=Path, help='original source and actual entry-image holder catalog')
     parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
     parser.add_argument('--codegen', default='llc-18')
     parser.add_argument('--packager', type=Path, help='shared native-component packager for discovered component records')
@@ -251,7 +380,7 @@ def main():
             parser.error('IR entries require --driver')
         entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
                                   packager=args.packager.resolve() if args.packager else None)
-    print(prepare(entries, args.out, pack_objects=args.pack_objects))
+    print(prepare(entries, args.out, pack_objects=args.pack_objects, component_catalog=args.component_catalog))
 
 
 if __name__ == '__main__':

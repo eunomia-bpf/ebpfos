@@ -99,6 +99,34 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert (output/'image.tsv').read_text().strip().split('\t')[-2:] == ['0', 'table']
     scope = json.loads((output/'functions.tsv').read_text().strip().split('\t')[-1])
     assert scope['source_origins'] == origins
+    # Exact observed origins join only real native-definition records. An
+    # inline-only owner does not create a denominator/member entry.
+    from runtime.link.image import source_copies, prepare as prepare_image
+    root=next(record['definition'] for record in origins.values()
+              if record['definition'] and record['definition']['name']=='boot')
+    declared=dict(file=root['file'],line=root['line'],source_function=root['name'],unit=root['unit'])
+    catalog=dict(functions=[dict(function='boot',native_definitions=['boot'],
+        native_definition_sources=[declared],native_copies=['boot']),
+        dict(function='source_add',native_definitions=[])],
+        entries=[dict(symbol='boot',section='.init.text')],
+        components=[dict(root_function='boot',members=['boot','source_add'],
+            entry_bindings=[dict(function='boot',target='boot')])])
+    joined=source_copies(entries,catalog)
+    assert joined[0]['members']==['boot']
+    copy=joined[0]['scope_records']['boot']
+    assert copy['source_copy']['observed'] and copy['source_copy']['candidate_only']
+    assert copy['source_copy_coverage']['required']==[]
+    assert 'missing_baseline_optimization_inputs' in copy['source_copy_coverage']['gaps']
+    prepare_image(entries,output/'copy-plan',component_catalog=catalog)
+    serialized=json.loads((output/'copy-plan/functions.tsv').read_text().strip().split('\t')[-1])
+    assert serialized['source_copy_coverage']==copy['source_copy_coverage']
+    # A physical reservation cannot override the producer's private role.
+    # The program remains a load input even when a catalog offers a site.
+    resident=dict(entries[0],source_sections=['.text'],text_target=False)
+    catalog['entries'][0]['section']='.text'
+    private=source_copies([resident],catalog)
+    assert len(private)==1 and not private[0]['text_target']
+    assert private[0]['scope_records']['boot']['source_copy']['candidate_only']
     assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
     assert (output/'export/files.json').is_file()
     assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')

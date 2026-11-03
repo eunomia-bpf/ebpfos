@@ -24,10 +24,10 @@ def read(folder, name):
     return gzip.decompress((folder/'run'/(name+'.gz')).read_bytes())
 
 
-def prepare_inputs(tmp_path, entries):
+def prepare_inputs(tmp_path, entries, *, component_catalog=None):
     prepared = tmp_path/'prepared'
     entries = [{**entry, 'program': read_entry_program(entry['object'])} for entry in entries]
-    prepare(entries, prepared, frame_reader=frames)
+    prepare(entries, prepared, frame_reader=frames, component_catalog=component_catalog)
     (prepared/'entries.json').write_text(json.dumps(entries)+'\n')
     prepare_export(prepared, prepared/'export')
     return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
@@ -36,8 +36,8 @@ def prepare_inputs(tmp_path, entries):
 
 
 def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None,
-                   pool_source_files=None):
-    files = prepare_inputs(tmp_path, entries)
+                   pool_source_files=None, component_catalog=None):
+    files = prepare_inputs(tmp_path, entries, component_catalog=component_catalog)
     sections = load_sections(files)
     derived_sections = load_sections(files, '.BPF.derived_sections')
     files['image_export'] = Path(supplied)
@@ -634,8 +634,17 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
     assert generated and all(record['definition'] is None for record in generated)
     assert any(owner['name']=='source_add' and owner['file']==str(source)
                for record in generated for owner in record['source_owners'])
-    exported=export_fixture(scalar,scalar_output,kernel,supplied,native,
-        [dict(object=str(obj),program='__wk_load_test',target='scalar_boot',tier='auto')])
+    # The original native ELF owns definitions; emitted helper/inline owners
+    # cannot create new ones. All programs still load with the catalog join.
+    placement=scalar/'native.elf'
+    subprocess.run(['clang-18','-nostdlib','-no-pie','-Wl,-e,scalar_boot',native,'-o',placement],check=True)
+    catalog=json.loads(subprocess.check_output([build('component_link/link_units.cpp'),lowered,placement,'--components']))
+    entries=[dict(object=str(obj),program='__wk_load_test',target='scalar_boot',tier='auto',
+        source_sections=['.init.text'],scope_records=dict(scalar_boot=dict(source_origins=origins)))]
+    exported=export_fixture(scalar,scalar_output,kernel,supplied,native,entries,component_catalog=catalog)
+    scopes=[json.loads(line.split('\t')[4]) for line in (scalar/'prepared/functions.tsv').read_text().splitlines()]
+    assert len(scopes)==1 and scopes[0]['source_copy']['candidate_only']
+    assert 'missing_baseline_optimization_inputs' in scopes[0]['source_copy_coverage']['gaps']
     linked=scalar/'linked.o'
     link(native,linked,scalar/'tiers.csv',replacements=exported)
     execute_pair(scalar,scalar_output,kernel,native,linked,
