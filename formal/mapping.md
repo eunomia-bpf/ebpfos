@@ -4,7 +4,8 @@ Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
 foundations with live admission, dependency lifecycles, staged switching and
 object lifetimes with coupled leases, joined code-family evolution and
-scheduled controller work, conditional fair completion and observed responses.
+scheduled controller work, conditional fair completion, canonical trace
+observations and per-invocation response guarantees.
 This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
@@ -15,7 +16,8 @@ The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
 `Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
 `Core/ObjectSystem.lean`, `Core/Evolution.lean`, `Core/EvolutionProgress.lean`,
-`Core/FairProgress.lean`, `Core/EvolutionFair.lean` and `Core/EvolutionResponse.lean`.
+`Core/FairProgress.lean`, `Core/EvolutionFair.lean`, `Core/EvolutionResponse.lean`,
+`Core/EvolutionObserve.lean` and `Core/EvolutionTraceProgress.lean`.
 The first seven `Core/Availability.lean` theorems are mapped; its five
 patch/inverse/return declarations remain for F2. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
@@ -2548,7 +2550,7 @@ observation flag is introduced to enforce these premises.
   observed fact. No stored native flag or new request registry is required by
   these ghost lemmas. This module's annotated-run relation is a premise; the
   canonical trace-derived annotation and equivalence are established separately
-  in `Core/EvolutionObserve.lean`, still pending mapping.
+  in `Core/EvolutionObserve.lean`, mapped in the canonical-trace section below.
 - **FC5 - returned result and response event:** runtime `update_link` propagates
   `bpf_link_update` results and frees its temporary arrays; kernel
   `bpf_entry_link_update` cleans up private preparation and returns its error.
@@ -2742,3 +2744,286 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
 Only the mapping changes. No new test, KVM execution, runtime scheduler rule,
 observation latch, native completion bound or M7 closure is inferred.
+
+## F1: canonical trace annotation and per-invocation responses
+
+This section exhausts `Core/EvolutionObserve.lean` and
+`Core/EvolutionTraceProgress.lean`, namespace
+`Replacement.Evolution.Response`, including the named private helper
+`switch_invoked`. Its compiled Lean name is recorded in the table.
+
+`actual_partition` derives the work/foreign classification from actual model
+steps; `observe_equivalence` and `observation_unique` derive and uniquely fix
+the response observation from the event history. A caller supplies no extra
+watch stream or per-step classification to the trace-level results. These
+closed proof obligations do not close the separate native execution/event
+bridge. The `seen` recurrence is proof evidence, not an implementation flag.
+
+Suffix and invocation results restart that observation at a chosen pending
+position, so repeated identifiers are tracked as separate episodes. Every
+chosen suffix still has its own explicit productive scheduling premise.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| switch_partition | An actual switch step with an outstanding id is its RequestWork or preserves the request without its response. | `Replacement.Evolution.Response.switch_partition`; `formal/Core/EvolutionObserve.lean:20` | none; derived classification of the Lean SwitchStep relation | none | TO1: no runtime request-map classifier or native transition correspondence. |
+| lift_request_work | A retained switching step with projected RequestWork is that request's WorkStep. | `Replacement.Evolution.Response.lift_request_work`; `formal/Core/EvolutionObserve.lean:53` | none; proof lifting between model relations | none | TO1: actual means the retained calculus relation, not a proved native execution step. |
+| actual_partition | Every actual retained step for an outstanding id is WorkStep or request-preserving nonresponse interference. | `Replacement.Evolution.Response.actual_partition`; `formal/Core/EvolutionObserve.lean:68` | none; classification derived from the joined transition constructors | none | TO1: no extra model classification premise; native step/event bridge remains open. |
+| productive_iff | For an actual outstanding request, WorkStep is equivalent to strict workFuel decrease. | `Replacement.Evolution.Response.productive_iff`; `formal/Core/EvolutionObserve.lean:87` | none; semantic equivalence of model work and its finite measure | none | TO1: no native fuel representation, private-step termination or progress certificate. |
+| preserved_request_no_response | An actual step preserving an outstanding request cannot emit its matching response. | `Replacement.Evolution.Response.preserved_request_no_response`; `formal/Core/EvolutionObserve.lean:100` | none; derived model request/event coherence | none | TO1: native request identity and response-event labelling are not extracted. |
+| step_latch | A valid Watch step updates completion by old completion OR a matching response. | `Replacement.Evolution.Response.step_latch`; `formal/Core/EvolutionObserve.lean:111` | none; recurrence of the proof observation | none | TO2: no runtime latch is required; this does not instrument actual call paths. |
+| responds_iff | The observation predicate is true exactly for an explicit response with this id and some decision. | `Replacement.Evolution.Response.responds_iff`; `formal/Core/EvolutionObserve.lean:126` | none; finite predicate on model observation constructors | none | TO2: source/native response labelling is a separate bridge. |
+| seen_iff | The trace-derived observation is true exactly when an earlier position contains a matching response. | `Replacement.Evolution.Response.seen_iff`; `formal/Core/EvolutionObserve.lean:143` | none; induction over mathematical event-stream prefixes | none | TO2: past-event observation, not new stored runtime state. |
+| observe_step | An actual retained step lifts to the canonical Watch step from a valid canonical observation. | `Replacement.Evolution.Response.observe_step`; `formal/Core/EvolutionObserve.lean:162` | none; canonical annotation of a model step | none | TO1, TO2: supplied native event correspondence is still missing. |
+| observe_run | Every actual retained run starting with a pending request has its canonical Watch run, including later id reuse. | `Replacement.Evolution.Response.observe_run`; `formal/Core/EvolutionObserve.lean:180` | none; constructive annotation of the existing state/event stream | none | TO2: no additional model scheduling/shape condition; native execution refinement remains open. |
+| unheld_step | Every joined Evolution step is retained when the held checkpoint list is empty. | `Replacement.Evolution.Response.unheld_step`; `formal/Core/EvolutionObserve.lean:194` | none; vacuous checkpoint protection plus the existing residency transition form | none | TO3: empty held checkpoints do not remove native object/code lifetime obligations. |
+| observe_unheld_run | Every unheld joined run starting pending has its canonical Watch run. | `Replacement.Evolution.Response.observe_unheld_run`; `formal/Core/EvolutionObserve.lean:201` | none; annotation after empty-checkpoint lifting | none | TO2, TO3: does not imply rollback availability without retained saved providers. |
+| observe_equivalence | For an initially pending id, canonical annotated runs and actual retained runs are exactly equivalent. | `Replacement.Evolution.Response.observe_equivalence`; `formal/Core/EvolutionObserve.lean:210` | none; erasure/lifting equivalence inside the calculus | none | TO1, TO2: no hidden model classification premise; no general native trace decoder. |
+| observation_unique | An initially incomplete pending Watch run has completion exactly equal to the trace-derived seen predicate. | `Replacement.Evolution.Response.observation_unique`; `formal/Core/EvolutionObserve.lean:221` | none; uniqueness of valid proof observations | none | TO2: later id reuse cannot erase past response history; no discretionary ghost completion. |
+| trace_work_iff | On an initially pending actual run, traceWork equals Productive on its canonical Watch stream. | `Replacement.Evolution.Response.trace_work_iff`; `formal/Core/EvolutionTraceProgress.lean:13` | none; equivalence derived from strict request-fuel decrease | none | TO1, TO2: no native private-work/progress bridge. |
+| trace_fair_response | An initially pending actual run with trace productive weak fairness contains a matching success-or-abort response. | `Replacement.Evolution.Response.trace_fair_response`; `formal/Core/EvolutionTraceProgress.lean:26` | none for native fair response; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO1, TO5: explicit productive fairness and native termination/event refinement remain unproved. |
+| trace_bounded_response | With bounded productive turns, that response occurs before initial workFuel times gap. | `Replacement.Evolution.Response.trace_bounded_response`; `formal/Core/EvolutionTraceProgress.lean:37` | none for the native bound; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO5: model transition bound; no wall-clock or native scheduling gap bound. |
+| trace_fair_running_system | The same initially well-formed retained trace preserves joined infinite safety and contains a response under trace fairness. | `Replacement.Evolution.Response.trace_fair_running_system`; `formal/Core/EvolutionTraceProgress.lean:51` | none for the complete native conjunction; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO1, TO5: arbitrary object/lease/scope safety and productive native scheduling still need bridges. |
+| suffix_fair_response | Any pending state with fairness for its shifted trace has a matching response at or after that start. | `Replacement.Evolution.Response.suffix_fair_response`; `formal/Core/EvolutionTraceProgress.lean:71` | none; restarting the proof observation on a trace suffix | none | TO4, TO5: the suffix has its own productive fairness premise. |
+| suffix_bounded_response | With bounded turns for that suffix, start <= response turn < start + current workFuel*gap. | `Replacement.Evolution.Response.suffix_bounded_response`; `formal/Core/EvolutionTraceProgress.lean:82` | none; shifted trace bound | none | TO4, TO5: bound uses fuel at the chosen pending state, not an earlier episode. |
+| switch_invoked | An actual invocation step in the plain switch machine leaves its request slot present. | `_private.Core.EvolutionTraceProgress.0.Replacement.Evolution.Response.switch_invoked`; `formal/Core/EvolutionTraceProgress.lean:94` | none; private helper about the SwitchStep invocation constructor | none | TO1, TO6: private compiled name checked; native request-map/event correspondence missing. |
+| invoked_pending | An actual joined step labelled with this invocation leaves its request slot present. | `Replacement.Evolution.Response.invoked_pending`; `formal/Core/EvolutionTraceProgress.lean:101` | none for native pending-request representation; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO1, TO4: model invocation is tied to its actual step, not an arbitrary label alone. |
+| invocation_fair_response | An invocation at start has a later matching response under fairness of its post-invocation suffix. | `Replacement.Evolution.Response.invocation_fair_response`; `formal/Core/EvolutionTraceProgress.lean:117` | none for native per-invocation fair response; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO4, TO5: repeated ids are tracked by invocation position; fairness must hold for that suffix. |
+| invocation_bounded_response | Its response satisfies start < turn < start+1+post-invocation workFuel*gap under bounded suffix turns. | `Replacement.Evolution.Response.invocation_bounded_response`; `formal/Core/EvolutionTraceProgress.lean:128` | none for the native per-invocation bound; related `runtime/link/component_version.c:651`, `update_link`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | none | TO4, TO5: post-invocation state supplies the fuel; no Linux latency guarantee. |
+
+### Gaps
+
+- **TO1 - actual means model actual:** classification, work-measure
+  equivalence and invocation coherence are derived for `SwitchStep`,
+  `Evolution.Step` and `RetainedStep`. No general native decoder proves that
+  every intermediate kernel/runtime state, request slot, private action and
+  response label corresponds to those relations. Kernel update cleanup and
+  runtime `update_link` return values provide parts of the intended mechanism,
+  not a native request classifier or a certificate that native private work
+  terminates. A safety simulation permitting arbitrary native stuttering would
+  still be insufficient for liveness.
+- **TO2 - canonical observation is proved:** inside the calculus, annotation
+  adds no scheduling or step-shape restriction, and every initially incomplete
+  pending valid Watch run has the same trace-derived completion observation.
+  There is no discretionary ghost step choosing success or completion. The
+  `seen` bit records whether a matching response occurred earlier, including
+  across later identifier reuse. No runtime bit, log consumer or per-call check
+  is needed to implement these mathematical observations. Their product test
+  entries are `none`; a second trace interpreter would test a duplicate model.
+- **TO3 - no checkpoint is a vacuous retention condition:** an empty held
+  checkpoint list protects no additional saved providers. `unheld_step` proves
+  the required residency transition form from the existing joined step. It
+  does not allow reclamation of code still held by live object tables or active
+  operations, prove arbitrary native lifetime correctness, or guarantee return
+  to code that was never retained. No new runtime checkpoint wrapper is implied.
+- **TO4 - episode positions and offsets:** suffix results start from an actual
+  pending state. Invocation results derive that fact from the actual labelled
+  invocation and start their suffix at `start+1`. Their response satisfies
+  `start < turn`; the bounded result uses
+  `turn < start+1+workFuel(states(start+1),id)*gap`. Earlier responses with the
+  same id cannot satisfy this later episode. A fairness premise for one old
+  episode is not a theorem of fairness for every later reuse. Native request
+  identity, event labelling and all invocation/response histories remain open.
+- **TO5 - conditional response guarantees:** weak fairness or bounded
+  productive turns is still explicit for the chosen trace/suffix. Trace work
+  means strict decrease of the pending request's finite measure before its
+  first matching response. Linux scheduling a thread, finite host completion
+  or successful KVM controller return does not prove that productive-work
+  assumption, native step termination or a bounded scheduling gap. Response may
+  report abort. The joined safety conjunction also retains its source/native
+  memory, scope, dependency and ownership obligations. No measured latency or
+  unconditional successful commit is claimed.
+- **TO6 - named private declaration:** the source helper is
+  `Replacement.Evolution.Response.switch_invoked` within its own module. Lean's
+  imported environment exposes its checked name as
+  `_private.Core.EvolutionTraceProgress.0.Replacement.Evolution.Response.switch_invoked`.
+  It is included in this inventory rather than omitted by a public-only scan.
+  Its imported private name is included in the inventory.
+
+No test is added. All declarations here are proof-level classification,
+observation, arithmetic transport or conditional infinite-trace results. The
+missing native request/event/progress bridge cannot be exercised by a focused
+under-80-line no-KVM test without assuming the relations it must establish.
+The Lean build checks the actual proofs instead of adding a surrogate model.
+
+### Exact statements checked in this section
+
+`formal/Core/EvolutionObserve.lean`, namespace `Replacement.Evolution.Response`:
+
+```lean
+theorem switch_partition {s u : SwitchMachine} {event : Option SwitchObservation}
+    (actual : SwitchStep s event u) (id : Nat) (present : s.requests id ≠ none) :
+    RequestWork id (s.requests id) event (u.requests id) ∨
+      (u.requests id = s.requests id ∧ responds id (event.map RunningObservation.switching) = false)
+
+theorem lift_request_work {body certificate invariants layout held id s u event}
+    (actual : @RetainedStep body certificate invariants layout held s
+      (event.map RunningObservation.switching) u)
+    (work : RequestWork id (s.requests id) event (u.requests id)) :
+    WorkStep certificate invariants layout held id s (event.map RunningObservation.switching) u
+
+theorem actual_partition {body certificate invariants layout held id s u event}
+    (actual : @RetainedStep body certificate invariants layout held s event u)
+    (present : s.requests id ≠ none) :
+    WorkStep certificate invariants layout held id s event u ∨
+      (u.requests id = s.requests id ∧ responds id event = false)
+
+theorem productive_iff {body certificate invariants layout held id s u event}
+    (actual : @RetainedStep body certificate invariants layout held s event u)
+    (present : s.requests id ≠ none) :
+    WorkStep certificate invariants layout held id s event u ↔ workFuel u id < workFuel s id
+
+theorem preserved_request_no_response {body certificate invariants layout held id s u event}
+    (actual : @RetainedStep body certificate invariants layout held s event u)
+    (present : s.requests id ≠ none) (same : u.requests id = s.requests id) :
+    responds id event = false
+
+theorem step_latch {body certificate invariants layout held id s u event}
+    (valid : Valid s id) (step : @Step body certificate invariants layout held id s event u) :
+    u.completed = (s.completed || responds id event)
+
+theorem responds_iff (id : Nat) (event : Option RunningObservation) :
+    responds id event = true ↔ ∃ decision, event = some (.switching (.response id decision))
+
+theorem seen_iff (id : Nat) (labels : Nat → Option RunningObservation) (n : Nat) :
+    seen id labels n = true ↔
+      ∃ turn decision, turn < n ∧ labels turn = some (.switching (.response id decision))
+
+theorem observe_step {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (n : Nat)
+    (valid : Valid (observe id states labels n) id)
+    (actual : @RetainedStep body certificate invariants layout held (states n) (labels n) (states (n + 1))) :
+    Step certificate invariants layout held id (observe id states labels n) (labels n) (observe id states labels (n + 1))
+
+theorem observe_run {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels) :
+    Run (Step certificate invariants layout held id) (observe id states labels) labels
+
+theorem unheld_step {body certificate invariants layout s u event}
+    (actual : @Evolution.Step body certificate invariants layout s event u) :
+    RetainedStep certificate invariants layout [] s event u
+
+theorem observe_unheld_run {body certificate invariants layout id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (@Evolution.Step body certificate invariants layout) states labels) :
+    Run (Step certificate invariants layout [] id) (observe id states labels) labels
+
+theorem observe_equivalence {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (pending : (states 0).requests id ≠ none) :
+    Run (Step certificate invariants layout held id) (observe id states labels) labels ↔
+      Run (@RetainedStep body certificate invariants layout held) states labels
+
+theorem observation_unique {body certificate invariants layout held id}
+    (states : Nat → Watch) (labels : Nat → Option RunningObservation)
+    (initial : (states 0).completed = false) (pending : (states 0).running.requests id ≠ none)
+    (run : Run (@Step body certificate invariants layout held id) states labels) :
+    ∀ n, (states n).completed = seen id labels n
+```
+
+`formal/Core/EvolutionTraceProgress.lean`, namespace `Replacement.Evolution.Response`:
+
+```lean
+theorem trace_work_iff {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels) (n : Nat) :
+    traceWork id states labels n ↔
+      Productive certificate invariants layout held id (observe id states labels) labels n
+
+theorem trace_fair_response {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (fair : FairProgress.WeaklyFair (traceFuel id states labels) (traceWork id states labels)) :
+    ∃ turn decision, labels turn = some (.switching (.response id decision))
+
+theorem trace_bounded_response {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (gap : Nat)
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (scheduled : FairProgress.BoundedTurns (traceFuel id states labels) (traceWork id states labels) gap) :
+    ∃ turn decision, turn < workFuel (states 0) id * gap ∧
+      labels turn = some (.switching (.response id decision))
+
+theorem trace_fair_running_system {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (id : Nat)
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (wf : WellFormed certificate invariants layout (states 0))
+    (pending : (states 0).requests id ≠ none)
+    (run : Run (RetainedStep certificate invariants layout held) states labels)
+    (fair : FairProgress.WeaklyFair (traceFuel id states labels) (traceWork id states labels)) :
+    (∀ n, WellFormed certificate invariants layout (states n)) ∧
+    InfiniteVersionConsistent body (fun n => (states n).system.world.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    Run AtomicStep (fun n => atomic (states n)) (fun n => (labels n).bind switchObservation) ∧
+    (∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (states n).system.world.machine)
+      (fun n => scopeLabel scope ((labels n).bind operationObservation))) ∧
+    (∃ turn decision, labels turn = some (.switching (.response id decision)))
+
+theorem suffix_fair_response {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (start : Nat)
+    (pending : (states start).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (fair : FairProgress.WeaklyFair (traceFuel id (fun n => states (start + n)) (fun n => labels (start + n)))
+      (traceWork id (fun n => states (start + n)) (fun n => labels (start + n)))) :
+    ∃ turn decision, start ≤ turn ∧ labels turn = some (.switching (.response id decision))
+
+theorem suffix_bounded_response {body certificate invariants layout held id}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (start gap : Nat)
+    (pending : (states start).requests id ≠ none)
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (scheduled : FairProgress.BoundedTurns (traceFuel id (fun n => states (start + n)) (fun n => labels (start + n)))
+      (traceWork id (fun n => states (start + n)) (fun n => labels (start + n))) gap) :
+    ∃ turn decision, start ≤ turn ∧ turn < start + workFuel (states start) id * gap ∧
+      labels turn = some (.switching (.response id decision))
+
+private theorem switch_invoked {s u : SwitchMachine} {id scope}
+    (actual : SwitchStep s (some (.invoke id scope)) u) : u.requests id ≠ none
+
+theorem invoked_pending {body certificate invariants layout s u event id scope}
+    (actual : @Evolution.Step body certificate invariants layout s event u)
+    (invoked : event = some (.switching (.invoke id scope))) : u.requests id ≠ none
+
+theorem invocation_fair_response {body certificate invariants layout held id scope}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (start : Nat)
+    (invoked : labels start = some (.switching (.invoke id scope)))
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (fair : FairProgress.WeaklyFair (traceFuel id (fun n => states (start + 1 + n)) (fun n => labels (start + 1 + n)))
+      (traceWork id (fun n => states (start + 1 + n)) (fun n => labels (start + 1 + n)))) :
+    ∃ turn decision, start < turn ∧ labels turn = some (.switching (.response id decision))
+
+theorem invocation_bounded_response {body certificate invariants layout held id scope}
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation) (start gap : Nat)
+    (invoked : labels start = some (.switching (.invoke id scope)))
+    (run : Run (@RetainedStep body certificate invariants layout held) states labels)
+    (scheduled : FairProgress.BoundedTurns (traceFuel id (fun n => states (start + 1 + n)) (fun n => labels (start + 1 + n)))
+      (traceWork id (fun n => states (start + 1 + n)) (fun n => labels (start + 1 + n))) gap) :
+    ∃ turn decision, start < turn ∧ turn < start + 1 + workFuel (states (start + 1)) id * gap ∧
+      labels turn = some (.switching (.response id decision))
+```
+
+### Validation of the canonical-trace increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- A temporary Lean command importing `Core.EvolutionTraceProgress` inspected
+  the compiled environment and confirmed the private name
+  `_private.Core.EvolutionTraceProgress.0.Replacement.Evolution.Response.switch_invoked`.
+  The successful probe used `ELAN_HOME=/workspaces/elan` and ASCII `<-` syntax.
+- The first auxiliary name probe failed after shell encoding changed its Lean
+  arrow to `?`; it also downloaded a duplicate default toolchain. The corrected
+  probe passed. Its temporary file and unused duplicate toolchain were removed
+  after checking for active readers; the existing Workspace toolchain was kept.
+- All 14 `EvolutionObserve` and 10 `EvolutionTraceProgress` declarations,
+  including the private helper, have one row with their exact signatures,
+  source locations and Lean names.
+- `git diff --check`: passed for `formal/mapping.md`.
+
+Only the mapping changes in Git. No new test, KVM run, runtime observation
+mechanism, native event decoder or M7 closure is claimed.
