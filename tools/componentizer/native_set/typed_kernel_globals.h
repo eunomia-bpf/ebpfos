@@ -492,7 +492,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     rows.push_back(json::Object{{"symbol",bound->getName().str()},{"status","typed kernel symbol"},
         {"var",id},{"storage",storage},{"value",value},{"storage_view",storage!=value}});
     if(renamed)rows.back().getAsObject()->insert({"source_symbol",sourceSymbol});
-    if(linkerAlias)rows.back().getAsObject()->insert({"linker_alias",true});
+    if(linkerAlias)rows.back().getAsObject()->insert({"linker_alias",symbol!=sourceSymbol});
     if(encoded) {
       auto *row=rows.back().getAsObject();row->insert({"encoded_value",true});
       row->insert({"widened_loads",encoded->sourceBits<encoded->storageBits ? unsigned(encoded->loads.size()):0});

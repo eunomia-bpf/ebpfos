@@ -381,6 +381,47 @@ int main(void){return 0;}
         rows=json.loads(run(binder,encoded_ir,image,tmp_path/('encoded-tag-'+where+'.bc')))
         assert not any(r.get('symbol')=='ordinary'and r.get('status')=='typed kernel symbol'for r in rows),rows
 
+    # Missing caller debug information can still read an exact native integer.
+    named_c=tmp_path/'named-read.c'
+    named_c.write_text('extern int public_count; int named_read(void){return public_count;}\n')
+    named_ir=tmp_path/'named-read.ll'
+    run('clang-18','-target','bpf','-O2','-S','-emit-llvm',named_c,'-o',named_ir)
+    named_bound=tmp_path/'named-read.bc'
+    rows=json.loads(run(binder,named_ir,tmp_path/'definition-image',named_bound))
+    assert any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' and
+               r.get('linker_alias') is False for r in rows),rows
+    run('llvm-diff-18',named_ir,named_bound,'named_read')
+    for label,body in {
+        'write':'extern int public_count; void named_read(void){public_count=1;}',
+        'escape':'extern int public_count; int *named_read(void){return &public_count;}',
+        'width':'extern long public_count; long named_read(void){return public_count;}',
+        'weak':'extern int public_count __attribute__((weak)); int named_read(void){return public_count;}',
+        'pointer':'extern int *public_count; int *named_read(void){return public_count;}',
+    }.items():
+        path=tmp_path/('named-'+label+'.c');path.write_text(body)
+        ir=path.with_suffix('.ll');run('clang-18','-target','bpf','-O2','-S','-emit-llvm',path,'-o',ir)
+        rows=json.loads(run(binder,ir,tmp_path/'definition-image',path.with_suffix('.bc')))
+        assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),(label,rows)
+    for mode in ['coordinate','variable-contract']:
+        btf=tmp_path/('named-'+mode+'.btf');image=btf.with_suffix('.image')
+        run(reader,mode,tmp_path/'definition-image','public_count',btf)
+        run('llvm-objcopy-18','--update-section=.BTF='+str(btf),tmp_path/'definition-image',image)
+        rows=json.loads(run(binder,named_ir,image,tmp_path/('named-'+mode+'.bc')))
+        assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),(mode,rows)
+    weak_image=tmp_path/'named-weak-native'
+    run('llvm-objcopy-18','--weaken-symbol=public_count',tmp_path/'definition-image',weak_image)
+    rows=json.loads(run(binder,named_ir,weak_image,tmp_path/'named-weak-native.bc'))
+    assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
+    # Changing ELF identity/coordinates or overstating caller alignment refuses.
+    changed_image=tmp_path/'named-init-native'
+    run('llvm-objcopy-18','--rename-section=.bss=.init.data',tmp_path/'definition-image',changed_image)
+    rows=json.loads(run(binder,named_ir,changed_image,tmp_path/'named-init-native.bc'))
+    assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
+    aligned=tmp_path/'named-alignment.ll'
+    aligned.write_text(named_ir.read_text().replace('global i32, align 4','global i32, align 1073741824'))
+    rows=json.loads(run(binder,aligned,tmp_path/'definition-image',tmp_path/'named-alignment.bc'))
+    assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
+
     # Enclosing-object layout retains known ABI alignment and exact offsets.
     containers=build('idioms/test_container_vocabulary.cpp')
     container_c=tmp_path/'containers.c'

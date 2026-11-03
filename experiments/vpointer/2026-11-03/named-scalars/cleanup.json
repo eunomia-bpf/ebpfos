@@ -1,0 +1,83 @@
+{
+  "observed_utc": "2026-11-03T22:44:35.229409+00:00",
+  "allocated_bytes_reclaimed": 12939264,
+  "initial_cleanup": {
+    "observed_utc": "2026-11-03T21:36:16.094370+00:00",
+    "removed": "/workspaces/vpointer-inputs/read-widths",
+    "allocated_bytes_reclaimed": 6438912,
+    "logical_bytes_removed": 6145925,
+    "reason": "retired width trial; no live process or current experiment config names it"
+  },
+  "final_removed": [
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/apic_needs_pit.ll",
+      "allocated_bytes": 28672
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/is_bpf_list_api_kfunc.ll",
+      "allocated_bytes": 12288
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/node_to_amd_nb.ll",
+      "allocated_bytes": 507904
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/valid_phys_addr_range.ll",
+      "allocated_bytes": 12288
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/kallsyms_sym_address.ll",
+      "allocated_bytes": 8192
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/storage-residuals/bpf_kernel_rule_context_kfunc.ll",
+      "allocated_bytes": 20480
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/before-control.bc",
+      "allocated_bytes": 8192
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/before-load.bc",
+      "allocated_bytes": 8192
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/before-program.o",
+      "allocated_bytes": 8192
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/bad-before-control.bc",
+      "allocated_bytes": 557056
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/bad-before-load.bc",
+      "allocated_bytes": 557056
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/named-scalars/bad-before-program.o",
+      "allocated_bytes": 626688
+    }
+  ],
+  "final_reclaimed_bytes": 2355200,
+  "scratch_observation": {
+    "observed_utc": "2026-11-03T22:33:02.062240+00:00",
+    "live_owned_guest_scratch": [
+      {
+        "path": "/var/tmp/aot-a1-guest-n3zipm_b",
+        "allocated_bytes": 29413376
+      }
+    ],
+    "total_allocated": 29413376,
+    "limit_bytes": 15000000000,
+    "ownership": "only qemu command lines naming this lane exact encoded-source kernel; no other lane scratch inspected or deleted"
+  },
+  "observed_guest_directory_removed": true,
+  "automatic_guest_cleanup_not_counted_in_reclaimed_bytes": true,
+  "scratch_limit_bytes": 15000000000,
+  "other_lanes_scratch_untouched": true,
+  "final_check_scratch_removed": {
+    "path": "/var/tmp/vpointer-final-cache-check",
+    "allocated_bytes": 4145152,
+    "job_ended": true
+  }
+}

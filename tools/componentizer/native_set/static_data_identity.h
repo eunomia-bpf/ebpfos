@@ -149,9 +149,11 @@ public:
           other.address<entry.address+bytes)return {};
     return StaticAllocation{name.str(),entry.section,entry.offset,bytes};
   }
-  std::optional<StaticAllocation> externalAllocation(llvm::StringRef name,uint64_t bytes)const {
+  std::optional<StaticAllocation> externalAllocation(llvm::StringRef name,uint64_t bytes,
+      uint64_t alignment=1)const {
     auto found=symbols.find(name.str());
-    if(!valid || !bytes || found==symbols.end() || found->second.count!=1 ||
+    if(!valid || !bytes || !alignment || found==symbols.end() || found->second.count!=1 ||
+        found->second.address%alignment ||
         found->second.binding!=llvm::ELF::STB_GLOBAL || !found->second.allocated ||
         found->second.bytes!=bytes)return {};
     auto &entry=found->second;

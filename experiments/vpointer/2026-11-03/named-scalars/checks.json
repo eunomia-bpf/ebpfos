@@ -1,0 +1,45 @@
+{
+  "host_tests": {
+    "command": "PYTHONPATH=/workspaces/vpointer-inputs/python-deps EBPFOS_TEST_TOOLS=/var/tmp/vpointer-named-tools python3 -m pytest --noconftest tools/componentizer/native_set/test_native_memory_contracts.py -q",
+    "passed": 2,
+    "seconds": 119.62,
+    "log": "/workspaces/vpointer-inputs/named-scalars/unit-focused.log",
+    "bootstrap_attempt": "Normal pytest bootstrap lacked Clang AST development headers in the replacement container and stopped before test execution. Focused modules build their own dependencies with --noconftest; no test nodes added."
+  },
+  "production_build": {
+    "passed": true,
+    "log": "/workspaces/vpointer-inputs/named-scalars/production-build.log",
+    "binary_before_later_container_restart": "/var/tmp/vpointer-named-tools/content/native_set-kernel_global_storage_pass/59f32dade3d9808291c600c6f662a985432ab65748979812a76a3f2a4a0a4172/native_set-kernel_global_storage_pass.so"
+  },
+  "focused_load": {
+    "before_verified": 0,
+    "after_verified": 1,
+    "roots": [
+      "valid_phys_addr_range"
+    ],
+    "receipts": "/workspaces/vpointer-inputs/named-scalars-focus1/named-scalars-focus1-receipts.json"
+  },
+  "whole_class_load": {
+    "roots": 3471,
+    "after_batches": 55,
+    "passed": true,
+    "log": "/workspaces/vpointer-inputs/named-scalars/export-class.log"
+  },
+  "compiler_controls": {
+    "candidate_modules": 43,
+    "before_complete_BPF_objects_byte_identical": 43,
+    "all_source_function_bodies_llvm_diff_equal": true,
+    "all_3471_executable_sections_equal": true,
+    "sdk_pair_delta": "only this repair, captured from one common preprocessed SDK",
+    "sdk_diff": "/workspaces/vpointer-inputs/named-scalars/sdk.diff"
+  },
+  "interruptions": "Low-memory wait was killed with exit 137 before any whole-class guest started; Workspace container restarted. Persistent compiler inputs, focused tests and preparation receipts survived. Final replay has all 55 completed batches.",
+  "preexisting_cache_control": {
+    "head": "e4e3683b177c8091d678b651e2a65fb7e06d91c9",
+    "head_assertion_present": true,
+    "head_fixture_mode_present": false,
+    "isolated_exit_code": 2,
+    "log": "/workspaces/vpointer-inputs/named-scalars/graph-cache-control.log",
+    "foreign_working_tree_removal_preserved": true
+  }
+}

@@ -45,6 +45,21 @@ int main(int argc,char **argv) {
     unsigned size;auto *bytes=btf__raw_data(image.data,&size);FILE *out=fopen(argv[3],"wb");
     return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
   }
+  if(argc==5 && (StringRef(argv[1])=="coordinate" || StringRef(argv[1])=="variable-contract")) {
+    BTF image(argv[2]);if(!image.data)return 3;unsigned selected=0;
+    for(unsigned id:image.find(BTF_KIND_VAR,argv[3])) {if(selected)return 3;selected=id;}
+    if(!selected)return 3;
+    if(StringRef(argv[1])=="variable-contract") {
+      if(btf__add_decl_tag(image.data,"unknown-variable-contract",selected,-1)<0)return 3;
+    } else for(unsigned id=1;id<btf__type_cnt(image.data);++id) {
+      auto *section=btf__type_by_id(image.data,id);if(!btf_is_datasec(section))continue;
+      for(unsigned i=0;i<btf_vlen(section);++i)
+        if(btf_var_secinfos(section)[i].type==selected)
+          ++const_cast<btf_var_secinfo *>(btf_var_secinfos(section))[i].offset;
+    }
+    unsigned size;auto *bytes=btf__raw_data(image.data,&size);FILE *out=fopen(argv[4],"wb");
+    return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
+  }
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
     btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0,storageRecord=0;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);

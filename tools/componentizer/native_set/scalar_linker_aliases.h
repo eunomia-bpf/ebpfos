@@ -58,12 +58,35 @@ inline std::optional<std::string> scalarLinkerAlias(llvm::GlobalVariable &global
       global.getSection().contains("percpu"))return {};
   auto bits=global.getValueType()->getIntegerBitWidth();
   if(bits!=8 && bits!=16 && bits!=32 && bits!=64)return {};
-  auto actual=allocations.linkerAlias(global.getName(),bits/8,global.getAlign().valueOrOne().value());
-  if(!actual || global.getParent()->getNamedValue(actual->name))return {};
+  // A strong, sized object is its own exact storage identity. Missing caller
+  // debug metadata does not erase the native C integer declaration. The
+  // source-less caller still needs the closed, complete scalar-read proof.
+  auto actual=allocations.externalAllocation(global.getName(),bits/8,
+      global.getAlign().valueOrOne().value());
+  bool named=bool(actual);
+  if(!actual)actual=allocations.linkerAlias(global.getName(),bits/8,
+      global.getAlign().valueOrOne().value());
+  if(!actual || (!named && global.getParent()->getNamedValue(actual->name)) ||
+      StringRef(actual->section).starts_with(".init") ||
+      StringRef(actual->section).starts_with(".exit") ||
+      StringRef(actual->section).contains("percpu"))return {};
   auto ids=types.image.storageVariables(actual->name);
   if(ids.size()!=1 || types.declarationTags.count(ids.front()))return {};
   auto *variable=types.image.type(ids.front());
   if(btf_var(variable)->linkage==BTF_VAR_GLOBAL_EXTERN)return {};
+  if(named) {
+    unsigned locations=0;
+    for(unsigned id=1;id<btf__type_cnt(types.image.data);++id) {
+      auto *section=types.image.type(id);if(!btf_is_datasec(section))continue;
+      for(unsigned i=0;i<btf_vlen(section);++i) {
+        auto entry=btf_var_secinfos(section)[i];if(entry.type!=ids.front())continue;
+        if(types.image.name(id)!=actual->section || entry.offset!=actual->offset ||
+            entry.size!=actual->bytes)return {};
+        ++locations;
+      }
+    }
+    if(locations!=1)return {};
+  }
   unsigned value=globalStorageValue(types.image.data,variable->type);
   if(!value)value=variable->type;
   if(btf__resolve_size(types.image.data,value)!=int64_t(bits/8))return {};

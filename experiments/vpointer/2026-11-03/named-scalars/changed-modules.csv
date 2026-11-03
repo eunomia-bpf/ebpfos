@@ -1,0 +1,44 @@
+function,symbols,before_class,after_tier,after_class,before_cause,after_cause
+btf_sysfs_vmlinux_mmap,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',R4 invalid mem access 'untrusted_ptr_or_null_'
+bts_buffer_setup_aux,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+build_detached_freelist,phys_base,pointer_provenance,trusted,pointer_provenance,"R4 pointer arithmetic on mem_or_null prohibited, null-check it first","R4 pointer arithmetic on mem_or_null prohibited, null-check it first"
+early_reserve_memory,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function __memblock_reserve requires a complete memory contract
+exit_task_stack_account,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+free_pages,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function ___free_pages requires a complete memory contract
+free_resource,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+ident_p4d_init,phys_base,pointer_provenance,trusted,pointer_provenance,"R8 pointer arithmetic on mem_or_null prohibited, null-check it first","R8 pointer arithmetic on mem_or_null prohibited, null-check it first"
+ident_pud_init,phys_base,pointer_provenance,trusted,pointer_provenance,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first","R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+init_arch_pebs_on_cpu,phys_base,pointer_provenance,trusted,pointer_provenance,math between rdonly_mem pointer and register with unbounded min value is not allowed,math between rdonly_mem pointer and register with unbounded min value is not allowed
+iov_iter_extract_kvec_pages,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+kvfree_rcu_cb,phys_base,pointer_provenance,trusted,pointer_provenance,R4 bitwise operator &= on pointer prohibited,R4 bitwise operator &= on pointer prohibited
+make_alloc_exact,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',R8 invalid mem access 'scalar'
+page_frag_cache_drain,phys_base,pointer_provenance,trusted,native_call_contract,R1 invalid mem access 'scalar',native function __page_frag_cache_drain requires a complete memory contract
+perf_mmap_to_page,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar'
+phys_pmd_init,phys_base,pointer_provenance,trusted,pointer_provenance,"R7 pointer arithmetic on mem_or_null prohibited, null-check it first","R7 pointer arithmetic on mem_or_null prohibited, null-check it first"
+phys_pud_init,phys_base,pointer_provenance,trusted,pointer_provenance,"R9 pointer arithmetic on mem_or_null prohibited, null-check it first","R9 pointer arithmetic on mem_or_null prohibited, null-check it first"
+pmd_lock,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+reserve_brk,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function __memblock_reserve requires a complete memory contract
+set_memory_uc,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function change_page_attr_set_clr requires a complete memory contract
+set_memory_wc,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function _set_memory_wc requires a complete memory contract
+set_real_mode_permissions,phys_base,pointer_provenance,trusted,pointer_provenance,R8 invalid mem access 'untrusted_ptr_or_null_',R8 invalid mem access 'untrusted_ptr_or_null_'
+setup_kernel_resources,phys_base,pointer_provenance,trusted,field_authority,R1 invalid mem access 'scalar',pointer store: field authority missing for func#0 type=54645 off=8 size=8
+sparse_buffer_alloc,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar'
+sparse_buffer_fini,phys_base,pointer_provenance,trusted,pointer_provenance,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+sparse_buffer_init,phys_base,pointer_provenance,trusted,native_call_contract,R3 invalid mem access 'scalar',native function memblock_alloc_exact_nid_raw requires a complete memory contract
+thread_stack_free_rcu,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+valid_phys_addr_range,phys_base,pointer_provenance,verified,,R3 invalid mem access 'scalar',
+vdso_fault,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',R1 invalid mem access 'scalar'
+virtblk_prep_rq,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+vmemmap_pmd_populate,phys_base,pointer_provenance,trusted,pointer_provenance,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+vmemmap_pte_populate,phys_base,pointer_provenance,trusted,pointer_provenance,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+vmemmap_pud_populate,phys_base,pointer_provenance,trusted,pointer_provenance,R6 invalid mem access 'scalar',R6 invalid mem access 'scalar'
+vvar_fault,phys_base,pointer_provenance,trusted,pointer_provenance,R1 invalid mem access 'scalar',"R2 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+___p4d_free_tlb,phys_base,pointer_provenance,trusted,pointer_provenance,R3 invalid mem access 'scalar',"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+___pmd_free_tlb,phys_base,pointer_provenance,trusted,pointer_provenance,R3 invalid mem access 'scalar',"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+___pud_free_tlb,phys_base,pointer_provenance,trusted,pointer_provenance,R3 invalid mem access 'scalar',"R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+__cpa_process_fault,phys_base,offset_bounds,trusted,offset_bounds,"R7 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)","R7 is ptr_ invalid variable offset: off=0, var_off=(0x0; 0xff8)"
+__kernel_physical_mapping_init,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+__rb_map_vma,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_',R2 invalid mem access 'untrusted_ptr_or_null_'
+__rcu_free_sheaf_prepare,phys_base,pointer_provenance,trusted,memory_bounds,R1 invalid mem access 'scalar',access beyond struct slab_sheaf at off 32 size 8
+__unmap_pmd_range,phys_base,pointer_provenance,trusted,pointer_provenance,R2 invalid mem access 'scalar',R2 invalid mem access 'scalar'
+arch_setup_zero_pages,phys_base,pointer_provenance,trusted,pointer_provenance,math between trusted_ptr_ pointer and 2147483648 is not allowed,math between trusted_ptr_ pointer and 2147483648 is not allowed
