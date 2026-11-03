@@ -333,6 +333,8 @@ def publication_outcome(row):
             cause = 'native_load_error:'+str(load['native_error'])
         elif not load.get('program_id'):
             cause = 'missing_loaded_program_id'
+        elif (load.get('target_binding') or {}).get('error'):
+            cause = 'target_binding_error:'+str(load['target_binding']['error'])
         elif not publication:
             cause = 'missing_publication_record'
         elif publication.get('mechanism') not in ('entry_link', 'kernel_rule'):
@@ -364,10 +366,21 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
     if json.loads(read(baseline/'run-command.json.gz'))['image_sha256'] != native:
         raise ValueError('replacement oracle differs from the measured native image')
     receipt = json.loads(read(selected/'run/transaction.json.gz'))
-    if receipt['returncode']:
-        raise RuntimeError('replacement transaction failed: returncode='+str(receipt['returncode'])+
-            ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
-            ', restoration_error='+str(receipt.get('restoration_error', 'unrecorded'))+'; see '+str(selected))
+    transaction_error = ('replacement transaction failed: returncode='+str(receipt['returncode'])+
+        ', publication_error='+str(receipt.get('publication_error', 'unrecorded'))+
+        ', restoration_error='+str(receipt.get('restoration_error', 'unrecorded'))+'; see '+str(selected)
+        if receipt['returncode'] else '')
+    if transaction_error:
+        # Binding can fail before publication after every program was loaded.
+        # Preserve the failing copy's evidence and leave unattempted copies
+        # unknown; an aborted atomic transaction proves no complete replacement.
+        live = {}
+        for row in receipt['functions']:
+            _, outcome = publication_outcome(row)
+            live[row['function']] = dict(value='', cause=';'.join(filter(None,
+                (outcome['cause'], transaction_error))))
+        tiers = [dict(function=row['function'], tier='unknown') for row in definitions]
+        return tiers, live, transaction_error
     comparisons = []
     for folder in (baseline, selected):
         if read(folder/'run/launch.rc.gz').strip() != '0':
@@ -389,7 +402,7 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
     # transaction keep their native body, without a compiler rejection claim.
     runtime_tiers = [tiers.get(row['function'], dict(function=row['function'], tier='native'))
                      for row in definitions]
-    return runtime_tiers, live
+    return runtime_tiers, live, ''
 
 
 def compare_stderr(config, raw, *, runtime=False):
@@ -808,9 +821,11 @@ def measure(config, output, raw, *, completed=None, resume=False):
                 runtime_tiers = []
                 try:
                     evidence = dict(spec, outputs=spec.get(path+'_outputs', spec['outputs']))
-                    runtime_tiers, confirmed = replacement_rows(evidence, raw, arm,
+                    runtime_tiers, confirmed, live_error = replacement_rows(evidence, raw, arm,
                         raw/'boot'/('00-native-command.json.gz' if path == 'runtime' else '00-aot-command.json.gz'),
                         native_definitions if path == 'runtime' else definitions)
+                    if live_error:
+                        live_status = 'failed'
                 except (OSError, ValueError, RuntimeError, KeyError) as failure:
                     live_status, live_error = 'failed', str(failure)
                     if command_error:

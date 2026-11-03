@@ -12,3 +12,11 @@ failed-publication:entry_target_a,-91,,whole_transaction_failed:-91
 failed-publication:entry_target_b,-91,,whole_transaction_failed:-91
 failed-publication:native_only,-91,,whole_transaction_failed:-91
 failed-publication:retired_init,-91,,whole_transaction_failed:-91
+binding.json.gz:entry_target_a,-2,,missing_publication_record;whole_transaction_failed:-2
+binding.json.gz:entry_target_b,-2,,target_binding_error:-2;whole_transaction_failed:-2
+binding.json.gz:retired_init,-2,,retired_init_text;whole_transaction_failed:-2
+tiers.json.gz:entry_target_a,-91,,publication_not_completed;whole_transaction_failed:-91
+tiers.json.gz:entry_target_b,-91,,publication_not_completed;whole_transaction_failed:-91
+tiers.json.gz:native_only,-91,,not lowerable;whole_transaction_failed:-91
+tiers.json.gz:retired_init,-91,,retired_init_text;whole_transaction_failed:-91
+binding_failure_measurement_host_controls,0,19 passed;4 subtests,

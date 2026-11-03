@@ -213,7 +213,8 @@ class Measurement(unittest.TestCase):
             spec=dict(native_arm='native',outputs=[dict(file='during.bin',offset=17),dict(file='during.stderr')])
             definitions=[dict(id='f',function='f'),dict(id='n',function='n')]
             args=(spec,raw,'aot-view',raw/'boot/00-aot-command.json.gz',definitions)
-            tiers,live=measure.replacement_rows(*args)
+            tiers,live,error=measure.replacement_rows(*args)
+            self.assertEqual(error,'')
             self.assertEqual([r['tier'] for r in tiers],['trusted','native'])
             self.assertEqual(live,{'f':dict(value='',cause='restoration_not_completed')})
             rows=list(measure.definition_rows(definitions,{},[dict(function='f',tier='trusted'),dict(function='n',tier='native')],{},booted=True,live=live))
@@ -249,8 +250,16 @@ class Measurement(unittest.TestCase):
                              (False,dict(value='',cause='missing_publication_record')))
             receipt.update(returncode=-2,publication_error=-2,restoration_error=0)
             put('live/aot-view/run/transaction.json.gz',receipt)
-            with self.assertRaisesRegex(RuntimeError,'publication_error=-2, restoration_error=0'):
-                measure.replacement_rows(*args)
+            receipt['functions'][0]['copies']=[
+                dict(load=dict(load,publication=None,target_binding=dict(error=-2))),
+                dict(load=dict(load,publication=None,target_binding=None))]
+            put('live/aot-view/run/transaction.json.gz',receipt)
+            failed_tiers,failed,error=measure.replacement_rows(*args)
+            self.assertIn('publication_error=-2, restoration_error=0',error)
+            self.assertEqual(failed['f']['value'],'')
+            self.assertIn('target_binding_error:-2',failed['f']['cause'])
+            self.assertIn('missing_publication_record',failed['f']['cause'])
+            self.assertTrue(all(row['tier']=='unknown' for row in failed_tiers))
             receipt['returncode']=0
             put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
@@ -269,7 +278,7 @@ class Measurement(unittest.TestCase):
                     outputs=[],arms=dict(runtime='runtime-view',aot='aot-view')))
             def evidence(spec,raw,arm,*args):
                 if arm=='runtime-view':raise FileNotFoundError('workload stderr missing')
-                return [dict(function='f',tier='trusted')],{'f':dict(value=1,cause='')}
+                return [dict(function='f',tier='trusted')],{'f':dict(value=1,cause='')},''
             def step(raw,stage,*args,**kwargs):
                 if stage=='live':raise RuntimeError('live exited 1')
             with patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'), \
@@ -298,6 +307,20 @@ class Measurement(unittest.TestCase):
             self.assertEqual(failed['live_replaceable'],'')
             self.assertIn('workload stderr missing',failed['live_cause'])
             self.assertIn('live exited 1',failed['live_cause'])
+            config['live']=dict(command=['existing-control'],outputs=[],arms=dict(aot='aot-view'))
+            def failed_evidence(*args):
+                return [],{'f':dict(value='',cause='target_binding_error:-2;transaction failed')},'transaction failed'
+            with patch.object(measure,'run_step'),patch.object(measure,'compare_stderr'), \
+                 patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
+                 patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]), \
+                 patch.object(measure,'replacement_rows',side_effect=failed_evidence):
+                self.assertEqual(measure.measure(config,p/'failed.csv',p/'failed-raw'),1)
+            failed_result=json.loads((p/'failed/result.json').read_text())
+            self.assertEqual(failed_result['live_status'],'failed')
+            failed_rows=list(csv.DictReader((p/'failed.csv').open()))
+            failed_function=next(r for r in failed_rows if r['record']=='function')
+            self.assertEqual(failed_function['live_replaceable'],'')
+            self.assertIn('target_binding_error:-2',failed_function['live_cause'])
 
     def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],
