@@ -849,11 +849,14 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', type=Path, default=ROOT/'experiments/measure/ladder/config.json')
+    parser.add_argument('--config', type=Path)
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
-    parser.add_argument('--rung', help='configuration ladder rung; keeps reports and daily scheduling separate')
+    parser.add_argument('--rung', help='configuration ladder rung; rebuild from source unless --config is supplied')
+    parser.add_argument('--work', type=Path, help='persistent rebuild inputs (default: /workspaces/measure-inputs/RUNG)')
+    parser.add_argument('--jobs', type=int, default=2, help='parallel rebuild workers')
+    parser.add_argument('--kernel-source', type=Path, default=ROOT/'kernel')
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
     parser.add_argument('--prepare-ladder', type=Path,
@@ -871,6 +874,13 @@ def main(argv=None):
         parser.error('--inventory-only requires --prepare-ladder')
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
+    if args.rung and args.config is None:
+        from tools.aot.rung import rebuild
+        raw = args.raw or ROOT/'results'/('repro-'+args.rung)
+        config = rebuild(args.rung, args.work or Path('/workspaces/measure-inputs')/args.rung,
+                         raw, jobs=args.jobs, resume=args.resume, source=args.kernel_source)
+        return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw, resume=args.resume)
+    args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
     if 'rungs' in config:
         return measure_ladder(args.config, args.out, raw=args.raw, resume=args.resume)

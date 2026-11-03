@@ -1,5 +1,10 @@
 """Configure an AOT kernel rung in its one reusable Kbuild directory."""
 import argparse
+import gzip
+import json
+import os
+import sys
+import tarfile
 from pathlib import Path
 import subprocess
 
@@ -18,6 +23,122 @@ def configure(source, work, fragments):
     subprocess.run([*make, 'KCONFIG_ALLCONFIG='+str(work/'.config'), 'allnoconfig'], check=True)
     return work/'.config'
 
+
+
+def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
+    """Build one configured source cohort through A; return its B measurement recipe."""
+    from tools.aot.build import compile_pass
+    from tools.eval.measure import run_step
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
+    from tools.eval.whole_image import run as compiler
+    inputs, raw, source = (Path(p).resolve() for p in (inputs, raw, source))
+    work, tools = inputs/'build', inputs/'compiler'
+    for path in (inputs, raw, tools):
+        path.mkdir(parents=True, exist_ok=True)
+    fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
+    levels = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
+    level = levels.index(name) + 1
+    for feature in ['network', 'filesystems', 'isolation'][:max(0, level-1)]:
+        fragments.append(ROOT/'configs'/('aot-'+feature+'.config'))
+    if level >= 5:
+        fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
+    if level == 6:
+        fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
+    # Preserve exact drafts, rather than presenting HEAD as the built source.
+    identity = {}
+    import time
+    provenance = raw/('source-'+str(time.time_ns()))
+    provenance.mkdir()
+    for label, repository in [('repository', ROOT), ('kernel', source)]:
+        identity[label] = dict(
+            commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip(),
+            status=subprocess.check_output(['git', 'status', '--porcelain'], cwd=repository, text=True))
+        untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard'],
+                                             cwd=repository, text=True).splitlines()
+        with tarfile.open(provenance/(label+'-untracked.tar.gz'), 'w:gz') as archive:
+            for name_ in untracked:
+                path = repository/name_
+                if path.is_file() and path.suffix in {'.py', '.cpp', '.h', '.c', '.sh', '.json', '.config'}:
+                    archive.add(path, arcname=name_)
+        patch = subprocess.check_output(['git', 'diff', '--binary', 'HEAD'], cwd=repository)
+        (provenance/(label+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
+    (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
+    def step(stage, module, *args):
+        run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
+    config = inputs/'kernel.config'
+    configure(source, work, fragments)
+    config.write_bytes((work/'.config').read_bytes())
+    # Kbuild uses the existing maintained encoder, built here from its pinned source.
+    run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
+                           str(inputs/'pahole')], resume=resume, heavy=False)
+    encoder = inputs/'pahole/build/pahole'
+    os.environ['PAHOLE_BINARY'] = str(encoder)
+    step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
+         '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
+         '--pahole', ROOT/'scripts/pahole-globals.sh', '--native-only', '--jobs', jobs)
+    compiler.KERNEL_BUILD = work
+    compiler.CACHE = None
+    compiler.FROZEN_STAGES = None
+    compiler.build_all(tools, raw/'compiler', jobs)
+    for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp')]:
+        compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',))
+    subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
+                    '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
+                    str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
+                    '-lelf', '-lz', '-lzstd', '-o', str(tools/'koperation-ids')], check=True)
+    step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
+    modules = json.loads((inputs/'source-modules.json').read_text())
+    inventories = []
+    for index, module in enumerate(modules):
+        inventory = inputs/'inventory'/str(index)
+        run_step(raw, 'inventory-'+str(index), [str(tools/'units'), '--input', module,
+                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
+        inventories.append(str(inventory/'functions-0.tsv'))
+    step('compile', 'tools.compiler', 'whole-kernel', 'compile-source',
+         '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
+         '--cache', inputs/'cache', '--jobs', jobs,
+         *[arg for module in modules for arg in ('--source', module)])
+    step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
+         '--native', inputs/'native.o', '--output', inputs/'prepared',
+         '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs)
+    run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
+                              str(inputs/'native.vmlinux')], resume=resume)
+    step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
+         '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
+         '--codegen', tools/'bpf-codegen', '--jobs', jobs)
+    exported = inputs/'export'
+    step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
+         '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
+         '--kernel-image', inputs/'native.bzImage', '--run', raw/'verification-kvm',
+         '--output', exported, '--native', inputs/'native.o',
+         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
+         *(['--resume'] if resume else []))
+    # Keep the same workload as the published record; rebuild its disk bytes.
+    block = inputs/'virtio-block.raw'
+    with block.open('wb') as stream:
+        stream.write(b'EBPFOS rung 1 virtio block\\n')
+        stream.truncate(1048576)
+    workload = json.loads((ROOT/'experiments/aot/a3d/rung2/config.json').read_text())
+    if level == 1:
+        workload['workloads'] = [row for row in workload['workloads'] if row['name'] != 'network']
+        workload['extra_qemu_args'] = workload['extra_qemu_args'][:-4]
+    workload['extra_qemu_args'] = [arg.replace('/workspaces/rung1-inputs/virtio-block.raw', str(block))
+                                   for arg in workload['extra_qemu_args']]
+    boot = {key: workload[key] for key in ('workloads', 'extra_qemu_args')}
+    boot.update(mode='aot', cycles=1, memory_mib=2048, timeout_seconds=180,
+                native_image=str(inputs/'native.bzImage'), aot_image=str(inputs/'aot.bzImage'),
+                aot_vmlinux=str(inputs/'aot.vmlinux'))
+    recipe = dict(staged=True, measurement_rung=levels[level-1], definitions=inventories,
+                  census=str(inputs/'compiled'), native_vmlinux=str(inputs/'native.vmlinux'),
+                  native_source_root=str(source), inventory_source_root=str(source).lstrip('/'),
+                  verification_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
+                  export_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
+                  link=dict(kernel_source=str(source), work=str(work), inputs=str(inputs),
+                            config=str(config), manifest=str(exported/'manifest.json'),
+                            pahole=str(ROOT/'scripts/pahole-globals.sh'), link_only=True, jobs=jobs),
+                  boot=boot, source_state=str(provenance/'source-state.json'))
+    (inputs/'measurement.json').write_text(json.dumps(recipe, indent=2)+'\n')
+    return recipe
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
