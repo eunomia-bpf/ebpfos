@@ -119,6 +119,23 @@ The replacement job starts at21:39:58Z with8 workers after an actual22GiB availa
 
 The inactive abi-build tree was no longer named by the current input configs and had no open file descriptors. Only this generated tree was deleted; the old input recipe was saved before removing its closed ABI-control entry. cleanup.json records the path and byte accounting. This is recovery of input preparation, not a performance result, verified admission, whole-image coverage or proof that the frame cost is largest. Next restore a complete common manifest, export through both REVIEW-063 kernels and run the five paired workloads.
 
+## Shared-memory interruption, bootstrap recovery and15GB scratch bound
+
+The operator's new scratch bound is15GB for this lane, with deletion when the job ends and no removal of another lane's files. At 2026-11-03T23:16:48.634705+00:00, /var/tmp/uc1-codegen uses5655388160 allocated bytes and persistent /workspaces/uc1-inputs uses9898536960 bytes, below their respective15GB and20GB bounds. No other lane's scratch was removed.
+
+The eight-worker rebuild encountered global available memory of0GiB. Only its identified process tree was stopped, and its completed journal was retained; cancellation is not a compiler/verifier/JIT refusal. Kubernetes subsequently reported a container restart at22:21:53Z with exit1 and reason Error. That status does not establish the restart's cause. Persistent cache, SDK and original inputs survived; container-local scratch was absent afterward, so no manual cleanup credit is claimed for that disappearance.
+
+I started that rebuild through Kubernetes before verifying Coder startup was complete. This was too early: the restarted container was observed running Envbuilder and apt-get, with Python's standard library still incomplete. After installers finished and build markers appeared, the existing init command was invoked. The normal agent then started too, leaving the owned recovery agent25848 as a duplicate; only that idle duplicate was stopped after verifying it had no live children. PID1 and other agents/processes were preserved. Coder SSH executed a real hostname/free/main check during recovery. Kubernetes execution remains available in the same identified Workspace; no template, pod, node or credential configuration changed.
+
+| Observation | Result | Owned evidence |
+| --- | --- | --- |
+| Memory interruption | owned rebuild stopped; cached results retained | common-durable-cache-status.json, common-before-memory-zero.partial.jsonl |
+| Container restart | Error exit1; cause not established by this status | scratch-15gb-recovery.json |
+| Four-worker resume | running after22GiB preflight; real boot initialization completed before launch | common-durable-resume4-status.json |
+| Scratch and input storage | 5655388160 / 9898536960 allocated bytes | scratch-15gb-recovery.json |
+
+The resumed job uses the existing compiler/cache path. On ending it archives the required final IR, logs and manifest to owned persistent inputs, then removes only its own scratch tree. Raw source copies and old backend objects are reproducible from the retained original modules and content cache; they are omitted from this archive. The end-of-job archive/cleanup has not executed yet. Source preparation is still running, so no fresh AOT export, workload timing, verified-specialization gain or largest-cause conclusion follows from this recovery.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.
