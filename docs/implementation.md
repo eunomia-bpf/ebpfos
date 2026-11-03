@@ -43,7 +43,7 @@ published by the existing measurement path, not estimated from these statuses.
 | M1 / staged measurement | MEASURE | Completed rung1/2 stages remain published; runtime/live and later-rung fields wait for their own completed receipts; [ladder report](../experiments/measure/ladder/analysis.md) |
 | M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
 | Fresh-source reproduction | REPRO; queued-input durability repair and focused checks | Latest Source attempt ended on a missing queued scratch input, with no complete Source manifest or A/B result. Retain ready inputs before queue submission, then complete its own matching A/B receipts; [attempt and limits](../experiments/aot/a3d/repro/analysis.md#sixth-invocation-failed-on-queued-scratch-lifetime) |
-| Central validation | TEST route; cluster TEST is limited until 2026-11-04 | Own the serialized shared host/lit run and per-rung A/B checks. Other smoke work and host-test deletion remain paused under the current priority |
+| Central validation | Local TEST real KVM route; cluster TEST limited until2026-11-04 | TEST resumes rung3 A using retained matching Source/preparation and completed export checkpoints; failed batch capture gets the existing longer serial window. Shared test lock; current inputs/kernel unchanged. RUNG2 owns compiler/B recovery; TESTCUT owns host deletion. Recovery recipe results/test-20261103T203124Z/function-check-retry.json |
 
 The live table still records the rung3 state at 18:14 UTC. The newer committed
 rung4 config at 18:39 UTC and its active Source command establish preparation
