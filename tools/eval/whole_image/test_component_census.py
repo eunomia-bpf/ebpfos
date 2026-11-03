@@ -50,6 +50,27 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     with pytest.raises(PipelineBug, match='extract: pipeline bug'):
         compile_catalog(Components(dict(components=[failed])), ir, missing_output, **options)
     assert 'missing source member' in (missing_output/'part-0/extract.log').read_text()
+    # Promoting a private member must rebase its local scopes without cloning
+    # compile units reached through a callee inlined from another source file.
+    import json
+    inner, private = tmp_path/'inner.c', tmp_path/'private.c'
+    inner.write_text('__attribute__((always_inline)) long inner(long x){return x+7;}')
+    private.write_text('extern long inner(long); '
+        'static __attribute__((noinline)) long helper(long x){return inner(x)*3;} '
+        '__attribute__((section("component/root"))) long root(long x){return helper(x)+1;}')
+    for source in (inner, private):
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                        source, '-o', source.with_suffix('.bc')], check=True)
+    joined, inlined, packaged = (tmp_path/name for name in ('joined.bc', 'inlined.bc', 'packaged.bc'))
+    subprocess.run(['llvm-link-18', private.with_suffix('.bc'), inner.with_suffix('.bc'), '-o', joined], check=True)
+    subprocess.run(['opt-18', '-passes=always-inline', joined, '-o', inlined], check=True)
+    selection = tmp_path/'cross-unit.json'
+    selection.write_text(json.dumps(dict(members=['root', 'helper'], entry_points=['root'])))
+    subprocess.run([options['packager'], '--ir', selection, inlined, packaged], check=True)
+    subprocess.run(['opt-18', '-passes=verify', packaged, '-disable-output'], check=True)
+    debug = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    assert f'filename: "{inner}"' in debug and f'filename: "{private}"' in debug
+    assert 'inlinedAt:' in debug
 
 
 def test_failed_member_makes_entire_component_native_and_retains_proof_failure():

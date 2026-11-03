@@ -73,5 +73,14 @@
       "failure": "results/link-nums-runtime-repair/runtime-components/failed-member-retention-20261103/failure.json",
       "scope": "Focused host and real Native1 KVM pass. Complete matching runtime and same-agent measurement pending."
     }
+  },
+  "runtime_takeover_20261103": {
+    "owner": "LINK",
+    "measurement_owner": "MEASURE",
+    "aot_live_owner": "LIVE",
+    "raw": "results/link-runtime-takeover-20261103/debug-cu",
+    "recipe": "/workspaces/nums-inputs/runtime-components.json",
+    "kernel": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "scope": "Cross-compile-unit debug rebasing qualified on host and KVM. Complete matching runtime publication, workload parity and restoration remain pending."
   }
 }

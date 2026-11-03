@@ -161,3 +161,22 @@ The shared component linker now retains existing selected definitions through LL
 The strengthened existing host fixture adds an uncalled private pointer body and reproduces its loss with the prior immutable compiler. The repair passes real GlobalDCE, compiled execution and packaging. Removing retention reproduces missing-member refusal; removing the inlining receipt still refuses separately. The existing opaque-identity negative also remains. Focused host passes29.204786seconds; existing real Native1 KVM export/native-versus-linked execution passes24.43seconds (outer24.793915seconds). No new test node is added. Exact commands/status and immutable tool references are in runtime-components/member-retention/.
 
 The same matching Native1/Source/catalog will retry with the qualified retained tools. Complete RT_COMPONENT_COMPLETE, parity, publication and restoration remain pending before standard measure --resume. The same agent repaired and will measure; canonical Native49/AOT51 remains separate and LIVE owns AOT replacement.
+
+
+## Cross-unit inlined debug scopes, 2026-11-03
+
+Question: can packaging promote every selected private member while retaining debug scopes from another compile unit that was inlined earlier?
+
+The retained Native1 full composition gets past selected-member retention and fails in component3 packaging: `DICompileUnit not listed in llvm.dbg.cu`, exit1 after1638.847100seconds. Its original component4 successor was stopped after the component3 failure; no backend verdict is assigned to that interrupted successor. Both workers have ended. The parent receipt, package diagnostic and small reproducer are retained in `results/link-runtime-takeover-20261103/debug-cu/`. The large load-entry bitcode had already been removed by the existing scratch cleanup; it is not claimed as retained.
+
+The same error reproduces with two real Clang18 BPF compile units: an always-inline callee from one source is inlined into a selected private noinline member from the other. The old packager's generic `RemapFunction` clones a distinct compile unit reached by the inlined location without registering that clone. Packaging now reuses the shared `rebaseDebugSubprogram` scope mapper, retaining original compile units, source types and source-owner metadata. No metadata is stripped, no member is excluded and no runtime checks or admission rules change.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Prior immutable packager, cross-file input | Reproduces LLVM verification failure, exit2 | `debug-cu/cross-before.log`, `cross-before.rc` |
+| Existing focused host case, extended with cross-file inlining | Passes packaging and LLVM verification; both source files and inlined location remain | `debug-cu/host-status.json` |
+| Existing Native1 private-callee KVM case, extended retained input | Passes real export and native/compiled execution equality | `debug-cu/kvm-status.json`, `debug-cu/kvm/` |
+
+The KVM setup uses the matching `/workspaces/nums-inputs/build/runtime-native/native.bzImage`, production Native-ABI backend and existing image exporter. Its retained private helper includes a real earlier inline from a separate compile unit. The initial host assertion expected basenames while Clang emitted absolute source paths; that failed assertion is retained under `host-previous-000/` and corrected without changing the compiler repair. Lock-wait time is included in the outer CSV timings; pytest execution timings remain in the raw logs. No test node is added.
+
+Conclusion: the generic packaging defect is repaired and qualified. The qualified packager is retained under the existing runtime-tools input tree, and only that tool path changes in the existing full-composition recipe. Complete runtime publication, workload parity and restoration remain pending. LINK now solely owns runtime repair; MEASURE owns the numbers after it passes, and LIVE owns AOT live replacement. Earlier same-agent measurement language above records the superseded assignment.

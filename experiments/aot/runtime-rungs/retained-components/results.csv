@@ -51,3 +51,6 @@ runtime-full-composition-before-member-retention,fail,2119.7786991223693,results
 runtime-member-retention-before,expected-fail,3.0688438713550568,results/link-nums-runtime-repair/runtime-components/member-retention/before-status.json
 runtime-member-retention-host,pass,29.204785872250795,results/link-nums-runtime-repair/runtime-components/member-retention/host-status.json
 runtime-member-retention-kvm,pass,24.793914671987295,results/link-nums-runtime-repair/runtime-components/member-retention/kvm-status.json
+runtime-full-composition-before-debug-rebase,fail,1638.8470997745171,results/link-runtime-takeover-20261103/debug-cu/composition-status.json
+runtime-cross-unit-debug-host,pass,66.23405563645065,results/link-runtime-takeover-20261103/debug-cu/host-status.json
+runtime-cross-unit-debug-kvm,pass,132.96297291200608,results/link-runtime-takeover-20261103/debug-cu/kvm-status.json

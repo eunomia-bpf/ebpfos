@@ -13,7 +13,6 @@
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
-#include "llvm/Transforms/Utils/ValueMapper.h"
 #include "llvm/Transforms/IPO/AlwaysInliner.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
@@ -198,8 +197,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
         s->getFile(),s->getLine(),s->getType(),s->getScopeLine(),s->getContainingType(),s->getVirtualIndex(),
         s->getThisAdjustment(),s->getFlags(),flags,s->getUnit(),s->getTemplateParams(),s->getDeclaration(),
         s->getRetainedNodes(),s->getThrownTypes(),s->getAnnotations(),s->getTargetFuncName());
-      ValueToValueMapTy map;map.MD()[s]=TrackingMDRef(replacement);
-      RemapFunction(*function,map,RF_IgnoreMissingLocals);
+      ebpfos::rebaseDebugSubprogram(*function,replacement);
     }
   }
   for (auto &function : *module) if (!function.isDeclaration() &&

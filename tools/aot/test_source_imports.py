@@ -93,7 +93,9 @@ define i64 @root(i64 %x) !dbg !11 {
 !23 = !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, spFlags: 0)
 """
     provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
- %v = mul i64 %x, 13
+ %inline = call i64 @inline_add(i64 %x), !dbg !31
+ %input = sub i64 %inline, 7
+ %v = mul i64 %input, 13
  %nonnull = icmp ne ptr %p, null
  %a = zext i1 %nonnull to i64
  %not = xor i1 %b, true
@@ -102,6 +104,8 @@ define i64 @root(i64 %x) !dbg !11 {
  %r = add i64 %sum, %c
  ret i64 %r
 }
+declare i64 @inline_add(i64) alwaysinline
+!31 = !DILocation(line: 1, column: 1, scope: !10)
 !10 = distinct !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, scopeLine: 1, spFlags: DISPFlagDefinition, unit: !0)
 """
     pointer = """define ptr @stack_view(ptr %p) !dbg !23 {
@@ -124,6 +128,16 @@ define i64 @root(i64 %x) !dbg !11 {
         ir=folder/'input.ll';ir.write_text('target triple = "bpf"\n'
             'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+debug)
         subprocess.run(['llvm-as-18',ir,'-o',folder/'lowered.bc'],check=True)
+    # A real second compile unit is inlined into the private member before
+    # component packaging, as happens in the retained kernel products.
+    inline = tmp_path/'inline.c'
+    inline.write_text('__attribute__((always_inline)) long inline_add(long x){return x+7;}')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c', inline,
+                    '-o', inline.with_suffix('.bc')], check=True)
+    helper = compiled/'helper/lowered.bc'
+    joined = compiled/'helper/joined.bc'
+    subprocess.run(['llvm-link-18', helper, inline.with_suffix('.bc'), '-o', joined], check=True)
+    subprocess.run(['opt-18', '-passes=always-inline', joined, '-o', helper], check=True)
     manifest=compiled/'compilation.json'
     manifest.write_text(json.dumps([dict(id=name,function=name,stage='compiled')
                                    for name in ('root','helper','stack_view','idle_view')]))
