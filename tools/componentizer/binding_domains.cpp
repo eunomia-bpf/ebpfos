@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Shared context closure for configured source and LLVM binding discovery.
-#include "binding_domains.h"
+#include "discovery/binding_domains.h"
 #include "llvm/Support/JSON.h"
 #include <deque>
 #include <map>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "derived_resource_flow.h"
-#include "../binding_domains.h"
+#include "../discovery/binding_domains.h"
 #include <llvm/Support/JSON.h>
 #include <functional>
 namespace ebpfos::contexts {

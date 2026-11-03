@@ -115,3 +115,19 @@ Historical inventories, frozen-input paths and lesson observations keep the
 paths they recorded. Actual Markdown links in the archived module map were
 rebased while their original labels remain. The current module map describes
 the owning interfaces. No wrapper, alias or duplicate implementation was added.
+
+### Binding-domain interface after the caller became clean
+
+The next recheck found `binding_domains.cpp` clean, so its unchanged 532-byte
+interface could move to `discovery/binding_domains.h`. Four clean code/config
+callers now reference that location. A fresh native command/map/fd check found
+no old header or changing-caller reader. The existing `tests.toolchain.build`
+rebuilt the actual binding-domain reader as a 978,280-byte ELF; peak child RSS
+was 341,816 KiB. Collection passed: 230/519, 289 deselected (17.39 seconds).
+No whole-source, kernel, KVM or measurement run was started.
+
+The cumulative inventory is now 10 moved, 2 intentional root entry points and
+21 deferred. The binding-domain translation unit stays at the root because
+its runtime callers and current refusal inventory still have foreign edits.
+README, the short implementation page and AGENTS audit were rechecked and
+remain current; there is no old WK pointer or 79 KB schedule to rewrite.

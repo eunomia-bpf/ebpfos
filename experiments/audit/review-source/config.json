@@ -1,6 +1,6 @@
 {
   "ids": ["REVIEW-020", "REVIEW-029"],
-  "modules": ["tools/componentizer/binding_domains.h", "tools/componentizer/native_set/derived_source_cfg.h"],
+  "modules": ["tools/componentizer/discovery/binding_domains.h", "tools/componentizer/native_set/derived_source_cfg.h"],
   "unit": "runtime/tests/test_derived_source_obligations.py focused source/closure controls",
   "kvm": "runtime/tests/test_context_contract_kvm.py source IRQ flag reads and interrupt-shared resources",
   "kernel": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.bzImage",
