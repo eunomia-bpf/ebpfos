@@ -9,3 +9,4 @@ orphan-archive,forward git apply checks,14 patches passed,no guest execution
 retired-helper,static command and build reachability,no current caller;107 lines removed,no runtime path
 retired-aot-drivers,current reachability and removed-caller check,2 unreachable clean helpers removed,no runtime path
 retired-compiler-fixtures,current callers and registrations checked,4 unreachable clean fixtures removed,no runtime path
+retired-standalone-tools,current filename/stem/config/command scan,11 clean executables unreachable;69200 bytes removed,no runtime path

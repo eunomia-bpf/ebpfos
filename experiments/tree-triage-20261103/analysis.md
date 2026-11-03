@@ -171,3 +171,18 @@ discover them automatically. All four are clean and last changed October16-29.
 TREE deletes only these 8,046 bytes of orphaned support, retaining the
 production headers. Static reachability and diff checking are the relevant
 validation; no behavior test or implementation is added.
+
+## Remaining confirmed standalone executables
+
+Eleven more old, clean executables lost their explicit callers in TESTCUT
+d5724826bb. decisions.csv records every source/caller pair. Filename and stem
+scans include current sources, config, registrations, tracked and untracked
+test inputs. None is discovered automatically by pytest/lit/toolchain.build
+or named by a running process. These 69,200 bytes are standalone diagnostic
+main programs, not production passes or include-only source snippets.
+Historical lesson references to asm-memory/mc-form probes remain historical.
+
+The deletion explicitly excludes test_static_storage_vars.cpp (current
+documented compile command), test_ops_bindings.cpp (command documentation),
+test_flexible_kernel_uses.cpp and test_retained_storage.cpp (config stems).
+All production headers remain. No current module was renamed or moved.
