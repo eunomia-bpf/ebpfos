@@ -330,3 +330,24 @@ No increase in whole-image verified share is established. The objective of
 admitting more real kernel changes remains open; the next repair must target
 an actual remaining proof or representation barrier rather than more constant
 proposals or a weaker admission policy.
+
+The final retained UC2 inputs occupy **11,471,947,188 apparent bytes**, below
+20 GB. All three cohort guests and the later original-storage diagnostic
+commands have finished; no UC2 build or guest is left running. Other lanes'
+active guests are not stopped or counted as UC2 jobs.
+
+The next pointer-class investigation already distinguishes a concrete storage
+boundary from an absent source type: irq_work_sync's original boot_cpu_data
+still has its genuine cpuinfo_x86 source description, but the existing frozen
+kernel-global pass reports missing or ambiguous image VAR for that symbol and
+__tracepoint_sched_set_state_tp. Their final const-void relocations grant only
+scalar addresses. Re-running the same pass on already-relocated prepared IR
+adds no binding; that no-op is not a repair. The retained original extracted
+source, explicit matching native image and unmodified production pass provide
+the diagnostic under call-declaration-activation/global-binding-diagnostic.
+This is a dependency investigation, not an additional admission experiment or
+permission to treat address bits as typed pointers. The existing global VAR
+preparation/storage binder is the owning module; building another importer or
+relaxing pointer checks would duplicate or bypass its obligations. No further
+full replay is started without a repair of an actual remaining barrier and an
+expected admission gain.
