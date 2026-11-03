@@ -57,3 +57,4 @@ RUNG2 original provider regeneration,pass: exit0 in878.293725s; complete composi
 RUNG2 complete callback-identity composition,pass: exit0 in2860.106418s; binding/export/B/A continuation active,results/rung2-network/current-v6/function-address/full-preparation-status.json
 RUNG2 actual callback composite KVM repair,pass: Native42 load/export in17.238087s; create_worker now relocates to worker_thread,results/rung2-network/current-v6/function-address/actual-kvm-status.json
 RUNG2 complete callback identity binding,pass: exit0 in1273.587438s; fresh complete KVM export active,results/rung2-network/current-v6/function-address/binding-status.json
+RUNG2 pause-interrupted batch retry,pass: same inputs and parameters; KVM export0 in402.429039s; original paused output preserved,results/rung2-network/current-v6/function-address/pause-batch-retry-status.json

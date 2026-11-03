@@ -179,6 +179,7 @@
   "coordinator_pause": {
     "start_utc": "2026-11-02T19:17:00Z",
     "end_utc": "2026-11-02T23:57:00Z",
-    "effect": "batch-001 guest incomplete is transport interruption; retry unfinished guest with existing resume"
+    "effect": "batch-001 guest incomplete is transport interruption; retry unfinished guest with existing resume",
+    "retry_status": "results/rung2-network/current-v6/function-address/pause-batch-retry-status.json"
   }
 }
