@@ -94,3 +94,21 @@ remove both plain hard links only after the archive is readable. This
 temporarily exceeds the approximate40GB build target; binding still needs
 the retained load.bc/objects. Further retirement follows the consumer
 stages rather than deleting their active inputs.
+
+Completed Source IR archive verification and retirement finishes
+2026-11-03 07:57:35UTC. source-lowered-retention.json records the
+6,643,162,955byte tar/gzip archive and removal of both plain hard-link
+names. The archive retains compiled lowered.bc and prepared source.bc
+aliases; restore with its recorded tar command before an intentional
+Source/composition rebuild. Binding/export inputs remain present.
+
+Existing stage3 binding starts as469251 at07:57:58UTC after free -g
+reports26GiB available, with full composition ended. The exact canonical
+command is binding-command.json, and compile-03-filesystems/3-status.json
+will own its verdict. No KVM guest or second whole-kernel job starts.
+After successful binding, unbound compiled.o and composed load.bc are
+rebuildable intermediates with no export consumer: census_export consumes
+the bound objects, frames, image plan and pools. Retiring those ended
+inputs can bring the single build back toward40GB before export. A
+future compiler replay must restore Source IR, run the retained standalone
+command to regenerate provider inputs, then composition and binding.

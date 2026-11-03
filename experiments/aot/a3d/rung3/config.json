@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Usable Native36 Source, standalone preparation and full provider composition pass; completed Source IR archival active; binding/KVM export/A/B pending.",
+  "scope": "Usable Native36 Source, standalone preparation and full provider composition pass; completed Source IR archived; binding active; KVM export/A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -109,16 +109,13 @@
   "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
   "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
   "current_continuation": {
-    "phase": "completed Source IR archival before binding",
-    "pid": 280048,
-    "owner_record": "results/rung3-filesystems/full-source/full-composition-owner.json",
-    "memory_before_launch": "results/rung3-filesystems/full-source/full-composition-memory.txt",
-    "last_blocking_check": "results/rung3-filesystems/full-source/full-composition-current-check.json",
-    "last_checked_utc": "2026-11-03T07:33:58.074772+00:00",
-    "verdict_at_check": "full composition exit0 in4723.517707s; no A/B verdict",
-    "resource_observation": "results/rung3-filesystems/full-source/full-composition-resource-observation.json",
-    "last_progress_observation": "results/rung3-filesystems/full-source/full-composition-progress-20261103T0709.json"
+    "phase": "target KOperation binding",
+    "pid": 469251,
+    "owner_record": "results/rung3-filesystems/full-source/binding-owner.json",
+    "status": "results/rung3-filesystems/full-source/compile-03-filesystems/3-status.json",
+    "memory_available_gib_before_launch": 26
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
-  "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json"
+  "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",
+  "source_ir_archive": "results/rung3-filesystems/full-source/source-lowered-retention.json"
 }
