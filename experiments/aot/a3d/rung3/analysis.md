@@ -290,10 +290,7 @@ No artifact is retired this turn; reclaimed bytes are0.
 
 Rung3 check A now passes. Canonical A exits0 after3731.260162s; its
 complete resumed KVM export exits0 after3684.755780s and publishes
-/workspaces/rung3-inputs/image/full-export/manifest.json. The sole
-recovery ends before13:11:36UTC was observed at14:11:36UTC2026-11-03.
-Correction to the preceding sentence: completion is observed at
-14:11:36UTC; no13:11 completion is claimed. The requested followup
+/workspaces/rung3-inputs/image/full-export/manifest.json. Completion is observed at14:11:36UTC2026-11-03. The requested followup
 returns on completion after1770.075656s. Original incomplete guests
 001/006/008 all complete with unchanged inputs and budgets; their
 original transcripts and first attempt receipts remain preserved.
@@ -303,3 +300,36 @@ compile-03-filesystems/4-status.json are the authoritative full A/export
 receipts. No coverage or verifier-admission total is claimed.
 Canonical B owner1635527 starts14:12:05UTC with22GiB available, using
 the existing production link and Native36 workload recipe. B is pending.
+
+
+Canonical B first links AOT46 successfully (371.565804s), while B exits1
+after564.954467s. Native36 completes; AOT46 emits no Linux serial before
+its incomplete timeout. QMP snapshots locate CPU0 halted in
+early_fixup_exception. Its saved exception frame has RIP0 and a return
+into sized_strscpy. The exported caller retains its relocation to the
+compiler-created scalar helper, and that helper is present in the full
+manifest. In vmlinux.o its symbol instead names an emptied old section;
+the final kernel resolves it to absolute0. This is an ELF section-move
+defect, not a missing compiled body or a compiler/verifier refusal.
+
+ELF.move_sections now classifies ordinary section references from the
+symbol's encoded st_shndx, rather than its already resolved numeric
+section index. Newly added helpers use the separate symbol_sections
+array before write, so their high section indices must move as well as
+existing SHN_XINDEX symbols. The production change is one line, applies
+to all ordinary symbols and preserves absolute symbols. The existing
+helper-chain placement regression now pads its native input into the
+extended-index range. It fails before the repair in every source-family
+case; after repair all nine focused checks pass, including the existing
+extended-index control. A small independent ELF reproduction fails
+before and passes after with an unchanged absolute symbol.
+
+The same complete canonical B after repair links AOT47 (400.596844s)
+and exits1 after415.139903s on a later real boot exception:
+virtqueue_add+0x56 reads address0x48 during virtio console initialization.
+This proves the original early helper call now executes beyond
+setup_arch, but does not pass B. AOT46 images and original guest data
+are preserved by aot46-failure-retention.json; QMP snapshots, object
+relocations and before/after focused logs are under
+full-source/aot46-exception-debug/. Continue the new failure class;
+do not advance the ladder until B passes. No coverage totals are reported.

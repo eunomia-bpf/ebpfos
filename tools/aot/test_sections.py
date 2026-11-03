@@ -93,6 +93,11 @@ def test_source_family_survives_existing_native_definition_and_helper_chain(tmp_
         _, _, section, _, _ = next(obj.functions())
         assert obj.sections[section].name == entry['section']
         assert any(s.name == '.rela'+entry['section'] for s in obj.sections if s.header[1] == 4)
+    # Outlined helpers are appended after an already large native image.
+    image = ELF(native)
+    while len(image.sections) < 0xff00:
+        image.add_section('.empty', b'')
+    image.write(native)
     linked = tmp_path/'linked.o'
     link(native, linked, tmp_path/'tiers.csv', replacements=placed)
     image = ELF(linked)

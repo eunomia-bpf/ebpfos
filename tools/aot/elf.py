@@ -126,7 +126,7 @@ class ELF:
                 words = list(struct.unpack('<' + 'I' * (len(section.data)//4), section.data))
                 words[1:] = [remap.get(n, n) for n in words[1:]]
                 section.data = struct.pack('<' + 'I' * len(words), *words)
-        self.symbol_sections = [remap.get(n, n) if n < 0xff00 or sym[3] == XINDEX else n
+        self.symbol_sections = [remap.get(n, n) if sym[3] < 0xff00 or sym[3] == XINDEX else n
                                 for sym, n in zip(self.symbols, self.symbol_sections)]
         return remap
 

@@ -290,3 +290,12 @@ before JIT execution. The fixture now reads the actual emitted ELF entry
 through the same reader used by AOT packaging, for every object. Direct and
 legacy host controls and matching-minimal native/AOT KVM comparisons pass.
 Physical BTF without source DI does not recover a C pointee contract.
+
+The rung3 Native36/AOT46 boot exposes the extended-index version of this
+trap: a compiler-created helper has exported code and a relocation, but
+ELF section movement leaves its symbol on the emptied old section.
+Classify ordinary references from encoded st_shndx, then remap their
+resolved indices, including newly added symbols above SHN_LORESERVE.
+The existing helper-chain regression now exercises this range. Nine
+focused checks pass; AOT47 advances to a later virtqueue_add boot fault,
+so complete B remains failed. [Rung3 evidence](../../experiments/aot/a3d/rung3/analysis.md).

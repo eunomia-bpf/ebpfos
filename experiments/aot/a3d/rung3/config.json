@@ -109,12 +109,11 @@
   "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
   "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
   "current_continuation": {
-    "pid": 1635527,
-    "started_utc": "2026-11-03T14:12:05.148106+00:00",
-    "available_gib_before_launch": 22,
-    "command": "/workspaces/repository/results/rung3-filesystems/full-source/B-command.json",
-    "status": "/workspaces/repository/results/rung3-filesystems/full-source/B-status.json",
-    "phase": "canonical B production link and native/AOT comparison"
+    "phase": "diagnose AOT47 virtqueue_add boot fault",
+    "state": "B failed; no active lane kernel job",
+    "status": "results/rung3-filesystems/full-source/B-status.json",
+    "original_boot_failure": "results/rung3-filesystems/full-source/aot46-failure-retention.json",
+    "elf_focused_tests": "results/rung3-filesystems/full-source/aot46-exception-debug/extended-after.log"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",
