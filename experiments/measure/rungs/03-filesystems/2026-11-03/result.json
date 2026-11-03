@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "results/measure-rung3-native36-aot50",
+  "definition_image": "/workspaces/rung3-inputs/image/aot.vmlinux",
+  "step_seconds": 125.72486684657633,
+  "completed_items": [],
+  "timestamp": "2026-11-03T22:44:43.585241+00:00"
+}

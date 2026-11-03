@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "stage": "verification",
+  "error": "",
+  "raw": "results/measure-rung3-native36-aot50",
+  "definition_image": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.vmlinux",
+  "step_seconds": 73.9989810148254,
+  "completed_items": [],
+  "timestamp": "2026-11-03T22:43:42.569540+00:00"
+}

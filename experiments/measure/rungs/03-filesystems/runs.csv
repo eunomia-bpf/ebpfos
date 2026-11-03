@@ -1,3 +1,4 @@
 run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
 2026-10-30,passed,29651,,,,,,5.483422577381134,results/measure-native-stages-20261030/03-filesystems
 build-stages,passed,29653,,,,,,5.730619693174958,/workspaces/repository/results/measure-staged-ladder-20261030/03-filesystems-measurement
+2026-11-03,passed,27387,27387,27387,744,,0,125.72486684657633,results/measure-rung3-native36-aot50
