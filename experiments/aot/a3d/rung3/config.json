@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Native36 retained-input recovery through existing resume-extracted after shared container OOM; full usable compilation and A/B pending.",
+  "scope": "Complete usable Native36 Source passes after retained-input recovery; full standalone preparation active, KVM export and A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -96,14 +96,21 @@
     "previous_owner": 14959,
     "interruption": "/workspaces/repository/results/rung3-filesystems/full-source/source-interruption.json",
     "recovery_owner": "results/rung3-filesystems/full-source/source-retained-recovery-owner.json",
-    "last_blocking_check": "results/rung3-filesystems/full-source/source-check-20261103T0451.json",
-    "last_checked_utc": "2026-11-03T05:05:34.630831+00:00",
-    "verdict_at_check": "Prior complete extraction exit0; actual rows retained old ENOSPC failures. Container OOM then erased overlay cache; retained-input recovery active."
+    "last_blocking_check": "results/rung3-filesystems/full-source/source-retained-blocking-check.json",
+    "last_checked_utc": "2026-11-03T05:32:26.992359+00:00",
+    "verdict_at_check": "Source0 exit0; subsequent existing classifier validates backend refusals and no pre-backend failure remains",
+    "state": "complete usable Source"
   },
   "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json",
   "aot_image": "/workspaces/rung3-inputs/image/aot.bzImage",
   "full_export_manifest": "/workspaces/rung3-inputs/image/full-export/manifest.json",
   "binding_ids": "results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json",
   "workspace_oom": "results/rung3-filesystems/full-source/workspace-oom-20261103T051037.json",
-  "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json"
+  "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
+  "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
+  "current_continuation": {
+    "phase": "standalone preparation",
+    "pid": 83969,
+    "owner_record": "results/rung3-filesystems/full-source/standalone-owner.json"
+  }
 }
