@@ -1258,3 +1258,43 @@ Timings describe these functional checks and are not a performance comparison.
 Conclusion: current origin-preparation code preserves the real entry, scoped
 replacement and per-scope KVM control behaviors. Full-rung A/B and full-producer runtime/live acceptance remain
 separate open results.
+
+## Canonical rung4 follows the active durable recovery, November 3
+
+Question: does TEST's canonical rung4 check select IMAGE's current durable
+Source, matching export engine and final-image chain rather than the older
+compiler and temporary output recipe?
+
+Setup: IMAGE `c97c39b15b` records the sole Source46554 journal resume over
+Native37 source/oracle inputs, the qualified immutable global-type UNITS
+profile, and matching export engine43. Its real Native37 feature capture
+already passed; the unchanged retained assembly input then emitted with the
+sidecar restored. TEST aligns only its rung4 data to that active recipe and
+keeps the existing owner running.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Source command versus active journal resume | Equal; durable existing output path, original cache and `--reemit-codegen` | `results/test-20261103T233254Z/canonical-adoption.json` |
+| B commands/image and consumed boot fields versus IMAGE recipe | Equal; native oracle and all configured workloads retained | `results/test-20261103T232700Z/rung4-candidate-review.json` |
+| Existing recipe/retry orchestration host control | Pass; pytest9.73s, outer10.1342s | `results/test-20261103T233254Z/status.json` |
+| Existing Native37 machine-feature KVM preparation | Pass; exit0 | `results/rung4-isolation/full-source/features-status.json` |
+| Complete rung4 A/B | Pending; Source still active | `results/rung4-isolation/full-source/` |
+
+The old canonical entry selected the earlier compiler/exporter, generic TEST
+outputs and the original native image as exporter. It now names the active
+global-type profile, existing compiled/prepared directories, matched engine,
+final manifest and production image. The existing native/AOT workload fields
+are unchanged. Continue with the original raw output directory so successful
+stage receipts remain reusable. The focused host item needs no global compiler
+fixtures; it runs unchanged through pytest with `--noconftest` under the shared
+test lock. Central `20261103T233254Z.{log,rc}` is terminal0.
+
+Limits: this is recipe alignment and preparation qualification. It is not a
+new compiled-body load, AOT boot or complete rung4 result. No Source, link or
+guest was duplicated. IMAGE's full A/B and LINK's full Native1 runtime remain
+active without terminal acceptance receipts. Frozen earlier passing rung
+cohorts and current finite live/scope controls remain separate.
+
+Conclusion: TEST's canonical rung4 recipe now follows the actual current
+recovery inputs. Complete A/B remains pending and will be updated only from
+its real terminal KVM receipts.

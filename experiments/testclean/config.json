@@ -358,7 +358,7 @@
     },
     "4": {
       "name": "04-isolation",
-      "config": "experiments/aot/a3d/rung4/config.json",
+      "config": "/workspaces/repository/experiments/aot/a3d/rung4/config.json",
       "compile_and_load": {
         "commands": [
           [
@@ -367,11 +367,11 @@
             "whole-kernel",
             "compile-source",
             "--compiler",
-            "/workspaces/UNITS-inputs/compiler",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
             "--output",
-            "{work}/compiled",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/linked-ir.bc",
             "--source",
@@ -379,24 +379,23 @@
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
             "--cache",
-            "/var/tmp/ebpfos-source-cache"
+            "/var/tmp/ebpfos-source-cache",
+            "--reemit-codegen"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "-m",
             "tools.aot.census",
             "--census",
-            "{work}/compiled",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
             "--output",
-            "{work}/prepared",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/prepared",
             "--compiler",
-            "/workspaces/IMAGE-inputs/build/self-address-repair/census-unit-constant-users",
+            "/workspaces/rung2-inputs/build/census-unit",
             "--codegen",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy/bpf-codegen",
-            "--jobs",
-            "2"
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
             "/workspaces/rung1-inputs/compiler/koperation-ids",
@@ -408,30 +407,30 @@
             "-m",
             "tools.aot.prepare_image_inputs",
             "--inputs",
-            "{work}/prepared",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/prepared",
             "--names-tool",
-            "/workspaces/IMAGE-inputs/compiler-20261031-lazy/constant-names",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/constant-names",
             "--bindings",
             "{raw}/2.log",
-            "--jobs",
-            "2"
+            "--codegen",
+            "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "-m",
             "tools.aot.census_export",
             "--files",
-            "{work}/prepared/export/files.json",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/prepared/export/files.json",
             "--constant-pools",
-            "{work}/prepared/pools.json",
+            "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/prepared/pools.json",
             "--driver",
-            "/workspaces/IMAGE-inputs/exporter-pools/image_export",
+            "/workspaces/rung2-inputs/build/exporter/image_export",
             "--kernel-image",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.bzImage",
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/export-kernel-matched/native.bzImage",
             "--run",
-            "{raw}/verification-kvm",
+            "{raw}/verification-kvm-matched-jit",
             "--output",
-            "/workspaces/TEST-inputs/rungs/04-isolation/full-export",
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit",
             "--native",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
             "--objtool",
@@ -440,16 +439,15 @@
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
             "--source-config",
             "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-            "--memory-mib",
-            "2048",
             "--timeout-seconds",
-            "1200"
+            "1200",
+            "--resume",
+            "--memory-mib",
+            "8192"
           ]
-        ],
-        "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
-        "image_inputs": "/workspaces/TEST-inputs/rungs/04-isolation"
+        ]
       },
-      "aot_image": "/workspaces/TEST-inputs/rungs/04-isolation/aot.bzImage",
+      "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
       "aot_build": [
         [
           "/workspaces/.agent-state/full-test/venv/bin/python",
@@ -458,20 +456,16 @@
           "--kernel-source",
           "/workspaces/aotinit-inputs/source",
           "--work",
-          "/workspaces/TEST-inputs/build",
+          "/workspaces/IMAGE-inputs/build",
           "--inputs",
-          "/workspaces/TEST-inputs/rungs/04-isolation",
+          "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image",
           "--config",
           "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
           "--manifest",
-          "/workspaces/TEST-inputs/rungs/04-isolation/full-export/manifest.json",
+          "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
           "--link-only",
-          "--function-pass",
-          "/workspaces/IMAGE-inputs/01-minimal-matched/init-sections.so",
           "--pahole",
-          "/workspaces/IMAGE-inputs/pahole",
-          "--jobs",
-          "2"
+          "/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole"
         ]
       ]
     },

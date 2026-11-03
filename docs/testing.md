@@ -113,6 +113,12 @@ recovery used the serial export transport. Original failures and the eviction
 interruption remain separate from the completed result. IMAGE owns rung4;
 use its existing journal resume rather than starting duplicate Source or export jobs.
 
+The canonical rung4 entry follows IMAGE's durable Source journal resume,
+matched export engine and existing image outputs. Its full A/B is pending.
+Use the existing owner run and retain
+`--out results/rung4-isolation/full-source` for continuation; its Source and
+prepared outputs stay under the existing IMAGE workspace build.
+
 The retained KVM check
 `runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`
 exports and links the selected source body, retires its compiler scratch, and
