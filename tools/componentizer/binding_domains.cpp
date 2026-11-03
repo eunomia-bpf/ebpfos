@@ -142,7 +142,7 @@ public:
    callbackTables=json::Array(*tables);
   for(auto &entry:entries) {
    auto &point=*entry.getAsObject();auto name=point.getString("name").value_or("");bool found=false;
-   for(auto &f:functions)if(f.name==name){f.contexts=f.roots=31;f.contextStates=f.rootContextStates=allSourceContextStates;found=true;}
+   for(auto &f:functions)if(f.name==name){f.contexts=f.roots=sourceContextKinds(allSourceContextStates);f.contextStates=f.rootContextStates=allSourceContextStates;found=true;}
    if(!found)unresolved.push_back(json::Object{{"function",name.str()},{"reason","binding entry source body unavailable"}});
   }
   // These are the shared binding-domain reader's facts, never the old source
