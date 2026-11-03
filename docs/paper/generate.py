@@ -24,6 +24,9 @@ EXTENDED = '1661a86f6ae5f3a6f5b739d0cd04da260f900594'
 NETPERF = '03f8ee2539cbe1494a3d5b5013b13c896fbd8532'
 FORMAL = '79e6557723b7e0907d94d03063bd001dc7b78d22'
 UC1 = '434615cd48fbe50ec8697253f8d9889e3b28e760'
+UC1_RESULTS = '156285c28b0c0b26455d486e25133d24e03a34a0'
+REPAIRED = '2db948562082fd9dee6def9a5a60bdb6a45f9826'
+REPLAYS = '4c7e3149861b36da8bb74416eafa8f6036aa0e74'
 UC2 = 'f650ac7cda54c443589b99f07745227da734f016'
 SOURCES = set()
 plt.rcParams.update({'font.size': 10, 'svg.fonttype': 'none',
@@ -43,7 +46,7 @@ def records(revision, path):
 def write_csv(name, rows):
     fields = list(dict.fromkeys(k for row in rows for k in row))
     with (OUT / (name + '.csv')).open('w', newline='') as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
@@ -78,6 +81,8 @@ def write_table(name, rows, columns, specification=None):
 
 def save(fig, name):
     fig.savefig(OUT / (name + '.svg'), bbox_inches='tight', metadata={'Date': None})
+    svg = OUT / (name + '.svg')
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')
     fig.savefig(OUT / (name + '.pdf'), bbox_inches='tight',
                 metadata={'Creator': 'Matplotlib author-support data display',
                           'CreationDate': None, 'ModDate': None})
@@ -196,15 +201,31 @@ def usecase_data():
                            control=r['control'], publish_ns=r['publish_ns'], restore_ns=r['restore_ns'],
                            status='partial', milestone='M8', commit=UC1, evidence_path=path,
                            limit='Trusted execution only; engagement diagnostics violate specialization promise and are excluded from correctness/timing; sync engagement unproven; not final benefit.'))
-    for name, revision, directory, milestone in [('UC1', UC1, 'uc1-specialized', 'M8'),
+    path='experiments/usecases/uc1-specialized/functional.csv'
+    for r in records(UC1_RESULTS,path):
+        row=dict(r)
+        row.update(usecase='UC1',stage='independent functional check',executed_tier=r['tier'],
+                   verifier_errno=r['verified_error'],status='partial',milestone='M8',
+                   commit=UC1_RESULTS,evidence_path=path,
+                   limit='Finite trusted-tier real-KVM error/effect/restore checks; selected write visible to peer; sync identity checked but selected sync engagement unproven; no final performance or proof of promises.')
+        result.append(row)
+    path='experiments/usecases/uc1-specialized/retirement.csv'
+    for r in records(UC1_RESULTS,path):
+        row=dict(r)
+        row.update(usecase='UC1',operation='code retirement: '+r['observation'],mode='not-applicable',
+                   stage='retirement observation',executed_tier='not-applicable',verifier_errno='not-applicable',
+                   status='partial',milestone='M8',commit=UC1_RESULTS,evidence_path=path,
+                   limit='Reported object-set observations; empty lists mean no reported objects in this extract; disappearance by observation is a bound, not exact retirement latency; no whole-image count.')
+        result.append(row)
+    for name, revision, directory, milestone in [('UC1', UC1_RESULTS, 'uc1-specialized', 'M8'),
                                                 ('UC2', UC2, 'uc2-agent-self-change', 'M9')]:
         path = 'experiments/usecases/' + directory + '/plan.md'
         committed(revision, path)
-        result.append(dict(usecase=name, operation='completed safety/benefit matrix', mode='unknown', stage='open',
+        result.append(dict(usecase=name, operation='completed safety/benefit matrix', mode='unknown', stage='open', rc='unknown',
                            executed_tier='unknown', verifier_errno='unknown', selected_diagnostic='unknown',
                            peer_diagnostic='unknown', control='unknown', publish_ns='unknown', restore_ns='unknown',
                            status='open', milestone=milestone, commit=revision, evidence_path=path,
-                           limit='Committed plan; no completed result analysis selected; in-progress/untracked files are not a published result.'))
+                           limit='Committed protocol; UC1 finite functional checks selected separately; complete performance/benefit matrix still open; UC2 outcome analysis absent.'))
     return result
 
 
@@ -220,6 +241,14 @@ def main():
                [.04,.19,.12,.12,.14,.12,.10,.17],
                'C definitions exclude assembly and aliases. Installed image bodies are not a dynamic function-invocation count.',
                [4,23,12,12,14,12,10,17])
+    path='experiments/measure/rungs/01-minimal/2026-11-03.csv'
+    vals={r['metric']:r['value'] or 'unknown' for r in records(REPAIRED,path)
+          if r['record']=='summary' and r['path']=='build'}
+    repaired=[dict(cohort='minimal repaired Native2 compilation',**vals,commit=REPAIRED,evidence_path=path,
+                   milestone='M1/M4',limit='Compilation stage only; separate source/image cohort; later AOT/export/boot/live counts unaccepted.')]
+    write_csv('rung1-repaired-compilation',repaired)
+    write_table('rung1-repaired-compilation',repaired,
+                [('cohort','Cohort')]+[(k,k) for k in ['definitions','compiled','running_ebpf_from_boot','verified','live_replaceable','native']])
     tiers=[]
     for r in rungs[:2]:
         total=int(r['running_ebpf_from_boot']); verified=int(r['verified'])
@@ -250,6 +279,17 @@ def main():
     ax.barh([r['rejection_class'] for r in rejects][::-1],[r['count'] for r in rejects][::-1],color='.5')
     ax.set_xlabel('Trusted C-function definitions');ax.set_title('Original minimal-image rejection distribution')
     save(fig,'rejections')
+    path='experiments/verifier/2026-11-02/class-results.csv'
+    replays=[]
+    for r in records(REPLAYS,path):
+        row=dict(r)
+        row.update(commit=REPLAYS,evidence_path=path,milestone='M2',
+                   limit='Separate identity-matched version-transition cohorts; roots and original functions distinct; source/runtime changed; not an updated whole-image denominator or isolated patch credit.')
+        replays.append(row)
+    write_csv('verifier-replays',replays)
+    write_table('verifier-replays',replays,[('class','Replay class'),('before_function_count','Function identities'),
+                ('before_verified','Before verified'),('after_verified','After verified'),('after_trusted','After trusted'),
+                ('root_count','Roots'),('after_verified_roots','Verified roots')])
     perf=performance_data();write_csv('performance',perf)
     pcols=[('cohort','Cohort'),('workload','Workload'),('native_n','Native n'),('aot_n','AOT n'),
            ('native_median_s','Native median s'),('aot_median_s','AOT median s'),
@@ -292,13 +332,15 @@ def main():
     table_plot('formal-mapping',formal,fcols,'Conditional model guarantees and implementation gaps',
                [.20,.30,.50],'Source: formal/mapping.md; no end-to-end Linux implementation proof.',[28,42,72])
     usecases=usecase_data();write_csv('usecases',usecases)
-    ucols=[('usecase','Use case'),('operation','Operation'),('mode','Mode'),('stage','Stage'),
-           ('executed_tier','Tier'),('verifier_errno','Verifier errno'),('status','Status')]
-    write_table('usecases',usecases,ucols)
-    table_plot('usecases',usecases,ucols,'Use-case preflight observations and open outcomes',
-               [.07,.28,.11,.18,.10,.14,.12],
-               'UC1: trusted preflights; invalid-promise diagnostics excluded from timing/correctness. UC2: plan only.',
-               [8,38,14,22,12,18,12])
+    ucols=[('usecase','Case'),('operation','Operation'),('mode','Mode'),('executed_tier','Tier'),
+           ('errno_oracles','Errno checks'),('changed_write_peer_readback','Write/peer'),
+           ('actual_sync_identity','Sync identity'),('restoration_and_transfer','Restore/transfer')]
+    selected=[r for r in usecases if r['stage'] in ['independent functional check','open']]
+    write_table('usecases',selected,ucols)
+    table_plot('usecases',selected,ucols,'Finite trusted UC1 checks; benefit outcomes still open',
+               [.05,.22,.10,.08,.13,.13,.13,.16],
+               'Trusted execution after verifier rejection. Sync identity is not selected-body engagement. UC2 outcome open.',
+               [6,30,12,10,16,16,16,18])
     lines=['# Generated author-support displays','',
            '- Rebuild: `make PYTHON=/path/to/python`; requires pinned matplotlib in ../requirements.txt.',
            '- Source: committed CSVs and formal mapping, read with git show; no measurements launched.',
@@ -307,13 +349,13 @@ def main():
            '- Performance: separate cohorts; all raw observations retained in source; medians/min/max and paired ratios have distinct columns.',
            '- Views: micro composite iterations and separate read iterations distinguished by kind/container; chart micro only; failed preflight retained; no isolated-switch, PCID, or causal PTI claim.',
            '- Formal mapping: conditional modeled properties and their stated gaps, not a whole-kernel proof.',
-           '- Use cases: diagnostic/preflight observations only; no completed benefit claim.',
+           '- Use cases: finite trusted functional checks, separate preflight and retirement observations; visual table selects functional/outcome rows; no completed benefit claim.',
            '- PDFs/SVGs/PNGs are data displays for human review; TeX tables require author selection and typesetting.',
            '- Internal paths, commit IDs and project-specific names can identify authors: review before anonymous submission.',
-           '', '## Pinned inputs','']
+           '- Supplements: repaired minimal compilation and verifier replays kept apart from running-image coverage.', '', '## Pinned inputs','']
     lines += ['- `'+rev+'` — `'+path+'`' for rev,path in sorted(SOURCES)]
     (OUT/'README.md').write_text('\n'.join(lines)+'\n')
-    print(f'Generated seven table families; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
+    print(f'Generated seven display families plus two supplementary tables; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
 
 
 if __name__=='__main__':

@@ -20,20 +20,20 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 436.072 
-L 828.72 436.072 
-L 828.72 0 
-L 0 0 
+   <path d="M 0 436.072
+L 828.72 436.072
+L 828.72 0
+L 0 0
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="table_1">
     <g id="patch_2">
-     <path d="M 96.12 86.372125 
-L 241.2 86.372125 
-L 241.2 66.968125 
-L 96.12 66.968125 
+     <path d="M 96.12 86.372125
+L 241.2 86.372125
+L 241.2 66.968125
+L 96.12 66.968125
 z
 " style="fill: #eeeeee; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -41,10 +41,10 @@ z
      <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="168.66" y="78.748562" transform="rotate(-0 168.66 78.748562)">Modeled property</text>
     </g>
     <g id="patch_3">
-     <path d="M 241.2 86.372125 
-L 458.82 86.372125 
-L 458.82 66.968125 
-L 241.2 66.968125 
+     <path d="M 241.2 86.372125
+L 458.82 86.372125
+L 458.82 66.968125
+L 241.2 66.968125
 z
 " style="fill: #eeeeee; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -52,10 +52,10 @@ z
      <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="350.01" y="78.74825" transform="rotate(-0 350.01 78.74825)">Lean statement</text>
     </g>
     <g id="patch_4">
-     <path d="M 458.82 86.372125 
-L 821.52 86.372125 
-L 821.52 66.968125 
-L 458.82 66.968125 
+     <path d="M 458.82 86.372125
+L 821.52 86.372125
+L 821.52 66.968125
+L 458.82 66.968125
 z
 " style="fill: #eeeeee; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -63,10 +63,10 @@ z
      <text style="font-weight: 700; font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="640.17" y="78.748562" transform="rotate(-0 640.17 78.748562)">Correspondence gap</text>
     </g>
     <g id="patch_5">
-     <path d="M 96.12 121.299325 
-L 241.2 121.299325 
-L 241.2 86.372125 
-L 96.12 86.372125 
+     <path d="M 96.12 121.299325
+L 241.2 121.299325
+L 241.2 86.372125
+L 96.12 86.372125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -75,10 +75,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 110.714944)">(F1, F3, F6)</text>
     </g>
     <g id="patch_6">
-     <path d="M 241.2 121.299325 
-L 458.82 121.299325 
-L 458.82 86.372125 
-L 241.2 86.372125 
+     <path d="M 241.2 121.299325
+L 458.82 121.299325
+L 458.82 86.372125
+L 241.2 86.372125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -88,10 +88,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 115.51635)">e](Core/RuleSelection.lean#L336)</text>
     </g>
     <g id="patch_7">
-     <path d="M 458.82 121.299325 
-L 821.52 121.299325 
-L 821.52 86.372125 
-L 458.82 86.372125 
+     <path d="M 458.82 121.299325
+L 821.52 121.299325
+L 821.52 86.372125
+L 458.82 86.372125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -99,10 +99,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="495.09" y="105.914163" transform="rotate(-0 495.09 105.914163)">General bodies and complete native/queued-work refinement remain open.</text>
     </g>
     <g id="patch_8">
-     <path d="M 96.12 156.226525 
-L 241.2 156.226525 
-L 241.2 121.299325 
-L 96.12 121.299325 
+     <path d="M 96.12 156.226525
+L 241.2 156.226525
+L 241.2 121.299325
+L 96.12 121.299325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -111,10 +111,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 145.642144)">F3)</text>
     </g>
     <g id="patch_9">
-     <path d="M 241.2 156.226525 
-L 458.82 156.226525 
-L 458.82 121.299325 
-L 241.2 121.299325 
+     <path d="M 241.2 156.226525
+L 458.82 156.226525
+L 458.82 121.299325
+L 241.2 121.299325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -124,10 +124,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 150.44355)">s](Instances/EBPFOS/Entry.lean#L98)</text>
     </g>
     <g id="patch_10">
-     <path d="M 458.82 156.226525 
-L 821.52 156.226525 
-L 821.52 121.299325 
-L 458.82 121.299325 
+     <path d="M 458.82 156.226525
+L 821.52 156.226525
+L 821.52 121.299325
+L 458.82 121.299325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -136,10 +136,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 145.642456)">remain.</text>
     </g>
     <g id="patch_11">
-     <path d="M 96.12 181.728925 
-L 241.2 181.728925 
-L 241.2 156.226525 
-L 96.12 156.226525 
+     <path d="M 96.12 181.728925
+L 241.2 181.728925
+L 241.2 156.226525
+L 96.12 156.226525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -148,10 +148,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 175.856944)">(F1)</text>
     </g>
     <g id="patch_12">
-     <path d="M 241.2 181.728925 
-L 458.82 181.728925 
-L 458.82 156.226525 
-L 241.2 156.226525 
+     <path d="M 241.2 181.728925
+L 458.82 181.728925
+L 458.82 156.226525
+L 241.2 156.226525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -160,10 +160,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 175.856944)">an#L56)</text>
     </g>
     <g id="patch_13">
-     <path d="M 458.82 181.728925 
-L 821.52 181.728925 
-L 821.52 156.226525 
-L 458.82 156.226525 
+     <path d="M 458.82 181.728925
+L 821.52 181.728925
+L 821.52 156.226525
+L 458.82 156.226525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -172,10 +172,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 175.857256)">remain. No blanket isolation theorem.</text>
     </g>
     <g id="patch_14">
-     <path d="M 96.12 216.656125 
-L 241.2 216.656125 
-L 241.2 181.728925 
-L 96.12 181.728925 
+     <path d="M 96.12 216.656125
+L 241.2 216.656125
+L 241.2 181.728925
+L 96.12 181.728925
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -184,10 +184,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 206.071744)">F5)</text>
     </g>
     <g id="patch_15">
-     <path d="M 241.2 216.656125 
-L 458.82 216.656125 
-L 458.82 181.728925 
-L 241.2 181.728925 
+     <path d="M 241.2 216.656125
+L 458.82 216.656125
+L 458.82 181.728925
+L 241.2 181.728925
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -197,10 +197,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 210.87315)">ility](Core/X86Switch.lean#L181)</text>
     </g>
     <g id="patch_16">
-     <path d="M 458.82 216.656125 
-L 821.52 216.656125 
-L 821.52 181.728925 
-L 458.82 181.728925 
+     <path d="M 458.82 216.656125
+L 821.52 216.656125
+L 821.52 181.728925
+L 458.82 181.728925
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -209,10 +209,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 206.072056)">patch/compiler/JIT bridge open.</text>
     </g>
     <g id="patch_17">
-     <path d="M 96.12 251.583325 
-L 241.2 251.583325 
-L 241.2 216.656125 
-L 96.12 216.656125 
+     <path d="M 96.12 251.583325
+L 241.2 251.583325
+L 241.2 216.656125
+L 96.12 216.656125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -221,10 +221,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 240.998944)">state (F2, F3, F6)</text>
     </g>
     <g id="patch_18">
-     <path d="M 241.2 251.583325 
-L 458.82 251.583325 
-L 458.82 216.656125 
-L 241.2 216.656125 
+     <path d="M 241.2 251.583325
+L 458.82 251.583325
+L 458.82 216.656125
+L 241.2 216.656125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -234,10 +234,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 245.80035)">tained_graph](Core/RuleTransfer.lean#L151)</text>
     </g>
     <g id="patch_19">
-     <path d="M 458.82 251.583325 
-L 821.52 251.583325 
-L 821.52 216.656125 
-L 458.82 216.656125 
+     <path d="M 458.82 251.583325
+L 821.52 251.583325
+L 821.52 216.656125
+L 458.82 216.656125
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -246,10 +246,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 240.999256)">current data/past I/O kept.</text>
     </g>
     <g id="patch_20">
-     <path d="M 96.12 286.510525 
-L 241.2 286.510525 
-L 241.2 251.583325 
-L 96.12 251.583325 
+     <path d="M 96.12 286.510525
+L 241.2 286.510525
+L 241.2 251.583325
+L 96.12 251.583325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -258,10 +258,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 275.926456)">continuation (F1-F3, F5-F6)</text>
     </g>
     <g id="patch_21">
-     <path d="M 241.2 286.510525 
-L 458.82 286.510525 
-L 458.82 251.583325 
-L 241.2 251.583325 
+     <path d="M 241.2 286.510525
+L 458.82 286.510525
+L 458.82 251.583325
+L 241.2 251.583325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -271,10 +271,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 280.72755)">nsfer](Core/PointerTransfer.lean#L174)</text>
     </g>
     <g id="patch_22">
-     <path d="M 458.82 286.510525 
-L 821.52 286.510525 
-L 821.52 251.583325 
-L 458.82 251.583325 
+     <path d="M 458.82 286.510525
+L 821.52 286.510525
+L 821.52 251.583325
+L 458.82 251.583325
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -283,10 +283,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 275.926456)">is conditional.</text>
     </g>
     <g id="patch_23">
-     <path d="M 96.12 321.437725 
-L 241.2 321.437725 
-L 241.2 286.510525 
-L 96.12 286.510525 
+     <path d="M 96.12 321.437725
+L 241.2 321.437725
+L 241.2 286.510525
+L 96.12 286.510525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -295,10 +295,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(110.628 310.853344)">F6)</text>
     </g>
     <g id="patch_24">
-     <path d="M 241.2 321.437725 
-L 458.82 321.437725 
-L 458.82 286.510525 
-L 241.2 286.510525 
+     <path d="M 241.2 321.437725
+L 458.82 321.437725
+L 458.82 286.510525
+L 241.2 286.510525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -308,10 +308,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 315.65475)">on](Core/RuleSelection.lean#L359)</text>
     </g>
     <g id="patch_25">
-     <path d="M 458.82 321.437725 
-L 821.52 321.437725 
-L 821.52 286.510525 
-L 458.82 286.510525 
+     <path d="M 458.82 321.437725
+L 821.52 321.437725
+L 821.52 286.510525
+L 458.82 286.510525
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -320,10 +320,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.09 310.853656)">inferred from finite tests.</text>
     </g>
     <g id="patch_26">
-     <path d="M 96.12 346.940125 
-L 241.2 346.940125 
-L 241.2 321.437725 
-L 96.12 321.437725 
+     <path d="M 96.12 346.940125
+L 241.2 346.940125
+L 241.2 321.437725
+L 96.12 321.437725
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -331,10 +331,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="110.628" y="336.267362" transform="rotate(-0 110.628 336.267362)">Paper correspondence (F4)</text>
     </g>
     <g id="patch_27">
-     <path d="M 241.2 346.940125 
-L 458.82 346.940125 
-L 458.82 321.437725 
-L 241.2 321.437725 
+     <path d="M 241.2 346.940125
+L 458.82 346.940125
+L 458.82 321.437725
+L 241.2 321.437725
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>
@@ -343,10 +343,10 @@ z
      <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(262.962 341.068144)">guarantees</text>
     </g>
     <g id="patch_28">
-     <path d="M 458.82 346.940125 
-L 821.52 346.940125 
-L 821.52 321.437725 
-L 458.82 321.437725 
+     <path d="M 458.82 346.940125
+L 821.52 346.940125
+L 821.52 321.437725
+L 458.82 321.437725
 z
 " style="fill: #ffffff; stroke: #888888; stroke-linejoin: miter"/>
     </g>

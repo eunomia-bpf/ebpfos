@@ -77,7 +77,7 @@
 - Performance cohorts reported separately; initial slowdown and later non-reproduction both visible; no causal attribution from cross-run medians.
 - View benchmarks: separate image, CPU/PCID mode, composite iterations, failed preflight; no isolated-switch estimate.
 - Formal summary: property/theorem/code/test/gap, no whole-implementation proof label.
-- Use-case table: trusted UC1 preflight only; incomplete UC1 benefit and UC2 outcome matrix visibly open.
+- Use-case table: trusted UC1 independent functional checks and retirement observations; incomplete UC1 benefit and UC2 outcome matrix visibly open.
 
 ### Limitations
 
