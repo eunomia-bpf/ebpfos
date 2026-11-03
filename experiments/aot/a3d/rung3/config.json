@@ -117,7 +117,10 @@
     "export_manifest": "/workspaces/rung3-inputs/image/full-export-matched-jit/manifest.json",
     "scope": "complete unchanged Native36 Source/prepared bodies/native oracle; Native49 frozen-source export engine with published singleton JIT fix; fresh full export; focused self-call and private-string load/export pass",
     "phase": "complete export using matched frozen-source JIT repair",
-    "last_blocking_check": "results/rung3-filesystems/full-source/A-matched-jit-blocking-check.json"
+    "last_blocking_check": "results/rung3-filesystems/full-source/A-matched-jit-blocking-check.json",
+    "last_checked_utc": "2026-11-03T17:08:03.033741+00:00",
+    "progress": "results/rung3-filesystems/full-source/A-matched-jit-progress.json",
+    "verdict_at_check": "pending after full1800s; batch000 complete; no final A receipt/manifest or new B"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",

@@ -53,3 +53,4 @@ Matched frozen-source export-engine build,pass: exit0 779.100761s; Native49; exa
 Matched-engine unchanged recursion and private-string KVM export,pass: exit0 16.585236s; trusted exports and recursive self PLT32 -4,results/rung3-filesystems/full-source/matched-current/qualification.json
 Matched-engine complete canonical A launch,pending: owner2013850 starts16:37:36 with18GiB available; original A retained,results/rung3-filesystems/full-source/A-matched-jit-owner.json
 Superseded Native48 capture retirement,pass:434663424 allocated bytes reclaimed; actual guest image/results/frozen inputs retained,results/rung3-filesystems/full-source/superseded-native48-captures-retirement.json
+Matched-engine full A followup 2026-11-03 17:08 UTC,pending after full1800s; batch000 exports successfully; guest669.833736s finish165.738807s; no final manifest/new B,results/rung3-filesystems/full-source/A-matched-jit-progress.json

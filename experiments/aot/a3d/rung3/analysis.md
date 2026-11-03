@@ -429,3 +429,12 @@ and native.vmlinux captures are retired. Native48's actual guest image
 and all cited raw receipts remain. The matched engine and original
 Native36 oracle remain. This followup reclaims434663424 allocated bytes;
 superseded-native48-captures-retirement.json records the exact paths.
+
+The matched-engine full A check waits1800seconds, ending17:07:47UTC.
+Its owner2013850 remains active; the final manifest and terminal A
+receipt are absent. Guest batch000 completes successfully:
+guest669.833736s and finishing165.738807s. No source-extern pipeline
+error is observed in completed guest stderr; this does not imply a full
+cohort verdict. The continuation, process commands, guest timing and
+actual memory/disk state are retained in A-matched-jit-progress.json.
+B remains the last failed Native36/AOT47 run. Rung4/5 is not started.
