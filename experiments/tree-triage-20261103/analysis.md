@@ -118,3 +118,28 @@ helper, retains parameter_debug.h and live production code, and makes no
 rename or module move. The current area-based code map remains accurate.
 No runtime or KVM behavior is reached by this deletion, so reachability and
 diff checking are the relevant validation; no new test is added.
+
+## REVIEW closure and remaining owner work
+
+All 47 approved IDs are reconciled against current code and history in
+decisions.csv: 24 already landed (including TREE's 034 and 038), one superseded
+(001), one withdrawn (008), and 21 open or partial. Existing owner handoffs
+remain in force; active TESTCUT/lesson files are preserved. REVIEW-044's W6
+lesson is present only in the dirty owner text, and must be retained in its
+owner's commit.
+
+036, 041, 051 and 058 remain genuinely open in old clean kernel source. They
+need a changed kernel build and matched focused KVM checks; this inspection
+does not establish that they require full whole-image evaluation. They are
+handed through this commit to LINK, along with the current TESTCUT fixture
+changes. TREE does not claim these fixed or use an old image as acceptance of
+new kernel code. 042/043 also overlap active fixture changes and retain their
+existing module owners.
+
+The final observation before this record has 1443 foreign dirty entries,
+including 1287 active deletions. None is restored or staged
+by TREE. All 43 original old entries (including the kernel/gitlink pair) have
+a retain/commit or reversible archive decision; 14 archive patches pass a
+forward apply check. New recent entries are included as protected. The shared
+tree therefore remains unclean until owner commits close. Final rung numbers
+still require one clean commit; no new numerical result is claimed here.

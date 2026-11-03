@@ -4,3 +4,6 @@ scope-results,existing recovery controls,3 passed,host pytest output 2026-11-03
 bisect-inputs-imports,existing ownership and missing-import controls,3 passed,host pytest output 2026-11-03
 REVIEW-039,host LLVM exception diagnostic,1 passed then deferred active TESTCUT rewrite,helper result 2026-11-03
 source-populations,existing static-root and storage-geometry host controls,10 passed; old guest inputs absent,host pytest output 2026-11-03
+REVIEW-034,existing export and objtool controls,18 passed;1 guest deselected,helper output d4055ed6eb
+orphan-archive,forward git apply checks,14 patches passed,no guest execution
+retired-helper,static command and build reachability,no current caller;107 lines removed,no runtime path
