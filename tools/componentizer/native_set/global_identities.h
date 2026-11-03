@@ -78,7 +78,7 @@ unsigned importNativeGlobalObservations(llvm::Module &module,
        types.declarationTags.count(ids[0]) ||
        !storageMatches(global.getValueType(),variable->type))continue;
     auto extent=btf__resolve_size(types.image.data,variable->type);
-    if(local && (extent<=0 || !uniqueStaticDataIdentity(imagePath,global.getName(),extent)))continue;
+    if(local && (extent<=0 || !types.storageIdentities(imagePath).contains(global.getName(),extent)))continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;
     ebpfos::sourceGlobalDebug(global,descriptions);complete=!descriptions.empty();
     for(auto *expression:descriptions)

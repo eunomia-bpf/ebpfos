@@ -3,6 +3,7 @@
 // Shared source BTF/debug matching. These are source type descriptions, not
 // verifier provenance, bounds, ownership, or permission to call a function.
 #include "btf_image.h"
+#include "native_set/static_data_identity.h"
 #include "../../kernel/kernel/ebpfos/function_layout.h"
 #include "array_storage_segments.h"
 #include "llvm/ADT/DenseMap.h"
@@ -25,7 +26,11 @@ struct Address {
 };
 
 class ImageTypes {
+  std::map<std::string,native_set::StaticDataIdentities> storageImages;
 public:
+  const native_set::StaticDataIdentities &storageIdentities(const char *path) {
+    return storageImages.try_emplace(path ? path : "",path).first->second;
+  }
   ebpfos::BTF image;
   const DataLayout &layout;
   DenseMap<DIType *, unsigned> debugIds;

@@ -133,7 +133,7 @@ inline unsigned forwardBoundObjectConsumers(llvm::Module &module,ImageTypes &typ
     for(unsigned i=0;i<btf_vlen(section);++i)
       allocated.insert(types.image.type(btf_var_secinfos(section)[i].type));
   }
-  StaticDataIdentities identities(imagePath);SmallVector<CallInst *,16> calls;
+  SmallVector<CallInst *,16> calls;
   for(Function &function:module)for(Instruction &instruction:instructions(function)) {
     auto *call=dyn_cast<CallInst>(&instruction);
     auto *proto=call ? checkedNativePrototype(*call,types):nullptr;
@@ -147,7 +147,7 @@ inline unsigned forwardBoundObjectConsumers(llvm::Module &module,ImageTypes &typ
       unsigned target=native && btf_is_ptr(native) ? native->type:0;
       while(target && btf_is_typedef(types.image.type(target)))target=types.image.type(target)->type;
       valid=target && btf_is_struct(types.image.type(target)) &&
-          boundNativeMember(*value,target,types,allocated,identities);object=true;
+          boundNativeMember(*value,target,types,allocated,types.storageIdentities(imagePath));object=true;
     }
     if(valid && object)calls.push_back(call);
   }

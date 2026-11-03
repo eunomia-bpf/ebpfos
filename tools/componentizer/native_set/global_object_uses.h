@@ -191,7 +191,7 @@ inline unsigned importGlobalNativeObjects(llvm::Module &module,ImageTypes &types
     if(!record || !btf_is_struct(record) || bytes<=0 || !mutableStorage.count(variable) ||
         types.declarationTags.count(ids[0]) ||
         (!local && btf_var(variable)->linkage!=BTF_VAR_GLOBAL_ALLOCATED) ||
-        (local && !uniqueStaticDataIdentity(imagePath,global.getName(),bytes)) ||
+        (local && !types.storageIdentities(imagePath).contains(global.getName(),bytes)) ||
         !global.getValueType()->isSized() ||
         types.layout.getTypeAllocSize(global.getValueType())!=uint64_t(bytes))continue;
     SmallVector<DIGlobalVariableExpression *,2> descriptions;ebpfos::sourceGlobalDebug(global,descriptions);

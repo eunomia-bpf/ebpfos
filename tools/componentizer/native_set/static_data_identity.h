@@ -218,7 +218,4 @@ public:
     return start<end && address>=start && address<end && bytes<=end-address;
   }
 };
-inline bool uniqueStaticDataIdentity(const char *path,llvm::StringRef name,uint64_t bytes) {
-  return StaticDataIdentities(path).contains(name,bytes);
-}
 } // namespace ebpfos::native_set

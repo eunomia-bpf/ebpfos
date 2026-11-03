@@ -60,7 +60,7 @@ public:
           (symbol.address-start.address)%bytes || !ordered.emplace(symbol.address,std::make_pair(name,&symbol)).second)return {};
     }
     if(ordered.size()!=(end.address-start.address)/bytes)return {};
-    StaticDataIdentities allocations(path);std::vector<Item> result;unsigned nominal=0;
+    const auto &allocations=types.storageIdentities(path);std::vector<Item> result;unsigned nominal=0;
     for(auto &[address,entry]:ordered) {
       auto &[name,symbol]=entry;auto ids=types.image.storageVariables(name);
       if(ids.size()!=1 || types.declarationTags.count(ids.front()))return {};

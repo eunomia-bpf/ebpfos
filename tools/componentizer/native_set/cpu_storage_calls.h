@@ -178,7 +178,7 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
     for(unsigned i=0;i<btf_vlen(section);++i)
       allocated.insert(types.image.type(btf_var_secinfos(section)[i].type));
   }
-  StaticDataIdentities identities(imagePath);
+  const auto &identities=types.storageIdentities(imagePath);
   std::unique_ptr<DIBuilder> descriptionsBuilder;DIFile *file=nullptr;DICompileUnit *unit=nullptr;
   struct Variant {AttributeList attributes;Function *function;SmallVector<Value *,5> captures;};
   DenseMap<Function *,SmallVector<Variant,2>> forwarders;

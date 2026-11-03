@@ -1,0 +1,11 @@
+metric,before,after,unit,scope
+successful_type_commands,552,552,commands,host diagnostic cohort; no full-rung acceptance
+matches_original_llvm,552,552,outputs,host diagnostic cohort; no full-rung acceptance
+paired_identical_llvm,,552,pairs,host diagnostic cohort; no full-rung acceptance
+host_identity_controls,,62,controls,host diagnostic cohort; no full-rung acceptance
+total_child_cpu,3131.228806,3103.301668,seconds,host diagnostic cohort; no full-rung acceptance
+median_child_cpu,2.802452,2.816924,seconds,host diagnostic cohort; no full-rung acceptance
+total_process_wall,4260.018562,4168.590158,seconds,host diagnostic cohort; no full-rung acceptance
+median_process_wall,4.025167,4.051882,seconds,host diagnostic cohort; no full-rung acceptance
+median_peak_rss,137868.000000,137912.000000,KiB,host diagnostic cohort; no full-rung acceptance
+maximum_peak_rss,720544.000000,720448.000000,KiB,host diagnostic cohort; no full-rung acceptance

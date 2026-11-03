@@ -293,7 +293,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       for(unsigned i=0;i<btf_vlen(section);++i)
         afterInit.insert(types.image.type(btf_var_secinfos(section)[i].type));
   }
-  StaticDataIdentities locals(imagePath);
+  const auto &locals=types.storageIdentities(imagePath);
   SourceStaticVariables sourceStatics(imagePath,locals);
   EncodedStorageValues encodedValues(imagePath,locals);
   json::Array rows;

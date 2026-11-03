@@ -142,6 +142,9 @@ int main(int argc,char **argv) {
         test=="missing_native" || test=="missing_marker" || packet;
     SmallPtrSet<Function *,16> discharged;
     std::string symbolImage=argc==3 ? std::string(argv[2])+"/"+test.str()+".elf" : "";
+    const auto &identities=types.storageIdentities(symbolImage.c_str());
+    if(&identities!=&types.storageIdentities(symbolImage.c_str()) ||
+       (!symbolImage.empty() && &identities==&types.storageIdentities(nullptr)))return 1;
     auto import=[&](){return scalarReads ? ebpfos::native_set::importNativeGlobalScalarReads(module,types,
       [&](Type *value,unsigned id){return matchesStorage(types,value,id);},symbolImage.c_str()) :
       ebpfos::native_set::importNativeGlobalIdentities(module,types,
