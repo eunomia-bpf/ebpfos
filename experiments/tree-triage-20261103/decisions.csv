@@ -1726,3 +1726,8 @@ observed_utc,path,status,mtime_utc,age_hours,owner_inference,recent_commit,decis
 2026-11-03T13:14:59.397829+00:00,REVIEW-047,,,,VERIFIER,,leave_recent_owner,Still holds; derived_source_cfg.h and source obligation fixture have 11:00UTC VLA drafts; owner extend one atomic classifier across all source spellings,
 2026-11-03T13:14:59.397829+00:00,REVIEW-048,,,,TREE,,land_focused_validation,Existing complete focused KVM1passed32.07s; shared slot path; independent review; scratch geometry diagnostics; no added collected test,
 2026-11-03T13:14:59.397829+00:00,REVIEW-049,,,,TREE,,land_focused_validation,Same existing host test1passed4.64s; duplicate harness removed; independent review; no new test,7bda2bf3d795a50d2475535c4e6cfd7fbab9726a
+2026-11-03T13:33:01.717755+00:00,REVIEW-048,,,,TREE,,landed,Shared slot paths; complete existing focused KVM1passed32.07s; independent review,5568bb1c79
+2026-11-03T13:33:01.717755+00:00,REVIEW-055,,,,TREE,,landed,Single keyed partial/final backend-repair resume;7hostpassed16.33s;focusedKVM1passed474.91s includes resource pause;zero new tests,e17bf8ad34fa37908d6160ccbc4813b5ec996f36
+2026-11-03T13:33:01.717755+00:00,host-test-budget,,,,TREE,,protect_existing_count,Collection only230hostpytest +57lit=287<=300;47CLI driver excludes;foreign VLA case explains +1;our test delta0,
+2026-11-03T13:33:01.717755+00:00,REVIEW-047,,,,VERIFIER,,leave_recent_owner,Still holds; protected VERIFIER VLA edits remain; committed owner handoff;not landed,
+2026-11-03T13:33:01.717755+00:00,REVIEW-045/046/050,,,,LIVE,,leave_owner,User assigned these to LIVE;TREE did not edit their paths for these candidates,

@@ -25,3 +25,6 @@ REVIEW-048,existing immutable callback complete KVM,1 passed32.07s,results/tree-
 REVIEW-048 geometry,current producer/shared reader scratch diagnostics,anonymous/nested/packed/multidimensional and negative controls passed,results/tree-triage-20261103/review-048/geometry.log
 REVIEW-049,existing consolidated context harness host case,1 passed4.64s;test delta0;net-42lines,results/tree-triage-20261103/review-049/pytest.log
 REVIEW-047,recent source ownership,VERIFIER VLA drafts preserved;handoff in commit,decisions.csv
+REVIEW-055 final host,existing interrupted/cache/current-pipeline controls,7 passed16.33s;no added test functions,results/tree-triage-20261103/review-055/host-reduced.log
+REVIEW-055 focused KVM,existing source header-layout export/execution,1 passed474.91s includes resource pause,results/tree-triage-20261103/review-055/kvm
+followup host budget,collection only;47Python drivers ignored;57lit cases,230+57=287<=300;TREE delta0;foreign VLA draft+1,results/tree-triage-20261103/review-followup/host-collection.log

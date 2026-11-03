@@ -395,3 +395,48 @@ harness beside its existing RCU/pure/graph controls. The same one host case pass
 in 4.64 seconds; two files +44/-86. Independent diff review found no blocker.
 No production or kernel code changed, so no new KVM execution is claimed.
 Raw: results/tree-triage-20261103/review-049/pytest.log.
+
+
+REVIEW-055 landed as e17bf8ad34. `--resume-extracted` and the scratch-TSV resume
+branch are removed. Normal runs retain the existing content-keyed source/result
+cache. Explicit backend repair uses the same `--reemit-codegen` route with either
+the final manifest or completed partial journal rows; unfinished units use the
+ordinary unit cache and pipeline. A partial row reuses the existing CompileResults
+source/pass identity, excluding the backend being repaired, rather than selecting
+old lowered IR by ID/name alone. Old rows without this identity safely replay the
+pipeline. Earlier source errors remain source errors. Existing full-manifest
+lowered-input fallback is preserved; no additional resume helper remains.
+
+Final reduced host run: all 7 existing controls passed in 16.33 seconds, including
+same-ID/name changed-source invalidation and interrupted/multiple-module outcomes.
+The original focused header-layout KVM passed: 1 test, 474.91 seconds wall time,
+including the resource pause; this is not guest execution latency. Both export
+and execution raw guest outputs remain under review-055/kvm/header-layout/.
+Production +28/-30; existing test/fixture changes +58/-25, no new test functions.
+Independent review found and required the source-identity correction, then found
+no remaining blocker on the reduced version. The tests supply the real empty
+feature-bits input for these no-alternatives fixtures; compiler checks remain.
+Initial host runs (2 failed/5 passed, then 1 failed/6 passed), assembly feature-input
+failure and checkpoint timing failure remain in raw logs. Final host and guest
+passes follow those repairs. When available memory fell below 12 GiB, only the
+same owned pytest scheduler was paused with a PID/start-time receipt; it resumed
+at 16 GiB and exited zero. No duplicate guest or foreign process was started/stopped.
+Raw: results/tree-triage-20261103/review-055/.
+
+### Test budget and remaining ownership
+
+Collection only, without executing the suite or root conftest's unrelated tool
+builds: pytest `--noconftest --collect-only -m 'not guest'`, excluding the same 47
+Python-driver paths in tests/compiler/cases.json, collected 230 host cases. The
+compiler directory contains 57 lit cases, giving 287 total, below 300. The raw
+collection header originally mislabeled the ignored-driver count as 57; that
+explanatory header is corrected to 47 (pytest output is unchanged). Relative to
+the operator's 286 baseline, the extra case is the preserved VERIFIER
+`test_variable_parameter_extents_preserve_entry_effects` draft. None of the three
+landed candidates adds a collected case or changes lit registrations. The full
+suite was not run, and this count is not a claim that all tests pass.
+
+The follow-up lands 048, 049 and 055. 047 remains with the recent VERIFIER source
+owner, via the committed handoff above; 045/046/050 remain LIVE's work. Shared
+foreign drafts remain in place. No clean-tree final measurement or new whole-image
+execution is claimed.
