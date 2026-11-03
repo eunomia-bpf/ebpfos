@@ -1,0 +1,5 @@
+step,validation,result,raw
+REVIEW-038,existing runtime patch relocation controls,3 passed,results/tree-triage-20261103/review-038.log
+scope-results,existing recovery controls,3 passed,host pytest output 2026-11-03
+bisect-inputs-imports,existing ownership and missing-import controls,3 passed,host pytest output 2026-11-03
+REVIEW-039,host LLVM exception diagnostic,1 passed then deferred active TESTCUT rewrite,helper result 2026-11-03

@@ -1,0 +1,57 @@
+# TREE triage, 2026-11-03
+
+## Question and setup
+
+Which drafts can enter reproducible main without taking active lanes' work?
+This inspection runs in the original yunwei356/ebpfos-dev shared checkout.
+The initial observation was main at 2f6a2eedad. No branch, worktree, clone,
+design edit, whole-image run or coverage measurement is made by TREE.
+
+decisions.csv records each observed dirty entry, filesystem time, recent path
+commit and inferred owner. Directory-level recent history is a fallback for
+untracked files, not proof of authorship. Many tracked files were refreshed
+around 07:22 UTC; their mtime does not establish when their draft originated.
+TESTCUT subsequently began a large deletion: the inventory includes those
+active deletions as protected entries, rather than treating them as orphans.
+
+## Completed focused steps
+
+REVIEW-038 shares the two identical runtime patch-group predicates within
+tools/aot/replace.py. Its three existing host cases passed (0.73 seconds);
+3a9231db34 is pushed. This is host ELF relocation behavior, with no kernel
+or whole-image execution change.
+
+The old scope_results module is imported by the current whole-image runner
+at recovery and compilation invalidation. Three existing host controls pass:
+unchanged-unit recovery retains proof status, mismatches or truncated data
+require new inspection, and terminal recovery needs its matching unit set and
+readable table. This is persistence bookkeeping, not verifier acceptance.
+
+The old bisect_inputs and bisect_imports modules are named by the current
+AOT README. Their three existing host controls pass: input ownership survives
+producer retirement and repinning; missing imports retain native callers in
+diagnostic records. These are after-emission diagnostics, not a pre-compiler
+function exclusion. No runtime checks or current image recipe are added.
+
+## Active-owner handoff
+
+RUNG2/RUNG3/LIVE own the recently modified AOT/source-image drafts; LINK and
+VPOINTER own publication/source population dependencies; VERIFY/VABI own
+current contract and BTF changes; ADMIT/CODEGEN own current refusal/export
+drafts; REPRO owns image recovery/report drafts. TESTCUT owns active test
+deletions. Paper/UC1/UC2 and shared lessons have their recent owners.
+Please commit the actual drafts used by passing rungs through your own
+verified small commits; TREE preserves these files and their shared index.
+
+REVIEW-039's existing host diagnostic passed. Before publication TESTCUT
+rewrote the same file. TREE stopped its dependent commit, left all current
+bytes intact, and records this as active-owner work. OM2's assigned
+REVIEW-053/056/057/054 are excluded from duplicate implementation.
+
+## Limits
+
+The tree is not clean while active lane drafts remain. Focused host passes do
+not establish a clean-commit rung result. Existing raw records may have been
+retired by other lanes; absence is recorded rather than replaced by invented
+execution. Final numbers still need the owning rung/measurement lane to run
+from one clean commit after the owner handoffs close.
