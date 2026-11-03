@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Original Native36 canonical A pass retained; matched Native49 refresh ended1 on incomplete batch012 output capture after exporter0. Post-eviction recovery resumes retained checkpoints with existing TEST serial3600 recipe. B remains failed AOT47.",
+  "scope": "Matched frozen-source Native49 engine completes full export and canonical rung3 A; same Native36 Source/oracle retained. Last full B remains failed AOT47; corrected B awaiting shared-node memory.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -122,7 +122,10 @@
     "scope": "same Source/prepared/oracle/matched export engine; resume completed checkpoints using existing TEST serial timeout3600 after Workspace ephemeral-storage eviction",
     "workspace_pod": "coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-x652d",
     "phase": "checkpoint recovery after Workspace ephemeral-storage eviction",
-    "last_blocking_check": "results/rung3-filesystems/full-source/A-post-eviction-blocking-check.json"
+    "last_blocking_check": "results/rung3-filesystems/full-source/A-post-eviction-blocking-check.json",
+    "state": "complete A",
+    "last_checked_utc": "2026-11-03T22:01:12.489618+00:00",
+    "verdict_at_check": "A0 1515.801019s; export0 1499.245969s; final manifest published; B waits for memory"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",
@@ -131,9 +134,9 @@
   "bound_input_retention": "results/rung3-filesystems/full-source/bound-rebuildable-retention.json",
   "retained_build_bytes_before_export": 36838723584,
   "next_rung_after_acceptance": {
-    "rung": 4,
-    "reason": "Shared-main history: latest IMAGE commit36c9644b32 is2026-11-01; latest rung4 IMAGE path commit0079bbe44a is2026-10-31. Recheck fetched history and ownership after rung3 acceptance.",
-    "observed_utc": "2026-11-03T18:05:50.396253+00:00"
+    "rung": 5,
+    "reason": "IMAGE has started rung4 Source/matched-export preparation in commits213b544594/cabc44d1c0/ebcd4cd388; preserve existing owner",
+    "observed_utc": "2026-11-03T22:01:12.489618+00:00"
   },
   "canonical_A_acceptance": "results/rung3-filesystems/full-source/A-status.json",
   "complete_export_acceptance": "results/rung3-filesystems/full-source/compile-03-filesystems/4-status.json",
@@ -156,5 +159,10 @@
   "aot47_failure_retention": "results/rung3-filesystems/full-source/aot47-failure-retention.json",
   "matched_refresh_terminal_failure": "results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1939-check.json",
   "workspace_eviction_recovery": "results/rung3-filesystems/full-source/workspace-eviction-20261103-recovery.json",
-  "active_function_recipe": "/workspaces/repository/results/test-20261103T203124Z/function-check-retry.json"
+  "active_function_recipe": "/workspaces/repository/results/test-20261103T203124Z/function-check-retry.json",
+  "canonical_B_continuation": {
+    "state": "waiting for memory before launch",
+    "available_gib_observed": 6,
+    "observed_utc": "2026-11-03T22:01:12.489618+00:00"
+  }
 }

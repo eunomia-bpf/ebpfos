@@ -512,3 +512,19 @@ workspace-eviction-20261103-recovery.json and
 A-post-eviction-owner.json retain the event and exact continuation.
 The new A result remains pending; B remains failed AOT47. No rung4/5
 acceptance is inferred. No owned artifact is deleted; reclaimed bytes0.
+
+The checkpoint recovery completes at21:59UTC. Full export exits0 in
+1499.245969s and canonical A exits0 in1515.801019s; the final
+full-export-matched-jit/manifest.json is published. The retained source,
+prepared bodies and Native36 oracle are unchanged. This is the complete
+load/export check using the corrected matched engine, not just the
+focused recursive-call fixture. A-post-eviction-blocking-check.json
+retains its terminal result. Previous incomplete capture remains raw.
+
+The next canonical B is ready but does not launch with only6GiB
+available. The existing12GiB-before-large-job instruction requires
+waiting; no competing job is stopped. B remains the prior failed AOT47
+until the corrected complete image is actually linked and compared.
+Shared-main IMAGE commits213b544594/cabc44d1c0/ebcd4cd388 establish
+rung4 ownership and Source/export preparation. RUNG2 takes rung5 after
+rung3 acceptance, preserving IMAGE's rung4 work. Reclaimed bytes remain0.
