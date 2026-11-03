@@ -96,6 +96,19 @@ loaded verification boundary; original native helper interfaces are retained.
 
 ## Root cause
 
+The [November3 retained-runtime packaging repair](../../experiments/aot/runtime-rungs/retained-components/analysis.md#cross-unit-inlined-debug-scopes-2026-11-03)
+repeats the linkage-scope problem with earlier cross-file inlining. Promoting a
+selected private member through generic `RemapFunction` cloned a distinct
+`DICompileUnit` reached by an inlined location without registering it in
+`llvm.dbg.cu`. LLVM refused the actual full holder before emission. Reuse the
+shared `rebaseDebugSubprogram` mapper for the linkage change: remap local
+scopes while retaining original compile units, types and source owners.
+Two real Clang compile units reproduce the old failure; the extended existing
+host and matching Native1 KVM private-callee controls pass after the repair.
+The complete retry also passes that holder's packaging and emits its BPF
+object. Other holders and full runtime publication remain pending. No debug
+stripping, member exclusion or runtime check is needed.
+
 The [trace-event iterator prototype](../../experiments/proto/archive/loops/trace-event-next-verified-steps/analysis.md)
 repeats the diagnostic-helper metadata omission on October 13. Its inherited
 read-only prototype cleanup preserves `probe_read` and the trace helper but
