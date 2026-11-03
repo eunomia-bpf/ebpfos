@@ -58,3 +58,7 @@ RUNG2 complete callback-identity composition,pass: exit0 in2860.106418s; binding
 RUNG2 actual callback composite KVM repair,pass: Native42 load/export in17.238087s; create_worker now relocates to worker_thread,results/rung2-network/current-v6/function-address/actual-kvm-status.json
 RUNG2 complete callback identity binding,pass: exit0 in1273.587438s; fresh complete KVM export active,results/rung2-network/current-v6/function-address/binding-status.json
 RUNG2 pause-interrupted batch retry,pass: same inputs and parameters; KVM export0 in402.429039s; original paused output preserved,results/rung2-network/current-v6/function-address/pause-batch-retry-status.json
+RUNG2 callback repaired complete KVM export,pass: all guest outputs collected; final manifest published; resume collection325.249356s,results/rung2-network/current-v6/function-address/complete-export-status.json
+RUNG2 AOT44 guest setup recovery,pre-guest FileExistsError on ended boots scratch; receipts retained; scratch retired before unchanged retry,results/rung2-network/current-v6/function-address/boot-workdir-setup-status.json
+RUNG2 final complete AOT boot B,pass: Native42/AOT45 BusyBox virtio network stdout/stderr and console match; B220.019208s,results/rung2-network/current-v6/function-check-function-address/B-status.json
+RUNG2 final complete compiled body check A,pass: canonical A0 after complete callback-repaired KVM export;5.933695s,results/rung2-network/current-v6/function-check-function-address/A-status.json

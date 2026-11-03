@@ -150,20 +150,19 @@
   },
   "previous_exporter": "/workspaces/IMAGE-inputs/02-network-current-v6/exporter/image_export",
   "current_continuation": {
-    "owner": "RUNG2",
-    "owner_pid": 1620415,
-    "command": "results/rung2-network/current-v6/function-address/acceptance-controller-command.json",
-    "log": "results/rung2-network/current-v6/function-address/acceptance-controller.log",
-    "config": "results/rung2-network/current-v6/rung2-function-check.json",
-    "raw": "results/rung2-network/current-v6/function-check-function-address",
-    "status": "Complete repaired binding0 (1273.587438s) and actual workqueue KVM repair0 (17.238087s). Fresh complete callback-identity KVM export active, then canonical B and A."
+    "pid": 1879591,
+    "state": "complete",
+    "A": "pass",
+    "B": "pass",
+    "native": "42",
+    "aot": "45"
   },
   "acceptance": {
-    "A": "results/rung2-network/current-v6/function-check/A-status.json",
-    "B": "results/rung2-network/current-v6/function-check/B-status.json",
-    "complete_export": "results/rung2-network/current-v6/native-storage/transitive/complete-export-status.json",
+    "A": "results/rung2-network/current-v6/function-check-function-address/A-status.json",
+    "B": "results/rung2-network/current-v6/function-check-function-address/B-status.json",
+    "complete_export": "results/rung2-network/current-v6/function-address/complete-export-status.json",
     "failed_image": "results/rung2-network/current-v6/first-full-boot-inputs",
-    "scope": "A passes complete repaired KVM export; B full link passes but AOT43 early boot faults. Diagnosis active."
+    "scope": "A and B pass for Native42/AOT45. BusyBox, virtio console/block and real network/TCP/Unix outputs match. Original AOT43 failure and AOT44 pre-guest setup failure retained."
   },
   "function_address_repair": {
     "revision": "247d244a39",
@@ -172,7 +171,9 @@
     "host_controls": "results/rung2-network/current-v6/function-address/trusted-producer-controls.log",
     "qualified_packager": "/var/tmp/orgt-test-tools/content/up-aot-census_unit/569e07d89208652280226ab225992e5b215265c708cc16424d34b650992bce74/up-aot-census_unit",
     "actual_kvm": "results/rung2-network/current-v6/function-address/actual-kvm-status.json",
-    "binding": "results/rung2-network/current-v6/function-address/binding-status.json"
+    "binding": "results/rung2-network/current-v6/function-address/binding-status.json",
+    "complete_export": "results/rung2-network/current-v6/function-address/complete-export-status.json",
+    "selected_callback_relocations": "results/rung2-network/current-v6/function-address/selected-create-worker-relocations.txt"
   },
   "rebuildable_retirement": "results/rung2-network/current-v6/function-address/rebuildable-retirement.json",
   "source_archive_retired": true,

@@ -91,12 +91,16 @@ The coordinator confirms all Workspace builds were paused from 2026-11-02 19:17 
 
 Under the operator's updated retention direction, superseded unbound object archives and the original Source output archive are retired after confirming no process reads them. These large products are reproducible from the retained Native42 source capture and original compiler command. Current prepared LLVM, bound inputs, qualified tools, native capture, analysis, CSVs and receipts remain. Exact paths and sizes are recorded in results/rung2-network/current-v6/function-address/rebuildable-retirement.json; historical archive references describe prior availability, not current retained files.
 
+The complete callback-identity KVM export succeeds and publishes its final manifest after resume collection (325.249356s; this is collection time, not fresh guest runtime). The final selected create_worker object relocates to worker_thread; selected-create-worker-entry.json, selected-create-worker-relocations.txt and the retained object record the actual image input. All completed guest receipts remain available.
+
+The first rebuilt candidate, AOT44, links successfully (187.499995s), but B exits before launching its AOT guest because the prior failed guest left the shared boots work directory. The setup failure and link receipt are preserved under function-address/boot-workdir-*. After confirming no running process reads that ended work, only this lane's boots scratch is retired. The unchanged canonical B/A commands then produce AOT45: full link0 in204.524408s, B0 in220.019208s and subsequent A0 in5.933695s. Native42 and AOT45 match BusyBox, virtio block, network stdout/stderr and virtio console bytes. The network workload includes actual virtio-net traffic, loopback TCP and Unix-socket delivery. Raw function-check-function-address/ retains the completed checks and comparison.csv. Source recovery and both priority checks are now complete; rung3 is next.
+
 ## Results
 
 | Control | Result |
 | --- | --- |
-| Rung2 A: complete compiled bodies load in KVM | Pass; function-check/A-status.json resumes the complete successful export |
-| Rung2 B: complete AOT boots and matches native | Fail; full link passes, AOT43 early boot faults; function-check/B-status.json and boot-02-network/00-aot-serial.log.gz |
+| Rung2 A: complete compiled bodies load in KVM | Pass; callback-repaired complete export and function-check-function-address/A-status.json |
+| Rung2 B: complete AOT boots and matches native | Pass; Native42/AOT45 BusyBox, virtio, network and console match; function-check-function-address/B-status.json and boot-02-network/comparison.csv |
 | Qualified global-type Source recovery | Complete: exit 0; exact receipt at results/rung2-network/current-v6/function-check/compile-02-network/0-status.json |
 | Existing retained-work recovery tests | Pass; results/rung2-network/current-v6/rung2-resume-unit.log |
 | Earlier supplied network native boot | BusyBox and virtio-net/TCP work; Unix sockets missing |
@@ -109,8 +113,8 @@ Under the operator's updated retention direction, superseded unbound object arch
 
 ## Limits
 
-A establishes complete production compilation-to-load/export acceptance for the retained Native42 cohort. It does not assert every body was verifier-admitted or invoked. B currently fails: successful linking and the completed native workloads do not establish an AOT boot. TEST still owns the suite and MEASURE owns measurement; neither is run here. The source capture retains its recorded shared drafts and is not a clean source snapshot.
+A establishes complete production compilation-to-load/export acceptance for the retained Native42 cohort. It does not assert every body was verifier-admitted or invoked. B establishes the tested BusyBox, virtio console/block and network workloads on Native42/AOT45; broader application behavior is not claimed. TEST still owns the suite and MEASURE owns measurement; neither is run here. The source capture retains its recorded shared drafts and is not a clean source snapshot.
 
 ## Conclusion
 
-Source recovery and A are complete. Repairing the diagnosed AOT43 startup fault and completing the matching B workload comparison remain.
+Source recovery, complete KVM load/export and the matching AOT boot comparison are complete. The generic callback-identity repair resolves the diagnosed AOT43 fault. Rung3 follows with its own retained native/source capture.
