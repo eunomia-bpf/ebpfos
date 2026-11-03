@@ -623,7 +623,11 @@ int main(int argc,char **argv) {
    {"native_definition_sources",ownerSources(definitionSources[key])}});
  }
  json::Object catalog;
+ json::OStream output(outs());
+ output.objectBegin();
  if(components) {
+  output.attributeBegin("components");
+  output.arrayBegin();
   // Static table names can change independently of their C declarations.
   // Reuse original-storage recovery; this is a binding hint, not a storage
   // layout, ownership, lifetime or compilation decision.
@@ -643,7 +647,9 @@ int main(int argc,char **argv) {
     if(!object)return {};
     return json::Object{{"native_symbol",object->name},{"native_section",object->section},
      {"native_offset",int64_t(object->offset)}};
-   },viewChanges);
+   },viewChanges,[&](json::Object component) { output.value(std::move(component)); });
+  output.arrayEnd();
+  output.attributeEnd();
  }
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
@@ -660,5 +666,7 @@ int main(int argc,char **argv) {
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}};
  for(auto &field:catalog)result[field.first]=std::move(field.second);
- outs()<<formatv("{0:2}\n",json::Value(std::move(result)));
+ for(auto &field:result)output.attribute(field.first,field.second);
+ output.objectEnd();
+ outs()<<"\n";
 }

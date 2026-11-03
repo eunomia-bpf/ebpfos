@@ -12,7 +12,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  const llvm::json::Array &functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete,
  const std::function<std::optional<llvm::json::Object>(llvm::GlobalVariable &)> &nativeStorage,
- const std::set<std::string> &viewChanges = {}) {
+ const std::set<std::string> &viewChanges,
+ const std::function<void(llvm::json::Object)> &emit) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions;
@@ -176,7 +177,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  // Retain disconnected private cycles as explicit native exceptions.
  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
- json::Array components;
+ // Emit each complete holder before building the next; the full closure set
+ // must not coexist with a second, whole-catalog JSON allocation.
  for(auto &[group,stored]:groups) {
   auto ids=std::move(stored); // Release each consumed closure after its component owns the membership.
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
@@ -286,7 +288,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"operations_table_copy_barriers",std::move(tableRefusals)},
    {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}};
   if(ownedTable)component.erase("root_function");
-  components.push_back(std::move(component));
+  emit(std::move(component));
  }
  std::set<std::string> sourceUnits;
  if(!module.getSourceFileName().empty()&&module.getSourceFileName()!="llvm-link")
@@ -297,8 +299,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  std::set<std::string> neededNames;
  for(auto id:needed)neededNames.insert(nodes[id].name);
- return json::Object{{"components",std::move(components)},
-  {"source_units",strings(sourceUnits)},{"needed_members",strings(neededNames)},
+ return json::Object{{"source_units",strings(sourceUnits)},{"needed_members",strings(neededNames)},
   {"binding_scope",viewChanges.empty()?"global":"per-view"},{"changed_members",strings(viewChanges)},
   {"component_rule",viewChanges.empty()?"one function with private transitive inline, noinstr and unpatchable members; shared updates republish all holders":"private needed caller paths to existing per-view holders; unchanged callees retain their Native boundary"},
   {"indirect_calls","open; no target-set inference"}};

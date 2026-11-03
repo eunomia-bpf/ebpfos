@@ -18,6 +18,7 @@
   "catalog_memory_repair": {
     "raw": "results/link-nums-runtime-repair/catalog-memory",
     "incident": "spark-manage47f76637",
-    "scope": "Focused host/KVM and API/roundtrip pass; graph-only diagnostic is not a full catalog. Same agent repairs and measures."
+    "scope": "Focused streaming producer host/KVM and complete fixture JSON equality pass; full catalog/runtime pending. Same agent repairs and measures.",
+    "streaming_raw": "results/link-nums-runtime-repair/catalog-stream"
   }
 }
