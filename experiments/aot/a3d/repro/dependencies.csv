@@ -1,0 +1,23 @@
+rung,dependency,historical_requirement,evidence,state
+both,configure,tinyconfig plus cumulative fragments; repair missing UNIX,tools/aot/rung.py; configs/aot-network.config,source-build
+both,native-capture,matching image object ELF BTF IR config non-LTO modules,tools/aot/build.py; source-modules.json,rebuild-owned
+both,native-encoder,patched dwarves v1.31 static-storage native-ABI linkage-name,scripts/build-pahole-globals.sh; scripts/pahole-globals.sh,rebuild-owned
+both,compiler-profile,historical composite frontends extractor packager backend,rung1/compiler-snapshot/analysis.md; rung2/config.json,replace-retained-profile
+both,source-compile,all captured source modules; shared cache previously required,tools/componentizer/whole_kernel/compile_source.py,rebuild-owned
+both,target-bindings,derive KOperation IDs from matching native ELF,tools/aot/koperation_ids.c; tools/aot/prepare_image_inputs.py,derive-owned
+both,production-exporter,rebuild loader-linked exporter after source changes,tools/aot/build_export.py; cac1aee117a; 1a3903e979,rebuild-owned
+01-minimal,source-and-drafts,kernel2145f9d7f175 plus linker wildcard and entry byte width,results/verifier-rung1-current.tar.gz:kernel-shared-drafts.patch,historical-dirty
+01-minimal,retained-source,Native49 source modules retained; compiled/prepared scratch absent,/workspaces/VERIFIER-inputs/rung1-current,historical-partial-retention
+01-minimal,producer-repairs,constant users transfer frame BTF lines singleton calls,1f475108cf; ea9c570143; 5adb71385c; kernel2145f9d7f175,landed-generic
+01-minimal,manifest-split,A recipe full-export differs from B full-export-line-info,results/rung1-minimal.tar.gz:native49-frame-memory/function-check.json,manual-final-export
+01-minimal,final-reemit,qualified v6 backend explicitly supplied outside old profile,results/rung1-minimal.tar.gz:native49-frame-memory/bind-command.json,manual-backend-selection
+02-network,source-and-drafts,kernel34d129c5dd1d plus linker wildcard and kallsyms index,results/rung2-network/current-v6/kernel.patch,historical-dirty
+02-network,source-recovery,extractor OOM then qualified global-type source retry,36c9644b32; rung2/checkpoint-recovery/analysis.md,completed-historical
+02-network,private-providers,standalone ABI packages then complete transitive closure,b080b29af7; f3035784cb; tools/aot/census.py,default-discovery-landed
+02-network,storage-and-callbacks,recompose native storage and distinct callback targets,4006b1a6ca; df825b46a2; 247d244a39,landed-generic
+02-network,export-memory,8GiB export after actual 4GiB OOM; B guests2GiB,results/rung2-network/current-v6/rung2-function-check.json,evidenced-rung-setting
+both,interruption-recovery,retained transaction retries archives disk cleanup transport retries boots scratch,59a53f4d82; rung1/config.json; rung2/analysis.md,historical-hand-steps
+both,workload-input,external1MiB virtio block image plus real console/network comparison,/workspaces/rung1-inputs/virtio-block.raw; rung1/config.json; rung2/config.json,rebuild-owned
+both,measurement,historical retained images/export are not fresh source-to-A-B proof,experiments/measure/rungs/01-minimal/config.json; 02-network/config.json,historical-reuse
+01-minimal,fresh-proof,own build active; fresh A/B not completed,/workspaces/repro-inputs; results/repro-rung1,pending
+both,provider-regression,prior default fails; focused4/4 and full census20/20 pass,f3035784cb; tools/aot/test_census.py,host-only-pass
