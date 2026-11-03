@@ -35,7 +35,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/01-minimal/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/01-minimal/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/01-minimal/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/rung1-inputs/compiler-matched",
       "census": "/workspaces/measure-inputs/staged-rungs/01-minimal/compiled",
       "post_compile": {
@@ -160,7 +160,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/02-network/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/02-network/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/02-network/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/rung1-inputs/compiler-matched",
       "census": "/workspaces/measure-inputs/staged-rungs/02-network/compiled",
       "post_compile": {
@@ -286,7 +286,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/03-filesystems/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/03-filesystems/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
       "census": "/workspaces/measure-inputs/staged-rungs/03-filesystems/compiled-lazy",
       "post_compile": {
@@ -413,7 +413,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/04-isolation/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
       "census": "/workspaces/measure-inputs/staged-rungs/04-isolation/compiled-lazy",
       "post_compile": {
@@ -540,7 +540,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/05-bpf/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/05-bpf/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
       "census": "/workspaces/measure-inputs/staged-rungs/05-bpf/compiled-lazy",
       "post_compile": {
@@ -667,7 +667,7 @@
       "image": "/workspaces/measure-inputs/staged-rungs/06-full/native.vmlinux",
       "native_image": "/workspaces/measure-inputs/staged-rungs/06-full/native.bzImage",
       "source_modules": "/workspaces/measure-inputs/staged-rungs/06-full/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
       "census": "/workspaces/measure-inputs/staged-rungs/06-full/compiled-lazy",
       "post_compile": {

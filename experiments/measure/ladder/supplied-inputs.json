@@ -11,7 +11,7 @@
       "native_vmlinux": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/native.vmlinux",
       "commands": {},
       "source_modules": "/workspaces/IMAGE-inputs/01-minimal-dynamic-matched/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "census": "/var/tmp/IMAGE/dynamic-matched-compiled",
       "post_compile": {
         "package": [
@@ -100,7 +100,7 @@
       "native_vmlinux": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/native.vmlinux",
       "commands": {},
       "source_modules": "/workspaces/IMAGE-inputs/02-network-dynamic-matched/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "census": "/var/tmp/IMAGE/network-dynamic-matched-compiled",
       "post_compile": {
         "package": [
@@ -189,7 +189,7 @@
       "native_vmlinux": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native.vmlinux",
       "commands": {},
       "source_modules": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "census": "/var/tmp/IMAGE/filesystems-dynamic-matched-compiled",
       "post_compile": {
         "package": [
@@ -278,7 +278,7 @@
       "native_vmlinux": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
       "commands": {},
       "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
       "post_compile": {
         "package": [

@@ -10,7 +10,7 @@
       "native_image": "/workspaces/LIVEAOT-inputs/native.bzImage",
       "native_vmlinux": "/workspaces/LIVEAOT-inputs/native.vmlinux",
       "source_modules": "/workspaces/LIVEAOT-inputs/startup-modules.json",
-      "inventory_tool": "/var/tmp/orgt-test-tools/whole_kernel-split",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
       "commands": {}
     }
   ]

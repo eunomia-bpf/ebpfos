@@ -440,3 +440,57 @@ The follow-up lands 048, 049 and 055. 047 remains with the recent VERIFIER sourc
 owner, via the committed handoff above; 045/046/050 remain LIVE's work. Shared
 foreign drafts remain in place. No clean-tree final measurement or new whole-image
 execution is claimed.
+
+
+## Continued clean-tree work after e593f81c91
+
+The fresh status snapshot expands untracked directories and includes dirty kernel
+sources: 137 files, all modified within 24 hours, with no newly old orphan. Each
+path's mtime, last path commit and owner inference is appended to decisions.csv.
+Recent mtime is the operator's preservation boundary, not proof of original draft
+age. Where current authorship cannot be established, the recorded last path owner
+is historical evidence, explicitly distinct from a confirmed current writer.
+PERF, REPRO and paper artifacts use their owning path; remaining owners should
+commit their validated drafts through their own lanes. TREE does not alter these
+recent foreign files or claim that the shared checkout is clean.
+
+REVIEW-005: the old /var/tmp/orgt-test-tools/whole_kernel-split no longer exists.
+The three existing ladder recipes still reference it, in eleven inventory_tool
+fields. TREE built the existing whole_kernel/split.cpp with the existing test
+builder and retained its regular executable at
+/workspaces/measure-inputs/compiler/split. All eleven fields now name that durable
+input. No wrapper, parallel reader or implementation was added. The existing
+measure.py protocol is unchanged: --input MODULE --out DIR --selection-file
+/dev/null, reading DIR/functions.tsv. The real supplied gdt_idt.pi.bc and
+map_kernel.pi.bc inventories completed, with source paths and no unit bitcode
+emitted. Three existing ladder/supplied-input host controls passed in 4.49 seconds;
+independent review found no blocker. Only the eleven paths change in the recipes.
+This repairs retained-input durability; it neither reruns the whole ladder nor
+establishes new KVM/measurement results. A future final measurement still requires
+one clean source commit. Raw: results/tree-triage-20261103/review-005/.
+
+REVIEW-040 landed as daa246d28d: the constant-empty object_tables output field had
+no current consumer; its old assertion driver was already removed by TESTCUT.
+Delete only that field. The complete existing immutable callback KVM passes in
+95.31 seconds. REVIEW-037 landed as c496b18b3e: remove the unused Graph::report
+closure and reachable_contexts, retaining SourceDomains' shared propagation and
+Python discovery's actual worklist. Concrete callback graph facts and the existing
+Python consumer output are unchanged except the removed field; the same complete
+existing KVM passes in 21.51 seconds after the required memory wait. These are
+separate small commits; no tests were added. Raw: review-040/ and review-037/
+under results/tree-triage-20261103/.
+
+Dead-code follow-up eeca5a2fbd removes three clean, roughly 299-303 hour old manual
+harnesses: component_link/test_native_query_scopes.cpp (94 lines),
+test_native_reader_scopes.cpp (67), test_opaque_source_identity.cpp (73).
+Filename/stem and dash/underscore scans across tools/runtime/tests/scripts/current
+docs find no caller, command or config. Only archived onecode inventories and
+October27 compiler-source snapshots name them; the current code map explicitly
+marks those inventories historical. Pytest discovers Python only, lit uses its
+explicit manifest/.ll/.test route, and the C++ builder requires an explicit input.
+No running command names these harnesses. They were unregistered October24 manual
+controls; no TESTCUT caller deletion is claimed. Their live production headers
+and consumers in batch_driver.cpp/compiled_imports.cpp remain. The deletion is
+234 lines / 17163 source bytes, with no registered-test or runtime change, so no
+unrelated KVM run was added. Raw reachability and input metadata:
+results/tree-triage-20261103/deadcode-followup/.

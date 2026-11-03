@@ -28,3 +28,8 @@ REVIEW-047,recent source ownership,VERIFIER VLA drafts preserved;handoff in comm
 REVIEW-055 final host,existing interrupted/cache/current-pipeline controls,7 passed16.33s;no added test functions,results/tree-triage-20261103/review-055/host-reduced.log
 REVIEW-055 focused KVM,existing source header-layout export/execution,1 passed474.91s includes resource pause,results/tree-triage-20261103/review-055/kvm
 followup host budget,collection only;47Python drivers ignored;57lit cases,230+57=287<=300;TREE delta0;foreign VLA draft+1,results/tree-triage-20261103/review-followup/host-collection.log
+fresh ownership,expanded dirty sources and last path commits,137 recent;0 new old orphan;all preserved,decisions.csv
+REVIEW-005,actual supplied startup inventories + existing ladder host controls,actual inputs passed;3 host passed4.49s;11durable path fields,results/tree-triage-20261103/review-005
+REVIEW-040,complete existing immutable callback KVM,1 passed95.31s,results/tree-triage-20261103/review-040
+REVIEW-037,existing graph/consumer equivalence + same complete KVM,unchanged used facts;1 passed21.51s,results/tree-triage-20261103/review-037
+retired manual harnesses,current reachability and registration checks,3 files;234lines removed;registered test delta0,results/tree-triage-20261103/deadcode-followup
