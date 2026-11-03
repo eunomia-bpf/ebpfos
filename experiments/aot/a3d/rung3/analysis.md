@@ -287,3 +287,19 @@ all guests/final manifest; then run B. functions.md records these states.
 No post-login-switch IMAGE rung4 commit is present in fetched history;
 recheck ownership after rung3 acceptance before taking rung4 or rung5.
 No artifact is retired this turn; reclaimed bytes are0.
+
+Rung3 check A now passes. Canonical A exits0 after3731.260162s; its
+complete resumed KVM export exits0 after3684.755780s and publishes
+/workspaces/rung3-inputs/image/full-export/manifest.json. The sole
+recovery ends before13:11:36UTC was observed at14:11:36UTC2026-11-03.
+Correction to the preceding sentence: completion is observed at
+14:11:36UTC; no13:11 completion is claimed. The requested followup
+returns on completion after1770.075656s. Original incomplete guests
+001/006/008 all complete with unchanged inputs and budgets; their
+original transcripts and first attempt receipts remain preserved.
+Guest006 takes888.240089s plus46.345039s finishing; guest008 takes
+900.507239s plus33.421944s finishing. A-status.json and
+compile-03-filesystems/4-status.json are the authoritative full A/export
+receipts. No coverage or verifier-admission total is claimed.
+Canonical B owner1635527 starts14:12:05UTC with22GiB available, using
+the existing production link and Native36 workload recipe. B is pending.
