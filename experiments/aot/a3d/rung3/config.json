@@ -113,7 +113,11 @@
     "pid": 469251,
     "owner_record": "results/rung3-filesystems/full-source/binding-owner.json",
     "status": "results/rung3-filesystems/full-source/compile-03-filesystems/3-status.json",
-    "memory_available_gib_before_launch": 26
+    "memory_available_gib_before_launch": 26,
+    "last_blocking_check": "results/rung3-filesystems/full-source/binding-blocking-check.json",
+    "last_checked_utc": "2026-11-03T08:28:21.161343+00:00",
+    "verdict_at_check": "pending after full requested1800s check; original binding469251 continues",
+    "last_progress_observation": "results/rung3-filesystems/full-source/binding-progress.json"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",

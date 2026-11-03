@@ -112,3 +112,12 @@ the bound objects, frames, image plan and pools. Retiring those ended
 inputs can bring the single build back toward40GB before export. A
 future compiler replay must restore Source IR, run the retained standalone
 command to regenerate provider inputs, then composition and binding.
+
+The binding check waits the full requested1800seconds
+(2026-11-03 07:58:21-08:28:21UTC). Original owner469251 and child469254
+remain active without a terminal stage3 receipt. Fresh codegen workers at
+08:28:32 show continued processing; available RAM is26GiB and PVC
+space38GiB. binding-blocking-check.json and binding-progress.json retain
+these observations. No binding failure, KVM verdict or boot pass is
+inferred. Preserve the live load.bc and objects; after binding completes,
+retire superseded intermediates before full export and B/A.

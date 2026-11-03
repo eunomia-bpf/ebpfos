@@ -24,3 +24,4 @@ Native36 provider composition continuation 2026-11-03 06:47 UTC,pending after fu
 Native36 composition followup 2026-11-03 07:20 UTC,pending after full1800s check; original sole job continues processing,results/rung3-filesystems/full-source/full-composition-followup-check.json
 Native36 full provider composition complete,pass: exit0 in4723.517707s; binding/export/B/A pending,results/rung3-filesystems/full-source/compile-03-filesystems/1-status.json
 Native36 completed Source IR retention,pass: archive readable; superseded plain hard links retired; binding inputs retained,results/rung3-filesystems/full-source/source-lowered-retention.json
+Native36 binding continuation 2026-11-03 08:28 UTC,pending after full1800s check; original sole job and fresh codegen workers retained,results/rung3-filesystems/full-source/binding-blocking-check.json
