@@ -5,3 +5,4 @@ original native network comparison,failed: expected server termination diagnosti
 fixed cleanup versus old noisy reference,failed: old reference stderr differs; no normalization,results/rung5-bpf/native-control-fixed-kvm
 repeated complete native workload controls,pass: both streams match; BPF semantics checked,results/rung5-bpf/native-paired-kvm
 network cleanup on network captures,pass: both streams match,results/rung5-bpf/network-cleanup-paired-kvm
+RUNG2 same-configuration A/B continuation,prepared: canonical B command; shared IMAGE A/manifest/AOT image pending; no duplicate Source build,results/rung5-bpf/full-source/shared-inputs.json

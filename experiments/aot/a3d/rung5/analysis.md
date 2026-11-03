@@ -36,3 +36,23 @@ The complete source compilation and build-time verification for the matching cap
 ## Conclusion
 
 The feature workload uses one shared BPF implementation and the already BPF-enabled matching native capture. Real KVM controls preserve program execution, map effects, JIT emission, verifier failures and the preceding native workload behavior. Full AOT boot comparisons remain open.
+
+RUNG2 takes rung5 after the complete rung3 Native36/AOT50 A/B pass.
+IMAGE commits213b544594/cabc44d1c0/ebcd4cd388 already start rung4
+Source and matched-export preparation, so its ownership is preserved.
+The actual native image/object, source IR/modules and resolved config
+paths for rung4 and rung5 are identical. That config already enables
+BPF syscall/JIT plus the preceding isolation features. The common
+compiled-body A is still pending with IMAGE's same-configuration
+producer; no second Source or kernel build is started.
+
+The stale rung5 scratch census/compiler metadata now references IMAGE's
+current durable producer. The existing canonical B function is prepared
+as full-source/B-command.json with the full cumulative workload plus
+the retained shared BPF probe. It consumes the rung4 AOT image without
+rebuilding IMAGE's kernel. Only guest scratch uses a rung5 subdirectory
+of RUNG2's existing build. The shared full manifest, A receipt and AOT
+image are absent at preparation, so no A5/B5 verdict is claimed.
+full-source/shared-inputs.json records the actual dependency and recipe
+validation. Prior native-only controls remain historical evidence.
+No owned output is retired; reclaimed bytes0.

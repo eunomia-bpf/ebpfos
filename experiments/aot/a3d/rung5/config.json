@@ -1,6 +1,6 @@
 {
   "kernel_source": "/workspaces/aotinit-inputs/source",
-  "work": "/workspaces/rung1-inputs/build",
+  "work": "/workspaces/rung3-inputs/build/rung5",
   "extra_qemu_args": [
     "-device",
     "virtio-serial-pci",
@@ -74,7 +74,7 @@
   "pahole": "/workspaces/IMAGE-inputs/pahole",
   "memory_mib": 2048,
   "timeout_seconds": 180,
-  "owner": "IMAGE",
+  "owner": "RUNG2",
   "rung": "05-bpf",
   "inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
   "native_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.bzImage",
@@ -82,10 +82,10 @@
   "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
-  "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
-  "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
-  "scope": "Native BPF functional control reuses the matching isolation capture because its resolved configuration already enables BPF; no separate compilation, image, or AOT5 claim.",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+  "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
+  "source_recipe": "results/rung4-isolation/full-source/function-check.json",
+  "scope": "RUNG2 proceeds after rung3 A/B pass. Same Native37 configuration and Source producer as IMAGE rung4; shared compiled-body A remains pending with that producer. Canonical rung5 B adds BPF controls to the cumulative workload and awaits its complete AOT image. No duplicate Source or kernel build.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -99,7 +99,7 @@
   "raw_kvm": "results/rung5-bpf/native-paired-kvm",
   "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
   "shared_native_capture": "04-isolation",
-  "shared_source_recipe": "experiments/measure/ladder/supplied-inputs.json",
+  "shared_source_recipe": "results/rung4-isolation/full-source/function-check.json",
   "kernel_bpf_test": "results/rung5-bpf/shared-controls-final-kvm",
   "files": {
     "native-subsystems": "/workspaces/IMAGE-inputs/bpf-controls/probe"
@@ -112,5 +112,11 @@
   "network_cleanup_control": "results/rung5-bpf/network-cleanup-paired-kvm",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
-  "console_native_control": "results/rung1-minimal/console-native-ladder/rung5"
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung5",
+  "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
+  "full_export_manifest": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
+  "canonical_B_recipe": "results/rung5-bpf/full-source/function-check.json",
+  "canonical_B_command": "results/rung5-bpf/full-source/B-command.json",
+  "shared_A_acceptance": "results/rung4-isolation/full-source/A-status.json",
+  "rung3_acceptance": "results/rung3-filesystems/full-source/rung3-acceptance.json"
 }
