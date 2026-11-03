@@ -226,6 +226,16 @@ void bpf_map_area_free(void *p) {
         table.write_text(f'/{obj.name}\t{name}\t{name}\tauto\t/{frame.name}\n')
         files[table.name]=table
         launch+=f'/exporter /{table.name} /output/export-{case} > /output/stdout-{case} 2> /output/stderr-{case}\necho $? > /output/rc-{case}\n'
+    # The list is traversed in reverse: fail one malformed object first,
+    # then retain the ordinary first control's deciding load in the same guest.
+    first=cases[0];name='bpf_dynptr_size'if first>=12 else'klist_init'if first>=4 else'bpf_map_area_free'
+    malformed=tmp_path/'unresolved.o';malformed.write_bytes(b'invalid ELF\n')
+    files[malformed.name]=malformed
+    continuation=tmp_path/'continuation.tsv'
+    continuation.write_text(f'/opaque-{first}.o\t{name}\t{name}\tauto\t/opaque-{first}.frames\n'
+                            f'/unresolved.o\t{name}\tvabi_missing_export_fixture\tauto\t/opaque-{first}.frames\n')
+    files[continuation.name]=continuation
+    launch+='/exporter /continuation.tsv /output/continuation > /output/continuation.stdout 2> /output/continuation.stderr\necho $? > /output/continuation.rc\n'
     arms={'candidate':image}
     baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
     if baseline:arms['baseline']=Path(baseline)
@@ -235,6 +245,11 @@ void bpf_map_area_free(void *p) {
               'native-'+kind+'-'+arm,memory_mib=2048,timeout_seconds=180,retire_staging=True)
         raw=output/('native-'+kind+'-'+arm)
         def read(name):return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+        continued=list(csv.DictReader(io.StringIO(read('continuation/loads.csv'))))
+        assert read('continuation.rc').strip()=='1',continued
+        assert [r['function']for r in continued]==['vabi_missing_export_fixture',name],continued
+        assert continued[0]['tier']=='pipeline_bug'and int(continued[0]['load_error'])<0,continued
+        assert continued[1]['tier']==('verified'if arm=='candidate'else'trusted')and continued[1]['load_error']=='0',continued
         rows=[]
         for case in cases:
             assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')

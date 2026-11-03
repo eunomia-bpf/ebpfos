@@ -66,7 +66,7 @@ int main(int argc, char **argv)
 		fflush(loads);
 		if (rc) {
 			fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : "pipeline bug", object->path, rc);
-			if (!object->native_error) { result = 1; break; }
+			if (!object->native_error) result = 1;
 		}
 		for (size_t i = 0; i < count; i++) {
 			if (entries[i].object != object) continue;
