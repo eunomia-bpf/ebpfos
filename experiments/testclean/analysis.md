@@ -971,3 +971,58 @@ manifest is published and B was not rerun. Central
 `export-status.json` are copied into the retained failure directory.
 The earlier running state above records the initial handoff; recovery
 remains with RUNG2 through `bb4fbfdef2`. TEST has no surviving test job.
+
+
+## Current preparation: live replacement and scoped versions, November 3
+
+Question: do the existing real KVM replacement and scoped-version functions
+still work after LIVE's shared transaction-preparation change `94f3316f5c`?
+
+Setup: main `ee5840b99f`, current `runtime.link.image.prepare` and tests,
+through `make kvm-test` with `function_check` under the shared Makefile lock.
+The replacement check reuses the unchanged historical control on the full
+Native2 AOT5 image at `/workspaces/LIVEAOT-inputs/single-entry-table/aot.bzImage`
+with its matching Native2 core observer and owning BusyBox/virtio workloads.
+The scoped check uses the distinct retained component image at
+`/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage`, its prepared compiler
+and loader, and shared lower filesystem. These similarly numbered images are
+different captures. Before the two runs, available memory was17 and14GiB;
+each uses its existing2GiB guest setting. Exact commands, input recipes, raw
+output and terminal statuses are retained in the run directories below.
+
+| Function | Result | Raw evidence |
+|---|---|---|
+| AOT-entry replacement and rollback under the running workload | Pass,16.9912s | `results/test-20261103T201345Z/aot-entry/` |
+| Different scoped versions over shared pages with continuing readers | Pass,26.6631s | `results/test-20261103T201547Z/scope-aot/` |
+
+The replacement receipt records actual publication and restoration on the
+resident targets; retired init loads remain unpublished. Entry observations,
+results and owning workload outputs pass the existing assertions. Aggregate
+receipt totals are not used to infer publication. Both scoped transactions
+record successful `kernel_rule` publication/restoration; page identity and
+selection/rollback observations pass. Central `20261103T201345Z.{log,rc}` and
+`20261103T201547Z.{log,rc}` are terminal0.
+
+Limits: these are finite mechanism regressions on retained controls, not a
+complete current-producer replacement or source-copy completeness result.
+The full Native2 replacement target-binding failure and full Native1 runtime
+composition failure remain open. No new unit case or compiled-body selection
+was introduced, and no active owner guest was duplicated.
+
+Conclusion: current shared preparation preserves these real replacement,
+rollback and per-scope mechanisms on their existing images. It does not
+turn the incomplete full-producer checks into passes.
+
+### RUNG2 capture diagnostic refinement
+
+Diagnostic streaming decode of the retained batch012 serial frame recovers
+complete `export.rc` (value0) and `kernel.log` members before tar reading
+ends with unexpected EOF. The results-frame end and guest-completion marker
+are absent. The exporter returned successfully before output capture failed;
+this is not evidence of compiler/verifier/JIT rejection. The completed full
+A command still exits1, and no complete archive, cache receipt or final
+manifest is promoted from this diagnostic. RUNG2 should recover transport
+using its existing exporter command; no new guest was started for this
+analysis. Raw `results/test-20261103T184002Z/rung3-batch012-failure/partial-output-diagnostic/`
+and the updated central failure logs retain the refinement. The transport
+root cause and first introducing commit remain unestablished.
