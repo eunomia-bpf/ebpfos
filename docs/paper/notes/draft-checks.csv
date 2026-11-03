@@ -1,0 +1,14 @@
+# AI-generated working material; must not be submitted or pasted into the submission.
+check,status,evidence,limit
+storyline,pass,main.tex and section inputs,working draft with milestone TODOs
+coverage_sources,pass,numbers.tex canonical committed CSVs,no new census
+raw_boot_comparisons,pass,existing rung1 and rung2 boot comparison records,finite runs on retained captures
+formal_scope,partial,model.tex and formal/mapping.md,native correspondence remains open
+references,pass,references.bib primary-source annotations,partial primary readings
+workspace_build,pass,Makefile with existing Tectonic,typesetting and bibliography-rerun warnings retained
+pdf_review,pass,all ten pages rendered after evidence refresh,opening and result-table pages checked at full size
+usecases,pending,evaluation.tex M8 and M9 scenarios with committed plans,trusted UC1 preflight and no final use-case analyses
+clean_source_reproduction,pending,retained cohort recipes,shared drafts in source captures
+primary_scenarios,pass,committed UC1 UC2 plans and coordinator milestone update,final safety and net-benefit results pending
+application_followups,pass,pinned timing CSVs and successful comparisons,separate cohorts and shared-hardware uncertainty
+closest_work_refresh,partial,primary DynAMOS passages and Plugsched Linux-Wasm author documentation,full manuscript and artifact comparison remains open

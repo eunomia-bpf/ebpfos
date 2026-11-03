@@ -1,0 +1,34 @@
+% AI-generated working material; must not be submitted or pasted into the submission.
+\section{Implementation}
+The prototype extends existing LLVM, kernel BPF, BTF and native linking
+facilities. Source/IR transformations live in shared compiler passes; typed
+admission and instruction emission use the kernel verifier and JIT. The AOT
+linker consumes their exported relocations through the kernel build. The
+runtime owns component publication, rule resolution, mappings and retirement.
+This division avoids a second project-specific interpreter or JIT.
+
+The implementation preserves a source-derived record of native storage and
+private holders. Static-call bindings, function-pointer identity and the
+address of a function must survive composition and relocation. These are
+functional requirements: a body that loads successfully but calls the wrong
+workqueue callback is not a successful implementation. The network-rung
+record retains such an earlier failed boot separately from the repaired
+passing image.
+
+The measured native and AOT arms are paired captures, not independent builds
+assembled from convenient artifacts. Rung recipes record the native image,
+source modules, compiler profile, exported bodies and comparison workloads.
+Because shared edits were included when the passing captures were taken,
+the current evidence is a retained-artifact cohort rather than a clean
+commit-only reproduction. \todo{M1/M3: supply a committed source snapshot and
+rebuildable compiler capture for each accepted cohort without borrowing later
+shared drafts.}
+
+\paragraph{Use of coding agents.}
+Coding agents assisted source analysis, implementation, diagnostics and test
+execution. They also assisted this working draft. \todo{M7/submission: authors
+must describe the actual tools and human validation, review conclusions
+against the evidence, and revise the text for compliance with the venue's
+authorship and AI-writing rules.} An agent's successful command is not an
+acceptance result; the following section reports completed guest evidence
+and its unresolved boundaries.

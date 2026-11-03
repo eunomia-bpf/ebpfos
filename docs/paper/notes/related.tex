@@ -1,0 +1,86 @@
+% AI-generated working material; must not be submitted or pasted into the submission.
+\section{Related Work}
+\paragraph{Live kernel evolution.}
+Ksplice automatically constructs native hot updates from ordinary source
+patches and explicitly treats changes to persistent-state semantics as a
+harder case~\cite{ksplice}. K42 supports replacement of kernel objects with
+quiescence and state transfer~\cite{k42}. Theseus redesigns the OS in Rust to
+reduce state spill and support live evolution~\cite{theseus}. These systems
+already establish the value and feasibility of changing live OS code. Our
+question is compilation of the existing Linux implementation through eBPF,
+with static admission and scope compatibility over original objects. The
+current results establish only parts of that joint goal.
+
+Linux livepatch supplies per-task consistency while tasks transition between
+native versions~\cite{livepatch}. WfPatch gives userspace threads separate
+code generations with shared writable memory and local
+quiescence~\cite{wfpatch}. Neither version coexistence nor avoiding a global
+update barrier is new here. The intended difference concerns the checked
+source-to-component route, original object-bound calls and explicit state and
+retirement obligations.
+
+DynAMOS selects among function editions with user-provided adaptation
+handlers and supports synchronized updates of non-quiescent
+subsystems~\cite{dynamos}. Context-selected native versions and updating
+blocking kernel code therefore predate this work. Our question additionally
+requires automatic eBPF compilation and verified-tier admission while
+keeping the ordinary call path free of a new adaptation handler.
+% Comparison uses indexed primary Section 3 and Figure 2, not a claimed
+% full reading; both primary PDF hosts failed direct retrieval in this refresh.
+
+Plugsched's author-maintained SDK extracts a configured scheduler boundary
+into a native module, combines stack inspection with state rebuild, and
+supports rollback~\cite{plugschedartifact}. Its documented layout and
+field-meaning restrictions illustrate why replacing a subsystem and admitting
+a compatible implementation change are distinct problems. We seek
+source-wide checked admission and supported layout evolution with explicit
+proof obligations. \todo{M7/related work: complete the full manuscript and
+artifact comparison; the present Plugsched comparison uses author
+documentation and the DynAMOS comparison uses primary-paper passages.}
+
+\paragraph{Kernel views and specialization.}
+FACE-CHANGE uses hypervisor-controlled views of native kernel text and
+recovers code missing from an application's profile~\cite{facechange}.
+MultiK maps specialized native kernel text while fully sharing kernel data
+and retaining the original virtual layout~\cite{multik}. MultiK is therefore
+a particularly close counterexample to a claim that per-application kernels
+sharing objects are new. Our target is replacement of implementations with
+static compatibility obligations, rather than only pruning code. The UC1
+and UC2 comparisons must demonstrate that difference instead of using
+application-specific selection as novelty by itself.
+
+\paragraph{Static safety and legacy code.}
+Proof-carrying code checks a code producer's proof before execution and
+requires no execution-time safety checks~\cite{pcc}. BeePL develops a verified
+language and compilation route for kernel extensions, with explicit checks
+for properties outside its static guarantees~\cite{beepl}. KSplit derives
+shared-state interfaces and synchronization requirements for isolating
+unmodified drivers~\cite{ksplit}. These address important pieces of admission,
+compilation or legacy structure. Our target keeps Linux's direct shared
+object accesses while compiling its existing implementation, so authority,
+context and lifetime obligations must be addressed without using a new
+protection-domain crossing as their substitute.
+
+seL4 supplies machine-checked functional correctness and additional security
+and binary-level results for a deliberately verifiable
+microkernel~\cite{sel4}. Our verifier-accepted subset and conditional
+switching model are not equivalent guarantees. They do not prove functional
+correctness of all Linux C or of its compiler/JIT translation.
+Linux/Wasm already compiles a ported Linux kernel for a WebAssembly
+host~\cite{linuxwasm}. The author documentation describes architecture
+support, a host runtime and a NOMMU configuration. Compiling Linux into
+bytecode is therefore not itself the distinction. Our target combines native
+AOT boot with typed admission and scope-selected evolution over shared
+kernel objects. \todo{M7/related work: finish comparison with current
+extension-verifier systems before any first-of-kind claim.}
+
+\paragraph{Formal foundations.}
+Transactional version consistency already requires designated operations to
+appear to execute under a single program version~\cite{tvc}. Our fixed-root
+operation property belongs to that established line. Cordis develops
+revertible effects, dependency resolution and context-based dynamic
+composition~\cite{cordis}. Its mediated effects and context isolation provide
+more than cleanup alone. The formal question here includes preemptible
+operations, direct shared-memory steps, inherited queued work and retirement.
+The present mapping states conditional results and native-bridge gaps; it
+does not justify a blanket claim of stronger soundness than those systems.

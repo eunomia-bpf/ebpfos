@@ -1,0 +1,308 @@
+% AI-generated working material; must not be submitted or pasted into the submission.
+\section{Evaluation}
+\label{sec:eval}
+We ask the following questions. Each evidence block answers only the part
+for which a completed run exists.
+\begin{enumerate}
+\item \textbf{RQ1:} Can configured Linux C be compiled to eBPF and booted
+      with native-matching workload behavior, and which tier does it reach?
+\item \textbf{RQ2:} Can scope-selected versions switch and return over live
+      shared objects on the measured AOT image?
+\item \textbf{RQ3:} What are the workload, mapping and evolution costs
+      relative to native Linux?
+\item \textbf{RQ4:} Do UC1 and UC2 demonstrate a useful capability beyond
+      their closest existing mechanisms?
+\end{enumerate}
+
+\subsection{Method and evidence eligibility}
+The coverage authority reports definitions, compiled definitions, running
+bodies, verified bodies, live-replaceable bodies and native bodies with
+causes. Its denominator is the C function definitions of a named configured
+ELF, excluding assembly functions and compiler aliases. Each configuration
+has its own denominator. Trusted running bodies are the running set minus
+its verified part. An empty CSV field is unknown, never zero.
+
+The native and AOT guests run on real KVM using matching configured inputs.
+The rung-1 boot control uses \GuestCPUs{} virtual CPUs and \GuestMemory{}
+RAM. BusyBox pipelines, virtio block data and console bytes must agree;
+rung 2 adds networking. Installed-body coverage in a booting image does not
+mean that the workload invoked every body. The separate runtime route loads
+bodies after a native boot and needs its own publication and output result.
+
+A completed paper claim additionally needs persistent inputs, retained raw
+output, a committed recipe, an analysis and a small CSV. We distinguish the
+observed retained-artifact runs below from closure of all those criteria.
+\todo{M1/M3: reproduce the passing captures from committed source and resolve
+the raw-retention/analysis gaps before marking either whole-rung milestone
+complete.} We ran no new coverage command for this draft.
+
+\subsection{RQ1: Boot, compilation and verified coverage}
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Published AOT measure & Minimal (rung 1) & Network (rung 2)\\
+\midrule
+C definitions & \RoneDefinitions & \RtwoDefinitions\\
+Compiled & \RoneCompiled & \RtwoCompiled\\
+Running as eBPF from boot & \RoneRunning & \RtwoRunning\\
+Verified running definitions & \RoneVerified & \RtwoVerified\\
+Live-replaceable & unknown & unknown\\
+Native C definitions & \RoneNative & \RtwoNative\\
+\midrule
+Trusted running definitions (derived) & \RoneTrusted & \RtwoTrusted\\
+\bottomrule
+\end{tabular}
+\caption{The published six measures, followed by the derived trusted count.
+Values come only from the named measurement cohorts (provenance in the TeX
+source). Running means installed bodies in a booted, output-matching image;
+it is not an invocation witness for every definition. Neither unknown live
+count is replaced by a result from another image.}
+\label{tab:coverage}
+\end{table*}
+The minimal Native49/AOT51 cohort boots and matches the BusyBox pipeline,
+virtio block and console observations. Its published measurement gives
+\RoneVerified{} verified definitions out of \RoneDefinitions{};
+\RoneTrusted{} execute as trusted eBPF. Native C is \RoneNative{} within the
+defined denominator. That does not count all machine instructions in the
+image, nor establish safety of assembly and trusted sequences.
+% Source commit 5e5f4d082562f5e44739e3fec47c65e6b1e66455;
+% experiments/measure/rungs/01-minimal/{2026-11-02-02.csv,runs.csv,config.json}.
+
+The newer minimal build-stage CSV records the same denominator but leaves
+the later stage values empty. It is not a new execution/admission measurement.
+We retain the older completed cohort instead of borrowing its results for
+the newer build. Similarly, focused verifier-class replay uses different
+cohorts and does not update these image-wide figures.
+
+The separately measured network Native42/AOT45 image boots and matches
+BusyBox, virtio, network and console outputs. Its \RtwoDefinitions{}
+definitions include \RtwoVerified{} verified and \RtwoTrusted{} trusted
+bodies, with \RtwoNative{} native C definitions in this denominator. The
+network workload checks virtio traffic to the QEMU gateway, loopback HTTP
+and Unix-socket logging. Earlier callback-related boot failures remain failed
+attempts, not observations of the repaired image.
+% Source commit 9c095139d4a1cb008ce951779da48d75d66cb21d;
+% experiments/measure/rungs/02-network/{2026-11-03.csv,runs.csv,config.json}.
+
+Additional minimal-image workload pairs exercise compression, archives,
+pathname traversal, text processing and filesystem operations. A network
+request on the minimal configuration fails identically in both arms because
+sockets are unavailable. That is output equality, not successful networking.
+The same requested HTTP behavior succeeds on the network configuration;
+those configurations must not be pooled.
+
+\paragraph{Answer to RQ1.}
+The retained minimal and network cohorts establish AOT boot feasibility and
+their finite workload matches. The verified subset remains explicitly
+separate. \todo{M2: next complete verified-tier result at the coordinator's
+delegated freeze target; M3: filesystem and container rung AOT passes; M6: full-configuration
+body installation and matched boot.} A full-configuration link that still
+uses native C bodies is not the M6 result.
+
+\subsection{RQ2: Scope selection, switching and return}
+A separate component-AOT demonstration uses an overlay filesystem function.
+Containers keep open descriptors and mappings to a shared lower file while
+scope-selected versions change the observed \texttt{fsync} result. One
+scope changes while its peer retains the original behavior, then both scopes
+return independently. The recorded page frames and lower inode/device
+identity stay shared; workers continue checking data without reopening the
+file.
+
+This is a mechanism demonstration on a dedicated image, not the measured
+minimal or network cohort. The original overlay function is trusted; the
+changed result body verifies. It therefore does not demonstrate verified
+safety of the original implementation or arbitrary stateful changes.
+The selected image compiles startup and the workload component through the
+AOT route; it does not install the complete measured rung corpus.
+\todo{M4: reproduce scoped replacement and retained return on the measured
+complete AOT image, with its live-replaceable measure, actual switch/return
+timing and same-image negative controls.}
+% Source commit d5414db85e91e12c155cbf522600a8782727a1e7:
+% experiments/aot/aotdemo/analysis.md and results.csv.
+% No pilot count or timing is promoted to the six image measures.
+
+The minimal-image live-entry control still fails before publication in its
+recorded cohort. A generic weak-symbol repair has focused controls, but that
+does not replace the missing end-to-end publication result.
+\paragraph{Answer to RQ2.}
+Scoped switching over shared data exists in a separate component-AOT
+fixture. The same claim on the complete measured image is unanswered.
+
+\subsection{RQ3: Performance and evolution costs}
+The retained minimal-image comparison alternates native/AOT image order
+across \PerfRepeats{} fresh boots per arm. Timing retains the TSC clocksource
+before and after each workload set. Short individual jobs are unresolved at
+\ClockResolution{} resolution, so their printed equality is not a precise
+overhead estimate. Batch windows repeat the original jobs \BatchSize{} times
+and include shell and process overhead. First-prompt measurements use
+\PromptRepeats{} separate boots per arm and include the first accepted
+BusyBox command. Table~\ref{tab:perf} reports full ranges, not confidence
+intervals.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Workload/window & Native median [min, max] s & AOT median [min, max] s & Ratio of medians\\
+\midrule
+% commit 6887b1da5c612702ccbfd6721894b70385de0711:
+% experiments/perf/2026-11-02-rung1/analysis.md, results.csv, phase=baseline.
+BusyBox batch & 3.00 [0.89, 4.27] & 7.75 [3.63, 7.96] & 2.583\\
+% commit 6887b1da5c612702ccbfd6721894b70385de0711: experiments/perf/2026-11-02-rung1/results.csv, phase=baseline, workload=virtio-batch256.
+Virtio batch & 3.12 [1.19, 5.22] & 9.57 [6.12, 10.15] & 3.067\\
+% commit 6887b1da5c612702ccbfd6721894b70385de0711: experiments/perf/2026-11-02-rung1/results.csv, phase=boot; boot-config.json defines the prompt.
+First BusyBox prompt & 2.25 [2.00, 3.16] & 2.45 [1.62, 3.19] & 1.089\\
+\bottomrule
+\end{tabular}
+\caption{Retained rung-1 workload timings. Ratios compare entire workload
+windows, including userspace work, on shared hardware. They are not isolated
+kernel-path overheads. All are distinct from the coverage measurement.}
+\label{tab:perf}
+\end{table*}
+
+The initial AOT batch medians are slower. An exploratory cohort that
+changed clocksource is excluded. A separate unprofiled application cohort
+repeats the original batches with the same frozen images and stable TSC;
+the much larger initial ratios do not recur. Table~\ref{tab:applications}
+keeps that cohort separate from a further application extension. The changed
+execution environment and guest-helper revision prevent treating the
+cross-cohort difference as a compiler improvement.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Workload & Native median [min, max] s & AOT median [min, max] s &
+\shortstack{Ratio of\\medians} & \shortstack{Median\\paired ratio}\\
+\midrule
+\multicolumn{5}{l}{Repeated batches in the application cohort}\\
+% commit 6fb1370c62c1e4b4ad8e376c982103802436f0bb:
+% experiments/perf/2026-11-02-rung1/applications/results.csv, workload=busybox-batch256.
+BusyBox batch & 0.89 [0.79, 1.04] & 0.99 [0.91, 1.26] & 1.112 & 1.112\\
+% commit 6fb1370c62c1e4b4ad8e376c982103802436f0bb:
+% experiments/perf/2026-11-02-rung1/applications/results.csv, workload=virtio-batch256.
+Virtio batch & 1.30 [1.23, 1.47] & 1.47 [1.45, 1.74] & 1.131 & 1.169\\
+\midrule
+\multicolumn{5}{l}{Separate OpenSSL/Git/bzip2 extension}\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=openssl-file-cycle.
+OpenSSL file cycle & 3.67 [3.18, 3.78] & 3.38 [3.35, 4.21] & 0.921 & 1.063\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=git-no-index-diff.
+Git no-index diff & 1.52 [1.07, 1.58] & 1.41 [1.11, 1.63] & 0.928 & 0.974\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=bzip2-roundtrip.
+bzip2 round trip & 11.79 [10.67, 12.34] & 11.58 [11.05, 13.25] & 0.982 & 1.018\\
+\bottomrule
+\end{tabular}
+\caption{Unprofiled follow-ups on the retained rung-1 images. All displayed
+workload rows complete with successful output comparisons. The repeated
+batches and the application extension are separate cohorts and are not
+pooled with Table~\ref{tab:perf}. Ratios are AOT/native.}
+\label{tab:applications}
+\end{table*}
+
+The extension runs actual OpenSSL file encryption/decryption, Git no-index
+differences and bzip2 compression/decompression on synthetic inputs with
+independent output checks. It does not represent a production application
+server. Ratios of medians alone would suggest faster OpenSSL, whereas the
+median paired ratio has the opposite sign. Broad ranges and shared-host
+load prevent a general speedup or close-to-native conclusion.
+
+Separate matched software-clock profiles and sampled callchains associate
+current work with page initialization during cloning and faults, allocation
+and copying. Sampling shares are not percentages of slowdown. Historical
+per-task scheduling delay was not captured, and instrumented executions
+cannot retrospectively partition the initial wall-time gap.
+% Diagnostic scope: 6fb1370c62c1e4b4ad8e376c982103802436f0bb,
+% experiments/perf/2026-11-02-rung1/applications/{analysis.md,sampled-results.csv,callchain-results.csv}.
+
+The network cohort adds HTTP transfers and small-response batches. Completed
+native/AOT outputs match, but paired ratios vary in both directions. Daemon
+startup, client processes, comparisons and cleanup commands are included;
+loopback transfer is not physical-NIC throughput. Client child-rusage omits
+some detached-server CPU work. \todo{M5: controlled application-level
+throughput and tail-latency results, source-matched compiler baselines and
+code-generation attribution.}
+
+A separate retained mapping prototype measures untagged CR3/view costs on a
+host whose guest exposes no PCID or INVPCID. Each arm has \ViewTrials{}
+trials of \ViewIterations{} iterations. An iteration crosses selected to
+global and back, and includes function calls and operation-table loads.
+Native and selected-view arms use different fixed guest CPUs; PTI modes run
+in separate boots. The recorded intervals therefore cannot be divided into
+a claimed isolated switch latency or attributed solely to PTI.
+\todo{M5: report matched PCID-capable view costs, same-view overhead, code and
+mapping memory, publication, migration and retained-return costs.}
+
+\paragraph{Answer to RQ3.}
+Existing runs provide matching application workloads, environment-sensitive
+batch timings, bounded profiling evidence and a distinct untagged-view
+prototype. Ordinary-path code
+structure and total application cost are different questions. Broad
+near-native performance and the cost of complete-image evolution remain
+unanswered.
+
+\subsection{RQ4: The primary use cases}
+\paragraph{UC1: source specialization under stable arguments.}
+UC1 compiles original Linux implementation bodies into generic and
+argument-specialized versions through the same compiler and binding route.
+Its workloads are hot-cache file reads and writes, local Unix RPC, pathname
+metadata lookup and overlay synchronization. Both versions retain the entry
+ABI, synchronization and source effects. The unchanged generated body is an
+essential ablation: comparing only against a native body could attribute a
+conversion difference to specialization.
+% Scenario and preliminary feedback: 434615cd48fbe50ec8697253f8d9889e3b28e760,
+% experiments/usecases/uc1-specialized/{plan.md,plan-review.md,compilation.csv,preflight.csv}.
+
+The planned comparison retains a peer on the original implementation over
+shared objects. Selection is removed before the controller changes the
+assumed arguments or transfers the descriptor. This is externally maintained
+invalidation, not evidence that the system discovers every mutator. Setup,
+control traffic and descendants must also obey a selected version's
+assumptions. The experiment includes an operation with little specialization
+opportunity and separately charges preparation, publication and retirement.
+
+Committed preflight records report execution through the scoped route, but
+the source-derived bodies remain trusted. Distinguishing diagnostics are
+separate from the valid-input correctness and timing workloads; output alone
+does not establish engagement of the overlay synchronization specialization.
+These are preliminary execution checks, not completion of the use case.
+\todo{M8: insert the completed paired measurements, valid-input correctness
+and engagement evidence, final analysis and actual tiers. Trusted execution
+cannot establish the statically verified specialization claim.}
+
+\paragraph{UC2: a process proposes changes for its own kernel scope.}
+UC2 asks whether process-proposed C can pass ordinary compilation,
+verification and differential-effects admission, become active for the
+selected scope, and detach while a peer retains its behavior and shared
+data. The proposed useful cases specialize task-identity and credential
+getters under explicit namespace, task and credential assumptions. They form
+a narrow transformation family; userspace identity caching is a competing
+alternative, not a new capability supplied by generating code.
+% Scenario: f650ac7cda54c443589b99f07745227da734f016,
+% experiments/usecases/uc2-agent-self-change/{plan.md,plan-review.md,config.json}.
+
+Harmful candidates test invalid accesses and authority, loop behavior,
+locking/RCU obligations, shared-state effects, wrong results and invalidation
+through task or credential changes. Compiler, verifier, effects and
+publication outcomes are distinct observations. Optimizer-erased operations
+are not safety rejections. A code producer supplies no safety argument by
+being an agent; the accepted tier and compatibility conditions must carry it.
+\todo{M9: insert the completed useful/harmful proposal matrix, real peer and
+shared-object observations, proposal-to-active cost, steady-state benefit,
+and detach/return results. Attach latency is not an unexecuted atomic-update
+measurement.}
+
+The existing use-case review already rejects broad novelty claims for
+canaries, per-file specialization, tracing and kernel views. The decisive
+comparison is the benefit of admitted changes to existing Linux
+implementation code over the same shared objects, outside a prepared policy
+hook, including preparation, invalidation and retirement costs. Scope
+selection does not establish resource or timing isolation, and memory-safe
+stores can still violate shared-state meaning.
+\paragraph{Answer to RQ4.}
+The primary scenarios and UC1's trusted preflight are concrete. Their
+verified safety and net application-benefit claims remain unanswered pending
+M8 and M9.
