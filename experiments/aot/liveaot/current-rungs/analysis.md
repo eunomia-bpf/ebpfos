@@ -425,3 +425,53 @@ The existing Native8 cleanup record above and the separate initial-intake
 object cleanup retain their own receipts. Active provider files and symlink
 referents, corrected intake, Source7 and the recorded network build remain.
 This retirement supplies no publication, restore or M4 evidence.
+
+
+## Original native optimizer observations are retained coherently
+
+The original Native2 and Native7 captures do not supply frontend inliner
+records paired with their original optimizer inputs. DWARF ranges or a later
+compiler replay cannot fill this gap. The existing native build now uses
+Clang's native saved inputs and optimization records whenever its existing
+`native_ir` capture is requested, and retains the actual LTO preopt input and
+inliner records alongside the optimized Source module. The original Kbuild
+archive traversal records every actual C producer and its frozen command in
+`link.json.native_inline_inputs`; missing pairs remain explicit nulls, and
+actual empty YAML remains empty. No function is selected or filtered.
+
+The original native per-TU inputs are copied before the existing non-LTO
+Source replay, whose observation flags are removed to prevent overwriting
+Native evidence. Preprocessed text and generated assembly scratch are removed
+after their compiler has finished. Finalizing observations from the same
+retained build uses the existing archive visitor without compiler replay.
+Later retained-native AOT links preserve this owning receipt. The loader and
+ordinary call paths acquire no new work.
+
+The existing host control checks actual Clang frontend and LLD inlining
+records, original preopt calls and source scopes, an actual empty YAML,
+byte-identical retention and subsequent read-only receipt finalization. It
+passes in 15.12 seconds. The initial diagnostic exposed LLD18's separate-value
+remark option syntax and failed before a valid link; its log is retained.
+
+The same existing LIVE Kbuild produced a fresh whole scoped-network Native
+capture in 3,290 seconds. All 1,130 actual C frontend producers have their
+original input and remark pair, including 50 actual empty YAML files. Its
+actual LTO preopt input is 185,798,584 bytes and its YAML is 85,128,259 bytes.
+The frozen cohort allocated 1,504,727,040 bytes before adding the matching
+observer. These are producer-artifact diagnostics, not measurement coverage.
+The matching existing native oracle passes in 25.67 seconds: configured
+BusyBox, virtio console/block, virtio-net, TCP and Unix workloads match through
+all phases while the scalar observer continues. The first oracle invocation
+omitted pytest's required `--guest` flag and deselected the item; it launched
+no guest and supplies no acceptance. Its corrected invocation and original
+log remain separate.
+
+The in-flight capture loaded its producer before receipt enumeration was
+added, so its owning receipt was finalized by the same visitor against the
+same retained original artifacts, without a compiler replay. Raw evidence is
+under `results/live-scope/scoped-rung2-recorded`; durable inputs are under
+`/workspaces/LIVEAOT-inputs/scoped-rung2-recorded`. The OOM-kill counter stayed
+4. Scratch retirement was not byte-accounted, so no speculative scratch size
+is added to cleanup totals. Original Native2/7 evidence stays unknown where
+provenance is missing. Source expansion remains deferred for the corrected
+full Native2 entry/rollback transaction; no M4 total is inferred here.

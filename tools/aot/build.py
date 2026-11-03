@@ -38,7 +38,7 @@ def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), e
         temporary.unlink(missing_ok=True)
 
 
-def compiler_flags(inputs, plugin, producer, link_only):
+def compiler_flags(inputs, plugin, producer, link_only, native_ir=None):
     recipe = inputs/'native-kcflags.txt'
     if link_only:
         # Retained inputs may predate entry reservations. Keep their build
@@ -49,13 +49,16 @@ def compiler_flags(inputs, plugin, producer, link_only):
     frontend = ['-Xclang','-load','-Xclang',str(inputs/'source-declarations.so'),
                 '-Xclang','-add-plugin','-Xclang','ebpfos-source-declarations',
                 '-Xclang','-plugin-arg-ebpfos-source-declarations','-Xclang','abi-types']
-    flags = '-ffunction-sections '+' '.join(frontend)+' '+' '.join('-fpass-plugin='+str(path) for path in passes)
+    capture = ('-save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline '
+               if native_ir else '')
+    flags = ('-ffunction-sections '+capture+' '.join(frontend)+' '+
+             ' '.join('-fpass-plugin='+str(path) for path in passes))
     recipe.write_text(flags+'\n')
     return flags
 
 
-def capture_native_sources(work, output, namespace_tool):
-    """Retain C inputs omitted by full LTO, following their actual Kbuild producers."""
+def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=None):
+    """Retain original optimizer inputs and C units omitted by full LTO."""
     work, output = Path(work).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     seen, modules = set(), []
@@ -72,8 +75,6 @@ def capture_native_sources(work, output, namespace_tool):
             return
         with path.open('rb') as stream:
             magic = stream.read(4)
-        if magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'):
-            return  # the optimized full-LTO module already contains this input
         args = recipe_commands(path.with_name('.'+path.name+'.cmd'))[0]
         if 'objcopy' in Path(args[0]).name:
             namespace = ''
@@ -88,10 +89,44 @@ def capture_native_sources(work, output, namespace_tool):
                 return  # assembly source keeps its declared native exception
             index = args.index('-o')
             relative = unit.relative_to(work)
+            retained = output/relative
+            retained.parent.mkdir(parents=True, exist_ok=True)
+            command = retained.with_suffix('.cmd')
+            shutil.copyfile(path.with_name('.'+path.name+'.cmd'), command)
+            observed = dict(object=str(relative), symbol_prefix=prefix, command=str(command),
+                            input=None, remarks=None)
+            if optimizer_inputs is not None:
+                optimizer_inputs.append(observed)
+            if '-save-temps=obj' in args and '-fsave-optimization-record' in args:
+                # These are the actual frontend optimizer input and remarks,
+                # not a later replay attributed to the original Native build.
+                produced = (work/args[index+1]).resolve()
+                original_input = retained.with_suffix('.preopt.bc')
+                remarks = retained.with_suffix('.opt.yaml')
+                shutil.copyfile(produced.with_suffix('.bc'), original_input)
+                shutil.copyfile(produced.with_suffix('.opt.yaml'), remarks)
+                observed.update(input=str(original_input), remarks=str(remarks))
+                # Native objects and required optimizer inputs are retained.
+                # Preprocessed text and generated assembly are only scratch.
+                for suffix in ('.i', '.s'):
+                    produced.with_suffix(suffix).unlink(missing_ok=True)
+            if magic in (b'BC\xc0\xde', b'\xde\xc0\x17\x0b'):
+                return  # this optimized input is in the full-LTO module
             original = output/relative.with_suffix('.source.bc')
             renamed = output/relative.with_suffix('.bc')
             original.parent.mkdir(parents=True, exist_ok=True)
+            if namespace_tool is None:
+                # Finalize owning producer observations from the same retained
+                # build without replaying or attributing a new compiler run.
+                if not renamed.is_file():
+                    raise FileNotFoundError(renamed)
+                modules.append(renamed)
+                return
             args[index+1] = str(original)
+            # This existing Source replay must not overwrite or masquerade
+            # as the original Native optimizer evidence copied above.
+            args = [arg for arg in args if arg not in ('-save-temps=obj',
+                    '-fsave-optimization-record', '-foptimization-record-passes=inline')]
             args.insert(args.index('-c'), '-emit-llvm')
             args = [('-Wp,-MMD,'+str(original)+'.d') if arg.startswith('-Wp,-MMD,')
                     else arg for arg in args]
@@ -141,7 +176,7 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
             line in (work/'.config').read_text() for line in
             ('CONFIG_LTO_CLANG_FULL=y\n', 'CONFIG_LTO_CLANG_THIN=y\n')):
         raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')
-    make.append('KCFLAGS='+compiler_flags(inputs, plugin, producer, link_only))
+    make.append('KCFLAGS='+compiler_flags(inputs, plugin, producer, link_only, native_ir))
     native = inputs/'native.o'
     path = inputs/'link.json'
     env = dict(os.environ, AOTLINK_CONFIG=str(path))
@@ -163,7 +198,14 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
             namespace_tool = inputs/'namespace-private-bodies'
             compile_pass(ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp', namespace_tool,
                          plugin=False, libraries=('all',))
-            units = capture_native_sources(work, inputs/'native-units', namespace_tool)
+            optimizer_inputs = []
+            units = capture_native_sources(work, inputs/'native-units', namespace_tool,
+                                           optimizer_inputs=optimizer_inputs)
+            capture['native_inline_inputs'] = dict(source_archive=str(work/'vmlinux.a'),
+                frontend=optimizer_inputs, lto=dict(
+                    input=str(Path(native_ir).resolve().with_suffix('.preopt.bc')),
+                    remarks=str(Path(native_ir).resolve().with_suffix('.opt.yaml'))))
+            path.write_text(json.dumps(capture, indent=2)+'\n')
             # Keep separate native compilation models. In particular, early
             # position-independent C must not inherit the main code model.
             modules = [str(Path(native_ir).resolve()), *map(str, units)]
@@ -177,6 +219,10 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
     settings = dict(native_object=str(native),
                     tiers_csv=str(inputs/'tiers.csv'), counts_json=str(inputs/'counts.json'),
                     reuse_native=native.is_file())
+    if path.is_file():
+        previous = json.loads(path.read_text())
+        if 'native_inline_inputs' in previous:
+            settings['native_inline_inputs'] = previous['native_inline_inputs']
     names = set()
     if manifest:
         settings['manifest'] = str(Path(manifest).resolve())

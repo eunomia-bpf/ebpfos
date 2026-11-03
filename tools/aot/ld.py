@@ -32,7 +32,9 @@ def main():
         with tempfile.TemporaryDirectory(prefix='aot-native-link-', dir='/var/tmp') as temporary:
             result = subprocess.run([real_ld,
                 *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []),
-                *(['--save-temps'] if config.get('native_ir') else []),
+                *(['--save-temps', '--opt-remarks-passes', 'inline',
+                   '--opt-remarks-filename', str(Path(config['native_ir']).with_suffix('.opt.yaml'))]
+                  if config.get('native_ir') else []),
                 *link_arguments(args, temporary)])
         if result.returncode:
             return result.returncode
@@ -50,9 +52,12 @@ def main():
             if len(candidates) != 1:
                 raise ValueError('Native LTO did not produce its optimized IR')
             shutil.copyfile(candidates[0], config['native_ir'])
-            # The configured source and pre-objtool native object are now
-            # retained. LLVM's other saved stages and machine temporary are
-            # reproducible scratch, not inputs to later image links.
+            preopt = list(Path('.').glob(output+'.*.preopt.bc'))
+            if len(preopt) != 1:
+                raise ValueError('Native LTO did not retain its optimizer input')
+            shutil.copyfile(preopt[0], Path(config['native_ir']).with_suffix('.preopt.bc'))
+            # Keep actual LTO remarks and their pre-optimization input as
+            # well as the emitted Source module. Other stages are scratch.
             for stage in Path('.').glob(output+'.*.bc'):
                 stage.unlink()
             Path(output+'.lto.o').unlink(missing_ok=True)

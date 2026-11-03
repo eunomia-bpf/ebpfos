@@ -27,7 +27,7 @@
   "whole_rung2_packed_state": "retired rebuildable node cache after pushed complete preparation record",
   "observation": "phase-associated gzip stream per worker/peer; every record validated incrementally",
   "scoped_rung2_native_inputs": "/workspaces/LIVEAOT-inputs/scoped-rung2-recorded",
-  "scoped_rung2_native_receipt": "results/live-scope/scoped-rung2-recorded/native-build-status.json",
+  "scoped_rung2_native_receipt": "results/live-scope/scoped-rung2-recorded/optimizer-retention.json",
   "scoped_rung2_workload_authority": "experiments/aot/a3d/rung2/config.json",
-  "scoped_rung2_state": "Native8 superseded rebuildable capture retired after published oracle; successor actual optimizer-record native capture running, not yet qualified"
+  "scoped_rung2_state": "Recorded whole Native capture and matching network oracle passed; Source expansion deferred for corrected Native2 full transaction"
 }

@@ -343,3 +343,67 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert (prepared/'.tmp_initcalls.lds').read_bytes() == order
     assert (retained/'native.o').read_bytes() == b'retained source input'
     assert (retained/'aot.bzImage').read_bytes() == b'linked retained object'
+
+    # Native copy evidence must come from the compiler that emitted the
+    # object: retain both per-TU and LTO remarks with their actual inputs.
+    import re
+    import shlex
+    from tools.aot import ld
+    native_work, captured = tmp_path/'native-records-work', tmp_path/'native-records'
+    native_work.mkdir();captured.mkdir()
+    sources = {
+        'callee': 'static inline int inner(int x) { return x+2; }\nint callee(int x) { return inner(x); }\n',
+        'holder': 'extern int callee(int);\nint holder(int x) { return callee(x)+5; }\n',
+        'early': 'int early(int x) { return x+9; }\n',
+    }
+    objects = []
+    for name, text in sources.items():
+        source = native_work/(name+'.c');source.write_text(text)
+        obj = native_work/(name+'.o');objects.append(obj)
+        argv = ['clang-18', '-O2', '-g', '-save-temps=obj',
+                '-fsave-optimization-record', '-foptimization-record-passes=inline',
+                *([] if name == 'early' else ['-flto=full']), '-c', str(source), '-o', str(obj)]
+        # Kbuild records the source last; preserve that actual command shape.
+        argv = [*argv[:-4], '-c', '-o', str(obj), str(source)]
+        subprocess.run(argv, cwd=native_work, check=True)
+        (native_work/('.'+name+'.o.cmd')).write_text('savedcmd_'+name+'.o := '+shlex.join(argv)+'\n')
+    subprocess.run(['llvm-ar-18', 'rcsT', native_work/'vmlinux.a', *objects], check=True)
+    namespace = captured/'namespace-private-bodies'
+    build.compile_pass(rung.ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp',
+                       namespace, plugin=False, libraries=('all',))
+    observed = []
+    modules = build.capture_native_sources(native_work, captured/'native-units', namespace, optimizer_inputs=observed)
+    assert modules == [captured/'native-units/early.bc']
+    assert {item['object'] for item in observed} == {name+'.o' for name in sources}
+    assert all(Path(item['command']).is_file() and Path(item['input']).is_file() and
+               Path(item['remarks']).is_file() for item in observed)
+    finalized = []
+    assert build.capture_native_sources(native_work, captured/'native-units', None,
+                                        optimizer_inputs=finalized) == modules
+    assert finalized == observed
+    for name in sources:
+        stem = captured/'native-units'/name
+        assert stem.with_suffix('.preopt.bc').read_bytes() == (native_work/(name+'.bc')).read_bytes()
+        assert stem.with_suffix('.opt.yaml').read_bytes() == (native_work/(name+'.opt.yaml')).read_bytes()
+        assert not (native_work/(name+'.i')).exists()
+        assert not (native_work/(name+'.s')).exists()
+    frontend = subprocess.check_output(['llvm-dis-18', captured/'native-units/callee.preopt.bc', '-o', '-'], text=True)
+    assert re.search(r'call.*@inner\(', frontend)
+    assert 'DISubprogram(name: "inner"' in frontend
+    assert re.search(r'Callee:\s+inner\b', (captured/'native-units/callee.opt.yaml').read_text())
+    # An actual empty optimizer record remains empty; it is not fabricated
+    # for a missing old-capture file or interpreted as copy completeness.
+    assert (captured/'native-units/early.opt.yaml').read_bytes() == b''
+    config = captured/'link.json'
+    config.write_text(json.dumps(dict(native_object=str(captured/'native.o'), capture_native=True,
+                                     native_ir=str(captured/'linked-ir.bc'))))
+    monkeypatch.chdir(native_work)
+    monkeypatch.setenv('AOTLINK_CONFIG', str(config))
+    monkeypatch.setattr(ld, 'wait_for_guest_memory', lambda: None)
+    monkeypatch.setattr(sys, 'argv', ['ld.py', '-r', '-o', 'vmlinux.o', *map(str, objects)])
+    assert ld.main() == 0
+    lto_input = subprocess.check_output(['llvm-dis-18', captured/'linked-ir.preopt.bc', '-o', '-'], text=True)
+    assert re.search(r'call.*@callee\(', lto_input)
+    assert re.search(r'Callee:\s+callee\b', (captured/'linked-ir.opt.yaml').read_text())
+    assert (captured/'linked-ir.bc').is_file() and (captured/'native.o').is_file()
+    assert not list(native_work.glob('vmlinux.o.*.bc'))
