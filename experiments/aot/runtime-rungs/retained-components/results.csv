@@ -29,3 +29,4 @@ catalog-shared-identifiers-full-read,pass,263.39633695129305,results/link-nums-r
 runtime-source-pipeline,pass,7111.91364424862,results/link-nums-runtime-repair/runtime-source/compile-source-status.json
 runtime-mixed-modules-full-catalog,pass,1507.2755236783996,results/link-nums-runtime-repair/runtime-catalog/discover-status.json
 runtime-source-aware-measurement-inventory,pass,75.02643862459809,results/link-nums-runtime-repair/runtime-measure-inventory/measurement-input-correction.json
+runtime-composition-workload-review,diagnostic-complete,505.7224987084046,results/link-nums-runtime-repair/runtime-components/catalog-topology-result.json
