@@ -13,7 +13,7 @@ import tempfile
 import time
 
 from tools.aot.elf import ELF
-from tools.aot.jit import finish
+from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest, wait_for_guest_memory
 
@@ -22,12 +22,7 @@ csv.field_size_limit(sys.maxsize)
 
 
 def source_layout(source_config, image_config):
-    def values(path):
-        return dict(line.split('=', 1) for line in Path(path).read_text().splitlines()
-                    if line.startswith('CONFIG_') and '=' in line and
-                    not line.startswith('CONFIG_PAHOLE_VERSION='))
-
-    source, image = values(source_config), values(image_config)
+    source, image = config_values(source_config), config_values(image_config)
     changed = sorted(key for key in source.keys() | image.keys()
                      if source.get(key) != image.get(key))
     if changed:
@@ -353,8 +348,9 @@ def main():
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
-        input_drivers = {'CONFIG_BLOCK=y', 'CONFIG_VIRTIO_PCI=y', 'CONFIG_VIRTIO_BLK=y'}
-        block_inputs = input_drivers.issubset(args.config.read_text().splitlines())
+        values = config_values(args.config)
+        block_inputs = all(values.get(option) == 'y' for option in
+                           ('CONFIG_BLOCK', 'CONFIG_VIRTIO_PCI', 'CONFIG_VIRTIO_BLK'))
         export_units(files, args, block_inputs)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()

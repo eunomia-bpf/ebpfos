@@ -141,12 +141,14 @@ def finish(source, output, sites=(), *, section=None, binding=None):
     image.write(output)
 
 
+def config_values(path):
+    return dict(line.split('=', 1) for line in Path(path).read_text().splitlines()
+                if line.startswith('CONFIG_') and '=' in line and
+                not line.startswith('CONFIG_PAHOLE_VERSION='))
+
+
 def objtool(path, tool, config, log):
-    values = {}
-    for line in Path(config).read_text().splitlines():
-        if line.startswith('CONFIG_') and '=' in line:
-            key, value = line.split('=', 1)
-            values[key] = value
+    values = config_values(config)
     command = [str(tool), '--stackval', '--static-call', '--noinstr', '--link', '--werror']
     for option, switch in [('CONFIG_UNWINDER_ORC', '--orc'),
                            ('CONFIG_X86_KERNEL_IBT', '--ibt'),
