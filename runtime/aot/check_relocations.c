@@ -10,11 +10,11 @@ extern unsigned long aot_smoke(unsigned long x);
 extern unsigned long aot_branch(unsigned long x);
 extern unsigned long aot_frame(unsigned long x);
 
-static int live_result(int fd, uint32_t expected)
+static int live_result(int fd, uint32_t expected, bool packet_input)
 {
 	unsigned char packet[64] = {};
-	struct bpf_test_run_opts run = { .sz = sizeof(run), .data_in = packet,
-		.data_size_in = sizeof(packet) };
+	struct bpf_test_run_opts run = { .sz = sizeof(run), .data_in = packet_input ? packet : NULL,
+		.data_size_in = packet_input ? sizeof(packet) : 0 };
 
 	return !bpf_prog_test_run_opts(fd, &run) && run.retval == expected;
 }
@@ -72,9 +72,9 @@ static int self_reference_export(bool recursive)
  records = fopen(path,"w");
  if (records) {
   fprintf(records,"program,index,function,tier,error,file,bytes,jit_error\n");
-  result = !recursive && !live_result(fd,7);
+  result = !recursive && !live_result(fd,7,true);
   if (!result) result = aot_export_fd(fd,label,"/output",records);
-  if (!result) result = !live_result(fd,7);
+  if (!result) result = !live_result(fd,7,true);
   fclose(records);
  }
  close(fd);
@@ -83,8 +83,57 @@ out:
  return result;
 }
 
+static int helper_inline_check(const char *path, int checks[3])
+{
+	/* Exercise the ordinary helper inlines before and after artifact export. */
+	struct bpf_object *helper_object = bpf_object__open_file(path, NULL);
+	if (libbpf_get_error(helper_object) || bpf_object__load(helper_object)) return 2;
+	struct bpf_program *helper = bpf_object__find_program_by_name(helper_object, "helper_addresses");
+	if (!helper) return 2;
+	int helper_fd = bpf_program__fd(helper);
+	/* kallsyms may choose a const alias for the same per-CPU allocation. */
+	unsigned long task_address = 0, cpu_address = 0, value;
+	char kind, name[512];
+	FILE *symbols = fopen("/proc/kallsyms", "r");
+	if (!symbols) return 2;
+	while (fscanf(symbols, "%lx %c %511s", &value, &kind, name) == 3) {
+		if (!strcmp(name, "current_task")) task_address = value;
+		if (!strcmp(name, "cpu_number")) cpu_address = value;
+	}
+	rewind(symbols);
+	FILE *aliases = fopen("/output/helper-aliases.csv", "w");
+	if (!aliases) return 2;
+	fprintf(aliases, "role,symbol\n");
+	while (fscanf(symbols, "%lx %c %511s", &value, &kind, name) == 3) {
+		if (value == task_address) fprintf(aliases, "current_task,%s\n", name);
+		if (value == cpu_address) fprintf(aliases, "cpu_number,%s\n", name);
+	}
+	fclose(aliases);
+	fclose(symbols);
+	checks[0] = live_result(helper_fd, 0, false);
+	FILE *helper_records = fopen("/output/helper-live.csv", "w");
+	if (!helper_records) return 2;
+	fprintf(helper_records, "program,index,function,tier,error,file,bytes,jit_error\n");
+	checks[1] = !aot_export_fd(helper_fd, "helper-live", "/output", helper_records);
+	fclose(helper_records);
+	checks[2] = live_result(helper_fd, 0, false);
+	bpf_object__close(helper_object);
+	return checks[0] && checks[1] && checks[2] ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc == 3 && !strcmp(argv[1], "--helpers")) {
+		int checks[3] = {};
+		int result = helper_inline_check(argv[2], checks);
+		FILE *out = fopen("/output/helper-checks.csv", "w");
+		if (!out) return 2;
+		fprintf(out, "check,passed\nhelper_before_export,%d\nhelper_export,%d\nhelper_after_export,%d\n",
+			checks[0], checks[1], checks[2]);
+		fclose(out);
+		return result;
+	}
+
 	struct btf *native;
 	struct bpf_object *object;
 	struct bpf_program *program;
@@ -162,7 +211,7 @@ int main(int argc, char **argv)
 	if (err || bpf_object__load(object)) return 2;
 	fd = bpf_program__fd(program);
 	uint32_t expected = aot_smoke(id) + aot_branch(123) + aot_frame(123);
-	int before = live_result(fd, expected);
+	int before = live_result(fd, expected, true);
 	strcpy(operand.symbol, "__ebpfos_btf_id_func____bpf_call_base");
 	if (aot_prog_info(fd, &record)) { perror("BTF ID export size"); return 1; }
 	size = record.aot_size;
@@ -218,7 +267,7 @@ int main(int argc, char **argv)
 	int refused = err == -1 && errno == EINVAL;
 	file = fopen("/output/symbol-checks.csv", "w");
 	if (!file) return 2;
-	int after = live_result(fd, expected);
+	int after = live_result(fd, expected, true);
 	fprintf(file, "check,passed\nbtf_id,1\nchanged_value,%d\nlive_before_export,%d\nlive_after_export,%d\n",
 		refused, before, after);
 	fclose(file);

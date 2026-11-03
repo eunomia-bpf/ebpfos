@@ -28,7 +28,7 @@ def test_aot_jit_export(request, tmp_path):
     output = output / 'aot-smoke'
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs/name for name in ['export', 'check_relocations', 'smoke.bpf.o', 'symbols.bpf.o']}
-    launch = '/export /smoke.bpf.o /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\nAOTJIT_PATCHABLE_JUMPS=1 /export /smoke.bpf.o /output/patchable > /output/patchable.stdout 2> /output/patchable.stderr\necho $? > /output/patchable.rc\n/check_relocations /smoke.bpf.o > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n/export /symbols.bpf.o /output/symbols > /output/symbols.stdout 2> /output/symbols.stderr\necho $? > /output/symbols.rc\n'
+    launch = '/check_relocations --helpers /symbols.bpf.o > /output/helper-check.stdout 2> /output/helper-check.stderr\necho $? > /output/helper-check.rc\n/export /smoke.bpf.o /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\nAOTJIT_PATCHABLE_JUMPS=1 /export /smoke.bpf.o /output/patchable > /output/patchable.stdout 2> /output/patchable.stderr\necho $? > /output/patchable.rc\n/check_relocations /smoke.bpf.o > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n/export /symbols.bpf.o /output/symbols > /output/symbols.stdout 2> /output/symbols.stderr\necho $? > /output/symbols.rc\n'
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
@@ -36,6 +36,26 @@ def test_aot_jit_export(request, tmp_path):
           timeout_seconds=180, retire_staging=True)
     def read(path):
         return gzip.decompress((output/'run'/(path+'.gz')).read_bytes())
+    assert read('helper-check.rc').strip() == b'0', read('helper-check.stderr').decode()
+    helper_checks = list(csv.DictReader(io.StringIO(read('helper-checks.csv').decode())))
+    assert helper_checks and all(row['passed'] == '1' for row in helper_checks)
+    helper_rows = list(csv.DictReader(io.StringIO(read('helper-live.csv').decode())))
+    helper_row, = helper_rows
+    assert helper_row['tier'] == '0' and helper_row['error'] == '0'
+    helper_path = tmp_path/'helper-addresses.o'
+    helper_path.write_bytes(read(helper_row['file']))
+    helper = ELF(helper_path)
+    helper_relocations = set()
+    for section in helper.sections:
+        if section.header[1] == 4:
+            for at in range(0, len(section.data), RELA.size):
+                _, info, addend = RELA.unpack_from(section.data, at)
+                helper_relocations.add((helper.symbol_name(helper.symbols[info >> 32]),
+                                        info & 0xffffffff, addend))
+    aliases = list(csv.DictReader(io.StringIO(read('helper-aliases.csv').decode())))
+    for role in ('current_task', 'cpu_number'):
+        names = {row['symbol'] for row in aliases if row['role'] == role}
+        assert any((name, 1, 0) in helper_relocations for name in names), (role, helper_relocations)
     assert read('export.rc').strip() == b'0', read('export.stderr').decode()
     assert read('check.rc').strip() == b'0', read('check.stderr').decode()
     for label, name, relocation in [('self-reference', 'self_reference', (1, 0)),

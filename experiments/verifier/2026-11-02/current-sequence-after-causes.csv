@@ -1,0 +1,16 @@
+class,count,example_function,example_message
+native_sequence,4026,trace_event_raw_event_pci_hp_event,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+pointer_provenance,507,pci_dev_assign_slot,R1 invalid mem access 'scalar'
+native_call_contract,271,reset_subordinate_store,native function cap_capable requires a complete memory contract
+field_authority,52,rq_qos_add,pointer store: field authority missing for func#0 type=54933 off=16 size=4
+btf_prototype,43,rq_qos_wait,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+memory_bounds,10,proc_tid_comm_permission,R7 is ptr_inode invalid negative access: off=-72
+offset_bounds,9,perf_swevent_put_recursion_context,"R0 is ptr_task_struct invalid variable offset: off=1812, var_off=(0x0; 0xff)"
+program_context,8,comm_write,program must be sleepable to call sleepable kfunc _copy_from_user
+memory_write_authority,6,blkdev_bio_end_io,R1 cannot write into rdonly_untrusted_mem
+return_abi,3,get_current,At subprogram exit R0 is not a scalar result (trusted_ptr_)
+register_initialization,2,do_move_mount,R4 !read_ok
+no_diagnostic,2,xstateregs_get,no terminating verifier diagnostic
+btf_metadata,1,__x64_sys_restart_syscall,callx requires a non-NULL trusted BTF function pointer
+native_argument_width,1,gp_user_force_sig_segv,R8 native input has only its low 32 bits initialized
+stack,1,lookup_open,invalid size of register spill

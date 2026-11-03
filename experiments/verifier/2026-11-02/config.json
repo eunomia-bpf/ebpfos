@@ -117,7 +117,41 @@
       "before": "/workspaces/verify-inputs/native-sequence-current/probe-export-before/manifest.json",
       "after": "/workspaces/verify-inputs/native-sequence-current/final-probe-export-after/manifest.json"
     },
-    "full_class_replay": "All 4956 exact source IDs extracted and matched; paired compilation running. No complete class-wide gain is claimed yet.",
-    "observed_utc": "2026-11-03T03:02:27.154028+00:00"
+    "full_class_replay": {
+      "functions": 4956,
+      "source_identity_join": "class-compilation-inputs.json == three extracted manifests by exact source ID and name",
+      "compiler_before": "/workspaces/verify-inputs/native-sequence-current/profile-before",
+      "compiler_after": "/workspaces/verify-inputs/native-sequence-current/profile-after",
+      "compiled_before": "/workspaces/verify-inputs/native-sequence-current/class-compiled-before",
+      "compiled_after": "/workspaces/verify-inputs/native-sequence-current/class-candidate",
+      "manifest_before": "/workspaces/verify-inputs/native-sequence-current/class-export-before/manifest.json",
+      "manifest_after": "/workspaces/verify-inputs/native-sequence-current/class-export-after/manifest.json",
+      "counts": {
+        "verified_before": 0,
+        "verified_after": 14,
+        "trusted_before": 4956,
+        "trusted_after": 4942,
+        "native_before": 0,
+        "native_after": 0
+      },
+      "transitions": "current-sequence-transitions.csv",
+      "remaining_causes": "current-sequence-after-causes.csv",
+      "summary": "current-class-results.csv",
+      "timeouts": "Four status-124 commands during resource pressure, all retried successfully; no function excluded or reclassified native.",
+      "proof_provider": "/workspaces/verify-inputs/native-sequence-current/native-proof/receipt.json",
+      "provider_equivalence": "results/verify-2026-11-02/current-sequence-provider-equivalence.log"
+    },
+    "observed_utc": "2026-11-03T06:04:14.446586+00:00",
+    "export_address_repair": {
+      "scope": "Kernel helper-generated addresses in final AOT output; verification tier unchanged",
+      "kernel_build": "/workspaces/verify-inputs/helper-address-build",
+      "focused_results": "helper-address-results.csv",
+      "KVM_summary": "results/verify-2026-11-02/helper-address-final/summary.json",
+      "host_units": "3 passed: tools/aot/test_jit.py",
+      "kernel_style": "0 errors and 0 warnings: 61 lines checked",
+      "full_AOT_smoke": "Unrelated smoke program load returns EINVAL on both baseline and current test kernel; helper-only load/execution/export path passes before and after.",
+      "image_promotion": "Not performed. Native49 cohort loads use the frozen Native49 kernel; objects exported by that old kernel still embed its helper data addresses. Correct symbolic image export needs the fixed kernel emitter.",
+      "kernel_commit": "f92b76f8f"
+    }
   }
 }

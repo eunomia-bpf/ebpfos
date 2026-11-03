@@ -111,15 +111,80 @@ proof/discovery controls, 11 scalar-reader controls, and real KVM execution:
 The original-priority unit fails before the source-debug repair. Raw logs and
 manifests are named in config.json. No new pytest/lit test was added.
 
-All 4,956 exact current-class source IDs are extracted, including the three
-non-LTO boot roots; a paired full-class rerun is in progress. An earlier attempt
-read an unfinished extraction manifest and is invalid, not verifier evidence.
-The November 2 19:17-23:57 build pause and a later DNS/SSH interruption are also
-excluded from failure conclusions. The volume later reached 18 MB free;
-rebuildable owned outputs were retired (2,207,699,060 bytes initially and
-1,499,691,864 bytes after the failed partial attempt). Analysis, CSVs, receipts,
-rejection logs and protected passing/rung-2 inputs were retained. Subsequent
-shared cleanup restored room for the complete comparison.
+The complete paired comparison now covers **all 4,956** current-class C
+definitions, joined by exact original source ID/name across the linked module
+and three non-LTO boot definitions. All compile and package in both arms.
+Every selected name joins each final manifest: none is absent or ambiguous.
+Both exports load on the same frozen Native49 kernel, use the same v6 backend,
+and differ in the recorded compiler repair. The common compiler SDK is newer
+than the historical passing export; the fresh before arm isolates that drift.
+
+| Full current-class export | Functions | Verified | Trusted | Native |
+| --- | ---: | ---: | ---: | ---: |
+| Fresh before | 4,956 | 0 | 4,956 | 0 |
+| Fresh after | 4,956 | 14 | 4,942 | 0 |
+
+[current-class-results.csv](current-class-results.csv) records the totals and
+[current-sequence-transitions.csv](current-sequence-transitions.csv) retains
+every function. Native-sequence rejection falls from 4,956 to **4,026**: 930
+roots clear it, with **14 becoming verified** and 916 encountering later
+barriers. Examples include arch_align_stack, gup_signal_pending,
+randomize_stack_top, vma_is_stack_for_current and irqentry_enter. The remaining
+causes are explicit in [current-sequence-after-causes.csv](current-sequence-after-causes.csv):
+507 pointer-provenance, 271 native-call-contract, 52 field-authority and other
+smaller classes follow the remaining 4,026 native-sequence rejections.
+No function moves to native. This is a class-only result, not a new whole-image
+pass or a change to NUMS's six numbers.
+
+The complete run survived resource interruptions. An early attempt read an
+unfinished extraction manifest and was discarded. Four later commands returned
+124 during memory pressure; all four passed on retry and remain in the final
+4,956. The November 2 19:17-23:57 build pause, a DNS/SSH interruption and a
+subsequent Coder-agent disconnect are not counted as verifier failures. The
+same Running Workspace Pod and PVC were preserved; checks continued through
+its existing Kubernetes exec path via um760/g10 while startup completed.
+
+A compact native-provider artifact removes repeated whole-image IR parsing:
+existing llvm-extract/strip passes retain the same helper body and storage
+binding. A control produces byte-identical transformed bitcode with full IR
+and that provider. It changes neither the running image/BTF nor function
+selection. Rebuildable owned outputs were retired under the operator's cleanup
+authorization: 2,207,699,060 bytes initially and 1,499,691,864 bytes after the
+invalid partial attempt. Analysis, CSVs, receipts, rejection logs and the
+protected passing/rung-2 inputs were retained.
+
+### Symbolic helper addresses before image promotion
+
+Fresh native-object inspection found an additional emission defect. Stock
+helper inlining generated an ordinary MOV immediate for current_task (and
+cpu_number), so AOT export froze its live address. Native49 current_task is at
+0xffffffff81da5020, while the passing AOT51 symbol is at 0xffffffff8240c020.
+A verified load on Native49 alone therefore cannot approve rebasing that
+object into another image.
+
+The kernel fixup now uses the existing symbolic LD_IMM64 encoding for these
+kernel-owned address operands. Final pseudo conversion runs for every program,
+including helper-only programs without maps or external BTF. The existing AOT
+JIT then emits ordinary ELF relocations. No new verifier permission, store rule,
+source annotation, ordinary helper call or runtime check is introduced.
+
+[helper-address-results.csv](helper-address-results.csv) records the focused
+KVM comparison: one verified program in each arm, successful execution before
+and after export in both, and **0 to 2 correctly bound helper data symbols**.
+The task relocation may use const_current_task, an actual alias of current_task;
+the control discovers equivalent storage from the guest's kallsyms rather than
+requiring one symbol spelling. Three focused host ELF tests pass; kernel style
+validation reports zero errors/warnings. The existing KVM test is extended,
+without adding a pytest/lit test. Its unrelated smoke program fails to load
+with EINVAL on both kernels in this setup; the focused helper load, execution,
+export and relocation checks pass separately.
+
+The address repair is tested on a separately built current kernel with matching
+configuration and shared-source drafts. It is not substituted into the frozen
+Native49 cohort comparison. Old-Native49 class objects still carry the old
+emitter's embedded helper addresses and must not be promoted as a newly linked
+passing image; image production must use the fixed emitter. The current passing
+record remains Native49/AOT51, 2,042 of 21,236 as measured by NUMS.
 
 ## Older cohort distribution (November 1 01:50; before the pass)
 
