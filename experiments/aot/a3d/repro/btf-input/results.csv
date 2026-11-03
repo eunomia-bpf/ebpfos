@@ -1,0 +1,3 @@
+case,exit,btf_object,evidence
+before,1,False,results/repro-rung1/btf-command-repair/before.log.gz
+after,0,True,results/repro-rung1/btf-command-repair/after.log.gz

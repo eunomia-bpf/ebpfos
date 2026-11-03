@@ -1,0 +1,12 @@
+[
+  {
+    "case": "before",
+    "returncode": 1,
+    "btf_object": false
+  },
+  {
+    "case": "after",
+    "returncode": 0,
+    "btf_object": true
+  }
+]

@@ -1,0 +1,13 @@
+[
+  "make",
+  "-s",
+  "-C",
+  "/workspaces/repository/kernel",
+  "O=/workspaces/repro-inputs/build",
+  "LLVM=-18",
+  "PAHOLE=/workspaces/repository/scripts/pahole-globals.sh",
+  "KCFLAGS=-ffunction-sections -save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline -Xclang -load -Xclang /workspaces/repro-inputs/source-declarations.so -Xclang -add-plugin -Xclang ebpfos-source-declarations -Xclang -plugin-arg-ebpfos-source-declarations -Xclang abi-types -fpass-plugin=/workspaces/repro-inputs/init-sections.so",
+  "LD=/workspaces/repository/tools/aot/ld.py",
+  "--eval=repro-btf-environment: ; @$(foreach v,CC CLANG_FLAGS KBUILD_CPPFLAGS KBUILD_CFLAGS OBJCOPY PAHOLE PAHOLE_FLAGS RESOLVE_BTFIDS RESOLVE_BTFIDS_FLAGS srctree objtree KBUILD_VERBOSE,$(file >/workspaces/repro-inputs/btf-command-repair/env/$(v),$($(v))))true",
+  "repro-btf-environment"
+]
