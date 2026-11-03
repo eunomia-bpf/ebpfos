@@ -601,3 +601,80 @@ commit and a November 3 working edit. The older native_abi.h counterpart cannot
 be changed alone to satisfy the coherent shared-reader candidate. REVIEW-016
 likewise intersects the recent namespace_private_bodies.cpp draft. TREE preserves
 these current owners' edits; the handoff is recorded in this commit.
+
+
+REVIEW-018/022 landed together as e97546a5bd14f1405b93f2c9609091c49479eeda.
+The existing native value-register decoder now carries File/Bits/Count/Fixed
+through operand facts; tied operands, transfer keys, modifier printing, carrier
+moves and x87 spills consume those facts directly. name() remains presentation.
+The changed metadata is private to the existing backend pipeline, not an ELF
+interface or another module. Transfer keys still separate x87 source widths.
+Two owned paths change +67/-56 patch/fixture text; actual backend source +8 lines.
+The existing vector_operands fixture now makes MMX and XMM results observable in
+the same C function and registered case; no function/case is added. Correction:
+the earlier unchanged REVIEW-014 fixture covered XMM and x87, but did not cover
+MMX runtime execution. MMX runtime coverage begins with this fixture extension.
+
+The existing modified-BPF build completed 44 steps. An initial C++ local name
+collision was fixed with local scope; its failure log is retained. Twenty-four
+actual object controls spanning MMX/XMM/YMM/ZMM/high-EVEX and x87 widths exactly
+match the REVIEW-014 baseline's eBPF/native payloads and frames. The entire fixture
+is NOT byte-identical: three x87 fragments permute private 16-byte spill cells,
+with every access following the bijection and unchanged operations, widths,
+registers and frames. A shorter displacement reduces a record by eight bytes,
+so following record-offset immediates change consistently. Both objects and
+disassemblies, the initial failed parity assertion and the explanation remain raw.
+The complete existing native-sequence KVM executes 368 comparisons, all matching
+return/memory/saved-register/IRQ state, including eight MMX/XMM vector comparisons.
+Module/check/normal-tier-frame negative/unload/launch receipts are all zero.
+This is trusted execution on the retained matching image, not a new whole-image
+result; YMM/ZMM/high-EVEX object controls were not executed in KVM. Raw:
+results/tree-triage-20261103/review-018-022/. Independent final diff review passed.
+No Ninja process was actually paused: the attempted pause found no running job.
+After preserving inputs/objects/commands and verifying no /proc cwd/exe/fd/maps
+users, completed private REVIEW-014/018 build directories were removed, about
+124 MiB. Shared compiler/REPRO/image inputs remain.
+
+REVIEW-019 landed in kernel ac5b88ec7a86da2196cb592182b852683dc98e59, pushed
+before parent b9f88938a4. The existing portable function_layout.h now owns the
+cold decl-tag iterator and length-aware component.target decoder. Kernel argument
+and export readers and the libbpf runtime reader share traversal; LLVM retains
+its distinct DI tuple traversal and shares the decoder, preserving embedded NUL
+bytes and explicit length. All aliases and their order remain available; the
+upstream single-value helper would reject duplicate aliases and was not substituted.
+The same existing host case checks function versus parameter tags, alias order,
+missing-target fallback, other functions and base/local split BTF. Kernel count
+semantics include the base BTF. Three kernel headers change +32/-16; three parent
+paths and gitlink +55/-10. No new header/module/case or ordinary-call-path check.
+
+The final host case passes in 14.88 seconds. Actual LLVM multi-alias/byte-string
+consumer diagnostics pass; existing argument/context header controls pass 24/351
+assertions. A private configured Core and matching module exercise the real
+contexts KVM (18.77 seconds), and the existing registered source-assumption entry
+metadata KVM passes in 29.75 seconds. Main/name/id compositions load two verified,
+zero trusted programs with the actual provider IDs 89788/89782 despite opposite
+name/cache hints; publication/restoration checks pass with pipeline_bugs zero.
+Bad/conflict compositions intentionally fail and retain original behavior.
+
+Preparation failures remain distinct: first stock module modpost lacked
+Module.symvers, then stock configured modules supplied it. The initial completed
+Core selected system pahole1.25 because an environment PAHOLE did not override
+Kbuild's assignment; callback-table VAR was absent and contexts stopped ENOENT
+before program loading. A make command-line PAHOLE selected the maintained wrapper
+and its 1.31 encoder; actual callback VAR (89781) and FUNC facts were confirmed,
+matching modules/expected IDs regenerated, and the unchanged KVM passed. Both
+producer configurations and attempts are retained. The existing configured-BTF
+lesson records the recurrence. This is not a verifier/JIT refusal or a clean-tree
+whole-image acceptance: the private Core also includes preserved concurrent
+kernel working edits, including LIVE function_entry_slots.h. Raw: results/tree-triage-20261103/review-019/.
+
+Final collection-only refresh executes no suite: 230 host pytest plus 57 lit
+cases = 287, below 300, with the normal 47 Python lit drivers excluded. Raw:
+results/tree-triage-20261103/close/collection.log. TREE's changes add no registered
+case. The latest expanded ownership snapshot is appended to decisions.csv.
+Staged renames can preserve old mtimes: the current array-storage/BTF-storage
+header renames are an active foreign index change, not orphaned old edits.
+Those entries and every recent foreign draft remain untouched. This shared tree
+is still dirty; final paper numbers must wait for the owners' commits and one
+clean commit. Remaining coherent owner handoffs include 016, 024, 031/032, 044,
+047 and LIVE's 045/046/050; 041 still needs its actual writable-object mechanism.

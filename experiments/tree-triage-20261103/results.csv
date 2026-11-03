@@ -44,3 +44,9 @@ REVIEW-014 compiler,actual32/64aliasread/write+baseline negatives,52objects pass
 REVIEW-014 KVM,existing native-sequence driver,368comparisonrowsmatch;load/check/negative/unload/launch passed,results/tree-triage-20261103/review-014/kvm
 retired untrusted harness,current callers plus full available registration history,60 lines removed; baseline stale arity confirmed; registered test delta0,results/tree-triage-20261103/deadcode-untrusted
 REVIEW-015 reconciliation,five candidate sites and existing commit inspected,already landed81f812260e; no new execution claim,current source and git history
+REVIEW-018/022 objects,actual modifiedBPF versus014baseline,24exact payload/frame controls;wholefixture byteparity false,results/tree-triage-20261103/review-018-022
+REVIEW-018/022 KVM,existing complete native-sequence driver,368 comparisons pass including8MMX/XMM;5terminalrc0,results/tree-triage-20261103/review-018-022
+REVIEW-019 host,existing provider case incl splitBTF and actualLLVMconsumer,1passed14.88s;LLVMpass;24/351header assertions,results/tree-triage-20261103/review-019
+REVIEW-019 KVM,actual fresh matchedCore contexts and registeredinclude,1passed18.77s;1passed29.75s;failed125setup retained,results/tree-triage-20261103/review-019
+ownership closing,expanded parent/kernel status includingstagedrenames,165 entries;foreignrecent/indexchanges preserved,decisions.csv
+hostbudget closing,collectiononly;47litdriverignores,230host+57lit=287<=300;no suitepassclaim,results/tree-triage-20261103/close/collection.log

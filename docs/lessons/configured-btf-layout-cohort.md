@@ -111,7 +111,17 @@ The [native-BTF finalizer controls/CSVs](../../experiments/sc-static-calls/SCHED
 initially invoke default pahole 1.25, which exits 64 on `--btf_features` before
 metadata generation. The recorded 1.31 encoder passes the unchanged global-storage
 suite through the new finalizer. Both attempts remain compressed; no kernel
-layout, pointer contract or admission is inferred from the failed encoder. The [RT credential-output registration rebuild/CSV](../../experiments/rt-live/credential-write-source-batches-20261022/analysis.md) repeats the same failure with `/usr/bin/pahole` 1.25; the retained canonical 1.31 encoder accepts the configured feature flags. Its raw image attempts retain both commands and tool versions; an encoder failure supplies no KVM verdict.
+layout, pointer contract or admission is inferred from the failed encoder. The [RT credential-output registration rebuild/CSV](../../experiments/rt-live/credential-write-source-batches-20261022/analysis.md) repeats the same failure with `/usr/bin/pahole` 1.25; the retained canonical 1.31 encoder accepts the configured feature flags. Its raw image attempts retain both commands and tool versions; an encoder failure supplies no KVM verdict. The [November 3 TREE decl-tag sharing check](../../experiments/tree-triage-20261103/analysis.md)
+repeats the producer-selection trap: exporting `PAHOLE` in the environment did
+not override Kbuild's ordinary `PAHOLE = pahole` assignment. The first completed
+Core used version 1.25 and its module lacked the callback-table VAR; the contexts
+check stopped with ENOENT before program load. Passing `PAHOLE` as a make
+command-line variable selected the maintained encoder wrapper; `PAHOLE_BINARY`
+selects that wrapper's encoder, rather than selecting the wrapper itself.
+The corrected 1.31 Core and matching module contain the actual VAR and pass
+the unchanged contexts KVM check. Both producer attempts remain raw. A built
+image or an encoder version alone does not establish the needed BTF facts;
+this preparation failure was no compiler, verifier or JIT refusal.
 
 
 The [SC status-dispatch PoC/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
