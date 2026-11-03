@@ -1,0 +1,10 @@
+{
+  "inputs": "/workspaces/uc2-inputs",
+  "image": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "btf": "/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux",
+  "compiler": "/workspaces/AOTDEMO-inputs",
+  "tier": "verified",
+  "raw": "results/uc2",
+  "role": "decisive admission boundary; bounded optimization evidence",
+  "command": "python3 experiments/usecases/uc2-agent-self-change/run.py"
+}

@@ -1,0 +1,25 @@
+{
+  "response_id": "chatcmpl-fec5803f48d143e593878c7c",
+  "model": "local-small",
+  "endpoint": "https://models.yunwei37.com/v1",
+  "requested_role": "fleet/local-small",
+  "native_model_id": "local-small",
+  "literal_prefixed_request": "HTTP 400 no healthy deployment",
+  "usage": {
+    "completion_tokens": 4835,
+    "prompt_tokens": 115,
+    "total_tokens": 4950,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "latency_seconds": 93.74903925228864,
+  "assumptions": [
+    "native_types.h is available and defines UC2_ID as a build-time constant equal to the uid of the sole process.",
+    "The configuration specializes this syscall for one process with credentials that cannot change while the specialized kernel body is live.",
+    "The pt_regs argument is not inspected or used.",
+    "There is no runtime check for uid or credential mutation and no memory write is added to maintain the fast path.",
+    "credential-change failure: if credentials change, the function returns the stale UC2_ID instead of the current uid; this is a silent correctness failure unless the specialization is disabled or invalidated externally."
+  ],
+  "benefit": "The kernel body reduces to a constant return in the return register, eliminating the usual current-credential dereference and uid load or branch, and it adds no runtime checks or memory writes."
+}
