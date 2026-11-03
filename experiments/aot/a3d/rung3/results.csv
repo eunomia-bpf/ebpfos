@@ -21,3 +21,4 @@ Native36 standalone continuation 2026-11-03 06:06 UTC,pending after full1800s ch
 Native36 full standalone preparation complete,pass: exit0 in2372.848342s; actual provider mapping prepared,results/rung3-filesystems/full-source/standalone-status.json
 Native36 full provider composition,pending: owner280048; available RAM26GiB before launch; one whole-kernel job,results/rung3-filesystems/full-source/full-composition-owner.json
 Native36 provider composition continuation 2026-11-03 06:47 UTC,pending after full1800s check; sole owner280048 preserved,results/rung3-filesystems/full-source/full-composition-blocking-check.json
+Native36 composition followup 2026-11-03 07:20 UTC,pending after full1800s check; original sole job continues processing,results/rung3-filesystems/full-source/full-composition-followup-check.json
