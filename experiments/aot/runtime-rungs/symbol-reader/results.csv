@@ -3,3 +3,5 @@ native-build,pass,456.231168564409,results/link-rung1-symbol-reader/build-status
 sanitized-symbol-reader,pass,0.39,results/link-rung1-runtime/symbol-reader-unit-retry.log
 jit-symbol-reader-and-empty-export-kvm,pass,9.505379622802138,results/link-rung1-symbol-reader/kvm-syscall-status.json
 preceding-complete-runtime,interrupted-before-publication-verdict,1401.7025649314746,results/link-rung1-native49-runtime/run-status.json
+temporary-LINK-requalification-kvm,pass,13.814715472981334,results/link-nums-runtime-repair/cursor/kvm-status.json
+temporary-LINK-requalification-host,pass,8.275775792077184,results/link-nums-runtime-repair/cursor/host-status.json
