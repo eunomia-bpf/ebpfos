@@ -1,13 +1,16 @@
 # Formal theorem-to-implementation mapping (M7)
 
-Mapped so far: F1 one-buffer ordering, finite snapshot-copy plans,
-byte/word memory foundations and running-byte histories. This is partial mapping, not closure of M7.
+Mapped so far: F1 finite transfers, byte/word foundations, running-byte
+histories, local composition and certified byte guarantees. This is partial
+mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
 `Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
-`Core/WordPacking.lean`, `Core/WordRunning.lean` and `Core/EvolvingBytes.lean`.
-Other modules still need declaration-by-declaration mapping. No proof or
-design is changed.
+`Core/WordPacking.lean`, `Core/WordRunning.lean`, `Core/EvolvingBytes.lean`,
+`Core/Composition.lean` and `Core/TwoVersion.lean`. The first eight theorems in
+`Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
+remain for F2. Other modules still need declaration-by-declaration mapping.
+No proof or design is changed.
 
 ## Inventory and evidence boundary
 
@@ -15,7 +18,8 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  Certified byte histories and local composition still need sections.
+  Scope/resource foundations, admission and the remaining joined-system
+  extensions still need sections before moving to F2.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
 - F4: paper statements and positioning; references to proved declarations,
@@ -894,3 +898,261 @@ rule-transfer TeX bundle, active linked Lean toolchain and current passing
 inputs/records remain. Neither rung-1 nor rung-2 input paths were touched.
 The 19:17-23:57 UTC build pause on 2026-11-02 is an operator maintenance window;
 no timeout/guest failure is inferred from that interval in this mapping.
+
+## F1: local certificates and certified byte guarantees
+
+This section inventories every theorem in `Core/Composition.lean` and
+`Core/TwoVersion.lean`, and the first eight declarations in
+`Core/WordGuarantees.lean` through `reify_cold`. The latter file's three
+`byte_rollback_*` theorems remain for F2. Composition and TwoVersion use
+namespace `Replacement`; the byte extension uses `Replacement.WordRunning`.
+
+The common envelope fixes both admitted membership and an accepted-state
+invariant. Full local certificates require own/peer representation preservation
+for every relevant pair, plus identical bodies or observation-preserving effect
+independence. The scalar C checker and family join implement mutual interval
+preservation and initial-state implication for their supported declarations.
+They do not by themselves establish that effects commute. The existing effects
+comparator is a further source-analysis counterpart, not an automatic export of
+arbitrary Lean local certificates.
+
+A new short host control calls the real `rt_state_compatible` and
+`rt_state_admit_peer` with two compatible scalar declarations, then invokes the
+original native/BPF setter in opposite orders. Both contracts admit, yet the
+final keys differ. Its declarations are fixture inputs to the checker, not a
+claim that an unrestricted setter has a generated one-value write summary.
+This demonstrates the boundary between preservation and independence without
+changing either the checker or the proofs.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| extend_covered | An old common-invariant coverage proof plus one new member's preservation proof extends membership without changing the invariant. | `Replacement.extend_covered`; `formal/Core/Composition.lean:26` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer` (scalar-envelope counterparts) | runtime/tests/test_state_contract.py::test_derived_state_admission | LC1, LC2: scalar interval preservation is implemented; generic Respects proofs and exact native behavior correspondence are not exported. |
+| invariant_step | Every admitted step preserves the common invariant if the selected published provider respects it. | `Replacement.invariant_step`; `formal/Core/Composition.lean:36` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit` | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence | LC1: metadata ranges need faithful source effects and all-writer/lifetime assumptions; a publication check is not an arbitrary body proof. |
+| system_invariant | Every finite envelope-admitted execution preserves its initially accepted common invariant. | `Replacement.system_invariant`; `formal/Core/Composition.lean:55` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer` | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_state_contract_kvm.py::test_shared_state_contracts (existing KVM test, not rerun here) | LC1, LC3: concrete scalar fixtures exercise the mechanism; no general native EnvelopeStep history bridge is supplied. |
+| backward_acceptance | Any old reader accepting the common envelope accepts the current final data after an envelope-admitted history. | `Replacement.backward_acceptance`; `formal/Core/Composition.lean:64` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit` | runtime/tests/test_state_contract.py::test_derived_state_admission (initial-state and mutual-write controls); runtime/tests/test_state_contract_kvm.py::test_shared_state_contracts (existing KVM test, not rerun here) | LC1: this is current-data acceptance, not residency, successful inverse publication or restoration of past data/I/O. |
+| mixed_covered | Verified proofs and explicit assumptions for all other tiers jointly imply common-invariant coverage. | `Replacement.mixed_covered`; `formal/Core/Composition.lean:83` | none for automatic semantic evidence; classification counterpart: `kernel/kernel/bpf/syscall.c:5305`, `bpf_prog_get_info_by_fd` (tier field at 5357) | none | LC4, LC6: the reported program tier does not supply the required Respects proof or native/trusted behavior contract. |
+| promotion_reduces_assumptions | After classifying one provider as verified, any still-unverified provider was already unverified. | `Replacement.promotion_reduces_assumptions`; `formal/Core/Composition.lean:92` | none; proof-tier reclassification is ghost data | none | LC4, LC6: this set-inclusion lemma does not certify the promoted body or require an executable promotion mechanism. |
+| mixed_system_soundness | An initially well-formed, accepted mixed-trust envelope history is version-consistent and preserves the invariant. | `Replacement.mixed_system_soundness`; `formal/Core/Composition.lean:101` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM test, not rerun here); runtime/tests/test_state_contract.py::test_derived_state_admission | LC1, LC3, LC4: separate tier/publication and scalar tests do not create a common semantic native execution proof. |
+| running_system_guarantees | Certified mixed-trust histories preserve version consistency, the common invariant and each scope's isolated trace. | `Replacement.running_system_guarantees`; `formal/Core/Composition.lean:119` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume` | runtime/tests/test_state_contract_kvm.py::test_shared_state_contracts (existing KVM test, not rerun here) (restricted scalar sharing/scopes) | LC1, LC3, LC4: full ScopeCertificate, initial invariant, mixed evidence and native state/event correspondence remain premises. |
+| local_pairs_cover | Own and directed peer preservation certificates imply coverage of all admitted representation invariants. | `Replacement.local_pairs_cover`; `formal/Core/TwoVersion.lean:45` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit` | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence | LC2: this derivation uses preservation fields of LocalCertificates; scalar safety alone still does not construct the complete TwoVersionObligations effects field. |
+| independent_symmetry | Observation-preserving command independence is symmetric. | `Replacement.independent_symmetry`; `formal/Core/TwoVersion.lean:55` | none; symmetry of the semantic Independent predicate | none | LC6: no executing checker/action corresponds to this proof-only lemma; a substitute interpreter would not test native behavior. |
+| extend_local_certificates | A new own-preservation proof and full local pair obligations with every old member extend the certificate family, reusing old proofs. | `Replacement.extend_local_certificates`; `formal/Core/TwoVersion.lean:76` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `tools/componentizer/effects/contract.h:231`, `ebpfos::effects::compare`; `tools/componentizer/effects/differential.h:520`, `identicalUnit` (partial counterparts) | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence | LC2: anchor-based scalar envelope checks do not export every arbitrary pair's identity/commutation evidence; runtime rechecking is not Lean proof reuse. |
+| extend_accepted_state | An already accepted current heap plus the new member's invariant on that heap admits the enlarged family. | `Replacement.extend_accepted_state`; `formal/Core/TwoVersion.lean:99` | `runtime/link/state_contract.c:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit` | runtime/tests/test_state_contract.py::test_derived_state_admission (readonly original/narrow entrant and reversed baseline controls) | LC1: the concrete implication requires the original invariant to hold on current data; no heap scan is inserted or inferred. |
+| two_version_composition | Local certificates and certified execution imply fixed-operation consistency, all accepted representations and every scope's reference trace. | `Replacement.two_version_composition`; `formal/Core/TwoVersion.lean:109` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `tools/componentizer/effects/contract.h:231`, `ebpfos::effects::compare`; `tools/componentizer/effects/differential.h:520`, `identicalUnit` | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence; runtime/tests/test_state_contract_kvm.py::test_shared_state_contracts (existing KVM test, not rerun here) | LC2, LC3: all local semantic/effect obligations and a complete native execution bridge remain required; compatible intervals do not imply effect independence. |
+| infinite_two_version_composition | Infinite certified histories retain fixed-operation consistency, every member's invariant at every position and all isolated scope streams. | `Replacement.infinite_two_version_composition`; `formal/Core/TwoVersion.lean:130` | none for an infinite native certificate/history bridge; scalar counterpart: `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit` | none | LC2, LC3, LC6: finite executions do not establish the infinite native relation; no scheduler or termination guarantee is asserted. |
+| WordRunning.source_action | A body-wide static width proof turns an active, declared, bound source action into the corresponding admitted byte update. | `Replacement.WordRunning.source_action`; `formal/Core/WordGuarantees.lean:10` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples; tools/componentizer/effects/test_field_certificate.py | LC3: certificates cover restricted field classes; general source Widths, caller/body and binding correspondence remain open. |
+| WordRunning.certified_step | An admitted byte step with scope and provider-membership evidence projects to a certified logical running step. | `Replacement.WordRunning.certified_step`; `formal/Core/WordGuarantees.lean:24` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (partial admission counterparts) | none for the general native CertifiedStep projection; counterpart: runtime/tests/test_state_contract.py::test_derived_state_admission | LC3, LC6: scope/membership evidence is a model premise; no generic native evidence-exporting wrapper exists. |
+| WordRunning.certified_history | A finite history of certified byte steps projects to the same certified logical event history. | `Replacement.WordRunning.certified_history`; `formal/Core/WordGuarantees.lean:28` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) (individual counterparts) | LC3: these tests do not produce the complete native-to-model event stream for arbitrary bodies. |
+| WordRunning.mixed_guarantees | A certified byte history with mixed evidence has the same fixed byte run, logical consistency, final common invariant and each scope's reference trace. | `Replacement.WordRunning.mixed_guarantees`; `formal/Core/WordGuarantees.lean:37` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_byte_words.py::test_byte_word_effects_and_counterexamples; runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM test, not rerun here) | LC1, LC3, LC4: combined semantic evidence, source widths, initial acceptance and a common native-state bridge are still explicit. |
+| WordRunning.local_pair_guarantees | Full local pair certificates lift a certified byte history to fixed byte execution, all accepted representations and per-scope refinement. | `Replacement.WordRunning.local_pair_guarantees`; `formal/Core/WordGuarantees.lean:48` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.py:37`, `admit`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` | tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence (state-safety/noncommutation boundary); runtime/tests/test_state_contract.py::test_derived_state_admission | LC2, LC3: the scalar checker provides only part of the full pair contract; no general native lift follows from its success. |
+| WordRunning.infinite_mixed_guarantees | An infinite certified byte stream retains fixed byte/logical consistency, the common invariant at every state and each scope's isolated stream. | `Replacement.WordRunning.infinite_mixed_guarantees`; `formal/Core/WordGuarantees.lean:60` | none for the complete infinite native bridge; primitive/cold counterparts: `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | none | LC3, LC4, LC6: the infinite safety theorem keeps its explicit evidence and trace hypotheses; finite tests do not establish them. |
+| WordRunning.project_represent | Recombining source metadata with bytes decoding to its heap projects exactly back to that source state. | `Replacement.WordRunning.project_represent`; `formal/Core/WordGuarantees.lean:89` | none; represent is mathematical metadata reconstruction | none | LC5, LC6: no runtime State constructor or heap-restoration helper is required or added. |
+| WordRunning.reify_cold | A silent admissible core publish/load/retire step has a byte-state step retaining every current modeled data byte. | `Replacement.WordRunning.reify_cold`; `formal/Core/WordGuarantees.lean:96` | `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`, and `:371`, `entry_retire_work` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) (nonmigration entry behavior) | LC5: migration callbacks can change data and are outside this cold fragment; native allocation/free bookkeeping requires its own projection/frame. |
+
+### Gaps for local certificates and certified bytes
+
+- **LC1: actual representation contracts.** Scalar layout/meaning/protocol and
+  interval checks have executable implementations and focused tests. Faithful
+  source summaries, complete writer sets, original locks/lifetimes and an
+  initially valid original invariant remain premises. Generic `Respects` for
+  arbitrary bodies/heap invariants is not inferred from scalar metadata. The
+  initial-state implication is separate from safe future writes; no new live
+  data scan or runtime permission check is added.
+- **LC2: full pair effects.** `TwoVersionObligations` includes preservation and
+  an identity/independence disjunction. The new host counterexample shows why
+  successful scalar state admission alone does not prove effect independence.
+  The separate identical-body alternative also needs its own witness. The common
+  original-envelope checker can establish a stronger scalar preservation rule
+  without enumerating every pair, but it does not export arbitrary semantic
+  pair witnesses or establish commutation. `local_pairs_cover` consumes only
+  preservation fields; this does not remove the full input certificate's
+  other obligations. Old proof reuse in Lean is not a requirement for a new
+  runtime cache, and runtime rechecking does not count as an extracted proof.
+- **LC3: one actual history.** Source width, scope/provider membership, complete
+  binding footprints and byte/logical/native execution correspondence must
+  describe the same real execution. Separate field, scalar-admission and entry
+  tests are concrete counterparts, not that joined proof. Source-effect
+  comparisons and verifier admission do not establish arbitrary compiler/JIT,
+  native lifetime or scope semantics. The three byte-rollback results are
+  deliberately deferred to F2 rather than claimed here.
+- **LC4: mixed trust.** A reported verified/trusted/native tier is executable
+  metadata. The theorem requires semantic proofs for verified members and
+  explicit preservation assumptions for the other members. The promotion
+  lemma is inclusion of remaining assumptions, not a proof of the newly
+  verified behavior or a request for a new runtime promotion path.
+- **LC5: cold steps and current data.** `represent` is ghost reconstruction,
+  not a state-copying runtime helper. `reify_cold` preserves the modeled byte
+  heap for silent core publication/load/retire steps; a data-migration callback
+  is not such a step. Native loading/freeing can change kernel bookkeeping
+  outside the modeled program-data heap, so the native projection must frame
+  that implementation state separately. Current-data acceptance alone does
+  not supply old-code retention or inverse-publication availability.
+- **LC6: proof-only/infinite statements.** Semantic symmetry, ghost metadata,
+  logical tier inclusion and the full infinite native execution relation have
+  no separate implementation to exercise with a meaningful sub-80-line host
+  test. A substitute interpreter, observer or wrapper would not prove the
+  missing bridge. The infinite results are conditional safety, without a
+  scheduler or wall-clock claim.
+
+### Exact local-composition and certified-byte declarations
+
+Signatures below retain all premises and omit proof bodies. In particular,
+`source_action` retains its entire target record expression. Only the first
+eight WordGuarantees declarations are included; the deferred rollback names
+are listed above.
+
+`formal/Core/Composition.lean` (`Replacement`):
+
+```lean
+theorem extend_covered (body : Body) (env : Envelope) (p : Provider)
+    (old : Covered body env) (new : Respects body env p) :
+    Covered body (extendEnvelope env p)
+
+theorem invariant_step {body : Body} {env : Envelope} {s u : State} {a : Option Event}
+    (covered : Covered body env)
+    (published : ∀ k p, s.bindings k = some p → env.members p)
+    (valid : env.invariant s.heap) (step : AdmissibleStep body s a u) :
+    env.invariant u.heap
+
+theorem system_invariant {body : Body} {env : Envelope} {s u : State} {trace : List Event}
+    (covered : Covered body env) (valid : env.invariant s.heap)
+    (run : Execution (EnvelopeStep body env) s trace u) : env.invariant u.heap
+
+theorem backward_acceptance {body : Body} {env : Envelope} {s u : State} {trace : List Event}
+    (covered : Covered body env) (valid : env.invariant s.heap)
+    (run : Execution (EnvelopeStep body env) s trace u)
+    (accepts : Provider → Heap → Prop)
+    (old : Provider) (contract : ∀ h, env.invariant h → accepts old h) : accepts old u.heap
+
+theorem mixed_covered {body : Body} {env : Envelope} (evidence : MixedEvidence body env) :
+    Covered body env
+
+theorem promotion_reduces_assumptions (tier : Provider → TrustTier) (p q : Provider)
+    (unverified : (fun r => if r = p then TrustTier.verified else tier r) q ≠ .verified) :
+    tier q ≠ .verified
+
+theorem mixed_system_soundness {body : Body} {env : Envelope} {s u : State} {trace : List Event}
+    (evidence : MixedEvidence body env) (wf : WellFormed s) (valid : env.invariant s.heap)
+    (run : Execution (EnvelopeStep body env) s trace u) :
+    VersionConsistent body s trace ∧ env.invariant u.heap
+
+theorem running_system_guarantees {body : Body} (cert : ScopeCertificate body)
+    (env : Envelope) (evidence : MixedEvidence body env)
+    {s u : State} {trace : List Event} (wf : WellFormed s) (valid : env.invariant s.heap)
+    (run : Execution (CertifiedRunningStep cert env) s trace u) :
+    VersionConsistent body s trace ∧ env.invariant u.heap ∧
+    ∀ sc, Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView cert.regions sc u)
+```
+
+`formal/Core/TwoVersion.lean` (`Replacement`):
+
+```lean
+theorem local_pairs_cover {body : Body} {invariants : RepresentationInvariants} {members : Provider → Prop}
+    (certificates : LocalCertificates body invariants members) :
+    Covered body (representationEnvelope members invariants)
+
+theorem independent_symmetry {c d : Command} (independent : Independent c d) : Independent d c
+
+theorem extend_local_certificates {body : Body} {invariants : RepresentationInvariants}
+    {members : Provider → Prop} (old : LocalCertificates body invariants members) (new : Provider)
+    (own : PreservesOwn body invariants new)
+    (beside : ∀ p, members p → p ≠ new → TwoVersionObligations body invariants p new)
+    :
+    LocalCertificates body invariants (fun p => members p ∨ p = new)
+
+theorem extend_accepted_state {members : Provider → Prop} {invariants : RepresentationInvariants}
+    (new : Provider) (h : Heap) (old : allRepresentations members invariants h)
+    (initial : invariants new h) : allRepresentations (fun p => members p ∨ p = new) invariants h
+
+theorem two_version_composition {body : Body} (scopeCertificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (certificates : LocalCertificates body invariants members)
+    {s u : State} {trace : List Event} (wf : WellFormed s)
+    (initial : allRepresentations members invariants s.heap)
+    (run : Execution (CertifiedRunningStep scopeCertificate (representationEnvelope members invariants)) s trace u) :
+    VersionConsistent body s trace ∧ allRepresentations members invariants u.heap ∧
+    ∀ sc, Execution (IsolatedStep body scopeCertificate.regions sc) (scopeView scopeCertificate.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView scopeCertificate.regions sc u)
+
+theorem infinite_two_version_composition {body : Body} (scopeCertificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (certificates : LocalCertificates body invariants members)
+    (states : Nat → State) (labels : Nat → Option Event)
+    (wf : WellFormed (states 0)) (initial : allRepresentations members invariants (states 0).heap)
+    (run : Run (CertifiedRunningStep scopeCertificate (representationEnvelope members invariants)) states labels) :
+    InfiniteVersionConsistent body states labels ∧
+    (∀ n, allRepresentations members invariants (states n).heap) ∧
+    ∀ sc, Run (IsolatedStep body scopeCertificate.regions sc)
+      (fun n => scopeView scopeCertificate.regions sc (states n)) (fun n => scopeLabel sc (labels n))
+```
+
+`formal/Core/WordGuarantees.lean` (`Replacement.WordRunning`):
+
+```lean
+theorem source_action {body} (widths : Widths body) (s : State) (t : ThreadId) (o : Operation)
+    (e : Entry) (p : Provider) (c : Command) (next : Nat)
+    (active : s.threads t = some o) (declared : e ∈ o.entries) (bound : s.bindings ⟨o.scope, e⟩ = some p)
+    (run : body p e o.localState c (WordMemory.execute c s.bytes).2 next) :
+    AdmissibleStep body s (some (.action t o.scope e p c (WordMemory.execute c s.bytes).2))
+      {s with bytes := (WordMemory.execute c s.bytes).1, threads := put s.threads t (some {o with localState := next})}
+
+theorem certified_step {body certificate env s u event} (step : @CertifiedStep body certificate env s event u) :
+    CertifiedRunningStep certificate env (project s) event (project u)
+
+theorem certified_history {body certificate env s u trace}
+    (run : Execution (@CertifiedStep body certificate env) s trace u) :
+    Execution (CertifiedRunningStep certificate env) (project s) trace (project u)
+
+theorem mixed_guarantees {body} (certificate : ScopeCertificate body) (env : Envelope)
+    (evidence : MixedEvidence body env) {s u trace} (formed : WellFormed (project s))
+    (initial : env.invariant (WordMemory.view s.bytes))
+    (run : Execution (CertifiedStep certificate env) s trace u) :
+    Execution (Step body .fixed) s trace u ∧ VersionConsistent body (project s) trace ∧
+    env.invariant (WordMemory.view u.bytes) ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope) (scopeView certificate.regions scope (project s))
+      (trace.filter (fun event => eventScope event == scope)) (scopeView certificate.regions scope (project u))
+
+theorem local_pair_guarantees {body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (pairs : LocalCertificates body invariants members) {s u trace} (formed : WellFormed (project s))
+    (initial : allRepresentations members invariants (WordMemory.view s.bytes))
+    (run : Execution (CertifiedStep certificate (representationEnvelope members invariants)) s trace u) :
+    Execution (Step body .fixed) s trace u ∧ VersionConsistent body (project s) trace ∧
+    allRepresentations members invariants (WordMemory.view u.bytes) ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope) (scopeView certificate.regions scope (project s))
+      (trace.filter (fun event => eventScope event == scope)) (scopeView certificate.regions scope (project u))
+
+theorem infinite_mixed_guarantees {body} (certificate : ScopeCertificate body) (env : Envelope)
+    (evidence : MixedEvidence body env) (states : Nat → State) (labels : Nat → Option Event)
+    (formed : WellFormed (project (states 0))) (initial : env.invariant (WordMemory.view (states 0).bytes))
+    (run : Run (CertifiedStep certificate env) states labels) :
+    Run (Step body .fixed) states labels ∧ InfiniteVersionConsistent body (fun n => project (states n)) labels ∧
+    (∀ n, env.invariant (WordMemory.view (states n).bytes)) ∧
+    ∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (project (states n))) (fun n => scopeLabel scope (labels n))
+
+theorem project_represent (source : Replacement.State) (bytes : Bytes.Memory)
+    (same : source.heap = WordMemory.view bytes) : project (represent source bytes) = source
+
+theorem reify_cold {body s u} (bytes : Bytes.Memory) (same : s.heap = WordMemory.view bytes)
+    (step : Replacement.AdmissibleStep body s none u) :
+    AdmissibleStep body (represent s bytes) none (represent u bytes)
+```
+
+### Validation of the local-composition increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
+  **2 passed**. The new 41-line test demonstrates accepted scalar contracts
+  with noncommuting writes using the real checker and original native leaf.
+  Existing source/BTF derivation, cross-family and initial-state controls passed.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- Every declaration in Composition/TwoVersion and the first eight in
+  WordGuarantees has one row and its complete exact signature. The three
+  deferred rollback declarations remain named for F2.
+
+Existing KVM paths identify counterpart tests; no new guest result or
+whole-system/milestone completion is claimed by this increment.
