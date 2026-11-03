@@ -3,7 +3,7 @@
 Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
 foundations with live admission, dependency lifecycles, staged switching and
-object lifetimes with coupled leases.
+object lifetimes with coupled leases and joined code-family evolution.
 This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
@@ -13,7 +13,7 @@ The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
 `Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
 `Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
-`Core/ObjectSystem.lean`. The first eight theorems in
+`Core/ObjectSystem.lean` and `Core/Evolution.lean`. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
 remain for F2. Other modules still need declaration-by-declaration mapping.
 No proof or design is changed.
@@ -24,7 +24,7 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  The remaining evolving-system and controller extensions still need
+  The remaining controller and joined memory/trust extensions still need
   sections before moving to F2.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
@@ -2055,3 +2055,212 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 Only `formal/mapping.md` and the new focused host test change in this increment.
 Existing KVM/controller sources remain test references, without a new guest
 execution claim, a native ownership/layout proof or M7 closure.
+
+## F1: joined admission, object lifetimes and switch histories
+
+This section exhausts `Core/Evolution.lean`, namespace
+`Replacement.Evolution`. The machine derives its switch view from the same
+object/dependency binding store. An `operate` step permits only object-key
+patches; a factory change must use the switch protocol. Admission supplies
+the new provider's invariant on current data and its own/peer obligations.
+It does not require unproposed code to satisfy an initial-state invariant.
+
+The table cites concrete mechanisms and controls for parts of the joined
+model. No single native execution bridge currently establishes their entire
+conjunction. `publication_available` takes an actual coupled publication plus
+typing/scope facts; it does not certify every proposed update as safe.
+Checkpoint ownership and return in `Core/EvolutionRetention.lean` remain for
+F2; controller progress and trace observation modules follow separately.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| factory_change_is_commit | In the atomic specification, any changed non-object key identifies a pending request commit. | `Replacement.Evolution.factory_change_is_commit`; `formal/Core/Evolution.lean:29` | `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (host helper) | EV1, EV2: object-only lifecycle interference is a model premise; complete native history refinement is open. |
+| load_step | Adding a provider to the resident/admitted predicates projects to a silent coupled load step. | `Replacement.Evolution.load_step`; `formal/Core/Evolution.lean:94` | `runtime/link/component_version.c:435`, `rt_component_version_load` | runtime/tests/test_component_entries_kvm.py::test_component_entry_programs (KVM) | EV3: actual loading allocates bookkeeping; no proof equates it with the abstract heap-preserving load. |
+| system_step | Every joined transition projects to an object/dependency system step with only operation observations. | `Replacement.Evolution.system_step`; `formal/Core/Evolution.lean:100` | none; proof projection; related `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (host helper) | EV1: observed helper transitions do not implement or export the full coupled system relation. |
+| preservation | Each joined step preserves leases, calls, layout typing, scope admission, published membership and accepted local contracts. | `Replacement.Evolution.preservation`; `formal/Core/Evolution.lean:108` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer`; `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `kernel/kernel/ebpfos/operations.c:648`, `ebpfos_operations_resolve` | runtime/tests/test_state_contract.py::test_derived_state_admission (restricted scalar contract); tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence (negative control) | EV1, EV3, EV4: scalar admission/retained tables supply parts of the conjunction only. |
+| atomic_step | Each joined step refines one atomic-switch step, permitting explicit object-only birth/death patches. | `Replacement.Evolution.atomic_step`; `formal/Core/Evolution.lean:131` | `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `kernel/kernel/ebpfos/operations.c:648`, `ebpfos_operations_resolve` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (host helper) | EV1, EV2: no native trace-to-atomic-specification proof including all object lifecycle interference. |
+| protocol_available | Any switch step keeping bindings unchanged lifts to a joined step keeping its system and admitted set. | `Replacement.Evolution.protocol_available`; `formal/Core/Evolution.lean:149` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`, and `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM; bad-final/stale controls) | EV5: private preparation exists; kernel API does not expose the model request map or arbitrary resumable protocol steps. |
+| publication_available | A ready pending request with an actual typed/admitted coupled publication has a successful joined commit. | `Replacement.Evolution.publication_available`; `formal/Core/Evolution.lean:169` | `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (host helper) | EV1, EV2: actual coupled publication, layout and scope premises still require concrete discharge. |
+| composition | A finite joined history preserves well-formedness and projects to fixed operations, atomic switches and isolated scope histories. | `Replacement.Evolution.composition`; `formal/Core/Evolution.lean:192` | `runtime/link/component_version.c:679`, `rt_component_version_update`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (host helper); runtime/tests/test_state_contract.py::test_derived_state_admission (restricted scalar contract); tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence (negative control) | EV1, EV3, EV4: existing mechanisms/tests do not establish the whole native-history conjunction. |
+| infinite_composition | One explicit infinite joined stream preserves well-formedness, fixed operation versions, atomic switches and isolated scope runs. | `Replacement.Evolution.infinite_composition`; `formal/Core/Evolution.lean:231` | none; infinite-run induction and projections | none | EV1, EV6: native infinite-history correspondence is missing; finite tests cannot establish it. |
+| members_monotone | Every joined step retains all previously admitted family members. | `Replacement.Evolution.members_monotone`; `formal/Core/Evolution.lean:255` | none; proof-level monotone admitted predicate | none | EV3: this is proof membership, not permanent native residency or an append-only runtime registry. |
+| history_members | Every finite joined history retains all initially admitted family members. | `Replacement.Evolution.history_members`; `formal/Core/Evolution.lean:264` | none; induction over proof-level admitted membership | none | EV3: loading/retirement tests cannot establish a nonexistent runtime admitted-set representation. |
+| backward_acceptance | An initially admitted provider accepts current data after every allowed joined finite history. | `Replacement.Evolution.backward_acceptance`; `formal/Core/Evolution.lean:273` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer` | runtime/tests/test_state_contract.py::test_derived_state_admission (restricted scalar contract); tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence (negative control) | EV3, EV4: current-state acceptance and full own/peer/effect facts are premises; no general live-heap scan or certificate exporter. |
+| selected_layout | A selected method after a joined history expects its live object descriptor layout. | `Replacement.Evolution.selected_layout`; `formal/Core/Evolution.lean:284` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, and `kernel/kernel/ebpfos/operations.c:648`, `ebpfos_operations_resolve`; `kernel/kernel/ebpfos/operations.c:254`, `bpf_operations_update` | runtime/tests/object_factory_check.c (controller; no current pytest runner identified); runtime/tests/test_operations_entry_kvm.py::test_operations_entry_transactions (KVM) | EV4: nominal/prototype checks and same-layout fixtures do not prove arbitrary compiled method/layout correspondence. |
+
+### Gaps
+
+- **EV1 - one concrete execution:** the joined calculus uses one binding
+  store for ordinary operations, objects, leases and switches. Existing
+  entry/table publication, object-map references and scalar admission cover
+  parts. There is no complete native-to-`Evolution.Step` bridge establishing
+  every transition, shared-store equality, operation boundary, dependency lease
+  and scoped-memory fact. Projection/induction lemmas are proof mechanisms;
+  testing a new surrogate joined machine would not exercise the missing bridge.
+- **EV2 - factory linearization:** the atomic specification explicitly permits
+  object-only lifecycle patches. `factory_change_is_commit` excludes hiding
+  non-object changes in those patches. The implementation prepares entries and
+  tables, checks expected targets under `entry_lock`, and publishes through
+  `entry_switch`/its stopped text and table transaction. Existing mixed-entry
+  controls cover stale programs/tables and old frames. Their finite observations
+  are not a proof of arbitrary native linearizability, all lifecycle interference
+  or every scope's atomic history. The host generation-state test stubs its patch
+  backend and does not establish native text-patching atomicity.
+- **EV3 - admission is not residency:** `admitted` is a monotone proof family.
+  It records invariants/local certificates even if a provider later retires.
+  `resident` is separate and can shrink. `members_monotone`/`history_members`
+  therefore have no append-only runtime registry to test. The actual loader
+  loads programs and populates tables but does not itself prove every own/peer
+  obligation or establish a proposed invariant on arbitrary current shared
+  data. Its allocations are outside the modeled ordinary-data heap. No generic
+  live-heap scan, residency requirement for all past members or new admission
+  mechanism is inferred from these theorems.
+- **EV4 - accepted data and object types:** `rt_state_families` retains an
+  original scalar envelope across same-object family fragments. The existing
+  source/IR/BTF control covers widening and layout/access counterexamples.
+  It is not a general `LocalCertificates` or `ScopeCertificate` producer, nor
+  a proof of every object constructor/method/destructor, all shared effects or
+  arbitrary layout coexistence. The existing negative control demonstrates
+  that mutual scalar state safety alone does not imply commuting writes.
+  `selected_layout` derives its result from the supplied typed lifetime and
+  admitted history; original field offsets, allocation extents and borrowed
+  lifetimes still need concrete correspondence (also OL2/OL6).
+- **EV5 - private protocol:** actual kernel preparation owns unpublished
+  resources and has cleanup paths before publication. The Lean request map,
+  remaining-edit list and separate invocation/preparation/response transitions
+  are protocol abstractions, not a product request scheduler. The unchanged-
+  binding premise is what allows `protocol_available` to leave the running
+  system untouched. Poisoned post-publication failure is not private abort.
+  No under-80-line host fixture can establish arbitrary native preparation
+  refinement or the complete coupled publication premises without assuming
+  them. Existing stale/failure controls exercise the available mechanism.
+- **EV6 - no implicit progress:** `infinite_composition` is a safety result
+  about an explicit allowed state stream; it assumes neither fairness nor
+  eventual response, successful commit or wall-clock bounds. Finite stress
+  and termination of a host test do not supply these separate controller or
+  native scheduling proofs. The theorem's `none` test stays an explicit gap.
+
+No new test is added: all identified executable mechanisms already have focused
+controls. The remaining `none` entries are proof-level membership/projection
+or a missing general execution bridge; a short second model would test assumed
+relations rather than production code.
+
+### Exact statements checked in this section
+
+All premises and conclusions are reproduced verbatim from
+`formal/Core/Evolution.lean`; namespace: `Replacement.Evolution`.
+
+```lean
+theorem factory_change_is_commit {s u event} (step : AtomicStep s event u) (key : Key)
+    (factory : ∀ id, key.scope ≠ .object id) (changed : u.bindings key ≠ s.bindings key) :
+    ∃ id request, s.requests id = some request ∧ request.outcome = none ∧
+      u.bindings = applyPatch request.patch s.bindings ∧ event = none
+
+theorem load_step (body : Body) (s : Machine) (provider : Provider) :
+    Objects.SystemStep body s.system none (load s provider).system
+
+theorem system_step {body certificate invariants layout s u event}
+    (step : @Step body certificate invariants layout s event u) :
+    Objects.SystemStep body s.system (event.bind operationObservation) u.system
+
+theorem preservation {body certificate invariants layout s u event}
+    (wf : @WellFormed body certificate invariants layout s)
+    (step : Step certificate invariants layout s event u) : WellFormed certificate invariants layout u
+
+theorem atomic_step {body certificate invariants layout s u event}
+    (step : @Step body certificate invariants layout s event u) :
+    AtomicStep (atomic s) (event.bind switchObservation) (atomic u)
+
+theorem protocol_available {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (next : SwitchMachine)
+    (event : Option SwitchObservation) (protocol : SwitchStep (switches s) event next)
+    (unchanged : next.bindings = s.system.world.machine.bindings) :
+    ∃ u, Step certificate invariants layout s (event.map RunningObservation.switching) u ∧
+      u.system = s.system ∧ u.admitted = s.admitted ∧ u.requests = next.requests
+
+theorem publication_available {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    (s : Machine) (next : Objects.System) (id : Nat) (request : SwitchRequest)
+    (found : s.requests id = some request) (pending : request.outcome = none)
+    (ready : request.remaining = [])
+    (running : Objects.SystemStep body s.system none next)
+    (bindings : next.world.machine.bindings = applyPatch request.patch s.system.world.machine.bindings)
+    (types : ∀ id descriptor, next.world.objects id = some descriptor → s.system.world.objects id = none → Objects.Fits layout id descriptor)
+    (scope : ScopeAdmitted certificate next.world.machine)
+    (published : ∀ key provider, next.world.machine.bindings key = some provider → s.admitted provider) :
+    ∃ u, Step certificate invariants layout s none u ∧ u.system = next ∧
+      u.admitted = s.admitted ∧ u.requests id = some { request with outcome := some true }
+
+theorem composition {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    {s u : Machine} {trace : List RunningObservation}
+    (wf : WellFormed certificate invariants layout s)
+    (run : Execution (Step certificate invariants layout) s trace u) :
+    WellFormed certificate invariants layout u ∧
+    Execution (Replacement.Step body .fixed) s.system.world.machine
+      (trace.filterMap operationObservation) u.system.world.machine ∧
+    Execution AtomicStep (atomic s) (trace.filterMap switchObservation) (atomic u) ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope)
+      (scopeView certificate.regions scope s.system.world.machine)
+      ((trace.filterMap operationObservation).filter (fun event => eventScope event == scope))
+      (scopeView certificate.regions scope u.system.world.machine)
+
+theorem infinite_composition {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    (states : Nat → Machine) (labels : Nat → Option RunningObservation)
+    (initial : WellFormed certificate invariants layout (states 0))
+    (run : Run (Step certificate invariants layout) states labels) :
+    (∀ n, WellFormed certificate invariants layout (states n)) ∧
+    InfiniteVersionConsistent body (fun n => (states n).system.world.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    Run AtomicStep (fun n => atomic (states n)) (fun n => (labels n).bind switchObservation) ∧
+    ∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (states n).system.world.machine)
+      (fun n => scopeLabel scope ((labels n).bind operationObservation))
+
+theorem members_monotone {body certificate invariants layout s u event}
+    (step : @Step body certificate invariants layout s event u) :
+    ∀ provider, s.admitted provider → u.admitted provider
+
+theorem history_members {body certificate invariants layout s u trace}
+    (run : Execution (@Step body certificate invariants layout) s trace u) :
+    ∀ provider, s.admitted provider → u.admitted provider
+
+theorem backward_acceptance {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    {s u : Machine} {trace : List RunningObservation}
+    (wf : WellFormed certificate invariants layout s)
+    (run : Execution (Step certificate invariants layout) s trace u)
+    (provider : Provider) (old : s.admitted provider) :
+    invariants provider u.system.world.machine.heap
+
+theorem selected_layout {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    {s u next : Machine} {trace : List RunningObservation}
+    (wf : WellFormed certificate invariants layout s)
+    (run : Execution (Step certificate invariants layout) s trace u)
+    (thread id entry : Nat) (provider : Provider) (command : Command) (result : Nat)
+    (descriptor : Objects.Descriptor) (live : u.system.world.objects id = some descriptor)
+    (call : Step certificate invariants layout u
+      (some (.operation (.action thread (.object id) entry provider command result))) next) :
+    layout provider entry = descriptor.layout
+```
+
+### Validation of the joined-evolution increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_entry_switch_state.py tests/test_local_contract_boundaries.py runtime/tests/test_state_contract.py`:
+  **3 passed in 11.05s**. These host controls exercise the actual generation
+  helper with a patch stub, the scalar-safety/noncommutation boundary, and
+  source/IR/BTF-derived scalar admission including same-object family joins.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 13 `Evolution` theorem declarations have exactly one row with their Lean
+  name/source location and complete source signature, including nested record
+  assignments in the publication conclusion.
+- `git diff --check`: passed for `formal/mapping.md`.
+
+Only the mapping changes in this increment. No new test, KVM execution, native
+whole-system proof, controller liveness claim or M7 closure is inferred.
