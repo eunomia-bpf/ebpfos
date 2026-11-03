@@ -7,7 +7,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/DIBuilder.h"
-#include "llvm/IR/DebugInfo.h"
+#include "../component_link/unit_types.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -52,10 +52,10 @@ int main(int argc,char **argv) {
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if(!module){diagnostic.print(argv[0],errs());return 1;}
   const auto &dl=module->getDataLayout();if(!dl.isLittleEndian())throw std::runtime_error("packed source relayout requires little endian");
-  DebugInfoFinder finder;finder.processModule(*module);
+  auto records=component_link::sourceRecords(*module);
   std::map<unsigned,DICompositeType *> source;std::map<DIType *,unsigned> ids;
   for(auto &[id,to]:plan.records) {
-   for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type))
+   for(auto *record:records)
     if(record->getTag()==dwarf::DW_TAG_structure_type && record->getName()==old.name(id) && record->getSizeInBits()) {
      if(source.count(id) && source[id]!=record)throw std::runtime_error("ambiguous source record");source[id]=record;
     }

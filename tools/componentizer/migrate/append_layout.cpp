@@ -10,7 +10,7 @@
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/DIBuilder.h"
-#include "llvm/IR/DebugInfo.h"
+#include "../component_link/unit_types.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Verifier.h"
@@ -143,8 +143,8 @@ int main(int argc,char **argv) {
    throw std::runtime_error("requires a plain unsigned integer");
   LLVMContext context;SMDiagnostic diagnostic;auto module=parseIRFile(argv[1],diagnostic,context);
   if(!module) {diagnostic.print(argv[0],errs());return 1;}
-  DebugInfoFinder finder;finder.processModule(*module);DICompositeType *before=nullptr;
-  for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type))
+  DICompositeType *before=nullptr;
+  for(auto *record:component_link::sourceRecords(*module))
    if(record->getTag()==dwarf::DW_TAG_structure_type && record->getName()==a.name && record->getSizeInBits()) {
     if(before && before!=record)throw std::runtime_error("ambiguous source record");before=record;
    }

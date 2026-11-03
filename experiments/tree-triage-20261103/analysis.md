@@ -1090,3 +1090,40 @@ job completes and no active path users remain, only this row's private
 No other lane's scratch is removed. This row adds zero registered tests; the
 preceding REVIEW-073 collection remains290. Per coordinator cadence, this
 commit lands only BACKLOG-007 and ends the turn.
+
+REVIEW-067 reuses component_link::sourceRecords in object_roots::description,
+append_layout and value_relayout. All three source paths were clean before
+editing. The shared discovery owns complete-record/forward-declaration filtering;
+each migration reader retains its existing struct-only schema policy, name,
+ambiguity and applicable nonzero-size/extent/member checks. In particular,
+description gains no size restriction. The existing layout_types reader already
+uses this discovery/policy split; dropping the local struct policy could select
+a same-name class/union and would widen migration semantics beyond this refactor.
+value_relayout computes the shared record vector once outside its plan loop.
+No new helper, module, runtime path, configuration or test node is introduced.
+Independent review of the exact frozen three-file diff passes without blockers.
+
+Before and after the change, the existing registered layout_metadata compiler
+case passes its tail/moved layout, accepted/new versus refused/old logical-caller
+contracts and generated native-value controls. The existing static_field_core
+host case also passes (current24.98s), including actual BPF backend emission and
+escaping/widened-layout negatives. The existing metadata driver is unchanged;
+only its own TemporaryDirectory is retained with delete=False while invoking it,
+so its two already-generated native value executables can run in the guest.
+
+Real KVM on retained /workspaces/ptview-inputs/bzImage runs those two executables
+and the current rebuilt core_fields producer plus llc on the host case's exact
+old/new/escape/widen inputs. Both generated native values pass, core producer
+and backend succeed, and escape/widen refusals retain their expected reasons.
+The emitted guest report has the value/other relocations and backend output is
+a real ELF object. These are focused compiler and generated-value controls,
+not a live-kernel CO-RE relocation/module-publication test or whole-image result.
+No old prepared core.o is substituted for the current producer. Exact commands,
+input bitcode/C, guest files, logs and frozen patch remain under review067/.
+
+free -g is read immediately before the guest, waiting for12GiB available when
+necessary. After all jobs finish and active-path checks find no user, only this
+row's /var/tmp/tree-review067 scratch is deleted; cleanup.json records the size.
+Other lanes' scratch, prepared inputs and TEST virtualenv remain untouched.
+This row adds zero registered tests; the preceding collection remains290.
+Per coordinator cadence, this commit lands only REVIEW-067 and ends the turn.

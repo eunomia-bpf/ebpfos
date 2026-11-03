@@ -2,7 +2,7 @@
 #pragma once
 #include "field_records.h"
 #include "pointer_core.h"
-#include "llvm/IR/DebugInfo.h"
+#include "../component_link/unit_types.h"
 
 namespace {
 bool containsState(DIType *type,DICompositeType *state,std::set<DIType *> &seen) {
@@ -17,9 +17,9 @@ bool containsState(DIType *type,DICompositeType *state,std::set<DIType *> &seen)
  return false;
 }
 DICompositeType *description(Module &module,StringRef name) {
- DebugInfoFinder finder;finder.processModule(module);DICompositeType *result=nullptr;
- for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type))
-  if(record->getTag()==dwarf::DW_TAG_structure_type&&!record->isForwardDecl()&&record->getName()==name) {
+ DICompositeType *result=nullptr;
+ for(auto *record:component_link::sourceRecords(module))
+  if(record->getTag()==dwarf::DW_TAG_structure_type&&record->getName()==name) {
    if(result&&result!=record)throw std::runtime_error("ambiguous source record");
    result=record;
   }
