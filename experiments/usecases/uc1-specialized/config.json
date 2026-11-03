@@ -92,5 +92,11 @@
   "source_tiers": "all five specialized Linux bodies trusted after normal verifier rejection",
   "review": "result-review.md",
   "tested_hypothesis": "inconclusive for full claim; verified admission and consistent performance benefit not established",
-  "stat_restoration_raw": "results/uc1-specialized/stat-restoration/flags"
+  "stat_restoration_raw": "results/uc1-specialized/stat-restoration/flags",
+  "admission_followup": {
+    "record": "admission-retry.csv",
+    "inputs": "/workspaces/uc1-inputs/admission-20261103",
+    "raw": "results/uc1-specialized/admission-20261103/checks",
+    "status": "complete; all trusted; dependency-only; performance cohort unchanged"
+  }
 }
