@@ -252,6 +252,16 @@ is not promoted to AOT boot evidence. No build or measurement was repeated.
 The original 33-file grouping remains 10 moved, 2 root entry points and
 21 deferred by current foreign source/caller/inventory edits.
 
+### Completed LIVE attempt remains short of publication
+
+The current LIVE report in commit `15f7f95642` closes the full repaired
+Native2/AOT4 attempt: matching boot parity passed, but target binding for
+`entry_prepare` failed with ENOENT before publication. The short implementation
+index now links that report and records the completed failure rather than an
+unresolved retry. It makes no replacement or rollback acceptance claim.
+README's open full-image live status remains accurate. No new job was started;
+all 21 deferred organization items still depend on foreign drafts.
+
 ## Disk-pressure priority
 
 The separate disk-recovery question, bounded size scans, process/reference
