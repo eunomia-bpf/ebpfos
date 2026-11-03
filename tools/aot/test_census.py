@@ -60,7 +60,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     source = tmp_path/'native.c'
-    source.write_text('static __attribute__((always_inline)) inline long source_add(long x) { return x + 17; }\n'
+    source.write_text('static __attribute__((always_inline)) inline long source_add(long x) { x^=x>>1; x^=x<<2; x^=x>>4; x^=x<<8; x^=x>>16; return x+17; }\n'
                       '__attribute__((section(".init.text"))) long boot(long x) { return source_add(x); }\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18', '-c', source, '-o', native], check=True)
@@ -68,6 +68,12 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     (compiled/'7').mkdir(parents=True)
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
                     source, '-o', compiled/'7/lowered.bc'], check=True)
+    scalar=build('idioms/constant_loop_counts.cpp',plugin=True)
+    transformed=compiled/'7/scalar.bc'
+    subprocess.run(['opt-18','-load-pass-plugin='+str(scalar),
+                    '-passes=ebpfos-scalar-computations,verify',compiled/'7/lowered.bc',
+                    '-o',transformed],check=True)
+    transformed.replace(compiled/'7/lowered.bc')
     (compiled/'compilation.json').write_text(json.dumps([
         dict(id='7', function='boot', stage='compiled'),
         dict(id='8', function='backend_failure', stage='codegen')]))
@@ -86,6 +92,10 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
                for record in origins.values() for member in record['inlined'])
     assert all('instructions_without_location' in record and
                'locations_without_source_scope' in record for record in origins.values())
+    generated=[record for record in origins.values()if record['compiler_generated']]
+    assert generated and all(record['definition'] is None for record in generated)
+    assert any(owner['name']=='source_add' and owner['file']==str(source)
+               for record in generated for owner in record['source_owners'])
     assert (output/'image.tsv').read_text().strip().split('\t')[-2:] == ['0', 'table']
     scope = json.loads((output/'functions.tsv').read_text().strip().split('\t')[-1])
     assert scope['source_origins'] == origins

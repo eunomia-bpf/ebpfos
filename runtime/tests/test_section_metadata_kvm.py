@@ -610,6 +610,41 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
         'puts("section bodies match native");return 0;}\n')
 
 
+    # Outlined scalar helpers must retain ordinary C owners without becoming
+    # extra C definitions. Exercise those exact emitted bytes through the JIT.
+    from tests.toolchain import build
+    from tools.aot.sections import read_source_origins
+    scalar = tmp_path/'scalar'; scalar.mkdir()
+    scalar_output = output/'scalar'; scalar_output.mkdir()
+    source = scalar/'source.c'
+    source.write_text('static __attribute__((always_inline)) inline unsigned long source_add(unsigned long x) '
+        '{x^=x>>1;x^=x<<2;x^=x>>4;x^=x<<8;x^=x>>16;return x+17;}\n'
+        '__attribute__((section(".init.text"))) unsigned long scalar_boot(unsigned long x) '
+        '{return source_add(x); }\n')
+    native, bitcode, lowered, load, obj = (scalar/name for name in
+        ('native.o','source.bc','lowered.bc','load.bc','program.o'))
+    subprocess.run(['clang-18','-O2','-g','-ffunction-sections','-c',source,'-o',native],check=True)
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',source,'-o',bitcode],check=True)
+    subprocess.run(['opt-18','-load-pass-plugin='+str(build('idioms/constant_loop_counts.cpp',plugin=True)),
+        '-passes=ebpfos-scalar-computations,verify',bitcode,'-o',lowered],check=True)
+    subprocess.run([build('../aot/census_unit.cpp'),lowered,'scalar_boot',load],check=True)
+    subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-stack-size-section','-filetype=obj',load,'-o',obj],check=True)
+    origins=read_source_origins(obj)
+    generated=[record for record in origins.values() if record['compiler_generated']]
+    assert generated and all(record['definition'] is None for record in generated)
+    assert any(owner['name']=='source_add' and owner['file']==str(source)
+               for record in generated for owner in record['source_owners'])
+    exported=export_fixture(scalar,scalar_output,kernel,supplied,native,
+        [dict(object=str(obj),program='__wk_load_test',target='scalar_boot',tier='auto')])
+    linked=scalar/'linked.o'
+    link(native,linked,scalar/'tiers.csv',replacements=exported)
+    execute_pair(scalar,scalar_output,kernel,native,linked,
+        '#include <stdio.h>\nextern unsigned long scalar_boot(unsigned long);\n'
+        'int main(void){for(unsigned long x=0;x<128;++x){unsigned long y=x;'
+        'y^=y>>1;y^=y<<2;y^=y>>4;y^=y<<8;y^=y>>16;'
+        'if(scalar_boot(x)!=y+17)return 1;}puts("scalar origins match native");return 0;}\n')
+
+
 @pytest.mark.guest
 def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path):
     supplied = os.environ.get('SECTION_EXPORT_DRIVER')

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Outline pure scalar calculations without losing facts needed by addresses.
 #pragma once
+#include "../debug_linkage.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -140,15 +141,25 @@ struct ScalarCalculations : llvm::PassInfoMixin<ScalarCalculations<general>> {
                 (local ? DISubprogram::SPFlagLocalToUnit : DISubprogram::SPFlagZero));
         scope->replaceUnit(parent->getUnit());
         helper->setSubprogram(scope);
-        debug.createParameterVariable(scope,"word",1,parent->getFile(),parent->getLine(),
+        auto *parameter=debug.createParameterVariable(scope,"word",1,parent->getFile(),parent->getLine(),
                                       integer(input->getType()),true);
-        debug.finalize();
         auto *entry=BasicBlock::Create(module.getContext(),"entry",helper);
+        // The BPF backend obtains global-function argument names from the
+        // actual value binding, not the retained variable declaration alone.
+        debug.insertDbgValueIntrinsic(helper->getArg(0),parameter,debug.createExpression(),
+            DILocation::get(module.getContext(),parent->getLine(),0,scope),entry);
+        debug.finalize();
+        // This builder reuses the existing compile unit. Retain its generated
+        // formal explicitly so BTF's global-function prototype has a name.
+        scope->replaceRetainedNodes(debug.getOrCreateArray({parameter}));
         ValueToValueMapTy mapping;
         mapping[input]=helper->getArg(0);
         SmallVector<Instruction *,64> ordered;
         for (auto &instruction:*shift->getParent())
           if (nodes.contains(&instruction)) ordered.push_back(&instruction);
+        // Capture the actual C scopes before outlined instructions receive
+        // the helper's artificial debug scope. Nested helpers inherit it.
+        retainSourceScopes(*helper,*function,ordered);
         for (auto *instruction:ordered) {
           auto *copy=instruction->clone();
           copy->insertInto(entry,entry->end());

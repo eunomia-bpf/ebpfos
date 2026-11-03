@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../debug_linkage.h"
 #include "llvm/IR/Module.h"
 #include "llvm/ADT/SmallString.h"
 #include "llvm/IR/DebugInfo.h"
@@ -125,18 +126,27 @@ public:
   }
   return result;
  }
- static json::Value sourceOrigin(const DISubprogram *scope) {
-  if (!scope || !scope->getFile()) return nullptr;
-  auto path=[](const DIFile *file) {
-   if (!file) return std::string();
+ static json::Value sourceOrigin(const MDNode *record) {
+  if(!record || record->getNumOperands()!=7)return nullptr;
+  SmallVector<StringRef,7> fields;
+  for(const MDOperand &operand:record->operands()) {
+   auto *text=dyn_cast_or_null<MDString>(operand);if(!text)return nullptr;
+   fields.push_back(text->getString());
+  }
+  uint64_t line=0;if(fields[2].getAsInteger(10,line))return nullptr;
+  auto path=[](StringRef directory,StringRef filename) {
+   if(filename.empty())return std::string();
    SmallString<256> result;
-   if (!sys::path::is_absolute(file->getFilename())) result=file->getDirectory();
-   sys::path::append(result,file->getFilename());sys::path::remove_dots(result,true);
+   if(!sys::path::is_absolute(filename))result=directory;
+   sys::path::append(result,filename);sys::path::remove_dots(result,true);
    return result.str().str();
   };
-  return json::Object{{"file",path(scope->getFile())},{"line",scope->getLine()},
-   {"name",scope->getName().str()},{"linkage_name",scope->getLinkageName().str()},
-   {"unit",path(scope->getUnit()?scope->getUnit()->getFile():nullptr)}};
+  return json::Object{{"file",path(fields[0],fields[1])},{"line",line},
+   {"name",fields[3].str()},{"linkage_name",fields[4].str()},
+   {"unit",path(fields[5],fields[6])}};
+ }
+ static json::Value sourceOrigin(const DISubprogram *scope) {
+  return sourceOrigin(sourceScopeRecord(scope));
  }
  static json::Object emittedOrigins(const Function &function) {
   auto members=functionMembers(function);json::Array inlined;
@@ -151,7 +161,18 @@ public:
    observed.emplace(std::move(key),std::move(origin));
   }
   for (auto &[key,origin]:observed) inlined.push_back(std::move(origin));
-  return json::Object{{"definition",sourceOrigin(function.getSubprogram())},
+  json::Value definition=sourceOrigin(function.getSubprogram());json::Array owners;
+  auto *scope=function.getSubprogram();bool artificial=scope&&scope->isArtificial();
+  if(auto *records=function.getMetadata(SourceScopes)) {
+   for(const MDOperand &operand:records->operands()) {
+    auto origin=sourceOrigin(dyn_cast_or_null<MDNode>(operand));
+    if(!origin.getAsObject())continue;
+    if(!artificial&&records->getNumOperands()==1)definition=std::move(origin);
+    else owners.push_back(std::move(origin));
+   }
+  }
+  return json::Object{{"definition",std::move(definition)},
+   {"compiler_generated",artificial},{"source_owners",std::move(owners)},
    {"inlined",std::move(inlined)},
    {"instructions_without_location",members.withoutLocation},
    {"locations_without_source_scope",members.withoutScope}};

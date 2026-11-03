@@ -2,11 +2,39 @@
 // Keep emitted BTF callable visibility consistent with LLVM internalization.
 #pragma once
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 
 namespace ebpfos {
+inline constexpr const char *SourceScopes = "ebpfos.source.scopes";
+// Source identity is independent of the symbol spelling needed by BTF.
+// Plain records survive debug-scope rebasing without creating extra DIEs.
+inline llvm::MDNode *sourceScopeRecord(const llvm::DISubprogram *scope) {
+  using namespace llvm;
+  if(!scope || scope->isArtificial() || !scope->getFile())return nullptr;
+  auto *file=scope->getFile();auto *unit=scope->getUnit()?scope->getUnit()->getFile():nullptr;
+  auto &context=scope->getContext();
+  return MDNode::get(context,{MDString::get(context,file->getDirectory()),
+    MDString::get(context,file->getFilename()),MDString::get(context,std::to_string(scope->getLine())),
+    MDString::get(context,scope->getName()),MDString::get(context,scope->getLinkageName()),
+    MDString::get(context,unit?unit->getDirectory():""),
+    MDString::get(context,unit?unit->getFilename():"")});
+}
+inline void retainSourceScopes(llvm::Function &target,const llvm::Function &source,
+    llvm::ArrayRef<llvm::Instruction *> copied={}) {
+  using namespace llvm;
+  SmallVector<Metadata *,8> records;SmallPtrSet<Metadata *,8> seen;
+  auto keep=[&](MDNode *record){if(record&&seen.insert(record).second)records.push_back(record);};
+  if(auto *prior=source.getMetadata(SourceScopes))
+    for(const MDOperand &operand:prior->operands())keep(dyn_cast_or_null<MDNode>(operand));
+  else keep(sourceScopeRecord(source.getSubprogram()));
+  for(auto *instruction:copied)
+    for(auto *location=instruction->getDebugLoc().get();location;location=location->getInlinedAt())
+      keep(sourceScopeRecord(location->getScope()->getSubprogram()));
+  if(!records.empty())target.setMetadata(SourceScopes,MDNode::get(target.getContext(),records));
+}
 // Remap local scopes without cloning source types, compile units or SSA values.
 class DebugLinkageScopes {
   llvm::DISubprogram *old;
@@ -68,6 +96,7 @@ inline void rebaseDebugSubprogram(llvm::Function &function,
     llvm::DISubprogram *revised) {
   using namespace llvm;
   auto *scope = function.getSubprogram();
+  if(!function.getMetadata(SourceScopes))retainSourceScopes(function,function);
   DebugLinkageScopes scopes(scope, revised);
   SmallVector<Metadata *, 8> retained;
   for (DINode *node : scope->getRetainedNodes()) retained.push_back(scopes.map(node));
