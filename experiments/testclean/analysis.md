@@ -842,3 +842,38 @@ validation; complete A/B results remain pending the matching-image repair.
 **Conclusion.** The two required results now have separate tests and retained
 inputs, with the UNITS cache selected for future source work. The next task is
 the matching rung-1 JIT/export repair and full-source AOT boot; higher rungs wait.
+
+
+## Current scoped-version function check, 2026-11-03
+
+Question: does the existing component-AOT scoped-version function still select
+different versions over shared data and restore both entries with current test
+and libbpf code?
+
+Setup: main `d056b2d0eb`, the retained component-AOT kernel #5, original prepared
+AOTDEMO compiler/loader and lower filesystem, and current libbpf. The existing
+`make kvm-test` selected only `test_per_scope_versions_on_aot_image` through
+`function_check`, under the shared Makefile test lock. Available memory was
+16 GiB before launch; the guest used its existing 2 GiB setting. Exact command,
+inputs and status are under `results/test-20261103T183318Z/`; central log and
+exit status are `/workspaces/.agent-state/full-test/20261103T183318Z.{log,rc}`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Real KVM scoped selection and rollback | Pass, 30.8760 s | `scope-aot/versions.csv.gz`, `status.json` |
+| Shared data and continuing readers | Pass | Same lower inode/device and page PFNs throughout all phases; separate container namespaces |
+| Publication and restoration | Pass | Both `transaction-*.json.gz` receipts record successful `kernel_rule` publication and restoration; guest/controller exit zero |
+
+Limits: this is a finite component-AOT mechanism check with retained prepared
+compiler and loader inputs. It does not qualify current full-rung replacement,
+shared-data layout evolution, or full runtime publication. The latest complete
+Native2/AOT replacement attempt still failed at target binding before publication;
+its later finite AOT5 control passed. LINK's latest full matching Native1 runtime
+composition failed before its workload transaction, and its generic selected-member
+repair passed the focused Native1 KVM export/execution control. These distinct
+receipts are retained in `adopted-receipts.json` and the central function table;
+the owner lanes continue their full attempts.
+
+Conclusion: scoped version selection, shared-page execution and rollback still
+pass on the retained component AOT image. Full-rung runtime and replacement
+acceptance remain open; neither finite control substitutes for them.
