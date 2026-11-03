@@ -1,69 +1,576 @@
 # Formal theorem-to-implementation mapping (M7)
 
-Mapped so far: F1 finite transfers, byte/word foundations, running-byte
-histories, local composition, certified byte guarantees and scope/resource
-foundations with live admission, dependency lifecycles, staged switching and
-object lifetimes with coupled leases, joined code-family evolution and
-scheduled controller work, conditional fair completion, canonical trace
-observations and per-invocation response guarantees.
-This is partial mapping, not closure of M7.
-The inventory is complete for `Core/InPlaceTransfer.lean`,
-`Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
-`Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
-`Core/WordPacking.lean`, `Core/WordRunning.lean`, `Core/EvolvingBytes.lean`,
-`Core/Composition.lean`, `Core/TwoVersion.lean`, `Core/Soundness.lean`,
-`Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
-`Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
-`Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
-`Core/ObjectSystem.lean`, `Core/Evolution.lean`, `Core/EvolutionProgress.lean`,
-`Core/FairProgress.lean`, `Core/EvolutionFair.lean`, `Core/EvolutionResponse.lean`,
-`Core/EvolutionObserve.lean` and `Core/EvolutionTraceProgress.lean`.
-The first seven `Core/Availability.lean` theorems are mapped; its five
-patch/inverse/return declarations remain for F2. The first eight theorems in
-`Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
-remain for F2. Other modules still need declaration-by-declaration mapping.
-No proof or design is changed.
+## Paper summary: F1-F6 top-level guarantees
 
-## Inventory and evidence boundary
+Review scope set by the coordinator on 2026-11-03: map the families' proved
+**top-level guarantees**, not every supporting lemma. Earlier F1 detail is
+retained below. F2-F6 are covered by grouped guarantee rows following this table.
+F7/F8 and a complete lemma inventory are outside this review.
 
-The F labels are work families in `docs/implementation.md`, not Lean namespaces:
+This is a theorem-to-mechanism map, not a claim that all native contracts are
+closed. `none` and partial coverage are intentional. A Lean build checks proofs;
+host illustrations and KVM results are separate evidence.
 
-- F1: local obligations/composition, byte running systems, finite copying and
-  one-buffer ordering; the sections below map foundations and finite transfers.
-  The remaining controller and joined memory/trust extensions still need
-  sections before moving to F2.
-- F2: retained rollback, transfer, mixed trust and complete return episodes.
-- F3: eBPFOS, plugin-host and rolling-upgrade instances.
-- F4: paper statements and positioning; references to proved declarations,
-  rather than an independent theorem namespace.
-- F5: native arenas, typed pointer graphs, x86-TSO stop/publication/switching.
-- F6: late-bound rule decisions, inherited queued work and graph epochs.
-- Additional named proof families: foundation soundness/recovery/lifecycle/layout,
-  separation, admission/composition, object lifetimes, controller progress,
-  verified-body bridges; F7 scalar state contracts and F8 context/resource
-  typing and derived obligations. These are pending mapping, not omitted
-  because the milestone mentions only F1-F6.
+| guarantee | Lean theorem | implementing code | test | gap |
+|---|---|---|---|---|
+| State/version consistency (F1, F3, F6) | [running_system_guarantees](Core/Composition.lean#L119); [RuleSelection.guarantee_one](Core/RuleSelection.lean#L336) | `kernel_rule.c`, `ebpfos_rule_cache_resolve` (partial) | `runtime/tests/test_kernel_rule_kvm.py` (KVM) | General bodies and complete native/queued-work refinement remain open. |
+| Per-scope refinement (F1, F3) | [per_scope_refinement](Core/Separation.lean#L238); [EBPFOS.certified_entry_guarantees](Instances/EBPFOS/Entry.lean#L98) | `scalar_certificate.h`, `scalarCertificate`; `kernel_rule.c`, `ebpfos_rule_cache_resolve` | `runtime/tests/test_component_cgroup_kvm.py` (KVM) | Scalar fragment; full source footprints and native platform contracts remain. |
+| Cross-scope non-interference (F1) | [local_noninterference](Core/Separation.lean#L56) | Partial authority check: `verifier.c`, `check_component_field_authority` | `tools/componentizer/effects/test_field_certificate.py` | Equal visible input + permitted access; declared shared interactions remain. No blanket isolation theorem. |
+| Switch linearizability (F1, F5) | [switch_linearizability](Core/Linearization.lean#L106); [X86Switch.switch_linearizability](Core/X86Switch.lean#L181) | `text-poke-epoch.c`, `smp_text_poke_quiescent_transaction` | `runtime/tests/test_mixed_entry_kvm.py` (KVM); `x86_publication.c` | Normal TSO/serialization and complete boundaries/participants; patch/compiler/JIT bridge open. |
+| Rollback of code/current state (F2, F3, F6) | [EvolvingBytes.complete_return](Core/EvolvingByteReturn.lean#L111); [RuleTransfer.retained_graph](Core/RuleTransfer.lean#L151) | `component_version.c`, `rt_component_version_update_epoch` (partial); `native_graph.c`, `native_copy` (example) | `runtime/tests/test_owned_epoch_kvm.py` (KVM); `late_graph.c` | Retained code/storage, boundaries, leases and complete drain required; current data/past I/O kept. |
+| State transfer / continuation (F1-F3, F5-F6) | [InPlace.available_future](Core/InPlaceReturn.lean#L48); [PointerTransfer.native_transfer](Core/PointerTransfer.lean#L174) | `inplace_records.c`, `inplace_grow`; `native_graph.c`, `native_prepare` (examples) | `inplace_records_example.c`; `native_graph_example.c` | No arbitrary loop/allocator/root-discovery proof; spare-tail exactness is conditional. |
+| Local composition (F1, F3, F6) | [two_version_composition](Core/TwoVersion.lean#L109); [RuleSelection.mixed_composition](Core/RuleSelection.lean#L359) | `state_admission.c`, `rt_state_families` (restricted scalar mechanism) | `runtime/tests/test_state_contract.py`; `rolling.c` | Local certificates and trusted/native peer contracts are premises, not inferred from finite tests. |
+| Paper correspondence (F4) | none additional; paper cites F1-F3 guarantees | none (paper integration) | none | Theorem/claim correspondence, not a new semantic or implementation theorem. |
 
-Statements below summarize the actual declarations, including their premises.
-The exact Lean signatures follow each table. Names in the first section are
-under `Replacement.InPlace`; later sections state their namespace. A test
-exercises a finite implementation illustration; it does not discharge the
-universal theorem or a compiler/JIT premise.
-`none` means no implementing product mechanism or no applicable execution
-check was identified for that row, as qualified in its gap column.
+Summary paths are abbreviated; grouped and retained F1 rows give full paths,
+line numbers and functions. Examples are under `formal/Instances/Examples/`;
+eBPFOS code is under `kernel/kernel/ebpfos/` except `verifier.c`
+(`kernel/kernel/bpf/`) and `text-poke-epoch.c` (`kernel/arch/x86/kernel/`).
+Certificate exporters are under `tools/componentizer/effects/`; runtime glue
+is under `runtime/link/`. KVM paths are existing controls, **not new KVM runs**.
 
-The production counterpart inspected here captures separate source/backup
-buffers (`runtime/link/epoch_capture.h:67`, `rt_epoch_snapshot_capture_all`)
-and commits converted records (`runtime/link/epoch_snapshot.h:141`,
-`rt_epoch_snapshot_commit`). `tools/componentizer/migrate/typed_migration.cpp:62`,
-`main`, emits distinct `restrict source`/`restrict target` conversion functions
-at lines 118-135; their clearing/copying order is not the one-buffer algorithm.
-The exact two-retained-word/one-added-word growth and compaction implementations
-are the native **illustration** in `formal/Instances/Examples/inplace_records.c`,
-outside the production runtime/compiler/kernel/AOT paths. No corresponding
-one-buffer plan executor was identified in those paths. The separate F5 graph
-mover and F3 certified single-field store bridge require their own mappings;
-they are not evidence for an arbitrary generated in-place loop.
+Family labels follow `docs/implementation.md` and their experiment analyses:
+F1 covers transfer foundations/ordering and running-system guarantees;
+F2 covers return and available continuation; F3 covers eBPFOS, plugin and
+rolling instances; F4 integrates those results into the paper; F5 covers
+native graph allocation/return and x86 publication; F6 covers late-bound rules,
+inherited queued work and graph epochs. This replaces the previous broader
+inventory's family descriptions. F4 has no independent theorem family.
+
+## F2-F6: top-level guarantee mapping
+
+Each row groups end guarantees for one mechanism. Statements include material
+proof premises; loading, a tier label, an API name or a finite passing example
+is never treated as sufficient to discharge those premises.
+
+| theorem / guarantee | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| F2 rollback + availability | After a held-checkpoint history, global operation quiescence, released dependencies, saved required providers and fresh id permit successful return. Current decoded data, objects/references, tiers and admissions survive; touched bindings/format return. Count: inverse edits+4 model transitions. | `Replacement.EvolvingBytes.complete_return`; `formal/Core/EvolvingByteReturn.lean:111` | Partial cold path: `runtime/link/component_version.c:682`, `rt_component_version_update_epoch`; `runtime/link/component_version.c:679`, `rt_component_version_update` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (restricted epochs; KVM) | R1: no general native checkpoint/format/required-entry bridge or Linux latency bound. |
+| F2 in-place state transfer + continuation | A safe unique-target valid/ready plan with fitting defaults is a joined epoch at global quiescence; accepted counted available continuations have byte realizations after transfer. | `Replacement.InPlace.epoch`; `formal/Core/InPlaceReturn.lean:18`<br>`Replacement.InPlace.available_future`; `formal/Core/InPlaceReturn.lean:48` | none for generic product in-place executor; illustration: `formal/Instances/Examples/inplace_records.c:4`, `inplace_grow`; separate-buffer counterpart: `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | formal/Instances/Examples/inplace_records_example.c::main | R2: C order exists; generated-plan completeness, capacities and whole-loop/compiler/JIT refinement remain open. |
+| F2 return exactness / private-field independence | Return ignores added words given retained-input and ambient agreement. Unchanged growth/cleared return restores every byte only when the original spare tail was zero. | `Replacement.InPlace.round_trip`; `formal/Core/InPlaceReturn.lean:151`<br>`Replacement.InPlace.return_ignores_added`; `formal/Core/InPlaceReturn.lean:178` | Illustration: `formal/Instances/Examples/inplace_records.c:20`, `inplace_return_clear` | formal/Instances/Examples/inplace_records_example.c::main; tests/test_inplace_records.py | R1, R2: current accepted data and past I/O are not rewound; nonzero spare storage defeats byte exactness. |
+| F2 finite-copy transfer + continuation | A unique valid plan with correct untouched target/defaults preserves projected state; accepted available logical continuations have same-length byte realizations. | `Replacement.FiniteTransfer.preserves_state`; `formal/Core/FiniteReturn.lean:19`<br>`Replacement.FiniteTransfer.available_future`; `formal/Core/FiniteReturn.lean:60` | Partial separate-buffer mechanism: `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | tests/test_finite_transfer.py; runtime/tests/test_epoch_capture.py | R2: product commit/capture do not export the complete plan/readiness/body-width certificate. |
+| F3 certified eBPFOS consistency + scope composition | Certified scalar ISA histories preserve heap and derive fixed-version traces, all member representations and isolated scope histories from a resident selected entry and accepted initial state. | `Replacement.EBPFOS.certified_entry_guarantees`; `formal/Instances/EBPFOS/Entry.lean:98` | `tools/componentizer/effects/scalar_certificate.h:19`, `ebpfos::effects::scalarCertificate`; `tools/componentizer/effects/scalar.py:13`, `certify`; `runtime/link/component_version.c:679`, `rt_component_version_update` | runtime/tests/test_component_cgroup_kvm.py::test_component_cgroup_commands (deployment analogue; KVM) | R3: constant-return MOV/EXIT fragment; frontend/extraction, JIT and native cold/lifetime contracts remain trusted. |
+| F3 certified original-store transfer bridge | A certified original 32-bit field store with its borrow/authority and resolved destination executes one current-heap plan move and authorizes its four bytes. | `Replacement.EBPFOS.InPlaceCopy.plan_store`; `formal/Instances/EBPFOS/InPlace.lean:8` | `tools/componentizer/effects/field_certificate.h:11`, `ebpfos::effects::fieldCertificate`; `tools/componentizer/effects/scalar.py:13`, `certify` | tools/componentizer/effects/test_store_certificate.py::test_original_store_is_proved | R3: one store, not a whole generated migration loop or borrow/lifetime acquisition proof. |
+| F3 plugin per-scope consistency + composition | The tenant model preserves fixed-version traces, member representations and isolated scope traces from its shared invariant and certified steps. | `Replacement.Plugin.tenant_guarantees`; `formal/Instances/PluginHost/Guarantees.lean:70` | Native illustration: `formal/Instances/Examples/plugin.c:4`, `plugin_request` | formal/Instances/Examples/plugin_host.c::main | R3: direct private reads/identical shared stores; no mechanized native C/allocator/concurrency bridge. |
+| F3 plugin same-buffer transfer + return | Identity/current format, supported finite storage and global quiescence give actual joined growth and cleared-current-data return epochs. | `Replacement.Plugin.InPlaceHost.growth_epoch`; `formal/Instances/PluginHost/InPlace.lean:24`<br>`Replacement.Plugin.InPlaceHost.return_epoch`; `formal/Instances/PluginHost/InPlace.lean:79` | Illustrations: `formal/Instances/Examples/inplace_records.c:4`, `inplace_grow`; `formal/Instances/Examples/inplace_records.c:20`, `inplace_return_clear` | formal/Instances/Examples/inplace_records_example.c::main | R2, R3: concrete Lean obligations discharged; general product generation/source-loop bridge open. |
+| F3 rolling local state transfer | Local batch growth preserves retained payload words; cleared return reads current retained words. | `Replacement.Rolling.InPlaceBatch.payload`; `formal/Instances/RollingUpgrade/InPlace.lean:7`<br>`Replacement.Rolling.InPlaceBatch.current_return`; `formal/Instances/RollingUpgrade/InPlace.lean:14` | Local illustration: `formal/Instances/Examples/inplace_records.c:4`, `inplace_grow`; `formal/Instances/Examples/inplace_records.c:20`, `inplace_return_clear` | formal/Instances/Examples/inplace_records_example.c::main | R3: local conversion only; no atomic remote update, network drain or global distributed quiescence claim. |
+| F3 rolling composition + state/version consistency | Resource histories preserve acknowledged-state acceptance. Live node requests refine fixed-version traces for finite and explicit infinite histories. | `Replacement.Rolling.rolling_composition`; `formal/Instances/RollingUpgrade/Model.lean:50`<br>`Replacement.Rolling.Versioned.versioned_trace_equivalence`; `formal/Instances/RollingUpgrade/Consistency.lean:65`<br>`Replacement.Rolling.Versioned.infinite_versioned_consistency`; `formal/Instances/RollingUpgrade/Consistency.lean:75` | Illustration: `formal/Instances/Examples/rolling.c:42`, `storage`; `formal/Instances/Examples/rolling.c:68`, `node` | formal/Instances/Examples/rolling.c::main | R3: no serializer/compiler, crash durability, consensus, partition or delivery-time proof. |
+| F4 paper correspondence | Paper/positioning cite F1-F3 in-place, return and instance guarantees with their premises. F4 adds no independent semantic theorem. | none (reuses F1-F3 declarations) | none; `formal/paper/main.tex:1096` and `experiments/formal-f4/analysis.md` | none | R4: paper integration is not another proof, priority claim or implementation certificate. |
+| F5 native graph transfer | Valid owned arena reservation and a complete typed source graph/roots give target representation, rewritten roots, initialized unused target cells and an older-memory frame. | `Replacement.PointerTransfer.native_transfer`; `formal/Core/PointerTransfer.lean:174`<br>`Replacement.PointerTransfer.roots_transfer`; `formal/Core/PointerTransfer.lean:151` | Native illustration: `formal/Instances/Examples/native_graph.c:39`, `native_prepare`; `formal/Instances/Examples/native_graph.c:51`, `native_roots`; related generator: `tools/componentizer/migrate/contained_graph.cpp:243`, `main` | formal/Instances/Examples/native_graph_example.c::main | R5: arbitrary allocator/generator/compiler refinement and complete root discovery are not supplied. |
+| F5 allocation-free current graph return | A typed current graph in separated retained storage is represented at its original placement after current-value copy. | `Replacement.PointerTransfer.retained_return`; `formal/Core/PointerTransfer.lean:200` | Illustration: `formal/Instances/Examples/native_graph.c:29`, `native_copy`; `formal/Instances/Examples/native_graph.c:51`, `native_roots` | formal/Instances/Examples/native_graph_example.c::main | R5: retained original storage and complete graph schema required; hidden aliases, early frees and arbitrary address observations excluded. |
+| F5 x86 stopped publication / visibility | Valid stop acknowledgments and participant coverage plus FIFO publication ending in a marker observed by a drained CPU yield exactly the requested binding patch. | `Replacement.X86Switch.stopped_publication`; `formal/Core/X86Switch.lean:192` | `kernel/arch/x86/kernel/text-poke-epoch.c:80`, `smp_text_poke_quiescent_transaction`; `kernel/arch/x86/kernel/text-poke-epoch.c:21`, `text_poke_quiescent_update` | formal/Instances/Examples/x86_publication.c::main; runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM) | R6: normal coherent aligned TSO + serialization; no full Linux/NMI/MMIO/patch-byte/compiler/JIT proof. |
+| F5 switch linearizability | A well-formed switch-model trace preserves invocation/response and ordinary calls in the atomic specification with fixed operation snapshots. | `Replacement.X86Switch.switch_linearizability`; `formal/Core/X86Switch.lean:181` | `kernel/arch/x86/kernel/text-poke-epoch.c:80`, `smp_text_poke_quiescent_transaction`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply` | formal/Instances/Examples/x86_publication.c::main; runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (KVM) | R6: commit requires every modeled operation idle; stopping CPUs alone is insufficient. Native execution/encoding and JIT refinement remain open. |
+| F6 late-bound state/version consistency | Well-formed finite and explicit infinite live rule histories refine fixed-root operation traces, including inner calls and inherited queued descendants. | `Replacement.RuleSelection.guarantee_one`; `formal/Core/RuleSelection.lean:336`<br>`Replacement.RuleSelection.infinite_consistency`; `formal/Core/RuleSelection.lean:254` | `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`; `kernel/kernel/ebpfos/kernel_rule.c:282`, `ebpfos_rule_cache_resolve`; `kernel/kernel/ebpfos/kernel_rule.c:323`, `ebpfos_rule_cache_quiescent_inherit` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions; runtime/tests/test_kernel_rule_kvm.py::test_shared_pointer_operation_consistency (KVM); formal/Instances/Examples/late_rules.c::main | R7: APIs/focused queue controls exist; complete original Linux boundary/callback/queue integration and native refinement are not proved. |
+| F6 selected-scope memory refinement | A body admitted by ScopeCertificate has the same command result and visible post-heap in the selected scope projection. This is one-step, not a new whole-trace non-interference theorem. | `Replacement.RuleSelection.selected_memory_projection`; `formal/Core/RuleSelection.lean:318` | Partial scope/authority counterparts: `kernel/kernel/ebpfos/kernel_rule.c:282`, `ebpfos_rule_cache_resolve`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority` | tools/componentizer/effects/test_field_certificate.py; runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (KVM) | R7: full physical region/footprint certificate remains assumed; field permission/rule selection alone is insufficient. |
+| F6 mixed local composition | MixedEvidence, covered resident members and accepted initial envelope preserve invariant and fixed-root trace through checked rule histories. | `Replacement.RuleSelection.mixed_composition`; `formal/Core/RuleSelection.lean:359` | Partial invariant admission: `runtime/link/state_admission.c:5`, `rt_state_families`; `kernel/kernel/ebpfos/kernel_rule.c:282`, `ebpfos_rule_cache_resolve` | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (KVM) | R7: scalar intervals are partial evidence; arbitrary invariants/effects and native peer contracts remain premises. |
+| F6 composition across graph epochs | Finite and explicit infinite histories of inherited work, rule changes, graph movement/failure and retained return refine one fixed-root reference stream. | `Replacement.RuleTransfer.consistency`; `formal/Core/RuleTransfer.lean:109`<br>`Replacement.RuleTransfer.infinite_consistency`; `formal/Core/RuleTransfer.lean:120` | Illustration: `formal/Instances/Examples/late_graph.c:40`, `main`; product invalidation: `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume` | formal/Instances/Examples/late_graph.c::main | R7, R8: no complete product rule/graph bridge. Movement requires active AND queued drain, not an idle cache. |
+| F6 current graph/roots transfer | Actual valid reservation, old ownership and complete typed current graph/roots derive target representation, root rewrite, defaults and older-memory frame. | `Replacement.RuleTransfer.allocated_graph`; `formal/Core/RuleTransfer.lean:132` | Illustration: `formal/Instances/Examples/native_graph.c:39`, `native_prepare`; `formal/Instances/Examples/native_graph.c:51`, `native_roots` | formal/Instances/Examples/late_graph.c::main | R5, R8: payload theorem; operational publication additionally requires Drained. Linux root discovery/hidden aliases remain open. |
+| F6 current graph/roots rollback | Current typed graph/roots return to original placement without new allocation; publication advances policy epoch. Old data values are not restored. | `Replacement.RuleTransfer.retained_graph`; `formal/Core/RuleTransfer.lean:151` | Illustration: `formal/Instances/Examples/native_graph.c:29`, `native_copy`; `formal/Instances/Examples/native_graph.c:51`, `native_roots`; related invalidation: `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume` | formal/Instances/Examples/late_graph.c::main | R5, R8: transition needs drained active/queued work, retained storage and matching code/layout contracts. |
+
+### Remaining implementation obligations
+
+- **R1 - retained return:** saved providers/storage, required-entry coverage,
+  affected operation boundaries and released dependency leases are premises.
+  Current data, ownership and accumulated proof tiers survive return; past I/O
+  is not undone. Failed-transaction backup restoration is distinct from accepted
+  current-data rollback. Counted paths do not establish Linux completion times.
+- **R2 - migration correspondence:** safe order, complete plan/readiness,
+  defaults, widths, capacities, address fit and lifetimes must match the actual
+  generated code. Same-buffer C illustrations and separate-buffer product
+  capture/commit do not supply a general generated-loop refinement certificate.
+  Exact cleared byte return needs an originally zero spare tail; otherwise use
+  retained-value/frame results instead of claiming every old byte is restored.
+- **R3 - instance boundary:** checked eBPFOS fragments cover exported MOV/EXIT
+  bodies and original scalar field stores. General frontend/extractor fidelity,
+  x86 JIT, native lifecycle/ownership, borrow acquisition and arbitrary body
+  contracts remain explicit. Plugin/TCP examples have no mechanized C bridge.
+  Local batch conversion proves no remote atomicity, crash durability, consensus
+  or delivery progress. The historical scalar build recipe names
+  `runtime/tests/scalar_leaf_check.c`, absent from the current checkout;
+  current cgroup controls are deployment analogues, not a fresh run of it.
+- **R4 - paper integration:** F4 records theorem references and scope; it adds
+  no guarantee or stronger code coverage. This revision changes this mapping,
+  not the paper, design or milestone status. It is ready for the coordinator's
+  M7 review, not a declaration that all proof-to-native gaps are eliminated.
+- **R5 - native graphs:** initial live arena ownership, complete typed graph/
+  roots and retained original storage are contracts. Native C illustrates a
+  finite three-field instance. The related contained-graph product generator
+  uses typed C selectors and has no general refinement proof to this forwarding
+  executor. Hidden pointers, arbitrary allocators, early free and arbitrary
+  address observations remain outside the proved bridge.
+- **R6 - x86 publication:** FIFO stores, locked stop acknowledgments, completion
+  visibility and instruction serialization have native stop_machine/release-
+  acquire/sync_core counterparts. `X86Switch.Step.commit` additionally requires
+  every modeled CPU operation idle. `stop_machine` alone does not establish
+  that premise; normal product updates can retain old frames and object maps.
+  A bridge distinguishing those retained/affected operations is still missing.
+  Complete participants and operation/code boundaries remain required.
+  Normal TSO does not cover NMI users, MMIO,
+  non-temporal stores, mixed-size tearing, arbitrary patch bytes, compiler/JIT
+  correctness or the full Linux memory model.
+- **R7 - rules/scopes/composition:** resolution, inherited caches, epoch
+  invalidation and references exist, with focused work/timer/NET_RX, cgroup,
+  sampling and shared-pointer controls. Complete discovery/integration of all
+  original Linux outer/inner/queued boundaries and code lifetimes is not proved.
+  Full physical scope/footprint and local effect certificates remain required.
+  Scalar intervals alone prove neither arbitrary effect independence nor
+  cross-scope non-interference. F6 selected-memory projection is a command
+  theorem; its composition result states the separately proved history scope.
+- **R8 - rule/graph join:** successful movement/return requires **active and
+  queued work drained**; quiet outer caches alone are insufficient. Complete
+  current graph/roots and matching method/layout contracts are needed. Model
+  publication advances the epoch; task resume/cache quiescence are partial
+  concrete counterparts, not complete Linux graph-epoch integration. Infinite
+  consistency assumes an explicit allowed stream, not a finite stress result.
+
+### Review validation
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `make formal`: **Build completed successfully**, using the pinned Workspace
+  toolchain and `lake build --wfail`.
+- Built and ran existing `inplace-records`, `native-graph`, `x86-publication`
+  and `late-graph` targets from `formal/Instances/Examples/Makefile`, with
+  `clang-18 -O2 -std=c11 -Wall -Wextra -Werror`: **all four passed**.
+  Temporary binaries were removed. These are host illustrations, not new KVM
+  evidence or source/JIT proofs.
+- All 35 selected fully qualified Lean names resolve in a temporary import/
+  `#check` probe using `ELAN_HOME=/workspaces/elan`. Complete source signatures,
+  line numbers and summary links were checked, including statements containing
+  top-level `let` assignments. Exact signatures are retained below.
+  Existing KVM paths and historical
+  experiment analyses are references, with no new guest execution claimed.
+- `git diff --check`: passed for the owned mapping.
+- No tests, runtime mechanisms, limits, schedulers, wrappers or proof/design
+  edits are added. Only `formal/mapping.md` is committed.
+
+<details>
+<summary>Exact signatures of selected top-level guarantees</summary>
+
+`Replacement.EvolvingBytes.complete_return` (`formal/Core/EvolvingByteReturn.lean:111`):
+
+```lean
+theorem complete_return {body : Body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat)
+    (widths : WordRunning.Widths body)
+    {s current : World} {trace : List RunningObservation} (capability : RollbackCapability)
+    (captured : capability.before = s.metadata.bindings) (defaults : DefaultsFit s.format)
+    (wf : EvolutionTrust.WellFormed certificate invariants layout (project s))
+    (run : Execution (Step certificate invariants layout [capability]) s trace current)
+    (quiet : ∀ thread, current.metadata.threads thread = none)
+    (ordered : DependentsGone current.metadata.registry capability.transaction.writes)
+    (required : List Key)
+    (oldProvided : ∀ key ∈ required, touches capability.transaction.writes key → ∃ provider, capability.before key = some provider)
+    (runnable : Runnable required current.metadata.resident current.metadata.bindings)
+    (id : Nat) (fresh : current.metadata.requests id = none) :
+    ∃ final, Evolution.Steps (AvailableStep certificate invariants layout [capability] required)
+      ((inversePatch capability.transaction.writes capability.before).length + 4) current
+      [.switching (.invoke id capability.transaction.scope), .switching (.response id true)] final ∧
+      EvolutionTrust.WellFormed certificate invariants layout (project final) ∧
+      final.format = s.format ∧ final.metadata.requests id = none ∧
+      final.metadata.tier = current.metadata.tier ∧ final.metadata.admitted = current.metadata.admitted ∧
+      final.metadata.objects = current.metadata.objects ∧ final.metadata.references = current.metadata.references ∧
+      final.format.decode (WordMemory.view final.bytes) = current.format.decode (WordMemory.view current.bytes) ∧
+      (∀ key, touches capability.transaction.writes key → final.metadata.bindings key = capability.before key) ∧
+      (∀ key, ¬ touches capability.transaction.writes key → final.metadata.bindings key = current.metadata.bindings key)
+```
+
+`Replacement.InPlace.epoch` (`formal/Core/InPlaceReturn.lean:18`):
+
+```lean
+theorem epoch {body certificate invariants layout held} (s : EvolvingBytes.World)
+    (format : EvolutionMemory.Format) (defaults : EvolvingBytes.DefaultsFit format)
+    (plan : List Move) (safe : Safe plan) (unique : (targets plan).Nodup)
+    (values : Valid s format plan) (ready : Ready s format s.bytes plan)
+    (quiet : ∀ thread, s.metadata.threads thread = none) :
+    @EvolvingBytes.Step body certificate invariants layout held s none (prepared s format plan)
+```
+
+`Replacement.InPlace.available_future` (`formal/Core/InPlaceReturn.lean:48`):
+
+```lean
+theorem available_future {body certificate invariants layout held required s after trace n}
+    (widths : WordRunning.Widths body)
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (EvolvingBytes.project s))
+    (run : Evolution.Steps (EvolutionTrust.AvailableStep certificate invariants layout held required)
+      n (EvolvingBytes.project s) trace after)
+    (format : EvolutionMemory.Format) (defaults : EvolvingBytes.DefaultsFit format)
+    (plan : List Move) (safe : Safe plan) (unique : (targets plan).Nodup)
+    (values : Valid s format plan) (ready : Ready s format s.bytes plan) :
+    ∃ u, Evolution.Steps (EvolvingBytes.AvailableStep certificate invariants layout held required)
+      n (prepared s format plan) trace u ∧ EvolvingBytes.project u = after ∧ u.format = format
+```
+
+`Replacement.InPlace.round_trip` (`formal/Core/InPlaceReturn.lean:151`):
+
+```lean
+theorem round_trip (bytes : Bytes.Memory) (count base : Nat) (added : Bytes.Word)
+    (emptyTail : ∀ cell, base + 2 * count ≤ cell → cell < base + 3 * count → WordMemory.view bytes cell = 0) :
+    execute (returnAndClear count base) (execute (grow count base added) bytes) = bytes
+```
+
+`Replacement.InPlace.return_ignores_added` (`formal/Core/InPlaceReturn.lean:178`):
+
+```lean
+theorem return_ignores_added (one two : Bytes.Memory) (count base : Nat)
+    (retained : ∀ record, record < count → ∀ field, field < 2 →
+      WordMemory.view one (base + 3 * record + field + 1) = WordMemory.view two (base + 3 * record + field + 1))
+    (ambient : ∀ cell, cell < base ∨ base + 3 * count ≤ cell → WordMemory.view one cell = WordMemory.view two cell) :
+    execute (returnAndClear count base) one = execute (returnAndClear count base) two
+```
+
+`Replacement.FiniteTransfer.preserves_state` (`formal/Core/FiniteReturn.lean:19`):
+
+```lean
+theorem preserves_state (s : EvolvingBytes.World) (format : EvolutionMemory.Format)
+    (defaults : EvolvingBytes.DefaultsFit format) (target : Bytes.Memory) (plan : List Move)
+    (unique : (targets plan).Nodup) (values : Valid s format plan) (ready : Ready s format target plan) :
+    EvolvingBytes.project (prepared s format target plan) = EvolvingBytes.project s
+```
+
+`Replacement.FiniteTransfer.available_future` (`formal/Core/FiniteReturn.lean:60`):
+
+```lean
+theorem available_future {body certificate invariants layout held required s after trace n}
+    (widths : WordRunning.Widths body)
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (EvolvingBytes.project s))
+    (run : Evolution.Steps (EvolutionTrust.AvailableStep certificate invariants layout held required)
+      n (EvolvingBytes.project s) trace after)
+    (format : EvolutionMemory.Format) (defaults : EvolvingBytes.DefaultsFit format)
+    (target : Bytes.Memory) (plan : List Move) (unique : (targets plan).Nodup)
+    (values : Valid s format plan) (ready : Ready s format target plan) :
+    ∃ u, Evolution.Steps (EvolvingBytes.AvailableStep certificate invariants layout held required)
+      n (prepared s format target plan) trace u ∧ EvolvingBytes.project u = after ∧ u.format = format
+```
+
+`Replacement.EBPFOS.certified_entry_guarantees` (`formal/Instances/EBPFOS/Entry.lean:98`):
+
+```lean
+theorem certified_entry_guarantees (value : Provider → Entry → Nat) (regions : Regions)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (base : State) (thread : ThreadId) (operation : Operation) (entry : Entry) (provider : Provider)
+    (wf : WellFormed base) (active : base.threads thread = some operation)
+    (declared : entry ∈ operation.entries) (bound : base.bindings ⟨operation.scope, entry⟩ = some provider)
+    (published : ∀ key p, base.bindings key = some p → members p)
+    {s u : Scalar.Machine} {trace : List Nat}
+    (certificate : Scalar.Certificate code (value provider entry))
+    (initial : Scalar.Invariant (value provider entry) s)
+    (accepted : allRepresentations members invariants s.heap)
+    (run : Execution (Scalar.Step code) s trace u) :
+    u.heap = s.heap ∧
+    VersionConsistent (leafBody value) (entryView base thread operation (Scalar.decode s))
+      (trace.map (entryEvent thread operation entry provider)) ∧
+    allRepresentations members invariants (entryView base thread operation (Scalar.decode u)).heap ∧
+    ∀ sc, Execution (IsolatedStep (leafBody value) regions sc)
+      (scopeView regions sc (entryView base thread operation (Scalar.decode s)))
+      ((trace.map (entryEvent thread operation entry provider)).filter (fun event => eventScope event == sc))
+      (scopeView regions sc (entryView base thread operation (Scalar.decode u)))
+```
+
+`Replacement.EBPFOS.InPlaceCopy.plan_store` (`formal/Instances/EBPFOS/InPlace.lean:8`):
+
+```lean
+theorem plan_store {program offset writable authorized}
+    (certificate : FieldWriter.Certificate program offset) (bytes : Bytes.Memory)
+    (move : FiniteTransfer.Move) (rest : List FiniteTransfer.Move)
+    (argument : FieldWriter.Word) (size : Nat)
+    (borrow : FieldWriter.Borrow writable authorized argument size offset)
+    (resolved : argument.toNat + offset = WordMemory.address move.target) :
+    Execution (FieldWriter.Step program)
+      ⟨0, argument, BitVec.ofNat 64 (move.input.value bytes).toNat, bytes, false⟩
+      [(WordMemory.address move.target, move.input.value bytes)]
+      ⟨2, argument, BitVec.ofNat 64 (move.input.value bytes).toNat,
+        Bytes.write bytes (WordMemory.address move.target) (move.input.value bytes), true⟩ ∧
+    InPlace.Step ⟨move :: rest, bytes⟩ none
+      ⟨rest, Bytes.write bytes (WordMemory.address move.target) (move.input.value bytes)⟩ ∧
+    ∀ index, index < 4 → authorized (WordMemory.address move.target + index)
+```
+
+`Replacement.Plugin.tenant_guarantees` (`formal/Instances/PluginHost/Guarantees.lean:70`):
+
+```lean
+theorem tenant_guarantees {s u : State} {trace : List Event}
+    (wf : WellFormed s) (initial : s.heap 7 ≤ 1)
+    (run : Execution (CertifiedRunningStep tenantScope (representationEnvelope members representation)) s trace u) :
+    VersionConsistent tenantBody s trace ∧ allRepresentations members representation u.heap ∧
+    ∀ sc, Execution (IsolatedStep tenantBody regions sc) (scopeView regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView regions sc u)
+```
+
+`Replacement.Plugin.InPlaceHost.growth_epoch` (`formal/Instances/PluginHost/InPlace.lean:24`):
+
+```lean
+theorem growth_epoch {body certificate invariants layout held} (s : EvolvingBytes.World)
+    (count : Nat) (added : Bytes.Word) (original : ∀ cell, s.format.address cell = cell)
+    (supported : ∀ cell : Nat, 2 * count ≤ cell → WordMemory.view s.bytes cell = 0)
+    (quiet : ∀ thread, s.metadata.threads thread = none) :
+    @EvolvingBytes.Step body certificate invariants layout held s none
+      (InPlace.prepared s (FiniteCopy.format count added) (InPlace.grow count 0 added))
+```
+
+`Replacement.Plugin.InPlaceHost.return_epoch` (`formal/Instances/PluginHost/InPlace.lean:79`):
+
+```lean
+theorem return_epoch {body certificate invariants layout held} (s : EvolvingBytes.World)
+    (count : Nat) (added : Bytes.Word) (current : s.format = FiniteCopy.format count added)
+    (supported : ∀ cell : Nat, 3 * count ≤ cell → WordMemory.view s.bytes cell = 0)
+    (quiet : ∀ thread, s.metadata.threads thread = none) :
+    @EvolvingBytes.Step body certificate invariants layout held s none
+      (InPlace.prepared s Memory.original (InPlace.returnAndClear count 0))
+```
+
+`Replacement.Rolling.InPlaceBatch.payload` (`formal/Instances/RollingUpgrade/InPlace.lean:7`):
+
+```lean
+theorem payload (bytes : Bytes.Memory) (count base : Nat) (added : Bytes.Word)
+    (record field : Nat) (live : record < count) (retained : field < 2) :
+    WordMemory.view (InPlace.execute (InPlace.grow count base added) bytes)
+      (base + 3 * record + (field + 1)) = WordMemory.view bytes (base + 2 * record + field)
+```
+
+`Replacement.Rolling.InPlaceBatch.current_return` (`formal/Instances/RollingUpgrade/InPlace.lean:14`):
+
+```lean
+theorem current_return (bytes : Bytes.Memory) (count base record field : Nat)
+    (live : record < count) (retained : field < 2) :
+    WordMemory.view (InPlace.execute (InPlace.returnAndClear count base) bytes) (base + 2 * record + field) =
+      WordMemory.view bytes (base + 3 * record + field + 1)
+```
+
+`Replacement.Rolling.rolling_composition` (`formal/Instances/RollingUpgrade/Model.lean:50`):
+
+```lean
+theorem rolling_composition {s u : Network} {trace : List Observation}
+    (initial : Accepts s) (run : Execution (ResourceStep protocol) s trace u) : Accepts u
+```
+
+`Replacement.Rolling.Versioned.versioned_trace_equivalence` (`formal/Instances/RollingUpgrade/Consistency.lean:65`):
+
+```lean
+theorem versioned_trace_equivalence {s u trace} (fixed : FixedRequests s) (accepted : Accepts s.data)
+    (run : Execution (Step .live) s trace u) :
+    Execution (Step .fixed) s trace u ∧ FixedRequests u ∧ Accepts u.data
+```
+
+`Replacement.Rolling.Versioned.infinite_versioned_consistency` (`formal/Instances/RollingUpgrade/Consistency.lean:75`):
+
+```lean
+theorem infinite_versioned_consistency (states : Nat → Cluster) (labels : Nat → Option Packet)
+    (fixed : FixedRequests (states 0)) (accepted : Accepts (states 0).data)
+    (run : Run (Step .live) states labels) :
+    Run (Step .fixed) states labels ∧ (∀ n, FixedRequests (states n) ∧ Accepts (states n).data)
+```
+
+`Replacement.PointerTransfer.native_transfer` (`formal/Core/PointerTransfer.lean:174`):
+
+```lean
+theorem native_transfer {objects fields} (old : Placement objects fields) (arena : Arena) (valid : Valid arena)
+    (layout : Layout fields) {next after} (success : @reserve objects fields arena valid layout = some (next, after))
+    (older : old.base + (old.layout.capacity + 1) * objects ≤ arena.next)
+    (kind : Index objects fields → Kind) (graph : Index objects fields → Value objects fields)
+    (memory : Memory) (types : ∀ index, (graph index).kind = kind index) (represented : Represents old graph memory) :
+    Valid after ∧
+    let initialized := fill next.base ((layout.capacity + 1) * objects) 0 memory
+    let final := copy old next kind (indices objects fields) initialized
+    Represents next graph final ∧
+    (∀ point, point < arena.next → final point = memory point) ∧
+    (∀ point, next.base ≤ point → point < next.base + (layout.capacity + 1) * objects →
+      (∀ index, point ≠ cell next index) → final point = 0)
+```
+
+`Replacement.PointerTransfer.roots_transfer` (`formal/Core/PointerTransfer.lean:151`):
+
+```lean
+theorem roots_transfer {objects fields} (old next : Placement objects fields) (roots : List (Reference objects fields)) :
+    (roots.map (encode old)).map (rewrite (table old next)) = roots.map (encode next)
+```
+
+`Replacement.PointerTransfer.retained_return` (`formal/Core/PointerTransfer.lean:200`):
+
+```lean
+theorem retained_return {objects fields} (original current : Placement objects fields) (kind : Index objects fields → Kind)
+    (graph : Index objects fields → Value objects fields) (memory : Memory)
+    (separate : Separated original current) (types : ∀ index, (graph index).kind = kind index)
+    (represented : Represents current graph memory) :
+    Represents original graph (copy current original kind (indices objects fields) memory)
+```
+
+`Replacement.X86Switch.stopped_publication` (`formal/Core/X86Switch.lean:192`):
+
+```lean
+theorem stopped_publication (start parked : X86Stop.State Location Value)
+    (participants : List Nat) (stopTrace : List Unit)
+    (initialInvariant : X86Stop.Invariant start)
+    (stopped : Execution X86Stop.Step start stopTrace parked)
+    (acknowledged : ∀ cpu ∈ participants, parked.acknowledged cpu = true)
+    (outside : ∀ cpu, cpu ∉ participants → parked.machine.buffers cpu = [])
+    (leader reader : Nat) (patch : Patch) (final : TSOPublication.State Location Value)
+    (publicationTrace : List (X86TSO.Event Location Value))
+    (run : Execution (TSOPublication.Step leader)
+      ⟨parked.machine, writes patch ++ [(none, done)]⟩ publicationTrace final)
+    (fresh : parked.machine.memory none = none)
+    (leaderDrain : reader = leader → final.machine.buffers reader = [])
+    (observed : read final.machine reader none = done) :
+    image final.machine.memory = applyPatch patch (image parked.machine.memory)
+```
+
+`Replacement.X86Switch.switch_linearizability` (`formal/Core/X86Switch.lean:181`):
+
+```lean
+theorem switch_linearizability {s u trace} (wf : WellFormed s) (run : Execution Step s trace u) :
+    WellFormed u ∧ Execution SpecStep (project s) trace (project u)
+```
+
+`Replacement.RuleSelection.guarantee_one` (`formal/Core/RuleSelection.lean:336`):
+
+```lean
+theorem guarantee_one {Context Resource Observation} {body : Behavior Resource Observation} {s u trace}
+    (wf : @WellFormed Context Resource s) (run : Execution (Step body .live) s trace u) :
+    VersionConsistent body s trace
+```
+
+`Replacement.RuleSelection.infinite_consistency` (`formal/Core/RuleSelection.lean:254`):
+
+```lean
+theorem infinite_consistency {Context Resource Observation} {body : Behavior Resource Observation}
+    (states : Nat → State Context Resource) (labels : Nat → Option (Event Observation))
+    (wf : WellFormed (states 0)) (run : Run (Step body .live) states labels) :
+    (∀ n, WellFormed (states n)) ∧ Run (Step body .fixed) states labels
+```
+
+`Replacement.RuleSelection.selected_memory_projection` (`formal/Core/RuleSelection.lean:318`):
+
+```lean
+theorem selected_memory_projection {body : Body} (cert : ScopeCertificate body)
+    (choice : Choice) (provider : Provider) (entry localState : Nat) (heap nextHeap : Heap)
+    (observation : Command × Nat) (next : Nat)
+    (admitted : cert.admitted choice.scope provider)
+    (actual : memoryBody body provider entry localState heap observation nextHeap next) :
+    heapView cert.regions choice.scope nextHeap =
+      (execute observation.1 (heapView cert.regions choice.scope heap)).1 ∧
+    observation.2 = (execute observation.1 (heapView cert.regions choice.scope heap)).2
+```
+
+`Replacement.RuleSelection.mixed_composition` (`formal/Core/RuleSelection.lean:359`):
+
+```lean
+theorem mixed_composition {Context} {body : Body} {env : Envelope} {s u : State Context Heap} {trace}
+    (evidence : MixedEvidence body env) (wf : WellFormed s) (valid : env.invariant s.resource)
+    (run : Execution (CheckedStep body env) s trace u) :
+    WellFormed u ∧ env.invariant u.resource ∧ Execution (Step (memoryBody body) .fixed) s trace u
+```
+
+`Replacement.RuleTransfer.consistency` (`formal/Core/RuleTransfer.lean:109`):
+
+```lean
+theorem consistency {Context Observation} {body : Behavior Resource Observation} {s u trace}
+    (wf : @RuleSelection.WellFormed Context Resource s) (run : Execution (Step body .live) s trace u) :
+    RuleSelection.WellFormed u ∧ Execution (Step body .fixed) s trace u
+```
+
+`Replacement.RuleTransfer.infinite_consistency` (`formal/Core/RuleTransfer.lean:120`):
+
+```lean
+theorem infinite_consistency {Context Observation} {body : Behavior Resource Observation}
+    (states : Nat → RuleSelection.State Context Resource)
+    (labels : Nat → Option (RuleSelection.Event Observation))
+    (wf : RuleSelection.WellFormed (states 0)) (run : Run (Step body .live) states labels) :
+    (∀ n, RuleSelection.WellFormed (states n)) ∧ Run (Step body .fixed) states labels
+```
+
+`Replacement.RuleTransfer.allocated_graph` (`formal/Core/RuleTransfer.lean:132`):
+
+```lean
+theorem allocated_graph {Context objects fields} (s : RuleSelection.State Context Resource)
+    (rule : Context → Choice) (old : Placement objects fields) (layout : Layout fields)
+    (next : Placement objects fields) (after : Arena) (kind : Index objects fields → Kind)
+    (valid : Valid s.resource.arena) (allocated : reserve s.resource.arena valid layout = some (next, after))
+    (owned : old.base + (old.layout.capacity + 1) * objects ≤ s.resource.arena.next)
+    (graph : Index objects fields → Value objects fields) (roots : List (Reference objects fields))
+    (types : ∀ index, (graph index).kind = kind index)
+    (represented : Represents old graph s.resource.memory) (rooted : s.resource.roots = roots.map (encode old)) :
+    let result := publish s rule (prepared old next layout after kind s.resource)
+    Valid result.resource.arena ∧ Represents next graph result.resource.memory ∧
+      result.resource.roots = roots.map (encode next) ∧
+      (∀ point, point < s.resource.arena.next → result.resource.memory point = s.resource.memory point) ∧
+      (∀ point, next.base ≤ point → point < next.base + (layout.capacity + 1) * objects →
+        (∀ index, point ≠ cell next index) → result.resource.memory point = 0)
+```
+
+`Replacement.RuleTransfer.retained_graph` (`formal/Core/RuleTransfer.lean:151`):
+
+```lean
+theorem retained_graph {Context objects fields} (s : RuleSelection.State Context Resource)
+    (rule : Context → Choice) (current original : Placement objects fields) (kind : Index objects fields → Kind)
+    (separate : Separated original current) (graph : Index objects fields → Value objects fields)
+    (roots : List (Reference objects fields)) (types : ∀ index, (graph index).kind = kind index)
+    (represented : Represents current graph s.resource.memory) (rooted : s.resource.roots = roots.map (encode current)) :
+    let result := publish s rule (returned current original kind s.resource)
+    Represents original graph result.resource.memory ∧ result.resource.roots = roots.map (encode original) ∧
+      result.resource.arena = s.resource.arena
+```
+
+`Replacement.running_system_guarantees` (`formal/Core/Composition.lean:119`):
+
+```lean
+theorem running_system_guarantees {body : Body} (cert : ScopeCertificate body)
+    (env : Envelope) (evidence : MixedEvidence body env)
+    {s u : State} {trace : List Event} (wf : WellFormed s) (valid : env.invariant s.heap)
+    (run : Execution (CertifiedRunningStep cert env) s trace u) :
+    VersionConsistent body s trace ∧ env.invariant u.heap ∧
+    ∀ sc, Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView cert.regions sc u)
+```
+
+`Replacement.per_scope_refinement` (`formal/Core/Separation.lean:238`):
+
+```lean
+theorem per_scope_refinement {body : Body} (cert : ScopeCertificate body) (sc : Scope)
+    {s u : State} {trace : List Event} (wf : WellFormed s)
+    (run : Execution (SeparatedStep cert) s trace u) :
+    Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView cert.regions sc u)
+```
+
+`Replacement.local_noninterference` (`formal/Core/Separation.lean:56`):
+
+```lean
+theorem local_noninterference (regions : Regions) (sc : Scope) (h k : Heap)
+    (c : Command) (access : Access regions sc c)
+    (same : heapView regions sc h = heapView regions sc k) :
+    (execute c h).2 = (execute c k).2 ∧
+    heapView regions sc (execute c h).1 = heapView regions sc (execute c k).1
+```
+
+`Replacement.switch_linearizability` (`formal/Core/Linearization.lean:106`):
+
+```lean
+theorem switch_linearizability {s u : SwitchMachine} {trace : List SwitchObservation}
+    (run : Execution SwitchStep s trace u) : Execution AtomicStep (atomicView s) trace (atomicView u)
+```
+
+`Replacement.two_version_composition` (`formal/Core/TwoVersion.lean:109`):
+
+```lean
+theorem two_version_composition {body : Body} (scopeCertificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (certificates : LocalCertificates body invariants members)
+    {s u : State} {trace : List Event} (wf : WellFormed s)
+    (initial : allRepresentations members invariants s.heap)
+    (run : Execution (CertifiedRunningStep scopeCertificate (representationEnvelope members invariants)) s trace u) :
+    VersionConsistent body s trace ∧ allRepresentations members invariants u.heap ∧
+    ∀ sc, Execution (IsolatedStep body scopeCertificate.regions sc) (scopeView scopeCertificate.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView scopeCertificate.regions sc u)
+```
+
+</details>
+
+## Earlier F1 supporting detail
+
+The tables and increment validation notes below are retained from the prior
+broader inventory. Their then-current partial-mapping statements are historical;
+the review scope and summary above are the current handoff. No further F1
+lemma inventory is required for this review.
 
 ## F1: one-buffer transfer and finite record ordering
 
