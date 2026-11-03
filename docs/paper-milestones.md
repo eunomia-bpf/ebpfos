@@ -18,13 +18,13 @@ OSDI '27: abstract registration 2026-12-01 22:59 UTC, full paper 2026-12-08 22:5
 
 | # | Milestone | Paper claim | Evidence required | Status |
 |---|---|---|---|---|
-| M1 | Rung 1, the minimal BusyBox kernel: the AOT image boots, every compiled definition runs as eBPF, and outputs match native | "Linux boots running eBPF" | The rung-1 six numbers; TEST function check (B) passing; the KVM run id | Open: rung-1 compile is complete (20,579 of 20,579), but the full AOT image is not built yet |
-| M2 | Rung 1: the verified share reaches the threshold | The size of the verified tier, which carries the safety claim | Six numbers with verified separate from trusted; verifier logs for trusted functions | Open. The operator sets the threshold; the proposal is at least half of running definitions |
-| M3 | Rungs 2 to 4 (network, filesystems, containers) boot with matching outputs | Real subsystems are covered | Per-rung six numbers; checks (A) and (B) per rung | Open: rung-2 compile is complete (28,299 of 28,299) |
-| M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check | Mechanism shown on the startup and full-configuration AOT images (LIVEAOT, AOTDEMO); counts on a complete rung are open |
-| M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching | Open: one baseline pair recorded |
+| M1 | Rung 1, the minimal BusyBox kernel: the AOT image boots, every compiled definition runs as eBPF, and outputs match native | "Linux boots running eBPF" | The rung-1 six numbers; TEST function check (B) passing; the KVM run id | Mostly reached: A and B pass on Native49/AOT51, and numbers are published (baf73e9a40): 21,236 definitions, 21,236 compiled, 21,236 running, 2,042 verified, 0 native. Open: live-replaceable; the runtime path fails |
+| M2 | Rung 1: the verified share reaches the threshold | The size of the verified tier, which carries the safety claim | Six numbers with verified separate from trusted; verifier logs for trusted functions | Open: 9.6% verified on rung 1. The operator sets the threshold; the proposal is at least half of running definitions |
+| M3 | Rungs 2 to 4 (network, filesystems, containers) boot with matching outputs | Real subsystems are covered | Per-rung six numbers; checks (A) and (B) per rung | Open: rung 2 passes A and fails B at early boot (`queued_spin_lock_slowpath`); rung 3 A started; rung 4 not started |
+| M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check | Open: mechanism shown on the startup and full-configuration AOT images (LIVEAOT, AOTDEMO); the AOT51 live-entry check returns -2 before publication |
+| M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching | Open: first rung-1 results in experiments/perf/2026-11-02-rung1, on a shared host without PCID |
 | M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run | Open: the full-configuration AOT link boots, but its bodies are not yet compiled in |
-| M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers | Proofs exist; the mapping is open |
+| M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers | Open: proofs exist; formal/mapping.md covers most of F1, and F2 to F6 are not mapped |
 
 ## Card template
 
