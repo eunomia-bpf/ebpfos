@@ -25,14 +25,16 @@ def configure(source, work, fragments):
 
 
 
-def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
+def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragments=()):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools.aot.build import compile_pass
     from tools.eval.measure import run_step, retire_build_outputs
     sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from tools.eval.whole_image import run as compiler
     inputs, raw, source = (Path(p).resolve() for p in (inputs, raw, source))
-    work, tools = inputs/'build', inputs/'compiler'
+    work = Path(work).resolve() if work is not None else inputs/'build'
+    tools = inputs/'compiler'
+    additional_fragments = fragments
     for path in (inputs, raw, tools):
         path.mkdir(parents=True, exist_ok=True)
     fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
@@ -44,6 +46,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
         fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
     if level == 6:
         fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
+    fragments.extend(Path(path).resolve() for path in additional_fragments)
     # Preserve exact drafts, rather than presenting HEAD as the built source.
     def capture_state(label):
         import time

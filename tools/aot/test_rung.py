@@ -273,8 +273,22 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
     assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
     assert recipe['link']['manifest'] == str(inputs/'export/manifest.json')
+    assert recipe['link']['work'] == str(inputs/'build')
     assert recipe['boot']['native_image'] == str(inputs/'native.bzImage')
     assert recipe['boot']['aot_image'] == str(inputs/'aot.bzImage')
     assert all(Path(path).name == 'functions.tsv' for path in recipe['definitions'])
     assert (inputs/'virtio-block.raw').read_bytes() == (
         b'EBPFOS rung 1 virtio block\n').ljust(1048576, b'\0')
+
+    # A later rung reuses the lane's existing Kbuild tree; the additional
+    # mechanism fragment follows that rung's ordinary configuration.
+    class Configured(Exception):
+        pass
+    def external_configure(source, work, fragments):
+        assert work == tmp_path/'shared-kbuild'
+        assert fragments[-2:] == [rung.ROOT/'configs/aot-network.config', tmp_path/'scope.config']
+        raise Configured
+    monkeypatch.setattr(rung, 'configure', external_configure)
+    with pytest.raises(Configured):
+        rung.rebuild('02-network', inputs, raw, source=tmp_path/'kernel',
+                     work=tmp_path/'shared-kbuild', fragments=[tmp_path/'scope.config'])
