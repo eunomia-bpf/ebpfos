@@ -99,14 +99,19 @@
     "raw": "results/rung4-isolation/full-source",
     "source_command": "results/rung4-isolation/full-source/source-command.json",
     "source_status": "results/rung4-isolation/full-source/compile-04-isolation/0-status.json",
-    "source_pid": 2320041,
-    "extractor_pid": 2320285,
+    "source_pid": 2385854,
     "shared_cache": "/var/tmp/ebpfos-source-cache",
     "build": "/workspaces/IMAGE-inputs/build",
     "scratch": "/var/tmp/IMAGE",
     "export_kernel_command": "results/rung4-isolation/full-source/export-kernel-matched-command.json",
     "export_kernel_fix": "Published singleton fix2145f9d7f, using the qualified frozen-source fixups.c from rung3",
     "A": "pending",
-    "B": "pending"
-  }
+    "B": "pending",
+    "features_command": "results/rung4-isolation/full-source/features-command.json",
+    "features_status": "results/rung4-isolation/full-source/features-status.json",
+    "source_interruption": "results/rung4-isolation/full-source/source-input-interruption.json",
+    "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json"
+  },
+  "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
+  "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md"
 }

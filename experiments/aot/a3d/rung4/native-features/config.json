@@ -1,0 +1,14 @@
+{
+  "owner": "IMAGE",
+  "rung": "04-isolation",
+  "native_inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+  "cache": "/var/tmp/ebpfos-source-cache",
+  "raw": "results/rung4-isolation/full-source",
+  "feature_capture_command": "results/rung4-isolation/full-source/features-command.json",
+  "feature_capture_status": "results/rung4-isolation/full-source/features-status.json",
+  "features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
+  "before": "results/rung4-isolation/full-source/missing-machine-features/assembly.pipeline-bug.json",
+  "after": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
+  "scope": "Matching native KVM input capture and exact failing assembly repair only; full rung A and B pending."
+}

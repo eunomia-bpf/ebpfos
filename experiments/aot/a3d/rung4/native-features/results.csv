@@ -1,0 +1,4 @@
+check,verdict,seconds,raw
+assembly without native feature sidecar,SIGABRT before backend,,results/rung4-isolation/full-source/missing-machine-features/assembly.pipeline-bug.json
+matching Native37 KVM feature capture,pass,76.7269673096016,results/rung4-isolation/full-source/features-status.json
+same assembly IR with matching feature sidecar,pass,0.18272958043962717,results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json
