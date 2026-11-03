@@ -54,3 +54,4 @@ private build cleanup,terminal014/018/019 private outputs; holder scans empty,01
 ownership continuation,all current paths mtime/history and approvedqueue checked,135recent;0olderorphans;060-063 concreteownerhandoffs;no new executionclaim,decisions.csv
 retired transport harnesses,current callers/discovery/history/provenance/process inspection,4cleanoldfiles;240lines;15735bytes removed;production preserved,results/tree-triage-20261103/deadcode-transport
 hostbudget continuation,collectiononly;47Pythonlitdriverignores,230host+57lit=287<=300;289guest deselected;no suitepassclaim,results/tree-triage-20261103/resume/collection.log
+retired production routes,explicit build/pass discovery plus current callers/history and CLI help,3files485lines23723bytes removed;2helpcommandsrc0;no registered testchange/runtimeclaim,results/tree-triage-20261103/deadcode-production

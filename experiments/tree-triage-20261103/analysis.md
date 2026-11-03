@@ -756,3 +756,26 @@ Recent owners' working files remain in place; additional changed/new entries
 since the all-path snapshot are appended to decisions.csv. The checkout remains
 shared and dirty, so a clean final measurement commit is still pending owner
 publication, rather than achieved by discarding drafts.
+
+
+Production-only retired routes were removed in cda5722778, 485 lines and
+23723 bytes: tools/aot/recover_constants.cpp and idioms/pointer_argument_bits.cpp,
+idioms/pointer_register_state.cpp. Each was clean HEAD-equal and older than
+24 hours immediately before deletion; exact ages, mtimes and last commits remain
+in deadcode-production/deleted-inputs.json. TESTCUT d5724826bb deleted their last
+explicit tests, including the build('../aot/recover_constants.cpp') invocation
+and both shared-plugin builds/opt pass selections. Current source, configuration,
+manual commands, process arguments and compiler command catalogs contain no caller.
+
+The two plugins only register exact named pipeline-parsing callbacks, with no
+automatic optimization extension point. The driver discovers explicit commands.json
+sources rather than all C++ plugins; the current idioms catalog exposes only
+build-field-write-table. The whole-image source_key glob reads C/C++/headers for
+source identity, not compilation/loading. Deletion changes that ordinary identity
+without leaving a missing explicit file or changing a selected pipeline. Current
+code-map has no candidate path/name row, so no live map edit is needed. Three
+ops_* modules were retained because their current plan documents contain actual
+clang++ and executable commands; unregistered alone was not treated as dead.
+Independent source/registration review and current compiler/idioms --help commands
+pass. This is reachability and CLI-discovery evidence, not a KVM or runtime pass;
+no test registration changed. Raw: results/tree-triage-20261103/deadcode-production/.
