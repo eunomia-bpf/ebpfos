@@ -51,8 +51,8 @@ def checker():
     return binary
 
 
-def compare(old, new, extensions=None):
-    result = subprocess.run([str(checker())], input=json.dumps(dict(old=old, new=new, extensions=extensions)),
+def compare(old, new, extensions=None, *, binary=None):
+    result = subprocess.run([str(binary or checker())], input=json.dumps(dict(old=old, new=new, extensions=extensions)),
                             capture_output=True, text=True, check=True)
     return json.loads(result.stdout)
 

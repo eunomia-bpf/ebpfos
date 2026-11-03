@@ -7,6 +7,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
+import subprocess
 from pathlib import Path
 
 from runtime.link.pipeline import BackendFailure, PipelineBug, cached_failure, emit, run
@@ -64,6 +65,26 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
+        source_providers, source_symbols = providers, native_symbols
+        original = census/str(index)/'source.bc'
+        if original.is_file():
+            available = json.loads(Path(providers).read_text()) if providers else {}
+            # LLVM's bitcode symbol class W can mean either a function or
+            # data. Remove function definitions with LLVM's own extractor;
+            # discover objects without parsing IR or guessing from names.
+            objects = folder/'source-objects.bc'
+            run(folder, 'source-objects', ['llvm-extract-18', '--delete', '--rfunc=.*',
+                                         original, '-o', objects])
+            symbols = subprocess.check_output(['llvm-nm-18', '--format=just-symbols',
+                                              '--defined-only', str(objects)], text=True)
+            objects.unlink()
+            available.update({name: str(original.resolve()) for name in symbols.splitlines()})
+            if available:
+                source_providers = folder/'providers.json'
+                source_providers.write_text(json.dumps(available)+'\n')
+                if not source_symbols:
+                    source_symbols = folder/'native-symbols.txt'
+                    source_symbols.write_text(''.join(name+'\n' for name in sorted(functions)))
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
         # A supplied source closure changes the compiler input even when the
         # root's retained package succeeded. Reuse its source, then link those
@@ -73,7 +94,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             if source != previous_source:
                 source.unlink(missing_ok=True)
                 source.symlink_to(previous_source)
-            if not refresh_symbols and not providers:
+            if not refresh_symbols and not source_providers:
                 previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                 if load != previous_load:
                     load.unlink(missing_ok=True)
@@ -94,20 +115,20 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             else:
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         try:
-            if not (reusable and not refresh_symbols and not providers):
+            if not (reusable and not refresh_symbols and not source_providers):
                 # Providers read each other's canonical load.bc. Publish a
                 # completed module atomically, including an in-place refresh.
                 next_load = folder/'load.tmp.bc'
                 next_load.unlink(missing_ok=True)
                 command = [compiler,
-                           *(['--imports', providers, native_symbols] if providers else []),
+                           *(['--imports', source_providers, source_symbols] if source_providers else []),
                            *(['--native-entry', functions[name][0]
                               if len(set(functions[name])) == 1 else ''] if name in functions else []),
-                           *(['--refresh-imports'] if reusable and providers else []),
-                           *(['--refresh-symbols'] if reusable and refresh_symbols and not providers else []),
+                           *(['--refresh-imports'] if reusable and source_providers else []),
+                           *(['--refresh-symbols'] if reusable and refresh_symbols and not source_providers else []),
                            source, name, next_load]
                 rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},
-                         success_codes=(0, 3) if reusable and (refresh_symbols or providers) else (0,))
+                         success_codes=(0, 3) if reusable and (refresh_symbols or source_providers) else (0,))
                 if rc == 3:
                     previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                     if load != previous_load:
