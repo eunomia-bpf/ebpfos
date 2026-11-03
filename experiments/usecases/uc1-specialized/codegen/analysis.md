@@ -88,6 +88,20 @@ The BEFORE control reproduces the removed charge: alignment8 with8192 local byte
 
 frame-check-config.json records the rebuilt exporter pair for the pending timing experiment. Both contain the shared calculation; the BEFORE ablation control retains the old minimum16 in that one helper, so its verifier budget matches its intentionally retained realigned JIT frame. AFTER/product uses minimum8. The captured source inputs, configuration and companion backend remain common. The common whole-source reconstruction and five paired workload boots remain pending; these checks establish neither a workload gain nor the largest overhead cause.
 
+## Common-source input recovery
+
+Question: did the interrupted reconstruction lose completed compiler outcomes, and can the same input cohort continue without treating an infrastructure failure as native fallback? At2026-11-03T17:42:56Z the four-worker controller failed with FileNotFoundError for /var/tmp/compiler-source-tz8t305q/0/17720.bc; the extracted scratch directory was absent. The cause of that directory's removal is not established. This is an input/setup failure, not a compiler, verifier or JIT refusal. The completed journal and job metrics were copied under /workspaces/uc1-inputs/codegen/common-before-scratch-loss-* before recovery.
+
+The existing content-cache path in the frozen c7b SDK resumed the same source modules, compiler profile, native proof image and four-worker concurrency. Its stage/pass/plugin recipe, with the recorded native-image context, matches the retained actual command logs. Available memory was20GiB before restart. No compiler/JIT rule, function selection or ordinary path changed. Recovery restored completed cached outcomes, passed the formerly missing unit and continued into later ACPI source. The thirty-minute recovery wait ends with the controller still running, most recently at acpi_read, and no final compilation.json.
+
+| Observation | Result | Evidence under owned inputs |
+| --- | --- | --- |
+| Original controller | input/setup failure; no final manifest | common-resume4-status.json, common-resume4.log |
+| Existing cache recovery | passed prior failure point; still running | common-cache-recovery-status.json, common-cache-recovery.log |
+| Before/after AOT workload result | pending | final common compilation and both exports are still required |
+
+The status names no image coverage, admission or performance result. This recovery establishes continued input preparation, not completion of the whole source cohort or a speedup. No additional disk reclamation is claimed in this step.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.

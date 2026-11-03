@@ -14,3 +14,5 @@ review063-budget-after,pass,verified,local8192 alignment8 admitted and JIT-compi
 review063-execution-before,pass,trusted_kernel,368 return/memory/register/IRQ comparisons; missing-frame rejection; unload unsupported,results/uc1-codegen/review063/before/run
 review063-execution-after,pass,trusted_kernel,368 return/memory/register/IRQ comparisons; missing-frame rejection; unload unsupported,results/uc1-codegen/review063/after/run
 review063-cleanup,complete,own inactive outputs,124653568 allocated bytes reclaimed from14 inactive Kbuild link temporaries; no open FDs,experiments/usecases/uc1-specialized/codegen/cleanup.json
+common-source-scratch-loss,setup failure,input preparation,Missing extracted0/17720.bc and scratch directory; no compiler/verifier/JIT refusal; no final manifest,/workspaces/uc1-inputs/codegen/common-resume4.log
+common-source-cache-recovery,continued; incomplete,same frozen compiler/source/native cohort,Existing content cache restored completed outcomes and passed prior failure point; four workers; final manifest and paired timings pending,/workspaces/uc1-inputs/codegen/common-cache-recovery-status.json
