@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Inventory target-dependent calls in normal x86 Kbuild IR.
 #include "asm_barrier.h"
+#include "../abi/variadic_abi.h"
 #include "../idioms/local_suffix_sets.h"
 #include "../idioms/frame_addresses.h"
 #include "../idioms/native_va_lists.h"
@@ -1209,6 +1210,9 @@ struct Lower : PassInfoMixin<Lower> {
     }
     // Reuse the Native provider footprint proof before retargeting. Its
     // variadic guarantee describes the body, not caller-supplied tail types.
+    // Retained direct variadic bodies use the actual call operands to build
+    // their source va_list. The ordinary verifier still checks every access.
+    unsigned variadicCalls = ebpfos::specializeVariadic(M);
     unsigned unusedNativeTails = ebpfos::native_set::inferNativeMemoryContracts(M,true);
     unsigned nativeVaLists = ebpfos::lowerNativeVaLists(M);
     M.setDataLayout(bpf);
@@ -1225,7 +1229,7 @@ struct Lower : PassInfoMixin<Lower> {
         F.removeFnAttr(name);
     }
     unsigned pushf64BtfId = koperation_data::descriptorId(M, "pushf64");
-    unsigned changed = unusedNativeTails + nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
+    unsigned changed = variadicCalls + unusedNativeTails + nativeVaLists + ebpfos::lowerBufferSuffixSets(M), unmapped = 0;
     if (x86Source) changed += x86_effects::lowerFrameAddresses(M);
     if (x86Source) changed += runtime_constants::lower(M);
     if (x86Source)

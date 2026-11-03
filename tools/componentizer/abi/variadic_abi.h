@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../debug_linkage.h"
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
@@ -45,7 +46,7 @@ inline unsigned specializeVariadic(llvm::Module &module) {
   for (unsigned cursor = 0; cursor < pending.size(); ++cursor) {
     CallInst *call = pending[cursor];
     auto *source = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-    if (!source || source->isDeclaration() || !source->isVarArg() ||
+    if (!source || source->isDeclaration() || source->isInterposable() || !source->isVarArg() ||
         source->getCallingConv() != CallingConv::C ||
         call->getCallingConv() != CallingConv::C || call->isMustTailCall() ||
         call->getFunctionType() != source->getFunctionType() ||
@@ -70,14 +71,14 @@ inline unsigned specializeVariadic(llvm::Module &module) {
     auto *signature = FunctionType::get(source->getReturnType(), types, false);
     Function *&target = instances[{source, signature}];
     if (!target) {
-      target = Function::Create(signature, GlobalValue::PrivateLinkage,
+      target = Function::Create(signature, GlobalValue::InternalLinkage,
           source->getName() + ".ebpfos.va." + Twine(count++), &module);
       ValueToValueMapTy values;
       for (Argument &arg : source->args()) values[&arg] = target->getArg(arg.getArgNo());
       SmallVector<ReturnInst *, 8> returns;
       CloneFunctionInto(target, source, values,
                         CloneFunctionChangeType::LocalChangesOnly, returns);
-      target->setLinkage(GlobalValue::PrivateLinkage);
+      target->setLinkage(GlobalValue::InternalLinkage);
       target->setDSOLocal(true);
       target->setSection("");
       auto &context = module.getContext();
@@ -87,16 +88,15 @@ inline unsigned specializeVariadic(llvm::Module &module) {
       unsigned gp = std::min(fixed, 6U);
       unsigned registerArgs = std::min(unsigned(types.size()) - fixed, 6U - gp);
       unsigned stackArgs = unsigned(types.size()) - fixed - registerArgs;
-      // Zero complete words before narrower stores; legal promoted int reads
-      // use only their low four bytes. Pointer values remain pointer stores.
+      // Initialize only the actual operand bytes. Missing operands and the
+      // padding above promoted int values supply no initialized tail storage.
+      // Pointer values remain pointer stores.
       auto *registerType = ArrayType::get(i64, 6);
       AllocaInst *registers = entry.CreateAlloca(registerType, nullptr, "va.registers");
       registers->setAlignment(Align(8));
-      entry.CreateStore(Constant::getNullValue(registerType), registers);
       auto *stackType = ArrayType::get(i64, std::max(stackArgs, 1U));
       AllocaInst *stack = entry.CreateAlloca(stackType, nullptr, "va.stack");
       stack->setAlignment(Align(8));
-      entry.CreateStore(Constant::getNullValue(stackType), stack);
       for (unsigned i = 0; i < types.size() - fixed; ++i) {
         Value *slot = i < registerArgs ?
           entry.CreateConstInBoundsGEP2_32(registerType, registers, 0, gp + i) :
@@ -142,14 +142,30 @@ inline unsigned specializeVariadic(llvm::Module &module) {
           }
           description.push_back(type);
         }
-        scope->replaceType(debug.createSubroutineType(debug.getOrCreateTypeArray(description)));
-        for (unsigned i = fixed; i < types.size(); ++i)
-          debug.insertDbgValueIntrinsic(target->getArg(i),
-            debug.createParameterVariable(scope, "vararg" + std::to_string(i - fixed),
-              i + 1, scope->getFile(), scope->getLine(), cast<DIType>(description[i + 1]), true),
+        auto *revised = DISubprogram::getDistinct(context, scope->getScope(),
+            scope->getName(), target->getName(), scope->getFile(), scope->getLine(),
+            debug.createSubroutineType(debug.getOrCreateTypeArray(description)),
+            scope->getScopeLine(), scope->getContainingType(), scope->getVirtualIndex(),
+            scope->getThisAdjustment(), scope->getFlags(),
+            scope->getSPFlags() | DISubprogram::SPFlagLocalToUnit, scope->getUnit(),
+            scope->getTemplateParams(), scope->getDeclaration(), nullptr,
+            scope->getThrownTypes(), scope->getAnnotations(), scope->getTargetFuncName());
+        rebaseDebugSubprogram(*target, revised);
+        scope = revised;
+        SmallVector<Metadata *, 16> retained;
+        for (DINode *node : scope->getRetainedNodes()) retained.push_back(node);
+        for (unsigned i = fixed; i < types.size(); ++i) {
+          auto name = "vararg" + std::to_string(i - fixed);
+          target->getArg(i)->setName(name);
+          auto *variable = debug.createParameterVariable(scope, name,
+              i + 1, scope->getFile(), scope->getLine(), cast<DIType>(description[i + 1]));
+          retained.push_back(variable);
+          debug.insertDbgValueIntrinsic(target->getArg(i), variable,
             debug.createExpression(), DILocation::get(context, 0, 0, scope),
             &*target->getEntryBlock().getFirstInsertionPt());
+        }
         debug.finalize();
+        scope->replaceRetainedNodes(MDTuple::get(context, retained));
       }
       collect(*target);
       errs() << "variadic_specialization\t" << source->getName() << '\t'

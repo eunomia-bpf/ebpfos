@@ -534,7 +534,8 @@ int main(int argc, char **argv) {
           if (auto *call = dyn_cast<CallBase>(&instruction))
             if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
               if (!callee->isDeclaration() && !callee->isIntrinsic() &&
-                  (DirectCallClosure || callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
+                  (DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
+                   callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
                    (!NativeSymbols.empty() && !nativeSymbols.count(callee->getName().str()))) &&
                   seen.insert(callee).second)
                 bodies.push_back(callee);
@@ -543,7 +544,10 @@ int main(int argc, char **argv) {
     for (Function *body : bodies) {
       auto *cloned = cast<Function>(references.materialize(body));
       mapping[body] = cloned;
-      if (body != &root) cloned->setLinkage(body->getLinkage());
+      // A retained variadic body supplies specialization, not another exported
+      // entry. Address uses and unsupported calls still bind the original symbol.
+      if (body != &root) cloned->setLinkage(body->isVarArg() && body->hasExactDefinition() ?
+          GlobalValue::AvailableExternallyLinkage : body->getLinkage());
       // CloneFunctionInto supplies each definition's scope; References supplies
       // declaration scopes only for callable references outside this closure.
       cloned->setSubprogram(nullptr);

@@ -25,23 +25,31 @@ def test_native_varargs_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(label, argv, *, expected_failure=False):
+    def run(label, argv):
         result = subprocess.run(list(map(str, argv)), capture_output=True)
         commands.append(dict(label=label, argv=list(map(str, argv)), rc=result.returncode))
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        if expected_failure:
-            assert result.returncode and b'variadic' in result.stderr
-        else:
-            result.check_returncode()
+        result.check_returncode()
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_varargs_fixture.c', '-o', work / 'source.bc'])
+    units = build('whole_kernel/batch_units.cpp')
+    run('extract', [units, '--input', work/'source.bc', '--out', work/'extracted',
+                    '--select-function=native_varargs'])
+    with (work/'extracted/functions-0.tsv').open() as stream:
+        row, = csv.DictReader(stream, delimiter='\t')
+    unit = work/'extracted'/(row['id']+'.bc')
+    # Extraction omits the unrelated license global; retain the fixture's
+    # original declaration in a separate, ordinary LLVM input.
+    (work/'license.c').write_text('char native_varargs_license[] __attribute__((section("license")))="GPL";\n')
+    run('license', [*flags, '-emit-llvm', '-c', work/'license.c', '-o', work/'license.bc'])
+    run('link-source', ['llvm-link-18', unit, work/'license.bc', '-o', work/'selected.bc'])
     plugin = build('plan/x86_ir_pass.cpp', plugin=True)
     run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
-        '-passes=p-x86-lower,default<O2>,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
+        '-passes=p-x86-lower,default<O2>,verify', work / 'selected.bc', '-o', work / 'lowered.bc'])
     if args.before:
-        run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], expected_failure=True)
+        run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'lowered.bc', '-o', work / 'program.o'])
     frame_file = work / 'frames.tsv'
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name, size in frames(work / 'program.o').items()))
@@ -57,3 +65,5 @@ def test_native_varargs_guest(guest_arguments):
     assert gzip.decompress((raw / 'rc.gz').read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((raw / 'results.csv.gz').read_bytes()).decode())))
     assert len(rows) == 1 and rows[0]['comparisons'] == '4096' and rows[0]['errors'] == '0'
+    assert rows[0]['tier'] == '0'  # Actual normal verification, before any trusted retry.
+    assert b'BTF loading error' not in gzip.decompress((raw/'stderr.gz').read_bytes())

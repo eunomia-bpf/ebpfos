@@ -210,3 +210,33 @@ word data_root(word n) { return data_alias[n & 1]; }
             projected.append(unit.read_bytes())
         assert projected[0] == projected[1], 'promoted root depends on lazy input'
         print('promoted_scalar ABI PASS', flush=True)
+
+        # Direct variadic bodies survive extraction for the existing SysV
+        # specializer. Ordinary outside callees remain declarations.
+        variadic = work/'variadic.c'
+        variadic.write_text("""#include <stdarg.h>
+extern unsigned long outside(unsigned long);
+__attribute__((noinline)) unsigned long gather(unsigned n, ...) {
+ va_list ap; va_start(ap,n); unsigned long v=va_arg(ap,unsigned long);
+ va_end(ap); return v+n;
+}
+__attribute__((weak,noinline)) unsigned long weak_gather(unsigned n,...) {return n;}
+unsigned long variadic_root(unsigned long x) {return gather(1,x)+outside(x)+weak_gather(1,x);}
+""")
+        subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',variadic,
+                        '-o',work/'variadic.bc'],check=True)
+        products=[]
+        for lazy in (False,True):
+            dest=work/('variadic-'+str(lazy))
+            subprocess.run([tool,'--input',work/'variadic.bc','--out',dest,
+                '--select-function=variadic_root','--lazy-input='+str(lazy).lower()],
+                capture_output=True,check=True)
+            unit,=dest.glob('*.bc')
+            ir=subprocess.check_output(['llvm-dis-18',unit,'-o','-'],text=True)
+            assert re.search(r'define available_externally.*@gather',ir),ir
+            assert re.search(r'declare.*@outside',ir),ir
+            assert re.search(r'declare.*@weak_gather',ir),ir
+            subprocess.run(['opt-18','-passes=verify',unit,'-disable-output'],check=True)
+            products.append(unit.read_bytes())
+        assert products[0]==products[1],'variadic closure depends on lazy input'
+        print('variadic source closure PASS',flush=True)

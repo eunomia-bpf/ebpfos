@@ -1,0 +1,49 @@
+{
+  "observed_utc": "2026-11-03T11:50:07.985085+00:00",
+  "population": "Focused existing fixture; canonical 2638-root class replay remains running",
+  "source_base": {
+    "root_head": "b57832db7f0ec0c68e31843e0528c4bf5b42c2a9",
+    "paths": [
+      "tools/componentizer/whole_kernel/batch_units.cpp",
+      "tools/componentizer/plan/x86_ir_pass.cpp"
+    ],
+    "foreign_drafts_excluded": true
+  },
+  "source_IR": "/workspaces/vabi-inputs/daily-2026-11-03/linked-ir.bc",
+  "source_type_image": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "kernel": "/workspaces/vabi-inputs/daily-2026-11-03/after.bzImage",
+  "selection": "/workspaces/vabi-inputs/variadic-2026-11-03/selection.json",
+  "class_controller": "/workspaces/vabi-inputs/variadic-2026-11-03/run-class.py",
+  "class_replay": "/workspaces/vabi-inputs/variadic-2026-11-03/replay-class.py",
+  "raw": "results/vabi-variadic-2026-11-03",
+  "class_count": 2638,
+  "full_class_result_pending": true,
+  "whole_image_measurement_run": false,
+  "focused_results": [
+    {
+      "population": "focused existing variadic fixture",
+      "arm": "before",
+      "roots": 1,
+      "verified": 0,
+      "trusted": 1,
+      "execution_inputs": 4096,
+      "fields_per_input": 5,
+      "errors": 0,
+      "jit_bytes": 1934,
+      "receipt": "results/vabi-variadic-2026-11-03/baseline-control/native-varargs"
+    },
+    {
+      "population": "focused existing variadic fixture",
+      "arm": "after",
+      "roots": 1,
+      "verified": 1,
+      "trusted": 0,
+      "execution_inputs": 4096,
+      "fields_per_input": 5,
+      "errors": 0,
+      "jit_bytes": 1205,
+      "receipt": "results/vabi-variadic-2026-11-03/controls-final/native-varargs"
+    }
+  ],
+  "cleanup_file_bytes_reclaimed": 1219608576
+}
