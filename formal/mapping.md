@@ -1,13 +1,15 @@
 # Formal theorem-to-implementation mapping (M7)
 
 Mapped so far: F1 finite transfers, byte/word foundations, running-byte
-histories, local composition and certified byte guarantees. This is partial
-mapping, not closure of M7.
+histories, local composition, certified byte guarantees and scope/resource
+foundations with live admission. This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
 `Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
 `Core/WordPacking.lean`, `Core/WordRunning.lean`, `Core/EvolvingBytes.lean`,
-`Core/Composition.lean` and `Core/TwoVersion.lean`. The first eight theorems in
+`Core/Composition.lean`, `Core/TwoVersion.lean`, `Core/Soundness.lean`,
+`Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
+`Core/System.lean`. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
 remain for F2. Other modules still need declaration-by-declaration mapping.
 No proof or design is changed.
@@ -18,8 +20,8 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  Scope/resource foundations, admission and the remaining joined-system
-  extensions still need sections before moving to F2.
+  The remaining joined-system, object and controller extensions still need
+  sections before moving to F2.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
 - F4: paper statements and positioning; references to proved declarations,
@@ -1156,3 +1158,304 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
 Existing KVM paths identify counterpart tests; no new guest result or
 whole-system/milestone completion is claimed by this increment.
+
+## F1: soundness, scope/resource projection and live admission
+
+This section inventories every theorem in `Core/Soundness.lean`,
+`Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
+`Core/System.lean`, all in namespace `Replacement`. This includes the
+`[simp]` declarations `put_same`, `put_other` and `select_put`.
+
+Core soundness derives stability/residency and fixed-configuration traces from
+admitted transitions. Scope refinement additionally needs a static classification
+of every address and each admitted body's complete access footprint. A shared
+address remains visible to every scope, so a foreign shared write projects to
+an explicit environment write. Neither selecting code for a cgroup nor checking
+memory safety alone establishes this scope-memory premise. `IsolatedStep`,
+projected thread maps and visible heaps are reference-model data, not new
+runtime isolation mechanisms or call-path tables.
+
+Resource composition generalizes own/peer preservation to arbitrary resources;
+scalar shared memory is one implemented counterpart. Live admission grows the
+family only after establishing the proposed version's invariant on current data
+and its full local obligations. The coupled System additionally requires one
+binding store shared with a scoped dependency registry; existing dependency
+planning and expected entry-target comparisons are partial counterparts only.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| put_same | Updating a functional map at a key returns its new value at that key. | `Replacement.put_same`; `formal/Core/Soundness.lean:5` | none; functional-map reduction | none | SA6: proof-only map algebra, not an executing mutation API. |
+| put_other | Updating a functional map leaves every distinct key unchanged. | `Replacement.put_other`; `formal/Core/Soundness.lean:8` | none; functional-map reduction | none | SA6: proof-only map algebra; no replacement runtime map is introduced. |
+| patch_frame | A finite binding patch leaves any untouched key unchanged. | `Replacement.patch_frame`; `formal/Core/Soundness.lean:11` | `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules (host C extraction control) | SA1: concrete physical writes and aliases must be completely represented by logical patch keys. |
+| scope_isolation | A scoped patch cannot change a key belonging to a different scope. | `Replacement.scope_isolation`; `formal/Core/Soundness.lean:25` | `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`, and `:420`, `rule_targets_overlap`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules (host C extraction control); runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) | SA1, SA2: cgroup overlap/selection checks are concrete counterparts; arbitrary logical/physical scope correspondence is not proved. |
+| preservation | An admissible step preserves provider residency and active-operation binding stability from initial well-formedness. | `Replacement.preservation`; `formal/Core/Soundness.lean:32` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here); runtime/tests/object_factory_check.c (existing guest controller, not rerun here) | SA1: complete footprints, resident providers and every native in-flight/escaped reference remain instance obligations. |
+| fixed_step | An admissible step from a well-formed state is also a step using each operation's captured configuration. | `Replacement.fixed_step`; `formal/Core/Soundness.lean:77` | `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) | SA1: native boundaries, nested calls and deferred work must match the modeled operation footprint. |
+| live_step | Every admissible step is a step of the unconstrained live machine. | `Replacement.live_step`; `formal/Core/Soundness.lean:89` | none; inclusion of model transition relations | none | SA6: forgetting proof premises has no separate native implementation to exercise. |
+| execution_preservation | Every finite admitted execution preserves initial well-formedness. | `Replacement.execution_preservation`; `formal/Core/Soundness.lean:100` | `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) | SA1: finite checks do not supply a complete native-state/history relation. |
+| core_simulation | A finite admitted execution from a well-formed state has a fixed-configuration execution with the same states and trace. | `Replacement.core_simulation`; `formal/Core/Soundness.lean:106` | `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`, and `:420`, `rule_targets_overlap` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) | SA1: the simulation is derived inside the calculus; source/compiler/JIT/native event correspondence remains open. |
+| core_soundness | Every finite admitted execution from a well-formed state is version-consistent with an equal observable trace. | `Replacement.core_soundness`; `formal/Core/Soundness.lean:113` | `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`, and `:420`, `rule_targets_overlap` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) | SA1: concrete selection/publication mechanisms do not alone certify every native execution as AdmissibleStep. |
+| execution_weaken | Pointwise inclusion of step relations lifts any finite execution to the weaker relation. | `Replacement.execution_weaken`; `formal/Core/Soundness.lean:118` | none; generic trace induction | none | SA6: a surrogate event interpreter would test another model, not production behavior. |
+| static_soundness | An initially well-formed execution carrying StaticConditions and CheckedStep facts is version-consistent. | `Replacement.static_soundness`; `formal/Core/Soundness.lean:125` | `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | tools/componentizer/effects/test_field_authority_consumer.cpp (existing consumer controls); runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) | SA1, SA2: source authority and load success are partial facts, not generic StaticConditions or complete native admission evidence. |
+| infinite_soundness | An initially well-formed infinite admissible stream is fixed-configuration consistent at every step. | `Replacement.infinite_soundness`; `formal/Core/Soundness.lean:130` | none for a complete infinite native bridge; cold counterpart: `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | none | SA1, SA6: the checked result is infinite model safety, without a native scheduling/termination theorem. |
+| write_confinement | Every modeled source write has the original provider/entry/address authority carried by StaticConditions. | `Replacement.write_confinement`; `formal/Core/Soundness.lean:143` | `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority` | tools/componentizer/effects/test_field_authority_consumer.cpp (existing source/BTF controls) | SA2: source function identity and native addresses need a bridge; current type-authority policy is not automatically exact per-scope byte authority. |
+| active_code_resident | Every provider captured on an active operation's declared entry remains resident under well-formedness. | `Replacement.active_code_resident`; `formal/Core/Soundness.lean:152` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work`; `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, `:648`, `ebpfos_operations_resolve`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (existing guest controller, not rerun here); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) | SA1: native reference closure, including queued work and retained checkpoints, must cover the model snapshot. |
+| object_binding_step | Every admissible step leaves each extant object-scope binding unchanged. | `Replacement.object_binding_step`; `formal/Core/Soundness.lean:159` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, `:648`, `ebpfos_operations_resolve`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (existing guest controller, not rerun here) | SA4: this is the creation-pinned core fragment; births/deaths, reuse and newer rule-cache policies need their own model correspondence. |
+| object_binding_execution | A finite admissible core history preserves every extant object-scope binding. | `Replacement.object_binding_execution`; `formal/Core/Soundness.lean:173` | `kernel/kernel/ebpfos/operations.c:617`, `ebpfos_operations_reserve`, `:648`, `ebpfos_operations_resolve`, and `:669`, `operations_owner_rcu` | runtime/tests/object_factory_check.c (existing guest controller, not rerun here) | SA4: the object lifetime model and caller synchronization must justify the fixed logical object identity. |
+| execute_projection | An access-certified command commutes with visible-heap projection and returns the same result. | `Replacement.execute_projection`; `formal/Core/Separation.lean:36` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority` (memory-effect counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (finite retained/private record only) | SA2: general Regions/Visible and command Access must be established statically for actual addresses. |
+| local_noninterference | Equal visible heaps yield equal command results and visible post-heaps for an access-certified own command. | `Replacement.local_noninterference`; `formal/Core/Separation.lean:56` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority` (partial) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples | SA2: field-memory checks do not provide the complete per-scope visibility certificate; shared effects remain observable. |
+| select_put | Projecting operations by scope commutes with updating one thread-map entry. | `Replacement.select_put`; `formal/Core/Separation.lean:121` | none; ghost thread-map projection | none | SA6: no native thread-map update wrapper is implemented or required. |
+| scopeThreads_put | Updating then scope-projecting a thread map equals updating its projected operation entry. | `Replacement.scopeThreads_put`; `formal/Core/Separation.lean:128` | none; ghost scopeThreads map algebra | none | SA6: this is a derived proof helper over operation histories. |
+| put_current | Writing a functional-map key's current value leaves the entire map unchanged. | `Replacement.put_current`; `formal/Core/Separation.lean:133` | none; extensional functional-map identity | none | SA6: testing a replacement map implementation would not exercise an eBPFOS mechanism. |
+| invisible_write | A write to an invisible private address leaves the chosen scope's visible heap unchanged. | `Replacement.invisible_write`; `formal/Core/Separation.lean:138` | `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority`; ordinary private setter source: `formal/Instances/Examples/field_readers.c:11`, `field_set_private32` | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples | SA2: the native field must actually be invisible in the chosen scope's declared Regions; its name/type alone does not prove that. |
+| scope_step | An admitted step projects to an own fixed-view action, a declared shared write or a scope stutter, using initial well-formedness and scope admission. | `Replacement.scope_step`; `formal/Core/Separation.lean:148` | `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`, and `:420`, `rule_targets_overlap`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch`; `tools/componentizer/effects/field_authority.h:21`, `originalFieldAuthority`; `kernel/kernel/bpf/verifier.c:7016`, `check_component_field_authority` | runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules (host C extraction control); runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here); tests/test_byte_words.py::test_byte_word_effects_and_counterexamples | SA1, SA2: all native events and shared/private footprints must match the chosen projection; no whole-system observation is erased by an implementation shortcut. |
+| per_scope_refinement | An initially well-formed separated history projects to an isolated-scope execution with exactly its scope-filtered trace. | `Replacement.per_scope_refinement`; `formal/Core/Separation.lean:238` | `kernel/kernel/ebpfos/kernel_rule.c:115`, `ebpfos_rule_resolve`, and `:420`, `rule_targets_overlap`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here); runtime/tests/test_state_contract_kvm.py::test_shared_state_contracts (existing KVM test, not rerun here) | SA1, SA2: IsolatedStep is a mathematical reference system, not a new isolation boundary; shared writes remain its declared environment steps. |
+| resource_step_preserves | One live provider action preserves every live resource invariant given own/peer certificates and initially accepted state. | `Replacement.resource_step_preserves`; `formal/Core/Resources.lean:26` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families` (scalar-memory interpretation) | runtime/tests/test_state_contract.py::test_derived_state_admission | SA3: arbitrary storage/message resources and all actual behaviors still require their own sound certificates. |
+| resource_composition | Any finite admitted resource history preserves every live provider's representation invariant. | `Replacement.resource_composition`; `formal/Core/Resources.lean:39` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families` (scalar-memory interpretation) | runtime/tests/test_state_contract.py::test_derived_state_admission | SA3: actual resource observations and all provider effects must refine the ResourceSystem relation; scalar tests are one interpretation. |
+| memory_resource_certificates | Local direct-memory own/peer certificates construct the corresponding ResourceLocalCertificates. | `Replacement.memory_resource_certificates`; `formal/Core/Resources.lean:55` | `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate` (restricted counterparts) | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_byte_words.py::test_byte_word_effects_and_counterexamples | SA3: this is a model interpretation; arbitrary LocalCertificates are not exported by a successful load or range check. |
+| admission_actual_step | Every admission-machine transition projects to an actual admissible core step; adding a member projects to load. | `Replacement.admission_actual_step`; `formal/Core/Admission.lean:34` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families` | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_component_entries_kvm.py::test_component_entry_programs (existing KVM test, not rerun here) | SA5: real load, semantic admission and publication are distinct phases; loader success alone is not the full admission certificate. |
+| admission_preservation | Execution and new-member admission preserve the current family's well-formedness, scope membership, representations and full local certificates. | `Replacement.admission_preservation`; `formal/Core/Admission.lean:41` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | runtime/tests/test_state_contract.py::test_derived_state_admission | SA2, SA5: initial current-data acceptance, complete own/peer effects and native state correspondence remain explicit. |
+| admission_composition | Finite histories with growing admitted membership retain well-formedness, fixed-operation traces and every scope's isolated trace. | `Replacement.admission_composition`; `formal/Core/Admission.lean:59` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families`; `kernel/kernel/ebpfos/function_entries.c:196`, `entry_ownership`, and `:285`, `entry_switch` | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM test, not rerun here) (separate counterparts) | SA1, SA5: future versions need their invariant only at admission, but one concrete history must discharge the full load/admit/publication relation. |
+| infinite_admission_composition | An unbounded growing-family stream preserves current admitted invariants, fixed-operation consistency and every scope projection at each position. | `Replacement.infinite_admission_composition`; `formal/Core/Admission.lean:88` | none for a full infinite native admission bridge; finite mechanisms: `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `runtime/link/state_contract.c:44`, `rt_state_compatible`, and `:65`, `rt_state_admit_peer`; `runtime/link/state_admission.c:5`, `rt_state_families` | none | SA5, SA6: no initial invariant is required for future unadmitted versions; infinite native correspondence and liveness are not inferred. |
+| system_simulation | A jointly well-formed thread/registry history has the same fixed-operation trace and preserves both machine and registry well-formedness. | `Replacement.system_simulation`; `formal/Core/System.lean:31` | `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (partial counterparts) | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) (entry expected-target checks only) | SA7: current planner/expected-target checks do not implement the whole scoped dependency-lease registry or its shared-state simulation. |
+| system_soundness | Every jointly well-formed coupled thread/dependency execution is version-consistent. | `Replacement.system_soundness`; `formal/Core/System.lean:51` | `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (partial counterparts) | none for the full coupled native registry theorem; counterpart: runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM test, not rerun here) | SA1, SA7: dependency-wide captured-resolution, active leases and ordered withdrawal still need an implementation bridge. |
+
+### Gaps for soundness, scopes, resources and admission
+
+- **SA1: concrete admission/history.** Logical patch keys, complete operation
+  footprints, resident providers and actual native events require a common
+  source/runtime relation. Entry locking, expected-target comparisons, frame
+  scans and code references are concrete mechanisms, not that complete proof.
+  Address aliases and every escaped/queued reference must be accounted for.
+  The core preserves original interleaving; it does not serialize all memory
+  steps or make weak-memory/source/compiler/JIT facts follow automatically.
+- **SA2: static visibility and authority.** Regions classifies addresses as
+  private to a scope or declared shared. Scope selection, a BTF pointer type
+  and even source field authority do not alone prove this classification or
+  every read/write footprint. Current verifier type-authority fallback is
+  broader than an exact field permission. Concrete supported source effects
+  need an appropriate original authority/address/visibility interpretation.
+  Scope trace projection intentionally retains only that scope's labels;
+  shared writes remain explicit environment transitions. Timing, termination
+  and scheduler channels are not established by these observations.
+- **SA3: resources.** The finite scalar checker is one memory-invariant
+  counterpart. Durable storage, messages, queue ownership and their observations
+  need separate sound behavior/certificate interfaces. A memory test cannot be
+  treated as execution of an arbitrary ResourceSystem or a distributed protocol.
+- **SA4: object policy.** The core fixes bindings of extant logical objects.
+  `ebpfos_operations_reserve/resolve` captures selection and retains the resolved
+  map, released by final-owner RCU cleanup. Concrete caller publication locking,
+  every allocation/free path, reference transfer and identity reuse still need
+  correspondence. New object lifetimes and newer inherited-rule/cache policies
+  have separate extensions; they are not silently identified with this core.
+- **SA5: live admission.** Resident loading, semantic contract admission and
+  publishing a binding are distinct concrete phases. Full own/peer preservation
+  and identity/independence obligations, scope membership and the current new
+  invariant remain required; scalar interval admission covers only its stated
+  part. Existing original-state implication does not read/scan live data or
+  assume a future version's invariant held before its admission. Native loader
+  bookkeeping outside the modeled program heap needs a separate frame/projection.
+- **SA6: mathematical helpers and infinity.** Functional-map algebra, ghost
+  thread/heap projection, relation inclusion and infinite native/history bridges
+  have no separate runtime helper to test. Adding a model interpreter, observer
+  or mock region map would not exercise an existing implementation or close the
+  missing general bridge in fewer than 80 lines. Existing concrete counterparts
+  are named where applicable. Infinite results are conditional model safety,
+  not native fairness, scheduling, termination or wall-clock bounds.
+- **SA7: coupled registry.** `ComponentPlan::loadOrder/read` constructs static
+  dependency plans; `bpf_entry_link_update` privately prepares and checks expected
+  entries/tables at publication. This does not establish that every captured
+  callee/type dependency remains coherent or implement the model's complete
+  active/unloading scoped lease registry and dependent-before-provider removal.
+  Full System simulation therefore remains open; a new runtime identity gate
+  or controller is not added to substitute for that missing implementation.
+
+### Exact foundation declarations
+
+All signatures below are in namespace `Replacement`; attributes and premises
+are retained and proof bodies alone are omitted. The theorem inventory handles
+annotated declarations as well as bare `theorem` lines.
+
+`formal/Core/Soundness.lean`:
+
+```lean
+@[simp] theorem put_same {α β : Type} [DecidableEq α] (f : α → β) (k : α) (v : β) :
+    put f k v k = v
+
+@[simp] theorem put_other {α β : Type} [DecidableEq α] (f : α → β)
+    (k a : α) (v : β) (h : a ≠ k) : put f k v a = f a
+
+theorem patch_frame (patch : Patch) (b : Bindings) (k : Key)
+    (untouched : ¬ touches patch k) : applyPatch patch b k = b k
+
+theorem scope_isolation (tx : Transaction) (b : Bindings) (k : Key)
+    (hs : Scoped tx) (different : k.scope ≠ tx.scope) :
+    applyPatch tx.writes b k = b k
+
+theorem preservation {body : Body} {s u : State} {a : Option Event}
+    (wf : WellFormed s) (step : AdmissibleStep body s a u) : WellFormed u
+
+theorem fixed_step {body : Body} {s u : State} {a : Option Event}
+    (wf : WellFormed s) (step : AdmissibleStep body s a u) : Step body .fixed s a u
+
+theorem live_step {body : Body} {s u : State} {a : Option Event}
+    (step : AdmissibleStep body s a u) : Step body .live s a u
+
+theorem execution_preservation {body : Body} {s u : State} {tr : List Event}
+    (wf : WellFormed s) (run : Execution (AdmissibleStep body) s tr u) : WellFormed u
+
+theorem core_simulation {body : Body} {s u : State} {tr : List Event}
+    (wf : WellFormed s) (run : Execution (AdmissibleStep body) s tr u) :
+    Execution (Step body .fixed) s tr u
+
+theorem core_soundness {body : Body} {s u : State} {tr : List Event}
+    (wf : WellFormed s) (run : Execution (AdmissibleStep body) s tr u) :
+    VersionConsistent body s tr
+
+theorem execution_weaken {S E : Type} {r q : S → Option E → S → Prop}
+    (weaken : ∀ s a u, r s a u → q s a u) {s u tr}
+    (run : Execution r s tr u) : Execution q s tr u
+
+theorem static_soundness {body : Body} (checks : StaticConditions body)
+    {s u : State} {tr : List Event} (wf : WellFormed s)
+    (run : Execution (CheckedStep checks) s tr u) : VersionConsistent body s tr
+
+theorem infinite_soundness {body : Body} {states : Nat → State}
+    {labels : Nat → Option Event} (wf : WellFormed (states 0))
+    (run : Run (AdmissibleStep body) states labels) :
+    InfiniteVersionConsistent body states labels
+
+theorem write_confinement {body : Body} (checks : StaticConditions body)
+    {p e l a v r n} (run : body p e l (.write a v) r n) : checks.owns p e a
+
+theorem active_code_resident {s : State} (wf : WellFormed s)
+    {t o e p} (active : s.threads t = some o) (declared : e ∈ o.entries)
+    (snapshot : o.snapshot ⟨o.scope, e⟩ = some p) : s.resident p
+
+theorem object_binding_step {body : Body} {s u : State} {a : Option Event}
+    (step : AdmissibleStep body s a u) (id e : Nat) :
+    u.bindings ⟨.object id, e⟩ = s.bindings ⟨.object id, e⟩
+
+theorem object_binding_execution {body : Body} {s u : State} {tr : List Event}
+    (run : Execution (AdmissibleStep body) s tr u) (id e : Nat) :
+    u.bindings ⟨.object id, e⟩ = s.bindings ⟨.object id, e⟩
+```
+
+`formal/Core/Separation.lean`:
+
+```lean
+theorem execute_projection (regions : Regions) (sc : Scope) (h : Heap)
+    (c : Command) (access : Access regions sc c) :
+    heapView regions sc (execute c h).1 = (execute c (heapView regions sc h)).1 ∧
+    (execute c h).2 = (execute c (heapView regions sc h)).2
+
+theorem local_noninterference (regions : Regions) (sc : Scope) (h k : Heap)
+    (c : Command) (access : Access regions sc c)
+    (same : heapView regions sc h = heapView regions sc k) :
+    (execute c h).2 = (execute c k).2 ∧
+    heapView regions sc (execute c h).1 = heapView regions sc (execute c k).1
+
+@[simp] theorem select_put (sc : Scope) (threads : ThreadId → Option Operation)
+    (t : ThreadId) (value : Option Operation) :
+    (fun j => selectOperation sc (put threads t value j)) =
+      put (fun j => selectOperation sc (threads j)) t (selectOperation sc value)
+
+theorem scopeThreads_put (sc : Scope) (threads : ThreadId → Option Operation)
+    (t : ThreadId) (value : Option Operation) :
+    scopeThreads sc (put threads t value) = put (scopeThreads sc threads) t (selectOperation sc value)
+
+theorem put_current {A B : Type} [DecidableEq A] (f : A → B) (a : A) (v : B)
+    (same : f a = v) : put f a v = f
+
+theorem invisible_write (regions : Regions) (sc : Scope) (h : Heap) (a v : Nat)
+    (invisible : ¬ Visible regions sc a) :
+    heapView regions sc (put h a v) = heapView regions sc h
+
+theorem scope_step {body : Body} (cert : ScopeCertificate body) (sc : Scope)
+    {s u : State} {a : Option Event} (wf : WellFormed s)
+    (admitted : ScopeAdmitted cert s) (step : AdmissibleStep body s a u) :
+    IsolatedStep body cert.regions sc (scopeView cert.regions sc s) (scopeLabel sc a)
+      (scopeView cert.regions sc u)
+
+theorem per_scope_refinement {body : Body} (cert : ScopeCertificate body) (sc : Scope)
+    {s u : State} {trace : List Event} (wf : WellFormed s)
+    (run : Execution (SeparatedStep cert) s trace u) :
+    Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView cert.regions sc u)
+```
+
+`formal/Core/Resources.lean`:
+
+```lean
+theorem resource_step_preserves {Resource Observation : Type}
+    (system : ResourceSystem Resource Observation) (certificates : ResourceLocalCertificates system)
+    {s u : Resource} {event : Option Observation} (initial : ResourceAccepted system s)
+    (step : ResourceStep system s event u) : ResourceAccepted system u
+
+theorem resource_composition {Resource Observation : Type}
+    (system : ResourceSystem Resource Observation) (certificates : ResourceLocalCertificates system)
+    {s u : Resource} {trace : List Observation} (initial : ResourceAccepted system s)
+    (run : Execution (ResourceStep system) s trace u) : ResourceAccepted system u
+
+theorem memory_resource_certificates {body : Body} {members : Provider → Prop}
+    {invariants : RepresentationInvariants} (certificates : LocalCertificates body invariants members) :
+    ResourceLocalCertificates (memoryResource body members invariants)
+```
+
+`formal/Core/Admission.lean`:
+
+```lean
+theorem admission_actual_step {body : Body} {cert : ScopeCertificate body} {invariants : RepresentationInvariants}
+    {s u : AdmissionState} {event : Option Event} (step : AdmissionStep cert invariants s event u) :
+    AdmissibleStep body s.machine event u.machine
+
+theorem admission_preservation {body : Body} {cert : ScopeCertificate body} {invariants : RepresentationInvariants}
+    {s u : AdmissionState} {event : Option Event} (wf : AdmissionWellFormed cert invariants s)
+    (step : AdmissionStep cert invariants s event u) : AdmissionWellFormed cert invariants u
+
+theorem admission_composition {body : Body} (cert : ScopeCertificate body) (invariants : RepresentationInvariants)
+    {s u : AdmissionState} {trace : List Event} (wf : AdmissionWellFormed cert invariants s)
+    (run : Execution (AdmissionStep cert invariants) s trace u) :
+    AdmissionWellFormed cert invariants u ∧
+    Execution (Step body .fixed) s.machine trace u.machine ∧
+    ∀ sc, Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s.machine)
+      (trace.filter (fun e => eventScope e == sc)) (scopeView cert.regions sc u.machine)
+
+theorem infinite_admission_composition {body : Body} (cert : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (states : Nat → AdmissionState) (labels : Nat → Option Event)
+    (initial : AdmissionWellFormed cert invariants (states 0))
+    (run : Run (AdmissionStep cert invariants) states labels) :
+    (∀ n, AdmissionWellFormed cert invariants (states n)) ∧
+    InfiniteVersionConsistent body (fun n => (states n).machine) labels ∧
+    ∀ sc, Run (IsolatedStep body cert.regions sc)
+      (fun n => scopeView cert.regions sc (states n).machine) (fun n => scopeLabel sc (labels n))
+```
+
+`formal/Core/System.lean`:
+
+```lean
+theorem system_simulation {body : Body} {s u : SystemState} {tr : List Event}
+    (wf : SystemWellFormed s) (run : Execution (SystemStep body) s tr u) :
+    Execution (Step body .fixed) s.machine tr u.machine ∧ SystemWellFormed u
+
+theorem system_soundness {body : Body} {s u : SystemState} {tr : List Event}
+    (wf : SystemWellFormed s) (run : Execution (SystemStep body) s tr u) :
+    VersionConsistent body s.machine tr
+```
+
+### Validation of the foundation increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py runtime/tests/test_state_contract.py runtime/tests/test_kernel_rule_kvm.py::test_cgroup_scopes_preserve_binding_conflicts_and_bound_constant_rules`:
+  **3 passed**. The selected rule test is a host C extraction control despite
+  its file name; no guest was launched. The other controls exercise original
+  field byte effects and source/BTF scalar state admission.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 34 theorem declarations, including the three annotated simp helpers,
+  have exactly one row and their complete exact statements.
+
+Only the mapping changed. Existing concrete tests already exercise the named
+counterparts; no substitute interpreter or new runtime mechanism is added for
+proof-only projections or missing native/registry bridges. Existing KVM paths
+remain references, with no new KVM result or M7 completion claimed here.
