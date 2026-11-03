@@ -212,7 +212,7 @@
     "tools/componentizer/idioms/scalar_arg_packet_lowering.h",
     "tools/componentizer/idioms/address_value_arguments.h"
   ],
-  "P_existing_fix": "experiments/p-verifier-scope-20261026/current-source/scope-metadata-repair/",
+  "P_existing_fix": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/scope-metadata-repair/",
   "replay_selection": [
     {
       "label": "A-prior",

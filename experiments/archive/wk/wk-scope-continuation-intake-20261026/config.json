@@ -1,6 +1,6 @@
 {
   "source_commit": "61389814535fbd2d5d2872c87fca21039d3df1a4",
-  "source_report": "experiments/p-verifier-scope-20261026/current-source/continuous-loading/after-A0062-B0043-C0304",
+  "source_report": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/continuous-loading/after-A0062-B0043-C0304",
   "source_raw": "results/p-verifier-scope-20261026/continuation-after-A0062-B0043-C0304",
   "baseline_inputs": [
     "results/wk-ready-shared-fields-20261026/per-function.jsonl.gz",

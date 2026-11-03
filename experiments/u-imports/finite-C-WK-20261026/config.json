@@ -50,6 +50,6 @@
   "post_A_D": false,
   "new_U_compiler_calls": 0,
   "new_U_KVM_runs": 0,
-  "matched_readback": "experiments/wk-scope-verifier-intake-20261026/programs.csv",
-  "matched_recovery": "experiments/wk-scope-recovery-intake-20261026"
+  "matched_readback": "experiments/archive/wk/wk-scope-verifier-intake-20261026/programs.csv",
+  "matched_recovery": "experiments/archive/wk/wk-scope-recovery-intake-20261026"
 }

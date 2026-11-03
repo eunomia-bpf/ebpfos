@@ -1,0 +1,83 @@
+{
+  "raw": "results/wk-scope-verifier-intake-20261026",
+  "source_commit": "13e43fcbe7fe1d72d28219e3293ce66c9f5c1a9c",
+  "source_report": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/ready-verification",
+  "source_raw": [
+    "results/p-verifier-scope-20261026/A-whole-current/ready-verification/A-control",
+    "results/p-verifier-scope-20261026/B-whole-current/ready-verification/B-control",
+    "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-control",
+    "results/p-verifier-scope-20261026/C-whole-width/ready-verification/C-snapshot-01"
+  ],
+  "baseline_run": "results/wk-20261026T031352Z",
+  "baseline_finite_runs": [
+    "results/wk-ready-verification-20261026-pilot",
+    "results/wk-ready-verification-20261026-wave01",
+    "results/wk-ready-verification-20261026-wave02",
+    "results/wk-ready-verification-20261026-wave03",
+    "results/wk-ready-verification-20261026-wave04-recovery",
+    "results/wk-ready-verification-20261026-wave04-continuation",
+    "results/wk-ready-verification-20261026-wave05"
+  ],
+  "baseline_finite_programs": 1152,
+  "baseline_compiler_source_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "C_codegen_source_commit": "43ede06bb3",
+  "scope": "completed separate-option finite comparisons; overlapping variant/function pairs; no whole-image gain or final tier assignment",
+  "WK_compiler_calls": 0,
+  "WK_KVM_runs": 0,
+  "default_pipeline_changed": false,
+  "repeats_excluded": 16,
+  "verifier_identities": {
+    "A": {
+      "identity": "results/p-verifier-scope-20261026/A-whole-current/identity.json.gz",
+      "image": {
+        "linked-ir.bc": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "vmlinux.btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+        "image.bzImage": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+        "p-source-table.tsv": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+        "linker.map": "d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7",
+        "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "source-callsite-types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+      },
+      "bpf_codegen_SHA256": "21dc8b989cacec262cee09c0186767ea09d8cad9041f4d03a13971f5359fbaaa",
+      "loader_SHA256": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+      "native_module_SHA256": null,
+      "source_checks_inserted": false
+    },
+    "B": {
+      "identity": "results/p-verifier-scope-20261026/B-whole-current/identity.json.gz",
+      "image": {
+        "linked-ir.bc": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "vmlinux.btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+        "image.bzImage": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+        "p-source-table.tsv": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+        "linker.map": "d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7",
+        "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "source-callsite-types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+      },
+      "bpf_codegen_SHA256": "21dc8b989cacec262cee09c0186767ea09d8cad9041f4d03a13971f5359fbaaa",
+      "loader_SHA256": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+      "native_module_SHA256": null,
+      "source_checks_inserted": false
+    },
+    "C": {
+      "identity": "results/p-verifier-scope-20261026/C-whole-width/identity.json.gz",
+      "image": {
+        "linked-ir.bc": "d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea",
+        "vmlinux.btf": "53549ce880af17d498f15da9b5873a7d259ff2f6e236dc8f348bf1595fb5938f",
+        "image.bzImage": "f14ce03c426d62cf46f696a6c539b86c02227d285dbc648c4962e92403c200e3",
+        "p-source-table.tsv": "4562619ed20f99f7343d414f82cae975b808cfe8306bf6483db115781b77c23f",
+        "linker.map": "d364e295ddef5c0c7fa4256e29ec54f4c841e903039cc4edcc839941f8034fe7",
+        "source_btf": "2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798",
+        "source-callsite-types": "ab2657eaf46fd8e273d86df91f2baa7734e5f9691ddd76f55c604f815a9235da"
+      },
+      "bpf_codegen_SHA256": "5afae86cd74366441a4227ed0e77bafee75eb82d5fcd2faa4b75df5c58691633",
+      "loader_SHA256": "0e69c1a469530e36a06b07af78abff4a85e5722f36ab4b3307053a6e57719764",
+      "native_module_SHA256": "5654a8d74370e2fbbf4c576f6f8ad4c27853f05f316d702146a8ce2a797cef72",
+      "source_checks_inserted": false
+    }
+  }
+}

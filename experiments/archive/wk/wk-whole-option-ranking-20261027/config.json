@@ -1,5 +1,5 @@
 {
-  "producer": "experiments/p-verifier-scope-20261026/current-source/whole-image-ranking",
+  "producer": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/whole-image-ranking",
   "producer_commit": "a49aa5f029",
   "source": "results/wk-20261026T031352Z",
   "raw": "results/wk-whole-option-ranking-20261027",

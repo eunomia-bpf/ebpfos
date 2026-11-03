@@ -1,0 +1,43 @@
+{
+  "raw": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/ready-verification/15132",
+  "source": "results/wk-20261026T031352Z",
+  "selection": "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/15132-selection.jsonl.gz",
+  "command": {
+    "id": 15132,
+    "function": "__bitmap_replace",
+    "argv": [
+      "/usr/bin/python3",
+      "-u",
+      "-c",
+      "import functools,sys;sys.path.insert(0,'tools/eval/whole_image');import scope_load,scope_ready;scope_load.load=functools.partial(scope_load.load,compact_fields=False);scope_ready.main()",
+      "--raw",
+      "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry",
+      "--source",
+      "results/wk-20261026T031352Z",
+      "--work",
+      "/var/tmp/ebpfos-p/verifier-scope-20261026/wave09-serial-retry/15132",
+      "--build",
+      "/var/tmp/ebpfos-wk/work-20261026T031352Z",
+      "--kernel-build",
+      ".build/wk-link-image/image",
+      "--report",
+      "experiments/archive/compiler/p-verifier-scope-20261026/current-source/wave09-allocation-retry/15132",
+      "--selection",
+      "results/p-verifier-scope-20261026/wave09-cache-failure-20261026T2153Z/retry/15132-selection.jsonl.gz",
+      "--limit",
+      "1",
+      "--guest-jobs",
+      "1"
+    ],
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          13           8           0           9          17\nSwap:              0           0           0\n",
+    "started_at": 1793051999.7045045,
+    "input_object_equal": true,
+    "full_fields_equal": true,
+    "returncode": 0,
+    "finished_at": 1793052012.3815987
+  },
+  "reused_WK_record": true,
+  "new_P_guests": 0,
+  "source_body_execution": false,
+  "whole_image_gain_measured": false
+}

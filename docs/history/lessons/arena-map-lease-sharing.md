@@ -157,4 +157,4 @@ complete. This prices the ordinary selection shape, not component data
 sharing. The104 main source attempts retain their original component flags,
 write tables and verifier obligations; no ownership or checker rule changes.
 
-The [October26 C interface controls/CSV](../../../experiments/p-verifier-scope-20261026/registration/analysis.md) repeat this with one component and its libbpf-created observation map. Clearing MMAPABLE before load avoids the external mapping; readback uses map lookup. The original zero-instruction EBUSY remains raw, and the corrected component executes 2,048 callback comparisons without changing kernel ownership rules.
+The [October26 C interface controls/CSV](../../../experiments/archive/compiler/p-verifier-scope-20261026/registration/analysis.md) repeat this with one component and its libbpf-created observation map. Clearing MMAPABLE before load avoids the external mapping; readback uses map lookup. The original zero-instruction EBUSY remains raw, and the corrected component executes 2,048 callback comparisons without changing kernel ownership rules.

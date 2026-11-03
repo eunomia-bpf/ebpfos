@@ -65,7 +65,7 @@
   },
   "F_retained_requests": "results/u-wave10-20261026/F-requests.json",
   "F_retained_table": "results/u-wave10-20261026/F-fields.tsv.gz",
-  "D": "experiments/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
+  "D": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
   "compiler_transformation_changed": false,
   "framework_changed": false,
   "whole_image": false,

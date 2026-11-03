@@ -1,0 +1,49 @@
+{
+  "raw": "results/p-verifier-scope-20261026/C-six-worker-resume-20261027",
+  "recorded_at": 1793080545.4079776,
+  "source": "results/wk-20261026T031352Z",
+  "previous_resume": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/four-worker-resume/config.json",
+  "option": "C",
+  "workers_before": 4,
+  "workers_after": 6,
+  "A_workers": 4,
+  "B_workers": 4,
+  "guest_jobs": 1,
+  "serial_resource_retry": true,
+  "files_preserved": 42367,
+  "load_objects_preserved": 2772,
+  "compiler_unit_versions_preserved": 17355,
+  "field_tables_preserved": 2772,
+  "loaded_reader_sources_unchanged": 16,
+  "compiler_identities_unchanged": true,
+  "start_available_GB": 14,
+  "reader_compiler_calls": 0,
+  "reader_KVM_runs": 0,
+  "preparation_jobs_running": true,
+  "kernel_links_started": 0,
+  "time_gain_measured": false,
+  "admission_gain_measured": false,
+  "whole_image_gain_measured": false,
+  "option_defaults_changed": false,
+  "final_tiers_recorded": false,
+  "active_processes": [
+    {
+      "option": "A",
+      "measurement_PID": 3084500,
+      "preparation_workers": 4,
+      "guest_jobs": 1
+    },
+    {
+      "option": "B",
+      "measurement_PID": 3084499,
+      "preparation_workers": 4,
+      "guest_jobs": 1
+    },
+    {
+      "option": "C",
+      "measurement_PID": 3399698,
+      "preparation_workers": 6,
+      "guest_jobs": 1
+    }
+  ]
+}

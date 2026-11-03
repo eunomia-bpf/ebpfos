@@ -1,7 +1,7 @@
 {
   "raw": "results/u-loss-inputs-20261026",
   "previous_classes": "experiments/u-imports/completed-classes-20261026",
-  "known_losses": "experiments/wk-scope-recovery-intake-20261026/losses.csv",
+  "known_losses": "experiments/archive/wk/wk-scope-recovery-intake-20261026/losses.csv",
   "source_inputs": "results/u-loss-inputs-20261026/entries.json",
   "contracts": "results/u-loss-inputs-20261026/function-contracts-normalized.json",
   "before_snapshot": "results/wk-20261026T031352Z",

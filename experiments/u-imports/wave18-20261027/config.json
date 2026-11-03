@@ -185,7 +185,7 @@
   "target_body_execution": false,
   "frozen_binding_replay": false,
   "completed_baseline_readback": {
-    "source": "experiments/p-verifier-scope-20261026/current-source/completed-baseline",
+    "source": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-baseline",
     "source_commit": "fd9d17b9b679d29ecf8ffe5b4f8d798a4abe4a61",
     "files": {
       "results.csv": "0582ba024fcbc135757e348f6a08b3abaef70a3f3b20a1f347e5b7d8d939fe34",

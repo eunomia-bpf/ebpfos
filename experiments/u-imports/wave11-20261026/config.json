@@ -96,7 +96,7 @@
     "mode": "inventory",
     "new_declarations": 0
   },
-  "D": "experiments/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
+  "D": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
   "compiler_transformation_changed": false,
   "framework_changed": "loop exit diagnostics only",
   "whole_image": false,

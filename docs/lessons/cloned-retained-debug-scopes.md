@@ -22,7 +22,7 @@ its repaired serialization are in `results/extract/extractor-crash.log` and
 formals now have extraction, serialization and unchanged-body controls. The
 bounded compilation replay preserves completed groups if a later group fails.
 
-The October27 [P scope-record repair/CSVs](../../experiments/p-verifier-scope-20261026/current-source/scope-metadata-repair/analysis.md)
+The October27 [P scope-record repair/CSVs](../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/scope-metadata-repair/analysis.md)
 finds the same function-replacement boundary dropping non-debug metadata:
 `copyAttributesFrom` does not copy `ebpfos.verifier.scope`. Scalar argument
 blocks and address-word interfaces preserved source ABI records while losing

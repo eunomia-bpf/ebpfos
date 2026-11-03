@@ -1,6 +1,6 @@
 # Testing rules with no expected admission gain
 
-The October27 [A source-use diagnostic/CSV](../../experiments/p-verifier-scope-20261026/current-source/A-read-use-diagnostic/results.csv)
+The October27 [A source-use diagnostic/CSV](../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/A-read-use-diagnostic/results.csv)
 checks all 21,594 source definitions before proposing a filter for writable
 interfaces. The existing read-use predicate classifies all selected parameters
 in 694 A-compiled functions, but that class still contains sixty observed

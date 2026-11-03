@@ -1,6 +1,6 @@
 {
   "source_commit": "ac0aa34e693f432097811e8391c40faa3799be3e",
-  "source_report": "experiments/p-verifier-scope-20261026/current-source/baseline-wave07",
+  "source_report": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/baseline-wave07",
   "primary_raw": "results/p-verifier-scope-20261026/baseline-wave07-snapshot-20261026T1920Z",
   "control_raw": "results/p-verifier-scope-20261026/gain-control-20261026T1925Z",
   "source_inventory": 21594,

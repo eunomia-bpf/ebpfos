@@ -194,11 +194,11 @@ experiments/org-20261027,experiments/org-20261027,retained,no completed report a
 experiments/p-asm-files,experiments/p-asm-files,retained,no completed report and CSV
 experiments/p-compiler,experiments/p-compiler,retained,uncommitted changes
 experiments/p-inline-asm,experiments/p-inline-asm,retained,no completed report and CSV
-experiments/p-native-record-20261028,experiments/p-native-record-20261028,retained,reader/protected reference: experiments/p-compiler/c5-varargs/config.json
-experiments/p-native-whole-20261028,experiments/p-native-whole-20261028,retained,reader/protected reference: experiments/p-native-record-20261028/config.json
+experiments/p-native-record-20261028,experiments/p-native-record-20261028,retained,current/unclassified config experiments/p-compiler/c5-varargs/config.json read by runtime/tests/test_inlineasm_codegen_kvm.py
+experiments/p-native-whole-20261028,experiments/p-native-whole-20261028,retained,current/unclassified config experiments/p-native-record-20261028/config.json
 experiments/p-planner,experiments/p-planner,retained,no completed report and CSV
 experiments/p-unblock-callers-20261027,experiments/p-unblock-callers-20261027,retained,no completed report and CSV
-experiments/p-verifier-scope-20261026,experiments/p-verifier-scope-20261026,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/p-verifier-scope-20261026,experiments/archive/compiler/p-verifier-scope-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
 experiments/pctx-program-context,experiments/pctx-program-context,retained,current area
 experiments/perf,experiments/perf,retained,current area
 experiments/pp-process-versions,experiments/pp-process-versions,retained,current area
@@ -230,73 +230,73 @@ experiments/vpointer,experiments/vpointer,retained,current area
 experiments/w-blocking,experiments/w-blocking,retained,current area
 experiments/wk-busybox-open,experiments/wk-busybox-open,retained,no completed report and CSV
 experiments/wk-busybox-worklist,experiments/wk-busybox-worklist,retained,no completed report and CSV
-experiments/wk-census-scope-records-20261027,experiments/wk-census-scope-records-20261027,retained,reader/protected reference: experiments/org-20261027/evaluation/config.json
-experiments/wk-census-tiers-20261026,experiments/wk-census-tiers-20261026,retained,reader/protected reference: experiments/wk-continuation-20261026T0225/config.json
-experiments/wk-change-current-frozen-20261027,experiments/wk-change-current-frozen-20261027,retained,reader/protected reference: experiments/u-imports/wave27-20261027/config.json
-experiments/wk-change-frozen-intake-20261026,experiments/wk-change-frozen-intake-20261026,retained,reader/protected reference: experiments/wk-change-current-frozen-20261027/config.json
-experiments/wk-change-rerun-20261026,experiments/wk-change-rerun-20261026,retained,reader/protected reference: experiments/u-imports/callback-returns-20261026/config.json
-experiments/wk-change-study,experiments/wk-change-study,retained,reader/protected reference: docs/design/scale.md
-experiments/wk-compact-stream-next7-20261028,experiments/wk-compact-stream-next7-20261028,retained,reader/protected reference: experiments/u-verifier/whole-image-failures-20261028/config.json
-experiments/wk-continuation-20261026T0225,experiments/wk-continuation-20261026T0225,retained,reader/protected reference: experiments/wk-whole-kernel/status-table-repair-20261027/config.json
+experiments/wk-census-scope-records-20261027,experiments/archive/wk/wk-census-scope-records-20261027,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-census-tiers-20261026,experiments/wk-census-tiers-20261026,retained,current/unclassified config experiments/wk-continuation-20261026T0225/config.json
+experiments/wk-change-current-frozen-20261027,experiments/archive/wk/wk-change-current-frozen-20261027,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-change-frozen-intake-20261026,experiments/wk-change-frozen-intake-20261026,retained,current/unclassified config experiments/wk-whole-kernel/status-table-repair-20261027/config.json read by tools/eval/whole_image/checkpoint_delta.py
+experiments/wk-change-rerun-20261026,experiments/wk-change-rerun-20261026,retained,current/unclassified config experiments/wk-change-frozen-intake-20261026/config.json
+experiments/wk-change-study,experiments/wk-change-study,retained,code/test/protected reader docs/design/scale.md
+experiments/wk-compact-stream-next7-20261028,experiments/archive/wk/wk-compact-stream-next7-20261028,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-continuation-20261026T0225,experiments/wk-continuation-20261026T0225,retained,current/unclassified config experiments/wk-whole-kernel/status-table-repair-20261027/config.json read by tools/eval/whole_image/checkpoint_delta.py
 experiments/wk-cpu-offset-rule,experiments/wk-cpu-offset-rule,retained,no completed report and CSV
-experiments/wk-link-regression-20261025,experiments/wk-link-regression-20261025,retained,reader/protected reference: experiments/p-asm-files/binding-regression-20261025/config.json
+experiments/wk-link-regression-20261025,experiments/wk-link-regression-20261025,retained,current/unclassified config experiments/p-asm-files/rebuilt-image-binding-20261025/config.json read by tools/componentizer/plan/test_asm_files.py
 experiments/wk-module-cut,experiments/wk-module-cut,retained,no completed report and CSV
-experiments/wk-next-census-inputs-20261027,experiments/wk-next-census-inputs-20261027,retained,reader/protected reference: experiments/p-verifier-scope-20261026/current-source/scope-input-recovery/config.json
-experiments/wk-ready-shared-fields-20261026,experiments/wk-ready-shared-fields-20261026,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave01,experiments/wk-ready-shared-fields-20261026-wave01,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave02,experiments/wk-ready-shared-fields-20261026-wave02,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave03,experiments/wk-ready-shared-fields-20261026-wave03,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave04,experiments/wk-ready-shared-fields-20261026-wave04,retained,reader/protected reference: experiments/u-imports/wave04-protocol-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave05,experiments/wk-ready-shared-fields-20261026-wave05,retained,reader/protected reference: experiments/u-imports/helper-closure-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave06,experiments/wk-ready-shared-fields-20261026-wave06,retained,reader/protected reference: experiments/u-imports/wave06-loops-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave07,experiments/wk-ready-shared-fields-20261026-wave07,retained,reader/protected reference: experiments/u-imports/wave07-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave08,experiments/wk-ready-shared-fields-20261026-wave08,retained,reader/protected reference: experiments/u-imports/wave08-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave09,experiments/wk-ready-shared-fields-20261026-wave09,retained,reader/protected reference: experiments/u-imports/wave09-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave10,experiments/wk-ready-shared-fields-20261026-wave10,retained,reader/protected reference: experiments/u-imports/wave10-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave11,experiments/wk-ready-shared-fields-20261026-wave11,retained,reader/protected reference: experiments/u-imports/wave11-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave12,experiments/wk-ready-shared-fields-20261026-wave12,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave13,experiments/wk-ready-shared-fields-20261026-wave13,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave14,experiments/wk-ready-shared-fields-20261026-wave14,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave15,experiments/wk-ready-shared-fields-20261026-wave15,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave16,experiments/wk-ready-shared-fields-20261026-wave16,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave17,experiments/wk-ready-shared-fields-20261026-wave17,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave18,experiments/wk-ready-shared-fields-20261026-wave18,retained,reader/protected reference: experiments/u-imports/wave14-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave19,experiments/wk-ready-shared-fields-20261026-wave19,retained,reader/protected reference: experiments/u-imports/wave14-20261026/config.json
-experiments/wk-ready-shared-fields-20261026-wave20,experiments/wk-ready-shared-fields-20261026-wave20,retained,reader/protected reference: experiments/u-imports/wave15-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave21,experiments/wk-ready-shared-fields-20261026-wave21,retained,reader/protected reference: experiments/u-imports/wave15-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave22,experiments/wk-ready-shared-fields-20261026-wave22,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave23,experiments/wk-ready-shared-fields-20261026-wave23,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave24,experiments/wk-ready-shared-fields-20261026-wave24,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave25,experiments/wk-ready-shared-fields-20261026-wave25,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave26,experiments/wk-ready-shared-fields-20261026-wave26,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave27,experiments/wk-ready-shared-fields-20261026-wave27,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave28,experiments/wk-ready-shared-fields-20261026-wave28,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave29,experiments/wk-ready-shared-fields-20261026-wave29,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave30,experiments/wk-ready-shared-fields-20261026-wave30,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave31,experiments/wk-ready-shared-fields-20261026-wave31,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave32,experiments/wk-ready-shared-fields-20261026-wave32,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave33,experiments/wk-ready-shared-fields-20261026-wave33,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave34,experiments/wk-ready-shared-fields-20261026-wave34,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave35,experiments/wk-ready-shared-fields-20261026-wave35,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave36,experiments/wk-ready-shared-fields-20261026-wave36,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave37,experiments/wk-ready-shared-fields-20261026-wave37,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
-experiments/wk-ready-shared-fields-20261026-wave38,experiments/wk-ready-shared-fields-20261026-wave38,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
-experiments/wk-ready-verification-20261026-pilot,experiments/wk-ready-verification-20261026-pilot,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave01,experiments/wk-ready-verification-20261026-wave01,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave02,experiments/wk-ready-verification-20261026-wave02,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave03,experiments/wk-ready-verification-20261026-wave03,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave04-continuation,experiments/wk-ready-verification-20261026-wave04-continuation,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave05,experiments/wk-ready-verification-20261026-wave05,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave06,experiments/wk-ready-verification-20261026-wave06,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave07,experiments/wk-ready-verification-20261026-wave07,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave08,experiments/wk-ready-verification-20261026-wave08,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave09,experiments/wk-ready-verification-20261026-wave09,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave10,experiments/wk-ready-verification-20261026-wave10,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-ready-verification-20261026-wave11,experiments/wk-ready-verification-20261026-wave11,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
-experiments/wk-scope-compiler-intake-20261026,experiments/wk-scope-compiler-intake-20261026,retained,reader/protected reference: experiments/u-imports/native-result-scope-20261026/config.json
-experiments/wk-scope-recovery-intake-20261026,experiments/wk-scope-recovery-intake-20261026,retained,reader/protected reference: experiments/u-imports/finite-C-WK-20261026/config.json
-experiments/wk-scope-verifier-intake-20261026,experiments/wk-scope-verifier-intake-20261026,retained,reader/protected reference: experiments/u-imports/finite-C-WK-20261026/config.json
-experiments/wk-source-frontier-20261028,experiments/wk-source-frontier-20261028,retained,reader/protected reference: experiments/u-verifier/whole-image-failures-20261028/config.json
+experiments/wk-next-census-inputs-20261027,experiments/archive/wk/wk-next-census-inputs-20261027,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026,experiments/archive/wk/wk-ready-shared-fields-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave01,experiments/archive/wk/wk-ready-shared-fields-20261026-wave01,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave02,experiments/archive/wk/wk-ready-shared-fields-20261026-wave02,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave03,experiments/archive/wk/wk-ready-shared-fields-20261026-wave03,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave04,experiments/archive/wk/wk-ready-shared-fields-20261026-wave04,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave05,experiments/archive/wk/wk-ready-shared-fields-20261026-wave05,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave06,experiments/archive/wk/wk-ready-shared-fields-20261026-wave06,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave07,experiments/archive/wk/wk-ready-shared-fields-20261026-wave07,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave08,experiments/archive/wk/wk-ready-shared-fields-20261026-wave08,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave09,experiments/archive/wk/wk-ready-shared-fields-20261026-wave09,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave10,experiments/archive/wk/wk-ready-shared-fields-20261026-wave10,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave11,experiments/archive/wk/wk-ready-shared-fields-20261026-wave11,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave12,experiments/archive/wk/wk-ready-shared-fields-20261026-wave12,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave13,experiments/archive/wk/wk-ready-shared-fields-20261026-wave13,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave14,experiments/archive/wk/wk-ready-shared-fields-20261026-wave14,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave15,experiments/archive/wk/wk-ready-shared-fields-20261026-wave15,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave16,experiments/archive/wk/wk-ready-shared-fields-20261026-wave16,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave17,experiments/archive/wk/wk-ready-shared-fields-20261026-wave17,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave18,experiments/archive/wk/wk-ready-shared-fields-20261026-wave18,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave19,experiments/archive/wk/wk-ready-shared-fields-20261026-wave19,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave20,experiments/archive/wk/wk-ready-shared-fields-20261026-wave20,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave21,experiments/archive/wk/wk-ready-shared-fields-20261026-wave21,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave22,experiments/archive/wk/wk-ready-shared-fields-20261026-wave22,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave23,experiments/archive/wk/wk-ready-shared-fields-20261026-wave23,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave24,experiments/archive/wk/wk-ready-shared-fields-20261026-wave24,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave25,experiments/archive/wk/wk-ready-shared-fields-20261026-wave25,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave26,experiments/archive/wk/wk-ready-shared-fields-20261026-wave26,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave27,experiments/archive/wk/wk-ready-shared-fields-20261026-wave27,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave28,experiments/archive/wk/wk-ready-shared-fields-20261026-wave28,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave29,experiments/archive/wk/wk-ready-shared-fields-20261026-wave29,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave30,experiments/archive/wk/wk-ready-shared-fields-20261026-wave30,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave31,experiments/archive/wk/wk-ready-shared-fields-20261026-wave31,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave32,experiments/archive/wk/wk-ready-shared-fields-20261026-wave32,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave33,experiments/archive/wk/wk-ready-shared-fields-20261026-wave33,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave34,experiments/archive/wk/wk-ready-shared-fields-20261026-wave34,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave35,experiments/archive/wk/wk-ready-shared-fields-20261026-wave35,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave36,experiments/archive/wk/wk-ready-shared-fields-20261026-wave36,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave37,experiments/archive/wk/wk-ready-shared-fields-20261026-wave37,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-shared-fields-20261026-wave38,experiments/archive/wk/wk-ready-shared-fields-20261026-wave38,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-pilot,experiments/archive/wk/wk-ready-verification-20261026-pilot,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave01,experiments/archive/wk/wk-ready-verification-20261026-wave01,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave02,experiments/archive/wk/wk-ready-verification-20261026-wave02,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave03,experiments/archive/wk/wk-ready-verification-20261026-wave03,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave04-continuation,experiments/archive/wk/wk-ready-verification-20261026-wave04-continuation,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave05,experiments/archive/wk/wk-ready-verification-20261026-wave05,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave06,experiments/archive/wk/wk-ready-verification-20261026-wave06,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave07,experiments/archive/wk/wk-ready-verification-20261026-wave07,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave08,experiments/archive/wk/wk-ready-verification-20261026-wave08,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave09,experiments/archive/wk/wk-ready-verification-20261026-wave09,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave10,experiments/archive/wk/wk-ready-verification-20261026-wave10,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-ready-verification-20261026-wave11,experiments/archive/wk/wk-ready-verification-20261026-wave11,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-scope-compiler-intake-20261026,experiments/archive/wk/wk-scope-compiler-intake-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-scope-recovery-intake-20261026,experiments/archive/wk/wk-scope-recovery-intake-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-scope-verifier-intake-20261026,experiments/archive/wk/wk-scope-verifier-intake-20261026,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
+experiments/wk-source-frontier-20261028,experiments/archive/wk/wk-source-frontier-20261028,archived,Finished analysis and CSV; no executable/current configuration/protected reader; historical report references rebound
 experiments/wk-whole-kernel,experiments/wk-whole-kernel,retained,uncommitted changes
 experiments/y-core-design,experiments/y-core-design,retained,current area
 experiments/z-componentizer,experiments/z-componentizer,retained,current area

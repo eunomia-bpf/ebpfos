@@ -9,7 +9,7 @@ On 2026-10-10 [ffb9aceb](https://github.com/eunomia-bpf/ebpfos/commit/ffb9acebc)
 On October 11, the [completed C6 named-gradient readback/CSV](../history/wk-runs/wk-20261011T115921Z-completed-name-delta.md) assumed the historical table always supplied `verifier_class`. The saved source and reproduced `KeyError` show this optional diagnostic is absent on some older rows. Keeping missing diagnostics absent while requiring the actual three verdict flags reproduces +31 compiled/+18 own-body/+18 closed, with no losses, across the same 20,965 names. Seventeen named admission gains were previously unchecked; only one had a prior own-body rejection. An absent diagnostic is neither a rejection nor admission, and a gained admission need not repair a previously checked body. Both partial failed projections remain compressed beside the corrected readback; no KVM rerun follows from the host correction.
 
 The October 26 [32-object
-pilot](../../experiments/wk-ready-verification-20261026-pilot/analysis.md) summary
+pilot](../../experiments/archive/wk/wk-ready-verification-20261026-pilot/analysis.md) summary
 inferred that its 14 cached verdicts were its 14 admissions. The unchanged per-function
 rows show 13 cached admissions, one cached unresolved-symbol failure and one fresh
 own-body success, loglevel. That fresh body has a separate complete-load

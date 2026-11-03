@@ -1,6 +1,6 @@
 {
   "source_commit": "5a6a938ef3c43d93592a0b7578cd79db9e58421d",
-  "source_report": "experiments/p-verifier-scope-20261026/current-source/continuous-loading/after-A0134-B0123-C0347",
+  "source_report": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/continuous-loading/after-A0134-B0123-C0347",
   "source_raw": "results/p-verifier-scope-20261026/continuation-after-A0134-B0123-C0347",
   "baseline_roots": 6912,
   "intervals": {

@@ -4,7 +4,7 @@ An otherwise complete guest run can emit a structured record split by asynchrono
 
 ## What happened
 
-The [October26 disjoint census audit/CSV](../../experiments/wk-ready-shared-fields-20261026-wave06/analysis.md)
+The [October26 disjoint census audit/CSV](../../experiments/archive/wk/wk-ready-shared-fields-20261026-wave06/analysis.md)
 retains three libbpf-only records inside an intact exported archive. The existing
 collector retries only those missing cases individually, with unchanged CPU,
 RAM, compiler and verifier settings. The first host audit assumes every retained
@@ -13,7 +13,7 @@ accounts for all three incomplete attempts separately and checks all 1,024
 complete verdicts, including the successful retries. The initial guest console
 prints three Killed notices; an OOM cause is not established. The raw attempts,
 initial traceback and corrected audit remain retained, and no guest is rerun for
-the audit. [Incomplete attempts and retries](../../experiments/wk-ready-shared-fields-20261026-wave06/incomplete-records.csv).
+the audit. [Incomplete attempts and retries](../../experiments/archive/wk/wk-ready-shared-fields-20261026-wave06/incomplete-records.csv).
 
 The [October 20 pointer-result fixture/CSV](../../experiments/p-asm-files/pointer-results-20261020/analysis.md) and [typedef-record fixture/CSV](../../experiments/p-asm-files/record-source-contracts-20261020/analysis.md) retain buffered stdout split by the runner’s stderr summary. Flush stdout before emitting that summary in both native and compiled runners; fresh guests then supply all 257 pointer-result pairs and 512 typedef-record inputs per BPF arm. Damaged attempts remain separate under their cited raw directories. The pointer-result run also retains an exact power-off notice inserted into base64: its decoding view removes only that observed notice and validates the complete gzip stream. A larger clock-verifier export loses its tail before the end marker; the fresh export delays power-off after sync, and the incomplete stream supplies no verdict.
 

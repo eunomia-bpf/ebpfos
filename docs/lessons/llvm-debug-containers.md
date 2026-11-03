@@ -97,7 +97,7 @@ The October18 [P entry-pointee class/CSVs](../../experiments/p-asm-files/entry-p
 
 The October18 [unused native suffix class/CSVs](../../experiments/p-asm-files/unused-tail-20261018/analysis.md) repeats the DINodeArray assertion while inspecting surviving size contracts. Traverse raw MDOperand tuples;the retained failed host receipt identifies LLVM mode9. The final controls preserve nonnull and refuse a size relation to an erased formal. Raw: `results/p-unused-tail-20261018/host-controls-annotation-iteration.json.gz`.
 
-The October26 [verifier-scope argument scan/CSV](../../experiments/p-verifier-scope-20261026/analysis.md) repeats the typed annotation-array assertion across the first eight shards. Reading raw MDOperand tuples repairs the scanner; both A and B scans then retain all 16,540 compiled originals. Explicit nullable and repeated-pass controls preserve annotations and unchanged LLVM instructions. The failed bytes remain under `results/p-verifier-scope-20261026/first-attempt/`; this is host compiler evidence, with no new KVM verdict or admission gain.
+The October26 [verifier-scope argument scan/CSV](../../experiments/archive/compiler/p-verifier-scope-20261026/analysis.md) repeats the typed annotation-array assertion across the first eight shards. Reading raw MDOperand tuples repairs the scanner; both A and B scans then retain all 16,540 compiled originals. Explicit nullable and repeated-pass controls preserve annotations and unchanged LLVM instructions. The failed bytes remain under `results/p-verifier-scope-20261026/first-attempt/`; this is host compiler evidence, with no new KVM verdict or admission gain.
 
 
 <a id="llvm-debug-arrays-need-iterator-copy"></a>

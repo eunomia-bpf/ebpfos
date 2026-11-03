@@ -1,6 +1,6 @@
 {
   "raw": "results/wk-change-protocol-checker-20261027",
-  "previous_report": "experiments/wk-change-current-frozen-20261027",
+  "previous_report": "experiments/archive/wk/wk-change-current-frozen-20261027",
   "checker": "/var/tmp/ebpfos-u-wave33-20261027/effects-cache/contract/8c78e4a313b673dc8da220083744eea381e5db1a64612c52e050b3309f713aa0",
   "checker_sha256": "1c80f54c9ab89c72cca5c6532384db9a41c228f439b99583bf2e0cdf3d6af3cf",
   "checker_contract_revision": "5aac891a13",

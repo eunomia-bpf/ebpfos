@@ -531,7 +531,7 @@
   ],
   "native_E_archive": "results/u-loop-order-20261026/preserved-E.bc.gz",
   "baseline_preparation_receipt_source": "results/p-verifier-scope-20261026/C-before-preparation-20261026T2010Z/baseline-refusals.json.gz",
-  "D": "experiments/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
+  "D": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
   "raw": "results/u-wave08-20261026",
   "whole_image": false,
   "post_A_D": false

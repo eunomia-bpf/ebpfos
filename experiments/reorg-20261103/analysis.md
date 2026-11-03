@@ -22,7 +22,7 @@ references are updated. Foreign document hunks remain uncommitted.
 
 | Operation | Result |
 |---|---|
-| Finished experiment directories archived | 151 |
+| Finished experiment directories archived | 211 |
 | Input cleanup | Symlink/input checks still running; nothing deleted yet. |
 | Code-directory moves | None; [proposals only](code-moves.md). |
 | Code map | 9,186 bytes; old per-file map preserved in `docs/history/code-map-2026-11-03.md`. |
@@ -60,6 +60,16 @@ not. No inputs had been deleted. Source and contributor work resumed through the
 existing owners. Input evidence is rebuilt before any removal; pre-OOM
 collection receipts remain distinct from post-recovery checks.
 
+### Historical configuration follow-up
+
+The first batch archived 151 directories. A further 60 finished
+reports were referenced only by completed report configurations. Those
+configurations have an analysis and CSV, clean owning reports, and no code or
+test reader. Current readers are propagated through retained directories;
+active rungs, testing inputs and protected documents keep their paths.
+Historical references are rebound rather than treated as active runtime
+configuration. The top-level index now has 92 directories.
+
 ## Validation
 
 - Baseline pytest collection: 2,483/2,772 collected, 289 deselected, exit 0.
@@ -71,6 +81,8 @@ collection receipts remain distinct from post-recovery checks.
 
 - Proposal collection passed before OOM; the recovery retry also passed: 2,483/2,773 collected, 290 deselected.
 - Initial post-recovery collection exited 3 on a missing Clang AST header. Restoring the matching `libclang-18-dev` 1:18.1.3-1ubuntu1 dependency repaired collection. Failed and passing receipts are separate in [validation.csv](validation.csv).
+
+- Follow-up archive collection passed: 2483/2773 collected, 290 deselected. Moved-path Git status was checked.
 
 ## Limits
 

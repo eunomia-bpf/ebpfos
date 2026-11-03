@@ -1,275 +1,275 @@
 cohort,inventory,scope,rank,stage,failure_class,functions,whole_image,combined_post_A_D,source_report
-WK baseline,originals,own,1,body not checked,unresolved_symbol,6520,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,2,body not checked,uncompiled_callee,4396,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,3,compiler,types,2205,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,4,compiler,assembly-requirements,2127,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,5,verifier or load preparation,pointer_provenance,628,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,6,body not checked,load_entry,539,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,7,body not checked,component_link,486,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,8,verifier or load preparation,btf_prototype,111,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,9,verifier or load preparation,offset_bounds,99,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,10,compiler,codegen,94,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,11,verifier or load preparation,loop_bound,88,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,12,body not checked,batch_process,86,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,13,verifier or load preparation,return_abi,57,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,14,verifier or load preparation,memory_bounds,55,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,15,verifier or load preparation,verifier_limit,45,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,16,body not checked,linked_types,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,17,verifier or load preparation,memory_write_authority,22,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,18,body not checked,batch_timeout,10,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,19,verifier or load preparation,global_linkage,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,20,verifier or load preparation,btf_metadata,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,21,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,22,verifier or load preparation,field_authority,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,23,verifier or load preparation,no_diagnostic,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,24,verifier or load preparation,other,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,25,body not checked,blocked_subprogram,4,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,26,body not checked,global_linkage,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,27,body not checked,linked_codegen,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,28,verifier or load preparation,stack,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,29,body not checked,other,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,own,30,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,1,verifier or load preparation,unresolved_symbol,6520,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,2,verifier or load preparation,uncompiled_callee,4396,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,3,compiler,types,2205,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,4,compiler,assembly-requirements,2127,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,5,verifier or load preparation,pointer_provenance,864,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,6,verifier or load preparation,component_link,486,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,7,verifier or load preparation,btf_prototype,444,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,8,verifier or load preparation,loop_bound,163,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,9,verifier or load preparation,offset_bounds,108,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,10,compiler,codegen,94,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,11,verifier or load preparation,batch_process,86,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,12,verifier or load preparation,verifier_limit,83,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,13,verifier or load preparation,memory_bounds,64,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,14,verifier or load preparation,return_abi,63,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,15,verifier or load preparation,linked_types,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,16,verifier or load preparation,memory_write_authority,23,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,17,verifier or load preparation,no_diagnostic,16,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,18,verifier or load preparation,call_structure,15,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,19,verifier or load preparation,batch_timeout,10,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,20,verifier or load preparation,btf_metadata,9,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,21,verifier or load preparation,global_linkage,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,22,verifier or load preparation,other,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,23,verifier or load preparation,field_authority,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,24,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,25,verifier or load preparation,stack,3,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,26,verifier or load preparation,linked_codegen,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,27,root load not recorded,independent_body_proof,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,originals,load,28,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,1,body not checked,uncompiled_callee,209,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,2,body not checked,unresolved_symbol,131,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,3,compiler,types,64,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,4,compiler,assembly-requirements,61,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,5,body not checked,component_link,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,6,body not checked,load_entry,28,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,7,verifier or load preparation,pointer_provenance,26,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,8,compiler,codegen,17,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,9,verifier or load preparation,offset_bounds,3,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,own,10,verifier or load preparation,memory_bounds,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,1,verifier or load preparation,uncompiled_callee,209,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,2,verifier or load preparation,unresolved_symbol,131,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,3,compiler,types,64,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,4,compiler,assembly-requirements,61,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,5,verifier or load preparation,component_link,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,6,verifier or load preparation,pointer_provenance,29,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,7,verifier or load preparation,btf_prototype,25,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,8,compiler,codegen,17,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,9,verifier or load preparation,offset_bounds,3,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,helpers,load,10,verifier or load preparation,memory_bounds,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,1,body not checked,unresolved_symbol,6651,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,2,body not checked,uncompiled_callee,4605,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,3,compiler,types,2269,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,4,compiler,assembly-requirements,2188,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,5,verifier or load preparation,pointer_provenance,654,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,6,body not checked,load_entry,567,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,7,body not checked,component_link,516,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,8,compiler,codegen,111,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,9,verifier or load preparation,btf_prototype,111,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,10,verifier or load preparation,offset_bounds,102,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,11,verifier or load preparation,loop_bound,88,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,12,body not checked,batch_process,86,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,13,verifier or load preparation,memory_bounds,57,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,14,verifier or load preparation,return_abi,57,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,15,verifier or load preparation,verifier_limit,45,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,16,body not checked,linked_types,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,17,verifier or load preparation,memory_write_authority,22,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,18,body not checked,batch_timeout,10,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,19,verifier or load preparation,global_linkage,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,20,verifier or load preparation,btf_metadata,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,21,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,22,verifier or load preparation,field_authority,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,23,verifier or load preparation,no_diagnostic,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,24,verifier or load preparation,other,5,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,25,body not checked,blocked_subprogram,4,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,26,body not checked,global_linkage,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,27,body not checked,linked_codegen,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,28,verifier or load preparation,stack,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,29,body not checked,other,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,own,30,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,1,verifier or load preparation,unresolved_symbol,6651,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,2,verifier or load preparation,uncompiled_callee,4605,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,3,compiler,types,2269,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,4,compiler,assembly-requirements,2188,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,5,verifier or load preparation,pointer_provenance,893,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,6,verifier or load preparation,component_link,516,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,7,verifier or load preparation,btf_prototype,469,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,8,verifier or load preparation,loop_bound,163,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,9,compiler,codegen,111,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,10,verifier or load preparation,offset_bounds,111,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,11,verifier or load preparation,batch_process,86,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,12,verifier or load preparation,verifier_limit,83,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,13,verifier or load preparation,memory_bounds,66,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,14,verifier or load preparation,return_abi,63,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,15,verifier or load preparation,linked_types,30,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,16,verifier or load preparation,memory_write_authority,23,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,17,verifier or load preparation,no_diagnostic,16,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,18,verifier or load preparation,call_structure,15,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,19,verifier or load preparation,batch_timeout,10,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,20,verifier or load preparation,btf_metadata,9,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,21,verifier or load preparation,global_linkage,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,22,verifier or load preparation,other,8,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,23,verifier or load preparation,field_authority,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,24,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,25,verifier or load preparation,stack,3,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,26,verifier or load preparation,linked_codegen,2,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,27,root load not recorded,independent_body_proof,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-WK baseline,all,load,28,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/p-verifier-scope-20261026/current-source/completed-failure-table
-B complete,originals,own,1,body not checked,unresolved_symbol,6536,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,2,body not checked,uncompiled_callee,4396,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,3,compiler,types,2205,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,4,compiler,assembly-requirements,2127,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,5,body not checked,load_entry,856,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,6,verifier or load preparation,pointer_provenance,608,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,7,body not checked,component_link,524,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,8,verifier or load preparation,btf_prototype,112,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,9,compiler,codegen,94,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,10,verifier or load preparation,offset_bounds,93,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,11,verifier or load preparation,loop_bound,71,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,12,verifier or load preparation,return_abi,61,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,13,body not checked,linked_assembly-requirements,48,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,14,verifier or load preparation,memory_bounds,44,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,15,verifier or load preparation,verifier_limit,38,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,16,host preparation,host_timeout,32,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,17,body not checked,linked_types,18,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,19,verifier or load preparation,btf_metadata,11,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,20,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,21,verifier or load preparation,field_authority,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,22,verifier or load preparation,no_diagnostic,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,23,verifier or load preparation,other,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,24,body not checked,blocked_subprogram,4,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,25,verifier or load preparation,global_linkage,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,27,verifier or load preparation,stack,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,28,body not checked,global_linkage,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,29,body not checked,linked_codegen,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,30,body not checked,other,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,own,31,verifier or load preparation,pointer_member_access,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,1,verifier or load preparation,unresolved_symbol,6536,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,2,verifier or load preparation,uncompiled_callee,4396,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,3,compiler,types,2205,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,4,compiler,assembly-requirements,2127,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,5,verifier or load preparation,pointer_provenance,1148,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,6,verifier or load preparation,component_link,524,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,7,verifier or load preparation,btf_prototype,461,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,8,verifier or load preparation,loop_bound,129,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,9,verifier or load preparation,offset_bounds,101,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,10,compiler,codegen,94,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,11,verifier or load preparation,verifier_limit,74,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,12,verifier or load preparation,return_abi,65,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,13,verifier or load preparation,memory_bounds,53,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,14,verifier or load preparation,linked_assembly-requirements,48,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,15,host preparation,host_timeout,32,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,16,verifier or load preparation,linked_types,18,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,17,verifier or load preparation,call_structure,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,19,verifier or load preparation,btf_metadata,12,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,20,verifier or load preparation,no_diagnostic,12,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,21,verifier or load preparation,other,8,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,22,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,23,verifier or load preparation,field_authority,6,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,24,verifier or load preparation,global_linkage,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,25,verifier or load preparation,stack,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,27,verifier or load preparation,linked_codegen,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,originals,load,28,verifier or load preparation,pointer_member_access,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,1,body not checked,uncompiled_callee,209,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,2,body not checked,unresolved_symbol,132,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,3,compiler,types,64,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,4,compiler,assembly-requirements,61,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,5,body not checked,load_entry,30,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,6,body not checked,component_link,29,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,7,verifier or load preparation,pointer_provenance,24,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,8,compiler,codegen,17,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,9,verifier or load preparation,offset_bounds,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,own,10,verifier or load preparation,memory_bounds,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,1,verifier or load preparation,uncompiled_callee,209,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,2,verifier or load preparation,unresolved_symbol,132,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,3,compiler,types,64,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,4,compiler,assembly-requirements,61,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,5,verifier or load preparation,component_link,29,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,6,verifier or load preparation,pointer_provenance,29,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,7,verifier or load preparation,btf_prototype,25,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,8,compiler,codegen,17,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,9,verifier or load preparation,offset_bounds,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,helpers,load,10,verifier or load preparation,memory_bounds,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,1,body not checked,unresolved_symbol,6668,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,2,body not checked,uncompiled_callee,4605,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,3,compiler,types,2269,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,4,compiler,assembly-requirements,2188,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,5,body not checked,load_entry,886,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,6,verifier or load preparation,pointer_provenance,632,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,7,body not checked,component_link,553,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,8,verifier or load preparation,btf_prototype,112,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,9,compiler,codegen,111,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,10,verifier or load preparation,offset_bounds,96,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,11,verifier or load preparation,loop_bound,71,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,12,verifier or load preparation,return_abi,61,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,13,body not checked,linked_assembly-requirements,48,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,14,verifier or load preparation,memory_bounds,46,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,15,verifier or load preparation,verifier_limit,38,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,16,host preparation,host_timeout,32,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,17,body not checked,linked_types,18,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,19,verifier or load preparation,btf_metadata,11,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,20,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,21,verifier or load preparation,field_authority,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,22,verifier or load preparation,no_diagnostic,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,23,verifier or load preparation,other,5,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,24,body not checked,blocked_subprogram,4,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,25,verifier or load preparation,global_linkage,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,27,verifier or load preparation,stack,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,28,body not checked,global_linkage,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,29,body not checked,linked_codegen,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,30,body not checked,other,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,own,31,verifier or load preparation,pointer_member_access,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,1,verifier or load preparation,unresolved_symbol,6668,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,2,verifier or load preparation,uncompiled_callee,4605,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,3,compiler,types,2269,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,4,compiler,assembly-requirements,2188,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,5,verifier or load preparation,pointer_provenance,1177,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,6,verifier or load preparation,component_link,553,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,7,verifier or load preparation,btf_prototype,486,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,8,verifier or load preparation,loop_bound,129,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,9,compiler,codegen,111,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,10,verifier or load preparation,offset_bounds,104,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,11,verifier or load preparation,verifier_limit,74,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,12,verifier or load preparation,return_abi,65,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,13,verifier or load preparation,memory_bounds,55,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,14,verifier or load preparation,linked_assembly-requirements,48,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,15,host preparation,host_timeout,32,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,16,verifier or load preparation,linked_types,18,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,17,verifier or load preparation,call_structure,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,19,verifier or load preparation,btf_metadata,12,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,20,verifier or load preparation,no_diagnostic,12,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,21,verifier or load preparation,other,8,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,22,verifier or load preparation,memory_alignment,7,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,23,verifier or load preparation,field_authority,6,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,24,verifier or load preparation,global_linkage,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,25,verifier or load preparation,stack,3,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,27,verifier or load preparation,linked_codegen,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
-B complete,all,load,28,verifier or load preparation,pointer_member_access,1,True,False,experiments/p-verifier-scope-20261026/current-source/B-whole-current
+WK baseline,originals,own,1,body not checked,unresolved_symbol,6520,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,2,body not checked,uncompiled_callee,4396,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,3,compiler,types,2205,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,4,compiler,assembly-requirements,2127,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,5,verifier or load preparation,pointer_provenance,628,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,6,body not checked,load_entry,539,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,7,body not checked,component_link,486,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,8,verifier or load preparation,btf_prototype,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,9,verifier or load preparation,offset_bounds,99,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,10,compiler,codegen,94,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,11,verifier or load preparation,loop_bound,88,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,12,body not checked,batch_process,86,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,13,verifier or load preparation,return_abi,57,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,14,verifier or load preparation,memory_bounds,55,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,15,verifier or load preparation,verifier_limit,45,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,16,body not checked,linked_types,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,17,verifier or load preparation,memory_write_authority,22,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,18,body not checked,batch_timeout,10,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,19,verifier or load preparation,global_linkage,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,20,verifier or load preparation,btf_metadata,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,21,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,22,verifier or load preparation,field_authority,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,23,verifier or load preparation,no_diagnostic,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,24,verifier or load preparation,other,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,25,body not checked,blocked_subprogram,4,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,26,body not checked,global_linkage,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,27,body not checked,linked_codegen,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,28,verifier or load preparation,stack,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,29,body not checked,other,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,own,30,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,1,verifier or load preparation,unresolved_symbol,6520,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,2,verifier or load preparation,uncompiled_callee,4396,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,3,compiler,types,2205,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,4,compiler,assembly-requirements,2127,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,5,verifier or load preparation,pointer_provenance,864,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,6,verifier or load preparation,component_link,486,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,7,verifier or load preparation,btf_prototype,444,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,8,verifier or load preparation,loop_bound,163,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,9,verifier or load preparation,offset_bounds,108,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,10,compiler,codegen,94,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,11,verifier or load preparation,batch_process,86,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,12,verifier or load preparation,verifier_limit,83,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,13,verifier or load preparation,memory_bounds,64,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,14,verifier or load preparation,return_abi,63,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,15,verifier or load preparation,linked_types,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,16,verifier or load preparation,memory_write_authority,23,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,17,verifier or load preparation,no_diagnostic,16,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,18,verifier or load preparation,call_structure,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,19,verifier or load preparation,batch_timeout,10,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,20,verifier or load preparation,btf_metadata,9,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,21,verifier or load preparation,global_linkage,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,22,verifier or load preparation,other,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,23,verifier or load preparation,field_authority,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,24,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,25,verifier or load preparation,stack,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,26,verifier or load preparation,linked_codegen,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,27,root load not recorded,independent_body_proof,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,originals,load,28,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,1,body not checked,uncompiled_callee,209,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,2,body not checked,unresolved_symbol,131,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,3,compiler,types,64,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,4,compiler,assembly-requirements,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,5,body not checked,component_link,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,6,body not checked,load_entry,28,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,7,verifier or load preparation,pointer_provenance,26,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,8,compiler,codegen,17,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,9,verifier or load preparation,offset_bounds,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,own,10,verifier or load preparation,memory_bounds,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,1,verifier or load preparation,uncompiled_callee,209,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,2,verifier or load preparation,unresolved_symbol,131,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,3,compiler,types,64,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,4,compiler,assembly-requirements,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,5,verifier or load preparation,component_link,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,6,verifier or load preparation,pointer_provenance,29,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,7,verifier or load preparation,btf_prototype,25,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,8,compiler,codegen,17,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,9,verifier or load preparation,offset_bounds,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,helpers,load,10,verifier or load preparation,memory_bounds,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,1,body not checked,unresolved_symbol,6651,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,2,body not checked,uncompiled_callee,4605,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,3,compiler,types,2269,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,4,compiler,assembly-requirements,2188,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,5,verifier or load preparation,pointer_provenance,654,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,6,body not checked,load_entry,567,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,7,body not checked,component_link,516,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,8,compiler,codegen,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,9,verifier or load preparation,btf_prototype,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,10,verifier or load preparation,offset_bounds,102,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,11,verifier or load preparation,loop_bound,88,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,12,body not checked,batch_process,86,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,13,verifier or load preparation,memory_bounds,57,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,14,verifier or load preparation,return_abi,57,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,15,verifier or load preparation,verifier_limit,45,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,16,body not checked,linked_types,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,17,verifier or load preparation,memory_write_authority,22,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,18,body not checked,batch_timeout,10,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,19,verifier or load preparation,global_linkage,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,20,verifier or load preparation,btf_metadata,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,21,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,22,verifier or load preparation,field_authority,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,23,verifier or load preparation,no_diagnostic,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,24,verifier or load preparation,other,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,25,body not checked,blocked_subprogram,4,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,26,body not checked,global_linkage,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,27,body not checked,linked_codegen,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,28,verifier or load preparation,stack,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,29,body not checked,other,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,own,30,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,1,verifier or load preparation,unresolved_symbol,6651,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,2,verifier or load preparation,uncompiled_callee,4605,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,3,compiler,types,2269,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,4,compiler,assembly-requirements,2188,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,5,verifier or load preparation,pointer_provenance,893,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,6,verifier or load preparation,component_link,516,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,7,verifier or load preparation,btf_prototype,469,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,8,verifier or load preparation,loop_bound,163,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,9,compiler,codegen,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,10,verifier or load preparation,offset_bounds,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,11,verifier or load preparation,batch_process,86,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,12,verifier or load preparation,verifier_limit,83,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,13,verifier or load preparation,memory_bounds,66,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,14,verifier or load preparation,return_abi,63,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,15,verifier or load preparation,linked_types,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,16,verifier or load preparation,memory_write_authority,23,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,17,verifier or load preparation,no_diagnostic,16,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,18,verifier or load preparation,call_structure,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,19,verifier or load preparation,batch_timeout,10,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,20,verifier or load preparation,btf_metadata,9,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,21,verifier or load preparation,global_linkage,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,22,verifier or load preparation,other,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,23,verifier or load preparation,field_authority,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,24,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,25,verifier or load preparation,stack,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,26,verifier or load preparation,linked_codegen,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,27,root load not recorded,independent_body_proof,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+WK baseline,all,load,28,verifier or load preparation,no_diagnostic_store,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/completed-failure-table
+B complete,originals,own,1,body not checked,unresolved_symbol,6536,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,2,body not checked,uncompiled_callee,4396,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,3,compiler,types,2205,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,4,compiler,assembly-requirements,2127,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,5,body not checked,load_entry,856,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,6,verifier or load preparation,pointer_provenance,608,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,7,body not checked,component_link,524,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,8,verifier or load preparation,btf_prototype,112,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,9,compiler,codegen,94,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,10,verifier or load preparation,offset_bounds,93,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,11,verifier or load preparation,loop_bound,71,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,12,verifier or load preparation,return_abi,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,13,body not checked,linked_assembly-requirements,48,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,14,verifier or load preparation,memory_bounds,44,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,15,verifier or load preparation,verifier_limit,38,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,16,host preparation,host_timeout,32,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,17,body not checked,linked_types,18,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,19,verifier or load preparation,btf_metadata,11,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,20,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,21,verifier or load preparation,field_authority,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,22,verifier or load preparation,no_diagnostic,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,23,verifier or load preparation,other,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,24,body not checked,blocked_subprogram,4,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,25,verifier or load preparation,global_linkage,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,27,verifier or load preparation,stack,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,28,body not checked,global_linkage,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,29,body not checked,linked_codegen,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,30,body not checked,other,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,own,31,verifier or load preparation,pointer_member_access,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,1,verifier or load preparation,unresolved_symbol,6536,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,2,verifier or load preparation,uncompiled_callee,4396,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,3,compiler,types,2205,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,4,compiler,assembly-requirements,2127,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,5,verifier or load preparation,pointer_provenance,1148,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,6,verifier or load preparation,component_link,524,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,7,verifier or load preparation,btf_prototype,461,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,8,verifier or load preparation,loop_bound,129,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,9,verifier or load preparation,offset_bounds,101,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,10,compiler,codegen,94,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,11,verifier or load preparation,verifier_limit,74,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,12,verifier or load preparation,return_abi,65,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,13,verifier or load preparation,memory_bounds,53,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,14,verifier or load preparation,linked_assembly-requirements,48,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,15,host preparation,host_timeout,32,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,16,verifier or load preparation,linked_types,18,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,17,verifier or load preparation,call_structure,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,19,verifier or load preparation,btf_metadata,12,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,20,verifier or load preparation,no_diagnostic,12,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,21,verifier or load preparation,other,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,22,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,23,verifier or load preparation,field_authority,6,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,24,verifier or load preparation,global_linkage,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,25,verifier or load preparation,stack,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,27,verifier or load preparation,linked_codegen,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,originals,load,28,verifier or load preparation,pointer_member_access,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,1,body not checked,uncompiled_callee,209,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,2,body not checked,unresolved_symbol,132,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,3,compiler,types,64,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,4,compiler,assembly-requirements,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,5,body not checked,load_entry,30,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,6,body not checked,component_link,29,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,7,verifier or load preparation,pointer_provenance,24,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,8,compiler,codegen,17,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,9,verifier or load preparation,offset_bounds,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,own,10,verifier or load preparation,memory_bounds,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,1,verifier or load preparation,uncompiled_callee,209,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,2,verifier or load preparation,unresolved_symbol,132,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,3,compiler,types,64,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,4,compiler,assembly-requirements,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,5,verifier or load preparation,component_link,29,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,6,verifier or load preparation,pointer_provenance,29,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,7,verifier or load preparation,btf_prototype,25,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,8,compiler,codegen,17,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,9,verifier or load preparation,offset_bounds,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,helpers,load,10,verifier or load preparation,memory_bounds,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,1,body not checked,unresolved_symbol,6668,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,2,body not checked,uncompiled_callee,4605,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,3,compiler,types,2269,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,4,compiler,assembly-requirements,2188,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,5,body not checked,load_entry,886,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,6,verifier or load preparation,pointer_provenance,632,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,7,body not checked,component_link,553,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,8,verifier or load preparation,btf_prototype,112,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,9,compiler,codegen,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,10,verifier or load preparation,offset_bounds,96,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,11,verifier or load preparation,loop_bound,71,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,12,verifier or load preparation,return_abi,61,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,13,body not checked,linked_assembly-requirements,48,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,14,verifier or load preparation,memory_bounds,46,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,15,verifier or load preparation,verifier_limit,38,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,16,host preparation,host_timeout,32,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,17,body not checked,linked_types,18,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,19,verifier or load preparation,btf_metadata,11,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,20,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,21,verifier or load preparation,field_authority,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,22,verifier or load preparation,no_diagnostic,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,23,verifier or load preparation,other,5,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,24,body not checked,blocked_subprogram,4,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,25,verifier or load preparation,global_linkage,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,27,verifier or load preparation,stack,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,28,body not checked,global_linkage,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,29,body not checked,linked_codegen,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,30,body not checked,other,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,own,31,verifier or load preparation,pointer_member_access,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,1,verifier or load preparation,unresolved_symbol,6668,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,2,verifier or load preparation,uncompiled_callee,4605,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,3,compiler,types,2269,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,4,compiler,assembly-requirements,2188,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,5,verifier or load preparation,pointer_provenance,1177,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,6,verifier or load preparation,component_link,553,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,7,verifier or load preparation,btf_prototype,486,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,8,verifier or load preparation,loop_bound,129,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,9,compiler,codegen,111,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,10,verifier or load preparation,offset_bounds,104,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,11,verifier or load preparation,verifier_limit,74,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,12,verifier or load preparation,return_abi,65,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,13,verifier or load preparation,memory_bounds,55,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,14,verifier or load preparation,linked_assembly-requirements,48,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,15,host preparation,host_timeout,32,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,16,verifier or load preparation,linked_types,18,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,17,verifier or load preparation,call_structure,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,18,verifier or load preparation,memory_write_authority,15,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,19,verifier or load preparation,btf_metadata,12,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,20,verifier or load preparation,no_diagnostic,12,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,21,verifier or load preparation,other,8,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,22,verifier or load preparation,memory_alignment,7,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,23,verifier or load preparation,field_authority,6,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,24,verifier or load preparation,global_linkage,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,25,verifier or load preparation,stack,3,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,26,verifier or load preparation,no_diagnostic_store,2,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,27,verifier or load preparation,linked_codegen,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
+B complete,all,load,28,verifier or load preparation,pointer_member_access,1,True,False,experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-whole-current
