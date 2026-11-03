@@ -1,0 +1,45 @@
+cohort,function,original_class,before_tier,before_errno,before_class,before_instruction,before_cause,after_tier,after_errno,after_class,after_instruction,after_cause
+prefix32,__bpf_lru_list_rotate,pointer_provenance,trusted,-13,pointer_provenance,11,R8 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,11,R8 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__bpf_hash_map_seq_show,pointer_provenance,trusted,-13,pointer_provenance,9,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,9,R1 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__bpf_dynptr_write,pointer_provenance,trusted,-13,memory_write_authority,43,R1 cannot write into rdonly_untrusted_mem,trusted,-13,memory_write_authority,43,R1 cannot write into rdonly_untrusted_mem
+prefix32,__bpf_free_used_maps,pointer_provenance,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+prefix32,__bpf_prog_map_compatible,pointer_provenance,trusted,-13,pointer_provenance,5,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R2 invalid mem access 'scalar'
+prefix32,__bpf_prog_free,pointer_provenance,trusted,-13,native_call_contract,4,native function kfree requires a complete memory contract,trusted,-13,native_call_contract,4,native function kfree requires a complete memory contract
+prefix32,__cleanup_nmi,pointer_provenance,trusted,-13,field_authority,3,pointer store: field authority missing for func#0 type=46141 off=124 size=4,trusted,-13,field_authority,3,pointer store: field authority missing for func#0 type=46141 off=124 size=4
+prefix32,___p4d_free_tlb,pointer_provenance,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+prefix32,___pud_free_tlb,pointer_provenance,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+prefix32,___pmd_free_tlb,pointer_provenance,trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R3 invalid mem access 'scalar'
+prefix32,__alloc_disk_node,pointer_provenance,trusted,-13,pointer_provenance,4,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,4,R1 invalid mem access 'scalar'
+prefix32,__blk_mq_tag_busy,pointer_provenance,trusted,-13,pointer_provenance,5,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,5,R1 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__blk_mq_issue_directly,pointer_provenance,trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,7,R1 invalid mem access 'scalar'
+prefix32,__blk_mq_alloc_map_and_rqs,pointer_provenance,trusted,-13,memory_write_authority,11,R2 cannot write into rdonly_untrusted_mem,trusted,-13,memory_write_authority,11,R2 cannot write into rdonly_untrusted_mem
+prefix32,__blkdev_issue_zeroout,pointer_provenance,trusted,-13,pointer_provenance,1,R0 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,1,R0 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__bio_add_page,pointer_provenance,trusted,-13,pointer_provenance,3,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",trusted,-13,pointer_provenance,3,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+prefix32,__bio_advance,pointer_provenance,trusted,-13,field_authority,4,pointer store: field authority missing for func#0 type=30784 off=40 size=8,trusted,-13,field_authority,4,pointer store: field authority missing for func#0 type=30784 off=40 size=8
+prefix32,__bio_alloc_cache_prune,pointer_provenance,trusted,-13,field_authority,7,pointer store: field authority missing for func#0 type=30792 off=0 size=8,trusted,-13,field_authority,7,pointer store: field authority missing for func#0 type=30792 off=0 size=8
+prefix32,__account_locked_vm,pointer_provenance,trusted,-13,field_authority,9,pointer store: field authority missing for func#0 type=48196 off=304 size=8,trusted,-13,field_authority,9,pointer store: field authority missing for func#0 type=48196 off=304 size=8
+prefix32,__absent_pages_in_range,pointer_provenance,trusted,-13,pointer_provenance,5,R5 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R5 invalid mem access 'scalar'
+prefix32,__bio_clone,pointer_provenance,trusted,-91,no_diagnostic,,no terminating verifier diagnostic,trusted,-91,no_diagnostic,,no terminating verifier diagnostic
+prefix32,__blk_mq_get_tag,pointer_provenance,trusted,-13,pointer_provenance,1,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,1,R3 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__bitmap_shift_right,pointer_provenance,trusted,-13,pointer_provenance,39,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,39,R4 invalid mem access 'scalar'
+prefix32,__bitmap_shift_left,pointer_provenance,trusted,-13,pointer_provenance,15,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,15,"R6 pointer arithmetic on mem_or_null prohibited, null-check it first"
+prefix32,__bitmap_set,pointer_provenance,trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+prefix32,__bitmap_clear,pointer_provenance,trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first",trusted,-13,pointer_provenance,7,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first"
+prefix32,__acpi_osi_setup_darwin,pointer_provenance,trusted,-13,pointer_provenance,7,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,7,R2 invalid mem access 'scalar'
+prefix32,__acpi_pci_root_release_info,pointer_provenance,trusted,-13,pointer_provenance,9,R7 invalid mem access 'untrusted_ptr_or_null_',trusted,-13,pointer_provenance,9,R7 invalid mem access 'untrusted_ptr_or_null_'
+prefix32,__bpf_list_del,pointer_provenance,trusted,-13,pointer_provenance,14,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,14,R2 invalid mem access 'scalar'
+prefix32,__bpf_dynptr_size,pointer_provenance,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+prefix32,__bpf_lru_list_shrink,pointer_provenance,trusted,-13,pointer_provenance,14,R7 invalid mem access 'scalar',trusted,-13,pointer_provenance,14,R7 invalid mem access 'scalar'
+prefix32,__btf_type_int_is_regular,pointer_provenance,trusted,-91,no_diagnostic,,no terminating verifier diagnostic,trusted,-91,no_diagnostic,,no terminating verifier diagnostic
+choice12,subprog_name,pointer_provenance,trusted,-13,pointer_provenance,8,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,8,R3 invalid mem access 'scalar'
+choice12,ring_buffer_desc,pointer_provenance,trusted,-22,pointer_provenance,12,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,trusted,-22,pointer_provenance,12,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+choice12,dma_direct_need_sync,pointer_provenance,trusted,-13,pointer_provenance,4,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,4,R4 invalid mem access 'scalar'
+choice12,check_ram_in_range_map,pointer_provenance,trusted,-13,pointer_provenance,5,R3 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R3 invalid mem access 'scalar'
+choice12,dma_coherent_ok,pointer_provenance,trusted,-13,pointer_provenance,3,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,3,R4 invalid mem access 'scalar'
+choice12,pick_next_pushable_dl_task,pointer_provenance,trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R1 invalid mem access 'scalar'
+choice12,intel_pmu_has_pebs_counter_group,pointer_provenance,trusted,-13,pointer_provenance,2,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R2 invalid mem access 'scalar'
+choice12,umask2_show,pointer_provenance,trusted,-13,pointer_provenance,5,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,5,R4 invalid mem access 'scalar'
+choice12,evtsel_ext_is_visible,pointer_provenance,trusted,-13,pointer_provenance,6,R5 invalid mem access 'scalar',trusted,-13,pointer_provenance,6,R5 invalid mem access 'scalar'
+choice12,pirq_get_dev_info,pointer_provenance,trusted,-13,pointer_provenance,2,R2 invalid mem access 'scalar',trusted,-13,pointer_provenance,2,R2 invalid mem access 'scalar'
+choice12,vma_interval_tree_iter_next,pointer_provenance,trusted,-13,pointer_provenance,10,R5 invalid mem access 'scalar',trusted,-13,pointer_provenance,10,R5 invalid mem access 'scalar'
+choice12,match_id,pointer_provenance,trusted,-13,pointer_provenance,15,R4 invalid mem access 'scalar',trusted,-13,pointer_provenance,15,R4 invalid mem access 'scalar'

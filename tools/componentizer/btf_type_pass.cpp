@@ -1354,6 +1354,27 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         auto *native=field ? types.image.type(types.image.strip(*field,false)) : nullptr;
         if (!native || btf_is_ptr(native)!=store->getValueOperand()->getType()->isPointerTy())return false;
         writer=true;
+      } else if (isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
+        // A choice of scalar field addresses need not have one nominal base.
+        // Check this origin's reads against its own layout; the other origins
+        // and all memory bounds still have their ordinary verifier checks.
+        SmallVector<Value *,8> choices{instruction};SmallPtrSet<Value *,16> visited;
+        while(!choices.empty()) {
+          Value *choice=choices.pop_back_val();if(!visited.insert(choice).second)continue;
+          for(User *use:choice->users()) {
+            if(isa<DbgInfoIntrinsic>(use) || isa<ICmpInst>(use))continue;
+            if(isa<PHINode>(use) || isa<SelectInst>(use)) {
+              choices.push_back(cast<Value>(use));continue;
+            }
+            auto *load=dyn_cast<LoadInst>(use);
+            if(!load || load->getPointerOperand()!=choice || !load->getType()->isIntegerTy())return false;
+            auto width=types.layout.getTypeStoreSize(load->getType());
+            auto field=width.isScalable() ? std::nullopt :
+                types.field(state.object,state.offset,width.getFixedValue());
+            auto *native=field ? types.image.type(types.image.strip(*field,false)):nullptr;
+            if(!native || !(btf_is_int(native) || btf_is_enum(native) || btf_is_enum64(native)))return false;
+          }
+        }
       } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
         // Comparisons add no source object offsets.
       } else if (auto *call=dyn_cast<CallBase>(instruction)) {

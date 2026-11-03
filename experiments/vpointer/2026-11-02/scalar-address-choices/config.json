@@ -1,0 +1,144 @@
+{
+  "observed_utc": "2026-11-03T03:27:36Z",
+  "question": "Preserve nominal incoming object types through scalar-address PHIs/selects without changing execution or typed-store checks",
+  "source_image": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "native": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "kernel_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "before_types": "/workspaces/vpointer-inputs/types-current.so",
+  "after_types": "/workspaces/vpointer-inputs/types-choices.so",
+  "patch": "/workspaces/vpointer-inputs/read-choices.patch",
+  "prefix32": "Same fixed first 32 pointer roots as parent experiment",
+  "choice12_selection": {
+    "method": "First twelve by instruction count then name among original pointer-class roots with scalar-load pointer choices, a pointer NULL comparison, and no non-intrinsic calls or stores; fixed before loads",
+    "selected": [
+      [
+        "umask2_show",
+        "1",
+        "1",
+        "34",
+        "0",
+        "0"
+      ],
+      [
+        "intel_pmu_has_pebs_counter_group",
+        "1",
+        "1",
+        "37",
+        "0",
+        "0"
+      ],
+      [
+        "match_id",
+        "1",
+        "4",
+        "49",
+        "0",
+        "0"
+      ],
+      [
+        "check_ram_in_range_map",
+        "1",
+        "1",
+        "60",
+        "0",
+        "0"
+      ],
+      [
+        "dma_direct_need_sync",
+        "1",
+        "2",
+        "61",
+        "0",
+        "0"
+      ],
+      [
+        "pirq_get_dev_info",
+        "1",
+        "1",
+        "63",
+        "0",
+        "0"
+      ],
+      [
+        "evtsel_ext_is_visible",
+        "2",
+        "2",
+        "66",
+        "0",
+        "0"
+      ],
+      [
+        "dma_coherent_ok",
+        "1",
+        "1",
+        "72",
+        "0",
+        "0"
+      ],
+      [
+        "ring_buffer_desc",
+        "1",
+        "1",
+        "73",
+        "0",
+        "0"
+      ],
+      [
+        "pick_next_pushable_dl_task",
+        "2",
+        "6",
+        "74",
+        "0",
+        "0"
+      ],
+      [
+        "subprog_name",
+        "1",
+        "1",
+        "78",
+        "0",
+        "0"
+      ],
+      [
+        "vma_interval_tree_iter_next",
+        "1",
+        "2",
+        "100",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "raw": "results/vpointer-2026-11-02",
+  "unit_before": "/workspaces/vpointer-inputs/choice-unit-before.log",
+  "unit_after": "/workspaces/vpointer-inputs/choice-unit-fixed.log",
+  "comparison": "Current type rules with and without this scalar-address-choice change, on the same frozen Native49 input bodies and fixed native image",
+  "new_verified": 0,
+  "whole_image_measurement": false,
+  "summary": {
+    "roots": 44,
+    "before_classes": {
+      "pointer_provenance": 35,
+      "memory_write_authority": 2,
+      "native_call_contract": 1,
+      "field_authority": 4,
+      "no_diagnostic": 2
+    },
+    "after_classes": {
+      "pointer_provenance": 35,
+      "memory_write_authority": 2,
+      "native_call_contract": 1,
+      "field_authority": 4,
+      "no_diagnostic": 2
+    },
+    "before_scalar_dereferences": 25,
+    "after_scalar_dereferences": 24,
+    "after_tiers": {
+      "trusted": 44
+    },
+    "unchanged_executable_sections": 44,
+    "changed_executable_sections": []
+  }
+}

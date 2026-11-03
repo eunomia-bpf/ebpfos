@@ -182,5 +182,37 @@ def main():
             f=next(t for t in ts.values() if t['kind']==12 and t['name']==name)
             assert ts[ts[f['target']]['target']]['kind']==kind, (name,ts)
         reports.append(dict(case='native-versus-compiled-import', native_pointer_return_preserved=True, compiled_scalar_return_preserved=True))
+    # A scalar read after a pointer PHI/select preserves each source field's
+    # layout independently. Pointer cells and escapes supply no such
+    # read-only nominal contract.
+    shape = 'struct item { long value; struct item *next; };\n'
+    (a.out/'choice-image.c').write_text(shape+'long item_type(struct item *p){return p->value;}\n')
+    run('choice-image',['clang-18','-target','bpf','-O1','-g','-c',a.out/'choice-image.c','-o',a.out/'choice-image.o'])
+    choice_env=dict(os.environ,EBPFOS_TYPE_BTF=str((a.out/'choice-image.o').resolve()))
+    choice_env.pop('EBPFOS_NATIVE_SET',None)
+    choices=[
+        ('select', 'struct item *next=*(struct item *volatile *)&p->next; long *slot=which ? &next->value : other; return *slot;', True),
+        ('phi', 'long *slot; if(which){left();slot=&p->next->value;}else{right();slot=other;} return *slot;', True),
+        ('pointer-cell', 'long *slot=which ? (long *)&p->next : other; return *slot;', False),
+        ('escape', 'long *slot=which ? &p->next->value : other; return unknown(slot);', False),
+    ]
+    for label,body,expected in choices:
+        folder=a.out/('choice-'+label);folder.mkdir(exist_ok=True)
+        (folder/'source.c').write_text(shape+'extern void left(void),right(void); extern long unknown(long *);\n'
+            'long choice_root(struct item *p __attribute__((btf_decl_tag("arg:nonnull"))),long *other,int which){'+body+'}\n')
+        run(label+'-source',['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',folder/'source.c','-o',folder/'before.bc'])
+        ir=run(label+'-ir',['llvm-dis-18',folder/'before.bc','-o','-'])
+        assert ('select i1' in ir if label=='select' else 'phi ptr' in ir or 'select i1' in ir),(label,ir)
+        run(label+'-type',['opt-18','-load-pass-plugin='+str(a.plugin.resolve()),'-passes=ebpfos-btf-object-types,verify',folder/'before.bc','-o',folder/'after.bc'],choice_env)
+        run(label+'-body',['llvm-diff-18',folder/'before.bc',folder/'after.bc','choice_root'])
+        for arm in ('before','after'):
+            run(label+'-'+arm+'-object',['llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',folder/(arm+'.bc'),'-o',folder/(arm+'.o')])
+        types=btf_types(folder/'after.o');names={i:t['name'] for i,t in types.items() if t['kind']==12}
+        described=any(t['kind']==17 and t['name']=='arg:untrusted' and names.get(t['target'])=='choice_root'
+            and struct.unpack('<i',t['payload'])[0]==0 for t in types.values())
+        assert described==expected,(label,described)
+        before=sections((folder/'before.o').read_bytes())[1];after=sections((folder/'after.o').read_bytes())[1]
+        assert {n:d for n,(h,d) in before.items() if h[2]&4}=={n:d for n,(h,d) in after.items() if h[2]&4},label
+        reports.append(dict(case='scalar-address-'+label, native_input_tag=described, executable_bytes_unchanged=True))
     (a.out / 'summary.json').write_text(json.dumps(dict(cases=reports, stock_admission_claim=False),indent=2)+'\n')
     print(json.dumps(reports))
