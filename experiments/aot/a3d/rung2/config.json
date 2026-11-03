@@ -47,7 +47,7 @@
   ],
   "rung": "02-network",
   "owner": "RUNG2",
-  "scope": "Prior complete A passes; AOT43 B fails on callback collision. Repair247d244a39 passes focused host controls and full regenerated preparation; new binding/export/B/A active.",
+  "scope": "Complete repaired KVM export and canonical A pass; Native42/AOT45 canonical B passes native comparison. Historical AOT43 callback collision and AOT44 pre-guest failure remain separately retained.",
   "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
   "fragments": [
     "configs/busybox-minimal.config",

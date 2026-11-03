@@ -111,6 +111,9 @@
   "current_continuation": {
     "phase": "standalone preparation",
     "pid": 83969,
-    "owner_record": "results/rung3-filesystems/full-source/standalone-owner.json"
+    "owner_record": "results/rung3-filesystems/full-source/standalone-owner.json",
+    "last_blocking_check": "results/rung3-filesystems/full-source/standalone-blocking-check.json",
+    "last_checked_utc": "2026-11-03T06:06:05.540390+00:00",
+    "verdict_at_check": "pending after full1800s; original full preparation active"
   }
 }
