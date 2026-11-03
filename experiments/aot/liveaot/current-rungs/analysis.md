@@ -407,3 +407,21 @@ existing config names the actual active successor explicitly as unqualified.
 Raw path and allocated-byte receipts are `cleanup-native8-result.json` and
 `cleanup-native8-node-result.json` under the existing raw run. This cleanup
 changes no compiler or runtime behavior and establishes no M4 coverage.
+
+
+## Superseded failed Native2 packed corpus retired
+
+The old complete Native2 transaction failed before publication; its raw receipt
+and analysis remain. The next complete transaction uses the corrected private
+provider intake. After Scope confirmed that neither its current control nor
+the corrected runner reads the old packed corpus, a process argument, working
+directory and file-descriptor check found no live reference. LIVE removed
+`/workspaces/LIVEAOT-inputs/native2-live/image` and its parent image.tsv symlink,
+reclaiming 1,806,249,984 allocated PVC bytes across 42,475 files. There were no
+shared hardlinks. The exact receipt is
+`results/live-aot-receipts/cleanup-next-transaction.json`.
+
+The existing Native8 cleanup record above and the separate initial-intake
+object cleanup retain their own receipts. Active provider files and symlink
+referents, corrected intake, Source7 and the recorded network build remain.
+This retirement supplies no publication, restore or M4 evidence.
