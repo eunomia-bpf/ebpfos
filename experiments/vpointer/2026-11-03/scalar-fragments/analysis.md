@@ -48,6 +48,65 @@ and idempotence, unchanged LLVM functions and existing VAR schemas, and negative
 controls for pointer/write/escape access, wrong fragment offset/width, unknown
 contracts, and a mismatched pointer-pointee graph on a complete object.
 
+## Whole-class result
+
+All **3,471** original passing-cohort pointer_provenance definitions compile and
+receive an actual original-verdict KVM load in each arm. No root is filtered.
+Each arm uses 55 batches of at most 64 and the same 2048-MiB guest, compatible
+Native49 relink, config, native object and frozen codegen. The final config is
+byte-identical to the recorded Native49 config. Both arms share each root's input:
+47 reuse the focused checkpoints above, and the others start at the previous
+scalar-alias replay's retained source checkpoint. Their compiler recipes and root
+identities are preserved in `whole-class-config.json`.
+
+The captured SDK semantic difference is the scalar-fragment projection. When the
+control module contains no LLVM fragment expression, that new rule is unreachable:
+3,049 after-arm modules reuse the exact control module after LLVM disassembly
+checks the expression's absence. Other compiler byte-identical outputs reuse the
+retained objects. This skips duplicate compilation, not verifier decisions: all
+6,942 root loads are real. Raw preparation/command markers remain under
+`/workspaces/vpointer-inputs/fragment-class3471`.
+
+| Same 3,471 definitions | Verified | Trusted | Native |
+| --- | ---: | ---: | ---: |
+| Matched before | 126 | 3345 | 0 |
+| Scalar-fragment repair | 128 | 3343 | 0 |
+
+There are **two newly verified functions and zero verified losses**:
+`amd_nb_num` and `amd_nb_has_feature`. These names identify observations; the rule
+recognizes none. All **3,471 before/after executable section sets are
+byte-identical**. Only nine source modules differ. The recorded passing cohort
+had zero verified definitions in this selected class; the preceding daily replay
+reached 126. The controlled gain of this repair is two. This is not a new
+whole-image M2 total, and the passing rung's six whole-image numbers are unchanged.
+
+The pointer_provenance count moves **2,109 to 2,106**. The third cleared first
+pointer rejection, `hpet_disable`, next fails memory_write_authority:
+`R2 cannot write into rdonly_untrusted_mem`. It remains trusted. The typed-store
+rule is not weakened to admit it. Of the other changed modules,
+`cache_get_priv_group`, `hpet_cpuhp_online`, `hpet_late_init` and `node_to_amd_nb`
+still reach scalar-pointer accesses; `amd_get_subcaches` and `amd_set_subcaches`
+still reject pointer arithmetic with an unbounded minimum. Their old and new
+causes are retained in the config and rejection CSVs.
+
+| Remaining first class | Before | After |
+| --- | ---: | ---: |
+| pointer_provenance | 2109 | 2106 |
+| native_call_contract | 379 | 379 |
+| btf_metadata | 335 | 335 |
+| field_authority | 277 | 277 |
+| memory_write_authority | 88 | 89 |
+| offset_bounds | 57 | 57 |
+| memory_bounds | 51 | 51 |
+| Other retained classes | 49 | 49 |
+
+The next pointer work is incoming-argument and loaded-pointer provenance, including
+the still-scalar incoming `R1` in `bpf_for_each_map_elem`; the bounds successors
+remain explicit. VERIFY's native_call_contract work and the other lanes' classes
+are not modified here. A separate host-only complete-object ABI-alignment probe
+produced the same 11,020 descriptions and **zero new symbols**. It was withheld;
+no extra kernel or claimed admission gain follows from that probe.
+
 ## Recovered setup failures and input timestamp impact
 
 The first diagnostic kernel recipe rewrapped existing retained flat-array VARs.
