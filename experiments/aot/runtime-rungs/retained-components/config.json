@@ -24,5 +24,15 @@
   "native_entry_diagnostic": {
     "raw": "results/link-nums-runtime-repair/native-entry-control",
     "scope": "Finite Native2 global-entry publication fails-2 after trusted load; full runtime and AOT remain separate."
+  },
+  "runtime_task_view": {
+    "native": "/workspaces/nums-inputs/build/runtime-native",
+    "configuration": "/workspaces/LIVEAOT-inputs/kernel.config",
+    "source_modules": "/workspaces/nums-inputs/build/runtime-native/source-modules.json",
+    "source_output": "/workspaces/nums-inputs/build/runtime-compiled",
+    "reader": "/workspaces/nums-inputs/build/runtime-reader-static",
+    "catalog_command": "results/link-nums-runtime-repair/runtime-catalog/planned-discover-command.json",
+    "focused_raw": "results/link-nums-runtime-repair/syscall-bindings",
+    "scope": "Matching runtime-only cohort; canonical Native49/AOT51 unchanged. Same agent repairs and will measure. Full runtime and six-number publication pending."
   }
 }

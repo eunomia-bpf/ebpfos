@@ -30,7 +30,7 @@ class Components:
 
     @classmethod
     def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
-                 build=None, source_tree=None, reader=None):
+                 build=None, source_tree=None, reader=None, task_view=False, source_modules=()):
         """Derive components, or needed per-view caller paths for changed members."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -42,10 +42,14 @@ class Components:
         def discover_module(path):
             command = [tool, Path(path).resolve(), Path(image).resolve(), "--components",
                        *map(str, remarks)]
+            for extra in source_modules:
+                command.extend(['--source-module', str(Path(extra).resolve())])
             for member in changed_members:
                 command.extend(['--per-view-change',member])
             if after_initmem:
                 command.append("--after-initmem")
+            if task_view:
+                command.append("--task-view")
             with tempfile.TemporaryFile(mode='w+', encoding='utf-8', dir=work) as output:
                 subprocess.run(command, stdout=output, check=True)
                 output.seek(0)
@@ -217,11 +221,13 @@ def main(arguments=None):
     discover.add_argument('--build', type=Path, help='Configured Native build; derive caller units from its image archive')
     discover.add_argument('--source-tree', type=Path, help='Original source tree if its saved location moved')
     discover.add_argument('--reader', type=Path, help='Existing shared component reader')
+    discover.add_argument('--source-module', type=Path, action='append', default=[], help='Additional original Source module in the matching native image')
     discover.add_argument('--image', type=Path, required=True)
     discover.add_argument('--work', type=Path, required=True)
     discover.add_argument('--out', type=Path, required=True)
     discover.add_argument('--remarks', type=Path, action='append', default=[])
     discover.add_argument('--after-initmem', action='store_true')
+    discover.add_argument('--task-view', action='store_true', help='Use actual syscall-table task bindings as component entries')
     discover.add_argument('--per-view-change', action='append', default=[],
                           help='changed Source member; derive its caller paths to existing binding holders')
     discover.add_argument('--type-btf', type=Path, help='Original native BTF for production ownership analysis')
@@ -303,7 +309,7 @@ def main(arguments=None):
             parser.error('discover needs --ir or --build')
         catalog=Components.discover(args.ir, args.image, work=args.work, remarks=args.remarks,
                                     after_initmem=args.after_initmem, changed_members=args.per_view_change,
-                                    build=args.build,source_tree=args.source_tree,reader=args.reader)
+                                    build=args.build,source_tree=args.source_tree,reader=args.reader,task_view=args.task_view,source_modules=args.source_module)
         if args.type_btf:
             catalog=catalog.with_owned_types(catalog.catalog.get('source_ir',args.ir),args.type_btf,work=args.work/'ownership')
         catalog.write(args.out)

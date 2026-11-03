@@ -11,6 +11,52 @@ import pytest
 from tools.kvm_guest import guest
 
 
+def syscall_fixture(tmp_path):
+    tmp_path.mkdir()
+    source = tmp_path/'source.c'
+    source.write_text("""
+#include <asm/unistd.h>
+#define BODY __attribute__((noinline,optnone))
+long helper(void *p);
+BODY long root(void *p) { return helper(p) + 7; }
+BODY long repeated(void *p) { return (long)p + 9; }
+BODY long control(void *p) { return (long)p + 11; }
+BODY long caller(void *p) { return root(p); }
+long (*const sys_call_table[__NR_bpf+1])(void *) = {
+ [1]=root, [2]=repeated, [3]=repeated, [__NR_bpf]=control
+};
+""")
+    extra = tmp_path/'extra.c'
+    extra.write_text('__attribute__((noinline,optnone)) long helper(void *p){return (long)p;}')
+    extra_ir = tmp_path/'extra.bc'
+    subprocess.run(['clang-18','-O1','-g','-mcmodel=large','-fno-pie','-c',extra,
+                    '-o',tmp_path/'extra.o'], check=True)
+    subprocess.run(['clang-18','-O1','-g','-mcmodel=large','-emit-llvm','-c',extra,
+                    '-o',extra_ir], check=True)
+    native, ir = tmp_path/'native', tmp_path/'source.bc'
+    subprocess.run(['clang-18','-O1','-g','-fno-pie','-c',source,
+                    '-o',tmp_path/'native.o'], check=True)
+    subprocess.run(['ld.lld-18','-e','caller',tmp_path/'native.o',tmp_path/'extra.o','-o',native], check=True)
+    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',ir], check=True)
+    return ir, native, extra_ir
+
+
+def check_syscall_components(default, viewed):
+    entries = {row['symbol']:row for row in viewed['entries']}
+    assert entries['root']['entry_kind'] == 'syscall'
+    assert entries['root']['syscall_slot'] == 1
+    assert entries['repeated']['entry_kind'] == entries['control']['entry_kind'] == 'missing_entry'
+    assert next(row for row in default['entries'] if row['symbol']=='root')['entry_kind'] == 'missing_entry'
+    components = {row['id']:row for row in viewed['components']}
+    root = components['function:root']
+    assert root['entry_bindings'] == [dict(function='root',target='root')]
+    assert root['unbound_entries'] == []
+    assert 'helper' in root['private_members']
+    assert 'root' in components['function:caller']['private_members']
+    assert all(row['id'] != 'operations:sys_call_table' for row in viewed['components'])
+    assert viewed['binding_scope'] == 'per-view'
+
+
 @pytest.mark.guest
 def test_private_callback_holders(request, tmp_path):
     supplied = os.environ.get('RT_MINIMAL_HOLDERS_INPUTS')
@@ -21,10 +67,16 @@ def test_private_callback_holders(request, tmp_path):
     raw = request.config.getoption('--guest-results')
     assert image and raw
     files = {name: inputs/name for name in ('reader', 'source.bc', 'native')}
+    syscall_ir, syscall_native, extra_ir = syscall_fixture(tmp_path/'syscalls')
+    files.update({'syscall-source.bc': syscall_ir, 'syscall-native': syscall_native, 'extra-source.bc': extra_ir})
     guest(tmp_path, raw, image, files,
           '/native\necho "$?" > /output/native.rc\n'
           '/reader /source.bc /native --components > /output/components.json 2> /output/reader.stderr\n'
-          'echo "$?" > /output/reader.rc\n', 'holders', memory_mib=2048,
+          'echo "$?" > /output/reader.rc\n'
+          '/reader /syscall-source.bc /syscall-native --source-module /extra-source.bc --components > /output/syscall-default.json\n'
+          'echo "$?" > /output/syscall-default.rc\n'
+          '/reader /syscall-source.bc /syscall-native --source-module /extra-source.bc --task-view > /output/syscall-view.json\n'
+          'echo "$?" > /output/syscall-view.rc\n', 'holders', memory_mib=2048,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'),
           timeout_seconds=180, retire_staging=True, require_tsc=False)
 
@@ -33,6 +85,10 @@ def test_private_callback_holders(request, tmp_path):
 
     assert read('native.rc').strip() == b'0'
     assert read('reader.rc').strip() == b'0', read('reader.stderr')
+    for mode in ('default', 'view'):
+        assert read('syscall-'+mode+'.rc').strip() == b'0'
+    check_syscall_components(json.loads(read('syscall-default.json')),
+                             json.loads(read('syscall-view.json')))
     components = json.loads(read('components.json'))['components']
     by_root = {c['root_function']: c for c in components if c['kind']=='function'}
     assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}

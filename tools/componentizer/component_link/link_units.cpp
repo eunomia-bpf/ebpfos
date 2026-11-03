@@ -12,6 +12,7 @@
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IRReader/IRReader.h>
+#include <llvm/Linker/Linker.h>
 #include <llvm/Object/ELFObjectFile.h>
 #include <llvm/Object/ObjectFile.h>
 #include <llvm/Support/JSON.h>
@@ -21,6 +22,7 @@
 #include <llvm/Remarks/RemarkParser.h>
 #include <llvm/Remarks/Remark.h>
 #include <functional>
+#include <asm/unistd.h>
 #include <map>
 #include <set>
 #include <tuple>
@@ -79,12 +81,17 @@ struct Native {std::string name,section;uint64_t address,size;unsigned binding;}
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--per-view-change MEMBER ...]\n";return 2;}
- std::vector<std::string> recordPaths;
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
+ std::vector<std::string> recordPaths,sourceModules;
  std::map<std::string,std::vector<std::string>> recordInputs;
- bool afterInitmem=false,components=false;std::set<std::string> viewChanges;
+ bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--task-view") {taskView=true;components=true;continue;}
+  if(StringRef(argv[index])=="--source-module") {
+   if(index+1>=argc){errs()<<"source module requires an input path\n";return 2;}
+   sourceModules.emplace_back(argv[++index]);continue;
+  }
   if(StringRef(argv[index])=="--per-view-change") {
    if(index+1>=argc){errs()<<"per-view change requires a source member\n";return 2;}
    components=true;viewChanges.insert(argv[++index]);continue;
@@ -97,12 +104,25 @@ int main(int argc,char **argv) {
  LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
+ // The reader analyzes Source; it never emits this merged IR. Independently
+ // compiled kernel/startup units have different native code models. Retain
+ // the primary model as an analysis-only override while LLVM links bodies,
+ // globals, source identities and every other module flag normally.
+ if(!sourceModules.empty())if(auto *model=module->getModuleFlag("Code Model"))
+  module->setModuleFlag(Module::Override,"Code Model",model);
+ for(auto &input:sourceModules) {
+  auto additional=parseIRFile(input,diagnostic,context);
+  if(!additional){diagnostic.print(argv[0],errs());return 1;}
+  if(Linker(*module).linkInModule(std::move(additional)))return 1;
+ }
+
  auto binary=ObjectFile::createObjectFile(argv[2]);
  if(!binary){errs()<<toString(binary.takeError());return 1;}
  ObjectFile &image=*binary->getBinary();
  if(!image.isLittleEndian()||image.getBytesInAddress()!=8){errs()<<"requires a 64-bit little-endian image\n";return 1;}
  auto *elf=dyn_cast<ELFObjectFileBase>(&image);
  if(!elf||elf->getEType()!=ELF::ET_EXEC){errs()<<"requires a linked executable ELF\n";return 1;}
+ if(taskView&&elf->getEMachine()!=ELF::EM_X86_64){errs()<<"task views require an x86-64 native image\n";return 1;}
  std::map<std::string,std::vector<NativeEntryGlobal>> globals;
  std::vector<Native> natives;
  for(auto &symbol:image.symbols()) {
@@ -141,6 +161,29 @@ int main(int argc,char **argv) {
    if(out)memcpy(out,contents->data()+(address-begin),size);return true;
   }return false;
  };
+ // Task views bind actual native syscall-table roots without requiring a
+ // patch instruction. Follow views.c task_view_slot: the BPF management
+ // syscall stays Native, and repeated physical targets are not distinct slots.
+ // This selects publication bindings after Source compilation, never bodies.
+ std::map<uint64_t,unsigned> syscallSlots;
+ std::set<uint64_t> ambiguousSyscalls;
+ if(taskView) {
+  auto table=globals.find("sys_call_table");
+  if(table!=globals.end()&&table->second.size()==1) {
+   auto address=table->second[0].address,size=table->second[0].size;
+   if(size%sizeof(uint64_t)||!read(address,nullptr,size,NativeEntryRegion::Constant)) {
+    errs()<<"invalid native syscall-table extent\n";return 1;
+   }
+   std::vector<uint64_t> targets(size/sizeof(uint64_t));
+   if(size&&!read(address,targets.data(),size,NativeEntryRegion::Constant))return 1;
+   for(unsigned slot=0;slot<targets.size();++slot) {
+    auto target=targets[slot];
+    if(slot==__NR_bpf||!syscallSlots.emplace(target,slot).second)
+     ambiguousSyscalls.insert(target);
+   }
+   for(auto target:ambiguousSyscalls)syscallSlots.erase(target);
+  }
+ }
  std::set<uint64_t> reservations;
  try{reservations=reservedNativeEntries(globals,read);}
  catch(const std::exception &e){errs()<<e.what()<<'\n';return 1;}
@@ -515,6 +558,7 @@ int main(int argc,char **argv) {
     (globals.count("__noinstr_text_start") && globals.count("__noinstr_text_end") &&
      n.address>=globals["__noinstr_text_start"][0].address &&
      n.address<globals["__noinstr_text_end"][0].address))kind="noinstr";
+  else if(taskView&&syscallSlots.count(n.address)){kind="syscall";}
   else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
   else if(reservations.count(n.address)){site=n.address;kind="reserved_instruction";}
   else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
@@ -551,6 +595,7 @@ int main(int argc,char **argv) {
     entry["equivalent_entry"]=target->getName().str();entry["alias_kind"]=aliasKind;
    }
   }
+  if(kind=="syscall")entry["syscall_slot"]=int64_t(syscallSlots[n.address]);
   entries.push_back(std::move(entry));
  }
  json::Array functions;
@@ -647,7 +692,7 @@ int main(int argc,char **argv) {
     if(!object)return {};
     return json::Object{{"native_symbol",object->name},{"native_section",object->section},
      {"native_offset",int64_t(object->offset)}};
-   },viewChanges,[&](json::Object component) { output.value(std::move(component)); });
+   },viewChanges,[&](json::Object component) { output.value(std::move(component)); },taskView);
   output.arrayEnd();
   output.attributeEnd();
  }
