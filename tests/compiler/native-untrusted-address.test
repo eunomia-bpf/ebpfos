@@ -1,0 +1,1 @@
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('component_link/test_native_untrusted_address.cpp'))],check=True)"

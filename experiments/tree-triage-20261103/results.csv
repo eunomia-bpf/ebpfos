@@ -97,3 +97,4 @@ recordcallheaderclosure,soleCPPcut+API+523headergraph,f242c5bba0 removes178lines
 finaltestbudget,pytestcollectonly+allconfiguredlitsuffixes,232host+57lit=289<=300;47Pythondriverignores;pytest12.65s;correctsinitialrough287(.ll2omitted),results/tree-triage-20261103/final-collection
 finalsharedtree,perpathmtime+history refreshed;observationwindow,141foreignexpandedentries;31changednew;21priornolonger;0knownold;5ADunknownmtimepreserved,results/tree-triage-20261103/final-tree/snapshot.json
 finishedoutputcleanup,ownedpaths/noactiveprocess;records5b333alreadyremote,1351823118bytesreclaimed;rawconfigs/KVM/proofs/reusedinputsretained,results/tree-triage-20261103/cleanup-current.json
+REVIEW-073,restored23mode host/kernel-header compatibility control andoneexplicitlitregistration,PASS23modes;232host+58lit=290<=300;scratch3864831Bremoved;noKVMrun,results/tree-triage-20261103/review073

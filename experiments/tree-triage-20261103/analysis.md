@@ -1037,3 +1037,25 @@ when SECTION_DEVICE_TABLE_SYMBOL is absent. Both paths remain within LIVE
 ownership under the24-hour rule, so the initial dirty/LINK observation is now
 historical: LIVE is asked through this commit to finish both approved fixes.
 The clean source state is not mistaken for a landed candidate.
+
+REVIEW-073 corrects TREE's earlier3478fdd1e6 deletion. Lack of a registered
+caller did not make this check unnecessary: production native_entry_abi.h and
+native_entry_addresses.h still use entryUntrustedAddressInput/entryAddressType,
+and no surviving check covered that binding-compatibility behavior. The original
+23-mode test_native_untrusted_address.cpp is restored from the deletion's parent
+and native-untrusted-address.test registers one lit control via tests.toolchain.
+The only harness adaptation passes its existing native prototype to the current
+five-argument cell_argument_requirements API; all23 expected outcomes remain.
+The first historical build fails on the old four-argument call, then the adapted
+control passes. Both logs remain under results/tree-triage-20261103/review073.
+This executes shared host/kernel-header compatibility helpers on the host; it
+does not claim a verifier/KVM execution or change production behavior.
+
+System Python lacks pytest in this invocation. The existing TEST virtualenv
+completes collection without modification:232 host nodes plus58 lit files
+(both configured suffixes), total290<=300. One registered unit is added under
+the coordinator's explicit restoration approval. Only TREE's3,864,831-byte
+private /var/tmp/tree-review073 output is removed after jobs finish and active
+path checks pass; TEST's virtualenv and every other lane's scratch stay intact.
+Per the coordinator's new cadence, this commit lands only REVIEW-073 and ends
+the turn. Other approved rows remain for subsequent turns.
