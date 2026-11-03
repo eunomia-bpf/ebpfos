@@ -68,7 +68,7 @@
   "kernel_config": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/kernel.config",
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
-  "source_recipe": "results/rung3-filesystems/full-source/source-command.json",
+  "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
   "scope": "Native36 full Source cache recovery after PVC ENOSPC; compiler verdict and A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
@@ -100,5 +100,8 @@
     "last_checked_utc": "2026-11-03T03:36:55.299618+00:00",
     "verdict_at_check": "pending after requested1800s; actual units extractor active"
   },
-  "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json"
+  "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json",
+  "aot_image": "/workspaces/rung3-inputs/image/aot.bzImage",
+  "full_export_manifest": "/workspaces/rung3-inputs/image/full-export/manifest.json",
+  "binding_ids": "results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json"
 }

@@ -8,3 +8,5 @@ supplied-rung handoff unit,pass: independent new rung stage paths,results/rung3-
 priority full Source compile,pending: Native36; active qualified global-type compiler; A/B not yet run,results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json
 Native36 Source interrupted,unknown compiler verdict: PVC ENOSPC; empty final status; reproducible outputs retired with no readers,results/rung3-filesystems/full-source/source-interruption.json
 Native36 Source cache recovery,pending after requested1800s blocking check; owner2382450 and units extractor active; no compiler verdict,results/rung3-filesystems/full-source/source-recovery-check.json
+Native36 binding IDs,pass: existing stage2 command; not a load/boot verdict,results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json
+compile-to-load recipe focused unit,pass: existing current-output and resume control,results/rung3-filesystems/full-source/recipe-focused-unit.log
