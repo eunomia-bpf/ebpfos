@@ -243,7 +243,12 @@ detach. Kernel stack-checked retirement can finish later, so unloading a
 target module may temporarily return `EAGAIN`.
 
 `--result PATH`, before other options, writes the transaction status, published
-and restored entry counts, and one tier per source function. `functions.tsv`
+and restored entry counts, and one tier per source function. Entry counts include
+only loaded programs with an actual text or populated table binding; load-only
+retired init programs remain in `loaded_programs`. `publication_error` and
+`restoration_error` retain the respective kernel errno independently of the
+workload return code; errors before publication remain in `returncode` and the
+load diagnostics. `functions.tsv`
 records program membership and the declared native exceptions. A function
 with several private copies takes the weakest copy's tier. Each trusted copy
 keeps its normal-load error and raw verifier rejection. Successful loads retain

@@ -567,6 +567,7 @@ int main(int argc, char **argv)
  struct rlimit workload_files;
  bool restore_files = false;
  bool published = false, restored = false;
+ int publication_error = 0, restoration_error = 0;
  size_t linked_count = 0;
  if (argc > 3 && !strcmp(argv[arg], "--result")) {
   result_path = absolute_result_path(argv[arg+1]);
@@ -654,7 +655,7 @@ int main(int argc, char **argv)
    .count=linked_count,.operations=operations,.operations_count=operations_count};
   link = rt_entry_objects_link(&objects);
  }
- if (link < 0) {rc = -errno;goto done;}
+ if (link < 0) {rc = publication_error = -errno;goto done;}
  printf("linked\t%zu\n", linked_count);
  published = true;
  pid_t child = fork();
@@ -678,13 +679,14 @@ int main(int argc, char **argv)
  rc = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
 done:
  if (link >= 0) {
-  if (bpf_link_detach(link)) {perror("detach");if (!rc) rc = -errno;}
+  if (bpf_link_detach(link)) {restoration_error = -errno;perror("detach");if (!rc) rc = restoration_error;}
   else {printf("restored\t%zu\n", linked_count);restored = true;}
   close(link);
  }
  if (result_path) {
   int report = write_tier_result(result_path, rc, published, restored,
-                               cgroup ? "kernel_rule" : "entry_link");
+                               cgroup ? "kernel_rule" : "entry_link",
+                               publication_error, restoration_error);
   if (report && !rc) rc = report;
  }
  free_function_members();

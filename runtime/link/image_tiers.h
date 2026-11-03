@@ -79,6 +79,16 @@ static unsigned member_tier(const struct function_member *member)
  return member->entry->tier == BPF_PROG_TIER_TRUSTED ? 1 : 0;
 }
 
+static bool entry_bound(const struct entry *entry)
+{
+ if (entry->fd < 0) return false;
+ if (!entry->table_only) return true;
+ for (struct image_table *table = tables; table; table = table->next)
+  for (size_t i = 0; table->fd >= 0 && i < table->count; ++i)
+   if (table->methods[i].entry == entry) return true;
+ return false;
+}
+
 static void entry_receipt(FILE *file, const struct entry *entry,
  const char *mechanism, bool published, bool restored)
 {
@@ -89,12 +99,8 @@ static void entry_receipt(FILE *file, const struct entry *entry,
   * join through a prepared table field without a text target. An unbound
   * load still has no publication evidence. The transaction outcome follows
   * actual table population and link creation, including workload failures. */
- bool bound = !entry->table_only;
- for (struct image_table *table = tables; table && !bound; table = table->next)
-  for (size_t i = 0; table->fd >= 0 && i < table->count; ++i)
-   if (table->methods[i].entry == entry) {bound = true;break;}
  fputs(",\"publication\":", file);
- if (!bound) fputs("null", file);
+ if (!entry_bound(entry)) fputs("null", file);
  else {
   fputs("{\"mechanism\":", file);json_string(file, mechanism);
   fprintf(file, ",\"published\":%s,\"restored\":%s}",
@@ -115,17 +121,20 @@ static void entry_receipt(FILE *file, const struct entry *entry,
 }
 
 static int write_tier_result(const char *path, int rc, bool published, bool restored,
- const char *mechanism)
+ const char *mechanism, int publication_error, int restoration_error)
 {
  FILE *file = fopen(path, "we");
  if (!file) return -errno;
  const char *tiers[] = {"verified", "trusted", "native", "pipeline_bug"};
- size_t counts[4] = {}, loaded[2] = {};
- for (size_t i = 0; i < count; ++i) if (entries[i].fd >= 0)
-  ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
+ size_t counts[4] = {}, loaded[2] = {}, bound = 0;
+ for (size_t i = 0; i < count; ++i) {
+  if (entries[i].fd >= 0) ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
+  if (entry_bound(&entries[i])) ++bound;
+ }
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
-         "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu},\"functions\":[",
-         rc, published ? loaded[0]+loaded[1] : 0, restored ? loaded[0]+loaded[1] : 0, loaded[0], loaded[1]);
+         "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu}",
+         rc, published ? bound : 0, restored ? bound : 0, loaded[0], loaded[1]);
+ fprintf(file, ",\"publication_error\":%d,\"restoration_error\":%d,\"functions\":[", publication_error, restoration_error);
  for (size_t i = 0; i < nfunction_members;) {
   size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
   while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {

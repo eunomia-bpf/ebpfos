@@ -119,3 +119,38 @@ entries in both images, with native-equal outputs before, during and after.
 Entry sites come from existing JIT instructions, and unpadded native entries
 use the existing per-view mapper. Per-definition transaction evidence is
 ready for MEASURE; no coverage count is claimed.
+
+
+## Transaction receipt repair, 2026-11-03
+
+Question: does the existing receipt distinguish a loaded retired-init program
+from an entry actually published and restored, including failed workloads?
+The previous aggregate used every loaded entry, even when its per-copy
+publication was null. The shared receipt now uses the existing text/table
+binding predicate for both aggregates and copies. It also retains publication
+and detach errno separately from the workload exit code. No kernel mechanism,
+verifier rule, call-path instruction or image selection changes.
+
+The existing three KVM cases now load a third, load-only init program in the
+same transaction. With the matching retained LIVEAOT native image and module,
+normal publication and workload-exit-7 both publish and restore only the two
+bound entries; all three programs remain in the loaded tally. Incompatible
+publication loads the programs but publishes none and preserves its actual
+negative publication errno. Original native outputs return in all cases.
+All three cases pass in 17.05 seconds; commands, receipt JSON and compressed
+real guest outputs are in `results/live-aot-receipts/kvm-qualified`.
+
+The first diagnostic selected an unrelated module and failed its module ABI.
+A module rebuilt against repaired Native2 then loaded, but that image disables
+module BTF, so module-target preparation returned ENOENT before loading any
+program. Neither diagnostic is a kernel publication refusal or an AOT result.
+Their commands and raw outputs remain in the same raw directory. No image was
+rebuilt or reconfigured for this receipt fix. The host preparation test retired
+by the concurrent approved TESTCUT cleanup was not recreated. The loader build
+uses the existing static command with installed UAPI headers and succeeds.
+
+This completes only the receipt defect. AOT51's weak-symbol publication failure,
+rung-2 AOT publication, scoped selection and whole-running-image measurement
+remain separate unfinished work. The focused module cases do not establish an
+AOT live-replaceable count. The completed code review found no blocking issue;
+pre-publication errors are intentionally not attributed to individual targets.

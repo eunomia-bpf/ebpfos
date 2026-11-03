@@ -27,6 +27,7 @@ __attribute__((noinline)) long entry_target_b(long x) {
     return x+402;
 }
 __attribute__((section("component/a"))) int load_a(unsigned long *ctx) { return entry_target_a(ctx[0]); }
+__attribute__((section("component/init"))) int load_init(unsigned long *ctx) { return entry_target_a(ctx[0]); }
 __attribute__((section("component/b"))) int load_b(unsigned long *ctx) { return entry_target_b(ctx[0]); }
 char LICENSE[] __attribute__((section("license"))) = "GPL";
 ''')
@@ -39,7 +40,9 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     bundle.mkdir()
     (bundle/'native.json').write_text(json.dumps([dict(members=['native_only'], reason='not lowerable')]))
     prepare([dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
-                  tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')], bundle)
+                  tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')] +
+            [dict(object=str(obj), program='load_init', target='entry_version_a1', tier='auto',
+                  source_sections=['.init.text'], members=['retired_init'])], bundle)
     if outcome == 'failed-publication':
         # Programs still reach the verifier/JIT. The ordinary kernel entry
         # transaction then diagnoses this actual incompatible target ABI.
@@ -68,7 +71,9 @@ set -e
         return gzip.decompress((output/'tiers'/(name+'.gz')).read_bytes()).decode()
     assert read('launch.rc').strip() == '0', read('owner.stderr')
     result = json.loads(read('tiers.json'))
+    assert result['restoration_error'] == 0
     if outcome == 'failed-publication':
+        assert result['publication_error'] < 0
         assert read('owner.rc').strip() != '0', read('owner.stderr')
         assert result['returncode'] != 0
         assert result['linked_entries'] == result['restored_entries'] == 0
@@ -76,15 +81,19 @@ set -e
         assert read('native.txt') == read('restored.txt') == '8,11,1\n'
         for function in result['functions']:
             for copy in function['copies']:
-                if 'load' in copy:
+                if 'load' in copy and copy['load']['publication'] is not None:
                     assert copy['load']['publication'] == dict(
                         mechanism='entry_link', published=False, restored=False)
         return
+    assert result['publication_error'] == 0
     assert result['returncode'] == (7 if outcome == 'failed-workload' else 0)
     assert result['linked_entries'] == result['restored_entries'] == 2
-    assert result['loaded_programs'] == dict(verified=1, trusted=1)
-    assert result['function_counts'] == dict(verified=1, trusted=1, native=1)
+    assert sum(result['loaded_programs'].values()) == 3
+    assert sum(result['function_counts'].values()) == 4
+    assert result['function_counts']['native'] == 1
+    assert result['pipeline_bugs'] == 0
     functions = {row['function']: row for row in result['functions']}
+    assert functions['retired_init']['copies'][0]['load']['publication'] is None
     accepted = functions['entry_target_a']['copies'][0]['load']
     assert accepted['rejection'] is None and accepted['verifier_log']
     rejected = functions['entry_target_b']['copies'][0]['load']

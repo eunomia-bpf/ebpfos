@@ -15,3 +15,6 @@ runtime-unpadded-mappings,pass,results/liveaot/source-resident-final/runtime-vie
 aot-entry-links,pass,results/liveaot/source-resident-final/aot-entry,every resident entry in focused manifest; source outputs and bytes restore
 aot-per-view-mappings,pass,results/liveaot/source-resident-final/aot-view,same focused source transaction
 final-verifier-and-rollback-controls,pass,results/liveaot/minimal-link-accepted-context,failed workload restores; incompatible publication stays disconnected
+transaction-bound-entry-receipt-success,pass,results/live-aot-receipts/kvm-qualified/success/tiers,focused real KVM; no full AOT count
+transaction-bound-entry-receipt-failed-workload,pass,results/live-aot-receipts/kvm-qualified/failed-workload/tiers,focused real KVM; no full AOT count
+transaction-bound-entry-receipt-failed-publication,pass,results/live-aot-receipts/kvm-qualified/failed-publication/tiers,focused real KVM; no full AOT count
