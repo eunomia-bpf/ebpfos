@@ -248,7 +248,12 @@ The final manifest is published. The subsequent 14:45 UTC table and
 `B-status.json` record B exit 1 after 415.139903 seconds: the repaired AOT47
 links successfully, then faults in `virtqueue_add` during device initialization;
 Native36 completes. README and the short schedule now distinguish completed A
-from the failed B and remaining repair/boot comparison. The results index's
+from the failed B and remaining repair/boot comparison. The subsequent
+15:40 UTC table identifies an old-JIT singleton recursive-call relocation as
+the B47 cause. Original acceptance receipts are retained under
+`full-source/native36-original-acceptance/`; current-JIT full export now runs
+against the same source/programs/native oracle. Its new full manifest and B
+remain pending, so the current pages distinguish that refresh from original A. The results index's
 rung3 entry still describes the earlier native input control; that report
 is not promoted to AOT boot evidence. No build or measurement was repeated.
 The original 33-file grouping remains 10 moved, 2 root entry points and
