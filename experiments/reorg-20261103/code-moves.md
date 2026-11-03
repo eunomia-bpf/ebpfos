@@ -131,3 +131,14 @@ The cumulative inventory is now 10 moved, 2 intentional root entry points and
 its runtime callers and current refusal inventory still have foreign edits.
 README, the short implementation page and AGENTS audit were rechecked and
 remain current; there is no old WK pointer or 79 KB schedule to rewrite.
+
+### Retained native-section draft
+
+The following recheck found no newly movable interface among the remaining
+21: every item still has a dirty source, required caller or current refusal
+inventory. `native_sections.h` now also has an owner draft, so its CSV reason
+is updated from a foreign caller to foreign source work. Existing Source
+compilation and KVM export commands remain active. README is still 5,327 bytes,
+the implementation index 9,094 bytes, with no old WK/STATUS pointer; AGENTS
+is unchanged since the resolved audit. No code or configured input moved.
+Collection passed again: 230/519, 289 deselected (4.16 seconds).
