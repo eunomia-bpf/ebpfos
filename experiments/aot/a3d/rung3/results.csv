@@ -58,3 +58,4 @@ Matched-engine A followup 2026-11-03 17:41 UTC,pending after full1800s; batch000
 AOT47 failure retention before next B,original B1/images/boot data retained; canonical output/work paths ready; no B rerun yet,results/rung3-filesystems/full-source/aot47-failure-retention.json
 Matched-engine A followup 2026-11-03 18:14 UTC,pending after full1800s; batch000-006 complete; no final A receipt/manifest or new B,results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1743-progress.json
 Matched-engine A followup 2026-11-03 18:47 UTC,pending after full1800s; batch000-008 complete; no final A receipt/manifest or new B,results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1816-progress.json
+Matched-engine A followup 2026-11-03 19:31 UTC,pending after full1800s; batch000-011 complete and batch012 active; no final A receipt/manifest or new B,results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1900-progress.json

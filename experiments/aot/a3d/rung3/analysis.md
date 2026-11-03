@@ -478,3 +478,13 @@ A-matched-jit-followup-20261103T1816-progress.json.
 B remains the last failed AOT47 run, with its images/boot data retained
 and fresh output/work paths prepared. No new B or rung4/5 build starts.
 No artifact is retired in this followup; reclaimed bytes0.
+
+The followup waits1800seconds and ends19:30:56UTC. Same owner2013850
+remains active, with batch000 through batch011 complete and batch012
+running. Batch011 returns0 and completes host collection; its timing
+and actual shared resource observations are retained in
+A-matched-jit-followup-20261103T1900-progress.json.
+The final manifest and refreshed canonical A receipt remain absent.
+Original A0 is retained; B remains the last failed AOT47 run and is
+not retried before complete export. No rung4/5 build starts and no
+artifact is retired in this followup; reclaimed bytes0.
