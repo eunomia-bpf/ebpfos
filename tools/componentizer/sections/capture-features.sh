@@ -8,17 +8,19 @@ vmlinux=${2:?matching vmlinux required}
 run=${3:?result directory required}
 mkdir -p "$run"
 run=$(CDPATH='' cd -- "$run" && pwd)
+mkdir -p "$run/bpftool"
+make -C "$repo/kernel/tools/bpf/bpftool" OUTPUT="$run/bpftool/"
 mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev"
-"$repo/kernel/tools/bpf/bpftool/bpftool" btf dump file "$vmlinux" format c > "$run/vmlinux.h"
-clang -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wno-missing-declarations \
+"$run/bpftool/bpftool" btf dump file "$vmlinux" format c > "$run/vmlinux.h"
+clang-18 -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wno-missing-declarations \
   -I "$run" -I "$repo/kernel/tools/lib" \
-  -I "$repo/kernel/tools/bpf/bpftool/libbpf/include/bpf" \
+  -I "$run/bpftool/libbpf/include/bpf" \
   -c "$repo/tools/componentizer/sections/guest_features.bpf.c" \
   -o "$run/rootfs/guest_features.bpf.o"
 gcc -O2 -Wall -I "$repo/kernel/tools/lib" \
   -o "$run/rootfs/guest_features" \
   "$repo/tools/componentizer/sections/guest_features.c" \
-  "$repo/kernel/tools/bpf/bpftool/libbpf/libbpf.a" -lelf -lz -lzstd
+  "$run/bpftool/libbpf/libbpf.a" -lelf -lz -lzstd
 cp /usr/bin/busybox "$run/rootfs/bin/busybox"
 ln -sf busybox "$run/rootfs/bin/sh"
 ldd "$run/rootfs/guest_features" | awk \

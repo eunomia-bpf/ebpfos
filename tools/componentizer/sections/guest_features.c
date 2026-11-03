@@ -4,7 +4,6 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
-#include <sys/syscall.h>
 #include <unistd.h>
 
 struct feature_words {
@@ -60,12 +59,13 @@ int main(int argc, char **argv)
   words.status = -999;
   if (bpf_map_update_elem(bpf_map__fd(map), &key, &words, BPF_ANY))
     goto close;
-  link = bpf_program__attach_raw_tracepoint(program, "sys_enter");
+  link = bpf_program__attach_raw_tracepoint(program, "sched_switch");
   if (!link || libbpf_get_error(link)) {
     fprintf(stderr, "attach raw tracepoint failed\n");
     goto close;
   }
-  syscall(SYS_getpid);
+  /* Scheduling is present with TRACEPOINTS; syscall tracing is optional. */
+  usleep(1000);
   if (bpf_map_lookup_elem(bpf_map__fd(map), &key, &words)) {
     fprintf(stderr, "read feature map failed\n");
     goto detach;

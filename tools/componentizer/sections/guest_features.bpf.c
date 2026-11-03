@@ -21,7 +21,7 @@ struct {
   __type(value, __u64);
 } address_map SEC(".maps");
 
-SEC("raw_tp/sys_enter")
+SEC("raw_tp/sched_switch")
 int capture_features(void *context)
 {
   __u32 key = 0;

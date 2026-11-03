@@ -10,7 +10,7 @@ without another lane's retained build inputs?
 Audit observation: 2026-11-03 08:05 UTC. The published rung-1 Native49/AOT51
 and rung-2 Native42/AOT45 comparisons passed. Neither passing cohort was a
 clean-commit source build: both retained shared drafts and composite compiler
-profiles. The fresh rung-1 proof is running in `/workspaces/repro-inputs`, with
+profiles. The fresh rung-1 proof is in progress in `/workspaces/repro-inputs`, with
 raw commands/output under `results/repro-rung1/`. Its native build was active at the initial audit;
 fresh A and B were pending. Later attempt/resource observations are below. Rung 2 has no fresh rebuild proof here, and higher
 rungs remain unproven. Host tests below do not supply either guest verdict.
@@ -249,12 +249,17 @@ script entry `tools/compiler.py` and string arguments. The focused orchestration
 regression and the real script's help invocation pass; their evidence remains in
 `unit-script-entry.log` and `compiler-entry-help.log`.
 
-Attempt 005 is the same complete public command without `--resume`. Native
-capture passed in 816.094067 s, the current compiler tools built, and the three
-source inventories contain 21,274 definitions. Full Source is active; at
-2026-11-03T11:46:37.841695Z its partial log has 360 completed records, all at
-`compiled`. These are partial compiler outputs, not a whole-source, A or B
-verdict. No complete A or B has run in this cohort yet.
+Attempt 005 used the same complete public command without `--resume`. Native
+capture passed in 816.094067 s, current compiler tools built, and the three
+source inventories contain 21,274 definitions. It was stopped after 568
+completed Source records when a retained-input defect was established: the
+actual x86 pass unconditionally reads `EBPFOS_ASM_FILES_FEATURES`, while the
+shared environment still pointed at the old canonical cohort. This is an invalid
+independence cohort, not a whole-source, A or B result. Its actual Source exit
+is -15 after 3533.105157 s; `attempt-005-interruption.json` and
+`attempt-005-source-partial.jsonl` preserve the reason and completed work.
+Only this lane's Source subtree was terminated. No complete A or B has run in
+this cohort yet.
 
 Memory waits are retained in `launch-memory.log`, `memory-wait.json`,
 `memory-wait-004.json` and `memory-wait-005.json`. When memory was low during
@@ -306,3 +311,63 @@ Their repository commits are respectively `bcb00cf49060c52a0fd11ed611f3655eb01b1
 `arch/x86/net/bpf_jit_comp.c`, `kernel/ebpfos/function_native.h` and
 `kernel/ebpfos/operations.c`. Capturing a draft establishes observation; the
 dependency/consumption audit must distinguish it from actual use.
+
+## Matching native feature metadata repair
+
+The fifth Source environment's hidden retained inputs were
+`CANONICAL/vmlinux.btf`, `CANONICAL/feature-bits.tsv` and
+`CANONICAL/p-source-table.tsv`. The current x86 pass reads the feature table
+unconditionally. No current production consumer of the other two legacy
+variables was found; merely naming them is not evidence of a read. Commit
+`0e737755f8` changes the fresh-image environment to discover its actual
+native image's sibling `feature-bits.tsv`, uses matching BTF, and removes
+inherited legacy static-call/table variables. The historical no-image path
+retains its replay contract. Two focused environment checks pass.
+
+The rung now invokes the existing `sections capture-features` command after
+native capture. That command builds bpftool and libbpf from source in its own
+inputs, instead of borrowing prebuilt kernel-tree tools. The existing BPF
+capture attaches to `sched_switch` and sleeps to trigger scheduling;
+`TRACEPOINTS=y` is available in minimal while `FTRACE_SYSCALLS` is not.
+This diagnostic guest does not modify the linked workload image.
+
+The actual fifth native guest capture passed: QEMU exit 0,
+`FEATURE_CAPTURE_RC 0`, all 24 words and 768 feature/bug bits. Evidence is
+`results/repro-rung1/matching-native-feature-capture/`, with host tool output
+in `features-tool-check.log`. The captured table differs from canonical at
+exactly bit 122 (`X86_FEATURE_EXTD_APICID`): canonical 0, matching native 1.
+No workload effect is inferred from that single difference. The source command
+wiring regression passes in `unit-feature-wiring.log`.
+
+## Fifth-attempt consumed source drafts
+
+All three stable kernel drafts are reflected in actual products. Reused
+`bpf_jit_comp.o` contains minimum alignment 8, escalation to 16 and the
+`native_frame && alignment > 8` realignment test in its IR; final
+`native.vmlinux::__do_jit` contains the minimum-8 sequence. The native log
+records rebuilding `views.o`, `function_entries.o` and `operations.o`.
+Their Kbuild dependency files include `function_native.h`, and actual
+`operations.o` IR contains the new module-symbol helper inlined into
+`operations_storage_symbol`. These are compiled dependencies, not guest
+execution witnesses.
+
+All 39 compiler-manifest-selected cache records exist and match actual output
+identities. The audit enumerates 403 normalized source inputs: 399 match all
+three parent snapshots; `native_set/global_storage_views.h` and
+`typed_kernel_globals.h` were committed during native compilation and match
+the later two snapshots. Exactly two consumed source inputs differ from all
+three captured commits: `whole_kernel/llvm_bpf/stack-args.patch` and
+`whole_kernel/native_scalar_results.h`. These are genuinely consumed compiler
+drafts. The current `batch_units.cpp` draft was not consumed. Later changes to
+ten compiler files do not retroactively change the consumed versions.
+The source input paths above are relative to `tools/componentizer/`.
+
+`init-sections.so` contains the stable `function_sections.cpp` draft's
+`NativeCaptures` and initializer lowering. Build paths also support use of the
+stable `tools/aot/ld.py` and `native_set/namespace_private_bodies.cpp` drafts;
+these lack the compiler cache's exact source-input receipts. The later
+`source_declarations.cpp` draft is not attributed to native compilation.
+The complete fifth compiler manifest and selected record metadata are retained
+as `attempt-005-compiler-manifest.json.gz` and
+`attempt-005-compiler-records.json.gz` under the raw root before the next build
+replaces the current cache manifest.

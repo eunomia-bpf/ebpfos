@@ -14,6 +14,9 @@ fix,download-recovery,passed,0,download-recovery/checks.json,5 controls and actu
 fix,compiler-entry,passed,0,unit-script-entry.log,script entry and string argv regression; real --help also passed
 005,native,passed,0,native-status.json,816.094067 seconds; not A
 005,compiler-toolkit,passed,0,compiler/build/bpf-codegen.gz,own current source tools; not body-load proof
-005,source,running,,compile-command.json,2026-11-03T11:46:37.841695Z:360 completed rows; no whole-source verdict
+005,source,interrupted-invalid-cohort,-15,attempt-005-interruption.json,568 completed Source rows; retained canonical feature table invalidates independence
 005,A,pending,,,requires complete source and packaging before load/export
 005,B,pending,,,requires fresh A manifest and production link before guest comparison
+fix,matching-native-features,passed,0,matching-native-feature-capture/guest.log,24 words768bits; bit122 differs from canonical; not A or B
+fix,feature-wiring,passed,0,unit-feature-wiring.log,same native image ELF and owned feature directory
+005,compiler-source-audit,passed,0,attempt-005-compiler-records.json.gz,39 output matches;403 source inputs; exactly2 consumed drafts

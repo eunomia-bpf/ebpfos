@@ -270,6 +270,8 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     monkeypatch.setattr(compiler, 'build_all', build_tools)
     monkeypatch.setattr(measure, 'run_step', step)
     recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
+    assert calls['features'][3:] == ['capture-features', str(inputs/'native.bzImage'),
+                                    str(inputs/'native.vmlinux'), str(inputs)]
     compile_argv = calls['compile']
     assert compile_argv[:3] == [sys.executable, str(rung.ROOT/'tools/compiler.py'), 'whole-kernel']
     assert [compile_argv[i+1] for i, arg in enumerate(compile_argv) if arg == '--source'] == [
