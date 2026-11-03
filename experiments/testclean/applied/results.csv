@@ -7,3 +7,10 @@ utc,check,result,evidence
 2026-11-03T08:25:00.128596+00:00,function_check_collect,24 selected; KVM execution not repeated,results/testcut-applied/function-collection.log
 2026-11-03T08:25:00.128596+00:00,shared_host_total,300; includes 30 preserved foreign drafts,results/testcut-applied/collection.log
 2026-11-03T08:25:00.128596+00:00,unit_only_source_fixtures_deleted,11,analysis.md
+2026-11-03T09:32:16.307181+00:00,epoch_focused,5 passed; 0 skipped,results/testcut-epoch/focused.xml
+2026-11-03T09:32:16.307181+00:00,kept_host_after_epoch_recovery,213 passed; 0 skipped; 4 subtests passed,results/testcut-epoch/kept-host.xml
+2026-11-03T09:32:16.307181+00:00,kept_lit_after_epoch_recovery,57 passed,results/testcut-epoch/kept-lit.log
+2026-11-03T09:32:16.307181+00:00,later_committed_nonkeep_cleanup,17 host items and private helpers deleted across6 clean committed modules,results/testcut-epoch/removed-tests.json
+2026-11-03T09:32:16.307181+00:00,host_budget_after_followup,229 pytest + 57 lit = 286;16 foreign draft items preserved,results/testcut-epoch/collection.log
+2026-11-03T09:32:16.307181+00:00,function_checks_after_followup,24 preserved and collected; KVM not rerun,results/testcut-epoch/post-cut-guest.log
+2026-11-03T09:32:16.307181+00:00,epoch_input_identity,legacy85862476d8; SDKdd63794408; current working checkout9d1a95d499,results/testcut-epoch/inputs.json

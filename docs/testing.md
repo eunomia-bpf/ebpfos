@@ -15,6 +15,14 @@ Set `PYTHON=/path/to/venv/bin/python` to use a virtual environment. Python tests
 are discovered by `pytest.ini`. LLVM pass tests use lit and FileCheck under
 `tests/compiler/`. To select a host case, use `python -m pytest PATH -k NAME`.
 
+The retained component-epoch compatibility checks use prepared current and
+pre-epoch libraries plus native descriptor objects. Set
+`RT_COMPONENT_EPOCH_INPUTS=/workspaces/TEST-inputs/testcut-epoch-host` for the
+rebuilt inputs documented in the [cleanup follow-up](../experiments/testclean/applied/analysis.md#epoch-input-recovery-november-3).
+This host-only bundle does not contain the module, image or guest rootfs needed
+by the separate epoch KVM checks.
+
+
 Compiler helper cases are registered in `tests/compiler/cases.json` and run only
 by lit. Each lit case runs the helper's IR, ELF or native assertions and checks
 its completion with FileCheck. Shared fixtures build current compiler tools

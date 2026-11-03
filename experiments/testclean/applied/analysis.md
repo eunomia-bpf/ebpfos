@@ -64,3 +64,62 @@ lane tests must replace an existing host behavior under the repository rule;
 the remaining 30 drafts stay with their owners. Real functional progress remains
 the existing rung and runtime/live checks, with their current incomplete/failing
 results unchanged by this cleanup.
+
+## Epoch input recovery, November 3
+
+The four epoch skips from the cleanup run are now reproducible host checks.
+The original experiment's `/workspaces/v-inputs/component-epoch-20261028`
+directory and raw input archives were absent. Git still contains the actual
+pre-epoch component implementation (`85862476d829be3e3f4dff7674a5c18ee9d1740f`,
+the parent of `c984c2c37b`) and the recorded SDK
+`dd63794408383f2a271afeaceff0c5d4d4438e72`. No substitute library or mocked
+interface was created.
+
+The historical `runtime/link/` sources and SDK headers/tools were extracted to
+node scratch, without another checkout. The historical `build_library()` built
+the real old library against that SDK; the existing production `build_library()`
+built the current library. Both original descriptor objects come from
+`runtime/tests/component_epoch_versions.bpf.c`, compiled with Clang 18, once
+normally and once with its existing `CALLBACKS` define. The first SDK extraction
+omitted `tools/arch/` and failed at `asm/errno.h`; restoring those original SDK
+headers fixed preparation without source or compiler-flag changes.
+
+The reusable four-file host bundle is retained at
+`/workspaces/TEST-inputs/testcut-epoch-host/`: `libcomponent.so`,
+`old-libcomponent.so`, `first.o`, and `callbacks-first.o`. Set
+`RT_COMPONENT_EPOCH_INPUTS` to that directory. Its current library was built
+from the working checkout at HEAD `9d1a95d499ef7229c3b595b6813bd3fcb0dacaa3`;
+this identifies the working environment, not a claim of a clean source tree.
+Raw input identities, preparation output, focused JUnit and kept-set logs are
+in `results/testcut-epoch/`.
+
+All five original component-epoch host cases pass, including the four previously
+skipped cases. Independent read-only review confirms that the old library has
+the ordinary required exports and truly lacks epoch exports; existing handling
+returns `EOPNOTSUPP`. No test, runtime implementation or keep entry changed.
+The complete keep-set rerun passes: 213 host pytest items with zero skips, plus
+all 57 lit cases. See [results.csv](results.csv).
+
+These checks open the actual ELF descriptors and libraries on the host. The
+native descriptors are not executed. This bundle has no kernel module, boot
+image or guest rootfs, and establishes no new KVM migration, publication or
+rollback result. The existing real-workload owners and function table retain
+those acceptance results. Rebuildable extraction/build scratch is retired after
+publication; the small reusable host bundle remains.
+
+
+The final default collection initially encountered another lane's uncommitted
+`minimal_components.h` edit using `llvm::json::Array::erase`, unavailable in
+LLVM 18. Its existing owner corrected that implementation; TESTCUT changed no
+compiler/runtime file. The failed collection and successful retry are retained.
+
+Meanwhile three new syscall host tests remained another lane's drafts. Seventeen
+previously protected unselected host items had now been committed unchanged in
+six modules (`test_layout_populations`, `test_static_roots`, `test_bisect_imports`,
+`test_bisect_inputs`, `test_entry_instruction_formats`, `test_scope_results`).
+Those modules and their private helpers were removed after independent review
+found no KVM, retained-test, production or dynamic-path dependency. No foreign
+draft was modified. Final default collection succeeds with 229 host pytest items
+plus 57 lit cases, **286 total**, including 16 remaining foreign draft items.
+All 24 marked KVM function checks remain in the collected guest set; none was
+rerun as part of this follow-up. No kept test body or assertion changed.
