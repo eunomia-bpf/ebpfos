@@ -73,3 +73,12 @@ Conclusion: generic whole-producer intake, complete workload checking,
 unselected-peer checking and lifetime receipts pass focused controls. Current
 real-rung replacement, scoped selection and their measurement count remain
 open. A passing historical control does not qualify the canonical full image.
+
+Publication note, 2026-11-03: the ten qualified LIVE-owned implementation,
+test, interface-documentation and experiment paths in this step were staged
+explicitly. The first commit encountered a live index lock; while retrying,
+another lane consumed those staged paths into INDEX commit
+`651363522f2d93cc05faa5c49db4174ce198b2cd`. Their contents remain intact. This
+explains the incorrect lane prefix without relabeling that history. No commit
+was reset, reverted or rewritten; the following LIVE commit records the
+actual ownership and qualification forward-only.
