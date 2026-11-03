@@ -1,2 +1,2 @@
 run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
-definitions,definitions,21236,,,,,,10.91048910934478,/workspaces/repository/results/measure-nums-rung1-repaired
+compilation,compiled,21236,21236,,,,,10.91048910934478,/workspaces/repository/results/measure-nums-rung1-repaired

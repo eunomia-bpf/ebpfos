@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "stage": "definitions",
+  "stage": "compilation",
   "error": "",
   "raw": "/workspaces/repository/results/measure-nums-rung1-repaired",
   "definition_image": "/workspaces/nums-inputs/build/repaired-native/native.vmlinux",
@@ -42,5 +42,5 @@
     "operator-staged-native-inventories-20261030",
     "operator-staged-runtime-20261030"
   ],
-  "timestamp": "2026-11-03T03:12:16.645092+00:00"
+  "timestamp": "2026-11-03T04:42:58.751814+00:00"
 }

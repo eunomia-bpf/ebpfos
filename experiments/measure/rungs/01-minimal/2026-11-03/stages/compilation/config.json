@@ -1,0 +1,18 @@
+{
+  "measurement_rung": "01-minimal",
+  "staged": true,
+  "definitions": [
+    "/workspaces/nums-inputs/build/repaired-inventory/0/functions.tsv",
+    "/workspaces/nums-inputs/build/repaired-inventory/1/functions.tsv",
+    "/workspaces/nums-inputs/build/repaired-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/nums-inputs/build/repaired-compiled",
+  "native_vmlinux": "/workspaces/nums-inputs/build/repaired-native/native.vmlinux",
+  "native_source_root": "/workspaces/repository/kernel",
+  "inventory_source_root": "repository/kernel",
+  "input_scope": "Repaired Native2 cohort, same minimal configuration as canonical Native49/AOT51. Fresh ELF/DWARF and inventory own the denominator. Full Source now completed with every per-definition outcome compiled after the disk-full cache repair. Preparation/export/AOT/runtime/live stages remain unaccepted. Same agent repairs and measures these mechanisms; canonical49/51 remains separate.",
+  "kernel_identity": "Native2 captured from af64aef84 plus the e2fae03aa weak-identity repair and recorded shared linker-header draft; existing34d129c5d cursor repair retained. Later foreign btf.c draft was not part of the captured object/IR. Canonical Native49/AOT51 is unchanged.",
+  "compiler_identity": "Qualified regular-file global-types/v6 profile at /workspaces/asm-inputs/build/rung2-compiler-global-types; full source/cache pipeline active on all captured modules.",
+  "source_receipts": "results/link-nums-runtime-repair/{cursor,weak,inventory,full}; actual source recipe /workspaces/nums-inputs/repaired-function-check.json. ENOSPC interruption and warm recovery retained under full/compile-01-minimal/enospc-20261103.; Completed warm Source recovery: full/compile-01-minimal/source-storage-retry-status.json and current full compilation.json. Actual whole catalog reader failed SIGKILL under memory pressure; corrected retry requires a memory-use repair, no publication verdict.",
+  "build_retention": "Exactly one NUMS build root at /workspaces/nums-inputs/build. Unused Kbuild .o/.a/.bc products retired after native capture; native inputs, commands/configuration/link scripts and objtool executable preserved. No canonical or other lane input deleted."
+}
