@@ -148,3 +148,26 @@ A 68.382-second Coder agent disconnect was observed during preparation. The
 original owner continued and completed without replacement or a Workspace
 restart. Its cause remains unknown; the transport observation is not a
 compiler/verifier result or evidence of OOM.
+
+
+## Matching repaired Native2 inputs
+
+The same shared producer has also completed all 21,236
+entries from NUMS's repaired Native2 preparation. Its 21,236
+packed objects, plan, frames and member metadata total
+1,675,842,894 bytes; preparation returned 0 in
+674 seconds. The reusable input root is
+`/workspaces/LIVEAOT-inputs/native2-live`. Original entries remain authoritative
+under `/workspaces/nums-inputs/build/repaired-prepared`; the working matching
+core observer is retained under the input root. The loader is the qualified
+shared binary. No new kernel build tree or selected-body preparation is used.
+
+`live.json` refers to the owning `repaired-native/workloads.json` rather than
+copying its workload or image fields. The existing LIVE check accepts this
+boot-recipe reference and uses its runtime resource fields only for a complete
+producer load. Native oracle mode keeps the owner's 2-GiB, 180-second boot
+settings. The declared full-load setup is the existing whole-runtime 16-GiB,
+21600-second allocation; it is not the boot-comparison window. No guest is
+started until the matching full AOT image passes boot parity and shared
+resources permit the requested load. These inputs alone establish no new
+running, verified or live-replaceable count.

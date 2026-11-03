@@ -300,3 +300,12 @@ imports retain their complete component natively with the binding reason.
 nonzero compiler frame records, both eBPF tiers, restoration after workload
 failure and refusal before publication. It is a module fixture, not a
 whole-kernel execution result.
+
+
+The existing `test_source_live_replace` function check accepts
+`EBPFOS_LIVEAOT_CONFIG` with a `boot` recipe or a path to the owning workload
+recipe. A separate existing `runtime` section supplies memory and timeout for
+a complete producer load; native oracle mode keeps the boot settings.
+`EBPFOS_LIVEAOT_INPUTS` names its matching `entries.json`, observer and loader.
+A supplied `image.tsv` reuses that producer's prepared transaction. Image,
+workload and source authorities stay separate from the full-load allocation.

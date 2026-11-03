@@ -19,5 +19,9 @@
   "initial_implementation_commit": "651363522f2d93cc05faa5c49db4174ce198b2cd",
   "packing_implementation_commit": "0a848b3d847a6fb2792a843a3611cc968407e78b",
   "whole_rung2_terminal_receipt": "results/live-scope/current-rungs/rung2-pack-result.json",
-  "full_producer_policy": "existing --keep-native after observed JIT failure only"
+  "full_producer_policy": "existing --keep-native after observed JIT failure only",
+  "native2_live_inputs": "/workspaces/LIVEAOT-inputs/native2-live",
+  "native2_source_entries": "/workspaces/nums-inputs/build/repaired-prepared/entries.json",
+  "native2_workload_authority": "/workspaces/nums-inputs/build/repaired-native/workloads.json",
+  "native2_terminal_receipt": "results/live-scope/native2/pack-result.json"
 }

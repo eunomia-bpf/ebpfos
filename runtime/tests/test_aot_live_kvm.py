@@ -26,12 +26,15 @@ def test_source_live_replace(request, tmp_path, mode):
                                                 'experiments/aot/a3d/rung1/config.json')
     document = json.loads(config.read_text())
     rung = document.get('boot', document)
+    if isinstance(rung, str):
+        rung = json.loads(Path(rung).read_text())
     output = request.config.getoption('--guest-results')/mode
     image_name = 'aot' if mode.startswith('aot') else 'native'
     image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
+    resources = document.get('runtime', rung) if full and mode != 'native' else rung
     emitted = {}
     if mode != 'native':
         loader = inputs/'image-link'
@@ -134,10 +137,10 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
     (output/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
     guest(tmp_path/'guest', output, image, files, launch, 'run',
-          memory_mib=rung.get('memory_mib', 2048),
+          memory_mib=resources.get('memory_mib', 2048),
           block_inputs=mode != 'native' and full,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *rung.get('extra_qemu_args', [])),
-          timeout_seconds=rung.get('timeout_seconds', 180),
+          timeout_seconds=resources.get('timeout_seconds', 180),
           retire_staging=True)
 
     def read(name):
