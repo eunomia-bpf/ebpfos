@@ -1,37 +1,127 @@
-\section{Component Model and L1 Runtime}
-A logical component has a contract
-$C=(I,O,A,\rightarrow,Inv,Cap)$: typed inputs and outputs, abstract state,
-allowed transitions, invariants, and authority. An implementation
-$M=(X,\delta,\alpha)$ maps concrete state to abstract state through
-$\alpha:X\rightarrow A$. For migration $\mu:X\rightarrow X'$, cutover
-requires $\alpha_M(x)=\alpha_{M'}(\mu(x))$, compatible imports and exports,
-no authority amplification, and application-visible trace refinement.
-Each call linearizes wholly in an old or new epoch. The old implementation
-remains available until the new epoch commits.
+\section{Binding and Evolving Shared Kernel State}
+\label{sec:binding}
+\subsection{Select at a boundary, execute without new dispatch}
+A rule chooses a view at a task entry, object operation or inherited-work
+boundary. The decision is cached for the applicable rule epoch. Within the
+operation, component calls use the targets bound when that view was
+published. A rule change advances the epoch; affected decisions change at
+their quiescent boundaries. An interrupt or kernel worker needs its own
+correct boundary or inherited decision, rather than borrowing the current
+process's identity without justification.
 
-The runtime state is $K=(G,H,Q,\rho,e)$: a typed component graph, stable
-handle routing, uniquely sequenced in-flight calls, capability ownership,
-and epoch. A logical component is implemented by a package of one or more
-independently verified BPF programs. One entry and its reachable subprogram
-closure form a verifier unit; every package member must be admitted before
-the package can be published in one atomic routing change. That distinction
-avoids treating an entire subsystem call graph as one verifier program.
+The default view mechanism changes the kernel mapping when selecting a
+view. An alternative uses the operation pointer Linux already dispatches
+through. Unchanged components are shared across views. Ordinary direct calls
+acquire no lookup, version test, entry counter or trampoline for
+switchability. This is an instruction-path constraint. It does not imply
+identical code quality, free mapping changes, or absence of cache/TLB effects.
+Those costs require separate measurements.
 
-L1 supplies the component call frame and executor-root call, package
-admission, expected-epoch publication, old-call draining, and generic
-terminal-effect imports. The intended transaction is: load and verify all
-entries, check delegated authority and type compatibility, optionally shadow
-calls, export state while capturing concurrent changes, validate the
-invariant, publish one new epoch, drain old calls, and commit or roll back.
-State transfer and effect services are generic to an effect kind; there are
-no per-subsystem manual replacement hooks in this contract. Native Linux
-initially owns each object and serves as the oracle for the compiled copy.
+\subsection{Publish a compatible version}
+Before publication, linking checks the candidate's types, current layout
+versions, allowed effects and execution-context obligations. A change of
+layout selects every reader and writer compiled against that layout, rather
+than changing one caller at a time. A shared type has a common live layout
+within an epoch. Layouts private to a view require the private-object
+argument described in Section~\ref{sec:problem}.
 
-Compat state is held in a private BPF arena. Cross-component references become
-typed handles; Linux locks stay behind L1 lock handles, and hardware-facing
-work goes through typed effect services. The arena confines memory effects
-but does not verify internal pointer safety or data-structure invariants.
-Clean components can later replace compat packages through the same route
-with verifier-visible typed state. The current project generates components
-from existing Linux C; clean replacements are an architectural tier, not a
-measured generated output.
+A switch must preserve each operation's selected configuration, retain code
+that active or escaped references can reach, and publish the new bindings
+atomically at the relevant boundary. Quiescence handles replacement without
+new per-call accounting. Kernel waits require defined restart boundaries;
+queued work and retained callbacks also participate in code lifetime. A CPU
+stop does not by itself demonstrate that all relevant operations and queued
+work have drained.
+
+Registrations are effects owned by the version that made them. The compiler
+recognizes paired registration and removal operations and records the
+corresponding rebinding or reversal work. This follows Cordis's treatment of
+revertible effects~\cite{cordis}, applied to kernel lifetimes and publication.
+Reversing a registration can remove a reference to retired code; it cannot
+unsend a packet or erase work that another operation has already observed.
+
+\subsection{Evolve layouts and return with current data}
+For a supported layout change, migration preserves retained field values and
+initializes the declared new fields. The generated plan must describe every
+live object and affected reference, respect storage capacity and lifetimes,
+and use a safe copy order. A lazy migration may place a side-table access for
+added fields and a version-tag check in code touching the changed type
+during the migration epoch. These are explicit layout-change costs, not
+ordinary-call machinery used for admission or selection.
+
+Returning to a retained predecessor is also a state transition. The
+predecessor must accept the current shared state, and its code and required
+storage must remain resident. Return preserves current retained values, not
+an earlier application snapshot. Failure before transaction commit and return
+after useful new-version work have different data obligations. The latter
+cannot promise rollback of arbitrary external I/O.
+
+\section{Formal Guarantees and Their Boundary}
+\label{sec:formal}
+Our formal statements follow the theorem-to-implementation mapping, rather
+than treating passing examples as proofs of the running kernel. The model
+tracks selected providers, typed shared state, operation histories, effects,
+retained storage and code lifetime. We summarize the guarantees below with
+their material premises. Their mechanization establishes statements about
+admitted model histories; native execution must still be shown to implement
+those histories.
+% Formal source: 79e6557723b7e0907d94d03063bd001dc7b78d22, formal/mapping.md,
+% Paper summary and F2-F6 top-level rows. These are scoped prose summaries.
+
+\paragraph{Version consistency and scope projection.}
+For well-formed admitted rule histories,
+\path{RuleSelection.guarantee_one} derives a fixed-root trace for each
+operation, including inner calls and inherited queued descendants.
+\path{selected_memory_projection} gives equal command results and visible
+post-state in the selected scope, assuming the body's scope certificate.
+That projection theorem concerns a command; it is not an additional
+whole-history confidentiality or non-interference theorem. Physical regions,
+complete footprints, original Linux boundaries and native refinement remain
+premises of applying these results to the kernel.
+
+\paragraph{Composition.}
+\path{two_version_composition} and
+\path{RuleSelection.mixed_composition} preserve their accepted invariants
+and fixed-operation traces under the full local certificates and mixed-trust
+evidence. The required obligations include representation preservation and
+identical or observation-independent effects. Compatible scalar intervals
+alone do not establish independence: two legal writes can still change each
+other's results. For trusted and native peers, the semantic contracts remain
+assumptions. No mixed-tier theorem promotes those bodies to verified code.
+
+\paragraph{Publication.}
+\path{X86Switch.switch_linearizability} relates well-formed switch traces to
+an atomic specification with fixed operation snapshots.
+\path{stopped_publication} connects its publication steps to the requested
+binding patch under normal coherent TSO, stop acknowledgments, participant
+coverage and instruction serialization. Commit additionally requires the
+modeled operations to be idle. The mapping identifies text-patching and
+mixed-entry KVM counterparts, but stopping CPUs alone does not establish that
+operation premise. NMI users, MMIO, arbitrary patch bytes, compiler/JIT
+correctness and the full Linux memory model remain outside this bridge.
+
+\paragraph{Transfer and retained return.}
+\path{PointerTransfer.native_transfer} derives target representation and
+rewritten roots from an owned arena reservation and a complete typed graph.
+\path{RuleTransfer.retained_graph} returns the current graph to retained
+original storage without a new allocation, under the matching representation
+and drained-work premises. \path{EvolvingBytes.complete_return} similarly
+requires saved providers, covered entries, released dependencies, retained
+storage and operation quiescence. These results preserve current data; they
+do not restore past I/O. Generated-loop refinement, arbitrary allocator
+behavior, hidden aliases and complete Linux root discovery remain open.
+
+\paragraph{What is connected to real bodies.}
+The mapped certified kernel instances cover the exported constant-result
+MOV/EXIT fragment and original scalar field stores. Their proofs are useful
+connections to emitted code, but do not cover arbitrary Linux function
+bodies. Source extraction, the JIT, native lifecycle and borrow acquisition
+retain explicit trusted contracts. The mapping also names host illustrations
+and existing KVM controls; their coexistence does not produce one joined
+native-state proof.
+
+\todo{M7: close or explicitly retain the mapping's R1--R8 implementation
+obligations, including the common native state/history bridge, before
+claiming end-to-end safe switching of arbitrary compiled Linux components.}
+The model's infinite safety statements assume allowed infinite histories.
+They do not derive Linux scheduling fairness or a measured switch deadline.

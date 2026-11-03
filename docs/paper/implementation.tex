@@ -1,56 +1,33 @@
-\section{Prototype Implementation}
-The pinned kernel is based on Linux 7.1.8. Its L1 delta retains component
-call entry, package admission, epoch publication, and generic terminal
-effects while leaving the upstream one-million-instruction verifier limit
-intact (\texttt{configs/KERNEL-DELTA.md}, parent kernel gitlink
-\texttt{ef0680eb0}, report commit \texttt{554d10e}). The runtime drives
-prepare, publication, drain, and
-rollback through a common control API. A real four-vCPU KVM run exercised
-provider calls and two-role package routing on the reduced L1 kernel
-(\texttt{results/K-2026-10-01/component-call-94afd.log} and
-\texttt{component-dispatch-94afd.log}; build \texttt{94afd875d}). This is
-substrate evidence, not Linux-object handoff.
+\section{Implementation}
+The prototype extends existing LLVM, kernel BPF, BTF and native linking
+facilities. Source/IR transformations live in shared compiler passes; typed
+admission and instruction emission use the kernel verifier and JIT. The AOT
+linker consumes their exported relocations through the kernel build. The
+runtime owns component publication, rule resolution, mappings and retirement.
+This division avoids a second project-specific interpreter or JIT.
 
-The current componentizer compiles unchanged \texttt{fs/eventfd.c} through
-Clang 18.1.3's BPF target with an out-of-tree arch overlay. The eventfd
-front end uses 18 local arch headers (322 lines) and 50 generic headers;
-LLVM passes inventory owned fields, retain selected ops closures, and emit
-verified IR and a BPF ELF. The BPF-arch inventory found 49 owned
-\texttt{eventfd\_ctx} GEPs, 18 candidate foreign GEPs, 13 sync candidates,
-and seven allocation candidates
-(\texttt{experiments/z-componentizer/README.md},
-report commit \texttt{806a4a0},
-\texttt{results/z-eventfd-arch-final-20261001/}). Those are IR sites, not
-verified boundary conversions. A later pass converted five owned access
-sites to arena-address-space GEPs, and an arena-root probe loaded under the
-stock verifier in KVM; the complete eventfd ELF still has unresolved
-imports and has not reached verifier admission or takeover.
-An additional generic root-map probe executed create, lookup, arena-field
-write/read, and remove in KVM under the stock verifier
-(\url{results/z-arena-root-kvm-20261001/guest8/guest.log}, commit
-\texttt{806a4a0}). This tests the lowered access pattern, not eventfd.
+The implementation preserves a source-derived record of native storage and
+private holders. Static-call bindings, function-pointer identity and the
+address of a function must survive composition and relocation. These are
+functional requirements: a body that loads successfully but calls the wrong
+workqueue callback is not a successful implementation. The network-rung
+record retains such an earlier failed boot separately from the repaired
+passing image.
 
-The network lane compiled unchanged \texttt{drivers/net/dummy.c}, extracted
-\texttt{dummy\_xmit}, and lowered four foreign operations to typed L1
-effects. The 22-instruction provider passed the stock verifier in KVM;
-five transmitted packets used its entry between native fallback and native
-rollback (\texttt{experiments/modules/net/README.md}, commit
-\texttt{e75d6a7}, \url{results/m2-net-20261001/takeover-source-final/guest.log}).
-This is source-derived takeover of one method. Module initialization,
-remaining ops slots, and kernel-owned device state stayed native.
+The measured native and AOT arms are paired captures, not independent builds
+assembled from convenient artifacts. Rung recipes record the native image,
+source modules, compiler profile, exported bodies and comparison workloads.
+Because shared edits were included when the passing captures were taken,
+the current evidence is a retained-artifact cohort rather than a clean
+commit-only reproduction. \todo{M1/M3: supply a committed source snapshot and
+rebuildable compiler capture for each accepted cohort without borrowing later
+shared drafts.}
 
-The file-operation route was tested in KVM at kernel commit
-\texttt{39affdc71}: a live eventfd completed write, poll, and read through
-Linux fallback, then detached and closed
-(\texttt{results/z-route-kvm-20261001/guest2/guest.log}). This establishes
-routing and fallback only. The E1 pipe harness copies selected Linux
-function bodies but also applies regex substitutions, reduced types, and
-stubs; it is a carrier experiment, not componentizer output. Four entries
-loaded on the stock upstream Linux 7.1.8 verifier in four-vCPU KVM. The
-largest processed counts were 584 for read and 4,159 for write, with static
-summed frame maxima of 112 and 88 bytes respectively
-(\texttt{experiments/e1-carrier/README.md},
-report commit \texttt{001b6e6},
-\texttt{results/e1-phase2-final2-20261001/guest.log}). No pipe workload
-executed through those loaded entries, and twelve of eighteen boundary
-operation kinds remained diagnostic stubs at that stage.
+\paragraph{Use of coding agents.}
+Coding agents assisted source analysis, implementation, diagnostics and test
+execution. They also assisted this working draft. \todo{M7/submission: authors
+must describe the actual tools and human validation, review conclusions
+against the evidence, and revise the text for compliance with the venue's
+authorship and AI-writing rules.} An agent's successful command is not an
+acceptance result; the following section reports completed guest evidence
+and its unresolved boundaries.

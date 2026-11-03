@@ -1,61 +1,128 @@
-\documentclass[10pt,twocolumn]{article}
-\usepackage[margin=0.75in]{geometry}
-\usepackage{amsmath,amssymb,booktabs,url,hyperref}
-\newcommand{\system}{eBPFOS}
-\newcommand{\todo}[1]{\textbf{TODO: #1}}
-\title{eBPFOS: Automatically Componentizing Linux for Live Object Replacement}
-\author{Anonymous}
+% Working draft for author revision, not a submission-ready AI-authored paper.
+% CFP: https://www.usenix.org/conference/osdi27/call-for-papers
+% 12 body pages plus references; anonymous Research track; numbered pages.
+% Official USENIX 2020-09 style; obsolete PostScript breakurl omitted for XeTeX.
+\documentclass[letterpaper,10pt,twocolumn]{article}
+\usepackage{usenix-2020-09}
+\usepackage{amsmath,amssymb,booktabs,array}
+% Tectonic uses XeTeX, which lacks pdfTeX-only microtype spacing/kerning.
+\ifdefined\XeTeXversion
+  \microtypesetup{spacing=false,kerning=false}
+\fi
+\hypersetup{hidelinks,pdfauthor={},pdftitle={Booting Unmodified Linux as eBPF}}
+\pagestyle{plain}
+\raggedbottom
+\newcommand{\todo}[1]{\textbf{[TODO: #1]}}
+\input{numbers}
+\title{Booting Unmodified Linux as eBPF}
+\author{Anonymous Authors}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Can existing kernel code become replaceable while its objects remain live?
-\system{} couples automatic compilation of unmodified Linux C into eBPF
-component packages with a runtime that routes stable object handles across
-atomic implementation epochs. Linux boots the system and supplies its initial
-semantics. Compat components use arena-confined memory; this supplies
-isolation, not verification of their internal memory safety. Each generated
-program must still pass the stock BPF verifier. Clean replacements use stricter
-typed state and share the same component contract. Current measurements show
-stock-verifier admission of reduced pipe entry bodies, an ownership inventory
-across twelve object classes, KVM execution of the L1 component-call
-substrate, and source-derived takeover of one \texttt{dummy} transmit method.
-They do not yet show takeover of an entire live object or semantic
-equivalence. This paper defines the replacement contract,
-compiler architecture, and experiments needed to establish those claims.
+Can a production kernel become a collection of statically checked,
+replaceable programs without rewriting its implementation or adding work to
+ordinary calls? We study this question by compiling unmodified Linux C to
+eBPF and building the boot image ahead of time. The same function bodies
+support later linking of scope-selected versions over the original shared
+kernel objects. Binding happens at existing operation boundaries; ordinary
+calls remain direct or use Linux's existing object dispatch.
+In a retained minimal-configuration KVM cohort, all \RoneDefinitions{} C
+function definitions have compiled bodies installed in a booting image whose
+BusyBox and device outputs match native Linux. Only \RoneVerified{} are
+verifier-accepted; the remaining \RoneTrusted{} run as trusted eBPF. Safety
+claims apply only to the verified tier under its stated contracts. A network
+configuration also boots with matching workload outputs. Mechanized models
+establish conditional version-consistency, switching and state-transfer
+properties; their connection to arbitrary native execution remains incomplete.
+The present measurements establish boot feasibility, while full-image live
+replacement, the core use cases and close-to-native performance remain open.
 \end{abstract}
 
 \section{Introduction}
-An open file descriptor names an object whose identity and meaning should
-survive changes to the code implementing it. Linux currently binds such
-objects to code and state scattered across a monolithic kernel. Extension
-points can redirect individual callbacks, but callback counts do not show
-whether the old implementation still owns the object.
+A running Linux kernel retains files, sockets, memory mappings and queued
+work long after the calls that created them. Changing its implementation
+therefore requires more than loading new code. The new code must understand
+the objects already in memory, obey their synchronization protocol, and avoid
+retiring code that an operation or callback can still reach. Letting different
+applications select different implementations makes this harder: old and new
+code can operate concurrently on the same kernel objects.
 
-\system{} pursues two linked goals. First, a typed runtime must keep object
-identity, abstract state, authority, and in-flight operations intact while
-publishing a new implementation. Second, a compiler must discover boundaries
-in existing Linux C and build independently loadable eBPF programs from that
-code without rewriting subsystems by hand. The compiler's output is the
-runtime's component package, rather than a replacement for the verifier.
+Kernel updating and application-specific kernels address substantial parts of
+this problem. Ksplice applies rebootless native patches; K42 combines object
+replacement with state transfer; MultiK maps application-specific kernel text
+over shared data~\cite{ksplice,k42,multik}. Proof-carrying code established
+static admission without runtime safety checks~\cite{pcc}. The remaining
+question we investigate is whether these requirements can be met together
+for existing Linux implementation code: automatic compilation into a checked
+representation, execution from boot, and scoped evolution over shared state,
+while preserving ordinary call paths.
 
-The design has three layers: a small policy-free L1 kernel substrate for
-calls, publication, and terminal effects; L2 compat components automatically
-compiled from Linux C; and L3 clean, verifier-strict components. Linux remains
-the bootloader, initial implementation, and differential oracle. Progress is
-measured by component coverage and by the rate of calls into retired Linux
-providers per operation, not by the number of hooks or programs installed.
+Our approach treats eBPF as the implementation representation of the kernel,
+rather than only an extension language at prepared hooks. The compiler takes
+Linux's optimized intermediate representation, recovers types and source
+operations, and emits per-function eBPF. The upstream verifier and JIT, with
+explicit generic extensions, process these bodies ahead of time. Relocatable
+JIT output replaces native C bodies in the boot image. Linux does not first
+boot natively and gradually hand execution to another kernel. Native Linux,
+built from the same configured source, runs separately as the comparison
+oracle.
 
-We present the component contract and a compiler architecture, then report
-the prototype's measured boundaries and an evaluation plan. The central
-experimental claim---automatic stock-verifier admission followed by live
-takeover and semantic continuity---remains open.
+The key separation is between choosing code and executing it. At publication,
+typed linking binds direct calls. At existing task or object boundaries, a
+rule selects an operation's kernel view. That decision persists through its
+nested calls and inherited work. Shared objects stay in their original
+memory; they are not marshaled into component-private copies on each call.
+Compatibility, scope and retirement obligations belong to verification and
+publication. The design adds no lookup, safety guard or invocation counter to
+an ordinary direct call. View selection, code generation, publication and
+supported layout migration still have costs.
+
+\paragraph{Strongest current evidence.}
+The retained minimal cohort has \RoneDefinitions{} C definitions,
+\RoneCompiled{} compiled and \RoneRunning{} installed as eBPF bodies in the
+booted image, with \RoneNative{} native C definitions in that denominator.
+Only \RoneVerified{} of \RoneDefinitions{} pass the verifier;
+\RoneTrusted{} are trusted. These are image-wide accounting results coupled
+to successful finite workloads, not evidence that every function was invoked.
+Assembly-source functions and compiler aliases are excluded from the
+measurement denominator. The network cohort separately reports
+\RtwoDefinitions{} definitions and \RtwoVerified{} accepted bodies.
+Both cohorts include recorded shared-tree drafts; exact clean-source
+reproduction remains an explicit M1/M3 TODO.
+Table~\ref{tab:coverage} gives the complete published measures.
+
+These observations answer an initial feasibility question: existing Linux C
+can be compiled through eBPF into an image that boots and performs ordinary
+work. They do not make the whole kernel statically safe. Trusted code,
+compiler and JIT correctness, unmodeled object lifetimes and primitive
+contracts remain part of the assurance boundary. Our switching proofs also
+have explicit implementation premises, rather than certifying arbitrary
+Linux executions.
+
+The paper develops the compilation and binding design, states the mapped
+formal guarantees and their gaps, and evaluates the available boot and
+workload evidence. Its central use cases, UC1 and UC2, are still under
+construction. \todo{M4/M5: insert their completed workload results and net
+benefit once committed evidence exists.} The full-configuration result and a
+broad performance conclusion remain separate obligations.
 
 \input{background}
-\input{model}
 \input{componentizer}
+\input{model}
 \input{implementation}
 \input{evaluation}
 \input{related}
 \input{limitations}
+\section{Conclusion}
+Compiling Linux through eBPF need not begin with a rewritten subsystem or a
+native boot followed by takeover. Retained minimal and network cohorts
+already boot AOT images and match their configured native workloads. The
+verified subset remains much smaller than the compiled corpus. Typed
+publication and late binding provide a design for evolving that code over
+shared state, with conditional mechanized guarantees. Completing the proof
+to implementation connection, live replacement on the measured images and
+the primary use cases is necessary to establish the larger result.
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}

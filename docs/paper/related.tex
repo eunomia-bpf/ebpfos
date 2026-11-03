@@ -1,28 +1,62 @@
 \section{Related Work}
-\href{https://www.usenix.org/conference/osdi22/presentation/huang-yongzhe}{KSplit}
-uses analysis of unmodified Linux driver and kernel source to identify
-shared state and its synchronization needs for driver isolation. Our field
-ownership and boundary planning build on that insight, while the target is a
-stateful package that takes over a live object's implementation.
-\href{https://rs3lab.github.io/assets/papers/2024/dwivedi:kflex.pdf}{KFlex}
-combines eBPF checks with a guarded heap and runtime checks for kernel
-extensions. It motivates separating interface admission from memory-safety
-claims in our arena compat tier. Our arena remains an isolation mechanism;
-we do not infer in-component type safety from verifier admission.
+\paragraph{Live kernel evolution.}
+Ksplice automatically constructs native hot updates from ordinary source
+patches and explicitly treats changes to persistent-state semantics as a
+harder case~\cite{ksplice}. K42 supports replacement of kernel objects with
+quiescence and state transfer~\cite{k42}. Theseus redesigns the OS in Rust to
+reduce state spill and support live evolution~\cite{theseus}. These systems
+already establish the value and feasibility of changing live OS code. Our
+question is compilation of the existing Linux implementation through eBPF,
+with static admission and scope compatibility over original objects. The
+current results establish only parts of that joint goal.
 
-\href{https://download.vusec.net/papers/asplos-2013.pdf}{PROTEOS}
-provides live update in an OS designed for it, and
-\href{https://www.usenix.org/conference/osdi20/presentation/boos}{Theseus}
-uses fine-grained components and explicit state management to support live
-evolution. \system{} instead starts from an existing Linux kernel and must
-automatically recover boundaries and migration state absent from its source.
+Linux livepatch supplies per-task consistency while tasks transition between
+native versions~\cite{livepatch}. WfPatch gives userspace threads separate
+code generations with shared writable memory and local
+quiescence~\cite{wfpatch}. Neither version coexistence nor avoiding a global
+update barrier is new here. The intended difference concerns the checked
+source-to-component route, original object-bound calls and explicit state and
+retirement obligations. \todo{M7/related work: finish primary-paper reading
+of DynAMOS and Plugsched before any detailed claim about their limits.}
 
-Linux \href{https://docs.kernel.org/scheduler/sched-ext.html}{sched\_ext}
-uses BPF \texttt{struct\_ops} to replace scheduler policy callbacks. It is a
-concrete model for an ops-table entry boundary but does not by itself transfer
-ownership of arbitrary live kernel objects. The upstream
-\href{https://github.com/torvalds/linux/blob/master/include/uapi/linux/bpf.h}{BPF
-arena} map makes shared-address-space allocation available to BPF programs.
-\system{} uses arena confinement as a compatibility carrier and adds typed
-object handles, state migration, package publication, and differential
-oracles around it.
+\paragraph{Kernel views and specialization.}
+FACE-CHANGE uses hypervisor-controlled views of native kernel text and
+recovers code missing from an application's profile~\cite{facechange}.
+MultiK maps specialized native kernel text while fully sharing kernel data
+and retaining the original virtual layout~\cite{multik}. MultiK is therefore
+a particularly close counterexample to a claim that per-application kernels
+sharing objects are new. Our target is replacement of implementations with
+static compatibility obligations, rather than only pruning code. The UC1
+and UC2 comparisons must demonstrate that difference instead of using
+application-specific selection as novelty by itself.
+
+\paragraph{Static safety and legacy code.}
+Proof-carrying code checks a code producer's proof before execution and
+requires no execution-time safety checks~\cite{pcc}. BeePL develops a verified
+language and compilation route for kernel extensions, with explicit checks
+for properties outside its static guarantees~\cite{beepl}. KSplit derives
+shared-state interfaces and synchronization requirements for isolating
+unmodified drivers~\cite{ksplit}. These address important pieces of admission,
+compilation or legacy structure. Our target keeps Linux's direct shared
+object accesses while compiling its existing implementation, so authority,
+context and lifetime obligations must be addressed without using a new
+protection-domain crossing as their substitute.
+
+seL4 supplies machine-checked functional correctness and additional security
+and binary-level results for a deliberately verifiable
+microkernel~\cite{sel4}. Our verifier-accepted subset and conditional
+switching model are not equivalent guarantees. They do not prove functional
+correctness of all Linux C or of its compiler/JIT translation.
+\todo{M7/related work: verify the primary whole-kernel WebAssembly work and
+current extension-verifier systems before making any first-of-kind claim.}
+
+\paragraph{Formal foundations.}
+Transactional version consistency already requires designated operations to
+appear to execute under a single program version~\cite{tvc}. Our fixed-root
+operation property belongs to that established line. Cordis develops
+revertible effects, dependency resolution and context-based dynamic
+composition~\cite{cordis}. Its mediated effects and context isolation provide
+more than cleanup alone. The formal question here includes preemptible
+operations, direct shared-memory steps, inherited queued work and retirement.
+The present mapping states conditional results and native-bridge gaps; it
+does not justify a blanket claim of stronger soundness than those systems.
