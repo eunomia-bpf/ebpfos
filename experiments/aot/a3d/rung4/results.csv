@@ -5,3 +5,6 @@ matching native source capture,pass: image/object/IR/modules retained together,r
 native cgroup namespace control,pass: membership and namespace isolation; parent unchanged,results/rung4-isolation/native-control-kvm
 native inherited workload control,pass: both streams match preceding reference,results/rung4-isolation/native-control-kvm/comparison.csv
 matched singleton-JIT export kernel build,pass: host build only; configuration equals Native37; full A/B pending,results/rung4-isolation/full-source/export-kernel-matched-status.json
+current Native37 guest workload control,pass: BusyBox block network filesystems isolation; guest return codes zero and stderr empty,results/rung4-isolation/full-source/native-oracle-kvm/00-native
+current Native37 console control,pass: exact expected stream,results/rung4-isolation/full-source/native-oracle-kvm/00-native-chardev-rungconsole.bytes
+native-only host collection,failed after successful guest: empty comparison arm map unsupported by CSV writer,results/rung4-isolation/full-source/native-oracle-status.json

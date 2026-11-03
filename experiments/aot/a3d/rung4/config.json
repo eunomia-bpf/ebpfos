@@ -125,5 +125,12 @@
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
   "full_export_manifest": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
   "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
-  "link_preparation": "results/rung4-isolation/full-source/build-inputs.json"
+  "link_preparation": "results/rung4-isolation/full-source/build-inputs.json",
+  "native_oracle_diagnostic": {
+    "config": "results/rung4-isolation/full-source/native-oracle-workloads.json",
+    "guest": "results/rung4-isolation/full-source/native-oracle-kvm/00-native",
+    "extract": "results/rung4-isolation/full-source/native-oracle-extract.json",
+    "host_status": "results/rung4-isolation/full-source/native-oracle-status.json",
+    "scope": "Native37 guest workloads and console pass; native-only host comparison collector fails after guest; no AOT execution"
+  }
 }
