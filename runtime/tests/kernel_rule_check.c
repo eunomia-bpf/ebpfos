@@ -333,7 +333,7 @@ int main(void)
  check("legacy_group_fd",legacy_group>=0,1);
  LIBBPF_OPTS(bpf_link_create_opts, legacy_options, .entry.count=1,
   .entry.target_btf_ids=&syscall_id, .entry.prog_fds=&task_program);
- check("task_conflicting_legacy_refused",bpf_link_create(0,legacy_group,BPF_CGROUP_ENTRY,&legacy_options),-1);
+ check("task_conflicting_legacy_refused",bpf_link_create(0,legacy_group,BPF_CGROUP_ENTRY,&legacy_options),-EOPNOTSUPP);
  check("task_conflicting_legacy_errno",errno,EOPNOTSUPP);
  int none=constant_rule(0);
  write_text("/sys/module/kernel_rule_fixture/parameters/task_hold","1");
@@ -358,7 +358,7 @@ int main(void)
  check("task_move_canary",syscall(SYS_getpgid,0),100001);
  check("task_rule_remove",bpf_link_detach(link),0);
  check("task_rule_rollback",syscall(SYS_getpgid,0),native_group);close(link);
- check("legacy_removed",bpf_link_create(0,legacy_group,BPF_CGROUP_ENTRY,&legacy_options),-1);
+ check("legacy_removed",bpf_link_create(0,legacy_group,BPF_CGROUP_ENTRY,&legacy_options),-EOPNOTSUPP);
  check("legacy_removed_errno",errno,EOPNOTSUPP);
  char cgroup_log[65536]={};
  int replacement=rt_cgroup_rule_create(legacy_group,&task_version,1,cgroup_log,sizeof(cgroup_log));
