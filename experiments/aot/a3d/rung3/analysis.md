@@ -264,3 +264,26 @@ The fetched IMAGE history still has no post-login-switch rung4 start;
 finish rung3 then recheck ownership and take rung4 unless IMAGE owns it.
 No new whole-kernel job or product-code change is made. No artifact is
 retired in this followup; reclaimed bytes this turn are0.
+
+The original full export ends1 after11065.224592seconds, observed
+13:08:28UTC2026-11-03. Only guests001/006/008 have incomplete
+transport; the other guest outputs are complete. A final manifest is
+not published. export-first-attempt-terminal.json preserves the
+terminal failure classification. The earlier owner has exited.
+Canonical A starts at13:09:17 as sole owner1467208 with17GiB available.
+All expanded stage0-4 commands match existing receipts, so successful
+Source/preparation/binding stages are reused. Existing run_step moves
+the first stage4 attempt into4-previous-000 before retry; census_export
+preserves batch001.incomplete-000 and reruns only unfinished guests.
+No compiler, verifier, JIT, cohort, timeout or guest memory change is
+made. The unchanged batch001 retry completes: guest782.891787s,
+finish136.758696s. This is a real recovered KVM export, not a new
+compiler/verifier mechanism or a full A/B pass. By13:40:05 completed
+results through batch005 are collected and retry006 is active.
+The requested new-owner blocking check waits the full1800seconds,
+13:09:54-13:39:54UTC, and remains pending. A-recovery-{owner,command,
+blocking-check,progress}.json retain the continuation. Full A waits for
+all guests/final manifest; then run B. functions.md records these states.
+No post-login-switch IMAGE rung4 commit is present in fetched history;
+recheck ownership after rung3 acceptance before taking rung4 or rung5.
+No artifact is retired this turn; reclaimed bytes are0.

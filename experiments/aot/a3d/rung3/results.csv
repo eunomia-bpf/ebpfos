@@ -35,3 +35,6 @@ Owned auxiliary transport cleanup 2026-11-03 11:24 UTC,pass:35479552 allocated b
 Native36 full export followup 2026-11-03 11:22 UTC,pending after full1800s; incomplete serial result stream retained; no A/B verdict,results/rung3-filesystems/full-source/export-followup-20261103T1053-check.json
 Native36 full export followup 2026-11-03 12:04 UTC,pending after full1800s; owner983363 active; final manifest and A/B unavailable,results/rung3-filesystems/full-source/export-followup-20261103T1137-check.json
 Native36 full export followup 2026-11-03 12:37 UTC,pending after full1800s; batch010 complete and batch011 active; no final manifest or A/B verdict,results/rung3-filesystems/full-source/export-followup-20261103T1208-check.json
+Native36 initial full KVM export,exit1 after11065.224592s: incomplete transports001/006/008; other guest outputs retained,results/rung3-filesystems/full-source/export-first-attempt-terminal.json
+Native36 batch001 unchanged retry,pass: guest782.891787s finish136.758696s; original incomplete transcript retained,results/rung3-filesystems/full-source/compile-03-filesystems/verification-kvm/batch-001/timing.json
+Native36 canonical A recovery,pending after full1800s check; complete through batch005 and retry006 active; B not run,results/rung3-filesystems/full-source/A-recovery-blocking-check.json
