@@ -1,12 +1,13 @@
 # Formal theorem-to-implementation mapping (M7)
 
-Mapped so far: F1 one-buffer ordering, finite snapshot-copy plans and
-byte/word memory foundations. This is partial mapping, not closure of M7.
+Mapped so far: F1 one-buffer ordering, finite snapshot-copy plans,
+byte/word memory foundations and running-byte histories. This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
 `Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
-`Core/WordPacking.lean`. Other modules still need declaration-by-declaration
-mapping. No proof or design is changed.
+`Core/WordPacking.lean`, `Core/WordRunning.lean` and `Core/EvolvingBytes.lean`.
+Other modules still need declaration-by-declaration mapping. No proof or
+design is changed.
 
 ## Inventory and evidence boundary
 
@@ -14,7 +15,7 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  Running byte histories and local composition still need sections.
+  Certified byte histories and local composition still need sections.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
 - F4: paper statements and positioning; references to proved declarations,
@@ -681,3 +682,215 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-02 UTC:
 The existing KVM controller is listed as an execution-test path; it was not
 run here. Pure arithmetic/ghost helpers and the infinite native bridge remain
 explicit gaps. No new runtime mechanism, KVM result or M7 closure is claimed.
+
+## F1: running byte histories and evolving representations
+
+This section inventories every theorem in `Core/WordRunning.lean` and
+`Core/EvolvingBytes.lean`. `WordRunning` keeps one byte heap with bindings,
+operations and code residency. `EvolvingBytes` couples bytes to the joined
+object/request/registry/admission/trust model and permits stopped format
+changes and writes to unmapped implementation fields. These transitions
+perform byte updates and derive their projected logical transitions; they do
+not take post-state simulation equality as an admission premise.
+
+The concrete counterparts are the original field instructions, static field
+relocations, native program references, rule-cache invalidation, entry-generation
+publication and stopped snapshot migration. They do not establish a complete
+native state/trace refinement by being present. In particular, the old core's
+fixed-scope/object-bound policy is a restricted model fragment; the newer
+inherited root-decision model is mapped separately under F6. Current task
+cache invalidation lives in `rule_tasks.c`, `ebpfos_task_rule_resume`, not the
+older `ebpfos_task_view_resume` name still used in parts of the instance map.
+
+Test paths below identify concrete counterparts and their limits. The native
+KVM fixtures are not rerun in this increment. The existing short host field
+and finite-copy tests already exercise the underlying executable mechanisms;
+adding a replacement model, metadata wrapper or tracing gate would not test
+the missing native whole-system correspondence.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| WordRunning.project_step | Every admitted byte-state transition projects to an admitted logical transition, with effects/results derived from the actual byte update. | `Replacement.WordRunning.project_step`; `formal/Core/WordRunning.lean:59` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); cold counterparts: `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) | RB1: no complete native-state/body/binding/stack simulation; Fits and admissible publication premises are explicit. |
+| WordRunning.preservation | An admitted byte step preserves logical well-formedness from a well-formed initial projection. | `Replacement.WordRunning.preservation`; `formal/Core/WordRunning.lean:74` | `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here) | RB1, RB2, RB3: native references and stack checks need a complete connection to every bound provider and active operation footprint. |
+| WordRunning.live_step | Every admitted byte step is also a step of the unconstrained live byte machine. | `Replacement.WordRunning.live_step`; `formal/Core/WordRunning.lean:78` | none; structural inclusion of model transition relations | none | RB6: this is a mathematical forgetting lemma, not an executable admission or tracing mechanism. |
+| WordRunning.fixed_step | From well-formedness, the same admitted byte step also uses the operation's captured configuration. | `Replacement.WordRunning.fixed_step`; `formal/Core/WordRunning.lean:87` | `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM fixture, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_shared_pointer_operation_consistency (existing KVM fixture, not rerun here) | RB2: return-to-user invalidation is a concrete boundary, not proof of every modeled syscall/object/interrupt/deferred footprint. |
+| WordRunning.history | Every finite admitted byte history projects to the same event history in the logical admitted machine. | `Replacement.WordRunning.history`; `formal/Core/WordRunning.lean:98` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM fixture, not rerun here); tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) | RB1, RB2: finite fixture observations do not construct the complete native-to-model event stream. |
+| WordRunning.byte_trace_equivalence | From initial well-formedness, a finite admitted byte run has a fixed-configuration run on the same byte states and is logically version-consistent. | `Replacement.WordRunning.byte_trace_equivalence`; `formal/Core/WordRunning.lean:104` | `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume`; `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts) | runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM fixture, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_shared_pointer_operation_consistency (existing KVM fixture, not rerun here) | RB1, RB2: exact complete event/state correspondence is open; ordinary memory interleaving is preserved, not reordered into atomic operations. |
+| WordRunning.infinite_byte_consistency | Initially well-formed infinite admitted byte streams retain the same fixed-configuration byte stream and logical consistency. | `Replacement.WordRunning.infinite_byte_consistency`; `formal/Core/WordRunning.lean:112` | none for a complete infinite native bridge; primitive/cold counterparts: `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` | none | RB1, RB2, RB6: finite tests cannot supply the infinite execution mapping; the theorem is safety, not scheduling or termination. |
+| EvolvingBytes.decoded_bounded | Every retained logical word decoded from any current byte world is less than 2^32. | `Replacement.EvolvingBytes.decoded_bounded`; `formal/Core/EvolvingBytes.lean:18` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) | RB1: the full abstract Format address map and native heap correspondence are not inferred from a bounded field load. |
+| EvolvingBytes.encoded_bounded | Fitting defaults and bounded current retained words make every word of a new encoded format bounded. | `Replacement.EvolvingBytes.encoded_bounded`; `formal/Core/EvolvingBytes.lean:21` | none for a whole Format encoder; default-store counterpart: `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run` | none | RB4, RB6: generated arbitrary-width defaults are not an exported proof of the whole Format's 32-bit DefaultsFit premise. |
+| EvolvingBytes.physical_migrate | With fitting defaults, the byte migration decodes to exactly the corresponding word-level representation migration. | `Replacement.EvolvingBytes.physical_migrate`; `formal/Core/EvolvingBytes.lean:34` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (finite-copy counterpart) | RB4: finite copying is a counterpart; full retained-address embedding, defaults, uncovered storage and format certificates remain required. |
+| EvolvingBytes.migration_preserves_state | A fitting representation transfer leaves the entire projected logical world unchanged. | `Replacement.EvolvingBytes.migration_preserves_state`; `formal/Core/EvolvingBytes.lean:38` | `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit`; `kernel/kernel/ebpfos/function_entry_epoch.h:65`, `entry_epoch_update`, and `:79`, `entry_epoch_apply` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here); tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (finite-copy counterpart) | RB4, RB5: concrete data transfer and entry switching need decomposition into representation-only and logical-switch steps; full metadata identity is not supplied by a copy. |
+| EvolvingBytes.physical_next | With a fitting relocated command, its byte update and new metadata agree with the word-level next world. | `Replacement.EvolvingBytes.physical_next`; `formal/Core/EvolvingBytes.lean:48` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `tools/componentizer/migrate/core_fields.cpp:29`, `main` (load/store pointer rewrites at 74-80) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only); runtime/tests/test_core_fields.py::test_static_field_core (relocation IR only) | RB1, RB4: the relocation control uses wider/atomic source operations; it is not a certified 32-bit WordMemory instance. |
+| EvolvingBytes.project_next | Well-formedness, an actual joined logical step and static relocated width imply the constructed byte next state projects to that step's target. | `Replacement.EvolvingBytes.project_next`; `formal/Core/EvolvingBytes.lean:55` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update` (partial counterparts) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) | RB1, RB5: no native whole-world transition bridge joins byte effects with all real object/request/registry/tier changes. |
+| EvolvingBytes.action_result | A joined operation's observed result equals the result of executing its actual relocated byte command. | `Replacement.EvolvingBytes.action_result`; `formal/Core/EvolvingBytes.lean:62` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `tools/componentizer/migrate/core_fields.cpp:29`, `main` (load/store pointer rewrites at 74-80) | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) | RB1: logical write observations record stored values; void native C stores do not acquire a return value. General caller/source/JIT correspondence is open. |
+| EvolvingBytes.physical_step | Each admitted byte running/epoch/private-write step derives a corresponding word-level physical step. | `Replacement.EvolvingBytes.physical_step`; `formal/Core/EvolvingBytes.lean:88` | `tools/componentizer/effects/field_certificate.h:11`, `fieldCertificate`; `kernel/arch/x86/net/bpf_jit_comp.c:2021`, `__do_jit` (LDXW/STXW counterparts); `kernel/kernel/ebpfos/function_entry_epoch.h:65`, `entry_epoch_update`, and `:79`, `entry_epoch_apply`; ordinary private-store source: `formal/Instances/Examples/field_readers.c:11`, `field_set_private32` | tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only); tests/test_finite_transfer.py::test_finite_records_and_disjoint_publication (finite-copy counterpart) | RB4, RB5: every private write must really target unmapped storage; hidden steps may not erase source/I/O observations. |
+| EvolvingBytes.simulation | From joined well-formedness, every admitted byte step projects to an actual EvolutionTrust step. | `Replacement.EvolvingBytes.simulation`; `formal/Core/EvolvingBytes.lean:103` | `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit`; `runtime/link/component_version.c:435`, `rt_component_version_load`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here); tests/test_byte_words.py::test_byte_word_effects_and_counterexamples (primitive host checks only) (individual counterparts) | RB1, RB5: the proof derives model projection; it does not assume or establish a general native runtime simulation. |
+| EvolvingBytes.history | An initially well-formed finite byte run preserves joined well-formedness and projects to the same EvolutionTrust event trace. | `Replacement.EvolvingBytes.history`; `formal/Core/EvolvingBytes.lean:109` | `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit`; `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work` | runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_kernel_rule_decisions (existing KVM fixture, not rerun here) (separate fixtures) | RB3, RB5: these are separate concrete checks, not one execution linking all objects, leases, requests, tiers and byte formats. |
+| EvolvingBytes.composition | Finite admitted byte histories preserve current joined well-formedness, fixed operation traces, atomic switch histories and every scope's isolated trace. | `Replacement.EvolvingBytes.composition`; `formal/Core/EvolvingBytes.lean:121` | `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `kernel/kernel/ebpfos/rule_tasks.c:103`, `ebpfos_task_rule_resume`; `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | none for the full joined implementation theorem; counterpart paths: runtime/tests/test_owned_epoch_kvm.py::test_owned_epoch_transactions (existing KVM fixture, not rerun here); runtime/tests/test_kernel_rule_kvm.py::test_shared_pointer_operation_consistency (existing KVM fixture, not rerun here) | RB2, RB4, RB5: complete per-component/mixed-trust evidence and a common native state/history bridge remain missing. |
+| EvolvingBytes.infinite_composition | Every position of an infinite admitted byte stream retains joined well-formedness, fixed operation consistency, atomic switching and per-scope runs. | `Replacement.EvolvingBytes.infinite_composition`; `formal/Core/EvolvingBytes.lean:135` | none for the full infinite native bridge; concrete primitive/cold counterparts: `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch`, and `:785`, `bpf_entry_link_update`; `tools/componentizer/migrate/version_pass.cpp:208`, `VersionMigration::run`; `runtime/link/epoch_snapshot.h:141`, `rt_epoch_snapshot_commit` | none | RB1-RB6: unbounded safety holds in the admitted model; no native fairness, eventual commit or whole-kernel compiler theorem is inferred. |
+
+### Gaps for running-byte histories
+
+- **RB1: actual native execution.** The model step executes its byte command,
+  and the theorem derives the projection. Neither direction supplies a general
+  Linux source/LLVM/JIT/native execution bridge. Restricted field certificates
+  cover their declared classes; caller pointers, width, metadata and complete
+  effects remain explicit. A passing load alone does not discharge them.
+- **RB2: selection and boundaries.** WellFormed stability equates a live
+  operation's captured bindings with current bindings over its full footprint.
+  `ebpfos_task_rule_resume` is a concrete cache invalidation boundary and entry
+  publication has its own stack checks. All nested calls, object methods,
+  interrupts and queued work still need their exact native footprint/history
+  correspondence. The newer rule-selection theory must not be silently treated
+  as this older fixed-object fragment.
+- **RB3: residency.** Program/map references, inactive-generation retirement
+  and native frame scans are existing mechanisms. The proof still needs complete
+  coverage of every bound/in-flight/escaped reference and the actual keep/retire
+  policy. Stack quiescence alone does not establish retained checkpoint ownership.
+- **RB4: physical representations.** The model's injective retained-address map,
+  32-bit defaults, correct untouched storage and global operation boundary must
+  be related to actual generated code and populations. Generated converters
+  support other widths too. The existing core-fields host control uses wider
+  atomic operations: it verifies relocation production, not WordMemory's
+  four-byte ordinary-memory contract. Pure representation change and logical
+  entry-version change need distinct projected effects even when one native
+  transaction performs both.
+- **RB5: one joined state.** General object/reference/lifetime, lease, controller,
+  admission, current proof-tier and scope certificates must describe the same
+  native execution. Separate fixtures are not a proof of this combination.
+  Unmapped-field writes must not erase ordinary source effects or I/O; a
+  version's type/field label alone does not supply that semantic premise.
+- **RB6: proof-only and infinite interfaces.** Structural inclusion, whole-format
+  boundedness and infinite projection are mathematical statements with no
+  separate executing helper. No meaningful sub-80-line native test can supply
+  the absent whole-state/infinite bridge. Existing primitive tests are named
+  where applicable; no surrogate interpreter or runtime observer is added.
+  Infinite statements here are safety, with no scheduler/liveness bound.
+
+### Exact running-byte declarations
+
+Each signature below retains all premises; proof bodies alone are omitted.
+Namespaces are `Replacement.WordRunning` and `Replacement.EvolvingBytes`.
+
+`formal/Core/WordRunning.lean` (`Replacement.WordRunning`):
+
+```lean
+theorem project_step {body s u event} (step : AdmissibleStep body s event u) :
+    Replacement.AdmissibleStep body (project s) event (project u)
+
+theorem preservation {body s u event} (initial : WellFormed (project s))
+    (step : AdmissibleStep body s event u) : WellFormed (project u)
+
+theorem live_step {body s u event} (step : AdmissibleStep body s event u) : Step body .live s event u
+
+theorem fixed_step {body s u event} (initial : WellFormed (project s))
+    (step : AdmissibleStep body s event u) : Step body .fixed s event u
+
+theorem history {body s u trace} (run : Execution (AdmissibleStep body) s trace u) :
+    Execution (Replacement.AdmissibleStep body) (project s) trace (project u)
+
+theorem byte_trace_equivalence {body s u trace} (initial : WellFormed (project s))
+    (run : Execution (AdmissibleStep body) s trace u) :
+    Execution (Step body .fixed) s trace u ∧ Replacement.VersionConsistent body (project s) trace
+
+theorem infinite_byte_consistency {body} (states : Nat → State) (labels : Nat → Option Event)
+    (initial : WellFormed (project (states 0))) (run : Run (AdmissibleStep body) states labels) :
+    Run (Step body .fixed) states labels ∧ InfiniteVersionConsistent body (fun n => project (states n)) labels
+```
+
+`formal/Core/EvolvingBytes.lean` (`Replacement.EvolvingBytes`):
+
+```lean
+theorem decoded_bounded (s : World) : WordMemory.Bounded (s.format.decode (WordMemory.view s.bytes))
+
+theorem encoded_bounded (s : World) (format : EvolutionMemory.Format) (defaults : DefaultsFit format) :
+    WordMemory.Bounded (format.encode (s.format.decode (WordMemory.view s.bytes)))
+
+theorem physical_migrate (s : World) (format : EvolutionMemory.Format) (defaults : DefaultsFit format) :
+    physical (migrate s format) = EvolutionMemory.migrate (physical s) format
+
+theorem migration_preserves_state (s : World) (format : EvolutionMemory.Format) (defaults : DefaultsFit format) :
+    project (migrate s format) = project s
+
+theorem physical_next (s : World) (event : Option RunningObservation) (u : EvolutionTrust.World)
+    (fits : WordMemory.Fits (relocated s event)) :
+    physical (next s event u) = EvolutionMemory.next (physical s) event u
+
+theorem project_next {body certificate invariants layout held s u event}
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (project s))
+    (step : EvolutionTrust.Step certificate invariants layout held (project s) event u)
+    (fits : WordMemory.Fits (relocated s event)) : project (next s event u) = u
+
+theorem action_result {body certificate invariants layout held s u thread scope entry provider c result}
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (project s))
+    (step : EvolutionTrust.Step certificate invariants layout held (project s)
+      (some (.operation (.action thread scope entry provider c result))) u)
+    (fits : WordMemory.Fits (EvolutionMemory.relocate s.format c)) :
+    result = (WordMemory.execute (EvolutionMemory.relocate s.format c) s.bytes).2
+
+theorem physical_step {body certificate invariants layout held s u event}
+    (step : @Step body certificate invariants layout held s event u) :
+    EvolutionMemory.Step certificate invariants layout held (physical s) event (physical u)
+
+theorem simulation {body certificate invariants layout held s u event}
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (project s))
+    (step : Step certificate invariants layout held s event u) :
+    EvolutionTrust.Step certificate invariants layout held (project s) event (project u)
+
+theorem history {body certificate invariants layout held s u trace}
+    (wf : @EvolutionTrust.WellFormed body certificate invariants layout (project s))
+    (run : Execution (Step certificate invariants layout held) s trace u) :
+    EvolutionTrust.WellFormed certificate invariants layout (project u) ∧
+    Execution (EvolutionTrust.Step certificate invariants layout held) (project s) trace (project u)
+
+theorem composition {body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat) (held : List RollbackCapability)
+    {s u trace} (wf : EvolutionTrust.WellFormed certificate invariants layout (project s))
+    (run : Execution (Step certificate invariants layout held) s trace u) :
+    EvolutionTrust.WellFormed certificate invariants layout (project u) ∧
+    Execution (Replacement.Step body .fixed) (project s).running.system.world.machine
+      (trace.filterMap operationObservation) (project u).running.system.world.machine ∧
+    Execution Evolution.AtomicStep (Evolution.atomic (project s).running) (trace.filterMap switchObservation) (Evolution.atomic (project u).running) ∧
+    ∀ scope, Execution (IsolatedStep body certificate.regions scope)
+      (scopeView certificate.regions scope (project s).running.system.world.machine)
+      ((trace.filterMap operationObservation).filter (fun event => eventScope event == scope))
+      (scopeView certificate.regions scope (project u).running.system.world.machine)
+
+theorem infinite_composition {body} (certificate : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (layout : Provider → Entry → Nat) (held : List RollbackCapability)
+    (states : Nat → World) (labels : Nat → Option RunningObservation)
+    (wf : EvolutionTrust.WellFormed certificate invariants layout (project (states 0)))
+    (run : Run (Step certificate invariants layout held) states labels) :
+    (∀ n, EvolutionTrust.WellFormed certificate invariants layout (project (states n))) ∧
+    InfiniteVersionConsistent body (fun n => (project (states n)).running.system.world.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    Run Evolution.AtomicStep (fun n => Evolution.atomic (project (states n)).running) (fun n => (labels n).bind switchObservation) ∧
+    ∀ scope, Run (IsolatedStep body certificate.regions scope)
+      (fun n => scopeView certificate.regions scope (project (states n)).running.system.world.machine)
+      (fun n => scopeLabel scope ((labels n).bind operationObservation))
+```
+
+### Validation and storage work for this increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC, after the build pause:
+
+- `make formal`: **Build completed successfully**, using
+  `/workspaces/elan/bin/lake build --wfail`.
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_byte_words.py tests/test_finite_transfer.py`:
+  **2 passed**. These existing short host checks exercise the named byte-field
+  and finite-copy counterparts without KVM.
+- Every declaration in the two modules has exactly one row and its complete
+  signature. No proof, source implementation or test file was changed.
+
+No new test or KVM run is added for the pure projection/whole-world/infinite
+interfaces: their missing native correspondence is recorded above, rather
+than tested with a substitute interpreter.
+
+Storage cleanup removed only the superseded initial F6
+`/workspaces/formal-inputs/formal-selection-tex-runtime.tar.gz` bundle
+(25,094,435 bytes), after confirming no process had it open. The later full
+rule-transfer TeX bundle, active linked Lean toolchain and current passing
+inputs/records remain. Neither rung-1 nor rung-2 input paths were touched.
+The 19:17-23:57 UTC build pause on 2026-11-02 is an operator maintenance window;
+no timeout/guest failure is inferred from that interval in this mapping.
