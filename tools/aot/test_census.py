@@ -205,6 +205,10 @@ def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_
 
 
 def test_boot_body_and_native_call_survive_packaging(tmp_path):
+    # Direct calls, typed callback addresses and integer addresses share the
+    # same NativeSet identity while keeping distinct relocation contracts.
+    subprocess.run([build('native_set/test_compiler_imports.cpp'),
+                    tmp_path/'callback-imports.btf'], check=True)
     source = tmp_path/'boot.c'
     source.write_text('''
 extern long callee(long, long, long, long, long, long);

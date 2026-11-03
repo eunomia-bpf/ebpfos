@@ -1,0 +1,149 @@
+{
+  "observed_utc": "2026-11-03T21:53:36.762102+00:00",
+  "question": "Can source/BTF-bound Native callback identities retain typed target and argument protocols across namespaces and callback stores?",
+  "reference": "Passing Native49/AOT51: 2042/21236; not remeasured",
+  "selection": "all original roots with reference type('FUNC_PROTO ') size, or callx requires a non-NULL trusted BTF function pointer",
+  "selection_size": 310,
+  "selection_parts": {
+    "unsized_callback_arguments": 212,
+    "callx_target": 98
+  },
+  "selection_snapshot": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+  "canonical_rows": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "source_ir": "/workspaces/vabi-inputs/daily-2026-11-03/linked-ir.bc",
+  "source_type_image": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "compiler": "/workspaces/vabi-inputs/daily-2026-11-03/compiler",
+  "compiler_before": "/workspaces/vabi-inputs/callback-targets-2026-11-03/build/baseline-census-unit",
+  "compiler_after": "/workspaces/vabi-inputs/callback-targets-2026-11-03/build/candidate-census-unit",
+  "kernel_before_commit": "edebd4e75c37bab551a9db96260934c315471a73",
+  "kernel_after_commit": "8207414f749aa4cf9f175aedc17ae03c624d1c5c",
+  "kernel_before": "/workspaces/vabi-inputs/callback-targets-2026-11-03/before.bzImage",
+  "kernel_after": "/workspaces/vabi-inputs/callback-targets-2026-11-03/after.bzImage",
+  "btf_before": "/workspaces/vabi-inputs/callback-targets-2026-11-03/before.vmlinux",
+  "btf_after": "/workspaces/vabi-inputs/callback-targets-2026-11-03/after.vmlinux",
+  "kernel_config": "/workspaces/vabi-inputs/callback-targets-2026-11-03/kernel.config",
+  "source_config": "/workspaces/vabi-inputs/daily-2026-11-03/source.config",
+  "source_layout_check": "passed; original Clang full LTO configuration preserved",
+  "before_plan": "/workspaces/vabi-inputs/callback-targets-2026-11-03/baseline/prepared/export/files.json",
+  "after_plan": "/workspaces/vabi-inputs/callback-targets-2026-11-03/candidate/prepared/export/files.json",
+  "driver": "/workspaces/vabi-inputs/variadic-2026-11-03/image_export",
+  "jobs": 2,
+  "guest_memory_mib": 2048,
+  "raw": "results/vabi-callback-targets-2026-11-03/class-matched",
+  "focused_raw": "results/vabi-callback-targets-2026-11-03/matched-controls",
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 303,
+        "verified": 7
+      },
+      "classes": {
+        "native_call_contract": 116,
+        "btf_metadata": 96,
+        "unresolved_symbol": 36,
+        "memory_bounds": 3,
+        "pointer_provenance": 45,
+        "verified": 7,
+        "program_context": 1,
+        "register_initialization": 1,
+        "btf_prototype": 4,
+        "native_argument_width": 1
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 301,
+        "verified": 7,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "native_call_contract": 116,
+        "btf_metadata": 96,
+        "unresolved_symbol": 34,
+        "memory_bounds": 3,
+        "pointer_provenance": 45,
+        "verified": 7,
+        "program_context": 1,
+        "register_initialization": 1,
+        "btf_prototype": 4,
+        "native_argument_width": 1,
+        "pipeline_bug": 2
+      }
+    },
+    "selection_size": 310,
+    "paired_normal_tier_verdicts": 308,
+    "new_verified_roots": [],
+    "lost_verified_roots": [],
+    "new_verified_count": 0,
+    "transitions": [
+      {
+        "before": "native_call_contract",
+        "after": "native_call_contract",
+        "count": 116
+      },
+      {
+        "before": "btf_metadata",
+        "after": "btf_metadata",
+        "count": 96
+      },
+      {
+        "before": "pointer_provenance",
+        "after": "pointer_provenance",
+        "count": 45
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "unresolved_symbol",
+        "count": 34
+      },
+      {
+        "before": "verified",
+        "after": "verified",
+        "count": 7
+      },
+      {
+        "before": "btf_prototype",
+        "after": "btf_prototype",
+        "count": 4
+      },
+      {
+        "before": "memory_bounds",
+        "after": "memory_bounds",
+        "count": 3
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "pipeline_bug",
+        "count": 2
+      },
+      {
+        "before": "program_context",
+        "after": "program_context",
+        "count": 1
+      },
+      {
+        "before": "register_initialization",
+        "after": "register_initialization",
+        "count": 1
+      },
+      {
+        "before": "native_argument_width",
+        "after": "native_argument_width",
+        "count": 1
+      }
+    ]
+  },
+  "validation": {
+    "host_import_address_controls": 19,
+    "registered_packaging_test": "passed",
+    "paired_KVM": "1 passed; 36 loads including 32 deciding controls and 4 continuation records",
+    "checkpatch": "0 errors, 0 warnings"
+  },
+  "cleanup_allocated_bytes": 802086912,
+  "cleanup_receipts": [
+    "results/vabi-variadic-2026-11-03/stopped-variadic-retirement.json",
+    "results/vabi-callback-targets-2026-11-03/preprocessor-retirement.json",
+    "results/vabi-callback-targets-2026-11-03/kernel-retirement.json"
+  ],
+  "whole_image_measurement": false
+}

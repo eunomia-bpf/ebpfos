@@ -1,0 +1,117 @@
+arm,case,kind,function,tier,load_error,verified_error,cause
+callback-baseline,4,focused_callback_load,klist_init,verified,0,0,
+callback-baseline,5,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 123 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read "
+callback-baseline,6,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 91 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+callback-baseline,7,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 142 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read "
+callback-baseline,8,focused_callback_load,klist_init,trusted,0,-13,"R1 invalid mem access 'trusted_btf_func'
+verification time 91 usec
+stack depth 0+0
+processed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+callback-baseline,9,focused_callback_load,klist_init,verified,0,0,
+callback-baseline,10,focused_callback_load,klist_init,verified,0,0,
+callback-baseline,11,focused_callback_load,klist_init,trusted,0,-13,"arg#6 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 233 usec
+stack depth 0+0
+processed 9 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read "
+callback-baseline,18,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 5245 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_r"
+callback-baseline,19,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 165 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_re"
+callback-baseline,20,focused_callback_load,klist_init,trusted,0,-13,"R1 invalid mem access 'btf_func'
+verification time 103 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+callback-baseline,21,focused_callback_load,klist_init,verified,0,0,
+callback-baseline,22,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 584 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_re"
+callback-baseline,24,focused_callback_load,klist_init,trusted,0,-13,"pointer store: stored value is not a BTF pointer
+verification time 333 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+callback-baseline,25,focused_callback_load,klist_init,trusted,0,-13,"pointer store: stored value is not a BTF pointer
+verification time 244 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+callback-baseline,26,focused_callback_load,klist_init,verified,0,0,
+callback-baseline,continuation,export_continuation,vabi_missing_export_fixture,pipeline_bug,-4001,0,
+callback-baseline,continuation,export_continuation,klist_init,verified,0,0,
+candidate,4,focused_callback_load,klist_init,verified,0,0,
+candidate,5,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 106 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read "
+candidate,6,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 96 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+candidate,7,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 91 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0"
+candidate,8,focused_callback_load,klist_init,trusted,0,-13,"R1 invalid mem access 'trusted_btf_func'
+verification time 149 usec
+stack depth 0+0
+processed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+candidate,9,focused_callback_load,klist_init,verified,0,0,
+candidate,10,focused_callback_load,klist_init,verified,0,0,
+candidate,11,focused_callback_load,klist_init,trusted,0,-13,"arg#6 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 146 usec
+stack depth 0+0
+processed 9 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read "
+candidate,18,focused_callback_load,klist_init,verified,0,0,
+candidate,19,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 189 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_re"
+candidate,20,focused_callback_load,klist_init,trusted,0,-13,"R1 invalid mem access 'btf_func'
+verification time 82 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+candidate,21,focused_callback_load,klist_init,verified,0,0,
+candidate,22,focused_callback_load,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 113 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_re"
+candidate,24,focused_callback_load,klist_init,verified,0,0,
+candidate,25,focused_callback_load,klist_init,trusted,0,-13,"pointer store: incompatible BTF pointee
+verification time 215 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+"
+candidate,26,focused_callback_load,klist_init,verified,0,0,
+candidate,continuation,export_continuation,vabi_missing_export_fixture,pipeline_bug,-4001,0,
+candidate,continuation,export_continuation,klist_init,verified,0,0,

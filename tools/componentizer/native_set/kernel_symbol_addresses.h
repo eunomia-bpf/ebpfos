@@ -35,23 +35,37 @@ inline void describeNativeSymbolAddress(llvm::GlobalVariable &global,
       debug.getOrCreateArray(annotations)));
 }
 
-// A native function's address does not require a callable BTF prototype.
-// An original entry retains that symbol identity even when its translated
-// definition is present. Keep direct calls on the existing typed function;
-// move address operands to scalar symbol relocations. Compiler-private
-// definitions retain their local BPF function references.
+// NativeSet-bound function pointers retain their callable identity. Explicit
+// integer addresses and functions without a source/BTF binding use scalar
+// symbol relocations. An original entry keeps its native symbol even when its
+// translated definition is present; compiler-private definitions retain local
+// BPF function references. Direct calls keep their existing operands.
 inline void importNativeFunctionAddresses(llvm::Module &module,
     llvm::ArrayRef<llvm::Function *> nativeDefinitions = {}) {
   using namespace llvm;
   DIBuilder debug(module,true);auto *file=debug.createFile("native-function-addresses","/");
   DICompileUnit *unit=nullptr;
-  for (Function &function:module) {
+  SmallVector<Function *,16> functions;
+  for (Function &function:module) functions.push_back(&function);
+  for (Function *item:functions) {
+    Function &function=*item;
     bool nativeDefinition=llvm::is_contained(nativeDefinitions,&function);
     if (function.isIntrinsic() || (!function.isDeclaration() &&
         !nativeDefinition)) continue;
     SmallVector<GlobalValue *,4> spellings{&function};
     for (GlobalAlias &alias:module.aliases())
       if (alias.getAliaseeObject()==&function) spellings.push_back(&alias);
+    auto *binding=function.getMetadata("ebpfos.native.entry");
+    auto *nativeId=binding && binding->getNumOperands()==4 ?
+      mdconst::dyn_extract<ConstantInt>(binding->getOperand(2)):nullptr;
+    auto *prototype=binding && binding->getNumOperands()==4 ?
+      mdconst::dyn_extract<ConstantInt>(binding->getOperand(3)):nullptr;
+    bool callable=nativeId && prototype && !nativeId->isZero() && !prototype->isZero();
+    auto integerAddress=[](Use &use) {
+      return isa<PtrToIntInst>(use.getUser()) ||
+        (isa<ConstantExpr>(use.getUser()) &&
+         cast<ConstantExpr>(use.getUser())->getOpcode()==Instruction::PtrToInt);
+    };
     auto isAddress=[](Use &use) {
       // Aliasees, resolvers and block owners are structural function
       // operands. Address uses of aliases still name the native entry.
@@ -59,8 +73,47 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
       auto *call=dyn_cast<CallBase>(use.getUser());
       return !call || !call->isCallee(&use);
     };
+    if (callable && any_of(spellings,[&](GlobalValue *spelling) {
+          return any_of(spelling->uses(),[&](Use &use) {return isAddress(use) && !integerAddress(use);});
+        })) {
+      // A NativeSet binding retains the actual function/prototype identity.
+      // Keep its pointer uses as function relocations: the kernel resolves the
+      // resident FUNC and supplies the callable type, never a data extent or
+      // provider effect. Explicit integer-address uses keep the scalar view.
+      Function *code=&function;
+      if (nativeDefinition) {
+        StringRef target=ebpfos::nativeImportTarget(function);
+        std::string name=ebpfos::nativeImportName(module,target,function.getFunctionType());
+        code=Function::Create(function.getFunctionType(),GlobalValue::ExternalLinkage,name,module);
+        code->copyAttributesFrom(&function);code->setLinkage(GlobalValue::ExternalLinkage);
+        code->setSection(".ksyms");code->setDSOLocal(false);code->setVisibility(GlobalValue::DefaultVisibility);
+        code->setMetadata("ebpfos.native.entry",binding);
+        if (auto *scope=function.getSubprogram()) {
+          auto *declaration=debug.createFunction(scope->getScope(),name,name,scope->getFile(),
+            scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getFlags() & ~DINode::FlagAllCallsDescribed,
+            DISubprogram::SPFlagZero,scope->getTemplateParams(),scope->getDeclaration(),
+            scope->getThrownTypes(),scope->getAnnotations());
+          ebpfos::DebugLinkageScopes scopes(scope,declaration);
+          SmallVector<Metadata *,8> parameters;
+          for (DINode *node:scope->getRetainedNodes())
+            if (auto *parameter=dyn_cast<DILocalVariable>(node);
+                parameter && parameter->getArg() && parameter->getScope()==scope)
+              parameters.push_back(scopes.map(parameter));
+          declaration->replaceRetainedNodes(debug.getOrCreateArray(parameters));
+          code->setSubprogram(declaration);
+        }
+        ebpfos::renameNativeImport(*code,name,target);
+      }
+      for (GlobalValue *spelling:spellings)
+        if (spelling!=code) spelling->replaceUsesWithIf(code,[&](Use &use) {
+          return isAddress(use) && !integerAddress(use);
+        });
+    }
+    auto scalarAddress=[&](Use &use) {
+      return isAddress(use) && (!callable || integerAddress(use));
+    };
     if (!any_of(spellings,[&](GlobalValue *spelling) {
-          return any_of(spelling->uses(),isAddress);
+          return any_of(spelling->uses(),scalarAddress);
         })) continue;
     StringRef target=nativeDefinition?function.getName():ebpfos::nativeImportTarget(function);
     // Independently packaged providers share LLVM's external symbol namespace.
@@ -77,7 +130,7 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     // rather than mutating cached operand Uses and corrupting the constant
     // table (including nested expressions shared with debug metadata).
     for (GlobalValue *spelling:spellings)
-      spelling->replaceUsesWithIf(global,isAddress);
+      spelling->replaceUsesWithIf(global,scalarAddress);
   }
   debug.finalize();
 }

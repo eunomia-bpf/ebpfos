@@ -115,17 +115,46 @@ def test_native_opaque_arguments(request,tmp_path,kind):
     subprocess.run(['cc','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     *includes,ROOT/'runtime/aot/image_export.c',ROOT/'runtime/link/entry_bpf.c',
                     library,'-lelf','-lz','-lzstd','-o',exporter],check=True)
-    if kind=='dynptr':
-        supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+    callback_targets=kind=='callable' and bool(supplied)
+    if kind=='dynptr' or callback_targets:
         if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image vmlinux')
         header=tmp_path/'header'
         subprocess.run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',
                         library,'-lelf','-lz','-lzstd','-o',header],check=True)
-        (tmp_path/'native_types.h').write_bytes(subprocess.check_output([header,supplied,'fput','bpf_dynptr_size']))
+        (tmp_path/'native_types.h').write_bytes(subprocess.check_output([header,supplied,*(['klist_init','klist_del','fput']if kind=='callable'else['fput','bpf_dynptr_size'])]))
     source=tmp_path/'opaque.c'
     source.write_text('''struct file;
 volatile unsigned long observed;
-#if CASE >= 12
+#if CASE >= 18
+#include "native_types.h"
+extern void klist_del(struct klist_node *);
+extern void fput(struct file *);
+#if CASE == 22
+__attribute__((noinline,optnone)) void accept_known(void (*cb)(const struct klist_node *)) {observed=cb!=0;}
+#else
+__attribute__((noinline,optnone)) void accept_known(void (*cb)(struct klist_node *)) {observed=cb!=0;}
+#endif
+void klist_init(struct klist *k,void (*get)(struct klist_node *),void (*put)(struct klist_node *)) {
+#if CASE == 24
+ k->get=klist_del;
+#elif CASE == 25
+ k->get=(void (*)(struct klist_node *))fput;
+#elif CASE == 26
+ k->get=0;
+#elif CASE == 22
+ accept_known((void (*)(const struct klist_node *))klist_del);
+#elif CASE == 18
+ accept_known(klist_del);
+#elif CASE == 19
+ accept_known((void (*)(struct klist_node *))fput);
+#elif CASE == 20
+ observed=*(volatile unsigned char *)klist_del;
+#else
+ observed=(unsigned long)klist_del;
+#endif
+}
+#elif CASE >= 12
 #if CASE == 17
 #include "native_types.h"
 #else
@@ -211,12 +240,27 @@ void bpf_map_area_free(void *p) {
 #endif
 ''')
     files={'exporter':exporter};launch=''
-    cases=list(range(4)if kind=='opaque'else range(4,12)if kind=='callable'else[12,13,14,15,17])
+    cases=list(range(4)if kind=='opaque'else [*range(4,12),*([18,19,20,21,22,24,25,26]if callback_targets else[])]if kind=='callable'else[12,13,14,15,17])
+    original_sources={}
     for case in cases:
         bc=tmp_path/f'opaque-{case}.bc';load=tmp_path/f'load-{case}.bc';obj=tmp_path/f'opaque-{case}.o'
         subprocess.run(['clang-18','-target','bpf','-O2','-g','-funsigned-char',f'-DCASE={case}',
                         '-emit-llvm','-c',source,'-o',bc],check=True)
-        name='fput'if case==17 else'bpf_dynptr_size'if case>=12 else'klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
+        original_sources[case]=bc
+        name='klist_init'if case>=18 else'fput'if case==17 else'bpf_dynptr_size'if case>=12 else'klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
+        if case>=18:
+            types=os.environ.get('EBPFOS_UNUSED_ARGUMENT_TYPES')or str(build('btf_type_pass.cpp',plugin=True))
+            selection=tmp_path/'native-selection.def'
+            selection.write_text('NATIVE_FUNCTION(klist_del,klist_del,0)\nNATIVE_FUNCTION(fput,fput,0)\n')
+            bound=tmp_path/f'bound-{case}.bc'
+            subprocess.run(['opt-18','-load-pass-plugin='+types,'-passes=ebpfos-native-set,verify',bc,'-o',bound],
+                           env=dict(os.environ,EBPFOS_TYPE_BTF=supplied,EBPFOS_NATIVE_SET=str(selection)),check=True)
+            bc=bound
+            if case>=24:
+                typed=tmp_path/f'typed-{case}.bc'
+                subprocess.run(['opt-18','-load-pass-plugin='+types,'-passes=ebpfos-btf-object-types,verify',bound,'-o',typed],
+                               env=dict(os.environ,EBPFOS_TYPE_BTF=supplied),check=True)
+                bc=typed
         subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],check=True)
         subprocess.run([codegen,'-mtriple=bpf','-mcpu=v4','-filetype=obj','-stack-size-section',load,'-o',obj],check=True)
         frame=tmp_path/f'opaque-{case}.frames'
@@ -239,8 +283,22 @@ void bpf_map_area_free(void *p) {
     arms={'candidate':image}
     baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
     if baseline:arms['baseline']=Path(baseline)
+    callback_baseline=os.environ.get('BPF_CALLBACK_BASELINE_IMAGE')
+    if callback_baseline and kind=='callable':arms['callback-baseline']=Path(callback_baseline)
     for arm,kernel in arms.items():
-        guest(tmp_path/arm,output,kernel,files,
+        armfiles=dict(files)
+        if callback_targets:
+            # Source-derived destination permission and stored-value typing
+            # are independent. Use each guest's BTF IDs for the same source write.
+            btf=os.environ.get('BPF_CALLBACK_BASELINE_BTF')if arm=='callback-baseline'else supplied
+            assert btf,'provide BPF_CALLBACK_BASELINE_BTF for the paired callback kernel'
+            authority=tmp_path/f'field-authority-{arm}.tsv'
+            field_tool=build('idioms/field_write_table.cpp')
+            subprocess.run([field_tool,'--input',original_sources[24],'--btf',btf,
+                            '--table',tmp_path/f'fields-{arm}.tsv','--report',tmp_path/f'fields-{arm}.report',
+                            '--load-table',authority],check=True)
+            armfiles['field-authority.tsv']=authority
+        guest(tmp_path/arm,output,kernel,armfiles,
               launch,
               'native-'+kind+'-'+arm,memory_mib=2048,timeout_seconds=180,retire_staging=True)
         raw=output/('native-'+kind+'-'+arm)
@@ -249,14 +307,15 @@ void bpf_map_area_free(void *p) {
         assert read('continuation.rc').strip()=='1',continued
         assert [r['function']for r in continued]==['vabi_missing_export_fixture',name],continued
         assert continued[0]['tier']=='pipeline_bug'and int(continued[0]['load_error'])<0,continued
-        assert continued[1]['tier']==('verified'if arm=='candidate'else'trusted')and continued[1]['load_error']=='0',continued
+        assert continued[1]['tier']==('trusted'if arm=='baseline'else'verified')and continued[1]['load_error']=='0',continued
         rows=[]
         for case in cases:
             assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')
             rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
-        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False]if kind=='callable'else[True,True,False,False,False])
+        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False,*([True,False,False,True,False,True,False,True]if callback_targets else[])]if kind=='callable'else[True,True,False,False,False])
+        if arm=='callback-baseline'and callback_targets:expected[8]=False;expected[13]=False
         assert len(rows)==len(cases),rows
-        assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm=='candidate'else['trusted']*len(cases)),rows
+        assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm!='baseline'else['trusted']*len(cases)),rows
         assert all(r['load_error']=='0'for r in rows),rows
         if arm=='candidate':
             assert all('size cannot be determined'not in r['rejection']for r in rows)
@@ -265,6 +324,11 @@ void bpf_map_area_free(void *p) {
             elif kind=='callable':
                 assert all('matching typed native callback'in rows[i]['rejection']for i in [1,2,3,7]),rows
                 assert 'invalid mem access'in rows[4]['rejection'],rows
+                if callback_targets:
+                    assert 'matching typed native callback'in rows[9]['rejection'],rows
+                    assert 'invalid mem access'in rows[10]['rejection'],rows
+                    assert 'matching typed native callback'in rows[12]['rejection'],rows
+                    assert 'incompatible BTF pointee'in rows[14]['rejection'],rows
             else:
                 assert 'store'in rows[2]['rejection']or'leaks addr'in rows[2]['rejection'],rows
                 assert 'invalid access to memory'in rows[3]['rejection'],rows

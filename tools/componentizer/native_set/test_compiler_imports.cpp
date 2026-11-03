@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "compiler_imports.h"
 #include "call_witness.h"
+#include "kernel_symbol_addresses.h"
 #include "../btf/btf_debug_types.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
@@ -67,5 +68,61 @@ int main(int argc,char **argv) {
         (test!="inconsistent_call" || call->getMetadata("ebpfos.native.entry")==inconsistent);
     errors+=!pass;std::cout<<test.str()<<','<<count<<','<<pass<<'\n';
   }
-  std::cout<<"COMPLETED,12,errors,"<<errors<<'\n';return errors ? 1:0;
+  for(StringRef test:{"declaration","definition","alias","integer","mixed","unbound","zero_id"}) {
+    LLVMContext context;Module module(test,context);
+    module.setDataLayout("e-p:64:64-i64:64-n32:64");module.setTargetTriple("bpf");
+    auto *ptr=PointerType::getUnqual(context);auto *integer=Type::getInt64Ty(context);
+    auto *target=Function::Create(FunctionType::get(integer,{ptr},false),
+        GlobalValue::ExternalLinkage,"stock",module);
+    bool definition=test=="definition" || test=="alias";
+    target->setSection(definition ? ".text":".ksyms");
+    DIBuilder debug(module);auto *file=debug.createFile("callback.c",".");
+    auto *unit=debug.createCompileUnit(dwarf::DW_LANG_C,file,"callback controls",false,"",0);
+    auto *word=debug.createBasicType("unsigned long",64,dwarf::DW_ATE_unsigned);
+    auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,debug.createPointerType(nullptr,64)}));
+    target->setSubprogram(debug.createFunction(unit,"stock","stock",file,1,signature,1,
+        DINode::FlagPrototyped | (definition ? DINode::FlagAllCallsDescribed:DINode::FlagZero),
+        definition ? DISubprogram::SPFlagDefinition:DISubprogram::SPFlagZero));
+    auto *parameter=debug.createParameterVariable(target->getSubprogram(),"cell__nullable",1,file,1,
+        signature->getTypeArray()[1],true,DINode::FlagZero,
+        debug.getOrCreateArray({MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:nullable")})}));
+    target->getSubprogram()->replaceRetainedNodes(debug.getOrCreateArray({parameter}));
+    if(definition) {IRBuilder<> body(BasicBlock::Create(context,"entry",target));body.CreateRet(body.getInt64(7));}
+    if(test!="unbound")target->setMetadata("ebpfos.native.entry",MDNode::get(context,{
+        MDString::get(context,"stock"),MDString::get(context,"stock"),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),test=="zero_id" ? 0:5)),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),4))}));
+    debug.finalize();
+    auto *owner=Function::Create(FunctionType::get(integer,{ptr},false),GlobalValue::ExternalLinkage,"owner",module);
+    IRBuilder<> builder(BasicBlock::Create(context,"entry",owner));
+    Value *address=target;
+    if(test=="alias")address=GlobalAlias::create(target->getFunctionType(),0,GlobalValue::ExternalLinkage,"alias",target,&module);
+    auto *call=builder.CreateCall(target,{owner->getArg(0)});
+    StoreInst *pointerStore=nullptr,*integerStore=nullptr;
+    if(test!="integer")pointerStore=builder.CreateStore(address,owner->getArg(0));
+    if(test=="integer" || test=="mixed")integerStore=builder.CreateStore(builder.CreatePtrToInt(address,integer),owner->getArg(0));
+    builder.CreateRet(call);
+    SmallVector<Function *,1> definitions;if(definition)definitions.push_back(target);
+    native_set::importNativeFunctionAddresses(module,definitions);
+    bool bound=test!="unbound" && test!="zero_id";
+    auto *code=pointerStore ? dyn_cast<Function>(pointerStore->getValueOperand()):nullptr;
+    bool pass=!verifyModule(module,&errs()) && call->getCalledFunction()==target;
+    if(pointerStore)pass&=bound ? code && code->isDeclaration() && code->getSection()==".ksyms" &&
+        nativeImportTarget(*code)=="stock" && code->getMetadata("ebpfos.native.entry")==target->getMetadata("ebpfos.native.entry") :
+        isa<GlobalVariable>(pointerStore->getValueOperand());
+    if(code) {
+      auto nodes=code->getSubprogram()->getRetainedNodes();
+      auto *parameter=nodes.size()==1 ? dyn_cast<DILocalVariable>(nodes[0]):nullptr;
+      pass&=parameter && parameter->getScope()==code->getSubprogram() &&
+          parameter->getName()=="cell__nullable" && !parameter->getAnnotations().empty() &&
+          !(code->getSubprogram()->getFlags() & DINode::FlagAllCallsDescribed);
+    }
+    if(integerStore) {
+      auto *value=dyn_cast<ConstantExpr>(integerStore->getValueOperand());
+      auto *scalar=value ? dyn_cast<GlobalVariable>(value->getOperand(0)):nullptr;
+      pass&=scalar && scalar->getName().starts_with("__ebpfos_native_address_");
+    }
+    errors+=!pass;std::cout<<"address_"<<test.str()<<','<<pass<<'\n';
+  }
+  std::cout<<"COMPLETED,19,errors,"<<errors<<'\n';return errors ? 1:0;
 }
