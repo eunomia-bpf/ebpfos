@@ -20,5 +20,9 @@
     "incident": "spark-manage47f76637",
     "scope": "Full catalog passes after streaming repair; host/KVM and complete fixture equality pass. Full runtime/live still pending. Same agent repairs and measures.",
     "streaming_raw": "results/link-nums-runtime-repair/catalog-stream"
+  },
+  "native_entry_diagnostic": {
+    "raw": "results/link-nums-runtime-repair/native-entry-control",
+    "scope": "Finite Native2 global-entry publication fails-2 after trusted load; full runtime and AOT remain separate."
   }
 }

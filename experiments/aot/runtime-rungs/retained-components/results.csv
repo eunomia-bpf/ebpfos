@@ -13,3 +13,4 @@ catalog-memory-kvm,pass,15.727636753581464,results/link-nums-runtime-repair/cata
 catalog-stream-host,pass,49.896991236135364,results/link-nums-runtime-repair/catalog-stream/host-status.json
 catalog-stream-kvm,pass,11.659511141479015,results/link-nums-runtime-repair/catalog-stream/kvm-status.json
 catalog-stream-full,pass,810.7771959519014,results/link-nums-runtime-repair/catalog-stream/full-catalog-status.json
+native2-global-entry-finite,fail-before-publication,,results/link-nums-runtime-repair/native-entry-control/status.json
