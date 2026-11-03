@@ -25,7 +25,7 @@ def configure(source, work, fragments):
 
 
 
-def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragments=()):
+def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragments=(), resume=False):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools.aot.build import compile_pass
     from tools.eval.measure import run_step, retire_build_outputs
@@ -70,13 +70,14 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
         return provenance
     provenance = capture_state("start")
     def step(stage, module, *args):
-        run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=False)
+        run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
     config = inputs/'kernel.config'
-    configure(source, work, fragments)
-    config.write_bytes((work/'.config').read_bytes())
+    if not (resume and config.exists()):
+        configure(source, work, fragments)
+        config.write_bytes((work/'.config').read_bytes())
     # Kbuild uses the existing maintained encoder, built here from its pinned source.
     run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
-                           str(inputs/'pahole')], resume=False, heavy=False)
+                           str(inputs/'pahole')], resume=resume, heavy=False)
     encoder = inputs/'pahole/build/pahole'
     os.environ['PAHOLE_BINARY'] = str(encoder)
     step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
@@ -114,17 +115,17 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
     for index, module in enumerate(modules):
         inventory = inputs/'inventory'/str(index)
         run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
-                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=False)
+                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
         inventories.append(str(inventory/'functions.tsv'))
     run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
          '--cache', inputs/'cache', '--jobs', jobs,
-         *[arg for module in modules for arg in ('--source', module)]])), resume=False)
+         *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
     step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
          '--native', inputs/'native.o', '--output', inputs/'prepared',
          '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs)
     run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
-                              str(inputs/'native.vmlinux')], resume=False)
+                              str(inputs/'native.vmlinux')], resume=resume)
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
          '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
          '--codegen', tools/'bpf-codegen', '--jobs', jobs)

@@ -229,6 +229,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     from tools.eval.whole_image import run as compiler
     inputs, raw = tmp_path/'inputs', tmp_path/'raw'
     calls = {}
+    resuming = False
     llvm_libdir = subprocess.check_output(['llvm-config-18', '--libdir'], text=True)
 
     def output(argv, **options):
@@ -250,7 +251,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     def step(folder, stage, argv, **options):
         assert all(isinstance(argument, str) for argument in argv)
         calls[stage] = argv
-        assert not options.get('resume')
+        assert bool(options.get('resume')) == resuming
         if stage == 'native':
             modules = [str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
             (inputs/'source-modules.json').write_text(json.dumps(modules))
@@ -281,6 +282,15 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert all(Path(path).name == 'functions.tsv' for path in recipe['definitions'])
     assert (inputs/'virtio-block.raw').read_bytes() == (
         b'EBPFOS rung 1 virtio block\n').ljust(1048576, b'\0')
+
+    # Resume consumes this cohort's retained config and successful stage
+    # receipts instead of rebuilding the native image after a later failure.
+    def refuse_reconfigure(*args):
+        raise AssertionError('resume must retain the captured configuration')
+    monkeypatch.setattr(rung, 'configure', refuse_reconfigure)
+    resuming = True
+    resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
+    assert resumed['link']['manifest'] == recipe['link']['manifest']
 
     # A later rung reuses the lane's existing Kbuild tree; the additional
     # mechanism fragment follows that rung's ordinary configuration.

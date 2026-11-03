@@ -1,0 +1,12 @@
+{
+  "entrypoint": "tools.aot.rung.rebuild",
+  "rung": "01-minimal",
+  "inputs": "/workspaces/LIVEAOT-inputs/scoped-rung1",
+  "work": "/workspaces/LIVEAOT-inputs/build",
+  "raw": "results/live-scope/scoped-rung1",
+  "source": "kernel",
+  "fragments": [
+    "experiments/aot/liveaot/scoped.config"
+  ],
+  "resume": true
+}
