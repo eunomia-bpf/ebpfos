@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read original debug source ownership without changing bodies.
-#include "llvm/IR/DebugInfoMetadata.h"
-#include "llvm/BinaryFormat/Dwarf.h"
-#include "llvm/IR/DebugInfo.h"
+#include "../component_link/unit_types.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
@@ -37,15 +35,8 @@ static int read(StringRef path, bool layouts) {
       {"unit_checksum", checksum(unit ? unit->getFile() : nullptr)}}));
   }
   if (layouts) {
-    DebugInfoFinder finder;
-    finder.processModule(*module);
     std::set<std::string> emitted;
-    for (auto *type : finder.types()) {
-      auto *record = dyn_cast<DICompositeType>(type);
-      if (!record || record->isForwardDecl() ||
-          (record->getTag() != dwarf::DW_TAG_structure_type &&
-           record->getTag() != dwarf::DW_TAG_class_type &&
-           record->getTag() != dwarf::DW_TAG_union_type)) continue;
+    for (auto *record : component_link::sourceRecords(*module)) {
       json::Array members;
       for (auto *element : record->getElements())
         if (auto *member = dyn_cast<DIDerivedType>(element))

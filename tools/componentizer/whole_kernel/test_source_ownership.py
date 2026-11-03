@@ -50,10 +50,46 @@ def main():
   assert anonymous['members'][0]['name']=='first' and anonymous['size']==64
   assert Path(anonymous['file']).name=='shape.h' and anonymous['line']==1
   assert layouts(before_layout)==layouts(before_layout)
+  # The shared record enumeration preserves all source record kinds while
+  # the migration reader still selects named structs and its own policies.
+  cpp=root/'records.cpp'
+  cpp.write_text('struct base { long first; };\n'
+    'class derived : public base { public: union { long inner; }; long value; };\n'
+    'union choice { long number; double real; };\n'
+    'long use(derived *p, choice *q) { return p->value + q->number; }\n')
+  cpp_ir=root/'records.bc'
+  subprocess.run(['clang++-18','-O0','-g','-emit-llvm','-c',cpp,'-o',cpp_ir],check=True)
+  cpp_layouts=layouts(cpp_ir)
+  tagged={r['name']:r for r in cpp_layouts if r['name']}
+  assert tagged['derived']['tag']==2 and tagged['choice']['tag']==23
+  assert tagged['base']['tag']==19
+  assert any(member['tag']==28 for member in tagged['derived']['members'])
+  assert any(not r['name'] and r['tag']==23 for r in cpp_layouts)
+  classifier=root/'layout-types'
+  repository=Path(__file__).resolve().parents[3]
+  subprocess.run([sys.executable,repository/'tools/compiler.py','migrate',
+                  'build-layout-types',classifier],check=True)
+  report=root/'classification.json'
+  subprocess.run([classifier,before_layout,after_layout,report,'shape'],check=True)
+  classified=json.loads(report.read_text())['types']
+  assert len(classified)==1 and classified[0]['type']=='shape'
+  assert classified[0]['old_bytes']==16 and classified[0]['new_bytes']==40
+  assert classified[0]['strategy']=='epoch'  # Anonymous members keep their policy.
+  named=root/'named.c'
+  named.write_text('struct plain { unsigned long value; };\nunsigned long read(struct plain *p){return p->value;}\n')
+  named_old=root/'named-old.bc';named_new=root/'named-new.bc'
+  subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',named,'-o',named_old],check=True)
+  named.write_text('struct plain { unsigned long value,added; };\nunsigned long read(struct plain *p){return p->value+p->added;}\n')
+  subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',named,'-o',named_new],check=True)
+  subprocess.run([classifier,named_old,named_new,report,'plain'],check=True)
+  assert json.loads(report.read_text())['types'][0]['strategy']=='side'
+  for excluded in ['derived','choice']:
+   refusal=subprocess.run([classifier,cpp_ir,cpp_ir,report,excluded],capture_output=True)
+   assert refusal.returncode!=0 and b'missing complete source layout' in refusal.stderr
   both=list(map(json.loads,subprocess.check_output([str(tool),str(unit),str(root/'fresh.bc')],text=True).splitlines()))
   assert {(r['input'],r['function']) for r in both}=={
    (str(unit),'owned'),(str(unit),'unknown'),(str(root/'fresh.bc'),'owned')},both
   broken=root/'broken.bc';broken.write_bytes(b'not LLVM bitcode')
   refusal=subprocess.run([str(tool),str(broken)],capture_output=True)
   assert refusal.returncode!=0 and not refusal.stdout
- print('PASS: lazy ownership, compiled header layouts, unchanged input, malformed refusal')
+ print('PASS: lazy ownership, shared record enumeration, compiled layouts, unchanged input, malformed refusal')

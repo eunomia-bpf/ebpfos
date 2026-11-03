@@ -3,7 +3,6 @@
 #include "../component_link/unit_types.h"
 #include "../btf_image_types.h"
 #include "../btf/btf_model.h"
-#include "llvm/IR/DebugInfo.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
@@ -33,9 +32,9 @@ bool same(DIType *a,DIType *b) {
 }
 using Records=std::map<std::string,std::vector<DICompositeType *>>;
 Records sourceRecords(Module &module) {
- DebugInfoFinder finder;finder.processModule(module);Records result;
- for(auto *type:finder.types())if(auto *record=dyn_cast<DICompositeType>(type)) {
-  if(record->getName().empty()||record->isForwardDecl()||record->getTag()!=dwarf::DW_TAG_structure_type)continue;
+ Records result;
+ for(auto *record:component_link::sourceRecords(module)) {
+  if(record->getName().empty()||record->getTag()!=dwarf::DW_TAG_structure_type)continue;
   result[record->getName().str()].push_back(record);
  }
  return result;

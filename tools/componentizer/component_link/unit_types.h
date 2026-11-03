@@ -1,13 +1,26 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/BinaryFormat/Dwarf.h"
-#include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
 #include <set>
 
 namespace component_link {
+// Enumerate complete source records once. Consumers retain their own naming,
+// layout-schema and migration-policy rules over these module-owned types.
+inline llvm::SmallVector<llvm::DICompositeType *> sourceRecords(llvm::Module &module) {
+  llvm::DebugInfoFinder finder; finder.processModule(module);
+  llvm::SmallVector<llvm::DICompositeType *> records;
+  for (auto *type : finder.types())
+    if (auto *record = llvm::dyn_cast<llvm::DICompositeType>(type); record && !record->isForwardDecl() &&
+        (record->getTag() == llvm::dwarf::DW_TAG_structure_type ||
+         record->getTag() == llvm::dwarf::DW_TAG_class_type || record->getTag() == llvm::dwarf::DW_TAG_union_type))
+      records.push_back(record);
+  return records;
+}
+
 // Parsing cached units in one context gives identified structs distinct LLVM
 // identities. Check their complete IR shapes before the ordinary LLVM linker
 // remaps them; opaque pointers still say nothing about a pointee's contract.
