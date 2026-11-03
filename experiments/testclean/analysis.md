@@ -1193,3 +1193,47 @@ restored that prerequisite. The unchanged existing check then passed
 `20261103T225255Z.{log,rc}` exit0. This is host orchestration validation; the
 actual complete A/B receipts above supply the KVM evidence. No compiler
 regression is inferred from the missing development package.
+
+## Current origin-preparation replacement and scope checks, November 3
+
+Question: after `e4e3683b17` preserves pre-outline source-ownership gaps in
+`runtime/link/image.py`, do the existing real replacement and per-scope
+mechanisms still publish, run their workloads and roll back?
+
+Setup: TEST runs the existing `function_check` items through `make kvm-test`,
+sequentially under the shared Makefile test lock, with current checkout
+`771d19d07d`. Live replacement uses the retained full AOT5 control image
+`LIVEAOT-inputs/single-entry-table/aot.bzImage`, its historical prepared source
+bodies and matching Native2 core observer. The distinct scope control uses
+`AOTDEMO-inputs/component-aot-fixed.bzImage` and its matching ELF/compiler/loader
+and lower ext4 image. Both images happen to identify as build5; they are
+different products. The preflights recorded14GiB and18GiB available; no guest
+was started during the earlier memory shortage. Original commands and
+environment are retained in each run's `command.json`.
+
+| Existing real KVM function check | Result | Evidence |
+|---|---|---|
+| `test_source_live_replace[aot-entry]` | Pass; outer16.1998s, pytest15.20s | `results/test-20261103T230426Z/` |
+| `test_per_scope_versions_on_aot_image` | Pass; outer44.4093s, pytest43.72s | `results/test-20261103T230515Z/` |
+
+The live workload continues through before/during/restored phases with equal
+BusyBox and virtio results. Actual per-copy load receipts show resident
+`hex_to_bin` and startup-IDT entry publication/restoration; retired init-only
+loads remain unpublished. `receipt-summary.json` extracts those load receipts
+without using the old aggregate entry totals. The scope check keeps containers
+on shared lower-file pages while selecting different versions, observes their
+continuing readers, restores the actual kernel-rule publications, and checks
+BPF cleanup. Guest staging is retired by the existing runner. Central logs
+and terminal `.rc` files use the same two run timestamps. The function table
+was updated after each completed check.
+
+Limits: these are retained-input mechanism checks using current preparation
+and test code. They do not complete the current full producer, establish all
+copy origins, or exercise layout evolution. Trusted loads remain trusted.
+Rung4 Source46554 and LINK's matching Native1 full composition still have no
+terminal acceptance receipt; neither job was duplicated or interrupted.
+Timings describe these functional checks and are not a performance comparison.
+
+Conclusion: current origin-preparation code preserves both real KVM control
+behaviors. Full-rung A/B and full-producer runtime/live acceptance remain
+separate open results.
