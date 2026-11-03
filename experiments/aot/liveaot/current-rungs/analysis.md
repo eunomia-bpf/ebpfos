@@ -475,3 +475,10 @@ under `results/live-scope/scoped-rung2-recorded`; durable inputs are under
 is added to cleanup totals. Original Native2/7 evidence stays unknown where
 provenance is missing. Source expansion remains deferred for the corrected
 full Native2 entry/rollback transaction; no M4 total is inferred here.
+
+The same recorded network Native image also passed the existing matching
+boot-feature capture. Its complete 768-bit sidecar is retained in the owning
+cohort, with raw guest output under `scoped-rung2-recorded/features`. The
+producer received stdin from `/dev/null`, preserving terminal status
+bookkeeping after QEMU exited. This supplies the real machine input for a
+future matching Source compile; that expansion remains deferred.
