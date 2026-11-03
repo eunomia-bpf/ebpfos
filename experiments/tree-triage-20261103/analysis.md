@@ -893,3 +893,76 @@ b8ee0c7843 removes the cold-scalar-abi group: 4 files, 363 lines, 20781 bytes; p
 a16c00daf9 removes the pointer-source group: 6 files, 270 lines, 14953 bytes; proof in `results/tree-triage-20261103/deadcode-remaining/groups/pointer-source.json`. No registered test removed.
 
 New coordinator approvals at 2026-11-03T17:58:56.159438+00:00: REVIEW-062 explicitly transfers the coherent scoped-function flag retirement to TREE; its ten source/client paths were clean before editing, the unrelated kernel function_entry_slots.h draft remains untouched. Existing component-version host controls pass six cases; fresh-kernel KVM is still pending. REVIEW-064 overlaps LIVE source_bindings.h drafts; LIVE should place the transparent anonymous-path helper beside its owning ordinal minting and call it from binding_domains. BACKLOG-003 overlaps LINK section-metadata KVM drafts; LINK should connect device-table symbol choice to actual prepared inputs/current recipe, preserving the device-table KVM coverage. These are concrete approved owner handoffs, not permission requests. BACKLOG-001/002 are under current VERIFY-overlap inspection; BACKLOG-004 uses the existing native-slot module and existing tests.
+
+8a463f28d5 removes asm-frames: 3 files, 323 lines, 19641 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/asm-frames.json`.
+
+19767b802d removes call-readers: 6 files, 423 lines, 33815 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/call-readers.json`.
+
+d1fcbfb22c removes native-calls: 4 files, 458 lines, 31694 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/native-calls.json`.
+
+8b1bc59053 removes native-constants: 5 files, 202 lines, 11898 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/native-constants.json`.
+
+63facad6cd removes native-selection: 3 files, 195 lines, 12792 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/native-selection.json`.
+
+536aecfe8e removes native-storage: 5 files, 213 lines, 13569 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/native-storage.json`.
+
+9c46d76f4b removes percpu-layout: 5 files, 255 lines, 15134 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/percpu-layout.json`.
+
+5292f81d30 removes publication-shapes: 5 files, 303 lines, 17759 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/publication-shapes.json`.
+
+95e94f9340 removes scalar-observations: 6 files, 423 lines, 27621 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/scalar-observations.json`.
+
+9079f46a93 removes whole-source-inputs: 5 files, 261 lines, 16791 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/whole-source-inputs.json`.
+
+0d020ff89d removes writer-arguments: 6 files, 335 lines, 22513 bytes; raw `results/tree-triage-20261103/deadcode-remaining/groups/writer-arguments.json`.
+
+The completed current-negative C++ class removes92 mains (5505 lines,350687 bytes)
+in18 exact source-only commits. Two live changes invalidated the initial94-path
+plan: compiler_imports gained an actual census caller and BTFarray gained a recent
+REORG source commit. Both remain, along with all84 earlier positive/ambiguous
+roots and the actual argument-requirements manual validator. The last nonnull
+planning header then lost its only caller and all four inline APIs became self-only;
+bde5018c27 removes its108 lines/5713 bytes after fresh source/recipe/process proof.
+
+BACKLOG-004 landed b9cf42325b. The existing native-context alignment function now
+asks the current kernel libbpf for attach types rather than copying section
+spellings, including its bare and LSM-cgroup forms. Classic raw tracepoints and
+replacement/native carriers retain their distinct ABI handling. Existing full-slot,
+constant-offset, exclusive-entry and nonescaped conditions remain; no IR instruction
+or ordinary executable call was added. The standard build-native-backend command
+now builds/links the matching source libbpf archive. Existing C++ instruction-count,
+negative and idempotence controls pass; all four existing context-slot KVM nodes
+pass66.87s, and the official modified-backend47-target build/version completes.
+The KVM test uses its existing tests.toolchain production source build; do not
+misrepresent the separate official-backend build as another guest execution.
+
+BACKLOG-001/002 landed86089e353b after old-clean source and VERIFY-intent checks
+found no actual overlapping draft. Acquire/release/nullable join the existing
+named/numeric flag parser in declarations.h, used by both contract consumers.
+The duplicated struct-return precheck is removed; the special-result protocol
+guard remains. The existing inference KVM case now repeats numeric registries
+through both tools and checks requirement equality/idempotence. Host controls
+and that single KVM node pass13.55s; all21 forwarding witnesses match between
+named/numeric forms. The only prepared-expectation delta is the already existing
+stock_acquire_opaque -> native_acquire_opaque acquire/nullable witness. Historical
+VERIFIER inputs were preserved; exact private input/expectation deltas and commands
+are retained in backlog001-002/config.json and its small raw cohort copy. These
+are compiler-tool executions in a retained guest, not execution of a new opaque
+reference body or proof of a new verifier endpoint. No new test node was added.
+
+REVIEW-062 landed kernel66de86a57 before parent6c2c531763. The obsolete selector
+define/initializers are gone everywhere in current runtime/tools producers;
+function_flags retains its original width/offset and is reserved-must-be-zero.
+Six existing component-version host controls pass14.19s. A fresh private current
+source L6 Core uses retained review-051/l6-profile.config with AUTOBIND disabled
+and the maintained PAHOLE1.31 wrapper as a make-command-line argument. The Core,
+modules and current external fixture module build; its splitBTF contains25 VARs.
+The existing L6 KVM node passes49.37s, including nonzero reserved-bit EINVAL and
+normal task/operations rules. The unrelated function_entry_slots.h draft remained
+untouched and was present in this shared source cohort. Therefore this is focused
+mechanism evidence, not clean-commit whole-image measurement. Raw seed config,
+commands, compiler outputs and KVM checks remain under review062/. The build
+command is make kernel-image KERNEL_OUT=/var/tmp/tree-review062/kbuild with
+PAHOLE_BINARY=/workspaces/repro-inputs/pahole/build/pahole and make-command-line
+PAHOLE=/workspaces/repository/scripts/pahole-globals.sh; followed by make modules
+and the existing test_kernel_rule_decisions prepared-input route.

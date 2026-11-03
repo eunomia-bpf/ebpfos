@@ -70,3 +70,19 @@ pointer-fixtures,oldclean/currentmanual-canonical-recipes/standalone-main reacha
 buffer-cursors,oldclean/currentknownrecipes/standalonemain,2b59964528 removes6files 347lines 19422bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/buffer-cursors.json
 cold-scalar-abi,oldclean/currentknownrecipes/standalonemain,b8ee0c7843 removes4files 363lines 20781bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/cold-scalar-abi.json
 pointer-source,oldclean/currentknownrecipes/standalonemain,a16c00daf9 removes6files 270lines 14953bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/pointer-source.json
+asm-frames,oldclean/currentknownrecipes/standalonemain,8a463f28d5 removes3files 323lines 19641bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/asm-frames.json
+call-readers,oldclean/currentknownrecipes/standalonemain,19767b802d removes6files 423lines 33815bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/call-readers.json
+native-calls,oldclean/currentknownrecipes/standalonemain,d1fcbfb22c removes4files 458lines 31694bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/native-calls.json
+native-constants,oldclean/currentknownrecipes/standalonemain,8b1bc59053 removes5files 202lines 11898bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/native-constants.json
+native-selection,oldclean/currentknownrecipes/standalonemain,63facad6cd removes3files 195lines 12792bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/native-selection.json
+native-storage,oldclean/currentknownrecipes/standalonemain,536aecfe8e removes5files 213lines 13569bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/native-storage.json
+percpu-layout,oldclean/currentknownrecipes/standalonemain,9c46d76f4b removes5files 255lines 15134bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/percpu-layout.json
+publication-shapes,oldclean/currentknownrecipes/standalonemain,5292f81d30 removes5files 303lines 17759bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/publication-shapes.json
+scalar-observations,oldclean/currentknownrecipes/standalonemain,95e94f9340 removes6files 423lines 27621bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/scalar-observations.json
+whole-source-inputs,oldclean/currentknownrecipes/standalonemain,9079f46a93 removes5files 261lines 16791bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/whole-source-inputs.json
+writer-arguments,oldclean/currentknownrecipes/standalonemain,0d020ff89d removes6files 335lines 22513bytes;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/writer-arguments.json
+remainingCPPclosure,all18source-onlycommitspushed;currentguards,92removed5505lines350687bytes;2newpositiveholds;84priorpositivepreserved,results/tree-triage-20261103/deadcode-remaining/completion.json
+nonnullclosure,all4inlineAPIs+currentrecipe+callerretirement,bde5018c27 removes1header108lines5713bytes,results/tree-triage-20261103/deadcode-nonnull
+BACKLOG-004,existingunit+existingcontextslotKVM+maintainedbackendbuild,PASS;4KVM66.87s;47CMakebuildtargets;testnode_delta0,results/tree-triage-20261103/backlog004
+BACKLOG-001/002,productiontoolhost+existinginferenceKVM namednumeric21witnessparity,PASS;1KVM13.55s;testnode_delta0,results/tree-triage-20261103/backlog001-002
+REVIEW-062,hostcomponentversion+freshL6Core/module+existingruleKVM,PASS;6host14.19s;1KVM49.37s;reservedflagnegativeincluded;testnode_delta0,results/tree-triage-20261103/review062
