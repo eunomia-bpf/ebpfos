@@ -257,15 +257,19 @@ diff --git a/llvm/lib/Target/BPF/BTFDebug.cpp b/llvm/lib/Target/BPF/BTFDebug.cpp
 +    : Tag(Tag.str()) {
    Kind = BTF::BTF_KIND_DECL_TAG;
    BTFType.Info = Kind << 24;
-@@ -1218,4 +1220,12 @@
+@@ -1218,4 +1220,16 @@
    uint8_t Scope = SP->isLocalToUnit() ? BTF::FUNC_STATIC : BTF::FUNC_GLOBAL;
    uint32_t FuncTypeId = processDISubprogram(SP, ProtoTypeId, Scope);
 +  const auto *Info = MF->getInfo<BPFMachineFunctionInfo>();
 +  {
 +    uint64_t Local = MF->getFrameInfo().getStackSize() - alignTo(Info->OutgoingStack, uint64_t(8));
++    // Keep the native source ABI minimum, not just local-object alignment.
++    // Kernel source retains its explicit eight-byte override through lowering.
++    unsigned Override = MF->getFunction().getParent()->getOverrideStackAlignment();
++    uint64_t Native = Override ? Override : MF->getDataLayout().getStackAlignment().value();
 +    std::string Contract = "bpf:stack-args:" + std::to_string(Info->IncomingStack) +
 +                           ":" + std::to_string(Info->OutgoingStack) + ":" + std::to_string(Local) +
-+                           ":" + std::to_string(std::max(uint64_t(8), MF->getFrameInfo().getMaxAlign().value()));
++                           ":" + std::to_string(std::max(std::max(uint64_t(8), Native), MF->getFrameInfo().getMaxAlign().value()));
 +    addType(std::make_unique<BTFTypeDeclTag>(FuncTypeId, -1, Contract));
 +  }
 

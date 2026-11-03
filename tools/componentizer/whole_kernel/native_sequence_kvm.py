@@ -34,10 +34,11 @@ def retarget(source, lowered, work):
 def build(compiler, kernel_build, output, work):
     output.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(kernel_build / '.config', output / 'kernel.config')
     fixture = ROOT / 'runtime/tests/fixtures'
     source, lowered = output / 'native.bc', output / 'bpf.bc'
     c_source = output / 'native-c.bc'
-    subprocess.run(['clang-18', '-x', 'c', '-O2', '-g', '-fno-stack-protector', '-fno-omit-frame-pointer',
+    subprocess.run(['clang-18', '-x', 'c', '-O2', '-g', '-mstack-alignment=8', '-fno-stack-protector', '-fno-omit-frame-pointer',
                     '-fno-asynchronous-unwind-tables', '-emit-llvm', '-c',
                     fixture / 'inlineasm_cases.h', '-o', c_source], check=True)
     subprocess.run(['llvm-link-18', c_source, fixture / 'inlineasm_alignstack.ll',
@@ -167,9 +168,19 @@ def run(inputs, image, output, table, *, aot=None):
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
                     for line in lines or ['no comparison output']:
                         writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
-    statuses = ['module.rc', 'check.rc', 'stack-reject.rc', 'unload.rc']
+    statuses = ['module.rc', 'check.rc', 'stack-reject.rc']
+    configuration = inputs / 'kernel.config'
+    unload_supported = (not configuration.is_file() or
+                        'CONFIG_MODULE_UNLOAD=y' in configuration.read_text().splitlines())
+    if unload_supported:
+        statuses.append('unload.rc')
+    else:
+        (output / 'unload-unsupported.txt').write_text(
+            'CONFIG_MODULE_UNLOAD=n: module deletion is unavailable; the disposable guest shuts down.\n')
     if aot:
-        statuses += ['aot-module.rc', 'aot-unload.rc']
+        statuses.append('aot-module.rc')
+        if unload_supported:
+            statuses.append('aot-unload.rc')
     for name in statuses:
         value = gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).strip()
         if value != b'0':

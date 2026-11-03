@@ -1,0 +1,9 @@
+check,status,tier_or_scope,observation,raw
+native-sequence-before,pass,trusted_kernel,native return/memory/register/IRQ comparisons and missing-frame rejection,results/uc1-codegen/frame-land/abi-before/run
+native-sequence-after,pass,trusted_kernel,native return/memory/register/IRQ comparisons and missing-frame rejection,results/uc1-codegen/frame-land/abi-after/run
+file-read,pass,native workload,ordinary syscall byte or identity checks,results/uc1-codegen/frame-land/workload-after/run/read.csv.gz
+file-write,pass,native workload,ordinary syscall byte or identity checks,results/uc1-codegen/frame-land/workload-after/run/write.csv.gz
+file-stat,pass,native workload,ordinary syscall byte or identity checks,results/uc1-codegen/frame-land/workload-after/run/stat.csv.gz
+process-batch256,pass,native workload,output equals EBPFOS/1/2/3 repeated256 times,results/uc1-codegen/frame-land/workload-after/run/process.stdout.gz
+source-alignment-standard,pass,compiler contract,native minimum alignment 16,/workspaces/uc1-inputs/codegen/alignment-contract/standard.o
+source-alignment-kernel,pass,compiler contract,native minimum alignment 8,/workspaces/uc1-inputs/codegen/alignment-contract/kernel.o

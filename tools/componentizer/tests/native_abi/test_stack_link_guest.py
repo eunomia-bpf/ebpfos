@@ -4,11 +4,13 @@ import csv
 import gzip
 import io
 import os
+import re
 from pathlib import Path
 import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.aot.elf import ELF
 
 # The test body and its C fixture belong to one collected input set. A later
 # source edit must not change the driver/module after BPF compilation starts.
@@ -50,7 +52,23 @@ def test_stack_link(guest_arguments):
     frontend = ['-Xclang', '-load', '-Xclang', str(declarations), '-Xclang', '-add-plugin',
                 '-Xclang', 'ebpfos-source-declarations', '-Xclang',
                 '-plugin-arg-ebpfos-source-declarations', '-Xclang', 'abi-types']
-    source_frontend = [*frontend[:-4], '-fpass-plugin='+str(boundaries)]
+    source_frontend = [*frontend[:-4], '-fpass-plugin='+str(boundaries), '-mstack-alignment=8']
+    # A scalar-only call has no over-aligned local to reveal its source ABI.
+    # Check both source conventions in the existing compiler/guest function check.
+    (work/'alignment.c').write_text('extern unsigned long provider(unsigned long);\n'
+        'unsigned long caller(unsigned long x) { return provider(x)+1; }\n')
+    for label, flags, required in [('standard', [], 16), ('kernel', ['-mstack-alignment=8'], 8)]:
+        source, obj = work/(label+'.bc'), work/(label+'.o')
+        run(label+'-alignment-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
+            *flags, work/'alignment.c', '-o', source])
+        lowered = work/(label+'-lowered.bc')
+        run(label+'-alignment-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
+            '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', lowered])
+        run(label+'-alignment-codegen', [args.codegen.resolve(), lowered, '-o', obj])
+        data = next(section.data for section in ELF(obj, machine=247).sections if section.name=='.BTF')
+        tags = re.findall(rb'bpf:stack-args:(\d+):(\d+):(\d+):(\d+)', data)
+        assert tags and all(int(tag[3]) >= required for tag in tags), (label, tags)
+        if label=='kernel': assert all(int(tag[3])==8 for tag in tags), tags
     run('source', ['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
                    '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'])
     run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),

@@ -1,0 +1,24 @@
+{
+  "purpose": "JIT frame boundary and real native-kernel workload correctness; not AOT performance",
+  "source_kernel": "af64aef8427a36e96eb2b1fa9ee3165cfee23129",
+  "kernel_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "images": {
+    "before": "/workspaces/uc1-inputs/codegen/exporter-before/bzImage",
+    "after": "/workspaces/uc1-inputs/codegen/exporter-after/bzImage"
+  },
+  "direct_test": "tools.componentizer.whole_kernel.native_sequence_kvm.run",
+  "inputs": "/workspaces/uc1-inputs/codegen/native-sequence-inputs",
+  "compiler": "/workspaces/uc1-inputs/codegen/bpf-codegen",
+  "raw": "results/uc1-codegen/frame-land",
+  "workload_modes": [
+    "file-read",
+    "file-write",
+    "file-stat",
+    "busybox-batch256"
+  ],
+  "limits": [
+    "Fixtures containing native instruction records execute in trusted tier; normal tier refuses them.",
+    "Direct boundary suite is native-sequence comparison, not the failed-before full stack/scope test.",
+    "Workload boot exercises native Linux plus the changed JIT boundary separately; common-input AOT performance is pending."
+  ]
+}

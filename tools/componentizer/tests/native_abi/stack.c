@@ -270,7 +270,10 @@ __attribute__((noinline)) struct abi_packed compiled_packed(word input)
 __attribute__((noinline)) const char *compiled_pointer(word x)
 { return hex_asc+4; }
 __attribute__((noinline)) word compiled_alignment(word x)
-{ return x+native_stack_alignment(); }
+{
+ volatile word local __attribute__((aligned(16))) = x;
+ return local+native_stack_alignment();
+}
 __attribute__((noinline)) struct abi_pair compiled_pair(word x)
 { return (struct abi_pair){x*3+7,x*5+11}; }
 __attribute__((noinline)) void compiled_void(word *out __attribute__((btf_decl_tag("arg:nonnull"))),word x)

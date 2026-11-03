@@ -1,4 +1,4 @@
-# Generic AOT cost attribution: completed diagnostic, performance ablation pending
+# Generic AOT cost attribution and frame-ablation checkpoint
 
 ## Question
 
@@ -51,12 +51,31 @@ The failed BEFORE arm invalidates these as frame-change regression evidence. The
 
 All owned input logs are under `/workspaces/uc1-inputs/codegen/`; raw guest records are under `results/uc1-codegen/`. These setup repairs stop here by coordinator direction. No function was removed and no execution/tier assertion was relaxed to make them pass. Native-sequence comparisons already match on both JITs; MODULE_UNLOAD=n is explicitly recorded as unsupported cleanup. They do not certify the incomplete scope/direct-stack setups.
 
+## Generic frame change: correctness checkpoint
+
+The existing x86 BPF JIT now uses the declared native_stack_align (minimum8), reusing its existing incoming-frame layout when alignment8 suffices. Wider requirements retain the aligned private frame. An explicit alignstack native instruction record retains a minimum16 requirement. This is an emitter decision for every matching function, with no runtime dispatch or added ordinary-path check.
+
+The companion LLVM BTF change preserves the source ABI minimum, because a scalar-only caller can need16 even when its local objects need only8. It uses the module stack-alignment override when present and the source data-layout alignment otherwise, combined with MachineFrameInfo's local requirements. The actual standard-source and Linux-source object tags are16 and8. Explicit wider locals/alignstack remain covered. Existing native stack fixtures now use the kernel's8-byte source convention; the alignment fixture explicitly requests16. The failed-before full stack/scope setups remain failures and were not rerun or repaired for this checkpoint.
+
+`frame-check-config.json` and `frame-checks.csv` record the completed checks. The existing direct native-sequence comparison was rerun against both paired product kernels: module loading, native/compiled return values, memory, preserved registers and IRQ state, and missing-frame JIT rejection all pass. The native instruction fixtures are rejected by the normal verifier and execute in trusted_kernel; this does not establish verified admission. Module deletion remains unavailable with CONFIG_MODULE_UNLOAD=n, explicitly recorded rather than treated as a successful unload.
+
+| Check | Before | After |
+| --- | --- | --- |
+| Existing direct native-sequence ABI comparison | pass | pass |
+| Missing native-frame contract | expected JIT rejection | expected JIT rejection |
+| Source minimum alignment | standard16 / kernel8 | same common compiler objects |
+| Ordinary file read/write/stat and process batch boot | not rerun for this correctness checkpoint | pass |
+
+The exported accumulator_choice body shrinks from72 to47 bytes: the unnecessary R12 save/restore and dynamic stack alignment disappear. The wider aligned_frame (247 bytes), alignstack (89 bytes) and frame_addresses (119 bytes) bodies remain the same size and retain32-byte alignment. These are direct emitted-code observations, not workload speedups. Raw exports and guest checks are under `results/uc1-codegen/frame-land/`; disassembly is retained under `/var/tmp/uc1-codegen/frame-land-disassembly/` and can be regenerated with objdump -dr on those exports.
+
+Both test kernels use the recorded af64 source and identical product configuration, differing only in the frame-emitter hunk. The live shared submodule has since advanced with unrelated rule/relocation work; that work is preserved. A real AFTER kernel boot also passed the frozen ordinary file-read/write/stat executable and the256-job process batch with exact output checks. Those ordinary paths execute native bodies in this kernel, while the separate direct suite invokes the changed JIT; this check is not the pending whole-image AOT performance result.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.
 
 ## Conclusion and next steps
 
-Generic forced frame realignment is a concrete removable cost: the x86 JIT currently imposes16 even on kernel bodies declaring alignment8. Address materialization, bulk-memory lowering, register pressure and code duplication are competing costs. The next landed step must check and commit the generic JIT change with an existing direct native-ABI boundary check plus a real boot/workload check. Then execute the five paired same-input AOT before/after boots, retaining a null gain or reversal. The full result review and performance conclusion remain pending.
+Generic forced frame realignment is a concrete removable cost: the x86 JIT currently imposes16 even on kernel bodies declaring alignment8. Address materialization, bulk-memory lowering, register pressure and code duplication are competing costs. The generic JIT frame change and its boundary/boot correctness checks are landed in this checkpoint. Next execute the five paired same-input AOT before/after boots, retaining a null gain or reversal. The full result review and performance conclusion remain pending.
 
 Disk cleanup in this step reclaimed 269549568 allocated bytes from inactive, regenerable Kbuild link temporaries. `cleanup.json` records exact paths and byte accounting. The common-source reconstruction remains a separate running input-preparation job, using four workers after observed shared-memory pressure; its status is `/workspaces/uc1-inputs/codegen/common-resume4-status.json`.

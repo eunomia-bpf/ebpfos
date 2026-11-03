@@ -29,7 +29,7 @@ def test_stack(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-g', '-funsigned-char', '-I' + str(ROOT / 'kernel/tools/lib'),
+    run('source', ['clang-18', '-O2', '-g', '-funsigned-char', '-mstack-alignment=8', '-I' + str(ROOT / 'kernel/tools/lib'),
                    '-emit-llvm', '-c', here / 'stack.c', '-o', work / 'source.bc'])
     run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
         args.kernel_build.resolve()/'vmlinux', work/'native.o'])
