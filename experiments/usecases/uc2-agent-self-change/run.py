@@ -9,9 +9,9 @@ from runtime.link.image import prepare
 from tools.aot.sections import read_entry_program
 from tools.componentizer.effects.contract import compare
 
-p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');p.add_argument('--real-fixes',action='store_true');args=p.parse_args()
 inputs=Path('/workspaces/uc2-inputs');aot=Path('/workspaces/AOTDEMO-inputs');out=ROOT/'results/uc2'/args.run;out.mkdir(parents=True)
-work=inputs/args.run;work.mkdir()
+work=inputs/args.run;work.mkdir(parents=True)
 (out/'workload.c.gz').write_bytes(gzip.compress(Path(__file__).with_name('proposal.c').read_bytes()))
 (out/'driver.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
 commands=[];cases={};buffer=b''
@@ -69,6 +69,87 @@ def serial(process,new):
             print('admission',cases[id],flush=True)
             (out/'admission-host.json').write_text(json.dumps(list(cases.values()),indent=2)+'\n')
         elif line.startswith('UC2_DONE ') or line=='UC2_COMPLETE':print(line,flush=True)
+
+if args.real_fixes:
+    from tools.componentizer.whole_kernel.compile_source import compile_source
+    front=inputs/'real-fixes/source-pairs/frontend'
+    pairs=json.loads((front/'pairs.json').read_text())['pairs']
+    sources=[];members=[];extracted=work/'extracted'
+    for ident,pair in enumerate(pairs):
+        for version in ['old','new']:
+            d=work/f'{ident:03d}-{version}';d.mkdir()
+            artifact=Path(pair[version]['ir']).relative_to('/workspaces/repository/results/u-global-declarations-20261024/frontend')
+            source=d/'source.bc';source.write_bytes(gzip.decompress((front/artifact).read_bytes()))
+            row=dict(pair=ident,commit=pair['commit'],function=pair['function'],version=version,directory=str(d),source=str(source),stage='pending')
+            try:
+                module=len(sources)
+                run(f'{ident}-{version}-extract',[Path('/workspaces/rung1-inputs/compiler-20261031-lazy/units'),'--input',source,'--out',extracted/str(module),'--native-pointer-results','--select-function='+pair['function']])
+                manifest=list(csv.DictReader((extracted/str(module)/'functions-0.tsv').open(),delimiter='\t'))
+                if not manifest:
+                    row.update(stage='source_root_unavailable',error='source extractor emitted no selected root')
+                else:
+                    sources.append(source);row['module']=module
+            except Exception as error:row.update(stage='extraction_failed',error=str(error))
+            members.append(row)
+            (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+    compiler=Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
+    compilation=compile_source(sources,compiler,aot/'component-aot-fixed.vmlinux',work/'compiled',resume_extracted=extracted)
+    by_module={int(r['id'].split('_')[0]):r for r in compilation}
+    files={'image-export':aot/'build/image_export'};launch='';loaded=[]
+    for row in members:
+        if 'module' not in row:continue
+        r=by_module[row['module']];row.update(stage=r['stage'],compiler_error=r['error'])
+        if r['stage']!='compiled':continue
+        d=Path(row['directory']);name=row['function'];label=f"{row['pair']:03d}-{row['version']}"
+        try:
+            run(label+'-entry',[aot/'census-unit',work/'compiled'/r['id']/'lowered.bc',name,d/'load.bc'])
+            emit(d,d/'load.bc',d/'version.o',codegen=str(aot/'bpf-codegen'))
+            prepare([dict(object=str(d/'version.o'),program=read_entry_program(d/'version.o'),target=name,tier='verified')],d/'package')
+            row['stage']='packaged'
+            for f in (d/'package').iterdir():
+                if f.is_file():files[label+'/'+f.name]=f
+            launch+=f'cd /{label}\n/image-export image.tsv /output/{label} > /output/{label}.stdout 2> /output/{label}.stderr\necho $? > /output/{label}.rc\n'
+            loaded.append(label)
+        except Exception as error:row.update(stage='packaging_or_backend_failed',compiler_error=str(error))
+        (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+    positive=inputs/'scope-witness-01/case-10/package'
+    for f in positive.iterdir():
+        if f.is_file():files['positive/'+f.name]=f
+    control='cd /positive\n/image-export image.tsv /output/positive-{tag} > /output/positive-{tag}.stdout 2> /output/positive-{tag}.stderr\necho $? > /output/positive-{tag}.rc\n'
+    launch=control.format(tag='before')+launch+control.format(tag='after')+'echo UC2_REAL_FIXES_COMPLETE > /output/complete\n'
+    (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+    (out/'guest-launch.sh').write_text(launch)
+    guest(work/'guest',out,aot/'component-aot-fixed.bzImage',files,launch,'admission',memory_mib=2048,retire_staging=True,extra_qemu_args=('-cpu','host,pcid=off,la57=off'),kernel_args='pti=off')
+    raw=out/'admission'
+    for label in ['positive-before','positive-after']:
+        rc=gzip.decompress((raw/(label+'.rc.gz')).read_bytes()).decode().strip()
+        if rc!='0':raise RuntimeError('known verified control failed: '+label)
+    if gzip.decompress((raw/'complete.gz').read_bytes()).strip()!=b'UC2_REAL_FIXES_COMPLETE':raise RuntimeError('incomplete real-fix guest')
+    for row in members:
+        if row['stage']!='packaged':continue
+        label=f"{row['pair']:03d}-{row['version']}"
+        row['export_rc']=int(gzip.decompress((raw/(label+'.rc.gz')).read_bytes()).decode())
+        row['stdout']=gzip.decompress((raw/(label+'.stdout.gz')).read_bytes()).decode()
+        row['stderr']=gzip.decompress((raw/(label+'.stderr.gz')).read_bytes()).decode()
+        print(row['pair'],row['version'],row['function'],'export rc',row['export_rc'],flush=True)
+    (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+    for row in members:
+        if row.get('export_rc')!=0 or row['version']!='old':continue
+        d=Path(row['directory']);pair=pairs[row['pair']];models={}
+        try:
+            for version in ['old','new']:
+                partner=next(x for x in members if x['pair']==row['pair'] and x['version']==version)
+                output=d/(version+'-effects.json')
+                run(f"{row['pair']}-{version}-effects",[inputs/'effects-reader','--input',partner['source'],'--function',row['function'],'--shared-state','--differential','--output',output])
+                models[version]=json.loads(output.read_text())
+            verdict=compare(models['new'],models['old'])
+            (d/'effects-comparison.json').write_text(json.dumps(verdict,indent=2)+'\n');row['effects']=verdict
+            row['effects_fixed_proposal']=compare(models['old'],models['new'])
+            (d/'effects-fixed-proposal.json').write_text(json.dumps(row['effects_fixed_proposal'],indent=2)+'\n')
+        except Exception as error:row['effects']=dict(allowed=False,reason='effects_error',error=str(error))
+        (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+    print('completed',len(pairs),'existing pairs;',len(loaded),'actual export attempts; no bug body published or executed',flush=True)
+    sys.exit(0)
 
 if args.negative_only:
     files={'image-export':aot/'build/image_export'}
