@@ -36,3 +36,8 @@ runtime-opaque-scalar-actual-after,pass,0.17797376681119204,results/link-nums-ru
 runtime-opaque-scalar-host,pass,1.4746902994811535,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-previous-006/host-status.json
 runtime-opaque-scalar-kvm,pass,12.02416526991874,results/link-nums-runtime-repair/runtime-components/opaque-abi/kvm-status.json
 runtime-opaque-scalar-identical-declaration-host,pass,19.337981635704637,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-status.json
+runtime-llvm-assembler-baseline,pass,34.94686468411237,results/link-nums-runtime-repair/runtime-components/large-type-control/verify-baseline-status.json
+runtime-llvm-assembler-incremental,pass,12.424025198444724,results/link-nums-runtime-repair/runtime-components/large-type-control/verify-incremental-status.json
+runtime-llvm-assembler-production-parity,pass,28.213641385547817,results/link-nums-runtime-repair/runtime-components/large-type-control/qualified-status.json
+runtime-llvm-assembler-host,pass,7.75377303455025,results/link-nums-runtime-repair/runtime-components/large-type-control/host-status.json
+runtime-llvm-assembler-kvm,pass,48.153082406148314,results/link-nums-runtime-repair/runtime-components/large-type-control/kvm-status.json

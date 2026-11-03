@@ -53,6 +53,11 @@
       "raw": "results/link-nums-runtime-repair/runtime-components/opaque-abi",
       "retry": "results/link-nums-runtime-repair/runtime-components/scalar-repair-retry.json",
       "scope": "Actual retained ABI failure repaired; focused host/KVM export and compiled execution pass. Complete composition retry active; runtime publication/restoration and standard same-agent measurement pending."
+    },
+    "incremental_llvm_linker": {
+      "raw": "results/link-nums-runtime-repair/runtime-components/large-type-control",
+      "artifact": "results/link-nums-runtime-repair/runtime-components/large-type-control/qualified-linker-candidate.txt",
+      "scope": "One standard LLVM Linker per composition; focused host/KVM and actual-unit bitcode/call-graph parity pass. Full runtime and same-agent standard measurement pending."
     }
   }
 }

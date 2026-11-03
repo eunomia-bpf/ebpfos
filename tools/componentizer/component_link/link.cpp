@@ -578,6 +578,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     }
   }
   std::unique_ptr<Module> result;
+  std::unique_ptr<Linker> assembler;
   PassBuilder builder;
   for (const auto &path : UnitPlugins) {
     auto plugin = PassPlugin::Load(path);
@@ -763,7 +764,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     }
     if (verifyModule(*unit, &errs())) return nullptr;
     if (!result) result = std::move(unit);
-    else if (Linker::linkModules(*result, std::move(unit))) return nullptr;
+    else {
+      // LLVM retains its destination type/metadata maps across input units.
+      if (!assembler) assembler = std::make_unique<Linker>(*result);
+      if (assembler->linkInModule(std::move(unit))) return nullptr;
+    }
   }
   return result;
 }
