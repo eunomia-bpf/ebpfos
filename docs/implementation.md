@@ -22,7 +22,7 @@ composition completion alone passes neither check.
 |---|---|---|---|
 | 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
 | 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
-| 3 filesystems | **In progress** | **Pending** | Native36 source/standalone/full composition pass (07:33 UTC); archive completed Source IR, then bind, export, link and run A/B; [input control](../experiments/aot/a3d/rung3/analysis.md) |
+| 3 filesystems | **In progress** | **Pending** | Native36 Source/full composition complete; retained KVM export still active at 12:37 UTC. Final manifest and canonical A/B remain pending; [input control](../experiments/aot/a3d/rung3/analysis.md) |
 | 4 isolation | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
@@ -35,14 +35,15 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | IMAGE and TEST; rung3 composition completed, retained products proceed through the existing chain | Rung3 A/B, then rungs4?6 in order; share UNITS extraction/cache and keep the matching native oracle |
-| Runtime component publication | Temporary LINK/NUMS ownership; same agent repairs and measures under the explicit operator exception | Repaired Native2 Source, preparation/binding and full catalog discovery pass. Full export is still completing/retrying retained batches. Finite native-entry probe fails publication; holder preparation was stopped with receipts. Full publication/restoration and runtime measurement remain unproved |
-| AOT live replacement | LIVE owns this work after the 07:50 UTC handoff | Repaired AOT inputs are prepared for a future image; no repaired AOT live run yet. Canonical AOT51 replacement and Native9 runtime attempts previously failed before publication; focused weak-symbol/cursor repairs do not pass the whole check |
+| A3d: configured source ladder | IMAGE/TEST route; existing rung3 complete-export continuation retained while cluster owners are limited | Rung3 A/B, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
+| Runtime component publication | Temporary LINK/NUMS ownership; same agent repairs and measures under the explicit operator exception | Runtime-only Source/composition and holder-publication work continues on the matching retained cohort. Earlier native-entry failures remain recorded. Full publication/restoration and same-cohort runtime measurement remain unproved |
+| AOT live replacement | LIVE owns this work after the 07:50 UTC handoff | Repaired inputs and a full AOT-entry retry are retained; no completed repaired publication/restoration result is recorded. Earlier canonical AOT51 and Native9 failures remain separate from focused weak-symbol/cursor controls |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |
 | Pointer/storage verifier classes | Active verifier/vpointer investigations | Preserve original normal-verifier refusals and the trusted tier; promote only the actual compiler/verifier/JIT result; [verifier reports](../experiments/verifier/2026-11-02/analysis.md) |
 | M1 / staged measurement | MEASURE, with the explicitly assigned NUMS runtime exception | Completed rung1/2 stages remain published; runtime/live and later-rung fields wait for their own completed receipts; [ladder report](../experiments/measure/ladder/analysis.md) |
 | M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
-| Central validation | Standing TEST | Own the serialized shared host/lit run and per-rung A/B checks. Other smoke work and host-test deletion remain paused under the current priority |
+| Fresh-source reproduction | REPRO; default command documented and Source compilation active | Complete its own matching A/B receipts; retained rung1/rung2 passes do not prove the fresh rebuild |
+| Central validation | TEST route; cluster TEST is limited until 2026-11-04 | Own the serialized shared host/lit run and per-rung A/B checks. Other smoke work and host-test deletion remain paused under the current priority |
 
 Job PIDs, partial batch failures and source/profile handovers belong in the
 live rung table and raw status receipts, rather than accumulating in this
@@ -55,16 +56,16 @@ limits. They do not close the remaining full-source or live-image checks.
 
 | Items | Delivered | Evidence |
 |---|---|---|
-| C1?C3 | Shared per-CPU lowering, typed callx and larger native frames | [C1](../experiments/p-compiler/c1/analysis.md), [C2](../experiments/p-compiler/c2/analysis.md), [C3](../experiments/p-compiler/c3/analysis.md) |
+| C1-C3 | Shared per-CPU lowering, typed callx and larger native frames | [C1](../experiments/p-compiler/c1/analysis.md), [C2](../experiments/p-compiler/c2/analysis.md), [C3](../experiments/p-compiler/c3/analysis.md) |
 | UNITS; C6 focused work | Lazy extraction/shared source cache; native assembly transfer and section/JIT/AOT controls | [UNITS](../experiments/units/analysis.md), [section integration](../experiments/aot/section/analysis.md) |
-| L1?L4 | Entry journal/transactions, private-holder components and operations-table binding; historical L3 attachment replaced by L6 | [L1](../experiments/v-linking/l1/analysis.md), [L2](../experiments/v-linking/l2-fix/analysis.md), [L4](../experiments/v-linking/l4/analysis.md) |
-| L6?L8 | Owner-boundary choices, handle identity and per-mm mapping prototype | [L6](../experiments/v-linking/l6/analysis.md), [L7](../experiments/v-linking/l7/analysis.md), [L8](../experiments/v-linking/l8/analysis.md); native ownership and mapping limits remain |
+| L1-L4 | Entry journal/transactions, private-holder components and operations-table binding; historical L3 attachment replaced by L6 | [L1](../experiments/v-linking/l1/analysis.md), [L2](../experiments/v-linking/l2-fix/analysis.md), [L4](../experiments/v-linking/l4/analysis.md) |
+| L6-L8 | Owner-boundary choices, handle identity and per-mm mapping prototype | [L6](../experiments/v-linking/l6/analysis.md), [L7](../experiments/v-linking/l7/analysis.md), [L8](../experiments/v-linking/l8/analysis.md); native ownership and mapping limits remain |
 | L8b | Capability-limited no-PCID measurements | [Report](../experiments/v-linking/l8-pcid/analysis.md); tagged PCID/LA57 retest requires capable hardware and implementation |
-| X1?X3; W1 | Scalar-region/range/default source contracts and explicit trusted loading | [X1](../experiments/u-verifier/x1-production/analysis.md), [X2](../experiments/u-verifier/x2-fields/analysis.md), [X3](../experiments/u-verifier/x3-defaults/analysis.md), [W1](../experiments/wk-whole-kernel/w1/analysis.md) |
-| A1?A2; A3c pilot | JIT ELF emission, Kbuild replacement/link and init-pilot native parity | [A1](../experiments/aot/a1/analysis.md), [A2](../experiments/aot/a2/analysis.md), [A3c](../experiments/aot/a3c/analysis.md); current full-source acceptance is A3d |
+| X1-X3; W1 | Scalar-region/range/default source contracts and explicit trusted loading | [X1](../experiments/u-verifier/x1-production/analysis.md), [X2](../experiments/u-verifier/x2-fields/analysis.md), [X3](../experiments/u-verifier/x3-defaults/analysis.md), [W1](../experiments/wk-whole-kernel/w1/analysis.md) |
+| A1-A2; A3c pilot | JIT ELF emission, Kbuild replacement/link and init-pilot native parity | [A1](../experiments/aot/a1/analysis.md), [A2](../experiments/aot/a2/analysis.md), [A3c](../experiments/aot/a3c/analysis.md); current full-source acceptance is A3d |
 | LIVE / AOTDEMO focused mechanisms | Finite resident replacement and concurrent scoped-version controls | [LIVEAOT](../experiments/aot/liveaot/analysis.md), [AOTDEMO](../experiments/aot/aotdemo/analysis.md); central full-image acceptance stays open |
-| F1?F7 | Scoped consistency, local composition, mixed trust, same-buffer migration/return, x86-TSO publication and scalar contracts | [History](history/implementation-2026-11-03.md), [formal design](../formal/design.md); native ownership and compiler/JIT assumptions remain explicit |
-| TIER, EXTRACT, W2?W5 | Historical prepared-image publication, restore, native parity and workloads | [Results index](results-index.md); populations and native exceptions belong to their own reports |
+| F1-F7 | Scoped consistency, local composition, mixed trust, same-buffer migration/return, x86-TSO publication and scalar contracts | [History](history/implementation-2026-11-03.md), [formal design](../formal/design.md); native ownership and compiler/JIT assumptions remain explicit |
+| TIER, EXTRACT, W2-W5 | Historical prepared-image publication, restore, native parity and workloads | [Results index](results-index.md); populations and native exceptions belong to their own reports |
 
 ## Remaining mechanism backlog
 

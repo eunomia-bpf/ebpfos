@@ -1,13 +1,16 @@
 # AGENTS.md stale-instruction audit
 
 Observed 2026-11-03 on shared `main`. This is a coordinator handoff;
-REORG has not edited `AGENTS.md` or any design document. Line numbers refer
-to the audited working file and may shift in later coordinator edits.
+REORG has not edited `AGENTS.md` or any design document. Section names refer to the current file; earlier findings remain below
+with their resolved status.
 
-| Location | Existing instruction | Current evidence | Coordinator action |
+The coordinator has since resolved both findings. Rechecked against the
+current file on 2026-11-03; this record does not ask for either change again.
+
+| Section | Earlier finding | Current instruction | Status |
 |---|---|---|---|
-| AGENTS.md:64, Product architecture | ?Dyn link of the running kernel comes first.? | The current operator describes an ahead-of-time Linux-to-eBPF image. The live function table has complete rung1 Native49/AOT51 and rung2 Native42/AOT45 A/B results; rung3 composition completed at 07:33 UTC with A/B pending. Runtime publication remains a separate unfinished check. README and the shortened implementation schedule now describe that route. | Reconcile the old ordering sentence with the operator's AOT route, using the existing design/change authority. Keep the verified/trusted/native distinction and differential native oracle. |
-| AGENTS.md:83, Work rules | Start memory-heavy work when at least 6 GB is available. | This continuation explicitly requires `free -g` before a job likely to exceed 8 GB, and waiting inside the turn if less than 12 GB is available. Node memory is shared. | Reconcile the threshold and its scope with the latest operator instruction. REORG follows the latest instruction now; it has started no large job. |
+| Product architecture | Runtime-first ordering conflicted with the AOT rung route | "The AOT image at each configuration rung comes first; the runtime path of the running kernel follows it" | Resolved by coordinator |
+| Work rules | Earlier 6 GB memory threshold conflicted with the latest resource instruction | Before a job likely to use more than 8 GB, read `free -g`; below 12 GB available, wait or do other work and retry | Resolved by coordinator |
 
 ## Path and tool checks
 
@@ -23,7 +26,7 @@ exists and was used for this lane's publication. No removed executable or
 broken moved-path reference was found in this file. The WK STATUS pointer was
 in the old README, not AGENTS.md, and has been replaced there.
 
-`docs/lessons.md` is now an index with a ?Must read? section, so its instruction
+`docs/lessons.md` is now an index with a "Must read" section, so its instruction
 still works. The old implementation detail moved to
 `docs/history/implementation-2026-11-03.md`; the current schedule remains at
 `docs/implementation.md`, so AGENTS.md needs no replacement path.
@@ -36,5 +39,7 @@ not retire the general MEASURE ownership rule for every other lane.
 
 This audit checks retired routes, removed tools, moved paths and the directly
 superseding resource instruction. It does not propose new policy, interpret
-new design changes or certify every older rule. The two entries above need
-coordinator review; no AGENTS.md edits were made.
+new design changes or certify every older rule. No unresolved retired-route, removed-tool or moved-path instruction was
+found in the current AGENTS.md. The two earlier findings above are resolved;
+REORG made no AGENTS.md edits. Temporary lane limitations remain scoped
+operator instructions, rather than changes to the repository-wide rules.
