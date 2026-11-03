@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_debug_types.h"
-#include "../compiler_functions.h"
+#include "../component_link/compiler_functions.h"
 #include "../idioms/percpu_area_types.h"
 #include "declarations.h"
 #include "call_witness.h"

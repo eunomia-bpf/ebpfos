@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
-#include "../scalar_storage_expression.h"
+#include "scalar_storage_expression.h"
 #include "static_data_identity.h"
 #include "direct_storage_types.h"
 #include "flexible_storage_extent.h"

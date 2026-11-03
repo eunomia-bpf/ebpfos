@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../idioms/source_initializer_witnesses.h"
-#include "../program_storage.h"
+#include "program_storage.h"
 namespace ebpfos::native_set {
 // Anonymous immutable byte strings have no C variable identity. LLVM's
 // global unnamed-address promise permits their private constant storage.

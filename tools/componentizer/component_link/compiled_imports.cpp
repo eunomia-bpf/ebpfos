@@ -6,7 +6,7 @@
 #include "constant_imports.h"
 #include "opaque_source_identity.h"
 #include "register_results.h"
-#include "../compiler_functions.h"
+#include "compiler_functions.h"
 #include "projected_record_arguments.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/ADT/SmallPtrSet.h"

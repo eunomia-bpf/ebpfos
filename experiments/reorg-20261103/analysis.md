@@ -224,7 +224,7 @@ REORG has made no AGENTS or protected-design edit.
 | Default entry point | README aligned with `tools/aot/README.md`; no measurement command executed |
 | Implementation | Rung1/2 complete; rung3 export active with A/B pending; fresh REPRO Source and runtime/live work remain unaccepted |
 | AGENTS audit | Both earlier findings resolved; no remaining retired-path/tool instruction found |
-| Loose interfaces | 12 of the original 33 moved, 2 intentional root entry points, 19 deferred by foreign work/callers/current inventory |
+| Loose interfaces | 16 of the original 33 moved, 2 intentional root entry points, 15 deferred by foreign work/callers/current inventory |
 | Validation | Three LLVM18 header syntax checks, actual source-return plugin build and existing linker-alias adapter pass; collection 230/519, 289 deselected |
 
 No compiler body or runtime behavior changed. Current profiles, configured
@@ -276,6 +276,20 @@ Historical source-dependency snapshots retain original coordinates. The
 [move record](code-moves.md) and CSV now separate 12 moved files, 2 root entry
 points and 19 deferred integrations; the clean image-types header still has a
 dirty pass caller. No running build, configured input or C++ body was changed.
+
+### Native storage and compiler-function interfaces grouped
+
+The next four clean interfaces moved into the existing component-link and
+native-source modules, with thirteen clean include callers. Their generic
+C++ definitions are unchanged apart from relative includes. Current process
+commands, mapped files and open-file inodes showed no reader. All 12 existing
+compiler-local identity cases and 95 scalar storage checks pass, and the real
+typed-storage binder builds as ELF; collection passes (230/519, 289 deselected).
+Peak child RSS is 761,132 KiB, with 21 GiB available before these serial checks.
+The original inventory now has 16 moved, 2 root entry points and 15 deferred;
+remaining source/caller drafts stay with their owners. Full KVM execution and
+measurement were not repeated. The current README, short schedule and AGENTS
+audit retain their already-published acceptance boundaries.
 
 ## Disk-pressure priority
 

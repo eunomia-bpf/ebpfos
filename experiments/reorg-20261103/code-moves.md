@@ -160,3 +160,26 @@ claimed. Collection passed: 230/519, 289 deselected (32.25 seconds).
 The inventory now has 12 moved, 2 root entry points and 19 deferred.
 `btf_image_types.h` is now clean, but its pass caller still has foreign edits,
 so that interface remains at the root. No wrapper or duplicate was added.
+
+### Compiler-local functions and native storage interfaces
+
+After their caller drafts landed, `compiler_functions.h` moved to
+`component_link/`; `program_storage.h`, `scalar_storage_expression.h` and
+`side_storage.h` moved to `native_set/`. Thirteen clean callers now include
+them at their owning paths. Only quoted local include paths changed in the
+C++ sources/interfaces. The map and archived actual links follow the moves;
+historical inventory labels and dependency snapshots stay unchanged.
+
+The fresh command/fd/map scan found no reader of the four interfaces or
+changing callers, and every process was readable. The shared index briefly
+belonged to another Git operation after three moves; the remaining move
+retried after that lock cleared, without deleting a lock or altering drafts.
+The existing compiler-local identity control passes all 12 cases; scalar
+storage-expression control passes 95 checks. The real typed-kernel-storage
+binder rebuilt as a 3,875,392-byte ELF. Peak child RSS was 761,132 KiB; memory
+available before the serial host checks was 21 GiB. Collection passes:
+230/519, 289 deselected (13.86 seconds). No KVM/full build/measurement ran.
+
+The original 33-file inventory now has 16 moved, 2 intentional root entry
+points and 15 deferred integrations. Retained Source jobs and reusable inputs
+keep their paths. No wrapper, duplicate implementation or behavior was added.

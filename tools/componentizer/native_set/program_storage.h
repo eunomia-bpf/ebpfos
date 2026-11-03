@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "idioms/source_initializer_witnesses.h"
+#include "../idioms/source_initializer_witnesses.h"
 #include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 

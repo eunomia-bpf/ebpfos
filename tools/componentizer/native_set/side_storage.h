@@ -3,7 +3,7 @@
 #include "llvm/IR/GlobalVariable.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Metadata.h"
-#include "debug_linkage.h"
+#include "../debug_linkage.h"
 #include <set>
 namespace ebpfos {
 inline bool isSideStorage(llvm::GlobalVariable &global,bool requireBound=false) {

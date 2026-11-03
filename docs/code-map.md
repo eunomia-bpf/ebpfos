@@ -39,7 +39,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces, including variadic calls, discarded results and native constant-formal interfaces. |
 | BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own source-return, array-segment and BTF storage-layout interfaces, BTF build recipes and recovery notes. |
 | Change analysis | `changes/` | Compare source effects and describe changed implementations. |
-| Component link preparation | `component_link/` | Build component ELF inputs and original native entry records. |
+| Component link preparation | `component_link/` | Build component ELF inputs, preserve compiler-local function identities and retain original native entry records. |
 | Composition | `compose/` | Assemble component members and their dependency/closure information. |
 | Execution contexts | `context/` | Describe source execution contexts shared by contract derivation. |
 | Discovery | `discovery/` | Discover source functions, operations-table owners, holders and component relationships; own the shared binding-domain interface. |
@@ -51,7 +51,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Indirect calls | `indirect_calls/` | Compile indirect-call representations using the shared interfaces. |
 | Link compatibility | `link_compat/` | Check source, type and component compatibility before linking. |
 | Migration | `migrate/` | Discover owned objects and layout users; prepare in-place layout transactions. |
-| Native source integration | `native_set/` | Export native source bodies, records, registers and imports for the common image path. |
+| Native source integration | `native_set/` | Export native source bodies, records, registers and imports; own program/side-storage roles and scalar storage-expression interfaces. |
 | Object packaging | `package/` | Package compiled objects and their metadata for the common loader. |
 | Planning | `plan/` | Construct component and source preparation plans. |
 | Verification scope | `scope/` | Derive typed argument, context and verifier-scope metadata. |

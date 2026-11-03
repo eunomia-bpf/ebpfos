@@ -2,7 +2,7 @@
 // Expose native C entries with their original prototypes and contexts; retain
 // the separate diagnostic load-entry interface for compiler controls.
 #include "../btf_image.h"
-#include "../program_storage.h"
+#include "../native_set/program_storage.h"
 #include "../native_sections.h"
 #include "btf_function_names.h"
 #include "trusted_entry.h"

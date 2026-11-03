@@ -36,7 +36,7 @@
 #include "../idioms/finite_symbol_results.h"
 #include "record_representation_readers.h"
 #include "../linker_data_aliases.h"
-#include "../compiler_functions.h"
+#include "compiler_functions.h"
 #include "../native_import_names.h"
 #include "../btf/btf_model.h"
 #include <bpf/libbpf.h>

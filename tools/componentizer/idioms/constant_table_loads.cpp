@@ -3,7 +3,7 @@
 #include "constant_record_tables.h"
 #include "constant_copy_bytes.h"
 #include "finite_global_loads.h"
-#include "../program_storage.h"
+#include "../native_set/program_storage.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/Analysis/ValueTracking.h"
 #include "llvm/IR/IRBuilder.h"

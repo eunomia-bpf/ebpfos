@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "source_static_variables.h"
-#include "../scalar_storage_expression.h"
+#include "scalar_storage_expression.h"
 #include "llvm/IR/IRBuilder.h"
 
 namespace ebpfos::native_set {

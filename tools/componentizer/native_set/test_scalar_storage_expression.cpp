@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "../scalar_storage_expression.h"
+#include "scalar_storage_expression.h"
 #include <cassert>
 #include <cstdio>
 using namespace llvm::dwarf;
