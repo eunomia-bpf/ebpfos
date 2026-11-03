@@ -1,0 +1,130 @@
+{
+  "observed_utc": "2026-11-03T16:29:48.171486+00:00",
+  "publication_parent": "5ff0efa29c193da48a407af0d30f55fa5d63a290",
+  "cohort": "all original pointer-class roots whose source modules reference the new IR-derived VAR; inventoried all 3471 via llvm-nm",
+  "selection": "/workspaces/vpointer-inputs/ir-fragments/candidate-names.json",
+  "compilation": "/workspaces/vpointer-inputs/ir-fragment-focus2/compilation-2.json",
+  "native_machine_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "native_source_ir": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "before_kernel": "/workspaces/vpointer-inputs/source-definitions/kernel-incremental/arch/x86/boot/bzImage",
+  "metadata_and_after_kernel": "/workspaces/vpointer-inputs/ir-fragments/kernel/arch/x86/boot/bzImage",
+  "after_producer_sdk": "/workspaces/vpointer-inputs/ir-fragments/append-strict.ii",
+  "before_btf": "/workspaces/vpointer-inputs/ir-fragments/retained.btf",
+  "common_globals_sdk": "/workspaces/vpointer-inputs/fragment/globals-after.ii",
+  "codegen": "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+  "driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "relink_arguments": [
+    "--base",
+    "/workspaces/VERIFIER-inputs/build",
+    "--source",
+    "/workspaces/repository/kernel",
+    "--native-set",
+    "/workspaces/vpointer-inputs/fragment/native-set.def",
+    "--output",
+    "/workspaces/vpointer-inputs/ir-fragments/kernel",
+    "--raw",
+    "/workspaces/repository/results/vpointer-2026-11-03/ir-fragments-native",
+    "--machine-object",
+    "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+    "--btf-source",
+    "/workspaces/vpointer-inputs/source-definitions/kernel-incremental/vmlinux",
+    "--storage-source",
+    "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc"
+  ],
+  "retained_type_check": {
+    "argv": [
+      "/var/tmp/vpointer-ir-fragment-tools/content/native_set-test_encoded_storage/d0360109b8c12539a2ce625e5fc4ee078e88c6ac55022fb01aa97705726946be/native_set-test_encoded_storage",
+      "graphs",
+      "/workspaces/vpointer-inputs/source-definitions/kernel-incremental/vmlinux",
+      "/workspaces/vpointer-inputs/ir-fragments/kernel/vmlinux"
+    ],
+    "returncode": 0,
+    "stdout": "{\"datasec_rebased\":0,\"lost_or_changed_non_datasec_types\":0,\"retained_types\":73699}\n",
+    "stderr": ""
+  },
+  "receipts": {
+    "before": [
+      {
+        "arm": "before",
+        "batch": 0,
+        "roots": [
+          "get_max_files",
+          "files_maxfiles_init"
+        ],
+        "raw": "/workspaces/repository/results/vpointer-2026-11-03/ir-fragment-control2-before-000",
+        "output": "/workspaces/vpointer-inputs/ir-fragment-focus2/ir-fragment-control2-before-000-export",
+        "verified": 0,
+        "trusted": 2,
+        "native": 0
+      }
+    ],
+    "metadata_only": [
+      {
+        "arm": "before",
+        "batch": 0,
+        "roots": [
+          "get_max_files",
+          "files_maxfiles_init"
+        ],
+        "raw": "/workspaces/repository/results/vpointer-2026-11-03/ir-fragment-metadata2-before-000",
+        "output": "/workspaces/vpointer-inputs/ir-fragment-focus2/ir-fragment-metadata2-before-000-export",
+        "verified": 0,
+        "trusted": 2,
+        "native": 0
+      }
+    ],
+    "after": [
+      {
+        "arm": "after",
+        "batch": 0,
+        "roots": [
+          "get_max_files",
+          "files_maxfiles_init"
+        ],
+        "raw": "/workspaces/repository/results/vpointer-2026-11-03/ir-fragment-treatment2-after-000",
+        "output": "/workspaces/vpointer-inputs/ir-fragment-focus2/ir-fragment-treatment2-after-000-export",
+        "verified": 1,
+        "trusted": 1,
+        "native": 0
+      }
+    ]
+  },
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 2
+      },
+      "rejections": {
+        "pointer_provenance": 2
+      }
+    },
+    "metadata_only": {
+      "tiers": {
+        "trusted": 2
+      },
+      "rejections": {
+        "pointer_provenance": 2
+      }
+    },
+    "after": {
+      "tiers": {
+        "verified": 1,
+        "trusted": 1
+      },
+      "rejections": {
+        "pointer_provenance": 1
+      }
+    }
+  },
+  "new_verified": [
+    "get_max_files"
+  ],
+  "lost_verified": [],
+  "executable_sections_equal": 2,
+  "new_native_descriptions": [
+    "files_stat.0\t73700\t.data\t786816\t8\t60398"
+  ],
+  "host_unit_log": "/workspaces/vpointer-inputs/ir-fragments/unit.log",
+  "host_unit_result": "2 passed in 64.29s",
+  "whole_image_measurement": false
+}

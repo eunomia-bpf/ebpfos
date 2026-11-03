@@ -337,6 +337,7 @@ public:
   // pointer bits, a union alternative or part of an integer/bitfield.
   unsigned scalarFragment(unsigned id,uint64_t offset,uint64_t bytes,
       std::set<unsigned> seen={}) {
+    llvm::SaveAndRestore<bool> projection(scalarProjection,true);
     if(!id || !seen.insert(id).second || !projectionTags(id))return 0;
     auto *type=image.type(id);if(!type)return 0;
     if(btf_is_typedef(type))return scalarFragment(type->type,offset,bytes,seen);

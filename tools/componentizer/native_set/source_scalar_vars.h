@@ -1,12 +1,33 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "computed_scalar_vars.h"
-#include "../btf_image_types.h"
+#include "../btf_object_layout.h"
 #include "../idioms/source_initializer_witnesses.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 
 namespace ebpfos::native_set {
+// A concrete native IR fragment still denotes its original C member when
+// DWARF omits its location. Check the complete native parent layout and the
+// existing integer projection before describing the separately allocated cell.
+inline llvm::DIType *sourceScalarFragmentLayout(ImageTypes &types,llvm::DIType *source,
+    uint64_t offset,uint64_t bits) {
+  using namespace llvm;
+  if(offset%8 || bits%8 || !bits)return nullptr;
+  auto *projected=scalarSourceFragment(source,offset,bits);if(!projected)return nullptr;
+  unsigned kind=isa<DIBasicType>(source)?BTF_KIND_INT:
+      source->getTag()==dwarf::DW_TAG_typedef?BTF_KIND_TYPEDEF:BTF_KIND_STRUCT;
+  DirectStorageTypes native(types.image);
+  for(unsigned id:types.image.find(kind,source->getName())) {
+    std::set<std::pair<unsigned,DIType *>> seen;
+    if(!types.describes(id,source,seen,false,true))continue;
+    unsigned member=native.scalarFragment(id,offset/8,bits/8);
+    if(!member)continue;
+    seen.clear();
+    if(types.describes(member,projected,seen,false,true))return projected;
+  }
+  return nullptr;
+}
 // Assembly-defined storage may have a real, sized ELF allocation and a C
 // extern declaration, but no native DWARF variable location. A matching native
 // source definition can retain that C meaning after optimization drops its
@@ -44,6 +65,12 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
     SmallVector<DIType *,2> declarations;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();
+      auto *expression=description->getExpression();auto part=expression->getFragmentInfo();
+      DIType *projected=nullptr;
+      if(!global.isDeclaration() && integer && part && expression->getNumElements()==3 &&
+          expression->getElement(0)==dwarf::DW_OP_LLVM_fragment &&
+          integer->getBitWidth()==part->SizeInBits)
+        projected=sourceScalarFragmentLayout(types,variable->getType(),part->OffsetInBits,part->SizeInBits);
       StringRef name=variable->getLinkageName().empty()?variable->getName():variable->getLinkageName();
       auto *meaning=variable->getType();SmallPtrSet<DIType *,8> aliases;
       while(auto *alias=dyn_cast_or_null<DIDerivedType>(meaning)) {
@@ -58,7 +85,7 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
       std::vector<StorageValueOperation> operations;
       for(auto op:description->getExpression()->expr_ops())
         operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
-      bool representation=description->getExpression()->getNumElements()==0 ||
+      bool representation=projected || description->getExpression()->getNumElements()==0 ||
           (!global.isDeclaration() && identityScalarStorage(operations,bytes)) ||
           (bit && description->getExpression()->getElements()==ArrayRef<uint64_t>(widening));
       // Promoted locals retain their concrete linkage spelling. An arbitrary
@@ -70,7 +97,7 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
             boolean->getSizeInBits()!=8)) || !variable->getAnnotations().empty()) {
         declarations.clear();break;
       }
-      declarations.push_back(variable->getType());
+      declarations.push_back(projected?projected:variable->getType());
     }
     // The existing configured-header typeof witness also preserves extern
     // types when optimization drops debug metadata on the declaration itself.

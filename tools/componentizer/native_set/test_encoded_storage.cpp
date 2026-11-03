@@ -46,11 +46,15 @@ int main(int argc,char **argv) {
     return !out || fwrite(bytes,1,size,out)!=size || fclose(out) ? 3:0;
   }
   if(argc==5 && StringRef(argv[1])=="vocabulary") {
-    btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0;
+    btf *image=btf__new_empty();std::string mode=argv[3];unsigned legacy=0,storageRecord=0;
     btf__add_int(image,"int",4,mode=="wrong-logical"?0:BTF_INT_SIGNED);
-    if(mode=="source-definitions") {
+    if(mode=="source-definitions" || mode=="source-definitions-offset" || mode=="source-definitions-contract") {
       btf__add_int(image,"_Bool",1,BTF_INT_BOOL);
-      btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
+      unsigned word=btf__add_int(image,"unsigned long",8,0);btf__add_ptr(image,0);
+      unsigned parent=btf__add_struct(image,"source_split",16);
+      btf__add_field(image,"unused",1,0,0);
+      btf__add_field(image,"value",word,mode=="source-definitions-offset"?32:64,0);
+      if(mode=="source-definitions-contract")btf__add_decl_tag(image,"unknown-storage-contract",parent,-1);
     }
     if(mode!="no-byte")btf__add_int(image,"unsigned char",1,BTF_INT_CHAR);
     btf__add_volatile(image,1);
@@ -72,23 +76,35 @@ int main(int argc,char **argv) {
       btf__add_decl_tag(image,"bpf:abi-align:8",record,-1);
       if(mode=="fragments-contract")btf__add_decl_tag(image,"extra-value-contract",record,0);
       unsigned array=btf__add_array(image,1,word,2);
-      legacy=btf__add_var(image,"legacy_words",BTF_VAR_GLOBAL_ALLOCATED,array);
+      storageRecord=record;
+      if(mode!="fragments-type-only" && !StringRef(mode).starts_with("fragments-fresh"))
+        legacy=btf__add_var(image,"legacy_words",BTF_VAR_GLOBAL_ALLOCATED,array);
     }
     elf_version(EV_CURRENT);int fd=open(argv[2],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);size_t strings;
     if(!elf || elf_getshdrstrndx(elf,&strings))return 3;
-    uint64_t legacyAddress=0;
-    if(legacy)for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
+    uint64_t legacyAddress=0,storageAddress=0;unsigned storageSection=0;
+    if(legacy || storageRecord)for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
       GElf_Shdr h;gelf_getshdr(section,&h);if(h.sh_type!=SHT_SYMTAB)continue;
       auto *data=elf_getdata(section,nullptr);
       for(unsigned i=0;i<h.sh_size/h.sh_entsize;++i) {
         GElf_Sym symbol;if(!gelf_getsym(data,i,&symbol))return 3;
-        if(!strcmp(elf_strptr(elf,h.sh_link,symbol.st_name),"legacy_words"))legacyAddress=symbol.st_value;
+        const char *name=elf_strptr(elf,h.sh_link,symbol.st_name);
+        if(!strcmp(name,"legacy_words"))legacyAddress=symbol.st_value;
+        if(!strcmp(name,"whole")) {storageAddress=symbol.st_value;storageSection=symbol.st_shndx;}
       }
+    }
+    unsigned freshVar=0;
+    if(StringRef(mode).starts_with("fragments-fresh")) {
+      freshVar=btf__add_var(image,"whole",mode=="fragments-fresh-local"?BTF_VAR_STATIC:BTF_VAR_GLOBAL_ALLOCATED,storageRecord);
+      if(mode=="fragments-fresh-contract")btf__add_decl_tag(image,"unknown-allocation-contract",freshVar,-1);
     }
     for(Elf_Scn *section=nullptr;(section=elf_nextscn(elf,section));) {
       GElf_Shdr h;if(!gelf_getshdr(section,&h))return 3;
+      if(mode=="fragments-type-only")continue;
       if(h.sh_flags&SHF_ALLOC && !(h.sh_flags&(SHF_EXECINSTR|SHF_TLS)) && h.sh_size) {
         if(btf__add_datasec(image,elf_strptr(elf,strings,h.sh_name),h.sh_size)<0)return 3;
+        if(freshVar && elf_ndxscn(section)==storageSection)
+          if(btf__add_datasec_var_info(image,freshVar,storageAddress-h.sh_addr+(mode=="fragments-fresh-offset"),mode=="fragments-fresh-extent"?31:32)<0)return 3;
         if(legacy && legacyAddress>=h.sh_addr && legacyAddress-h.sh_addr<h.sh_size)
           if(btf__add_datasec_var_info(image,legacy,legacyAddress-h.sh_addr,16)<0)return 3;
       }

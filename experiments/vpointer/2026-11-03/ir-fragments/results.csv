@@ -1,0 +1,3 @@
+function,executable_sections_unchanged,before_tier,before_rejection_class,before_error,before_instruction,before_cause,metadata_only_tier,metadata_only_rejection_class,metadata_only_error,metadata_only_instruction,metadata_only_cause,after_tier,after_rejection_class,after_error,after_instruction,after_cause
+get_max_files,True,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',verified,,,,
+files_maxfiles_init,True,trusted,pointer_provenance,-13,23,R2 invalid mem access 'scalar',trusted,pointer_provenance,-13,23,R2 invalid mem access 'scalar',trusted,pointer_provenance,-13,23,R2 invalid mem access 'scalar'

@@ -201,6 +201,21 @@ int main(void) { return 0; }
     run(encoder,tmp_path/'contract-image',tmp_path/'contract.btf',tmp_path/'contract-completed.btf','--retained-storage')
     run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'contract-completed.btf'),image,tmp_path/'contract-completed-image')
     assert {x['symbol']for x in json.loads(run(reader,'read',tmp_path/'contract-completed-image'))}=={'legacy_words'}
+    # Fresh encoded global records can fill an absent allocation section.
+    # All variants describe the existing strong global C object; only metadata
+    # changes, and these host controls never load or execute their descriptions.
+    run(reader,'vocabulary',native,'fragments-type-only',tmp_path/'type-only.btf')
+    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'type-only.btf'),image,tmp_path/'type-only-image')
+    for mode in ['fragments-fresh','fragments-fresh-offset','fragments-fresh-extent',
+                 'fragments-fresh-local','fragments-fresh-contract']:
+        fresh, complete = tmp_path/(mode+'.btf'), tmp_path/(mode+'-complete.btf')
+        run(reader,'vocabulary',native,mode,fresh)
+        run(encoder,tmp_path/'type-only-image',fresh,complete)
+        target = tmp_path/(mode+'-image')
+        run('llvm-objcopy-18','--update-section=.BTF='+str(complete),image,target)
+        run(reader,'compare',tmp_path/'type-only-image',target)
+        actual = {x['symbol'] for x in json.loads(run(reader,'read',target))}
+        assert ('whole' in actual) == (mode=='fragments-fresh'), (mode,actual)
     original = tmp_path/'source.bc'
     run('clang-18','-O2','-g','-gdwarf-5','-emit-llvm','-c',source,'-o',original)
     results = {}
@@ -232,6 +247,10 @@ int main(void) { return 0; }
     definitions=tmp_path/'definitions.c'
     definitions.write_text("""static _Bool ready;
 static int count, compressed;
+struct source_split {int unused;unsigned long value;};
+static struct source_split split_state;
+void set_split(unsigned long x){split_state.value=x;}
+unsigned long read_split(void){return split_state.value;}
 int public_count;
 void *pointer_state;
 __attribute__((weak)) int replaceable;
@@ -250,6 +269,9 @@ int main(void){return 0;}
     for name in ('ready','count','compressed'):
         text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
                     r'\1 linkageName: "'+name+'",',text)
+    assert '@split_state.0 = 'in text and 'DW_OP_LLVM_fragment, 64, 64'in text
+    text=re.sub(r'(!DIGlobalVariable\(name: "split_state",)(?! linkageName:)',
+                r'\1 linkageName: "split_state.0",',text)
     run(encoder,stripped,raw_def,tmp_path/'definition-local.btf','--retained-storage','--source-storage='+str(src_def))
     run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-local.btf'),stripped,tmp_path/'definition-local-image')
     assert {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-local-image'))}=={'public_count'}
@@ -257,7 +279,7 @@ int main(void){return 0;}
     run(encoder,stripped,raw_def,tmp_path/'definition-completed.btf','--retained-storage','--source-storage='+str(promoted))
     run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-completed.btf'),stripped,tmp_path/'definition-image')
     variables={r['symbol']:r for r in json.loads(run(reader,'read',tmp_path/'definition-image'))}
-    assert set(variables)=={'ready','count','compressed','public_count'},variables
+    assert set(variables)=={'ready','count','compressed','public_count','split_state.0'},variables
     assert variables['ready']['bytes']==1 and variables['count']['bytes']==4
     observed=tmp_path/'definition-reader.bc'
     run('opt-18','--internalize-public-api-list=read_ready','-passes=internalize,globaldce,verify',src_def,'-o',observed)
@@ -265,6 +287,25 @@ int main(void){return 0;}
     rows=json.loads(run(binder,observed,tmp_path/'definition-image',bound))
     assert any(r['symbol']=='ready'and r['status']=='typed kernel symbol'for r in rows),rows
     run('llvm-diff-18',observed,bound,'read_ready')
+    observed_split=tmp_path/'definition-split-reader.bc'
+    run('opt-18','--internalize-public-api-list=read_split','-passes=internalize,globaldce,verify',src_def,'-o',observed_split)
+    rows=json.loads(run(binder,observed_split,tmp_path/'definition-image',tmp_path/'definition-split-bound.bc'))
+    assert any(r['symbol']=='split_state.0'and r['status']=='typed kernel symbol'for r in rows),rows
+    run('llvm-diff-18',observed_split,tmp_path/'definition-split-bound.bc','read_split')
+    # A source fragment cannot override the native parent's layout or contract.
+    for mode in ['source-definitions-offset','source-definitions-contract']:
+        vocabulary=tmp_path/(mode+'.btf');completed=tmp_path/(mode+'-completed.btf')
+        run(reader,'vocabulary',stripped,mode,vocabulary)
+        run(encoder,stripped,vocabulary,completed,'--retained-storage','--source-storage='+str(promoted))
+        image=tmp_path/(mode+'-image')
+        run('llvm-objcopy-18','--add-section=.BTF='+str(completed),stripped,image)
+        assert 'split_state.0'not in {r['symbol']for r in json.loads(run(reader,'read',image))}
+    for label,replacement in [('offset','DW_OP_LLVM_fragment, 65, 64'),('width','DW_OP_LLVM_fragment, 64, 32')]:
+        changed=tmp_path/('definition-fragment-'+label+'.ll');changed.write_text(text.replace('DW_OP_LLVM_fragment, 64, 64',replacement))
+        completed=changed.with_suffix('.btf');image=changed.with_suffix('.image')
+        run(encoder,stripped,raw_def,completed,'--retained-storage','--source-storage='+str(changed))
+        run('llvm-objcopy-18','--add-section=.BTF='+str(completed),stripped,image)
+        assert 'split_state.0'not in {r['symbol']for r in json.loads(run(reader,'read',image))}
     # A one-bit physical cell is not a C Boolean without its Boolean witness.
     count_variable=re.search(r'!DIGlobalVariable\(name: "count",[^\n]*type: !(\d+)',text);assert count_variable
     fake=re.sub(r'(!DIGlobalVariable\(name: "ready",[^\n]*type: !)\d+',

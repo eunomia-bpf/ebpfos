@@ -236,37 +236,6 @@ bool matchesFlexibleKernelStorage(llvm::GlobalVariable &global,ImageTypes &types
   return matches(prefix,value);
 }
 
-// Retained SROA locations describe a scalar member inside the original C
-// object. Project only an exact integer member; keep the full witness intact.
-inline llvm::DIType *scalarSourceFragment(llvm::DIType *type,uint64_t offset,
-    uint64_t bits,std::set<llvm::DIType *> seen={}) {
-  using namespace llvm;
-  if(!type || !seen.insert(type).second)return nullptr;
-  if(auto *derived=dyn_cast<DIDerivedType>(type)) {
-    if(derived->getTag()!=dwarf::DW_TAG_typedef || ImageTypes::hasOtherTypeAnnotations(derived) ||
-        derived->getDWARFAddressSpace())return nullptr;
-    return scalarSourceFragment(derived->getBaseType(),offset,bits,seen);
-  }
-  if(auto *integer=dyn_cast<DIBasicType>(type)) {
-    auto encoding=integer->getEncoding();
-    return !offset && integer->getSizeInBits()==bits &&
-        (encoding==dwarf::DW_ATE_signed || encoding==dwarf::DW_ATE_unsigned ||
-         encoding==dwarf::DW_ATE_signed_char || encoding==dwarf::DW_ATE_unsigned_char)?type:nullptr;
-  }
-  auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type ||
-      record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record) ||
-      offset>record->getSizeInBits() || bits>record->getSizeInBits()-offset)return nullptr;
-  DIType *result=nullptr;unsigned covering=0;
-  for(auto *element:record->getElements())if(auto *member=dyn_cast<DIDerivedType>(element)) {
-    if(member->getTag()!=dwarf::DW_TAG_member || member->isStaticMember() ||
-        member->getOffsetInBits()>offset || offset-member->getOffsetInBits()>=member->getSizeInBits())continue;
-    if(++covering!=1 || member->isBitField() || !member->getAnnotations().empty())return nullptr;
-    result=scalarSourceFragment(member->getBaseType(),offset-member->getOffsetInBits(),bits,seen);
-  }
-  return result;
-}
-
 // Binding storage is independent of its consumers. The original allocation,
 // complete physical/source layout and lifetime must match; the ordinary
 // verifier then checks every access, pointer store and native call. No loaded
