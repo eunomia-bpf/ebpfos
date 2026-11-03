@@ -99,9 +99,9 @@ def test_unused_argument_attachments(request,unused_objects):
 
 
 @pytest.mark.guest
-@pytest.mark.parametrize('kind',['opaque','callable'])
+@pytest.mark.parametrize('kind',['opaque','callable','dynptr'])
 def test_native_opaque_arguments(request,tmp_path,kind):
-    """Native pointer contracts preserve address and callable type without data access."""
+    """Native argument roles preserve their declared address, callable and memory contracts."""
     from tests.toolchain import build
     from tools.aot.frames import frames
     codegen=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
@@ -115,10 +115,48 @@ def test_native_opaque_arguments(request,tmp_path,kind):
     subprocess.run(['cc','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     *includes,ROOT/'runtime/aot/image_export.c',ROOT/'runtime/link/entry_bpf.c',
                     library,'-lelf','-lz','-lzstd','-o',exporter],check=True)
+    if kind=='dynptr':
+        supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+        if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image vmlinux')
+        header=tmp_path/'header'
+        subprocess.run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',
+                        library,'-lelf','-lz','-lzstd','-o',header],check=True)
+        (tmp_path/'native_types.h').write_bytes(subprocess.check_output([header,supplied,'fput','bpf_dynptr_size']))
     source=tmp_path/'opaque.c'
     source.write_text('''struct file;
 volatile unsigned long observed;
-#if CASE >= 4
+#if CASE >= 12
+#if CASE == 17
+#include "native_types.h"
+#else
+struct bpf_dynptr {unsigned long __opaque[2];};
+#endif
+#if CASE == 17
+__attribute__((noinline)) void accept_dynptr(struct bpf_dynptr *p
+ __attribute__((btf_decl_tag("arg:nonnull")))) {p->__opaque[0]=17;}
+void fput(struct file *p __attribute__((btf_decl_tag("arg:trusted")))) {
+ accept_dynptr((struct bpf_dynptr *)p);
+}
+#else
+unsigned long bpf_dynptr_size(const struct bpf_dynptr *p
+#if CASE == 14
+ __attribute__((btf_decl_tag("arg:trusted")))
+#else
+ __attribute__((btf_decl_tag("arg:nonnull")))
+#endif
+) {
+#if CASE == 13
+ return p->__opaque[1];
+#elif CASE == 14
+ *(const void **)p=p;return 0;
+#elif CASE == 15
+ return ((const volatile unsigned long *)p)[2];
+#else
+ return p!=0;
+#endif
+}
+#endif
+#elif CASE >= 4
 struct klist;struct klist_node;
 typedef void (*action)(struct klist_node *);
 #if CASE >= 10
@@ -173,12 +211,12 @@ void bpf_map_area_free(void *p) {
 #endif
 ''')
     files={'exporter':exporter};launch=''
-    cases=list(range(4)if kind=='opaque'else range(4,12))
+    cases=list(range(4)if kind=='opaque'else range(4,12)if kind=='callable'else[12,13,14,15,17])
     for case in cases:
         bc=tmp_path/f'opaque-{case}.bc';load=tmp_path/f'load-{case}.bc';obj=tmp_path/f'opaque-{case}.o'
-        subprocess.run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',
+        subprocess.run(['clang-18','-target','bpf','-O2','-g','-funsigned-char',f'-DCASE={case}',
                         '-emit-llvm','-c',source,'-o',bc],check=True)
-        name='klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
+        name='fput'if case==17 else'bpf_dynptr_size'if case>=12 else'klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
         subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],check=True)
         subprocess.run([codegen,'-mtriple=bpf','-mcpu=v4','-filetype=obj','-stack-size-section',load,'-o',obj],check=True)
         frame=tmp_path/f'opaque-{case}.frames'
@@ -201,7 +239,7 @@ void bpf_map_area_free(void *p) {
         for case in cases:
             assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')
             rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
-        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False])
+        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False]if kind=='callable'else[True,True,False,False,False])
         assert len(rows)==len(cases),rows
         assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm=='candidate'else['trusted']*len(cases)),rows
         assert all(r['load_error']=='0'for r in rows),rows
@@ -209,6 +247,10 @@ void bpf_map_area_free(void *p) {
             assert all('size cannot be determined'not in r['rejection']for r in rows)
             if kind=='opaque':
                 assert all('invalid access to memory' in rows[i]['rejection']for i in [1,2]),rows
-            else:
+            elif kind=='callable':
                 assert all('matching typed native callback'in rows[i]['rejection']for i in [1,2,3,7]),rows
                 assert 'invalid mem access'in rows[4]['rejection'],rows
+            else:
+                assert 'store'in rows[2]['rejection']or'leaks addr'in rows[2]['rejection'],rows
+                assert 'invalid access to memory'in rows[3]['rejection'],rows
+                assert 'fixed memory cannot erase typed write authority'in rows[4]['rejection'],rows

@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def test_unused_argument_predicate(tmp_path):
     text=(ROOT/'kernel/kernel/bpf/btf.c').read_text()
     helper=definition(text,'static bool btf_type_is_modifier(')
+    helper+=definition(text,'static bool btf_is_dynptr_ptr(')
     helper+=definition((ROOT/'kernel/include/linux/filter.h').read_text(),'static inline u32 bpf_arg_regno(')
     helper+=definition(text,'static bool btf_global_pointer_arg_unused(')
     helper+=definition(text,'static bool btf_native_opaque_arg(')

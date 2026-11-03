@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <string.h>
 #include <bpf/btf.h>
 #include <linux/bpf.h>
 typedef uint32_t u32;
@@ -28,6 +29,9 @@ struct bpf_verifier_env {struct bpf_prog *prog;struct bpf_insn_aux_data *insn_au
 #define btf_type_is_void btf_is_void
 #define btf_type_is_fwd btf_is_fwd
 #define btf_type_is_func_proto btf_is_func_proto
+#define btf_type_is_struct btf_is_struct
+#define btf_type_kflag btf_kflag
+#define btf_str_by_offset btf__name_by_offset
 #include "unused_functions.h"
 int main(void) {
  struct btf *btf=btf__new_empty();assert(btf);
@@ -92,5 +96,16 @@ int main(void) {
  assert(!btf_native_func_arg(&sub,btf__type_by_id(btf,prototype)));
  assert(!btf_native_opaque_arg(&sub,btf__type_by_id(btf,0)));
  assert(!btf_native_opaque_arg(&sub,btf__type_by_id(btf,opaque)));
+ int dynptr=btf__add_struct(btf,"bpf_dynptr",16);
+ int dynptr_pointer=btf__add_ptr(btf,dynptr);
+ int dynptr_fwd=btf__add_fwd(btf,"bpf_dynptr",BTF_FWD_STRUCT);
+ int dynptr_fwd_pointer=btf__add_ptr(btf,dynptr_fwd);
+ sub.native_frame=false;
+ assert(btf_is_dynptr_ptr(&sub,btf,btf__type_by_id(btf,dynptr_pointer)));
+ assert(btf_is_dynptr_ptr(&sub,btf,btf__type_by_id(btf,dynptr_fwd_pointer)));
+ assert(!btf_is_dynptr_ptr(&sub,btf,p));
+ sub.native_frame=true;
+ assert(!btf_is_dynptr_ptr(&sub,btf,btf__type_by_id(btf,dynptr_pointer)));
+ assert(!btf_is_dynptr_ptr(&sub,btf,btf__type_by_id(btf,dynptr_fwd_pointer)));
  btf__free(btf);return 0;
 }

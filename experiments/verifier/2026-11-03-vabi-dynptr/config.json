@@ -1,0 +1,79 @@
+{
+  "observed_utc": "2026-11-03T04:43:55.548499+00:00",
+  "reference": "passing Native49/AOT51: 2042/21236 verified; full-image counts unchanged",
+  "selection": "all canonical btf_prototype roots with cause == 'arg#0 has invalid combination of tags'",
+  "selection_size": 18,
+  "canonical_rows": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "selection_snapshot": "/workspaces/vabi-inputs/dynptr/selection.json",
+  "source_IR": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "source_compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+  "source_type_image": "/workspaces/vabi-inputs/before.vmlinux",
+  "validator_cache": "/workspaces/rung1-inputs/build",
+  "validator_recipe": "/workspaces/rung1-inputs/02-network-current-v6",
+  "kernel_config": "/workspaces/vabi-inputs/dynptr/kernel.config",
+  "native_kcflags": "/workspaces/vabi-inputs/dynptr/native-kcflags.txt",
+  "baseline_source": "/workspaces/vabi-inputs/dynptr/btf-before.c",
+  "kernel_fix_commit": "59b5faca14a6b39f40b6755859fdf054d98d8d44",
+  "before_image": "/workspaces/vabi-inputs/dynptr/before.bzImage",
+  "after_image": "/workspaces/vabi-inputs/dynptr/after.bzImage",
+  "before_type_image": "/workspaces/vabi-inputs/dynptr/before.vmlinux",
+  "plan": "/workspaces/vabi-inputs/dynptr/prepared/export/files.json",
+  "pools": "/workspaces/vabi-inputs/dynptr/prepared/export/pools.json",
+  "export_driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "native_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "constant_providers": "/workspaces/vabi-inputs/callbacks/providers.json",
+  "raw": "results/vabi-dynptr-2026-11-03",
+  "owned_inputs": "/workspaces/vabi-inputs/dynptr",
+  "jobs": 2,
+  "guest_memory_mib": 2048,
+  "whole_image_measurement_run": false,
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 18
+      },
+      "classes": {
+        "btf_prototype": 18
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 15,
+        "verified": 3
+      },
+      "classes": {
+        "btf_prototype": 11,
+        "pointer_provenance": 3,
+        "verified": 3,
+        "native_call_contract": 1
+      }
+    }
+  },
+  "new_verified_roots": [
+    "bpf_dynptr_clone",
+    "bpf_dynptr_is_null",
+    "bpf_dynptr_is_rdonly"
+  ],
+  "validation": {
+    "unit": "unit.log: six host tests pass",
+    "paired_KVM": "controls-native-types.log: one test passes, ten loads; two candidate verified, three candidate trusted",
+    "controls": {
+      "baseline": {
+        "trusted": 5
+      },
+      "candidate": {
+        "verified": 2,
+        "trusted": 3
+      }
+    },
+    "class_loads": "18 completed root loads and manifests per arm"
+  },
+  "notes": [
+    "The fixed passing-image source cohort is replayed in a matched current native validator pair using the retained network configuration; this is not a Native49 whole-image result.",
+    "Candidate rebuilds btf.o and version/boot artifacts; all prepared class objects, frames and pools are identical in both arms.",
+    "The original verdict owns the tier; detailed retries supply rejection diagnostics only.",
+    "Initial negative controls used an untyped memory pointer, a Native exporter for an intended ordinary-BPF case, and incomplete typed records; these failed assumptions have no validation credit.",
+    "Final typed-object control uses the actual paired-image file/dynptr type closure via the existing BTF-header tool.",
+    "Ordinary BPF dynptr role preservation is covered by the actual predicate unit control, not a new ordinary-BPF KVM execution claim."
+  ]
+}
