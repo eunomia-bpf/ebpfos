@@ -37,6 +37,8 @@
     "focused_runtime_config": "/workspaces/nums-inputs/build/runtime-syscall-control/config.json",
     "focused_runtime_receipt": "results/link-nums-runtime-repair/syscall-bindings/runner-kvm/linked/tiers.json.gz",
     "composition_recipe": "/workspaces/nums-inputs/runtime-components.json",
-    "catalog": "/workspaces/nums-inputs/build/runtime-catalog/catalog.json"
+    "catalog": "/workspaces/nums-inputs/build/runtime-catalog/catalog.json",
+    "workload_config": "/workspaces/nums-inputs/runtime-run.json",
+    "workload_preparation_receipt": "results/link-nums-runtime-repair/runtime-components/workload-recipe.json"
   }
 }
