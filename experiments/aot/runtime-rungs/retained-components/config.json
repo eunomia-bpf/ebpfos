@@ -18,7 +18,7 @@
   "catalog_memory_repair": {
     "raw": "results/link-nums-runtime-repair/catalog-memory",
     "incident": "spark-manage47f76637",
-    "scope": "Focused streaming producer host/KVM and complete fixture JSON equality pass; full catalog/runtime pending. Same agent repairs and measures.",
+    "scope": "Full catalog passes after streaming repair; host/KVM and complete fixture equality pass. Full runtime/live still pending. Same agent repairs and measures.",
     "streaming_raw": "results/link-nums-runtime-repair/catalog-stream"
   }
 }
