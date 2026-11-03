@@ -88,6 +88,9 @@
     "runtime": "runtime/link/image_source.py:compile_components(resume=True)",
     "completion": "component-*/result.json, atomically published after compiler results and object retention",
     "recipe": "/workspaces/nums-inputs/runtime-components.json",
-    "scope": "Explicit continuation of unchanged inputs and compiler recipe; missing objects are rebuilt. Lost predecessor has no terminal receipt. Full runtime publication/parity/restoration remain pending."
+    "scope": "Explicit continuation of unchanged inputs and compiler recipe; missing objects are rebuilt. Lost predecessor has no terminal receipt. Full runtime publication/parity/restoration remain pending.",
+    "later_interruption": "results/link-runtime-takeover-20261103/resume/interrupted-retry-20261103T2242/interruption.json",
+    "scratch_limit_gb": 15,
+    "scratch_cleanup": "Existing per-component and TemporaryDirectory cleanup on job exit; preserve all other lanes' scratch"
   }
 }
