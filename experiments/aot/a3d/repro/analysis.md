@@ -241,10 +241,27 @@ After packaging and binding, the new path retires only rebuildable
 function. Main source modules, lowered units, final BPF products, compiler
 receipts and actual guest outputs remain. This avoids a duplicate corpus.
 
-No A or B has run in this fresh cohort yet. The next complete invocation is
-waiting for the operator's 12 GiB available-memory boundary; `free -g` showed 8 GiB at 2026-11-03 09:38:41 UTC. Later observations are retained in
-`launch-memory.log`. The earlier brief pause of attempt 003 is recorded in
-`memory-wait.json`. Resource waits establish no compiler/verifier verdict.
+Attempt 004 passed native capture and the compiler/tool inventory, then
+failed before function compilation: module entry `-m tools.compiler` could not
+import `componentizer`. Its 0.048673 s exit is retained in
+`compile-previous-000/compile-status.json`. Commit `9089f11912` uses the existing
+script entry `tools/compiler.py` and string arguments. The focused orchestration
+regression and the real script's help invocation pass; their evidence remains in
+`unit-script-entry.log` and `compiler-entry-help.log`.
+
+Attempt 005 is the same complete public command without `--resume`. Native
+capture passed in 816.094067 s, the current compiler tools built, and the three
+source inventories contain 21,274 definitions. Full Source is active; at
+2026-11-03T11:46:37.841695Z its partial log has 360 completed records, all at
+`compiled`. These are partial compiler outputs, not a whole-source, A or B
+verdict. No complete A or B has run in this cohort yet.
+
+Memory waits are retained in `launch-memory.log`, `memory-wait.json`,
+`memory-wait-004.json` and `memory-wait-005.json`. When memory was low during
+untimed subprocess waits, only the outer controller was paused; active native
+or Source children kept running. Attempt 005's controller resumed after its
+actual command observed 19 GiB available. Resource waits establish no
+compiler/verifier verdict.
 
 ## Differences already established
 
@@ -277,3 +294,15 @@ Commit `55bf013458` accidentally captured another lane's optional
 `work/fragments` API and test. Forward correction `59c731ccd6` removes only
 those foreign hunks from the committed snapshot while preserving their exact
 working-tree bytes for their owner. SDK and retirement fixes remain committed.
+
+Fifth-attempt stage provenance is retained separately from the earlier draft
+audit: `source-start-1793702704006466605`,
+`source-native-built-1793703577102548426` and
+`source-tools-built-1793703792348744745` under `results/repro-rung1`.
+Their repository commits are respectively `bcb00cf49060c52a0fd11ed611f3655eb01b125c`,
+`e8a95a9e9f4204eb720dc83e2611290af86bcddd` and
+`560ae9bb588ccb7aeeb87ca9e91847e96483a918`; kernel commit remains
+`4ec1d9d8fb618a6249daa8e417b355b8e5fe0be3`. The captured kernel drafts are
+`arch/x86/net/bpf_jit_comp.c`, `kernel/ebpfos/function_native.h` and
+`kernel/ebpfos/operations.c`. Capturing a draft establishes observation; the
+dependency/consumption audit must distinguish it from actual use.

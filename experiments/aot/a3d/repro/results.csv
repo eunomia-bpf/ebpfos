@@ -3,12 +3,17 @@ attempt,stage,status,returncode,raw_under_results_repro_rung1,scope
 001,compiler-bootstrap,failed,1,compiler-previous-000/build/bpf-codegen.gz,curl28; no function verdict
 002,native,passed,0,native-previous-001/native-status.json,491.216008 seconds; not A
 002,compiler-context,pipeline_bug,,attempt-002.log,missing Cache.context before tool compilation
-003,native,passed,0,native-status.json,772.816972 seconds; not A
-003,compiler-toolkit,passed,0,compiler/build/bpf-codegen.gz,full backend/tool build; not body-load proof
+003,native,passed,0,native-previous-002/native-status.json,772.816972 seconds; not A
+003,compiler-toolkit,passed,0,compiler-previous-002/build/bpf-codegen.gz,full backend/tool build; not body-load proof
 003,aot-tool-build,failed,1,attempt-003.log,missing native SDK header
 fix,aot-tool-build,passed,0,aot-tool-build.log,three existing tools compile
 fix,host-rung,passed,0,unit-host.log,8 checks; --noconftest; global setup failure retained
 fix,download-recovery,passed,0,download-recovery/checks.json,5 controls and actual pinned-file fetch
-latest,launch,waiting,,launch-memory.log,await >=12 GiB before next complete invocation
-latest,A,pending,,,full source and complete load/export not run
-latest,B,pending,,,fresh AOT/native comparison not run
+004,native,passed,0,native-previous-003/native-status.json,1275.761741 seconds; not A
+004,compiler-entry,failed,1,compile-previous-000/compile-status.json,module invocation failed import before function compilation; fixed by9089f11912
+fix,compiler-entry,passed,0,unit-script-entry.log,script entry and string argv regression; real --help also passed
+005,native,passed,0,native-status.json,816.094067 seconds; not A
+005,compiler-toolkit,passed,0,compiler/build/bpf-codegen.gz,own current source tools; not body-load proof
+005,source,running,,compile-command.json,2026-11-03T11:46:37.841695Z:360 completed rows; no whole-source verdict
+005,A,pending,,,requires complete source and packaging before load/export
+005,B,pending,,,requires fresh A manifest and production link before guest comparison
