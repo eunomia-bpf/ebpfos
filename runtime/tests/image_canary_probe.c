@@ -303,8 +303,11 @@ static void uc1_worker(struct uc1_state *state, const char *operation,
     failed = pwrite(file, buffer, bytes, 0) != (ssize_t)bytes;
    } else if (!strcmp(operation, "stat")) {
     struct stat value;
-    failed = syscall(SYS_newfstatat, AT_FDCWD, "/lower/data/uc1work", &value, 0) ||
-             value.st_ino != state->inode || value.st_dev != state->device;
+    if(command>=100)
+     failed=syscall(SYS_newfstatat,AT_FDCWD,"/lower/data/uc1link",&value,AT_SYMLINK_NOFOLLOW) || !S_ISLNK(value.st_mode);
+    else
+     failed = syscall(SYS_newfstatat, AT_FDCWD, "/lower/data/uc1work", &value, 0) ||
+              value.st_ino != state->inode || value.st_dev != state->device;
    } else if (!strcmp(operation, "sync")) {
     failed = command >= 100 ? fsync(overlay) : fdatasync(overlay);
    } else if (!strcmp(operation, "rpc")) {
@@ -413,6 +416,7 @@ static int uc1(const char *operation, int active)
   uc1_wait(&state[i].done,100);need(!atomic_load(&state[i].error),"restored changed assumptions and transferred handle");
   atomic_store(&state[i].command,-1);close(transfers[i]);
  }
+ if(!strcmp(operation,"stat")) fputs("UC1_STAT_RESTORE nofollow=1 both_workers=1 PASS\n",stderr);
  for(int i=0;i<2;++i) {
   int status;need(waitpid(workers[i],&status,0)==workers[i] && WIFEXITED(status) && !WEXITSTATUS(status),"worker cleanup");
   need(!kill(servers[i],SIGTERM),"stop echo server");need(waitpid(servers[i],&status,0)==servers[i],"server cleanup");

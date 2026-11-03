@@ -1,0 +1,6 @@
+operation,specialized_compile_seconds,publish_ms,detach_ms,median_paired_saving_ns,break_even_uses_lower_bound,measured_selected_operations,scope
+read,17.660534801892936,276.321264,0.891411,-10.362200000000001,,980000,partial preparation cost; cold extraction and packaging not included; point savings not a causal guarantee
+write,20.460927185602486,332.652129,0.878521,-3.612099999999998,,980000,partial preparation cost; cold extraction and packaging not included; point savings not a causal guarantee
+rpc,29.257560801692307,312.954797,2.411928,2182.1227999999974,13552367,980000,partial preparation cost; cold extraction and packaging not included; point savings not a causal guarantee
+stat,20.557910301722586,68.945481,1.043495,7.588250000000016,2718400063,980000,partial preparation cost; cold extraction and packaging not included; point savings not a causal guarantee
+sync,15.484581605531275,233.376608,0.982093,1.3320499999999953,11800563273,980000,partial preparation cost; cold extraction and packaging not included; point savings not a causal guarantee

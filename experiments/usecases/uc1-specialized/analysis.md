@@ -1,68 +1,146 @@
-# UC1: source-generated specializations on the per-scope AOT image
+# UC1: automatic Linux-source specialization over shared objects
 
-Status: source generation, scoped preflight and AOTDEMO regression complete; paired image measurements still running. No completed performance conclusion is asserted here.
+## Question and outcome
 
-## Question
+Can unmodified ordinary Linux implementation bodies be specialized automatically under stable assumptions, admitted statically, bound per process over shared objects without added ordinary-call dispatch, and improve repeated operations?
 
-Can unchanged ordinary Linux implementation bodies be specialized automatically under stated stable arguments, admitted statically, bound per process over shared objects, and improve CPU-bound repeated operations without adding a choice/guard to ordinary calls?
+**The full claim is not established.** The existing compiler now generates five real Linux-body specializations automatically; scoped execution and controlled restoration pass in KVM. Every source-generated generic or specialized BPF body in this experiment requires the **trusted** tier after normal verifier rejection. The pristine-stock comparison shows no consistent end-to-end performance improvement. In particular, specialized metadata operations are slower than stock in every pair. This is a boundary result for these constructors, assumptions and host, not a claim that specialization can never help.
 
-This tests the remaining distinction in [the use-case analysis](../analysis.md). Synthesis and Synthetix already specialize file/process operations; Morpheus specializes packet programs. Specialization itself, cgroup selection, and adding an agent are not new capabilities. The intended difference is automatic source generation plus static admission of ordinary Linux internals and scoped execution over shared objects.
+Synthesis and Synthetix already specialize file/process operations; Morpheus specializes packet programs. [The prior use-case analysis](../analysis.md) credits those counterexamples. Our tested distinction is generation from ordinary Linux implementation source plus the intended static-admission/scoped-sharing contract. Neither file/process granularity nor adding an agent is new. The static-admission part remains missing here.
 
-## Setup and generation
+## Setup and automatic generation
 
-The experiment starts with the retained AOTDEMO image, not a new whole-kernel build. `/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage` already runs original `ovl_fsync` as AOT eBPF and has working scope rules, per-view mappings and retained handles. Its matched native control is `native.bzImage`. The recorded support-kernel revision is `69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0`; the original report records its contemporary source overlay. This native control has the eBPFOS support patches and is not a pristine stock upstream kernel. All four source files containing the five selected implementations compare unchanged between that recorded revision and Linux `v7.1.8`: `fs/read_write.c`, `fs/stat.c`, `fs/overlayfs/file.c`, and `net/unix/af_unix.c`.
+Start image: `/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage`, with matching `component-aot-fixed.vmlinux`. It already executes original `ovl_fsync` as AOT eBPF and has working binding rules, per-view mappings and retained handles. The historical AOTDEMO record identifies support-kernel commit `69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0` and its contemporary source overlay. It is not a clean build of today's shared checkout. The four source files containing all five selected bodies compare unchanged between that recorded commit and Linux `v7.1.8`: `fs/read_write.c`, `fs/stat.c`, `net/unix/af_unix.c`, `fs/overlayfs/file.c`.
 
-The existing source extractor selects all five bodies from retained `native-opt.bc`. The existing `version_object.cpp` LLVM transformation substitutes the stated scalar argument uses without changing the entry ABI. Ordinary LLVM optimization folds the result; the shared source compiler, AOT packager, BPF backend and `image-link` perform the rest. No kernel C replacement is handwritten. The transformation adds no guard, dispatch, call, lock removal or user-copy shortcut. This producer property plus the existing mapping mechanism does not establish zero whole-call overhead.
+The existing extractor selects these original functions from retained `native-opt.bc`. The existing `version_object.cpp` now substitutes explicitly stated scalar argument uses in the source LLVM body, retaining the entry ABI. Ordinary LLVM optimization and the shared source compiler, AOT packager, BPF backend and `image-link` generate/load the result. No kernel C replacement is handwritten. The producer adds no guard, wrapper, dispatch or call and removes no lock or user-copy fault handling. This source-transformation property and reuse of the existing mapping mechanism do not imply zero whole-operation overhead.
 
-| Workload | Original Linux body | Stable argument promise |
+| Workload | Original Linux function | Stable argument promise |
 |---|---|---|
-| 64-byte hot-cache reads on a retained descriptor | `vfs_read` | count = 64 |
-| 64-byte hot-cache writes on a retained descriptor | `vfs_write` | count = 64 |
-| Fixed-format local Unix stream request/reply | `unix_stream_sendmsg` | send length = 64 |
-| Repeated metadata operations on a stable ext4 mount | `vfs_fstatat` | flags = 0 |
-| Repeated lower-file overlay data sync | `ovl_fsync` | datasync = 1 |
+| Hot-cache reads on a long-lived descriptor | `vfs_read` | count = 64 |
+| Hot-cache writes on a long-lived descriptor | `vfs_write` | count = 64 |
+| Fixed-format local Unix request/reply | `unix_stream_sendmsg` | send length = 64 |
+| Repeated metadata operations on stable ext4 | `vfs_fstatat` | flags = 0 |
+| Lower-file overlay data sync | `ovl_fsync` | datasync = 1 |
 
-The promises cover every same-target call in the selected cgroup, including the version owner's 64-byte hold-pipe calls. Workers initialize descriptors/mappings before selection; the unselected controller moves workers externally and exchanges commands/results through shared atomic memory. No worker reporting I/O enters the timed interval. These are controlled, externally maintained promises, not automatically inferred invariants or static proofs over arbitrary application behavior. Foreign flag/mount/credential mutators are not covered by this experiment.
+These promises cover **every same-target invocation** in the selected controlled process, including its version owner's 64-byte hold-pipe calls. Workers initialize descriptors/mappings before selection; the unselected controller moves them externally into cgroups and exchanges commands/results through shared atomic memory. There is no worker reporting I/O in the selected timed interval. These are externally maintained promises, not statically inferred facts about arbitrary application code. Knowing a descriptor does not freeze flags, credentials or mounts.
 
-Both worker processes retain the same open file and observe the same inode/device and `uc1work` page frame. They alternate timed windows; this is coexistence over shared objects, not simultaneous contending mutations. The original timing CSV PFNs concern `uc1work`; sync uses a separate inherited overlay descriptor; the functional diagnostic independently observes that actual descriptor's equal inode/device/PFN in both workers. The controller detaches the existing rule before asking workers to use 4096-byte operations or `fsync`, changes shared open flags, and transfers the retained descriptor with `SCM_RIGHTS`. This tests controlled restoration at a mutation boundary, not automatic discovery of every relevant mutator.
+Both worker processes retain the same file object and observe equal inode/device and initial `uc1work` page frames. They alternate timed windows; this is coexistence over shared objects, not simultaneous contending mutations. The timing CSV's PFNs refer to `uc1work`, including in sync rows; the separate functional diagnostic observes the actual inherited overlay sync descriptor's own equal inode/device/PFN. PFN observations are finite setup observations, not a proof against every later migration or interleaving.
 
-## Admission and execution preflight
+The controller finishes existing rule detach before changing the call size to 4096 or switching fdatasync to fsync, changes shared open flags and transfers the retained descriptor using SCM_RIGHTS. Correct calls then complete on the restored implementation. A focused additional stat check changes flags from 0 to AT_SYMLINK_NOFOLLOW after detach; both workers again observe the symlink itself, distinguishing restoration from a stale flags=0 body (`results/uc1-specialized/stat-restoration/flags/`). This tests restoration at a known mutation boundary; it does not demonstrate automatic discovery of all foreign mutators or retained selected-handle behavior after transfer.
 
-All five generic and specialized source bodies compile, package and execute in real KVM. Their normal verifier loads all reject with `-13`; the existing loader then uses the **trusted** tier. The normal rejection and trusted logs remain in each transaction receipt. No verified-source specialization claim follows from these results.
+## Pristine stock baseline and measurement protocol
 
-| Specialized body | Normal verifier | Executed tier | Independent selected-body witness |
+The first completed cohort used AOTDEMO's matched support-native image. It remains a separate control below. To satisfy the stock-native comparison, UC1 built unmodified tag `v7.1.8`, commit `25c76bea853d0db65b51fb4697a47cbfd9e35e76`, exported with `git archive`: no clone, worktree, branch or source edits. The retained feature configuration passes stock olddefconfig, dropping unsupported eBPFOS settings. The inherited size optimization is replaced by upstream default `CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y` (O2). Full LTO and the matching feature configuration remain. [stock.config](stock.config), [stock-config.diff](stock-config.diff) and [stock-build.json](stock-build.json) record the actual configuration, tag, Clang/LLD 18.1.3 and build. The required one whole-kernel baseline build took 841.90 seconds; the AOT image was reused.
+
+The primary cohort runs seven fresh stock/AOT boot pairs, rotating boot order. Within AOT boots, plain-image, unchanged generated/loaded and specialized generated/loaded arms rotate order. Across seven boots this puts generic before specialized in five and the reverse in two, so order/preparation history is not fully counterbalanced. Each cell has seven alternating worker trial pairs, each 20,000 complete operations. The same frozen performance executable from `434615cd48` is used throughout; the additional functional executable is separate. The same KVM host exposes AMD EPYC 7R12; guests use four vCPUs, 2048 MiB, host CPU with PCID/LA57 hidden and PTI off. The existing guest module retains TSC before and after every boot. The shared host remains loaded; no CPU pinning, exclusive slot or new scheduler was introduced. Memory waits occur outside measured operations.
+
+Plain AOT contains AOT `ovl_fsync`; the other four workload targets may still be native until loaded. Therefore **generic-loaded versus specialized-loaded on the identical AOT image** is the specialization ablation. Stock comparisons are end-to-end product comparisons, not attribution to constant folding alone. Plain-image slots run in rotated boot history, so earlier view preparation can persist; they do not isolate every mapping-preparation or AOT-only cost. This is not a whole-image AOT or coverage result.
+
+Latency is complete application-operation wall ns/op, including byte checks and, for RPC, server scheduling and reply. It is not isolated function CPU cycles. Primary statistics first take each boot/load's median of seven trials for worker a, then take medians, inclusive-interpolation quartiles and extrema across the seven boot medians. Within-boot windows are not independent image repetitions. Paired ratios are calculated within each cycle before summarizing; dividing marginal medians produces a different statistic. Worker b's unchanged implementation supplies an additional load/variation control.
+
+## Primary stock-cohort results
+
+All planned boots/cells finish with zero launch/workload status, matching byte/identity checks, successful restoration and TSC retained. Raw individual windows are in [results.csv](results.csv); both workers' boot-median IQR/extrema are in [summary.csv](summary.csv).
+
+Values below are median ns/op [boot-median Q1, Q3]. RPC units are one complete request/reply.
+
+| Operation | Stock native O2 | Plain AOT-image | AOT + generic-loaded | AOT + specialized-loaded |
+|---|---:|---:|---:|---:|
+| read | 215.77 [213.58, 255.66] | 228.51 [216.03, 239.32] | 223.65 [217.96, 226.16] | 234.01 [223.43, 241.66] |
+| write | 233.78 [225.64, 263.54] | 251.15 [247.10, 318.24] | 267.68 [258.32, 329.41] | 276.53 [260.69, 281.24] |
+| rpc | 109436.85 [108379.73, 142692.24] | 113116.42 [111321.07, 117275.59] | 109121.40 [108031.03, 121348.11] | 109241.69 [107688.49, 111215.46] |
+| stat | 343.23 [336.54, 356.29] | 400.12 [393.13, 406.53] | 401.56 [389.45, 433.84] | 400.31 [390.92, 402.03] |
+| sync | 85.67 [84.60, 86.72] | 87.66 [87.39, 89.67] | 87.61 [87.18, 96.10] | 86.33 [86.12, 86.94] |
+
+Paired ratios below 1 favor the specialized arm. Full point ratios, quartiles and peer controls are in [comparisons.csv](comparisons.csv).
+
+| Operation | Specialized/generic median [range] | Faster pairs | Specialized/stock median [range] | Faster pairs |
+|---|---:|---:|---:|---:|
+| read | 1.0463 [0.6532, 1.0789] | 2/7 | 1.0308 [0.7804, 1.1438] | 3/7 |
+| write | 1.0144 [0.5821, 1.0885] | 3/7 | 1.1353 [0.9433, 1.3023] | 2/7 |
+| rpc | 0.9800 [0.8596, 1.0577] | 4/7 | 0.9939 [0.7050, 1.0342] | 4/7 |
+| stat | 0.9804 [0.8796, 1.0243] | 5/7 | 1.1421 [1.0416, 1.2173] | 0/7 |
+| sync | 0.9848 [0.7892, 0.9953] | 7/7 | 0.9988 [0.9873, 1.0670] | 4/7 |
+
+Reads and writes show paired median regressions versus the unchanged loaded body. Metadata specialization's roughly 2% point improvement versus generic does not overcome the full path cost: it is 14.2% slower than stock at the paired median, and slower in all seven pairs (range 4.2?21.7% slower). This is the requested observed no-help case. RPC's favorable generic contrast occurs in only four pairs and includes ratios above one; it does not establish stable improvement. The lower-file sync arm is faster than generic in all seven pairs, with a 1.5% median contrast, but is not consistently faster than stock. Its unchanged peer also shifts by about 1.1% at the median, and output alone does not establish the selected equivalent body's engagement. Do not promote that small contrast into a verified optimization claim.
+
+The lower-file sync case was the planned optimization-opportunity negative control: original Linux returns before the datasync-dependent upper-file work. Smaller source/JIT code or a favorable point ratio need not improve whole calls. Mapping/TLB effects, compiler quality, native boundaries, copying and scheduling remain real costs despite adding no producer dispatch.
+
+## Verifier tiers and independent execution/correctness evidence
+
+| Specialized body | Normal verifier | Executed tier | Selected-body diagnostic |
 |---|---|---|---|
-| `vfs_read` | reject | trusted | selected 65-byte diagnostic returns 64; peer returns 65 |
-| `vfs_write` | reject | trusted | selected 65-byte diagnostic returns 64; peer returns 65 |
-| `unix_stream_sendmsg` | reject | trusted | selected 65-byte diagnostic returns 64; peer returns 65 |
-| `vfs_fstatat` | reject | trusted | selected no-follow diagnostic follows the symlink; peer observes the symlink |
-| `ovl_fsync` | reject | trusted | output alone does not distinguish the selected lower-file early return |
+| `vfs_read` | reject -13; native sequence | trusted | selected 65-byte call returns 64; peer returns 65 |
+| `vfs_write` | reject -13; native sequence | trusted | selected 65-byte call returns 64; peer returns 65 |
+| `unix_stream_sendmsg` | reject -13; native sequence | trusted | selected send returns 64; peer returns 65 |
+| `vfs_fstatat` | reject -13; incomplete do_getname memory contract | trusted | selected no-follow diagnostic follows link; peer observes link |
+| `ovl_fsync` | reject -13; native sequence | trusted | publication/restoration pass; output alone is not an engagement witness |
 
-The witness calls deliberately violate the producer's argument promise, use sufficiently large buffers, and occur after all timed windows. They establish dispatch engagement for four bodies and are excluded from correctness/performance samples. Correctness within the promise uses original byte/return/identity checks; the separate functional diagnostic confirms selected writes change bytes to v and the unselected peer reads them before restoring u. The lower-file sync path is an optimization-opportunity negative control: original Linux returns before the datasync-dependent upper-file work. It is not evidence of universal no-benefit behavior.
+Trusted logs additionally name incomplete rw_verify_area, put_pid and ovl_path_type contracts. The loader attempts normal verification and retains its real rejection before privileged trusted execution. The rule program's verification is not verification of these Linux bodies or their whole reachable paths. No tool prefiltered these selected functions before compiler/verifier/JIT decisions.
 
-The existing AOTDEMO function check passes after the hold-protocol change (`1 passed`, raw `results/uc1-specialized/aotdemo-regression.log`). Compiler host controls retain the ABI and shared volatile effects across 2048 differential values; conflicting argument promises diagnose instead of silently retaining a prior value. The final compiler emits byte-identical specialization IR for all five KVM-tested bodies.
+The 65-byte/symlink diagnostics deliberately violate the producer promise after timed windows, use sufficiently large buffers, and are excluded from timing/correctness samples. They distinguish four selected bodies from their unchanged peers, not admission of arbitrary assumptions.
 
-Preflight raw: `results/uc1-specialized/preflight-native/`, `preflight-aot/`, `preflight-matrix/`. Compact extracts: [compilation.csv](compilation.csv), [preflight.csv](preflight.csv). Immediate enumeration can retain program IDs after detach. The separate functional diagnostic retains one at its one-second observation and none at five seconds; observed retirement is by five seconds, not an exact five-second latency. The separate AOTDEMO regression with its existing one-second wait also returns to its original object set.
+The separate `probe-checks` diagnostic uses the same prepared programs with no timed trials. Selected writes actually change the file to v; the unselected peer reads v and restores u. Read/write preserve EFAULT/EBADF, RPC preserves EFAULT/EPIPE, and metadata preserves ENOENT/EFAULT on selected and peer paths at the stable arguments. Actual sync-descriptor inode/device/PFN agree. All generic/specialized cases retain TSC, finish with zero status and no kernel fault markers. [functional.csv](functional.csv) retains extracts; raw is `results/uc1-specialized/functional/checks/`.
 
-## Paired measurement protocol
+Immediate enumeration can retain program IDs after detach. In that diagnostic one remains at the one-second observation and none at five seconds. This is observed retirement by five seconds, not an exact five-second latency or proof for arbitrary in-flight work; [retirement.csv](retirement.csv). The existing AOTDEMO function check also passes after the shared hold-protocol change (`1 passed`, `results/uc1-specialized/aotdemo-regression.log`); its old return-EAGAIN canary is a regression control, not the automatically generated result.
 
-Same KVM host and application binary across arms; four vCPUs, 2048 MiB, host CPU with PCID/LA57 hidden, PTI off. The existing guest module checks TSC before/after. Seven native/AOT image pairs rotate boot order. AOT boots rotate plain-AOT, unchanged generated/loaded, and specialized generated/loaded order for every workload. Each cell retains seven alternating worker trial pairs of 20,000 complete operations. Report boot medians and spread across independent boot/load groups; within-boot trials are not independent image repetitions.
+Host compiler controls check 2048 differential scalar values, retained entry ABI/shared volatile effects, folded argument branches, and malformed/conflicting promise diagnostics. The final producer emits byte-identical assumption IR for all five KVM-tested specializations. [compilation.csv](compilation.csv) and [preflight.csv](preflight.csv) retain compilation and initial load evidence.
 
-The matched native support kernel is the native baseline. Plain AOT contains AOT `ovl_fsync`, while the other targets may remain native; therefore generic-loaded versus specialized-loaded is the necessary specialization ablation. Timings are full application operation wall ns/op, including the application's byte checks and RPC scheduling. They are not pure function CPU cycles. The host remains shared and loaded. KVM waits for the repository's existing available-memory requirement rather than interrupting other work; waits are outside workload timing.
+## Preparation, invalidation and amortization
 
-No cheap native PGO/BOLT control is available: `perf` and LLVM BOLT are absent from PATH, the retained native ELF has no relocation sections, and profile-use kernel preparation would require an additional kernel build. Superiority over optimized pristine native Linux is untested. Recorded source-compilation intervals and publish/detach intervals are preparation components; unmeasured cold extraction/packaging work must not be assigned zero cost.
+These are observed source-compilation walls and median control intervals. Publish includes verification/JIT/load/publication/owner readiness; detach includes owner exit and existing restoration. They are not bare mapping-update latency. Cold shared extraction, packaging and other unmeasured work are omitted, so these are partial preparation costs, never a complete zero-overhead cost model.
 
-## Results, limits and conclusion
+| Operation | Compile s | Publish ms | Detach ms | Median paired saving ns/op | Optimistic break-even uses lower bound |
+|---|---:|---:|---:|---:|---:|
+| read | 17.661 | 276.321 | 0.891 | -10.362 | no positive saving |
+| write | 20.461 | 332.652 | 0.879 | -3.612 | no positive saving |
+| rpc | 29.258 | 312.955 | 2.412 | 2182.123 | 13552367 |
+| stat | 20.558 | 68.945 | 1.043 | 7.588 | 2718400063 |
+| sync | 15.485 | 233.377 | 0.982 | 1.332 | 11800563273 |
 
-The complete paired result table and fresh result review are pending. The separate selected-write/shared-sync/error diagnostic and settled-retirement observations are complete. The current result establishes trusted-tier automatic source specialization and finite scoped/restoration controls for the tested bodies. It does not establish verified static admission, static proof of the producer promises, unrestricted assumption invalidation, whole-image coverage, pristine-stock/PGO/BOLT superiority, or zero whole-operation overhead.
+[costs.csv](costs.csv) calculates `(observed compile + median publish + median detach) / median paired saving`, only when that saving is positive. This is an optimistic point-estimate bound, not a demonstrated causal gain or full cold-start accounting. Each specialized arm executes 980,000 timed selected operations; even these optimistic positive bounds exceed that reuse. No measured preparation-amortized win is established. The 841.90-second stock baseline build is comparison setup, not charged as specialization preparation. [controls.csv](controls.csv) retains individual intervals.
 
-## Workspace interruption and recovery
+## Interruption and cohort separation
 
-At 2026-11-03 05:10:37 UTC the existing Workspace container was OOMKilled and automatically restarted at 05:10:39. UC1 did not restart the Workspace or host. Completed paired cycles 00, 01 and 02 retain complete exported results. Cycle 03 AOT was interrupted; its unexported timing prefix is excluded and its serial evidence is retained under `results/uc1-specialized/interruption-20261103T051037Z/`. The originating allocation is not established. The shared PVC, main checkout, pushed commits, frozen performance binary, images and prepared programs remain available. Missing labels are resumed with fresh guest staging, without replaying completed cycles. The pre/post-container epochs remain visible; no interrupted prefix becomes a complete sample. Coder SSH agent startup was still underway, so diagnostic access used kubectl-home exec into the same existing owning Workspace, not a new environment.
+At 2026-11-03 05:10:37 UTC the existing Workspace container was OOMKilled and automatically restarted at 05:10:39. UC1 did not restart the Workspace/host or change resource limits. The originating allocation is not established. Completed support pairs 00?02 remain valid exported groups; support 03-aot's unexported prefix is archived and excluded. Missing support labels resumed with fresh guest staging and unchanged inputs. No pair mixes a pre-OOM and post-OOM arm. The shared PVC, main checkout and pushed commits survived; existing Coder SSH recovered after normal startup. Diagnostic fallback used kubectl-home exec into the same owning Workspace. Stale UC1 transports were closed after verifying their remote jobs were gone, without stopping other agents.
 
-## Independent functional checks
+[interruption.json](interruption.json), `results/uc1-specialized/interruption-20261103T051037Z/`, and the support CSV's explicit excluded row retain that event. All pristine-stock pairs run later in a separate fresh cohort and are not pooled with support-native values.
 
-`results/uc1-specialized/functional/checks/` uses the separate `probe-checks` binary with no timed trials. All generic/specialized cases pass real KVM. Selected writes change the shared file to v; the unselected peer reads v and restores u. Read/write preserve EFAULT and EBADF, local RPC preserves EFAULT and EPIPE, and metadata operations preserve ENOENT and EFAULT on both workers. The actual sync descriptor observes the same inode/device/PFN. The diagnostic retains TSC, reports no kernel fault markers, and returns to the original BPF object set by its five-second observation. [functional.csv](functional.csv) and [retirement.csv](retirement.csv) retain the extracts. These checks leave the frozen performance probe from `434615cd48` unchanged and do not add timed instrumentation.
+## Reproduction and retained inputs
+
+Work from main in `/workspaces/repository`. Durable inputs are `/workspaces/uc1-inputs` (about 3 GiB, below 20 GiB); AOT producer inputs remain under `/workspaces/AOTDEMO-inputs` and `/workspaces/IMAGE-inputs/compiler-20261031-lazy`. Raw primary runs are `results/uc1-specialized/paired-stock/`; support runs are `results/uc1-specialized/paired/`. The source images, native optimized source, selected original bitcode, generic/specialized compiler outputs, prepared objects, frozen executables and launch snapshots are retained.
+
+Build the existing producer with Clang/LLVM 18, then generate a variant with `version-object ORIGINAL.bc ASSUMED.bc '' --share-data --constant-argument=FUNCTION:INDEX:VALUE`. The same `compile_source`, `tools.aot.census.prepare` and `tools.aot.prepare_image_inputs.prepare` libraries used by the AOT producer compile/package it against the matching AOT BTF; no second compiler pipeline exists. The original selected IDs are recorded in `/workspaces/uc1-inputs/source/functions-0.tsv`.
+
+A complete individual primary boot can be replayed through the existing guest library with its retained exact launch snapshot:
+
+```python
+from pathlib import Path
+from tools.kvm_guest import guest
+r = Path('/workspaces/uc1-inputs'); a = Path('/workspaces/AOTDEMO-inputs')
+cycle, arm = 0, 'stock'  # choose stock or aot; repeat the recorded rotated pairs
+files = {'probe': r/'probe', 'image-link': a/'image-link', 'lower.img': a/'lower.img'}
+for name in ['vfs_read','vfs_write','unix_stream_sendmsg','vfs_fstatat','ovl_fsync']:
+    for mode in ['generic','specialized']:
+        for p in (r/name/mode/'prepared').iterdir():
+            if p.is_file(): files[f'bundles/{name}/{mode}/{p.name}'] = p
+source_arm = 'native' if arm == 'stock' else 'aot'
+image = r/'stock-build/arch/x86/boot/bzImage' if arm == 'stock' else a/'component-aot-fixed.bzImage'
+guest(r/'replay', Path('results/uc1-specialized/replay'), image, files,
+      (r/f'{cycle:02d}-{source_arm}-launch.sh').read_text(), f'{cycle:02d}-{arm}',
+      memory_mib=2048, timeout_seconds=600, retire_staging=True,
+      extra_qemu_args=('-cpu','host,pcid=off,la57=off'), kernel_args='pti=off')
+```
+
+Use a fresh replay output/staging path. Stock launches use only ordinary Linux interfaces and standard BPF ID enumeration; they never load an eBPFOS-only program/link. Stock image rebuild: immutable `git -C kernel archive v7.1.8`, the recorded effective stock config, and `make O=/workspaces/uc1-inputs/stock-build LLVM=-18 PAHOLE=/workspaces/IMAGE-inputs/pahole -j6 bzImage` from the archived source. The exact source, config and build versions are above.
+
+## Limits and paper decision
+
+No profile proves these producer promises. Arbitrary userspace behavior, foreign flag/mount/credential mutators, all shared-state obligations, every interleaving, retained selected handles after transfer, whole-source equivalence and complete configured-image admission remain unproved. Source generation does not repair the verifier's native-sequence or memory-contract gaps. Trusted execution is not verified admission. No extra ordinary-call guard was added by this producer; zero whole-call cost was not established.
+
+No matching PGO/BOLT baseline or profile was cheaply available: perf/LLVM BOLT are absent from PATH and no existing optimized image was found. Those comparisons remain untested; stock default O2 is actually built and measured. The host is shared, RPC latency includes scheduling, source inputs inherit the retained AOT image's compilation history, and plain-image arms can inherit prior preparation. The paired generic/specialized comparison is a specialization ablation/mechanism control with residual order/preparation confounding, not a fully isolated causal estimate; the reported ranges and peer variation further limit interpretation.
+
+Do not use UC1 as a verified performance headline or claim specialization itself is new. The landed result is automatic source generation, honest trusted-tier execution, scoped coexistence/restoration and a real stock comparison that exposes these boundaries. Next work should address generic native-sequence/argument-contract admission and load-bearing stable assumptions before repeating this same comparison, rather than adding another name for per-file specialization. [Fresh independent result review](result-review.md) finds the run valid and complete, the full hypothesis inconclusive, and the research value supporting a mechanism/workload boundary. It recomputes both cohorts and all primary formulas with no blocking defect.
 
 ## Completed matched-support control cohort
 
@@ -76,6 +154,6 @@ This cohort is complete: seven paired native-support/AOT boots, with the interru
 | stat | 388.80 | 387.79 | 387.69 | 386.93 | 1.0061 [0.9260, 1.0182] | 3/7 |
 | sync | 87.40 | 86.74 | 86.62 | 86.03 | 0.9923 [0.9603, 1.4264] | 5/7 |
 
-Full boot-median IQR/extrema and both workers are in [support-summary.csv](support-summary.csv); all paired ratios and pre/post-OOM strata are in [support-comparisons.csv](support-comparisons.csv). [support-results.csv](support-results.csv) retains each timed window and the excluded interruption row. [support-controls.csv](support-controls.csv) retains actual publish/detach intervals. The shared-host variation prevents interpreting marginal medians or isolated favorable pairs as a robust causal speedup. The stock comparison remains pending.
+Full boot-median IQR/extrema and both workers are in [support-summary.csv](support-summary.csv); all paired ratios and pre/post-OOM strata are in [support-comparisons.csv](support-comparisons.csv). [support-results.csv](support-results.csv) retains each timed window and the excluded interruption row. [support-controls.csv](support-controls.csv) retains actual publish/detach intervals. The shared-host variation prevents interpreting marginal medians or isolated favorable pairs as a robust causal speedup. The pristine-stock comparison is reported separately above.
 
 The normal verifier rejection is a native-instruction sequence for read/write/RPC/sync, and an incomplete native memory contract for do_getname in stat. Trusted logs additionally name incomplete rw_verify_area, put_pid and ovl_path_type contracts. These are compiler/contract boundaries, not scope-selection failures.

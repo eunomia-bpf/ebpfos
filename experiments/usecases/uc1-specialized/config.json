@@ -78,11 +78,19 @@
     "config_base": "/workspaces/AOTDEMO-inputs/kernel.config",
     "optimization": "upstream default CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y",
     "effective_config_diff": "results/uc1-specialized/stock-config.diff",
-    "status": "built; first stock boot all five operations pass; full fresh pairs running",
+    "status": "complete: seven fresh stock/AOT pairs pass",
     "planned_fresh_pairs": 7,
     "commit": "25c76bea853d0db65b51fb4697a47cbfd9e35e76",
     "build_seconds": 841.8978946208954,
     "effective_config": "stock.config",
     "config_diff": "stock-config.diff"
-  }
+  },
+  "primary_raw": "results/uc1-specialized/paired-stock",
+  "primary_results": "results.csv",
+  "status": "complete; independent result review valid and complete",
+  "hypothesis": "full verified-performance claim not established",
+  "source_tiers": "all five specialized Linux bodies trusted after normal verifier rejection",
+  "review": "result-review.md",
+  "tested_hypothesis": "inconclusive for full claim; verified admission and consistent performance benefit not established",
+  "stat_restoration_raw": "results/uc1-specialized/stat-restoration/flags"
 }
