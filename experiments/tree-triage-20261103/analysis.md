@@ -1127,3 +1127,38 @@ row's /var/tmp/tree-review067 scratch is deleted; cleanup.json records the size.
 Other lanes' scratch, prepared inputs and TEST virtualenv remain untouched.
 This row adds zero registered tests; the preceding collection remains290.
 Per coordinator cadence, this commit lands only REVIEW-067 and ends the turn.
+
+
+### REVIEW-065: one Boolean debug representation rule
+
+The approved row still held at HEAD: source scalar storage and native argument
+export each spelled Clang's same seven-operation i1-to-byte conversion and
+eight-bit Boolean witness. Both production headers were clean; TREE changes
+only these two assigned paths. The existing debug_scalar_arguments.h now owns
+the type witness and expression-plus-witness predicate. Its existing argument
+entry keeps the physical i1 requirement and typedef/const handling. Source
+storage keeps its narrower unannotated-typedef walk, independent Boolean type
+requirement for empty/identity expressions, linkage, allocation, fragment and
+annotation checks. No runtime path or supported type policy changes.
+
+The existing scalar_fragment_read_contract check passes before (87.95s) and
+after (24.57s), including real _Bool storage without DWARF locations and wrong
+logical type/expression controls. Its foreign draft is run unchanged and is not
+staged. Both production exporter executables are rebuilt from captured sources;
+real Clang Boolean inputs give two positive and four negative decisions identical
+to baseline. Generated native entry controls pass 402 differential calls. A real
+KVM guest using /workspaces/ptview-inputs/bzImage runs those current exporters
+and native controls, plus the current source-storage encoder on positive, wrong
+type and wrong expression inputs: exporter decisions match host and all three
+BTF outputs match host byte for byte. These are focused compiler and native
+execution controls, not whole-image, live kernel binding, verifier or workload
+measurements. The first guest invocation failed to import tests from an external
+script; PYTHONPATH corrected the invocation before any guest was started.
+
+Independent exact-patch review passes. Production delta is +19/-16, net +3
+lines; no test registration is added, retaining the last verified 290-node
+baseline below 300 (no fresh global collection is claimed). Guest preflight saw
+22 GB available. All own jobs ended and only this row's private scratch was
+removed; cleanup.json retains its byte count. Raw logs, inputs, compiler tool
+paths, invocation scripts and guest receipts are under
+results/tree-triage-20261103/review065/.

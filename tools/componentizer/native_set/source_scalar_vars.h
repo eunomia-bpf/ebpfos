@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "computed_scalar_vars.h"
+#include "debug_scalar_arguments.h"
 #include "encoded_storage_values.h"
 #include "../btf/btf_object_layout.h"
 #include "../idioms/source_initializer_witnesses.h"
@@ -109,23 +110,19 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
             !aliases.insert(meaning).second){meaning=nullptr;break;}
         meaning=alias->getBaseType();
       }
-      auto *boolean=dyn_cast_or_null<DIBasicType>(meaning);
       bool bit=integer && integer->getBitWidth()==1;
-      const uint64_t widening[]={dwarf::DW_OP_LLVM_convert,1,dwarf::DW_ATE_unsigned,
-          dwarf::DW_OP_LLVM_convert,8,dwarf::DW_ATE_unsigned,dwarf::DW_OP_stack_value};
       std::vector<StorageValueOperation> operations;
       for(auto op:description->getExpression()->expr_ops())
         operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
       bool representation=projected || description->getExpression()->getNumElements()==0 ||
           (!global.isDeclaration() && identityScalarStorage(operations,bytes)) ||
-          (bit && description->getExpression()->getElements()==ArrayRef<uint64_t>(widening));
+          (bit && booleanDescription(expression,meaning));
       // Promoted locals retain their concrete linkage spelling. An arbitrary
       // TU-local definition cannot identify a same-named whole-image object.
       if((global.isDeclaration() && (variable->isLocalToUnit() || name!=global.getName())) ||
           (!global.isDeclaration() && (!variable->isDefinition() || name!=global.getName() ||
             (variable->isLocalToUnit() && variable->getLinkageName().empty()))) ||
-          !representation || (bit && (!boolean || boolean->getEncoding()!=dwarf::DW_ATE_boolean ||
-            boolean->getSizeInBits()!=8)) || !variable->getAnnotations().empty()) {
+          !representation || (bit && !booleanType(meaning)) || !variable->getAnnotations().empty()) {
         declarations.clear();break;
       }
       declarations.push_back(projected?projected:variable->getType());
