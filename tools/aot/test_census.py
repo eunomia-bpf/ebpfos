@@ -510,3 +510,41 @@ def test_empty_result_retires_previous_table_chunks(tmp_path, fieldnames):
     assert read_tiers(path) == []
     if fieldnames:
         assert path.read_text() == 'id,status\n'
+
+
+def test_default_census_closes_transitive_private_providers(tmp_path):
+    census = tmp_path/'census'
+    definitions = {
+        'root': 'extern long middle(long); long root(long x) { return middle(x)+7; }',
+        'middle': 'extern long leaf(long); long middle(long x) { return leaf(x)+13; }',
+        'leaf': 'long leaf(long x) { return x*3; }',
+    }
+    rows, objects = [], []
+    for index, (name, body) in enumerate(definitions.items()):
+        source = tmp_path/(name+'.c')
+        source.write_text(body)
+        native_unit = tmp_path/(name+'.o')
+        subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c',
+                        source, '-o', native_unit], check=True)
+        objects.append(native_unit)
+        unit = census/str(index)
+        unit.mkdir(parents=True)
+        bitcode = unit/'lowered.bc'
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', source, '-o', bitcode], check=True)
+        text = subprocess.check_output(['llvm-dis-18', bitcode, '-o', '-'], text=True)
+        text = re.sub(r'\b(call|declare|define)([^\n]*?)(i64 @(?:middle|leaf)\()',
+                      r'\1\2fastcc \3', text)
+        ir = unit/'source.ll'; ir.write_text(text)
+        subprocess.run(['llvm-as-18', ir, '-o', bitcode], check=True)
+        rows.append(dict(id=str(index), function=name, stage='compiled'))
+    native = tmp_path/'native.o'
+    subprocess.run(['ld.lld-18', '-r', *objects, '-o', native], check=True)
+    (census/'compilation.json').write_text(json.dumps(rows))
+    output = tmp_path/'prepared'
+    prepare(census, native, output, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=2)
+    root = subprocess.check_output(['llvm-dis-18', output/'0/load.bc', '-o', '-'], text=True)
+    for name in definitions:
+        assert any(line.startswith('define ') and '@'+name+'(' in line for line in root.splitlines())
+    assert set(json.loads((output/'providers.json').read_text())) == set(definitions)
+    assert set((output/'native-symbols.txt').read_text().splitlines()) == set(definitions)

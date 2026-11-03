@@ -57,7 +57,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                                      for section in functions.get(row['function'], [])))]
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
 
-    def package(row):
+    def package(row, standalone=False):
         index, name = row['id'], row['function']
         folder = output/str(index)
         folder.mkdir(exist_ok=True)
@@ -125,6 +125,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         except PipelineBug as error:
             record.update(status='package_failed', error=str(error))
             return record, None
+        if standalone:
+            record['status'] = 'prepared'
+            return record, None
         # Binding must retain the refreshed compiler body on its next pass.
         (folder/'compiled.o').unlink(missing_ok=True)
         try:
@@ -141,6 +144,20 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
+        if providers is None:
+            # Every provider needs its restored native ABI before another body
+            # imports it. Complete that existing packaging step for the corpus
+            # first, then close transitive imports before emitting BPF.
+            standalone = [record for record, _ in pool.map(
+                lambda row: package(row, standalone=True), selected)]
+            if any(record['status'] != 'prepared' for record in standalone):
+                write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
+                raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
+            providers = output/'providers.json'
+            providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
+                                             for row in selected}, indent=2)+'\n')
+            native_symbols = output/'native-symbols.txt'
+            native_symbols.write_text('\n'.join(sorted(functions))+'\n')
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], [])))}
