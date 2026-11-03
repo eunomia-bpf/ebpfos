@@ -455,3 +455,14 @@ paths and preserves the terminal B1 receipt. Canonical B output/work
 paths are now available for a fresh run after full A completes.
 No B retry or rung4/5 build starts while full A runs. This followup
 reclaims0 bytes; the earlier434663424-byte retirement is not recounted.
+
+The next matched-engine followup waits1800seconds from17:44:04 to
+18:14:04UTC. The original deadline is retained across a user continuation.
+Owner2013850 remains active; batch000 through batch006 complete and
+no source-extern pipeline error is observed in their completed stderr.
+The final manifest/refreshed A receipt remain absent; B is not retried.
+A-matched-jit-followup-20261103T1743-progress.json retains actual
+guest/finishing times and resource state. Original A0 and B47 failure
+retention remain intact. Shared-main IMAGE history still has no later
+rung4 start; recheck fetched history/ownership after rung3 acceptance.
+No further build starts and no artifact is retired; reclaimed bytes0.
