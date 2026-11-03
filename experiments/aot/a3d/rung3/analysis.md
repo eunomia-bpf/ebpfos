@@ -78,3 +78,19 @@ The full composition check waits the entire requested1800seconds (2026-11-03 06:
 The active build reaches50,054,090,752bytes (about46.6GiB), above the approximate40GB target. Its Source IR and in-place provider modules/objects are active inputs, so they are preserved; the Workspace PVC still has62,160,252,928bytes available at the observation. After composition ends, retire/compress superseded regenerable intermediates before proceeding to binding/export, retaining all current consumers and small evidence. No second whole-kernel job or new runtime limit is introduced.
 
 The next requested check also waits the full1800seconds (2026-11-03 06:50:53-07:20:53UTC), with composition280048 still active and no terminal receipt. New census-unit/codegen workers at07:09:52 confirm continued processing, with26GiB available RAM and50,623,565,824bytes available on the PVC. full-composition-followup-check.json and full-composition-progress-20261103T0709.json preserve these observations. Existing binding code consumes load.bc and compiler objects, so completed Source IR can be compressed after composition ends while retaining the next consumer inputs. No second whole-kernel job starts, active IR is preserved, and A/B remain pending.
+
+Full provider composition finishes with exit0 in4723.517707s, observed
+2026-11-03 07:33:58UTC by the existing blocking check. Its complete entries,
+preparation CSV and export plan are published. This is host composition,
+not a KVM load or AOT boot verdict. The original controller and census have
+ended. Raw compile-03-filesystems/1-status.json and
+full-composition-current-check.json retain the result.
+
+The completed build occupies about65GiB. The Source lowered IR and its
+prepared source.bc hard links account for about13.3GB; prepared load.bc
+and program.o remain live binding inputs. Archive the completed Source IR
+with ordinary tar/gzip, retain its restore recipe and small evidence, and
+remove both plain hard links only after the archive is readable. This
+temporarily exceeds the approximate40GB build target; binding still needs
+the retained load.bc/objects. Further retirement follows the consumer
+stages rather than deleting their active inputs.
