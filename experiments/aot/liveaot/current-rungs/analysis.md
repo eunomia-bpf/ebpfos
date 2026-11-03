@@ -389,3 +389,21 @@ not a new source cohort or M4 total. Raw results are under
 `results/live-scope/current-rungs/placement-plan-control`. The corrected full
 Native2 intake is still owned by Entry and will use this same runner after its
 whole producer transaction is complete.
+
+
+## Superseded Native8 capture retired under disk pressure
+
+The completed Native8 scoped-network capture was superseded by the active
+recorded network capture in the same existing Kbuild. Its oracle and feature
+evidence were already pushed in 5a375cacbf103cf1aa816470b32729d51bf35ba7.
+After verifying no live process argument or file descriptor referenced the old
+capture, the lane removed `/workspaces/LIVEAOT-inputs/scoped-rung2`, reclaiming
+648,032,256 allocated PVC bytes. Its completed observer SDK, oracle scratch and
+feature-parser replay scratch reclaimed another 704,512 allocated node bytes.
+
+The active `scoped-rung2-recorded` capture, Source7 frozen inputs, corrected
+Native2 intake and current full-transaction dependencies were preserved. The
+existing config names the actual active successor explicitly as unqualified.
+Raw path and allocated-byte receipts are `cleanup-native8-result.json` and
+`cleanup-native8-node-result.json` under the existing raw run. This cleanup
+changes no compiler or runtime behavior and establishes no M4 coverage.
