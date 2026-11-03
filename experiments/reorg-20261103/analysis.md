@@ -351,3 +351,24 @@ compiler binary products were retired while native inputs and all receipts
 remain. AOTDEMO compiler originals were retired while lowered IR remains.
 Collection passed: 230/519 collected, 289 deselected. The 100 GB target
 remains unmet at this checkpoint; currently referenced inputs are retained.
+
+### Rung4 preparation distinguished from acceptance
+
+The organization recheck asked whether the short current-work index still
+matched the committed rung recipes and live commands. IMAGE commit
+`213b544594` updates rung4 to retained Native37 Source compilation and a
+matching export engine; its Source process is active. The live rung table's
+18:14 UTC rung3 entry predates that 18:39 UTC preparation commit. README and
+the short implementation index now record both, with no completed rung4 A/B
+claim. The old rung4 analysis remains a native-input control, not a new result.
+
+| Check | Outcome |
+|---|---|
+| Rung4 current work | Source compilation/export-engine preparation active; A/B pending |
+| Rung3 acceptance | Original A retained; current-JIT refresh and repaired B remain open |
+| Remaining file grouping | 19 moved, 2 root entry points, 12 deferred by foreign source/caller/inventory edits |
+
+This change records current work without starting a build or modifying another
+lane's recipe, result report or rung table. No running path was moved and no
+execution acceptance is inferred from a command or configuration. Collection
+validation is recorded in validation.csv.

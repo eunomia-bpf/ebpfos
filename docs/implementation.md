@@ -23,7 +23,7 @@ composition completion alone passes neither check.
 | 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
 | 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
 | 3 filesystems | **Retained pass; current-JIT refresh active** | **Failed; repair in progress** | AOT47 boot failure traces to a singleton recursive call misbound by the old JIT. Current-JIT full export is running on the same Native36 source/programs/oracle; its focused self-call control passes, full manifest and B remain pending (live table 15:40 UTC). The [input control](../experiments/aot/a3d/rung3/analysis.md) retains the earlier native-only result |
-| 4 isolation | **Pending** | **Pending** | No completed priority-sequence A/B result |
+| 4 isolation | **Pending; Source preparation active** | **Pending** | IMAGE has started retained Native37 full-source compilation and matching export-engine preparation; [current config](../experiments/aot/a3d/rung4/config.json), committed in `213b544594`. No complete A/B receipt |
 | 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
 
@@ -35,7 +35,7 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | IMAGE/TEST route; rung3 current-JIT full export active, original A retained and B under repair | Complete refreshed A and B, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
+| A3d: configured source ladder | RUNG2 owns rung3 refresh/boot repair; IMAGE prepares rung4 Source and matching export engine | Rung3 refreshed A/B and rung4 complete A/B remain open; later-rung preparation is not acceptance. Share UNITS extraction/cache and keep each matching native oracle |
 | Runtime component publication | Temporary LINK/NUMS ownership; same agent repairs and measures under the explicit operator exception | Runtime-only Source/composition and holder-publication work continues on the matching retained cohort. Earlier native-entry failures remain recorded. Full publication/restoration and same-cohort runtime measurement remain unproved |
 | AOT live replacement | LIVE; repaired full-rung attempt completed with a target-binding failure | Matching Native2/AOT4 boot parity passed; the full entry check loaded its corpus, then `entry_prepare` resolution failed with ENOENT before publication. Full replacement/restoration remain unproved; [current attempt and limits](../experiments/aot/liveaot/current-rungs/analysis.md#whole-repaired-rung-1-load-reaches-target-binding) |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |
@@ -44,6 +44,10 @@ published by the existing measurement path, not estimated from these statuses.
 | M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
 | Fresh-source reproduction | REPRO; queued-input durability repair and focused checks | Latest Source attempt ended on a missing queued scratch input, with no complete Source manifest or A/B result. Retain ready inputs before queue submission, then complete its own matching A/B receipts; [attempt and limits](../experiments/aot/a3d/repro/analysis.md#sixth-invocation-failed-on-queued-scratch-lifetime) |
 | Central validation | TEST route; cluster TEST is limited until 2026-11-04 | Own the serialized shared host/lit run and per-rung A/B checks. Other smoke work and host-test deletion remain paused under the current priority |
+
+The live table still records the rung3 state at 18:14 UTC. The newer committed
+rung4 config at 18:39 UTC and its active Source command establish preparation
+only; the earlier rung4 report remains a native-input control.
 
 Job PIDs, partial batch failures and source/profile handovers belong in the
 live rung table and raw status receipts, rather than accumulating in this

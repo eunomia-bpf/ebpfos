@@ -21,7 +21,8 @@ As of 2026-11-03, the configuration ladder has these results:
 | Minimal | Pass | Pass: Native49/AOT51; BusyBox, virtio block and console |
 | Networking | Pass | Pass: Native42/AOT45; preceding workloads plus networking |
 | Filesystems | Original export passes; complete current-JIT export refresh running | AOT47 failed with a misbound recursive call; boot comparison awaits the refreshed manifest |
-| Isolation, BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
+| Isolation | Native37 full-source compilation and matching export-engine preparation running; A pending | Pending |
+| BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
 
 See the [minimal](experiments/aot/a3d/rung1/analysis.md) and
 [network](experiments/aot/a3d/rung2/analysis.md) reports for exact inputs and
@@ -34,7 +35,9 @@ The [results index](docs/results-index.md) identifies each report's scope;
 [implementation status](docs/implementation.md) tracks the remaining work.
 The live A/B rung table is
 `/workspaces/.agent-state/full-test/functions.md` in the owning Workspace.
-Historical prepared-image demonstrations are not substitutes for this ladder.
+Rung4 preparation is recorded in its [current configuration](experiments/aot/a3d/rung4/config.json);
+it does not establish A or B acceptance. Historical prepared-image demonstrations
+are not substitutes for this ladder.
 
 ## Build and test
 
