@@ -78,3 +78,7 @@ with tarfile.open(p/'tree.tar','w') as out:
         entry=tarfile.TarInfo(f'f-{i:03d}'); entry.size=65536; entry.mode=0o644
         out.addfile(entry,io.BytesIO(data[i*65536:(i+1)*65536]))
 ```
+
+The OpenSSL/Git/bzip2 extension is in extended-config.json, extended-results.csv and extended-comparison.csv. Replay with the same concrete staged-files command above, selecting extended-config.json and fresh paths. The fixed cipher reference is generated with the exact OpenSSL enc command from that config on the host; modified.expected replaces status=500 with status=503 in the frozen corpus. extended-setup.json records executable/library source versions, and its files map points to the snapshotted bytes. No package installation or new repository is involved. Git expected rc=1 is retained in raw git-diff.returncodes; the case returns zero only after the count/output oracle succeeds.
+
+Set-level host observation uses the existing on_serial hook and reads /proc/<QEMU descendant>/task/<tid>/schedstat runtime_ns with host monotonic timestamps at PERF_SET_BEGIN/END. JSON preserves original observations; CSV joins only common tids. It does not enable host scheduler stats or infer runnable delay. Missing initial end markers, actual callback gaps and thread churn remain explicit. Primary performance replay does not require this optional observer and includes the same corpus/application commands.

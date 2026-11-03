@@ -1,0 +1,122 @@
+{
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 5,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "files": {
+    "corpus.txt": "/workspaces/perf-inputs/2026-11-02-rung1/applications/corpus.txt",
+    "modified.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/modified.expected",
+    "openssl": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/openssl",
+    "lib/x86_64-linux-gnu/libssl.so.3": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libssl.so.3",
+    "lib/x86_64-linux-gnu/libcrypto.so.3": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libcrypto.so.3",
+    "lib/x86_64-linux-gnu/libc.so.6": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib64/ld-linux-x86-64.so.2",
+    "git": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/git",
+    "lib/x86_64-linux-gnu/libpcre2-8.so.0": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "lib/x86_64-linux-gnu/libz.so.1": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libz.so.1",
+    "cipher.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/cipher.expected"
+  },
+  "setup": [],
+  "workloads": [
+    {
+      "name": "busybox-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/busybox-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "virtio-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/virtio-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec 'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "openssl-file-cycle",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/openssl-file-cycle.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 32 ]; do /openssl enc -aes-256-ctr -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 000102030405060708090a0b0c0d0e0f -in /corpus.txt -out /tmp/encrypted; /bin/busybox cmp /cipher.expected /tmp/encrypted; /openssl enc -d -aes-256-ctr -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 000102030405060708090a0b0c0d0e0f -in /tmp/encrypted -out /tmp/decrypted; /bin/busybox cmp /corpus.txt /tmp/decrypted; echo openssl-ok; i=$((i+1)); done"
+      ],
+      "operations": 32,
+      "unit": "application-job"
+    },
+    {
+      "name": "git-no-index-diff",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/git-no-index-diff.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do rc=0; /git diff --no-index --numstat -- /corpus.txt /modified.expected > /tmp/diff.stdout || rc=$?; echo \"$rc\" >> /output/git-diff.returncodes; test \"$rc\" = 1; /bin/busybox awk -F '\\t' 'NR==1 && NF==3 && $1==9376 && $2==9376 {ok=1} END {exit !(ok && NR==1)}' /tmp/diff.stdout; /bin/busybox cat /tmp/diff.stdout; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "application-job"
+    },
+    {
+      "name": "bzip2-roundtrip",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/bzip2-roundtrip.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox bzip2 -c /corpus.txt > /tmp/corpus.bz2; /bin/busybox bunzip2 -c /tmp/corpus.bz2 > /tmp/bunzip.out; /bin/busybox cmp /corpus.txt /tmp/bunzip.out; echo bzip2-ok; i=$((i+1)); done"
+      ],
+      "operations": 4,
+      "unit": "application-job"
+    }
+  ]
+}

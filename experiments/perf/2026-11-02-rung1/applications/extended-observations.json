@@ -1,0 +1,847 @@
+[
+  {
+    "label": "00-native",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141342021897205,
+    "previous_callback_ns": 8141339019993821,
+    "read_finished_ns": 8141342022996247,
+    "qemu_pid": 1810197,
+    "threads": [
+      {
+        "tid": "1810197",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 97208260
+      },
+      {
+        "tid": "1810201",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 8977260
+      },
+      {
+        "tid": "1810202",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 241710
+      },
+      {
+        "tid": "1810203",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2990530979
+      },
+      {
+        "tid": "1810204",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 550138320
+      },
+      {
+        "tid": "1810205",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 357925260
+      },
+      {
+        "tid": "1810206",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 384697230
+      },
+      {
+        "tid": "1810208",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 167070
+      },
+      {
+        "tid": "1810209",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 24880
+      }
+    ]
+  },
+  {
+    "label": "00-aot",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141382655572714,
+    "previous_callback_ns": 8141375650545889,
+    "read_finished_ns": 8141382656941482,
+    "qemu_pid": 1810716,
+    "threads": [
+      {
+        "tid": "1810716",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 128680820
+      },
+      {
+        "tid": "1810717",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 11990880
+      },
+      {
+        "tid": "1810718",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 423630
+      },
+      {
+        "tid": "1810719",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4600740699
+      },
+      {
+        "tid": "1810720",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2774293460
+      },
+      {
+        "tid": "1810721",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 895668800
+      },
+      {
+        "tid": "1810722",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 857483340
+      },
+      {
+        "tid": "1810723",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1230150
+      },
+      {
+        "tid": "1810724",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 32400
+      }
+    ]
+  },
+  {
+    "label": "01-aot",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141612981467346,
+    "previous_callback_ns": 8141608478925787,
+    "read_finished_ns": 8141612982705226,
+    "qemu_pid": 1822380,
+    "threads": [
+      {
+        "tid": "1822380",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 113359380
+      },
+      {
+        "tid": "1822387",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 9317780
+      },
+      {
+        "tid": "1822388",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 303980
+      },
+      {
+        "tid": "1822389",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4027464950
+      },
+      {
+        "tid": "1822390",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 522791130
+      },
+      {
+        "tid": "1822391",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 615937120
+      },
+      {
+        "tid": "1822392",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 644921399
+      },
+      {
+        "tid": "1822395",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1636690
+      },
+      {
+        "tid": "1822399",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 35240
+      }
+    ]
+  },
+  {
+    "label": "01-aot",
+    "markers": [
+      "PERF_SET_END"
+    ],
+    "observed_ns": 8141633500997800,
+    "previous_callback_ns": 8141612981467346,
+    "read_finished_ns": 8141633502223239,
+    "qemu_pid": 1822380,
+    "threads": [
+      {
+        "tid": "1822380",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 172372540
+      },
+      {
+        "tid": "1822387",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 9317780
+      },
+      {
+        "tid": "1822388",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 303980
+      },
+      {
+        "tid": "1822389",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12704486047
+      },
+      {
+        "tid": "1822390",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 7895399660
+      },
+      {
+        "tid": "1822391",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4873521550
+      },
+      {
+        "tid": "1822392",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2498491159
+      },
+      {
+        "tid": "1822399",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 35240
+      }
+    ]
+  },
+  {
+    "label": "01-native",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141659439186733,
+    "previous_callback_ns": 8141645428463039,
+    "read_finished_ns": 8141659440384791,
+    "qemu_pid": 1823036,
+    "threads": [
+      {
+        "tid": "1823036",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 135094620
+      },
+      {
+        "tid": "1823037",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 10528830
+      },
+      {
+        "tid": "1823038",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 194390
+      },
+      {
+        "tid": "1823039",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2823072599
+      },
+      {
+        "tid": "1823040",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 744459870
+      },
+      {
+        "tid": "1823041",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2319559239
+      },
+      {
+        "tid": "1823042",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 7581635559
+      },
+      {
+        "tid": "1823044",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 39290
+      },
+      {
+        "tid": "1823069",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1420890
+      }
+    ]
+  },
+  {
+    "label": "01-native",
+    "markers": [
+      "PERF_SET_END"
+    ],
+    "observed_ns": 8141677954253671,
+    "previous_callback_ns": 8141659439186733,
+    "read_finished_ns": 8141677955371638,
+    "qemu_pid": 1823036,
+    "threads": [
+      {
+        "tid": "1823036",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 176499250
+      },
+      {
+        "tid": "1823037",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 10528830
+      },
+      {
+        "tid": "1823038",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 194390
+      },
+      {
+        "tid": "1823039",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 11234102229
+      },
+      {
+        "tid": "1823040",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 3651040510
+      },
+      {
+        "tid": "1823041",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4316611419
+      },
+      {
+        "tid": "1823042",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 14315348326
+      },
+      {
+        "tid": "1823044",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 39290
+      }
+    ]
+  },
+  {
+    "label": "02-native",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141686453695638,
+    "previous_callback_ns": 8141681950930842,
+    "read_finished_ns": 8141686455247194,
+    "qemu_pid": 1823185,
+    "threads": [
+      {
+        "tid": "1823185",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 113374140
+      },
+      {
+        "tid": "1823189",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12960910
+      },
+      {
+        "tid": "1823190",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 288300
+      },
+      {
+        "tid": "1823191",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 3317919440
+      },
+      {
+        "tid": "1823192",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 345683360
+      },
+      {
+        "tid": "1823193",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2348552039
+      },
+      {
+        "tid": "1823194",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 417704010
+      },
+      {
+        "tid": "1823195",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 337430
+      },
+      {
+        "tid": "1823196",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 60370
+      }
+    ]
+  },
+  {
+    "label": "02-native",
+    "markers": [
+      "PERF_SET_END"
+    ],
+    "observed_ns": 8141706471348573,
+    "previous_callback_ns": 8141686453695638,
+    "read_finished_ns": 8141706472831327,
+    "qemu_pid": 1823185,
+    "threads": [
+      {
+        "tid": "1823185",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 174705190
+      },
+      {
+        "tid": "1823189",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12960910
+      },
+      {
+        "tid": "1823190",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 288300
+      },
+      {
+        "tid": "1823191",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 9416169710
+      },
+      {
+        "tid": "1823192",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 5670717300
+      },
+      {
+        "tid": "1823193",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4957887288
+      },
+      {
+        "tid": "1823194",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 8517171948
+      },
+      {
+        "tid": "1823196",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 60370
+      },
+      {
+        "tid": "1823869",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12143660
+      }
+    ]
+  },
+  {
+    "label": "02-aot",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141714130421758,
+    "previous_callback_ns": 8141708624153368,
+    "read_finished_ns": 8141714131476412,
+    "qemu_pid": 1823909,
+    "threads": [
+      {
+        "tid": "1823909",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 189626810
+      },
+      {
+        "tid": "1823910",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 17507620
+      },
+      {
+        "tid": "1823911",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 278610
+      },
+      {
+        "tid": "1823912",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4042592979
+      },
+      {
+        "tid": "1823913",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 353555190
+      },
+      {
+        "tid": "1823914",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 880445860
+      },
+      {
+        "tid": "1823915",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1658563880
+      },
+      {
+        "tid": "1823916",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 207530
+      },
+      {
+        "tid": "1823917",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 30060
+      }
+    ]
+  },
+  {
+    "label": "03-aot",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141756518044074,
+    "previous_callback_ns": 8141751318497705,
+    "read_finished_ns": 8141756519301863,
+    "qemu_pid": 1824268,
+    "threads": [
+      {
+        "tid": "1824268",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 130200770
+      },
+      {
+        "tid": "1824269",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 15683240
+      },
+      {
+        "tid": "1824270",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 308330
+      },
+      {
+        "tid": "1824271",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 3419105049
+      },
+      {
+        "tid": "1824272",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 944488640
+      },
+      {
+        "tid": "1824273",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1839384830
+      },
+      {
+        "tid": "1824274",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 598437850
+      },
+      {
+        "tid": "1824275",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 238850
+      },
+      {
+        "tid": "1824276",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 25880
+      }
+    ]
+  },
+  {
+    "label": "03-aot",
+    "markers": [
+      "PERF_SET_END"
+    ],
+    "observed_ns": 8141775032802676,
+    "previous_callback_ns": 8141756518044074,
+    "read_finished_ns": 8141775034773241,
+    "qemu_pid": 1824268,
+    "threads": [
+      {
+        "tid": "1824268",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 177396010
+      },
+      {
+        "tid": "1824269",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 15683240
+      },
+      {
+        "tid": "1824270",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 308330
+      },
+      {
+        "tid": "1824271",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 5874399549
+      },
+      {
+        "tid": "1824272",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4297899379
+      },
+      {
+        "tid": "1824273",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 14847201928
+      },
+      {
+        "tid": "1824274",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2236535730
+      },
+      {
+        "tid": "1824276",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 25880
+      },
+      {
+        "tid": "1824328",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12775410
+      }
+    ]
+  },
+  {
+    "label": "03-native",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141782378868560,
+    "previous_callback_ns": 8141777875619023,
+    "read_finished_ns": 8141782380281083,
+    "qemu_pid": 1824371,
+    "threads": [
+      {
+        "tid": "1824371",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 107101990
+      },
+      {
+        "tid": "1824372",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 11933850
+      },
+      {
+        "tid": "1824374",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 264130
+      },
+      {
+        "tid": "1824375",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2968780450
+      },
+      {
+        "tid": "1824376",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 445858530
+      },
+      {
+        "tid": "1824377",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 311226290
+      },
+      {
+        "tid": "1824378",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2138073870
+      },
+      {
+        "tid": "1824379",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 360980
+      },
+      {
+        "tid": "1824381",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 36790
+      }
+    ]
+  },
+  {
+    "label": "03-native",
+    "markers": [
+      "PERF_SET_END"
+    ],
+    "observed_ns": 8141801892844857,
+    "previous_callback_ns": 8141782378868560,
+    "read_finished_ns": 8141801894274100,
+    "qemu_pid": 1824371,
+    "threads": [
+      {
+        "tid": "1824371",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 166934350
+      },
+      {
+        "tid": "1824372",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 11933850
+      },
+      {
+        "tid": "1824374",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 264130
+      },
+      {
+        "tid": "1824375",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 6664439119
+      },
+      {
+        "tid": "1824376",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 3016067730
+      },
+      {
+        "tid": "1824377",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4943004479
+      },
+      {
+        "tid": "1824378",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 12634837718
+      },
+      {
+        "tid": "1824381",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 36790
+      },
+      {
+        "tid": "1824718",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 9800980
+      }
+    ]
+  },
+  {
+    "label": "04-native",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141809658199221,
+    "previous_callback_ns": 8141804655221901,
+    "read_finished_ns": 8141809659212574,
+    "qemu_pid": 1824999,
+    "threads": [
+      {
+        "tid": "1824999",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 109958440
+      },
+      {
+        "tid": "1825003",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 13766160
+      },
+      {
+        "tid": "1825004",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 314190
+      },
+      {
+        "tid": "1825005",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 2122311450
+      },
+      {
+        "tid": "1825006",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 706390820
+      },
+      {
+        "tid": "1825008",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1559934969
+      },
+      {
+        "tid": "1825009",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 1050513530
+      },
+      {
+        "tid": "1825010",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 141660
+      },
+      {
+        "tid": "1825012",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 25670
+      }
+    ]
+  },
+  {
+    "label": "04-aot",
+    "markers": [
+      "PERF_SET_BEGIN"
+    ],
+    "observed_ns": 8141833319488355,
+    "previous_callback_ns": 8141828816679807,
+    "read_finished_ns": 8141833320506778,
+    "qemu_pid": 1825639,
+    "threads": [
+      {
+        "tid": "1825639",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 109831660
+      },
+      {
+        "tid": "1825642",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 11039490
+      },
+      {
+        "tid": "1825643",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 256880
+      },
+      {
+        "tid": "1825644",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 4201004859
+      },
+      {
+        "tid": "1825645",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 419393920
+      },
+      {
+        "tid": "1825646",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 662798180
+      },
+      {
+        "tid": "1825647",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 521754230
+      },
+      {
+        "tid": "1825649",
+        "comm": "qemu-system-x86",
+        "runtime_ns": 200870
+      },
+      {
+        "tid": "1825651",
+        "comm": "kvm-nx-lpage-re",
+        "runtime_ns": 25530
+      }
+    ]
+  }
+]
