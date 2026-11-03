@@ -96,9 +96,9 @@
     "previous_owner": 1903045,
     "interruption": "/workspaces/repository/results/rung3-filesystems/full-source/source-interruption.json",
     "recovery_owner": "/workspaces/repository/results/rung3-filesystems/full-source/source-recovery-owner.json",
-    "last_blocking_check": "results/rung3-filesystems/full-source/source-recovery-check.json",
-    "last_checked_utc": "2026-11-03T03:36:55.299618+00:00",
-    "verdict_at_check": "pending after requested1800s; actual units extractor active"
+    "last_blocking_check": "results/rung3-filesystems/full-source/source-current-turn-check.json",
+    "last_checked_utc": "2026-11-03T04:48:24.936508+00:00",
+    "verdict_at_check": "pending after full requested1800s; original owner alive; extractor still producing output"
   },
   "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json",
   "aot_image": "/workspaces/rung3-inputs/image/aot.bzImage",

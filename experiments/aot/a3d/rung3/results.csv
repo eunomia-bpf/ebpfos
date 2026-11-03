@@ -10,3 +10,4 @@ Native36 Source interrupted,unknown compiler verdict: PVC ENOSPC; empty final st
 Native36 Source cache recovery,pending after requested1800s blocking check; owner2382450 and units extractor active; no compiler verdict,results/rung3-filesystems/full-source/source-recovery-check.json
 Native36 binding IDs,pass: existing stage2 command; not a load/boot verdict,results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json
 compile-to-load recipe focused unit,pass: existing current-output and resume control,results/rung3-filesystems/full-source/recipe-focused-unit.log
+Native36 Source continuation 2026-11-03 04:48 UTC,pending after full1800s check; original compiler retained; no A/B verdict,results/rung3-filesystems/full-source/source-current-turn-check.json
