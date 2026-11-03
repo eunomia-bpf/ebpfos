@@ -1,0 +1,4 @@
+control,status,seconds
+existing_source_packager_origin_control,passed,25.91
+existing_binding_point_host_controls,2 passed,6.64
+existing_section_metadata_kvm,passed,21.82

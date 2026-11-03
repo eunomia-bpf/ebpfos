@@ -9,6 +9,7 @@
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
 #include "source_imports.h"
+#include "../componentizer/btf/source_bindings.h"
 #include "../componentizer/component_link/private_subprograms.h"
 #include "../componentizer/native_set/kernel_symbol_addresses.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -323,6 +324,13 @@ int main(int argc, char **argv) {
       setFunctionTag(function, "aot:section:" + ebpfos::nativeBodySection(
           function.getFnAttribute(ebpfos::NativeSection).getValueAsString(),
           function.getName()), true, "aot:section:");
+  std::vector<std::pair<std::string,std::string>> origins;
+  for (Function &function : *module) if (!function.isDeclaration()) {
+    std::string text;raw_string_ostream output(text);
+    output << json::Value(ebpfos::SourceBindings::emittedOrigins(function));
+    origins.emplace_back(function.getName().str(),output.str());
+  }
+  ebpfos::emitNativeRecords(*module,".BPF.source_origins",origins);
   if (verifyModule(*module, &errs())) return 1;
   std::error_code error;
   raw_fd_ostream output(argv[3], error);

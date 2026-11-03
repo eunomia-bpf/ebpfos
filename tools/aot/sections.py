@@ -1,21 +1,34 @@
 """Read the source section records carried through the LLVM BPF backend."""
 from pathlib import Path
+import json
 
 from tools.aot.elf import ELF
 
 
 def read_sections(path, record_section='.BPF.native_sections'):
+    return _read_sections(ELF(path, machine=247), record_section)
+
+
+def _read_sections(image, record_section):
     result = {}
-    for section in ELF(path, machine=247).sections:
+    for section in image.sections:
         if section.name != record_section:
             continue
         fields = section.data.split(b'\0')
         if fields[-1] or len(fields) % 2 != 1:
-            raise ValueError('malformed compiler section records: '+str(path))
+            raise ValueError('malformed compiler section records: '+record_section)
         for offset in range(0, len(fields)-1, 2):
             name, value = (field.decode() for field in fields[offset:offset+2])
             result[name] = value
     return result
+
+
+def read_source_origins(path):
+    """Read compiler observations only for functions actually emitted in ELF."""
+    image = ELF(path, machine=247)
+    emitted = {row[1] for row in image.functions()}
+    return {name: json.loads(value) for name, value in
+            _read_sections(image, '.BPF.source_origins').items() if name in emitted}
 
 
 def load_sections(files, record_section='.BPF.native_sections'):

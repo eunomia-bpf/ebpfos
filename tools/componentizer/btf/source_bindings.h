@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "llvm/IR/Module.h"
+#include "llvm/ADT/SmallString.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/IR/InstIterator.h"
+#include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Support/Path.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/JSON.h"
 #ifdef EBPFOS_BTF_BINDINGS
@@ -13,6 +17,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <tuple>
 namespace ebpfos {
 using namespace llvm;
 // Source debug types complete shapes which the image BTF did not retain.
@@ -99,6 +104,58 @@ class SourceBindings {
   }
  }
 public:
+ struct FunctionMembers {
+  std::set<const DISubprogram *> inlined;
+  uint64_t withoutLocation = 0, withoutScope = 0;
+ };
+ // Keep actual inline scopes once for binding discovery and emitted-body
+ // provenance. These are observations, never a complete-copy assertion.
+ static FunctionMembers functionMembers(const Function &function) {
+  FunctionMembers result;
+  for (const Instruction &instruction : instructions(function)) {
+   if (isa<DbgInfoIntrinsic>(instruction)) continue;
+   auto *location = instruction.getDebugLoc().get();
+   if (!location) ++result.withoutLocation;
+   for (; location; location = location->getInlinedAt()) {
+    auto *member = location->getScope()->getSubprogram();
+    if (!member) ++result.withoutScope;
+    if (location->getInlinedAt() && member && member != function.getSubprogram())
+     result.inlined.insert(member);
+   }
+  }
+  return result;
+ }
+ static json::Value sourceOrigin(const DISubprogram *scope) {
+  if (!scope || !scope->getFile()) return nullptr;
+  auto path=[](const DIFile *file) {
+   if (!file) return std::string();
+   SmallString<256> result;
+   if (!sys::path::is_absolute(file->getFilename())) result=file->getDirectory();
+   sys::path::append(result,file->getFilename());sys::path::remove_dots(result,true);
+   return result.str().str();
+  };
+  return json::Object{{"file",path(scope->getFile())},{"line",scope->getLine()},
+   {"name",scope->getName().str()},{"linkage_name",scope->getLinkageName().str()},
+   {"unit",path(scope->getUnit()?scope->getUnit()->getFile():nullptr)}};
+ }
+ static json::Object emittedOrigins(const Function &function) {
+  auto members=functionMembers(function);json::Array inlined;
+  using Key=std::tuple<std::string,uint64_t,std::string,std::string,std::string>;
+  std::map<Key,json::Value> observed;
+  for (auto *scope:members.inlined) {
+   auto origin=sourceOrigin(scope);auto *row=origin.getAsObject();
+   if (!row) {++members.withoutScope;continue;}
+   Key key{row->getString("file")->str(),uint64_t(*row->getInteger("line")),
+    row->getString("name")->str(),row->getString("linkage_name")->str(),
+    row->getString("unit")->str()};
+   observed.emplace(std::move(key),std::move(origin));
+  }
+  for (auto &[key,origin]:observed) inlined.push_back(std::move(origin));
+  return json::Object{{"definition",sourceOrigin(function.getSubprogram())},
+   {"inlined",std::move(inlined)},
+   {"instructions_without_location",members.withoutLocation},
+   {"locations_without_source_scope",members.withoutScope}};
+ }
  // Image BTF and configured source readers complete one entry inventory.
  // This joins discovery records; it grants no context or ownership.
  static json::Array mergeEntries(json::Array native,std::map<std::string,json::Array> source) {

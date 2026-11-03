@@ -6,6 +6,7 @@
 #include "llvm/Support/raw_ostream.h"
 #include <map>
 #include <set>
+#include <vector>
 
 namespace ebpfos {
 inline constexpr const char *NativeSection = "ebpfos.native.section";
@@ -78,28 +79,34 @@ inline void inheritNativeSections(llvm::Module &module) {
     }
 }
 
+// Shared nonallocated string records; metadata adds no call-path work.
+inline void emitNativeRecords(llvm::Module &module, llvm::StringRef section,
+ const std::vector<std::pair<std::string,std::string>> &records) {
+  std::string assembly;llvm::raw_string_ostream output(assembly);
+  output << ".pushsection " << section << ",\"\",@progbits\n";
+  for (const auto &record : records)
+    for (llvm::StringRef value : {llvm::StringRef(record.first),llvm::StringRef(record.second)}) {
+      output << ".byte ";
+      for (unsigned char byte : value.bytes()) output << unsigned(byte) << ',';
+      output << "0\n";
+    }
+  output << ".popsection\n";module.appendModuleInlineAsm(output.str());
+}
+
 // Non-allocated ELF metadata: no BPF instruction, data map or runtime check.
 // Byte directives also handle arbitrary LLVM symbol spelling without assembly
 // quoting. Each record is a NUL-terminated function and section string.
 inline void emitNativeSections(llvm::Module &module) {
   inheritNativeSections(module);
-  std::string assembly;
-  llvm::raw_string_ostream output(assembly);
   for (bool derivedOnly : {false, true}) {
-    output << ".pushsection " << (derivedOnly ? ".BPF.derived_sections" : ".BPF.native_sections")
-           << ",\"\",@progbits\n";
+    std::vector<std::pair<std::string,std::string>> records;
     for (auto &function : module) {
       if (function.isDeclaration() || function.getName().starts_with("__wk_load_test") ||
           (derivedOnly && !function.hasFnAttribute(DerivedNativeSection))) continue;
-      for (auto value : {function.getName(),
-           function.getFnAttribute(NativeSection).getValueAsString()}) {
-        output << ".byte ";
-        for (unsigned char byte : value.bytes()) output << unsigned(byte) << ',';
-        output << "0\n";
-      }
+      records.emplace_back(function.getName().str(),
+          function.getFnAttribute(NativeSection).getValueAsString().str());
     }
-    output << ".popsection\n";
+    emitNativeRecords(module,derivedOnly?".BPF.derived_sections":".BPF.native_sections",records);
   }
-  module.appendModuleInlineAsm(output.str());
 }
 }

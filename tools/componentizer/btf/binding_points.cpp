@@ -46,14 +46,7 @@ int main(int argc, char **argv) {
    // Optimization can remove an inline definition completely. Its scopes
    // still name every surviving holder, including transitive inline copies.
    // Keep these as private members, never manufacture a patchable entry.
-   std::set<const DISubprogram *> members;
-   for (auto &block : f) for (auto &instruction : block)
-    for (auto *location = instruction.getDebugLoc().get(); location;
-         location = location->getInlinedAt()) {
-     auto *member = location->getScope()->getSubprogram();
-     if (location->getInlinedAt() && member && member != f.getSubprogram())
-      members.insert(member);
-    }
+   auto members = ebpfos::SourceBindings::functionMembers(f).inlined;
    for (auto *member : members) {
     StringRef name = member->getLinkageName();
     if (name.empty()) name = member->getName();

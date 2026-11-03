@@ -14,7 +14,7 @@ from runtime.link.pipeline import BackendFailure, PipelineBug, cached_failure, e
 from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
-from tools.aot.sections import read_entry_program
+from tools.aot.sections import read_entry_program, read_source_origins
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.reemit import PREPARATION_FIELDS, pin
 from tools.aot.link import read_tiers, write_tiers
@@ -196,7 +196,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
-                'text_target': entry['target'] in callable_functions}
+                'text_target': entry['target'] in callable_functions,
+                'source_origins': read_source_origins(entry['object'])}
                for _, entry in results if entry]
     write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
