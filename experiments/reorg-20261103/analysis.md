@@ -240,6 +240,18 @@ runtime callers and refusal coordinates still have foreign edits, so the
 translation unit keeps its path. README and the short schedule have not
 regressed; AGENTS is unchanged since the resolved audit.
 
+### Rung3 acceptance update
+
+The live rung table at 14:12 UTC and canonical `A-status.json` now record
+successful complete KVM export and canonical A (exit 0, 3731.260162 seconds).
+The final manifest is published; B has started, with production linking and
+the native/AOT boot comparison still pending. README and the short schedule
+now distinguish the completed A from B in progress. The results index's
+rung3 entry still describes the earlier native input control; that report
+is not promoted to AOT boot evidence. No build or measurement was repeated.
+The original 33-file grouping remains 10 moved, 2 root entry points and
+21 deferred by current foreign source/caller/inventory edits.
+
 ## Disk-pressure priority
 
 The separate disk-recovery question, bounded size scans, process/reference
