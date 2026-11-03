@@ -937,6 +937,14 @@ int main(int argc, char **argv) {
     function.setSection(".text");
   }
   component_link::inlineStackPointerResults(*module, privatePointerResults);
+  // Component membership survives load-entry DCE even when a private body
+  // has no call from this particular entry. Already inlined members keep
+  // their caller receipts instead of acquiring an unused standalone copy.
+  SmallVector<GlobalValue *, 16> retainedMembers;
+  for (const auto &name : names)
+    if (auto *function = module->getFunction(name);
+        function && !function->isDeclaration()) retainedMembers.push_back(function);
+  appendToCompilerUsed(*module, retainedMembers);
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
   if (CompiledUnits) component_link::omitInferredScalarEntryBounds(*module);
   component_link::finalizeSubprograms(*module);

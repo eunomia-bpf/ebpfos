@@ -47,3 +47,7 @@ runtime-inline-member-before,expected-fail,4.126617840491235,results/link-nums-r
 runtime-inline-member-host,pass,2.9729347620159388,results/link-nums-runtime-repair/runtime-components/inline-members/host-status.json
 runtime-inline-member-kvm,pass,30.90175901632756,results/link-nums-runtime-repair/runtime-components/inline-members/kvm-status.json
 runtime-full-composition-missing-driver,launch-fail,291.04350025579333,results/link-nums-runtime-repair/runtime-components/missing-driver-20261103/compile-status.json
+runtime-full-composition-before-member-retention,fail,2119.7786991223693,results/link-nums-runtime-repair/runtime-components/failed-member-retention-20261103/compile-status.json
+runtime-member-retention-before,expected-fail,3.0688438713550568,results/link-nums-runtime-repair/runtime-components/member-retention/before-status.json
+runtime-member-retention-host,pass,29.204785872250795,results/link-nums-runtime-repair/runtime-components/member-retention/host-status.json
+runtime-member-retention-kvm,pass,24.793914671987295,results/link-nums-runtime-repair/runtime-components/member-retention/kvm-status.json

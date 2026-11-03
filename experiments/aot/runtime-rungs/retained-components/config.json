@@ -67,6 +67,11 @@
       "scope": "Focused host and real Native1 KVM pass. Complete composition, runtime publication/restoration and same-agent measurement pending."
     },
     "durable_runtime_tools": "results/link-nums-runtime-repair/runtime-components/durable-runtime-tools.json",
-    "composition_retry": "results/link-nums-runtime-repair/runtime-components/durable-tools-retry.json"
+    "composition_retry": "results/link-nums-runtime-repair/runtime-components/durable-tools-retry.json",
+    "selected_member_retention": {
+      "raw": "results/link-nums-runtime-repair/runtime-components/member-retention",
+      "failure": "results/link-nums-runtime-repair/runtime-components/failed-member-retention-20261103/failure.json",
+      "scope": "Focused host and real Native1 KVM pass. Complete matching runtime and same-agent measurement pending."
+    }
   }
 }

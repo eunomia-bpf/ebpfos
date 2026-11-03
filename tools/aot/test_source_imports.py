@@ -48,6 +48,7 @@ def prepare_opaque_source_units(tmp_path):
         '__attribute__((noinline)) long helper(long x,struct opaque *p,_Bool b)'
         '{return x*13+(p?1:0)+(b?0:1);}\n'
         'static __attribute__((noinline)) long *stack_view(long * volatile *p){return *p;}\n'
+        '__attribute__((noinline)) long *idle_view(void *p){return (long *)p+1;}\n'
         'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7;}\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18','-O1','-g','-ffunction-sections','-c',source,'-o',native],check=True)
@@ -69,6 +70,9 @@ def prepare_opaque_source_units(tmp_path):
 !21 = !DISubroutineType(types: !22)
 !22 = !{!20, !25}
 !25 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: !20, size: 64)
+!26 = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: null, size: 64)
+!27 = !DISubroutineType(types: !28)
+!28 = !{!20, !26}
 !11 = distinct !DISubprogram(name: "root", scope: !2, file: !2, line: 2, type: !9, scopeLine: 2, spFlags: DISPFlagDefinition, unit: !0)
 !12 = !DILocation(line: 2, column: 1, scope: !11)
 """
@@ -107,13 +111,20 @@ define i64 @root(i64 %x) !dbg !11 {
 !23 = distinct !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, scopeLine: 3, spFlags: DISPFlagDefinition, unit: !0)
 !24 = !DILocation(line: 3, column: 1, scope: !23)
 """
+    idle = """define ptr @idle_view(ptr %p) !dbg !29 {
+ %end = getelementptr i64, ptr %p, i64 1
+ ret ptr %end, !dbg !30
+}
+!29 = distinct !DISubprogram(name: "idle_view", scope: !2, file: !2, line: 4, type: !27, scopeLine: 4, spFlags: DISPFlagDefinition, unit: !0)
+!30 = !DILocation(line: 4, column: 1, scope: !29)
+"""
     compiled = tmp_path/'compiled';compiled.mkdir()
-    for name,body in [('root',caller),('helper',provider),('stack_view',pointer)]:
+    for name,body in [('root',caller),('helper',provider),('stack_view',pointer),('idle_view',idle)]:
         folder=compiled/name;folder.mkdir()
         ir=folder/'input.ll';ir.write_text('target triple = "bpf"\n'
             'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+debug)
         subprocess.run(['llvm-as-18',ir,'-o',folder/'lowered.bc'],check=True)
     manifest=compiled/'compilation.json'
     manifest.write_text(json.dumps([dict(id=name,function=name,stage='compiled')
-                                   for name in ('root','helper','stack_view')]))
+                                   for name in ('root','helper','stack_view','idle_view')]))
     return native, manifest

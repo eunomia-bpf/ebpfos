@@ -89,7 +89,9 @@ def main():
         run('clang', '-Wno-override-module', opaque/'driver.c', opaque/'linked.bc',
             '-o', opaque/'execute')
         run(opaque/'execute')
-        linked = run('llvm-dis', opaque/'linked.bc', '-o', '-')
+        run('opt', '-passes=globaldce', opaque/'linked.bc', '-o', opaque/'dce.bc')
+        linked = run('llvm-dis', opaque/'dce.bc', '-o', '-')
+        assert any(line.startswith('define ') and '@idle_view(' in line for line in linked.splitlines())
         assert not any(line.startswith('define ') and '@stack_view(' in line for line in linked.splitlines())
         assert '!ebpfos.inlined.calls =' in linked and '!"stack_view"' in linked
         # Exercise the packaging proof with the actual erased-body IR.
@@ -107,6 +109,15 @@ def main():
         packager = build('component_link/native_component.cpp')
         packaging = [packager,'--ir',description,opaque/'package-input.bc',opaque/'packaged.bc']
         run(*packaging)
+        # Without selected-member retention, the real load-entry DCE loses
+        # a private body that is not reached from this particular root.
+        (opaque/'unretained.ll').write_text('\n'.join(
+            line for line in lines if not line.startswith('@llvm.compiler.used ='))+'\n')
+        run('llvm-as', opaque/'unretained.ll', '-o', opaque/'unretained.bc')
+        run('opt', '-passes=globaldce', opaque/'unretained.bc', '-o', opaque/'package-input.bc')
+        refused_retention = subprocess.run(list(map(str,packaging)),capture_output=True,text=True)
+        (args.out/'member-retention-refusal.log').write_text(refused_retention.stdout+refused_retention.stderr)
+        assert refused_retention.returncode and 'missing member body: idle_view' in refused_retention.stderr
         (opaque/'package.ll').write_text('\n'.join(
             line for line in lines if not line.startswith('!ebpfos.inlined.calls ='))+'\n')
         run('llvm-as', opaque/'package.ll', '-o', opaque/'package-input.bc')
