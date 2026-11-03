@@ -894,3 +894,18 @@ export, canonical A and B statuses are zero, and BusyBox, virtio, network and
 console comparisons match. Small status/comparison extracts are retained under
 `results/test-20261103T183318Z/rung2-archived-receipts/`; central
 `20261103T184023Z.{log,rc}` records receipt adoption, not a new execution.
+
+Latest owner receipts, November 3: LINK's full matching Native1 runtime
+composition failed before runtime publication with an unregistered cross-unit
+`DICompileUnit` (1638.8471 s). The shared scope-mapper repair `da31a7e417`
+passes the existing production Native1 private-callee KVM export/execution
+comparison (132.9630 s outer time, including the test-lock wait). Its setup,
+question, results and limits are in the [owner's completed repair report](../aot/runtime-rungs/retained-components/analysis.md#cross-unit-inlined-debug-scopes-2026-11-03).
+Full runtime parity and publication/restoration remain unproved.
+
+IMAGE's matching Native37 feature-capture KVM passes (76.7270 s), and the
+same previously failing assembly input passes unchanged with that sidecar
+(0.1827 s host diagnostic). `cabc44d1c0` repairs omitted preparation input,
+not a compiler rule; Source restarts on its original cache. Full rung4 A/B
+remain pending. TEST adopted these actual receipts without duplicating the
+owner jobs; the central function table retains their separate verdicts.
