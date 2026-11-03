@@ -1,0 +1,68 @@
+{
+  "observed_utc": "2026-11-03T23:47:40.446543+00:00",
+  "initial_cleanup": {
+    "files": [
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/binder-before-mixed.ii.gz",
+        "bytes": 1055798,
+        "allocated": 1056768
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/second-preparation-attempt.json.gz",
+        "bytes": 17557635,
+        "allocated": 17559552
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/first-preparation-failures.json.gz",
+        "bytes": 946,
+        "allocated": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/third-preparation-failures.json.gz",
+        "bytes": 290,
+        "allocated": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/bad-source-difference.diff",
+        "bytes": 1151,
+        "allocated": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/named-scalars/source-difference.diff",
+        "bytes": 305,
+        "allocated": 4096
+      }
+    ],
+    "allocated_bytes": 18632704
+  },
+  "finished_job_scratch": [
+    {
+      "path": "/var/tmp/vpointer-current-tools",
+      "logical_bytes": 3146905,
+      "allocated_unique_bytes": 3289088
+    },
+    {
+      "path": "/var/tmp/vpointer-inline-unit",
+      "logical_bytes": 1436950,
+      "allocated_unique_bytes": 1843200
+    },
+    {
+      "path": "/var/tmp/vpointer-inline-tests",
+      "logical_bytes": 24999302,
+      "allocated_unique_bytes": 25231360
+    },
+    {
+      "path": "/var/tmp/vpointer-enclosing-12mk6i9r",
+      "logical_bytes": 8508,
+      "allocated_unique_bytes": 16384
+    },
+    {
+      "path": "/var/tmp/vpointer-enclosing-9j69xnsr",
+      "logical_bytes": 8020,
+      "allocated_unique_bytes": 12288
+    }
+  ],
+  "finished_job_reclaimed_allocated_bytes": 30392320,
+  "total_reclaimed_allocated_bytes": 49025024,
+  "other_lane_scratch_removed": false
+}

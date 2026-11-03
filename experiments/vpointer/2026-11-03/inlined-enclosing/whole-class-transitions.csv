@@ -1,0 +1,2 @@
+function,before_tier,before_class,before_cause,after_tier,after_class,after_cause
+pci_mmap_resource_uc,trusted,pointer_provenance,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,math between trusted_ptr_ pointer and register with unbounded min value is not allowed

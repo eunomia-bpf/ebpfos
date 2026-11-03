@@ -1,0 +1,15 @@
+rejection,functions
+btf_metadata,340
+field_authority,303
+loop_bound,7
+memory_bounds,53
+memory_write_authority,89
+native_call_contract,415
+no_diagnostic,17
+no_diagnostic_store,10
+offset_bounds,58
+other,2
+pointer_member_access,1
+pointer_provenance,2019
+program_context,1
+return_abi,18

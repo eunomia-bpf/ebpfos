@@ -440,6 +440,27 @@ unsigned long enclosing_read(struct source_split *p) { struct source_container *
         vocabulary=tmp_path/(mode+'-container.btf')
         run(reader,'vocabulary',stripped,mode,vocabulary)
         assert run(containers,vocabulary,container_ir,tmp_path/(mode+'-container.bc')).strip()=='1 0'
+    # A fully inlined helper retains its parent view on a formal debug value.
+    # The actual pointer must still be this member at its exact displacement.
+    inline_c=tmp_path/'containers-inline.c'
+    prefix=container_c.read_text().split('unsigned long enclosing_read')[0]
+    inline_c.write_text(prefix+'''
+static __attribute__((always_inline)) inline unsigned long parent_reader(struct source_container *whole) { return whole->tail; }
+unsigned long inline_enclosing(struct source_split *p) {return parent_reader((void *)((char *)p-8));}
+''')
+    inline_ir=inline_c.with_suffix('.ll')
+    run('clang-18','-O2','-g','-S','-emit-llvm',inline_c,'-o',inline_ir)
+    assert run(containers,tmp_path/'definition-image',inline_ir,tmp_path/'containers-inline.bc').strip()=='1 1'
+    run('llvm-diff-18',inline_ir,tmp_path/'containers-inline.bc','inline_enclosing')
+    for label,body in {
+        'offset':'unsigned long inline_enclosing(struct source_split *p) {return parent_reader((void *)((char *)p-16));}',
+        'dynamic':'unsigned long inline_enclosing(struct source_split *p, unsigned long n) {return parent_reader((void *)((char *)p-n));}',
+    }.items():
+        changed=tmp_path/('containers-inline-'+label+'.c')
+        changed.write_text(inline_c.read_text().split('unsigned long inline_enclosing')[0]+body+'\n')
+        ir=changed.with_suffix('.ll')
+        run('clang-18','-O2','-g','-S','-emit-llvm',changed,'-o',ir)
+        assert run(containers,tmp_path/'definition-image',ir,changed.with_suffix('.bc')).strip()=='1 0'
     unknown=tmp_path/'containers-unknown.c'
     unknown.write_text(container_c.read_text().replace('btf_decl_tag("bpf:abi-align:8"))) source_container',
         'btf_decl_tag("bpf:abi-align:8"), btf_decl_tag("unknown-view"))) source_container'))

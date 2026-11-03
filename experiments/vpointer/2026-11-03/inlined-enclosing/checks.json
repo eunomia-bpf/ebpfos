@@ -1,0 +1,58 @@
+{
+  "host_unit_tests": 2,
+  "host_result": "..                                                                       [100%]\n2 passed in 160.14s (0:02:40)\n",
+  "production_btf_pass_build": true,
+  "focused_loads": 2,
+  "whole_before_batches": 55,
+  "whole_after_batches": 55,
+  "before_object_control": [
+    {
+      "function": "pci_mmap_resource_uc",
+      "complete_before_object_identical": true,
+      "commands": [
+        {
+          "argv": [
+            "/workspaces/vpointer-inputs/inlined-enclosing/containers-before",
+            "/workspaces/vpointer-inputs/enclosing-alignment/native.btf",
+            "/workspaces/vpointer-inputs/global-class3471/after/0_17345/source.bc",
+            "/var/tmp/vpointer-e-control-kay8ar81/before.bc"
+          ],
+          "rc": 0,
+          "output": "1 0\n"
+        },
+        {
+          "argv": [
+            "/workspaces/VERIFIER-inputs/rung1-current/compiler/census-unit",
+            "--native-entry",
+            ".text.pci_mmap_resource_uc",
+            "/var/tmp/vpointer-e-control-kay8ar81/before.bc",
+            "pci_mmap_resource_uc",
+            "/var/tmp/vpointer-e-control-kay8ar81/load.bc"
+          ],
+          "rc": 0,
+          "output": ""
+        },
+        {
+          "argv": [
+            "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
+            "-mtriple=bpf",
+            "-mcpu=v4",
+            "-filetype=obj",
+            "-stack-size-section",
+            "/var/tmp/vpointer-e-control-kay8ar81/load.bc",
+            "-o",
+            "/var/tmp/vpointer-e-control-kay8ar81/program.o"
+          ],
+          "rc": 0,
+          "output": ""
+        }
+      ]
+    }
+  ],
+  "all_class_executable_sections_identical": true,
+  "shared_worktree_baseline": {
+    "graph_cache_assertion_in_HEAD": true,
+    "graph_cache_reader_mode_in_HEAD": false,
+    "foreign_removal_included_in_owned_patch": false
+  }
+}

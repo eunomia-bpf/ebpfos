@@ -307,9 +307,21 @@ inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
   auto *scope=argument.getParent()->getSubprogram();
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   std::optional<EnclosingWriterView> found;bool conflict=false;
-  auto observe=[&](DILocalVariable *variable,DIExpression *expression,Value *value) {
-    if(variable->getArg() || !variable->getAnnotations().empty() ||
-        variable->getScope()->getSubprogram()!=scope)return;
+  auto observe=[&](DILocalVariable *variable,DIExpression *expression,Value *value,
+                   const DILocation *location) {
+    if(!variable->getAnnotations().empty())return;
+    auto *origin=variable->getScope()->getSubprogram();
+    if(origin==scope) {
+      if(variable->getArg())return;
+    } else {
+      // An inlined helper's source view is part of this body. Its complete
+      // location chain must reach this function; unrelated debug scopes and
+      // root formals cannot establish an enclosing-object requirement.
+      if(!location || location->getScope()->getSubprogram()!=origin ||
+          !location->getInlinedAt())return;
+      while(location->getInlinedAt())location=location->getInlinedAt();
+      if(location->getScope()->getSubprogram()!=scope)return;
+    }
     auto *record=sourceRecordArgumentType(argument,variable->getType(),false,layoutAlignment);
     if(!record || record==member || record->getSizeInBits()/8>UINT32_MAX)return;
     auto displacement=sourceViewDisplacement(expression);if(!displacement)return;
@@ -325,10 +337,10 @@ inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
   };
   for(Instruction &instruction:instructions(argument.getParent())) {
     if(auto *value=dyn_cast<DbgValueInst>(&instruction);value && value->getNumVariableLocationOps()==1)
-      observe(value->getVariable(),value->getExpression(),value->getValue());
+      observe(value->getVariable(),value->getExpression(),value->getValue(),value->getDebugLoc().get());
     for(DPValue &value:instruction.getDbgValueRange())
       if(value.isDbgValue() && value.getNumVariableLocationOps()==1)
-        observe(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0));
+        observe(value.getVariable(),value.getExpression(),value.getVariableLocationOp(0),value.getDebugLoc().get());
   }
   return conflict ? std::nullopt : found;
 }

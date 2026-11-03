@@ -1,0 +1,2 @@
+function,before_contracts,after_contracts,executable_sections_identical
+pci_mmap_resource_uc,0,1,True
