@@ -1,11 +1,11 @@
-function,mode,assumption,compile_seconds,stage,object
-vfs_read,generic,,22.341323754750192,compiled,/workspaces/uc1-inputs/vfs_read/generic/compiled/0/program.o
-vfs_read,specialized,argument 2=64,17.660534801892936,compiled,/workspaces/uc1-inputs/vfs_read/specialized/compiled/0/program.o
-vfs_write,generic,,23.89273165166378,compiled,/workspaces/uc1-inputs/vfs_write/generic/compiled/0/program.o
-vfs_write,specialized,argument 2=64,20.460927185602486,compiled,/workspaces/uc1-inputs/vfs_write/specialized/compiled/0/program.o
-vfs_fstatat,generic,,5.493367589078844,compiled,/workspaces/uc1-inputs/vfs_fstatat/generic/compiled/0/program.o
-vfs_fstatat,specialized,argument 3=0,20.557910301722586,compiled,/workspaces/uc1-inputs/vfs_fstatat/specialized/compiled/0/program.o
-ovl_fsync,generic,,15.886770515702665,compiled,/workspaces/uc1-inputs/ovl_fsync/generic/compiled/0/program.o
-ovl_fsync,specialized,argument 3=1,15.484581605531275,compiled,/workspaces/uc1-inputs/ovl_fsync/specialized/compiled/0/program.o
-unix_stream_sendmsg,generic,,28.618402094580233,compiled,/workspaces/uc1-inputs/unix_stream_sendmsg/generic/compiled/0/program.o
-unix_stream_sendmsg,specialized,argument 2=64,29.257560801692307,compiled,/workspaces/uc1-inputs/unix_stream_sendmsg/specialized/compiled/0/program.o
+function,mode,assumption,compile_seconds,stage,object,bpf_text_bytes,bpf_instruction_slots,native_section_bytes
+vfs_read,generic,,22.341323754750192,compiled,/workspaces/uc1-inputs/vfs_read/generic/compiled/0/program.o,1024,128,1256
+vfs_read,specialized,argument 2=64,17.660534801892936,compiled,/workspaces/uc1-inputs/vfs_read/specialized/compiled/0/program.o,984,123,1256
+vfs_write,generic,,23.89273165166378,compiled,/workspaces/uc1-inputs/vfs_write/generic/compiled/0/program.o,1616,202,1256
+vfs_write,specialized,argument 2=64,20.460927185602486,compiled,/workspaces/uc1-inputs/vfs_write/specialized/compiled/0/program.o,1584,198,1256
+vfs_fstatat,generic,,5.493367589078844,compiled,/workspaces/uc1-inputs/vfs_fstatat/generic/compiled/0/program.o,264,33,0
+vfs_fstatat,specialized,argument 3=0,20.557910301722586,compiled,/workspaces/uc1-inputs/vfs_fstatat/specialized/compiled/0/program.o,184,23,0
+ovl_fsync,generic,,15.886770515702665,compiled,/workspaces/uc1-inputs/ovl_fsync/generic/compiled/0/program.o,496,62,592
+ovl_fsync,specialized,argument 3=1,15.484581605531275,compiled,/workspaces/uc1-inputs/ovl_fsync/specialized/compiled/0/program.o,456,57,592
+unix_stream_sendmsg,generic,,28.618402094580233,compiled,/workspaces/uc1-inputs/unix_stream_sendmsg/generic/compiled/0/program.o,2864,358,592
+unix_stream_sendmsg,specialized,argument 2=64,29.257560801692307,compiled,/workspaces/uc1-inputs/unix_stream_sendmsg/specialized/compiled/0/program.o,2832,354,592

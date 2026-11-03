@@ -86,6 +86,22 @@ Immediate enumeration can retain program IDs after detach. In that diagnostic on
 
 Host compiler controls check 2048 differential scalar values, retained entry ABI/shared volatile effects, folded argument branches, and malformed/conflicting promise diagnostics. The final producer emits byte-identical assumption IR for all five KVM-tested specializations. [compilation.csv](compilation.csv) and [preflight.csv](preflight.csv) retain compilation and initial load evidence.
 
+## What the fixed-argument transformation actually removed
+
+Post-run reanalysis on 2026-11-03 uses the exact ten retained `program.o` files already listed in [compilation.csv](compilation.csv), without recompilation, another guest or changes to any latency sample. LLVM 18 `llvm-size -A OBJECT` supplies `.text` and `.bpf.native` section sizes; `.text` bytes divided by eight give BPF instruction **slots**, including both slots of wide immediates. These are pre-packaging object sizes, not dynamically executed instructions, final JIT sizes, reachable-native-code sizes or whole-image coverage. The new CSV columns retain each arm separately. The independent timing review below predates this additional code-shape reanalysis.
+
+| Function | Generic BPF bytes / slots | Specialized BPF bytes / slots | Slots removed / text reduction | Native-section bytes generic / specialized |
+|---|---:|---:|---:|---:|
+| `vfs_read` | 1024 / 128 | 984 / 123 | 5 / 3.9% | 1256 / 1256 |
+| `vfs_write` | 1616 / 202 | 1584 / 198 | 4 / 2.0% | 1256 / 1256 |
+| `unix_stream_sendmsg` | 2864 / 358 | 2832 / 354 | 4 / 1.1% | 592 / 592 |
+| `vfs_fstatat` | 264 / 33 | 184 / 23 | 10 / 30.3% | 0 / 0 |
+| `ovl_fsync` | 496 / 62 | 456 / 57 | 5 / 8.1% | 592 / 592 |
+
+The `.bpf.native` sizes describe the native-section package, including its descriptors; they are not a count of native instructions or work executed. Their unchanged sizes do not prove byte identity. LLVM 18 `llvm-nm --undefined-only OBJECT` also finds identical undefined-symbol sets for read, write, RPC and sync. For stat, specialization removes only `__getname_maybe_null` from that set. A remaining import is not evidence that a particular timed operation called it.
+
+Thus these specific argument promises shrink the emitted BPF text by only four or five slots in four cases. Metadata removes ten slots (30.3%), yet its complete specialized operation remains slower than stock in every measured pair. This separates a real automatic code-generation effect from the missing end-to-end benefit; it does not causally attribute the slowdown. Removed instructions need not be on the hot path, and the count does not measure their cost. The producer has not specialized the remaining mutable file/mount context or discharged native memory contracts. More repetitions of these unchanged promises would not fill those gaps. A further UC1 performance experiment should first obtain a source-justified, load-bearing stable assumption and use the general compiler/admission mechanism, while preserving this negative cohort.
+
 ## Preparation, invalidation and amortization
 
 These are observed source-compilation walls and median control intervals. Publish includes verification/JIT/load/publication/owner readiness; detach includes owner exit and existing restoration. They are not bare mapping-update latency. Cold shared extraction, packaging and other unmeasured work are omitted, so these are partial preparation costs, never a complete zero-overhead cost model.
