@@ -45,24 +45,27 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     if level == 6:
         fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
     # Preserve exact drafts, rather than presenting HEAD as the built source.
-    identity = {}
-    import time
-    provenance = raw/('source-'+str(time.time_ns()))
-    provenance.mkdir()
-    for label, repository in [('repository', ROOT), ('kernel', source)]:
-        identity[label] = dict(
-            commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip(),
-            status=subprocess.check_output(['git', 'status', '--porcelain'], cwd=repository, text=True))
-        untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard'],
-                                             cwd=repository, text=True).splitlines()
-        with tarfile.open(provenance/(label+'-untracked.tar.gz'), 'w:gz') as archive:
-            for name_ in untracked:
-                path = repository/name_
-                if path.is_file() and path.suffix in {'.py', '.cpp', '.h', '.c', '.sh', '.json', '.config'}:
-                    archive.add(path, arcname=name_)
-        patch = subprocess.check_output(['git', 'diff', '--binary', 'HEAD'], cwd=repository)
-        (provenance/(label+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
-    (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
+    def capture_state(label):
+        import time
+        identity = {}
+        provenance = raw/('source-'+label+'-'+str(time.time_ns()))
+        provenance.mkdir()
+        for tree, repository in [('repository', ROOT), ('kernel', source)]:
+            identity[tree] = dict(
+                commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip(),
+                status=subprocess.check_output(['git', 'status', '--porcelain'], cwd=repository, text=True))
+            untracked = subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard'],
+                                                 cwd=repository, text=True).splitlines()
+            with tarfile.open(provenance/(tree+'-untracked.tar.gz'), 'w:gz') as archive:
+                for name_ in untracked:
+                    path = repository/name_
+                    if path.is_file() and path.suffix in {'.py', '.cpp', '.h', '.c', '.sh', '.json', '.config'}:
+                        archive.add(path, arcname=name_)
+            patch = subprocess.check_output(['git', 'diff', '--binary', 'HEAD'], cwd=repository)
+            (provenance/(tree+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
+        (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
+        return provenance
+    provenance = capture_state("start")
     def step(stage, module, *args):
         run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=False)
     config = inputs/'kernel.config'
@@ -76,6 +79,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
          '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
          '--pahole', ROOT/'scripts/pahole-globals.sh', '--native-only', '--jobs', jobs)
+    capture_state("native-built")
     compiler.KERNEL_BUILD = work
     compiler.CACHE = None
     compiler.FROZEN_STAGES = None
@@ -87,6 +91,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
                     '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
                     str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
                     '-lelf', '-lz', '-lzstd', '-o', str(tools/'koperation-ids')], check=True)
+    capture_state('tools-built')
     step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
     modules = json.loads((inputs/'source-modules.json').read_text())
     inventories = []
@@ -113,6 +118,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
          '--kernel-image', inputs/'native.bzImage', '--run', raw/'verification-kvm',
          '--output', exported, '--native', inputs/'native.o',
          '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config)
+    capture_state('A-complete')
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
     with block.open('wb') as stream:
@@ -121,7 +127,23 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     workload = json.loads((ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json').read_text())
     workload['extra_qemu_args'] = [arg.replace('/workspaces/rung1-inputs/virtio-block.raw', str(block))
                                    for arg in workload['extra_qemu_args']]
+    if workload.get('filesystem_image_setup'):
+        fixture = inputs/'filesystem-fixture'
+        fixture.mkdir(exist_ok=True)
+        (fixture/'oracle.txt').write_text('EBPFOS-EXT4\n')
+        disk = inputs/'filesystems.raw'
+        with disk.open('wb') as stream:
+            stream.truncate(16777216)
+        run_step(raw, 'filesystem-input', ['mke2fs', '-q', '-t', 'ext4', '-F',
+                 '-d', str(fixture), str(disk)], heavy=False)
+        workload['extra_qemu_args'] = [arg.replace('/workspaces/IMAGE-inputs/filesystems.raw', str(disk))
+                                       for arg in workload['extra_qemu_args']]
     boot = {key: workload[key] for key in ('workloads', 'extra_qemu_args')}
+    if 'native-subsystems' in workload.get('files', {}):
+        probe = inputs/'native-subsystems'
+        run_step(raw, 'bpf-input', ['cc', '-static', '-O2', '-pthread', '-D__EXPORTED_HEADERS__',
+                 str(ROOT/'runtime/measure/native_subsystems.c'), '-o', str(probe)], heavy=False)
+        boot['files'] = {'native-subsystems': str(probe)}
     boot.update(mode='aot', cycles=1, memory_mib=2048, timeout_seconds=180,
                 native_image=str(inputs/'native.bzImage'), aot_image=str(inputs/'aot.bzImage'),
                 aot_vmlinux=str(inputs/'aot.vmlinux'))
