@@ -1,0 +1,17 @@
+scenario,capabilities,sample_verifiable_conditionally,increment,projected_additional,conditional_share_percent,sampling_low_percent,sampling_high_percent,finite_population_success_low,finite_population_success_high
+existing_replay_admissions,,2,,154,10.34,9.71,12.19,20,546
+add_P,P,6,4,461,11.78,10.43,14.25,172,985
+add_A,A;P,10,4,768,13.23,11.38,16.13,374,1384
+add_W,A;P;W,16,6,1228,15.4,12.98,18.8,714,1950
+add_E,A;E;P;W,22,6,1689,17.57,14.69,21.36,1078,2493
+add_G,A;E;G;P;W,28,6,2150,19.74,16.48,23.85,1458,3022
+add_C,A;C;E;G;P;W,39,11,2994,23.72,19.89,28.3,2181,3967
+add_T,A;C;E;G;P;T;W,44,5,3378,25.52,21.47,30.28,2518,4388
+add_M,A;C;E;G;M;P;T;W,47,3,3608,26.61,22.43,31.46,2722,4639
+add_S,A;C;E;G;M;P;S;T;W,58,11,4453,30.58,26.02,35.73,3483,5546
+add_D,A;C;D;E;G;M;P;S;T;W,71,13,5451,35.28,30.34,40.69,4402,6599
+add_O,A;C;D;E;G;M;O;P;S;T;W,198,127,15202,81.2,76.21,85.56,14141,16128
+add_V,A;C;D;E;G;M;O;P;S;T;V;W,222,24,17044,89.88,85.77,93.13,16172,17736
+add_R,A;C;D;E;G;M;O;P;R;S;T;V;W,233,11,17889,93.85,90.38,96.36,17152,18421
+add_B,A;B;C;D;E;G;M;O;P;R;S;T;V;W,244,11,18733,97.83,95.36,99.19,18209,19022
+add_L,A;B;C;D;E;G;L;M;O;P;R;S;T;V;W,246,2,18887,98.55,96.36,99.6,18421,19109
