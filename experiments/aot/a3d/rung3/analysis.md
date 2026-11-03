@@ -148,3 +148,25 @@ bound-rebuildable-retention.json will record completion. At09:45,
 available RAM is6GiB; export-memory-check.json owns the in-turn wait for
 the coordinator requirement of at least12GiB before the next heavy job.
 No export guest or second whole-kernel job has started.
+
+Ended-input retirement completes09:59:26UTC. The initial per-file
+identity scan was unnecessarily slow and is terminated143 before any
+retired-path list or deletion; bound-retirement-scan-cancellation.json
+retains that observation. Ordinary find/gzip/xargs remove only load.bc
+and compiled.o under the owned prepared directory after binding0 and
+an open-reader check. Bound objects, pools, frames, all results and the
+Source IR archive remain. bound-rebuildable-retention.json retains the
+path receipt and disk observations: PVC available space goes from
+28,344,651,776 to81,272,905,728bytes. The one build directory measures
+36,838,723,584bytes before export, within the approximate40GB target.
+Restore the Source IR archive and replay the retained standalone,
+composition and binding commands before an intentional compiler rebuild.
+
+The in-turn memory wait finishes09:51:08 with23GiB available after
+330.095338s. A later fresh prelaunch check finds8GiB and launches no
+guest. At10:03:42, the next fresh check has13GiB available, satisfying
+the coordinator requirement. The sole full KVM export starts as983363
+with the canonical stage4 command and qualified8192MiB export setting.
+export-owner.json and compile-03-filesystems/4-status.json own the phase.
+No partial batch, host binding result or running process is an A/B pass;
+complete KVM export, production link, B and canonical A remain pending.

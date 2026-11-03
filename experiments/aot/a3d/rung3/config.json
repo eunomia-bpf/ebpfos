@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Usable Native36 Source, standalone preparation, full provider composition and full binding pass; ended input retirement and shared memory wait precede complete KVM export/A/B.",
+  "scope": "Usable Native36 Source, standalone preparation, full provider composition and binding pass; superseded inputs retired; sole complete KVM export active; B/A pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -109,13 +109,18 @@
   "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
   "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
   "current_continuation": {
-    "phase": "retire ended codegen inputs; wait for shared memory before KVM export",
-    "retention": "results/rung3-filesystems/full-source/bound-rebuildable-retention.json",
-    "memory_check": "results/rung3-filesystems/full-source/export-memory-check.json",
-    "binding_seconds": 6329.352464833297
+    "phase": "complete KVM export",
+    "pid": 983363,
+    "owner_record": "results/rung3-filesystems/full-source/export-owner.json",
+    "command": "results/rung3-filesystems/full-source/export-command.json",
+    "status": "results/rung3-filesystems/full-source/compile-03-filesystems/4-status.json",
+    "available_gib_before_launch": 13,
+    "memory_at_launch": "results/rung3-filesystems/full-source/export-memory-at-launch.txt"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",
   "source_ir_archive": "results/rung3-filesystems/full-source/source-lowered-retention.json",
-  "binding_acceptance": "results/rung3-filesystems/full-source/compile-03-filesystems/3-status.json"
+  "binding_acceptance": "results/rung3-filesystems/full-source/compile-03-filesystems/3-status.json",
+  "bound_input_retention": "results/rung3-filesystems/full-source/bound-rebuildable-retention.json",
+  "retained_build_bytes_before_export": 36838723584
 }
