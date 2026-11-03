@@ -95,6 +95,9 @@
     "packager_for_next_phase": "/workspaces/rung2-inputs/build/census-unit",
     "previous_owner": 1903045,
     "interruption": "/workspaces/repository/results/rung3-filesystems/full-source/source-interruption.json",
-    "recovery_owner": "/workspaces/repository/results/rung3-filesystems/full-source/source-recovery-owner.json"
+    "recovery_owner": "/workspaces/repository/results/rung3-filesystems/full-source/source-recovery-owner.json",
+    "last_blocking_check": "results/rung3-filesystems/full-source/source-recovery-check.json",
+    "last_checked_utc": "2026-11-03T03:36:55.299618+00:00",
+    "verdict_at_check": "pending after requested1800s; actual units extractor active"
   }
 }
