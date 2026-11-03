@@ -29,3 +29,4 @@ fix,feature-wiring,passed,0,unit-feature-wiring.log,same native image ELF and ow
 006,types-source-receipt,unknown,,compiler/build/types.so.gz,exact complete source receipt not published; actual binaries equal coherent tested candidate
 fix,identity-reuse,passed,0,identity-reuse/summary.json,552 equivalent LLVM pairs;62 controls; substantial speedup not established;3e6e5e046d
 006,source-checkpoint,running,,compile-command.json,2026-11-03T15:25:52.438140Z:1800 completed records; not whole-source/A/B verdict
+006,ended-cache-cleanup,passed,0,ended-cache-cleanup.json,one-time6189 unprotected blobs retired;27189 protected;source continued;no ongoing setting changed

@@ -435,3 +435,18 @@ original inputs, coherent tools, fault stacks and measurement records remain.
 The complete source-to-A/B proof continues independently: at
 2026-11-03T15:25:52.438140Z it has 1,800 completed Source records, all at
 `compiled`, with no full Source/A/B verdict yet.
+
+## One-time ended-cache cleanup during Source
+
+At 2026-11-03T17:07:45.294520Z, REPRO used the existing cache collector on
+`/workspaces/repro-inputs/cache`, with active journals and linked-input
+discovery, under the operator's instruction to delete rebuildable outputs.
+It retired 6,189 unprotected cache blobs (1,576,804,352 allocated bytes) and
+retained all cache records/raw logs and 27,189 protected blobs. The zero target
+belongs only to this single collection call; no ongoing cache setting was
+changed. Regeneration is an ordinary content-cache miss through the existing
+source command, rather than restoration of a hand-kept input. Exact metadata
+is in `results/repro-rung1/ended-cache-cleanup.json`.
+
+Source continued: 2,957 records at 17:07:49Z and 2,966 at 17:08:43Z, all
+`compiled`. These remain partial Source observations, not A/B acceptance.
