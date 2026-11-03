@@ -22,7 +22,10 @@ fix,feature-wiring,passed,0,unit-feature-wiring.log,same native image ELF and ow
 005,compiler-source-audit,passed,0,attempt-005-compiler-records.json.gz,39 output matches;403 source inputs; exactly2 consumed drafts
 006,native,passed,0,native-status.json,856.032943 seconds; not A
 006,matching-native-features,passed,0,features-status.json,8.744030 seconds; default command captures own768bits
-006,compiler-records,passed-with-unknown,,attempt-006-compiler-records.json.gz,38 outputs match; types full input receipt unknown; actual type/subprograms binaries equal coherent candidate
+006,compiler-records,passed,0,attempt-006-compiler-records.json.gz,38 selected records match actual outputs; does not establish missing types source receipt
 006,source,running,,compile-command.json,2026-11-03T12:46:38.145456Z:63 completed records; not whole-source verdict
 006,A,pending,,,requires complete source and packaging
 006,B,pending,,,requires A manifest and production link
+006,types-source-receipt,unknown,,compiler/build/types.so.gz,exact complete source receipt not published; actual binaries equal coherent tested candidate
+fix,identity-reuse,passed,0,identity-reuse/summary.json,552 equivalent LLVM pairs;62 controls; substantial speedup not established;3e6e5e046d
+006,source-checkpoint,running,,compile-command.json,2026-11-03T15:25:52.438140Z:1800 completed records; not whole-source/A/B verdict

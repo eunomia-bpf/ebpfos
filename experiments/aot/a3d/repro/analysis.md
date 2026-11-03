@@ -413,3 +413,25 @@ Ended fifth extraction scratch was removed after checking no open users,
 retiring 6,844,376,313 bytes. Its three function manifests and the cleanup record
 remain under `attempt-005-extraction/` and `attempt-005-scratch-retired.json`.
 The diagnostic optimizer comparison uses independently pinned inputs.
+
+## Completed native-inventory reuse validation
+
+Commit `3e6e5e046d9c608a7564d2dc40f1b560097a17c6` lands the existing-analysis
+inventory reuse consumed by the sixth run. The production net change is two
+lines and the existing test net change is three. All 552 coherent before/after
+type-stage pairs exit 0 and match each other and the retained original lowered
+LLVM; 62 identity controls pass. Total child CPU changes by -0.89%, paired
+process wall by -2.15%, and both medians are slightly higher. This does not
+establish a substantial type-stage or end-to-end speedup. It removes proven
+duplicate parsing without changing the outputs in the complete diagnostic
+cohort. The dedicated [analysis](identity-reuse/analysis.md) and
+[CSV](identity-reuse/results.csv) retain scope, negative timing result and the
+separate mixed-plugin failure.
+
+No production header bytes changed after the sixth build began, and its active
+compiler files were not overwritten by the comparison. Twenty-eight ended
+regenerable benchmark/debug paths were removed after checking active users;
+original inputs, coherent tools, fault stacks and measurement records remain.
+The complete source-to-A/B proof continues independently: at
+2026-11-03T15:25:52.438140Z it has 1,800 completed Source records, all at
+`compiled`, with no full Source/A/B verdict yet.
