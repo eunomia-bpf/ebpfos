@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Diagnostic: original frontend bodies, before native entry instrumentation.
-#include "../../tools/componentizer/source_return_types.h"
+#include "../../tools/componentizer/btf/source_return_types.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/Passes/PassBuilder.h"

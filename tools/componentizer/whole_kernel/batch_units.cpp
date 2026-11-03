@@ -3,7 +3,7 @@
 #include "../debug_linkage.h"
 #include "../native_sections.h"
 #include "../native_import_names.h"
-#include "../discarded_result_abi.h"
+#include "../abi/discarded_result_abi.h"
 #include "../linker_data_aliases.h"
 #include "../component_link/callsite_contracts.h"
 #include "../component_link/code_dependencies.h"

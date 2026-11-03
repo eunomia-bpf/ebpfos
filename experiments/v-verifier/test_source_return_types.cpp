@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Host diagnostic; executable equivalence is not an in-place kernel proof.
-#include "../../tools/componentizer/source_return_types.h"
+#include "../../tools/componentizer/btf/source_return_types.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"

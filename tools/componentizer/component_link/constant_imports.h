@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "unit_types.h"
-#include "../native_constant_formals.h"
+#include "../abi/native_constant_formals.h"
 #include "llvm/IR/Constants.h"
 
 namespace component_link::compiled_import {

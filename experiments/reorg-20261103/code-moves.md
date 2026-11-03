@@ -80,3 +80,38 @@ a retained image/compiler dependency: the whole-image PASS recipe and the
 container pass still name its root path. The follow-up inventory has 6 moved,
 24 retained shared dependencies, 1 retained caller-draft integration and
 2 intentional entry points. Earlier counts above describe the initial scan.
+
+### Further clean interfaces grouped after the disk priority
+
+A new native-process command/fd/map scan found no reader of these three old
+source paths or of their clean callers. The two ongoing full Source builds
+(LIVE and REPRO) use their retained compiler profiles; rung3 continues its
+existing KVM export. No build, guest or input path was changed.
+
+| Original root interface | New owning module | Validation |
+|---|---|---|
+| `discarded_result_abi.h` | `abi/` | Header syntax and the existing linker-alias lit adapter, which builds the actual updated batch-units caller |
+| `native_constant_formals.h` | `abi/` | Header syntax; all four clean component/native caller includes updated |
+| `source_return_types.h` | `btf/` | Header syntax; clean pass/fixture includes updated; real plugin built by `tools/compiler.py btf build-source-return-types` and checked as ELF |
+
+C++ bodies are unchanged apart from local include paths. The LLVM18 syntax
+checks pass; the existing lit-adapter control passes; the driver produces a
+135,080-byte ELF plugin. Peak child RSS was 851,300 KiB for the focused
+control and 374,372 KiB for the actual plugin build. Available memory was
+14 GiB before the serial checks; no large compiler/kernel/measurement job
+was launched. Collection passes: 230/519 collected, 289 deselected.
+
+The original 33-file inventory now has 9 moved, 2 deliberate root entry
+points and 22 deferred. The CSV records the current reason for each deferred
+file. In particular, `binding_domains.cpp` acquired another lane's edit
+during review, so its interface stays; `operations_tables.cpp` and
+`linker_data_aliases.h` are source coordinates in the dirty current refusal
+inventory. Those moves would require edits to another lane's work.
+`btf_type_pass.cpp` and `btf_image_types.h` again have active drafts.
+The source-return translation unit stays at the root because its whole-image
+PASS recipe is a foreign draft; only its clean interface moved.
+
+Historical inventories, frozen-input paths and lesson observations keep the
+paths they recorded. Actual Markdown links in the archived module map were
+rebased while their original labels remain. The current module map describes
+the owning interfaces. No wrapper, alias or duplicate implementation was added.

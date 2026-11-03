@@ -2,7 +2,7 @@
 #pragma once
 #include "declarations.h"
 #include "../btf_image_types.h"
-#include "../native_constant_formals.h"
+#include "../abi/native_constant_formals.h"
 #include "llvm/IR/IRBuilder.h"
 namespace ebpfos::native_set {
 template<class Match>

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "promoted_pointer_debug.h"
-#include "../native_constant_formals.h"
+#include "../abi/native_constant_formals.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/IR/DebugProgramInstruction.h"

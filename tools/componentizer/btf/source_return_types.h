@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Carry the source return view before ordinary inlining erases the C cast.
 #pragma once
-#include "idioms/integer_result_abi.h"
+#include "../idioms/integer_result_abi.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/BinaryFormat/Dwarf.h"

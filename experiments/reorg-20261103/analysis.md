@@ -207,6 +207,32 @@ The BTF pass draft has also landed; its retained root path is now classified
 as a compiler/image dependency rather than foreign work. No large build or
 KVM job was started, and all REORG checks have ended.
 
+
+### Current organization after the disk priority
+
+The remaining question was which documentation and loose interfaces could
+be updated while current Source/export jobs and foreign drafts continued.
+README now uses REPRO's single default source-to-A/B command and the shared
+Make/pytest test path. The implementation index remains under 10 KB, uses the
+current rung3 export state and results-index scope, and keeps the original
+implementation history and its foreign working draft untouched. Both AGENTS
+findings were fixed by the coordinator and are marked resolved in the audit;
+REORG has made no AGENTS or protected-design edit.
+
+| Result | Current outcome |
+|---|---|
+| Default entry point | README aligned with `tools/aot/README.md`; no measurement command executed |
+| Implementation | Rung1/2 complete; rung3 export active with A/B pending; fresh REPRO Source and runtime/live work remain unaccepted |
+| AGENTS audit | Both earlier findings resolved; no remaining retired-path/tool instruction found |
+| Loose interfaces | Three more headers grouped; 9 of the original 33 moved, 2 intentional root entry points, 22 blocked by foreign work/callers/current inventory |
+| Validation | Three LLVM18 header syntax checks, actual source-return plugin build and existing linker-alias adapter pass; collection 230/519, 289 deselected |
+
+No compiler body or runtime behavior changed. Current profiles, configured
+inputs, active jobs and historical diagnostic coordinates remain in place.
+The [file inventory](componentizer-files.csv) and [move record](code-moves.md)
+record the remaining integration boundary, rather than assuming that an old
+PID still owns every deferred path.
+
 ## Disk-pressure priority
 
 The separate disk-recovery question, bounded size scans, process/reference
