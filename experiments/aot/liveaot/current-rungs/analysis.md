@@ -81,4 +81,6 @@ another lane consumed those staged paths into INDEX commit
 `651363522f2d93cc05faa5c49db4174ce198b2cd`. Their contents remain intact. This
 explains the incorrect lane prefix without relabeling that history. No commit
 was reset, reverted or rewritten; the following LIVE commit records the
-actual ownership and qualification forward-only.
+actual ownership and qualification forward-only. I exposed my staged work
+by using the main shared index during the retry; the existing private-index
+commit_selected helper is used for subsequent changes.

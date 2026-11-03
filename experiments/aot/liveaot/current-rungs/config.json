@@ -12,5 +12,7 @@
   "loader": "/workspaces/LIVEAOT-inputs/build/packed/image-link",
   "whole_rung2_entries": "/workspaces/rung2-inputs/build/prepared/entries.json",
   "whole_rung2_packed": "/var/tmp/live-packed-rung2/image/image.tsv",
-  "scope": "Focused mechanism qualification and current-image diagnostics; no whole-image live-replaceable count."
+  "scope": "Focused mechanism qualification and current-image diagnostics; no whole-image live-replaceable count.",
+  "implementation_commit": "651363522f2d93cc05faa5c49db4174ce198b2cd",
+  "ownership_record": "87c7b46ce0edc3ffb76aa667d9c586febe5b1ee5"
 }
