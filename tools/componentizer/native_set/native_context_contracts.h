@@ -2,6 +2,7 @@
 #pragma once
 #include "call_witness.h"
 #include "declarations.h"
+#include "../../../kernel/kernel/ebpfos/function_layout.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/IR/DebugInfoMetadata.h"
 
@@ -29,8 +30,10 @@ inline std::map<llvm::Function *,std::set<std::string>> compiledSleepableContext
         auto *value=dyn_cast<MDString>(tuple->getOperand(1));
         if(!kind || !value || kind->getString()!="btf_decl_tag")continue;
         auto name=value->getString();
-        if(name.consume_front("component.target/") && sleepableNames.count(name.str()))
-          required[&function].insert(name.str());
+        if(auto *target=cell_component_target(name.data(),name.size())) {
+          StringRef actual(target,name.end()-target);
+          if(sleepableNames.count(actual.str()))required[&function].insert(actual.str());
+        }
       }
     for(Instruction &instruction:instructions(function))
       if(auto *call=dyn_cast<CallBase>(&instruction)) {

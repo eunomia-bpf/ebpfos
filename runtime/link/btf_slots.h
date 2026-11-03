@@ -60,13 +60,12 @@ static inline int rt_btf_callable_target(const struct btf *native,
  if (!program) return direct;
  int function = btf__find_by_name_kind(program, source, BTF_KIND_FUNC);
  if (function < 0) return direct;
- for (uint32_t id = 1; id < btf__type_cnt(program); ++id) {
-  const struct btf_type *tag = btf__type_by_id(program, id);
-  if (!btf_is_decl_tag(tag) || tag->type != (uint32_t)function ||
-      btf_decl_tag(tag)->component_idx != -1) continue;
-  const char *name = btf__name_by_offset(program, tag->name_off);
-  if (strncmp(name, "component.target/", 17)) continue;
-  int target = btf__find_by_name_kind(native, name + 17, BTF_KIND_FUNC);
+ unsigned int cursor = 0;
+ const char *tag;
+ while ((tag = cell_next_decl_tag(program, btf__type_by_id(program, function), -1, &cursor))) {
+  const char *name = cell_component_target(tag, strlen(tag));
+  if (!name) continue;
+  int target = btf__find_by_name_kind(native, name, BTF_KIND_FUNC);
   if (target >= 0) return target;
  }
  return direct;

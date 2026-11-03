@@ -105,6 +105,7 @@ def test_cgroup_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include "runtime/link/cgroup_rule.h"
+#include "runtime/link/btf_slots.h"
 struct member {char *name;int fd,entry,table_only;char **bindings;size_t binding_count;};
 struct operations_table {int fd;};
 struct rt_component_version {struct member *members;size_t count,table_count;struct operations_table *tables;};
@@ -164,6 +165,48 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 '''
     harness += entry + r'''
 int main(void) {
+ struct btf *native=fixture_base(),*aliases=btf__new_empty();assert(aliases);
+ int first=btf__add_func(native,"first",BTF_FUNC_GLOBAL,2);
+ int second=btf__add_func(native,"second",BTF_FUNC_GLOBAL,2);
+ int fallback=btf__add_func(native,"source",BTF_FUNC_GLOBAL,2);
+ int word=btf__add_int(aliases,"word",8,0),prototype=btf__add_func_proto(aliases,word);
+ assert(!btf__add_func_param(aliases,"value",word));
+ int function=btf__add_func(aliases,"source",BTF_FUNC_GLOBAL,prototype);
+ int other=btf__add_func(aliases,"other",BTF_FUNC_GLOBAL,prototype);
+ assert(first>0&&second>0&&fallback>0&&function>0&&other>0);
+ assert(btf__add_decl_tag(aliases,"component.target/second",function,0)>0);
+ assert(btf__add_decl_tag(aliases,"unrelated",function,-1)>0);
+ assert(btf__add_decl_tag(aliases,"component.target/missing",function,-1)>0);
+ assert(btf__add_decl_tag(aliases,"component.target/first",function,-1)>0);
+ assert(btf__add_decl_tag(aliases,"component.target/second",function,-1)>0);
+ assert(btf__add_decl_tag(aliases,"component.target/second",other,-1)>0);
+ const struct btf_type *owner=btf__type_by_id(aliases,function);
+ unsigned int cursor=0;const char *tag;
+ const char *expected[]={"unrelated","component.target/missing","component.target/first","component.target/second"};
+ for(unsigned int i=0;i<sizeof(expected)/sizeof(*expected);++i) {
+  tag=cell_next_decl_tag(aliases,owner,-1,&cursor);assert(tag&&!strcmp(tag,expected[i]));
+ }
+ assert(!cell_next_decl_tag(aliases,owner,-1,&cursor));
+ assert(rt_btf_callable_target(native,aliases,"source")==first);
+ assert(rt_btf_callable_target(native,aliases,"other")==second);
+ assert(rt_btf_callable_target(native,NULL,"source")==fallback);
+ assert(rt_btf_callable_target(native,aliases,"unbound")==-ENOENT);
+ const char bytes[]="component.target/first\0suffix";
+ const char *value=cell_component_target(bytes,sizeof(bytes)-1);
+ assert(value&&!memcmp(value,"first\0suffix",12));
+ assert(!cell_component_target(bytes,strlen("component.target")-1));
+ assert(!cell_component_target("component.other/first",strlen("component.other/first")));
+ assert(btf__add_decl_tag(native,"component.target/base",first,-1)>0);
+ struct btf *split=btf__new_empty_split(native);assert(split);
+ int split_function=btf__add_func(split,"split_source",BTF_FUNC_GLOBAL,2);
+ assert(btf__add_decl_tag(split,"component.target/local",split_function,-1)>0);
+ cursor=0;tag=cell_next_decl_tag(split,btf__type_by_id(split,first),-1,&cursor);
+ assert(tag&&!strcmp(tag,"component.target/base"));
+ assert(!cell_next_decl_tag(split,btf__type_by_id(split,first),-1,&cursor));
+ cursor=0;tag=cell_next_decl_tag(split,btf__type_by_id(split,split_function),-1,&cursor);
+ assert(tag&&!strcmp(tag,"component.target/local"));
+ assert(!cell_next_decl_tag(split,btf__type_by_id(split,split_function),-1,&cursor));
+ btf__free(split);btf__free(aliases);btf__free(native);
  char *bindings[]={"local"};
  struct member members[]={ {.name="source_core",.fd=10,.entry=1},
   {.name="one",.fd=11,.entry=1,.bindings=bindings,.binding_count=1},
