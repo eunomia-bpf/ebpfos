@@ -3,7 +3,7 @@
 Build and run the C++ LLVM pass with the matching native BTF:
 
 ```sh
-tools/componentizer/build-btf-types.sh .build/v-btf-types
+python3 tools/compiler.py btf build-btf-types .build/v-btf-types
 EBPFOS_TYPE_BTF=/path/to/matching/vmlinux.btf opt \
   -load-pass-plugin=.build/v-btf-types/btf-types.so \
   -passes=ebpfos-btf-types,verify source.bc -o typed.bc
@@ -60,7 +60,7 @@ and callback prototypes use temporary debug nodes to preserve recursive
 edges. Unsupported members also invalidate graphs reached through cached
 types. Tagged source pointers seed descriptions only when their native tags
 and pointee qualifiers agree. See the
-[graph recovery measurement](../../experiments/v-verifier/BTF-GRAPH-RECOVERY.md).
+[graph recovery measurement](../../../experiments/v-verifier/BTF-GRAPH-RECOVERY.md).
 
 Source record and typedef descriptions also require a unique full native
 graph match. A name and storage size alone do not establish layout; duplicate
@@ -73,7 +73,7 @@ python3 tools/componentizer/tests/test_btf_source_records.py \
   --plugin .build/v-btf-types/btf-types.so
 ```
 
-See the [source-record measurement](../../experiments/v-verifier/BTF-SOURCE-RECORDS.md).
+See the [source-record measurement](../../../experiments/v-verifier/BTF-SOURCE-RECORDS.md).
 
 For native arguments, source debug values, constant address arithmetic,
 pointer field loads and homogeneous joins, the pass records:
@@ -170,15 +170,15 @@ still has to satisfy them. It grants no trust, non-nullness or lifetime to
 loaded fields. Later type recovery composes the same requirements again for
 newly generated functions. Compare both first failures and admissions when a
 later provenance check still prevents admission.
-See the [global-call measurement](../../experiments/v-verifier/BTF-CALL-TYPES.md).
-The [original-global measurement](../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
+See the [global-call measurement](../../../experiments/v-verifier/BTF-CALL-TYPES.md).
+The [original-global measurement](../../../experiments/v-verifier/BTF-SOURCE-GLOBALS.md)
 records the definition-side recovery and its full canonical stock load.
 
 Multiple records with the same essential name do not establish a unique
 global struct-pointer contract. A closure may instead use private functions
 verified in its compiled caller context; it still needs complete admission
 and a closure test. No native caller entry, argument helper or result channel
-is generated. [Earlier native-context measurements](../../experiments/v-verifier/BTF-D93-CONTEXT.md)
+is generated. [Earlier native-context measurements](../../../experiments/v-verifier/BTF-D93-CONTEXT.md)
 are historical evidence, not an available admission route.
 
 The additional value/access metadata is an analysis interface; no
@@ -187,8 +187,8 @@ descriptions; the admission-module dead-argument rule above can change direct
 call operands. `EBPFOS_TYPE_BTF` selects the matching source BTF input.
 Python only invokes the compiler and records its output. The deleted native
 dispatch and private ABI recipes are documented by the historical
-[unified measurement](../../experiments/v-verifier/BTF-UNIFIED.md) and
-[earlier standalone trial](../../experiments/v-verifier/BTF-LLVM-PASS.md).
+[unified measurement](../../../experiments/v-verifier/BTF-UNIFIED.md) and
+[earlier standalone trial](../../../experiments/v-verifier/BTF-LLVM-PASS.md).
 
 The import regression verifies actual emitted native pointer types, qualifiers
 and tags, a skipped ABI mismatch, and repeated-pass idempotence:
@@ -198,4 +198,4 @@ python3 tools/componentizer/test_btf_imports.py \
   --plugin .build/v-btf-types/btf-types.so
 ```
 
-See the [import and retargeting measurement](../../experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md).
+See the [import and retargeting measurement](../../../experiments/v-verifier/BTF-IMPORT-PROTOTYPES.md).

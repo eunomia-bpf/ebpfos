@@ -2,16 +2,16 @@
   "build-btf-container": {
     "kind": "shell",
     "shell": "sh",
-    "source": "../build-btf-container.sh"
+    "source": "build-btf-container.sh"
   },
   "build-source-return-types": {
     "kind": "shell",
     "shell": "sh",
-    "source": "../build-source-return-types.sh"
+    "source": "build-source-return-types.sh"
   },
   "build-btf-types": {
     "kind": "shell",
     "shell": "sh",
-    "source": "../build-btf-types.sh"
+    "source": "build-btf-types.sh"
   }
 }

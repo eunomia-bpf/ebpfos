@@ -29,19 +29,20 @@ than a second source of module ownership.
 area `commands.json` files; Python libraries and compiler passes stay directly
 usable. Extend the existing area rather than copying a pipeline into an
 experiment. The [compiler README](../tools/componentizer/README.md) documents
-the command interface.
+the command interface. Safe loose-file moves and retained live dependencies are
+listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-files.csv).
 
 | Module | Path under `tools/componentizer/` | Responsibility |
 |---|---|---|
 | Driver and shared interfaces | `driver.py`, root headers and Python modules | Command discovery, shared compiler data and pass interfaces. |
 | Architecture descriptions | `arch/` | Target-specific source and machine conventions shared by lowering. |
-| ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces. |
-| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers. |
+| ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces, including the shared variadic ABI header. |
+| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own the BTF build recipes and recovery notes. |
 | Change analysis | `changes/` | Compare source effects and describe changed implementations. |
 | Component link preparation | `component_link/` | Build component ELF inputs and original native entry records. |
 | Composition | `compose/` | Assemble component members and their dependency/closure information. |
 | Execution contexts | `context/` | Describe source execution contexts shared by contract derivation. |
-| Discovery | `discovery/` | Discover source functions, holders and component relationships. |
+| Discovery | `discovery/` | Discover source functions, operations-table owners, holders and component relationships. |
 | Effects and resources | `effects/` | Derive source state transitions, resource obligations and contracts. |
 | Function routes | `function_route/` | Describe function routing within the shared compiler. |
 | Idiom analysis | `idioms/` | Discover and lower generic source/machine idioms and field writes. |

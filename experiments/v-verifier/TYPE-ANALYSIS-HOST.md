@@ -17,8 +17,8 @@ Build from the current C++ sources:
 
 ```sh
 build=.build/u-endstate-compiler/native-read-removal
-sh tools/componentizer/build-btf-types.sh "$build"
-sh tools/componentizer/build-btf-container.sh "$build"
+python3 tools/compiler.py btf build-btf-types "$build"
+python3 tools/compiler.py btf build-btf-container "$build"
 clang++ -O2 -shared -fPIC tools/componentizer/source_return_types.cpp \
   $(llvm-config --cxxflags --ldflags --system-libs --libs core passes) \
   -o "$build/source_return_types.so"

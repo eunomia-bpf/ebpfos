@@ -12,9 +12,9 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
-#include "native_set/native_constant_entry.h"
-#include "native_set/native_table_entry.h"
-#include "plan/asm_object.h"
+#include "../native_set/native_constant_entry.h"
+#include "../native_set/native_table_entry.h"
+#include "../plan/asm_object.h"
 #include <cctype>
 #include <map>
 #include <set>

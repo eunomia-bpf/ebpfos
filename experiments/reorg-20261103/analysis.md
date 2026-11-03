@@ -178,3 +178,17 @@ threshold are listed in `agents-stale.md` for the coordinator. Referenced
 document paths and the publication helper still exist; the lessons index keeps
 its Must read entry. AGENTS.md and protected designs are unchanged. Collection
 passes (237 selected, 526 total, 289 deselected).
+
+Loose-file verification passes: three shell syntax checks, BTF registry/help,
+LLVM18 syntax checks for relocated owner analysis and variadic ABI, and a real
+source-return-types plugin build through the moved driver recipe. `free -g`
+showed 26 GiB available before these small serial checks. No kernel link,
+full compiler run, KVM execution or measurement was started. Collection passes
+(243 selected, 532 total, 289 deselected), and git status was inspected on every
+moved old/new path. Existing shared host tests continue under their own owner.
+
+The continuation concludes with current entry points and a short implementation
+schedule, an untouched coordinator-owned AGENTS.md, and the six safe loose-file
+moves. Deferred source/header paths remain recorded in `componentizer-files.csv`
+and `code-moves.md`; their live consumers and foreign drafts are the boundary
+for further moves in this turn.

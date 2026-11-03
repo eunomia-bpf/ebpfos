@@ -2,7 +2,7 @@
 compiler_command() {
 # SPDX-License-Identifier: GPL-2.0-only
 set -eu
-root=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 build=${1:?usage: build-source-return-types.sh BUILD-DIRECTORY}
 mkdir -p "$build"
 clang++ -O2 -shared -fPIC $(llvm-config --cxxflags) -std=c++17 \

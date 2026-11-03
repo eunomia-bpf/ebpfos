@@ -26,3 +26,41 @@ the affected existing build/KVM checks through their owning lanes. Paths
 embedded in a currently running command or frozen input are a reason to
 retain that directory until its owner finishes. No symlink wrapper, parallel
 implementation or new dispatcher is proposed.
+
+## Authorized loose-file grouping, 2026-11-03 continuation
+
+The operator separately authorized grouping the 33 loose componentizer files.
+No directory was renamed. Six clean files moved within the existing modules;
+`componentizer-files.csv` gives all 33 decisions and proposed destinations.
+
+| Destination | Moved files | Validation |
+|---|---|---|
+| `tools/componentizer/btf/` | Three `build-*.sh` recipes and `BTF-TYPES.md` | Registry sources resolve locally; shell syntax and driver help pass; actual source-return-types plugin builds through the relocated recipe |
+| `tools/componentizer/discovery/` | `operations_owners.cpp` | Relative shared includes fixed; LLVM18 C++ syntax check passes |
+| `tools/componentizer/abi/` | `variadic_abi.h` | LLVM18 header syntax check passes |
+
+Before moving, native process commands plus open and mapped source paths were
+inspected. None named the six old paths; the owner-analysis source and variadic
+header have no current executable-source callers. The shell recipes are
+resolved afresh by the existing driver registry, which was updated in the
+same step. The source-return-types implementation stays at its original path.
+No wrapper, alias, duplicate implementation or new build path was introduced.
+
+The standing host suite PID485387 (`python -m pytest -q`, testcut-applied),
+Native image builder PID484734 (`tools.aot.build`, repro-inputs), and rung3
+preparation/export chain were active during review. The suite builds shared
+compiler helpers and the image chain retains source/header paths. Twenty-three
+shared files therefore remain: BTF/type/storage headers and passes, binding
+domains/operations tables, source-return types, native symbol/section metadata
+and shared ABI/import helpers. Their caller examples are in the CSV. This is a
+conservative retained-dependency decision, not a claim that each file was open
+at the instant of the scan. Two additional files have foreign work
+(`btf_type_pass.cpp` modified, `source_identity.h` untracked); both stay put.
+`README.md` and `driver.py` remain intentional root entry points.
+
+The current module map and live registry references were updated; the archived
+map's six hyperlink targets follow the moved files while its original labels
+remain. Historical source inventories, hashes and frozen snapshots retain
+their original recorded paths. Active source/header paths and running jobs
+were preserved. Reconsider deferred files only after their current consumers
+finish; do not move them to satisfy a flat-file count.

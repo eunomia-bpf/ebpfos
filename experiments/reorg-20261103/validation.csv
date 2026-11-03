@@ -12,3 +12,5 @@ input_removal,0,2483,2773,290,/workspaces/.agent-state/full-test/venv/bin/python
 project_readme,0,236,525,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Shared tree collection after README rewrite; current test population differs from earlier folder pass.
 implementation_index,0,197,486,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Full predecessor archived; foreign draft remains unstaged in history; current links checked.
 agents_audit,0,237,526,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Two coordinator review items; AGENTS unchanged; document and publication paths exist.
+componentizer_paths,0,243,532,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Six moves; 23 active dependencies deferred; two foreign drafts and two root entry points retained.
+componentizer_build_checks,0,,,,shell syntax plus driver registry plus clang LLVM18 syntax plus source-return-types build,Existing relocated recipe builds the real plugin; no KVM or full suite replay.
