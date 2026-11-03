@@ -171,8 +171,14 @@ public:
     else owners.push_back(std::move(origin));
    }
   }
+  json::Value outlinedGaps=nullptr;
+  if(auto gaps=sourceOwnershipGaps(function))
+   outlinedGaps=json::Object{{"instructions_without_location",gaps->withoutLocation},
+    {"locations_without_source_scope",gaps->withoutScope},
+    {"unavailable",gaps->unavailable}};
   return json::Object{{"definition",std::move(definition)},
    {"compiler_generated",artificial},{"source_owners",std::move(owners)},
+   {"outlined_source_gaps",std::move(outlinedGaps)},
    {"inlined",std::move(inlined)},
    {"instructions_without_location",members.withoutLocation},
    {"locations_without_source_scope",members.withoutScope}};

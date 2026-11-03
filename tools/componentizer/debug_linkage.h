@@ -6,9 +6,26 @@
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include <optional>
 
 namespace ebpfos {
 inline constexpr const char *SourceScopes = "ebpfos.source.scopes";
+inline constexpr const char *SourceScopeGaps = "ebpfos.source.scope.gaps";
+struct SourceOwnershipGaps {
+  uint64_t withoutLocation=0, withoutScope=0;
+  bool unavailable=false;
+};
+inline std::optional<SourceOwnershipGaps> sourceOwnershipGaps(const llvm::Function &function) {
+  using namespace llvm;
+  auto *record=function.getMetadata(SourceScopeGaps);
+  if(!record || record->getNumOperands()!=3)return std::nullopt;
+  uint64_t fields[3];
+  for(unsigned index=0;index!=3;++index) {
+    auto *text=dyn_cast_or_null<MDString>(record->getOperand(index));
+    if(!text || text->getString().getAsInteger(10,fields[index]))return std::nullopt;
+  }
+  return SourceOwnershipGaps{fields[0],fields[1],bool(fields[2])};
+}
 // Source identity is independent of the symbol spelling needed by BTF.
 // Plain records survive debug-scope rebasing without creating extra DIEs.
 inline llvm::MDNode *sourceScopeRecord(const llvm::DISubprogram *scope) {
@@ -30,10 +47,30 @@ inline void retainSourceScopes(llvm::Function &target,const llvm::Function &sour
   if(auto *prior=source.getMetadata(SourceScopes))
     for(const MDOperand &operand:prior->operands())keep(dyn_cast_or_null<MDNode>(operand));
   else keep(sourceScopeRecord(source.getSubprogram()));
-  for(auto *instruction:copied)
-    for(auto *location=instruction->getDebugLoc().get();location;location=location->getInlinedAt())
-      keep(sourceScopeRecord(location->getScope()->getSubprogram()));
+  auto inherited=sourceOwnershipGaps(source);
+  SourceOwnershipGaps gaps=inherited.value_or(SourceOwnershipGaps{});
+  auto *scope=source.getSubprogram();
+  if(scope && scope->isArtificial() && !inherited)gaps.unavailable=true;
+  for(auto *instruction:copied) {
+    if(isa<DbgInfoIntrinsic>(instruction))continue;
+    auto *location=instruction->getDebugLoc().get();
+    if(!location)++gaps.withoutLocation;
+    for(;location;location=location->getInlinedAt()) {
+      auto *member=location->getScope()->getSubprogram();
+      auto *record=sourceScopeRecord(member);keep(record);
+      // Artificial instructions may already carry their original C owners.
+      // A missing pre-outline observation remains unavailable, not complete.
+      if(!record && !(member && member==scope && member->isArtificial() && inherited))++gaps.withoutScope;
+    }
+  }
   if(!records.empty())target.setMetadata(SourceScopes,MDNode::get(target.getContext(),records));
+  if(!copied.empty()) {
+    auto &context=target.getContext();
+    target.setMetadata(SourceScopeGaps,MDNode::get(context,{
+      MDString::get(context,std::to_string(gaps.withoutLocation)),
+      MDString::get(context,std::to_string(gaps.withoutScope)),
+      MDString::get(context,gaps.unavailable?"1":"0")}));
+  }
 }
 // Remap local scopes without cloning source types, compile units or SSA values.
 class DebugLinkageScopes {

@@ -68,6 +68,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     (compiled/'7').mkdir(parents=True)
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
                     source, '-o', compiled/'7/lowered.bc'], check=True)
+    original_ir=subprocess.check_output(['llvm-dis-18',compiled/'7/lowered.bc','-o','-'],text=True)
     scalar=build('idioms/constant_loop_counts.cpp',plugin=True)
     transformed=compiled/'7/scalar.bc'
     subprocess.run(['opt-18','-load-pass-plugin='+str(scalar),
@@ -96,6 +97,36 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert generated and all(record['definition'] is None for record in generated)
     assert any(owner['name']=='source_add' and owner['file']==str(source)
                for record in generated for owner in record['source_owners'])
+    assert all(record['outlined_source_gaps'] is not None for record in generated)
+    assert all(not record['outlined_source_gaps']['unavailable'] for record in generated)
+    # Lose an actual copied C instruction's location before outlining. The
+    # creator must retain that gap even after rebasing it to artificial scope.
+    lost=tmp_path/'lost-location'; (lost/'compiled/7').mkdir(parents=True)
+    lines=original_ir.splitlines()
+    damaged=next(index for index,line in enumerate(lines) if re.search(r' = (?:lshr|ashr) ',line) and '!dbg' in line)
+    lines[damaged]=re.sub(r', !dbg ![0-9]+', '', lines[damaged])
+    # Parent facts cover its own scope only. An unrelated artificial
+    # inline scope is still a lost ordinary owner, even with inherited zeros.
+    foreign=next(index for index,line in enumerate(lines) if '!DISubprogram(name: "source_add"' in line)
+    lines[foreign]=lines[foreign].replace('flags: ', 'flags: DIFlagArtificial | ',1)
+    parent=next(index for index,line in enumerate(lines) if line.startswith('define ') and '@boot(' in line)
+    lines[parent]=lines[parent].rstrip().removesuffix('{')+'!ebpfos.source.scope.gaps !100000 {'
+    lines.append('!100000 = !{!"0", !"0", !"0"}')
+    (lost/'source.ll').write_text('\n'.join(lines)+'\n')
+    subprocess.run(['llvm-as-18',lost/'source.ll','-o',lost/'input.bc'],check=True)
+    subprocess.run(['opt-18','-load-pass-plugin='+str(scalar),
+        '-passes=ebpfos-scalar-computations,verify',lost/'input.bc',
+        '-o',lost/'compiled/7/lowered.bc'],check=True)
+    (lost/'compiled/compilation.json').write_text(json.dumps([dict(id='7',function='boot',stage='compiled')]))
+    prepare(lost/'compiled',native,lost/'prepared',build('../aot/census_unit.cpp'),Path('/usr/bin/llc-18'))
+    lost_entries=json.loads((lost/'prepared/entries.json').read_text())
+    lost_origins=lost_entries[0]['scope_records']['boot']['source_origins']
+    assert any(record['compiler_generated'] and
+        record['outlined_source_gaps']['instructions_without_location']>0
+        for record in lost_origins.values())
+    assert any(record['compiler_generated'] and
+        record['outlined_source_gaps']['locations_without_source_scope']>0
+        for record in lost_origins.values())
     assert (output/'image.tsv').read_text().strip().split('\t')[-2:] == ['0', 'table']
     scope = json.loads((output/'functions.tsv').read_text().strip().split('\t')[-1])
     assert scope['source_origins'] == origins
@@ -127,6 +158,19 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     private=source_copies([resident],catalog)
     assert len(private)==1 and not private[0]['text_target']
     assert private[0]['scope_records']['boot']['source_copy']['candidate_only']
+    synthetic=dict(definition=None,compiler_generated=True,source_owners=[root],inlined=[],
+        instructions_without_location=1,locations_without_source_scope=0,
+        outlined_source_gaps=dict(instructions_without_location=0,locations_without_source_scope=0,unavailable=False))
+    with_bookkeeping=dict(resident,scope_records=dict(boot=dict(source_origins=dict(helper=synthetic))))
+    gap_record=source_copies([with_bookkeeping],catalog)[0]['scope_records']['boot']['source_copy_coverage']
+    assert 'incomplete_emitted_source_locations' not in gap_record['gaps']
+    assert 'incomplete_outlined_source_locations' not in gap_record['gaps']
+    synthetic['outlined_source_gaps']['instructions_without_location']=1
+    gap_record=source_copies([with_bookkeeping],catalog)[0]['scope_records']['boot']['source_copy_coverage']
+    assert 'incomplete_outlined_source_locations' in gap_record['gaps']
+    synthetic['outlined_source_gaps']=None
+    gap_record=source_copies([with_bookkeeping],catalog)[0]['scope_records']['boot']['source_copy_coverage']
+    assert 'missing_generated_source_ownership_observations' in gap_record['gaps']
     assert (output/'7/source.bc').read_bytes() == (compiled/'7/lowered.bc').read_bytes()
     assert (output/'export/files.json').is_file()
     assert (output/'7/source.bc').samefile(compiled/'7/lowered.bc')

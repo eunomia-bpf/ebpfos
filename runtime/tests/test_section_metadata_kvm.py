@@ -632,6 +632,8 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
     origins=read_source_origins(obj)
     generated=[record for record in origins.values() if record['compiler_generated']]
     assert generated and all(record['definition'] is None for record in generated)
+    assert all(record['outlined_source_gaps'] is not None and
+               not record['outlined_source_gaps']['unavailable'] for record in generated)
     assert any(owner['name']=='source_add' and owner['file']==str(source)
                for record in generated for owner in record['source_owners'])
     # The original native ELF owns definitions; emitted helper/inline owners

@@ -171,9 +171,17 @@ def source_copies(entries, catalog):
         for symbol, record in origins.items():
             owners = ([record['definition']] if record.get('definition') else [])
             owners += record.get('inlined', []) + record.get('source_owners', [])
-            if record.get('compiler_generated') and not record.get('source_owners'):
-                origin_gaps.add('missing_generated_source_owners')
-            if record.get('instructions_without_location') or record.get('locations_without_source_scope'):
+            if record.get('compiler_generated'):
+                if not record.get('source_owners'):
+                    origin_gaps.add('missing_generated_source_owners')
+                before = record.get('outlined_source_gaps')
+                if before is None:
+                    origin_gaps.add('missing_generated_source_ownership_observations')
+                elif (before.get('unavailable', True) or
+                      before.get('instructions_without_location') != 0 or
+                      before.get('locations_without_source_scope') != 0):
+                    origin_gaps.add('incomplete_outlined_source_locations')
+            elif record.get('instructions_without_location') or record.get('locations_without_source_scope'):
                 origin_gaps.add('incomplete_emitted_source_locations')
             for origin in owners:
                 names = sources.get(identity(origin, 'name'), set())

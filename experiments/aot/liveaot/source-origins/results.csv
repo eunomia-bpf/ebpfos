@@ -13,3 +13,5 @@ existing_copy_join_host_controls,21 passed;4 subtests,35.45
 existing_changed_role_lto_controls,20 passed;4 subtests,61.15
 existing_copy_join_kvm,passed,51.30
 clang_ast_declared_dependency,restored,
+preoutline_source_ownership_host,passed,3.84
+preoutline_source_ownership_kvm,passed,43.06
