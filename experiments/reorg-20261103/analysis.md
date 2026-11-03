@@ -161,3 +161,14 @@ Collection passes (236 selected, 525 total, 289 deselected) after the README
 change. This is a collection check on the current shared tree, not execution
 acceptance or a comparison of the other lanes' ongoing test consolidation.
 The README was clean before this change; only REORG paths are committed.
+
+The implementation schedule is now 8,928 bytes, reduced from the 79,496-byte
+working document. Its completed mechanisms, live acceptance and unassigned
+backlog are separate. The complete committed predecessor is archived at
+`docs/history/implementation-2026-11-03.md`, with relative links rebased.
+The pre-existing lane draft (9 inserted/10 removed lines at the first check)
+is preserved as an unstaged difference in that archive, rather than included
+in the REORG commit. The 07:50 UTC handoff assigns AOT live replacement to LIVE;
+temporary LINK/NUMS keeps runtime repair/measurement. No full runtime/live pass
+is inferred. Collection passes again (197 selected, 486 total, 289 deselected)
+while the other lanes continue their test consolidation.

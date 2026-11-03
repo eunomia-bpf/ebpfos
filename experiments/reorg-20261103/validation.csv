@@ -10,3 +10,4 @@ post_removal_text_scan,1,,,,python3 reference scan,Flagged historical a3b/c5 des
 historical_caller_review,0,,,,git grep and current test call-site inspection,Current test writes c6 output; no a3b/c5 code/test callers. Older descriptors retain historical paths.
 input_removal,0,2483,2773,290,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,19 unused input directories removed; collection passed after removal.
 project_readme,0,236,525,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Shared tree collection after README rewrite; current test population differs from earlier folder pass.
+implementation_index,0,197,486,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Full predecessor archived; foreign draft remains unstaged in history; current links checked.
