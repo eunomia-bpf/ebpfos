@@ -102,3 +102,19 @@ capture/constant-pool drafts recoverable without presenting them as accepted
 current mechanisms. INDEX's recent source-inputs row and historical PCTX/
 refusal references still name some archived drafts; those owners should use the
 archive and their existing active route rather than assume the draft is live.
+
+## Retired module deletion
+
+tools/componentizer/component_link/test-parameter-debug.cpp was a diagnostic
+helper for test_scalar_arg_packets.py. CLEANC commit 30d105c9b8 deleted that
+test's explicit helper build. Current exact-name scanning across Makefile,
+tools, runtime, tests and .github finds no caller. Pytest collects Python
+files; lit selects explicit cases.json sources; toolchain.build compiles
+explicit source arguments. No running command names the helper. Only static
+historical snapshots and modules.csv's no-direct-caller row refer to it.
+
+The file is clean and last changed October11. TREE deletes this single orphan
+helper, retains parameter_debug.h and live production code, and makes no
+rename or module move. The current area-based code map remains accurate.
+No runtime or KVM behavior is reached by this deletion, so reachability and
+diff checking are the relevant validation; no new test is added.
