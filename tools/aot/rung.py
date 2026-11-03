@@ -59,7 +59,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
             with tarfile.open(provenance/(tree+'-untracked.tar.gz'), 'w:gz') as archive:
                 for name_ in untracked:
                     path = repository/name_
-                    if path.is_file() and path.suffix in {'.py', '.cpp', '.h', '.c', '.sh', '.json', '.config'}:
+                    if path.is_file() and path.suffix in {'.py', '.cpp', '.h', '.c', '.sh', '.json', '.config', '.inc', '.def', '.td', '.S', '.s', '.cmake'}:
                         archive.add(path, arcname=name_)
             patch = subprocess.check_output(['git', 'diff', '--binary', 'HEAD'], cwd=repository)
             (provenance/(tree+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
@@ -122,7 +122,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
          '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
          '--kernel-image', inputs/'native.bzImage', '--run', raw/'verification-kvm',
          '--output', exported, '--native', inputs/'native.o',
-         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config)
+         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
+         *(['--memory-mib', '8192'] if level == 2 else []))
     capture_state('A-complete')
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
