@@ -13,6 +13,21 @@ not be frozen to addresses in the verification guest. JIT output must also
 carry its patch-site and unwind records. A section with another native body
 cannot be discarded on behalf of just one function.
 
+Run a complete source-to-A/B rebuild in the project test environment with:
+
+```sh
+python3 -m tools.eval measure --rung 01-minimal \
+  --work /workspaces/repro-inputs --out experiments/measure/repro --raw results/repro-rung1
+```
+
+Without `--config`, this builds the encoder, matching native/source inputs,
+compiler and exporter, captures guest CPU features, prepares the complete
+corpus, and gives B the exact manifest produced by A. Source commits and drafts
+are retained with the raw records. Explicit `--config` keeps the existing
+recipe-driven measurement path. A standalone source compiler consumes
+`feature-bits.tsv` beside its matching `--native` ELF; the rung command creates
+that table in its own native guest.
+
 For a fresh configuration, `rung.py` resolves tinyconfig with the BusyBox and
 AOT fragments through Kbuild's `allnoconfig`. This keeps requested choices and
 their dependencies without enabling unrelated defaults in newly opened menus. The AOT fragment enables virtio PCI, native symbol tables and
