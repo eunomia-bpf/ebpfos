@@ -75,10 +75,10 @@
   "source_ir": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/linked-ir.bc",
   "source_modules": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/source-modules.json",
   "kernel_config": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/kernel.config",
-  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
-  "census": "/var/tmp/IMAGE/isolation-dynamic-matched-compiled",
-  "source_recipe": "experiments/measure/ladder/supplied-inputs.json",
-  "scope": "Cumulative native cgroup/namespace input control only; all complete compilation/verification remains with MEASURE; no AOT4 boot before full1 accepted.",
+  "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+  "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
+  "source_recipe": "results/rung4-isolation/full-source/function-check.json",
+  "scope": "Full retained Native37 Source compile and matching-source export-engine preparation in progress. Complete KVM A and full-image B are pending. RUNG2 owns rung3; TREE and REPRO work is separate.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -94,5 +94,19 @@
   "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",
   "previous_compiler": "/workspaces/IMAGE-inputs/compiler-dynamic-matched",
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
-  "console_native_control": "results/rung1-minimal/console-native-ladder/rung4"
+  "console_native_control": "results/rung1-minimal/console-native-ladder/rung4",
+  "priority_run": {
+    "raw": "results/rung4-isolation/full-source",
+    "source_command": "results/rung4-isolation/full-source/source-command.json",
+    "source_status": "results/rung4-isolation/full-source/compile-04-isolation/0-status.json",
+    "source_pid": 2320041,
+    "extractor_pid": 2320285,
+    "shared_cache": "/var/tmp/ebpfos-source-cache",
+    "build": "/workspaces/IMAGE-inputs/build",
+    "scratch": "/var/tmp/IMAGE",
+    "export_kernel_command": "results/rung4-isolation/full-source/export-kernel-matched-command.json",
+    "export_kernel_fix": "Published singleton fix2145f9d7f, using the qualified frozen-source fixups.c from rung3",
+    "A": "pending",
+    "B": "pending"
+  }
 }
