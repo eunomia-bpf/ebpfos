@@ -81,27 +81,31 @@ test -n "$address"
 /bin/busybox mount -t cgroup2 cgroup2 /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/canary
 (
+ trap 'echo "$?" > /output/peer.rc' EXIT
  while [ ! -f /output/stop ]; do
   phase=$(/bin/busybox cat /output/phase 2>/dev/null) || continue
-  /bin/busybox cat /proc/entry_link_source >> /output/peer-$phase.bin || exit 1
+  /bin/busybox printf '%s\\n' "$phase"
+  /bin/busybox cat /proc/entry_link_source || exit 1
   /bin/busybox touch /output/peer-seen-$phase
  done
-) &
+) | /bin/busybox gzip > /output/peer.bin.gz &
 peer=$!
 '''
     launch += '''
 echo before > /output/phase
 (
+ trap 'echo "$?" > /output/worker.rc' EXIT
 '''
     if view:
         launch += ' echo 0 > /sys/fs/cgroup/canary/cgroup.procs\n'
     launch += '''
  while [ ! -f /output/stop ]; do
   phase=$(/bin/busybox cat /output/phase)
-  /bin/busybox cat /proc/entry_link_source >> /output/worker-$phase.bin || exit 1
+  /bin/busybox printf '%s\\n' "$phase"
+  /bin/busybox cat /proc/entry_link_source || exit 1
   /bin/busybox touch /output/seen-$phase
  done
-) &
+) | /bin/busybox gzip > /output/worker.bin.gz &
 worker=$!
 while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
 '''
@@ -152,16 +156,32 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
     assert read('launch.rc').strip() == b'0', diagnostics
     expected = [int(chr(i), 16) if chr(i) in '0123456789abcdefABCDEF' else -1 for i in range(256)]
     size = 16 + 256 * 4
-    before, during = read('before.bin')[:16], read('during.bin')[:16]
-    worker_entries = {}
-    for path in (output/'run').glob('worker-*.bin.gz'):
-        worker = gzip.decompress(path.read_bytes())
-        assert worker and len(worker) % size == 0
-        for offset in range(0, len(worker), size):
-            assert list(struct.unpack('<256i', worker[offset+16:offset+size])) == expected
-        worker_entries[path.name] = {worker[offset:offset+16] for offset in range(0, len(worker), size)}
+    original = read('before.bin')
+    before, during = original[:16], read('during.bin')[:16]
+    expected_payload = struct.pack('<256i', *expected)
+    observations = {}
+    for role in ('worker', 'peer') if view else ('worker',):
+        assert read(role+'.rc').strip() == b'0'
+        phases = {phase: set() for phase in ('before', 'during', 'after')}
+        # Guest exports wrap each already-compressed file once more. Read
+        # both layers incrementally; retain every observation without a
+        # raw resident log or millions of unpacked Python integers.
+        with gzip.open(output/'run'/(role+'.bin.gz.gz'), 'rb') as wrapped:
+            with gzip.GzipFile(fileobj=wrapped, mode='rb') as stream:
+                while line := stream.readline():
+                    phase = line.rstrip(b'\n').decode('ascii')
+                    assert phase in phases, (role, phase)
+                    record = stream.read(size)
+                    assert len(record) == size
+                    assert record[16:] == expected_payload
+                    if role == 'peer':
+                        assert record == original, (
+                            mode, phase, 'unselected peer observed the selected view')
+                    phases[phase].add(record[:16])
+        observations[role] = phases
+    worker_entries = observations['worker']
     for phase in ('before', 'during', 'after'):
-        assert (during if phase == 'during' else before) in worker_entries['worker-'+phase+'.bin.gz'], (
+        assert (during if phase == 'during' else before) in worker_entries[phase], (
             mode, phase, 'continuing worker did not observe this version')
         assert list(struct.unpack('<256i', read(phase+'.bin')[16:])) == expected
     assert read('before.bin') == read('after.bin')
@@ -171,12 +191,7 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
             assert read('before'+name) == read('during'+name) == read('after'+name), (
                 workload['name'], stream)
     if view:
-        for phase in ('before', 'during', 'after'):
-            peer = read('peer-'+phase+'.bin')
-            assert peer and len(peer) % size == 0
-            for offset in range(0, len(peer), size):
-                assert peer[offset:offset+size] == read('before.bin'), (
-                    mode, phase, 'unselected peer observed the selected view')
+        assert all(observations['peer'][phase] for phase in ('before', 'during', 'after'))
     if mode == 'native':
         assert before == during
     else:

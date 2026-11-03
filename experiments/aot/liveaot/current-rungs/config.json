@@ -23,5 +23,7 @@
   "native2_live_inputs": "/workspaces/LIVEAOT-inputs/native2-live",
   "native2_source_entries": "/workspaces/nums-inputs/build/repaired-prepared/entries.json",
   "native2_workload_authority": "/workspaces/nums-inputs/build/repaired-native/workloads.json",
-  "native2_terminal_receipt": "results/live-scope/native2/pack-result.json"
+  "native2_terminal_receipt": "results/live-scope/native2/pack-result.json",
+  "whole_rung2_packed_state": "retired rebuildable node cache after pushed complete preparation record",
+  "observation": "phase-associated gzip stream per worker/peer; every record validated incrementally"
 }

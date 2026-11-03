@@ -171,3 +171,21 @@ settings. The declared full-load setup is the existing whole-runtime 16-GiB,
 started until the matching full AOT image passes boot parity and shared
 resources permit the requested load. These inputs alone establish no new
 running, verified or live-replaceable count.
+
+
+## Continuous observation without resident raw logs
+
+The existing worker and unselected peer now send every phase-associated
+1040-byte observation through standard BusyBox gzip streams. Their independent
+exit receipts are checked. Host validation streams both the guest's gzip and
+the export wrapper, compares all 256 values against one packed expected
+payload, and keeps each required entry pattern. No sample, sleep, size cap or
+changed observer ABI is introduced. The existing historical scoped KVM control
+passes in 12.81 seconds; this qualifies observation plumbing, not a full-image
+scope claim. Matching Native2 native oracle then passes in 7.76 seconds.
+
+The completed temporary canonical-rung2 packed cache was retired at
+2026-11-03T11:57:51Z after its report was pushed and an open-user check found
+none. Its original producer remains authoritative and intact. The reusable
+matching Native2 input remains durable under LIVEAOT inputs. The retention
+receipt names the exact retired cache; no active guest or producer used it.
