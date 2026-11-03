@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_image_integer_contracts
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_image_integer_contracts.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_image_integer_contracts.py

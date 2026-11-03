@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__tests__test_argument_field_publication
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_argument_field_publication.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/tests/test_argument_field_publication.py

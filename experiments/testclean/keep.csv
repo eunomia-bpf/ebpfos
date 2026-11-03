@@ -204,19 +204,19 @@ tests/compiler/bounded-reader-contracts.test,verification/compile: typed source 
 tests/compiler/callx-default.ll,verification/compile: typed source contracts and IR lowering,callx default
 tests/compiler/forwarded-reader-profile.test,verification/compile: typed source contracts and IR lowering,forwarded reader profile
 tests/compiler/integer-record-result.test,verification/compile: typed source contracts and IR lowering,integer record result
-tests/compiler/kernel-global-writes.test,verification/compile: typed source contracts and IR lowering,kernel global writes
+tools/componentizer/whole_kernel/test_global_writes.py::test_global_writes,verification/compile: typed source contracts and IR lowering,kernel global writes
 tests/compiler/native-context-alignment.test,verification/compile: typed source contracts and IR lowering,native context alignment
 tests/compiler/nonnull-reader-profile.test,verification/compile: typed source contracts and IR lowering,nonnull reader profile
-tests/compiler/null-results.test,verification/compile: typed source contracts and IR lowering,null results
-tests/compiler/primitive-readers.test,verification/compile: typed source contracts and IR lowering,primitive readers
+tools/componentizer/whole_kernel/test_null_results.py::test_null_results,verification/compile: typed source contracts and IR lowering,null results
+tools/componentizer/whole_kernel/test_primitive_readers.py::test_primitive_readers,verification/compile: typed source contracts and IR lowering,primitive readers
 tests/compiler/qualified-reader-profile.test,verification/compile: typed source contracts and IR lowering,qualified reader profile
-tests/compiler/readonly-kernel-results.test,verification/compile: typed source contracts and IR lowering,readonly kernel results
+tools/componentizer/whole_kernel/test_readonly_kernel_results.py::test_readonly_kernel_results,verification/compile: typed source contracts and IR lowering,readonly kernel results
 tests/compiler/readonly-profile-fixedpoint.test,verification/compile: typed source contracts and IR lowering,readonly profile fixedpoint
-tests/compiler/record-readers.test,verification/compile: typed source contracts and IR lowering,record readers
+tools/componentizer/whole_kernel/test_record_readers.py::test_record_readers,verification/compile: typed source contracts and IR lowering,record readers
 tests/compiler/required-memory-contracts.test,verification/compile: typed source contracts and IR lowering,required memory contracts
-tests/compiler/scalar-context.test,verification/compile: typed source contracts and IR lowering,scalar context
+tools/componentizer/whole_kernel/test_scalar_context.py::test_scalar_context,verification/compile: typed source contracts and IR lowering,scalar context
 tests/compiler/subtraction-loops.ll,verification/compile: typed source contracts and IR lowering,subtraction loops
-tests/compiler/typed-readonly-results.test,verification/compile: typed source contracts and IR lowering,typed readonly results
+tools/componentizer/whole_kernel/test_typed_readonly_results.py::test_typed_readonly_results,verification/compile: typed source contracts and IR lowering,typed readonly results
 tests/compiler/cases/tools__componentizer__btf__test_btf_c_enums.test,verification/live replacement: BTF types and versions,btf c enums
 tests/compiler/cases/tools__componentizer__btf__test_btf_cpp.test,verification/live replacement: BTF types and versions,btf cpp
 tests/compiler/cases/tools__componentizer__effects__test_complete_source.test,verification/per-scope versions: source effects and shared ownership,complete source

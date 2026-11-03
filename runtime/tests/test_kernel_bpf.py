@@ -30,16 +30,6 @@ long __wrap_syscall(long number, ...) {
     return binary
 
 
-def test_bpf_workload_dispatches_to_syscall_and_retains_its_error(tmp_path):
-    # Deny at the host syscall boundary without simulating a verifier.
-    binary = build_probe(tmp_path, deny_bpf=True)
-    result = subprocess.run([binary, 'bpf'], capture_output=True, text=True)
-    assert result.returncode == 2
-    assert result.stdout == ''
-    assert 'BPF map create: errno=1' in result.stderr
-    unknown = subprocess.run([binary, 'unknown'], capture_output=True, text=True)
-    assert unknown.returncode == 2
-    assert unknown.stderr == 'unknown workload: unknown\n'
 
 
 @pytest.mark.guest

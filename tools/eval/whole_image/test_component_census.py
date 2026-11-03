@@ -1,14 +1,10 @@
 """Component failures, private copies and tier attribution use real products."""
-import json
 import subprocess
 import pytest
 
 from runtime.link.components import Components
 from tests.toolchain import build
-from tools.eval.whole_image.component_census import (
-    compile_catalog, compile_failure, failed_member, function_rows, load_verdict,
-    refresh_attribution,
-)
+from tools.eval.whole_image.component_census import compile_catalog, failed_member, function_rows, load_verdict, refresh_attribution
 
 
 def test_component_object_keeps_entries_and_private_members(tmp_path):

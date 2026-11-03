@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_private_loop_progress
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_private_loop_progress.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_private_loop_progress.py

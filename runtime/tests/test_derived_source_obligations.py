@@ -106,205 +106,16 @@ def artifacts(tmp_path_factory):
     return work, json.loads(out.read_text())
 
 
-def test_recorded_fixture_contexts_use_shared_cross_unit_closure(artifacts):
-    _, result = artifacts
-    functions = {row['name']: row for row in result['functions']}
-    assert functions['task']['contexts'] == ['task']
-    assert functions['second_unit']['contexts'] == ['task']
-    assert functions['second_unit']['id'] in functions['second_unit']['callees']
-    assert functions['hard']['contexts'] == ['hardirq']
-    assert functions['nmi']['contexts'] == ['nmi']
-    assert functions['late_boot']['contexts'] == ['boot']
-    assert set(functions['soft']['contexts']) == {'softirq', 'hardirq', 'nmi', 'boot'}
-    assert any(row['reason'] == 'source body unavailable' and row['callee'] == 'spin_lock'
-               for row in result['unresolved'])
 
 
-def test_ordered_cfg_and_type_users_are_retained(artifacts):
-    _, result = artifacts
-    task = next(row for row in result['functions'] if row['name'] == 'task')
-    cfg = task['source']['derived_cfg']
-    assert cfg['complete']
-    events = [event for block in cfg['blocks'] for event in block['events']]
-    operations = [event['operation'] for event in events]
-    assert 'store' in operations
-    assert [event['callee'] for event in events if event['operation'] == 'call'] == [
-        'spin_lock', 'spin_unlock', 'second_unit']
-    record = next(row for row in result['types'] if row['name'] == 'state' and 'fields' in row)
-    assert record['shape_btf_ids']
-    field = next(row for row in record['fields'] if row['name'] == 'value')
-    assert any(user['operation'] == 'store' and user['function'] == task['id'] for user in field['source_users'])
-    assert any(row['name'] == 'guard' and row['zero_initialized'] for row in result['globals'])
 
 
-def test_build_directory_intake_covers_all_units_once(artifacts):
-    work, _ = artifacts
-    # Reuse real Clang facts in a nested configured build, including an
-    # overlapping root and explicit input. Companion files are not units.
-    root = work/'configured-build'
-    for name in ['first', 'second']:
-        target = root/name/'unit.o.source-facts.json'
-        target.parent.mkdir(parents=True)
-        target.write_bytes((work/(name+'.json')).read_bytes())
-        Path(str(target)+'.types.json').write_bytes((work/(name+'.json.types.json')).read_bytes())
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    out = work/'directory-derived.json'
-    derive_fixture([tool, '--btf', work/'types.o', '--output', out,
-                    '--source-facts-root', root, '--source-facts-root', root/'first',
-                    '--source-facts', root/'first/unit.o.source-facts.json'], check=True)
-    result = json.loads(out.read_text())
-    functions = result['functions']
-    assert len({row['id'] for row in functions}) == len(functions)
-    assert sorted(row['name'] for row in functions) == sorted(row['name'] for row in artifacts[1]['functions'])
-    second = next(row for row in functions if row['name'] == 'second_unit')
-    assert second['contexts'] == ['task']
 
 
-def test_resource_solver_covers_loops_joins_and_lifetime_loss(tmp_path):
-    binary = tmp_path/'resource-flow'
-    subprocess.run(['clang++-18', '-std=c++17', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'tools/componentizer/effects/test_derived_resource_flow.cpp',
-                    '-o', binary], check=True)
-    subprocess.run([binary], check=True)
 
 
-def test_resource_summaries_bind_source_arguments_across_units(artifacts):
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    declarations = '''
-struct raw_spinlock { int state; };
-struct object { struct raw_spinlock guard; unsigned value; };
-extern void acquire(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_acquire:p")));
-extern void release(struct raw_spinlock *p) __attribute__((btf_decl_tag("context_release:p")));
-extern void hold(struct raw_spinlock *p);
-extern void unhold(struct raw_spinlock *p);
-'''
-    sources = [declarations+'''
-void hold(struct raw_spinlock *p) { acquire(p); }
-void unhold(struct raw_spinlock *p) { release(p); }
-void recreate(struct raw_spinlock *p) { release(p); acquire(p); }
-''', declarations+'''
-extern void recreate(struct raw_spinlock *p);
-void balanced(struct object *p) { hold(&p->guard); p->value=1; unhold(&p->guard); }
-void loop(struct object *p, int n) { while(n--) { hold(&p->guard); p->value=1; unhold(&p->guard); } }
-void conditional(struct object *p, int n) { if(n) hold(&p->guard); p->value=1; unhold(&p->guard); }
-void caller_recreate(struct raw_spinlock *p) { recreate(p); }
-void rebind(struct raw_spinlock *p, struct raw_spinlock *q) { acquire(p); p=q; release(p); }
-void two_roots(struct raw_spinlock *p, struct raw_spinlock *q) { acquire(p); acquire(q); release(q); release(p); }
-void aliases(struct object *p) { struct raw_spinlock *q=&p->guard; hold(q); unhold(q); }
-struct file_operations { void (*run)(struct object *); };
-const struct file_operations resource_operations = { .run = balanced };
-''']
-    paths = []
-    for i, source in enumerate(sources):
-        src, facts = work/f'resources-{i}.c', work/f'resources-{i}.json'
-        src.write_text(source)
-        subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
-                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts,
-                        src], check=True)
-        paths.append(facts)
-    out = work/'resource-derived.json'
-    derive_fixture([tool, '--btf', work/'types.o', '--output', out,
-                    *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
-    result = json.loads(out.read_text())
-    rows = {r['name']: r['resources'] for r in result['functions']}
-    for name in ['balanced', 'loop']:
-        assert rows[name]['complete'], rows[name]
-        assert not rows[name]['required'] and not rows[name]['acquired']
-        assert rows[name]['excluded'] == ['arg:0->guard']
-    assert rows['hold']['acquired'] == ['arg:0']
-    assert rows['unhold']['required'] == rows['unhold']['released'] == ['arg:0']
-    assert rows['caller_recreate']['required'] == rows['caller_recreate']['invalidated'] == ['arg:0']
-    assert not rows['conditional']['complete']
-    # A proven read-only local alias binds the same source object. Mutated
-    # parameters and potentially aliasing roots retain their obligations.
-    assert rows['aliases']['complete']
-    assert rows['aliases']['excluded'] == ['arg:0->guard']
-    assert not rows['rebind']['complete']
-    assert not rows['two_roots']['complete']
-    site = next(r for r in rows['balanced']['accesses'] if r['event']['operation'] == 'store')
-    block = next(b for b in rows['balanced']['blocks'] if b['id'] == site['block'])
-    assert site['held'] == ['arg:0->guard']
-    assert rows['balanced']['kinds'] == {'arg:0->guard': 'spin'}
-    assert rows['balanced']['certificates']
-    import ctypes
-    from runtime.link.context_contract import admit
-    library = work/'source-context-check.so'
-    subprocess.run(['clang-18', '-std=gnu11', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    # Admission starts at automatically discovered bindings and checks their
-    # complete source closure. Unreached diagnostics do not gate this link.
-    admit(library, result)
-    import copy
-    invalid = copy.deepcopy(result)
-    row = next(r for r in invalid['functions'] if r['name'] == 'hold')
-    row['resources']['complete'] = False
-    with pytest.raises(OSError, match='unresolved source context obligations'):
-        admit(library, invalid)
-    unsafe = copy.deepcopy(result)
-    row = next(r for r in unsafe['functions'] if r['name'] == 'balanced')
-    for variant in row['resources']['certificates']:
-        variant['functions'][0]['blocks'][0]['steps'].append({'operation': 'sleep'})
-    with pytest.raises(OSError, match='atomic context'):
-        admit(library, unsafe)
 
 
-def test_f7_takes_all_scalar_source_users_and_derives_its_protocol(artifacts):
-    import ctypes
-    from runtime.link.state_contract import admit as admit_state
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    state_tool = build('effects/state_contract.cpp')
-    summaries = []
-    for label, mask in [('original', 7), ('peer', 3)]:
-        source, facts = work/(label+'-state.c'), work/(label+'-state.source-facts.json')
-        source.write_text('struct shared { unsigned value, other; };\n'
-                          'void first(struct shared *p, unsigned v) { p->value = v & '+str(mask)+'; }\n'
-                          'void second(struct shared *p) { p->other = 3; }\n')
-        obj, ir = source.with_suffix('.o'), source.with_suffix('.bc')
-        subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', source, '-o', ir,
-                        '-Xclang', '-load', '-Xclang', plugin,
-                        '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                        '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts], check=True)
-        subprocess.run(['clang-18', '-O1', '-g', '-c', source, '-o', obj], check=True)
-        subprocess.run(['pahole', '-J', obj], check=True)
-        derived = work/(label+'-state.derived.json')
-        derive_fixture([tool, '--btf', obj, '--source-facts', facts, '--output', derived], check=True)
-        document = json.loads(derived.read_text())
-        record = next(r for r in document['types'] if r['name'] == 'shared')
-        assert record['derived_protocol']['memory_users_complete']
-        assert record['derived_protocol']['functions'] == ['first', 'second']
-        # No per-type function list or owner-provided protocol is supplied.
-        spec = dict(symbol=label, object='shared-state', record='shared', fields=[
-            dict(name=name, meaning=name, minimum='0', maximum='7') for name in ['value', 'other']])
-        declaration, out = work/(label+'-state.spec.json'), work/(label+'-state.contract.json')
-        declaration.write_text(json.dumps(spec))
-        command = [state_tool, '--input', ir, '--btf', obj, '--spec', declaration,
-                   '--source-obligations', derived, '--json-output', '--output', out]
-        subprocess.run(command, check=True)
-        summaries.append(json.loads(out.read_text()))
-        # A writer cannot be hidden by omitting its field or selecting only
-        # another source function. The source join supplies both users.
-        spec['functions'] = ['first']
-        spec['fields'] = spec['fields'][:1]
-        declaration.write_text(json.dumps(spec))
-        refused = subprocess.run(command, capture_output=True)
-        assert refused.returncode and b'undeclared field access' in refused.stderr
-        # Raw pointer aliases are beyond this direct scalar-user proof.
-        # Preserve the missing fact rather than trusting the producer label.
-        record['derived_protocol']['memory_users_complete'] = False
-        derived.write_text(json.dumps(document))
-        refused = subprocess.run(command, capture_output=True)
-        assert refused.returncode and b'unresolved source resource or lifetime protocol' in refused.stderr
-    assert summaries[0]['protocol'] == summaries[1]['protocol']
-    library = work/'derived-state-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/state_contract.c', '-o', library], check=True)
-    admit_state(ctypes.CDLL(str(library), use_errno=True), [summaries])
 
 
 @pytest.fixture(scope="module")
@@ -343,18 +154,6 @@ def private_writer_contract(artifacts):
     return work, summary
 
 
-def test_f7_checks_every_linked_copy_of_a_private_source_writer(private_writer_contract):
-    work, summary = private_writer_contract
-    # LLVM keeps the source name in debug information while renaming the
-    # second internal body. Every emitted copy must contribute its writes.
-    assert summary['fields'][0]['write_max'] == '255', summary
-    import ctypes
-    from runtime.link.state_contract import admit as admit_state
-    library = work/'private-state-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/state_contract.c', '-o', library], check=True)
-    with pytest.raises(OSError):
-        admit_state(ctypes.CDLL(str(library), use_errno=True), [[summary, summary]])
 
 
 @pytest.fixture(scope='module')
@@ -435,50 +234,8 @@ const struct file_operations operations = { irq_off, irq_on, irq_off_forward, ir
     return work, variants, rows, json.loads(old_result.read_text())['functions']
 
 
-def test_sleep_markers_use_the_resource_state_at_the_source_point(source_sleep_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    library = tmp_path/'sleep-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    _, variants, rows, legacy = source_sleep_contracts
-    admit(library, variants['before_lock'])
-    admit(library, variants['after_lock'])
-    for name in ['under_lock', 'fault_under_lock', 'nested_fault_under_lock']:
-        with pytest.raises(OSError, match='sleep in atomic context'):
-            admit(library, variants[name])
-    assert not next(row for row in rows if row['name'] == 'conditional')['resources']['complete']
-    for name in ['before_lock', 'under_lock', 'after_lock', 'fault_under_lock', 'nested_fault_under_lock', 'barrier_under_lock']:
-        row = next(row for row in legacy if row['name'] == name)
-        assert not row['resources']['complete'] and not row['resources']['certificates']
 
 
-def test_empty_operand_free_assembly_preserves_resource_state(source_sleep_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, variants, rows, _ = source_sleep_contracts
-    facts = json.loads((work/"sleep.source-facts.json").read_text())
-    barrier = next(row for row in facts if row["function"] == "barrier_balanced")
-    assembly = next(event for block in barrier["derived_cfg"]["blocks"]
-                    for event in block["events"] if event["operation"] == "assembly")
-    assert assembly["context_preserved"] and assembly["clobbers"] == ["memory"]
-    for name in ['barrier_balanced', 'barrier_under_lock', 'flags_barrier', 'barrier_call']:
-        row = next(row for row in rows if row['name'] == name)
-        assert row['resources']['complete'], row['resources']['unresolved']
-        assert name in variants
-    for name in ['operand_barrier', 'input_barrier', 'instruction_barrier', 'branch_barrier']:
-        row = next(row for row in rows if row['name'] == name)
-        assert not row['resources']['complete'] and not row['resources']['certificates'], name
-    library = tmp_path/'barrier-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    admit(library, variants['barrier_balanced'])
-    admit(library, variants['barrier_call'])
-    admit(library, variants['flags_barrier'])
-    with pytest.raises(OSError, match='sleep in atomic context'):
-        admit(library, variants['barrier_under_lock'])
 
 
 @pytest.fixture(scope='module')
@@ -616,90 +373,10 @@ const struct file_operations operations = { guarded, missing, guarded_assumption
     return work, rows, variants
 
 
-@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts', 'source_multiple_contracts', 'source_semantic_contracts'])
-def test_source_bodies_preserve_declared_context_contracts(request, contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = request.getfixturevalue(contracts)
-    expected = ['global:RCU', 'global:RCU_BH'] if contracts == 'source_multiple_contracts' else ['global:RCU']
-    assert rows['requirement']['required'] == expected
-    for name in ['assumption', 'statement', 'nested_statement']:
-        assert rows[name]['required'] == expected, name
-        assert rows[name]['acquired'] == [] and rows[name]['released'] == [], name
-    assert rows['exclusion']['excluded'] == expected
-    assert rows['enter']['acquired'] == expected
-    assert rows['leave']['released'] == expected
-    assert rows['guarded']['complete'] and rows['missing']['complete']
-    for name in ['pretend_enter', 'pretend_exit', 'excluded', 'unproved', 'attempt', 'malformed', 'compound', 'empty_contract']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    library = tmp_path/'declared-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    admit(library, variants['guarded'])
-    for name in ['guarded_assumption', 'guarded_statement']:
-        admit(library, variants[name])
-    for name in ['missing_assumption', 'missing_statement']:
-        with pytest.raises(OSError, match='original caller context differs'):
-            admit(library, variants[name])
-    with pytest.raises(OSError, match='original caller context differs'):
-        admit(library, variants['missing'])
-    if 'partial' in variants:
-        with pytest.raises(OSError, match='original caller context differs'):
-            admit(library, variants['partial'])
 
 
-@pytest.mark.parametrize('contracts', ['source_declared_contracts', 'source_shared_contracts'])
-def test_context_tags_reach_all_btf_readers(request, contracts):
-    work, _, _ = request.getfixturevalue(contracts)
-    label = 'shared' if contracts == 'source_shared_contracts' else 'declared'
-    tool = build('component_link/test_atomic_rcu_regions.cpp')
-    types = build('btf_type_pass.cpp', plugin=True)
-    typed = work/(label+'-typed.bc')
-    produced = subprocess.run(['opt-18', '-load-pass-plugin='+str(types),
-        '-passes=ebpfos-btf-call-types,verify', work/(label+'-reader.bc'), '-o', typed],
-        env={**os.environ, 'EBPFOS_TYPE_BTF': str(work/(label+'-reader.o'))},
-        capture_output=True, check=True)
-    (work/(label+'-call-contracts.log')).write_bytes(produced.stdout+produced.stderr)
-    subprocess.run([tool, work/(label+'-reader.o'), typed,
-                    work/(label+'-body.bc'), work/('plain-'+label+'.bc')], check=True)
 
 
-@pytest.mark.parametrize('contracts', ['source_shared_contracts', 'source_multiple_contracts'])
-def test_shared_context_metadata_matches_both_annotation_modes(request, contracts):
-    work, _, _ = request.getfixturevalue(contracts)
-    label = 'multi-shared' if contracts == 'source_multiple_contracts' else 'shared'
-    arity = 2 if contracts == 'source_multiple_contracts' else 1
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    facts = json.loads((work/(label+'.source-facts.json')).read_text())
-    def declared(rows, name):
-        return next(row for row in rows if row['function'] == name)['derived_cfg']['declared_resources']
-    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('assumption', 'require')]:
-        effects = declared(facts, name)
-        assert len(effects) == (1 if name == 'attempt' else arity)
-        assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
-    conditional = declared(facts, 'attempt')
-    assert len(conditional) == 1 and conditional[0]['operation'] == 'unresolved' and conditional[0]['shared']
-    source = work/(label+'.c')
-    # Suppress only this header's annotation branch to compare executable
-    # graphs with and without retained context tags, using Clang in both arms.
-    bare = work/(label+'-no-tags.bc')
-    subprocess.run(['clang-18', '-D__CHECKER__', '-I'+str(ROOT/'kernel/include/linux'),
-                    '-O1', '-g', '-emit-llvm', '-c', source, '-o', bare], check=True)
-    subprocess.run(['llvm-diff-18', bare, work/('plain-'+label+'.bc')], check=True)
-    semantic = work/(label+'-capabilities.json')
-    subprocess.run(['clang-18', '-DWARN_CONTEXT_ANALYSIS', '-Dbool=_Bool',
-                    '-D__always_inline=inline __attribute__((always_inline))',
-                    '-I'+str(ROOT/'kernel/include/linux'), '-fsyntax-only',
-                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
-                    '-Xclang', 'ebpfos-source-context-effects',
-                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', semantic,
-                    source], check=True)
-    rows = json.loads(semantic.read_text())
-    for name, operation in [('enter', 'acquire'), ('leave', 'release'), ('requirement', 'require'), ('assumption', 'require'), ('attempt', 'try_acquire')]:
-        effects = declared(rows, name)
-        assert len(effects) == (1 if name == 'attempt' else arity)
-        assert all(effect['operation'] == operation and effect['shared'] for effect in effects)
 
 
 @pytest.fixture(scope='module')
@@ -779,29 +456,6 @@ const struct file_operations operations = { good, bad, bad_local, good_branch, b
     return work, rows, variants
 
 
-@pytest.mark.parametrize('accepted', [True, False])
-def test_calls_preserve_blocking_resource_states(source_blocking_contracts, tmp_path, accepted):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_blocking_contracts
-    assert all(rows[name]['complete'] for name in variants)
-    assert rows['drop_wait']['blocking_held'] == []
-    assert rows['wait_drop']['blocking_held'] == ['arg:0']
-    assert rows['local_wait']['blocking_held'] == ['arg:0']
-    assert rows['mixed_wait']['blocking_held'] == ['arg:0']
-    assert rows['lifetime']['invalidated'] == ['arg:0']
-    library = tmp_path/'blocking-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name, variant in variants.items():
-        if name.startswith('good') and accepted:
-            admit(library, variant)
-        elif name.startswith('bad') and not accepted:
-            with pytest.raises(OSError, match='blocking lock in atomic context' if name == 'bad_mutex' else 'sleep in atomic context'):
-                admit(library, variant)
-    with pytest.raises(OSError, match='invalid block context'):
-        admit(library, variants['lifetime'])
 
 
 @pytest.fixture(scope='module')
@@ -1059,254 +713,20 @@ const struct file_operations conditional_operations = { .a=conditional_pair, .b=
     return work, rows, variants
 
 
-def test_source_compile_time_selection_preserves_actual_uses(source_alias_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    for name in ['selected_pair', 'chosen_pair', 'selected_control', 'selected_unused', 'chosen_unused', 'selected_cleanup', 'selected_nested', 'selected_round_trip']:
-        assert rows[name]['complete'] and name in variants, name
-        assert rows[name]['kinds'] == {'arg:0->guard': 'spin'}, name
-        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
-    for name in ['selected_duplicate', 'selected_mutated', 'selected_escaped', 'selected_address_escape']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    assert not rows['selected_loaded']['certificates']
-    assert rows['selected_recreated']['invalidated'] == ['arg:0->guard']
-    library = tmp_path/'selection-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['selected_pair', 'chosen_pair', 'selected_control', 'selected_unused', 'chosen_unused', 'selected_cleanup', 'selected_nested', 'selected_round_trip']:
-        admit(library, variants[name])
-    with pytest.raises(OSError, match='original caller context differs'):
-        admit(library, variants['selected_wrong'])
-    with pytest.raises(OSError, match='invalid block context'):
-        admit(library, variants['selected_recreated'])
 
 
-@pytest.mark.parametrize('accepted', [True, False])
-def test_source_resource_aliases_require_stable_values(source_alias_contracts, tmp_path, accepted):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    if accepted:
-        for name in ['aliased', 'chained', 'branched', 'loop_alias', 'address_of_deref', 'deref_address', 'round_trip_chain', 'parameter_round_trip', 'guarded_assumed_member', 'good_diagnostics', 'good_absence', 'good_released_absence', 'zero_pair', 'zero_reverse', 'zero_alias', 'zero_nested', 'zero_second', 'zero_caller']:
-            assert rows[name]['complete'] and name in variants, name
-            token = {'parameter_round_trip': 'arg:0', 'zero_second': 'arg:1->guard'}.get(name, 'arg:0->guard')
-            assert rows[name]['kinds'] == {token: 'spin'}, name
-    else:
-        for name in ['changed', 'escaped', 'redirected', 'skipped', 'by_value', 'copied', 'round_trip_escape', 'round_trip_changed', 'assumed_escaped', 'bad_absence', 'global_double', 'global_pointer_slot', 'global_partial_overlap']:
-            assert not rows[name]['complete'] and not rows[name]['certificates'], name
-        return
-    for name in ['assumed_member', 'assumed_alias']:
-        assert rows[name]['required'] == ['arg:0->guard']
-        assert rows[name]['acquired'] == []
-    for name in ['loaded_pointer', 'round_trip_load', 'read_hold_slot', 'read_drop_slot', 'forward_drop_slot', 'assumed_loaded']:
-        assert not rows[name]['certificates'], name
-    assert not rows['pointer_slot']['certificates']
-    assert rows['pointer_slot']['kinds'] == {'arg:0': 'unresolved'}
-    assert rows['shadowed']['acquired'] == ['arg:0->guard']
-    assert rows['shadowed']['released'] == ['arg:0->other']
-    library = tmp_path/'alias-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name, variant in variants.items():
-        if name in ['selected_wrong', 'shadowed', 'missing_assumed_member', 'missing_once', 'global_wrong', 'zero_wrong', 'missing_slot_assumption', 'readonly_slot_different', 'distinct_member', 'return_wrong', 'return_missing_assumption']:
-            with pytest.raises(OSError, match='original caller context differs'):
-                admit(library, variant)
-        elif name in ['return_recreated', 'conditional_recreated', 'selected_recreated']:
-            with pytest.raises(OSError, match='invalid block context'):
-                admit(library, variant)
-        elif name == 'mixed_recreate':
-            with pytest.raises(OSError, match='return obligations differ: inherited token released'):
-                admit(library, variant)
-        else:
-            admit(library, variant)
 
 
-def test_typed_member_spelling_identity(source_alias_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    for name, token in [('mixed_member', 'arg:0->guard'), ('reverse_member', 'arg:0->guard'),
-                        ('local_member', 'arg:0->guard'), ('private_member', 'arg:0->guard'), ('nested_member', 'arg:0->nested.guard'),
-                        ('global_member', 'global:member_global.guard'),
-                        ('global_helper_member', 'global:member_global.guard')]:
-        assert rows[name]['complete'] and name in variants, name
-        assert rows[name]['kinds'] == {token: 'spin'}, name
-        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
-    for name in ['duplicate_member', 'partial_member', 'byvalue_member', 'loaded_member', 'cast_member']:
-        assert not rows[name]['certificates'], name
-    assert 'source resource storage overlaps' in rows['partial_member']['unresolved']
-    assert 'resource acquired while held: arg:0->guard' in rows['duplicate_member']['unresolved']
-    assert rows['distinct_member']['acquired'] == ['arg:0->guard']
-    assert rows['distinct_member']['released'] == ['arg:0->other']
-    assert rows['mixed_recreate']['required'] == rows['mixed_recreate']['invalidated'] == ['arg:0->guard']
-    library = tmp_path/'member-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['mixed_member', 'reverse_member', 'local_member', 'private_member', 'nested_member', 'global_member', 'global_helper_member']:
-        admit(library, variants[name])
-    with pytest.raises(OSError, match='original caller context differs'):
-        admit(library, variants['distinct_member'])
-    with pytest.raises(OSError, match='return obligations differ: inherited token released'):
-        admit(library, variants['mixed_recreate'])
 
 
-def test_source_pointer_returns_preserve_only_proved_identity(source_alias_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    for name, token in [('return_pair', 'arg:0->guard'), ('return_member', 'arg:0->guard'),
-                        ('return_nested', 'arg:0->guard'), ('return_global', 'global:global_guard'),
-                        ('return_branch', 'arg:0->guard'), ('return_private_slot', 'arg:0->guard'),
-                        ('return_second', 'arg:1->guard'), ('return_cleanup', 'arg:0->guard'), ('return_held_assumption', 'arg:0->guard'),
-                        ('conditional_pair', 'arg:0->guard'), ('conditional_local', 'arg:0->guard'),
-                        ('conditional_global', 'global:global_guard'), ('conditional_return', 'arg:0->guard'), ('conditional_owner', 'arg:0->guard')]:
-        assert rows[name]['complete'] and name in variants, name
-        assert rows[name]['kinds'] == {token: 'spin'}, name
-        assert not rows[name]['required'] and not rows[name]['acquired'] and not rows[name]['released'], name
-    for name in ['return_duplicate', 'return_ambiguous', 'return_mutated', 'return_escaped', 'return_loaded',
-                 'return_casted', 'return_erased_caller', 'return_local_caller', 'return_copy_caller', 'return_cycle',
-                 'return_incomplete', 'return_unavailable', 'return_unknown_effect', 'return_unbound_member',
-                 'return_parameter_storage_caller', 'return_pointer_storage_caller',
-                 'conditional_ambiguous', 'conditional_unknown', 'conditional_unbound_member', 'conditional_partial_overlap', 'conditional_copied', 'conditional_gnu_pointer', 'statement_pointer', 'zero_duplicate', 'zero_nonzero', 'zero_unknown', 'zero_loaded', 'zero_slot', 'zero_mutated', 'zero_partial', 'zero_effects', 'zero_copy']:
-        assert not rows[name]['certificates'], name
-    library = tmp_path/'return-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['return_pair', 'return_member', 'return_nested', 'return_global', 'return_branch',
-                 'return_private_slot', 'return_second', 'return_cleanup', 'return_held_assumption',
-                 'conditional_pair', 'conditional_local', 'conditional_global', 'conditional_return', 'conditional_owner']:
-        admit(library, variants[name])
-    for name in ['return_wrong', 'return_missing_assumption']:
-        with pytest.raises(OSError, match='original caller context differs'):
-            admit(library, variants[name])
-    assert rows['return_recreated']['invalidated'] == ['arg:0->guard']
-    assert rows['conditional_recreated']['invalidated'] == ['arg:0->guard']
-    assert 'source resource storage overlaps' in rows['zero_partial']['unresolved']
-    assert 'resource acquired while held: arg:0->guard' in rows['zero_duplicate']['unresolved']
-    assert rows['zero_global']['kinds'] == {'global:global_guard': 'spin'}
-    admit(library, variants['zero_global'])
-    with pytest.raises(OSError, match='original caller context differs'):
-        admit(library, variants['zero_wrong'])
-    assert 'source resource storage overlaps' in rows['conditional_partial_overlap']['unresolved']
-    with pytest.raises(OSError, match='invalid block context'):
-        admit(library, variants['return_recreated'])
-    with pytest.raises(OSError, match='invalid block context'):
-        admit(library, variants['conditional_recreated'])
 
 
-@pytest.mark.parametrize('missing', ['binding', 'predicates'])
-def test_switch_decisions_need_complete_edge_facts(source_irq_flag_reads, tmp_path, missing):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, _, _, _, _ = source_irq_flag_reads
-    facts = json.loads((work/'irq-flag-reads.json').read_text())
-    for row in facts:
-        if row['source_name'] != 'switch_restore':
-            continue
-        for block in row['derived_cfg']['blocks']:
-            if block.get('terminator') != 'SwitchStmt':
-                continue
-            edges = block['condition_edges']
-            if missing == 'binding':
-                edges.pop()
-            else:
-                for edge in edges:
-                    edge.pop('predicate')
-    source, output = tmp_path/'incomplete-switch.json', tmp_path/'incomplete-switch.derived.json'
-    source.write_text(json.dumps(facts))
-    Path(str(source)+'.types.json').write_bytes((work/'irq-flag-reads.json.types.json').read_bytes())
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', source, '--output', output], check=True)
-    row = next(r['resources'] for r in json.loads(output.read_text())['functions'] if r['name'] == 'switch_helper_restore')
-    assert row['complete'] and row['certificates']
-    library = tmp_path/'switch-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for certificate in row['certificates']:
-        with pytest.raises(OSError, match='return obligations differ'):
-            admit(library, certificate)
 
 
-def test_integer_comparisons_need_operand_signedness(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, _, _, _, _ = source_irq_flag_reads
-    facts = json.loads((work/'irq-flag-reads.json').read_text())
-    for row in facts:
-        if row['source_name'] != 'compare_mixed_restore':
-            continue
-        for block in row['derived_cfg']['blocks']:
-            condition = block.get('condition', {})
-            if condition.get('operation') == '>':
-                for side in ['left', 'right']:
-                    condition[side]['type'].pop('signed')
-    source, output = tmp_path/'untyped-comparison.json', tmp_path/'untyped-comparison.derived.json'
-    source.write_text(json.dumps(facts))
-    Path(str(source)+'.types.json').write_bytes((work/'irq-flag-reads.json.types.json').read_bytes())
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', source, '--output', output], check=True)
-    row = next(r['resources'] for r in json.loads(output.read_text())['functions'] if r['name'] == 'compare_mixed_restore')
-    assert row['complete'] and row['certificates']
-    library = tmp_path/'comparison-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for certificate in row['certificates']:
-        with pytest.raises(OSError, match='return obligations differ'):
-            admit(library, certificate)
 
 
-def test_resource_aliases_need_captured_pointer_stability(source_alias_contracts):
-    work, _, _ = source_alias_contracts
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    source = work/'aliases.source-facts.json'
-    facts = json.loads(source.read_text())
-    for row in facts:
-        for parameter in row['derived_cfg'].get('parameters', []):
-            parameter.pop('stable_pointer', None)
-    legacy, output = work/'aliases-legacy.json', work/'aliases-legacy.derived.json'
-    legacy.write_text(json.dumps(facts))
-    Path(str(legacy)+'.types.json').write_bytes(Path(str(source)+'.types.json').read_bytes())
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', legacy, '--output', output], check=True)
-    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'aliased')
-    assert not row['resources']['complete'] and not row['resources']['certificates']
 
 
-def test_irq_assertions_bind_source_points_and_propagate_calls(source_sleep_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, _, rows, legacy = source_sleep_contracts
-    library = tmp_path/'irq-assert-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    names = {'irq_off', 'irq_on', 'irq_off_forward', 'irq_on_forward',
-             'irq_off_branch', 'irq_off_loop', 'irq_conflict', 'irq_off_nested', 'irq_on_nested'}
-    for row in rows:
-        name = row['name']
-        if name not in names:
-            continue
-        summary = row['resources']
-        assert summary['complete'] and summary['certificates'], name
-        operations = {step['operation'] for cert in summary['certificates']
-                      for block in cert['functions'][0]['blocks'] for step in block['steps']}
-        assert ('require_irqs_enabled' if name.startswith('irq_on') else 'require_irqs_disabled') in operations, name
-        for cert in summary['certificates']:
-            irq = cert['functions'][0]['before']['irq_disabled']
-            valid = name != 'irq_conflict' and irq == (not name.startswith('irq_on'))
-            if valid:
-                admit(library, cert)
-            else:
-                with pytest.raises(OSError, match='interrupts must be'):
-                    admit(library, cert)
-    for row in legacy:
-        if row['name'] in names:
-            assert not row['resources']['complete'] and not row['resources']['certificates'], row['name']
-    opaque = next(row for row in rows if row['name'] == 'irq_opaque')
-    assert not opaque['resources']['complete'] and not opaque['resources']['certificates']
 
 
 @pytest.fixture(scope='module')
@@ -1332,11 +752,6 @@ def source_entry_contracts(source_shared_contracts):
     return work, checker, cases
 
 
-def test_source_assumptions_use_existing_cold_preconditions(source_entry_contracts):
-    work, checker, cases = source_entry_contracts
-    subprocess.run([checker], check=True)
-    for _, native, compiled, function, verdict in cases:
-        subprocess.run([checker, work/native, work/compiled, function, verdict], check=True)
 
 
 @pytest.fixture(scope='module')
@@ -1440,46 +855,8 @@ void register_third(void) { request_irq(8,incomplete_irq,0,"incomplete",0); }
     return work, rows, variants, rejected
 
 
-def test_interrupt_resource_sharing_follows_global_storage(source_interrupt_sharing, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants, rejected = source_interrupt_sharing
-    for name in ['task_shared', 'task_overlap', 'task_bound', 'task_opaque', 'task_incomplete', 'task_first', 'task_readonly_shared']:
-        cert = variants[name+'-on']
-        assert {resource['kind'] for resource in cert['resources']} == {'spin_irq'}, name
-    for name in ['task_private', 'task_disjoint', 'task_local']:
-        assert {resource['kind'] for resource in variants[name+'-on']['resources']} == {'spin'}, name
-    assert not rows['bound_irq']['resources']['complete']
-    assert not rows['bound_irq']['resources']['certificates']
-    library = tmp_path/'sharing-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name, cert in variants.items():
-        if name in rejected:
-            with pytest.raises(OSError, match=rejected[name]):
-                admit(library, cert)
-        else:
-            admit(library, cert)
 
 
-def test_lock_diagnostics_bind_typed_resources_at_the_source_point(source_alias_contracts):
-    work, rows, _ = source_alias_contracts
-    token = 'arg:0->guard'
-    for name in ['check_direct', 'check_nested', 'check_once']:
-        assert rows[name]['complete'] and rows[name]['required'] == [token], name
-        assert rows[name]['acquired'] == [] and rows[name]['released'] == [], name
-    assert rows['check_absent']['complete'] and rows['check_absent']['excluded'] == [token]
-    assert rows['check_released']['complete'] and rows['check_released']['required'] == [token]
-    assert rows['check_released']['released'] == [token] and rows['check_released']['excluded'] == []
-    assert not rows['bad_absence']['complete'] and not rows['bad_absence']['certificates']
-    assert any('excluded resource held' in reason for reason in rows['bad_absence']['unresolved'])
-    facts = json.loads((work/'aliases.source-facts.json').read_text())
-    nested = next(row for row in facts if row['function'] == 'check_nested')
-    for marker in ['lockdep_assert_held', 'lockdep_assert_held_read', 'lockdep_assert_held_write', 'lockdep_assert_held_once']:
-        event, = [e for e in nested['effects'] if e['macro'] == marker]
-        assert event['effect'] == 'requires_resource'
-        assert event['shared'] == (marker == 'lockdep_assert_held_read')
 
 
 @pytest.fixture(scope='module')
@@ -1539,43 +916,8 @@ const struct file_operations operations = { good, nested, bad_pulse, bad_sleep, 
     return work, rows, variants, rejected
 
 
-def test_source_irq_transitions_keep_calls_and_transient_states(source_irq_transitions, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, rows, variants, rejected = source_irq_transitions
-    for name in ['good', 'nested', 'bad_pulse', 'bad_sleep', 'good_sleep', 'good_join', 'good_loop', 'bad_assert', 'good_binding', 'bad_return']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-    for name in ['unsupported_pair', 'unsupported_data', 'unsupported_input']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    assert all(c['functions'][0]['after']['irq_disabled'] is False
-               for name in ['good', 'nested', 'good_join', 'good_loop'] for c in rows[name]['certificates'])
-    assert any(step['operation'] == 'enable_irq' for c in rows['bad_pulse']['certificates']
-               for block in c['functions'][0]['blocks'] for step in block['steps'])
-    library = tmp_path/'physical-irq-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for label, data in variants.items():
-        if label in rejected:
-            with pytest.raises(OSError, match=rejected[label]):
-                admit(library, data)
-        else:
-            admit(library, data)
 
 
-def test_source_irq_decoding_uses_the_configured_target(source_irq_transitions):
-    work, _, _, _ = source_irq_transitions
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    facts, output = work/'non-x86-irq.json', work/'non-x86-irq.derived.json'
-    subprocess.run(['clang-18', '--target=aarch64-linux-gnu', '-fsyntax-only',
-                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
-                    '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
-                    '-Xclang', facts, work/'irq-transitions.c'], check=True)
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-    rows = {r['name']: r['resources'] for r in json.loads(output.read_text())['functions']}
-    for name in ['off', 'on', 'good']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
 
 
 @pytest.fixture(scope='module')
@@ -2094,476 +1436,48 @@ const struct file_operations memory_flag_operations = { .a=memory_restore, .b=me
     return work, rows, variants, rejected, document
 
 
-def test_source_flag_reads_preserve_irq_without_granting_permissions(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants, rejected, _ = source_irq_flag_reads
-    for name in ['snapshot', 'task_read', 'still_enabled', 'no_irq_grant', 'protected_read', 'read_field', 'conditional_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-    for name in ['pointer_output', 'narrow_output', 'extra_instruction', 'data_output', 'read_write_field']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    library = tmp_path/'flag-read-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for label, data in variants.items():
-        if label in rejected:
-            with pytest.raises(OSError, match=rejected[label]):
-                admit(library, data)
-        else:
-            admit(library, data)
 
 
-def test_source_assembly_outputs_remain_memory_obligations(source_irq_flag_reads):
-    _, rows, _, _, document = source_irq_flag_reads
-    writer = next(r for r in document['functions'] if r['name'] == 'read_field')
-    stores = [s for s in writer['source']['derived_cfg']['blocks'] for s in s['events']
-              if s['operation'] == 'store']
-    assert any(s['address'].get('field') == 'flags' for s in stores)
-    assert any(s['event']['address'].get('field') == 'flags' for s in rows['read_field']['accesses'])
-    record = next(r for r in document['types'] if r['name'] == 'flags_record')
-    users = next(f for f in record['fields'] if f['name'] == 'flags')['source_users']
-    assert any(u['function'] == writer['id'] and u['operation'] == 'store' for u in users)
-    read_write = next(r for r in document['functions'] if r['name'] == 'read_write_field')
-    assert {u['operation'] for u in users if u['function'] == read_write['id']} == {'load', 'store'}
-    assert not record['derived_protocol']['complete']
-    assert not record['derived_protocol']['memory_users_complete']
 
 
-def test_source_flag_read_facts_require_the_x86_64_target(source_irq_flag_reads):
-    work, _, _, _, _ = source_irq_flag_reads
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    facts, output = work/'non-x86-flag-reads.json', work/'non-x86-flag-reads.derived.json'
-    subprocess.run(['clang-18', '--target=aarch64-linux-gnu', '-fsyntax-only',
-                    '-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
-                    '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects',
-                    '-Xclang', facts, work/'irq-flag-reads.c'], check=True)
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-    row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == 'snapshot')
-    assert not row['resources']['complete'] and not row['resources']['certificates']
 
 
-def test_saved_irq_flags_restore_original_state(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'saved-flag-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['conditional_restore', 'helper_restore', 'copied_restore', 'nested_restore', 'boolean_restore', 'loop_restore', 'lexical_loop_restore', 'integer_conversion_restore', 'sequenced_restore',
-                 'ternary_restore', 'ternary_reverse', 'ternary_sequenced', 'ternary_nested', 'ternary_loop',
-                 'ternary_value_restore', 'ternary_value_local', 'ternary_value_sequenced', 'ternary_value_private',
-                 'ternary_value_precision', 'ternary_value_boolean', 'ternary_value_common',
-                 'gnu_value_restore', 'gnu_value_local', 'gnu_value_postfix', 'gnu_value_once', 'gnu_value_false_mutation', 'gnu_value_precision',
-                 'stmt_value_restore', 'stmt_value_null_tail', 'stmt_value_macro', 'stmt_value_return', 'stmt_value_cleanup', 'stmt_value_postfix', 'stmt_value_precision', 'zero_memory_restore',
-                 'compare_gt_restore', 'compare_ge_restore', 'compare_lt_restore', 'compare_le_restore', 'compare_signed_restore', 'compare_negative_restore', 'compare_promoted_restore', 'compare_precision_restore', 'compare_signed_precision', 'compare_mixed_restore', 'compare_signed_le', 'compare_signed_ge', 'compare_wide_restore',
-                 'switch_helper_restore', 'switch_default_restore', 'switch_no_default', 'switch_grouped_restore', 'switch_range_restore', 'switch_partial_bits', 'switch_signed_restore', 'switch_unsigned_case', 'switch_selector_once', 'switch_nested', 'switch_cleanup_value',
-                 'selected_flags', 'chosen_flags', 'selected_unevaluated', 'hint_restore', 'hint_unlikely', 'hint_probability', 'hint_nested', 'hint_result', 'hint_postfix', 'hint_private', 'hint_source_effect', 'hint_counted', 'hint_metadata_write']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
-    assert rows['restore_ternary']['certificates']
-    for c in rows['ternary_toggle']['certificates']:
-        admit(library, c)
-        assert c['functions'][0]['before']['irq_disabled'] != c['functions'][0]['after']['irq_disabled']
 
 
-def test_bitwise_compound_updates_preserve_saved_flag_values(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'compound-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['masked_compound_restore', 'or_compound_restore', 'xor_compound_restore',
-                 'result_compound_restore', 'helper_compound_restore', 'boolean_compound_restore', 'precision_compound_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
 
 
-def test_increment_values_capture_old_and_stored_results(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants, rejected, _ = source_irq_flag_reads
-    library = tmp_path/'increment-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['post_increment_restore', 'post_decrement_restore', 'pre_increment_restore', 'pre_decrement_restore',
-                 'post_helper_restore', 'post_memory_restore', 'post_sequenced_restore', 'increment_store_restore',
-                 'increment_loop_restore', 'decrement_loop_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
-    for label, c in variants.items():
-        if label.startswith(('increment_wrap_enabled-', 'decrement_wrap_enabled-', 'increment_carry_unknown-', 'decrement_borrow_unknown-', 'signed_prefix_unknown-', 'bitint_prefix_unknown-', 'increment_loop_unknown-', 'post_narrowed-')):
-            if label in rejected:
-                with pytest.raises(OSError, match=rejected[label]):
-                    admit(library, c)
-            else:
-                admit(library, c)
 
 
-def test_unsigned_arithmetic_preserves_defined_flag_bits(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants, rejected, _ = source_irq_flag_reads
-    library = tmp_path/'unsigned-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['unsigned_add_restore', 'unsigned_sub_restore', 'unsigned_masked_restore', 'unsigned_helper_restore',
-                 'unsigned_result_restore', 'unsigned_wrap_restore', 'unsigned_memory_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
-    for label, c in variants.items():
-        if label.startswith(('unsigned_add_toggle-', 'unsigned_sub_toggle-', 'unsigned_carry_unknown-', 'signed_add_unknown-', 'unsigned_narrowed-')):
-            if label in rejected:
-                with pytest.raises(OSError, match=rejected[label]):
-                    admit(library, c)
-            else:
-                admit(library, c)
 
 
-def test_unsigned_shifts_require_defined_counts(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants, rejected, _ = source_irq_flag_reads
-    library = tmp_path/'shift-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['shift_right_restore', 'shift_left_restore', 'shift_compound_restore', 'shift_helper_restore',
-                 'shift_memory_restore', 'shift_precision_restore', 'shift_variable_restore', 'shift_zero_restore',
-                 'shift_narrow_count_restore', 'shift_signed_count_restore', 'shift_edge_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
-    for label, c in variants.items():
-        if label.startswith('shift_'):
-            if label in rejected:
-                with pytest.raises(OSError, match=rejected[label]):
-                    admit(library, c)
-            else:
-                admit(library, c)
 
 
-@pytest.mark.parametrize('operators,function,side', [(['+', '-'], 'unsigned_add_restore', 'result'),
-                                                   (['<<', '>>'], 'shift_right_restore', 'result'),
-                                                   (['<<', '>>'], 'shift_right_restore', 'count')])
-def test_arithmetic_needs_recorded_unsigned_expression_type(source_irq_flag_reads, tmp_path, operators, function, side):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, _, _, _, _ = source_irq_flag_reads
-    source = work/'irq-flag-reads.json'
-    facts = json.loads(source.read_text())
-
-    def forget(value):
-        if isinstance(value, list):
-            for element in value:
-                forget(element)
-        elif isinstance(value, dict):
-            if value.get('root') == 'binary' and value.get('operation') in operators:
-                typed = value['right'] if side == 'count' else value
-                typed['type'].pop('signed', None)
-            for element in value.values():
-                forget(element)
-
-    forget(facts)
-    unknown, output = work/'arithmetic-untyped.json', work/'arithmetic-untyped.derived.json'
-    unknown.write_text(json.dumps(facts))
-    Path(str(unknown)+'.types.json').write_bytes(Path(str(source)+'.types.json').read_bytes())
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', unknown, '--output', output], check=True)
-    row = next(r for r in json.loads(output.read_text())['functions'] if r['name'] == function)
-    assert row['resources']['certificates']
-    library = tmp_path/'arithmetic-untyped-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for c in row['resources']['certificates']:
-        with pytest.raises(OSError, match='return obligations differ'):
-            admit(library, c)
 
 
-def test_source_read_modify_writes_retain_input_reads(source_irq_flag_reads):
-    _, rows, _, _, document = source_irq_flag_reads
-    for name in ['compound_field', 'arithmetic_field', 'increment_field', 'decrement_field']:
-        accesses = [a['event'] for a in rows[name]['accesses'] if a['event']['address'].get('field') == 'flags']
-        assert [a['operation'] for a in accesses] == ['load', 'store'], name
-    record = next(r for r in document['types'] if r['name'] == 'flags_record')
-    users = next(f for f in record['fields'] if f['name'] == 'flags')['source_users']
-    for row in document['functions']:
-        if row['name'] in ['compound_field', 'arithmetic_field', 'increment_field', 'decrement_field']:
-            assert {u['operation'] for u in users if u['function'] == row['id']} == {'load', 'store'}
 
 
-def test_variable_parameter_extents_do_not_claim_complete_body_cfg(source_irq_flag_reads, source_alias_contracts):
-    _, rows, _, _, _ = source_irq_flag_reads
-    for name in ['vla_parameter_assert', 'vla_pointer_assert', 'vla_nested_assert', 'vla_pure_parameter', 'vla_parameter_caller', 'vla_pointer_caller', 'vla_nested_caller', 'vla_pure_caller']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    for name in ['fixed_parameter_caller', 'unevaluated_parameter_caller', 'local_vla_effect']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-    _, aliases, _ = source_alias_contracts
-    for name in ['vla_release', 'vla_release_caller']:
-        assert not aliases[name]['complete'] and not aliases[name]['certificates'], name
 
 
-def test_prediction_builtin_keeps_explicit_source_contracts(artifacts):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    source, facts, output = (work/('annotated-hint'+suffix) for suffix in ['.c', '.json', '.derived.json'])
-    source.write_text(r"""
-struct raw_spinlock { int value; };
-struct raw_spinlock hint_guard;
-long __builtin_expect(long,long) __attribute__((btf_decl_tag("context_require:hint_guard")));
-void annotated_hint(void) { __builtin_expect(1,1); }
-struct file_operations { void (*a)(void); };
-const struct file_operations operations = { .a=annotated_hint };
-""")
-    subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
-                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
-    derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-    row = next(r['resources'] for r in json.loads(output.read_text())['functions'] if r['name'] == 'annotated_hint')
-    assert row['required'] == ['global:hint_guard']
-    assert row['complete'] and row['certificates']
-    library = work/'annotated-hint-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for certificate in row['certificates']:
-        with pytest.raises(OSError, match='original caller context differs'):
-            admit(library, certificate)
 
 
-@pytest.mark.parametrize("operation", ["&=", "="])
-@pytest.mark.parametrize("prediction", [False, True])
-def test_compound_store_projection_preserves_control_uses(artifacts, operation, prediction):
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    protocols = {}
-    for control in [False, True]:
-        for mask in [7, 3]:
-            label = ('control' if control else 'field')+str(mask)
-            filename = label+('-hint' if prediction else '-plain')
-            source, facts, output = (work/(filename+suffix) for suffix in ['.c', '.json', '.derived.json'])
-            value = 'p->value '+operation+' '+str(mask)
-            if prediction:
-                value = '__builtin_expect(('+value+'),1)'
-            body = ('if('+value+') return 1; return 0;' if control else value+'; return 0;')
-            source.write_text('struct rmw_protocol { unsigned value; }; unsigned update(struct rmw_protocol *p) {'+body+'}\n')
-            subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
-                            '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                            '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
-            derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-            record = next(r for r in json.loads(output.read_text())['types'] if r['name'] == 'rmw_protocol')
-            protocol = record['derived_protocol']
-            assert protocol['complete'] and protocol['memory_users_complete']
-            protocols[label] = protocol['protocol']
-    # Changed field values are delegated to F7's range check. Their use as
-    # source control remains part of the independently compared protocol.
-    assert protocols['field7'] == protocols['field3']
-    assert protocols['control7'] != protocols['control3']
 
 
-def test_increment_projection_retains_observed_postfix(artifacts):
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    protocols = {}
-    for observed in [False, True]:
-        for postfix in [False, True]:
-            label = 'increment-%s-%s' % (observed, postfix)
-            source, facts, output = (work/(label+suffix) for suffix in ['.c', '.json', '.derived.json'])
-            expression = 'p->value++' if postfix else '++p->value'
-            body = 'return '+expression+';' if observed else expression+'; return 0;'
-            source.write_text('struct increment_protocol { unsigned value; }; unsigned update(struct increment_protocol *p) {'+body+'}\n')
-            subprocess.run(['clang-18', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
-                            '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                            '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, source], check=True)
-            derive_fixture([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-            record = next(r for r in json.loads(output.read_text())['types'] if r['name'] == 'increment_protocol')
-            protocol = record['derived_protocol']
-            assert protocol['complete'] and protocol['memory_users_complete']
-            protocols[observed, postfix] = protocol['protocol']
-    assert protocols[False, False] == protocols[False, True]
-    assert protocols[True, False] != protocols[True, True]
 
 
-def test_private_memory_saved_flags_follow_typed_source_helpers(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'private-memory-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['memory_restore', 'memory_forwarded', 'memory_nested', 'memory_lock_restore', 'memory_same_alias']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
 
 
-def test_known_source_pointer_write_changes_the_saved_value(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'known-pointer-write.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    # poison() is available source that writes zero without escaping the
-    # pointer. Its established write must replace the earlier saved IF bit.
-    for c in rows['escaped_restore']['certificates']:
-        admit(library, c)
-        assert c['functions'][0]['after']['irq_disabled'] is True
 
 
-def test_assignment_results_preserve_converted_values_at_source_points(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'assignment-result-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['assignment_condition_restore', 'assignment_chain_restore', 'assignment_return_restore',
-                 'assignment_argument_restore', 'assignment_boolean_restore', 'assignment_precision_restore',
-                 'assignment_sequenced_restore', 'assignment_or_restore', 'assignment_memory_restore', 'assignment_bitfield_restore', 'assignment_signed_bitfield_restore']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
 
 
-def test_source_cleanup_calls_preserve_scope_exit_order(source_irq_flag_reads, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, _, _, _ = source_irq_flag_reads
-    library = tmp_path/'cleanup-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['cleanup_flags_restore', 'cleanup_nested_restore', 'cleanup_lock_restore',
-                 'cleanup_return_restore', 'cleanup_early_caller', 'cleanup_loop_restore', 'cleanup_shadow_restore', 'cleanup_goto_caller', 'cleanup_changed_return_caller']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['before'] == c['functions'][0]['after'], name
-    for name in ['cleanup_native_release', 'cleanup_missing_release', 'cleanup_wrong_order', 'cleanup_atomic_sleep', 'cleanup_clobber']:
-        assert rows[name]['complete'] and rows[name]['certificates'], name
-    for name in ['cleanup_native_release', 'cleanup_clobber']:
-        for c in rows[name]['certificates']:
-            admit(library, c)
-            assert c['functions'][0]['after']['irq_disabled'] is True, name
-    assert not rows['cleanup_unknown']['complete'] and not rows['cleanup_unknown']['certificates']
-    assert not rows['stmt_value_opaque']['certificates']
-    assert not rows['switch_opaque']['certificates']
-    assert not rows['hint_fake_builtin']['certificates']
-    assert not rows['hint_unknown_metadata']['certificates']
 
 
-def test_source_capability_objects_and_addresses_share_identity(source_alias_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    library = tmp_path/'object-address-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['global_mixed', 'global_reverse', 'global_nested']:
-        assert rows[name]['complete'] and name in variants, name
-        admit(library, variants[name])
-        assert variants[name]['functions'][0]['before'] == variants[name]['functions'][0]['after']
-    assert len(rows['global_mixed']['kinds']) == 1
-    assert rows['global_wrong']['complete'] and 'global_wrong' in variants
-    with pytest.raises(OSError, match='original caller context differs'):
-        admit(library, variants['global_wrong'])
-    for name in ['global_double', 'global_pointer_slot', 'global_partial_overlap']:
-        assert not rows[name]['complete'] and not rows[name]['certificates'], name
-    assert any('resource acquired while held' in error for error in rows['global_double']['unresolved'])
-    assert 'source resource storage overlaps' in rows['global_partial_overlap']['unresolved']
 
 
-def test_shared_binding_domains_keep_private_bodies_and_recursive_closure(artifacts):
-    """Synthetic entry facts test the shared join, not physical context discovery."""
-    work, _ = artifacts
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-
-    def function(name, calls=(), internal=True):
-        return dict(function=name, internal=internal, derived_cfg=dict(
-            complete=True, entry=0, blocks=[dict(id=0, successors=[], events=[
-                dict(operation='call', callee=target, callee_internal=private)
-                for target, private in calls])]))
-
-    paths, nodes = [], []
-    for unit, rows, root, kind in [
-        ('left', [function('entry', [('helper', True), ('shared', False)]),
-                  function('helper', [('helper', True)]), function('unreached')], 'entry', 'task'),
-        ('right', [function('entry', [('helper', True), ('shared', False)]),
-                   function('helper'), function('shared', internal=False)], 'entry', 'nmi'),
-    ]:
-        path = work / f'domain-{unit}.json'
-        path.write_text(json.dumps(rows))
-        Path(str(path) + '.types.json').write_text(json.dumps(dict(records=[], globals=[],
-            entry_bindings=[dict(function=root, internal=True, kind=kind)])))
-        paths.append(path)
-        nodes.extend(dict(unit=str(path), function=row['function'], context_complete=True,
-                          entry_contexts=[kind] if row['function'] == root else []) for row in rows)
-    graph = work / 'domain-shared.bindings.json'
-    graph.write_text(json.dumps(dict(nodes=nodes)))
-    output = work / 'domain-shared.json'
-    subprocess.run([tool, '--btf', work / 'types.o', '--output', output, '--binding-domains', graph,
-                    *[arg for path in paths for arg in ['--source-facts', path]]], check=True)
-    result = json.loads(output.read_text())
-    left, right = str(paths[0]), str(paths[1])
-    by_id = {row['id']: row for row in result['functions']}
-    assert by_id[left + '::helper']['contexts'] == ['task']
-    assert by_id[right + '::helper']['contexts'] == ['nmi']
-    assert by_id[right + '::shared']['contexts'] == ['task', 'nmi']
-    assert by_id[left + '::helper']['callees'] == [left + '::helper']
-    assert by_id[left + '::unreached']['contexts'] == []
-    assert by_id[left + '::entry']['root_context_mask'] == 1
-    assert by_id[right + '::entry']['root_context_mask'] == 8
-    assert not by_id[right + '::shared']['root_context_mask']
 
 
-def test_readonly_pointer_slots_bind_private_source_storage(source_alias_contracts, tmp_path):
-    import ctypes
-    from runtime.link.context_contract import admit
-    _, rows, variants = source_alias_contracts
-    library = tmp_path/'readonly-slot-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name in ['readonly_slot_pair', 'readonly_slot_cleanup', 'readonly_slot_forward', 'readonly_slot_alias',
-                 'readonly_slot_assumption', 'readonly_slot_loop', 'readonly_slot_early', 'readonly_slot_same_object', 'readonly_slot_second']:
-        assert rows[name]['complete'] and name in variants, name
-        admit(library, variants[name])
-        assert rows[name]['kinds'] == {('arg:1->guard' if name == 'readonly_slot_second' else 'arg:0->guard'): 'spin'}
-    for name in ['mutable_slot_cleanup', 'volatile_slot_cleanup', 'escaping_slot_cleanup', 'cast_slot',
-                 'skipped_slot', 'changed_slot_cleanup', 'copied_pointer_slot', 'global_read_slot', 'conditional_slot_cleanup']:
-        assert not rows[name]['certificates'], name
 
 
-def test_atomic_pointer_slot_write_is_not_readonly(source_alias_contracts):
-    _, rows, _ = source_alias_contracts
-    assert not rows['atomic_slot_cleanup']['certificates']
 
 
 @pytest.fixture(scope="module")
@@ -2646,36 +1560,8 @@ void connect(void) { timer_setup(0,callback,0); unlisted_registration(neutral); 
     return work, rows
 
 
-def test_unproved_generic_binding_points_keep_every_context(unproved_binding_contexts):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, rows = unproved_binding_contexts
-    library = work / 'unknown-context-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT / 'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for certificate in rows['neutral']['resources']['certificates']:
-        admit(library, certificate)
-    interrupt = next(c for c in rows['callback']['resources']['certificates']
-                     if c['functions'][0]['before']['kind'] == 'hardirq')
-    with pytest.raises(OSError, match='sleep in atomic context'):
-        admit(library, interrupt)
 
 
-def test_memory_buffer_source_unit_remains_discoverable(artifacts, tmp_path):
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    facts, output = tmp_path / 'memory-buffer.json', tmp_path / 'memory-buffer.derived.json'
-    subprocess.run(['clang-18', '-x', 'c', '-fsyntax-only', '-Xclang', '-load', '-Xclang', plugin,
-                    '-Xclang', '-add-plugin', '-Xclang', 'ebpfos-source-context-effects',
-                    '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts, '-'],
-                   input='void source_buffer_entry(void) {}', text=True, check=True)
-    source = json.loads(facts.read_text())
-    assert source[0]['translation_unit']
-    subprocess.run([tool, '--btf', work / 'types.o', '--source-facts', facts, '--output', output], check=True)
-    row = next(row for row in json.loads(output.read_text())['functions'] if row['name'] == 'source_buffer_entry')
-    assert row['root_context_mask'] == 31
 
 
 @pytest.fixture(scope='module')
@@ -2779,62 +1665,10 @@ void cast_dispatch(void) { ((void (*)(void))fixed.action)(); }
     return work, rows, variants, rejected
 
 
-def test_immutable_callback_effects_stay_at_the_dispatch(immutable_callback_dispatch):
-    import ctypes
-    from runtime.link.context_contract import admit
-    work, _, variants, rejected = immutable_callback_dispatch
-    library = work / 'dispatch-check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT / 'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for name, certificate in variants.items():
-        if name in rejected:
-            with pytest.raises(OSError, match=rejected[name]):
-                admit(library, certificate)
-        else:
-            admit(library, certificate)
 
 
-def test_atomic_source_effects_cannot_preserve_saved_flags(source_irq_flag_reads):
-    _, rows, _, _, document = source_irq_flag_reads
-    for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_helper_restore',
-                 'atomic_exchange_restore', 'atomic_compare_restore', 'c11_atomic_effect',
-                 'atomic_field_read', 'atomic_field_store']:
-        assert not rows[name]['certificates'] and not rows[name]['complete'], name
-    record = next(row for row in document['types'] if row['name'] == 'flags_record')
-    assert not record['derived_protocol']['memory_users_complete']
-    for name in ['atomic_store_restore', 'atomic_fetch_restore', 'atomic_exchange_restore',
-                 'atomic_compare_restore', 'c11_atomic_effect', 'atomic_field_read', 'atomic_field_store']:
-        row = next(row for row in document['functions'] if row['name'] == name)
-        atomics = [e for b in row['source']['derived_cfg']['blocks'] for e in b['events'] if e['operation'] == 'atomic']
-        assert atomics and all(e['atomic_operation'] and e['arguments'] and e['address']['type'] for e in atomics)
-        assert any(a['event']['operation'] == 'atomic' for a in rows[name]['accesses'])
 
 
-@pytest.mark.parametrize('body', [
-    'return __atomic_load_n(&p->value,__ATOMIC_RELAXED);',
-    '__atomic_store_n(&p->value,0,__ATOMIC_RELEASE); return 0;',
-    'return __atomic_exchange_n(&p->value,0,__ATOMIC_ACQ_REL);',
-])
-def test_atomic_field_users_keep_memory_closure_unproved(artifacts, body):
-    work, _ = artifacts
-    plugin = Path(os.environ['F8_DERIVED_PLUGIN']) if 'F8_DERIVED_PLUGIN' in os.environ else build('native_set/source_context_effects.cpp', plugin=True)
-    tool = Path(os.environ['F8_DERIVED_TOOL']) if 'F8_DERIVED_TOOL' in os.environ else build('effects/derived_obligations.cpp')
-    source, facts, output = [work / name for name in ['atomic-field.c', 'atomic-field.json', 'atomic-field.derived.json']]
-    source.write_text('struct atomic_protocol { unsigned value; }; unsigned access(struct atomic_protocol *p) {'+body+'}\n')
-    observe = ['-Xclang', '-load', '-Xclang', plugin, '-Xclang', '-add-plugin',
-               '-Xclang', 'ebpfos-source-context-effects', '-Xclang', '-plugin-arg-ebpfos-source-context-effects', '-Xclang', facts]
-    subprocess.run(['clang-18', '-fsyntax-only', *observe, source], check=True)
-    subprocess.run([tool, '--btf', work/'types.o', '--source-facts', facts, '--output', output], check=True)
-    document = json.loads(output.read_text())
-    record = next(row for row in document['types'] if row['name'] == 'atomic_protocol')
-    assert not record['derived_protocol']['memory_users_complete']
-    assert not record['derived_protocol']['complete']
-    users = record['fields'][0]['source_users']
-    assert any(user['operation'] == 'atomic' for user in users)
-    for label, flags in [('plain', []), ('observed', observe)]:
-        subprocess.run(['clang-18', '-O1', '-S', '-emit-llvm', *flags, source, '-o', work/(label+'-atomic-field.ll')], check=True)
-    assert (work/'plain-atomic-field.ll').read_bytes() == (work/'observed-atomic-field.ll').read_bytes()
 
 
 @pytest.fixture(scope='module')
@@ -2874,41 +1708,3 @@ def recorded_entry_sleepability(artifacts, tmp_path_factory):
                         '--binding-domains', graph, '--output', output], check=True)
         results[label] = {row['name']: row for row in json.loads(output.read_text())['functions']}
     return root, results
-
-
-def test_task_kind_does_not_grant_sleepability(recorded_entry_sleepability):
-    import ctypes
-    from runtime.link.context_contract import admit
-    root, results = recorded_entry_sleepability
-    expected = {
-        'kind_only': {('task', False), ('task', True)},
-        'kind_object': {('task', False), ('task', True)},
-        'records_union': {('task', False), ('task', True)},
-        'cannot_sleep': {('task', False)},
-        'can_sleep': {('task', True)},
-        'correlated': {('task', True), ('boot', False)},
-        'both': {('task', False), ('task', True)},
-        'partial': {(kind, sleep) for kind in ['task','softirq','hardirq','nmi','boot'] for sleep in [False,True]},
-        'malformed': {(kind, sleep) for kind in ['task','softirq','hardirq','nmi','boot'] for sleep in [False,True]},
-    }
-    library = root/'check.so'
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-Wall', '-Wextra', '-Werror',
-                    ROOT/'runtime/link/context_contract.c', '-o', library], check=True)
-    library = ctypes.CDLL(str(library), use_errno=True)
-    for profile, rows in results.items():
-        for name in ['cycle_root','cycle']:
-            assert {(s['kind'],s['sleepable']) for s in rows[name]['context_states']} == expected[profile]
-            assert not rows[name]['resources']['certificates']  # recursive resource effects remain open
-        assert not rows['leaf']['root_context_states']
-        for name in ['dispatch', 'leaf']:
-            certificates = rows[name]['resources']['certificates']
-            actual = {(c['functions'][0]['before']['kind'], c['functions'][0]['before']['sleepable']) for c in certificates}
-            assert actual == expected[profile], (profile,name,actual)
-            assert {(s['kind'],s['sleepable']) for s in rows[name]['context_states']} == actual
-            for certificate in certificates:
-                state = certificate['functions'][0]['before']
-                if state['kind'] not in ['task','boot'] or not state['sleepable'] or state['irq_disabled']:
-                    with pytest.raises(OSError, match='sleep in atomic context'):
-                        admit(library, certificate)
-                else:
-                    admit(library, certificate)

@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__scope__test_loop_effects
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/scope/test_loop_effects.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/scope/test_loop_effects.py

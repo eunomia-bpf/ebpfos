@@ -44,45 +44,8 @@ class DeferredStages(unittest.TestCase):
         self.assertFalse(self.cache.deferred)
         return work, result
 
-    def test_warm_chain_writes_only_required_typed_and_final_units_and_object(self):
-        cold, result = self.lower('cold')
-        self.assertEqual(len(self.calls), 4)
-        expected = {p.name: p.read_bytes() for p in (cold/'logs').glob('*.gz')}
-        self.calls.clear()
-        writes = []; original = Path.write_bytes
-        def record(path, body):
-            writes.append(path)
-            return original(path, body)
-        with patch.object(Path, 'write_bytes', record):
-            warm, result = self.lower('warm')
-        self.assertEqual(self.calls, [])
-        self.assertEqual(result[0], 'compiled')
-        self.assertEqual(sorted(p.name for p in writes if p.parent == warm), ['program.o', 'requirements.bc', 'types.bc'])
-        for name in ['types.bc', 'requirements.bc', 'program.o']:
-            self.assertEqual((warm/name).read_bytes(), (cold/name).read_bytes())
-            self.assertEqual((warm/name).stat().st_mode & 0o777, 0o640)
-        self.assertEqual({p.name: p.read_bytes() for p in (warm/'logs').glob('*.gz')}, expected)
 
-    def test_changed_late_plugin_materializes_actual_upstream_input(self):
-        cold, _ = self.lower('cold')
-        (self.build/'late.so').write_bytes(b'changed actual plugin')
-        self.calls.clear()
-        warm, _ = self.lower('changed')
-        self.assertEqual([body for _, body in self.calls],
-                         [(cold/'optimize.bc').read_bytes(), (cold/'types.bc').read_bytes()])
-        self.assertEqual((warm/'program.o').read_bytes(), (cold/'program.o').read_bytes())
-        self.assertTrue((warm/'optimize.bc').exists())
 
-    def test_damaged_blob_runs_producer_and_retains_failure_evidence(self):
-        cold, _ = self.lower('cold')
-        identity = content((cold/'optimize.bc').read_bytes())
-        self.cache.path('blobs', identity, '.gz').write_bytes(b'broken gzip')
-        self.calls.clear()
-        warm, _ = self.lower('recomputed')
-        self.assertEqual(self.calls, [('opt-18', self.source.read_bytes())])
-        self.assertEqual((warm/'program.o').read_bytes(), (cold/'program.o').read_bytes())
-        observation = self.root/'raw/invalid-cache-outputs'/identity/'observation.json.gz'
-        self.assertTrue(observation.exists())
 
     def test_failed_stage_leaves_no_pending_outputs(self):
         self.lower('cold')
@@ -98,13 +61,3 @@ class DeferredStages(unittest.TestCase):
                              ('types', 'actual refusal', None))
         self.assertFalse(self.cache.deferred)
         self.assertFalse((work/'types.bc').exists())
-
-    def test_changed_materialized_input_is_hashed_as_actual_file(self):
-        path = self.root/'virtual.bc'
-        self.cache.defer(path, content(b'cached'), b'cached')
-        self.assertEqual(self.cache.file(path), content(b'cached'))
-        path.write_bytes(b'changed actual input')
-        self.assertEqual(self.cache.file(path), content(b'changed actual input'))
-        self.cache.materialize(path)
-        self.assertEqual(path.read_bytes(), b'changed actual input')
-        self.assertFalse(self.cache.deferred)

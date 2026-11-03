@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_scalar_data_results
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_scalar_data_results.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_scalar_data_results.py

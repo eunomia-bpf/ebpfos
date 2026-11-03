@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_constant_field_tables
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_constant_field_tables.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_constant_field_tables.py

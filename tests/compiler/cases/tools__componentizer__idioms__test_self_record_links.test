@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_self_record_links
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_self_record_links.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_self_record_links.py

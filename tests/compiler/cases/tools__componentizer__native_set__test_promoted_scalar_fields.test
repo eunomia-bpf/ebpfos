@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__native_set__test_promoted_scalar_fields
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_promoted_scalar_fields.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/native_set/test_promoted_scalar_fields.py

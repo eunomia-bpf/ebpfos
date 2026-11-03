@@ -1,0 +1,9 @@
+utc,check,result,evidence
+2026-11-03T08:25:00.128596+00:00,baseline_pytest_collect,2483 selected,results/testcut-applied/baseline-collection.log
+2026-11-03T08:25:00.128596+00:00,approved_keep,213 pytest + 57 lit,experiments/testclean/keep.csv
+2026-11-03T08:25:00.128596+00:00,final_pytest_collect,243 selected; 289 guest deselected,results/testcut-applied/collection.log
+2026-11-03T08:25:00.128596+00:00,host_execution,239 passed; 4 skipped; 4 subtests passed,results/testcut-applied/host.xml
+2026-11-03T08:25:00.128596+00:00,lit_execution,57 passed,results/testcut-applied/lit.log
+2026-11-03T08:25:00.128596+00:00,function_check_collect,24 selected; KVM execution not repeated,results/testcut-applied/function-collection.log
+2026-11-03T08:25:00.128596+00:00,shared_host_total,300; includes 30 preserved foreign drafts,results/testcut-applied/collection.log
+2026-11-03T08:25:00.128596+00:00,unit_only_source_fixtures_deleted,11,analysis.md

@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__native_set__test_global_identities
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_global_identities.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/native_set/test_global_identities.py

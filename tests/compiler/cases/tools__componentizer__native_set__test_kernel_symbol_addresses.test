@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__native_set__test_kernel_symbol_addresses
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_kernel_symbol_addresses.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/native_set/test_kernel_symbol_addresses.py

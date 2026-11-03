@@ -66,45 +66,10 @@ class GuestLifecycle(unittest.TestCase):
                     os.killpg(child.pid, signal.SIGKILL)
                     child.communicate(timeout=5)
 
-    def test_normal_exit(self):
-        with GuestProcess([sys.executable, '-c', 'print("done")'], timeout=2,
-                          stdout=subprocess.PIPE) as child:
-            output, _ = child.communicate(timeout=5)
-        self.assertEqual((child.returncode, output), (0, b'done\n'))
 
-    def test_independent_timeout(self):
-        started = time.monotonic()
-        child = GuestProcess(['sleep', '60'], timeout=.2)
-        self.assertEqual(child.wait(timeout=5), 124)
-        self.assertLess(time.monotonic() - started, 5)
 
-    def test_shell_launcher_timeout(self):
-        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
-                                '--timeout', '.2', 'sleep', '60'], timeout=5)
-        self.assertEqual(child.returncode, 124)
 
-    def test_dead_parent_startup(self):
-        child = subprocess.run([sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
-                                '--owned-exec', str(os.getpid()+1), 'sleep', '60'],
-                               capture_output=True, timeout=5)
-        self.assertNotEqual(child.returncode, 0)
-        self.assertIn(b'controller exited before launcher startup', child.stderr)
 
-    def test_timeout_kills_term_ignoring_guest(self):
-        # The timeout can expire before a busy host starts the inner Python.
-        # Keep TERM pending until that process has installed its handler.
-        previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM})
-        try:
-            child = GuestProcess([sys.executable, '-c',
-                'import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); '
-                'signal.pthread_sigmask(signal.SIG_UNBLOCK,{signal.SIGTERM}); '
-                'print("ready",flush=True); time.sleep(60)'],
-                timeout=.5, stdout=subprocess.PIPE)
-        finally:
-            signal.pthread_sigmask(signal.SIG_SETMASK, previous)
-        output, _ = child.communicate(timeout=8)
-        self.assertEqual(output, b'ready\n')
-        self.assertEqual(child.returncode, -signal.SIGKILL)
 
     def test_controller_sigkill(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -161,95 +126,3 @@ class GuestLifecycle(unittest.TestCase):
             finally:
                 if child.poll() is None:
                     child.kill(); child.wait()
-
-
-class GuestOutputTransport(unittest.TestCase):
-    def test_failed_ram_helper_preserves_the_archive_and_legacy_framing(self):
-        import base64
-        from tools.kvm_guest.memory import ram_export
-        with tempfile.TemporaryDirectory() as tmp:
-            folder = Path(tmp)
-            archive = folder/'archive with spaces'
-            original = bytes(range(256))*2
-            archive.write_bytes(original)
-            helper = folder/'helper'
-            # A pagemap failure can follow the first RAM header. No complete
-            # memory export exists; the original archive must still arrive.
-            helper.write_text('#!/bin/sh\necho RT_RAM_BEGIN 512 fixturehash\nexit 1\n')
-            helper.chmod(0o755)
-            for framing in ('RT_COMPONENT_RESULTS', 'WK_RESULTS'):
-                script = ram_export(archive, framing).replace(
-                    '/wk-export ', shlex.quote(str(helper))+' ').replace(
-                    '/proc/self/pagemap', shlex.quote(str(archive)))
-                # A failed mount must not trip the caller's errexit before
-                # the unavailable helper can return the serial archive.
-                script = script.replace(shlex.quote(str(archive))+' ]; then',
-                                        shlex.quote(str(folder/'absent'))+' ]; then')
-                script = script.replace('/bin/busybox mount -t proc proc /proc', '/bin/false')
-                result = subprocess.run(['/bin/busybox', 'sh', '-e', '-c', script],
-                                        capture_output=True, check=True)
-                data = result.stdout.split((framing+'_BEGIN\n').encode(), 1)[1]
-                encoded, after = data.split((framing+'_END').encode(), 1)
-                self.assertEqual(base64.b64decode(encoded), original)
-                self.assertEqual(after.strip(), b'')
-                self.assertEqual(archive.read_bytes(), original)
-
-    def test_success_and_compare_do_not_repeat_serial_framing(self):
-        from tools.kvm_guest import guest_export
-        from tools.kvm_guest.memory import ram_export
-        from unittest.mock import patch
-        with tempfile.TemporaryDirectory() as tmp:
-            archive = Path(tmp)/'archive'
-            archive.write_bytes(b'result')
-            helper = Path(tmp)/'helper'
-            helper.write_text('#!/bin/sh\necho RAM_OK\n')
-            helper.chmod(0o755)
-            script = ram_export(archive).replace('/wk-export ',
-                shlex.quote(str(helper))+' ').replace('/proc/self/pagemap',
-                shlex.quote(str(archive)))
-            result = subprocess.run(['/bin/busybox', 'sh', '-c', script],
-                                    capture_output=True, check=True)
-            self.assertEqual(result.stdout.strip(), b'RAM_OK')
-            with patch.dict(os.environ, {'KVM_EXPORT_TRANSPORT': 'compare'}):
-                self.assertEqual(guest_export(archive=archive).count(
-                    'echo RT_COMPONENT_RESULTS_BEGIN'), 1)
-
-
-class GuestInputFiles(unittest.TestCase):
-    def test_both_input_forms_preserve_all_file_bytes_and_permissions(self):
-        import tarfile
-        from tools.kvm_guest import stage_inputs
-        with tempfile.TemporaryDirectory(dir='/var/tmp') as tmp:
-            root = Path(tmp)
-            source = root/'source'
-            source.write_bytes(bytes(range(256))*1024)
-            alias = root/'alias'
-            alias.symlink_to(source)
-            files = {'nested/payload with spaces': alias, 'other': source}
-            qemu_args = ['-drive', 'if=virtio,file=original,, disk,readonly=on',
-                         '-device', 'virtio-serial-pci']
-            for block in (False, True):
-                fs = root/str(block)/'fs'
-                fs.mkdir(parents=True)
-                script, args = stage_inputs(fs, files, block=block, qemu_args=qemu_args)
-                if block:
-                    with tarfile.open(fs.parent/'inputs.tar') as archive:
-                        self.assertEqual(set(archive.getnames()), set(files))
-                        for name, path in files.items():
-                            member = archive.getmember(name)
-                            self.assertTrue(member.isfile())
-                            self.assertEqual(member.mode, 0o755)
-                            self.assertEqual(archive.extractfile(member).read(), path.read_bytes())
-                    self.assertFalse((fs/'other').exists())
-                    self.assertIn('ebpfos-inputs', script)
-                    self.assertIn('"read-only": true', args[-3])
-                    self.assertIn('if=none,file=original,, disk,readonly=on,', args[1])
-                    self.assertEqual(args[2:4], qemu_args[2:4])
-                    self.assertEqual(args[-2:], ['-device', 'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs'])
-                    self.assertEqual(args[4], '-device')
-                    self.assertTrue(args[5].startswith('virtio-blk-pci,drive='))
-                else:
-                    self.assertEqual((script, args), ('', qemu_args))
-                    for name, path in files.items():
-                        self.assertEqual((fs/name).read_bytes(), path.read_bytes())
-                        self.assertEqual((fs/name).stat().st_mode & 0o777, 0o755)

@@ -1,7 +1,6 @@
 """KVM control for the component library and its single RT command."""
 import csv
 import ctypes as C
-import errno
 import json
 import os
 from pathlib import Path

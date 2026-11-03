@@ -33,16 +33,6 @@ def prepare_inputs(tmp_path, entries):
     return {name: Path(path) for name, path in json.loads((prepared/'export/files.json').read_text()).items()}
 
 
-@pytest.mark.parametrize('program', ['root', '__wk_load_test'])
-def test_fixture_plan_follows_the_emitted_component_entry(tmp_path, program):
-    source, obj = tmp_path/'source.c', tmp_path/'program.o'
-    source.write_text('__attribute__((section("component/root"))) '
-                      'unsigned long '+program+'(void){return 7;}\n')
-    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g',
-                    '-fstack-size-section', '-c', source, '-o', obj], check=True)
-    files = prepare_inputs(tmp_path, [dict(object=str(obj), program='stale_entry',
-                                         target='native_root', tier='auto')])
-    assert Path(files['image.tsv']).read_text().split('\t')[1] == program
 
 
 def export_fixture(tmp_path, output, kernel, supplied, native, entries, *, constant_pools=None,

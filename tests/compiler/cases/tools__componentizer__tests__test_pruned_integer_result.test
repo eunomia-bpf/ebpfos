@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__tests__test_pruned_integer_result
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_pruned_integer_result.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/tests/test_pruned_integer_result.py

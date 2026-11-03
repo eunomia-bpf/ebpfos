@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__tests__test_stored_pointer_arrays
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_stored_pointer_arrays.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/tests/test_stored_pointer_arrays.py

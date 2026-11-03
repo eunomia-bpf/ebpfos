@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__tests__test_btf_definition_parameters
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/tests/test_btf_definition_parameters.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/tests/test_btf_definition_parameters.py

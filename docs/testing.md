@@ -59,7 +59,7 @@ milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1
 first, then rung 2 and upward. Run only those checks until both pass for a rung;
-other smoke checks and the approved unit cleanup wait. Check A ends after the
+other smoke checks wait; the approved host cleanup is applied separately. Check A ends after the
 production compile/load/export commands. Check B runs the existing production
 AOT builder and then compares that rung's native/AOT workloads. Its result no
 longer determines check A's result. The source recipes use the UNITS compiler
@@ -96,13 +96,11 @@ image is used in place of unfinished outputs. The active IMAGE run remains
 the sole continuation in the function table. Its IMAGE build directory is
 reserved through that run's automatic B link. A/B2 are still incomplete.
 
-The existing `test_prepared_export_keeps_source_constant_sidecars` host check
-guards object-path and entry-label sidecars through selection and rebasing.
-The focused KVM check
+The retained KVM check
 `runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`
 exports and links the selected source body, retires its compiler scratch, and
-compares its constant-table results with native execution. These checks guard
-the data needed by A and B; they do not establish a completed rung.
+compares its constant-table results with native execution. This check guards
+the data needed by A and B; it does not establish a completed rung.
 
 The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
 singleton function-address and direct recursive-call relocations, including
@@ -114,17 +112,13 @@ exporter: its self-call relocations are correct
 ([case and raw evidence](../experiments/aot/a3d/rung1/self-reference/analysis.md)).
 Check B separately tests whether the complete resulting image boots.
 
-`test_native_sequence_inputs.py::test_compiler_stack_contract` guards carried
-assembly addresses for local alignments 2, 8 and 32. The existing
-`test_native_sequences.py::test_backend_native_sequences` packages its
-high-register fixture through the production packager and checks that output
-captures preserve their shared address. The untyped fixture alone missed this
-failure. The focused KVM control uses the existing exporter, AOT linker and
-native/JIT execution comparison; it caught code that emitted successfully but
+The retained KVM control for assembly frame transfers uses the existing
+exporter, AOT linker and native/JIT execution comparison; it caught code that
+emitted successfully but
 crashed when its first output overwrote a still-needed address
 ([repair and execution evidence](../experiments/p-compiler/native-transfer-frame/analysis.md)).
-The same frame test requires increasing BTF source-line offsets; both verified
-and trusted loads rejected duplicate offsets in the full run
+The full run also caught duplicate BTF source-line offsets: both verified
+and trusted loads rejected them
 ([metadata repair evidence](../experiments/p-compiler/native-line-info/analysis.md)).
 These controls guard the frame mechanism used by A and B. The complete rung's
 startup instructions and workloads still require check B.
@@ -163,12 +157,18 @@ do not replace a missing rung with another configuration.
 | Per-scope versions | `runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image` | Two containers share lower-file pages while selecting different versions of an actual AOT overlay fsync body, continue reading through switch and rollback, and retire their BPF programs, links and maps. The check requires the workload component in the linked AOT entry records. Full-source conversion remains a separate check. The older `test_ptview[views]` remains the Native mapping control. |
 | Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | Times the same syscall workload on the matched native/AOT images, retains both times in `timings.csv`, and compares functional output. There is no performance threshold. |
 
-The proposed host keep set maps every pytest item and lit case to its mechanism
-in [experiments/testclean/keep.csv](../experiments/testclean/keep.csv).
-Removal requires coordinator approval of `TESTCLEAN-KEEP` in
-`/workspaces/.agent-state/ebpfos-lanes/TEST/review/approved.txt`; the proposed
-`keep.csv` and `candidates.csv` are beside it. All KVM function tests and
-helper code used by retained tests remain.
+The applied host keep set maps 213 pytest items and 57 lit cases to their
+mechanisms in [experiments/testclean/keep.csv](../experiments/testclean/keep.csv).
+The October 31 `TESTCLEAN-KEEP` approval was applied on November 3: cases outside
+that set and unused test support were deleted, while active uncommitted tests
+from other lanes were preserved. This is physical source cleanup, without a
+collection filter. Seven direct lit wrappers duplicated pytest discovery; their
+unchanged tests now run once through pytest, with the keep entries updated.
+Shared-checkout additions must still follow the 300-item
+pytest-plus-lit budget in [AGENTS.md](../AGENTS.md). All KVM function checks
+and their imported fixtures remain; their actual execution status stays in
+`/workspaces/.agent-state/full-test/functions.md`. See the
+[cleanup results and limits](../experiments/testclean/applied/analysis.md).
 
 The AOT container case uses its own image profile. Run it through the same
 marker and Make target with the matched component-AOT image:

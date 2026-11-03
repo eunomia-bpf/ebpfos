@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__idioms__test_source_cpu_store_authority
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/idioms/test_source_cpu_store_authority.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/idioms/test_source_cpu_store_authority.py

@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__component_link__test-private-subprograms
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/component_link/test-private-subprograms.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/component_link/test-private-subprograms.py

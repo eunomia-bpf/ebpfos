@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__plan__test_asm_rdmsr_unchecked
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/plan/test_asm_rdmsr_unchecked.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/plan/test_asm_rdmsr_unchecked.py

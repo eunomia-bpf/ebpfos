@@ -1,6 +1,5 @@
 """The compiler emits standard relocations and refuses escaping layouts."""
 import json
-from pathlib import Path
 import subprocess
 
 from tests.toolchain import build

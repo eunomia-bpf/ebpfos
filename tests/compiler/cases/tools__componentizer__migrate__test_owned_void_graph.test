@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__migrate__test_owned_void_graph
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/migrate/test_owned_void_graph.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/migrate/test_owned_void_graph.py

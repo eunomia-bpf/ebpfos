@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__eval__whole_image__test_callback_retained_parameters
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/eval/whole_image/test_callback_retained_parameters.py')" | %FileCheck %s
-# CHECK: PASS: tools/eval/whole_image/test_callback_retained_parameters.py

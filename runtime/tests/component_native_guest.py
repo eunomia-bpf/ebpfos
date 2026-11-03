@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from runtime.link.api import Components, ComponentVersion, ComponentLink
+from runtime.link.api import Components, ComponentVersion
 from runtime.tests.component_guest import Observer, probe, CASES
 
 

@@ -1,3 +1,0 @@
-# REQUIRES: case-tools__componentizer__native_set__test_scalar_alias_header_abi
-# RUN: %python -c "from tests.compiler.run_case import configured; configured('tools/componentizer/native_set/test_scalar_alias_header_abi.py')" | %FileCheck %s
-# CHECK: PASS: tools/componentizer/native_set/test_scalar_alias_header_abi.py
