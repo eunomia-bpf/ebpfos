@@ -11,3 +11,7 @@ Native36 Source cache recovery,pending after requested1800s blocking check; owne
 Native36 binding IDs,pass: existing stage2 command; not a load/boot verdict,results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json
 compile-to-load recipe focused unit,pass: existing current-output and resume control,results/rung3-filesystems/full-source/recipe-focused-unit.log
 Native36 Source continuation 2026-11-03 04:48 UTC,pending after full1800s check; original compiler retained; no A/B verdict,results/rung3-filesystems/full-source/source-current-turn-check.json
+Native36 full extraction before container OOM,exit0; cached old ENOSPC failures remain; not full usable compilation,results/rung3-filesystems/full-source/source-check-20261103T0451.json
+shared Workspace container OOM,OOMKilled; automatic restart; PVC retained and overlay cache lost,results/rung3-filesystems/full-source/workspace-oom-20261103T051037.json
+queued cold retry cancellation,interrupted-2; existing retained-input recovery replaces cold extraction,results/rung3-filesystems/full-source/cold-retry-cancellation.json
+Native36 retained-input Source recovery,pending: owner36236; unchanged Native36/profile; all actual records,results/rung3-filesystems/full-source/source-retained-recovery-owner.json

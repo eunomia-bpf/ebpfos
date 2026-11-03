@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Native36 full Source cache recovery after PVC ENOSPC; compiler verdict and A/B pending.",
+  "scope": "Native36 retained-input recovery through existing resume-extracted after shared container OOM; full usable compilation and A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -86,22 +86,24 @@
   "compiler_refresh_report": "experiments/aot/a3d/rung1/compiler-snapshot/analysis.md",
   "console_native_control": "results/rung1-minimal/console-native-ladder/rung3",
   "priority_source": {
-    "owner": 2382450,
-    "started_utc": "2026-11-03T03:05:34.682835+00:00",
-    "command": "results/rung3-filesystems/full-source/source-command.json",
+    "owner": 36236,
+    "started_utc": "2026-11-03T05:21:50.616231+00:00",
+    "command": "results/rung3-filesystems/full-source/source-resume-command.json",
     "status": "results/rung3-filesystems/full-source/compile-03-filesystems/0-status.json",
     "native_version": "7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-8bvgn) #36 SMP PREEMPT Sat Oct 31 02:12:49 UTC 2026",
     "cache": "/var/tmp/ebpfos-source-cache",
     "packager_for_next_phase": "/workspaces/rung2-inputs/build/census-unit",
-    "previous_owner": 1903045,
+    "previous_owner": 14959,
     "interruption": "/workspaces/repository/results/rung3-filesystems/full-source/source-interruption.json",
-    "recovery_owner": "/workspaces/repository/results/rung3-filesystems/full-source/source-recovery-owner.json",
-    "last_blocking_check": "results/rung3-filesystems/full-source/source-current-turn-check.json",
-    "last_checked_utc": "2026-11-03T04:48:24.936508+00:00",
-    "verdict_at_check": "pending after full requested1800s; original owner alive; extractor still producing output"
+    "recovery_owner": "results/rung3-filesystems/full-source/source-retained-recovery-owner.json",
+    "last_blocking_check": "results/rung3-filesystems/full-source/source-check-20261103T0451.json",
+    "last_checked_utc": "2026-11-03T05:05:34.630831+00:00",
+    "verdict_at_check": "Prior complete extraction exit0; actual rows retained old ENOSPC failures. Container OOM then erased overlay cache; retained-input recovery active."
   },
   "link_preparation": "results/rung3-filesystems/full-source/build-inputs.json",
   "aot_image": "/workspaces/rung3-inputs/image/aot.bzImage",
   "full_export_manifest": "/workspaces/rung3-inputs/image/full-export/manifest.json",
-  "binding_ids": "results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json"
+  "binding_ids": "results/rung3-filesystems/full-source/compile-03-filesystems/2-status.json",
+  "workspace_oom": "results/rung3-filesystems/full-source/workspace-oom-20261103T051037.json",
+  "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json"
 }
