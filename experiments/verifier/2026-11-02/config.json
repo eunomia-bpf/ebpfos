@@ -152,6 +152,15 @@
       "full_AOT_smoke": "Unrelated smoke program load returns EINVAL on both baseline and current test kernel; helper-only load/execution/export path passes before and after.",
       "image_promotion": "Not performed. Native49 cohort loads use the frozen Native49 kernel; objects exported by that old kernel still embed its helper data addresses. Correct symbolic image export needs the fixed kernel emitter.",
       "kernel_commit": "f92b76f8f"
+    },
+    "retention": {
+      "receipt": "results/verify-2026-11-02/cleanup-final.json",
+      "files_receipt": "results/verify-2026-11-02/cleanup-final-files.json.gz",
+      "removed_files": 71408,
+      "removed_logical_bytes": 31407772346,
+      "free_volume_observation": "68 GB after cleanup; not attributed entirely to this lane because others share the volume.",
+      "retained_compiler_sources": "/workspaces/verify-inputs/native-sequence-current/compiler-sources",
+      "retained_outputs": "after lowered IR and prepared load IR/BPF objects, kernel vmlinux/bzImage, all analysis/CSV/logs/receipts"
     }
   }
 }

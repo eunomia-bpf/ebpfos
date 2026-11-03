@@ -153,6 +153,13 @@ authorization: 2,207,699,060 bytes initially and 1,499,691,864 bytes after the
 invalid partial attempt. Analysis, CSVs, receipts, rejection logs and the
 protected passing/rung-2 inputs were retained.
 
+After publishing the comparison, 71,408 further owned regenerable files were
+retired (31,407,772,346 logical bytes; hard links mean this is not physical
+space reclaimed). The volume then had 68 GB free. The after lowered IR and
+prepared load IR/BPF objects, test kernel vmlinux/bzImage, rejection logs,
+reports and receipts remain. The small captured compiler SDK is retained under
+verify-inputs/compiler-sources. Protected passing/rung-2 inputs were untouched.
+
 ### Symbolic helper addresses before image promotion
 
 Fresh native-object inspection found an additional emission defect. Stock
