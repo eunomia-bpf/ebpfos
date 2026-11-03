@@ -7,6 +7,14 @@ no native fallback, native entry or route binding.
 
 Build: `build.sh OUTPUT_LINKER [OUTPUT_SUBPROGRAM_PLUGIN]`.
 
+`link-units SOURCE.bc NATIVE_ELF --entry-image LINKED_AOT_ELF --components`
+keeps the original native DWARF, source copies and private calling conventions
+while discovering physical publication sites in the linked AOT image. Omitting
+`--entry-image` retains the same-image runtime path. Actual reserved or ftrace
+sites do not override compiler-private ABI or noinstr placement; the existing
+component planner attaches those bodies to their holders. This selection occurs
+after compilation and supplies no replacement/rollback evidence by itself.
+
 Before BPF emission, `ebpfos-component-elf` expresses a strong 32/64-bit
 cmpxchg success used only by branches as equality between the returned old
 value and the expected operand. It runs after scalar cleanup to avoid BPF's

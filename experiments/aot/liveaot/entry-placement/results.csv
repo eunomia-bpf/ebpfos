@@ -1,0 +1,5 @@
+control,result,evidence
+existing_private_layout_control,1_passed_28.13s,results/live-source-origins/entry-placement/unit.log
+full_source_native_and_aot5_metadata,exit_0,results/live-source-origins/entry-placement/full.rc
+original_private_abi_roles,unchanged,results/live-source-origins/entry-placement/qualification.json
+actual_aot5_core_entry_transaction,publication_and_restore_join_passed,results/live-scope/current-rungs/review045-control/aot-entry/run/transaction.json.gz

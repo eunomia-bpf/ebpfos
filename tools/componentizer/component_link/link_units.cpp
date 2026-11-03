@@ -24,6 +24,7 @@
 #include <functional>
 #include <asm/unistd.h>
 #include <map>
+#include <optional>
 #include <set>
 #include <tuple>
 using namespace llvm;
@@ -77,16 +78,45 @@ static json::Array ownerSources(const std::set<Owner> &owners) {
  return out;
 }
 struct Native {std::string name,section;uint64_t address,size;unsigned binding;};
+static bool nativeSymbols(ObjectFile &image,
+ std::map<std::string,std::vector<NativeEntryGlobal>> &globals,std::vector<Native> &natives) {
+ for(auto &symbol:image.symbols()) {
+  auto name=symbol.getName();auto address=symbol.getAddress();auto type=symbol.getType();
+  auto section=symbol.getSection();
+  if(!name||!address||!type||!section){errs()<<"unreadable ELF symbol\n";return false;}
+  if(*section==image.section_end()||!*address)continue;
+  auto sectionName=(*section)->getName();if(!sectionName)return false;
+  // ELF symbol sizes include cold partitions and aliases, unlike BTF names.
+  uint64_t size=ELFSymbolRef(symbol).getSize();
+  globals[name->str()].push_back({*address,size});
+  if(*type==SymbolRef::ST_Function && (*section)->isText())
+   natives.push_back({name->str(),sectionName->str(),*address,size,ELFSymbolRef(symbol).getBinding()});
+ }
+ return true;
+}
+static bool nativeRead(ObjectFile &image,uint64_t address,void *out,uint64_t size,NativeEntryRegion region) {
+ for(auto &section:image.sections()) {
+  if(section.isText()!=(region==NativeEntryRegion::Text))continue;
+  uint64_t begin=section.getAddress(),length=section.getSize();
+  if(address<begin||address-begin>length||size>length-(address-begin))continue;
+  auto contents=section.getContents();if(!contents)return false;
+  if(out)memcpy(out,contents->data()+(address-begin),size);return true;
+ }return false;
+}
 #define EBPFOS_OPERATIONS_TABLES_LIBRARY
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
- if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
- std::vector<std::string> recordPaths,sourceModules;
+ if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--entry-image LINKED_AOT_ELF] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
+ std::vector<std::string> recordPaths,sourceModules;std::string entryImage;
  std::map<std::string,std::vector<std::string>> recordInputs;
  bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--entry-image") {
+   if(index+1>=argc){errs()<<"entry image requires an ELF path\n";return 2;}
+   entryImage=argv[++index];continue;
+  }
   if(StringRef(argv[index])=="--task-view") {taskView=true;components=true;continue;}
   if(StringRef(argv[index])=="--source-module") {
    if(index+1>=argc){errs()<<"source module requires an input path\n";return 2;}
@@ -127,26 +157,36 @@ int main(int argc,char **argv) {
  if(taskView&&elf->getEMachine()!=ELF::EM_X86_64){errs()<<"task views require an x86-64 native image\n";return 1;}
  std::map<std::string,std::vector<NativeEntryGlobal>> globals;
  std::vector<Native> natives;
- for(auto &symbol:image.symbols()) {
-  auto name=symbol.getName();auto address=symbol.getAddress();auto type=symbol.getType();
-  auto section=symbol.getSection();
-  if(!name||!address||!type||!section){errs()<<"unreadable ELF symbol\n";return 1;}
-  if(*section==image.section_end()||!*address)continue;
-  auto sectionName=(*section)->getName();if(!sectionName)return 1;
-  // ELF symbol sizes include cold partitions and aliases, unlike BTF names.
-  uint64_t size=ELFSymbolRef(symbol).getSize();
-  globals[name->str()].push_back({*address,size});
-  if(*type==SymbolRef::ST_Function && (*section)->isText())
-   natives.push_back({name->str(),sectionName->str(),*address,size,ELFSymbolRef(symbol).getBinding()});
+ if(!nativeSymbols(image,globals,natives))return 1;
+ // Source/DWARF and entry placement can belong to two stages of the same
+ // AOT cohort. Keep the original source owners while reading real linked sites.
+ std::optional<OwningBinary<ObjectFile>> placementBinary;
+ ObjectFile *placement=&image;
+ std::map<std::string,std::vector<NativeEntryGlobal>> placementGlobals;
+ std::vector<Native> placementNatives;
+ if(!entryImage.empty()) {
+  auto loaded=ObjectFile::createObjectFile(entryImage);
+  if(!loaded){errs()<<toString(loaded.takeError());return 1;}
+  placementBinary.emplace(std::move(*loaded));placement=placementBinary->getBinary();
+  auto *physical=dyn_cast<ELFObjectFileBase>(placement);
+  if(!physical||physical->getEType()!=ELF::ET_EXEC||!placement->isLittleEndian()||
+     placement->getBytesInAddress()!=8||physical->getEMachine()!=elf->getEMachine()) {
+   errs()<<"entry placement requires a matching linked ELF architecture\n";return 1;
+  }
+  if(!nativeSymbols(*placement,placementGlobals,placementNatives))return 1;
  }
+ auto &siteGlobals=entryImage.empty()?globals:placementGlobals;
+ auto &siteNatives=entryImage.empty()?natives:placementNatives;
+ std::map<std::string,std::map<uint64_t,const Native *>> locations;
+ for(auto &native:siteNatives)locations[native.name].emplace(native.address,&native);
  bool freedInitText=false;
  if(afterInitmem) {
-  auto begin=globals.find("__init_begin"),end=globals.find("__init_end");
-  if(begin==globals.end()||end==globals.end()||begin->second.size()!=1||end->second.size()!=1||
+  auto begin=siteGlobals.find("__init_begin"),end=siteGlobals.find("__init_end");
+  if(begin==siteGlobals.end()||end==siteGlobals.end()||begin->second.size()!=1||end->second.size()!=1||
      end->second[0].address<=begin->second[0].address) {
    errs()<<"post-init source units require the actual freed init-memory bounds\n";return 1;
   }
-  for(auto &section:image.sections()) {
+  for(auto &section:placement->sections()) {
    auto name=section.getName();if(!name)return 1;
    if(*name!=".init.text")continue;
    auto start=section.getAddress(),size=section.getSize();
@@ -155,13 +195,7 @@ int main(int argc,char **argv) {
   }
  }
  auto read=[&](uint64_t address,void *out,uint64_t size,NativeEntryRegion region) {
-  for(auto &section:image.sections()) {
-   if(section.isText()!=(region==NativeEntryRegion::Text))continue;
-   uint64_t begin=section.getAddress(),length=section.getSize();
-   if(address<begin||address-begin>length||size>length-(address-begin))continue;
-   auto contents=section.getContents();if(!contents)return false;
-   if(out)memcpy(out,contents->data()+(address-begin),size);return true;
-  }return false;
+  return nativeRead(*placement,address,out,size,region);
  };
  // Task views bind actual native syscall-table roots without requiring a
  // patch instruction. Follow views.c task_view_slot: the BPF management
@@ -170,8 +204,8 @@ int main(int argc,char **argv) {
  std::map<uint64_t,unsigned> syscallSlots;
  std::set<uint64_t> ambiguousSyscalls;
  if(taskView) {
-  auto table=globals.find("sys_call_table");
-  if(table!=globals.end()&&table->second.size()==1) {
+  auto table=siteGlobals.find("sys_call_table");
+  if(table!=siteGlobals.end()&&table->second.size()==1) {
    auto address=table->second[0].address,size=table->second[0].size;
    if(size%sizeof(uint64_t)||!read(address,nullptr,size,NativeEntryRegion::Constant)) {
     errs()<<"invalid native syscall-table extent\n";return 1;
@@ -187,14 +221,14 @@ int main(int argc,char **argv) {
   }
  }
  std::set<uint64_t> reservations;
- try{reservations=reservedNativeEntries(globals,read);}
+ try{reservations=reservedNativeEntries(siteGlobals,read);}
  catch(const std::exception &e){errs()<<e.what()<<'\n';return 1;}
  std::set<uint64_t> ftrace;
  std::vector<std::pair<uint64_t,uint64_t>> ftraceExtents;
- auto begin=globals.find("__start_mcount_loc"),end=globals.find("__stop_mcount_loc");
- if(begin!=globals.end()&&end!=globals.end()&&begin->second.size()==1&&end->second.size()==1){
+ auto begin=siteGlobals.find("__start_mcount_loc"),end=siteGlobals.find("__stop_mcount_loc");
+ if(begin!=siteGlobals.end()&&end!=siteGlobals.end()&&begin->second.size()==1&&end->second.size()==1){
   ftraceExtents.emplace_back(begin->second[0].address,end->second[0].address);
- } else for(auto &section:image.sections()) {
+ } else for(auto &section:placement->sections()) {
   auto name=section.getName();if(!name){errs()<<toString(name.takeError());return 1;}
   // Modules retain the stock compiler records without the core linker bounds.
   if(*name=="__mcount_loc")
@@ -554,18 +588,22 @@ int main(int argc,char **argv) {
  };
  json::Array entries;
  for(auto &n:natives){
+  const Native *physical=entryImage.empty()?&n:nullptr;
+  auto found=locations.find(n.name);
+  if(!physical&&found!=locations.end()&&found->second.size()==1)physical=found->second.begin()->second;
+  uint64_t address=physical?physical->address:0;
   std::string kind="missing_entry";uint64_t site=0;
   if(n.section==".init.text"||n.section==".exit.text")kind="discarded_text";
   else if(n.section==".noinstr.text" ||
     (globals.count("__noinstr_text_start") && globals.count("__noinstr_text_end") &&
      n.address>=globals["__noinstr_text_start"][0].address &&
      n.address<globals["__noinstr_text_end"][0].address))kind="noinstr";
-  else if(taskView&&syscallSlots.count(n.address)){kind="syscall";}
-  else if(reservations.count(n.address+4)){site=n.address+4;kind="reserved_instruction";}
-  else if(reservations.count(n.address)){site=n.address;kind="reserved_instruction";}
-  else {auto i=ftrace.lower_bound(n.address);if(i!=ftrace.end()&&*i-n.address<=4){site=*i;kind="ftrace";}}
-  json::Object entry{{"symbol",n.name},{"address",int64_t(n.address)},
-   {"size",int64_t(n.size)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
+  else if(taskView&&syscallSlots.count(address)){kind="syscall";}
+  else if(physical&&reservations.count(address+4)){site=address+4;kind="reserved_instruction";}
+  else if(physical&&reservations.count(address)){site=address;kind="reserved_instruction";}
+  else if(physical){auto i=ftrace.lower_bound(address);if(i!=ftrace.end()&&*i-address<=4){site=*i;kind="ftrace";}}
+  json::Object entry{{"symbol",n.name},{"address",int64_t(address)},
+   {"size",int64_t(physical?physical->size:0)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
   // Module lookup can establish the public ABI of global/weak definitions.
   // A private definition can have specialized arguments despite source BTF.
   // Keep its physical entry record, but compile it inside its holders instead
@@ -590,6 +628,11 @@ int main(int argc,char **argv) {
         declared->getCallingConv()!=target->getCallingConv())target=nullptr;
    }
   }
+  if(target&&!entryImage.empty()) {
+   auto actual=locations.find(target->getName().str());
+   if(!physical||actual==locations.end()||actual->second.size()!=1||
+      actual->second.begin()->first!=address)target=nullptr;
+  }
   if(target&&simpleC(*target)&&globals[n.name].size()==1) {
    auto found=globals.find(target->getName().str());
    if(found!=globals.end()&&found->second.size()==1&&found->second[0].address==n.address&&
@@ -597,7 +640,7 @@ int main(int argc,char **argv) {
     entry["equivalent_entry"]=target->getName().str();entry["alias_kind"]=aliasKind;
    }
   }
-  if(kind=="syscall")entry["syscall_slot"]=int64_t(syscallSlots[n.address]);
+  if(kind=="syscall")entry["syscall_slot"]=int64_t(syscallSlots[address]);
   entries.push_back(std::move(entry));
  }
  json::Array functions;
@@ -712,6 +755,7 @@ int main(int argc,char **argv) {
   {"inline_record_failures",std::move(recordFailures)},
   {"ir_instructions_without_location",int64_t(missingLocations)},
   {"scope","Source-derived preparation inventory; observed provenance is not a complete live-frame or source-dependency proof."}};
+ if(!entryImage.empty())result["entry_image"]=entryImage;
  for(auto &field:catalog)result[field.first]=std::move(field.second);
  for(auto &field:result)output.attribute(field.first,field.second);
  output.objectEnd();

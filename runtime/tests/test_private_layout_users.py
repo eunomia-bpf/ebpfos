@@ -36,6 +36,27 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
     assert len(holders)==2
     assert {tuple(c['entry_points'])for c in holders}=={('rt_users_read',),('rt_users_add',)}
     assert all(c['private_members']==['layout_sum']for c in holders)
+    # AOT placement has different machine addresses and need not repeat the
+    # original Native DWARF. The original ELF still owns source/copy identity.
+    placement=tmp_path/'placement'
+    subprocess.run(['clang-18','-O2','-g0','-fno-pie','-no-pie',
+        '-Wl,-Ttext=0x600000','-DRT_USERS_PRIVATE=1',
+        ROOT/'runtime/tests/type_user_functions.c',ROOT/'runtime/tests/type_user_offset.c',
+        ROOT/'runtime/tests/type_user_host.c','-o',placement],check=True)
+    placed=json.loads(subprocess.check_output([reader,tmp_path/'source.bc',tmp_path/'native',
+        '--entry-image',placement,'--components']))
+    assert placed['functions']==catalog['functions']
+    assert placed['entry_image']==str(placement)
+    original={e['symbol']:e for e in catalog['entries']}
+    actual={e['symbol']:e for e in placed['entries']}
+    for name in ('rt_users_read','rt_users_add','rt_users_offset'):
+        assert actual[name]['entry_kind']=='reserved_instruction'
+        assert actual[name]['address']!=original[name]['address']
+        assert actual[name]['site']>=0x600000
+    assert sorted((c['root_function'],c['private_members'],c['entry_bindings'])
+                  for c in placed['components'])==sorted(
+        (c['root_function'],c['private_members'],c['entry_bindings'])
+        for c in catalog['components'])
     assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
     assert 'layout_sum'in plan['users'] and len(plan['components'])==3
     # This isolates the private member's closure: holders must be included even

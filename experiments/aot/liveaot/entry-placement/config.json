@@ -1,0 +1,6 @@
+{
+  "source_modules": "/workspaces/nums-inputs/build/repaired-native/source-modules.json",
+  "native": "/workspaces/nums-inputs/build/repaired-native/native.vmlinux",
+  "entry_image": "/workspaces/LIVEAOT-inputs/single-entry-table/aot.vmlinux",
+  "kvm": "results/live-scope/current-rungs/review045-control/aot-entry/run/transaction.json.gz"
+}
