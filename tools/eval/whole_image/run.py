@@ -541,10 +541,15 @@ def environment():
     # An inherited variable must not alter a stock or historical preparation.
     env = {name:value for name,value in os.environ.items()
            if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR', 'EBPFOS_NATIVE_REGISTRY')}
-    env = dict(env, EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
-                EBPFOS_TYPE_BTF=str(image_btf()),
-                EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
-                P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+    env['EBPFOS_TYPE_BTF'] = str(image_btf())
+    if KERNEL_BUILD:
+        env['EBPFOS_ASM_FILES_FEATURES'] = str(image_btf().resolve().with_name('feature-bits.tsv'))
+        for name in ('EBPFOS_STATIC_CALL_BTF', 'P_X86_TABLE'):
+            env.pop(name, None)
+    else:
+        env.update(EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),
+                   EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),
+                   P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
     if NATIVE_SET:
         env['EBPFOS_NATIVE_SET'] = str(NATIVE_SET)
         if NATIVE_REGISTRY:
