@@ -192,3 +192,17 @@ schedule, an untouched coordinator-owned AGENTS.md, and the six safe loose-file
 moves. Deferred source/header paths remain recorded in `componentizer-files.csv`
 and `code-moves.md`; their live consumers and foreign drafts are the boundary
 for further moves in this turn.
+
+Follow-up review of the repeated organization request found no README/status
+regression (the implementation index remains 8,928 bytes). Source identity's
+header is now committed, but both migration consumers adopt it only in foreign
+working drafts, with no corresponding include in HEAD. Its existing defer
+reason is corrected in the inventory; no additional file move or source edit
+was made. Current rung3 preparation and reproducibility image/tool builds
+remain active. The original four organization commits and their validation
+remain the delivered changes; caller integration is the remaining dependency.
+
+The follow-up collection passes (244 selected, 533 total, 289 deselected).
+The BTF pass draft has also landed; its retained root path is now classified
+as a compiler/image dependency rather than foreign work. No large build or
+KVM job was started, and all REORG checks have ended.

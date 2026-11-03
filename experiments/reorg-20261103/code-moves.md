@@ -64,3 +64,19 @@ remain. Historical source inventories, hashes and frozen snapshots retain
 their original recorded paths. Active source/header paths and running jobs
 were preserved. Reconsider deferred files only after their current consumers
 finish; do not move them to satisfy a flat-file count.
+
+### Follow-up source-identity review
+
+The root `source_identity.h` has since become tracked and clean. Its move is
+still deferred: `migrate/layout_flow.h` and `migrate/source_population.cpp`
+include it only in their foreign working drafts; those includes are absent
+from the committed versions. Moving the header would therefore alter the
+owner's unfinished integration rather than update a committed caller. The CSV
+now records the actual caller-draft dependency instead of calling the header
+itself untracked. No source or include was changed in this follow-up.
+
+The earlier BTF pass draft has also landed. Its decision is now classified as
+a retained image/compiler dependency: the whole-image PASS recipe and the
+container pass still name its root path. The follow-up inventory has 6 moved,
+24 retained shared dependencies, 1 retained caller-draft integration and
+2 intentional entry points. Earlier counts above describe the initial scan.
