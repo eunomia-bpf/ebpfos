@@ -1,0 +1,58 @@
+symbol,logical_type,logical_bits,factor,constant,section,persistent
+parse_early_param.done,int,32,1,0,.init.data,False
+mount_initrd,int,32,18446744073709551615,1,.init.data,False
+do_retain_initrd,int,32,1,0,.init.data,False
+perf_nmi_window,unsigned long,64,25,0,.bss,True
+userdef,int,32,1,0,.init.data,False
+noreplace_smp,int,32,1,0,.bss,True
+tsc_unstable,int,32,1,0,.data,True
+tsc_force_recalibrate,int,32,1,0,.data,True
+__xstate_dump_leaves.should_dump,int,32,18446744073709551615,1,.bss,True
+retbleed_nosmt,int,32,1,0,.rodata,True
+acpi_force,int,32,1,0,.init.data,False
+announce_cpu.first,int,32,18446744073709551615,1,.bss,True
+announce_cpu.current_node,int,32,18446744069414584321,4294967295,.bss,True
+disable_apic_timer,int,32,1,0,.init.data,False
+multi_checked,int,32,1,0,.bss,True
+ioapic_initialized,int,32,1,0,.bss,True
+disable_timer_pin_1,int,32,1,0,.init.data,False
+crash_smp_send_stop.cpus_stopped,int,32,1,0,.bss,True
+pause_on_oops_flag,int,32,1,0,.bss,True
+strict_iomem_checks,int,32,1,0,.bss,True
+C_A_D,int,32,18446744073709551615,1,.bss,True
+__sched_clock_stable_early,int,32,18446744073709551615,1,.bss,True
+console_locked,int,32,1,0,.bss,True
+console_may_schedule,int,32,1,0,.bss,True
+console_msg_format,int,32,1,0,.bss,True
+keep_bootcon,int,32,1,0,.data,True
+do_sys_settimeofday64.firsttime,int,32,18446744073709551615,1,.bss,True
+finished_booting,int,32,1,0,.bss,True
+watchdog_running,int,32,1,0,.bss,True
+tick_broadcast_forced,int,32,1,0,.bss,True
+rb_add_timestamp.once,int,32,1,0,.bss,True
+__disable_trace_on_warning,int,32,1,0,.bss,True
+tracepoint_printk,int,32,1,0,.bss,True
+buffers_allocated,int,32,1,0,.bss,True
+pmu_bus_running,int,32,1,0,.bss,True
+vmstat_late_init_done,int,32,1,0,.bss,True
+ioremap_max_page_shift,unsigned int,32,18446744073709551565,63,.rodata,True
+vmap_zone_size,unsigned int,32,65535,1,.data,True
+memblock_debug,int,32,1,0,.init.data,False
+memblock_can_resize,int,32,1,0,.init.data,False
+reset_managed_pages_done,int,32,1,0,.init.data,False
+after_paging_init,int,32,1,0,.init.data,False
+early_ioremap_debug,int,32,1,0,.init.data,False
+nlink_tid,unsigned char,8,5,0,.rodata,True
+nlink_tgid,unsigned char,8,7,0,.rodata,True
+warn_setuid_and_fcaps_mixed.warned,int,32,1,0,.bss,True
+blk_timeout_mask,unsigned long,64,255,0,.data,True
+force_gpt,int,32,1,0,.bss,True
+pci_acs_enable,int,32,1,0,.bss,True
+proc_initialized,int,32,1,0,.bss,True
+sysfs_initialized,int,32,1,0,.bss,True
+acpi_processor_get_info.cpu0_initialized,int,32,1,0,.bss,True
+acpi_ex_system_do_stall._done,char,8,1,0,.bss,True
+acpi_ex_system_do_stall._done.1,char,8,1,0,.bss,True
+hvc_kicked,int,32,1,0,.bss,True
+fw_devlink_sync_state,int,32,1,0,.bss,True
+debug_boot_weak_hash,int,32,1,0,.rodata,True

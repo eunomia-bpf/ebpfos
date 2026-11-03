@@ -1,10 +1,10 @@
 # Native IR scalar fragments missing from DWARF storage
 
-The generic storage repair gains **one newly verified function** in the original
-pointer_provenance class. Every original class module was inventoried: two roots
-reference the newly described cell. Their matched KVM replay moves **0 -> 1
-verified, 2 -> 1 trusted, and 0 -> 0 native**. A full-class replay is recorded
-separately when it finishes; this focused result is not a whole-image M2 count.
+The full replay of all **3,471** original pointer_provenance roots verifies
+**132 -> 133**, with **one newly verified function, zero verified losses and
+zero native outcomes**. Pointer failures move **2,064 -> 2,063**. The focused
+comparison of both roots referencing the new cell verifies 0 -> 1. This is a
+class replay, not a new whole-image M2 count.
 
 ## Mechanism and proof
 
@@ -60,10 +60,38 @@ parent layout/unknown-contract negative controls. Existing pointer, write,
 escape and scalar-definition controls remain. The actual KVM loads above supply
 admission evidence; host checks are not counted as verified functions.
 
-The previous completed daily 3,471-root comparison, in `../source-definitions/`,
-was 128 -> 132 verified with zero losses and zero native. The new full replay
-uses that completed after-arm as its control. No 133-function whole-class total
-is inferred from this focused result.
+## Whole-class result
+
+| Same 3,471 original definitions | Verified | Trusted | Native |
+| --- | ---: | ---: | ---: |
+| Retained completed daily control | 132 | 3339 | 0 |
+| IR fragment recovery | 133 | 3338 | 0 |
+
+The before arm is the completed `../source-definitions/` after-arm; its exact
+root objects are the before entries in this run. The after arm receives **55
+fresh real KVM batches**, at most 64 roots per 2048-MiB guest. No root is filtered.
+The same Native49 machine object, configuration, globals SDK, BPF codegen and
+original-verdict exporter are retained. Native metadata and the corresponding
+source binding are the repair variables.
+
+The actual new image preserves all **73,699** prior BTF type IDs, every prior
+non-section schema, and prior section entries at the same coordinates. The
+checker reports zero changed non-section types and zero rebased sections. It
+adds one VAR. Symbol inventories cover every class module: 3,469 reference none
+of that new name and reuse their exact objects under unchanged prior type
+graphs. Both affected roots are rebound; only the getter's module changes.
+Every after-arm root still receives an actual verifier/JIT load. All **3,471
+before/after executable section sets are byte-identical**.
+
+The only newly verified root is `get_max_files`, with zero verified losses.
+Its pointer rejection clears directly to verified; no intermediate rejection
+is counted as a gain. `files_maxfiles_init` retains scalar R2 at instruction 23.
+All other class counts are unchanged: native_call_contract 399, btf_metadata 335,
+field_authority 289, memory_write_authority 89, offset_bounds 57, memory_bounds 51,
+and the remaining 55 smaller-class rejections. No function is moved to native.
+`whole-class-results.csv`, rejection/transition CSVs and the config retain the
+actual before/after verdicts, source identities, preparation reuse and raw KVM
+receipts. The preceding daily comparison was 128 -> 132; this step's gain is one.
 
 ## Remaining class and next work
 
@@ -73,3 +101,21 @@ requires a checked writer fact before a component's loaded pointer field becomes
 non-NULL. This repair preserves that rule. VERIFY's native-call contracts and
 the other lanes' classes are not modified. The remaining memory_bounds and
 offset_bounds successors stay explicit.
+
+
+## Follow-up survey and cleanup
+
+A host-only survey found 57 missing encoded-integer definitions, of which 45
+occupy persistent storage and are referenced by 39 original-class roots.
+`next-encoded-candidates.csv` records them; the config retains affected functions.
+For example, `check_tsc_unstable` retains an `i1` cell and an affine source value
+expression for a 32-bit C int, while the native image has no VAR for that cell.
+This differs from the byte-wide C Boolean definitions fixed previously. It needs
+an explicit representation contract, not a guessed Boolean type or relaxed
+store rule. This is a next-mechanism survey only: no code or KVM gain is claimed.
+
+After live-file and current configuration/script-reference checks, three
+superseded, rebuildable prototype files were removed, reclaiming **7,618,560
+allocated bytes**. The strict producer, current images, receipts and referenced
+inputs are retained. This cleanup is separate from the previous step's larger
+cleanup; its receipt is embedded in the whole-class config.
