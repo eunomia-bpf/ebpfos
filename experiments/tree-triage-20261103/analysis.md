@@ -70,3 +70,14 @@ record Native and verified KVM passes on 2026-10-30. Its prepared layout-inputs
 and source image are absent today; TREE claims no fresh KVM execution and no
 whole-image or live-heap result. The same real KVM test/preparation sources are
 retained for the owning lane's existing mechanism path.
+
+## Kernel linker draft already consumed by rung builds
+
+The sole old kernel draft extends the existing .ref.rodata input pattern to
+its section family. Generated arch/x86/kernel/vmlinux.lds in the retained
+rung1/build and rung2/3 build/kbuild outputs already contains the exact wildcard
+and dates to 2026-11-01 05:14 UTC. startup-source's retained paired KVM records
+describe that ordinary Kbuild route and matching BusyBox/virtio behavior.
+TREE commits this consumed input, pushes the kernel's existing pinned
+ebpfos/v7.1.8 branch first, then advances the parent gitlink. This stages no
+other kernel file and starts no new build or guest.
