@@ -1,0 +1,14 @@
+control,returncode,observed,cause
+retained_measurement_host_controls,0,19 passed;4 subtests,
+success:entry_target_a,0,1,
+success:entry_target_b,0,1,
+success:native_only,0,,not lowerable
+success:retired_init,0,0,retired_init_text
+failed-workload:entry_target_a,7,,whole_transaction_failed:7
+failed-workload:entry_target_b,7,,whole_transaction_failed:7
+failed-workload:native_only,7,,whole_transaction_failed:7
+failed-workload:retired_init,7,,whole_transaction_failed:7
+failed-publication:entry_target_a,-91,,whole_transaction_failed:-91
+failed-publication:entry_target_b,-91,,whole_transaction_failed:-91
+failed-publication:native_only,-91,,whole_transaction_failed:-91
+failed-publication:retired_init,-91,,whole_transaction_failed:-91

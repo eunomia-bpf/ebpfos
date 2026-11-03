@@ -280,17 +280,15 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
                           'missing_current_compile_receipt' if source is None else
                           source.get('measurement_compiler_cause', 'compiler:'+source.get('compiler_stage', 'unknown'))
                           if not source['compiled'] else '')
-        outcome = live.get(name) if isinstance(live, dict) else (1 if live is not None and name in live else None)
-        replaceable, live_cause = '', outcome['cause'] if isinstance(outcome, dict) else ''
+        outcome = live.get(name) if live is not None else None
+        replaceable, live_cause = '', outcome['cause'] if outcome is not None else ''
         if live is not None and booted and tier != 'unknown':
             if tier == 'native':
                 replaceable, live_cause = 0, 'not_running_as_ebpf'
-            elif isinstance(outcome, dict):
+            elif outcome is not None:
                 replaceable, live_cause = outcome['value'], outcome['cause']
             else:
-                replaceable = outcome if outcome is not None else ''
-                if replaceable != 1:
-                    live_cause = 'missing_same_image_transaction_receipt'
+                live_cause = 'missing_same_image_transaction_receipt'
         elif booted and tier in ('verified', 'trusted'):
             live_cause = 'missing_same_image_transaction_receipt'
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
@@ -839,10 +837,6 @@ def measure(config, output, raw, *, completed=None, resume=False):
                     list(definition_rows(selected_definitions, compiled, [] if path == 'runtime' else tiers,
                                          cause_rows(config), booted=path != 'runtime', live=failed_live)),
                     'failed', str(failure), 'live', definition_image, completed)
-    if status == 'passed' and config.get('live_replacements'):
-        # This is a completed publication/restore list for this measured image,
-        # not a component catalog's estimate of patchable entries.
-        live = {r['function'] for r in table(config['live_replacements'])}
     # An unavailable inventory still produces a failed attempt with six
     # unknown values. Do not read secondary export diagnostics in that case.
     causes = cause_rows(config) if definitions else {}

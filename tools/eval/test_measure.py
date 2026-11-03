@@ -269,7 +269,7 @@ class Measurement(unittest.TestCase):
                     outputs=[],arms=dict(runtime='runtime-view',aot='aot-view')))
             def evidence(spec,raw,arm,*args):
                 if arm=='runtime-view':raise FileNotFoundError('workload stderr missing')
-                return [dict(function='f',tier='trusted')],{'f'}
+                return [dict(function='f',tier='trusted')],{'f':dict(value=1,cause='')}
             def step(raw,stage,*args,**kwargs):
                 if stage=='live':raise RuntimeError('live exited 1')
             with patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'), \
@@ -283,6 +283,16 @@ class Measurement(unittest.TestCase):
             self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'1')
             rows=list(csv.DictReader((p/'today/stages/aot-boot.csv').open()))
             self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+            # An unevidenced legacy name list cannot replace the missing transaction.
+            (p/'names.csv').write_text('function\nf\n')
+            config.pop('live')
+            config['live_replacements']=str(p/'names.csv')
+            with patch.object(measure,'run_step'),patch.object(measure,'compare_stderr'), \
+                 patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]), \
+                 patch.object(measure,'image_tiers',return_value=[dict(function='f',tier='trusted')]):
+                self.assertEqual(measure.measure(config,p/'legacy.csv',p/'legacy-raw'),0)
+            legacy=list(csv.DictReader((p/'legacy.csv').open()))
+            self.assertEqual(next(r['value'] for r in legacy if r['metric']=='live_replaceable'),'')
             rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
             failed=next(r for r in rows if r['record']=='function')
             self.assertEqual(failed['live_replaceable'],'')
@@ -310,7 +320,7 @@ class Measurement(unittest.TestCase):
         compiled = dict(f=dict(compiled=False, compiler_stage='codegen'), g=dict(compiled=True))
         tiers = [dict(function='real_f', tier='native'), dict(function='g', tier='native')]
         rows = list(measure.definition_rows(definitions, compiled, tiers,
-                    dict(g='jit_errno_95'), booted=True, live={'f'}))
+                    dict(g='jit_errno_95'), booted=True, live={'f':dict(value=1,cause='')}))
         self.assertEqual([r['cause'] for r in rows], ['compiler:codegen', 'jit_errno_95'])
         self.assertEqual([r['live_replaceable'] for r in rows], [0, 0])
         summary = measure.summary_rows(rows, 'passed')

@@ -19,8 +19,8 @@ winning-definition mismatch without changing which programs reach the tools.
 
 `export` may be omitted when AOTALL already exported that compile;
 `link.manifest` then selects its retained full manifest. `preparation` and
-`export_records` name actual failure CSVs. `live_replacements`, if supplied,
-is the completed same-image publication/restore list. Without that evidence
+`export_records` name actual failure CSVs. The `live` command supplies
+same-image publication/restore transaction receipts. Without that evidence
 the live-replaceable count stays unknown. A missing running definition in a
 partial transaction also stays unknown, so a passing selected component cannot
 produce a whole-image total. The per-definition `live_cause` keeps missing
