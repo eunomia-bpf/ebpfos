@@ -16,5 +16,8 @@
   "ownership_record": "87c7b46ce0edc3ffb76aa667d9c586febe5b1ee5",
   "packing_diagnostic": "compression.csv",
   "packing": "gzip level1, exact streaming reuse; selected after actual producer A/B",
-  "initial_implementation_commit": "651363522f2d93cc05faa5c49db4174ce198b2cd"
+  "initial_implementation_commit": "651363522f2d93cc05faa5c49db4174ce198b2cd",
+  "packing_implementation_commit": "0a848b3d847a6fb2792a843a3611cc968407e78b",
+  "whole_rung2_terminal_receipt": "results/live-scope/current-rungs/rung2-pack-result.json",
+  "full_producer_policy": "existing --keep-native after observed JIT failure only"
 }

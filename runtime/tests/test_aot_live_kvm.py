@@ -31,13 +31,14 @@ def test_source_live_replace(request, tmp_path, mode):
     image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
     producer_entries = inputs/'entries.json'
+    full = producer_entries.is_file()
     emitted = {}
     if mode != 'native':
         loader = inputs/'image-link'
         if not loader.is_file():
             loader = inputs/'build/image-link'
         files['image-link'] = loader
-        if producer_entries.is_file():
+        if full:
             entries = json.loads(producer_entries.read_text())
         else:
             sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
@@ -51,7 +52,7 @@ def test_source_live_replace(request, tmp_path, mode):
         emitted = {entry['target']: entry.get('source_sections', []) for entry in entries}
         prepared = inputs/'image.tsv'
         plan = prepared.resolve() if prepared.is_file() else prepare(
-            entries, tmp_path/'image', pack_objects=producer_entries.is_file())
+            entries, tmp_path/'image', pack_objects=full)
         files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     view = mode.endswith('view')
 
@@ -112,7 +113,9 @@ while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
     if mode == 'native':
         launch += workload+'\n'
     else:
-        selection = '--cgroup /sys/fs/cgroup/canary ' if view else ''
+        selection = '--keep-native ' if full else ''
+        if view:
+            selection += '--cgroup /sys/fs/cgroup/canary '
         launch += (f"/image-link --result /output/transaction.json {selection}/image/image.tsv -- "
                    f"/bin/busybox sh -ec {shlex.quote(workload)} > /output/owner.log 2> /output/owner.err\n")
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
@@ -132,7 +135,7 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
     assert int(memory.splitlines()[1].split()[-1]) >= 6
     guest(tmp_path/'guest', output, image, files, launch, 'run',
           memory_mib=rung.get('memory_mib', 2048),
-          block_inputs=mode != 'native' and producer_entries.is_file(),
+          block_inputs=mode != 'native' and full,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *rung.get('extra_qemu_args', [])),
           timeout_seconds=rung.get('timeout_seconds', 180),
           retire_staging=True)
@@ -181,6 +184,11 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
         receipt = json.loads(read('transaction.json'))
         for function in receipt['functions']:
             for copy in function['copies']:
+                load = copy['load']
+                if full and load['tier'] == 'native':
+                    assert load['native_error'] < 0 and load['native_rejection']
+                    assert load['publication'] is None
+                    continue
                 sections = emitted.get(function['function'], [])
                 if sections and all(section == '.init.text' or section.startswith('.init.text.')
                                     for section in sections):

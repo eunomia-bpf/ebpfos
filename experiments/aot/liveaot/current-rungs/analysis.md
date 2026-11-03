@@ -113,3 +113,38 @@ rung-2 producer is continuing under the qualified packer; no competing writer
 or selected subset was started. Its final packed size and any real full-image
 transaction remain pending at this checkpoint. Canonical input objects remain
 tied to Native42/AOT45 and cannot qualify a different scoped kernel variant.
+
+
+## Complete producer preparation
+
+The resumed owner completed every one of the 25,877 unique current rung-2
+producer objects, with no subset or input replacement. The existing plan,
+frames and function metadata plus packed objects occupy
+6,507,836,842 bytes, versus 21,336,663,984 bytes of original
+objects alone. The resumed run took 2491.36 seconds, including
+validation/reuse of the preserved prefix. Raw terminal receipt:
+`results/live-scope/current-rungs/rung2-pack-result.json`; plan:
+`/var/tmp/live-packed-rung2/image/image.tsv`. This is complete preparation, not verification,
+publication, restoration or a live-replaceable count.
+
+The temporary cache remains tied to the canonical Native42/AOT45 input set.
+Those binaries already lack scoped-mapping features and retain the known weak
+symbol path. No long whole-image guest was launched just to rediscover those
+known faults, and current shared memory also holds further heavy work. Newly
+qualified scoped images must consume their own matching complete producers
+through this same implementation. The old canonical cache can be retired as
+rebuildable staging after its handoff; original source objects and captures
+remain untouched.
+
+Full-producer LIVE launches use the loader's existing --keep-native policy,
+matching the exporter: every object is attempted, and only an observed JIT
+failure can retain the original component. The test requires the actual
+native_error/native_rejection and null publication for those copies. Other
+errors still fail. Historical focused inputs retain strict loading. This does
+not turn a dynamically rejected original AOT-eBPF row into a known native or
+live-replaceable row; measurement preserves the original-image distinction.
+
+A 68.382-second Coder agent disconnect was observed during preparation. The
+original owner continued and completed without replacement or a Workspace
+restart. Its cause remains unknown; the transport observation is not a
+compiler/verifier result or evidence of OOM.
