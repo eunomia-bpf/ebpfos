@@ -322,6 +322,16 @@ Current native-readonly caller drafts still prevent moving the image-types
 interface. Historical source snapshots and all running inputs stay unchanged;
 no KVM or whole-image acceptance is inferred from these host controls.
 
+### Fresh Source terminal result reflected in the short index
+
+REPRO's committed `0600a5a78c` report records the latest full Source attempt
+ending on a missing queued scratch input, without a complete Source manifest
+or A/B result. README and the short schedule now link that report and identify
+the queued-input durability repair, rather than describing Source as still
+compiling. Retained rung passes stay separate. No compiler/verifier/JIT verdict
+is inferred from missing scratch, and no build or measurement was repeated.
+The remaining twelve loose files still depend on other lanes' drafts.
+
 ## Disk-pressure priority
 
 The separate disk-recovery question, bounded size scans, process/reference

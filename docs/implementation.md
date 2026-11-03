@@ -42,7 +42,7 @@ published by the existing measurement path, not estimated from these statuses.
 | Pointer/storage verifier classes | Active verifier/vpointer investigations | Preserve original normal-verifier refusals and the trusted tier; promote only the actual compiler/verifier/JIT result; [verifier reports](../experiments/verifier/2026-11-02/analysis.md) |
 | M1 / staged measurement | MEASURE, with the explicitly assigned NUMS runtime exception | Completed rung1/2 stages remain published; runtime/live and later-rung fields wait for their own completed receipts; [ladder report](../experiments/measure/ladder/analysis.md) |
 | M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
-| Fresh-source reproduction | REPRO; default command documented and Source compilation active | Complete its own matching A/B receipts; retained rung1/rung2 passes do not prove the fresh rebuild |
+| Fresh-source reproduction | REPRO; queued-input durability repair and focused checks | Latest Source attempt ended on a missing queued scratch input, with no complete Source manifest or A/B result. Retain ready inputs before queue submission, then complete its own matching A/B receipts; [attempt and limits](../experiments/aot/a3d/repro/analysis.md#sixth-invocation-failed-on-queued-scratch-lifetime) |
 | Central validation | TEST route; cluster TEST is limited until 2026-11-04 | Own the serialized shared host/lit run and per-rung A/B checks. Other smoke work and host-test deletion remain paused under the current priority |
 
 Job PIDs, partial batch failures and source/profile handovers belong in the

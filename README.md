@@ -58,9 +58,10 @@ make test
 
 This command uses the default source rebuild without `--config`; the retained
 [ladder recipe](experiments/measure/ladder/config.json) describes the same
-pipeline for existing cohorts. The command's availability does not imply that
-the ongoing fresh reproduction has passed. The results above belong to their
-reported image pairs.
+pipeline for existing cohorts. The latest fresh reproduction stopped during Source compilation when a
+queued scratch input disappeared; it has no complete Source manifest or A/B
+result. The [reproduction record](experiments/aot/a3d/repro/analysis.md)
+retains that failure. The results above belong to their reported image pairs.
 
 In the shared Workspace, MEASURE owns the rebuild/measurement command and TEST
 owns the serialized `make test` run. Existing reproduction and rung jobs are
