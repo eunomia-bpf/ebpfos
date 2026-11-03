@@ -1380,3 +1380,7 @@ Recorded 2026-11-02 in AGENTS.md. It covers large, unimportant raw experiment fi
 > ebpfos 这个你得思考一下, 怎么投入更多 agent, 更快准备 OSDI
 
 Recorded 2026-11-03. The coordinator split the verified-share work by rejection class (VERIFY, VPOINTER, VABI), restored the free contributor lanes through a lane-only provider file, and recorded the OSDI dates in docs/paper-milestones.md.
+
+> 有哪些是没有必要的? 过去的已经完成的内容盘点过了吗? 11-04 切换集群登录到 yusen356 ... 去做. 接下来的高优先级的事情是什么? 代码整理的咋样了?
+
+Recorded 2026-11-03. The cluster login switches to yusen356 after its 2026-11-04 06:35 UTC reset. Inventory had not been done: milestone statuses were stale and there was no results index, so the INDEX lane now builds docs/results-index.md and the milestone table was updated. Test and tree cleanup are assigned to TEST and IMAGE for when the cluster lanes return.
