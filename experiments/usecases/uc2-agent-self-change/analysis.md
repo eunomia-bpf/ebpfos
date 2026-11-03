@@ -4,6 +4,8 @@
 
 Can a process supply a C change, pass the existing compiler, normal verifier and differential-effects check, activate it only in its cgroup on an existing per-scope AOT image, and restore the original while a second process keeps its outputs? Does this give five useful optimizations, rather than only five admitted bodies?
 
+**Threat model (operator, 2026-11-03): admission catches bugs, not malice. No protection against a malicious author is claimed. Logic bugs and locking/lifetime errors outside the modeled contracts can remain admitted.**
+
 **Result: the bounded admission/selection/rollback path works for five distinct syscall targets. Five beneficial optimizations are not established.** A memory-safe wrong return is admitted and remains scoped, and a credential change invalidates an admitted constant identity answer. Verification is not functional correctness, automatic assumption invalidation, or a universal noninterference proof.
 
 ## Setup and path
@@ -90,3 +92,8 @@ The separate `results/uc2/scope-witness-01/uc2/` guest addresses per-target mech
 The strongest result is actual scoped execution of normally verified changed bodies, differential-effects admission, repeated real rule updates, safe wrong-return confinement and restoration, while an independently running peer preserves its tested outputs. Scope selection alone cannot prevent allowed shared writes, prove semantic compatibility of all kernel state, or undo effects after rollback. This experiment adds no runtime assumption guard. Changing credentials or query arguments can make these admitted constants wrong; fork/clone, PID/user namespaces, descriptor transfer, queued/deferred work and general races are not proven by this workload. The retained native/trusted kernel and privileged controller remain part of the trusted computing base.
 
 As experiments/usecases/analysis.md already explains, scoped updates, identity caching and model-generated specialization are not exclusive new capabilities. The tested difference concerns reusing the existing Linux-to-BPF compiler, normal verifier, source-effect comparison and scoped link/rule machinery together. The joint mechanism is observed on this bounded input family; the claim that a process can make arbitrary useful kernel changes safely is unsupported. A stronger next UC2 experiment needs a materially expensive, genuinely beneficial source transformation and its full shared-effect/assumption obligations, not further copies of these cheap constants or weaker admission rules. No design change is inferred from the result.
+
+
+## Real Linux bug-pair continuation
+
+The requested existing 100-fix collection has now been measured as paired pre/post admission: [analysis](real-bugs/analysis.md), [all 103 function pairs](real-bugs/pairs.csv), [all 100 original fix rows](real-bugs/fixes.csv) and [bug-kind summary](real-bugs/bug-kinds.csv). The recovered 79 fixes produce 206 versions: two stop in the compiler, 33 before verification at binding, 149 in zero-instruction verifier checks, 20 in instruction verification, and two admit normally. The two admissions are the pre/post ring_buffer_iter_dropped pair; the pre-fix counter-clearing logic bug is still normally admitted. Effects rejects both comparison directions. There is no defect-attributed old-refused/new-admitted case and no defensible bug-catch rate. These actual limitations do not establish a malicious-author security boundary or resolve the original absence of five demonstrated beneficial changes.
