@@ -1,26 +1,48 @@
 // SPDX-License-Identifier: GPL-2.0-only
-// Namespace a prepared component's definitions; optional internal-function
-// inlining changes ordinary optimization without specializing source operations.
+// Namespace prepared definitions and specialize explicit scalar source arguments.
+// The publisher owns assumption validity; the original entry ABI is retained.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Module.h"
+#include "llvm/IR/Constants.h"
+#include "llvm/IR/Verifier.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 int main(int argc, char **argv) {
  if (argc < 4) {
-  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data]\n"; return 2;
+  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE]\n"; return 2;
  }
  bool inlineInternal=false,shareData=false;
+ llvm::SmallVector<llvm::StringRef,4> constants;
  for(int i=4;i<argc;++i) {
   llvm::StringRef option(argv[i]);
   if(option=="--inline-internal" && !inlineInternal)inlineInternal=true;
   else if(option=="--share-data" && !shareData)shareData=true;
+  else if(option.consume_front("--constant-argument="))constants.push_back(option);
   else {llvm::errs()<<"unknown or repeated version option: "<<option<<'\n';return 2;}
  }
  llvm::LLVMContext context; llvm::SMDiagnostic diagnostic;
  auto module = llvm::parseIRFile(argv[1], diagnostic, context);
  if (!module) { diagnostic.print(argv[0], llvm::errs()); return 1; }
+ // These are producer assumptions, not inferred invariants or admission.
+ // Keep the entry ABI: only uses in the existing source body become constants.
+ // The publisher must bind a scope satisfying them and retire before mutation.
+ for(auto option:constants) {
+  auto named=option.split(':');auto argument=named.second.split(':');
+  unsigned index;int64_t value;
+  auto *function=module->getFunction(named.first);
+  if(!function || function->isDeclaration() || argument.first.getAsInteger(10,index) ||
+     argument.second.getAsInteger(0,value) || index>=function->arg_size() ||
+     !function->getArg(index)->getType()->isIntegerTy()) {
+   llvm::errs()<<"invalid scalar argument assumption: "<<option<<'\n';return 2;
+  }
+  auto *input=function->getArg(index);
+  input->replaceAllUsesWith(llvm::ConstantInt::getSigned(input->getType(),value));
+  llvm::errs()<<"ASSUMED_ARGUMENT "<<named.first<<' '<<index<<' '<<value<<'\n';
+ }
+ if(llvm::verifyModule(*module,&llvm::errs()))return 1;
  llvm::StringRef prefix(argv[3]);
  for (auto &function : *module) {
   if (function.isDeclaration()) continue;

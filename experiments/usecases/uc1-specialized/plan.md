@@ -1,0 +1,15 @@
+# UC1 source specialization experiment
+
+Question: can ordinary unmodified Linux implementation bodies be automatically specialized under explicit stable arguments, statically admitted, scoped over shared objects, and improve repeated CPU-bound operations without new dispatch?
+
+This is a decisive test of the remaining compiler/linking claim in ../analysis.md. File/process specialization itself is prior work (Synthesis, Synthetix, Morpheus). Positive verified execution plus a gain supports this narrow mechanism; trusted execution or no gain bounds it, and cannot establish the full verified claim. No paper/design edits or whole-image coverage measurement.
+
+Reuse AOTDEMO native.bzImage and component-aot-fixed.bzImage, matching vmlinux and native-opt.bc. Existing compile_source, census-unit, BPF backend, image-link and tools.kvm_guest supply the route. Extend the existing version-object LLVM transformation to replace stated scalar arguments, keep entry ABI, and run the normal optimizer. No handwritten kernel replacement, new guard, lock removal or user-copy shortcut.
+
+Candidate cells: 64-byte hot-cache read and write on retained descriptors; 64-byte local Unix RPC; repeated read-only overlay fdatasync (datasync=1); read-only lower-file sync as a specialization-opportunity negative control; restored larger copies separately exercise invalidation. Compile every selected source candidate; retain backend/verifier/link failures. For functions not already AOT in the image, an unchanged generated body through the identical load/binding route is the essential specialization ablation; image-AOT alone does not control conversion.
+
+Bind through existing cgroup rule. Every invocation of a specialized target while selected must obey its argument assumption, including control I/O and descendants. Setup/output stay outside selection; externally move a paused worker at operation boundaries. Restore before changing size/flags or transferring an open descriptor. Peer keeps original version over identical inode/pages. Retain exact original synchronization and effects. This controlled invalidation does not prove autonomous mutation discovery.
+
+KVM on the same host, existing four-vCPU/2GiB defaults, stable TSC checked by existing guest module. Rotate order over seven paired image boots, retaining seven within-boot trial pairs per workload/load. Measure complete operations in ns/op, retain individual samples, report medians, IQR, min/max and paired ratios. Include correctness/content checks and a negative case. Preparation/publication/retirement wall costs are separate and amortized only against observed positive savings. Prefer matched native PGO/BOLT only if already cheap/available; otherwise state missing baseline explicitly. Other lanes remain running, and loaded-host uncertainty remains visible.
+
+Raw results: results/uc1-specialized/. Durable inputs: /workspaces/uc1-inputs, at most 20GB, reuse other owners inputs without copying whole builds. Completion: every planned cell has actual execution or exact terminal failure, compact CSV, analysis.md with results and limits, fresh result review, owned-path commits prefixed UC1 and push.

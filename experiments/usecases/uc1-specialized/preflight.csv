@@ -1,0 +1,11 @@
+operation,mode,rc,tier,verified_error,selected_witness,peer_witness,publish_ns,restore_ns,control,raw
+read,generic,0,trusted,-13,65,65,837266054,5096263,PASS,results/uc1-specialized/preflight-matrix/matrix/read-generic
+read,specialized,0,trusted,-13,64,65,931833029,5357479,PASS,results/uc1-specialized/preflight-matrix/matrix/read-specialized
+write,generic,0,trusted,-13,65,65,368308066,16465326,PASS,results/uc1-specialized/preflight-matrix/matrix/write-generic
+write,specialized,0,trusted,-13,64,65,1222904006,788787,PASS,results/uc1-specialized/preflight-matrix/matrix/write-specialized
+rpc,generic,0,trusted,-13,65,65,1296571066,3704803,PASS,results/uc1-specialized/preflight-matrix/matrix/rpc-generic
+rpc,specialized,0,trusted,-13,64,65,225748295,5500602,PASS,results/uc1-specialized/preflight-matrix/matrix/rpc-specialized
+stat,generic,0,trusted,-13,40960,40960,106560951,817108,PASS,results/uc1-specialized/preflight-matrix/matrix/stat-generic
+stat,specialized,0,trusted,-13,32768,40960,72928183,760287,PASS,results/uc1-specialized/preflight-matrix/matrix/stat-specialized
+sync,generic,0,trusted,-13,unproven,unproven,169194085,887579,PASS,results/uc1-specialized/preflight-matrix/matrix/sync-generic
+sync,specialized,0,trusted,-13,unproven,unproven,173255955,965841,PASS,results/uc1-specialized/preflight-matrix/matrix/sync-specialized

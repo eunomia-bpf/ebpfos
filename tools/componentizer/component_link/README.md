@@ -248,6 +248,13 @@ versions while retaining original data definitions and data aliases. The
 loader must retain their actual storage across compatible code replacement;
 function aliases still follow their code version. Default namespace behavior
 and `--inline-internal` remain available.
+`--constant-argument=FUNCTION:INDEX:VALUE` substitutes an explicit scalar argument
+assumption in that source body, retaining its entry signature. The ordinary LLVM
+optimizer performs folding; no guard or wrapper is generated. This is a producer
+assumption, not a static proof of its scope. The publisher must ensure every call
+obeys it and restore the generic version before the assumption changes. Normal
+verifier and link admission still apply. See the UC1 experiment for the controlled
+workload and its verified/trusted distinction.
 
 `runtime-contract ... --storage-section SECTION` adds actual ELF section
 layout to the existing publication contract. `--storage-section all` selects

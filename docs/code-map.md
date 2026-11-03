@@ -402,7 +402,7 @@ Prepare component members, typed imports and native entry layouts; the runtime c
 | unreachable_exits.h | [tools/componentizer/component_link/unreachable_exits.h](../tools/componentizer/component_link/unreachable_exits.h) | Shared unreachable exits definitions for component link. |
 | unused_argument.h | [tools/componentizer/component_link/unused_argument.h](../tools/componentizer/component_link/unused_argument.h) | Shared unused argument definitions for component link. |
 | value_debug.h | [tools/componentizer/component_link/value_debug.h](../tools/componentizer/component_link/value_debug.h) | Shared value debug definitions for component link. |
-| version_object.cpp | [tools/componentizer/component_link/version_object.cpp](../tools/componentizer/component_link/version_object.cpp) | Namespace a prepared component's definitions; optional internal-function inlining changes ordinary optimization without specializing source operations. |
+| version_object.cpp | [tools/componentizer/component_link/version_object.cpp](../tools/componentizer/component_link/version_object.cpp) | Namespace prepared component definitions and specialize stated scalar argument assumptions in the existing source body while preserving its entry ABI; publication must maintain the assumed scope. |
 
 </details>
 
@@ -3138,7 +3138,7 @@ Pytest host controls exercise the runtime libraries; guest-marked controls load 
 | handle_binding_check.c | [runtime/tests/handle_binding_check.c](../runtime/tests/handle_binding_check.c) | Implement handle binding check in tests. |
 | handle_binding_fixture.c | [runtime/tests/handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) | Test input for tests: handle binding fixture. |
 | handle_binding_fixture.h | [runtime/tests/handle_binding_fixture.h](../runtime/tests/handle_binding_fixture.h) | Test input for tests: handle binding fixture. |
-| image_canary_probe.c | [runtime/tests/image_canary_probe.c](../runtime/tests/image_canary_probe.c) | Exercise syscall canaries and concurrent container overlay reads/fsync over shared lower pages, with scoped publication and rollback through the existing image-link owner. |
+| image_canary_probe.c | [runtime/tests/image_canary_probe.c](../runtime/tests/image_canary_probe.c) | Exercise syscall canaries, concurrent container overlay versions, and paired UC1 ordinary file/RPC operations over shared pages, with scoped publication, restoration and descriptor transfer through the existing image-link owner. |
 | image_link_versions.bpf.c | [runtime/tests/image_link_versions.bpf.c](../runtime/tests/image_link_versions.bpf.c) | A real nonzero frame is needed to test the compiler frame-size handoff. |
 | image_source_probe.c | [runtime/tests/image_source_probe.c](../runtime/tests/image_source_probe.c) | Observe Linux-source entry calls and restoration off the source call path. |
 | inlineasm_codegen_check.c | [runtime/tests/inlineasm_codegen_check.c](../runtime/tests/inlineasm_codegen_check.c) | Load actual compiler BTF, compare native/JIT or AOT results and export through the shared AOT helper. |

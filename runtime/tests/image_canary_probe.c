@@ -16,6 +16,8 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <string.h>
+#include <stdatomic.h>
+#include <signal.h>
 
 /* The same image-link owner used by LIVEAOT publishes the component. These
  * are workload controls only; no observer is installed in a kernel body. */
@@ -127,12 +129,12 @@ static struct owner publish(int index)
   execl("/image-link", "image-link", "--result", receipt, "--cgroup", group,
    "/image/image.tsv", "--", "/probe", "--hold", read_fd, write_fd, NULL);perror("image-link");_exit(2);
  }
- close(ready[1]);close(release[0]);char byte;record_io(ready[0], &byte, 1, 0);need(byte == 'r', "published owner");close(ready[0]);
+ close(ready[1]);close(release[0]);char byte[64];record_io(ready[0], byte, sizeof(byte), 0);need(byte[0] == 'r', "published owner");close(ready[0]);
  return (struct owner){pid, release[1]};
 }
 static void restore(struct owner owner)
 {
- char byte = 'q';record_io(owner.release, &byte, 1, 1);close(owner.release);
+ char byte[64] = {'q'};record_io(owner.release, byte, sizeof(byte), 1);close(owner.release);
  int status;need(waitpid(owner.pid, &status, 0) == owner.pid, "wait owner");
  need(WIFEXITED(status) && WEXITSTATUS(status) == 0, "owner restoration");
 }
@@ -196,6 +198,163 @@ static int containers(void)
  }
  fclose(output);fclose(timing);puts("containers,versions,shared-pages,rollback,cleanup: PASS");return 0;
 }
+
+/* Ordinary application syscalls, controlled by shared memory so no reporting
+ * read/write enters the selected worker's stable-argument interval. The peer
+ * retains its own process view over the same retained file and page cache. */
+struct uc1_state {
+ _Atomic int command, done, ready, error;
+ int witness;
+ uint64_t ns, inode, device, pfn;
+};
+static void uc1_wait(_Atomic int *value, int expected)
+{ while (atomic_load(value) != expected) usleep(100); }
+static void uc1_worker(struct uc1_state *state, const char *operation,
+                       int file, int overlay, int rpc, int transfer)
+{
+ char buffer[8192];memset(buffer, 'u', sizeof(buffer));
+ struct stat identity;
+ if (fstat(file, &identity)) _exit(3);
+ state->inode = identity.st_ino;state->device = identity.st_dev;
+ void *mapping = mmap(NULL, 8192, PROT_READ, MAP_SHARED, file, 0);
+ if (mapping == MAP_FAILED || *(volatile char *)mapping != 'u') _exit(3);
+ int pagemap = open("/proc/self/pagemap", O_RDONLY);
+ if (pagemap < 0) _exit(3);
+ state->pfn = shared_pfn(pagemap, mapping);close(pagemap);
+ atomic_store(&state->ready, 1);
+ int previous = 0;
+ for (;;) {
+  int command;while ((command = atomic_load(&state->command)) == previous) usleep(100);
+  previous = command;
+  if (command == -1) break;
+  if (command == 8) {
+   /* Untimed, deliberately outside the producer's argument promise. Buffers
+    * have 8192 bytes; observe the actual returned count, never wait for 65. */
+   int result = -1;
+   if (!strcmp(operation,"read")) result=pread(file,buffer,65,0);
+   if (!strcmp(operation,"write")) result=pwrite(file,buffer,65,0);
+   if (!strcmp(operation,"rpc")) {
+    result=send(rpc,buffer,65,0);
+    if(result>0 && recv(rpc,buffer,result,MSG_WAITALL)!=result) result=-1;
+   }
+   if (!strcmp(operation,"stat")) {
+    struct stat value;
+    result=syscall(SYS_newfstatat,AT_FDCWD,"/lower/data/uc1link",&value,AT_SYMLINK_NOFOLLOW);
+    if(!result) result=value.st_mode&S_IFMT;
+   }
+   state->witness=result;atomic_store(&state->done,command);continue;
+  }
+  int count = command >= 100 ? 16 : 20000;
+  size_t bytes = command >= 100 ? 4096 : 64;
+  uint64_t start = now();
+  for (int i = 0; i < count; ++i) {
+   int failed = 0;
+   if (!strcmp(operation, "read")) {
+    failed = pread(file, buffer, bytes, 0) != (ssize_t)bytes;
+    for (size_t j = 0; j < bytes && !failed; ++j) failed = buffer[j] != 'u';
+   } else if (!strcmp(operation, "write")) {
+    failed = pwrite(file, buffer, bytes, 0) != (ssize_t)bytes;
+   } else if (!strcmp(operation, "stat")) {
+    struct stat value;
+    failed = syscall(SYS_newfstatat, AT_FDCWD, "/lower/data/uc1work", &value, 0) ||
+             value.st_ino != state->inode || value.st_dev != state->device;
+   } else if (!strcmp(operation, "sync")) {
+    failed = command >= 100 ? fsync(overlay) : fdatasync(overlay);
+   } else if (!strcmp(operation, "rpc")) {
+    failed = send(rpc, buffer, bytes, 0) != (ssize_t)bytes ||
+             recv(rpc, buffer, bytes, MSG_WAITALL) != (ssize_t)bytes;
+    for (size_t j = 0; j < bytes && !failed; ++j) failed = buffer[j] != 'u';
+   } else failed = 1;
+   if (failed) {atomic_store(&state->error, 1);break;}
+  }
+  state->ns = now()-start;
+  if (command == 100) {
+   /* Actual SCM_RIGHTS transfer after restoration. Keep the same open file. */
+   char byte;struct iovec io = {&byte, 1};char control[CMSG_SPACE(sizeof(int))];
+   struct msghdr message = {.msg_iov=&io,.msg_iovlen=1,.msg_control=control,.msg_controllen=sizeof(control)};
+   if (recvmsg(transfer, &message, 0) != 1) atomic_store(&state->error, 1);
+   else {
+    struct cmsghdr *c = CMSG_FIRSTHDR(&message);int received = -1;
+    if (!c || c->cmsg_level != SOL_SOCKET || c->cmsg_type != SCM_RIGHTS) atomic_store(&state->error, 1);
+    else {
+     memcpy(&received, CMSG_DATA(c), sizeof(received));struct stat value;
+     if (fstat(received, &value) || value.st_ino != state->inode ||
+         value.st_dev != state->device || pread(received, buffer, 4096, 0) != 4096)
+      atomic_store(&state->error, 1);
+     close(received);
+    }
+   }
+  }
+  atomic_store(&state->done, command);
+ }
+ munmap(mapping, 8192);close(file);close(overlay);close(rpc);close(transfer);_exit(0);
+}
+static int uc1(const char *operation, int active)
+{
+ need(!mount("none", "/sys/fs/cgroup", "cgroup2", 0, NULL), "mount cgroups");
+ for (int i=0;i<2;++i) {char path[64];snprintf(path,sizeof(path),"/sys/fs/cgroup/%c",'a'+i);need(!mkdir(path,0755),"make cgroup");}
+ int file = open("/lower/data/uc1work", O_RDWR|O_CREAT, 0644);
+ need(file >= 0, "open UC1 shared file");char data[8192];memset(data,'u',sizeof(data));
+ need(pwrite(file,data,sizeof(data),0)==sizeof(data),"initialize shared file");
+ unlink("/lower/data/uc1link");need(!symlink("uc1work","/lower/data/uc1link"),"diagnostic symlink");
+ int overlay = open("/merged/shared",O_RDONLY);need(overlay>=0,"open overlay lower");
+ struct uc1_state *state=mmap(NULL,2*sizeof(*state),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);
+ need(state!=MAP_FAILED,"shared workload control");memset(state,0,2*sizeof(*state));
+ pid_t workers[2],servers[2];int transfers[2];
+ for(int i=0;i<2;++i) {
+  int rpc[2],transfer[2];need(!socketpair(AF_UNIX,SOCK_STREAM,0,rpc),"RPC pair");
+  need(!socketpair(AF_UNIX,SOCK_STREAM,0,transfer),"transfer pair");
+  servers[i]=fork();need(servers[i]>=0,"RPC server");
+  if(!servers[i]) {
+   close(rpc[0]);close(transfer[0]);close(transfer[1]);
+   for(;;) {ssize_t n=read(rpc[1],data,sizeof(data));if(!n)break;if(n<0)_exit(3);record_io(rpc[1],data,n,1);}
+   _exit(0);
+  }
+  workers[i]=fork();need(workers[i]>=0,"workload fork");
+  if(!workers[i]) {close(rpc[1]);close(transfer[0]);uc1_worker(&state[i],operation,file,overlay,rpc[0],transfer[1]);}
+  close(rpc[0]);close(rpc[1]);close(transfer[1]);transfers[i]=transfer[0];
+  uc1_wait(&state[i].ready,1);
+  char path[80],pid[32];snprintf(path,sizeof(path),"/sys/fs/cgroup/%c/cgroup.procs",'a'+i);
+  int group=open(path,O_WRONLY);need(group>=0,"open worker cgroup");
+  int size=snprintf(pid,sizeof(pid),"%d",workers[i]);need(write(group,pid,size)==size,"move stopped worker");close(group);
+ }
+ need(state[0].inode==state[1].inode && state[0].device==state[1].device &&
+      state[0].pfn && state[0].pfn==state[1].pfn,"same inode and physical page");
+ struct owner owner={};uint64_t publish_ns=0,restore_ns=0;
+ if(active) {uint64_t start=now();owner=publish(0);publish_ns=now()-start;}
+ printf("operation,active,trial,worker,iterations,nanoseconds,inode,device,pfn\n");
+ for(int trial=1;trial<=7;++trial) for(int position=0;position<2;++position) {
+  int i=(position+trial)%2;atomic_store(&state[i].command,trial);uc1_wait(&state[i].done,trial);
+  need(!atomic_load(&state[i].error),"ordinary workload output");
+  printf("%s,%d,%d,%c,20000,%llu,%llu,%llu,%llu\n",operation,active,trial,'a'+i,
+   (unsigned long long)state[i].ns,(unsigned long long)state[i].inode,
+   (unsigned long long)state[i].device,(unsigned long long)state[i].pfn);
+ }
+ if(strcmp(operation,"sync")) {
+  for(int i=0;i<2;++i) {atomic_store(&state[i].command,8);uc1_wait(&state[i].done,8);}
+  fprintf(stderr,"UC1_WITNESS operation=%s active=%d selected=%d peer=%d assumption_violation=1 untimed=1\n",operation,active,state[0].witness,state[1].witness);
+ }
+ if(active) {uint64_t start=now();restore(owner);restore_ns=now()-start;}
+ /* Change shared open flags and call sizes only after detach has completed. */
+ need(fcntl(file,F_SETFL,O_NONBLOCK)==0,"change shared handle flags");
+ for(int i=0;i<2;++i) {
+  atomic_store(&state[i].command,100);
+  char byte='f';struct iovec io={&byte,1};char control[CMSG_SPACE(sizeof(int))]={};
+  struct msghdr message={.msg_iov=&io,.msg_iovlen=1,.msg_control=control,.msg_controllen=sizeof(control)};
+  struct cmsghdr *c=CMSG_FIRSTHDR(&message);c->cmsg_level=SOL_SOCKET;c->cmsg_type=SCM_RIGHTS;c->cmsg_len=CMSG_LEN(sizeof(int));
+  memcpy(CMSG_DATA(c),&file,sizeof(file));need(sendmsg(transfers[i],&message,0)==1,"transfer retained descriptor");
+  uc1_wait(&state[i].done,100);need(!atomic_load(&state[i].error),"restored changed assumptions and transferred handle");
+  atomic_store(&state[i].command,-1);close(transfers[i]);
+ }
+ for(int i=0;i<2;++i) {
+  int status;need(waitpid(workers[i],&status,0)==workers[i] && WIFEXITED(status) && !WEXITSTATUS(status),"worker cleanup");
+  need(!kill(servers[i],SIGTERM),"stop echo server");need(waitpid(servers[i],&status,0)==servers[i],"server cleanup");
+  char path[64];snprintf(path,sizeof(path),"/sys/fs/cgroup/%c",'a'+i);need(!rmdir(path),"retire cgroup");
+ }
+ fprintf(stderr,"UC1_CONTROL operation=%s active=%d publish_ns=%llu restore_ns=%llu changed_size=4096 flags_changed=1 scm_rights=1 shared_page=1 PASS\n",operation,active,(unsigned long long)publish_ns,(unsigned long long)restore_ns);
+ close(file);close(overlay);munmap(state,2*sizeof(*state));need(!umount("/sys/fs/cgroup"),"unmount cgroups");return 0;
+}
+
 int main(int argc, char **argv)
 {
  if (argc == 2 && !strcmp(argv[1], "--bpf-ids")) {
@@ -211,9 +370,10 @@ int main(int argc, char **argv)
   return 0;
  }
  if (argc == 2 && !strcmp(argv[1], "--containers")) return containers();
+ if (argc == 4 && !strcmp(argv[1], "--uc1")) return uc1(argv[2],atoi(argv[3]));
  if (argc == 4 && !strcmp(argv[1], "--hold")) {
-  int release = atoi(argv[2]), ready = atoi(argv[3]);char byte = 'r';
-  record_io(ready, &byte, 1, 1);close(ready);record_io(release, &byte, 1, 0);close(release);return byte == 'q' ? 0 : 2;
+  int release = atoi(argv[2]), ready = atoi(argv[3]);char byte[64] = {'r'};
+  record_io(ready, byte, sizeof(byte), 1);close(ready);record_io(release, byte, sizeof(byte), 0);close(release);return byte[0] == 'q' ? 0 : 2;
  }
  long pgid = syscall(SYS_getpgid, 0), sid = syscall(SYS_getsid, 0);
  printf("%ld,%ld\n", pgid, sid);

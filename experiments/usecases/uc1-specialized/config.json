@@ -1,0 +1,59 @@
+{
+  "observed_utc": "2026-11-03T04:19:03.256199+00:00",
+  "workspace": "yunwei356/ebpfos-dev",
+  "inputs": "/workspaces/uc1-inputs",
+  "raw": "results/uc1-specialized",
+  "source": "/workspaces/AOTDEMO-inputs/native-opt.bc",
+  "native": "/workspaces/AOTDEMO-inputs/native.bzImage",
+  "aot": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "btf": "/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux",
+  "compiler": "/workspaces/IMAGE-inputs/compiler-20261031-lazy",
+  "source_revision": "6b4063c650164192dd2e7fa9a7c3782989853f56",
+  "kernel_revision": "411bfe1cf0b151506fdd7e27148220b4816f457d",
+  "image_source_record": "experiments/aot/aotdemo/config.json",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  16\nOn-line CPU(s) list:                     0-15\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7R12 48-Core Processor\nCPU family:                              23\nModel:                                   49\nThread(s) per core:                      1\nCore(s) per socket:                      16\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4400.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid overflow_recov succor\nVirtualization:                          AMD-V\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               1 MiB (16 instances)\nL1i cache:                               1 MiB (16 instances)\nL2 cache:                                8 MiB (16 instances)\nL3 cache:                                256 MiB (16 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-15\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; untrained return thunk; SMT disabled\nVulnerability Spec rstack overflow:      Mitigation; SMT disabled\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+  "load": "49.53 49.58 47.66 38/1494 2605835",
+  "cases": {
+    "read": [
+      "vfs_read",
+      2,
+      64
+    ],
+    "write": [
+      "vfs_write",
+      2,
+      64
+    ],
+    "rpc": [
+      "unix_stream_sendmsg",
+      2,
+      64
+    ],
+    "stat": [
+      "vfs_fstatat",
+      3,
+      0
+    ],
+    "sync": [
+      "ovl_fsync",
+      3,
+      1
+    ]
+  },
+  "samples_per_boot": 7,
+  "iterations_per_sample": 20000,
+  "guest_cpus": 4,
+  "guest_memory_mib": 2048,
+  "qemu_args": [
+    "-cpu",
+    "host,pcid=off,la57=off"
+  ],
+  "kernel_args": "pti=off",
+  "assumption_scope": "all calls in the selected controlled process, including owner hold pipe calls; externally maintained, not statically inferred",
+  "invalidation": "existing link detach completes before controller changes arguments/shared open flags and transfers fd",
+  "native_optimization_baseline": "Not built: no llvm-bolt/llvm-bolt-18/llvm-bolt-19 or perf in PATH; retained native.vmlinux has no relocation sections. PGO would require a new instrumented/profile-use kernel build, outside the cheap retained-image comparison.",
+  "whole_image_measurement": false,
+  "preflight": "all five generic/specialized cells pass; four differential witnesses pass; sync engagement unproven from output; all source bodies trusted",
+  "paired_boots": 7,
+  "preflight_retirement": "Immediate final enumeration retains three program IDs and no maps/links; delayed RCU retirement not yet tested. Existing AOTDEMO regression with one-second settling passes exact object enumeration."
+}
