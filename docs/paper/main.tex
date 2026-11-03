@@ -35,8 +35,10 @@ claims apply only to the verified tier under its stated contracts. A network
 configuration also boots with matching workload outputs. Mechanized models
 establish conditional version-consistency, switching and state-transfer
 properties; their connection to arbitrary native execution remains incomplete.
-The present measurements establish boot feasibility, while full-image live
-replacement, the core use cases and close-to-native performance remain open.
+The present measurements establish boot feasibility. The primary use cases
+test automatic source specialization and process-proposed changes within one
+scope; their safety and net benefit, complete-image live replacement and
+broad near-native performance remain open.
 \end{abstract}
 
 \section{Introduction}
@@ -102,9 +104,9 @@ Linux executions.
 
 The paper develops the compilation and binding design, states the mapped
 formal guarantees and their gaps, and evaluates the available boot and
-workload evidence. Its central use cases, UC1 and UC2, are still under
-construction. \todo{M4/M5: insert their completed workload results and net
-benefit once committed evidence exists.} The full-configuration result and a
+workload evidence. UC1 specializes existing kernel paths under stable
+arguments; UC2 lets a process propose admitted changes for its own scope.
+\todo{M8/M9: insert the completed primary use-case results and net benefit.} The full-configuration result and a
 broad performance conclusion remain separate obligations.
 
 \input{background}

@@ -94,8 +94,8 @@ those configurations must not be pooled.
 \paragraph{Answer to RQ1.}
 The retained minimal and network cohorts establish AOT boot feasibility and
 their finite workload matches. The verified subset remains explicitly
-separate. \todo{M2: next complete verified-tier result at the operator's
-threshold; M3: filesystem and container rung AOT passes; M6: full-configuration
+separate. \todo{M2: next complete verified-tier result at the coordinator's
+delegated freeze target; M3: filesystem and container rung AOT passes; M6: full-configuration
 body installation and matched boot.} A full-configuration link that still
 uses native C bodies is not the M6 result.
 
@@ -160,11 +160,62 @@ kernel-path overheads. All are distinct from the coverage measurement.}
 \label{tab:perf}
 \end{table*}
 
-The AOT batch medians are slower. Shared-host load and broad ranges prevent
-attributing the entire difference to a compiler or entry mechanism. An older
-exploratory cohort changed clocksource and is excluded, rather than pooled
-with the corrected cohort. These observations do not support close-to-native
-performance as a general result.
+The initial AOT batch medians are slower. An exploratory cohort that
+changed clocksource is excluded. A separate unprofiled application cohort
+repeats the original batches with the same frozen images and stable TSC;
+the much larger initial ratios do not recur. Table~\ref{tab:applications}
+keeps that cohort separate from a further application extension. The changed
+execution environment and guest-helper revision prevent treating the
+cross-cohort difference as a compiler improvement.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Workload & Native median [min, max] s & AOT median [min, max] s &
+\shortstack{Ratio of\\medians} & \shortstack{Median\\paired ratio}\\
+\midrule
+\multicolumn{5}{l}{Repeated batches in the application cohort}\\
+% commit 6fb1370c62c1e4b4ad8e376c982103802436f0bb:
+% experiments/perf/2026-11-02-rung1/applications/results.csv, workload=busybox-batch256.
+BusyBox batch & 0.89 [0.79, 1.04] & 0.99 [0.91, 1.26] & 1.112 & 1.112\\
+% commit 6fb1370c62c1e4b4ad8e376c982103802436f0bb:
+% experiments/perf/2026-11-02-rung1/applications/results.csv, workload=virtio-batch256.
+Virtio batch & 1.30 [1.23, 1.47] & 1.47 [1.45, 1.74] & 1.131 & 1.169\\
+\midrule
+\multicolumn{5}{l}{Separate OpenSSL/Git/bzip2 extension}\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=openssl-file-cycle.
+OpenSSL file cycle & 3.67 [3.18, 3.78] & 3.38 [3.35, 4.21] & 0.921 & 1.063\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=git-no-index-diff.
+Git no-index diff & 1.52 [1.07, 1.58] & 1.41 [1.11, 1.63] & 0.928 & 0.974\\
+% commit 1661a86f6ae5f3a6f5b739d0cd04da260f900594:
+% experiments/perf/2026-11-02-rung1/applications/extended-results.csv, workload=bzip2-roundtrip.
+bzip2 round trip & 11.79 [10.67, 12.34] & 11.58 [11.05, 13.25] & 0.982 & 1.018\\
+\bottomrule
+\end{tabular}
+\caption{Unprofiled follow-ups on the retained rung-1 images. All displayed
+workload rows complete with successful output comparisons. The repeated
+batches and the application extension are separate cohorts and are not
+pooled with Table~\ref{tab:perf}. Ratios are AOT/native.}
+\label{tab:applications}
+\end{table*}
+
+The extension runs actual OpenSSL file encryption/decryption, Git no-index
+differences and bzip2 compression/decompression on synthetic inputs with
+independent output checks. It does not represent a production application
+server. Ratios of medians alone would suggest faster OpenSSL, whereas the
+median paired ratio has the opposite sign. Broad ranges and shared-host
+load prevent a general speedup or close-to-native conclusion.
+
+Separate matched software-clock profiles and sampled callchains associate
+current work with page initialization during cloning and faults, allocation
+and copying. Sampling shares are not percentages of slowdown. Historical
+per-task scheduling delay was not captured, and instrumented executions
+cannot retrospectively partition the initial wall-time gap.
+% Diagnostic scope: 6fb1370c62c1e4b4ad8e376c982103802436f0bb,
+% experiments/perf/2026-11-02-rung1/applications/{analysis.md,sampled-results.csv,callchain-results.csv}.
 
 The network cohort adds HTTP transfers and small-response batches. Completed
 native/AOT outputs match, but paired ratios vary in both directions. Daemon
@@ -185,37 +236,72 @@ a claimed isolated switch latency or attributed solely to PTI.
 mapping memory, publication, migration and retained-return costs.}
 
 \paragraph{Answer to RQ3.}
-Existing runs provide workload timings with substantial scatter and observed
-slowdowns, plus a distinct untagged-view prototype. Ordinary-path code
+Existing runs provide matching application workloads, environment-sensitive
+batch timings, bounded profiling evidence and a distinct untagged-view
+prototype. Ordinary-path code
 structure and total application cost are different questions. Broad
 near-native performance and the cost of complete-image evolution remain
 unanswered.
 
 \subsection{RQ4: The primary use cases}
-\paragraph{UC1.}
-\todo{M4/M5, UC1: insert the coordinator's exact workload, source change,
-closest baseline and completed KVM analysis/CSV. No UC1 artifact is yet
-published under experiments/usecases in this snapshot.}
-The test must show why the implementation change needs the combined
-compilation, shared-state and binding mechanisms. Work on the selected scope
-and a peer must use the intended real objects; original error paths and
-invalidation conditions must remain meaningful. A load-only result or a
-constant-return helper would not establish a useful whole-path capability.
+\paragraph{UC1: source specialization under stable arguments.}
+UC1 compiles original Linux implementation bodies into generic and
+argument-specialized versions through the same compiler and binding route.
+Its workloads are hot-cache file reads and writes, local Unix RPC, pathname
+metadata lookup and overlay synchronization. Both versions retain the entry
+ABI, synchronization and source effects. The unchanged generated body is an
+essential ablation: comparing only against a native body could attribute a
+conversion difference to specialization.
+% Scenario and preliminary feedback: 434615cd48fbe50ec8697253f8d9889e3b28e760,
+% experiments/usecases/uc1-specialized/{plan.md,plan-review.md,compilation.csv,preflight.csv}.
 
-\paragraph{UC2.}
-\todo{M4/M5, UC2: insert its committed scenario, accepted candidate and
-negative cases, peer/shared-object observations, return behavior and net
-application benefit. Its implementation is still in progress.}
-If a producer proposes kernel changes, the identity of that producer supplies
-no safety argument. The verifier and compatibility conditions must carry the
-claim. Memory-safe code can still violate shared-state meaning or starve a
-peer; scope selection is not resource or timing isolation.
+The planned comparison retains a peer on the original implementation over
+shared objects. Selection is removed before the controller changes the
+assumed arguments or transfers the descriptor. This is externally maintained
+invalidation, not evidence that the system discovers every mutator. Setup,
+control traffic and descendants must also obey a selected version's
+assumptions. The experiment includes an operation with little specialization
+opportunity and separately charges preparation, publication and retirement.
+
+Committed preflight records report execution through the scoped route, but
+the source-derived bodies remain trusted. Distinguishing diagnostics are
+separate from the valid-input correctness and timing workloads; output alone
+does not establish engagement of the overlay synchronization specialization.
+These are preliminary execution checks, not completion of the use case.
+\todo{M8: insert the completed paired measurements, valid-input correctness
+and engagement evidence, final analysis and actual tiers. Trusted execution
+cannot establish the statically verified specialization claim.}
+
+\paragraph{UC2: a process proposes changes for its own kernel scope.}
+UC2 asks whether process-proposed C can pass ordinary compilation,
+verification and differential-effects admission, become active for the
+selected scope, and detach while a peer retains its behavior and shared
+data. The proposed useful cases specialize task-identity and credential
+getters under explicit namespace, task and credential assumptions. They form
+a narrow transformation family; userspace identity caching is a competing
+alternative, not a new capability supplied by generating code.
+% Scenario: f650ac7cda54c443589b99f07745227da734f016,
+% experiments/usecases/uc2-agent-self-change/{plan.md,plan-review.md,config.json}.
+
+Harmful candidates test invalid accesses and authority, loop behavior,
+locking/RCU obligations, shared-state effects, wrong results and invalidation
+through task or credential changes. Compiler, verifier, effects and
+publication outcomes are distinct observations. Optimizer-erased operations
+are not safety rejections. A code producer supplies no safety argument by
+being an agent; the accepted tier and compatibility conditions must carry it.
+\todo{M9: insert the completed useful/harmful proposal matrix, real peer and
+shared-object observations, proposal-to-active cost, steady-state benefit,
+and detach/return results. Attach latency is not an unexecuted atomic-update
+measurement.}
 
 The existing use-case review already rejects broad novelty claims for
-canaries, per-file specialization, tracing and kernel views. Established
-mechanisms provide substantial precedents. The decisive comparison is the
-benefit of statically admitted changes to existing Linux implementation code
-over the same shared objects, outside a prepared policy hook, including
-preparation, invalidation and retirement costs.
-\paragraph{Answer to RQ4.} Unanswered until the primary use-case runs and
-closest-work comparisons are available.
+canaries, per-file specialization, tracing and kernel views. The decisive
+comparison is the benefit of admitted changes to existing Linux
+implementation code over the same shared objects, outside a prepared policy
+hook, including preparation, invalidation and retirement costs. Scope
+selection does not establish resource or timing isolation, and memory-safe
+stores can still violate shared-state meaning.
+\paragraph{Answer to RQ4.}
+The primary scenarios and UC1's trusted preflight are concrete. Their
+verified safety and net application-benefit claims remain unanswered pending
+M8 and M9.
