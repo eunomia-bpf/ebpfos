@@ -19,3 +19,4 @@ disk_handoff,3,,,,/workspaces/.agent-state/full-test/venv/bin/python -m pytest -
 disk_retirement,0,228,517,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,Six unused old output archives removed; current consumers and live lane inputs retained.
 disk_free_target,1,,,,python3 statvfs target assertion,available_bytes=72200916992; target_bytes=100000000000; owner reclamation still required.
 limited_owner_product_cleanup,0,230,519,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q,56070 files; 26716880896 allocated bytes removed; available 73328123904; target 100000000000 not reached
+limited_owner_free_target,1,,,,df -B1 /workspaces,UTC 2026-11-03T12:43:31Z; available_bytes=72759861248; removed_allocated_bytes=26716880896; target_bytes=100000000000; target not reached; referenced inputs preserved
