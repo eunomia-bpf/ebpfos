@@ -55,3 +55,8 @@ ownership continuation,all current paths mtime/history and approvedqueue checked
 retired transport harnesses,current callers/discovery/history/provenance/process inspection,4cleanoldfiles;240lines;15735bytes removed;production preserved,results/tree-triage-20261103/deadcode-transport
 hostbudget continuation,collectiononly;47Pythonlitdriverignores,230host+57lit=287<=300;289guest deselected;no suitepassclaim,results/tree-triage-20261103/resume/collection.log
 retired production routes,explicit build/pass discovery plus current callers/history and CLI help,3files485lines23723bytes removed;2helpcommandsrc0;no registered testchange/runtimeclaim,results/tree-triage-20261103/deadcode-production
+retired record-object controls,standalone/currentcommands/history/provenance closed,4files347lines23031bytes removed;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/record-object.json
+retired context controls,actual dynamicPython oldcaller+othercurrentcommands checked,5files289lines16650bytes removed;registeredtestdelta0,results/tree-triage-20261103/deadcode-remaining/groups/context-proofs.json
+retired orphan headers,all exportedAPIs/includes/manualcommands+historicalretirement,10headers880lines49106bytes removed;no executionclaim,results/tree-triage-20261103/deadcode-headers
+retired header closure,closed group;only2intragroupincludes;actualparentsremoved,5headers354lines18062bytes removed;no testregistrationchange,results/tree-triage-20261103/deadcode-header-closure
+current manual validator,known actual REVIEW019hostcontrol input,argument_requirements preserved despiteunregisteredoldsource,results/tree-triage-20261103/review-019/header-and-llvm-host.log

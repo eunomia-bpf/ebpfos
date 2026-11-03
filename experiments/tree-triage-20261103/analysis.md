@@ -779,3 +779,54 @@ clang++ and executable commands; unregistered alone was not treated as dead.
 Independent source/registration review and current compiler/idioms --help commands
 pass. This is reachability and CLI-discovery evidence, not a KVM or runtime pass;
 no test registration changed. Raw: results/tree-triage-20261103/deadcode-production/.
+
+
+The complete remaining C++ inventory initially contains 240 tracked test sources:
+38 have current references/paired Python, twelve are recent or dirty, and three
+are non-standalone fixtures. The other 187 are only candidates, not automatic
+deletions; bare executable aliases, actual manual commands and source/compile
+metadata must also be resolved. A concrete preservation decision is
+component_link/test_native_argument_requirements.cpp: REVIEW-019 actually used
+its 24 header controls in this session. It remains a current manual validator
+despite old mtime and no registration. Further candidate checks include those
+actual current-lane command inputs; no registration-only deletion rule is adopted.
+
+Two closed standalone groups landed: b2316a7752 removes record_writer_fixture,
+record_writer_runner, scalar_object_fixture and scalar_object_readers (four
+files, 347 lines, 23031 bytes); dd885705b3 removes object_context_layout,
+object_context_runner, optional_writer_context, scalar_entry_proofs and
+retained_rcu_scopes (five, 289 lines, 16650 bytes), all test_*.cpp under
+component_link. Full/bare/dash current command aliases, configuration, processes,
+paired Python and complete available code history were checked. optional_writer's
+actual former Python caller used Path(__file__).with_suffix('.cpp') and the
+CONTEXT_HEADER compile input; TESTCUT d5724826bb removed that Python/lit route.
+For the other eight no historical direct code caller was identified. Remaining
+experiment references are archival source/inventory/result/identity CSV metadata.
+All nine were clean, old and standalone, and their production headers remain.
+Independent source/scope review found no blocker. No registered test changed.
+Raw per-file ages/bytes/history and proofs: deadcode-remaining/groups/*.json.
+
+4960a2d54a removes ten old clean orphan headers, 880 lines and 49106 bytes:
+component_link/native_entry_registers.h and native_result_registers.h;
+effects/asm_body_calls.h; idioms/affine_read_loop_control.h,
+affine_read_loop_states.h, multidigit_induction.h, periodic_read_loops.h,
+shift_loop_bounds.h; native_set/native_private_symbols.h and scalar_boundary.h.
+Their names and every exported API have no surviving executable/test/config
+include/caller, and they contain only inline helpers/planning structures.
+Nine lost their executable parents in retired-route removal 30d105c9b8;
+scalar_boundary's final export readers disappeared in 2821a1cef9/4d5a81b24d.
+The two remaining periodic-loop lesson links are historical discussions, not
+manual commands. No current code-map entry or automatic forced-include/PCH route
+exists. Source-key hashing, text refusal inventories and source snapshots inspect
+present files without including/executing these helpers. Raw: deadcode-headers/.
+
+b39248db9f removes the resulting closed five-header dependency cut, 354 lines,
+18062 bytes: loop_backedge_exit.h, scalar_input_layout.h,
+scalar_result_arguments.h, scalar_shift_domain.h, scalar_result_layout.h.
+The first four have no remaining parent after 4960a2d54a; the last has only two
+parents inside the same cut, input_layout and result_arguments. All API uses
+are intra-group, with no standalone entry/registration/current manual command.
+Each file was rechecked clean HEAD-equal and older than 24 hours immediately
+before removal. Raw: deadcode-header-closure/. This is static dependency closure,
+not a claim of compiler/KVM execution or final image acceptance. The separate
+live pointer-transport and kernel result-return helpers remain unchanged.
