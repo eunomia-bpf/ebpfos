@@ -920,3 +920,45 @@ controls, not a new full A. Attempt007's native build then failed after
 `fe5b39fee0`/kernel `edebd4e75c`; a full native/Source/A/B retry still needs
 its terminal receipts. No current-rebuild pass or blame for scratch removal is
 inferred. The historical pair's passing execution remains separately retained.
+
+
+## RUNG2 handoff: matched-JIT rung3 export interruption, November 3
+
+Question: does the complete refreshed rung3 Source cohort load and export in
+real KVM using the matched JIT repair before another full AOT boot attempt?
+
+Setup: the existing sole RUNG2 controller2013850 runs the production
+`test_rung_source_compiles_and_loads[3]` recipe on retained Native36 Source,
+prepared bodies and native oracle, using the matched export kernel under
+`/workspaces/rung3-inputs/export-kernel-matched`. TEST starts no duplicate
+Source, preparation or guest. Exact A command remains
+`results/rung3-filesystems/full-source/A-recovery-command.json`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current batch012 real-KVM export | Exit1: `RuntimeError: run guest incomplete` | `compile-03-filesystems/verification-kvm-matched-jit/batch-012.log` under the owner raw root |
+| Guest completion | Required completion marker absent; serial ends during encoded output | Original `batch-012/run-serial.log.gz`; retained tail and command below |
+| Refreshed aggregate A and new B | Aggregate controller still active; no final manifest; no new B | Original A pass and AOT47 B failure remain separate |
+
+RUNG2 rerun command: execute the exact argv in
+`results/test-20261103T184002Z/rung3-batch012-failure/rerun-command.json`
+through the existing exporter after preserving this failed attempt and
+checking node memory. Its original command is also retained at
+`/workspaces/rung3-inputs/image/full-export-matched-jit/batch-012/command.json`.
+The complete A retry uses the existing `A-recovery-command.json`; neither
+command was replayed by TEST.
+
+Limits: the serial scan found no plain kernel panic or OOM message, and the
+host OOM-kill counter was unchanged. Output is incomplete, so inner archived
+loader diagnostics are not treated as known. No compiler/verifier/JIT refusal,
+native exception, introduced regression commit or prior matching refreshed
+pass is established. The original Native36 acceptance is retained, but the
+export engine has changed. RUNG2 owns the input comparison and recovery.
+
+Conclusion: refreshed A fails to complete because the actual batch guest
+output is incomplete. This blocks a new full B verdict. TEST retains the
+error and exact rerun through this commit record; the owner is still
+processing later batches. Central `20261103T200131Z.{log,rc}` records the
+completed batch failure, while `20261103T191516Z.log` follows the ongoing
+aggregate. Small retained diagnostics are under
+`results/test-20261103T184002Z/rung3-batch012-failure/`.
