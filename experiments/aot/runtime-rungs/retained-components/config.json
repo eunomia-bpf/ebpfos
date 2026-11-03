@@ -47,6 +47,12 @@
       "/workspaces/nums-inputs/build/runtime-measure-inventory/1/functions.tsv",
       "/workspaces/nums-inputs/build/runtime-measure-inventory/2/functions.tsv"
     ],
-    "measurement_inventory_receipt": "results/link-nums-runtime-repair/runtime-measure-inventory/measurement-input-correction.json"
+    "measurement_inventory_receipt": "results/link-nums-runtime-repair/runtime-measure-inventory/measurement-input-correction.json",
+    "scalar_input_repair": {
+      "commit": "4b417af8e0",
+      "raw": "results/link-nums-runtime-repair/runtime-components/opaque-abi",
+      "retry": "results/link-nums-runtime-repair/runtime-components/scalar-repair-retry.json",
+      "scope": "Actual retained ABI failure repaired; focused host/KVM export and compiled execution pass. Complete composition retry active; runtime publication/restoration and standard same-agent measurement pending."
+    }
   }
 }

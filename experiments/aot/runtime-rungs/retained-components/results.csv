@@ -30,7 +30,7 @@ runtime-source-pipeline,pass,7111.91364424862,results/link-nums-runtime-repair/r
 runtime-mixed-modules-full-catalog,pass,1507.2755236783996,results/link-nums-runtime-repair/runtime-catalog/discover-status.json
 runtime-source-aware-measurement-inventory,pass,75.02643862459809,results/link-nums-runtime-repair/runtime-measure-inventory/measurement-input-correction.json
 runtime-composition-workload-review,diagnostic-complete,505.7224987084046,results/link-nums-runtime-repair/runtime-components/catalog-topology-result.json
-runtime-full-composition-original,fail,14122.576256971806,results/link-nums-runtime-repair/runtime-components/compile-status.json
+runtime-full-composition-original,fail,14122.576256971806,results/link-nums-runtime-repair/runtime-components/compile-previous-000/compile-status.json
 runtime-opaque-scalar-actual-before,fail,0.160460552200675,results/link-nums-runtime-repair/runtime-components/opaque-abi/actual-before-status.json
 runtime-opaque-scalar-actual-after,pass,0.17797376681119204,results/link-nums-runtime-repair/runtime-components/opaque-abi/actual-after-status.json
 runtime-opaque-scalar-host,pass,1.4746902994811535,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-status.json
