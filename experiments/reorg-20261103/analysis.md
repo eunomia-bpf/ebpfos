@@ -244,9 +244,11 @@ regressed; AGENTS is unchanged since the resolved audit.
 
 The live rung table at 14:12 UTC and canonical `A-status.json` now record
 successful complete KVM export and canonical A (exit 0, 3731.260162 seconds).
-The final manifest is published; B has started, with production linking and
-the native/AOT boot comparison still pending. README and the short schedule
-now distinguish the completed A from B in progress. The results index's
+The final manifest is published. The subsequent 14:45 UTC table and
+`B-status.json` record B exit 1 after 415.139903 seconds: the repaired AOT47
+links successfully, then faults in `virtqueue_add` during device initialization;
+Native36 completes. README and the short schedule now distinguish completed A
+from the failed B and remaining repair/boot comparison. The results index's
 rung3 entry still describes the earlier native input control; that report
 is not promoted to AOT boot evidence. No build or measurement was repeated.
 The original 33-file grouping remains 10 moved, 2 root entry points and

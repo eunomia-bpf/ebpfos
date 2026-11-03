@@ -22,7 +22,7 @@ composition completion alone passes neither check.
 |---|---|---|---|
 | 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
 | 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
-| 3 filesystems | **Done** | **In progress** | Canonical A and complete KVM export pass; final manifest published. Production link and matching native/AOT boot comparison are running; live table checked at 14:12 UTC. The [input control](../experiments/aot/a3d/rung3/analysis.md) retains the earlier native-only result |
+| 3 filesystems | **Done** | **Failed; repair in progress** | Canonical A and complete KVM export pass. Repaired B links successfully, but AOT47 faults in `virtqueue_add` during console-device initialization; Native36 completes. Live table checked at 14:45 UTC; B acceptance remains open. The [input control](../experiments/aot/a3d/rung3/analysis.md) retains the earlier native-only result |
 | 4 isolation | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
@@ -35,7 +35,7 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | IMAGE/TEST route; rung3 A complete and B active on the retained cohort while cluster owners are limited | Rung3 B acceptance, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
+| A3d: configured source ladder | IMAGE/TEST route; rung3 A complete, B boot failure under repair on the retained cohort while cluster owners are limited | Rung3 B acceptance, then rungs 4-6 in order; share UNITS extraction/cache and keep the matching native oracle |
 | Runtime component publication | Temporary LINK/NUMS ownership; same agent repairs and measures under the explicit operator exception | Runtime-only Source/composition and holder-publication work continues on the matching retained cohort. Earlier native-entry failures remain recorded. Full publication/restoration and same-cohort runtime measurement remain unproved |
 | AOT live replacement | LIVE; repaired full-rung attempt completed with a target-binding failure | Matching Native2/AOT4 boot parity passed; the full entry check loaded its corpus, then `entry_prepare` resolution failed with ENOENT before publication. Full replacement/restoration remain unproved; [current attempt and limits](../experiments/aot/liveaot/current-rungs/analysis.md#whole-repaired-rung-1-load-reaches-target-binding) |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |
