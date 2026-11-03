@@ -116,7 +116,7 @@ def rebuild(name, inputs, raw, *, jobs=2, resume=False, source=ROOT/'kernel'):
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
     with block.open('wb') as stream:
-        stream.write(b'EBPFOS rung 1 virtio block\\n')
+        stream.write(b'EBPFOS rung 1 virtio block\n')
         stream.truncate(1048576)
     workload = json.loads((ROOT/'experiments/aot/a3d/rung2/config.json').read_text())
     if level == 1:
