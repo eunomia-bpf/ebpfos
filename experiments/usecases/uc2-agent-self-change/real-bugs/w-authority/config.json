@@ -1,0 +1,152 @@
+{
+  "question": "Does transporting original source write authority admit real fixes and complete original failure-class roots?",
+  "mechanism": "e8394cd6e3 original authority transport; common image exporter selection in run.py for every admission path",
+  "threat_model": "Bugs, not malice; stored-value, nullability, lifetime, field and object checks remain",
+  "whole_class": {
+    "class_name": "native_call_contract",
+    "roots": 4887,
+    "selection": "/workspaces/verify-inputs/native-call-current/selection.json",
+    "prepared": "/workspaces/verify-inputs/native-call-current/prepared-after",
+    "source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+    "btf": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+    "original_fields": "/workspaces/verify-inputs/reachable-current/field-authority/fields.tsv",
+    "exporter": "/workspaces/uc2-inputs/call-declaration-activation/image-export-authority-after",
+    "difference": "same exporter/BPF objects/frames/pools/kernel; before omits original table, after supplies the entire generated original-source table through the existing L1 component interface",
+    "commands": "results/uc2/w-authority-01/full-{before,after}-command.json",
+    "metric": "loads.csv row for each canonical target; verified tier with verified_error=0 and load_error=0; manifest preferred copies get no credit"
+  },
+  "real_pairs": {
+    "pairs": 103,
+    "members": 206,
+    "original_packages": "results/uc2/real-bugs/field-authority-after-01/members.json",
+    "original_fields": "/workspaces/uc2-inputs/call-declaration-activation/original-field-authority.tsv",
+    "image": "/workspaces/uc2-inputs/validator-current/native.bzImage",
+    "launch": "results/uc2/w-authority-01/pairs-launch.sh",
+    "difference": "identical retained package files and exporter; only original authority table present/absent"
+  },
+  "frontier_control": {
+    "roots": 161,
+    "meaning": "W frontier of complete native-call class, not all image W failures",
+    "raw": "results/uc2/w-authority-01/after",
+    "verified": 0,
+    "remaining_field_authority": 5
+  },
+  "limits": [
+    "Mechanism ablation; no new compiler/verifier safety rule",
+    "No new whole-image verified share",
+    "Independent class results are not additive",
+    "Trusted code and successful JIT export do not count as admission"
+  ],
+  "cleanup": {
+    "utc": "2026-11-03T18:43:41Z",
+    "paths": [
+      "/var/tmp/uc2-storage-cached-fixture",
+      "/var/tmp/uc2-storage-difference-fixture"
+    ],
+    "allocated_bytes": 525721600,
+    "logical_bytes": 535506921,
+    "reason": "completed discarded prototypes; own scans stopped; final fixture retained",
+    "completed_link_intermediates": [
+      {
+        "path": "/workspaces/uc2-inputs/storage-image-01/before-image/.tmp_vmlinux1",
+        "bytes": 117109696,
+        "allocated": 112025600
+      },
+      {
+        "path": "/workspaces/uc2-inputs/storage-image-01/before-image/vmlinux.unstripped",
+        "bytes": 123199888,
+        "allocated": 123211776
+      },
+      {
+        "path": "/workspaces/uc2-inputs/storage-image-01/after-image/.tmp_vmlinux1",
+        "bytes": 117109696,
+        "allocated": 112025600
+      },
+      {
+        "path": "/workspaces/uc2-inputs/storage-image-01/after-image/vmlinux.unstripped",
+        "bytes": 123199888,
+        "allocated": 123203584
+      }
+    ],
+    "completed_original_source_diagnostic": [
+      {
+        "path": "/var/tmp/uc2-w-source/original.ll",
+        "bytes": 45061997,
+        "allocated": 45068288
+      },
+      {
+        "path": "/var/tmp/uc2-w-source/original.bc",
+        "bytes": 8720620,
+        "allocated": 8728576
+      }
+    ]
+  },
+  "counts": {
+    "postfix_verified": [
+      1,
+      1
+    ],
+    "postfix_verified_and_effects": [
+      1,
+      1
+    ],
+    "class_verified": [
+      14,
+      14
+    ],
+    "class_newly_verified": 0,
+    "class_lost_verified": 0,
+    "defect_attributed_pre_fix_refusals": [
+      0,
+      0
+    ],
+    "field_authority_diagnostics": [
+      157,
+      6
+    ]
+  },
+  "effects": {
+    "fix": {
+      "affected_new_effects": 0,
+      "affected_old_effects": 1,
+      "allowed": true,
+      "changed_or_dependent_new": 0,
+      "changed_or_dependent_old": 1,
+      "checkable": true,
+      "checked_write_ranges": 0,
+      "differences": [],
+      "extension_used": false,
+      "reason": "differential_effects_within_contract",
+      "unaffected_new_effects": 1,
+      "unaffected_old_effects": 1
+    },
+    "regression": {
+      "affected_new_effects": 1,
+      "affected_old_effects": 0,
+      "allowed": false,
+      "changed_or_dependent_new": 1,
+      "changed_or_dependent_old": 0,
+      "checkable": true,
+      "checked_write_ranges": 0,
+      "differences": [
+        {
+          "instruction": 3,
+          "reason": "affected_effect_not_covered",
+          "side": "candidate"
+        }
+      ],
+      "extension_used": false,
+      "reason": "affected_effects_differ",
+      "unaffected_new_effects": 1,
+      "unaffected_old_effects": 1
+    }
+  },
+  "workspace_interruption": {
+    "experiments_completed_before_interruption": true,
+    "kubernetes_pod": "coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-x652d",
+    "recovery": "existing Kubernetes exec into same Workspace/PVC; no agent or pod restart performed",
+    "normal_coder_ssh": "agent is shutting down; not treated as experiment rejection"
+  },
+  "inputs_observation": "Whole-UC2 observation 14,688,186,368 allocated bytes plus entire final W directory 107,450,368 bytes gives conservative upper bound14,795,636,736 bytes; no other own inputs grew after observation, below20GB",
+  "independent_review": "Raw canonical load sets, original sidecar/file equality, all CSVs, pair DE, upstream refusals and +8/-5 adapter diff independently reproduced; no blockers"
+}

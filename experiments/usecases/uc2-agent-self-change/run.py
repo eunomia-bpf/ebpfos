@@ -15,6 +15,8 @@ work=inputs/args.run;work.mkdir(parents=True)
 context=args.image_inputs or aot
 image_types=context/('native.vmlinux'if args.image_inputs else'component-aot-fixed.vmlinux')
 image_kernel=context/('native.bzImage'if args.image_inputs else'component-aot-fixed.bzImage')
+exporter=context/'image_export'
+image_exporter=exporter if exporter.is_file() else aot/'build/image_export'
 (out/'workload.c.gz').write_bytes(gzip.compress(Path(__file__).with_name('proposal.c').read_bytes()))
 (out/'driver.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
 commands=[];cases={};buffer=b''
@@ -141,8 +143,7 @@ if args.real_fixes:
         by_module={int(r['id'].split('_')[0]):r for r in compilation}
         compiled=work/'compiled'
     by_module={int(r['id'].split('_')[0]):r for r in compilation}
-    exporter=context/'image_export'
-    files={'image-export':exporter if exporter.is_file() else aot/'build/image_export'};launch='';loaded=[]
+    files={'image-export':image_exporter};launch='';loaded=[]
     for row in members:
         if 'module' not in row:continue
         r=by_module[row['module']];row.update(stage=r['stage'],compiler_error=r['error'])
@@ -204,11 +205,13 @@ if args.real_fixes:
     sys.exit(0)
 
 if args.negative_only:
-    files={'image-export':aot/'build/image_export'}
+    from tests.toolchain import libbpf
+    helper_headers=str(libbpf().parent)
+    files={'image-export':image_exporter}
     launch=''
     for unit,names in [('verifier_uninit',['read_uninitialized_register','read_invalid_register','t_init_r0_before_exit']),('verifier_basic_stack',['stack_out_of_bounds'])]:
         obj=inputs/(unit+'.o')
-        run('upstream-'+unit,['clang-18','-target','bpf','-O2','-g','-D__TARGET_ARCH_x86',*[arg for inc in ['kernel/tools/testing/selftests/bpf','kernel/tools/lib','kernel/tools/include','kernel/tools/include/uapi','/usr/include/x86_64-linux-gnu'] for arg in ['-I',ROOT/inc if not inc.startswith('/') else inc]],'-c',ROOT/('kernel/tools/testing/selftests/bpf/progs/'+unit+'.c'),'-o',obj])
+        run('upstream-'+unit,['clang-18','-target','bpf','-O2','-g','-D__TARGET_ARCH_x86',*[arg for inc in ['kernel/tools/testing/selftests/bpf','kernel/tools/lib','kernel/tools/include','kernel/tools/include/uapi',helper_headers,'/usr/include/x86_64-linux-gnu'] for arg in ['-I',ROOT/inc if not inc.startswith('/') else inc]],'-c',ROOT/('kernel/tools/testing/selftests/bpf/progs/'+unit+'.c'),'-o',obj])
         for name in names:
             package=work/name
             prepare([dict(object=str(obj),program=name,target='__x64_sys_getuid',tier='verified')],package)
@@ -220,7 +223,7 @@ if args.negative_only:
     sys.exit(0)
 
 run('workload',['clang-18','-O2','-static','-Wall','-Wextra','-Werror','-I'+str(ROOT),'-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),Path(__file__).with_name('proposal.c'),ROOT/'runtime/link/kernel_rule.c',ROOT/'runtime/link/cgroup_rule.c',Path('/workspaces/IMAGE-inputs/compiler-20261031-lazy/libbpf.a'),'-lelf','-lz','-lzstd','-o',inputs/'proposal'])
-files={'proposal':inputs/'proposal','model.c':Path(__file__).with_name('model.c'),'image-link':aot/'image-link','image-export':aot/'build/image_export'}
+files={'proposal':inputs/'proposal','model.c':Path(__file__).with_name('model.c'),'image-link':aot/'image-link','image-export':image_exporter}
 launch='''exec 2>/output/controller.stderr
 set -e
 /bin/busybox ln -s busybox /bin/sh

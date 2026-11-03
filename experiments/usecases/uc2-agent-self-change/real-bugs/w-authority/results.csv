@@ -1,0 +1,5 @@
+cohort,phase,denominator,verified,verified_and_effects,newly_verified,lost_verified,defect_attributed_pre_fix_refusals
+postfix_pairs,before,103,1,1,,,0
+postfix_pairs,after,103,1,1,0,0,0
+native_call_contract,before,4887,14,,,,
+native_call_contract,after,4887,14,,0,0,

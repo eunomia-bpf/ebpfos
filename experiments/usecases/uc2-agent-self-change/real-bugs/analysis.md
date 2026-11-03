@@ -351,3 +351,7 @@ preparation/storage binder is the owning module; building another importer or
 relaxing pointer checks would duplicate or bypass its obligations. No further
 full replay is started without a repair of an actual remaining barrier and an
 expected admission gain.
+
+## Original write authority: complete class replay
+
+[W whole-class replay](w-authority/analysis.md) records the matched original-table ablation and the common-exporter repair: post-fix verifier + DE 1→1/103; complete native-call-class roots 14→14/4,887, newly verified 0 and lost 0. No defect-attributed pre-fix verifier catch or whole-image share gain is established.
