@@ -1059,3 +1059,34 @@ private /var/tmp/tree-review073 output is removed after jobs finish and active
 path checks pass; TEST's virtualenv and every other lane's scratch stay intact.
 Per the coordinator's new cadence, this commit lands only REVIEW-073 and ends
 the turn. Other approved rows remain for subsequent turns.
+
+BACKLOG-007 puts Linux's export-record section identity in the existing
+sections/native_sections.h interface as isExportRecordSection. The assembler
+streamer and both native-version ELF checks call it. All three predicates still
+mean exact .export_symbol equality; null-section behavior, SHF_ALLOC, section
+size/isText and initcall/static-call/tracepoint exceptions remain unchanged.
+All three paths were clean before editing. The shared header's recent REORG
+commit has no pending draft; the coordinator explicitly assigned this row to
+TREE, and no LIVE-owned path is changed. Two required includes and the shared
+predicate add six net production lines, with no new runtime path or test node.
+
+Existing idioms/test_percpu_local_effects.cpp passes558 checks before and after
+the change, including 32/64-bit export-record forms17–20, real data references
+and push/pop section boundaries. The actual native-version tool builds through
+its maintained component-link build-native-version command. The same existing
+checker, with its actual dynamic-library dependencies, runs successfully through
+tools.kvm_guest.guest on retained /workspaces/ptview-inputs/bzImage and reports
+GS_LOCAL_CHECKS558. This is execution of the compiler/MC control in KVM, not
+execution of an extracted Linux version, native-version runtime proof or a
+whole-image workload result. No registered KVM case directly invokes the
+extractor; the build and source-equivalence checks are reported separately.
+Independent review of the exact frozen three-file diff passes with no blockers.
+
+Available memory is checked via free -g immediately before the guest and must
+meet the operator's12GiB requirement. Raw outputs, exact guest files/launch and
+frozen patch remain under results/tree-triage-20261103/backlog007. After every
+job completes and no active path users remain, only this row's private
+/var/tmp/tree-backlog007 directory is deleted; cleanup.json records its size.
+No other lane's scratch is removed. This row adds zero registered tests; the
+preceding REVIEW-073 collection remains290. Per coordinator cadence, this
+commit lands only BACKLOG-007 and ends the turn.

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_object.h"
+#include "../sections/native_sections.h"
 #include "llvm/MC/MCObjectFileInfo.h"
 #include "llvm/MC/MCSectionELF.h"
 #include "llvm/MC/MCParser/MCAsmParser.h"
@@ -50,7 +51,7 @@ inline ModuleSymbols readModuleSymbols(StringRef text) {
       // Linux consumes export records while linking/loading; their addresses
       // register symbols, rather than dispatching calls from this component.
       auto *section=dyn_cast_or_null<MCSectionELF>(getCurrentSectionOnly());
-      if (!section || section->getName()!=".export_symbol") visitUsedExpr(*value);
+      if (!section || !ebpfos::isExportRecordSection(section->getName())) visitUsedExpr(*value);
     }
     void emitInstruction(const MCInst &instruction,const MCSubtargetInfo &) override {
       for(const auto &operand:instruction)if(operand.isExpr())visitUsedExpr(*operand.getExpr());

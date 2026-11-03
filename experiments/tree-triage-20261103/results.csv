@@ -98,3 +98,4 @@ finaltestbudget,pytestcollectonly+allconfiguredlitsuffixes,232host+57lit=289<=30
 finalsharedtree,perpathmtime+history refreshed;observationwindow,141foreignexpandedentries;31changednew;21priornolonger;0knownold;5ADunknownmtimepreserved,results/tree-triage-20261103/final-tree/snapshot.json
 finishedoutputcleanup,ownedpaths/noactiveprocess;records5b333alreadyremote,1351823118bytesreclaimed;rawconfigs/KVM/proofs/reusedinputsretained,results/tree-triage-20261103/cleanup-current.json
 REVIEW-073,restored23mode host/kernel-header compatibility control andoneexplicitlitregistration,PASS23modes;232host+58lit=290<=300;scratch3864831Bremoved;noKVMrun,results/tree-triage-20261103/review073
+BACKLOG-007,existing558MC/compilercontrols before/after+maintainednativeversionbuild+sameexistingcheckerinrealKVM,PASS558hostand558guest;productionnet+6lines;registeredtestdelta0;private5705318bytesremoved,results/tree-triage-20261103/backlog007

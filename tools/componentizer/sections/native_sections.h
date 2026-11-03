@@ -12,6 +12,10 @@ namespace ebpfos {
 inline constexpr const char *NativeSection = "ebpfos.native.section";
 inline constexpr const char *DerivedNativeSection = "ebpfos.native.section.derived";
 
+inline bool isExportRecordSection(llvm::StringRef section) {
+  return section == ".export_symbol";
+}
+
 // The BPF load section describes a program type, not the native lifetime.
 // Attributes survive cloning and physical ABI changes independently of it.
 inline void rememberNativeSections(llvm::Module &module) {

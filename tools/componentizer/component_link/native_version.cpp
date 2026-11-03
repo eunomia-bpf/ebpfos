@@ -9,6 +9,7 @@
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
 #include "../native_set/native_data.h"
+#include "../sections/native_sections.h"
 #include "../native_set/native_public_data.h"
 #include "../native_set/object_formals.h"
 #include <llvm/Transforms/Utils/Cloning.h>
@@ -327,7 +328,7 @@ int main(int argc,char **argv) {
      if(valid){initcallSections.insert(section.getIndex());++initcallRecords;}
     }
     if((elf.getFlags()&ELF::SHF_ALLOC)&&section.getSize()&&
-       (*name!=".export_symbol"||section.isText())&&!initcallSections.count(section.getIndex())&&!staticCallText.count(section.getIndex())&&!tracepointSections.count(section.getIndex()))
+       (!ebpfos::isExportRecordSection(*name)||section.isText())&&!initcallSections.count(section.getIndex())&&!staticCallText.count(section.getIndex())&&!tracepointSections.count(section.getIndex()))
      return fail("module assembly needs retained code/storage: "+*name);
    }
    for(auto symbol:assembled->getBinary()->symbols()){
@@ -336,7 +337,7 @@ int main(int argc,char **argv) {
     auto section=symbol.getSection();if(!section)return fail(toString(section.takeError()));
     if(*section==assembled->getBinary()->section_end())return fail("module assembly defines an unbound alias");
     auto name=(*section)->getName();if(!name)return fail(toString(name.takeError()));
-    if(*name!=".export_symbol"){
+    if(!ebpfos::isExportRecordSection(*name)){
      bool staticCall=staticCallText.count((*section)->getIndex());
      if(!initcallSections.count((*section)->getIndex())&&!staticCall&&!tracepointSections.count((*section)->getIndex()))return fail("module assembly defines a non-export symbol");
      auto symbolName=symbol.getName();if(!symbolName)return fail(toString(symbolName.takeError()));
