@@ -99,8 +99,9 @@ def test_unused_argument_attachments(request,unused_objects):
 
 
 @pytest.mark.guest
-def test_native_opaque_arguments(request,tmp_path):
-    """An opaque C address grants no byte extent, even after a NULL check."""
+@pytest.mark.parametrize('kind',['opaque','callable'])
+def test_native_opaque_arguments(request,tmp_path,kind):
+    """Native pointer contracts preserve address and callable type without data access."""
     from tests.toolchain import build
     from tools.aot.frames import frames
     codegen=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
@@ -117,7 +118,47 @@ def test_native_opaque_arguments(request,tmp_path):
     source=tmp_path/'opaque.c'
     source.write_text('''struct file;
 volatile unsigned long observed;
-#if CASE == 3
+#if CASE >= 4
+struct klist;struct klist_node;
+typedef void (*action)(struct klist_node *);
+#if CASE >= 10
+__attribute__((noinline)) void accept_cb(unsigned long a,unsigned long b,unsigned long c,
+ unsigned long d,unsigned long e,unsigned long f,action cb) { observed=a+b+c+d+e+f+(cb!=0); }
+#elif CASE == 6
+__attribute__((noinline)) void accept_cb(int (*cb)(int)) { observed=cb!=0; }
+#else
+__attribute__((noinline)) void accept_cb(action cb
+#if CASE == 7
+ __attribute__((btf_decl_tag("arg:nonnull")))
+#endif
+) {
+#if CASE == 8
+ if(cb) observed=*(volatile unsigned char *)cb;
+#else
+ observed=cb!=0;
+#endif
+}
+#endif
+void klist_init(struct klist *k,action get,action put) {
+#if CASE >= 10
+ if(k) accept_cb(1,2,3,4,5,6,
+#if CASE == 11
+ (action)k
+#else
+ get
+#endif
+ );
+#elif CASE == 5
+ if(k) accept_cb((action)k);
+#elif CASE == 6
+ accept_cb((int (*)(int))get);
+#elif CASE == 9
+ accept_cb(0);
+#else
+ accept_cb(get);
+#endif
+}
+#elif CASE == 3
 void fput(struct file *p) { observed = p != 0; }
 #else
 void bpf_map_area_free(void *p) {
@@ -132,11 +173,12 @@ void bpf_map_area_free(void *p) {
 #endif
 ''')
     files={'exporter':exporter};launch=''
-    for case in range(4):
+    cases=list(range(4)if kind=='opaque'else range(4,12))
+    for case in cases:
         bc=tmp_path/f'opaque-{case}.bc';load=tmp_path/f'load-{case}.bc';obj=tmp_path/f'opaque-{case}.o'
         subprocess.run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',
                         '-emit-llvm','-c',source,'-o',bc],check=True)
-        name='fput'if case==3 else'bpf_map_area_free'
+        name='klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
         subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],check=True)
         subprocess.run([codegen,'-mtriple=bpf','-mcpu=v4','-filetype=obj','-stack-size-section',load,'-o',obj],check=True)
         frame=tmp_path/f'opaque-{case}.frames'
@@ -152,16 +194,21 @@ void bpf_map_area_free(void *p) {
     for arm,kernel in arms.items():
         guest(tmp_path/arm,output,kernel,files,
               launch,
-              'native-opaque-'+arm,memory_mib=2048,timeout_seconds=180,retire_staging=True)
-        raw=output/('native-opaque-'+arm)
+              'native-'+kind+'-'+arm,memory_mib=2048,timeout_seconds=180,retire_staging=True)
+        raw=output/('native-'+kind+'-'+arm)
         def read(name):return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
         rows=[]
-        for case in range(4):
+        for case in cases:
             assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')
             rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
-        assert len(rows)==4,rows
-        assert [r['tier']for r in rows]==(['verified','trusted','trusted','verified']if arm=='candidate'else['trusted']*4),rows
+        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False])
+        assert len(rows)==len(cases),rows
+        assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm=='candidate'else['trusted']*len(cases)),rows
         assert all(r['load_error']=='0'for r in rows),rows
         if arm=='candidate':
             assert all('size cannot be determined'not in r['rejection']for r in rows)
-            assert all('invalid access to memory' in rows[i]['rejection']for i in [1,2]),rows
+            if kind=='opaque':
+                assert all('invalid access to memory' in rows[i]['rejection']for i in [1,2]),rows
+            else:
+                assert all('matching typed native callback'in rows[i]['rejection']for i in [1,2,3,7]),rows
+                assert 'invalid mem access'in rows[4]['rejection'],rows

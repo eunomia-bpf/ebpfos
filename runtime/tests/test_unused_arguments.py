@@ -11,6 +11,7 @@ def test_unused_argument_predicate(tmp_path):
     helper+=definition((ROOT/'kernel/include/linux/filter.h').read_text(),'static inline u32 bpf_arg_regno(')
     helper+=definition(text,'static bool btf_global_pointer_arg_unused(')
     helper+=definition(text,'static bool btf_native_opaque_arg(')
+    helper+=definition(text,'static bool btf_native_func_arg(')
     (tmp_path/'unused_functions.h').write_text(helper)
     library=libbpf();executable=tmp_path/'unused'
     include=kernel_headers(tmp_path/'include', 'linux/bpf_native_abi.h')

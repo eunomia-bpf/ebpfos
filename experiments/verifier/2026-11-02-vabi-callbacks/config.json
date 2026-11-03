@@ -1,0 +1,88 @@
+{
+  "observed_utc": "2026-11-03T03:43:08.053685+00:00",
+  "reference": "passing Native49/AOT51: 2042/21236 verified definitions; reference not remeasured",
+  "selection": "all canonical roots with class == btf_prototype and cause containing reference type('FUNC_PROTO ') size",
+  "selection_size": 212,
+  "canonical_rows": "/workspaces/verify-inputs/passing-recorded/classified.json.gz",
+  "selection_snapshot": "/workspaces/vabi-inputs/callbacks/all-passing-rows.json",
+  "source_IR": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "source_compiler": "/workspaces/VERIFIER-inputs/rung1-current/compiler",
+  "source_type_image": "/workspaces/vabi-inputs/before.vmlinux",
+  "native_object": "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+  "kernel_fix_commit": "411bfe1cf0b151506fdd7e27148220b4816f457d",
+  "baseline_btf_source": "/workspaces/vabi-inputs/callbacks/btf-before.c",
+  "baseline_verifier_source": "/workspaces/vabi-inputs/callbacks/verifier-before.c",
+  "before_image": "/workspaces/vabi-inputs/callbacks/before.bzImage",
+  "after_image": "/workspaces/vabi-inputs/callbacks/after.bzImage",
+  "prefix_plan": "/workspaces/vabi-inputs/callbacks/prepared/export/files.json",
+  "remaining_plan": "/workspaces/vabi-inputs/callbacks/remaining-prepared/export/files.json",
+  "constant_definitions": "/workspaces/vabi-inputs/callbacks/constants.bc",
+  "constant_providers": "/workspaces/vabi-inputs/callbacks/providers.json",
+  "export_driver": "/workspaces/verify-inputs/exporter-original-verdict/image_export",
+  "raw": "results/vabi-callbacks-2026-11-02",
+  "owned_inputs": "/workspaces/vabi-inputs/callbacks",
+  "jobs": 2,
+  "guest_memory_mib": 2048,
+  "whole_image_measurement_run": false,
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 209,
+        "pipeline_bug": 3
+      },
+      "classes": {
+        "btf_prototype": 209,
+        "pipeline_failure": 3
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 202,
+        "pipeline_bug": 3,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 56,
+        "native_call_contract": 121,
+        "loop_bound": 1,
+        "btf_metadata": 11,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 4,
+        "pipeline_failure": 3,
+        "verified": 7,
+        "register_initialization": 1,
+        "no_diagnostic": 2,
+        "program_context": 1,
+        "no_diagnostic_store": 1
+      }
+    }
+  },
+  "matched_root_verdicts": 209,
+  "new_verified_roots": [
+    "devres_node_init",
+    "dl_server_init",
+    "klist_init",
+    "pci_set_host_bridge_release",
+    "ring_buffer_set_clock",
+    "tasklet_init",
+    "tasklet_setup"
+  ],
+  "pipeline_failures": [
+    "acpi_ev_install_space_handler",
+    "acpi_install_notify_handler",
+    "acpi_ns_attach_data"
+  ],
+  "validation": {
+    "host": "unit.log: 6 passed",
+    "paired_callback_KVM": "controls-live-prefix.log: 1 passed; 16 loads, 8 per arm",
+    "opaque_KVM_regression": "opaque-regression.log: 1 passed; 4 candidate loads"
+  },
+  "notes": [
+    "Both kernels consume the same objects, frames, pools and auto load plan.",
+    "Fresh driver original verdict owns the tier; detailed rejection retry only supplies diagnostics.",
+    "Three binding errors precede verification; they remain pipeline failures, not trusted/native verdicts.",
+    "Recovery plans resume every not-yet-attempted root after a driver-aborting binding error; no root is removed from the fixed selection.",
+    "A helper or alias does not add a canonical root count."
+  ]
+}
