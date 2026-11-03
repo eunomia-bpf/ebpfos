@@ -24,7 +24,7 @@ references are updated. Foreign document hunks remain uncommitted.
 |---|---|
 | Finished experiment directories archived | 151 |
 | Input cleanup | Symlink/input checks still running; nothing deleted yet. |
-| Code-directory moves | None. |
+| Code-directory moves | None; [proposals only](code-moves.md). |
 | Code map | 9,186 bytes; old per-file map preserved in `docs/history/code-map-2026-11-03.md`. |
 | Lessons | 5,911-byte entry index; original entries preserved in seven topic catalogs under `docs/lessons/`. |
 | Finished one-off document | Cleanup proposal moved to `docs/history/`. |
@@ -68,6 +68,9 @@ collection receipts remain distinct from post-recovery checks.
 
 - Documentation step: collection passed; 2,483/2,773 collected, 290 deselected, exit 0.
   The original lesson text was split without dropping content; code-map history preserves its old contents with relative links rebased. Moved-document git status was checked.
+
+- Proposal collection passed before OOM; the recovery retry also passed: 2,483/2,773 collected, 290 deselected.
+- Initial post-recovery collection exited 3 on a missing Clang AST header. Restoring the matching `libclang-18-dev` 1:18.1.3-1ubuntu1 dependency repaired collection. Failed and passing receipts are separate in [validation.csv](validation.csv).
 
 ## Limits
 

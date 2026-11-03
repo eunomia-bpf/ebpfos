@@ -44,5 +44,5 @@ written under `results/`.
 | `experiments/archive/` | Finished reports grouped by family, with their analysis and CSVs. |
 | `docs/` | Current documentation and the [module map](docs/code-map.md). |
 | `docs/lessons/`, `docs/history/` | Indexed lessons and finished historical records. |
-| `docs/paper/` | Current paper, maintained by the PAPER lane. |
+| `docs/paper/` | Paper lane documents and archives. |
 | `results/` | Untracked raw execution output; reusable external inputs keep their configured `/workspaces` paths. |
