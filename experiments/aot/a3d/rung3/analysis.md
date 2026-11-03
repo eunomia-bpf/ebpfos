@@ -389,3 +389,43 @@ receipt is restored. The export itself was not interrupted.
 Original canonical A stays pass; refreshed A is incomplete with observed
 pipeline failures; B stays failed AOT47. Rung4/5 is not started before B
 passes. No artifact is retired in this followup; reclaimed bytes are0.
+The Native48 whole refresh is stopped for a confirmed binding failure at
+16:17:30UTC. Its A receipt exits1 after2266.461065s; the owned census
+and descendants are stopped, with commands and reason preserved in
+A-current-jit-stop-for-binding-repair.json. This is not a transport
+retry and no failed program is silently retained natively.
+
+The repair uses the frozen aotinit source and Native36's original
+frontend/LTO plugins and flags, retaining private symbol identities.
+Only the already published2145f9d7f singleton function-address/direct-call
+fixup block is applied to a generated compiler input, adapted to the
+frozen baseline without the later native-entry API. Clang's file mapping
+reads this input at the original source path; the retained source itself
+is unchanged. Normal Kbuild and the existing AOT native-capture linker
+run in the same build/kbuild directory. No source clone, product wrapper,
+new call implementation or ordinary-call-path check is introduced.
+The initial generated command has a newline syntax error before Kbuild;
+its receipt is retained, and the corrected command is syntax-checked.
+The actual build exits0 in779.100761s, yielding guest Native49.
+The actual configuration equals Native36 byte for byte, and the observed
+missing private externs are present in its native symbol table.
+
+Real KVM exports the unchanged recursive object and the original
+trace_raw_output_mm_migrate_pages private-string object successfully
+in16.585236s. Both load through the existing trusted tier. The recursive
+call is PLT32 __irq_domain_activate_irq-4; the private-string object now
+exports without a loader pipeline failure. matched-current/qualification.json
+retains the actual guest version, verdict and relocation. This is focused
+load/export evidence, not body execution or full rung acceptance.
+
+Fresh complete canonical A owner2013850 starts16:37:36UTC with18GiB
+available. Source/preparation/binding commands are unchanged and reused;
+the final export gets fresh verification-kvm-matched-jit and
+full-export-matched-jit directories. Original passing A and failed
+Native48/AOT46/AOT47 receipts remain. Full A then B are still required.
+
+After active-reader/current-config checks, superseded Native48 native.o
+and native.vmlinux captures are retired. Native48's actual guest image
+and all cited raw receipts remain. The matched engine and original
+Native36 oracle remain. This followup reclaims434663424 allocated bytes;
+superseded-native48-captures-retirement.json records the exact paths.

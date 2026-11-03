@@ -1472,3 +1472,11 @@ singleton-call JIT repair2145f9d7f must be present in the actual export
 guest. Rebuilding its native engine and exporting the unchanged program
 produces the correct self PLT32 -4; the complete export must then be
 refreshed before another B verdict. [Rung3 evidence](../../experiments/aot/a3d/rung3/analysis.md).
+
+The rung3 Native48 refresh also demonstrates why private bindings matter:
+retained Native36 string externs disappear in the newer kernel, so its
+successful focused recursive export cannot qualify the full cohort.
+Rebuilding the frozen source with its original plugins and only the
+published singleton JIT repair retains those symbols. The unchanged
+recursive and private-string objects then export in real KVM; full A/B
+remain separate. See the same rung3 report and matched-current receipts.

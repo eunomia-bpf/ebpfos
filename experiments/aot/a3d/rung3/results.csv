@@ -48,3 +48,8 @@ Native48 export-engine build,pass: exit0 942.537004s; existing build directory a
 Retained Native36 singleton recursion with Native48 JIT,pass: export0 56.420000s; self call PLT32 __irq_domain_activate_irq -4,results/rung3-filesystems/full-source/recursive-current/self-call-relocations.json
 Current-JIT full canonical A refresh,pending: sole owner1877325 starts15:39:45 with21GiB available; original A receipts retained,results/rung3-filesystems/full-source/A-current-jit-owner.json
 Current-JIT full export followup 2026-11-03 16:10 UTC,pending after full1800s; real source-extern pipeline failures observed; original A pass retained and B remains failed AOT47,results/rung3-filesystems/full-source/A-current-jit-progress.json
+Current-kernel refresh stopped for binding repair,A1 2266.461065s; real private source extern failures; owned descendants stopped,results/rung3-filesystems/full-source/A-current-jit-stop-for-binding-repair.json
+Matched frozen-source export-engine build,pass: exit0 779.100761s; Native49; exact frozen config and observed private externs retained,results/rung3-filesystems/full-source/export-kernel-matched-status.json
+Matched-engine unchanged recursion and private-string KVM export,pass: exit0 16.585236s; trusted exports and recursive self PLT32 -4,results/rung3-filesystems/full-source/matched-current/qualification.json
+Matched-engine complete canonical A launch,pending: owner2013850 starts16:37:36 with18GiB available; original A retained,results/rung3-filesystems/full-source/A-matched-jit-owner.json
+Superseded Native48 capture retirement,pass:434663424 allocated bytes reclaimed; actual guest image/results/frozen inputs retained,results/rung3-filesystems/full-source/superseded-native48-captures-retirement.json
