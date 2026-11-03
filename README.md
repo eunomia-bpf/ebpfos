@@ -20,7 +20,7 @@ As of 2026-11-03, the configuration ladder has these results:
 |---|---|---|
 | Minimal | Pass | Pass: Native49/AOT51; BusyBox, virtio block and console |
 | Networking | Pass | Pass: Native42/AOT45; preceding workloads plus networking |
-| Filesystems | Pending; source compilation and full composition completed | Pending; binding/export/link and boot acceptance remain |
+| Filesystems | Pending; full composition complete and KVM export active | Pending; final export manifest, AOT link and boot acceptance remain |
 | Isolation, BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
 
 See the [minimal](experiments/aot/a3d/rung1/analysis.md) and
@@ -45,27 +45,32 @@ Use the matching Linux Workspace with the pinned `kernel/` submodule, LLVM/Clang
 and static BusyBox. The shared Workspace's prepared Python environment is
 `/workspaces/.agent-state/full-test/venv/bin/python`.
 
-Use the existing Make/pytest path and the rung recipes in
-[experiments/testclean/config.json](experiments/testclean/config.json).
-Check A runs the production source/preparation/load/export commands; check B
-runs the AOT builder and compares native/AOT workloads. In the shared checkout,
-coordinate with the owner in the rung table and reuse its configured inputs;
-do not start a second build against an active build directory.
+The default [source-to-A/B command](tools/aot/README.md) builds the encoder,
+matching native/source inputs, compiler and exporter, then prepares the full
+corpus, runs A in KVM and links B from the exact manifest A produced:
 
 ```sh
 export PYTHON=/workspaces/.agent-state/full-test/venv/bin/python
+"$PYTHON" -m tools.eval measure --rung 01-minimal \
+  --work /workspaces/repro-inputs --out experiments/measure/repro --raw results/repro-rung1
 make test
-PYTEST_ADDOPTS='-m function_check -k "rung_source_compiles_and_loads and 1"' \
-  make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
-PYTEST_ADDOPTS='-m function_check -k "rung_aot_boot_matches_native and 1"' \
-  make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
 ```
 
-The standing TEST lane owns `make test` and serializes it through the Makefile's
-existing lock. The operator's current priority pauses other smoke work until
-the rung checks complete. Change the rung number only after A and B pass for
-the preceding rung. See [testing.md](docs/testing.md#function-checks) for input
-preparation, selecting an existing case and interpreting skipped cases.
+This command uses the default source rebuild without `--config`; the retained
+[ladder recipe](experiments/measure/ladder/config.json) describes the same
+pipeline for existing cohorts. The command's availability does not imply that
+the ongoing fresh reproduction has passed. The results above belong to their
+reported image pairs.
+
+In the shared Workspace, MEASURE owns the rebuild/measurement command and TEST
+owns the serialized `make test` run. Existing reproduction and rung jobs are
+active: use the owner and work directory recorded in the live rung table,
+without launching another build into the same inputs. Follow
+[AGENTS.md](AGENTS.md) for the shared-node memory check before a large build.
+The [function-check documentation](docs/testing.md#function-checks) and
+[test configuration](experiments/testclean/config.json) select retained A/B
+checks through the same Make/pytest test path. Finish A and B for a rung before
+advancing to the next.
 Raw guest outputs and status receipts go under untracked `results/`.
 
 ## Repository layout
