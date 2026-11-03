@@ -13,11 +13,11 @@ Running the verifier and JIT at build time requires an environment that matches 
 \paragraph{What only booting finds.} Compilation and loading say little about whether the image works. Each rung's first boots exposed failures that no earlier stage could, and each became one generic repair:
 \begin{itemize}
 \setlength{\itemsep}{0pt}
-\item An image panicked on wrong direct-self-call relocation targets, and on rung 3 the same class reappeared for a singleton recursive call, which bound to a helper instead of itself (\S\ref{sec:eval-coverage}).
+\item An image panicked on wrong direct-self-call relocation targets, and on rung 3 the same class reappeared for a singleton recursive call, which bound to a helper instead of itself and faulted during device setup in \texttt{virtqueue\_add}.
 \item A startup GDT operand used the wrong frame base and failed before any console output.
 \item Lost callback identity faulted early on rung 2 in \texttt{queued\_spin\_lock\_slowpath}.
 \item A full retry exposed duplicate BTF line offsets, which the normal verifier refused only at whole-corpus load.
-\item A helper resolved to address zero once ELF extended section indices came into play.
+\item A helper resolved to address zero on rung 3, once ELF extended section indices came into play.
 \end{itemize}
 Each of these looked like a one-off and was a class. Our rule is that the repair must apply to all instances, with no function-specific fallback, and no repair may lower a tier. This is slow per failure and fast overall: rung 1 took many attempts, rung 2 took fewer, and the repairs carry forward.
 
