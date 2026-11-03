@@ -482,3 +482,30 @@ cohort, with raw guest output under `scoped-rung2-recorded/features`. The
 producer received stdin from `/dev/null`, preserving terminal status
 bookkeeping after QEMU exited. This supplies the real machine input for a
 future matching Source compile; that expansion remains deferred.
+
+
+## Loader recovered after the storage eviction
+
+The Workspace container was replaced by its existing lifecycle after a
+confirmed ephemeral-storage eviction. The old and replacement Pods used the
+same node and persistent volume. This is not an observed compiler, verifier
+or JIT rejection, and no LIVE restart or OOM cause is claimed. The original
+corrected census and pool preparation both left durable success receipts;
+pool preparation finished in 3,866.56 seconds, so it needed no replay. Its
+21,236 root records, 242 actual pool objects and source-origin metadata
+remain intact in the canonical `prepared-private` input.
+
+The node-local qualified loader was lost. The older durable loader survived,
+so the existing loader and companions were rebuilt from the preserved shared
+source and SDK without editing foreign source hunks. The same three existing
+KVM tier transaction checks pass in 24.08 seconds; a separate exporter item
+was skipped because no production exporter was supplied and is not claimed.
+The rebuilt qualified binary now occupies the existing durable
+`build/packed/image-link` path. The actual tested source drafts, compiler
+version, build, memory/counter records and guest receipts are under
+`results/live-scope/current-rungs/recovery-loader`. These checks qualify the
+loader, not a new kernel header/guard or a whole-image live count.
+
+The complete corrected transaction is next after recovery of its typed-holder
+catalog. It reuses the cleared `native2-live/image` directory and the existing
+full entry runner, preserving every root and actual publication role.
