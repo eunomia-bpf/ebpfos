@@ -1,0 +1,35 @@
+{
+  "phases": [
+    "full-01",
+    "c-context-01",
+    "packager-current-01",
+    "source-constants-01",
+    "compiler-current-01",
+    "production-before-03",
+    "production-constants-03"
+  ],
+  "denominator": 103,
+  "primary_repair_contrast": [
+    "production-before-03",
+    "production-constants-03"
+  ],
+  "prototype_contrast": [
+    "packager-current-01",
+    "source-constants-01"
+  ],
+  "raw": "results/uc2/real-bugs",
+  "image": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "native": "/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux",
+  "lowered_source": "/workspaces/uc2-inputs/real-bugs/c-context-01/compiled",
+  "packager": "/workspaces/AOTDEMO-inputs/census-unit",
+  "replay": "python3 experiments/usecases/uc2-agent-self-change/run.py --real-fixes --reuse-compiled real-bugs/c-context-01 [--source-constants] --run real-bugs/RUN",
+  "controls": "/workspaces/uc2-inputs/real-bugs/production-constant-controls/receipt.json",
+  "interrupted_not_counted": [
+    "production-before-01",
+    "production-before-02"
+  ],
+  "whole_image_measurement": false,
+  "whole_image_gain": "not measured; no benchmark admission gain from constant discovery",
+  "inputs_observation": "5.3GiB before pending discovery replay; 20GB bound",
+  "memory_correction": "A later replay launched after free showed11GiB. Only its own process tree was paused and resumed at14.1GiB; subsequent phases now wait for12GiB explicitly."
+}

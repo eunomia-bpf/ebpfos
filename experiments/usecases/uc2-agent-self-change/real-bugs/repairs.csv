@@ -1,0 +1,8 @@
+phase,pairs,postfix_verified,postfix_verified_and_effects,postfix_binding,postfix_verifier_refused,postfix_frontend_or_backend_stop,defect_attributed_pre_fix_verifier_refusal,selective_regression_effects_refusal
+full-01,103,1,0,17,84,1,0,0
+c-context-01,103,1,1,15,76,11,0,1
+packager-current-01,103,1,1,15,76,11,0,1
+source-constants-01,103,1,1,5,86,11,0,1
+compiler-current-01,103,1,1,5,86,11,0,1
+production-before-03,103,1,1,18,73,11,0,1
+production-constants-03,103,1,1,9,82,11,0,1

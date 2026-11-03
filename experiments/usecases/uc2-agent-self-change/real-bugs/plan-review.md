@@ -5,3 +5,10 @@ Fresh read-only reviewer uc2_bug_plan_review: proceed; no blocking scientific de
 Recovered source is 103 function pairs across 79 of 100 fixes: 22 forward-applied and 57 reverse-applied configured snapshots, not clean historical parent/fix trees. Retain 21 unavailable fixes. Of 79 preserved fixes, metadata marks 64 footprints complete and 15 incomplete. Keep either-side reachability, both-side reachability and complete multi-function-fix denominators separate. Nine fixes select holder roots absent from directly changed declarations; compile them normally and inspect compiled change engagement.
 
 Distinguish old-refused/new-admitted, both-refused, both-admitted and unreachable outcomes. Attribute a catch only when the actual diagnostic matches the patched defect; representation/binding/layout failures do not count as bug detection. An admitted root is not its whole fix/path. If optimization erases the defect or emitted bodies coincide, retain that limitation rather than declaring a miss. The reviewer independently confirmed preserved __sched_fork and ring-buffer C differences against their patches.
+
+
+## Admission-direction review, 2026-11-03
+
+Fresh read-only reviewer admit_plan_review accepts the path-repair study with corrections: run effects whenever the proposed post-fix passes, preserve reader and comparator, separate C-context from original IR, and do not label constant import the largest verifier class. Source-local providers must retain copy permissions and avoid cross-TU spelling collisions. Current compiler/validator adoption is integration evidence, not isolated repair or whole-image gain. All 103 rows remain in the denominator.
+
+The native-write follow-up rejects broadening withinPrivate stores to arbitrary withinInput struct stores: the native struct-argument boundary checks type/trust without the needed field/store-value/write-authority checks. Existing typed_memory_writers and scalar_object_writers are the appropriate mechanisms to expose real stores to the verifier. No such broadening was implemented.

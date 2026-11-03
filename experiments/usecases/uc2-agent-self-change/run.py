@@ -1,5 +1,5 @@
 """UC2 experiment adapter: guest proposals use the existing compiler and linker."""
-import argparse,csv,gzip,io,json,os,subprocess,sys,tarfile,time
+import argparse,csv,gzip,io,json,os,shutil,subprocess,sys,tarfile,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
@@ -7,9 +7,9 @@ from tools.kvm_guest import guest,write_serial_artifact
 from runtime.link.pipeline import emit
 from runtime.link.image import prepare
 from tools.aot.sections import read_entry_program
-from tools.componentizer.effects.contract import compare
+from tools.componentizer.effects.contract import compare,checker
 
-p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');p.add_argument('--real-fixes',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--preflight',action='store_true');p.add_argument('--run',required=True);p.add_argument('--negative-only',action='store_true');p.add_argument('--witness-only',action='store_true');p.add_argument('--real-fixes',action='store_true');p.add_argument('--source-c',action='store_true');p.add_argument('--compiler',type=Path);p.add_argument('--reuse-compiled');p.add_argument('--packager',type=Path);p.add_argument('--source-constants',action='store_true');args=p.parse_args()
 inputs=Path('/workspaces/uc2-inputs');aot=Path('/workspaces/AOTDEMO-inputs');out=ROOT/'results/uc2'/args.run;out.mkdir(parents=True)
 work=inputs/args.run;work.mkdir(parents=True)
 (out/'workload.c.gz').write_bytes(gzip.compress(Path(__file__).with_name('proposal.c').read_bytes()))
@@ -71,29 +71,72 @@ def serial(process,new):
         elif line.startswith('UC2_DONE ') or line=='UC2_COMPLETE':print(line,flush=True)
 
 if args.real_fixes:
+    from tools.kvm_guest import available_memory_gib
+    print(run('memory-before-replay',['free','-g']),flush=True)
+    while available_memory_gib()<12:
+        print('UC2 replay waiting for requested 12 GiB available',flush=True)
+        time.sleep(30)
     from tools.componentizer.whole_kernel.compile_source import compile_source
+    from runtime.native.native_build import compiler_command
+    from runtime.native.native_entries import source_type_command
     front=inputs/'real-fixes/source-pairs/frontend'
     pairs=json.loads((front/'pairs.json').read_text())['pairs']
-    sources=[];members=[];extracted=work/'extracted'
-    for ident,pair in enumerate(pairs):
-        for version in ['old','new']:
-            d=work/f'{ident:03d}-{version}';d.mkdir()
-            artifact=Path(pair[version]['ir']).relative_to('/workspaces/repository/results/u-global-declarations-20261024/frontend')
-            source=d/'source.bc';source.write_bytes(gzip.decompress((front/artifact).read_bytes()))
-            row=dict(pair=ident,commit=pair['commit'],function=pair['function'],version=version,directory=str(d),source=str(source),stage='pending')
-            try:
-                module=len(sources)
-                run(f'{ident}-{version}-extract',[Path('/workspaces/rung1-inputs/compiler-20261031-lazy/units'),'--input',source,'--out',extracted/str(module),'--native-pointer-results','--select-function='+pair['function']])
-                manifest=list(csv.DictReader((extracted/str(module)/'functions-0.tsv').open(),delimiter='\t'))
-                if not manifest:
-                    row.update(stage='source_root_unavailable',error='source extractor emitted no selected root')
-                else:
-                    sources.append(source);row['module']=module
-            except Exception as error:row.update(stage='extraction_failed',error=str(error))
-            members.append(row)
-            (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
-    compiler=Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
-    compilation=compile_source(sources,compiler,aot/'component-aot-fixed.vmlinux',work/'compiled',resume_extracted=extracted)
+    comparator=work/'effects-checker';shutil.copy2(checker(),comparator)
+    reader=work/'effects-reader';shutil.copy2(inputs/'effects-reader',reader)
+    (out/'effects-toolchain.json').write_text(json.dumps(dict(reader=str(reader),comparator=str(comparator)),indent=2)+'\n')
+    if args.reuse_compiled:
+        previous=inputs/args.reuse_compiled
+        members=json.loads((ROOT/'results/uc2'/args.reuse_compiled/'members.json').read_text())
+        for row in members:
+            for key in ['export_rc','stdout','stderr','effects','effects_fixed_proposal','effects_regression']:
+                row.pop(key,None)
+            row['directory']=str(work/f"{row['pair']:03d}-{row['version']}");Path(row['directory']).mkdir()
+        compiled=previous/'compiled';compilation=json.loads((compiled/'compilation.json').read_text())
+        if args.compiler:
+            sources=[row['source']for row in sorted((r for r in members if 'module'in r),key=lambda r:r['module'])]
+            compiled=work/'compiled'
+            compilation=compile_source(sources,args.compiler,aot/'component-aot-fixed.vmlinux',compiled,resume_extracted=previous/'extracted')
+    else:
+        sources=[];members=[];extracted=work/'extracted'
+        for ident,pair in enumerate(pairs):
+            for version in ['old','new']:
+                d=work/f'{ident:03d}-{version}';d.mkdir()
+                artifact=Path(pair[version]['ir']).relative_to('/workspaces/repository/results/u-global-declarations-20261024/frontend')
+                source=d/'source.bc';source.write_bytes(gzip.decompress((front/artifact).read_bytes()))
+                row=dict(pair=ident,commit=pair['commit'],function=pair['function'],version=version,directory=str(d),source=str(source),stage='pending')
+                try:
+                    if args.source_c:
+                        metadata=json.loads(gzip.decompress((front/pair['commit']/'frontend.json.gz').read_bytes()))
+                        declaration=next(f for f in metadata['functions']if f['function']==pair['function'])
+                        original=ROOT/'kernel'/declaration['path']
+                        c=d/'source.c';c.write_bytes(gzip.decompress((front/artifact.parent/(version+'-source.c.gz')).read_bytes()))
+                        recipe=aot/'build'/declaration['recipe'];row['recipe_kind']='matching_unit'
+                        if not recipe.exists():
+                            recipe=aot/'build/kernel/.sys.o.cmd';row['recipe_kind']='common_AOT_configuration'
+                        native=compiler_command(recipe)
+                        if row['recipe_kind']=='common_AOT_configuration':
+                            native=[a for a in native if not a.startswith(('-DKBUILD_','-D__KBUILD_'))]
+                            saved=json.loads(gzip.decompress((front/artifact.parent/(version+'-frontend-command.json.gz')).read_bytes()))['argv']
+                            native += [a for a in saved if a.startswith(('-DKBUILD_','-D__KBUILD_'))]
+                        overlay=d/'source-overlay.json'
+                        overlay.write_text(json.dumps({'version':0,'roots':[{'type':'file','name':str(original),'external-contents':str(c),'use-external-name':False}]}))
+                        command=[*native,'-ivfsoverlay',str(overlay),'-emit-llvm','-c',str(original),'-o',str(source)]
+                        command=source_type_command(command,[pair['function']],aot/'source-declarations.so',d/'declarations')
+                        run(f'{ident}-{version}-C-frontend',command,cwd=aot/'build')
+                    module=len(sources)
+                    run(f'{ident}-{version}-extract',[Path('/workspaces/rung1-inputs/compiler-20261031-lazy/units'),'--input',source,'--out',extracted/str(module),'--native-pointer-results','--select-function='+pair['function']])
+                    manifest=list(csv.DictReader((extracted/str(module)/'functions-0.tsv').open(),delimiter='\t'))
+                    if not manifest:
+                        row.update(stage='source_root_unavailable',error='source extractor emitted no selected root')
+                    else:
+                        sources.append(source);row['module']=module
+                except Exception as error:row.update(stage='C_frontend_or_extraction_failed'if args.source_c else'extraction_failed',error=str(error))
+                members.append(row)
+                (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
+        compiler=Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
+        compilation=compile_source(sources,compiler,aot/'component-aot-fixed.vmlinux',work/'compiled',resume_extracted=extracted)
+        by_module={int(r['id'].split('_')[0]):r for r in compilation}
+        compiled=work/'compiled'
     by_module={int(r['id'].split('_')[0]):r for r in compilation}
     files={'image-export':aot/'build/image_export'};launch='';loaded=[]
     for row in members:
@@ -102,9 +145,14 @@ if args.real_fixes:
         if r['stage']!='compiled':continue
         d=Path(row['directory']);name=row['function'];label=f"{row['pair']:03d}-{row['version']}"
         try:
-            run(label+'-entry',[aot/'census-unit',work/'compiled'/r['id']/'lowered.bc',name,d/'load.bc'])
-            emit(d,d/'load.bc',d/'version.o',codegen=str(aot/'bpf-codegen'))
-            prepare([dict(object=str(d/'version.o'),program=read_entry_program(d/'version.o'),target=name,tier='verified')],d/'package')
+            from tools.aot.census import prepare as prepare_census
+            census=d/'census';unit=census/r['id'];unit.mkdir(parents=True)
+            (unit/'lowered.bc').symlink_to(compiled/r['id']/'lowered.bc')
+            if args.source_constants:(unit/'source.bc').symlink_to(compiled/r['id']/'source.bc')
+            (census/'compilation.json').write_text(json.dumps([r]))
+            prepare_census(census,aot/'native.o',d/'prepared',args.packager or aot/'census-unit',aot/'bpf-codegen')
+            entries=json.loads((d/'prepared/entries.json').read_text())
+            prepare([{**entry,'tier':'verified'}for entry in entries],d/'package')
             row['stage']='packaged'
             for f in (d/'package').iterdir():
                 if f.is_file():files[label+'/'+f.name]=f
@@ -134,17 +182,17 @@ if args.real_fixes:
         print(row['pair'],row['version'],row['function'],'export rc',row['export_rc'],flush=True)
     (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
     for row in members:
-        if row.get('export_rc')!=0 or row['version']!='old':continue
+        if row.get('export_rc')!=0:continue
         d=Path(row['directory']);pair=pairs[row['pair']];models={}
         try:
             for version in ['old','new']:
                 partner=next(x for x in members if x['pair']==row['pair'] and x['version']==version)
                 output=d/(version+'-effects.json')
-                run(f"{row['pair']}-{version}-effects",[inputs/'effects-reader','--input',partner['source'],'--function',row['function'],'--shared-state','--differential','--output',output])
+                run(f"{row['pair']}-{version}-effects",[reader,'--input',partner['source'],'--function',row['function'],'--shared-state','--differential','--output',output])
                 models[version]=json.loads(output.read_text())
-            verdict=compare(models['new'],models['old'])
+            verdict=compare(models['new'],models['old'],binary=comparator)
             (d/'effects-comparison.json').write_text(json.dumps(verdict,indent=2)+'\n');row['effects']=verdict
-            row['effects_fixed_proposal']=compare(models['old'],models['new'])
+            row['effects_fixed_proposal']=compare(models['old'],models['new'],binary=comparator)
             (d/'effects-fixed-proposal.json').write_text(json.dumps(row['effects_fixed_proposal'],indent=2)+'\n')
         except Exception as error:row['effects']=dict(allowed=False,reason='effects_error',error=str(error))
         (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
