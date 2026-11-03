@@ -1,0 +1,3 @@
+time_utc,path,allocated_bytes_removed,reason
+2026-11-03T13:59:27.264906+00:00,/workspaces/uc2-inputs/real-bugs/compiler-production-before-01,431632384,superseded regenerable replay or mixed-plugin profile
+2026-11-03T13:59:27.264906+00:00,/workspaces/uc2-inputs/compiler-native-readers,74481664,superseded regenerable replay or mixed-plugin profile

@@ -189,3 +189,24 @@ Both matrices complete with 183 packaged versions, verified controls before/afte
 The repair clears seven fixed-code prechecks but establishes no whole-image verified-share gain. MEASURE retains whole-image measurement. A separate plan review rejects another prototype-only replay: existing image-BTF recovery and source-reader importing already work, while signatures cannot supply missing writer, memory, context or lifetime proofs. The next focused candidate reuses the already implemented decoded-CALL declaration restorer in the ordinary assembly path; it is not part of these results. The threat model remains bugs, not malicious authors.
 
 Owned inputs observed after this replay and the next SDK capture: 9,814,583,048 apparent bytes, below the 20 GB limit. No corpus job remains running.
+
+## Storage cleanup, 2026-11-03
+
+Question: which superseded UC2 outputs can be removed without invalidating an active replay?
+The cleanup inspected tracked and untracked scripts/configuration, retained input profiles,
+and process arguments, open files, working directories and mappings before deletion.
+No live reference or process use was found for the two removed directories.
+The original sources, current image, current compiler profiles, valid replay phases,
+negative controls and all raw verdict logs remain available.
+
+| Removed regenerable output | Allocated bytes removed |
+| --- | ---: |
+| `real-bugs/compiler-production-before-01` (superseded replay) | 431632384 |
+| `compiler-native-readers` (discarded mixed-plugin profile) | 74481664 |
+| Total | 506114048 |
+
+The small extract is `storage-cleanup.csv`; the raw receipt is
+`results/uc2/storage-cleanup-20261103.json`. These are filesystem allocation bytes,
+not the shared volume's before/after free-space delta. Other lanes changed the volume
+concurrently. No admission result changed. Rebuilding either deleted directory requires
+rerunning its historical compilation/profile assembly; it is not a current replay input.
