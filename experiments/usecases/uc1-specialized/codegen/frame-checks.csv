@@ -7,3 +7,4 @@ file-stat,pass,native workload,ordinary syscall byte or identity checks,results/
 process-batch256,pass,native workload,output equals EBPFOS/1/2/3 repeated256 times,results/uc1-codegen/frame-land/workload-after/run/process.stdout.gz
 source-alignment-standard,pass,compiler contract,native minimum alignment 16,/workspaces/uc1-inputs/codegen/alignment-contract/standard.o
 source-alignment-kernel,pass,compiler contract,native minimum alignment 8,/workspaces/uc1-inputs/codegen/alignment-contract/kernel.o
+copy_mm-package-alignment,pass,compiler contract,unmodified Linux body retains native minimum alignment8 through actual AOT packaging,/var/tmp/uc1-codegen/alignment-package-check/result.json
