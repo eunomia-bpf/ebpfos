@@ -4,7 +4,7 @@ This is a proposal for review. No historical result, script, policy rule or arch
 
 The exception is the explicitly withdrawn execution-slot helper: its uncommitted source, callers and bytecode were removed on the operator's instruction. It was never committed. The later TESTLOCK instruction explicitly requests a shared lock for the full `make test` target; that lock is retained. Focused tests and KVM fixtures stay outside it. TESTLOCK does not reinstate build or guest slot limits.
 
-The review table is [experiments/cleanup/proposal.csv](../experiments/cleanup/proposal.csv). Each row identifies its path and scope, tracked bytes and files, purpose, citations found in committed documentation, proposed action, reason and the design or operator instruction used to assess it. A directory's size includes its retained analyses and cited files; it is not a proposed archive size. A source path may have several rows when different parts need different decisions.
+The review table is [experiments/cleanup/proposal.csv](../../experiments/cleanup/proposal.csv). Each row identifies its path and scope, tracked bytes and files, purpose, citations found in committed documentation, proposed action, reason and the design or operator instruction used to assess it. A directory's size includes its retained analyses and cited files; it is not a proposed archive size. A source path may have several rows when different parts need different decisions.
 
 ## Historical data
 

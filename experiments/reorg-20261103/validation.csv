@@ -1,0 +1,4 @@
+step,exit_code,collected,total,deselected,command
+baseline,0,2483,2772,289,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q
+archive,0,2483,2773,290,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q
+docs,0,2483,2773,290,/workspaces/.agent-state/full-test/venv/bin/python -m pytest --collect-only -q
