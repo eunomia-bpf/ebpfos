@@ -1388,3 +1388,7 @@ Recorded 2026-11-03. The cluster login switches to yusen356 after its 2026-11-04
 > 有没有多几个 lane, 现在的 lane 有没有意义? 论文起草、M2 及格线和核心用例。这些你自己去决定? 我说的先做, 现在还差啥? 方案是啥? 文件夹组织能不能也整理一下?
 
 Recorded 2026-11-03. The coordinator took the delegated decisions: the PAPER lane drafts docs/paper; M2's threshold is 30% of running definitions on rung 1, with 50% as the stretch; the core use cases are the operator's own two ("对每个 request / 每个文件和进程的组合定义特定的内核 function", "允许 agent 进程自己安全的修改自己的内核代码"), as M8 and M9. New lanes UC1, UC2, PAPER and REORG started; PERF paused until the final numbers.
+
+> 你得让这些都继续改进, 并行几个 assistant, 不要做 demo, 重点做关键内容? 你想想项目本本身是不是也要整理?
+
+Recorded 2026-11-03. Lanes moved from demos to general mechanisms: CODEGEN (AOT cost), ADMIT (admitting real fixes), LIVE (live replacement on the real images), with VERIFY, VPOINTER and VABI on the verified share. New project-organization lanes: TREE (clean tree, review backlog, dead code), TESTCUT (at most 300 unit tests), REPRO (one rebuild path), and REORG continues with the README and the plan.
