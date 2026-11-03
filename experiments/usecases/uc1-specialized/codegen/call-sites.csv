@@ -1,0 +1,9 @@
+arm,function,direct_static_call_sites,indirect_static_call_sites
+native,vfs_read,1,2
+native,vfs_write,5,2
+native,vfs_fstatat,5,0
+native,copy_process,62,0
+aot,vfs_read,1,2
+aot,vfs_write,5,2
+aot,vfs_fstatat,5,0
+aot,copy_process,61,0

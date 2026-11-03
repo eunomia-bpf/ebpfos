@@ -153,7 +153,7 @@
   "memory_mib": 2048,
   "timeout_seconds": 1800,
   "cycles": 5,
-  "product_config": "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+  "product_config": "/workspaces/uc1-inputs/codegen/native-proof/kernel.config",
   "same_bpf_inputs": true,
   "abi_controls_separate": true,
   "status": "planned; no product timing result yet",
