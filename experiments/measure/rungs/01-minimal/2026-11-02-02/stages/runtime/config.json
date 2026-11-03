@@ -1,0 +1,146 @@
+{
+  "staged": true,
+  "measurement_rung": "01-minimal",
+  "definitions": [
+    "/workspaces/nums-inputs/build/inventory/0/functions.tsv",
+    "/workspaces/nums-inputs/build/inventory/1/functions.tsv",
+    "/workspaces/nums-inputs/build/inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/nums-inputs/build/compiled",
+  "native_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+  "native_source_root": "/workspaces/repository/kernel",
+  "inventory_source_root": "repository/kernel",
+  "verification_records": [
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-000/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-001/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-002/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-003/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-004/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-005/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-006/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-007/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-008/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-009/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-010/objects/functions.csv"
+  ],
+  "input_scope": "Rung1 canonical Native49/AOT51, unchanged C ELF denominator excluding assembly and compiler aliases. Reuses the published reconstructed compilation census and completed v6 export/images, not a clean original compiler snapshot. This is the existing finite native/AOT entry-replacement control; only actual publication/restoration receipts can establish live replacement. No Source/image/mechanism rebuild. Earlier per-view attempt overlapped the19:17\u201323:57UTC maintenance pause and was unsuitable because canonical CONFIG_CGROUPS=n. Its raw receipts remain; it is not a whole-image live refusal or zero. Loader executable mode restored from retained source. Large rebuildable NUMS .bc/.o products were retired after terminal jobs; small census, logs, inventory and canonical inputs remain. First post-pause entry-control attempt stopped before loading: LINK component fixture had program hex_to_bin, while the existing current test selects __wk_load_test. The test-matching retained /workspaces/LIVEAOT-inputs/source/hex.o is now supplied as the replacement object; canonical boot images remain Native49/AOT51. It is a finite replacement-version control, not the complete canonical runtime cohort.",
+  "kernel_identity": "Native49 captured kernel2145f9d7f175faab45921609747a2d2a9bf5f246 with recorded shared drafts; AOT51 consumes complete v6 export. Not a clean source snapshot.",
+  "build_retention": "One NUMS build at /workspaces/nums-inputs/build. At2026-11-03T00:00UTC, after all own jobs ended and under the operator cleanup direction, removed only rebuildable compiled/prepared .bc/.o files (85105 files,14517222676 distinct-inode bytes). JSON/CSV/TSV/logs/inventory and small live-control inputs remain. Full-runtime BPF inputs must be regenerated before any future full-runtime replay. Canonical VERIFIER/rung2 inputs untouched. Receipt /workspaces/nums-inputs/receipts/retention-cleanup-20261102T2358Z.json.",
+  "source_receipts": "results/rung1-minimal.tar.gz: native49-frame-memory/; restored receipt copies under /workspaces/nums-inputs/receipts/rung1-minimal/native49-frame-memory/ Runtime recipe: results/link-rung1-native49-runtime.tar.gz, config.json. Reconstruction: /workspaces/nums-inputs/receipts/runtime-inputs; original ENOSPC binding receipt is retained in bindings-previous-000/. Full runtime failure remains in 2026-11-02/stages/runtime; this live follow-up does not repeat that unchanged failed load. Control inputs: /workspaces/nums-inputs/build/live-inputs, copied from LINK plus the canonical Native49/AOT51 image pair. Maintenance correction: coordinator at23:57UTC2026-11-02. Cleanup receipt /workspaces/nums-inputs/receipts/retention-cleanup-20261102T2358Z.json. Full runtime result at12:06UTC preceded the pause and remains separate; no full-runtime replay.",
+  "export_records": [
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-000/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-001/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-002/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-003/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-004/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-005/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-006/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-007/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-008/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-009/objects/functions.csv",
+    "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/full-export-line-info/batch-010/objects/functions.csv"
+  ],
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
+    ],
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "aot_image": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.bzImage",
+    "cycles": 1,
+    "mode": "aot",
+    "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+    "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux"
+  },
+  "preparation": "/workspaces/nums-inputs/build/prepared/preparation.csv",
+  "live": {
+    "command": [
+      "flock",
+      "--close",
+      "/workspaces/.agent-state/locks/make-test.lock",
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "pytest",
+      "--guest",
+      "--guest-results",
+      "{raw}",
+      "-q",
+      "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[native]",
+      "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]"
+    ],
+    "env": {
+      "EBPFOS_LIVEAOT_INPUTS": "/workspaces/nums-inputs/build/live-inputs"
+    },
+    "native_arm": "native",
+    "arms": {
+      "aot": "aot-entry"
+    },
+    "outputs": [
+      {
+        "file": "before.bin",
+        "offset": 16
+      },
+      {
+        "file": "before.txt",
+        "offset": 0
+      },
+      {
+        "file": "before-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "during.bin",
+        "offset": 16
+      },
+      {
+        "file": "during.txt",
+        "offset": 0
+      },
+      {
+        "file": "during-virtio.txt",
+        "offset": 0
+      },
+      {
+        "file": "after.bin",
+        "offset": 16
+      },
+      {
+        "file": "after.txt",
+        "offset": 0
+      },
+      {
+        "file": "after-virtio.txt",
+        "offset": 0
+      }
+    ]
+  },
+  "measurement_path": "runtime"
+}

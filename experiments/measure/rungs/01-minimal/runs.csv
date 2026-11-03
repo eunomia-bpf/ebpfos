@@ -4,3 +4,4 @@ run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable
 2026-10-30-03,passed,22743,,,,,,3.549752955324948,results/measure-native-stages-20261030/01-minimal
 build-stages,passed,22743,22743,,,,,2.613345704972744,/workspaces/repository/results/measure-staged-ladder-20261030/01-minimal-measurement
 2026-11-02,passed,21236,21236,21236,2042,,0,28928.838211803697,/workspaces/repository/results/measure-nums-rung1-native49
+2026-11-02-02,passed,21236,21236,21236,2042,,0,42.81408890429884,/workspaces/repository/results/measure-nums-rung1-native49-live
