@@ -93,7 +93,10 @@ def main():
         product = manifest.parent/helper['id']/'lowered.bc'
         text = run('llvm-dis', product, '-o', '-')
         assert 'name: "opaque"' in text
-        (opaque/'wrong.ll').write_text(text.replace('name: "opaque"', 'name: "different"'))
+        # Equal spellings do not establish one retained opaque declaration.
+        (opaque/'wrong.ll').write_text(text.replace(
+            '!DICompositeType(tag: DW_TAG_structure_type, name: "opaque"',
+            'distinct !DICompositeType(tag: DW_TAG_structure_type, name: "opaque"'))
         run('llvm-as', opaque/'wrong.ll', '-o', product.resolve())
         refused = subprocess.run(list(map(str,invocation)),capture_output=True,text=True)
         (args.out/'opaque-refusal.log').write_text(refused.stdout+refused.stderr)

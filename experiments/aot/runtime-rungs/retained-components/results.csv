@@ -33,5 +33,6 @@ runtime-composition-workload-review,diagnostic-complete,505.7224987084046,result
 runtime-full-composition-original,fail,14122.576256971806,results/link-nums-runtime-repair/runtime-components/compile-previous-000/compile-status.json
 runtime-opaque-scalar-actual-before,fail,0.160460552200675,results/link-nums-runtime-repair/runtime-components/opaque-abi/actual-before-status.json
 runtime-opaque-scalar-actual-after,pass,0.17797376681119204,results/link-nums-runtime-repair/runtime-components/opaque-abi/actual-after-status.json
-runtime-opaque-scalar-host,pass,1.4746902994811535,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-status.json
+runtime-opaque-scalar-host,pass,1.4746902994811535,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-previous-006/host-status.json
 runtime-opaque-scalar-kvm,pass,12.02416526991874,results/link-nums-runtime-repair/runtime-components/opaque-abi/kvm-status.json
+runtime-opaque-scalar-identical-declaration-host,pass,19.337981635704637,results/link-nums-runtime-repair/runtime-components/opaque-abi/host-status.json
