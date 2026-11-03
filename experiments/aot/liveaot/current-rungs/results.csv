@@ -1,0 +1,10 @@
+case,inputs,result,seconds,raw,cause
+native49-final,canonical Native49,pass,11.24,native49-final.log,All configured BusyBox and virtio outputs/stderr match across phases.
+native42,canonical Native42,pass,21.15,native42.log,"All configured BusyBox, virtio, network, TCP and Unix outputs/stderr match across phases."
+historical-scope,historical focused AOT image,pass,16.83,historical-scope.log,Selected continuing worker changes/restores while unselected peer retains original bytes; not a real-rung acceptance.
+aot51-entry,canonical AOT51 focused source diagnostic,pipeline_error,,aot51.log,Object-3 load returns -2 before publication; no replacement or rollback evidence.
+aot51-view,canonical AOT51 focused source diagnostic,configuration_failure,,aot51/aot-view/run-serial.log.gz,Cannot create /sys/fs/cgroup: Operation not permitted; CGROUPS and EBPFOS_PTVIEW disabled.
+aot45-first-host,canonical AOT45 full producer,interrupted,358.77,aot45.log,Own preparation interrupted before any completed test/guest to correct known whole-input transport.
+aot45-block-queued,canonical AOT45 full producer,cancelled_before_start,,aot45-block.log,Queued owner had no children; cancelled because raw object payload totals 21336663984 bytes and block tar still extracts into guest RAM.
+packed-tiers-native2,Native2 fixture diagnostic,invalid_inputs,46.28,packed-tiers.log,Module BTF unavailable; -2 occurs before loading. Separate from packed loader qualification.
+packed-tiers-qualified,matched historical native image and module,pass,37.34,packed-tiers-qualified.log,Three existing KVM outcomes pass; gzip success/workload failure and raw ABI publication failure; init reason retains actual loaded program.

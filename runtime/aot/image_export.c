@@ -83,6 +83,7 @@ int main(int argc, char **argv)
 		/* Export owns no live version. Release each object's kernel programs,
 		 * maps and userspace BTF before admitting the next census function. */
 		bpf_object__close(object->bpf); object->bpf = NULL;
+		free(object->data); object->data = NULL;
 	}
 	fclose(loads);
 	btf__free(types);

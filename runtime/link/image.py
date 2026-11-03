@@ -5,7 +5,9 @@ Source, closure and component checks precede this operation. LLVM's stack-size
 records supply trusted frames; no bound is guessed from BPF instructions.
 """
 import argparse
+import gzip
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import struct
@@ -98,12 +100,12 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
     return prepared
 
 
-def prepare(entries, out, *, frame_reader=frames):
+def prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     with stage(out, 'image-prepare'):
-        return _prepare(entries, out, frame_reader=frame_reader)
+        return _prepare(entries, out, frame_reader=frame_reader, pack_objects=pack_objects)
 
 
-def _prepare(entries, out, *, frame_reader=frames):
+def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     objects = {}
@@ -127,10 +129,19 @@ def _prepare(entries, out, *, frame_reader=frames):
     if not objects:
         raise ValueError('empty image transaction')
     lines, tables = [], []
+    names = {path: f'object-{index}.o'+('.gz' if pack_objects else '')
+             for index, path in enumerate(objects)}
     for index, (path, group) in enumerate(objects.items()):
-        obj = f'object-{index}.o'
+        obj = names[path]
         destination = out / obj
-        if destination.is_symlink() and destination.resolve() == path:
+        if pack_objects:
+            if destination.is_symlink():
+                destination.unlink()
+            with path.open('rb') as source, destination.open('wb') as output:
+                with gzip.GzipFile(filename='', mode='wb', fileobj=output,
+                                   mtime=0) as packed:
+                    shutil.copyfileobj(source, packed)
+        elif destination.is_symlink() and destination.resolve() == path:
             pass
         else:
             destination.symlink_to(path)
@@ -177,11 +188,15 @@ def _prepare(entries, out, *, frame_reader=frames):
     # those copies so the transaction reports the weakest resident tier once
     # per function, rather than counting entry programs as source functions.
     members = []
-    for index, (_, group) in enumerate(objects.items()):
+    for path, group in objects.items():
         for entry in group:
+            sections = entry.get('source_sections', [])
+            reason = 'retired_init_text' if sections and all(
+                section == '.init.text' or section.startswith('.init.text.')
+                for section in sections) else ''
             for name in entry.get('members', [entry['target']]):
                 scope = entry.get('scope_records', {}).get(name)
-                members.append((name, f'object-{index}.o', entry['program'], '',
+                members.append((name, names[path], entry['program'], reason,
                                 json.dumps(scope, separators=(',', ':'))))
     native = out/'native.json'
     if native.exists():
@@ -199,6 +214,8 @@ def main():
     parser.add_argument('--driver', type=Path, help='shared compiler load driver, required for IR entries')
     parser.add_argument('--codegen', default='llc-18')
     parser.add_argument('--packager', type=Path, help='shared native-component packager for discovered component records')
+    parser.add_argument('--pack-objects', action='store_true',
+                        help='retain each runtime object compressed until its load')
     args = parser.parse_args()
     entries = json.loads(args.entries.read_text())
     if any('ir' in e for e in entries):
@@ -206,7 +223,7 @@ def main():
             parser.error('IR entries require --driver')
         entries = compile_trusted(entries, args.out, driver=args.driver.resolve(), codegen=args.codegen,
                                   packager=args.packager.resolve() if args.packager else None)
-    print(prepare(entries, args.out))
+    print(prepare(entries, args.out, pack_objects=args.pack_objects))
 
 
 if __name__ == '__main__':

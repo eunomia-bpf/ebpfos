@@ -19,6 +19,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <zlib.h>
 #include "entry_bpf.h"
 #include "cgroup_rule.h"
 #include "btf_slots.h"
@@ -27,6 +28,7 @@ struct frame { char *name; uint32_t size; };
 struct object {
  char *path, *frames_path;
  struct bpf_object *bpf;
+ void *data;size_t data_size;
  struct frame *frames;
  size_t nframes;
  struct entry *loading, *diagnostic;
@@ -347,6 +349,37 @@ static int populate_image_tables(int **out, size_t *out_count)
  return 0;
 }
 
+static int read_object(struct object *object)
+{
+ /* zlib transparently reads ordinary ELF and packed ELF. Keep one original
+  * byte buffer through every verifier/trusted retry, then release it with
+  * the libbpf object. Input size follows the producer, with no image quota. */
+ gzFile source = gzopen(object->path, "rb");
+ if (!source) return errno ? -errno : -ENOMEM;
+ size_t capacity = 0;int error = 0;
+ for (;;) {
+  if (capacity == object->data_size) {
+   if (capacity > SIZE_MAX / 2) {error = -ENOMEM;break;}
+   size_t next = capacity ? capacity * 2 : 65536;
+   void *data = realloc(object->data, next);
+   if (!data) {error = -ENOMEM;break;}
+   object->data = data;capacity = next;
+  }
+  size_t space = capacity - object->data_size;
+  int bytes = gzread(source, (char *)object->data + object->data_size,
+                     space > INT_MAX ? INT_MAX : (unsigned)space);
+  if (bytes < 0) {
+   int code;const char *message = gzerror(source, &code);
+   fprintf(stderr, "%s: %s\n", object->path, message);
+   error = code == Z_ERRNO ? -(errno ?: EIO) : -EBADMSG;break;
+  }
+  if (!bytes) break;
+  object->data_size += bytes;
+ }
+ if (gzclose(source) != Z_OK && !error) error = -EBADMSG;
+ return error;
+}
+
 static int load_object_attempt(struct object *object)
 {
  int rc = 0;
@@ -354,7 +387,12 @@ static int load_object_attempt(struct object *object)
   * program contexts. In particular its standard preparation retains .s.
   */
  struct bpf_program *program;
- object->bpf = bpf_object__open_file(object->path, NULL);
+ char name[BPF_OBJ_NAME_LEN];
+ const char *base = strrchr(object->path, '/');
+ snprintf(name, sizeof(name), "%s", base ? base + 1 : object->path);
+ char *suffix = strchr(name, '.');if (suffix) *suffix = 0;
+ struct bpf_object_open_opts options = {.sz=sizeof(options), .object_name=name};
+ object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
  /* Table markers use the same provider-BTF layout as component versions. */
@@ -487,7 +525,8 @@ static bool retain_native_object(struct object *object, int rc)
 
 static int load_object(struct object *object)
 {
- int rc = 0;
+ int rc = read_object(object);
+ if (rc) {object->load_error = rc;return rc;}
  bool frames_read = object->nframes != 0;
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
@@ -611,7 +650,7 @@ int main(int argc, char **argv)
  for (struct object *object = objects; object; object = object->next) {
   rc = load_object(object);
   if (rc) {fprintf(stderr, "pipeline bug: load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
-  if (object->native_error) continue;
+  if (object->native_error) {free(object->data);object->data = NULL;continue;}
   /* The program descriptors retain the kernel programs, maps and BTF. Drop
    * libbpf's userspace relocation/type data before opening the next object;
    * retaining a vmlinux BTF copy per component does not scale to the image. */
@@ -621,6 +660,7 @@ int main(int argc, char **argv)
    entries[i].fd = fd;entries[i].fd_owned = true;
   }
   bpf_object__close(object->bpf);object->bpf = NULL;
+  free(object->data);object->data = NULL;
  }
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd < 0 || entries[i].table_only) continue;
@@ -691,7 +731,7 @@ done:
  }
  free_function_members();
  for (struct object *object = objects, *next; object; object = next) {
-  next = object->next;bpf_object__close(object->bpf);
+  next = object->next;bpf_object__close(object->bpf);free(object->data);
   for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
   free(object->native_rejection);
   free(object->frames);free(object->path);free(object->frames_path);free(object);

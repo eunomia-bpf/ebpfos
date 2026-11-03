@@ -1,0 +1,16 @@
+{
+  "owner": "LIVE",
+  "raw": "results/live-scope/current-rungs",
+  "current_rung_configs": [
+    "experiments/measure/rungs/01-minimal/config.json",
+    "experiments/measure/rungs/02-network/config.json"
+  ],
+  "live_check": "runtime/tests/test_aot_live_kvm.py::test_source_live_replace",
+  "tier_check": "runtime/tests/test_image_tiers_kvm.py::test_verifier_first_transaction",
+  "qualified_tier_inputs": "/workspaces/LIVEAOT-inputs",
+  "qualified_tier_image": "/workspaces/LIVEAOT-inputs/native.bzImage",
+  "loader": "/workspaces/LIVEAOT-inputs/build/packed/image-link",
+  "whole_rung2_entries": "/workspaces/rung2-inputs/build/prepared/entries.json",
+  "whole_rung2_packed": "/var/tmp/live-packed-rung2/image/image.tsv",
+  "scope": "Focused mechanism qualification and current-image diagnostics; no whole-image live-replaceable count."
+}

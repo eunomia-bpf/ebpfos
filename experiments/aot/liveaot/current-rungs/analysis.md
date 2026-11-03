@@ -1,0 +1,75 @@
+# Whole-source live transaction intake and current-rung checks
+
+Question: can the existing live check consume the current real-rung producer
+transaction, exercise every configured workload, and preserve the distinction
+between publication, rollback and source text already retired after boot?
+
+Setup: the matched image paths and workload authorities remain the existing
+rung-1 and rung-2 measurement configurations linked by `config.json`. The
+source probe runs outside the Linux function path. The generic test now accepts
+the producer's complete `entries.json`, or reuses its prepared `image.tsv`,
+instead of adding selected startup/scalar entries to a whole-source producer.
+Historical focused inputs retain their prior route. Native oracle mode stages
+only its matching observer and workload files. Every configured workload runs
+before, during and after the transaction, comparing stdout and stderr. Scoped
+checks also keep an unselected peer running and require its original bytes
+through every phase.
+
+The current AOT51 entry diagnostic still fails loading object-3 with -2,
+before publication. Its scoped check fails even earlier: sysfs has no cgroup
+root, and mkdir returns Operation not permitted. Its captured configuration
+has CGROUPS and EBPFOS_PTVIEW disabled. The canonical rung-2 configuration also
+omits both mechanisms. These frozen binaries cannot supply successful scoped
+selection; the full-source variant must qualify the required existing kernel
+features. No frozen image, compiler or native capture was replaced here.
+
+The actual current rung-2 producer lists 25,877 entries whose original object
+files total 21,336,663,984 bytes. This is an input-payload diagnostic, not a
+coverage number. The existing read-only block transport still extracts its
+tar into guest RAM, so merely selecting that transport cannot fit these raw
+objects in the owning 2-GiB boot guest. The first own host attempt was stopped
+before a completed test or guest while correcting transport; its replacement
+was cancelled while still queued, with no child. Neither supplies a compiler
+or verifier verdict.
+
+The existing preparation module can now pack every object into the same plan.
+The same loader reads raw or gzip input into one original ELF buffer, keeps it
+through every normal/trusted retry and frees it after libbpf closes and program
+descriptors are retained. The exporter includes this loader and releases the
+same backing buffer at its existing per-object close. No function, component
+or source byte is removed, and no execution-path instruction is added.
+The current producer is being packed in one host job; its full-image
+publication and restoration remain unproved at this checkpoint.
+
+Source lifetime already prevented publication into freed init text. Preparation
+now preserves the compiler-confirmed all-init cause in the existing
+functions.tsv reason column, and loaded receipt copies expose
+`reason: "retired_init_text"`. Every such program still reaches the verifier
+and JIT and has an actual program ID. Ordinary unbound/table-only programs do
+not acquire this reason. Measurement can distinguish a known lifetime cause
+from missing publication evidence, including a definition with both retired
+and resident copies.
+
+| Check | Result |
+|---|---|
+| Canonical Native49 configured workloads | Pass, 11.24 seconds |
+| Canonical Native42 configured workloads including TCP/Unix | Pass, 21.15 seconds |
+| Historical scoped continuing worker plus unselected peer | Pass, 16.83 seconds; focused diagnostic only |
+| Matched packed/raw tier transaction controls | 3 KVM passes, 37.34 seconds |
+| Canonical AOT51 entry diagnostic | Fails before publication, load -2 |
+| Canonical AOT51 scope diagnostic | Fails before loader, required kernel features absent |
+| Whole AOT45 transaction | Not executed; scalable complete input preparation in progress |
+
+The tier controls retain their existing three outcomes. Gzip success and failed
+workload cases preserve original ELF bytes, normal-verifier refusal followed
+by trusted retry, returned values, publication and rollback. The raw case
+still reports the actual ABI publication failure. Loaded init copies carry
+the lifetime reason and null publication. An earlier Native2 fixture attempt
+failed because that image omits module BTF; its three failures remain separate
+from the supported matching image/module qualification. Raw logs and CSV rows
+retain every failure and interruption.
+
+Conclusion: generic whole-producer intake, complete workload checking,
+unselected-peer checking and lifetime receipts pass focused controls. Current
+real-rung replacement, scoped selection and their measurement count remain
+open. A passing historical control does not qualify the canonical full image.

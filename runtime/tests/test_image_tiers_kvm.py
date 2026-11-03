@@ -42,7 +42,10 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     prepare([dict(object=str(obj), program='load_'+name, target='entry_target_'+name,
                   tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')] +
             [dict(object=str(obj), program='load_init', target='entry_version_a1', tier='auto',
-                  source_sections=['.init.text'], members=['retired_init'])], bundle)
+                  source_sections=['.init.text'], members=['retired_init'])], bundle,
+            pack_objects=outcome != 'failed-publication')
+    if outcome != 'failed-publication':
+        assert gzip.decompress((bundle/'object-0.o.gz').read_bytes()) == obj.read_bytes()
     if outcome == 'failed-publication':
         # Programs still reach the verifier/JIT. The ordinary kernel entry
         # transaction then diagnoses this actual incompatible target ABI.
@@ -93,7 +96,10 @@ set -e
     assert result['function_counts']['native'] == 1
     assert result['pipeline_bugs'] == 0
     functions = {row['function']: row for row in result['functions']}
-    assert functions['retired_init']['copies'][0]['load']['publication'] is None
+    retired = functions['retired_init']['copies'][0]
+    assert retired['load']['publication'] is None
+    assert retired['load']['program_id'] > 0
+    assert retired['reason'] == 'retired_init_text'
     accepted = functions['entry_target_a']['copies'][0]['load']
     assert accepted['rejection'] is None and accepted['verifier_log']
     rejected = functions['entry_target_b']['copies'][0]['load']

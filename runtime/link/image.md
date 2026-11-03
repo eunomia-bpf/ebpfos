@@ -10,9 +10,12 @@ With `--result`, each `functions[].copies[].load` record carries the loaded
 `program_id`, resolved `target_btf_id`, and `publication` outcome. The latter
 names `entry_link` or `kernel_rule` and records `published` and `restored`
 separately from the workload exit status. A failed workload may still have
-both outcomes true; a load or publication failure has neither. Table-only
-callables have a null publication record because their owner/table bindings
-need separate evidence. These are transaction records, not coverage totals.
+both outcomes true; a load or publication failure has neither. Unbound load-only
+callables have a null publication record; prepared table bindings can publish
+through the same transaction. When all compiler-recorded source sections of
+an entry are retired init text, its loaded copies also carry
+`reason: "retired_init_text"`. This records a known lifetime cause without
+turning arbitrary unbound programs into successful live replacements. These are transaction records, not coverage totals.
 MEASURE must join source members and every required holder to the same booted
 AOT image before using them for measurement number 5. A verifier/JIT load
 alone, or publication in a different kernel, does not establish that number.
@@ -25,6 +28,16 @@ component's functions as native and preserves its final load error and log.
 Open, relocation and resource failures still abort. Updates that require all
 holders of a changed member use the default strict transaction. The shared
 `image-workloads` recipe enables this option with `keep_native: true`.
+
+For whole-source runtime inputs, `python3 -m runtime.link.image ENTRIES.json
+--out image --pack-objects` retains every object as gzip in the same plan.
+The loader reads ordinary and packed objects through the same libbpf path,
+opening the original ELF bytes in memory. It retains that buffer across normal
+verification and trusted retries, then releases it after closing the object
+and retaining its program descriptors. AOT exporter inputs remain ordinary
+ELF by default. Packing changes neither transaction membership nor compiler,
+verifier or JIT decisions. It avoids unpacking every ELF object into the guest
+rootfs before the first load.
 
 The input is a JSON array of `object`, `program`, `target` and `tier` records.
 Each record names a compiler-produced entry program and its native function.

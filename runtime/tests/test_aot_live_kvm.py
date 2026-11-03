@@ -21,24 +21,48 @@ def test_source_live_replace(request, tmp_path, mode):
     if not supplied:
         pytest.skip('set EBPFOS_LIVEAOT_INPUTS to the matched native/AOT inputs')
     inputs = Path(supplied)
-    rung = json.loads((Path(__file__).resolve().parents[2]/
-                      'experiments/aot/a3d/rung1/config.json').read_text())
-    virtio = next(w['argv'][-1] for w in rung['workloads'] if w['name'] == 'virtio')
+    configured = os.environ.get('EBPFOS_LIVEAOT_CONFIG')
+    config = Path(configured) if configured else (Path(__file__).resolve().parents[2]/
+                                                'experiments/aot/a3d/rung1/config.json')
+    document = json.loads(config.read_text())
+    rung = document.get('boot', document)
     output = request.config.getoption('--guest-results')/mode
-    image = inputs/('aot.bzImage' if mode.startswith('aot') else 'native.bzImage')
-    files = {'fixture.ko': inputs/'fixture.ko', 'image-link': inputs/'build/image-link'}
-    sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
-    sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
-                        target='hex_to_bin', tier='auto'))
-    emitted = {row['function']: row for row in json.loads((inputs/'manifest.json').read_text())}
-    # Admit boot bodies too. Their source sections keep freed native text out
-    # of live publication; resident entries still join the same transaction.
-    entries = [{**entry, 'source_sections': [emitted[entry['target']].get('source_section', '')]}
-               if entry['target'] in emitted else entry for entry in sources]
-    plan = prepare(entries, tmp_path/'image')
-    files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
+    image_name = 'aot' if mode.startswith('aot') else 'native'
+    image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
+    files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
+    producer_entries = inputs/'entries.json'
+    emitted = {}
+    if mode != 'native':
+        loader = inputs/'image-link'
+        if not loader.is_file():
+            loader = inputs/'build/image-link'
+        files['image-link'] = loader
+        if producer_entries.is_file():
+            entries = json.loads(producer_entries.read_text())
+        else:
+            sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
+            sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
+                                target='hex_to_bin', tier='auto'))
+            manifest = {row['function']: row for row in json.loads((inputs/'manifest.json').read_text())}
+            # Historical focused inputs carry source lifetimes in their export.
+            # Current producer entries already own the complete transaction.
+            entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
+                       if entry['target'] in manifest else entry for entry in sources]
+        emitted = {entry['target']: entry.get('source_sections', []) for entry in entries}
+        prepared = inputs/'image.tsv'
+        plan = prepared.resolve() if prepared.is_file() else prepare(
+            entries, tmp_path/'image', pack_objects=producer_entries.is_file())
+        files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     view = mode.endswith('view')
-    launch = '''set -e
+
+    def workloads(phase):
+        return ''.join(
+            shlex.join(workload['argv']) + f' > /output/{phase}-workload-{i}.out'
+            f' 2> /output/{phase}-workload-{i}.err\n'
+            for i, workload in enumerate(rung['workloads']))
+
+    launch = '''exec 2>/output/launch.stderr
+set -e
 address=
 while read candidate kind name rest; do
  if [ "$name" = hex_to_bin ]; then address=$candidate; break; fi
@@ -46,12 +70,20 @@ done < /proc/kallsyms
 test -n "$address"
 /bin/busybox insmod /fixture.ko source_address=0x$address
 /bin/busybox cat /proc/entry_link_source > /output/before.bin
-/bin/busybox sh -c 'echo EBPFOS; /bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n' > /output/before.txt
 '''
+    launch += workloads('before')
     if view:
         launch += '''/bin/busybox mkdir -p /sys/fs/cgroup
 /bin/busybox mount -t cgroup2 cgroup2 /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/canary
+(
+ while [ ! -f /output/stop ]; do
+  phase=$(/bin/busybox cat /output/phase 2>/dev/null) || continue
+  /bin/busybox cat /proc/entry_link_source >> /output/peer-$phase.bin || exit 1
+  /bin/busybox touch /output/peer-seen-$phase
+ done
+) &
+peer=$!
 '''
     launch += '''
 echo before > /output/phase
@@ -69,13 +101,14 @@ echo before > /output/phase
 worker=$!
 while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
 '''
-    launch += '/bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/before-virtio.txt\n'
+    if view:
+        launch += 'while [ ! -f /output/peer-seen-before ]; do /bin/busybox usleep 1000; done\n'
     workload = ('echo during > /output/phase; '
                 'while [ ! -f /output/seen-during ]; do /bin/busybox usleep 1000; done; '
-                '/bin/busybox cat /proc/entry_link_source > /output/during.bin; '
-                'echo EBPFOS > /output/during.txt; '
-                '/bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n >> /output/during.txt')
-    workload += '; /bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/during-virtio.txt'
+                '/bin/busybox cat /proc/entry_link_source > /output/during.bin\n')
+    if view:
+        workload += 'while [ ! -f /output/peer-seen-during ]; do /bin/busybox usleep 1000; done\n'
+    workload += workloads('during')
     if mode == 'native':
         launch += workload+'\n'
     else:
@@ -83,26 +116,34 @@ while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
         launch += (f"/image-link --result /output/transaction.json {selection}/image/image.tsv -- "
                    f"/bin/busybox sh -ec {shlex.quote(workload)} > /output/owner.log 2> /output/owner.err\n")
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
-/bin/busybox sh -c 'echo EBPFOS; /bin/busybox printf "3\\n1\\n2\\n" | /bin/busybox sort -n' > /output/after.txt
 echo after > /output/phase
 while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
-/bin/busybox touch /output/stop
-wait "$worker"
 '''
-    launch += '/bin/busybox sh -ec '+shlex.quote(virtio)+' > /output/after-virtio.txt\n'
+    if view:
+        launch += 'while [ ! -f /output/peer-seen-after ]; do /bin/busybox usleep 1000; done\n'
+    launch += '/bin/busybox touch /output/stop\nwait "$worker"\n'
+    if view:
+        launch += 'wait "$peer"\n'
+    launch += workloads('after')
     output.mkdir(parents=True, exist_ok=True)
     (output/'launch.sh').write_text(launch)
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
-    guest(tmp_path/'guest', output, image, files, launch, 'run', memory_mib=2048,
-          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *rung['extra_qemu_args']), timeout_seconds=180,
+    guest(tmp_path/'guest', output, image, files, launch, 'run',
+          memory_mib=rung.get('memory_mib', 2048),
+          block_inputs=mode != 'native' and producer_entries.is_file(),
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *rung.get('extra_qemu_args', [])),
+          timeout_seconds=rung.get('timeout_seconds', 180),
           retire_staging=True)
 
     def read(name):
         return gzip.decompress((output/'run'/(name+'.gz')).read_bytes())
 
-    assert read('launch.rc').strip() == b'0', read('owner.err') if mode != 'native' else b''
+    diagnostics = read('launch.stderr')
+    if (output/'run/owner.err.gz').is_file():
+        diagnostics += read('owner.err')
+    assert read('launch.rc').strip() == b'0', diagnostics
     expected = [int(chr(i), 16) if chr(i) in '0123456789abcdefABCDEF' else -1 for i in range(256)]
     size = 16 + 256 * 4
     before, during = read('before.bin')[:16], read('during.bin')[:16]
@@ -117,9 +158,19 @@ wait "$worker"
         assert (during if phase == 'during' else before) in worker_entries['worker-'+phase+'.bin.gz'], (
             mode, phase, 'continuing worker did not observe this version')
         assert list(struct.unpack('<256i', read(phase+'.bin')[16:])) == expected
-        assert read(phase+'.txt') == b'EBPFOS\n1\n2\n3\n'
     assert read('before.bin') == read('after.bin')
-    assert read('before-virtio.txt') == read('during-virtio.txt') == read('after-virtio.txt')
+    for i, workload in enumerate(rung['workloads']):
+        for stream in ('out', 'err'):
+            name = f'-workload-{i}.{stream}'
+            assert read('before'+name) == read('during'+name) == read('after'+name), (
+                workload['name'], stream)
+    if view:
+        for phase in ('before', 'during', 'after'):
+            peer = read('peer-'+phase+'.bin')
+            assert peer and len(peer) % size == 0
+            for offset in range(0, len(peer), size):
+                assert peer[offset:offset+size] == read('before.bin'), (
+                    mode, phase, 'unselected peer observed the selected view')
     if mode == 'native':
         assert before == during
     else:
@@ -130,7 +181,9 @@ wait "$worker"
         receipt = json.loads(read('transaction.json'))
         for function in receipt['functions']:
             for copy in function['copies']:
-                if emitted.get(function['function'], {}).get('source_section', '').startswith('.init.text'):
+                sections = emitted.get(function['function'], [])
+                if sections and all(section == '.init.text' or section.startswith('.init.text.')
+                                    for section in sections):
                     assert copy['load']['program_id'] > 0
                     assert copy['load']['publication'] is None
                     continue

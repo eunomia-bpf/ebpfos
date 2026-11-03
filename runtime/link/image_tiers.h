@@ -150,6 +150,9 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
    if (j != i) fputc(',', file);
    if (function_members[j].entry) {
     fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, published, restored);
+    if (*function_members[j].reason) {
+     fputs(",\"reason\":", file);json_string(file, function_members[j].reason);
+    }
     fputs(",\"scope_record\":", file);fputs(function_members[j].scope, file);fputc('}', file);
    }
    else {fputs("{\"tier\":\"native\",\"reason\":", file);json_string(file, function_members[j].reason);fputc('}', file);}
