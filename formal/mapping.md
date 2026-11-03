@@ -3,7 +3,8 @@
 Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
 foundations with live admission, dependency lifecycles, staged switching and
-object lifetimes with coupled leases and joined code-family evolution.
+object lifetimes with coupled leases, joined code-family evolution and
+scheduled controller work.
 This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
@@ -13,7 +14,9 @@ The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
 `Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
 `Core/Staged.lean`, `Core/CertifiedStaged.lean`, `Core/Objects.lean` and
-`Core/ObjectSystem.lean` and `Core/Evolution.lean`. The first eight theorems in
+`Core/ObjectSystem.lean`, `Core/Evolution.lean` and `Core/EvolutionProgress.lean`.
+The first seven `Core/Availability.lean` theorems are mapped; its five
+patch/inverse/return declarations remain for F2. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
 remain for F2. Other modules still need declaration-by-declaration mapping.
 No proof or design is changed.
@@ -2264,3 +2267,207 @@ Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
 
 Only the mapping changes in this increment. No new test, KVM execution, native
 whole-system proof, controller liveness claim or M7 closure is inferred.
+
+## F1: scheduled controller work and private preparation
+
+This section maps the first seven theorems of `Core/Availability.lean`
+(namespace `Replacement`) and all of `Core/EvolutionProgress.lean`
+(namespace `Replacement.Evolution`, including its three `Steps.*` lemmas).
+The remaining five `Availability` patch/inverse/return declarations stay for
+F2. Counted steps include silent preparation but are mathematical witnesses,
+not instrumentation or checks added to ordinary calls.
+
+The standalone controller bound counts prepare/commit/abort transitions. The
+joined bound starts after invocation and also counts response. For a pending
+request with N remaining edits its fuel is N+2; a decided request has fuel 1.
+Neither bound includes unrelated work, waits for boundaries or scheduler
+stutters. Availability of a path does not imply that Linux schedules it.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| controller_decreases | Every scheduled controller prepare/commit/abort step strictly decreases its patch-length fuel. | `Replacement.controller_decreases`; `formal/Core/Availability.lean:34` | none; finite measure on the Lean Controller relation | none | CP1: no native per-edit transition/fuel correspondence. |
+| controller_bound | Any counted controller history has at most its initial fuel transitions. | `Replacement.controller_bound`; `formal/Core/Availability.lean:42` | none; induction over Counted ControllerStep | none | CP1, CP2: excludes scheduler stutters, boundary waits and native step cost. |
+| preparation_completes | A valid final candidate admits exactly patch length plus one prepare/commit transitions. | `Replacement.preparation_completes`; `formal/Core/Availability.lean:49` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`, and `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP1, CP3: validity is a premise; native preparation has additional loops/allocations and can fail. |
+| abort_available | Any private candidate admits a one-step abort restoring the old running bindings. | `Replacement.abort_available`; `formal/Core/Availability.lean:57` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`; `kernel/kernel/ebpfos/operations.c:549`, `bpf_operations_global_release` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends) | CP3: candidate release is real; not undo of an already published or poisoned transaction. |
+| controller_preserves_runnable | A controller step preserves required resident bindings when commit validity requires them. | `Replacement.controller_preserves_runnable`; `formal/Core/Availability.lean:61` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`; `kernel/kernel/ebpfos/operations.c:545`, `bpf_operations_global_publish` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP4: host checks selection/refcounts only; no complete required-key/residency validity extractor. |
+| controller_runnable | Every counted valid-controller history preserves required resident bindings. | `Replacement.controller_runnable`; `formal/Core/Availability.lean:70` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`; `kernel/kernel/ebpfos/operations.c:545`, `bpf_operations_global_publish` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP1, CP4: native all-interleaving/required-key refinement remains open. |
+| publish_keeps_current_data | Replacing only the modeled bindings leaves the current heap unchanged. | `Replacement.publish_keeps_current_data`; `formal/Core/Availability.lean:82` | `kernel/kernel/ebpfos/operations.c:545`, `bpf_operations_global_publish` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends) | CP5: selection-only publication; migration epochs and allocator/refcount metadata are different effects. |
+| Steps.execution | Erasing the scheduled-step count yields an ordinary observable execution. | `Replacement.Evolution.Steps.execution`; `formal/Core/EvolutionProgress.lean:12` | none; generic counted-trace erasure lemma | none | CP1: mathematical evidence, not a runtime event counter. |
+| Steps.append | Two counted histories concatenate with count n+m and concatenated observations. | `Replacement.Evolution.Steps.append`; `formal/Core/EvolutionProgress.lean:18` | none; generic counted-trace concatenation lemma | none | CP1: native execution-to-counted-history bridge missing. |
+| Steps.weaken | A pointwise relation conversion preserves counted length and observations. | `Replacement.Evolution.Steps.weaken`; `formal/Core/EvolutionProgress.lean:25` | none; generic counted-trace relation lifting lemma | none | CP1: no native wrapper or second executor implements this proof operation. |
+| private_protocol | A request-only switch step lifts to private retained work with the same running system and admitted family. | `Replacement.Evolution.private_protocol`; `formal/Core/EvolutionProgress.lean:42` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`, and `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP3, CP6: arbitrary SwitchStep/request-map correspondence is not implemented by the synchronous API. |
+| private_system | Every counted private history leaves the running system and admitted family exactly unchanged. | `Replacement.Evolution.private_system`; `formal/Core/EvolutionProgress.lean:54` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`; `kernel/kernel/ebpfos/operations.c:549`, `bpf_operations_global_release` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends) | CP3, CP5: native reference/allocation bookkeeping is abstracted; the full system projection remains assumed. |
+| private_runnable | A private history preserves every initially required resident entry. | `Replacement.Evolution.private_runnable`; `formal/Core/EvolutionProgress.lean:61` | `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare`; `kernel/kernel/ebpfos/operations.c:549`, `bpf_operations_global_release` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP4: no generic extraction of every required key and residency witness. |
+| invoke_available | A fresh scoped request has an available private invocation step. | `Replacement.Evolution.invoke_available`; `formal/Core/EvolutionProgress.lean:71` | `runtime/link/component_version.c:679`, `rt_component_version_update` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP6: API invocation exists; no runtime model request-id map or proof of arbitrary scoped invocation correspondence. |
+| respond_available | A decided request has an available private response step removing that request. | `Replacement.Evolution.respond_available`; `formal/Core/EvolutionProgress.lean:79` | `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` | tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (controlled patch backend); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP6: syscall return is a partial analogue; explicit request outcomes/removal are protocol abstractions. |
+| preparation_completes | A pending request admits exactly remaining-edit-count private steps, preserving system, members and all other requests. | `Replacement.Evolution.preparation_completes`; `formal/Core/EvolutionProgress.lean:90` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`, and `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update`; `kernel/kernel/ebpfos/operations.c:525`, `bpf_operations_global_prepare` | tests/test_operations_preparation.py::test_operations_preparation_keeps_running_selection (controlled compose/refcount/RCU backends); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (KVM) | CP1, CP3, CP6: the model sequence is constructive; no exact native preparation work/step bridge. |
+| work_decreases | Any prepare/commit/abort/respond step of one invoked episode strictly decreases its work fuel. | `Replacement.Evolution.work_decreases`; `formal/Core/EvolutionProgress.lean:153` | none; finite measure on the Lean WorkStep relation | none | CP1, CP2: no native counter is needed; step termination and scheduling remain separate. |
+| work_bound | A counted work history for one invoked episode has length at most its initial work fuel. | `Replacement.Evolution.work_bound`; `formal/Core/EvolutionProgress.lean:165` | none; induction over the episode work relation | none | CP1, CP2: pending fuel is remaining edits+2; foreign work, waits and later id reuse are excluded. |
+| work_actual | Every classified episode work step is an actual retained joined-machine step. | `Replacement.Evolution.work_actual`; `formal/Core/EvolutionProgress.lean:173` | none; projection from WorkStep to RetainedStep | none | CP1, CP6: actual means the Lean running relation; general native correspondence still missing. |
+
+### Gaps
+
+- **CP1 - counted model work:** `Counted`, `Steps`, `ControllerStep` and
+  `WorkStep` measure abstract transitions. Native preparation performs BTF
+  validation, allocations, program/table scans and text preparation; there is
+  no proof mapping these to one native terminating step per model edit or
+  bounding their instruction cost. The erasure/concatenation/lifting lemmas and
+  decreasing measures have no production executor to test. A new C/Python
+  controller would only duplicate the model, so their `none` entries remain.
+- **CP2 - scheduling and episode boundary:** the bounds are on an already
+  scheduled finite history. They assert neither eventual response/commit nor
+  a Linux or wall-clock bound. The joined work relation excludes fresh
+  invocation; response ends the measured episode. Reusing its identifier begins
+  another episode. Foreign work and waits at publication boundaries are not
+  counted here. Fairness and response observation require separate theorems.
+- **CP3 - private candidate:** `bpf_operations_global_prepare` retains the
+  current selection and a composed unpublished candidate. Releasing those
+  snapshots before publication leaves the global selection unchanged. The new
+  61-line host test executes the actual prepare/replace/publish/release bodies
+  with controlled composition, reference and RCU backends. It checks private
+  abandonment, composition failure cleanup and explicit publication/refcounts.
+  It does not exercise RCU concurrency, full set composition, text patching or
+  arbitrary kernel preparation. `entry_prepare` and update cleanup provide
+  additional real preparation paths, covered by existing KVM controls. A
+  private abort is not a rollback of ordinary data or poisoned published text.
+- **CP4 - runnable entries:** the model assumes initially required entries
+  have resident providers and requires a valid commit candidate to preserve
+  that property. Private work leaves the modeled running system equal. Snapshot
+  identity/refcount assertions check only a part of this mechanism; they do not
+  call every provider or extract the full `required` inventory. A complete
+  native required-key/residency certificate and all-interleaving publication
+  bridge are missing. A short harness assuming that inventory cannot prove it.
+- **CP5 - current data:** `publish_keeps_current_data` changes only bindings
+  by definition. The corresponding selection-only operations publication
+  changes the selection pointer and cold ownership references. Native allocator,
+  workqueue and reference metadata lie outside the modeled ordinary-data heap.
+  Migration epochs intentionally transform data and require their separate
+  transfer/return statements; this theorem is not their data-frame certificate.
+- **CP6 - joined protocol correspondence:** the synchronous update API has
+  preparation, publication/error and return paths, but no native representation
+  of this proof's request map, remaining edit list or explicit response-removal
+  transition. `work_actual` projects to the Lean `RetainedStep`, not directly to
+  Linux execution. Generic controller termination, held-capability retention,
+  request-identity and shared dependency-store correspondence remain missing.
+  Tests of existing helpers are partial evidence and do not discharge those
+  premises. No runtime request registry, counters or scheduling mechanism is added.
+
+### Exact statements checked in this section
+
+`formal/Core/Availability.lean`, namespace `Replacement`:
+
+```lean
+theorem controller_decreases {old valid s u} (step : ControllerStep old valid s u) : fuel u < fuel s
+
+theorem controller_bound {old valid s u n}
+    (run : Counted (ControllerStep old valid) n s u) : n ≤ fuel s
+
+theorem preparation_completes (old candidate : Bindings) (valid : Bindings → Prop) (p : Patch)
+    (checked : valid (applyPatch p candidate)) :
+    Counted (ControllerStep old valid) (p.length + 1) (.preparing p candidate)
+      (.finished true (applyPatch p candidate))
+
+theorem abort_available (old candidate : Bindings) (valid : Bindings → Prop) (p : Patch) :
+    Counted (ControllerStep old valid) 1 (.preparing p candidate) (.finished false old)
+
+theorem controller_preserves_runnable {old required resident s u}
+    (initial : Runnable required resident (running old s))
+    (step : ControllerStep old (Runnable required resident) s u) :
+    Runnable required resident (running old u)
+
+theorem controller_runnable {old required resident s u n}
+    (initial : Runnable required resident (running old s))
+    (run : Counted (ControllerStep old (Runnable required resident)) n s u) :
+    Runnable required resident (running old u)
+
+theorem publish_keeps_current_data (s : State) (b : Bindings) :
+    (bindCurrentData s b).heap = s.heap
+```
+
+`formal/Core/EvolutionProgress.lean`, namespace `Replacement.Evolution`:
+
+```lean
+theorem Steps.execution {S E : Type} {step : S → Option E → S → Prop} {n s u trace}
+    (run : Steps step n s trace u) : Execution step s trace u
+
+theorem Steps.append {S E : Type} {step : S → Option E → S → Prop} {n m s mid u first second}
+    (left : Steps step n s first mid) (right : Steps step m mid second u) :
+    Steps step (n + m) s (first ++ second) u
+
+theorem Steps.weaken {S E : Type} {first second : S → Option E → S → Prop} {n s u trace}
+    (convert : ∀ s event u, first s event u → second s event u)
+    (run : Steps first n s trace u) : Steps second n s trace u
+
+theorem private_protocol {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (requests : Nat → Option SwitchRequest)
+    (event : Option SwitchObservation)
+    (actual : SwitchStep (switches s) event (switches (requestOnly s requests))) :
+    PrivateStep certificate invariants layout held s (event.map RunningObservation.switching) (requestOnly s requests)
+
+theorem private_system {body certificate invariants layout held n s u trace}
+    (run : Steps (@PrivateStep body certificate invariants layout held) n s trace u) :
+    u.system = s.system ∧ u.admitted = s.admitted
+
+theorem private_runnable {body certificate invariants layout held n s u trace required}
+    (current : Runnable required s.system.world.machine.resident s.system.world.machine.bindings)
+    (run : Steps (@PrivateStep body certificate invariants layout held) n s trace u) :
+    Runnable required u.system.world.machine.resident u.system.world.machine.bindings
+
+theorem invoke_available {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (id : Nat) (scope : Scope) (patch : Patch)
+    (fresh : s.requests id = none) (scopeOk : ∀ edit ∈ patch, edit.key.scope = scope) :
+    PrivateStep certificate invariants layout held s (some (.switching (.invoke id scope)))
+      (requestOnly s (put s.requests id (some (invocation scope patch scopeOk))))
+
+theorem respond_available {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (id : Nat) (request : SwitchRequest) (outcome : Bool)
+    (found : s.requests id = some request) (done : request.outcome = some outcome) :
+    PrivateStep certificate invariants layout held s (some (.switching (.response id outcome)))
+      (requestOnly s (put s.requests id none))
+
+theorem preparation_completes {body : Body} (certificate : ScopeCertificate body) (invariants : RepresentationInvariants)
+    (layout : Provider → Entry → Nat) (held : List RollbackCapability) (s : Machine)
+    (wf : WellFormed certificate invariants layout s) (id : Nat) (request : SwitchRequest)
+    (found : s.requests id = some request) (pending : request.outcome = none) :
+    ∃ u, Steps (PrivateStep certificate invariants layout held) request.remaining.length s [] u ∧
+      u.requests id = some { request with remaining := [] } ∧
+      u.system = s.system ∧ u.admitted = s.admitted ∧
+      ∀ other, other ≠ id → u.requests other = s.requests other
+
+theorem work_decreases {body certificate invariants layout held id s u event}
+    (step : @WorkStep body certificate invariants layout held id s event u) :
+    workFuel u id < workFuel s id
+
+theorem work_bound {body certificate invariants layout held id n s u trace}
+    (run : Steps (@WorkStep body certificate invariants layout held id) n s trace u) :
+    n ≤ workFuel s id
+
+theorem work_actual {body certificate invariants layout held id s u event}
+    (step : @WorkStep body certificate invariants layout held id s event u) :
+    RetainedStep certificate invariants layout held s event u
+```
+
+### Validation of the controller-work increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_operations_preparation.py tests/test_entry_switch_state.py tests/test_operations_retirement.py`:
+  **3 passed in 1.48s** after shared compiler-tool setup completed. The new
+  61-line test executes the current operations selection prepare/publication/
+  release helpers with controlled composition, reference and RCU backends.
+  Existing controls cover generation-state failures and stack-dependent release
+  decisions. These are host tests; no guest ran.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 12 `EvolutionProgress` declarations, including qualified `Steps.*`
+  names, and the first seven `Availability` declarations have one row and
+  their complete source signatures. The five remaining `Availability` inverse/
+  return declarations are explicitly deferred to F2.
+- `git diff --check`: passed for the owned mapping and test paths.
+
+Only `formal/mapping.md` and the new focused host test change in this increment.
+No native controller-work bound, scheduling guarantee, full publication proof
+or M7 closure is inferred from these controls.
