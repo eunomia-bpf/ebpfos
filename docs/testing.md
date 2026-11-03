@@ -104,8 +104,14 @@ under `/workspaces/TEST-inputs/rungs/02-network/`. The completed owner recipe is
 [the rung2 configuration](../experiments/aot/a3d/rung2/config.json): callback-repaired
 A and Native42/AOT45 B both pass, including network output and console bytes.
 Original raw is retained in `results/rung2-network.tar.gz` at its original member
-paths. Rung3's matched-JIT continuation and IMAGE's rung4 work remain separate;
-use their existing owner runs rather than starting duplicate Source or export jobs.
+paths. Rung3's matched-JIT production A and Native36/AOT50 B also pass, including
+network, filesystem, block and console comparisons. The canonical TEST rung3
+entry now uses that exact retained compiler/preparation/export/build chain.
+For an explicit continuation, retain `--out results/rung3-filesystems/full-source`
+so existing stage receipts can reuse successful preparation; the passing
+recovery used the serial export transport. Original failures and the eviction
+interruption remain separate from the completed result. IMAGE owns rung4;
+use its existing journal resume rather than starting duplicate Source or export jobs.
 
 The retained KVM check
 `runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`

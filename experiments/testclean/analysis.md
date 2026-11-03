@@ -1140,3 +1140,56 @@ Conclusion: complete matched-JIT rung3 A now passes with a fully captured
 export and final manifest. RUNG2's existing B command is next after the
 operator's12GiB available-memory preflight. TEST follows that owner and
 keeps the function table current without a second link or guest.
+
+## Completed rung3 A/B and canonical TEST recipe, November 3
+
+Question: does the recovered complete rung3 export produce an AOT image
+whose cumulative workload output matches its own native oracle, and does
+TEST's canonical recipe consume that passing chain?
+
+Setup: RUNG2 commit `e3ec637463` retains Native36 source/oracle, the qualified
+global-type UNITS compiler, matched export kernel/JIT, complete final manifest,
+and production AOT50 image. TEST adopts those existing real KVM receipts; it
+starts no duplicate Source, link or guest. Native and AOT run the same BusyBox,
+virtio/block, TCP/Unix, filesystem and console workloads. The original frontend
+plugin lost during eviction was restored from byte-identical retained input
+before B; the first failed B remains recorded by RUNG2.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Complete rung3 production A / KVM export | Pass; exit0 / exit0 | `results/rung3-filesystems/full-source/A-status.json`, `compile-03-filesystems/4-status.json` |
+| Production AOT50 link | Pass; exit0,183.9399s | `results/rung3-filesystems/full-source/link-03-filesystems/0-status.json` |
+| Native36/AOT50 complete B | Pass; exit0,194.5924s; all stated output comparisons match | `results/rung3-filesystems/full-source/boot-03-filesystems/comparison.csv` |
+| TEST canonical recipe alignment | Exact passing A commands, B commands/image and consumed boot fields | `results/test-20261103T203124Z/completed-recovery/canonical-config-review.json` |
+| LINK completed-component continuation control | Pass matching Native1 export/native comparison; pytest146.11s | `results/link-runtime-takeover-20261103/resume/kvm-status.json`, `kvm.log` |
+| LIVE pre-outline origin control | Pass matching Native7 helper export/native comparison; pytest43.06s | `results/live-source-origins/outlined-gap-kvm-status.json`, `outlined-gap-kvm.log` |
+
+The canonical rung3 entry now names the actual immutable compiler, retained
+extraction, preparation/binding, matched export engine, final manifest and
+production image. Its timeout and memory are the settings of the passing
+recovery. Explicit continuation must retain the original raw output directory
+so the existing stage receipts can reuse completed preparation. TEST's central
+`20261103T225350Z.{log,rc}` adopts full rung3 acceptance;
+`20261103T220911Z.{log,rc}` and `20261103T225350Z-source-origins.{log,rc}`
+retain the separate focused owner qualifications.
+
+Limits: retained Source/preparation and resumed successful export batches are
+reused; these are not fresh cold-build timings. Verified/trusted loading is
+the pipeline's real decision, not an all-verified claim. The stated workloads
+do not execute every body. Rung4's IMAGE-owned journal resume and LINK's full
+matching Native1 runtime composition still lack complete acceptance. Finite
+replacement and shared-page per-scope passes remain distinct from full-producer
+publication, restoration and layout evolution.
+
+Conclusion: complete rung3 A/B passes on Native36/AOT50, and TEST's canonical
+data now selects that chain. The priority table advances to rung4 while
+retaining failed, interrupted and finite-control results separately.
+
+The existing recipe/retry diagnostic initially stopped in global fixture
+setup because the replacement Workspace lacked Clang AST headers (exit3,
+`20261103T224734Z`). Installing the declared matching `libclang-18-dev` package
+restored that prerequisite. The unchanged existing check then passed
+(pytest0.23s; outer161.9290s including cold fixture builds), central
+`20261103T225255Z.{log,rc}` exit0. This is host orchestration validation; the
+actual complete A/B receipts above supply the KVM evidence. No compiler
+regression is inferred from the missing development package.
