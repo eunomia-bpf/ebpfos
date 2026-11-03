@@ -6,6 +6,7 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include <bpf/libbpf.h>
 
 namespace ebpfos {
 // Native tracing arguments occupy aligned u64 slots. Retain a full slot load
@@ -16,8 +17,15 @@ inline unsigned retainNativeContextSlotAlignment(llvm::Module &module) {
  unsigned changed=0;
  for(Function &function:module) {
   auto section=function.getSection();
-  const StringRef prefixes[]={"fentry/","fentry.s/","fexit/","fexit.s/","fmod_ret/","fmod_ret.s/","fsession/","fsession.s/","tp_btf/","lsm/","lsm.s/"};
-  bool native=llvm::any_of(prefixes,[&](StringRef prefix){return section.starts_with(prefix);});
+  bpf_prog_type programType; bpf_attach_type attachType;
+  bool native=false;
+  if(!libbpf_prog_type_by_name(section.str().c_str(),&programType,&attachType))
+   switch(attachType) {
+    case BPF_TRACE_FENTRY: case BPF_TRACE_FEXIT: case BPF_MODIFY_RETURN:
+    case BPF_TRACE_FSESSION: case BPF_TRACE_RAW_TP:
+    case BPF_LSM_MAC: case BPF_LSM_CGROUP: native=true;break;
+    default:break;
+   }
   if(!native || function.isDeclaration() || function.isVarArg() || function.arg_size()!=1 ||
      !function.getArg(0)->getType()->isPointerTy() || function.getArg(0)->getType()->getPointerAddressSpace() ||
      function.getArg(0)->hasByValAttr() || function.getArg(0)->hasInAllocaAttr() ||

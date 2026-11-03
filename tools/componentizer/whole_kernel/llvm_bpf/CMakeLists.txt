@@ -76,5 +76,8 @@ llvm_map_components_to_libnames(core_libraries Analysis AsmPrinter CodeGen CodeG
   Core GlobalISel IPO IRReader MC MCParser Passes ScalarOpts SelectionDAG Support Target TargetParser TransformUtils
   X86AsmParser X86Desc X86Info)
 add_executable(bpf-codegen "${PROJECT_ROOT}/tools/componentizer/whole_kernel/bpf_codegen.cpp")
+target_include_directories(bpf-codegen PRIVATE "${PROJECT_ROOT}/kernel/tools/lib"
+                           "${PROJECT_ROOT}/kernel/tools/include/uapi")
 target_link_libraries(bpf-codegen PRIVATE "-Wl,--start-group"
-                      LLVMModifiedBPFTarget ${core_libraries} "-Wl,--end-group")
+                      LLVMModifiedBPFTarget ${core_libraries} "-Wl,--end-group"
+                      "${CMAKE_CURRENT_BINARY_DIR}/libbpf/libbpf.a" elf z zstd)

@@ -10,6 +10,10 @@ compiler_source=$2
 compiler_build=$3
 compiler_jobs=${4:-2}
 compiler_root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+mkdir -p "$compiler_build/libbpf"
+make -s -C "$compiler_root/kernel/tools/lib/bpf" \
+  OUTPUT="$(realpath "$compiler_build/libbpf")/" \
+  "$(realpath "$compiler_build/libbpf")/libbpf.a"
 cmake -S "$compiler_root/tools/componentizer/whole_kernel/llvm_bpf" \
   -B "$compiler_build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_CXX_COMPILER=clang++-18 -DCMAKE_C_COMPILER=clang-18 \
