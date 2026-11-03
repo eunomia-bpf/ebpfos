@@ -283,13 +283,11 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
         outcome = live.get(name) if live is not None else None
         replaceable, live_cause = '', outcome['cause'] if outcome is not None else ''
         if live is not None and booted and tier != 'unknown':
-            if tier == 'native':
-                replaceable, live_cause = 0, 'not_running_as_ebpf'
-            elif outcome is not None:
+            if outcome is not None:
                 replaceable, live_cause = outcome['value'], outcome['cause']
             else:
                 live_cause = 'missing_same_image_transaction_receipt'
-        elif booted and tier in ('verified', 'trusted'):
+        elif booted and tier != 'unknown':
             live_cause = 'missing_same_image_transaction_receipt'
         yield dict(id=definition['id'], function=name, source=definition.get('source', ''),
                    tier=tier if booted or admitted else 'unknown', cause=cause, compiler_cause=compiler_cause, compiled=emitted,

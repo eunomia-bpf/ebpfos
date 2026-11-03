@@ -218,8 +218,8 @@ class Measurement(unittest.TestCase):
             self.assertEqual([r['tier'] for r in tiers],['trusted','native'])
             self.assertEqual(live,{'f':dict(value='',cause='restoration_not_completed')})
             rows=list(measure.definition_rows(definitions,{},[dict(function='f',tier='trusted'),dict(function='n',tier='native')],{},booted=True,live=live))
-            self.assertEqual([r['live_replaceable'] for r in rows],['',0])
-            self.assertEqual([r['live_cause'] for r in rows],['restoration_not_completed','not_running_as_ebpf'])
+            self.assertEqual([r['live_replaceable'] for r in rows],['',''])
+            self.assertEqual([r['live_cause'] for r in rows],['restoration_not_completed','missing_same_image_transaction_receipt'])
             missing=list(measure.definition_rows([dict(id='g',function='g')],{},
                 [dict(function='g',tier='trusted')],{},booted=True,live=live))
             self.assertEqual(missing[0]['live_replaceable'],'')
@@ -345,7 +345,9 @@ class Measurement(unittest.TestCase):
         rows = list(measure.definition_rows(definitions, compiled, tiers,
                     dict(g='jit_errno_95'), booted=True, live={'f':dict(value=1,cause='')}))
         self.assertEqual([r['cause'] for r in rows], ['compiler:codegen', 'jit_errno_95'])
-        self.assertEqual([r['live_replaceable'] for r in rows], [0, 0])
+        self.assertEqual([r['live_replaceable'] for r in rows], [1, ''])
+        self.assertEqual(rows[1]['live_cause'], 'missing_same_image_transaction_receipt')
+        self.assertEqual([r['running_ebpf'] for r in rows], [0, 0])
         summary = measure.summary_rows(rows, 'passed')
         self.assertEqual([r['metric'] for r in summary], ['definitions', 'compiled',
             'running_ebpf_from_boot', 'verified', 'live_replaceable', 'native'])
