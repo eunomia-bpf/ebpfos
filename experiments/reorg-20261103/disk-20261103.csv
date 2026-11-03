@@ -1,0 +1,6 @@
+path,allocated_bytes,decision,reason
+results/rung2-network,2059362304,retain,current cohort receipts and inputs
+results/bisect-ladder-20261102,150253568,review,old bisection raw output; reference scan pending
+/workspaces/ebpfos-p-inputs/native-whole-20261028,2244190208,retain,retained experiment configurations name this input
+/workspaces/ebpfos-p-inputs/c5,603238400,review,current reader check pending
+/workspaces/AOTDEMO-inputs/build,1220718592,review,named build/fixture inputs need checking
