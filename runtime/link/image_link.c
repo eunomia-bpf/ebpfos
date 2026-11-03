@@ -47,6 +47,7 @@ struct entry {
  uint32_t program_flags, attach_id;
  bool automatic, table_only, field_proto;
  bool fd_owned;
+ bool target_binding_attempted;int target_binding_error;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
  int verified_error;
  unsigned rejection_log_level;
@@ -605,7 +606,7 @@ int main(int argc, char **argv)
  struct btf *types = NULL;uint32_t *targets = NULL;int *programs = NULL, *operations = NULL;size_t operations_count = 0;
  struct rlimit workload_files;
  bool restore_files = false;
- bool published = false, restored = false;
+ bool published = false, restored = false, publication_attempted = false;
  int publication_error = 0, restoration_error = 0;
  size_t linked_count = 0;
  if (argc > 3 && !strcmp(argv[arg], "--result")) {
@@ -664,14 +665,15 @@ int main(int argc, char **argv)
  }
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd < 0 || entries[i].table_only) continue;
+  entries[i].target_binding_attempted = true;
   int id = entries[i].target_id ?: btf__find_by_name_kind(types, entries[i].target, BTF_KIND_FUNC);
   if (id < 0) {
    fprintf(stderr, "native target %s: %s (%d)\n", entries[i].target, strerror(-id), id);
-   rc = id;goto done;
+   rc = entries[i].target_binding_error = id;goto done;
   }
   const struct btf_type *type = btf__type_by_id(types, id);
   if (!type || !btf_is_func(type) || strcmp(entries[i].target, btf__name_by_offset(types, type->name_off))) {
-   rc = -EINVAL;goto done;
+   rc = entries[i].target_binding_error = -EINVAL;goto done;
   }
   targets[i] = id;
   entries[i].target_id = id;
@@ -688,11 +690,13 @@ int main(int argc, char **argv)
   struct bpf_kernel_rule_version version = {.function_count=linked_count,
    .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,.function_btf_ids=(uintptr_t)functions,
    .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
+  publication_attempted = true;
   link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
   free(functions);
  } else {
   struct rt_entry_objects objects = {.target_fd=btf_fd,.targets=targets,.programs=programs,
    .count=linked_count,.operations=operations,.operations_count=operations_count};
+  publication_attempted = true;
   link = rt_entry_objects_link(&objects);
  }
  if (link < 0) {rc = publication_error = -errno;goto done;}
@@ -726,7 +730,7 @@ done:
  if (result_path) {
   int report = write_tier_result(result_path, rc, published, restored,
                                cgroup ? "kernel_rule" : "entry_link",
-                               publication_error, restoration_error);
+                               publication_attempted, publication_error, restoration_error);
   if (report && !rc) rc = report;
  }
  free_function_members();

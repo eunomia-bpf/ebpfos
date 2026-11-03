@@ -65,6 +65,17 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         (bundle/'image.tsv').write_text('\n'.join(rows)+'\n')
     files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
     files.update({'image/'+p.name: p for p in bundle.iterdir()})
+    if outcome == 'failed-publication':
+        # Keep a loaded-but-unbindable transaction in the same failure control.
+        # It must differ from the actual kernel publication refusal below.
+        missing = tmp_path/'missing-target'
+        prepare(entries, missing)
+        rows = (missing/'image.tsv').read_text().splitlines()
+        fields = rows[1].split('\t')
+        fields[2] = 'entry_missing_target'
+        rows[1] = '\t'.join(fields)
+        (missing/'image.tsv').write_text('\n'.join(rows)+'\n')
+        files.update({'missing-target/'+p.name: p for p in missing.iterdir()})
     output = request.config.getoption('--guest-results')/outcome
     workload = '/bin/busybox cat /proc/entry_link_probe > /output/linked.txt'
     if outcome == 'failed-workload':
@@ -73,7 +84,13 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
 /bin/busybox insmod /fixture.ko
 /bin/busybox cat /proc/entry_link_probe > /output/native.txt
 set +e
-''' + f"/image-link --result /output/tiers.json --module entry_link_fixture /image/image.tsv -- /bin/busybox sh -c '{workload}' > /output/owner.stdout 2> /output/owner.stderr\n" + '''echo $? > /output/owner.rc
+'''
+    if outcome == 'failed-publication':
+        launch += ('/image-link --result /output/binding.json --module entry_link_fixture '
+                   '/missing-target/image.tsv -- /bin/busybox true '
+                   '> /output/binding.stdout 2> /output/binding.stderr\n'
+                   'echo $? > /output/binding.rc\n')
+    launch += f"/image-link --result /output/tiers.json --module entry_link_fixture /image/image.tsv -- /bin/busybox sh -c '{workload}' > /output/owner.stdout 2> /output/owner.stderr\n" + '''echo $? > /output/owner.rc
 set -e
 /bin/busybox cat /proc/entry_link_probe > /output/restored.txt
 '''
@@ -85,6 +102,22 @@ set -e
     result = json.loads(read('tiers.json'))
     assert result['restoration_error'] == 0
     if outcome == 'failed-publication':
+        binding = json.loads(read('binding.json'))
+        assert binding['returncode'] == -2, read('binding.stderr')
+        assert read('binding.rc').strip() != '0'
+        assert binding['publication_attempted'] is False
+        assert binding['publication_error'] == binding['restoration_error'] == 0
+        assert binding['linked_entries'] == binding['restored_entries'] == 0
+        assert sum(binding['loaded_programs'].values()) == 3
+        assert binding['pipeline_bugs'] == 0
+        loaded = {f['function']: f['copies'][0]['load'] for f in binding['functions'] if 'load' in f['copies'][0]}
+        assert loaded['entry_target_a']['target_binding'] == dict(error=0)
+        assert loaded['entry_target_b']['target_binding'] == dict(error=-2)
+        assert loaded['retired_init']['target_binding'] is None
+        for load in loaded.values():
+            assert load['program_id'] > 0
+            assert load['publication'] is None
+        assert result['publication_attempted'] is True
         assert result['publication_error'] < 0
         assert read('owner.rc').strip() != '0', read('owner.stderr')
         assert result['returncode'] != 0
@@ -97,6 +130,7 @@ set -e
                     assert copy['load']['publication'] == dict(
                         mechanism='entry_link', published=False, restored=False)
         return
+    assert result['publication_attempted'] is True
     assert result['publication_error'] == 0
     assert result['returncode'] == (7 if outcome == 'failed-workload' else 0)
     assert result['linked_entries'] == result['restored_entries'] == 2

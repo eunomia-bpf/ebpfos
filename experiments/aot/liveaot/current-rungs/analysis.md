@@ -240,3 +240,26 @@ its ftrace ownership flag. Kernel commit
 `69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0` introduced that sharing on
 2026-10-31. No duplicate site decoder or new fix was added. Applicability was
 checked against root HEAD `46ae60bbb18fc8a97ab6aaa8c7f1fab28dcd2b53` and kernel HEAD `0bd8f9552cac6c284b6b565f419af1680d2533b3`.
+
+
+## Binding-stage receipts after the full-image failure
+
+The existing loader now records each attempted native target binding as
+`load.target_binding.error`, with zero on successful resolution and the actual
+errno on failure. Unattempted bindings remain null. The transaction also records
+whether its owning publication API was invoked; before that call, publication
+records remain null. This preserves the distinction exposed by the actual full
+image: all bodies can load, yet target binding can fail before publication.
+The failed full receipt is preserved unchanged; no field was retroactively
+invented for that historical run.
+
+The same three existing tier KVM controls pass in 48.52 seconds. Within the
+existing failed-publication item, an additional transaction actually loads all
+three programs, fails missing target binding with -2 and publication unattempted,
+then the original ABI mismatch actually reaches the kernel and fails publication
+with -91. Both preserve the original native probe. Success and workload-failure
+controls still prove publication and restoration. Raw results are under
+`results/live-scope/current-rungs/binding-qualified`; this is diagnostic contract
+qualification, not a full-rung replacement claim. The original full-image loader
+binary and matching full inputs are retained while the newly built control loader
+lives in its own temporary qualification directory.

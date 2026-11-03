@@ -6,8 +6,26 @@ native entries. A load or preparation failure publishes nothing. Workload
 failure still detaches, and its exit status is returned. This uses the shared
 entry-link client and journal, with no new call-path code.
 
+Entry JSON can carry `field_authority`, the path to the original image's
+source-write table. Preparation retains it as `field-authority.tsv` beside
+the unchanged load plan; AOT export and its census batches preserve that file.
+The table is produced by the existing field tool from original source and
+original lowered units, never from proposed replacement writes. AOT census
+preparation discovers that original table beside its native object input.
+The shared loader uses the existing field-authority binder against the final
+libbpf `func_info` before loading each program. Absent tables grant no source
+writes; empty tables grant no rows. Exact function ownership, BTF identity,
+stored-value, bounds and modeled-lifetime checks remain in force. Under the
+existing option F policy, a row can authorize other fields of the same type.
+This transports producer metadata; it does not authenticate it against a
+malicious author.
+
 With `--result`, each `functions[].copies[].load` record carries the loaded
-`program_id`, resolved `target_btf_id`, and `publication` outcome. The latter
+`program_id`, resolved `target_btf_id`, and `publication` outcome. Native target
+binding has a separate `target_binding` record: null when unattempted, otherwise
+its actual `error` (zero on success). `publication_attempted` records whether
+the owning publication API was invoked; before that call, every copy has null
+publication even if it loaded successfully. The publication record
 names `entry_link` or `kernel_rule` and records `published` and `restored`
 separately from the workload exit status. A failed workload may still have
 both outcomes true; a load or publication failure has neither. Unbound load-only
@@ -264,8 +282,10 @@ and restored entry counts, and one tier per source function. Entry counts includ
 only loaded programs with an actual text or populated table binding; load-only
 retired init programs remain in `loaded_programs`. `publication_error` and
 `restoration_error` retain the respective kernel errno independently of the
-workload return code; errors before publication remain in `returncode` and the
-load diagnostics. `functions.tsv`
+workload return code. A native-target lookup failure retains its errno in the
+failing copy's `target_binding.error`; successful earlier bindings retain zero,
+and later unattempted bindings remain null. It does not become a verifier/JIT
+refusal or a kernel publication refusal. `functions.tsv`
 records program membership and the declared native exceptions. A function
 with several private copies takes the weakest copy's tier. Each trusted copy
 keeps its normal-load error and raw verifier rejection. Successful loads retain

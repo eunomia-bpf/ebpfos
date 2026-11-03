@@ -90,17 +90,20 @@ static bool entry_bound(const struct entry *entry)
 }
 
 static void entry_receipt(FILE *file, const struct entry *entry,
- const char *mechanism, bool published, bool restored)
+ const char *mechanism, bool attempted, bool published, bool restored)
 {
  fprintf(file, "{\"target\":");json_string(file, entry->target);
  fprintf(file, ",\"program\":");json_string(file, entry->program);
  fprintf(file, ",\"program_id\":%u,\"target_btf_id\":%u", entry->program_id, entry->target_id);
+ fputs(",\"target_binding\":", file);
+ if (!entry->target_binding_attempted) fputs("null", file);
+ else fprintf(file, "{\"error\":%d}", entry->target_binding_error);
  /* A load verdict alone says nothing about publication. A callable can
   * join through a prepared table field without a text target. An unbound
   * load still has no publication evidence. The transaction outcome follows
   * actual table population and link creation, including workload failures. */
  fputs(",\"publication\":", file);
- if (!entry_bound(entry)) fputs("null", file);
+ if (!attempted || !entry_bound(entry)) fputs("null", file);
  else {
   fputs("{\"mechanism\":", file);json_string(file, mechanism);
   fprintf(file, ",\"published\":%s,\"restored\":%s}",
@@ -121,7 +124,7 @@ static void entry_receipt(FILE *file, const struct entry *entry,
 }
 
 static int write_tier_result(const char *path, int rc, bool published, bool restored,
- const char *mechanism, int publication_error, int restoration_error)
+ const char *mechanism, bool attempted, int publication_error, int restoration_error)
 {
  FILE *file = fopen(path, "we");
  if (!file) return -errno;
@@ -134,7 +137,8 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"
          "\"loaded_programs\":{\"verified\":%zu,\"trusted\":%zu}",
          rc, published ? bound : 0, restored ? bound : 0, loaded[0], loaded[1]);
- fprintf(file, ",\"publication_error\":%d,\"restoration_error\":%d,\"functions\":[", publication_error, restoration_error);
+ fprintf(file, ",\"publication_attempted\":%s,\"publication_error\":%d,\"restoration_error\":%d,\"functions\":[",
+         attempted ? "true" : "false", publication_error, restoration_error);
  for (size_t i = 0; i < nfunction_members;) {
   size_t end = i + 1;unsigned tier = member_tier(&function_members[i]);
   while (end < nfunction_members && !strcmp(function_members[i].name, function_members[end].name)) {
@@ -149,7 +153,7 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
   for (size_t j = i; j < end; ++j) {
    if (j != i) fputc(',', file);
    if (function_members[j].entry) {
-    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, published, restored);
+    fputs("{\"load\":", file);entry_receipt(file, function_members[j].entry, mechanism, attempted, published, restored);
     if (*function_members[j].reason) {
      fputs(",\"reason\":", file);json_string(file, function_members[j].reason);
     }
