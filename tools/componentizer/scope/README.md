@@ -12,7 +12,7 @@ python3 tools/compiler.py scope build-callx /var/tmp/ebpfos-p/scope-callx
 /var/tmp/ebpfos-p/scope-callx source.bc callx.bc calls.json
 ```
 
-The [complete class experiment and CSVs](../../../experiments/p-callx-20261027/analysis.md)
+The [complete class experiment and CSVs](../../../experiments/archive/compiler/p-callx-20261027/analysis.md)
 separate compilation of the 2,205 original unresolved-target functions,
 retained compiler outputs and bounded KVM execution controls.
 

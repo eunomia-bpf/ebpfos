@@ -1,0 +1,7 @@
+capability,state,evidence
+native scheduler/ramfs/Unix-stream workloads,30 passing jobs on one published-operations/network image; zero component links,experiments/archive/wk/wk-component-operations-network-20261028/results.csv
+scheduler policy baseline,72 native/scx_simple jobs pass;12 clean policy cycles; no Linux fair-class replacement,experiments/archive/wk/wk-component-operations-network-sched-ext-20261028/results.csv
+inode operations retirement,RT baseline retains map-owner retirement failure; source repair not executed yet; this a4e image excludes the repair,experiments/rt-linking/component-inode-20261028/analysis.md
+owned-state migration,V native fixture135 checks/16 separate oracle checks; no Linux production layout admission; not in this evaluation image,experiments/v-linking/owned-epoch-20261028/analysis.md
+matched livepatch/eBPFOS Linux component prices,"pending automatic source build/install, complete contracts/shared types/inline/entry checks and retirement repair; current catalog reports zero replaceable Linux components",experiments/rt-linking/component-inode-20261028/analysis.md
+ramfs/socket replacement through sched_ext,not applicable: scheduling-policy API,experiments/archive/wk/wk-component-operations-network-sched-ext-20261028/analysis.md

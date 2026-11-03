@@ -1,0 +1,302 @@
+source,destination,action,reason
+experiments/callx-20261028,experiments/archive/pocs/callx-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-assertion-entry,experiments/archive/formal/formal-f8-assertion-entry,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-binding-reader-reuse,experiments/archive/formal/formal-f8-binding-reader-reuse,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-call-blocking-states,experiments/archive/formal/formal-f8-call-blocking-states,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-conditional-resources,experiments/archive/formal/formal-f8-conditional-resources,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-context-resource-lists,experiments/archive/formal/formal-f8-context-resource-lists,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-declared-contracts,experiments/archive/formal/formal-f8-declared-contracts,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-derived,experiments/archive/formal/formal-f8-derived,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-empty-barriers,experiments/archive/formal/formal-f8-empty-barriers,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-evaluated-selections,experiments/archive/formal/formal-f8-evaluated-selections,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-generic-entry-contexts,experiments/archive/formal/formal-f8-generic-entry-contexts,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-global-irq-sharing,experiments/archive/formal/formal-f8-global-irq-sharing,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-gnu-conditionals,experiments/archive/formal/formal-f8-gnu-conditionals,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-immutable-callback-dispatch,experiments/archive/formal/formal-f8-immutable-callback-dispatch,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-increment-values,experiments/archive/formal/formal-f8-increment-values,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-integer-comparisons,experiments/archive/formal/formal-f8-integer-comparisons,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-irq-requirements,experiments/archive/formal/formal-f8-irq-requirements,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-lock-diagnostics,experiments/archive/formal/formal-f8-lock-diagnostics,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-member-spellings,experiments/archive/formal/formal-f8-member-spellings,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-native-acquire-forwarding,experiments/archive/formal/formal-f8-native-acquire-forwarding,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-native-release-chains,experiments/archive/formal/formal-f8-native-release-chains,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-native-release-contexts,experiments/archive/formal/formal-f8-native-release-contexts,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-object-address-identity,experiments/archive/formal/formal-f8-object-address-identity,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-pointer-identities,experiments/archive/formal/formal-f8-pointer-identities,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-pointer-returns,experiments/archive/formal/formal-f8-pointer-returns,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-private-flag-memory,experiments/archive/formal/formal-f8-private-flag-memory,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-readonly-pointer-slots,experiments/archive/formal/formal-f8-readonly-pointer-slots,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-recorded-reference-requirements,experiments/archive/formal/formal-f8-recorded-reference-requirements,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-recorded-sleepability,experiments/archive/formal/formal-f8-recorded-sleepability,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-reference-cfg,experiments/archive/formal/formal-f8-reference-cfg,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-saved-flag-flow,experiments/archive/formal/formal-f8-saved-flag-flow,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-shared-context-graph,experiments/archive/formal/formal-f8-shared-context-graph,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-shared-context-tags,experiments/archive/formal/formal-f8-shared-context-tags,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-shared-header-dependency,experiments/archive/formal/formal-f8-shared-header-dependency,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-sleep-order,experiments/archive/formal/formal-f8-sleep-order,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-assignment-values,experiments/archive/formal/formal-f8-source-assignment-values,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-assumptions,experiments/archive/formal/formal-f8-source-assumptions,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-atomic-effects,experiments/archive/formal/formal-f8-source-atomic-effects,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-cleanup-calls,experiments/archive/formal/formal-f8-source-cleanup-calls,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-compound-updates,experiments/archive/formal/formal-f8-source-compound-updates,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-flag-reads,experiments/archive/formal/formal-f8-source-flag-reads,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-hints,experiments/archive/formal/formal-f8-source-hints,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-irq,experiments/archive/formal/formal-f8-source-irq,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-resource-aliases,experiments/archive/formal/formal-f8-source-resource-aliases,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-source-shifts,experiments/archive/formal/formal-f8-source-shifts,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-statement-values,experiments/archive/formal/formal-f8-statement-values,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-switch-edges,experiments/archive/formal/formal-f8-switch-edges,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-ternary-edges,experiments/archive/formal/formal-f8-ternary-edges,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-ternary-values,experiments/archive/formal/formal-f8-ternary-values,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-unsigned-arithmetic,experiments/archive/formal/formal-f8-unsigned-arithmetic,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-f8-zero-index,experiments/archive/formal/formal-f8-zero-index,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-obligations,experiments/archive/formal/formal-obligations,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/formal-selection,experiments/archive/formal/formal-selection,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/orgc-compiler-driver-20261027,experiments/archive/organization/orgc-compiler-driver-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/orgr-refusals-20261027,experiments/archive/organization/orgr-refusals-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/p-callx-20261027,experiments/archive/compiler/p-callx-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/vunit-20261028,experiments/archive/pocs/vunit-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-C-preparation-intake-20261026,experiments/archive/wk/wk-C-preparation-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-CD-integration-20261027,experiments/archive/wk/wk-CD-integration-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-D-context-intake-20261026,experiments/archive/wk/wk-D-context-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-baseline-frontier-intake-20261026,experiments/archive/wk/wk-baseline-frontier-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-baseline-wave08-intake-20261026,experiments/archive/wk/wk-baseline-wave08-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-budget-interface-20261028,experiments/archive/wk/wk-budget-interface-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-cache-record-durability-20261027,experiments/archive/wk/wk-cache-record-durability-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-cache-20261026,experiments/archive/wk/wk-census-cache-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-load-helper-scope-20261027,experiments/archive/wk/wk-census-load-helper-scope-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-object-durability-20261027,experiments/archive/wk/wk-census-object-durability-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-reader-counts-20261026,experiments/archive/wk/wk-census-reader-counts-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-recipe-recovery-20261026,experiments/archive/wk/wk-census-recipe-recovery-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-census-supervision,experiments/archive/wk/wk-census-supervision,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-change-effects-20261026,experiments/archive/wk/wk-change-effects-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-change-protocol-checker-20261027,experiments/archive/wk/wk-change-protocol-checker-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-authority-20261027,experiments/archive/wk/wk-compact-authority-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-authority-next-20261027,experiments/archive/wk/wk-compact-authority-next-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-20261027,experiments/archive/wk/wk-compact-stream-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next-20261027,experiments/archive/wk/wk-compact-stream-next-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next2-20261028,experiments/archive/wk/wk-compact-stream-next2-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next3-20261028,experiments/archive/wk/wk-compact-stream-next3-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next4-20261028,experiments/archive/wk/wk-compact-stream-next4-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next5-20261028,experiments/archive/wk/wk-compact-stream-next5-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compact-stream-next6-20261028,experiments/archive/wk/wk-compact-stream-next6-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-compiler-checkpoint-20261026,experiments/archive/wk/wk-compiler-checkpoint-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-controls-20261027,experiments/archive/wk/wk-component-controls-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-intake-20261027,experiments/archive/wk/wk-component-intake-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-link-units-20261028,experiments/archive/wk/wk-component-link-units-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-native-call-abi-20261028,experiments/archive/wk/wk-component-native-call-abi-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-native-target-preparations-20261028,experiments/archive/wk/wk-component-native-target-preparations-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-network-20261027,experiments/archive/wk/wk-component-network-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-network-sched-ext-20261027,experiments/archive/wk/wk-component-network-sched-ext-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-operations-network-20261028,experiments/archive/wk/wk-component-operations-network-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-operations-network-sched-ext-20261028,experiments/archive/wk/wk-component-operations-network-sched-ext-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-ramfs-native-prepare-20261028,experiments/archive/wk/wk-component-ramfs-native-prepare-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-sched-ext-20261027,experiments/archive/wk/wk-component-sched-ext-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-source-image-20261028,experiments/archive/wk/wk-component-source-image-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-storage-20261028,experiments/archive/wk/wk-component-storage-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-type-users-20261028,experiments/archive/wk/wk-component-type-users-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-component-unix-stream-20261027,experiments/archive/wk/wk-component-unix-stream-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-continuation-20261026T0145,experiments/archive/wk/wk-continuation-20261026T0145,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-continuation-20261026T0205,experiments/archive/wk/wk-continuation-20261026T0205,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-coordinator-20261026T0125,experiments/archive/wk/wk-coordinator-20261026T0125,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-current-budget-replay-20261028,experiments/archive/wk/wk-current-budget-replay-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-entry-module-preload-20261027,experiments/archive/wk/wk-entry-module-preload-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-entry-storage-control-20261026,experiments/archive/wk/wk-entry-storage-control-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-export-receipts-20261028,experiments/archive/wk/wk-export-receipts-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-fast-export-20261026,experiments/archive/wk/wk-fast-export-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-file-overhead,experiments/archive/wk/wk-file-overhead,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-frozen-link-metadata-intake-20261026,experiments/archive/wk/wk-frozen-link-metadata-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-guest-transport-20261026,experiments/archive/wk/wk-guest-transport-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-host-controls-20261026,experiments/archive/wk/wk-host-controls-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-linker-state-control-20261027,experiments/archive/wk/wk-linker-state-control-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-loop-class-intake-20261026,experiments/archive/wk/wk-loop-class-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-loop-result-repair-intake-20261026,experiments/archive/wk/wk-loop-result-repair-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-memory-start-20261026,experiments/archive/wk/wk-memory-start-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-mid-source-cache-02-20261026,experiments/archive/wk/wk-mid-source-cache-02-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-mid-source-cache-03-20261026,experiments/archive/wk/wk-mid-source-cache-03-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-mid-source-cache-20261026,experiments/archive/wk/wk-mid-source-cache-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-boolean-intake-20261026,experiments/archive/wk/wk-native-boolean-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-boundary-intake-20261028,experiments/archive/wk/wk-native-boundary-intake-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-entry-aliases-20261026,experiments/archive/wk/wk-native-entry-aliases-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-entry-offsets-intake-20261026,experiments/archive/wk/wk-native-entry-offsets-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-init-lifetime-20261026,experiments/archive/wk/wk-native-init-lifetime-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-inline-inputs-20261026,experiments/archive/wk/wk-native-inline-inputs-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-inline-intake-20261026,experiments/archive/wk/wk-native-inline-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-intake-20261026,experiments/archive/wk/wk-native-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-layout-intake-20261027,experiments/archive/wk/wk-native-layout-intake-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-lto0-intake-20261026,experiments/archive/wk/wk-native-lto0-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-resident-intake-20261026,experiments/archive/wk/wk-native-resident-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-source-intake-20261026,experiments/archive/wk/wk-native-source-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-source-types-intake-20261026,experiments/archive/wk/wk-native-source-types-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-native-weak-owners-20261026,experiments/archive/wk/wk-native-weak-owners-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-next-loop-intake-20261026,experiments/archive/wk/wk-next-loop-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-parallel-loads-20261027,experiments/archive/wk/wk-parallel-loads-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-preparation-stop-readback-20261028,experiments/archive/wk/wk-preparation-stop-readback-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-protocol-class-intake-20261028,experiments/archive/wk/wk-protocol-class-intake-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-protocol-interface-20261028,experiments/archive/wk/wk-protocol-interface-20261028,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-resume-20261026,experiments/archive/wk/wk-resume-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-reusable-inputs-20261027,experiments/archive/wk/wk-reusable-inputs-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-B-complete-20261027,experiments/archive/wk/wk-scope-B-complete-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-E-intake-20261026,experiments/archive/wk/wk-scope-E-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-continuation-intake-20261026,experiments/archive/wk/wk-scope-continuation-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-later-intervals-intake-20261026,experiments/archive/wk/wk-scope-later-intervals-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-loss-pairs-intake-20261026,experiments/archive/wk/wk-scope-loss-pairs-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-scope-next-intervals-intake-20261026,experiments/archive/wk/wk-scope-next-intervals-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-seek-admission,experiments/archive/wk/wk-seek-admission,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-seek-evolution,experiments/archive/wk/wk-seek-evolution,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-status-20261026,experiments/archive/wk/wk-status-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-store-width-class-intake-20261026,experiments/archive/wk/wk-store-width-class-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-verified-evolution,experiments/archive/wk/wk-verified-evolution,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-wave09-loop-intake-20261026,experiments/archive/wk/wk-wave09-loop-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-wave10-authority-intake-20261026,experiments/archive/wk/wk-wave10-authority-intake-20261026,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/wk-whole-option-ranking-20261027,experiments/archive/wk/wk-whole-option-ranking-20261027,archived,"Finished analysis and CSV; no checked code/config/design reader, process or uncommitted changes"
+experiments/a-asm,experiments/a-asm,retained,current area
+experiments/allbpf-20261028,experiments/allbpf-20261028,retained,no completed report and CSV
+experiments/aot,experiments/aot,retained,current area
+experiments/arena-atomic-rmw,experiments/arena-atomic-rmw,retained,current area
+experiments/arena-cross-program,experiments/arena-cross-program,retained,current area
+experiments/arena-fault-semantics,experiments/arena-fault-semantics,retained,current area
+experiments/arena-reserved-page,experiments/arena-reserved-page,retained,current area
+experiments/asmjit,experiments/asmjit,retained,current area
+experiments/audit,experiments/audit,retained,current area
+experiments/bisect,experiments/bisect,retained,current area
+experiments/cleanup,experiments/cleanup,retained,current area
+experiments/conform,experiments/conform,retained,current area
+experiments/e1-carrier,experiments/e1-carrier,retained,current area
+experiments/e2-ownership,experiments/e2-ownership,retained,current area
+experiments/eval,experiments/eval,retained,current area
+experiments/f-per-function,experiments/f-per-function,retained,current area
+experiments/formal-f1,experiments/formal-f1,retained,no completed report and CSV
+experiments/formal-f2,experiments/formal-f2,retained,no completed report and CSV
+experiments/formal-f3,experiments/formal-f3,retained,no completed report and CSV
+experiments/formal-f4,experiments/formal-f4,retained,no completed report and CSV
+experiments/formal-f7,experiments/formal-f7,retained,reader/protected reference: runtime/tests/test_state_contract_kvm.py
+experiments/formal-f8,experiments/formal-f8,retained,reader/protected reference: runtime/tests/test_context_contract_kvm.py
+experiments/formal-f8-vla-extents,experiments/formal-f8-vla-extents,retained,uncommitted changes
+experiments/g-migrate,experiments/g-migrate,retained,current area
+experiments/i-indirect,experiments/i-indirect,retained,current area
+experiments/kfifo-bsr-lowering,experiments/kfifo-bsr-lowering,retained,current area
+experiments/kfifo-descriptor-binding,experiments/kfifo-descriptor-binding,retained,current area
+experiments/kfifo-ir-capacity,experiments/kfifo-ir-capacity,retained,current area
+experiments/kfifo-lifecycle,experiments/kfifo-lifecycle,retained,current area
+experiments/kfifo-memcpy-lowering,experiments/kfifo-memcpy-lowering,retained,current area
+experiments/kfifo-source-closure,experiments/kfifo-source-closure,retained,current area
+experiments/lk-component-linker,experiments/lk-component-linker,retained,current area
+experiments/m2-busybox-set,experiments/m2-busybox-set,retained,current area
+experiments/m3-busybox-set,experiments/m3-busybox-set,retained,current area
+experiments/m3-components,experiments/m3-components,retained,current area
+experiments/measure,experiments/measure,retained,current area
+experiments/modules,experiments/modules,retained,current area
+experiments/contributor-differential,experiments/contributor-differential,retained,current area
+experiments/onecode,experiments/onecode,retained,current area
+experiments/org-20261025,experiments/org-20261025,retained,no completed report and CSV
+experiments/org-20261027,experiments/org-20261027,retained,no completed report and CSV
+experiments/p-asm-files,experiments/p-asm-files,retained,no completed report and CSV
+experiments/p-compiler,experiments/p-compiler,retained,uncommitted changes
+experiments/p-inline-asm,experiments/p-inline-asm,retained,no completed report and CSV
+experiments/p-native-record-20261028,experiments/p-native-record-20261028,retained,reader/protected reference: experiments/p-compiler/c5-varargs/config.json
+experiments/p-native-whole-20261028,experiments/p-native-whole-20261028,retained,reader/protected reference: experiments/p-native-record-20261028/config.json
+experiments/p-planner,experiments/p-planner,retained,no completed report and CSV
+experiments/p-unblock-callers-20261027,experiments/p-unblock-callers-20261027,retained,no completed report and CSV
+experiments/p-verifier-scope-20261026,experiments/p-verifier-scope-20261026,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/pctx-program-context,experiments/pctx-program-context,retained,current area
+experiments/perf,experiments/perf,retained,current area
+experiments/pp-process-versions,experiments/pp-process-versions,retained,current area
+experiments/proto,experiments/proto,retained,current area
+experiments/refusals,experiments/refusals,retained,current area
+experiments/results-archive,experiments/results-archive,retained,current area
+experiments/rt-component-runtime,experiments/rt-component-runtime,retained,current area
+experiments/rt-linking,experiments/rt-linking,retained,current area
+experiments/rt-live,experiments/rt-live,retained,current area
+experiments/s-composed-perf,experiments/s-composed-perf,retained,current area
+experiments/sc-static-calls,experiments/sc-static-calls,retained,current area
+experiments/sch-file-link,experiments/sch-file-link,retained,current area
+experiments/shared-state-methods,experiments/shared-state-methods,retained,current area
+experiments/testclean,experiments/testclean,retained,current area
+experiments/u-imports,experiments/u-imports,retained,current area
+experiments/u-linking,experiments/u-linking,retained,current area
+experiments/u-verifier,experiments/u-verifier,retained,current area
+experiments/units,experiments/units,retained,current area
+experiments/usecases,experiments/usecases,retained,current area
+experiments/v-linking,experiments/v-linking,retained,current area
+experiments/v-verifier,experiments/v-verifier,retained,current area
+experiments/verifier,experiments/verifier,retained,current area
+experiments/verifier-call-boundary,experiments/verifier-call-boundary,retained,current area
+experiments/verifier-context-domains,experiments/verifier-context-domains,retained,current area
+experiments/verifier-program-families,experiments/verifier-program-families,retained,current area
+experiments/verifier-sleepable-context-slots,experiments/verifier-sleepable-context-slots,retained,current area
+experiments/verifier-sleepable-load-contexts,experiments/verifier-sleepable-load-contexts,retained,current area
+experiments/vpointer,experiments/vpointer,retained,current area
+experiments/w-blocking,experiments/w-blocking,retained,current area
+experiments/wk-busybox-open,experiments/wk-busybox-open,retained,no completed report and CSV
+experiments/wk-busybox-worklist,experiments/wk-busybox-worklist,retained,no completed report and CSV
+experiments/wk-census-scope-records-20261027,experiments/wk-census-scope-records-20261027,retained,reader/protected reference: experiments/org-20261027/evaluation/config.json
+experiments/wk-census-tiers-20261026,experiments/wk-census-tiers-20261026,retained,reader/protected reference: experiments/wk-continuation-20261026T0225/config.json
+experiments/wk-change-current-frozen-20261027,experiments/wk-change-current-frozen-20261027,retained,reader/protected reference: experiments/u-imports/wave27-20261027/config.json
+experiments/wk-change-frozen-intake-20261026,experiments/wk-change-frozen-intake-20261026,retained,reader/protected reference: experiments/wk-change-current-frozen-20261027/config.json
+experiments/wk-change-rerun-20261026,experiments/wk-change-rerun-20261026,retained,reader/protected reference: experiments/u-imports/callback-returns-20261026/config.json
+experiments/wk-change-study,experiments/wk-change-study,retained,reader/protected reference: docs/design/scale.md
+experiments/wk-compact-stream-next7-20261028,experiments/wk-compact-stream-next7-20261028,retained,reader/protected reference: experiments/u-verifier/whole-image-failures-20261028/config.json
+experiments/wk-continuation-20261026T0225,experiments/wk-continuation-20261026T0225,retained,reader/protected reference: experiments/wk-whole-kernel/status-table-repair-20261027/config.json
+experiments/wk-cpu-offset-rule,experiments/wk-cpu-offset-rule,retained,no completed report and CSV
+experiments/wk-link-regression-20261025,experiments/wk-link-regression-20261025,retained,reader/protected reference: experiments/p-asm-files/binding-regression-20261025/config.json
+experiments/wk-module-cut,experiments/wk-module-cut,retained,no completed report and CSV
+experiments/wk-next-census-inputs-20261027,experiments/wk-next-census-inputs-20261027,retained,reader/protected reference: experiments/p-verifier-scope-20261026/current-source/scope-input-recovery/config.json
+experiments/wk-ready-shared-fields-20261026,experiments/wk-ready-shared-fields-20261026,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave01,experiments/wk-ready-shared-fields-20261026-wave01,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave02,experiments/wk-ready-shared-fields-20261026-wave02,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave03,experiments/wk-ready-shared-fields-20261026-wave03,retained,reader/protected reference: experiments/u-imports/continuation-classes-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave04,experiments/wk-ready-shared-fields-20261026-wave04,retained,reader/protected reference: experiments/u-imports/wave04-protocol-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave05,experiments/wk-ready-shared-fields-20261026-wave05,retained,reader/protected reference: experiments/u-imports/helper-closure-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave06,experiments/wk-ready-shared-fields-20261026-wave06,retained,reader/protected reference: experiments/u-imports/wave06-loops-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave07,experiments/wk-ready-shared-fields-20261026-wave07,retained,reader/protected reference: experiments/u-imports/wave07-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave08,experiments/wk-ready-shared-fields-20261026-wave08,retained,reader/protected reference: experiments/u-imports/wave08-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave09,experiments/wk-ready-shared-fields-20261026-wave09,retained,reader/protected reference: experiments/u-imports/wave09-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave10,experiments/wk-ready-shared-fields-20261026-wave10,retained,reader/protected reference: experiments/u-imports/wave10-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave11,experiments/wk-ready-shared-fields-20261026-wave11,retained,reader/protected reference: experiments/u-imports/wave11-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave12,experiments/wk-ready-shared-fields-20261026-wave12,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave13,experiments/wk-ready-shared-fields-20261026-wave13,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave14,experiments/wk-ready-shared-fields-20261026-wave14,retained,reader/protected reference: experiments/u-imports/wave12-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave15,experiments/wk-ready-shared-fields-20261026-wave15,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave16,experiments/wk-ready-shared-fields-20261026-wave16,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave17,experiments/wk-ready-shared-fields-20261026-wave17,retained,reader/protected reference: experiments/u-imports/wave13-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave18,experiments/wk-ready-shared-fields-20261026-wave18,retained,reader/protected reference: experiments/u-imports/wave14-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave19,experiments/wk-ready-shared-fields-20261026-wave19,retained,reader/protected reference: experiments/u-imports/wave14-20261026/config.json
+experiments/wk-ready-shared-fields-20261026-wave20,experiments/wk-ready-shared-fields-20261026-wave20,retained,reader/protected reference: experiments/u-imports/wave15-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave21,experiments/wk-ready-shared-fields-20261026-wave21,retained,reader/protected reference: experiments/u-imports/wave15-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave22,experiments/wk-ready-shared-fields-20261026-wave22,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave23,experiments/wk-ready-shared-fields-20261026-wave23,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave24,experiments/wk-ready-shared-fields-20261026-wave24,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave25,experiments/wk-ready-shared-fields-20261026-wave25,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave26,experiments/wk-ready-shared-fields-20261026-wave26,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave27,experiments/wk-ready-shared-fields-20261026-wave27,retained,reader/protected reference: experiments/u-imports/wave16-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave28,experiments/wk-ready-shared-fields-20261026-wave28,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave29,experiments/wk-ready-shared-fields-20261026-wave29,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave30,experiments/wk-ready-shared-fields-20261026-wave30,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave31,experiments/wk-ready-shared-fields-20261026-wave31,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave32,experiments/wk-ready-shared-fields-20261026-wave32,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave33,experiments/wk-ready-shared-fields-20261026-wave33,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave34,experiments/wk-ready-shared-fields-20261026-wave34,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave35,experiments/wk-ready-shared-fields-20261026-wave35,retained,reader/protected reference: experiments/u-imports/wave17-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave36,experiments/wk-ready-shared-fields-20261026-wave36,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave37,experiments/wk-ready-shared-fields-20261026-wave37,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
+experiments/wk-ready-shared-fields-20261026-wave38,experiments/wk-ready-shared-fields-20261026-wave38,retained,reader/protected reference: experiments/u-imports/wave18-20261027/config.json
+experiments/wk-ready-verification-20261026-pilot,experiments/wk-ready-verification-20261026-pilot,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave01,experiments/wk-ready-verification-20261026-wave01,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave02,experiments/wk-ready-verification-20261026-wave02,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave03,experiments/wk-ready-verification-20261026-wave03,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave04-continuation,experiments/wk-ready-verification-20261026-wave04-continuation,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave05,experiments/wk-ready-verification-20261026-wave05,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave06,experiments/wk-ready-verification-20261026-wave06,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave07,experiments/wk-ready-verification-20261026-wave07,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave08,experiments/wk-ready-verification-20261026-wave08,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave09,experiments/wk-ready-verification-20261026-wave09,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave10,experiments/wk-ready-verification-20261026-wave10,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-ready-verification-20261026-wave11,experiments/wk-ready-verification-20261026-wave11,retained,reader/protected reference: experiments/u-imports/completed-classes-20261026/config.json
+experiments/wk-scope-compiler-intake-20261026,experiments/wk-scope-compiler-intake-20261026,retained,reader/protected reference: experiments/u-imports/native-result-scope-20261026/config.json
+experiments/wk-scope-recovery-intake-20261026,experiments/wk-scope-recovery-intake-20261026,retained,reader/protected reference: experiments/u-imports/finite-C-WK-20261026/config.json
+experiments/wk-scope-verifier-intake-20261026,experiments/wk-scope-verifier-intake-20261026,retained,reader/protected reference: experiments/u-imports/finite-C-WK-20261026/config.json
+experiments/wk-source-frontier-20261028,experiments/wk-source-frontier-20261028,retained,reader/protected reference: experiments/u-verifier/whole-image-failures-20261028/config.json
+experiments/wk-whole-kernel,experiments/wk-whole-kernel,retained,uncommitted changes
+experiments/y-core-design,experiments/y-core-design,retained,current area
+experiments/z-componentizer,experiments/z-componentizer,retained,current area

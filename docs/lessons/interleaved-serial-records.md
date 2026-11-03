@@ -396,7 +396,7 @@ On 2026-10-18,[RT's TTY diagnostic](../../experiments/rt-live/tty-analysis.md) l
 
 ## Census archive export, October26
 
-The [WK export comparison/CSV](../../experiments/wk-fast-export-20261026/results.csv)
+The [WK export comparison/CSV](../../experiments/archive/wk/wk-fast-export-20261026/results.csv)
 measures the same 32-program archive through UART and QEMU RAM: 7,129 bytes
 in 1.295 versus 0.0359 seconds. The configured image has no block/network/virtio
 support; its pagemap interface permits a driver-free RAM export. Only the

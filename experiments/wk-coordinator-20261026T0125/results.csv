@@ -1,8 +1,0 @@
-step,metric,value,source
-matrix,active_workers,0,results/wk-coordinator-20261026T0125/observation.json.gz
-matrix,signals_sent,0,results/wk-coordinator-20261026T0125/observation.json.gz
-matrix,result_files_changed,0,results/wk-coordinator-20261026T0125/observation.json.gz
-census,active_supervisor,3612143,results/wk-coordinator-20261026T0125/observation.json.gz
-census,active_source_worker,3612153,results/wk-coordinator-20261026T0125/observation.json.gz
-change_study,state,completed,experiments/wk-change-rerun-20261026/results.csv
-baselines,state,completed,experiments/wk-status-20261026/results.csv

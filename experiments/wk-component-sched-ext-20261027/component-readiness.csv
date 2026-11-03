@@ -1,5 +1,0 @@
-capability,observed_state,evidence
-global/cgroup component object API,fixture regressions pass93/55 checks; no Linux-source replacement,experiments/rt-linking/component-tables-20261027/analysis.md
-per-object operations tables,new-image modules refuse BTF -22 before library; required operations UAPI unpublished,experiments/rt-linking/component-tables-20261027/results.csv
-complete Linux-source component versions,native descriptors/source contracts/shared types/full inline and entry coverage pending,experiments/rt-linking/component-tables-20261027/analysis.md
-socket protocol on frozen census image,CONFIG_NET=n; earlier native controls report ENOSYS,experiments/wk-component-controls-20261027/results.csv

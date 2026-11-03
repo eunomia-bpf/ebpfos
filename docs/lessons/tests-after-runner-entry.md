@@ -32,7 +32,7 @@ An AST check is cheap and distinguishes code from comments; a targeted test of t
 
 Check the collected count/names and demonstrate that deleting the live refusal fails the test. Use the normal command as well as imported test discovery.
 
-The [source flags-read run](../../experiments/formal-f8-source-flag-reads/analysis.md)
+The [source flags-read run](../../experiments/archive/formal/formal-f8-source-flag-reads/analysis.md)
 corrects another entry mistake: directly running the IRQ-region helper returned
 success without invoking its defined main function. The earlier source-IRQ
 report's IR row supplied no test evidence. Invoke the compiler runner's actual
@@ -40,7 +40,7 @@ entry; the corrected run calls main and records its pass marker and negative
 controls. The original empty log remains, and the affected report/CSV/config
 state the correction. Unit and KVM checks were separate and remain valid.
 
-The [reference CFG run](../../experiments/formal-f8-reference-cfg/analysis.md)
+The [reference CFG run](../../experiments/archive/formal/formal-f8-reference-cfg/analysis.md)
 finds a later runner integration defect: explicit production-tool inputs pass,
 but the registered lit bundle lacks `native-context-contracts`, already called
 by the fixture's recorded-reference checks. The configured entry fails with

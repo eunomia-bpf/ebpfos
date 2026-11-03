@@ -1,6 +1,0 @@
-capability,state,evidence
-three selected evaluation targets,source boundaries measured on actual networking image; ramfs subsystem and table reported separately; no replaceable target,experiments/wk-component-source-image-20261028/results.csv
-native/scheduler-policy controls,30 native jobs and72 native/scx_simple jobs previously passed on this exact image; no component version installed,experiments/wk-component-operations-network-sched-ext-20261028/analysis.md
-operations-map retirement,RT matching-map repair is now KVM verified and pushed; this older a4e evaluation image excludes that repair,experiments/rt-linking/component-inode-20261028/results.csv
-matched livepatch/eBPFOS Linux component prices,pending complete native source build/install and source/shared-type/inline/entry integration; tested retirement fix must be in the eventual component image,runtime/link/component_version.md
-ramfs/socket replacement through sched_ext,not applicable: scheduling-policy API,experiments/wk-component-operations-network-sched-ext-20261028/analysis.md

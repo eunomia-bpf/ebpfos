@@ -19,7 +19,7 @@ results/rt-namespace-bindings-20261027-01,200130018,deleted,experiments/rt-linki
 results/rt-proc-base-bindings-20261027-08,200128073,deleted,experiments/rt-linking/proc-base-bindings-20261027/analysis.md
 results/rt-timekeeping-bindings-20261027-01,200059579,deleted,experiments/rt-linking/timekeeping-bindings-20261027/analysis.md
 results/rt-function-address-20261027-06,199870351,deleted,experiments/rt-linking/function-address-20261027/analysis.md
-results/rt-verified-fields-20261024-01.tar.gz,197541601,deleted,experiments/rt-linking/verified-fields-20261024/analysis.md;experiments/wk-verified-evolution/analysis.md
+results/rt-verified-fields-20261024-01.tar.gz,197541601,deleted,experiments/rt-linking/verified-fields-20261024/analysis.md;experiments/archive/wk/wk-verified-evolution/analysis.md
 results/rt-vfs-file-views-20261024-01.tar.gz,190839414,deleted,experiments/rt-linking/memory-device-views-20261024/analysis.md;experiments/rt-linking/typed-file-views-20261024/analysis.md
 results/rt-component-inode-20261028-01,187813037,deleted,experiments/rt-linking/component-inode-20261028/analysis.md
 results/rt-file-direct-fault-20261024-01.tar.gz,173314573,deleted,experiments/rt-linking/file-direct-fault-20261024/analysis.md

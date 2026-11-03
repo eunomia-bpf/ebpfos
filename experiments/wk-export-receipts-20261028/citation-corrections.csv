@@ -1,4 +1,0 @@
-file,old_reference,corrected_reference,effect
-experiments/wk-compact-stream-next2-20261028/analysis.md,results/kvm-fast-export-20261027/,results/kvm-fast-export-20261028/,citation only; measured values and verdicts unchanged
-experiments/wk-compact-stream-next3-20261028/analysis.md,results/kvm-fast-export-20261027/,results/kvm-fast-export-20261028/,citation only; measured values and verdicts unchanged
-experiments/wk-component-operations-network-sched-ext-20261028/analysis.md,results/kvm-fast-export-20261027/,results/kvm-fast-export-20261028/,citation only; measured values and verdicts unchanged

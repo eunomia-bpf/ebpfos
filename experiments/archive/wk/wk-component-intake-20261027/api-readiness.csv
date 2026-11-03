@@ -1,0 +1,7 @@
+capability,state,source
+kernel multi-target entry BPF link,verified on two fixture targets,experiments/v-linking/entry-link-20261027/results.csv
+new API Linux-source binding scale,unmeasured; existing large baseline uses the old ioctl interface,experiments/v-linking/entry-link-20261027/analysis.md
+component BPF object and complete source/type checks,not integrated,runtime/link/entry_bpf.md
+generated operations-table objects,pending,runtime/link/entry_bpf.md
+new backend entry forms,reserved compiler NOPs; ftrace-site batches refused,runtime/link/entry_bpf.md
+socket protocol in frozen census image,absent because CONFIG_NET=n,experiments/archive/wk/wk-component-intake-20261027/config.json

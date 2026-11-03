@@ -1,6 +1,6 @@
 # A callable prototype did not establish its execution context
 
-The [binding-root review repair](../../experiments/formal-f8-generic-entry-contexts/analysis.md)
+The [binding-root review repair](../../experiments/archive/formal/formal-f8-generic-entry-contexts/analysis.md)
 removes the source and LLVM readers' named context guesses. BTF/source discovery
 supplies every entry shape, and the existing table reader supplies initialized
 callback paths. Unknown entry kinds retain all supported possibilities; the
@@ -107,9 +107,9 @@ The [October17 native-entry argument composition/CSVs](../../experiments/p-asm-f
 The [October17 native reference-contract family/CSVs](../../experiments/p-asm-files/native-reference-contracts-20261017/analysis.md) distinguishes task usage from rcu_users:original get_task_struct and stock bpf_task_acquire return the same pointer type but acquire different counters. Inherit an existing stock release contract only from an exact identity-argument forwarding body and complete image prototype/contracts. The8518-entry scan proves bpf_task_release forwards to put_task_struct_rcu_user;one pinned-reference graph now verifies and executes,while seven lifetime negatives refuse. Final task-context comparisons32768/0diff;full locking and mixed hardirq/NMI composition remain open.
 
 
-The [October30 checked release-chain extension](../../experiments/formal-f8-native-release-chains/analysis.md) applies that same proof at every forwarding edge, preserving the original stock release witness. A valid prefix can establish a Native contract while an inner changed argument or reserved argument-name mismatch stops further inheritance. Same-type pointers and counters still supply no reference domain. Focused host controls and real KVM execution of the inference compiler pass, including repeat application; toy release bodies do not execute and new endpoint verifier admission remains unproved. This does not close general reference acquisition or lifetime derivation.
+The [October30 checked release-chain extension](../../experiments/archive/formal/formal-f8-native-release-chains/analysis.md) applies that same proof at every forwarding edge, preserving the original stock release witness. A valid prefix can establish a Native contract while an inner changed argument or reserved argument-name mismatch stops further inheritance. Same-type pointers and counters still supply no reference domain. Focused host controls and real KVM execution of the inference compiler pass, including repeat application; toy release bodies do not execute and new endpoint verifier admission remains unproved. This does not close general reference acquisition or lifetime derivation.
 
-The [acquired-return extension](../../experiments/formal-f8-native-acquire-forwarding/analysis.md)
+The [acquired-return extension](../../experiments/archive/formal/formal-f8-native-acquire-forwarding/analysis.md)
 uses the same exact forwarding edge: an acquired pointer must be returned
 directly, with identical logical/physical prototypes, argument contracts and
 LLVM return attributes. Preserve nullable results and already recorded context
@@ -132,7 +132,7 @@ CFG. Keep the unresolved obligation through callers. Fixed/unevaluated bounds
 and local VLA CFG events remain distinct; type-dependent scalar loads alone
 still need a future parameter-entry model. Do not invent an effect order or
 assume a pure bound proves complete source coverage.
-The [evaluated-selection controls](../../experiments/formal-f8-evaluated-selections/analysis.md)
+The [evaluated-selection controls](../../experiments/archive/formal/formal-f8-evaluated-selections/analysis.md)
 distinguish value normalization from use classification. Clang already unwraps
 nondependent `_Generic` and `__builtin_choose_expr` values. The source local-use
 walk must also follow only the selected association and recognize its lvalue
@@ -140,7 +140,7 @@ parent as transparent; traversing unevaluated control/alternatives can invent
 mutations or escapes. Actual selected effects, pointer-address publication,
 unbound loads and release/reacquire invalidation still need their existing
 checks. Selecting an address adds no ownership or lifetime fact.
-The [reference CFG controls](../../experiments/formal-f8-reference-cfg/analysis.md)
+The [reference CFG controls](../../experiments/archive/formal/formal-f8-reference-cfg/analysis.md)
 keep the same exact sequence across unconditional LLVM blocks. A one-block
 shape is not a semantic requirement: follow the real branch chain to one
 call/return, while cycles, conditional dispatch, extra operations and unvisited
@@ -148,7 +148,7 @@ blocks retain obligations. Preserve the per-edge BTF/argument/return/context
 checks and stock domain witness; a pure control-flow repair cannot grant
 ownership from a pointee type. KVM runs inference and metadata application,
 not the synthetic reference bodies or a new verifier endpoint.
-The [recorded-requirement integration](../../experiments/formal-f8-recorded-reference-requirements/analysis.md)
+The [recorded-requirement integration](../../experiments/archive/formal/formal-f8-recorded-reference-requirements/analysis.md)
 closes a later metadata loss: source-context construction must retain existing
 `KF_ACQUIRE` and `KF_RET_NULL` requirements even under sleep-only or RCU-only
 selection. Keep them on the recorded Native boundary; a source alias, caller
@@ -159,7 +159,7 @@ Pending pre-export facts still grant no registration permission.
 
 
 
-The [matched release-context controls](../../experiments/formal-f8-native-release-contexts/analysis.md)
+The [matched release-context controls](../../experiments/archive/formal/formal-f8-native-release-contexts/analysis.md)
 allow that existing release proof when the stock wrapper also requires sleepable
 or RCU-protected entry and the Native declaration already records those exact
 requirements. Check every forwarding edge; a missing inner context stops that
@@ -303,7 +303,7 @@ observations and prints the actual deferred results before checking them.
 The [October27 V concurrent epoch/CSVs](../../experiments/v-linking/concurrent-execution-20261027/analysis.md) adds two real Linux getter callers outside the replaced bodies. Each diagnostic thread owns its buffer and compares the initial logical value, avoiding direct layout reads while migration runs. Cold publication must retry a found frame or an unreliable busy stack before touching data; fourteen combined refusals retain a false snapshot flag, then the run completes 335 assertions and 246,001 measured iterations without value errors. These are controlled getter contexts on a dormant hardware driver, not a proof for active hardware, NMI/MCE or arbitrary future users. No check or counter is inserted into a Linux body.
 
 
-The [source sleeping-marker regression](../../experiments/formal-f8-sleep-order/analysis.md)
+The [source sleeping-marker regression](../../experiments/archive/formal/formal-f8-sleep-order/analysis.md)
 reproduces a certificate-order error: a function-level `might_sleep` marker
 checked at entry misses a later held spin lock. Matching only the outermost
 macro expansion also moves an empty `might_fault` call before a lock inside
@@ -314,7 +314,7 @@ the existing C checker. The guest executes that metadata checker, not an
 unsafe source body, and this does not demonstrate whole-image admission.
 Raw failing controls are `results/verifier-f8-sleep/before.log` and
 `results/verifier-f8-sleep/nested-before.log`.
-The [call-summary control](../../experiments/formal-f8-call-blocking-states/analysis.md)
+The [call-summary control](../../experiments/archive/formal/formal-f8-call-blocking-states/analysis.md)
 finds the same loss across a call: a may-sleep bit before exit releases rejects
 unlock-then-sleep, while exit-only ownership hides a transient callee lock.
 Retain the union of held resources across all blocking sites and keep inherited
@@ -322,7 +322,7 @@ release/reacquire losses. The unchanged C checker checks the resulting
 permissions; the Lean union/frame lemmas assume faithful source transfer.
 
 
-The [empty compiler-barrier control](../../experiments/formal-f8-empty-barriers/analysis.md)
+The [empty compiler-barrier control](../../experiments/archive/formal/formal-f8-empty-barriers/analysis.md)
 finds an unresolved resource summary for a balanced source lock because its
 empty `asm volatile` barrier clears inferred ownership. Empty GNU assembly
 without operands or branches and with only memory/condition-code clobbers
@@ -336,7 +336,7 @@ certificates check balanced locks and preserve the rejection of sleeping
 under a held lock; the guest executes the metadata checker only.
 
 
-The [declared source-duty control](../../experiments/formal-f8-declared-contracts/analysis.md)
+The [declared source-duty control](../../experiments/archive/formal/formal-f8-declared-contracts/analysis.md)
 reproduces a missing RCU obligation: the source join preferred a visible empty
 body and lost its `__must_hold(RCU)` declaration. The unchanged checker then
 accepted a certificate without that duty. Keep declaration requirements and
@@ -348,7 +348,7 @@ annotation header and generated certificates; they execute the existing C
 metadata checker, not the source functions or BPF bodies.
 
 
-The [shared-annotation control](../../experiments/formal-f8-shared-context-tags/analysis.md)
+The [shared-annotation control](../../experiments/archive/formal/formal-f8-shared-context-tags/analysis.md)
 finds that the kernel context header retained exclusive annotations but dropped
 shared acquire/release and conditional-acquire annotations when warnings were
 off. RCU source APIs use the shared forms. Retain distinct shared BTF tags in
@@ -361,7 +361,7 @@ uses the same actual kernel-macro fixture for those readers and cold entry
 compatibility. Shared acquire/release modes must balance, including retained
 regions. Matching transfer declarations still cannot prove an implementation;
 precondition weakening retains its existing cold policy. Prefer semantic Clang attributes over their BTF copies
-so one acquisition does not become two. The [resource-list control](../../experiments/formal-f8-context-resource-lists/analysis.md)
+so one acquisition does not become two. The [resource-list control](../../experiments/archive/formal/formal-f8-context-resource-lists/analysis.md)
 finds that treating a variadic BTF payload as one name loses all listed duties.
 Bind each direct identifier and retain empty or compound elements as unresolved.
 Validate an atom before declaration lookup, so an empty name cannot bind an
@@ -372,7 +372,7 @@ rejection. Executable LLVM graphs match with context tags suppressed; no
 source body or BPF body executes in that guest control.
 
 
-The [source alias controls](../../experiments/formal-f8-source-resource-aliases/analysis.md)
+The [source alias controls](../../experiments/archive/formal/formal-f8-source-resource-aliases/analysis.md)
 find both a lost read-only lock alias and an incorrectly complete summary
 after a pointer parameter's address escapes. Substituting every initializer
 would also misbind changed, skipped-initializer and shadowed locals. Use
@@ -383,7 +383,7 @@ objects. The shared source binder supplies no lifetime or write permission.
 Focused host/KVM controls check generated metadata; source functions and BPF
 bodies never execute in that guest control.
 
-The [builtin pointer round-trip controls](../../experiments/formal-f8-pointer-identities/analysis.md)
+The [builtin pointer round-trip controls](../../experiments/archive/formal/formal-f8-pointer-identities/analysis.md)
 reproduce a lost lock identity through `&*p` and a false address escape for
 `*&p`. Normalize only builtin opposite unary pairs in the shared binder;
 Clang's pointer-use reader must still inspect the final use, so writes and
@@ -391,7 +391,7 @@ actual address escapes remain unsafe. A remaining dereference is a load,
 not a resource identity. This changes source metadata only and supplies no
 pointer lifetime or write grant. Focused host/KVM checks execute generated
 certificates through the existing C checker, not source or BPF bodies. The
-[zero-index controls](../../experiments/formal-f8-zero-index/analysis.md)
+[zero-index controls](../../experiments/archive/formal/formal-f8-zero-index/analysis.md)
 extend that same binder: typed builtin `p[0]` selects the same object as
 `*p`, so address/member round trips can reuse the original resource. Bind the operand once before normalization; substituting caller
 arguments again confuses argument positions. Keep unknown/nonzero indices,
@@ -399,7 +399,7 @@ array-object bases, copied parameter storage and unproved loads unresolved.
 Zero offset does not supply ownership, bounds, lifetime or write permission;
 actual index effects and partial overlaps remain obligations.
 
-The [source IRQ-assertion controls](../../experiments/formal-f8-irq-requirements/analysis.md)
+The [source IRQ-assertion controls](../../experiments/archive/formal/formal-f8-irq-requirements/analysis.md)
 find that IRQ-disabled assertions stayed unresolved while IRQ-enabled
 assertions disappeared from otherwise complete summaries. Capture both
 existing Linux assertions and carry their duties through source CFGs and
@@ -410,7 +410,7 @@ ancestors instead of merging every token in an enclosing macro. Original
 entry facts and opaque Native effects remain premises. Focused KVM checks
 execute the metadata checker, not source assertions or physical IRQ changes.
 
-The [capability-assumption controls](../../experiments/formal-f8-source-assumptions/analysis.md)
+The [capability-assumption controls](../../experiments/archive/formal/formal-f8-source-assumptions/analysis.md)
 find that function `assert_capability` annotations and statement assumptions
 could disappear while their summaries remained complete. Retain assertion
 BTF metadata in both annotation modes; treat the semantic attribute and its BTF
@@ -421,7 +421,7 @@ fields/aliases without parsing display names. Missing evidence, escaped slots
 and loaded pointers stay unresolved. Focused KVM controls check generated
 metadata; no source function or BPF body executes.
 
-The [cold-entry integration control](../../experiments/formal-f8-assertion-entry/analysis.md)
+The [cold-entry integration control](../../experiments/archive/formal/formal-f8-assertion-entry/analysis.md)
 finds that the distinct assertion tag added by that source change is unknown
 to cold entry matching, so even matching unchanged metadata fails. Emit the
 existing caller-precondition tag for the same duty instead. Keep Clang's
@@ -430,7 +430,7 @@ requirements and transfers. The compiler/kernel matcher tests now also read
 actual source-header BPF ELF inputs; the same test code runs in guest userspace.
 This is metadata integration evidence, not kernel publication or BPF execution.
 
-The [global IRQ-sharing controls](../../experiments/formal-f8-global-irq-sharing/analysis.md)
+The [global IRQ-sharing controls](../../experiments/archive/formal/formal-f8-global-irq-sharing/analysis.md)
 find that a task function retained an ordinary lock kind while a separate
 interrupt handler used the same global lock. Join known source uses by scoped
 global storage and overlapping ranges, following typed call bindings even
@@ -440,7 +440,7 @@ visible empty exclusion body proves no use, while an opaque exclusion
 contract alone does not. The existing checker enforces the stronger IRQ-state
 duty; metadata execution does not prove physical IRQ or NMI behavior.
 
-The [typed lock-diagnostic controls](../../experiments/formal-f8-lock-diagnostics/analysis.md)
+The [typed lock-diagnostic controls](../../experiments/archive/formal/formal-f8-lock-diagnostics/analysis.md)
 find unbound held markers and missing held-once/not-held duties. Use the shared
 typed argument binder and original CFG point for the diagnostic family; read
 mode remains metadata, not write permission. A local not-held check must not
@@ -449,7 +449,7 @@ Keep the pointwise exclusion check and infer entry absence from initial
 resource assumptions. Conflicting entry duties and still-held exclusions
 continue to fail. Focused KVM controls execute metadata checks only.
 
-The [source IRQ-transition controls](../../experiments/formal-f8-source-irq/analysis.md)
+The [source IRQ-transition controls](../../experiments/archive/formal/formal-f8-source-irq/analysis.md)
 find valid CLI/STI lock scopes unresolved and an entry/exit call summary
 unable to describe a brief enable before disable. Share the existing MC
 decoder with the source reader; preserve typed callee action graphs in
@@ -459,7 +459,7 @@ Executable functions and calls stay intact. Source/MC/code-generation
 correspondence remains a premise; KVM executes metadata checks, not privileged
 IRQ instructions. Saved-state restoration remains open.
 
-The [source flags-read controls](../../experiments/formal-f8-source-flag-reads/analysis.md)
+The [source flags-read controls](../../experiments/archive/formal/formal-f8-source-flag-reads/analysis.md)
 find a plain RFLAGS read unresolved and its output field store absent from
 source facts. Reuse the existing MC snapshot decoder, keep IRQ state unchanged,
 and retain all GNU assembly outputs through normal typed store facts, plus
@@ -467,7 +467,7 @@ reads for read/write operands. Do not turn a flags read into IRQ disable or
 a saved-state token. Output values, conditional restoration and assembly
 memory/lifetime proofs remain unresolved; guest evidence is metadata only.
 
-The [saved-flag value-flow controls](../../experiments/formal-f8-saved-flag-flow/analysis.md)
+The [saved-flag value-flow controls](../../experiments/archive/formal/formal-f8-saved-flag-flow/analysis.md)
 find that unrelated source branches cannot establish conditional restoration.
 Carry only typed IF-bit facts from the actual snapshot through copied integer
 values and source-call bindings. Retain Clang conversions and value precision;
@@ -478,7 +478,7 @@ remove a source edge; an unknown mask or unbound argument must retain its
 paths. This neither acquires a resource nor proves reference lifetime. The
 source/value/pruning correspondence remains a premise; KVM checks metadata.
 
-The [compound-update controls](../../experiments/formal-f8-source-compound-updates/analysis.md)
+The [compound-update controls](../../experiments/archive/formal/formal-f8-source-compound-updates/analysis.md)
 find a lost saved IF relation after a bitwise compound assignment and a
 missing field input read. Retain the update's read point, Clang computation
 and destination conversions, and its observed result through the existing
@@ -487,7 +487,7 @@ must not pin values delegated to F7 range checks; a result used by source
 control must retain its operator and operands. Paired projection controls
 cover both cases. Guest checks execute generated metadata, not update bodies.
 
-The [unsigned arithmetic controls](../../experiments/formal-f8-unsigned-arithmetic/analysis.md)
+The [unsigned arithmetic controls](../../experiments/archive/formal/formal-f8-unsigned-arithmetic/analysis.md)
 use LLVM KnownBits for addition/subtraction only when Clang records an unsigned
 expression type. Apply the promoted computation width before the destination
 conversion, including `_BitInt` precision and modular wraparound. Do not infer
@@ -496,7 +496,7 @@ missing signedness retain possible paths; arithmetic does not itself disable
 interrupts or acquire a saved-state token. Guest checks execute metadata, not
 the source arithmetic or IRQ instructions.
 
-The [source-shift controls](../../experiments/formal-f8-source-shifts/analysis.md)
+The [source-shift controls](../../experiments/archive/formal/formal-f8-source-shifts/analysis.md)
 use the same KnownBits path for explicitly unsigned shifts. C promotes the
 operands separately: retain a wide or narrow count's own precision and prove
 all represented counts nonnegative and below the left width before calling
@@ -505,7 +505,7 @@ hardware count masking cannot justify invalid C shifts. Negative narrow signed,
 oversized wide and missing-type counts remain unknown. Guest checks execute
 metadata; invalid source controls never execute their bodies.
 
-The [increment-result controls](../../experiments/formal-f8-increment-values/analysis.md)
+The [increment-result controls](../../experiments/archive/formal/formal-f8-increment-values/analysis.md)
 reuse the captured update path for built-in integer values: postfix returns
 the saved read, prefix the converted store. Do not reread a mutated local or
 borrowed caller cell for a postfix result. Include the implicit int operand in
@@ -518,7 +518,7 @@ requeue weakened facts, rather than enumerating every counter value. Keep
 uncertain edges; neither an iteration cap nor an assumed loop bound supplies
 a source proof. Guest checks execute metadata, not increment or IRQ bodies.
 
-The [private flag-memory controls](../../experiments/formal-f8-private-flag-memory/analysis.md)
+The [private flag-memory controls](../../experiments/archive/formal/formal-f8-private-flag-memory/analysis.md)
 find a missing relation across source helpers taking an automatic integer's
 address. Stable pointer bits alone do not prove no capture. Close typed
 source access/forwarding footprints and revoke them for opaque, escaping,
@@ -529,7 +529,7 @@ storage. Keep bare pointer memory unknown. An available helper's real store
 replaces the saved value; it is not a read-only promise. Guest checks execute
 metadata, and bounds/reference lifetime remain separate obligations.
 
-The [source assignment result controls](../../experiments/formal-f8-source-assignment-values/analysis.md)
+The [source assignment result controls](../../experiments/archive/formal/formal-f8-source-assignment-values/analysis.md)
 reproduce a missing relation when a plain assignment is used as a value.
 Capture its converted result at the actual store, including Boolean, `_BitInt`
 and bit-field precision; do not reread the destination after later writes.
@@ -541,7 +541,7 @@ results do not publish their destination pointer; their actual store events
 still check pointer and unknown-expression escapes. These are metadata facts,
 not memory bounds, reference lifetime or a new source/code-generation proof.
 
-The [source cleanup controls](../../experiments/formal-f8-source-cleanup-calls/analysis.md)
+The [source cleanup controls](../../experiments/archive/formal/formal-f8-source-cleanup-calls/analysis.md)
 reproduce an unknown effect for C cleanup attributes despite Clang retaining
 the exact callback and CFG position. Record the existing implicit call rather
 than discard it or add a wrapper. Reuse ordinary call contracts and typed
@@ -552,7 +552,7 @@ storage, not an unstable pointer or caller ownership; only pointer values
 need the pointer-stability check. Unknown callbacks/destructors stay
 unresolved, and callback discovery establishes no reference-count proof.
 
-The [object/address identity controls](../../experiments/formal-f8-object-address-identity/analysis.md)
+The [object/address identity controls](../../experiments/archive/formal/formal-f8-object-address-identity/analysis.md)
 return to the cleanup control's overlapping resource-expression stop. A
 source capability object and its typed address denote the same object;
 keeping both as separate tokens loses a valid lock/release relation. Normalize
@@ -561,7 +561,7 @@ pointer-slot addresses separate from pointees and keep different/partially
 overlapping subobjects unresolved. Mixed forms must still expose duplicate
 acquisition, and neither by-value copies nor address spelling grant ownership.
 This metadata identity establishes no pointer lifetime or write authority.
-The [typed member-spelling controls](../../experiments/formal-f8-member-spellings/analysis.md)
+The [typed member-spelling controls](../../experiments/archive/formal/formal-f8-member-spellings/analysis.md)
 extend the shared binder to built-in arrow/dot/dereference forms after caller
 substitution. Keep raw source control expressions and physical offsets intact.
 An intermediate candidate exposed a false certificate when a field type hid
@@ -570,7 +570,7 @@ selection until a proved private binding supplies its value. Root the negative
 fixture so an absent entry cannot hide that certificate. Mixed-spelling
 release/reacquire remains a break in continuous protection.
 
-The [read-only pointer-storage controls](../../experiments/formal-f8-readonly-pointer-slots/analysis.md)
+The [read-only pointer-storage controls](../../experiments/archive/formal/formal-f8-readonly-pointer-slots/analysis.md)
 require both stable initialization and a closed read-only source footprint.
 Use the existing pointer-use solver for scalar memory and pointer reads;
 never substitute a pointer's initializer underneath its address. Keep that
@@ -581,7 +581,7 @@ as well as explicit uses; casts, mutation, volatile storage and escapes stay
 unresolved. Known pointer identity proves neither target lifetime nor a new
 reference. Conditional resource joins remain a separate obligation.
 
-The [source pointer-return controls](../../experiments/formal-f8-pointer-returns/analysis.md)
+The [source pointer-return controls](../../experiments/archive/formal/formal-f8-pointer-returns/analysis.md)
 require every exit path to return the same canonical typed address through
 stable inputs. Reuse the existing call resolver, binder and private pointer
 footprint; preserve caller indices once and file-local global units. A known
@@ -591,7 +591,7 @@ automatic/copied storage and unavailable bodies remain unbound. Returning a
 loaded private pointer value does not publish the cell's storage; an unbound
 borrowed load still supplies no resource kind or ownership.
 
-The [conditional-address controls](../../experiments/formal-f8-conditional-resources/analysis.md)
+The [conditional-address controls](../../experiments/archive/formal/formal-f8-conditional-resources/analysis.md)
 retain a conditional's typed condition and both arms in the existing source
 producer. A resource identity needs equal proved pointer-arm identities;
 its result type cannot hide an unbound load under a selected member. Keep
@@ -602,21 +602,21 @@ unbound-load summary still has no proved resource kind or certificate.
 Focused KVM checks execute the existing C metadata checker, not source lock
 or pointer bodies.
 
-The [ternary CFG control](../../experiments/formal-f8-ternary-edges/analysis.md)
+The [ternary CFG control](../../experiments/archive/formal/formal-f8-ternary-edges/analysis.md)
 shows that a typed known condition still cannot prune an edge whose truth
 binding is missing. Retain Clang's ternary true/false successors in the
 existing CFG path; the existing KnownBits check decides feasibility. Reversed
 arms and a deliberate IRQ toggle test successor direction, while unknown
 masks and unbound helper arguments retain both paths. A mutation in the
 selected arm must not replace the earlier captured condition read. Switch
-[case/default controls](../../experiments/formal-f8-switch-edges/analysis.md)
+[case/default controls](../../experiments/archive/formal/formal-f8-switch-edges/analysis.md)
 reuse the same edge-predicate transfer with actual converted case values and
 ranges. Bind every source case and successor before filtering. A default is
 the complement of covered case predicates, not the selector's Boolean truth;
 missing predicates stay unknown. Scope copied predicates with source calls,
 and keep fallthrough/goto edges independent of dispatch selection. Balance
 the default disjunction instead of adding a case limit. The
-[conditional-result controls](../../experiments/formal-f8-ternary-values/analysis.md)
+[conditional-result controls](../../experiments/archive/formal/formal-f8-ternary-values/analysis.md)
 extend the existing KnownBits transfer: select an arm only when truth is
 proved, otherwise intersect both converted arm facts. Preserve actual C
 precision, Boolean conversion and signedness; a shared IF bit can survive
@@ -625,7 +625,7 @@ no restoration proof. Integer comparisons also need Clang's converted
 operand precision/sign, not their `int` result type or the variable's original
 declared type. Reuse LLVM KnownBits signed/unsigned comparison transfers;
 missing signedness or an uncertain result keeps both paths. The
-[comparison controls](../../experiments/formal-f8-integer-comparisons/analysis.md)
+[comparison controls](../../experiments/archive/formal/formal-f8-integer-comparisons/analysis.md)
 exercise mixed-sign conversion, bit-precise and wide operands and unknown
 ranges without assuming a relational entry fact. Guest evidence remains metadata-checker execution, not
 physical IRQ execution. GNU omitted-middle conditionals bind an opaque common
@@ -633,7 +633,7 @@ value, rather than evaluating the source operand again. For integer results,
 reuse Clang's common expression's captured read/call/update cells in both
 condition and true-arm facts, retaining the actual true-arm conversion. Bind
 the CFG condition through that same relation. The
-[GNU conditional controls](../../experiments/formal-f8-gnu-conditionals/analysis.md)
+[GNU conditional controls](../../experiments/archive/formal/formal-f8-gnu-conditionals/analysis.md)
 check a side-effecting call, postfix result, fallback mutation and sleep;
 pointer-valued opaque operands remain unresolved. Serializing a common fact
 must neither compose another call nor repeat a source update. Integer statement
@@ -641,7 +641,7 @@ expressions have a separate final-value binding: use Clang's
 `getStmtExprResult()` and the existing captured read/call/update cell, including
 trailing null statements. Cleanup can mutate or end the local storage after
 that value is captured; forwarding the local cell would lose or change the
-result. The [statement-result controls](../../experiments/formal-f8-statement-values/analysis.md)
+result. The [statement-result controls](../../experiments/archive/formal/formal-f8-statement-values/analysis.md)
 retain that order and keep unknown cleanup, sleep effects and pointer results
 unresolved or rejected under the existing checker. Compiler
 prediction builtins need their actual Clang builtin identity and converted
@@ -650,7 +650,7 @@ one AST binding for values, CFG effects and call discovery. Explicit source
 attributes on the declaration or its arguments retain the existing contract
 path; builtin identity cannot erase a recorded resource requirement. Preserve
 every argument load/update/call at its CFG point. The
-[prediction controls](../../experiments/formal-f8-source-hints/analysis.md)
+[prediction controls](../../experiments/archive/formal/formal-f8-source-hints/analysis.md)
 check mutation and sleep in other arguments, borrowed/private loads, ordinary
 lookalikes and uncertain values even with probability one. Returning the
 argument's captured read is essential after a later hint-argument mutation.
@@ -662,7 +662,7 @@ its source body at the call point. A mutable initializer or signature pool is
 not an exact target. Keep external/interposable definitions and unknown bases
 unresolved. Callback effects can then retain the caller's IRQ state without
 inventing an entry kind from an API or record name. The
-[immutable dispatch controls](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md)
+[immutable dispatch controls](../../experiments/archive/formal/formal-f8-immutable-callback-dispatch/analysis.md)
 check these distinctions with the unchanged C checker in KVM; source/LLVM/image
 correspondence and precise physical context inference remain premises/open work.
 
@@ -673,7 +673,7 @@ Independent atomic field controls also claimed complete memory-user facts.
 Retain every atomic AST event and its typed address/operands at the actual CFG
 point. Until its effects are modeled, keep resource flow and memory-user closure
 unresolved and revoke private pointer-use assumptions. The
-[source atomic report](../../experiments/formal-f8-source-atomic-effects/analysis.md)
+[source atomic report](../../experiments/archive/formal/formal-f8-source-atomic-effects/analysis.md)
 separates baseline metadata acceptance from physical execution; no unsafe body
 ran. The earlier pointer-storage draft exposed the same AST omission: its
 `__atomic_store_n(slot,&other)` control produced false balanced metadata which
@@ -688,7 +688,7 @@ kind/permission pairs through the shared closure and emit each recorded state;
 unknown permission retains both alternatives. Preserve pairs when joining
 callers so a sleepable task alternative and a non-sleepable boot alternative
 cannot manufacture another permission. The
-[recorded-sleepability controls](../../experiments/formal-f8-recorded-sleepability/analysis.md)
+[recorded-sleepability controls](../../experiments/archive/formal/formal-f8-recorded-sleepability/analysis.md)
 check direct/recursive context closure, partial facts and the unchanged C
 checker's sleep rejection in KVM. Controlled fixture permissions remain explicit
 assumptions; they do not establish automatic physical entry discovery.

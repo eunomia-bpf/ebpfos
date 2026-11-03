@@ -1,6 +1,0 @@
-component,baseline,state,evidence
-scheduler class,sched_ext,72 completed native/scx_simple jobs and12 clean attach/restores; policy comparison; no fair-class replacement,experiments/wk-component-network-sched-ext-20261027/results.csv
-ramfs,native Linux,five25-check native file lifecycles on confirmed ramfs; no component replacement,experiments/wk-component-network-20261027/results.csv
-Unix stream protocol,native Linux,five15-check complete stream/descriptor cases; no component replacement,experiments/wk-component-unix-stream-20261027/results.csv
-all three selected Linux components,matched livepatch/eBPFOS,pending automatic Linux native source build/install and complete source/shared-type/inline/entry checks; zero replaceable Linux components,experiments/rt-linking/component-tables-execution-20261028/analysis.md
-ramfs and socket protocols,sched_ext,not applicable: scheduler-policy API,experiments/wk-component-network-sched-ext-20261027/analysis.md

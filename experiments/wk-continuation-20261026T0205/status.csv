@@ -1,6 +1,0 @@
-metric,value,source
-census_supervisor_active,1,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz
-census_worker_active,1,results/wk-continuation-20261026T0205/observation-20261026T021812.986461Z.json.gz
-regression_matrix_changed,0,experiments/wk-coordinator-20261026T0125/results.csv
-report_CSVs_identical_after_refactor,3,results/wk-baseline-replays-20261026/report-controls.json.gz
-KVM_replay_failures,0,experiments/eval/baseline-replays-20261026/results.csv

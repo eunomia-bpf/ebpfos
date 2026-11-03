@@ -1,0 +1,10 @@
+step,metric,value,state,csv
+census,last_complete_verified_bindings,1465,fresh whole-image census active at revision 1d8f30ff2d75,experiments/wk-census-tiers-20261026/results.csv
+census,scope_recorded_functions,0,fresh whole-image census active at revision 1d8f30ff2d75,experiments/wk-census-tiers-20261026/results.csv
+regression,retained_primary_outcomes,800/800,closed by coordinator: missing declaration catalog and retired checks; results frozen; no active matrix worker,experiments/wk-link-regression-20261025/results.csv
+change_study,policy,57/100 verifier-reached; 2 direct admissions; 0 checked; effects 23/103 checkable and 6 accepted,KVM and differential-effects reruns complete,experiments/wk-change-rerun-20261026/results.csv
+livepatch,median_worker_CPU_ratio,0.9079,KVM complete,experiments/eval/tty-baselines-20261026/results.csv
+trampoline,median_worker_CPU_ratio,0.9611,KVM complete,experiments/eval/tty-baselines-20261026/results.csv
+sched_ext,median_workload_wall_ratio,1.0603,KVM complete: 384 matching SHA256 digests,experiments/eval/sched-ext-baseline-20261026/results.csv
+kernel_call_baselines,median_ns_per_call,native 45.179; livepatch 68.330; trampoline 72.458,"KVM complete: 56,623,104 calls; common loop included",experiments/eval/call-baselines-20261026/summary.csv
+host_controls,whole_suite,701/712 pass; 7 failures; 4 errors,same eleven failure IDs as ORG baseline,experiments/archive/wk/wk-host-controls-20261026/results.csv

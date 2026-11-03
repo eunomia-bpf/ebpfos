@@ -31,7 +31,7 @@ remain saved; no committed semantic regression is established. The original
 capture-repair KVM receipt and limits are in `results/verifier-variadic-record/` and the
 [call-boundary analysis](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31).
 
-The [shared binding-header repair](../../experiments/formal-f8-shared-header-dependency/analysis.md)
+The [shared binding-header repair](../../experiments/archive/formal/formal-f8-shared-header-dependency/analysis.md)
 caught a dependency introduced by moving the BTF reader into a source-shape header.
 The standalone operations-table build had never needed libbpf and could no longer
 find `bpf/btf.h`. The shared header now keeps its source-only API independent and
@@ -60,7 +60,7 @@ patches. The [rung-1 compiler snapshot control](../../experiments/aot/a3d/rung1/
 retains the actual frozen CLI failure, cache-repair units and source/JIT KVM
 controls. This host preparation failure is not a backend refusal of a function.
 
-The [P callx experiment and CSVs](../../experiments/p-callx-20261027/analysis.md) repeats the mixed-source trap in a kernel build: copying the current verifier into the older frozen image source introduces a helper absent from that image's headers. Restore the frozen file and apply only the measured callx patch; do not copy unrelated current source into the export. The same build and fixture modules require the image's pahole 1.31, not the host's 1.25. The mixed-header and pahole failures remain raw and precede the corrected KVM runs.
+The [P callx experiment and CSVs](../../experiments/archive/compiler/p-callx-20261027/analysis.md) repeats the mixed-source trap in a kernel build: copying the current verifier into the older frozen image source introduces a helper absent from that image's headers. Restore the frozen file and apply only the measured callx patch; do not copy unrelated current source into the export. The same build and fixture modules require the image's pahole 1.31, not the host's 1.25. The mixed-header and pahole failures remain raw and precede the corrected KVM runs.
 
 The [RT native component-object run and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md) use a native-only snapshot to exclude the separately pending operations-map changes. Copying the command and pipeline without the same-pin tools/kvm_guest package makes the CLI-list host control fail to import; the other twelve controls pass. Retaining the complete guest Python package restores all thirteen. Both runtime source modules are built against the matching old image's committed headers, vmlinux BTF, Module.symvers and recorded pahole rather than the concurrently rebuilt shared output. The setup failure stays raw and is separate from the source checker's actual entry-attribute refusal.
 
@@ -1382,7 +1382,7 @@ The October25 [views consolidation](../../experiments/org-20261025/kernel-views/
 
 ## Archived Python layout after organization, 2026-10-26
 
-The [WK recovery/CSV](../../experiments/wk-resume-20261026/analysis.md) finds an archived census runner missing its moved work-pool import, then resolving the cache import against the live repository instead of the archive. Copy the actual orchestration dependency and put the archived repository root on its Python search path; the frozen compiler stays unchanged. After source verification finishes, entry-tool capture also asks the old archive for the new tools/eval/whole_image directory. Select the census directory and guest module from the captured layout instead of assuming the live layout. Sixteen focused host controls include a real archived-package import; pending entry checks remain pending, not compiler or verifier rejections.
+The [WK recovery/CSV](../../experiments/archive/wk/wk-resume-20261026/analysis.md) finds an archived census runner missing its moved work-pool import, then resolving the cache import against the live repository instead of the archive. Copy the actual orchestration dependency and put the archived repository root on its Python search path; the frozen compiler stays unchanged. After source verification finishes, entry-tool capture also asks the old archive for the new tools/eval/whole_image directory. Select the census directory and guest module from the captured layout instead of assuming the live layout. Sixteen focused host controls include a real archived-package import; pending entry checks remain pending, not compiler or verifier rejections.
 
 The [October26 V frozen-source intake/CSV](../../experiments/v-linking/f1-frozen-intake-20261026/analysis.md) finds seven available functions falsely refused because intake checked the live kernel checkout after their two C files were consolidated. The builder now checks the selected revision’s Git file list before lazy extraction, and compiles from that frozen tree. The retained preparation comparison has seven gains and zero losses. An image-link attempt naming the host pahole was stopped before testing and repeated with the preceding run’s retained binary; it receives no execution credit.
 
@@ -1394,7 +1394,7 @@ The [October27 V concurrent F1 replay/CSVs](../../experiments/v-linking/concurre
 
 The [October27 V repeated host controls/CSVs](../../experiments/v-linking/repeated-execution-20261027/analysis.md) first add -Werror to a frozen-SDK host build and stop on its existing UAPI userspace warning and signed state comparison. Retain the failed build and use the same -Wall -Wextra flags as the already-shared epoch/task commands; both updated controllers then build, and real KVM checks pass eight migration cycles and sixteen changing tasks. No header layout, verifier option or kernel flag is changed to quiet the warnings. The unchanged kernel modules, their frozen SDK reference, exact host commands, compiled controllers and source snapshots remain recorded.
 
-ORGC's [compiler command move](../../experiments/orgc-compiler-driver-20261027/effects/analysis.md)
+ORGC's [compiler command move](../../experiments/archive/organization/orgc-compiler-driver-20261027/effects/analysis.md)
 finds the same source-closure issue in host dispatch: existing source-bundle
 filters keep Python and shell files but omit the new command manifests and
 top-level compiler command. Updated bundles retain both. An older saved

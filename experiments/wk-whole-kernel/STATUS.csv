@@ -2174,103 +2174,103 @@ historical link census (2026-10-24),verified_eBPF_census_date,2026-10-19,WK,,exp
 historical link census (2026-10-24),native_relinkable,unmeasured,V,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
 historical link census (2026-10-24),current_compiler_link_census,running,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
 historical link census (2026-10-24),interval_seconds,43200,WK,,experiments/wk-whole-kernel/link-census/20261024T054906Z/results.csv
-separate completed B source comparison,original_functions,20965,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,original_compiled,16539,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,original_body_proofs,3039,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,original_body_gains,5,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,original_body_losses,284,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,original_body_net,-279,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,helper_body_proofs,58,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,combined_body_proofs,3097,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,candidate_graph_original_closures,2575,P/WK,,experiments/wk-scope-B-complete-20261027/closure-graphs.csv
-separate completed B source comparison,canonical_graph_original_closures,2559,P/WK,,experiments/wk-scope-B-complete-20261027/closure-graphs.csv
-separate completed B source comparison,zero_return_loads,2927,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,zero_returns_without_body_proof,1,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,old_frozen_source_body_losses,132,P/WK,,experiments/wk-scope-B-complete-20261027/frozen.csv
-separate completed B source comparison,current_frozen_source_body_losses,154,P/WK,,experiments/wk-scope-B-complete-20261027/frozen.csv
-separate completed B source comparison,host_dependency_timeouts,32,P/WK,,experiments/wk-scope-B-complete-20261027/readback.csv
-separate completed B source comparison,default_enabled,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,final_tiers_recorded,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,entry_bindings_replayed,False,P/WK,,experiments/wk-scope-B-complete-20261027/results.csv
-separate completed B source comparison,new_WK_KVM_runs,0,P/WK,,experiments/wk-scope-B-complete-20261027/readback.csv
-completed isolated A-D source ranking,C_rank,1,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_all_body_gains,11,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_all_body_losses,0,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_all_body_net_gain,11,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_original_compiled,16838,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_original_body_proofs,3329,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_helper_body_proofs,58,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_default_enabled,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_final_tiers_recorded,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,C_entry_bindings_replayed,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_rank,2,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_all_body_gains,0,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_all_body_losses,0,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_all_body_net_gain,0,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_original_compiled,16539,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_original_body_proofs,3318,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_helper_body_proofs,58,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_default_enabled,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_final_tiers_recorded,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,D_entry_bindings_replayed,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_rank,3,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_all_body_gains,34,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_all_body_losses,304,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_all_body_net_gain,-270,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_original_compiled,16538,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_original_body_proofs,3048,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_helper_body_proofs,58,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_default_enabled,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_final_tiers_recorded,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,A_entry_bindings_replayed,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_rank,4,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_all_body_gains,5,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_all_body_losses,284,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_all_body_net_gain,-279,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_original_compiled,16539,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_original_body_proofs,3039,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_helper_body_proofs,58,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_default_enabled,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_final_tiers_recorded,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed isolated A-D source ranking,B_entry_bindings_replayed,False,P/WK,,experiments/wk-whole-option-ranking-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_compiled_records_checked,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_D_reliances,1867,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_C_preparation_records,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_absent_preparation_records,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_published_function_rows_matched,17026,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_matches_saved_before_and_after,True,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_final_tiers_complete,False,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_new_WK_compiler_calls,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,baseline_new_WK_KVM_runs,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_compiled_records_checked,17355,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_D_reliances,1950,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_C_preparation_records,294,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_absent_preparation_records,17061,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_published_function_rows_matched,17355,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_matches_saved_before_and_after,True,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_final_tiers_complete,False,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_new_WK_compiler_calls,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_new_WK_KVM_runs,0,P/WK,,experiments/wk-CD-integration-20261027/results.csv
-completed shared C-D compiler integration readback,C_calls,895,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,C_source_functions,531,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,C_native_interfaces,315,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,C_actual_artifacts_matched,3,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,C_inventory_names_retained,21594,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,C_guest_root_rc,-22,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
-completed shared C-D compiler integration readback,C_guest_independent_body_proof,True,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
-completed shared C-D compiler integration readback,C_guest_complete_load,False,P/WK,,experiments/wk-CD-integration-20261027/guest.csv
-completed shared C-D compiler integration readback,entry_bindings_replayed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed shared C-D compiler integration readback,defaults_changed,False,P/WK,,experiments/wk-CD-integration-20261027/config.json
-completed entry module preload control,actual_KVM_guests,4,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,valid_module_guests,2,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,invalid_module_guests,2,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,retained_existing_bindings,1,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,new_census_bindings,0,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,native_equal_compiled_workloads,5,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,entry_byte_checks,5,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,host_controls,9,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,whole_image_frozen_replay,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
-completed entry module preload control,framework_changes_committed,False,WK,,experiments/wk-entry-module-preload-20261027/summary.csv
+separate completed B source comparison,original_functions,20965,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_compiled,16539,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_proofs,3039,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_gains,5,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_losses,284,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,original_body_net,-279,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,helper_body_proofs,58,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,combined_body_proofs,3097,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,candidate_graph_original_closures,2575,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/closure-graphs.csv
+separate completed B source comparison,canonical_graph_original_closures,2559,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/closure-graphs.csv
+separate completed B source comparison,zero_return_loads,2927,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,zero_returns_without_body_proof,1,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,old_frozen_source_body_losses,132,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/frozen.csv
+separate completed B source comparison,current_frozen_source_body_losses,154,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/frozen.csv
+separate completed B source comparison,host_dependency_timeouts,32,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/readback.csv
+separate completed B source comparison,default_enabled,False,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,final_tiers_recorded,False,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/results.csv
+separate completed B source comparison,new_WK_KVM_runs,0,P/WK,,experiments/archive/wk/wk-scope-B-complete-20261027/readback.csv
+completed isolated A-D source ranking,C_rank,1,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_all_body_gains,11,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_all_body_losses,0,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_all_body_net_gain,11,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_original_compiled,16838,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_original_body_proofs,3329,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_helper_body_proofs,58,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_default_enabled,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_final_tiers_recorded,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,C_entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_rank,2,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_all_body_gains,0,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_all_body_losses,0,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_all_body_net_gain,0,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_original_compiled,16539,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_original_body_proofs,3318,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_helper_body_proofs,58,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_default_enabled,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_final_tiers_recorded,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,D_entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_rank,3,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_all_body_gains,34,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_all_body_losses,304,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_all_body_net_gain,-270,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_original_compiled,16538,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_original_body_proofs,3048,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_helper_body_proofs,58,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_default_enabled,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_final_tiers_recorded,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,A_entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_rank,4,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_all_body_gains,5,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_all_body_losses,284,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_all_body_net_gain,-279,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_original_compiled,16539,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_original_body_proofs,3039,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_helper_body_proofs,58,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_default_enabled,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_final_tiers_recorded,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed isolated A-D source ranking,B_entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-whole-option-ranking-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_compiled_records_checked,17026,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_D_reliances,1867,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_C_preparation_records,0,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_absent_preparation_records,17026,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_published_function_rows_matched,17026,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_matches_saved_before_and_after,True,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_final_tiers_complete,False,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_new_WK_compiler_calls,0,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,baseline_new_WK_KVM_runs,0,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_compiled_records_checked,17355,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_D_reliances,1950,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_C_preparation_records,294,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_absent_preparation_records,17061,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_published_function_rows_matched,17355,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_matches_saved_before_and_after,True,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_final_tiers_complete,False,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_new_WK_compiler_calls,0,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_new_WK_KVM_runs,0,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/results.csv
+completed shared C-D compiler integration readback,C_calls,895,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_source_functions,531,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_native_interfaces,315,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_actual_artifacts_matched,3,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_inventory_names_retained,21594,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,C_guest_root_rc,-22,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,C_guest_independent_body_proof,True,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,C_guest_complete_load,False,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/guest.csv
+completed shared C-D compiler integration readback,entry_bindings_replayed,False,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed shared C-D compiler integration readback,defaults_changed,False,P/WK,,experiments/archive/wk/wk-CD-integration-20261027/config.json
+completed entry module preload control,actual_KVM_guests,4,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,valid_module_guests,2,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,invalid_module_guests,2,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,retained_existing_bindings,1,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,new_census_bindings,0,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,native_equal_compiled_workloads,5,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,entry_byte_checks,5,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,host_controls,9,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,whole_image_frozen_replay,False,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
+completed entry module preload control,framework_changes_committed,False,WK,,experiments/archive/wk/wk-entry-module-preload-20261027/summary.csv
 verifier tier: no_scope_options,functions,492,WK,,experiments/wk-census-scope-records-20261027/results.csv
 verifier tier: no_scope_options,compiled,492,WK,,experiments/wk-census-scope-records-20261027/results.csv
 verifier tier: no_scope_options,own_body_admitted,483,WK,,experiments/wk-census-scope-records-20261027/results.csv
@@ -2298,63 +2298,63 @@ completed scalar scope readback,new_scope_reader_invocations,0,WK,,experiments/w
 completed scalar scope readback,new_KVM_guests,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
 completed scalar scope readback,new_admissions,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
 completed scalar scope readback,new_bindings,0,WK,,experiments/wk-census-scope-records-20261027/observations.csv
-completed early census batches 20261027,measured_roots,768,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,complete_records,768,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,independent_original_bodies,203,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,independent_empty_scope_original_bodies,24,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,independent_unrecorded_original_bodies,179,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,independent_helper_bodies,0,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,warm_verdicts_reused,768,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,new_KVM_guests,6,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,new_entry_checks,0,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,source_compiler_calls,0,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,reported_early_batch_unique_roots,2047,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,whole_source_complete,False,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed early census batches 20261027,whole_entry_complete,False,WK,,experiments/wk-compact-stream-20261027/results.csv
-completed component scheduler baseline 20261027,successful_KVM_guests,2,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,workload_jobs,72,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,policy_attaches,12,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,policy_clean_detaches,12,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,matching_hash_outputs,768,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,scheduler_policy_assertions,1464,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,context_switch_assertions,147744,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,pipe_round_trips,49152,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,Linux_components_replaced,0,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-completed component scheduler baseline 20261027,livepatch_runs,0,WK,,experiments/wk-component-sched-ext-20261027/readback.csv
-scheduler baseline copy 1 policy,paired_wall_ratio_median,1.3886315763249422,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-scheduler baseline copy 1 context-switch,paired_wall_ratio_median,1.6598320096301329,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-scheduler baseline copy 1 parallel-hash,paired_wall_ratio_median,1.5364827638506329,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-scheduler baseline copy 2 policy,paired_wall_ratio_median,1.3091348426788736,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-scheduler baseline copy 2 context-switch,paired_wall_ratio_median,1.0577677838954007,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-scheduler baseline copy 2 parallel-hash,paired_wall_ratio_median,1.2259278860672151,WK,,experiments/wk-component-sched-ext-20261027/summary.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_complete,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_body_admitted,108,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_guest_phase_seconds,314.1245344495401,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_reused,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_lookup_seconds,15.058038183487952,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_complete,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_body_admitted,83,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_guest_phase_seconds,416.3947102818638,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_reused,384,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_lookup_seconds,14.850111245177686,WK,,experiments/wk-compact-stream-next2-20261028/results.csv
-actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
-actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
-actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_no_scope_options_body_admissions,26,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
-actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_unrecorded_body_admissions,165,WK,,experiments/wk-compact-stream-next2-20261028/tiers.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_complete,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_body_admitted,91,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_guest_phase_seconds,348.62539375107735,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_reused,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_lookup_seconds,20.44014626275748,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_complete,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_body_admitted,81,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_guest_phase_seconds,364.0814517233521,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_reused,384,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_lookup_seconds,15.29665116313845,WK,,experiments/wk-compact-stream-next3-20261028/results.csv
-actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
-actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
-actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_no_scope_options_body_admissions,34,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
-actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_unrecorded_body_admissions,138,WK,,experiments/wk-compact-stream-next3-20261028/tiers.csv
+completed early census batches 20261027,measured_roots,768,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,complete_records,768,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_original_bodies,203,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_empty_scope_original_bodies,24,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_unrecorded_original_bodies,179,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,independent_helper_bodies,0,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,warm_verdicts_reused,768,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,new_KVM_guests,6,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,new_entry_checks,0,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,source_compiler_calls,0,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,reported_early_batch_unique_roots,2047,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,whole_source_complete,False,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed early census batches 20261027,whole_entry_complete,False,WK,,experiments/archive/wk/wk-compact-stream-20261027/results.csv
+completed component scheduler baseline 20261027,successful_KVM_guests,2,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,workload_jobs,72,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,policy_attaches,12,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,policy_clean_detaches,12,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,matching_hash_outputs,768,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,scheduler_policy_assertions,1464,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,context_switch_assertions,147744,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,pipe_round_trips,49152,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,Linux_components_replaced,0,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+completed component scheduler baseline 20261027,livepatch_runs,0,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/readback.csv
+scheduler baseline copy 1 policy,paired_wall_ratio_median,1.3886315763249422,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 1 context-switch,paired_wall_ratio_median,1.6598320096301329,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 1 parallel-hash,paired_wall_ratio_median,1.5364827638506329,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 policy,paired_wall_ratio_median,1.3091348426788736,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 context-switch,paired_wall_ratio_median,1.0577677838954007,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+scheduler baseline copy 2 parallel-hash,paired_wall_ratio_median,1.2259278860672151,WK,,experiments/archive/wk/wk-component-sched-ext-20261027/summary.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_body_admitted,108,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_guest_phase_seconds,314.1245344495401,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave5_warm_lookup_seconds,15.058038183487952,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_body_admitted,83,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_guest_phase_seconds,416.3947102818638,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next2_wave6_warm_lookup_seconds,14.850111245177686,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/results.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_no_scope_options_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_helper_unrecorded_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_no_scope_options_body_admissions,26,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/tiers.csv
+actual recorded scope; incomplete remains unrecorded; no entry checks,20261028_next2_original_unrecorded_body_admissions,165,WK,,experiments/archive/wk/wk-compact-stream-next2-20261028/tiers.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_body_admitted,91,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_guest_phase_seconds,348.62539375107735,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave7_warm_lookup_seconds,20.44014626275748,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_body_admitted,81,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_guest_phase_seconds,364.0814517233521,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+finite subset of ongoing combined source census; no final whole-image count,20261028_next3_wave8_warm_lookup_seconds,15.29665116313845,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/results.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_no_scope_options_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_helper_unrecorded_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_no_scope_options_body_admissions,34,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/tiers.csv
+actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028_next3_original_unrecorded_body_admissions,138,WK,,experiments/archive/wk/wk-compact-stream-next3-20261028/tiers.csv
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_compiled_dependency_screen_stopped,186,WK,,experiments/wk-source-frontier-20261028/summary.csv
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_preparation_command_stopped,15,WK,,experiments/wk-source-frontier-20261028/summary.csv
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_helper_preparation_unfinished,199,WK,,experiments/wk-source-frontier-20261028/summary.csv
@@ -2365,104 +2365,104 @@ actual recorded scope; incomplete stays unrecorded; no new entry checks,20261028
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_preparation_unfinished,7152,WK,,experiments/wk-source-frontier-20261028/summary.csv
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_prepared_object,5324,WK,,experiments/wk-source-frontier-20261028/summary.csv
 00:54:44UTC preparation snapshot; no inferred verifier outcomes,20261028_frontier_original_source_compilation_stopped,4128,WK,,experiments/wk-source-frontier-20261028/summary.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_members,90,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_IR_definitions,39,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_inline_only_identities,51,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_entry_identities,25,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_members,27,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_IR_definitions,15,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_inline_only_identities,12,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_entry_identities,1392,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_members,10,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_IR_definitions,8,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_inline_only_identities,2,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_entry_identities,8,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_members,21,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_IR_definitions,20,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_inline_only_identities,1,WK,,experiments/wk-component-source-image-20261028/results.csv
-different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_entry_identities,18,WK,,experiments/wk-component-source-image-20261028/results.csv
-completed real KVM native controls; no component replacement,20261028_operations_network_native_jobs,30,WK,,experiments/wk-component-operations-network-20261028/results.csv
-completed real KVM native/scx_simple controls; policy comparison,20261028_operations_network_SCX_jobs,72,WK,,experiments/wk-component-operations-network-sched-ext-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_complete,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_body_admitted,93,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_guest_phase_seconds,1140.9880698462948,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_reused,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_lookup_seconds,20.420611870475113,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_complete,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_body_admitted,82,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_guest_phase_seconds,311.5081422198564,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_reused,384,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_lookup_seconds,17.41211490612477,WK,,experiments/wk-compact-stream-next4-20261028/results.csv
-actual scope; incomplete stays unrecorded,20261028_next4_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next4_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next4_original_no_scope_options_body_admissions,33,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next4_original_unrecorded_body_admissions,142,WK,,experiments/wk-compact-stream-next4-20261028/tiers.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_complete,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_body_admitted,80,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_guest_phase_seconds,290.4191825427115,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_reused,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_lookup_seconds,18.279144233092666,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_complete,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_body_admitted,71,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_guest_phase_seconds,980.1322088045999,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_reused,384,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_lookup_seconds,16.696080048568547,WK,,experiments/wk-compact-stream-next5-20261028/results.csv
-actual scope; incomplete stays unrecorded,20261028_next5_helper_no_scope_options_body_admissions,0,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next5_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next5_original_no_scope_options_body_admissions,19,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next5_original_unrecorded_body_admissions,132,WK,,experiments/wk-compact-stream-next5-20261028/tiers.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_function_identities,47074,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_components,2240,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_observed_types,2829,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_versioned_types,2767,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_unresolved_types,62,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_ambiguous_writer_types,165,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_exact_access_records,185865,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_bulk_access_records,18966,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_may_alias_records_excluded,0,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_read,2613,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_written,2333,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_component_records_with_candidates,876,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_writer_candidates,5693,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_replaceable_Linux_components,0,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_seconds,425.5940149407834,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_kernel_builds,0,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_KVM_guests,0,WK,,experiments/wk-component-type-users-20261028/results.csv
-different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_source_admissions,0,WK,,experiments/wk-component-type-users-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_load_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_unload_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_module_BTF_bytes,87941,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_guest_lifetime_seconds,6.265866208821535,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_load_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_unload_rc,0,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_module_BTF_bytes,87941,WK,,experiments/wk-budget-interface-20261028/results.csv
-actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_guest_lifetime_seconds,4.151007426902652,WK,,experiments/wk-budget-interface-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_complete,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_body_admitted,107,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_guest_phase_seconds,144.23178376350552,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_reused,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_lookup_seconds,5.161601627245545,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_complete,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_body_admitted,92,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_guest_phase_seconds,285.45442290138453,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_reused,384,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_lookup_seconds,11.707516881637275,WK,,experiments/wk-compact-stream-next6-20261028/results.csv
-actual scope; incomplete stays unrecorded,20261028_next6_helper_no_scope_options_body_admissions,2,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next6_helper_unrecorded_body_admissions,0,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next6_original_no_scope_options_body_admissions,32,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
-actual scope; incomplete stays unrecorded,20261028_next6_original_unrecorded_body_admissions,165,WK,,experiments/wk-compact-stream-next6-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_complete_paired_raw_records,12,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_baseline_body_proofs_in_paired_subset,3,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_body_proofs_in_paired_subset,3,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_gains,0,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_losses,0,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_verdicts_missing,23,WK,,experiments/wk-current-budget-replay-20261028/tiers.csv
-opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiler_requests,6829,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
-opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_after_compiled,6437,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
-opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiled_losses,392,WK,,experiments/wk-native-boundary-intake-20261028/results.csv
-actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_prepare_seconds,167.31941364426166,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
-actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_objects_prepared,3,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
-actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_modules_installed,0,WK,,experiments/wk-component-ramfs-native-prepare-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_members,90,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_IR_definitions,39,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_inline_only_identities,51,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_fair_sched_class_entry_identities,25,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_members,27,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_IR_definitions,15,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_inline_only_identities,12,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_subsystem_fs_ramfs_entry_identities,1392,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_members,10,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_IR_definitions,8,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_inline_only_identities,2,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_ramfs_file_operations_entry_identities,8,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_members,21,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_IR_definitions,20,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_inline_only_identities,1,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+different configured native image; source records only; no BPF admission or final entry coverage,20261028_native_source_operations_unix_stream_ops_entry_identities,18,WK,,experiments/archive/wk/wk-component-source-image-20261028/results.csv
+completed real KVM native controls; no component replacement,20261028_operations_network_native_jobs,30,WK,,experiments/archive/wk/wk-component-operations-network-20261028/results.csv
+completed real KVM native/scx_simple controls; policy comparison,20261028_operations_network_SCX_jobs,72,WK,,experiments/archive/wk/wk-component-operations-network-sched-ext-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_body_admitted,93,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_guest_phase_seconds,1140.9880698462948,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave9_warm_lookup_seconds,20.420611870475113,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_body_admitted,82,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_guest_phase_seconds,311.5081422198564,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next4_wave10_warm_lookup_seconds,17.41211490612477,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next4_helper_no_scope_options_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_helper_unrecorded_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_original_no_scope_options_body_admissions,33,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next4_original_unrecorded_body_admissions,142,WK,,experiments/archive/wk/wk-compact-stream-next4-20261028/tiers.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_body_admitted,80,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_guest_phase_seconds,290.4191825427115,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave11_warm_lookup_seconds,18.279144233092666,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_body_admitted,71,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_guest_phase_seconds,980.1322088045999,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next5_wave12_warm_lookup_seconds,16.696080048568547,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next5_helper_no_scope_options_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_helper_unrecorded_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_original_no_scope_options_body_admissions,19,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next5_original_unrecorded_body_admissions,132,WK,,experiments/archive/wk/wk-compact-stream-next5-20261028/tiers.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_function_identities,47074,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_components,2240,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_observed_types,2829,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_versioned_types,2767,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_unresolved_types,62,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_ambiguous_writer_types,165,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_exact_access_records,185865,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_bulk_access_records,18966,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_may_alias_records_excluded,0,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_read,2613,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_types_written,2333,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_component_records_with_candidates,876,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_writer_candidates,5693,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_replaceable_Linux_components,0,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_seconds,425.5940149407834,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_kernel_builds,0,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_KVM_guests,0,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+different native image; observed IR users only; no ownership or BPF admission,20261028_native_type_users_new_source_admissions,0,WK,,experiments/archive/wk/wk-component-type-users-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_load_rc,0,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_unload_rc,0,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_module_BTF_bytes,87941,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_baseline_guest_lifetime_seconds,6.265866208821535,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_load_rc,0,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_unload_rc,0,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_module_BTF_bytes,87941,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+actual KVM native registration compatibility; no source body load,20261028_budget_interface_budget_guest_lifetime_seconds,4.151007426902652,WK,,experiments/archive/wk/wk-budget-interface-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_body_admitted,107,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_guest_phase_seconds,144.23178376350552,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave13_warm_lookup_seconds,5.161601627245545,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_complete,384,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_body_admitted,92,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_guest_phase_seconds,285.45442290138453,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_reused,384,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+finished finite source subset; no final whole-image or entry count,20261028_next6_wave14_warm_lookup_seconds,11.707516881637275,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/results.csv
+actual scope; incomplete stays unrecorded,20261028_next6_helper_no_scope_options_body_admissions,2,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_helper_unrecorded_body_admissions,0,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_original_no_scope_options_body_admissions,32,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/tiers.csv
+actual scope; incomplete stays unrecorded,20261028_next6_original_unrecorded_body_admissions,165,WK,,experiments/archive/wk/wk-compact-stream-next6-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_complete_paired_raw_records,12,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_baseline_body_proofs_in_paired_subset,3,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_body_proofs_in_paired_subset,3,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_gains,0,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_observed_body_losses,0,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+changed ready subset; incomplete scope; missing outcomes unknown; no whole-image acceptance,20261028_current_budget_candidate_verdicts_missing,23,WK,,experiments/archive/wk/wk-current-budget-replay-20261028/tiers.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiler_requests,6829,WK,,experiments/archive/wk/wk-native-boundary-intake-20261028/results.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_after_compiled,6437,WK,,experiments/archive/wk/wk-native-boundary-intake-20261028/results.csv
+opt-in endpoint changes native selection and image metadata; not active canonical census,20261028_native_boundary_intake_compiled_losses,392,WK,,experiments/archive/wk/wk-native-boundary-intake-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_prepare_seconds,167.31941364426166,WK,,experiments/archive/wk/wk-component-ramfs-native-prepare-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_objects_prepared,3,WK,,experiments/archive/wk/wk-component-ramfs-native-prepare-20261028/results.csv
+actual Linux ramfs file-operations cold native preparation; first ABI stop; no installed component,20261028_ramfs_native_modules_installed,0,WK,,experiments/archive/wk/wk-component-ramfs-native-prepare-20261028/results.csv
 "finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_complete,384,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
 "finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_body_admitted,78,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
 "finished finite subset, originals/helpers separate; no final whole-image or entry count",20261028_next7_wave15_guest_phase_seconds,260.9557784385979,WK,,experiments/wk-compact-stream-next7-20261028/results.csv
@@ -2477,23 +2477,23 @@ actual scope; incomplete stays unrecorded,20261028_next7_helper_no_scope_options
 actual scope; incomplete stays unrecorded,20261028_next7_helper_unrecorded_body_admissions,1,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
 actual scope; incomplete stays unrecorded,20261028_next7_original_no_scope_options_body_admissions,19,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
 actual scope; incomplete stays unrecorded,20261028_next7_original_unrecorded_body_admissions,119,WK,,experiments/wk-compact-stream-next7-20261028/tiers.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_selected_original_roots,66,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_compiled,66,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_prepared,40,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_verdicts_recorded,39,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_body_proofs_observed,0,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_candidate_E_Linux_verdicts_measured,0,WK,,experiments/wk-protocol-class-intake-20261028/results.csv
-module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_KVM_guests,1,WK,,experiments/wk-protocol-interface-20261028/results.csv
-module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_load_rc,0,WK,,experiments/wk-protocol-interface-20261028/results.csv
-module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_unload_rc,0,WK,,experiments/wk-protocol-interface-20261028/results.csv
-module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_candidate_base_BTF_types,62990,WK,,experiments/wk-protocol-interface-20261028/results.csv
-module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_frozen_census_resume_refused,True,WK,,experiments/wk-protocol-interface-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_whole_attempt_seconds,139.00569084100425,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_native_objects_prepared,1,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_modules_installed,0,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_whole_attempt_seconds,183.69352656509727,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_native_objects_prepared,1,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
-failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_modules_installed,0,WK,,experiments/wk-component-native-target-preparations-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_selected_original_roots,66,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_compiled,66,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_prepared,40,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_verdicts_recorded,39,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_current_frozen_image_body_proofs_observed,0,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+current frozen-source class; all scopes incomplete; no candidate-E source proof inferred,20261028_protocol_class_candidate_E_Linux_verdicts_measured,0,WK,,experiments/archive/wk/wk-protocol-class-intake-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_KVM_guests,1,WK,,experiments/archive/wk/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_load_rc,0,WK,,experiments/archive/wk/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_module_unload_rc,0,WK,,experiments/archive/wk/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_candidate_base_BTF_types,62990,WK,,experiments/archive/wk/wk-protocol-interface-20261028/results.csv
+module registration only; native BTF IDs differ; no source program load,20261028_protocol_interface_frozen_census_resume_refused,True,WK,,experiments/archive/wk/wk-protocol-interface-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_whole_attempt_seconds,139.00569084100425,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_native_objects_prepared,1,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_fair_sched_class_modules_installed,0,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_whole_attempt_seconds,183.69352656509727,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_native_objects_prepared,1,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
+failed cold source preparation; no installed or bound Linux component,20261028_native_prepare_operations_unix_stream_ops_modules_installed,0,WK,,experiments/archive/wk/wk-component-native-target-preparations-20261028/results.csv
 same current cohort; finite measured roots; original/helper split below,20261028_source_batch_17_requests,384,WK,,results/wk-20261027T160117Z/parallel-compact-stream-next8/csv-extracts/results.csv
 same current cohort; finite measured roots; original/helper split below,20261028_source_batch_17_complete,384,WK,,results/wk-20261027T160117Z/parallel-compact-stream-next8/csv-extracts/results.csv
 same current cohort; finite measured roots; original/helper split below,20261028_source_batch_17_body_admitted,102,WK,,results/wk-20261027T160117Z/parallel-compact-stream-next8/csv-extracts/results.csv
@@ -2669,4 +2669,4 @@ matched prior-source E body proof with complete-program refusal,20261028_protoco
 matched prior-source E body proof with complete-program refusal,20261028_protocol_rule_16391_causal_complete_gain,0,WK,acpi_data_get_property,experiments/u-verifier/protocol-rule-20261028/results.csv
 matched prior-source E body proof with complete-program refusal,20261028_protocol_rule_16391_after_class,loop_bound,WK,acpi_data_get_property,experiments/u-verifier/protocol-rule-20261028/results.csv
 matched prior-source E body proof with complete-program refusal,20261028_protocol_rule_16391_after_message,infinite loop detected at insn 196,WK,acpi_data_get_property,experiments/u-verifier/protocol-rule-20261028/results.csv
-finished storage retirement; reusable inputs and active source retained,20261028_component_storage_logical_bytes_reclaimed,644772308,WK,,experiments/wk-component-storage-20261028/results.csv
+finished storage retirement; reusable inputs and active source retained,20261028_component_storage_logical_bytes_reclaimed,644772308,WK,,experiments/archive/wk/wk-component-storage-20261028/results.csv

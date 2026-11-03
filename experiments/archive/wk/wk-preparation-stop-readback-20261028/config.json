@@ -1,0 +1,8 @@
+{
+  "source": "experiments/archive/wk/wk-compact-stream-next2-20261028/preparation-stops.csv",
+  "source_sha256": "9e60a759eec3fe15d41ea28ff4dc13d55953e812eb84eb60ce4c8990dbaa5b4f",
+  "snapshot": "experiments/archive/wk/wk-compact-stream-next2-20261028/source-preparation-progress.csv",
+  "raw": "results/wk-20261027T160117Z/parallel-compact-stream-next2/preparation-stop-readback",
+  "new_guest_or_compiler_run": false,
+  "original_source_census_restarted": false
+}

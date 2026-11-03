@@ -290,7 +290,7 @@ callback's actions at the actual source dispatch point. Mutable/volatile storage
 loaded bases, explicit casts, conflicting layouts, unavailable/interposable
 definitions and ambiguous targets remain unresolved. This same-unit relation
 grants no physical entry kind or sleepability; all-kind roots remain conservative.
-See [immutable callback dispatch](../../experiments/formal-f8-immutable-callback-dispatch/analysis.md).
+See [immutable callback dispatch](../../experiments/archive/formal/formal-f8-immutable-callback-dispatch/analysis.md).
 
 Clang atomic expressions are retained as typed memory events at their actual
 CFG positions, with the complete builtin operand list and memory-order values.
@@ -299,7 +299,7 @@ memory-footprint assumptions and withholds context certificates instead of
 assuming preserved values. Atomic field users remain visible and cannot claim
 complete memory-user closure or a modeled source protocol. This adds no
 executable operation and proves neither atomic ordering nor reference lifetime.
-See [source atomic effects](../../experiments/formal-f8-source-atomic-effects/analysis.md).
+See [source atomic effects](../../experiments/archive/formal/formal-f8-source-atomic-effects/analysis.md).
 
 Binding-domain `entry_contexts` records can retain an explicit `kind` and
 Boolean `sleepable` permission. A kind-only record or legacy kind string leaves
@@ -313,4 +313,4 @@ remain kind summaries. Certificate construction preserves each recorded
 permission through calls and checks inferred root ownership per complete state.
 These facts require the existing binding/source correspondence premise; physical
 kernel dispatch-site kind and sleepability discovery remain open. See
-[recorded sleepability](../../experiments/formal-f8-recorded-sleepability/analysis.md).
+[recorded sleepability](../../experiments/archive/formal/formal-f8-recorded-sleepability/analysis.md).

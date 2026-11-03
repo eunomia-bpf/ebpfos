@@ -1,6 +1,6 @@
 # An interrupted incremental build left unusable kernel products
 
-The [binding-root review](../../experiments/formal-f8-generic-entry-contexts/analysis.md)
+The [binding-root review](../../experiments/archive/formal/formal-f8-generic-entry-contexts/analysis.md)
 repeated this with a host observer: validation began before the existing build
 finished writing `source-context.so`, and Clang reported `file too short`.
 Those setup failures are retained rather than treated as product verdicts.

@@ -1,0 +1,9 @@
+metric,value,source
+host_controls,17,results/wk-continuation-20261026T0145/checks.json.gz
+status_completion_replaces_stale_paragraph,True,results/wk-continuation-20261026T0145/checks.json.gz
+existing_other_sections_preserved,True,results/wk-continuation-20261026T0145/checks.json.gz
+retained_snapshots_unchanged,2,results/wk-continuation-20261026T0145/checks.json.gz
+new_snapshot_created,1,results/wk-continuation-20261026T0145/checks.json.gz
+compiler_calls,0,results/wk-continuation-20261026T0145/checks.json.gz
+kvm_calls,0,results/wk-continuation-20261026T0145/checks.json.gz
+regression_matrix,closed; results unchanged,experiments/archive/wk/wk-coordinator-20261026T0125/results.csv
