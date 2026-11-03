@@ -140,6 +140,9 @@ def test_native_reference_contract_inference(request, tmp_path):
     launch += '/apply /image.o /output/context.json /output/applied.json > /output/apply.log 2>&1\necho $? > /output/apply.rc\n/bin/busybox cp /image.o /output/applied.o\n'
     launch += '/infer /native.bc /image.o /output/inferred.def /output/inferred.json /output/repeat.def /output/repeat.json > /output/repeat.log 2>&1\necho $? > /output/repeat.rc\n'
     launch += '/apply /image.o /output/repeat.json /output/repeated-applied.json > /output/repeated-apply.log 2>&1\necho $? > /output/repeated-apply.rc\n/bin/busybox cmp /image.o /output/applied.o > /output/compare.log 2>&1\necho $? > /output/compare.rc\n'
+    launch += '/bin/busybox sed -e s/KF_ACQUIRE/1/g -e s/KF_RELEASE/2/g -e s/KF_RET_NULL/4/g -e s/KF_SLEEPABLE/32/g -e s/KF_RCU_PROTECTED/2048/g /output/inferred.def > /output/numeric.def\n'
+    launch += '/infer /native.bc /image.o /output/numeric.def /contexts.json /output/numeric-repeat.def /output/numeric.json > /output/numeric.log 2>&1\necho $? > /output/numeric.rc\n'
+    launch += '/contexts /native.bc /image.o /output/numeric-repeat.def - /output/numeric-context.def /output/numeric-context.json /empty-source.json --effects=sleep > /output/numeric-context.log 2>&1\necho $? > /output/numeric-context.rc\n'
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
@@ -149,7 +152,7 @@ def test_native_reference_contract_inference(request, tmp_path):
     def read(name):
         return gzip.decompress((output / 'inference' / (name + '.gz')).read_bytes()).decode()
 
-    for label in ('infer', 'repeat', 'contexts', 'apply', 'repeated-apply', 'compare'):
+    for label in ('infer', 'repeat', 'contexts', 'apply', 'repeated-apply', 'compare', 'numeric', 'numeric-context'):
         assert read(label + '.rc').strip() == '0', read(label + '.log')
     expected_flags = {row['function']: row['after_flags'] for row in json.loads((inputs/'applied.json').read_text())['functions']}
     assert {row['function']: row['after_flags'] for row in json.loads(read('applied.json'))['functions']} == expected_flags
@@ -172,6 +175,17 @@ def test_native_reference_contract_inference(request, tmp_path):
         assert {line.split('(', 1)[1].split(',', 1)[0] for line in definition.splitlines()
                 if line.startswith('NATIVE_FUNCTION(') and flag in line} == names
     assert read('context.def') == definition
+    numeric = json.loads(read('numeric.json'))
+    assert read('numeric-repeat.def') == read('numeric.def')
+    assert read('numeric-context.def') == read('numeric-repeat.def')
+    for name, original in [('numeric.json', report), ('numeric-context.json', json.loads(read('context.json')))]:
+        actual = json.loads(read(name))
+        assert {row['function']: {key: value for key, value in row.items() if key.startswith('require_')}
+                for row in actual['required_contexts']} == {
+                    row['function']: {key: value for key, value in row.items() if key.startswith('require_')}
+                    for row in original['required_contexts']}
+    assert all(not row[key] for row in numeric['witnesses']
+               for key in ['added_release', 'added_acquire', 'added_ret_null'])
     recorded = json.loads(read('context.json'))['required_contexts']
     assert {row['function'] for row in recorded if row.get('require_acquire')} == acquired
     assert {row['function'] for row in recorded if row.get('require_ret_null')} == nullable

@@ -10,11 +10,15 @@
 #include <vector>
 namespace ebpfos::native_set {
 struct Row { std::string macro; std::vector<std::string> arguments; };
-// The one kfunc context-flag spelling rule. Stock values are the kernel's
+// The one kfunc flag spelling rule. Stock values are the kernel's
 // (include/linux/btf.h); a registration row carries the flag name or a
 // numeric flag word.
-constexpr unsigned KfuncSleepable = 1u << 5, KfuncRcuProtected = 1u << 11;
+constexpr unsigned KfuncAcquire = 1u, KfuncRelease = 1u << 1, KfuncRetNull = 1u << 2,
+  KfuncSleepable = 1u << 5, KfuncRcuProtected = 1u << 11;
 inline llvm::StringRef kfuncFlagName(unsigned bit) {
+  if (bit==KfuncAcquire) return "KF_ACQUIRE";
+  if (bit==KfuncRelease) return "KF_RELEASE";
+  if (bit==KfuncRetNull) return "KF_RET_NULL";
   if (bit==KfuncSleepable) return "KF_SLEEPABLE";
   if (bit==KfuncRcuProtected) return "KF_RCU_PROTECTED";
   return {};

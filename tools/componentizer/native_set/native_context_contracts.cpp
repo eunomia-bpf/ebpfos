@@ -129,9 +129,9 @@ int main(int argc,char **argv) {
   for(auto &[name,row]:catalog.entries) {
    if(sleepableRegistration(row))sleepBindings.insert(name);
    if(kfuncFlagSet(row,KfuncRcuProtected))rcuBindings.insert(name);
-   if(StringRef(row.arguments.back()).contains("KF_RELEASE"))releaseBindings.insert(name);
-   if(StringRef(row.arguments.back()).contains("KF_ACQUIRE"))acquireBindings.insert(name);
-   if(StringRef(row.arguments.back()).contains("KF_RET_NULL"))nullableBindings.insert(name);
+   if(kfuncFlagSet(row,KfuncRelease))releaseBindings.insert(name);
+   if(kfuncFlagSet(row,KfuncAcquire))acquireBindings.insert(name);
+   if(kfuncFlagSet(row,KfuncRetNull))nullableBindings.insert(name);
   }
  };
  retainCatalog(registry);
@@ -204,13 +204,13 @@ int main(int argc,char **argv) {
   bool existingRcu=kfuncFlagSet(row,KfuncRcuProtected);
   bool newSleep=(declaredSleep.count(name) || (inferSleep && positive)) && !existing;
   bool newRcu=(declaredRcu.count(name) || (inferRcu && rcu)) && !existingRcu;
-  bool existingRelease=StringRef(row.arguments.back()).contains("KF_RELEASE");
+  bool existingRelease=kfuncFlagSet(row,KfuncRelease);
   bool newRelease=releaseBindings.count(name) && !existingRelease;
   // Recorded reference contracts belong to this exact Native boundary.
   // Retain them independently of source-effect selection; do not derive
   // acquisition from source aliases, callers or an absent source body.
-  bool existingAcquire=StringRef(row.arguments.back()).contains("KF_ACQUIRE");
-  bool existingNullable=StringRef(row.arguments.back()).contains("KF_RET_NULL");
+  bool existingAcquire=kfuncFlagSet(row,KfuncAcquire);
+  bool existingNullable=kfuncFlagSet(row,KfuncRetNull);
   bool newAcquire=acquireBindings.count(name) && !existingAcquire;
   bool newNullable=nullableBindings.count(name) && !existingNullable;
   if(newSleep || existing)sleepableNames.insert(name);

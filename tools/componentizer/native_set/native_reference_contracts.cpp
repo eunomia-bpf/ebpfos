@@ -18,7 +18,9 @@
 using namespace llvm;
 using namespace llvm::object;
 namespace {
-constexpr unsigned Acquire = 1u, Release = 1u << 1, RetNull = 1u << 2;
+using ebpfos::native_set::KfuncAcquire;
+using ebpfos::native_set::KfuncRelease;
+using ebpfos::native_set::KfuncRetNull;
 using ebpfos::native_set::kfuncFlagSet;
 using ebpfos::native_set::KfuncRcuProtected;
 using ebpfos::native_set::KfuncSleepable;
@@ -98,38 +100,25 @@ int main(int argc,char **argv)
  // Retained machine objects can predate already checked registry effects.
  // Reapply the complete supported requirement set, including on repetition.
  for (auto &[name,row] : registry.entries) {
-  StringRef bits = row.arguments.back();
   if (kfuncFlagSet(row,KfuncSleepable)) require(name,"require_sleepable");
   if (kfuncFlagSet(row,KfuncRcuProtected)) require(name,"require_rcu_protected");
-  if (bits.contains("KF_RELEASE")) require(name,"require_release");
-  if (bits.contains("KF_ACQUIRE")) require(name,"require_acquire");
-  if (bits.contains("KF_RET_NULL")) require(name,"require_ret_null");
+  if (kfuncFlagSet(row,KfuncRelease)) require(name,"require_release");
+  if (kfuncFlagSet(row,KfuncAcquire)) require(name,"require_acquire");
+  if (kfuncFlagSet(row,KfuncRetNull)) require(name,"require_ret_null");
  }
  for (auto [id,bits] : flags) {
-  if (!(bits & (Acquire | Release))) continue;
-  bool acquire=bits & Acquire;
+  if (!(bits & (KfuncAcquire | KfuncRelease))) continue;
+  bool acquire=bits & KfuncAcquire;
   auto *root = image.type(id);if (!root || !btf_is_func(root)) return 3;
   auto name = image.name(id);
-  if ((bits & (Acquire | Release)) == (Acquire | Release) ||
-      (bits & ~((acquire ? Acquire | RetNull : Release) | KfuncSleepable | KfuncRcuProtected))) {
+  if ((bits & (KfuncAcquire | KfuncRelease)) == (KfuncAcquire | KfuncRelease) ||
+      (bits & ~((acquire ? KfuncAcquire | KfuncRetNull : KfuncRelease) | KfuncSleepable | KfuncRcuProtected))) {
    refused.push_back(json::Object{{"stock_function",name},{"reason","additional stock effects require separate modeling"}});
    continue;
   }
   if (acquire && (!special || special->count(id))) {
    refused.push_back(json::Object{{"stock_function",name},{"reason","verifier special return protocol unavailable or unmodeled"}});
    continue;
-  }
-  // Ordinary acquired kfunc results carry a concrete struct BTF identity.
-  // Opaque allocator/special result protocols need their separate model;
-  // a stock flag alone cannot transfer those symbol-specific semantics.
-  if (acquire) {
-   auto *prototype=image.type(root->type);
-   auto *returned=prototype && btf_is_func_proto(prototype)?image.type(image.strip(prototype->type)):nullptr;
-   auto *pointee=returned && btf_is_ptr(returned)?image.type(image.strip(returned->type)):nullptr;
-   if (!pointee || !btf_is_struct(pointee)) {
-    refused.push_back(json::Object{{"stock_function",name},{"reason","acquired return lacks ordinary struct pointer contract"}});
-    continue;
-   }
   }
   // Every accepted body has one successor. Follow that relation without a
   // depth bound, retaining the original stock contract as the domain witness.
@@ -169,8 +158,7 @@ int main(int argc,char **argv)
     // while following another forwarding edge. The complete requirements
     // above reapply these existing declaration flags to retained images.
     const auto &nativeRow=registry.entries.at(target->getName().str());
-    StringRef native=nativeRow.arguments.back();
-    if ((acquire && native.contains("KF_RELEASE")) || (!acquire && native.contains("KF_ACQUIRE")))
+    if ((acquire && kfuncFlagSet(nativeRow,KfuncRelease)) || (!acquire && kfuncFlagSet(nativeRow,KfuncAcquire)))
      reason="Native reference effect conflicts with stock contract";
     else if (((bits & KfuncSleepable) && !kfuncFlagSet(nativeRow,KfuncSleepable)) ||
         ((bits & KfuncRcuProtected) && !kfuncFlagSet(nativeRow,KfuncRcuProtected)))
@@ -181,14 +169,14 @@ int main(int argc,char **argv)
     break;
    }
    auto targetName=target->getName().str();auto &row=registry.entries.at(targetName);
-   bool addedRelease=!acquire && !StringRef(row.arguments.back()).contains("KF_RELEASE");
-   bool addedAcquire=acquire && !StringRef(row.arguments.back()).contains("KF_ACQUIRE");
-   bool addedNullable=acquire && (bits & RetNull) && !StringRef(row.arguments.back()).contains("KF_RET_NULL");
+   bool addedRelease=!acquire && !kfuncFlagSet(row,KfuncRelease);
+   bool addedAcquire=acquire && !kfuncFlagSet(row,KfuncAcquire);
+   bool addedNullable=acquire && (bits & KfuncRetNull) && !kfuncFlagSet(row,KfuncRetNull);
    if (acquire) {
     if (addedAcquire) row.arguments.back()+=" | KF_ACQUIRE";
     if (addedNullable) row.arguments.back()+=" | KF_RET_NULL";
     require(targetName,"require_acquire");
-    if (bits & RetNull) require(targetName,"require_ret_null");
+    if (bits & KfuncRetNull) require(targetName,"require_ret_null");
    } else {
     selectedRelease.insert(targetName);
     if (addedRelease) row.arguments.back()+=" | KF_RELEASE";
