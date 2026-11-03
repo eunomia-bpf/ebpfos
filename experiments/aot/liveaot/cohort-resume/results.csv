@@ -3,3 +3,4 @@ old_module_entrypoint,failed_before_ir_read,results/live-scope/scoped-rung1/comp
 canonical_direct_cli_help,exit_0,results/live-scope/scoped-rung1/resume-controls/direct-cli.log
 existing_cohort_control,1_passed,results/live-scope/scoped-rung1/resume-controls/unit.log
 actual_retained_cohort_retry,reused_completed_stages_reached_direct_source_cli,results/live-scope/scoped-rung1/rebuild.log
+resume_preserves_completed_compiler_and_uses_native_btf,1_passed,results/live-source-origins/rung-namespace-unit.log

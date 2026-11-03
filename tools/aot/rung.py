@@ -87,31 +87,40 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
     run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
              "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
              str(inputs)], resume=resume)
-    compiler.KERNEL_BUILD = work
-    previous = raw/'compiler'
-    if previous.exists():
-        previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
-    from tools.eval.whole_image.cache import Cache
-    compiler.CACHE = Cache(inputs/'cache', tools)
-    llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'], text=True).strip())/'libLLVM.so'
-    compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
-    compiler.FROZEN_STAGES = None
-    try:
-        compiler.build_all(tools, raw/'compiler', jobs)
-    finally:
-        compiler.CACHE.close()
-        compiler.CACHE = None
-    for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
-                        ('split', '../componentizer/whole_kernel/split.cpp')]:
-        sdk = (['-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include'),
-                str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd']
-               if name_ == 'census-unit' else [])
-        compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',), extra_flags=sdk)
-    subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
-                    '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
-                    str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
-                    '-lelf', '-lz', '-lzstd', '-o', str(tools/'koperation-ids')], check=True)
-    capture_state('tools-built')
+    tools_built = resume and any(raw.glob('source-tools-built-*/source-state.json'))
+    if not tools_built:
+        compiler.KERNEL_BUILD = work
+        previous = raw/'compiler'
+        if previous.exists():
+            previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
+        from tools.eval.whole_image.cache import Cache
+        compiler.CACHE = Cache(inputs/'cache', tools)
+        llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'], text=True).strip())/'libLLVM.so'
+        compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
+        compiler.FROZEN_STAGES = None
+        try:
+            compiler.build_all(tools, raw/'compiler', jobs)
+        finally:
+            compiler.CACHE.close()
+            compiler.CACHE = None
+        for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
+                            ('split', '../componentizer/whole_kernel/split.cpp')]:
+            sdk = (['-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include'),
+                    str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd']
+                   if name_ == 'census-unit' else [])
+            compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',), extra_flags=sdk)
+        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
+                        '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
+                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
+                        '-lelf', '-lz', '-lzstd', '-o', str(tools/'koperation-ids')], check=True)
+        capture_state('tools-built')
+    # A completed source cohort keeps its original compiler binaries. This
+    # independent BTF reader also serves cohorts captured before it was built.
+    if not tools_built or not (tools/'native-functions').exists():
+        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
+                        '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/native_functions.c'),
+                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
+                        '-lelf', '-lz', '-lzstd', '-o', str(tools/'native-functions')], check=True)
     step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
     modules = json.loads((inputs/'source-modules.json').read_text())
     inventories = []
@@ -124,9 +133,12 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
          '--cache', inputs/'cache', '--jobs', jobs,
          *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
+    run_step(raw, 'native-symbols', [str(tools/'native-functions'),
+             str(inputs/'native.vmlinux')], resume=resume, heavy=False)
     step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
          '--native', inputs/'native.o', '--output', inputs/'prepared',
-         '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs)
+         '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs,
+         '--native-symbols', raw/'native-symbols.log')
     run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
                               str(inputs/'native.vmlinux')], resume=resume)
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',

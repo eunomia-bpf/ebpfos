@@ -276,6 +276,9 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert compile_argv[:3] == [sys.executable, str(rung.ROOT/'tools/compiler.py'), 'whole-kernel']
     assert [compile_argv[i+1] for i, arg in enumerate(compile_argv) if arg == '--source'] == [
         str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
+    assert calls['native-symbols'] == [str(inputs/'compiler/native-functions'),
+                                       str(inputs/'native.vmlinux')]
+    assert calls['prepare'][calls['prepare'].index('--native-symbols')+1] == str(raw/'native-symbols.log')
     assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
     assert recipe['link']['manifest'] == str(inputs/'export/manifest.json')
     assert recipe['link']['work'] == str(inputs/'build')
@@ -290,6 +293,8 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     def refuse_reconfigure(*args):
         raise AssertionError('resume must retain the captured configuration')
     monkeypatch.setattr(rung, 'configure', refuse_reconfigure)
+    monkeypatch.setattr(compiler, 'build_all', refuse_reconfigure)
+    monkeypatch.setattr(build, 'compile_pass', refuse_reconfigure)
     resuming = True
     resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
     assert resumed['link']['manifest'] == recipe['link']['manifest']
