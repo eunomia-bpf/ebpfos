@@ -80,7 +80,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     compiler.CACHE = None
     compiler.FROZEN_STAGES = None
     compiler.build_all(tools, raw/'compiler', jobs)
-    for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp')]:
+    for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
+                        ('split', '../componentizer/whole_kernel/split.cpp')]:
         compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',))
     subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
                     '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
@@ -91,9 +92,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     inventories = []
     for index, module in enumerate(modules):
         inventory = inputs/'inventory'/str(index)
-        run_step(raw, 'inventory-'+str(index), [str(tools/'units'), '--input', module,
+        run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
                  '--out', str(inventory), '--selection-file', '/dev/null'], resume=False)
-        inventories.append(str(inventory/'functions-0.tsv'))
+        inventories.append(str(inventory/'functions.tsv'))
     step('compile', 'tools.compiler', 'whole-kernel', 'compile-source',
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
          '--cache', inputs/'cache', '--jobs', jobs,
@@ -126,7 +127,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
                 aot_vmlinux=str(inputs/'aot.vmlinux'))
     recipe = dict(staged=True, measurement_rung=levels[level-1], definitions=inventories,
                   census=str(inputs/'compiled'), native_vmlinux=str(inputs/'native.vmlinux'),
-                  native_source_root=str(source), inventory_source_root=str(source).lstrip('/'),
+                  native_source_root=str(source), inventory_source_root='/'.join(source.parts[-2:]),
                   verification_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
                   export_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
                   link=dict(kernel_source=str(source), work=str(work), inputs=str(inputs),
