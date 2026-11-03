@@ -333,3 +333,41 @@ are preserved by aot46-failure-retention.json; QMP snapshots, object
 relocations and before/after focused logs are under
 full-source/aot46-exception-debug/. Continue the new failure class;
 do not advance the ladder until B passes. No coverage totals are reported.
+
+The AOT47 device fault is traced with real KVM hardware breakpoints
+through vp_find_vqs/request_threaded_irq/__setup_irq/IRQ activation.
+__irq_domain_activate_irq calls bpf_jit_alloc_exec_limit+5 instead of
+itself, returning0x5f000000 as an invalid positive error result. The
+retained BPF ELF has an ordinary self-call relocation, but its exported
+object has PLT32 bpf_jit_alloc_exec_limit+1. This is the already repaired
+singleton-recursion JIT class: kernel2145f9d7f (parent f6a3ba4677)
+runs subprogram address fixups for a sole self-calling function.
+Frozen Native36 and the retained aotinit source predate that repair.
+No per-function workaround or new call implementation is introduced.
+
+A native export engine is built from the shared current kernel in the
+same rung3 build/kbuild directory, using the retained rung configuration
+and existing native-only builder. It exits0 in942.537004s, observed
+15:36:33UTC, actual guest version48. Shared kernel revisions/drafts before
+and after the build are retained; this is not a clean snapshot claim.
+Current Kconfig adds default CONFIG_EBPFOS_ENTRY_LINK=y. The actual
+difference is recorded in export-kernel-config-comparison.json; the
+frozen Native36 source/AOT target configuration remains the object
+finishing contract. The new kernel supplies the export JIT only; it
+does not replace Native36's source, comparison oracle or native link
+object.
+
+The exact retained Native36 __irq_domain_activate_irq program and frame
+record load/export successfully in the new guest (56.420000s).
+Its self-call is now PLT32 __irq_domain_activate_irq-4. This is focused
+load/export qualification, not body execution or full B acceptance.
+recursive-current/{export-status,self-call-relocations}.json records
+the new guest identity and actual relocation.
+
+A fresh complete canonical A owner1877325 starts15:39:45UTC with21GiB
+available. Successful Source/preparation/binding commands remain
+unchanged; stage4 uses Native48 and fresh verification-kvm-current-jit
+and full-export-current-jit outputs so no old successful-but-misbound
+object is silently collected. Original full export, A0 and AOT46/47
+failure evidence remain. Complete new export and B are pending; then
+the next rung ownership is checked. No artifact is retired this turn.

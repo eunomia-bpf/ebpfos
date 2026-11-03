@@ -43,3 +43,7 @@ Rung3 compiled bodies canonical A,pass: exit0 3731.260162s; all original incompl
 Rung3 B Native36/AOT46,fail: production link0 371.565804s; B1 564.954467s; early helper symbol resolved0,results/rung3-filesystems/full-source/B-previous-000/B-status.json
 Extended ELF helper focused regression,pass after repair:9 focused checks; existing source-family cases fail before,results/rung3-filesystems/full-source/aot46-exception-debug/extended-after.log
 Rung3 B Native36/AOT47,fail later: link0 400.596844s; B1 415.139903s; virtqueue_add+0x56 NULL read0x48,results/rung3-filesystems/full-source/B-status.json
+AOT47 fault root cause,singleton recursion calls bpf_jit_alloc_exec_limit+5; wrong positive return from IRQ activation,results/rung3-filesystems/full-source/aot47-vqs-debug/recursive-relocations.txt
+Native48 export-engine build,pass: exit0 942.537004s; existing build directory and published JIT fix,results/rung3-filesystems/full-source/export-kernel-status.json
+Retained Native36 singleton recursion with Native48 JIT,pass: export0 56.420000s; self call PLT32 __irq_domain_activate_irq -4,results/rung3-filesystems/full-source/recursive-current/self-call-relocations.json
+Current-JIT full canonical A refresh,pending: sole owner1877325 starts15:39:45 with21GiB available; original A receipts retained,results/rung3-filesystems/full-source/A-current-jit-owner.json

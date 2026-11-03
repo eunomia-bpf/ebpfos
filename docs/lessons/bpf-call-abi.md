@@ -1464,3 +1464,11 @@ liveness, rather than blanket early-clobber constraints: fixed high/low source
 registers can intentionally overlap. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
 retains the real boot breakpoint, the failing controls and final fresh KVM
 export; complete repaired rung boot remains a separate acceptance check.
+
+Rung3 repeats the stale-export-engine case after Native36 bodies load
+successfully: an IRQ-domain self call exports as bpf_jit_alloc_exec_limit+5
+and returns a memory-limit value during AOT47 boot. The already published
+singleton-call JIT repair2145f9d7f must be present in the actual export
+guest. Rebuilding its native engine and exporting the unchanged program
+produces the correct self PLT32 -4; the complete export must then be
+refreshed before another B verdict. [Rung3 evidence](../../experiments/aot/a3d/rung3/analysis.md).
