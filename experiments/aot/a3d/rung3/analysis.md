@@ -466,3 +466,15 @@ guest/finishing times and resource state. Original A0 and B47 failure
 retention remain intact. Shared-main IMAGE history still has no later
 rung4 start; recheck fetched history/ownership after rung3 acceptance.
 No further build starts and no artifact is retired; reclaimed bytes0.
+
+The matched-engine followup waits1800seconds and ends18:47:06UTC.
+SSH fallback replays only the monitor, retaining its original deadline;
+the same canonical A owner2013850 continues. Batch000 through batch008
+complete. The batch008 guest returns0 and finishes normal host collection;
+no source-extern pipeline error is observed in completed guest stderr.
+The final manifest and refreshed A receipt remain absent. Actual guest/
+finishing timings and shared memory/disk observations are retained in
+A-matched-jit-followup-20261103T1816-progress.json.
+B remains the last failed AOT47 run, with its images/boot data retained
+and fresh output/work paths prepared. No new B or rung4/5 build starts.
+No artifact is retired in this followup; reclaimed bytes0.
