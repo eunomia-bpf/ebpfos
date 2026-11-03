@@ -173,5 +173,12 @@
     "qualified_packager": "/var/tmp/orgt-test-tools/content/up-aot-census_unit/569e07d89208652280226ab225992e5b215265c708cc16424d34b650992bce74/up-aot-census_unit",
     "actual_kvm": "results/rung2-network/current-v6/function-address/actual-kvm-status.json",
     "binding": "results/rung2-network/current-v6/function-address/binding-status.json"
+  },
+  "rebuildable_retirement": "results/rung2-network/current-v6/function-address/rebuildable-retirement.json",
+  "source_archive_retired": true,
+  "coordinator_pause": {
+    "start_utc": "2026-11-02T19:17:00Z",
+    "end_utc": "2026-11-02T23:57:00Z",
+    "effect": "batch-001 guest incomplete is transport interruption; retry unfinished guest with existing resume"
   }
 }
