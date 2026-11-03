@@ -34,3 +34,4 @@ Owned disk cleanup 2026-11-03 10:37 UTC,0 bytes reclaimed this turn: current con
 Owned auxiliary transport cleanup 2026-11-03 11:24 UTC,pass:35479552 allocated bytes reclaimed; original results/receipts/current inputs retained,results/rung3-filesystems/full-source/superseded-transport-retirement-20261103T1037.json
 Native36 full export followup 2026-11-03 11:22 UTC,pending after full1800s; incomplete serial result stream retained; no A/B verdict,results/rung3-filesystems/full-source/export-followup-20261103T1053-check.json
 Native36 full export followup 2026-11-03 12:04 UTC,pending after full1800s; owner983363 active; final manifest and A/B unavailable,results/rung3-filesystems/full-source/export-followup-20261103T1137-check.json
+Native36 full export followup 2026-11-03 12:37 UTC,pending after full1800s; batch010 complete and batch011 active; no final manifest or A/B verdict,results/rung3-filesystems/full-source/export-followup-20261103T1208-check.json

@@ -249,3 +249,18 @@ canonical A/B checks. Fetched origin/main contains no IMAGE commit
 after the requested2026-11-04 login switch; rung4 is next after rung3
 acceptance, with ownership checked again before launch. No files are
 retired in this followup: reclaimed bytes this turn are0.
+
+The requested followup waits1800.000342seconds12:07:05-12:37:05UTC
+on2026-11-03. Original controller983363/census983375 remains active.
+batch009 and010 complete; batch011 is active at12:37:18. No terminal
+stage4 status or final manifest exists, so canonical A/B are not run
+and remain pending. The original failed transports001/006/008 remain
+preserved; no compiler/verifier/JIT failure is inferred from them.
+Process evidence at12:17:45 shows guest009 had exited and its export
+controller was in disk I/O; the subsequent completed batch confirms
+progress. Raw export-progress-20261103T1218.json and
+export-followup-20261103T1208-{check,progress}.json retain observations.
+The fetched IMAGE history still has no post-login-switch rung4 start;
+finish rung3 then recheck ownership and take rung4 unless IMAGE owns it.
+No new whole-kernel job or product-code change is made. No artifact is
+retired in this followup; reclaimed bytes this turn are0.
