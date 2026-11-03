@@ -86,6 +86,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
         previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
     from tools.eval.whole_image.cache import Cache
     compiler.CACHE = Cache(inputs/'cache', tools)
+    llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'], text=True).strip())/'libLLVM.so'
+    compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
     compiler.FROZEN_STAGES = None
     try:
         compiler.build_all(tools, raw/'compiler', jobs)

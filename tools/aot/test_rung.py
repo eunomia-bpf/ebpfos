@@ -220,3 +220,57 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
                   extra_qemu_args=['-device', 'virtio-serial-pci'],
                   workloads=[case]), tmp_path/'raw', tmp_path/'work')
     assert clocks == [timed, timed]
+
+
+def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypatch):
+    from tools.aot import build
+    from tools.eval import measure
+    monkeypatch.syspath_prepend(str(rung.ROOT/'tools/eval/whole_image'))
+    from tools.eval.whole_image import run as compiler
+    inputs, raw = tmp_path/'inputs', tmp_path/'raw'
+    calls = {}
+    llvm_libdir = subprocess.check_output(['llvm-config-18', '--libdir'], text=True)
+
+    def output(argv, **options):
+        if argv[0] == 'git':
+            value = 'fixture\n' if argv[1] == 'rev-parse' else ''
+            return value if options.get('text') else value.encode()
+        assert argv == ['llvm-config-18', '--libdir']
+        return llvm_libdir
+
+    def configure(source, work, fragments):
+        work.mkdir(parents=True)
+        (work/'.config').write_text('CONFIG_64BIT=y\n')
+
+    def build_tools(tools, logs, jobs):
+        # The real command-cache implementation requires this LLVM identity.
+        assert compiler.CACHE.context['llvm']
+        assert tools == inputs/'compiler'
+
+    def step(folder, stage, argv, **options):
+        calls[stage] = argv
+        assert not options.get('resume')
+        if stage == 'native':
+            modules = [str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
+            (inputs/'source-modules.json').write_text(json.dumps(modules))
+        if stage.startswith('inventory-'):
+            assert Path(argv[0]).name == 'split'
+            assert argv[-2:] == ['--selection-file', '/dev/null']
+
+    monkeypatch.setattr(subprocess, 'check_output', output)
+    monkeypatch.setattr(subprocess, 'run', lambda *args, **kwargs: None)
+    monkeypatch.setattr(rung, 'configure', configure)
+    monkeypatch.setattr(build, 'compile_pass', lambda *args, **kwargs: None)
+    monkeypatch.setattr(compiler, 'build_all', build_tools)
+    monkeypatch.setattr(measure, 'run_step', step)
+    recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
+    compile_argv = calls['compile']
+    assert [compile_argv[i+1] for i, arg in enumerate(compile_argv) if arg == '--source'] == [
+        str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
+    assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
+    assert recipe['link']['manifest'] == str(inputs/'export/manifest.json')
+    assert recipe['boot']['native_image'] == str(inputs/'native.bzImage')
+    assert recipe['boot']['aot_image'] == str(inputs/'aot.bzImage')
+    assert all(Path(path).name == 'functions.tsv' for path in recipe['definitions'])
+    assert (inputs/'virtio-block.raw').read_bytes() == (
+        b'EBPFOS rung 1 virtio block\n').ljust(1048576, b'\0')
