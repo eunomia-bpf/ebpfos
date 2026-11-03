@@ -9,6 +9,7 @@ import subprocess
 
 import pytest
 from tools.kvm_guest import guest
+from runtime.link.components import Components
 
 
 def syscall_fixture(tmp_path):
@@ -94,7 +95,12 @@ def test_private_callback_holders(request, tmp_path):
         assert read('syscall-'+mode+'.rc').strip() == b'0'
     check_syscall_components(json.loads(read('syscall-default.json')),
                              json.loads(read('syscall-view.json')))
-    components = json.loads(read('components.json'))['components']
+    catalog = Components.open(raw/'holders/components.json.gz').catalog
+    assert catalog == json.loads(read('components.json'))
+    components = catalog['components']
+    repeated = [member for component in components
+                for member in component['members'] if member == 'rt_min_bridge']
+    assert len(repeated) > 1 and all(member is repeated[0] for member in repeated)
     by_root = {c['root_function']: c for c in components if c['kind']=='function'}
     assert set(by_root) == {'rt_min_a', 'rt_min_b', 'rt_min_c'}
     for root in ('rt_min_a', 'rt_min_b'):

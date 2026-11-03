@@ -23,3 +23,6 @@ runtime-manifest-runner-host,pass,22.655932444147766,results/link-nums-runtime-r
 runtime-source-syscall-kvm,pass,41.034320254810154,results/link-nums-runtime-repair/syscall-bindings/runner-kvm-status.json
 explicit-code-model-host,pass,2.3049527183175087,results/link-nums-runtime-repair/syscall-bindings/host-model-value-status.json
 explicit-code-model-kvm,pass,26.171752042137086,results/link-nums-runtime-repair/syscall-bindings/kvm-model-value-status.json
+catalog-shared-identifiers-host,pass,3.560406094416976,results/link-nums-runtime-repair/syscall-bindings/host-shared-strings-status.json
+catalog-shared-identifiers-kvm,pass,38.480404642410576,results/link-nums-runtime-repair/syscall-bindings/kvm-shared-strings-status.json
+catalog-shared-identifiers-full-read,pass,263.39633695129305,results/link-nums-runtime-repair/syscall-bindings/full-shared-strings-status.json

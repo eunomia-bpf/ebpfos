@@ -17,6 +17,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _catalog_object(row):
+    # Whole-image holders repeat the same immutable Source identifiers.
+    # Coalesce each parsed record before the next holder is decoded, rather
+    # than retaining a new string for every copy of the same member.
+    for name, value in row.items():
+        if isinstance(value, str):
+            row[name] = sys.intern(value)
+        elif isinstance(value, list):
+            for index, item in enumerate(value):
+                if isinstance(item, str):
+                    value[index] = sys.intern(item)
+    return row
+
+
 class Components:
     def __init__(self, catalog):
         self.catalog = catalog
@@ -26,7 +40,7 @@ class Components:
         path = Path(path)
         opener = gzip.open if path.suffix == '.gz' else open
         with opener(path, 'rt', encoding='utf-8') as stream:
-            return cls(json.load(stream))
+            return cls(json.load(stream, object_hook=_catalog_object))
 
     @classmethod
     def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
@@ -53,7 +67,7 @@ class Components:
             with tempfile.TemporaryFile(mode='w+', encoding='utf-8', dir=work) as output:
                 subprocess.run(command, stdout=output, check=True)
                 output.seek(0)
-                return json.load(output)
+                return json.load(output, object_hook=_catalog_object)
 
         if build is None:
             return cls(discover_module(ir))
