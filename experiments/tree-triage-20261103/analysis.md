@@ -297,3 +297,37 @@ ongoing heavy work; no new concurrency policy or forced interruption is added.
 Final decoder execution and pin remain pending until the new build and KVM
 actually complete. This record does not promote the previous image or a
 successful trigger into acceptance.
+
+## REVIEW-036 decoder completed
+
+Kernel771829d85356573050785c889c30af5af76d7dc0 is pushed before this pin.
+The kernel has one function-record decoder; function_prog_fds must be zero.
+The function_flags name, accepted flags and physical UAPI layout remain;
+the reserved2 source alias and raw-ID/program-FD decode are removed. All five
+positive clients migrated first in a5856a026f. The existing malformed negative
+remains. Kernel6+/21- and clients/docs21+/14- combine to net-8 lines, with no
+new test, helper, source checkout or active foreign-file edit.
+
+Independent source review found no blocker, including descriptor lifetime,
+Core/module scope, reused stack members, copied control/disjoint targets,
+known flags, cleanup and count0 behavior. Six existing producer host controls
+pass; all changed C clients have linked static builds. The complete existing
+L6 passes both before retirement through scoped records (36.54s) and after
+fresh Core/module/controller regeneration (25.87s). Raw decoder result:
+results/tree-triage-20261103/review-036/decoder-kvm/.
+
+The first killed link was preserved; the same-command incremental retry
+completed with fresh headroom and no configuration/source workaround. OOM
+counter4 did not increase during retry/final KVM. No per-PID OOM attribution
+is claimed. The final image is the new completed decoder build, not the older
+058 image left behind by the killed link.
+
+Validation limits remain literal: full NativeABI integration was not executed;
+its isolated baseline/current setup both reject existing _Bool declarations.
+AUTOBIND integration and the renamed-module full case are unexecuted; the
+latter lacks legitimate renamed input objects. No shim/alias or skipped check
+substituted for these. This is focused shared-tree evidence with concurrent
+CODEGEN draft captured, not clean-commit final measurement.
+
+TESTCUT d5724826bb supersedes REVIEW-039/059 by removing their complete old
+host-test modules. Other recent lane drafts remain owned and protected.
