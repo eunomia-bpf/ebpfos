@@ -1,0 +1,6 @@
+case,source,program_type,compiler,verifier,diagnostic,published,raw
+read_uninitialized_register,kernel/tools/testing/selftests/bpf/progs/verifier_uninit.c,socket,clang18 stock BPF,refused,R2 !read_ok,0,results/uc2/upstream-negative-01/negative/read_uninitialized_register.stderr.gz
+read_invalid_register,kernel/tools/testing/selftests/bpf/progs/verifier_uninit.c,socket,clang18 stock BPF,refused,R15 is invalid,0,results/uc2/upstream-negative-01/negative/read_invalid_register.stderr.gz
+t_init_r0_before_exit,kernel/tools/testing/selftests/bpf/progs/verifier_uninit.c,socket,clang18 stock BPF,refused,R0 !read_ok,0,results/uc2/upstream-negative-01/negative/t_init_r0_before_exit.stderr.gz
+stack_out_of_bounds,kernel/tools/testing/selftests/bpf/progs/verifier_basic_stack.c,socket,clang18 stock BPF,refused,invalid write to stack R10 off=8 size=8,0,results/uc2/upstream-negative-01/negative/stack_out_of_bounds.stderr.gz
+historical_constant_scalar_load,experiments/eval/safety/analysis.md,historical evaluation,historical record,historical refused; not replayed,R1 invalid mem access scalar,0,results/ev-eval-20261016-01 no longer present

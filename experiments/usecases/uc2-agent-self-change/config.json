@@ -5,6 +5,33 @@
   "compiler": "/workspaces/AOTDEMO-inputs",
   "tier": "verified",
   "raw": "results/uc2",
-  "role": "decisive admission boundary; bounded optimization evidence",
-  "command": "python3 experiments/usecases/uc2-agent-self-change/run.py"
+  "role": "supporting scoped-admission evidence; five beneficial optimizations unestablished",
+  "command": "python3 experiments/usecases/uc2-agent-self-change/run.py --run RUN_NAME",
+  "negative_command": "python3 experiments/usecases/uc2-agent-self-change/run.py --negative-only --run NEGATIVE_RUN_NAME",
+  "completed_runs": [
+    "functional-01",
+    "paired-02",
+    "upstream-negative-01",
+    "scope-witness-01"
+  ],
+  "guest_vcpus": 4,
+  "guest_memory_mib": 2048,
+  "qemu_cpu": "host,pcid=off,la57=off",
+  "kernel_args": "pti=off",
+  "sample_iterations": 500000,
+  "paired_repetitions": 9,
+  "steady_iterations": 200000,
+  "steady_repetitions": 7,
+  "observed_utc": "2026-11-03T06:06:20.775779+00:00",
+  "source_head": "783a73bd901ca93ea62a80a1f87cbd2a368587f5",
+  "live_kernel_source_head": "59b5faca14a6b39f40b6755859fdf054d98d8d44",
+  "tested_image_source": "AOTDEMO fixed image kernel 69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0 plus retained overlay; live source tree is dirty",
+  "input_bytes": 191412452,
+  "additional_baselines": {
+    "__x64_sys_getegid": "/workspaces/uc2-inputs/sys-baseline.bc",
+    "__x64_sys_sched_get_priority_max": "/workspaces/uc2-inputs/sched-baseline.bc"
+  },
+  "baseline_recipe": "native-command.json from retained AOTDEMO Kbuild; remove -Xclang -disable-llvm-passes, append -Xclang -no-enable-noundef-analysis; compile kernel/kernel/sys.c and kernel/kernel/sched/syscalls.c to the additional baseline paths",
+  "model_generation_in_proposal_active": false,
+  "witness_command": "python3 experiments/usecases/uc2-agent-self-change/run.py --witness-only --run WITNESS_RUN_NAME"
 }

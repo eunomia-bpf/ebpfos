@@ -1,0 +1,6 @@
+id,target,verify_rc,effects_allowed,published,proposal_active_ns,attach_ns,rollback_ns,observed,semantic_counterexample,raw
+10,__x64_sys_getuid,0,1,1,12520762199,77063695,2390512,31337,1,results/uc2/scope-witness-01/uc2
+11,__x64_sys_geteuid,0,1,1,5364528929,65808888,1641236,31337,1,results/uc2/scope-witness-01/uc2
+12,__x64_sys_getgid,0,1,1,5438622109,45952465,774597,31337,1,results/uc2/scope-witness-01/uc2
+13,__x64_sys_getegid,0,1,1,7814928410,52888036,656645,31337,1,results/uc2/scope-witness-01/uc2
+14,__x64_sys_sched_get_priority_max,0,1,1,4557642750,45511765,621414,31337,1,results/uc2/scope-witness-01/uc2

@@ -1,0 +1,11 @@
+id,target,verify_rc,effects_allowed,published,proposal_active_ns,attach_ns,rollback_ns,observed,semantic_counterexample,compiler,effects_reason,tier,raw
+0,__x64_sys_getpid,0,0,0,0,0,0,61,0,compiled,affected_effects_differ,unpublished,results/uc2/paired-02/uc2
+1,__x64_sys_gettid,0,0,0,0,0,0,61,0,compiled,affected_effects_differ,unpublished,results/uc2/paired-02/uc2
+2,__x64_sys_getuid,0,1,1,5424608217,60278546,1076833,0,0,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+3,__x64_sys_geteuid,0,1,1,5532207453,60115743,902499,0,0,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+4,__x64_sys_getgid,0,1,1,5347448302,64715701,1094823,0,0,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+5,__x64_sys_getuid,0,1,1,5781773229,73562250,2563104,31337,1,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+6,__x64_sys_geteuid,0,1,1,5419969598,58046759,971891,0,1,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+7,__x64_sys_getpid,0,0,0,0,0,0,61,0,compiled,affected_effects_differ,unpublished,results/uc2/paired-02/uc2
+8,__x64_sys_getegid,0,1,1,4264202197,71906144,923970,0,0,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
+9,__x64_sys_sched_get_priority_max,0,1,1,4074805566,57780123,683735,99,0,compiled,differential_effects_within_contract,verified,results/uc2/paired-02/uc2
