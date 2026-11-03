@@ -2,14 +2,16 @@
 
 Mapped so far: F1 finite transfers, byte/word foundations, running-byte
 histories, local composition, certified byte guarantees and scope/resource
-foundations with live admission. This is partial mapping, not closure of M7.
+foundations with live admission, dependency lifecycles and staged switching.
+This is partial mapping, not closure of M7.
 The inventory is complete for `Core/InPlaceTransfer.lean`,
 `Core/InPlaceRecords.lean`, `Core/FiniteTransfer.lean`, `Core/FiniteRecords.lean`,
 `Core/Bytes.lean`, `Core/ByteEffects.lean`, `Core/WordMemory.lean` and
 `Core/WordPacking.lean`, `Core/WordRunning.lean`, `Core/EvolvingBytes.lean`,
 `Core/Composition.lean`, `Core/TwoVersion.lean`, `Core/Soundness.lean`,
 `Core/Separation.lean`, `Core/Resources.lean`, `Core/Admission.lean` and
-`Core/System.lean`. The first eight theorems in
+`Core/System.lean`, `Core/Lifecycle.lean`, `Core/Linearization.lean`,
+`Core/Staged.lean` and `Core/CertifiedStaged.lean`. The first eight theorems in
 `Core/WordGuarantees.lean` are mapped; its three byte-rollback declarations
 remain for F2. Other modules still need declaration-by-declaration mapping.
 No proof or design is changed.
@@ -20,7 +22,7 @@ The F labels are work families in `docs/implementation.md`, not Lean namespaces:
 
 - F1: local obligations/composition, byte running systems, finite copying and
   one-buffer ordering; the sections below map foundations and finite transfers.
-  The remaining joined-system, object and controller extensions still need
+  The remaining evolving-system, object and controller extensions still need
   sections before moving to F2.
 - F2: retained rollback, transfer, mixed trust and complete return episodes.
 - F3: eBPFOS, plugin-host and rolling-upgrade instances.
@@ -1459,3 +1461,237 @@ Only the mapping changed. Existing concrete tests already exercise the named
 counterparts; no substitute interpreter or new runtime mechanism is added for
 proof-only projections or missing native/registry bridges. Existing KVM paths
 remain references, with no new KVM result or M7 completion claimed here.
+
+## F1: dependency lifecycles and staged switch composition
+
+This section inventories every theorem in `Core/Lifecycle.lean`,
+`Core/Linearization.lean`, `Core/Staged.lean` and `Core/CertifiedStaged.lean`,
+all under `Replacement`. The registry describes preparing/active/unloading
+leases and captured scoped dependencies. The switch machine exposes invocation
+and response while private preparation stutters. The joined staged system
+shares one binding table with both operations and dependency lifecycles.
+
+`entry_prepare` builds private candidate generations. `bpf_entry_link_update`
+checks expected programs/tables under `entry_lock` and publishes through the
+entry/table transaction. These are narrower concrete counterparts than a
+complete scoped dependency-lease registry or a general native linearizability
+proof. The new host test compiles the actual `entry_switch` source body with
+only its generation lookup and patch backend stubbed. It checks success,
+stale predecessor refusal, a same-generation no-op, failure without active-state
+advance, invalid targets and refusal of an already poisoned set. It executes
+no native text patch and asserts no patch atomicity or quiescence theorem.
+
+| theorem | statement (short) | Lean name and file | implementing code (file:line, function) | test that exercises it (test path, or "none") | gap |
+|---|---|---|---|---|---|
+| registry_put | Updating one lease preserves registry well-formedness when that replacement lease is ready whenever not preparing. | `Replacement.registry_put`; `formal/Core/Lifecycle.lean:79` | none for a native general registry; private-state counterpart: `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare` | none | DS1, DS6: logical lease-map mutation is not implemented by a generic registry update API. |
+| registry_preservation | Every admitted registry lifecycle step preserves readiness of active/unloading leases. | `Replacement.registry_preservation`; `formal/Core/Lifecycle.lean:89` | none for the complete scoped registry; counterparts: `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) (expected-target checks only) | DS1: source planning and expected targets do not establish all active/unloading dependency leases. |
+| begin_ordering | Beginning preparation captures its exact scope/dependency view and all declared dependencies are provided. | `Replacement.begin_ordering`; `formal/Core/Lifecycle.lean:124` | `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read`; `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare` | runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM fixture, not rerun here) (load/bind counterpart) | DS1: source import completeness, every native dependency and its captured scoped resolution remain required. |
+| withdrawal_ordering | A withdrawn provider key cannot remain a dependency of any active or unloading consumer. | `Replacement.withdrawal_ordering`; `formal/Core/Lifecycle.lean:134` | `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work`; `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read` (partial ownership/order counterparts) | none for full dependent-before-provider withdrawal; counterpart: runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership (host source-extraction control) | DS1, DS4: retaining a program or reserving text is not the complete scoped callee/type lease graph. |
+| view_fixed_step | A continuing lease keeps the same scope, dependency list and captured view across one registry step. | `Replacement.view_fixed_step`; `formal/Core/Lifecycle.lean:149` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) (private immutable-preparation counterparts) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) (finite stale-target controls) | DS1, DS2: no complete native lease ViewIdentity relation is exported. |
+| resolution_coherence | A history in which the tracked lease never disappears preserves that installation's scope/dependencies/view. | `Replacement.resolution_coherence`; `formal/Core/Lifecycle.lean:195` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) (expected programs/tables only) | DS1, DS2: per-call private state is not proof that all captured native dependencies stay represented/coherent through an episode. |
+| stale_cannot_activate | A lease with a stale captured dependency view cannot activate. | `Replacement.stale_cannot_activate`; `formal/Core/Lifecycle.lean:211` | `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) (stale_programs/stale_tables controls); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (actual helper, patch backend stubbed) | DS2: expected entry/table or generation checks cover narrower snapshots than arbitrary callee/type dependency resolution. |
+| stale_cannot_iterate | A stale captured dependency view cannot take another modeled preparation iteration. | `Replacement.stale_cannot_iterate`; `formal/Core/Lifecycle.lean:221` | none for general per-edit lease coherence; publication counterpart: `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | none | DS2: current expected-target validation happens under the publication lock, not before every private preparation edit; a refinement must account for that distinction. |
+| prepared_abort_exact | Aborting a private preparing lease leaves bindings and all other lease entries unchanged. | `Replacement.prepared_abort_exact`; `formal/Core/Lifecycle.lean:238` | `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) (prepublication cleanup at 890-899); `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare` | runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership (host source-extraction control) (reservation cleanup counterpart); runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) | DS2, DS3: applies to private cleanup before effects are published, not arbitrary failed inverse/poisoned publication. |
+| map_request_put | Projecting the request map to atomic requests commutes with updating one request. | `Replacement.map_request_put`; `formal/Core/Linearization.lean:74` | none; ghost request-map projection | none | DS6: no executing request-map projection helper or identity gate is needed. |
+| switch_simulation | Each staged invoke/prepare/commit/abort/respond step projects to the same atomic-specification observation, with preparation stuttering. | `Replacement.switch_simulation`; `formal/Core/Linearization.lean:80` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (actual helper, patch backend stubbed); runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) | DS3: the host control stubs entry_apply; native text/table atomicity, failure/poison outcomes and full request-phase mapping remain open. |
+| switch_linearizability | Finite staged switch histories refine atomic histories with unchanged invocation/response order and only private preparation stutters. | `Replacement.switch_linearizability`; `formal/Core/Linearization.lean:106` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here); runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM fixture, not rerun here) | DS3: the model commit is atomic; no general text-patching/weak-memory/ordinary-operation implementation proof follows from this theorem. |
+| commit_at_most_once | A request already marked successful cannot still have a pending outcome in that same episode. | `Replacement.commit_at_most_once`; `formal/Core/Linearization.lean:113` | `kernel/kernel/ebpfos/function_entries.c:285`, `entry_switch` (active-generation counterpart) | tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (actual helper, patch backend stubbed) | DS3: the test checks stale predecessor/no-op/error behavior; model request outcome/identifier correspondence is separate, and later requests may reuse an identifier. |
+| reference_stutter | An empty global patch gives a silent fixed-reference self-step. | `Replacement.reference_stutter`; `formal/Core/Staged.lean:33` | none; mathematical empty-patch witness | none | DS6: this does not prescribe an extra native empty transaction or call-path action. |
+| admissible_stutter | An initially well-formed core state has a silent admissible self-step using an empty patch. | `Replacement.admissible_stutter`; `formal/Core/Staged.lean:36` | none; mathematical empty-patch witness | none | DS6: no native nop publisher or controller is added. |
+| system_admissible_projection | Each jointly well-formed thread/registry system step projects to an admissible machine step, with pure lifecycle work stuttering. | `Replacement.system_admissible_projection`; `formal/Core/Staged.lean:42` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861); `tools/componentizer/component_link/link.cpp:369`, `ComponentPlan::loadOrder`, and `:402`, `ComponentPlan::read` (partial counterparts) | none for the complete native coupled-registry projection; counterpart: runtime/tests/test_entry_link_kvm.py::test_entry_link_transactions (existing KVM fixture, not rerun here) | DS1, DS5: modeled machine/registry equality still needs a shared concrete state relation. |
+| staged_step_projections | One initially well-formed joined operation/switch step projects to an admissible operation step and atomic switch step, preserving joint well-formedness. | `Replacement.staged_step_projections`; `formal/Core/Staged.lean:50` | `kernel/kernel/ebpfos/function_entries.c:479`, `entry_prepare`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here); tests/test_entry_switch_state.py::test_entry_switch_stale_and_failed_publication (actual helper, patch backend stubbed) | DS1, DS3, DS5: both projections must come from the same actual binding store and compatible native failure model. |
+| staged_running_guarantees | Finite joined histories yield fixed-operation execution, atomic switch history and final thread/registry well-formedness. | `Replacement.staged_running_guarantees`; `formal/Core/Staged.lean:71` | `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861); `kernel/kernel/ebpfos/function_entries.c:341`, `entry_quiescent`, and `:371`, `entry_retire_work` | runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) | DS1, DS3, DS5: separate native publication tests are not the full coupled operation/lease/request history proof. |
+| staged_certified_execution | A certified staged history projects to a certified running-operation history with the same filtered operation events. | `Replacement.staged_certified_execution`; `formal/Core/CertifiedStaged.lean:13` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_state_contract.py::test_derived_state_admission; runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) (individual counterparts) | DS5: scope, membership, complete effects and native event/state evidence remain hypotheses of one joined run. |
+| local_staged_composition | Full local certificates combine atomic switching, fixed-operation consistency, all representations, joint well-formedness and per-scope traces. | `Replacement.local_staged_composition`; `formal/Core/CertifiedStaged.lean:33` | `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer`; `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `kernel/kernel/ebpfos/function_entries.c:785`, `bpf_entry_link_update` (expected programs/tables at 858-861) | runtime/tests/test_state_contract.py::test_derived_state_admission; tests/test_local_contract_boundaries.py::test_mutual_state_safety_is_not_effect_independence; runtime/tests/test_mixed_entry_kvm.py::test_mixed_entry_transactions (existing KVM fixture, not rerun here) | DS1, DS3, DS5: scalar state admission does not supply full pair effects or a complete native lease/operation/switch simulation. |
+| infinite_local_staged_composition | An infinite certified joined stream retains atomic switch history, fixed-operation consistency, all current representations and each scope's run. | `Replacement.infinite_local_staged_composition`; `formal/Core/CertifiedStaged.lean:58` | none for the complete infinite native joined bridge; finite counterparts: `kernel/kernel/ebpfos/function_entries.c:240`, `entry_tables_apply`, and `:285`, `entry_switch`; `runtime/link/state_admission.c:5`, `rt_state_families`; `runtime/link/state_contract.c:65`, `rt_state_admit_peer` | none | DS1, DS3, DS5, DS6: finite tests do not supply the infinite native correspondence or any liveness/scheduler bound. |
+
+### Gaps for dependency lifecycles and staged switches
+
+- **DS1: complete leases and withdrawal.** Dependency SCC/load-order planning,
+  held program/map/module references and physical text ownership are present.
+  They do not yet establish the full scoped registry over every captured callee
+  and type dependency, active/unloading consumers and dependent-before-provider
+  withdrawal. Registry preservation and the shared System relation remain
+  concrete instance obligations, as recorded in SA7.
+- **DS2: preparation coherence and private abort.** Expected programs/tables
+  are checked at publication under `entry_lock` (function_entries.c 847-861).
+  This is not a general `LeaseReady` check before every private edit. A native
+  refinement must account for stale private work, all captured dependencies,
+  episode identity and cleanup without claiming these checks already exist.
+  `prepared_abort_exact` covers a private journal that has not published data
+  or bindings. Applied effects and inverse failures require different results.
+- **DS3: actual publication and failures.** Model commit is one atomic binding
+  update between invocation/response. Actual text/table publication, original
+  operations and native weak memory need their own refinement. Private cleanup,
+  successful rollback and poison are distinct: real error paths can retain all
+  possible targets when a failed inverse poisons the set. Such a path cannot
+  be silently represented as a model abort that changed no visible binding.
+  The short host test uses the actual generation-state helper but stubs the
+  patch backend; it proves neither patch success nor native atomicity. Model
+  request identifiers/outcome fields still need a per-episode native relation.
+- **DS4: ownership versus dependency semantics.** The existing host text-owner
+  control exercises actual extracted kprobe/ftrace reservation functions with
+  shim synchronization. Shared readers can coexist while patch ownership is
+  exclusive. This protects concrete text use; it is not a complete abstract
+  callee/type dependency lease or a native scheduling/concurrency proof.
+- **DS5: one certified running history.** Operations, leases and switches must
+  refine one shared binding state; local own/peer effects, scope admission and
+  current representation evidence must describe that same execution. Separate
+  scalar and transaction tests do not create this bridge. LC2's distinction
+  between state preservation and effect independence still applies.
+- **DS6: ghost maps, stutters and infinity.** Map projection and empty-patch
+  witnesses are mathematical proof steps, not instructions to add native
+  wrappers, identity checks, runtime observers or extra publications. Missing
+  full-registry/infinite execution interfaces cannot be meaningfully exercised
+  by a new sub-80-line surrogate model. Existing concrete counterparts are
+  named instead; infinite safety supplies no fairness or wall-clock guarantee.
+
+### Exact lifecycle and staged-switch declarations
+
+Each signature is in namespace `Replacement`. All premises and record
+expressions are retained; proof bodies alone are omitted.
+
+`formal/Core/Lifecycle.lean`:
+
+```lean
+theorem registry_put (r : Registry) (i : Nat) (next : Option Lease)
+    (wf : RegistryWellFormed r)
+    (valid : ∀ l, next = some l → l.phase ≠ .preparing → LeaseReady l r.bindings) :
+    RegistryWellFormed { r with leases := put r.leases i next }
+
+theorem registry_preservation {r u : Registry} {a : Option LinkEvent}
+    (wf : RegistryWellFormed r) (step : RegistryStep r a u) : RegistryWellFormed u
+
+theorem begin_ordering {r u : Registry} {i : Nat}
+    (step : RegistryStep r (some (.begin i)) u) :
+    ∃ l, u.leases i = some l ∧ l.phase = .preparing ∧ l.view = r.bindings ∧
+      ∀ e ∈ l.dependencies, r.bindings ⟨l.scope, e⟩ ≠ none
+
+theorem withdrawal_ordering (r : Registry) (patch : Patch)
+    (wf : RegistryWellFormed r) (ordered : DependentsGone r patch)
+    (key : Key) (withdrawn : applyPatch patch r.bindings key = none) :
+    ∀ i l, r.leases i = some l → l.phase ≠ .preparing →
+      ∀ e ∈ l.dependencies, key ≠ ⟨l.scope, e⟩
+
+theorem view_fixed_step {r u : Registry} {a : Option LinkEvent}
+    (step : RegistryStep r a u) (i : Nat) (before after : Lease)
+    (hb : r.leases i = some before) (ha : u.leases i = some after) :
+    ViewIdentity before = ViewIdentity after
+
+theorem resolution_coherence {r u : Registry} {tr : List LinkEvent} (i : Nat)
+    (run : Execution (Continuing i) r tr u) (before : Lease)
+    (found : r.leases i = some before) :
+    ∃ after, u.leases i = some after ∧ ViewIdentity before = ViewIdentity after
+
+theorem stale_cannot_activate {r u : Registry} {i : Nat} {l : Lease}
+    (found : r.leases i = some l) (stale : ¬ LeaseReady l r.bindings) :
+    ¬ RegistryStep r (some (.activate i)) u
+
+theorem stale_cannot_iterate {r u : Registry} {i : Nat} {l : Lease}
+    (found : r.leases i = some l) (stale : ¬ LeaseReady l r.bindings) :
+    ¬ RegistryStep r (some (.iterate i)) u
+
+theorem prepared_abort_exact {r u : Registry} {i : Nat}
+    (step : RegistryStep r (some (.abort i)) u) :
+    u.bindings = r.bindings ∧ ∀ j, j ≠ i → u.leases j = r.leases j
+```
+
+`formal/Core/Linearization.lean`:
+
+```lean
+theorem map_request_put (requests : Nat → Option SwitchRequest) (id : Nat) (r : Option SwitchRequest) :
+    (fun i => (put requests id r i).map atomicRequest) =
+      put (fun i => (requests i).map atomicRequest) id (r.map atomicRequest)
+
+theorem switch_simulation {s u : SwitchMachine} {a : Option SwitchObservation}
+    (step : SwitchStep s a u) : AtomicStep (atomicView s) a (atomicView u)
+
+theorem switch_linearizability {s u : SwitchMachine} {trace : List SwitchObservation}
+    (run : Execution SwitchStep s trace u) : Execution AtomicStep (atomicView s) trace (atomicView u)
+
+theorem commit_at_most_once (s : SwitchMachine) (id : Nat) (r : SwitchRequest)
+    (found : s.requests id = some r) (success : r.outcome = some true)
+    :
+    ¬ (∃ r', s.requests id = some r' ∧ r'.outcome = none)
+```
+
+`formal/Core/Staged.lean`:
+
+```lean
+theorem reference_stutter (body : Body) (s : State) : Step body .fixed s none s
+
+theorem admissible_stutter (body : Body) (s : State) (wf : WellFormed s) :
+    AdmissibleStep body s none s
+
+theorem system_admissible_projection {body : Body} {s u : SystemState} {a : Option Event}
+    (wf : SystemWellFormed s) (step : SystemStep body s a u) :
+    AdmissibleStep body s.machine a u.machine
+
+theorem staged_step_projections {body : Body} {s u : StagedSystem} {a : Option RunningObservation}
+    (wf : SystemWellFormed s.system) (step : StagedStep body s a u) :
+    AdmissibleStep body s.system.machine (a.bind operationObservation) u.system.machine ∧
+    AtomicStep (atomicView s.switches) (a.bind switchObservation) (atomicView u.switches) ∧
+    SystemWellFormed u.system
+
+theorem staged_running_guarantees {body : Body} {s u : StagedSystem} {trace : List RunningObservation}
+    (wf : SystemWellFormed s.system) (run : Execution (StagedStep body) s trace u) :
+    Execution (Step body .fixed) s.system.machine (trace.filterMap operationObservation) u.system.machine ∧
+    Execution AtomicStep (atomicView s.switches) (trace.filterMap switchObservation) (atomicView u.switches) ∧
+    SystemWellFormed u.system
+```
+
+`formal/Core/CertifiedStaged.lean`:
+
+```lean
+theorem staged_certified_execution {body : Body} (cert : ScopeCertificate body) (env : Envelope)
+    {s u : StagedSystem} {trace : List RunningObservation}
+    (wf : SystemWellFormed s.system) (run : Execution (CertifiedStagedStep cert env) s trace u) :
+    Execution (CertifiedRunningStep cert env) s.system.machine
+      (trace.filterMap operationObservation) u.system.machine
+
+theorem local_staged_composition {body : Body} (cert : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (certificates : LocalCertificates body invariants members)
+    {s u : StagedSystem} {trace : List RunningObservation}
+    (wf : SystemWellFormed s.system) (valid : allRepresentations members invariants s.system.machine.heap)
+    (run : Execution (CertifiedStagedStep cert (representationEnvelope members invariants)) s trace u) :
+    Execution AtomicStep (atomicView s.switches) (trace.filterMap switchObservation) (atomicView u.switches) ∧
+    VersionConsistent body s.system.machine (trace.filterMap operationObservation) ∧
+    allRepresentations members invariants u.system.machine.heap ∧ SystemWellFormed u.system ∧
+    ∀ sc, Execution (IsolatedStep body cert.regions sc) (scopeView cert.regions sc s.system.machine)
+      ((trace.filterMap operationObservation).filter (fun e => eventScope e == sc))
+      (scopeView cert.regions sc u.system.machine)
+
+theorem infinite_local_staged_composition {body : Body} (cert : ScopeCertificate body)
+    (invariants : RepresentationInvariants) (members : Provider → Prop)
+    (certificates : LocalCertificates body invariants members)
+    (states : Nat → StagedSystem) (labels : Nat → Option RunningObservation)
+    (wf : SystemWellFormed (states 0).system)
+    (valid : allRepresentations members invariants (states 0).system.machine.heap)
+    (run : Run (CertifiedStagedStep cert (representationEnvelope members invariants)) states labels) :
+    Run AtomicStep (fun n => atomicView (states n).switches) (fun n => (labels n).bind switchObservation) ∧
+    InfiniteVersionConsistent body (fun n => (states n).system.machine)
+      (fun n => (labels n).bind operationObservation) ∧
+    (∀ n, allRepresentations members invariants (states n).system.machine.heap) ∧
+    ∀ sc, Run (IsolatedStep body cert.regions sc)
+      (fun n => scopeView cert.regions sc (states n).system.machine)
+      (fun n => scopeLabel sc ((labels n).bind operationObservation))
+```
+
+### Validation of the lifecycle/staged increment
+
+Validated in `yunwei356/ebpfos-dev` on 2026-11-03 UTC:
+
+- `/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q tests/test_entry_switch_state.py runtime/tests/test_entry_link_kvm.py::test_shared_cold_text_ownership tests/test_local_contract_boundaries.py`:
+  **3 passed**. The new 41-line test exercises the actual generation-state
+  helper with a stub patch backend. The two existing controls check extracted
+  cold text ownership and the scalar-safety/noncommutation boundary. All are
+  host tests; the selected test in the `_kvm.py` file launches no guest.
+- `make formal`: **Build completed successfully**, via
+  `/workspaces/elan/bin/lake build --wfail`.
+- All 21 declarations have exactly one row and their complete signatures,
+  including record-update expressions inside theorem statements.
+
+Only the mapping and the new focused host test changed. Existing KVM paths
+remain test references, with no new guest result, actual patch-atomicity claim
+or M7 closure inferred from this increment.
