@@ -1,0 +1,74 @@
+{
+  "workloads": [
+    {
+      "name": "busybox-batch256",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\ntr=/sys/kernel/tracing\n/bin/busybox mkdir -p \"$tr\"\n/bin/busybox mount -t tracefs tracefs \"$tr\" 2>/dev/null || :\necho 0 > \"$tr/tracing_on\"\necho mono > \"$tr/trace_clock\"\n: > \"$tr/kprobe_events\"\nfor spec in 'clone kernel_clone' 'exec do_execveat_common' 'elf load_elf_binary'; do\n set -- $spec\n echo \"p:perf_${1}_in $2\" >> \"$tr/kprobe_events\"\n echo \"r:perf_${1}_out $2\" >> \"$tr/kprobe_events\"\ndone\necho 1 > \"$tr/events/kprobes/enable\"\n: > \"$tr/trace\"\necho 1 > \"$tr/tracing_on\"\nset +e\n/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/busybox-batch256.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c '\"'\"'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'\"'\"'\"'\"'\"'\"'3\\n1\\n2\\n'\"'\"'\"'\"'\"'\"'\"'\"' | /bin/busybox sort -n'\"'\"'; i=$((i+1)); done' > /output/busybox-batch256.workload.stdout 2> /output/busybox-batch256.stat.stderr\nrc=$?\necho 0 > \"$tr/tracing_on\"\necho \"$rc\" > /output/busybox-batch256.stat.rc\n/bin/busybox cat \"$tr/trace\" > /output/busybox-batch256.trace\n/bin/busybox cat \"$tr/kprobe_profile\" > /output/busybox-batch256.kprobe-profile\nfor f in \"$tr\"/per_cpu/cpu*/stats; do echo \"$f\"; /bin/busybox cat \"$f\"; done > /output/busybox-batch256.trace-stats\necho 0 > \"$tr/events/kprobes/enable\"\n: > \"$tr/kprobe_events\"\n/bin/busybox cat /output/busybox-batch256.workload.stdout\nexit \"$rc\"\n"
+      ]
+    },
+    {
+      "name": "virtio-batch256",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\ntr=/sys/kernel/tracing\n/bin/busybox mkdir -p \"$tr\"\n/bin/busybox mount -t tracefs tracefs \"$tr\" 2>/dev/null || :\necho 0 > \"$tr/tracing_on\"\necho mono > \"$tr/trace_clock\"\n: > \"$tr/kprobe_events\"\nfor spec in 'clone kernel_clone' 'exec do_execveat_common' 'elf load_elf_binary'; do\n set -- $spec\n echo \"p:perf_${1}_in $2\" >> \"$tr/kprobe_events\"\n echo \"r:perf_${1}_out $2\" >> \"$tr/kprobe_events\"\ndone\necho 1 > \"$tr/events/kprobes/enable\"\n: > \"$tr/trace\"\necho 1 > \"$tr/tracing_on\"\nset +e\n/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/virtio-batch256.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec '\"'\"'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'\"'\"'\"'\"'\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"'\"'\"'\"'\"'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'\"'\"'; i=$((i+1)); done' > /output/virtio-batch256.workload.stdout 2> /output/virtio-batch256.stat.stderr\nrc=$?\necho 0 > \"$tr/tracing_on\"\necho \"$rc\" > /output/virtio-batch256.stat.rc\n/bin/busybox cat \"$tr/trace\" > /output/virtio-batch256.trace\n/bin/busybox cat \"$tr/kprobe_profile\" > /output/virtio-batch256.kprobe-profile\nfor f in \"$tr\"/per_cpu/cpu*/stats; do echo \"$f\"; /bin/busybox cat \"$f\"; done > /output/virtio-batch256.trace-stats\necho 0 > \"$tr/events/kprobes/enable\"\n: > \"$tr/kprobe_events\"\n/bin/busybox cat /output/virtio-batch256.workload.stdout\nexit \"$rc\"\n"
+      ]
+    },
+    {
+      "name": "nested-shell",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\ntr=/sys/kernel/tracing\n/bin/busybox mkdir -p \"$tr\"\n/bin/busybox mount -t tracefs tracefs \"$tr\" 2>/dev/null || :\necho 0 > \"$tr/tracing_on\"\necho mono > \"$tr/trace_clock\"\n: > \"$tr/kprobe_events\"\nfor spec in 'clone kernel_clone' 'exec do_execveat_common' 'elf load_elf_binary'; do\n set -- $spec\n echo \"p:perf_${1}_in $2\" >> \"$tr/kprobe_events\"\n echo \"r:perf_${1}_out $2\" >> \"$tr/kprobe_events\"\ndone\necho 1 > \"$tr/events/kprobes/enable\"\n: > \"$tr/trace\"\necho 1 > \"$tr/tracing_on\"\nset +e\n/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/nested-shell.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c '\"'\"':'\"'\"'; i=$((i+1)); done' > /output/nested-shell.workload.stdout 2> /output/nested-shell.stat.stderr\nrc=$?\necho 0 > \"$tr/tracing_on\"\necho \"$rc\" > /output/nested-shell.stat.rc\n/bin/busybox cat \"$tr/trace\" > /output/nested-shell.trace\n/bin/busybox cat \"$tr/kprobe_profile\" > /output/nested-shell.kprobe-profile\nfor f in \"$tr\"/per_cpu/cpu*/stats; do echo \"$f\"; /bin/busybox cat \"$f\"; done > /output/nested-shell.trace-stats\necho 0 > \"$tr/events/kprobes/enable\"\n: > \"$tr/kprobe_events\"\n/bin/busybox cat /output/nested-shell.workload.stdout\nexit \"$rc\"\n"
+      ]
+    },
+    {
+      "name": "archive-tree",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "set -e\ntr=/sys/kernel/tracing\n/bin/busybox mkdir -p \"$tr\"\n/bin/busybox mount -t tracefs tracefs \"$tr\" 2>/dev/null || :\necho 0 > \"$tr/tracing_on\"\necho mono > \"$tr/trace_clock\"\n: > \"$tr/kprobe_events\"\nfor spec in 'clone kernel_clone' 'exec do_execveat_common' 'elf load_elf_binary'; do\n set -- $spec\n echo \"p:perf_${1}_in $2\" >> \"$tr/kprobe_events\"\n echo \"r:perf_${1}_out $2\" >> \"$tr/kprobe_events\"\ndone\necho 1 > \"$tr/events/kprobes/enable\"\n: > \"$tr/trace\"\necho 1 > \"$tr/tracing_on\"\nset +e\n/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/archive-tree.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox tar -cf /tmp/app.tar -C /app-tree .; /bin/busybox rm -rf /tmp/app-unpack; /bin/busybox mkdir /tmp/app-unpack; /bin/busybox tar -xf /tmp/app.tar -C /tmp/app-unpack; /bin/busybox diff -r /app-tree /tmp/app-unpack; echo archive-ok; i=$((i+1)); done' > /output/archive-tree.workload.stdout 2> /output/archive-tree.stat.stderr\nrc=$?\necho 0 > \"$tr/tracing_on\"\necho \"$rc\" > /output/archive-tree.stat.rc\n/bin/busybox cat \"$tr/trace\" > /output/archive-tree.trace\n/bin/busybox cat \"$tr/kprobe_profile\" > /output/archive-tree.kprobe-profile\nfor f in \"$tr\"/per_cpu/cpu*/stats; do echo \"$f\"; /bin/busybox cat \"$f\"; done > /output/archive-tree.trace-stats\necho 0 > \"$tr/events/kprobes/enable\"\n: > \"$tr/kprobe_events\"\n/bin/busybox cat /output/archive-tree.workload.stdout\nexit \"$rc\"\n"
+      ]
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 1,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "setup": [
+    "/bin/busybox mkdir /app-tree",
+    "/bin/busybox tar -xf /tree.tar -C /app-tree",
+    "/bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null",
+    "/bin/busybox cat /proc/stat > /output/proc-stat-before",
+    "/bin/busybox cat /proc/uptime > /output/uptime-before"
+  ],
+  "files": {
+    "corpus.txt": "/workspaces/perf-inputs/2026-11-02-rung1/applications/corpus.txt",
+    "sorted.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/sorted.expected",
+    "query.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/query.expected",
+    "tree.tar": "/workspaces/perf-inputs/2026-11-02-rung1/applications/tree.tar",
+    "low-level": "/workspaces/perf-inputs/2026-11-02-rung1/applications/low-level",
+    "perf": "/workspaces/perf-inputs/2026-11-02-rung1/applications/perf"
+  }
+}

@@ -1,0 +1,13 @@
+image,workload,function,matched_spans,median_us,p95_us,sum_elapsed_ms,unmatched_entries,unmatched_returns,lost_events
+native,archive-tree,clone,22,109.0,159.0,2.421,0,0,0
+native,archive-tree,exec,22,108.0,211.0,2.708,0,0,0
+native,archive-tree,elf,22,66.0,146.0,1.707,0,0,0
+native,busybox-batch256,clone,1282,89.0,202.0,130.667,0,0,0
+native,busybox-batch256,exec,1026,72.0,145.0,82.323,0,0,0
+native,busybox-batch256,elf,1026,51.0,112.0,58.289,0,0,0
+native,nested-shell,clone,258,163.0,331.0,45.932,0,0,0
+native,nested-shell,exec,258,67.0,147.0,21.302,0,0,0
+native,nested-shell,elf,258,47.0,100.0,14.482,0,0,0
+native,virtio-batch256,clone,1282,90.0,152.0,120.898,0,0,0
+native,virtio-batch256,exec,1538,73.0,119.0,120.295,0,0,0
+native,virtio-batch256,elf,1538,52.0,83.0,86.116,0,0,0

@@ -32,14 +32,46 @@ Both historical and current refined TSC frequencies are approximately 2199.95 MH
 
 The component controls locate current costs in process-heavy work: 256 external true jobs cost 0.28/0.38 s, nested shells 0.29/0.41 s, cat pipelines 0.58/0.65 s and sort pipelines 0.54/0.70 s. The original BusyBox job contains a nested shell and both pipeline patterns; virtio additionally includes a small block read, checksum pipeline, console write and sysfs read. These controls share work and run with different concurrency, so their durations must not be added to reconstruct the original job.
 
-For the serial nested-shell control, the displayed median user/system times are 0.19/0.11 s native and 0.22/0.19 s AOT, approximately its 0.29/0.41 s wall. Thus its current excess is predominantly accounted execution time, with a larger system component, rather than a large unaccounted wall-only wait. The full BusyBox user/system medians are 0.95/0.26 s native and 1.05/0.30 s AOT; virtio is 1.22/0.25 s versus 1.31/0.44 s. These are independently computed sampled medians, not additive elapsed-time partitions.
+For the serial nested-shell control, the displayed median user/system times are 0.19/0.11 s native and 0.22/0.19 s AOT, approximately its 0.29/0.41 s wall. Thus its current excess is predominantly accounted execution time, with a larger system component, rather than a large unaccounted wall-only wait in guest accounting. With no reliable paravirtual steal accounting, guest CPU charging can include host descheduling and does not independently rule out host wait. The full BusyBox user/system medians are 0.95/0.26 s native and 1.05/0.30 s AOT; virtio is 1.22/0.25 s versus 1.31/0.44 s. These are independently computed sampled medians, not additive elapsed-time partitions.
 
 The bare syscall and pinned context-switch controls do not by themselves reproduce a threefold penalty. Short displayed CPU/wall readings are quantized; the low-level workload also retains its own nanosecond window for analysis. High minor-fault counts in process-heavy controls reflect repeated executable address spaces, not equivalent counts of uniquely touched source functions. No coverage claim follows.
 
-Historical per-task CPU time, runnable delay and host steal were not captured. Therefore the historical excess cannot be fully assigned to scheduling or a specific kernel function. Shared-host contention is consistent with the load change and the non-reproduction, but remains an inference. Independent sampled profiling is still needed to assign current execution cost to actual kernel paths; profiled walls will stay separate from this table.
+Historical per-task CPU time, runnable delay and host steal were not captured. Therefore the historical excess cannot be fully assigned to scheduling or a specific kernel function. Shared-host contention is consistent with the load change and the non-reproduction, but remains an inference. The separate diagnostics below locate native process-management paths and test current counted execution cost; their instrumented results stay separate from this table.
 
 ## Limits and next dependency
 
 The source cohort includes shared drafts, and the current shared guest-helper revision differs from the historical execution environment. Raw command receipts preserve actual QEMU arguments. Case order and arm order are controlled within each pair, but the experiment is not a dedicated-machine performance claim. Aggregate child CPU can exceed elapsed wall for parallel pipelines; CONFIG_HZ=250 and BusyBox 10-ms displays limit small-child accounting. Guest /proc/stat lacks a reliable paravirtual steal breakdown in this configuration. Host rusage spans complete guest invocations, including boot/export, and is not substituted for workload CPU.
 
 Rung-2 B is checked from its owning TEST/RUNG2 records, not inferred from a completed export or native network boot. Network reuse remains pending a real B pass. PERF does not run the NUMS measurement command or change shared runner/kernel/design paths.
+
+## Independent diagnostics after the pause
+
+The upstream perf CLI was built statically from the existing kernel tools, with the documented static link option and NO_LIBPYTHON=1/NO_JEVENTS=1 because this Workspace lacks python3-config. It reports 7.1.8.gaf64aef8427a. No target kernel or image was rebuilt. The initial interrupted build window is not an experiment failure; the fresh post-resume tool build succeeded. About 28 MB of abandoned feature objects and 109 MB of completed build objects were removed after checking that no active job read them; the CLI and active/passing input files remain.
+
+`perf record -e cpu-clock` could not start either target workload: the frozen kernels have CONFIG_EVENTFD=n and the recorder returns 255 at wakeup eventfd creation. The existing tracefs/kprobe facility works on native, but AOT rejects the very first `p:perf_clone_in kernel_clone` registration with EINVAL. A `sh -x` check identifies that exact write, and both live kallsyms exports contain kernel_clone. These are real instrumentation limitations after the pause, not workload mismatches, guest timeouts or reasons to modify the passing images. `diagnostic-attempts.csv` preserves failures separately from executed payloads.
+
+Native trace uses mono timestamps and paired entry/return probes on kernel_clone, do_execveat_common and load_elf_binary. All four traces have zero dropped/overrun events, zero unmatched pairs, and no missing kretprobe instances. The resulting spans are elapsed intervals, include observer/scheduling effects, and are not CPU-time partitions. ELF spans are nested inside exec; sums across categories must not be added. The two initial clone/exec/ELF operations include perf startup. kprobe_profile also counts collector commands after tracing is disabled, so its totals are not the paired-trace window; its missed-instance columns are all zero.
+
+| Native case | clone calls, median us | exec calls, median us | ELF calls, median us |
+|---|---:|---:|---:|
+| BusyBox batch256 | 1282, 89 | 1026, 72 | 1026, 51 |
+| virtio batch256 | 1282, 90 | 1538, 73 | 1538, 52 |
+| nested-shell256 | 258, 163 | 258, 67 | 258, 47 |
+| archive-tree4 | 22, 109 | 22, 108 | 22, 66 |
+
+This localizes substantial microbenchmark work to repeated process creation and executable loading, rather than sorting three numbers or reading 512 bytes alone. The BusyBox trace accumulates 130.667 ms in clone and 82.323 ms in exec (including 58.289 ms in ELF); virtio accumulates 120.898 ms in clone and 120.295 ms in exec (including 86.116 ms in ELF). Those sums are measured native elapsed spans in a separate diagnostic, not percentages of the five-run CPU/wall medians and not AOT function costs.
+
+Software-only perf stat executes the same four workloads on both images, in reversed image order relative to the hardware-counter diagnostic. All payload return codes and compared outputs pass. Its single-pair task-clock readings are:
+
+| Case | Native accounted task-clock ms | AOT accounted task-clock ms |
+|---|---:|---:|
+| BusyBox batch256 | 1308.49 | 1532.46 |
+| virtio batch256 | 1353.24 | 1553.44 |
+| nested-shell256 | 292.68 | 438.08 |
+| archive-tree4 | 824.87 | 949.46 |
+
+These corroborate a current modest batch excess and a process-start cost, not a fixed threefold batch penalty. They are aggregate accounted guest CPU, not physical CPU service with host waiting subtracted. They have one pair and do not replace the five-pair performance table.
+
+The additional virtual PMU diagnostic reports nearly identical retired user instructions across images (BusyBox 279218884/279218998; virtio 425571780/425572655), while counted kernel instructions are 1312030565/3031475992 and 1761637938/3846076011. All counters report 100% running. This is evidence of more kernel instructions in that instrumented execution, not an uninstrumented code-size or function-body instruction count: perf's inherited counter bookkeeping is also kernel work. Its task-clock rises to 20.107/20.711 s and 28.807/29.670 s, far above both software-only diagnostics and clean runs. The observer materially changes the workload. No PMU-derived slowdown is promoted to an application result.
+
+The supported explanation is therefore bounded: the tiny historical batches amplify process/exec/fault and kernel work; current AOT shows a modest excess in these batch group medians with startup controls and kernel-accounted work contributing. The historical 2.6-3.1x wall ratio is strongly environment-sensitive and is not reproduced. Its exact host wait contribution remains unknown because the necessary historical scheduling observations were never collected. Present instruction counts or native-only traces cannot retroactively fill that gap. A matched AOT function-latency profile needs an instrumentation path accepted by that passing image, while the conditional network run still needs rung-2 B.

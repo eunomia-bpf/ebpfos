@@ -1,0 +1,34 @@
+mode,image,workload,rc,payload_executed,reason
+profile,native,busybox-batch256,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,native,virtio-batch256,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,native,nested-shell,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,native,archive-tree,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,aot,busybox-batch256,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,aot,virtio-batch256,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,aot,nested-shell,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+profile,aot,archive-tree,255,False,record refused: CONFIG_EVENTFD=n; payload did not start
+trace,native,busybox-batch256,0,True,
+trace,native,virtio-batch256,0,True,
+trace,native,nested-shell,0,True,
+trace,native,archive-tree,0,True,
+trace,aot,busybox-batch256,1,False,kprobe kernel_clone registration EINVAL; payload did not start
+trace,aot,virtio-batch256,1,False,kprobe kernel_clone registration EINVAL; payload did not start
+trace,aot,nested-shell,1,False,kprobe kernel_clone registration EINVAL; payload did not start
+trace,aot,archive-tree,1,False,kprobe kernel_clone registration EINVAL; payload did not start
+stat,native,busybox-batch256,0,True,
+stat,native,virtio-batch256,0,True,
+stat,native,nested-shell,0,True,
+stat,native,archive-tree,0,True,
+stat,aot,busybox-batch256,0,True,
+stat,aot,virtio-batch256,0,True,
+stat,aot,nested-shell,0,True,
+stat,aot,archive-tree,0,True,
+software-stat,native,busybox-batch256,0,True,
+software-stat,native,virtio-batch256,0,True,
+software-stat,native,nested-shell,0,True,
+software-stat,native,archive-tree,0,True,
+software-stat,aot,busybox-batch256,0,True,
+software-stat,aot,virtio-batch256,0,True,
+software-stat,aot,nested-shell,0,True,
+software-stat,aot,archive-tree,0,True,
+trace-check,aot,busybox-batch256,1,False,sh -x confirms first p:perf_clone_in kernel_clone registration EINVAL

@@ -21,3 +21,60 @@ The parent README contains the direct guest invocation. For this config also sta
 The original old windows lack CPU-time or host per-task scheduling data; new measurements can test reproducibility and localize current workload cost but cannot retroactively identify every second in those historical windows. If large current excess remains after these comparisons, use existing kernel perf tooling in a separate instrumented diagnostic, retaining its overhead and scope. Never include profiled timings in the uninstrumented performance table.
 
 Rung-2 B was still a queued_spin_lock_slowpath boot failure in the TEST record observed at entry. Reuse the parent's network case only after an actual B pass; a completed build/export or native-only network result does not meet that dependency. No measurement command is run by PERF. Raw receipts are under results/perf-2026-11-02-rung1/applications; compact CSVs and analysis are committed, and redundant logs are deleted after publication.
+
+Concrete replay of the unprofiled workload set, including every staged input:
+
+```sh
+python3 - <<'PYRUN'
+import json
+from pathlib import Path
+from tools.kvm_guest import guest
+from tools.eval.whole_image.image_workloads import workload_script
+c=json.loads(Path('experiments/perf/2026-11-02-rung1/applications/config.json').read_text())
+w=Path('/workspaces/perf-inputs/2026-11-02-rung1/applications/replay'); w.mkdir(parents=True,exist_ok=True)
+r=Path('results/perf-2026-11-02-rung1/applications-replay'); r.mkdir(parents=True,exist_ok=True)
+for cycle in range(c['cycles']):
+    s=w/f'workloads-{cycle}.sh'; s.write_text(workload_script(c['workloads'][cycle:]+c['workloads'][:cycle]))
+    for arm in (('native','aot') if cycle%2==0 else ('aot','native')):
+        label=f'{cycle:02d}-{arm}'; args=list(c['extra_qemu_args'])
+        args[args.index('null,id=rungconsole')]='file,id=rungconsole,path='+str((r/(label+'-console.bytes')).resolve())
+        launch='\n'.join(['/bin/busybox ln -s busybox /bin/sh','set -e',*c['setup'],'set +e','/bin/busybox sh /workloads.sh','status=$?','/bin/busybox cat /proc/stat > /output/proc-stat-after','/bin/busybox cat /proc/uptime > /output/uptime-after','exit "$status"'])
+        files={n:Path(f) for n,f in dict(c['files'],**{'workloads.sh':str(s)}).items()}
+        guest(w/label,r,Path(c[arm+'_image']),files,launch,label,memory_mib=c['memory_mib'],timeout_seconds=c['timeout_seconds'],extra_qemu_args=args,retire_staging=True,require_tsc=True)
+PYRUN
+```
+
+Diagnostics use the same direct guest invocation and files staging with profile-config.json, trace-config.json, stat-config.json or software-stat-config.json, each with cycles=1 and fresh work/raw directories. Raw roots are profile/, trace/, trace-check/, stat/ and software-stat/ beside applications/. Hardware-stat order is native then AOT; software-stat reverses it. trace-check runs the first AOT trace case under `sh -x`. Diagnostic-attempts records command outcomes, counter-results preserves original perf values/runtime/scaling, and trace-spans preserves matched native elapsed observations. These diagnostics never contribute rows to the unprofiled results.csv.
+
+The diagnostic CLI is reproducible with the existing tools source:
+
+```sh
+mkdir -p /var/tmp/ebpfos-perf-tool-20261102
+make -C kernel/tools/perf O=/var/tmp/ebpfos-perf-tool-20261102/ LDFLAGS=-static NO_LIBPYTHON=1 NO_JEVENTS=1
+cp /var/tmp/ebpfos-perf-tool-20261102/perf /workspaces/perf-inputs/2026-11-02-rung1/applications/perf
+strip --strip-debug /workspaces/perf-inputs/2026-11-02-rung1/applications/perf
+```
+
+Delete the rebuildable object tree after the build exits and no reader uses it. Retain small output/rc/clock/counter/trace receipts. The fresh build and all diagnostics occur after the coordinator's pause; the clean application data completed before it. Profiling-capability failures are recorded literally and are not successful application comparisons.
+
+Corpus/oracle/tree regeneration recipe (the retained input directory is the current passing record):
+
+```python
+from pathlib import Path
+import io, tarfile
+p=Path('/workspaces/perf-inputs/2026-11-02-rung1/applications')
+lines=[]
+for i in range(4096):
+    s=f'key={i:04d} status={500 if i%7==0 else 200} bytes={i%1024:04d} group={i%16:02d} '
+    lines.append((s+'payload='+'abcdefghij'*16)[:127]+'\n')
+data=''.join(lines*16).encode()
+(p/'corpus.txt').write_bytes(data)
+(p/'sorted.expected').write_bytes(b''.join(sorted(data.splitlines(keepends=True))))
+count=sum(i%7==0 for i in range(4096))*16
+size=sum(i%1024 for i in range(4096) if i%7==0)*16
+(p/'query.expected').write_text(f'{count} {size}\n')
+with tarfile.open(p/'tree.tar','w') as out:
+    for i in range(128):
+        entry=tarfile.TarInfo(f'f-{i:03d}'); entry.size=65536; entry.mode=0o644
+        out.addfile(entry,io.BytesIO(data[i*65536:(i+1)*65536]))
+```

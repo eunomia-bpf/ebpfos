@@ -17,5 +17,24 @@
   "pause_window_utc": "2026-11-02T19:17:00Z/2026-11-02T23:57:00Z",
   "pause_affects_this_cohort": false,
   "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
-  "cpu_max": "max 100000"
+  "cpu_max": "max 100000",
+  "diagnostics_after_pause": true,
+  "diagnostic_perf_version": "7.1.8.gaf64aef8427a",
+  "rung2_B_latest_observed_status": {
+    "returncode": 1,
+    "seconds": 177.65613550692797
+  },
+  "last_observed_utc": "2026-11-03T00:16:55.426690+00:00",
+  "cpu_stat_observed_after_diagnostics": {
+    "usage_usec": 214557924170,
+    "user_usec": 174121215283,
+    "system_usec": 40436708886,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  },
+  "deleted_rebuildable_object_bytes": 137368179
 }

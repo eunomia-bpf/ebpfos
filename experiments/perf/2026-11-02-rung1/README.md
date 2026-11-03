@@ -56,3 +56,5 @@ Current-hardware view-switch commands (a separate retained L8b kernel; see `view
 ```
 
 Use fresh raw paths/CSV when replaying because the existing extractor appends. The successful runs' `pytest.log` records four passing tests each. Exact micro/read windows, checks and capability readbacks remain as compressed per-file exports. The system-Python failed attempt is retained separately. `results.csv` includes actual trial windows from these runs; its prototype image labels are deliberately distinct from native/AOT rung-1 labels.
+
+The [larger application and batch-attribution follow-up](applications/analysis.md) reuses these frozen images, records five further native/AOT pairs and independent diagnostics, and qualifies the coordinator-declared pause window. Its results do not overwrite this historical cohort.

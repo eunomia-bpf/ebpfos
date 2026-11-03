@@ -1,0 +1,74 @@
+{
+  "workloads": [
+    {
+      "name": "busybox-batch256",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/busybox-batch256.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c '\"'\"'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'\"'\"'\"'\"'\"'\"'3\\n1\\n2\\n'\"'\"'\"'\"'\"'\"'\"'\"' | /bin/busybox sort -n'\"'\"'; i=$((i+1)); done'"
+      ]
+    },
+    {
+      "name": "virtio-batch256",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/virtio-batch256.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec '\"'\"'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'\"'\"'\"'\"'\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"'\"'\"'\"'\"'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'\"'\"'; i=$((i+1)); done'"
+      ]
+    },
+    {
+      "name": "nested-shell",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/nested-shell.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c '\"'\"':'\"'\"'; i=$((i+1)); done'"
+      ]
+    },
+    {
+      "name": "archive-tree",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "/perf stat -x , -e task-clock,context-switches,cpu-migrations,page-faults -o /output/archive-tree.stat -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox tar -cf /tmp/app.tar -C /app-tree .; /bin/busybox rm -rf /tmp/app-unpack; /bin/busybox mkdir /tmp/app-unpack; /bin/busybox tar -xf /tmp/app.tar -C /tmp/app-unpack; /bin/busybox diff -r /app-tree /tmp/app-unpack; echo archive-ok; i=$((i+1)); done'"
+      ]
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 1,
+  "mode": "aot",
+  "scope": "Current minimal49 Native baseline versus actual full-source AOT image only after all-source compilation/export/link; no identity image substitution.",
+  "inputs": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs",
+  "aot_vmlinux": "/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux",
+  "setup": [
+    "/bin/busybox mkdir /app-tree",
+    "/bin/busybox tar -xf /tree.tar -C /app-tree",
+    "/bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null",
+    "/bin/busybox cat /proc/stat > /output/proc-stat-before",
+    "/bin/busybox cat /proc/uptime > /output/uptime-before"
+  ],
+  "files": {
+    "corpus.txt": "/workspaces/perf-inputs/2026-11-02-rung1/applications/corpus.txt",
+    "sorted.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/sorted.expected",
+    "query.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/query.expected",
+    "tree.tar": "/workspaces/perf-inputs/2026-11-02-rung1/applications/tree.tar",
+    "low-level": "/workspaces/perf-inputs/2026-11-02-rung1/applications/low-level",
+    "perf": "/workspaces/perf-inputs/2026-11-02-rung1/applications/perf"
+  }
+}
