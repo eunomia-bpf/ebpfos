@@ -189,3 +189,54 @@ The completed temporary canonical-rung2 packed cache was retired at
 none. Its original producer remains authoritative and intact. The reusable
 matching Native2 input remains durable under LIVEAOT inputs. The retention
 receipt names the exact retired cache; no active guest or producer used it.
+
+
+## Whole repaired rung-1 load reaches target binding
+
+The actual matching Native2 full AOT#4 passed its owning boot parity, then the
+existing full LIVE entry check consumed every one of the 21,236 matching
+producer entries. The native oracle passed in 7.76 seconds. The AOT transaction
+terminated after 4061.92 seconds with all 21,236 programs loaded: 2,042 verified,
+19,194 trusted, zero retained native and zero load pipeline bugs. The last
+loaded target was `trace_raw_output_initcall_start`, program ID 61669.
+
+The next step failed while resolving native target `entry_prepare` with `-2`
+(ENOENT), before any publication syscall. That copy was actually loaded trusted
+as program ID 61331, with no target BTF ID. The transaction receipt reports
+`returncode=-2`, linked/restored entries zero, and publication/restoration error
+zero because neither operation was attempted. These zeros do not establish
+publication success. The full running-definition replacement and rollback
+remain unproved. No repeat of this long guest is needed to reproduce the
+binding-stage evidence.
+
+Both actual Native2 native and AOT final ELF BTF contain the same 21,079 FUNC
+names; 149 resident producer targets, including `entry_prepare`, lack a native
+FUNC identity in both. The final AOT ELF retains its native text symbol.
+This is not a justification to invent a public C ABI or filter these programs:
+compiler-private bodies must participate through their real holder closure.
+That existing compiler mechanism is being repaired by the entry lane. The
+complete original producer inputs and full failed transaction remain retained.
+
+Raw evidence is under `results/live-scope/native2/aot-entry-full/aot-entry/run`
+(`transaction.json.gz`, `owner.log.gz`, `owner.err.gz`) and the matching full log.
+The cgroup OOM-kill counter was 4 both before and after; it predated this job.
+There is no observed increase attributable to this transaction. Direct existing
+QMP reads showed the BPF IDR cyclic allocation cursor advance during the run;
+that was allocation progress, not a publication or retained-program count.
+
+## Superseded-output cleanup and REVIEW-046
+
+At 2026-11-03T14:29:04Z, eight completed Scope trial staging directories under
+`/var/tmp` were removed after current configuration/symlink and live process
+reference checks. Reclaimed allocated space was 995,328 bytes on the node and
+zero bytes on the Workspace PVC. Current Native2 durable inputs, native oracle,
+full failure receipts, current fixture and LIVE Kbuild were preserved. Exact
+per-path sizes and absence after removal are in
+`results/live-scope/current-rungs/cleanup-result.json`.
+
+REVIEW-046 is already implemented: current `kernel/ebpfos/views.c`
+`task_view_prepare` calls the authoritative `bpf_entry_text_location` and uses
+its ftrace ownership flag. Kernel commit
+`69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0` introduced that sharing on
+2026-10-31. No duplicate site decoder or new fix was added. Applicability was
+checked against root HEAD `46ae60bbb18fc8a97ab6aaa8c7f1fab28dcd2b53` and kernel HEAD `0bd8f9552cac6c284b6b565f419af1680d2533b3`.
