@@ -295,9 +295,9 @@ returns on completion after1770.075656s. Original incomplete guests
 001/006/008 all complete with unchanged inputs and budgets; their
 original transcripts and first attempt receipts remain preserved.
 Guest006 takes888.240089s plus46.345039s finishing; guest008 takes
-900.507239s plus33.421944s finishing. A-status.json and
-compile-03-filesystems/4-status.json are the authoritative full A/export
-receipts. No coverage or verifier-admission total is claimed.
+900.507239s plus33.421944s finishing. The original authoritative full A/export receipts now live in
+native36-original-acceptance/{A-status,complete-export-status}.json;
+top-level A/stage4 paths belong to the current-JIT refresh. No coverage or verifier-admission total is claimed.
 Canonical B owner1635527 starts14:12:05UTC with22GiB available, using
 the existing production link and Native36 workload recipe. B is pending.
 
@@ -371,3 +371,21 @@ and full-export-current-jit outputs so no old successful-but-misbound
 object is silently collected. Original full export, A0 and AOT46/47
 failure evidence remain. Complete new export and B are pending; then
 the next rung ownership is checked. No artifact is retired this turn.
+The current-JIT followup waits the full1800seconds, ending16:10:12UTC.
+Owner1877325 remains active and no complete manifest or new A receipt
+exists. Guest stderr reveals a real pipeline failure, rather than the
+census driver's generic transport label: strong source externs such as
+.str.26.13229 cannot resolve and image_export exits1. The original
+Native36 guest rejected the same trace_raw_output_mm_migrate_pages
+object for unsupported variable arguments before reaching this binding.
+Thus the focused recursion success does not qualify all retained
+Native36 private bindings against a newer native engine. The precise
+binding repair remains unresolved; no native retention or body
+substitution is used to hide the loader error. A-current-jit-progress.json
+preserves the actual guest diagnostics and blocking receipt. Concurrent
+completion of the retained and resumed monitors produced a malformed
+receipt; its exact text is retained separately and the observed JSON
+receipt is restored. The export itself was not interrupted.
+Original canonical A stays pass; refreshed A is incomplete with observed
+pipeline failures; B stays failed AOT47. Rung4/5 is not started before B
+passes. No artifact is retired in this followup; reclaimed bytes are0.

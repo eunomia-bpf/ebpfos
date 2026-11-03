@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Usable Native36 Source, standalone preparation, full provider composition and binding pass; superseded inputs retired; sole complete KVM export active; B/A pending.",
+  "scope": "Original Native36 full export and canonical A pass retained. Current-JIT refresh active with real unresolved source-extern pipeline failures; B remains failed AOT47 until complete repaired export and new native/AOT comparison.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -117,7 +117,10 @@
     "export_manifest": "/workspaces/rung3-inputs/image/full-export-current-jit/manifest.json",
     "scope": "same retained Source/programs/native oracle; new export JIT, fresh full guest chain; original A/export receipts retained",
     "phase": "fresh full export with current singleton-call JIT repair",
-    "last_blocking_check": "results/rung3-filesystems/full-source/A-current-jit-blocking-check.json"
+    "last_blocking_check": "results/rung3-filesystems/full-source/A-current-jit-blocking-check.json",
+    "last_checked_utc": "2026-11-03T16:10:57.613141+00:00",
+    "progress": "results/rung3-filesystems/full-source/A-current-jit-progress.json",
+    "verdict_at_check": "full1800s wait complete; owner active; no final manifest/A receipt; guest extern resolution failures are pipeline errors"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",

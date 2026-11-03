@@ -38,8 +38,8 @@ Native36 full export followup 2026-11-03 12:37 UTC,pending after full1800s; batc
 Native36 initial full KVM export,exit1 after11065.224592s: incomplete transports001/006/008; other guest outputs retained,results/rung3-filesystems/full-source/export-first-attempt-terminal.json
 Native36 batch001 unchanged retry,pass: guest782.891787s finish136.758696s; original incomplete transcript retained,results/rung3-filesystems/full-source/compile-03-filesystems/verification-kvm/batch-001/timing.json
 Native36 canonical A recovery,pending after full1800s check; complete through batch005 and retry006 active; B not run,results/rung3-filesystems/full-source/A-recovery-blocking-check.json
-Native36 complete KVM export resumed,pass: exit0 3684.755780s; final full manifest published,results/rung3-filesystems/full-source/compile-03-filesystems/4-status.json
-Rung3 compiled bodies canonical A,pass: exit0 3731.260162s; all original incomplete guests recovered unchanged,results/rung3-filesystems/full-source/A-status.json
+Native36 complete KVM export resumed,pass: exit0 3684.755780s; final full manifest published,results/rung3-filesystems/full-source/native36-original-acceptance/complete-export-status.json
+Rung3 compiled bodies canonical A,pass: exit0 3731.260162s; all original incomplete guests recovered unchanged,results/rung3-filesystems/full-source/native36-original-acceptance/A-status.json
 Rung3 B Native36/AOT46,fail: production link0 371.565804s; B1 564.954467s; early helper symbol resolved0,results/rung3-filesystems/full-source/B-previous-000/B-status.json
 Extended ELF helper focused regression,pass after repair:9 focused checks; existing source-family cases fail before,results/rung3-filesystems/full-source/aot46-exception-debug/extended-after.log
 Rung3 B Native36/AOT47,fail later: link0 400.596844s; B1 415.139903s; virtqueue_add+0x56 NULL read0x48,results/rung3-filesystems/full-source/B-status.json
@@ -47,3 +47,4 @@ AOT47 fault root cause,singleton recursion calls bpf_jit_alloc_exec_limit+5; wro
 Native48 export-engine build,pass: exit0 942.537004s; existing build directory and published JIT fix,results/rung3-filesystems/full-source/export-kernel-status.json
 Retained Native36 singleton recursion with Native48 JIT,pass: export0 56.420000s; self call PLT32 __irq_domain_activate_irq -4,results/rung3-filesystems/full-source/recursive-current/self-call-relocations.json
 Current-JIT full canonical A refresh,pending: sole owner1877325 starts15:39:45 with21GiB available; original A receipts retained,results/rung3-filesystems/full-source/A-current-jit-owner.json
+Current-JIT full export followup 2026-11-03 16:10 UTC,pending after full1800s; real source-extern pipeline failures observed; original A pass retained and B remains failed AOT47,results/rung3-filesystems/full-source/A-current-jit-progress.json
