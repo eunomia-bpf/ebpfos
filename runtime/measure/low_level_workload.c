@@ -70,6 +70,45 @@ static uint64_t syscall_cost(uint64_t *elapsed)
  require(sched_setaffinity(0, sizeof(allowed), &allowed) == 0, "restore timing affinity");
  return calls;
 }
+static uint64_t file_cost(const char *operation, uint64_t *elapsed)
+{
+ const unsigned calls = 1048576;
+ char name[] = "/tmp/wk-hotfile-XXXXXX";
+ int fd = mkstemp(name);
+ require(fd >= 0, "hot file open");
+ unsigned char initial[8192], data[64], actual[64];
+ memset(initial, 'u', sizeof(initial));
+ require(pwrite(fd, initial, sizeof(initial), 0) == sizeof(initial), "hot file initialize");
+ struct stat expected, value;
+ require(fstat(fd, &expected) == 0, "hot file identity");
+ int reading = !strcmp(operation, "file-read");
+ int writing = !strcmp(operation, "file-write");
+ memset(data, reading ? 'u' : 'v', sizeof(data));
+ uint64_t start = now();
+ for (unsigned i = 0; i < calls; ++i) {
+  if (reading) {
+   require(pread(fd, actual, sizeof(actual), 0) == sizeof(actual) &&
+           !memcmp(actual, data, sizeof(data)), "hot file read bytes");
+  } else if (writing) {
+   data[0] = (unsigned char)('v' + (i & 1));
+   require(pwrite(fd, data, sizeof(data), 0) == sizeof(data), "hot file write bytes");
+  } else {
+   require(syscall(SYS_newfstatat, AT_FDCWD, name, &value, 0) == 0 &&
+           value.st_ino == expected.st_ino && value.st_dev == expected.st_dev &&
+           value.st_size == expected.st_size && value.st_mode == expected.st_mode,
+           "hot file stat identity");
+  }
+ }
+ *elapsed = now() - start;
+ if (writing)
+  require(pread(fd, actual, sizeof(actual), 0) == sizeof(actual) &&
+          !memcmp(actual, data, sizeof(data)), "hot file written contents");
+ require(close(fd) == 0 && unlink(name) == 0, "hot file cleanup");
+ errno = 0;
+ require(syscall(SYS_newfstatat, AT_FDCWD, name, &value, 0) == -1 && errno == ENOENT,
+         "removed hot file absent");
+ return calls;
+}
 static uint64_t faults(void)
 {
  const size_t pages = 512, page = (size_t)sysconf(_SC_PAGESIZE);
@@ -233,7 +272,10 @@ int main(int argc, char **argv)
 {
  if (argc < 2 || argc > 3) return 2;
  uint64_t start = now(), value, elapsed;
- if (!strcmp(argv[1], "syscall-cost")) value = syscall_cost(&elapsed);
+ int timed = 0;
+ if (!strcmp(argv[1], "syscall-cost")) { value = syscall_cost(&elapsed); timed = 1; }
+ else if (!strcmp(argv[1], "file-read") || !strcmp(argv[1], "file-write") ||
+          !strcmp(argv[1], "file-stat")) { value = file_cost(argv[1], &elapsed); timed = 1; }
  else if (!strcmp(argv[1], "syscall")) value = syscalls();
  else if (!strcmp(argv[1], "page-fault")) value = faults();
  else if (!strcmp(argv[1], "context-switch")) value = switches();
@@ -241,7 +283,7 @@ int main(int argc, char **argv)
  else if (!strcmp(argv[1], "c-paths")) value = c_paths();
  else if (!strcmp(argv[1], "virtio-blk") && argc == 3) value = block_io(argv[2]);
  else return 2;
- if (strcmp(argv[1], "syscall-cost")) elapsed = now() - start;
+ if (!timed) elapsed = now() - start;
  printf("%s,%u,%llu,%llu\n", argv[1], checks,
         (unsigned long long)value, (unsigned long long)elapsed);
  return 0;

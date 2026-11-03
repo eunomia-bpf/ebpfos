@@ -1,0 +1,75 @@
+{
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 1800,
+  "setup": [
+    "/bin/busybox cp /hello /tmp/hello",
+    "/bin/busybox printf \"Hello world\\n\" > /tmp/hello.expected",
+    "/tmp/hello > /tmp/hello.actual",
+    "/bin/busybox cmp /tmp/hello.expected /tmp/hello.actual"
+  ],
+  "files": {
+    "lat_proc": "/workspaces/perf-inputs/2026-11-03-rung2/tools/lat_proc",
+    "hello": "/workspaces/perf-inputs/2026-11-03-rung2/tools/hello",
+    "low-level": "/workspaces/uc1-inputs/codegen/low-level",
+    "perf": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/perf"
+  },
+  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-02-rung1/aot.bzImage",
+  "cycles": 1,
+  "mode": "diagnostic-profile",
+  "scope": "Historical Native49/AOT51 CPU-clock file-path attribution, not the final causal JIT pair.",
+  "workloads": [
+    {
+      "name": "file-read",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/perf record -g -e cpu-clock -o /output/file-read.data -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 7 ]; do /low-level file-read; i=$((i+1)); done' > /output/file-read.workload.stdout 2> /output/file-read.record.stderr\n/perf report --stdio --no-children --sort dso,symbol --show-nr-samples --show-total-period --percent-limit 0 -i /output/file-read.data > /output/file-read.report 2> /output/file-read.report.stderr\n/perf script -i /output/file-read.data > /output/file-read.stacks 2> /output/file-read.script.stderr\n/bin/busybox cat /output/file-read.workload.stdout"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "file-write",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/perf record -g -e cpu-clock -o /output/file-write.data -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 7 ]; do /low-level file-write; i=$((i+1)); done' > /output/file-write.workload.stdout 2> /output/file-write.record.stderr\n/perf report --stdio --no-children --sort dso,symbol --show-nr-samples --show-total-period --percent-limit 0 -i /output/file-write.data > /output/file-write.report 2> /output/file-write.report.stderr\n/perf script -i /output/file-write.data > /output/file-write.stacks 2> /output/file-write.script.stderr\n/bin/busybox cat /output/file-write.workload.stdout"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "name": "file-stat",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/perf record -g -e cpu-clock -o /output/file-stat.data -- /bin/busybox sh -ec 'i=0; while [ \"$i\" -lt 7 ]; do /low-level file-stat; i=$((i+1)); done' > /output/file-stat.workload.stdout 2> /output/file-stat.record.stderr\n/perf report --stdio --no-children --sort dso,symbol --show-nr-samples --show-total-period --percent-limit 0 -i /output/file-stat.data > /output/file-stat.report 2> /output/file-stat.report.stderr\n/perf script -i /output/file-stat.data > /output/file-stat.stacks 2> /output/file-stat.script.stderr\n/bin/busybox cat /output/file-stat.workload.stdout"
+      ],
+      "stable_csv_columns": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

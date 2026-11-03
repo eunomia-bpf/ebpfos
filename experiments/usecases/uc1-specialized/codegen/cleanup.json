@@ -1,0 +1,147 @@
+{
+  "utc": "2026-11-03T12:50:47.615885+00:00",
+  "reclaimed_allocated_bytes": 269549568,
+  "reason": "Superseded Kbuild link temporaries only; no open descriptors or current input/config references. Recreated by normal Kbuild. Retained source, images, SDKs and raw experiment evidence.",
+  "files": [
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2",
+      "allocated_bytes": 14897152,
+      "logical_bytes": 19830568
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1",
+      "allocated_bytes": 81551360,
+      "logical_bytes": 85844496
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.syms",
+      "allocated_bytes": 0,
+      "logical_bytes": 0
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.S",
+      "allocated_bytes": 11579392,
+      "logical_bytes": 11574363
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux.nm-sort",
+      "allocated_bytes": 3686400,
+      "logical_bytes": 3685966
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.BTF_ids",
+      "allocated_bytes": 4096,
+      "logical_bytes": 2736
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.syms",
+      "allocated_bytes": 2162688,
+      "logical_bytes": 2161812
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.S",
+      "allocated_bytes": 11571200,
+      "logical_bytes": 11566114
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.btf.o",
+      "allocated_bytes": 2539520,
+      "logical_bytes": 2535944
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.o",
+      "allocated_bytes": 2281472,
+      "logical_bytes": 2279656
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.o",
+      "allocated_bytes": 2281472,
+      "logical_bytes": 2279656
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.o",
+      "allocated_bytes": 4096,
+      "logical_bytes": 1648
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.syms",
+      "allocated_bytes": 2162688,
+      "logical_bytes": 2161812
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.S",
+      "allocated_bytes": 8192,
+      "logical_bytes": 6214
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux2",
+      "allocated_bytes": 14901248,
+      "logical_bytes": 19831352
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1",
+      "allocated_bytes": 81629184,
+      "logical_bytes": 85917992
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux0.syms",
+      "allocated_bytes": 0,
+      "logical_bytes": 0
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux2.kallsyms.S",
+      "allocated_bytes": 11583488,
+      "logical_bytes": 11578295
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux.nm-sort",
+      "allocated_bytes": 3690496,
+      "logical_bytes": 3686965
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1.BTF_ids",
+      "allocated_bytes": 4096,
+      "logical_bytes": 2736
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1.syms",
+      "allocated_bytes": 2162688,
+      "logical_bytes": 2162505
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1.kallsyms.S",
+      "allocated_bytes": 11571200,
+      "logical_bytes": 11570042
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1.btf.o",
+      "allocated_bytes": 2539520,
+      "logical_bytes": 2536936
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux2.kallsyms.o",
+      "allocated_bytes": 2281472,
+      "logical_bytes": 2280448
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux1.kallsyms.o",
+      "allocated_bytes": 2281472,
+      "logical_bytes": 2280448
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux0.kallsyms.o",
+      "allocated_bytes": 4096,
+      "logical_bytes": 1648
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux2.syms",
+      "allocated_bytes": 2162688,
+      "logical_bytes": 2162505
+    },
+    {
+      "path": "/workspaces/uc1-inputs/codegen/abi-build/.tmp_vmlinux0.kallsyms.S",
+      "allocated_bytes": 8192,
+      "logical_bytes": 6214
+    }
+  ]
+}

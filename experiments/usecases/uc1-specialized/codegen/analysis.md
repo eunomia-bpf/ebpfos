@@ -1,0 +1,62 @@
+# Generic AOT cost attribution: completed diagnostic, performance ablation pending
+
+## Question
+
+Which generic costs are supported by the existing process measurements and new ordinary file-path profiles? The profiles support generic frame, addressing and memory-lowering costs, but do not establish which is largest. Specialization is not the claim or result of this diagnostic.
+
+## Setup
+
+The historical paired artifacts are Linux v7.1.8 Native49 and AOT51: `/workspaces/perf-inputs/2026-11-02-rung1/{native,aot}.bzImage`. Their retained symbol images are `/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux` and `aot-inputs/aot.vmlinux`. These are the existing Native/AOT cohort, not the new frame-change before/after cohort. Native49 is the competing retained native artifact; this diagnostic adds no PGO/BOLT result.
+
+`profile-config.json` records the exact two-arm KVM invocation: same host, one cycle, 2048 MiB guests, unchanged perf cpu-clock sampling with callchains. The userspace executable is frozen at `/workspaces/uc1-inputs/codegen/low-level`, built statically with O2 from the existing `runtime/measure/low_level_workload.c` module. Its three ordinary file modes use a long-lived descriptor for 64-byte hot-cache pread/pwrite or repeated newfstatat on one stable file. Each mode runs seven windows of 1,048,576 calls. Reads check bytes, writes check the resulting bytes, stat checks file identity/mode/size, and cleanup checks the missing-file error. No specialized kernel body is generated for these measurements.
+
+The existing workload runner was actually invoked through its main function. An earlier `python -m ...image_workloads` invocation only imported that module and produced no profiles; it is not an executed experiment. The corrected run has both guest outputs, perf reports/stacks and `comparison.csv` under `results/uc1-codegen/file-profiles/`. Every workload stdout/stderr comparison and the captured console comparison matches. Profiling runs are separated from clean timings.
+
+## Results
+
+| Workload | Native samples | AOT samples | Lost Native / AOT | Output |
+| --- | ---: | ---: | ---: | --- |
+| file-read | 424 | 578 | 0 / 0 | matched |
+| file-write | 373 | 667 | 0 / 0 | matched |
+| file-stat | 740 | 946 | 0 / 0 | matched |
+
+`profile-summary.csv` records these observations; `profile-self.csv` retains sampled kernel symbols, raw periods and sample shares. These are sampling observations, not operation latency ratios. Internal `.__bpf_native_*` symbols can divide one AOT body: do not treat them as extra calls or independent Linux functions.
+
+The file profiles sample the expected paths: VFS/shmem and copy-to/from-iterator work for reads/writes; path walking, stat copying, user string copying and dentry lookup for metadata. Prior process profiles also sample allocation/page initialization. Complete ELF st_value/st_size ranges, rather than symbol-only objdump selections, expose the following static differences:
+
+| Function | Native / AOT nonpadding instructions | Native / AOT static calls | Evidence |
+| --- | ---: | ---: | --- |
+| kernel_init_pages | 17 / 31 | 1 / 1 | Identical 58-byte clearing primitive; additional frame/address setup in its wrapper |
+| vfs_read | 116 / 183 | 3 / 3 | Frame/body inflation without added call sites |
+| vfs_write | 165 / 249 | 7 / 7 | Frame/body inflation; movabs 1 / 5 |
+| vfs_fstatat | 44 / 53 | 5 / 5 | No movabs in either; forced aligned private frame directly visible |
+| filename_lookup | 81 / 155 | 5 / 8 | Native memset of224 bytes becomes28 eight-byte stores; duplicated fallback code |
+| copy_process | 833 / 994 | 62 / 61 | movabs6 /31; addressing/register costs remain candidates |
+| handle_mm_fault | 1530 /2050 | 104 /95 | movabs12 /51; fewer static calls despite code growth |
+
+The independent preflight review records the disassembly method and its limits in `abi-preflight-review.md`. Static call sites are not dynamic invocation counts. Padding is not all executed overhead: the169-byte AOT kernel_init_pages symbol includes substantial reserved/padding bytes. The evidence does not support blanket lost inlining, a universally added call dispatcher, a slower clearing primitive, or runtime instruction-budget checks as the explanation.
+
+## ABI setup failures retained; repair stopped
+
+The failed BEFORE arm invalidates these as frame-change regression evidence. They are setup/cohort failures, not passing ABI tests and not performance results.
+
+| Setup | BEFORE observation | Limit / evidence |
+| --- | --- | --- |
+| Minimal product exporter | External module preparation/symbol metadata missing; after preparation, driver rc3 | Module BTF disabled; `abi-checks.log`, `abi-symbols-checks.log`, `abi-prepared-checks.log` under owned inputs |
+| Module-BTF control pair | Native fixture module rc22, driver rc3 | Pahole consistent_func omits a valid packed stack-argument FUNC; `results/uc1-codegen/abi-control-before/` |
+| Live shared helper retry | Native-set importer aborts before guest execution | Variadic clone/importer cohort drift; `abi-fixture-before/` |
+| Pinned SDK preparation attempts | Missing generated/support headers or host tool | headers_install/unifdef/bpf_helper_defs preparation; `abi-pinned-*`, `abi-sdk-*`, `abi-execution-*` records |
+| Pinned full scope ABI fixture | Module loads; driver rc13; links fail, including -95 and prototype refusals | `abi-controls-before/`; the minimal config has guess unwinding and no reliable-stacktrace support for safe binding |
+| Existing direct stack test attempt | Backend rc8 before guest execution | Unsupported source-ABI variadic lowering in this invocation; `direct-abi-before/` |
+
+All owned input logs are under `/workspaces/uc1-inputs/codegen/`; raw guest records are under `results/uc1-codegen/`. These setup repairs stop here by coordinator direction. No function was removed and no execution/tier assertion was relaxed to make them pass. Native-sequence comparisons already match on both JITs; MODULE_UNLOAD=n is explicitly recorded as unsupported cleanup. They do not certify the incomplete scope/direct-stack setups.
+
+## Limits
+
+Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.
+
+## Conclusion and next steps
+
+Generic forced frame realignment is a concrete removable cost: the x86 JIT currently imposes16 even on kernel bodies declaring alignment8. Address materialization, bulk-memory lowering, register pressure and code duplication are competing costs. The next landed step must check and commit the generic JIT change with an existing direct native-ABI boundary check plus a real boot/workload check. Then execute the five paired same-input AOT before/after boots, retaining a null gain or reversal. The full result review and performance conclusion remain pending.
+
+Disk cleanup in this step reclaimed 269549568 allocated bytes from inactive, regenerable Kbuild link temporaries. `cleanup.json` records exact paths and byte accounting. The common-source reconstruction remains a separate running input-preparation job, using four workers after observed shared-memory pressure; its status is `/workspaces/uc1-inputs/codegen/common-resume4-status.json`.

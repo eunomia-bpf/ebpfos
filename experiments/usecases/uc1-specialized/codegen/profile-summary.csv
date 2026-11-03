@@ -1,0 +1,4 @@
+workload,operations_per_arm,output_match,native_samples,native_lost,aot_samples,aot_lost
+file-read,7340032,True,424,0,578,0
+file-write,7340032,True,373,0,667,0
+file-stat,7340032,True,740,0,946,0
