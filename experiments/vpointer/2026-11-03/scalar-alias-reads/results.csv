@@ -1,0 +1,48 @@
+function,before_tier,before_class,before_errno,before_instruction,before_cause,after_tier,after_class,after_errno,after_instruction,after_cause,executable_sections_equal
+amd_nb_num,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+default_swiotlb_base,verified,,0,,,verified,,0,,,True
+get_max_files,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+get_rcu_tasks_gp_kthread,trusted,return_abi,-13,3,At subprogram exit R0 is not a scalar result (ptr_or_null_),trusted,return_abi,-13,3,At subprogram exit R0 is not a scalar result (ptr_or_null_),True
+irq_get_default_domain,trusted,return_abi,-13,3,At subprogram exit R0 is not a scalar result (untrusted_ptr_or_null_),trusted,return_abi,-13,3,At subprogram exit R0 is not a scalar result (untrusted_ptr_or_null_),True
+is_tracing_stopped,verified,,0,,,verified,,0,,,True
+memblock_get_current_limit,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+memblock_has_mirror,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+memblock_phys_mem_size,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+memblock_reserved_size,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+pci_ats_disabled,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+printk_percpu_data_ready,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+rcu_exp_batches_completed,verified,,0,,,verified,,0,,,True
+rcu_get_gp_seq,verified,,0,,,verified,,0,,,True
+rcu_inkernel_boot_has_ended,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+trace_probe_log_clear,trusted,field_authority,-13,2,pointer store: field authority missing for func#0 type=59087 off=16 size=4,trusted,field_authority,-13,2,pointer store: field authority missing for func#0 type=59087 off=16 size=4,True
+tracefs_initialized,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+x86_default_get_root_pointer,verified,,0,,,verified,,0,,,True
+check_tsc_unstable,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+clear_bss,trusted,pointer_provenance,-13,18,R3 invalid mem access 'scalar',trusted,pointer_provenance,-13,18,R3 invalid mem access 'scalar',True
+default_swiotlb_limit,verified,,0,,,verified,,0,,,True
+is_console_locked,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',True
+is_swiotlb_allocated,verified,,0,,,verified,,0,,,True
+jiffies_read,trusted,pointer_provenance,-13,2,R1 invalid mem access 'scalar',verified,,0,,,True
+tty_default_fops,trusted,field_authority,-13,3,pointer store: field authority missing for func#0 type=43183 off=0 size=8,trusted,field_authority,-13,3,pointer store: field authority missing for func#0 type=43183 off=0 size=8,True
+special_mapping_name,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+test_intel,verified,,0,,,verified,,0,,,True
+acpi_ps_get_parent_scope,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+blk_mq_rq_cpu,trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',True
+bpf_is_kfunc_pkt_changing,trusted,pointer_provenance,-13,2,R2 invalid mem access 'scalar',trusted,pointer_provenance,-13,2,R2 invalid mem access 'scalar',True
+prog_fd_array_sys_lookup_elem,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+rcu_segcblist_get_seglen,trusted,pointer_provenance,-22,3,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,-22,3,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,True
+srcu_batches_completed,trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',True
+kthread_data,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+tick_is_broadcast_device,verified,,0,,,verified,,0,,,True
+bpf_allow_tail_call_in_subprogs,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+kernfs_super_ns,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+boot_params_data_read,trusted,pointer_provenance,-22,3,math between ptr_ pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,-22,3,math between ptr_ pointer and register with unbounded min value is not allowed,True
+disk_live,trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,1,R1 invalid mem access 'scalar',True
+tl_smt_mask,trusted,pointer_provenance,-22,5,math between rdonly_mem pointer and register with unbounded min value is not allowed,trusted,pointer_provenance,-22,5,math between rdonly_mem pointer and register with unbounded min value is not allowed,True
+bpf_jit_get_prog_name,trusted,pointer_provenance,-13,3,R1 invalid mem access 'scalar',trusted,pointer_provenance,-13,3,R1 invalid mem access 'scalar',True
+file_bdev,trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',trusted,pointer_provenance,-13,1,R1 invalid mem access 'untrusted_ptr_or_null_',True
+test_aperfmperf,verified,,0,,,verified,,0,,,True
+test_irperf,verified,,0,,,verified,,0,,,True
+test_ptsc,verified,,0,,,verified,,0,,,True
+test_therm_status,verified,,0,,,verified,,0,,,True
+amd_branches_is_visible,verified,,0,,,verified,,0,,,True

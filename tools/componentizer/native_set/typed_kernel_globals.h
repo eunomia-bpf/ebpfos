@@ -292,31 +292,39 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     // from the const-void loader descriptor. Recheck it when native storage
     // facts become available; explicit or already typed externs stay intact.
     SmallVector<DIGlobalVariableExpression *,2> loaderSource;
-    bool retainedAddress=false;
+    bool addressOnly=false;
     if(global.getSection()==".ksyms" && global.isDeclaration() &&
-        global.hasExternalLinkage() &&
-        ebpfos::sourceGlobalMetadata(global,"ebpfos.source.global.debug")) {
+        global.hasExternalLinkage()) {
       global.getDebugInfo(loaderSource);
       if(loaderSource.size()==1) {
         auto *variable=loaderSource.front()->getVariable();
         auto *type=dyn_cast_or_null<DIDerivedType>(variable->getType());
-        retainedAddress=!loaderSource.front()->getExpression()->getNumElements() &&
+        addressOnly=!loaderSource.front()->getExpression()->getNumElements() &&
             variable->getAnnotations().empty() && type &&
             type->getTag()==dwarf::DW_TAG_const_type && !type->getBaseType() &&
             type->getAnnotations().empty();
       }
     }
+    bool retainedAddress=addressOnly &&
+        ebpfos::sourceGlobalMetadata(global,"ebpfos.source.global.debug");
+    std::optional<std::string> scalarAlias;
+    if(source.empty() || (addressOnly && !retainedAddress)) {
+      scalarAlias=scalarLinkerAlias(global,types,locals);
+      if(!scalarAlias || global.getMetadata("ebpfos.runtime.capture") ||
+          !scalarLinkerAliasReads(global))return;
+      source.clear();
+    }
     SourceStaticVariables::sourceDeclarations(global,source);
     // Opaque assembly can still name a source allocation after its last
     // ordinary IR use disappears. The liveness check retains that obligation;
     // bind it to the real object under the same layout/allocation checks.
-    if(source.empty() || (global.use_empty() && !storageUses.opaque) ||
-        (global.getSection()==".ksyms" && !retainedAddress) ||
+    if((source.empty() && !scalarAlias) || (global.use_empty() && !storageUses.opaque) ||
+        (global.getSection()==".ksyms" && !retainedAddress && !scalarAlias) ||
         global.getSection().contains("percpu") || global.getSection()==".maps" ||
         ebpfos::isSideStorage(global))return;
     if(!inspected.insert({&global,true}).second)return;
     std::string refusal;
-    std::string symbol=global.getName().str();bool capture=false;
+    std::string symbol=scalarAlias.value_or(global.getName().str());bool capture=false;
     if(auto *record=ebpfos::sourceGlobalMetadata(global,"ebpfos.runtime.capture")) {
       auto *name=record->getNumOperands()==2 ? dyn_cast<MDString>(record->getOperand(0)):nullptr;
       auto *ready=record->getNumOperands()==2 ? dyn_cast<MDString>(record->getOperand(1)):nullptr;
@@ -347,7 +355,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
     std::optional<EncodedStorageValues::Proof> encoded;
     auto spelling=sourceSpellings.find(&global);
     std::string sourceSymbol=spelling==sourceSpellings.end()?global.getName().str():spelling->second;
-    bool renamed=spelling!=sourceSpellings.end(),linkerAlias=false;
+    bool renamed=spelling!=sourceSpellings.end() || scalarAlias.has_value(),linkerAlias=scalarAlias.has_value();
     auto ids=types.image.storageVariables(symbol);
     if(ids.empty() && !capture && refusal.empty())
       if(auto native=scalarLinkerAlias(global,types,locals)) {
@@ -403,7 +411,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       }
     }
     DIType *view=nullptr;
-    if(refusal.empty() && storage!=value) {
+    if(refusal.empty() && (storage!=value || scalarAlias)) {
       DebugTypes descriptions(types,debug,file,true);
       view=dyn_cast_or_null<DIType>(descriptions.get(storage));
       if(!view || !descriptions.supported)refusal="unsupported storage description";
@@ -417,6 +425,12 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
       rows.push_back(json::Object{{"symbol",global.getName().str()},{"status",refusal}});return;
     }
     GlobalVariable *bound=&global;
+    if(scalarAlias) {
+      global.setMetadata("ebpfos.source.global.debug",
+          MDNode::get(module.getContext(),ArrayRef<Metadata *>{}));
+      if(!module.getModuleFlag("Debug Info Version"))
+        module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
+    }
     if(retainedAddress)for(auto *old:loaderSource)removed.insert(old);
     if(view) {
       if(encoded) {
@@ -424,24 +438,26 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
         global.setMetadata("ebpfos.source.encoded.value",MDNode::get(module.getContext(),witness));
       }
       for(auto *old:originalSource)removed.insert(old);
-      auto *old=source.front()->getVariable();
+      auto *old=source.empty()?nullptr:source.front()->getVariable();
       if(!storageUnit)storageUnit=debug.createCompileUnit(dwarf::DW_LANG_C11,file,
           "matching-image storage representation",true,"",0);
       auto *next=debug.createGlobalVariableExpression(storageUnit,symbol,
-          symbol,old->getFile(),old->getLine(),view,false,false,
+          symbol,old?old->getFile():file,old?old->getLine():0,view,false,false,
           debug.createExpression(),nullptr,nullptr,global.getAlign().valueOrOne().value()*8);
       global.eraseMetadata(LLVMContext::MD_dbg);global.addDebugInfo(next);added.push_back(next);
       // The wrapper's only field starts at zero and has the original extent.
       // Opaque-pointer users, source GEPs and executable operands retain the
       // same address. The declaration now carries its actual storage form.
-      auto *shape=StructType::get(module.getContext(),ArrayRef<Type *>{physicalStorage},false);
-      auto *replacement=new GlobalVariable(module,shape,global.isConstant(),
-          GlobalValue::ExternalLinkage,nullptr,"");
-      replacement->copyAttributesFrom(&global);
-      SmallVector<std::pair<unsigned,MDNode *>,8> metadata;global.getAllMetadata(metadata);
-      for(auto [kind,node]:metadata)replacement->setMetadata(kind,node);
-      replacement->takeName(&global);global.replaceAllUsesWith(replacement);
-      global.eraseFromParent();bound=replacement;
+      if(storage!=value) {
+        auto *shape=StructType::get(module.getContext(),ArrayRef<Type *>{physicalStorage},false);
+        auto *replacement=new GlobalVariable(module,shape,global.isConstant(),
+            GlobalValue::ExternalLinkage,nullptr,"");
+        replacement->copyAttributesFrom(&global);
+        SmallVector<std::pair<unsigned,MDNode *>,8> metadata;global.getAllMetadata(metadata);
+        for(auto [kind,node]:metadata)replacement->setMetadata(kind,node);
+        replacement->takeName(&global);global.replaceAllUsesWith(replacement);
+        global.eraseFromParent();bound=replacement;
+      }
     } else if(retainedAddress || source.size()!=originalSource.size()) {
       global.eraseMetadata(LLVMContext::MD_dbg);
       for(auto *description:source)global.addDebugInfo(description);

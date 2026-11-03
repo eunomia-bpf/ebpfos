@@ -2,9 +2,20 @@
 #pragma once
 #include "static_data_identity.h"
 #include "global_storage_views.h"
+#include "read_globals.h"
 #include "../btf_object_layout.h"
 
 namespace ebpfos::native_set {
+// A source-less linker declaration can still read the exact bits of a
+// uniquely allocated native integer. This imports no pointer or write role.
+inline bool scalarLinkerAliasReads(llvm::GlobalVariable &global) {
+  using namespace llvm;
+  auto *integer=dyn_cast<IntegerType>(global.getValueType());
+  SmallVector<GlobalScalarRead,4> reads;
+  return integer && globalScalarReadUses(global,reads) && all_of(reads,[&](auto read) {
+    return !read.offset && read.bits==integer->getBitWidth() && !read.pointerPresence;
+  });
+}
 // An integer alias observes the backing object's exact bits. C typedef names
 // and top-level access qualifiers need not be identical declarations; retain
 // every original load/store, including volatile and atomic operations. Pointer
@@ -62,12 +73,15 @@ inline std::optional<std::string> scalarLinkerAlias(llvm::GlobalVariable &global
   while(qualified) {
     if(!seen.insert(qualified).second)return {};
     auto *type=types.image.type(qualified);
-    if(!type)return {};
+    if(!type || types.declarationTags.count(qualified))return {};
     if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type)) {
       constant |= btf_is_const(type);qualified=type->type;
     } else break;
   }
   if(!qualified || global.isConstant()!=constant)return {};
+  auto *integer=types.image.type(qualified);
+  if(!btf_is_int(integer) || btf_int_offset(integer) || btf_int_bits(integer)!=bits ||
+      integer->size*8!=bits || (btf_int_encoding(integer)&BTF_INT_BOOL))return {};
   return actual->name;
 }
 } // namespace ebpfos::native_set

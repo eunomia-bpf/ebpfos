@@ -73,7 +73,8 @@ def test_native_symbol_relocations(tmp_path, case):
         # A retained fallback can acquire a typed view only from its original
         # source witness and a complete matching allocation in the new image.
         target = tmp_path/'target-native'
-        (tmp_path/'target.c').write_text('unsigned long target=17; int main(void){return 0;}\n')
+        assembly='.globl visible\n.set visible,target\n.type visible,@notype\n.size visible,0\n'
+        (tmp_path/'target.c').write_text('unsigned long target=17;\n__asm__('+json.dumps(assembly)+');\nint main(void){return 0;}\n')
         run('target-native',['clang-18','-O0','-g','-no-pie',tmp_path/'target.c','-o',target])
         vocabulary = build('native_set/test_runtime_capture_storage.cpp')
         run('target-types',[vocabulary,target,'unsigned',tmp_path/'target.btf'])
@@ -99,6 +100,44 @@ def test_native_symbol_relocations(tmp_path, case):
             run(label+'-again',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/'bound.bc','-o',folder/'again.bc'],
                 env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(image)})
             run(label+'-idempotent',['llvm-diff-18',folder/'bound.bc',folder/'again.bc'])
+
+
+        # A source-less linker name can describe only complete integer reads
+        # of its sole native backing allocation, never a pointer or writer.
+        run('pointer-target-types',[vocabulary,target,'pointer',tmp_path/'pointer-target.btf'])
+        pointer_image=tmp_path/'pointer-image'
+        run('pointer-target-image',['llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'pointer-target.btf'),target,pointer_image])
+        for label,kind,body,expected in [
+            ('alias-read','unsigned long','return visible;',True),
+            ('alias-volatile','volatile unsigned long','return visible;',True),
+            ('alias-partial','unsigned long','return *(unsigned char *)&visible;',False),
+            ('alias-write','unsigned long','visible=3; return visible;',False),
+            ('alias-pointer','unsigned long *','return (unsigned long)visible;',False),
+            ('alias-native-pointer','unsigned long','return visible;',False),
+            ('alias-escape','unsigned long','sink(&visible); return visible;',False),
+            ('alias-atomic','unsigned long','return __atomic_load_n(&visible,__ATOMIC_RELAXED);',False)]:
+            folder=tmp_path/label;folder.mkdir()
+            native_image=pointer_image if label=='alias-native-pointer' else image
+            (folder/'source.c').write_text('extern '+kind+' visible; extern void sink(void *); unsigned long reader(void){'+body+'}\n')
+            run(label+'-source',['clang-18','-g0','-O0','-target','bpf','-emit-llvm','-c',folder/'source.c','-o',folder/'source.bc'])
+            run(label+'-fallback',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/'source.bc','-o',folder/'fallback.bc'],
+                env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(tmp_path/'native')})
+            for origin in ('source','fallback'):
+                bound=folder/(origin+'-bound.bc')
+                rebound=json.loads(run(label+'-'+origin+'-bind',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',folder/(origin+'.bc'),'-o',bound],
+                    env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(native_image)}))
+                typed=any(row.get('symbol')=='target' and row['status']=='typed kernel symbol' and row.get('linker_alias') for row in rebound['bindings'])
+                assert typed==expected,(label,origin,rebound)
+                text=run(label+'-'+origin+'-ir',['llvm-dis-18',bound,'-o','-'])
+                (folder/(origin+'-projected.ll')).write_text(re.sub(r'@target(?=[^a-zA-Z0-9_.$]|$)','@visible',text))
+                run(label+'-'+origin+'-body',['llvm-diff-18',folder/(origin+'.bc'),folder/(origin+'-projected.ll'),'reader'])
+                # Atomic loads need the ordinary memory-lowering pipeline;
+                # this control checks the unchanged IR and binding refusal.
+                if label!='alias-atomic':
+                    run(label+'-'+origin+'-codegen',['llc-18','-march=bpf','-filetype=obj',bound,'-o',folder/(origin+'.o')])
+                run(label+'-'+origin+'-repeat',['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-native-kernel-globals,verify',bound,'-o',folder/'again.bc'],
+                    env={**os.environ,'EBPFOS_NATIVE_IMAGE':str(native_image)})
+                run(label+'-'+origin+'-idempotent',['llvm-diff-18',bound,folder/'again.bc'])
 
 
 @pytest.mark.parametrize('case', ['extent', 'variable-contract'])
