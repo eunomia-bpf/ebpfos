@@ -450,3 +450,41 @@ is in `results/repro-rung1/ended-cache-cleanup.json`.
 
 Source continued: 2,957 records at 17:07:49Z and 2,966 at 17:08:43Z, all
 `compiled`. These remain partial Source observations, not A/B acceptance.
+
+## Sixth invocation failed on queued scratch lifetime
+
+The sixth Source process exits 1 after 18,274.145290 s. Its final journal has
+3,350 completed records, all `compiled`, while `compilation-metrics.json`
+states `complete=false`, 18,267.711173 s compiler wall and 2,980,462,592 bytes
+peak whole-job RSS at two workers. No complete source manifest, A or B was
+produced. `attempt-006-failure.json`, `attempt-006-compilation.partial.jsonl`,
+`attempt-006-compilation-metrics.json` and the extraction/parent logs preserve
+the actual failure.
+
+The worker tried to copy
+`/var/tmp/compiler-source-ekxys_6y/0/3350.bc` after that scratch input was
+gone. Extraction had reached at least ID 21271, far beyond that worker.
+The directory is now absent. Existing code yielded scratch paths into the
+executor queue and copied each file to durable `compiled/<id>/source.bc` only
+when a worker began. Ready inputs could therefore wait hours on an ephemeral
+path. The identity of the remover is unknown; no cleanup owner is inferred.
+
+Commit `e17bf8ad34` improves keyed journal continuation but does not fix
+producer-before-queue durability. Traceback line text came from the later
+working tree, while this process had loaded earlier Python code; that text
+must not be mistaken for the actual executed producer implementation.
+The repair is to retain each ready unit before it is submitted, within the
+existing source command, with no new wrapper or function selection.
+
+The outer Windows transport separately reported WebSocket EOF at 08:15:57
+local time. Subsequent direct observations showed the remote parent continuing;
+its actual terminal failure is the missing queued input above. Transport EOF
+alone was not treated as an actual source verdict.
+
+For the next fresh public invocation, `--jobs 8` is a test-local resource
+choice, not a changed default or a new quota. Eight observed 720 MiB workers
+plus the entire previous 2.776 GiB tree peak give an intentionally conservative
+8.40 GiB estimate that double-counts the old workers. It is not a bound for
+the remaining corpus. The operator's 12 GiB available-memory preflight remains
+the launch condition for a potentially larger-than-8-GB job; measured whole-job
+RSS and real outcomes, rather than a new memory policy, will remain evidence.

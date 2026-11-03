@@ -23,10 +23,11 @@ fix,feature-wiring,passed,0,unit-feature-wiring.log,same native image ELF and ow
 006,native,passed,0,native-status.json,856.032943 seconds; not A
 006,matching-native-features,passed,0,features-status.json,8.744030 seconds; default command captures own768bits
 006,compiler-records,passed,0,attempt-006-compiler-records.json.gz,38 selected records match actual outputs; does not establish missing types source receipt
-006,source,running,,compile-command.json,2026-11-03T12:46:38.145456Z:63 completed records; not whole-source verdict
+006,source,failed,1,attempt-006-failure.json,3350 completed compiled rows;queued scratch0/3350.bc lost;removerunknown;no A/B
 006,A,pending,,,requires complete source and packaging
 006,B,pending,,,requires A manifest and production link
 006,types-source-receipt,unknown,,compiler/build/types.so.gz,exact complete source receipt not published; actual binaries equal coherent tested candidate
 fix,identity-reuse,passed,0,identity-reuse/summary.json,552 equivalent LLVM pairs;62 controls; substantial speedup not established;3e6e5e046d
 006,source-checkpoint,running,,compile-command.json,2026-11-03T15:25:52.438140Z:1800 completed records; not whole-source/A/B verdict
 006,ended-cache-cleanup,passed,0,ended-cache-cleanup.json,one-time6189 unprotected blobs retired;27189 protected;source continued;no ongoing setting changed
+006,source-final-metrics,incomplete,1,attempt-006-compilation-metrics.json,18267.711173s;2980462592Bpeak;2workers;not whole-source/A/B verdict
