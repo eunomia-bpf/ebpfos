@@ -159,3 +159,15 @@ their deletion and no additional tests or modules are added.
 The transient stale staged test entries observed after TESTCUT have cleared
 through the owner path without TREE altering any foreign index entry. The
 current working-tree difference is back to the active lanes' recent drafts.
+
+## Further retired compiler fixtures
+
+Four additional standalone C++ fixtures lost their final explicit with_name
+build calls in TESTCUT d5724826bb: idioms/test_local_suffix_sets_native.cpp and
+native_set/test_runtime_capture_storage.cpp, test_scalar_linker_aliases_image.cpp,
+test_direct_storage.cpp. Current executable/config sources and command
+registrations contain no references; pytest, lit and toolchain.build do not
+discover them automatically. All four are clean and last changed October16-29.
+TREE deletes only these 8,046 bytes of orphaned support, retaining the
+production headers. Static reachability and diff checking are the relevant
+validation; no behavior test or implementation is added.
