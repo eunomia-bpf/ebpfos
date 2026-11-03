@@ -18,3 +18,5 @@ Native36 retained-input Source recovery,pending: owner36236; unchanged Native36/
 Native36 usable Source after retained-input recovery,pass: exit0; no pre-backend failure; existing backend receipt classifier validates decisions,results/rung3-filesystems/full-source/source-complete-retention.json
 Native36 full standalone preparation,pending: owner83969; qualified callback packager,results/rung3-filesystems/full-source/standalone-owner.json
 Native36 standalone continuation 2026-11-03 06:06 UTC,pending after full1800s check; original full preparation preserved,results/rung3-filesystems/full-source/standalone-blocking-check.json
+Native36 full standalone preparation complete,pass: exit0 in2372.848342s; actual provider mapping prepared,results/rung3-filesystems/full-source/standalone-status.json
+Native36 full provider composition,pending: owner280048; available RAM26GiB before launch; one whole-kernel job,results/rung3-filesystems/full-source/full-composition-owner.json

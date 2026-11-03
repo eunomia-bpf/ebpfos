@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Complete usable Native36 Source passes after retained-input recovery; full standalone preparation active, KVM export and A/B pending.",
+  "scope": "Usable Native36 Source and full standalone preparation pass; full provider composition active, binding/KVM export/A/B pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -109,11 +109,11 @@
   "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
   "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
   "current_continuation": {
-    "phase": "standalone preparation",
-    "pid": 83969,
-    "owner_record": "results/rung3-filesystems/full-source/standalone-owner.json",
-    "last_blocking_check": "results/rung3-filesystems/full-source/standalone-blocking-check.json",
-    "last_checked_utc": "2026-11-03T06:06:05.540390+00:00",
-    "verdict_at_check": "pending after full1800s; original full preparation active"
-  }
+    "phase": "full provider composition",
+    "pid": 280048,
+    "owner_record": "results/rung3-filesystems/full-source/full-composition-owner.json",
+    "memory_before_launch": "results/rung3-filesystems/full-source/full-composition-memory.txt"
+  },
+  "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
+  "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json"
 }
