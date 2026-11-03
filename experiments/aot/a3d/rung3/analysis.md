@@ -203,3 +203,32 @@ Coder agent connectivity briefly drops and recovers. Read-only checks of
 the original Pod show no new restart (restartCount1 is still the earlier
 05:10 OOM), nodeReady, and the original export983363 remains active.
 No Workspace/node/service restart or configuration mutation is issued.
+
+The initial0-byte cleanup record covers the protected input-tree review.
+A later ownership cross-check of the shared transport output identifies
+superseded auxiliary console transcripts from this lane's completed
+rung2 guests outside those roots. These are reproducible by replaying
+retained input/command recipes; byte-identical reconstruction is not an
+operator requirement. With no current/cited reference or open reader,
+the old auxiliary logs are retired. Original caller transcripts,
+receipt.json metadata, all active rung3 data and current config/script
+inputs remain. Validation confirms every retired path is absent and its
+retained caller/receipt still exists. The current-turn final total is
+35,442,017 file bytes and35,479,552 allocated bytes reclaimed. It does
+not include the earlier large retirement.
+superseded-transport-retirement-20261103T1037.json records the exact
+paths and storage observations.
+
+The export followup waits the full1800seconds10:52:42-11:22:42UTC.
+Original owner983363 continues, with a subsequent QEMU guest active at
+11:27:10 and no final stage4 receipt/full manifest. Successful guest
+manifests are retained. batch-001 is a transport-incomplete result:
+RESULTS_BEGIN appears, END/COMPLETE do not. Frozen Native36 disables
+PROC_PAGE_MONITOR; the RAM helper reports open ENOENT and the existing
+serial fallback transmits results until the transcript stops. There are
+no Oops/panic/OOM markers. This does not assign a compiler/verifier/JIT
+refusal. Preserve the run, finish the sole export, then resume its
+incomplete guest through the existing recipe before B/A.
+export-followup-20261103T1053-check.json,
+export-followup-20261103T1053-progress.json and
+export-batch001-incomplete-observation.json retain the evidence.
