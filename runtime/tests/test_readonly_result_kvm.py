@@ -67,3 +67,57 @@ def test_readonly_result(request,tmp_path):
             for case,message in expected.items():
                 log=gzip.decompress((output/label/f'control-{case-1}.verifier.gz').read_bytes()).decode()
                 assert message in log,(case,log[-2000:])
+
+
+@pytest.mark.guest
+def test_argument_results(request,tmp_path):
+    """Exact input-relative results preserve caller bounds and provenance."""
+    image=request.config.getoption('--kernel-image')
+    output=request.config.getoption('--guest-results')/'argument-results'
+    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+              '-I/usr/include/x86_64-linux-gnu']
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
+        (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
+    loader=tmp_path/'loader'
+    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',
+         library,'-lelf','-lz','-lzstd','-o',loader])
+    files={'loader':loader}
+    generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    positive={13:2,22:2,23:7,24:7,25:2};negative=[14,15,16,17,18,19,21]
+    for case in [*positive,*negative]:
+        before=tmp_path/f'before-{case}.bc'
+        bc=tmp_path/f'argument-{case}.bc';obj=tmp_path/f'argument-{case}.o'
+        run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g',
+             f'-DCASE={case}',*includes,'-emit-llvm','-c',
+             ROOT/'runtime/measure/readonly_result.bpf.c','-o',before])
+        # Preserve real calls and both input identities; IPO must not
+        # specialize away a wrong-origin negative.
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',before,'-o',bc])
+        run([generator,bc,'-o',obj]);files[obj.name]=obj
+        tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
+        assert any(tag.startswith('ret:arg:')for tag in tags),(case,tags)
+    baseline=os.environ.get('BPF_ARGUMENT_RESULT_BASELINE_IMAGE')
+    arms=[('baseline',Path(baseline),False)]if baseline else[]
+    arms.append(('candidate',image,True))
+    for label,kernel,accepted in arms:
+        launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/argument-{case}.o'for case in positive)+' > /output/positive.csv 2> /output/positive.log\n'
+        launch+='mkdir /output/positive-verifiers; mv /output/control-*.verifier /output/positive-verifiers/\n'
+        launch+='/loader '+' '.join(f'/argument-{case}.o'for case in negative)+' > /output/negative.csv 2> /output/negative.log\n'
+        guest(tmp_path/label,output,kernel.resolve(),files,launch,label,
+              memory_mib=2048,timeout_seconds=240,retire_staging=True)
+        def read(name):
+            return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
+        positives=list(csv.DictReader(io.StringIO(read('positive.csv'))))
+        negatives=list(csv.DictReader(io.StringIO(read('negative.csv'))))
+        assert len(positives)==len(positive) and len(negatives)==len(negative),(positives,negatives)
+        assert all((row['loaded']=='1')==accepted for row in positives),positives
+        assert all(row['loaded']=='0'for row in negatives),negatives
+        if accepted:
+            assert [row['run_error']for row in positives]==['0']*len(positive),positives
+            assert [row['return_value']for row in positives]==list(map(str,positive.values())),positives
+            for i in (1,6):
+                assert 'result must retain its declared input pointer and offset'in read(f'control-{i}.verifier')

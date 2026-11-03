@@ -1,0 +1,11 @@
+scope,metric,before,after,counted
+whole_return_abi_class,attempted,66,66,all original canonical roots
+whole_return_abi_class,verified,1,3,2 new; 0 lost
+whole_return_abi_class,trusted,63,61,
+whole_return_abi_class,pipeline_failure,2,2,both arms; no tier credit
+whole_return_abi_class,scalar_return_exit_rejection,52,42,eight next hit entry ABI; two verify
+whole_return_abi_class,native_entry_abi,1,9,EPROTOTYPE after instruction verification
+whole_return_abi_class,source_extern,10,10,
+focused_paired_kvm,verified_deciding_controls,0,5,5 positive plus 7 negative in each arm; 24 loads
+retained_callback_class,verified,7,7,310-root prior step; not a new replay in this step
+retained_callback_class,callx_target_rejection,96,96,reason to proceed to T

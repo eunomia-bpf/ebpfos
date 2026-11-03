@@ -63,6 +63,13 @@ Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
 milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
+The argument-derived return ABI is checked by
+`runtime/tests/test_readonly_result_kvm.py::test_argument_results`. It executes
+borrowed, forwarded, nullable and native stack-argument results, and rejects
+wrong origins and offsets, escaped stack storage, read-only writes and invalid
+bounds. It uses the same prepared Native ABI backend as the argument checks
+(`EBPFOS_UNUSED_ARGUMENT_CODEGEN`).
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1

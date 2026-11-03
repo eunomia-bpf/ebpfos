@@ -7,6 +7,74 @@
 const unsigned char short_bytes[4] = {7,2,3,4};
 const unsigned char long_bytes[8] = {7,2,3,4,5,6,7,8};
 volatile unsigned choice;
+#if CASE >= 13
+#define BORROWED __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly")))
+#if CASE == 14 || CASE == 15 || CASE == 16 || CASE == 17 || CASE == 21 || CASE == 22
+#define ARG_RESULT __attribute__((btf_decl_tag("ret:arg:0:1")))
+#else
+#define ARG_RESULT
+#endif
+__attribute__((noinline)) ARG_RESULT
+const unsigned char *argument_result(const unsigned char *p BORROWED,const unsigned char *q BORROWED,unsigned n)
+{
+#if CASE == 14
+ return q+1;
+#elif CASE == 15
+ return p+2;
+#elif CASE == 16
+ unsigned char local[2]={1,2};
+ __asm__ volatile(""::"r"(local):"memory");
+ return local+1;
+#elif CASE == 17
+ return 0;
+#elif CASE == 21
+ return n ? p+1 : q+1;
+#elif CASE == 23
+ return p-1;
+#else
+ return p+1;
+#endif
+}
+#if CASE == 22
+__attribute__((noinline,btf_decl_tag("ret:arg:0:1")))
+const unsigned char *forward_argument(const unsigned char *p BORROWED,const unsigned char *q BORROWED,unsigned n)
+{
+ return argument_result(p,q,n);
+}
+#endif
+#if CASE == 24
+__attribute__((noinline))
+const unsigned char *nullable_argument(const unsigned char *p
+ __attribute__((btf_decl_tag("arg:readonly")))) {return p;}
+#elif CASE == 25
+__attribute__((noinline))
+const unsigned char *stack_argument(unsigned long a,unsigned long b,unsigned long c,
+ unsigned long d,unsigned long e,unsigned long f,const unsigned char *p BORROWED) {return p+1;}
+#endif
+SEC("syscall") int control(void *ctx)
+{
+ unsigned char a[4]={7,2,3,4},b[4]={8,5,6,9};
+ const unsigned char *p;
+#if CASE == 24
+ p=nullable_argument(0);return p ? 0 : 7;
+#elif CASE == 25
+ p=stack_argument(1,2,3,4,5,6,a);
+#elif CASE == 19
+ p=argument_result(short_bytes,b,choice);
+ *(unsigned char *)p=5;
+#elif CASE == 22
+ p=forward_argument(a,b,choice);
+#elif CASE == 23
+ p=argument_result(a+1,b,choice);
+#elif CASE == 18
+ p=argument_result(a+2,b,choice);
+ return p[128];
+#else
+ p=argument_result(a,b,choice);
+#endif
+ return *p;
+}
+#else
 #if CASE == 3
 #define CONTRACT __attribute__((btf_decl_tag("ret:ro_mem:64")))
 #elif CASE == 4 || CASE == 5 || CASE == 6 || CASE == 11 || CASE == 12
@@ -88,4 +156,5 @@ int control(void *ctx)
  return p ? p[0] : 0;
 #endif
 }
+#endif
 char LICENSE[] SEC("license")="GPL";

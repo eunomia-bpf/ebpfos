@@ -200,4 +200,98 @@ inline unsigned describeReadonlyResults(llvm::Module &module) {
   } while(progress);
   return changed;
 }
+
+// Describe an exact argument-relative address, not a pointee capability.
+// The verifier checks every exit against the entry identity. Callers retain
+// their own bounds, qualifiers, scope and lifetime rather than a fresh pointer.
+inline unsigned describeArgumentResults(llvm::Module &module) {
+  using namespace llvm;
+  unsigned changed=0;
+  for(Function &function:module) {
+    auto *scope=function.getSubprogram();
+    if(function.isDeclaration() || function.hasLocalLinkage() || !scope ||
+        !scope->getType() || !function.getReturnType()->isPointerTy() ||
+        function.getReturnType()->getPointerAddressSpace())continue;
+    auto signature=scope->getType()->getTypeArray();
+    if(signature.size()!=function.arg_size()+1)continue;
+    auto *saved=function.getMetadata("ebpfos.source.value-abi");
+    auto *source=saved && saved->getNumOperands()==1 ?
+        dyn_cast_or_null<DISubroutineType>(saved->getOperand(0)) : nullptr;
+    auto sourceTypes=source ? source->getTypeArray() : signature;
+    DIType *resultView=sourceTypes.size() ? dyn_cast_or_null<DIType>(sourceTypes[0]):nullptr;
+    DIType *result=resultView;
+    while(auto *alias=dyn_cast_or_null<DIDerivedType>(result)) {
+      unsigned tag=alias->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      result=alias->getBaseType();
+    }
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(result);
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace() ||
+        pointer->getSizeInBits()!=module.getDataLayout().getPointerSizeInBits(0))continue;
+    SmallVector<Metadata *,4> tags;bool described=false;
+    if(auto *annotations=dyn_cast_or_null<MDNode>(scope->getRawAnnotations()))
+      for(const auto &operand:annotations->operands()) {
+        tags.push_back(operand.get());
+        auto *pair=dyn_cast_or_null<MDNode>(operand.get());
+        auto *kind=pair && pair->getNumOperands()==2 ? dyn_cast_or_null<MDString>(pair->getOperand(0)):nullptr;
+        auto *value=kind ? dyn_cast_or_null<MDString>(pair->getOperand(1)):nullptr;
+        described|=kind && kind->getString()=="btf_decl_tag" && value && value->getString().starts_with("ret:");
+      }
+    if(described)continue;
+    std::optional<std::pair<unsigned,int64_t>> origin;
+    SmallPtrSet<Value *,16> active;
+    auto same=[&](auto &&self,Value *value,int64_t displacement)->bool {
+      if(!active.insert(value).second)return false;
+      auto pop=make_scope_exit([&]{active.erase(value);});
+      int64_t offset=0;
+      Value *base=GetPointerBaseWithConstantOffset(value,offset,module.getDataLayout());
+      if(__builtin_add_overflow(displacement,offset,&displacement) ||
+          displacement<INT32_MIN || displacement>INT32_MAX)return false;
+      if(auto *argument=dyn_cast<Argument>(base)) {
+        if(argument->getParent()!=&function || !argument->getType()->isPointerTy() ||
+            argument->getType()->getPointerAddressSpace() ||
+            argument->hasByValAttr() || argument->hasAttribute(Attribute::ByRef) ||
+            argument->hasStructRetAttr() || argument->hasInAllocaAttr() ||
+            argument->hasPreallocatedAttr())return false;
+        std::pair<unsigned,int64_t> candidate{argument->getArgNo(),displacement};
+        if(!origin)origin=candidate;
+        return origin==candidate;
+      }
+      if(auto *phi=dyn_cast<PHINode>(base)) {
+        if(!phi->getNumIncomingValues())return false;
+        for(Value *incoming:phi->incoming_values())if(!self(self,incoming,displacement))return false;
+        return true;
+      }
+      if(auto *select=dyn_cast<SelectInst>(base))
+        return self(self,select->getTrueValue(),displacement) &&
+            self(self,select->getFalseValue(),displacement);
+      return false;
+    };
+    bool valid=true,returned=false;
+    for(Instruction &instruction:instructions(function))if(auto *ret=dyn_cast<ReturnInst>(&instruction)) {
+      returned=true;
+      if(!same(same,ret->getReturnValue(),0)){valid=false;break;}
+    }
+    if(!valid || !returned || !origin)continue;
+    tags.push_back(MDTuple::get(module.getContext(),{MDString::get(module.getContext(),"btf_decl_tag"),
+        MDString::get(module.getContext(),"ret:arg:"+std::to_string(origin->first)+":"+std::to_string(origin->second))}));
+    // The source boundary retains pointer-valued machine results while its
+    // BTF result can still be the old scalar address view. Restore only that
+    // return slot, together with an independently checked result obligation.
+    SmallVector<Metadata *,8> types;
+    for(auto *type:signature)types.push_back(type);
+    types[0]=resultView;
+    auto *interface=DISubroutineType::get(module.getContext(),scope->getType()->getFlags(),
+        scope->getType()->getCC(),MDTuple::get(module.getContext(),types));
+    auto *next=DISubprogram::getDistinct(module.getContext(),scope->getScope(),scope->getName(),
+        scope->getLinkageName(),scope->getFile(),scope->getLine(),interface,scope->getScopeLine(),
+        scope->getContainingType(),scope->getVirtualIndex(),scope->getThisAdjustment(),scope->getFlags(),
+        scope->getSPFlags(),scope->getUnit(),scope->getTemplateParams(),scope->getDeclaration(),nullptr,
+        scope->getThrownTypes(),MDTuple::get(module.getContext(),tags),scope->getTargetFuncName());
+    rebaseDebugSubprogram(function,next);++changed;
+  }
+  return changed;
+}
 } // namespace ebpfos

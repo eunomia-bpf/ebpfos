@@ -148,6 +148,7 @@ int main(int argc,char **argv) {
  ebpfos::describeReadonlyResults(*module);
  ebpfos::describeNullResults(*module);
  ebpfos::describeTypedReadonlyResults(*module);
+ ebpfos::describeArgumentResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);

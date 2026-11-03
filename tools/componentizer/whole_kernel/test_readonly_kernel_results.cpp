@@ -8,6 +8,11 @@
 using namespace llvm;
 static std::string code(Module &module) {
  auto copy=CloneModule(module);StripDebugInfo(*copy);
+ // Source ownership is compiler bookkeeping, separate from executable IR.
+ for(Function &function:*copy) {
+  function.setMetadata("ebpfos.source.scopes",nullptr);
+  function.setMetadata("ebpfos.source.scope.gaps",nullptr);
+ }
  std::string text;raw_string_ostream stream(text);copy->print(stream,nullptr);return text;
 }
 static void show(Module &module,unsigned phase) {
@@ -25,8 +30,19 @@ static void show(Module &module,unsigned phase) {
 int main(int argc,char **argv) {
  assert(argc==2);LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);assert(module);
- auto before=code(*module);assert(ebpfos::describeReadonlyResults(*module));assert(before==code(*module));show(*module,0);
+ auto *erased=module->getFunction("erased_identity");assert(erased);
+ auto *scope=erased->getSubprogram();auto *source=scope->getType();
+ erased->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{source}));
+ SmallVector<Metadata *,4> types;
+ for(auto *type:source->getTypeArray())types.push_back(type);
+ types[0]=DIBasicType::get(context,dwarf::DW_TAG_base_type,"__ebpfos_address_result",
+     64,0,dwarf::DW_ATE_unsigned,DINode::FlagZero);
+ scope->replaceType(DISubroutineType::get(context,source->getFlags(),source->getCC(),
+     MDTuple::get(context,types)));
+ auto before=code(*module);assert((ebpfos::describeReadonlyResults(*module)+ebpfos::describeArgumentResults(*module)));assert(before==code(*module));
+ assert(erased->getSubprogram()->getType()->getTypeArray()[0]==source->getTypeArray()[0]);
+ show(*module,0);
  auto *late=module->getNamedGlobal("late_bytes");assert(late);late->setSection(".ksyms");
- before=code(*module);assert(ebpfos::describeReadonlyResults(*module));assert(before==code(*module));show(*module,1);
- assert(!ebpfos::describeReadonlyResults(*module));
+ before=code(*module);assert((ebpfos::describeReadonlyResults(*module)+ebpfos::describeArgumentResults(*module)));assert(before==code(*module));show(*module,1);
+ assert(!(ebpfos::describeReadonlyResults(*module)+ebpfos::describeArgumentResults(*module)));
 }

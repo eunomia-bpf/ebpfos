@@ -1,0 +1,143 @@
+{
+  "cohort": "passing Native49/AOT51 original return_abi roots",
+  "selection_size": 66,
+  "selection": "/workspaces/vabi-inputs/return-2026-11-03/selection.json",
+  "main_base": "3141033415d1d3d3c83f82564b35a98f869a1c4d",
+  "kernel_parent": "8207414f749aa4cf9f175aedc17ae03c624d1c5c",
+  "source": "/workspaces/vabi-inputs/daily-2026-11-03/linked-ir.bc",
+  "source_types": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "baseline_kernel": "/workspaces/vabi-inputs/callback-targets-2026-11-03/after.bzImage",
+  "candidate_kernel": "/workspaces/vabi-inputs/return-2026-11-03/after.bzImage",
+  "candidate_types": "/workspaces/vabi-inputs/return-2026-11-03/after.vmlinux",
+  "compiler_frontends": {
+    "baseline": "/workspaces/vabi-inputs/return-2026-11-03/baseline-codegen",
+    "candidate": "/workspaces/vabi-inputs/return-2026-11-03/candidate-codegen"
+  },
+  "census": "/workspaces/vabi-inputs/return-2026-11-03/compiler/census-unit",
+  "compiler_profile": "/workspaces/vabi-inputs/return-2026-11-03/compiler",
+  "lowering_recipe": "b57832db7f0ec0c68e31843e0528c4bf5b42c2a9:tools/componentizer/whole_kernel/compile_source.py (selected extraction resume, jobs=2)",
+  "raw": "results/vabi-return-2026-11-03/class-final",
+  "focused": "results/vabi-return-2026-11-03/focused-published/argument-results",
+  "earlier_publication_failure": "results/vabi-return-2026-11-03/class-matched",
+  "earlier_kernel": "/workspaces/vabi-inputs/return-2026-11-03/verifier-only.bzImage",
+  "source_layout_config": "/workspaces/vabi-inputs/daily-2026-11-03/source.config",
+  "candidate_config": "/workspaces/vabi-inputs/return-2026-11-03/kernel.config",
+  "preserved_peer_kernel_edits": [
+    "kernel/ebpfos/function_entry_slots.h",
+    "scripts/Makefile.btf"
+  ],
+  "newly_verified": [
+    "get_filesystem",
+    "pci_real_dma_dev"
+  ],
+  "results": {
+    "before": {
+      "tiers": {
+        "trusted": 63,
+        "pipeline_bug": 2,
+        "verified": 1
+      },
+      "classes": {
+        "return_abi": 52,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "no_diagnostic": 1,
+        "verified": 1
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 61,
+        "pipeline_bug": 2,
+        "verified": 3
+      },
+      "classes": {
+        "return_abi": 42,
+        "no_diagnostic": 9,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "verified": 3
+      }
+    },
+    "selection_size": 66,
+    "paired_normal_tier_verdicts": 64,
+    "new_verified_roots": [
+      "get_filesystem",
+      "pci_real_dma_dev"
+    ],
+    "lost_verified_roots": [],
+    "new_verified_count": 2,
+    "transitions": [
+      {
+        "before": "return_abi",
+        "after": "return_abi",
+        "count": 42
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "unresolved_symbol",
+        "count": 10
+      },
+      {
+        "before": "return_abi",
+        "after": "no_diagnostic",
+        "count": 8
+      },
+      {
+        "before": "pipeline_bug",
+        "after": "pipeline_bug",
+        "count": 2
+      },
+      {
+        "before": "return_abi",
+        "after": "verified",
+        "count": 2
+      },
+      {
+        "before": "no_diagnostic",
+        "after": "no_diagnostic",
+        "count": 1
+      },
+      {
+        "before": "verified",
+        "after": "verified",
+        "count": 1
+      }
+    ],
+    "classified_successors": {
+      "before": {
+        "return_abi": 52,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "native_entry_abi": 1,
+        "verified": 1
+      },
+      "after": {
+        "return_abi": 42,
+        "native_entry_abi": 9,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "verified": 3
+      }
+    }
+  },
+  "cleanup": {
+    "path": "/var/tmp/vabi-return",
+    "reclaimed_allocated_bytes": 804708352,
+    "apparent_file_bytes": 801915988,
+    "open_process_references": [],
+    "time_utc": "2026-11-03T23:47:18Z",
+    "prepared_baseline_scratch_dependencies": 0,
+    "prepared_candidate_scratch_dependencies": 0,
+    "previous_this_turn_allocated_bytes": 32768,
+    "total_this_turn_reclaimed_bytes": 804741120
+  },
+  "validation": {
+    "host": "results/vabi-return-2026-11-03/unit-final-complete.log",
+    "kvm": "results/vabi-return-2026-11-03/focused-published.log",
+    "kernel_build": "results/vabi-return-2026-11-03/kernel-build-safe-publication.log",
+    "checkpatch": "results/vabi-return-2026-11-03/checkpatch-final.log"
+  },
+  "published_kernel": "24aa2544afaef02ed26423131d099904ef644b19",
+  "publication_main_parent": "a8b5b64a63065191b75994300a649ed208d6c190"
+}

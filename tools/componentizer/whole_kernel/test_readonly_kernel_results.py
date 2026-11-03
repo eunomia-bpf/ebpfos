@@ -45,6 +45,20 @@ __attribute__((btf_decl_tag("ret:ro_mem:1")))
 const struct scalar_record *short_record(void){return &scalar_object;}
 const struct scalar_record *late_short(void){return (const struct scalar_record *)(local_bytes+1);}
 const void *erased_scalar(void){return &scalar_word;}
+const char *identity(const char *p){return p;}
+const char *erased_identity(const char *p){return p+5;}
+const char *suffix(const char *p){return p+3;}
+const char *prefix(const char *p){return p-2;}
+const char *argument_choice(unsigned n,const char *a,const char *b){return n ? a : b;}
+const char *nullable_argument(unsigned n,const char *p){return n ? p : 0;}
+const char *dynamic_argument(const char *p,unsigned n){return p+n;}
+const char *loaded_argument(const char **p){return *p;}
+const char *same_join(unsigned n,const char *p){
+  if(n){__asm__ volatile(""::"r"(n));return p+3;}return p+3;
+}
+const char *different_offsets(unsigned n,const char *p){return p+(n ? 1 : 2);}
+const char *stack_escape(void){char p[4];return p;}
+
 '''
 
 def test_readonly_kernel_results(tmp_path):
@@ -74,6 +88,14 @@ def test_readonly_kernel_results(tmp_path):
         assert tags['scalar_offset']=='ret:ro_kernel_mem:8'
         assert tags['short_record']=='ret:ro_mem:1'
         assert 'late_short'not in tags and 'erased_scalar'not in tags
+        assert tags['identity']=='ret:arg:0:0'
+        assert tags['erased_identity']=='ret:arg:0:5'
+        assert tags['suffix']=='ret:arg:0:3'
+        assert tags['prefix']=='ret:arg:0:-2'
+        assert tags['same_join']=='ret:arg:1:3'
+        for name in ('argument_choice','nullable_argument','dynamic_argument','loaded_argument',
+                     'different_offsets','stack_escape'):
+            assert name not in tags
     assert phases[0]['late_result']=='ret:ro_mem:8'
     assert phases[0]['late_forward']=='ret:ro_mem:6'
     assert phases[1]['late_result']=='ret:ro_kernel_mem:8'
