@@ -13,7 +13,7 @@
 using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false;
   std::vector<ebpfos::native_set::SourceStorageType> shape; };

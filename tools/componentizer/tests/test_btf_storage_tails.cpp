@@ -5,7 +5,7 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 namespace ebpfos {
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 }
 using namespace llvm;
 int main(int argc,char **argv) {

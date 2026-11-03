@@ -5,7 +5,7 @@
 #include "source_initializer_witnesses.h"
 #include "llvm/IR/Operator.h"
 namespace ebpfos {
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 }
 #include "typed_scalar_store_widths.h"
 #include "llvm/Bitcode/BitcodeWriter.h"

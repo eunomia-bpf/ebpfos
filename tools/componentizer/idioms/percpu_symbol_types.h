@@ -9,7 +9,7 @@ namespace x86_effects {
 using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 
 // The existing producer supplies its own checked pointer capability. Its
 // return is independent of a source template initializer. This metadata is

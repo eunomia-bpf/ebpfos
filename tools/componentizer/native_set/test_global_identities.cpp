@@ -11,7 +11,7 @@
 using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 
 int main(int argc,char **argv) {
   if(argc<2 || argc>3)return 2;

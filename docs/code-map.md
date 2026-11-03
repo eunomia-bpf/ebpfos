@@ -37,7 +37,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Driver and shared interfaces | `driver.py`, root headers and Python modules | Command discovery, shared compiler data and pass interfaces. |
 | Architecture descriptions | `arch/` | Target-specific source and machine conventions shared by lowering. |
 | ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces, including variadic calls, discarded results and native constant-formal interfaces. |
-| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own the source-return interface, BTF build recipes and recovery notes. |
+| BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own source-return, array-segment and BTF storage-layout interfaces, BTF build recipes and recovery notes. |
 | Change analysis | `changes/` | Compare source effects and describe changed implementations. |
 | Component link preparation | `component_link/` | Build component ELF inputs and original native entry records. |
 | Composition | `compose/` | Assemble component members and their dependency/closure information. |
@@ -115,6 +115,7 @@ The standing TEST lane selects checks; exact names and the shared
 Current experiment inputs remain at their configured `/workspaces` paths.
 Active experiments stay at the top of `experiments/`; finished reports that
 have no current readers are under `experiments/archive/`. See the
-[experiment directory](../experiments/README.md) for retained paths. Code under
-`tools/` and `runtime/` has not moved; proposed later moves are in
+[experiment directory](../experiments/README.md) for retained paths. Module directories under
+`tools/` and `runtime/` stay in place; safe loose interfaces are grouped within
+their existing owning modules. Proposed later directory moves are in
 [the reorganization proposal](../experiments/reorg-20261103/code-moves.md).

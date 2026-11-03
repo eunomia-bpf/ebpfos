@@ -142,3 +142,21 @@ compilation and KVM export commands remain active. README is still 5,327 bytes,
 the implementation index 9,094 bytes, with no old WK/STATUS pointer; AGENTS
 is unchanged since the resolved audit. No code or configured input moved.
 Collection passed again: 230/519, 289 deselected (4.16 seconds).
+
+### BTF storage interfaces after caller drafts landed
+
+`array_storage_segments.h` and `btf_storage_types.h` now live in `btf/`.
+Their definitions are unchanged. Eleven clean include callers and C5's current
+production-path config follow the new paths; archived module-map hyperlinks
+follow them while original labels and historical dependency snapshots retain
+the paths they observed. A fresh native command/fd/map scan of both interfaces,
+all changing callers and that config found no readers and no unreadable process.
+LIVE/REPRO full Source jobs use their retained compiler inputs and were untouched.
+
+The real existing array-layout executable rebuilt and passed all 13 controls.
+The tail-layout executable rebuilt, but its manual invocation without the
+required IR/BTF/arm fixture returned usage status 2; no tail behavior pass is
+claimed. Collection passed: 230/519, 289 deselected (32.25 seconds).
+The inventory now has 12 moved, 2 root entry points and 19 deferred.
+`btf_image_types.h` is now clean, but its pass caller still has foreign edits,
+so that interface remains at the root. No wrapper or duplicate was added.

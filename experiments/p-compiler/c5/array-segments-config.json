@@ -1,8 +1,8 @@
 {
   "rule": "Accept a physical array initializer split into contiguous array or record segments. The complete native extent, every original element type and its stride must match. Empty runs allocate no cells. Pointer slots and address spaces retain the original element check.",
   "production": [
-    "tools/componentizer/array_storage_segments.h",
-    "tools/componentizer/btf_storage_types.h"
+    "tools/componentizer/btf/array_storage_segments.h",
+    "tools/componentizer/btf/btf_storage_types.h"
   ],
   "host_test": "tools/componentizer/native_set/test_array_storage_layout.py",
   "guest_test": "tools/componentizer/native_set/test_storage_array_guest.py",

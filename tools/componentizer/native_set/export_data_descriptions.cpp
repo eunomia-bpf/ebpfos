@@ -21,7 +21,7 @@ using namespace llvm;
 namespace {
 using ebpfos::Address;
 using ebpfos::ImageTypes;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 }
 struct Allocation { std::string section; uint64_t size; };
 static bool scalarStorage(Type *type) {

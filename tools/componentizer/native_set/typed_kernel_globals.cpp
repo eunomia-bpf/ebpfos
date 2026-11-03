@@ -6,7 +6,7 @@
 using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 int main(int argc,char **argv) {
   if(argc!=4 && (argc!=5 || StringRef(argv[4])!="--require-bound"))return 2;
   LLVMContext context;SMDiagnostic diagnostic;

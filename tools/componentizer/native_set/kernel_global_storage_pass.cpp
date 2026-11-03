@@ -7,7 +7,7 @@
 using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
-#include "../btf_storage_types.h"
+#include "../btf/btf_storage_types.h"
 namespace {
 struct KernelGlobalStorage : PassInfoMixin<KernelGlobalStorage> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {

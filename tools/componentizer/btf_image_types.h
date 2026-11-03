@@ -5,7 +5,7 @@
 #include "btf_image.h"
 #include "native_set/static_data_identity.h"
 #include "../../kernel/kernel/ebpfos/function_layout.h"
-#include "array_storage_segments.h"
+#include "btf/array_storage_segments.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/BinaryFormat/Dwarf.h"

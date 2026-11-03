@@ -224,7 +224,7 @@ REORG has made no AGENTS or protected-design edit.
 | Default entry point | README aligned with `tools/aot/README.md`; no measurement command executed |
 | Implementation | Rung1/2 complete; rung3 export active with A/B pending; fresh REPRO Source and runtime/live work remain unaccepted |
 | AGENTS audit | Both earlier findings resolved; no remaining retired-path/tool instruction found |
-| Loose interfaces | 10 of the original 33 moved, 2 intentional root entry points, 21 blocked by foreign work/callers/current inventory |
+| Loose interfaces | 12 of the original 33 moved, 2 intentional root entry points, 19 deferred by foreign work/callers/current inventory |
 | Validation | Three LLVM18 header syntax checks, actual source-return plugin build and existing linker-alias adapter pass; collection 230/519, 289 deselected |
 
 No compiler body or runtime behavior changed. Current profiles, configured
@@ -263,6 +263,19 @@ index now links that report and records the completed failure rather than an
 unresolved retry. It makes no replacement or rollback acceptance claim.
 README's open full-image live status remains accurate. No new job was started;
 all 21 deferred organization items still depend on foreign drafts.
+
+### Clean BTF storage interfaces grouped
+
+Two more interfaces moved unchanged into `tools/componentizer/btf/` after
+their caller drafts landed. Eleven clean include callers and the C5 production
+config were updated after native command/fd/map checks found no reader. The
+existing array-layout executable rebuilt and passed 13 controls; the tail
+reader rebuilt but its fixture-less invocation returned usage status 2, so no
+tail execution pass is claimed. Collection passes (230/519, 289 deselected).
+Historical source-dependency snapshots retain original coordinates. The
+[move record](code-moves.md) and CSV now separate 12 moved files, 2 root entry
+points and 19 deferred integrations; the clean image-types header still has a
+dirty pass caller. No running build, configured input or C++ body was changed.
 
 ## Disk-pressure priority
 
