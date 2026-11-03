@@ -830,3 +830,45 @@ Each file was rechecked clean HEAD-equal and older than 24 hours immediately
 before removal. Raw: deadcode-header-closure/. This is static dependency closure,
 not a claim of compiler/KVM execution or final image acceptance. The separate
 live pointer-transport and kernel result-return helpers remain unchanged.
+
+
+b4dfc3dea6 removes runtime/tests/fixture_driver.h, 54 lines and 2199 bytes.
+The sole fixtureCases template has no current include/instantiation. Its eight
+experiment client includes/calls were removed in 3bb6ad911b; the advertised
+tools/rt.py run command is absent from the current catalog. Actual known recipe
+and active-lane metadata searches found no caller. The source was rechecked
+clean HEAD-equal and old immediately before deletion. Independent template/source
+review passed; no new test or runtime execution is claimed. Raw:
+deadcode-fixture-boundary/.
+
+Three superficially similar leaves remain. layout_callback_source.h supplies the
+cb_dispose/cb_invoke/cb_release bodies corresponding to the current callback
+fixture's externs, entry-address array and calls; its current KVM/input family
+also contains recent owner drafts. The two recorded atomic32/64 generated headers
+belong to emitAtomic's dynamic family naming and emitAll's current 32/64 producer,
+selected through p-x86-koperation-data with expected-ids logical entries. Literal
+filename absence is insufficient for these body/prototype/generation interfaces.
+Their preservation reasons are recorded per path in decisions.csv.
+
+The targeted current-recipe follow-up on the eighteen removed production paths
+(three sources and fifteen headers) found no actual missed caller or reason for
+forward restoration. Scope is bounded and explicit: 146 seed references include
+duplicates and historical status references, rather than 146 unique active
+producers; traversal visited 218 paths, read 205 text recipes/scripts and skipped
+thirteen large non-producer catalogs/outcomes/export manifests. The exact list and
+skip limits are retained under deadcode-production/current-recipe-*.txt. Latest
+plain active-lane command logs and processes were also checked. The C++ agent
+reuses those same 205 files for its thirteen deleted harnesses; no concrete
+selected regeneration recipe requiring them was found. Generic emitted root/packet
+names alone are not unique producer identity. This is a conservative known-recipe
+inspection, not a claim to have scanned every file in every Workspace archive.
+
+Approved-queue state advanced through owner commits: REVIEW-063 is already landed
+by CODEGEN 46de7b0bf0, kernel d470a07b2. The verifier and JIT now share
+bpf_native_stack_alignment, preserving wider alignments while using floor eight
+and the record flag-eight bump; verifier padding is charged only above eight.
+TREE checked the source and read the owner's focused KVM record, without rerunning
+or claiming it as a TREE execution. 060/061 still belong to REPRO. 062 remains
+coherent owner work: image_link.c is now clean but its latest source commit is
+ADMIT e8394cd6e3 at 16:18, replacing the earlier dirty-LIVE observation. No approval
+beyond 063 was present at the last queue refresh.

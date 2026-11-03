@@ -60,3 +60,6 @@ retired context controls,actual dynamicPython oldcaller+othercurrentcommands che
 retired orphan headers,all exportedAPIs/includes/manualcommands+historicalretirement,10headers880lines49106bytes removed;no executionclaim,results/tree-triage-20261103/deadcode-headers
 retired header closure,closed group;only2intragroupincludes;actualparentsremoved,5headers354lines18062bytes removed;no testregistrationchange,results/tree-triage-20261103/deadcode-header-closure
 current manual validator,known actual REVIEW019hostcontrol input,argument_requirements preserved despiteunregisteredoldsource,results/tree-triage-20261103/review-019/header-and-llvm-host.log
+retired fixture route,template API/currentcatalog/history and knownrecipe closure,1header54lines2199bytes removed;3semantic/generatedcounterparts retained,results/tree-triage-20261103/deadcode-fixture-boundary
+production recipe followup,205selectedtextrecipes/13nonproducerdataskips;activeplainmetadata,0actualmissedcallers for18deletedproductionpaths;explicitboundedcorpus,results/tree-triage-20261103/deadcode-production/current-recipe-overlay.txt
+REVIEW-063 ownerclosure,currentJIT/verifier sharedhelper source checked,alreadylanded46de7b0bf0;ownerKVMrecordread;TREErerun0,experiments/usecases/uc1-specialized/codegen/analysis.md
