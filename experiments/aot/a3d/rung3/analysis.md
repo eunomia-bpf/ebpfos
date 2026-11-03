@@ -488,3 +488,27 @@ The final manifest and refreshed canonical A receipt remain absent.
 Original A0 is retained; B remains the last failed AOT47 run and is
 not retried before complete export. No rung4/5 build starts and no
 artifact is retired in this followup; reclaimed bytes0.
+
+The matched-engine attempt ends A1 after12409.842282s, rather than
+remaining active. Its retained followup receipt ends20:04:50UTC:
+batch012 has incomplete output capture and no final manifest. TEST's
+retained partial-output diagnostic recovers exporter rc0 but lacks the
+output frame end and guest completion marker. This is a failed full A
+attempt; it does not establish a compiler or verifier refusal.
+Raw A-matched-jit-followup-20261103T1939-check.json retains the terminal
+status and census failure text. Original Native36 A0 remains separate.
+
+TEST resumes the same checkpoints with its existing serial capture
+window3600, then Workspace replacement interrupts that recovery without
+a terminal numeric exit. The old pod is Evicted for ephemeral-storage
+pressure; its current replacement starts21:26:44UTC. This later eviction
+does not explain away the earlier terminal A1. The same retained source,
+prepared objects, Native36 oracle and matched Native49 engine survive.
+RUNG2 resumes canonical A at21:34:23UTC as owner12559, using the existing
+TEST retry recipe under the shared test lock, with27GiB available.
+Direct execution inside the replacement Workspace bridges the stale
+SSH-agent startup; normal Workspace SSH is restored at21:38UTC.
+workspace-eviction-20261103-recovery.json and
+A-post-eviction-owner.json retain the event and exact continuation.
+The new A result remains pending; B remains failed AOT47. No rung4/5
+acceptance is inferred. No owned artifact is deleted; reclaimed bytes0.

@@ -69,7 +69,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/rung3-inputs/build/compiled",
   "source_recipe": "results/rung3-filesystems/full-source/function-check.json",
-  "scope": "Original Native36 canonical A pass retained; Native48 full refresh failed private-extern resolution and was stopped. Native49 export engine rebuilt from frozen source/config/original plugins with published singleton fix; focused KVM recursion/private-string export passes. Fresh matched-engine canonical A active; B remains failed AOT47.",
+  "scope": "Original Native36 canonical A pass retained; matched Native49 refresh ended1 on incomplete batch012 output capture after exporter0. Post-eviction recovery resumes retained checkpoints with existing TEST serial3600 recipe. B remains failed AOT47.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -109,18 +109,20 @@
   "retained_extraction": "results/rung3-filesystems/full-source/retained-extraction-recovery.json",
   "source_retention": "results/rung3-filesystems/full-source/source-complete-retention.json",
   "current_continuation": {
-    "pid": 2013850,
-    "started_utc": "2026-11-03T16:37:36.311823+00:00",
-    "available_gib_before_launch": 18,
-    "command": "results/rung3-filesystems/full-source/A-recovery-command.json",
-    "status": "results/rung3-filesystems/full-source/A-status.json",
-    "export_manifest": "/workspaces/rung3-inputs/image/full-export-matched-jit/manifest.json",
-    "scope": "complete unchanged Native36 Source/prepared bodies/native oracle; Native49 frozen-source export engine with published singleton JIT fix; fresh full export; focused self-call and private-string load/export pass",
-    "phase": "complete export using matched frozen-source JIT repair",
-    "last_blocking_check": "results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1900-check.json",
-    "last_checked_utc": "2026-11-03T19:32:46.204008+00:00",
-    "progress": "results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1900-progress.json",
-    "verdict_at_check": "pending after full1800s; batch000-011 complete and batch012 active; no final A receipt/manifest or new B"
+    "pid": 12559,
+    "started_utc": "2026-11-03T21:34:23.962532+00:00",
+    "available_gib_before_launch": 27,
+    "recipe": "/workspaces/repository/results/test-20261103T203124Z/function-check-retry.json",
+    "command": "/workspaces/repository/results/rung3-filesystems/full-source/A-post-eviction-command.json",
+    "status": "/workspaces/repository/results/rung3-filesystems/full-source/A-status.json",
+    "previous_status": {
+      "returncode": 1,
+      "seconds": 12409.842282195576
+    },
+    "scope": "same Source/prepared/oracle/matched export engine; resume completed checkpoints using existing TEST serial timeout3600 after Workspace ephemeral-storage eviction",
+    "workspace_pod": "coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-x652d",
+    "phase": "checkpoint recovery after Workspace ephemeral-storage eviction",
+    "last_blocking_check": "results/rung3-filesystems/full-source/A-post-eviction-blocking-check.json"
   },
   "standalone_acceptance": "results/rung3-filesystems/full-source/standalone-status.json",
   "provider_inputs": "results/rung3-filesystems/full-source/private-imports/provider-inputs.json",
@@ -151,5 +153,8 @@
   "canonical_A_acceptance_original": "results/rung3-filesystems/full-source/native36-original-acceptance/A-status.json",
   "previous_current_jit_failure": "results/rung3-filesystems/full-source/A-current-jit-stop-for-binding-repair.json",
   "superseded_native48_retirement": "results/rung3-filesystems/full-source/superseded-native48-captures-retirement.json",
-  "aot47_failure_retention": "results/rung3-filesystems/full-source/aot47-failure-retention.json"
+  "aot47_failure_retention": "results/rung3-filesystems/full-source/aot47-failure-retention.json",
+  "matched_refresh_terminal_failure": "results/rung3-filesystems/full-source/A-matched-jit-followup-20261103T1939-check.json",
+  "workspace_eviction_recovery": "results/rung3-filesystems/full-source/workspace-eviction-20261103-recovery.json",
+  "active_function_recipe": "/workspaces/repository/results/test-20261103T203124Z/function-check-retry.json"
 }
