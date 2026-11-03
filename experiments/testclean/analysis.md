@@ -1092,3 +1092,51 @@ Conclusion: TEST's interrupted invocation did not complete. The real recovery
 continues under RUNG2 with preserved inputs and checkpoints, and its actual
 terminal A receipt remains required before B. The central
 `20261103T214511Z.log` adopts that distinct current continuation.
+
+
+## Complete matched-JIT rung3 loading recovers, November 3
+
+Question: can the existing full rung3 production compile/load/export check
+complete on its retained Source cohort after recovering the failed result
+capture?
+
+Setup: unchanged Native36 Source, prepared bodies and native oracle; the
+matched frozen export engine and immutable compiler profile remain the same.
+The original batch012 serial stream contained a complete exporter return0,
+but ended before the archive/frame completion marker. Its engine lacks
+`CONFIG_PROC_PAGE_MONITOR`, and the actual log records a failed RAM-export
+open followed by serial framing. TEST used the existing serial mode with
+the existing capture window extended1200->3600, and verified that the
+completed Source/preparation checkpoint argv still matched.
+
+The first TEST recovery was interrupted by the Workspace's ephemeral-storage
+eviction and has an unknown process exit. RUNG2 then resumed that same
+recipe and durable checkpoints in the replacement pod with27GiB available.
+The completed continuation is distinct from the interrupted TEST invocation.
+No new Source selection, compiler/kernel rule or output filter was added.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full production A, with matching retained Source/preparation | Exit0,1515.8010s | `completed-recovery/A-status.json` |
+| Complete production KVM export/finalization | Exit0,1499.2460s | `completed-recovery/export-status.json` |
+| Retried batch012 | Complete guest1103.9760s; finish79.7356s | `completed-recovery/batch012-timing.json` |
+| Final export manifest | Published | `/workspaces/rung3-inputs/image/full-export-matched-jit/manifest.json` |
+| New complete B | Pending memory headroom | RUNG2 `B-matched-jit-memory-check.json` |
+
+The small terminal receipts are retained under
+`results/test-20261103T203124Z/completed-recovery/`. The adopted central
+`20261103T214511Z.{log,rc}` is terminal0. Original failed and interrupted
+receipts remain separate, including the original complete A1 and TEST rc
+`unknown`; the successful guest does not rewrite them.
+
+Limits: this reuses the completed matching Source compilation and preparation,
+so it is not a new cold-build timing. Loading includes the pipeline's real
+verified/trusted decisions; no all-verified claim or body-invocation proof
+is made. Resource settings and Workspace replacement both changed between
+attempts, so no isolated performance effect is attributed to a longer window.
+AOT47 remains the last full B failure; no new B pass is inferred from A.
+
+Conclusion: complete matched-JIT rung3 A now passes with a fully captured
+export and final manifest. RUNG2's existing B command is next after the
+operator's12GiB available-memory preflight. TEST follows that owner and
+keeps the function table current without a second link or guest.

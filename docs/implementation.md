@@ -43,7 +43,7 @@ published by the existing measurement path, not estimated from these statuses.
 | M1 / staged measurement | MEASURE | Completed rung1/2 stages remain published; runtime/live and later-rung fields wait for their own completed receipts; [ladder report](../experiments/measure/ladder/analysis.md) |
 | M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
 | Fresh-source reproduction | REPRO; queued-input durability repair and focused checks | Latest Source attempt ended on a missing queued scratch input, with no complete Source manifest or A/B result. Retain ready inputs before queue submission, then complete its own matching A/B receipts; [attempt and limits](../experiments/aot/a3d/repro/analysis.md#sixth-invocation-failed-on-queued-scratch-lifetime) |
-| Central validation | Local TEST real KVM route; cluster TEST limited until2026-11-04 | TEST monitors RUNG2 owner12559 recovery after Workspace ephemeral-storage eviction. Same rung3 Source/preparation/checkpoints and existing serial3600 recipe; old TEST exit unrecorded. TEST keeps function verdicts current; RUNG2 owns compiler/B and TESTCUT owns host deletion. |
+| Central validation | Local TEST real KVM route; cluster TEST limited until2026-11-04 | Complete matched-JIT rung3 A now passes after the shared serial3600 recovery; RUNG2 owns next B and waits for12GiB available. TEST monitors that run and maintains rung1-4/runtime/live/scope verdicts. TESTCUT owns host deletion. |
 
 The live table still records the rung3 state at 18:14 UTC. The newer committed
 rung4 config at 18:39 UTC and its active Source command establish preparation
