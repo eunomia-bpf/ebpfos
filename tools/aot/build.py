@@ -16,7 +16,7 @@ from tools.aot.x86 import build_decoder
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes')):
+def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), extra_flags=()):
     """Build an LLVM tool or pass, preserving unchanged Kbuild dependencies."""
     output = Path(output)
     flags = shlex.split(subprocess.check_output(
@@ -29,7 +29,7 @@ def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes')):
     temporary = Path(name)
     try:
         subprocess.run(['clang++-18', *(['-shared', '-fPIC'] if plugin else []), '-O2', str(source),
-                        *flags, '-o', str(temporary)], check=True)
+                        *flags, *extra_flags, '-o', str(temporary)], check=True)
         if output.exists() and output.read_bytes() == temporary.read_bytes():
             return False
         temporary.replace(output)

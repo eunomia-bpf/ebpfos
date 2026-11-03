@@ -25,14 +25,16 @@ def configure(source, work, fragments):
 
 
 
-def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
+def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragments=()):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools.aot.build import compile_pass
-    from tools.eval.measure import run_step
+    from tools.eval.measure import run_step, retire_build_outputs
     sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from tools.eval.whole_image import run as compiler
     inputs, raw, source = (Path(p).resolve() for p in (inputs, raw, source))
-    work, tools = inputs/'build', inputs/'compiler'
+    work = Path(work).resolve() if work is not None else inputs/'build'
+    tools = inputs/'compiler'
+    additional_fragments = fragments
     for path in (inputs, raw, tools):
         path.mkdir(parents=True, exist_ok=True)
     fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
@@ -44,6 +46,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
         fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
     if level == 6:
         fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
+    fragments.extend(Path(path).resolve() for path in additional_fragments)
     # Preserve exact drafts, rather than presenting HEAD as the built source.
     def capture_state(label):
         import time
@@ -96,7 +99,10 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
         compiler.CACHE = None
     for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
                         ('split', '../componentizer/whole_kernel/split.cpp')]:
-        compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',))
+        sdk = (['-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include'),
+                str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd']
+               if name_ == 'census-unit' else [])
+        compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',), extra_flags=sdk)
     subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
                     '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
                     str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
@@ -122,6 +128,12 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel'):
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
          '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
          '--codegen', tools/'bpf-codegen', '--jobs', jobs)
+    # Packaging and binding have consumed these originals. Retain lowered
+    # units, final BPF products and compiler receipts, without a duplicate corpus.
+    originals = [str(path) for name_ in ('source.bc', 'program.o')
+                 for path in (inputs/'compiled').glob('*/'+name_)]
+    retired = retire_build_outputs(dict(build_outputs=originals), inputs/'receipts')
+    (raw/'retired-compiler-originals.json').write_text(json.dumps(retired)+'\n')
     exported = inputs/'export'
     step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
          '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
