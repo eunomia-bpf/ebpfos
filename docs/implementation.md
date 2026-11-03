@@ -22,8 +22,8 @@ composition completion alone passes neither check.
 |---|---|---|---|
 | 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
 | 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
-| 3 filesystems | **Retained pass; current-JIT refresh active** | **Failed; repair in progress** | AOT47 boot failure traces to a singleton recursive call misbound by the old JIT. Current-JIT full export is running on the same Native36 source/programs/oracle; its focused self-call control passes, full manifest and B remain pending (live table 15:40 UTC). The [input control](../experiments/aot/a3d/rung3/analysis.md) retains the earlier native-only result |
-| 4 isolation | **Pending; Source preparation active** | **Pending** | IMAGE has started retained Native37 full-source compilation and matching export-engine preparation; [current config](../experiments/aot/a3d/rung4/config.json), committed in `213b544594`. No complete A/B receipt |
+| 3 filesystems | **Done** | **Done** | Native36/AOT50: complete matched-JIT export, production AOT link, and matching BusyBox, virtio/block, TCP/Unix, filesystem and console output. Earlier capture/AOT46/AOT47 failures remain retained; [completed acceptance](../experiments/aot/a3d/rung3/analysis.md) |
+| 4 isolation | **Pending; retained Source journal resume active** | **Pending** | IMAGE resumes Native37 source/oracle inputs with the matched export engine; [current recovery config](../experiments/aot/a3d/rung4/config.json), committed in `c97c39b15b`. No complete KVM A/B receipt |
 | 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
 | 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
 
@@ -35,7 +35,7 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | RUNG2 owns rung3 refresh/boot repair; IMAGE prepares rung4 Source and matching export engine | Rung3 refreshed A/B and rung4 complete A/B remain open; later-rung preparation is not acceptance. Share UNITS extraction/cache and keep each matching native oracle |
+| A3d: configured source ladder | IMAGE owns rung4 Source/export/boot; RUNG2 prepares shared-cohort rung5 | Rungs1-3 complete A/B pass. Rung4 journal resume is active; rung4/5 complete acceptance remains pending. Share UNITS extraction/cache and keep each matching native oracle; later-rung preparation is not acceptance |
 | Runtime component publication | LINK alone; MEASURE owns numbers after runtime passes | Matching Native1 retained composition: selected-member and cross-unit debug-scope packaging repairs pass focused host/KVM checks. Complete publication, workload parity and restoration remain pending; LIVE owns AOT live replacement |
 | AOT live replacement | LIVE; repaired full-rung attempt completed with a target-binding failure | Matching Native2/AOT4 boot parity passed; the full entry check loaded its corpus, then `entry_prepare` resolution failed with ENOENT before publication. Full replacement/restoration remain unproved; [current attempt and limits](../experiments/aot/liveaot/current-rungs/analysis.md#whole-repaired-rung-1-load-reaches-target-binding) |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |
