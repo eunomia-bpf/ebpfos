@@ -34,10 +34,15 @@ long (*const sys_call_table[__NR_bpf+1])(void *) = {
     subprocess.run(['clang-18','-O1','-g','-mcmodel=large','-emit-llvm','-c',extra,
                     '-o',extra_ir], check=True)
     native, ir = tmp_path/'native', tmp_path/'source.bc'
-    subprocess.run(['clang-18','-O1','-g','-fno-pie','-c',source,
+    subprocess.run(['clang-18','-O1','-g','-mcmodel=small','-fno-pie','-c',source,
                     '-o',tmp_path/'native.o'], check=True)
     subprocess.run(['ld.lld-18','-e','caller',tmp_path/'native.o',tmp_path/'extra.o','-o',native], check=True)
-    subprocess.run(['clang-18','-O1','-g','-emit-llvm','-c',source,'-o',ir], check=True)
+    subprocess.run(['clang-18','-O1','-g','-mcmodel=small','-emit-llvm','-c',source,'-o',ir], check=True)
+    # Both modules must carry conflicting flags; an implicit default would
+    # silently miss the actual kernel/startup intake regression.
+    plain = subprocess.run(['llvm-link-18',ir,extra_ir,'-o',tmp_path/'unmerged.bc'],
+                           capture_output=True, text=True)
+    assert plain.returncode and 'Code Model' in plain.stderr
     return ir, native, extra_ir
 
 

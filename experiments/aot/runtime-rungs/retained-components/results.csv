@@ -21,3 +21,5 @@ runtime-native-model-merge,fail-code-model-conflict,164.26289695873857,results/l
 runtime-view-unpadded-hex,fail-unbound-entry,7.172182369045913,results/link-nums-runtime-repair/runtime-native/view-control-status.json
 runtime-manifest-runner-host,pass,22.655932444147766,results/link-nums-runtime-repair/syscall-bindings/runner-host-status.json
 runtime-source-syscall-kvm,pass,41.034320254810154,results/link-nums-runtime-repair/syscall-bindings/runner-kvm-status.json
+explicit-code-model-host,pass,2.3049527183175087,results/link-nums-runtime-repair/syscall-bindings/host-model-value-status.json
+explicit-code-model-kvm,pass,26.171752042137086,results/link-nums-runtime-repair/syscall-bindings/kvm-model-value-status.json

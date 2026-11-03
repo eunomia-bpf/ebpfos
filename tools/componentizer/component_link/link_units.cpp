@@ -106,13 +106,15 @@ int main(int argc,char **argv) {
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  // The reader analyzes Source; it never emits this merged IR. Independently
  // compiled kernel/startup units have different native code models. Retain
- // the primary model as an analysis-only override while LLVM links bodies,
- // globals, source identities and every other module flag normally.
- if(!sourceModules.empty())if(auto *model=module->getModuleFlag("Code Model"))
-  module->setModuleFlag(Module::Override,"Code Model",model);
+ // the primary model for analysis while LLVM links bodies, globals,
+ // source identities and every other module flag normally.
  for(auto &input:sourceModules) {
   auto additional=parseIRFile(input,diagnostic,context);
   if(!additional){diagnostic.print(argv[0],errs());return 1;}
+  // Match the analysis value as well as the merge policy. Different
+  // native emitter models do not change this catalog's Source graph.
+  if(auto *model=module->getModuleFlag("Code Model"))
+   additional->setModuleFlag(Module::Override,"Code Model",model);
   if(Linker(*module).linkInModule(std::move(additional)))return 1;
  }
 
