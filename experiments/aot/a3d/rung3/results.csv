@@ -26,3 +26,4 @@ Native36 full provider composition complete,pass: exit0 in4723.517707s; binding/
 Native36 completed Source IR retention,pass: archive readable; superseded plain hard links retired; binding inputs retained,results/rung3-filesystems/full-source/source-lowered-retention.json
 Native36 binding continuation 2026-11-03 08:28 UTC,pending after full1800s check; original sole job and fresh codegen workers retained,results/rung3-filesystems/full-source/binding-blocking-check.json
 Native36 binding followup 2026-11-03 09:07 UTC,pending after full1800s check; original job and fresh codegen workers retained,results/rung3-filesystems/full-source/binding-followup-check.json
+Native36 full binding complete,pass: exit0 in6329.352465s; complete KVM export/B/A pending,results/rung3-filesystems/full-source/compile-03-filesystems/3-status.json

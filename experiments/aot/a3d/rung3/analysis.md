@@ -131,3 +131,20 @@ briefly reaches11GiB during the wait and recovers to14GiB at the final
 snapshot; no new memory-heavy job starts. The PVC has25GiB free then.
 Binding remains pending; preserve its load.bc and objects until it ends,
 then retire superseded intermediates before complete KVM export/B/A.
+
+Full binding finishes with exit0 in6329.352465s, observed2026-11-03
+09:44UTC. Codegen workers ended and entries/pools were published09:23;
+final image/export plan generation completes09:43. The full stage3
+receipt is compile-03-filesystems/3-status.json. No KVM load/boot verdict
+follows from this host result.
+
+The requested current check waited the full1800seconds09:11:06-09:41:06
+before that completion; binding-current-check.json retains its pending
+observation. The existing metadata finalizer reads bound program.o and
+pools, so ended load.bc/compiled.o inputs are eligible for retirement.
+The cleanup preserves candidates sharing bound-object identities or open
+file descriptors, all bound outputs, results and the Source IR archive.
+bound-rebuildable-retention.json will record completion. At09:45,
+available RAM is6GiB; export-memory-check.json owns the in-turn wait for
+the coordinator requirement of at least12GiB before the next heavy job.
+No export guest or second whole-kernel job has started.
