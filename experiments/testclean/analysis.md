@@ -1931,3 +1931,30 @@ jobs remain with their existing owners and retain their pending/failed scope.
 Conclusion: current production compile/load/run integration passes; the
 owner's refusal controls remain distinct bounded evidence. No new failure
 needs a lane handoff from this run.
+
+## Default per-scope workload after probe iteration controls, November 4
+
+Question: does the existing default container-version check retain its real
+behavior after PLTac4bcf3072 parameterizes the shared probe's checked workload?
+
+Setup: TEST runs the existing per-scope function check through make kvm-test
+on the retained matching component AOT image and BTF, using its matching
+legacy linker and default workload settings. The new optional iteration and
+linker overrides are unset. Fresh preflight reports19GiB available. The
+existing shared Makefile lock serializes the KVM run.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing default per-scope KVM | Pass;68.6587s outer,67.63s pytest | `results/test-20261104T060927Z/receipt-summary.json` |
+| Requested checked workload | Reported checked work equals the requested default; readers continue through every phase | Same run's versions.csv.gz |
+| Scope and shared data | Independent selected container versions retain shared lower pages/PFNs and handles | Original function-check assertions pass |
+| Physical publication and rollback | kernel_rule publishes and restores both scope transactions; normal verifier assertions and BPF cleanup pass | Retained transaction receipts |
+
+Limits: this is the current route's retained component artifact and default
+workload. It is not a stock/current/PLT timing comparison, expanded prototype
+cost/stress acceptance, complete Source cohort or full-image replacement.
+The owner's paired stress controls remain separately recorded in the PLT
+experiment. Own completed scratch is cleaned; raw outputs remain retained.
+
+Conclusion: the parameterized probe preserves the existing default real
+per-scope function check. No new failure requires a lane handoff.
