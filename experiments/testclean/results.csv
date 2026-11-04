@@ -267,3 +267,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T070535Z,current-protocol-on-koperation-enabled-e9-kvm,pass,86.07021483872086,results/test-20261104T070535Z/receipt-summary.json,KOPS972de5dc29/declared-e8dbdd6d-image
 20261104T073244Z,rung4-corrected-source-host-stage-terminal,pass,18024.095457845367,results/test-20261104T073244Z/source-terminal.json,IMAGE-Source0/no-A-B-credit
 20261104T074744Z,same-input-native1-runtime-retry-owner-terminal,fail,8333.94823256135,results/test-20261104T074744Z/failure-summary.json,LINKd19a9db1e1/SIGKILL-no-code-attribution
+20261104T084325Z,rung4-A-workspace-oom-interruption,interrupted,,results/test-20261104T084325Z/failure-summary.json,INFRA-125-assigned/no-code-attribution

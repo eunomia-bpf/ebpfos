@@ -2198,3 +2198,50 @@ started while the existing rung4 A check continues.
 Conclusion: the full runtime retry still fails before publication. Completed
 results remain reusable by LINK, and the function table now reflects the
 terminal owner result. The distinct rung3, rung4 and LIVE jobs are preserved.
+
+## Workspace OOM interruption of rung4 A and retained recoveries, November 4
+
+Question: did TEST's sole rung4 A continuation reach a complete KVM verdict,
+and what remains after the recorded Workspace restart?
+
+Setup: TEST invokes the existing rung4 A function check through make kvm-test
+under the existing Makefile lock, using the exact terminal Source0 command,
+Native37/global-VAR inputs, shared packager, declared global-type backend and
+matched export engine. Source0 is reused without replay. Preparation records
+20GiB available; later stages explicitly request the existing12GiB prerequisite.
+The extended existing receipt/retry host control passes before launch.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing stage opt-in, receipt reuse and default-control diagnostic | Pass;9.5531s outer,1.38s pytest | results/test-20261104T073525Z/status.json |
+| TEST rung4 A continuation | Interrupted during preparation; no original terminal test exit or A/KVM receipt; infrastructure125 assigned | results/test-20261104T084325Z/failure-summary.json |
+| Recorded Workspace event | Container OOMKilled/restart at08:13:28; triggering process unestablished | Same intake's workspace-event.json, copied from RUNG2's retained record |
+| Current rung4 recovery | Sole IMAGE controller38764 live; Source0 reused | results/rung4-isolation/full-source/A-owner.json |
+
+Old TEST controller1567242 and census1574592 are absent. Node scratch is gone;
+Workspace Source0, IR, prepared outputs, logs and recipes survive. The missing
+original compiled program.o copies were intentionally retired by IMAGE after
+terminal Source0; this is not a compiler refusal. The owner already starts the
+sole canonical A recovery under the existing lock. TEST does not replay Source,
+start another A writer, or launch B. IMAGE owns B after the required MEASURE
+per-definition comparison against published rung2.
+
+RUNG2 also retains corrected Source0 completion, the same infrastructure
+interruption and its live canonical recovery9108. Its regenerated A/B remains
+pending and its original accepted cohort stays separate. LINK's sole next
+complete runtime check is queued under the existing test lock; the earlier
+SIGKILL receipt remains failed. LIVE's old shared-RAM controller is absent with
+no terminal root/export receipt, so no complete replacement result is inferred.
+The function table records these scopes separately.
+
+Limits: no exact original TEST/VM signal or first OOM victim is established.
+Status125 is an explicit infrastructure assignment, not a compiler, verifier,
+JIT, native-exception or guest exit verdict. A start-time availability sample
+does not reserve memory. The new stage option's host diagnostic passes; full
+KVM qualification remains pending with the recovered A path. No verification
+counts, Source admissions or fresh image acceptance are reported.
+
+Conclusion: this TEST attempt does not complete A. Its interrupted evidence is
+retained and the existing sole recovery is followed without duplication. The
+resource-code delta remains uncommitted until its focused KVM qualification;
+TESTCUT retains ownership of unit cleanup.
