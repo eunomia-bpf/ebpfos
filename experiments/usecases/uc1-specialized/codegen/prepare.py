@@ -17,9 +17,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 
+from runtime.link.pipeline import run
 from tools.aot.build import compile_pass
 from tools.aot.census import prepare
 from tools.aot.link import write_tiers
+from tools.aot.prepare_image_inputs import prepare_entry
 from tools.aot.reemit import PREPARATION_FIELDS
 
 
@@ -69,11 +71,22 @@ def emit(config):
                               '-I'+str(ROOT/'kernel/tools/include'), config['libbpf'],
                               '-lelf', '-lz', '-lzstd'))
     standalone = Path(config['standalone'])
+    with Path(config['bindings']).open() as stream:
+        bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
+                    for row in csv.DictReader(stream)}
+
+    def finish(entry):
+        entry = prepare_entry(entry, bindings, codegen=Path(config['codegen']))
+        folder = Path(entry['object']).parent
+        run(folder, 'strip-debug', ['llvm-strip-18', '--strip-debug', entry['object']])
+        (folder/'load.bc').unlink()
+        return entry
+
     prepare(config['retained'], config['native'], config['output'], compiler,
             Path(config['codegen']), jobs=len(os.sched_getaffinity(0)),
             reuse_prepared=standalone, reemit_codegen=True,
             providers=standalone/'providers.json',
-            native_symbols=Path(config['retained'])/'native-symbols.txt')
+            native_symbols=Path(config['retained'])/'native-symbols.txt', finalize_entry=finish)
 
 
 def main():

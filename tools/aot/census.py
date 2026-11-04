@@ -22,7 +22,7 @@ from tools.aot.link import read_tiers, write_tiers
 
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
-            providers=None, native_symbols=None, selection=None):
+            providers=None, native_symbols=None, selection=None, finalize_entry=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     for artifact in ('manifest.json',):
@@ -105,7 +105,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                         obj.unlink(missing_ok=True)
                         obj.symlink_to(previous_object)
                     record['status'] = 'prepared'
-                    return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+                    entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+                    return record, finalize_entry(entry) if finalize_entry is not None else entry
         elif reuse_lowered:
             source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
         else:
@@ -141,7 +142,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                             obj.unlink(missing_ok=True)
                             obj.symlink_to(previous_object)
                         record['status'] = 'prepared'
-                        return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+                        entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+                        return record, finalize_entry(entry) if finalize_entry is not None else entry
                 else:
                     next_load.replace(load)
         except PipelineBug as error:
@@ -154,6 +156,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         (folder/'compiled.o').unlink(missing_ok=True)
         try:
             emit(folder, load, obj, codegen=codegen, environment={'TMPDIR': '/var/tmp'})
+            entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+            if finalize_entry is not None:
+                entry = finalize_entry(entry)
         except BackendFailure as error:
             record.update(status='codegen_failed', error=str(error.returncode))
             return record, None
@@ -163,7 +168,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         record['status'] = 'prepared'
         # Duplicate local names need a source-unit binding at final link. Keep
         # each census unit as an independent load rather than merging callers.
-        return record, dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
+        return record, entry
 
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         if providers is None:

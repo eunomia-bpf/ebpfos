@@ -13,38 +13,39 @@ from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
 
 
+def prepare_entry(entry, bindings, *, codegen):
+    """Finish one emitted entry while its retained LLVM input is available."""
+    obj = Path(entry['object'])
+    folder = obj.parent
+    # Target IDs and pool names are re-emitted from the retained load.bc.
+    # The existing BPF object is never an input to this binding step.
+    with_pools, bound = folder/'pools.tmp.o', folder/'bound.tmp.o'
+    sidecar = folder/'constants.o'
+    for path in (with_pools, bound):
+        path.unlink(missing_ok=True)
+    relocate(obj, bound, bindings, codegen=codegen, pool_namespace=folder.name)
+    present = pool(bound, with_pools, sidecar)
+    # An unchanged result is a link to an input. Retain its actual inode
+    # before dropping temporary names, including after an interrupted run.
+    retained = folder/'program.tmp.o'
+    retained.unlink(missing_ok=True)
+    os.link(with_pools.resolve(), retained)
+    retained.replace(obj)
+    # POSIX rename keeps both names when they already share an inode.
+    retained.unlink(missing_ok=True)
+    for path in (with_pools, bound):
+        path.unlink()
+    return {**entry, 'object': str(obj),
+            **({'constant_pool': str(sidecar)} if present else {})}
+
+
 def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
     inputs = Path(inputs).resolve()
     entries = json.loads((inputs/'entries.json').read_text())
-
-    def one(entry):
-        obj = Path(entry['object'])
-        folder = obj.parent
-        # Target IDs and pool names are re-emitted from the retained load.bc.
-        # The existing BPF object is never an input to this binding step.
-        with_pools, bound = folder/'pools.tmp.o', folder/'bound.tmp.o'
-        sidecar = folder/'constants.o'
-        for path in (with_pools, bound):
-            path.unlink(missing_ok=True)
-        relocate(obj, bound, bindings,
-                 codegen=codegen or Path(names_tool).resolve().parent/'bpf-codegen',
-                 pool_namespace=folder.name)
-        present = pool(bound, with_pools, sidecar)
-        # An unchanged result is a link to an input. Retain its actual inode
-        # before dropping temporary names, including after an interrupted run.
-        retained = folder/'program.tmp.o'
-        retained.unlink(missing_ok=True)
-        os.link(with_pools.resolve(), retained)
-        retained.replace(obj)
-        # POSIX rename keeps both names when they already share an inode.
-        retained.unlink(missing_ok=True)
-        for path in (with_pools, bound):
-            path.unlink()
-        return {**entry, 'object': str(obj),
-                **({'constant_pool': str(sidecar)} if present else {})}
-
+    codegen = codegen or Path(names_tool).resolve().parent/'bpf-codegen'
     with ThreadPoolExecutor(max_workers=jobs) as workers:
-        updated = list(workers.map(one, entries))
+        updated = list(workers.map(
+            lambda entry: prepare_entry(entry, bindings, codegen=codegen), entries))
     (inputs/'entries.json').write_text(json.dumps(updated, indent=2)+'\n')
     (inputs/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in updated if entry.get('constant_pool')}, indent=2)+'\n')
