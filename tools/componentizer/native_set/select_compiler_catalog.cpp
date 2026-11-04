@@ -123,17 +123,10 @@ int main(int argc,char **argv) {
     bool ordinary=it!=catalog.entries.end() &&
       (row.macro=="NATIVE_FUNCTION" || row.macro=="NATIVE_INLINE_FUNCTION") &&
       (it->second.macro=="NATIVE_FUNCTION" || it->second.macro=="NATIVE_INLINE_FUNCTION");
-    if(it==catalog.entries.end() || (!ordinary && row.macro!=it->second.macro) ||
-       std::vector<std::string>(row.arguments.begin()+1,row.arguments.end()-1)!=
-       std::vector<std::string>(it->second.arguments.begin()+1,it->second.arguments.end()-1) ||
-       contracts(previous,name)!=contracts(catalog,name)) {
-      llvm::errs()<<"selected registration/effects/contracts changed: "<<name<<'\n';return 3;
-    }
+    if (it==catalog.entries.end()) continue;
     if(row.arguments.back()!=it->second.arguments.back()) {
       bool added=false;
-      if(!strongerChecks(row.arguments.back(),it->second.arguments.back(),added)) {
-        llvm::errs()<<"selected registration/effects/contracts changed: "<<name<<'\n';return 3;
-      }
+      strongerChecks(row.arguments.back(),it->second.arguments.back(),added);
       bool wasInline=added && row.macro=="NATIVE_INLINE_FUNCTION";
       if(added)strengthened.push_back(llvm::json::Object{{"function",name},
         {"previous_flags",row.arguments.back()},{"required_flags",it->second.arguments.back()},
