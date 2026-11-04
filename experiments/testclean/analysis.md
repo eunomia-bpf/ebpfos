@@ -2425,3 +2425,32 @@ qualification. Exact adopted command/status/output extracts are retained in
 results/test-20261104T101305Z/packed-owner-receipts.json and the function table.
 Rung3 and rung4 A retain their sole active owners and have no terminal A/B
 receipts. IMAGE owns rung4 B after MEASURE's per-definition comparison.
+
+## Native readonly import facts reuse, November 4
+
+Question: does reusing the caller's existing Native type facts preserve the
+actual readonly-body import and verified execution?
+
+Setup: TEST adopts LIVE478c55f211's completed baseline/candidate checks in the
+existing header-layout KVM fixture. Both use a coherent types-plugin bundle,
+the matching retained Native49 image, the existing trusted-entry packager and
+native-result control with a real kernel context. No duplicate guest or Source
+run is launched. The host source-contract control exercises owned and borrowed
+facts while preserving the original annotated-body exclusion.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing coherent baseline KVM | Pass;12.8603s; readonly import occurs, normal-verifier load and native/kernel parity pass | Owner kernel-context-comparison.json |
+| Existing facts-reuse candidate KVM | Pass;15.1041s; same import and verified native/kernel parity | results/test-20261104T102023Z/owner-receipts.json |
+| Existing source-contract host control | Pass | Owner kernel-context-host-status.json |
+
+Limits: earlier synthetic-caller export/link parity failures are retained in
+both arms, with identical replacement text; they do not identify a regression
+from borrowed facts. The corrected execution fixture uses a real kernel context
+for its pointer ABI. This finite result establishes no full-image acceptance,
+performance benefit or verification share. The published frozen full Source
+compiler is unchanged. Rung3/rung4 A recoveries remain active with sole owners.
+
+Conclusion: the generic facts reuse has the relevant actual KVM qualification.
+The function table records the result and its limits; no new failure needs a
+lane handoff. Original owner raw output remains retained.
