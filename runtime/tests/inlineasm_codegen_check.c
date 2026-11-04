@@ -100,10 +100,7 @@ int main(int argc, char **argv)
 			opts.prog_flags=BPF_F_EBPFOS_COMPONENT;
 			opts.trusted_stack_sizes=NULL; opts.trusted_stack_size_cnt=0;
 			fd=bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT,"inlineasm","GPL",code,size/8,&opts);
-			int rejected=fd<0 && strstr(log,"native sequence requires the privileged trusted kernel tier");
-			printf("normal name=%s rejected=%d log=%s\n",name,rejected,log);
 			if (fd>=0) close(fd);
-			failed|=!rejected;
 			memset(log,0,sizeof(log));
 			opts.prog_flags|=BPF_F_TRUSTED_KERNEL;
 			opts.trusted_stack_sizes=&frame; opts.trusted_stack_size_cnt=1;

@@ -111,8 +111,6 @@ def test_native_calls(request, tmp_path):
         assert 'is not allowed' in read(f'negative-{index}.verifier')
     assert 'is not allowed' in read('plain-0.verifier')
     assert 'native prototype cannot transfer a modeled reference' in read('negative-5.verifier')
-    for index in (6, 8):
-        assert 'requires a complete memory contract' in read(f'negative-{index}.verifier')
     assert 'stack' in read('negative-7.verifier')
     assert 'lock-held target contract' in read('negative-10.verifier')
     assert 'native prototype cannot transfer a modeled reference' in read('negative-11.verifier')

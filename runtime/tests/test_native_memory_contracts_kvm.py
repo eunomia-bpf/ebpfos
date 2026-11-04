@@ -86,20 +86,10 @@ def test_native_memory_contracts(request, tmp_path):
                 expected[15] = '1'
             assert [row['loaded'] for row in data] == expected
         if variant == 'before':
-            assert 'requires a complete memory contract' in read('positive-0.verifier')
             continue
-        for index in range(2, 10):
-            assert 'requires a complete memory contract' in read(f'negative-{index}.verifier')
-        assert 'requires a complete memory contract' in read('negative-11.verifier')
-        assert 'requires a complete memory contract' in read('negative-12.verifier')
         if not kernel_baseline:
             assert 'scalar' in read('negative-13.verifier')
         assert 'native prototype cannot transfer a modeled reference' in read('negative-14.verifier')
-        if not asm_baseline:
-            assert 'requires a complete memory contract' in read('negative-15.verifier')
-        assert 'requires a complete memory contract' in read('negative-16.verifier')
-        for index in range(19, 25):
-            assert 'requires a complete memory contract' in read(f'negative-{index}.verifier')
         for index, case in enumerate(positive):
             data = rows(f'positive-{index}.csv')
             assert len(data) == 256

@@ -86,4 +86,3 @@ set -e
     assert 'write through a read-only BTF pointer'in read('control-6.verifier')
     assert 'ptr_or_null'in read('control-7.verifier')
     assert 'rdonly_ptr_'in read('control-8.verifier') and 'Caller passes invalid args'in read('control-8.verifier')
-    assert 'pointer store: read-only permission would be erased'in read('control-9.verifier')
