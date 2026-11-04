@@ -1020,3 +1020,9 @@ kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_read_cr##numbe
 kernel/ebpfos/koperation_local_cmpxchg.h,,if (!insns || !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
 kernel/ebpfos/koperation_local_cmpxchg.h,,if (!capability_mask || !effect_mask || !semantic_sha256 || \ 	    !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
 kernel/ebpfos/koperation_local_cmpxchg.h,,if (!offset || (emit && !image) || !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!set->source_module),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,switching_protocol
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!btf || btf != set->source_btf),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,switching_protocol
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!prototype || !btf_type_is_func_proto(prototype) || btf_type_vlen(prototype) != 1),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,switching_protocol
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!result || !argument || !btf_type_is_int(result) || !btf_type_is_int(argument) ||      result->size != sizeof(int) || argument->size != sizeof(u32) ||      btf_int_bits(result) != 32 || btf_int_bits(argument) != 32 ||      !(btf_int_encoding(result) & BTF_INT_SIGNED) ||      btf_int_encoding(argument)),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,compiled_argument_contract;switching_protocol
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (error),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,switching_protocol
+kernel/ebpfos/function_native_context.h,entry_context_check,unused native entry context checker removed,389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,link_type_context
