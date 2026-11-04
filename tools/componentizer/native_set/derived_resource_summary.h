@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../../../verifier/tools/componentizer/effects/derived_resource_flow.h"
+#include "derived_resource_flow.h"
 #include "../discovery/binding_domains.h"
 #include <llvm/Support/JSON.h>
 #include <functional>
