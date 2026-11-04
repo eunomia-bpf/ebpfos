@@ -546,15 +546,15 @@ static bool retain_native_object(struct object *object, int rc)
 static int load_object(struct object *object)
 {
  int rc = read_object(object);
- if (rc) {object->load_error = rc;return rc;}
+ if (rc) {object->load_error = rc;goto done;}
  bool frames_read = object->nframes != 0;
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
    rc = frames_read ? 0 : read_frames(object);frames_read = true;break;
   }
- if (rc) return rc;
+ if (rc) goto done;
  object->log = calloc(1, 4U * 1024U * 1024U);
- if (!object->log) return -ENOMEM;
+ if (!object->log) {rc = -ENOMEM;goto done;}
  for (;;) {
   object->load_error = 0;
   rc = load_object_attempt(object);
@@ -601,7 +601,15 @@ static int load_object(struct object *object)
   bpf_object__close(object->bpf);object->bpf = NULL;
   rc = 0;
  }
+done:
  free(object->log);object->log = NULL;
+ /* Frame names and load-option arrays are consumed by the synchronous
+  * load callbacks, including all verifier/trusted retries above. */
+ for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
+ free(object->frames);object->frames = NULL;object->nframes = 0;
+ for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+  free(entries[i].sizes);entries[i].sizes = NULL;
+ }
  return rc;
 }
 
@@ -756,13 +764,12 @@ done:
  ebpfos_field_authority_close(field_authority);field_authority = NULL;
  for (struct object *object = objects, *next; object; object = next) {
   next = object->next;bpf_object__close(object->bpf);free(object->data);
-  for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);
   free(object->native_rejection);
-  free(object->frames);free(object->path);free(object->frames_path);free(object);
+  free(object->path);free(object->frames_path);free(object);
  }
  for (size_t i = 0; i < count; ++i) {
   if (entries[i].fd_owned) close(entries[i].fd);
-  free(entries[i].program);free(entries[i].target);free(entries[i].sizes);
+  free(entries[i].program);free(entries[i].target);
   free(entries[i].rejection);free(entries[i].verification);
  }
  for (struct image_table *table = tables, *next; table; table = next) {

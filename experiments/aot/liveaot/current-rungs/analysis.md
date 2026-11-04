@@ -1210,3 +1210,61 @@ inputs and foreign scratch remain. Full-image peak memory and the C-definition
 M4 count remain unknown; the real common-table reader qualification still
 needs coherent AOT preparation, and per-view selection on this Native2/AOT5
 artifact still faces its compiled-out PTVIEW/cgroup configuration described above.
+
+
+### 2026-11-04: release frame inputs after each object's final load attempt
+
+The loader retained compiler frame names/tables and per-entry trusted
+stack-size arrays until complete transaction teardown, although only the
+synchronous libbpf load callbacks consume them. In the retained post-input/
+loading phase, those live allocations therefore accumulated across objects.
+`runtime/link/image_link.c::load_object` now releases them at its unified exit,
+after every verified, diagnostic and trusted retry has completed. Early read,
+frame and allocation failures use the same exit. Pointers/counts are cleared;
+main's duplicate teardown frees are removed. The shared AOT exporter can
+still safely free its now-null size pointers. Program FDs, BTF/JIT objects,
+rejection/verification logs, placement and transaction receipts remain valid.
+No call-path code, tier decision, quota, API or configuration is added.
+
+The existing trusted-source KVM check now asserts that load-only storage has
+been released while its actual trusted JIT program remains accessible. The
+old loader reproduces the new assertion failure in a real **1 GiB AOT5** guest
+(check exit 134); the patched loader passes. Before this red baseline, the
+fixture's C caller failed to link its existing operations-map API. Its build
+now links the existing `entry_bpf.c` companion, and the absent-native case no
+longer requires an exporter it never invokes. These changes add no test cases
+or substitute program behavior.
+
+| Validation | Terminal outcome | Supervised seconds |
+|---|---|---:|
+| Existing trusted-source/frame lifetime KVM check | pass | 9.708158 |
+| Existing real 33-program AOT5 entry transaction, 2 GiB | pass: 31 published and 31 restored; errors/pipeline bugs 0 | 19.287791 |
+| Existing three tier transaction KVM outcomes, 2 GiB each | all pass: success, failed workload, failed publication/binding | 26.022479 |
+| Existing current-source AOT packager host check | pass | 352.830355 |
+
+The host interval includes rebuilding current compiler dependencies; pytest's
+reported test interval is 29.28 seconds. The host check verifies packaging
+metadata, not C-pointer lifetime; the new KVM assertion provides that evidence.
+The real transaction still loads 8 verified and 25 trusted programs and checks
+all 256 hex outputs, continuing-worker entry changes/restoration and original
+BusyBox/virtio outputs. Its finite physical result is not the full M4 count.
+
+Independent `/root/aot_entry` lifetime review passes: no post-load consumer or
+pre-load allocation requires the removed main frees, and cleared pointers keep
+the include-based exporter cleanup safe. Production code changes are 13 added/
+6 removed lines (net 7); the existing test changes are 4 added/2 removed lines.
+There is one additional entry scan per object, within the loader's existing
+O(objects * entries) bookkeeping class; no CPU improvement is claimed. This
+reduces cross-object live scratch, but allocator retention and the full cohort's
+RSS peak have not been measured. The earlier memory pair belongs to its earlier
+loader and is not relabelled as a measurement of this patch.
+
+Exact build command, red/green guest output, current finite receipt, focused
+host/KVM statuses and review are under
+`results/live-scope/current-rungs/load-frame-lifetime/`. The tested loader is
+retained at `/workspaces/LIVEAOT-inputs/native2-live/image-link`, with both
+finite input cohorts pointing to it. It occupies 2,514,944 allocated PVC bytes.
+After all jobs completed, LIVE retired its three own baseline/candidate scratch
+roots: **8,024,064 allocated regular-file node bytes reclaimed; 0 PVC bytes**.
+Shared toolchain cache and foreign scratch remain. Corrected rung3/rung4 A
+receipts remain pending, so no complete transaction or >8 GiB guest was started.

@@ -291,7 +291,7 @@ int main(void) {
 @pytest.mark.guest
 @pytest.mark.parametrize("native_kind", ["absent", "variadic", "wide", "packed", "tail_record"])
 def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
-    if not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
+    if native_kind != 'absent' and not os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER'):
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
     from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
@@ -351,6 +351,7 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
 int main(int argc,char **argv) {
  assert(argc==2 && !read_plan(argv[1]) && count==1);
  assert(!load_object(objects));
+ assert(!objects->nframes && !objects->frames && !entries[0].sizes);
  assert(entries[0].verified_error<0 && entries[0].tier==BPF_PROG_TIER_TRUSTED);
  struct bpf_program *p=bpf_object__find_program_by_name(objects->bpf,ENTRY_NAME);assert(p);
  assert(bpf_program__type(p)==BPF_PROG_TYPE_TRACING);
@@ -368,7 +369,8 @@ int main(int argc,char **argv) {
     library = libbpf()
     subprocess.run(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections',
                     '-Wl,--gc-sections', '-I'+str(library.parent.parent/'uapi'),
-                    '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/include/uapi'), check, library,
+                    '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(ROOT/'kernel/include/uapi'), check,
+                    ROOT/'runtime/link/entry_bpf.c', library,
                     '-lelf', '-lz', '-lzstd', '-o', tmp_path/'check'], check=True)
     guest(tmp_path/'guest', output, kernel, {**files, 'check': tmp_path/'check'},
           '/check /image.tsv > /output/check.stdout 2> /output/check.stderr\necho $? > /output/check.rc\n',
