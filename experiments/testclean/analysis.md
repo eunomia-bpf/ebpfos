@@ -1467,3 +1467,49 @@ claimed, and no foreign source or test draft is overwritten.
 Conclusion: the missing epoch preparation is recovered and its focused cases
 pass. The remaining host assertion failures are attributed to source-origin
 metadata retention in LIVE's shared helper and remain assigned to that lane.
+
+## Full Native2/AOT5 live transaction lost before result export, November 4
+
+Question: does the corrected complete Native2/AOT5 transaction finish
+publication, running workloads and rollback in the actual AOT image?
+
+Setup: LIVE dispatches the existing
+`test_source_live_replace[aot-entry]` once at00:03:47 UTC on November4,
+using the retained full AOT5, matching Native2 observer and qualified loader,
+typed catalog and complete packed publication plan. Preparation records
+head `6bb039b476`; the test uses the shared checkout, without a clean frozen
+source claim. The guest has16GiB RAM and the recorded launch preflight has
+19GiB available. TEST adopts terminal owner receipts and starts no duplicate
+transaction. The exact config and owner inputs remain at
+`results/live-scope/native2/corrected-live-inputs.json` and
+`corrected-live-before.json`.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Corrected complete preparation | Pass;1763.8068s | Owner `corrected-final-retry-status.json` |
+| Existing full AOT-entry KVM test | Fail; `run guest incomplete`, pytest4981.57s; terminal1 at01:27:02 UTC | Owner `corrected-full.log`, `corrected-full-rc.txt`, `corrected-full-end.txt` |
+| VM supervisor | Exit-9; no completed RAM export | Owner `corrected-full/aot-entry/fast-export-status.json` |
+| Memory pressure evidence | Workspace OOM counter increases; node log names a Workspace QEMU victim in the same terminal interval | Same arm's `node-oom-identity.json` and `node-oom-extract.txt` |
+| Publication, workload completion and restoration | Unknown; deciding transaction export absent | No `RT_COMPONENT_COMPLETE` or transaction result is available |
+
+TEST retains the small terminal records and exact focused rerun command at
+`results/test-20261104T014020Z/failure-summary.json`; central
+`20261104T014020Z.{log,rc}` records this failed owner-check adoption with rc1.
+The native oracle remains in the owner's original directory. This failure is
+handed to LIVE as the full-transaction input owner through the commit and
+preserved lane message. No production code is changed by TEST.
+
+Limits: the node log matches the current Workspace container, and the VM
+supervisor independently records SIGKILL in the same interval. The original
+container-to-host PID mapping was not retained. No causal compiler/verifier
+change, previous passing complete cohort, body admission result or breaking
+code commit is established. Earlier finite replacement and scope controls
+remain separate passes. The earlier target-binding ENOENT is a distinct
+historical failed attempt; lost export does not establish whether this attempt
+reached or cleared it.
+
+Conclusion: the completed physical attempt fails to deliver acceptance because
+the VM dies before exporting its result. Full publication and rollback remain
+unproved; LIVE owns recovery using the retained inputs and a fresh resource
+check. This is an infrastructure failure, not evidence for a native exception
+or a verifier refusal.
