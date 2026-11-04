@@ -449,3 +449,7 @@ kernel/ebpfos/fault_rep.c,rep_emit,if (!offset || (emit && !image) || !rep_valid
 kernel/ebpfos/fault_rep.c,repq_exception,if (!entry || index || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
 kernel/ebpfos/fault_rep.c,repq_requirements,if (!capability || !effect || !sha || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
 kernel/ebpfos/fault_rep.c,repq_emit,if (!offset || (emit && !image) || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_stores.c,,if (!insns || !service),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
+kernel/ebpfos/fault_stores.c,,if (!entry || index || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
+kernel/ebpfos/fault_stores.c,,if (!capability || !effect || !sha || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
+kernel/ebpfos/fault_stores.c,,if (!offset || (emit && !image) || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
