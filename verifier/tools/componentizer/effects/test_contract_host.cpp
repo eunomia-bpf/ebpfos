@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Exercise the actual host link preflight without publishing kernel code.
-#include "../../../verifier/runtime/link/host/source_compatibility.h"
+#include "../../../runtime/link/host/source_compatibility.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/raw_ostream.h"
 int main() {

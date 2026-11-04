@@ -8,7 +8,7 @@
 #include <stdexcept>
 #include <vector>
 #include <llvm/Support/JSON.h>
-#include "../../../verifier/tools/componentizer/effects/contract.h"
+#include "../../../tools/componentizer/effects/contract.h"
 
 /* A session retains global and every published view's source effects. Closing
  * a descriptor or changing selection does not retire an object's contract.

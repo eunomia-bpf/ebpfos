@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "derived_resource_summary.h"
+#include "../../../../tools/componentizer/native_set/derived_resource_summary.h"
 namespace ebpfos::contexts {
 // A conservative complete-user argument for the direct scalar source subset.
 // Raw pointer arithmetic, pointer publication and opaque memory effects need

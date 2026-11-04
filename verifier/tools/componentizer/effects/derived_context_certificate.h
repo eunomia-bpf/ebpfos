@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "derived_resource_summary.h"
+#include "../../../../tools/componentizer/native_set/derived_resource_summary.h"
 #include "../../../../tools/componentizer/discovery/binding_domains.h"
 #include <optional>
 #include <llvm/Support/KnownBits.h>

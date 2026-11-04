@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "asm_control_effects.h"
-#include "../../../../tools/componentizer/plan/mc_instruction_stream.h"
-#include "../../../../tools/componentizer/plan/asm_inline_constraints.h"
-#include "../../../../tools/componentizer/plan/asm_object_assembler.h"
-#include "../../../../tools/componentizer/plan/asm_sections.h"
+#include "mc_instruction_stream.h"
+#include "asm_inline_constraints.h"
+#include "asm_object_assembler.h"
+#include "asm_sections.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"

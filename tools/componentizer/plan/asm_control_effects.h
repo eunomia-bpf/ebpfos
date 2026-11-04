@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../../../../tools/componentizer/plan/asm_object_assembler.h"
-#include "../../../../tools/componentizer/plan/asm_sections.h"
+#include "asm_object_assembler.h"
+#include "asm_sections.h"
 #include "llvm/MC/MCSectionELF.h"
 #include "llvm/MC/MCRegisterInfo.h"
 

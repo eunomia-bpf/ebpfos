@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 #include <deque>
-#include "derived_resource_summary.h"
+#include "../../../../tools/componentizer/native_set/derived_resource_summary.h"
 #include "derived_context_certificate.h"
 #include "derived_state_protocol.h"
 #define EBPFOS_SOURCE_BINDING_DOMAINS_LIBRARY

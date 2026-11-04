@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "../effects/asm_memory_effects.h"
+#include "../plan/asm_memory_effects.h"
 #include "../idioms/native_memory_effects.h"
 #include "../idioms/source_memory_effects.h"
 #include "llvm/Analysis/ValueTracking.h"

@@ -2,7 +2,7 @@
 #pragma once
 #include "derived_source_cfg.h"
 #include "../../../kernel/include/linux/btf_context.h"
-#include "../effects/derived_resource_summary.h"
+#include "derived_resource_summary.h"
 #include <clang/Lex/Lexer.h>
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/ADT/SmallVector.h>
