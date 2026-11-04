@@ -92,3 +92,37 @@ its descriptors:22528000 additional allocated regular-file bytes.
 Total reclaimed this turn is606408704 allocated regular-file bytes.
 Full regenerated A/B, the 1448-function recovery result and MEASURE republication
 remain pending; no published number was edited.
+
+The coherent-input blocking check lasted1800.495373 seconds and ended04:30:01 UTC
+with the same Source owner active. Its launch preflight records16 GB available.
+Fresh HPET now reaches compiled with no earlier-stage pipeline error observed;
+this does not complete the whole cohort or count recovered definitions.
+
+A preflight of the next stage found a separate retained-tool mismatch:
+published LIVE2904af5c26 census now passes --source-objects, which the retained
+Nov1 packager lacked. The existing current census_unit.cpp was rebuilt; the fresh
+HPET lower output was packaged with that option and emitted by the unchanged
+qualified BPF v4 backend. Actual matched Native52 KVM verifies it and the retained
+PCI/no-op/scalar controls (return0,29.129592 seconds). This is a focused load check,
+not complete A or B. The existing shared packaging executable at
+/workspaces/rung2-inputs/build/census-unit is refreshed after qualification.
+Its exact earlier binary is preserved at
+/workspaces/rung3-inputs/build/verified-drop/census-unit-before-source-objects.
+The Source compiler profile and BPF backend are unchanged; no source implementation
+was forked. IMAGE's current route names this same tool and gets that published
+source-object option support. Raw shared-packager-refresh.json records the handoff.
+
+Additional retirement removed the completed old source-lowered.tar.gz archive:
+6643240960 allocated bytes. No current replay command, accepted manifest or open
+descriptor reads it. The original full IR, accepted JIT export/AOT50, result files
+and selected diagnostic IR remain. The finished focused packager cache released
+65536 more bytes. Total reclaimed this turn:7249715200 allocated regular-file bytes.
+
+MEASURE handoff remains pending terminal complete A/B: use the repaired manifest
+/workspaces/rung3-inputs/image-repaired/full-export-matched-jit/manifest.json and
+/workspaces/rung3-inputs/build/repaired/compiled, with the unchanged Native36
+definition inventory and original workload oracle. Do not republish a focused
+control as the cohort. The exact original1448 lost identities are retained in
+raw lost-baseline.csv; their full recovery result is not available yet.
+The original published744 is untouched. Rung5 follows this repaired cohort work
+when IMAGE's corrected export and image exist.

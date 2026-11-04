@@ -24,3 +24,4 @@ matched-final,__UNIQUE_ID_pci_fixup_latency_425,typed; instructions unchanged,fr
 complete-replay-orchestration,all,fresh Source/global VARs,matched Native52,host pass,,1 focused test in8.61s; full A/B pending,results/rung3-filesystems/verified-drop/rebuild/function-check.json
 native-features,all,actual Native36 boot capabilities,Native36 KVM 2048MiB,input capture pass,0,116.254324s,results/rung3-filesystems/verified-drop/rebuild/features-status.json
 assembly-after-features,__UNIQUE_ID_force_disable_hpet_msi_408,same retained idioms.bc,host unchanged qualified compiler,pass,0,0.11342080309987068s,results/rung3-filesystems/verified-drop/rebuild/assembly-after-features-status.json
+current-packager-KVM,fresh HPET and retained controls,published current source-object option; fixed qualified backend,matched Native52,verified,0,29.129592s; focused only,results/rung3-filesystems/verified-drop/rebuild/packager-current-kvm-status.json

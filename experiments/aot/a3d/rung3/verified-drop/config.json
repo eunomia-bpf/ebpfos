@@ -19,13 +19,26 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "coherent inputs qualified; owner891552 waits for user-required available memory before complete A/B",
+    "status": "coherent complete Source running; full regenerated A and B pending",
     "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
     "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner.json",
     "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv",
     "native_features": "/workspaces/rung3-inputs/build/verified-drop/feature-bits.tsv",
     "feature_capture": "results/rung3-filesystems/verified-drop/rebuild/features-status.json",
-    "assembly_recovery": "results/rung3-filesystems/verified-drop/rebuild/assembly-after-features-status.json"
+    "assembly_recovery": "results/rung3-filesystems/verified-drop/rebuild/assembly-after-features-status.json",
+    "blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/coherent-input-blocking.json",
+    "latest_active": "results/rung3-filesystems/verified-drop/rebuild/latest-active.json",
+    "shared_packager_refresh": {
+      "shared_tool": "/workspaces/rung2-inputs/build/census-unit",
+      "preserved_passing_tool": "/workspaces/rung3-inputs/build/verified-drop/census-unit-before-source-objects",
+      "qualified_current": "/workspaces/rung3-inputs/build/verified-drop/census-unit-current",
+      "current_source": "tools/aot/census_unit.cpp at LIVE2904af5c26 and current included headers",
+      "actual_kvm": "results/rung3-filesystems/verified-drop/rebuild/packager-current-kvm-status.json",
+      "active_packager_readers": [],
+      "source_compiler_profile_unchanged": true,
+      "bpf_backend_unchanged": true,
+      "scope": "Rebuild existing shared packaging tool for already-published census source-object option; original accepted image/object/export artifacts unchanged"
+    }
   },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
@@ -88,12 +101,24 @@
         "logical_bytes": 177703795
       }
     ],
-    "allocated_bytes_reclaimed": 606408704,
+    "allocated_bytes_reclaimed": 7249715200,
     "active_readers": [],
     "retained": "full-export-matched-jit, original AOT50, all result files and failed-run logs",
     "stopped_source_scratch": {
       "path": "/var/tmp/compiler-source-nhwjqu_6",
       "allocated_bytes": 22528000,
+      "active_readers": []
+    },
+    "superseded_lowered_ir_archive": {
+      "path": "/workspaces/rung3-inputs/build/source-lowered.tar.gz",
+      "allocated_bytes": 6643240960,
+      "logical_bytes": 6643162955,
+      "active_readers": [],
+      "reason": "Completed old cohort intermediate; current repaired recipe reads original retained full IR. Original accepted manifest/JIT objects/AOT50, all raw receipts and selected diagnostic IR remain."
+    },
+    "focused_packager_cache": {
+      "path": "/var/tmp/rung2-repaired-packager-cache",
+      "allocated_bytes": 65536,
       "active_readers": []
     }
   }
