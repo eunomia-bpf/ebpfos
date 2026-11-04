@@ -345,6 +345,7 @@ def test_required_callback_arguments(request, tmp_path):
         pytest.skip('set paired production callback codegens')
     count_protocol=bool(os.environ.get('EBPFOS_CALLBACK_COUNT'))
     data_protocol=bool(os.environ.get('EBPFOS_CALLBACK_DATA_PROTOCOL'))
+    scalar_data=bool(os.environ.get('EBPFOS_CALLBACK_SCALAR_DATA'))
     output = request.config.getoption('--guest-results') / 'required-callback'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
@@ -480,11 +481,51 @@ __attribute__((noinline)) unsigned long long data_counted(struct task_struct *ta
 #endif
 }
 #endif
+#if CASE >= 41
+extern void _raw_spin_lock(raw_spinlock_t *) __ksym;
+#if CASE == 47
+#define SCALAR_ROLE __attribute__((btf_decl_tag("arg:untrusted")))
+#elif CASE == 50
+#define SCALAR_ROLE __attribute__((btf_decl_tag("arg:readonly")))
+#else
+#define SCALAR_ROLE
+#endif
+__attribute__((noinline)) unsigned long long scalar_counted(
+    raw_spinlock_t *value SCALAR_ROLE,void (*callback)(raw_spinlock_t *),unsigned n) {
+#if CASE != 46
+  unsigned first=*(volatile unsigned *)value;
+#endif
+#if CASE == 48 || CASE == 49
+  if(callback) callback(value);
+#else
+  if(n) callback(value);
+#endif
+#if CASE == 46
+  return 0;
+#else
+  return n ? first:0;
+#endif
+}
+#endif
 SEC("syscall") int control(void *ctx) {
 #if CASE == 8 || CASE == 10 || CASE == 13
   unsigned a=bpf_get_prandom_u32(),b=bpf_get_prandom_u32();
 #endif
-#if CASE >= 30
+#if CASE >= 41
+  struct task_struct *task=(struct task_struct *)bpf_get_current_task_btf();
+  raw_spinlock_t *value=&task->pi_lock;
+#if CASE == 43
+  return scalar_counted((raw_spinlock_t *)1UL,_raw_spin_lock,1);
+#elif CASE == 42 || CASE == 49
+  return scalar_counted(value,0,0);
+#elif CASE == 44
+  return scalar_counted(value,0,1);
+#elif CASE == 45
+  return scalar_counted(value,(void (*)(raw_spinlock_t *))sched_clock,1);
+#else
+  return scalar_counted(value,_raw_spin_lock,1);
+#endif
+#elif CASE >= 30
 #if CASE == 33
   struct task_struct *task=(struct task_struct *)1UL;
 #elif CASE == 40
@@ -558,7 +599,7 @@ SEC("syscall") int control(void *ctx) {
 char LICENSE[] SEC("license") = "GPL";
 """)
     files = {'driver':driver}
-    cases=range(41 if data_protocol else 30 if count_protocol else 4)
+    cases=range(51 if scalar_data else 41 if data_protocol else 30 if count_protocol else 4)
     for case in cases:
         bc = tmp_path/f'case-{case}.bc'
         original = tmp_path/f'original-{case}.bc'
@@ -578,7 +619,7 @@ char LICENSE[] SEC("license") = "GPL";
         for case in cases:
             launch += f'mv /output/control-{case}.verifier /output/{arm}-{case}.verifier\n'
     if count_protocol:
-        execution_cases=[5,11,15,19,22]+([31] if data_protocol else [])
+        execution_cases=[5,11,15,19,22]+([31] if data_protocol else [])+([42,49] if scalar_data else [])
         launch+='/driver --execute '+' '.join(f'/after-{case}.o'for case in execution_cases)
         launch+=' > /output/execution.csv 2> /output/execution.log\n'
         launch+='echo $? > /output/execution.rc\n'
@@ -596,6 +637,9 @@ char LICENSE[] SEC("license") = "GPL";
     if data_protocol:
         before_expected+=['1' if case==36 else '0'for case in range(30,41)]
         after_expected+=['1' if case in {30,31,36,37}else '0'for case in range(30,41)]
+    if scalar_data:
+        before_expected=after_expected.copy()+['0']*10
+        after_expected+=['1' if case in {41,42,48,49}else '0'for case in range(41,51)]
     assert [r['loaded']for r in rows['before']]==before_expected,rows
     assert [r['loaded']for r in rows['after']]==after_expected,rows
     if not count_protocol:
@@ -608,12 +652,21 @@ char LICENSE[] SEC("license") = "GPL";
     assert 'matching typed native callback'in read('after-2.verifier')
     assert 'matching typed native callback'in read('after-3.verifier')
     if data_protocol:
-        for case in [30,31,37]:
+        for case in ([] if scalar_data else [30,31,37]):
             assert 'fixed memory cannot erase typed write authority' in read(f'before-{case}.verifier')
         assert 'callback requires non-NULL when count' in read('after-32.verifier')
         assert 'typed pointer requires a pointer or literal NULL' in read('after-33.verifier')
         assert 'Possibly NULL pointer passed to trusted arg0' in read('after-35.verifier')
         assert 'matching typed native callback' in read('after-34.verifier')
+    if scalar_data:
+        for case in [41,42,48,49]:
+            assert 'fixed memory cannot erase typed write authority' in read(f'before-{case}.verifier')
+        assert 'typed pointer requires a pointer or literal NULL' in read('after-43.verifier')
+        assert 'callback requires non-NULL when count' in read('after-44.verifier')
+        assert 'matching typed native callback' in read('after-45.verifier')
+        assert 'Possibly NULL pointer passed to trusted arg0' in read('after-46.verifier')
+        assert 'must be referenced or trusted' in read('after-47.verifier')
+
 
 
     if count_protocol:

@@ -1,0 +1,396 @@
+{
+  "question": "Apply the existing nominal data contract to every exact complete source record consumed by a checked own-body callback, including scalar-only records.",
+  "input_directory": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04",
+  "scope": "C direct only. No target traversal through deeper callee chains. T and V unchanged.",
+  "base_main": "2543efbc9d566fe85f11da5b775fc7fbc003b17d",
+  "report_checkout_head": "f617c87d3a6b80c33fa37ac14242bbcae1878224",
+  "producer": "tools/componentizer/idioms/image_nonnull_contracts.h::requiresCallbackOwner",
+  "change": "Remove only the pointer-bearing-storage filter; reuse exact source-record/prototype, guard/mandatory/count, role, qualifier, access and NULL-domain proofs.",
+  "preserved": "Ordinary buffers without the exact callback consumer, explicit roles, mismatched/erased formals, caller object/NULL/lifetime checks, typed stores, field authority and Native effects remain unchanged.",
+  "sdk": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/sdk",
+  "frontends": {
+    "before": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/baseline-codegen",
+    "after": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/candidate-codegen"
+  },
+  "preprocessing": {
+    "before": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/baseline.ii.gz",
+    "after": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/candidate.ii.gz"
+  },
+  "actual_link_commands": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/link-commands.json",
+  "compiler_libbpf": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/compiler-libbpf.a",
+  "kernel": {
+    "published_commit": "97d8c2151ef7407231e11df88e3fb2f3a234fde4",
+    "image": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.config",
+    "qualification": "Retained common count-protocol kernel and its recorded shared working overlay; no new kernel change or link in this step."
+  },
+  "cohort": {
+    "roots": 310,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "unsized_roots": 212,
+    "target_roots": 98,
+    "native49": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o"
+  },
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 55,
+        "native_call_contract": 120,
+        "btf_metadata": 71,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "ownership": 2,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 71,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 57,
+        "native_call_contract": 120,
+        "btf_metadata": 71,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 71,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [],
+    "cleared_input_buffer": [],
+    "data_trust_refusals": {
+      "before": 2,
+      "after": 0
+    },
+    "cleared_data_trust": [
+      {
+        "function": "serial8250_set_ldisc",
+        "next_cause": "Possibly NULL pointer passed to trusted arg1",
+        "next_category": "pointer_provenance",
+        "next_tier": "trusted"
+      },
+      {
+        "function": "serial8250_set_termios",
+        "next_cause": "Possibly NULL pointer passed to trusted arg1",
+        "next_category": "pointer_provenance",
+        "next_tier": "trusted"
+      }
+    ]
+  },
+  "descriptor_changes": [
+    {
+      "function": "serial8250_set_ldisc",
+      "before_tags": [
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:untrusted",
+          1
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "before_cause": "R2 must be referenced or trusted",
+      "next_cause": "Possibly NULL pointer passed to trusted arg1",
+      "next_category": "pointer_provenance",
+      "next_tier": "trusted"
+    },
+    {
+      "function": "serial8250_set_termios",
+      "before_tags": [
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:untrusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          2
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          2
+        ]
+      ],
+      "before_cause": "R2 must be referenced or trusted",
+      "next_cause": "Possibly NULL pointer passed to trusted arg1",
+      "next_category": "pointer_provenance",
+      "next_tier": "trusted"
+    }
+  ],
+  "emission": {
+    "roots": 310,
+    "identical_objects": 308,
+    "identical_executable_sections": 310
+  },
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-scalar-data-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-scalar-data-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "focused": {
+    "loads": 102,
+    "before": 17,
+    "after": 21,
+    "new_cases": [
+      41,
+      42,
+      48,
+      49
+    ],
+    "execution_objects": 8,
+    "execution_inputs": 2048,
+    "all_execution_zero": true,
+    "all_execution_errors_zero": true
+  },
+  "focused_emission": {
+    "objects": 51,
+    "identical_executable_sections": 51,
+    "identical_objects": 43
+  },
+  "focused_fixture": "Final production-codegen-only callers use the exact scalar raw-spinlock subrecord of the trusted current task; only callback-NULL zero-count variants execute.",
+  "host": {
+    "existing_harness": "idioms/test_image_nonnull_contracts.cpp",
+    "controls": 113,
+    "new_pytest_items": 0,
+    "raw": "results/vabi-callback-scalar-data-unit.log"
+  },
+  "recipes": {
+    "unit": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/unit.py",
+    "build-frontends": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/build-frontends.py",
+    "focused": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/focused.py",
+    "replay-e9": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/replay-e9.py",
+    "replay-class": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/replay-class.py",
+    "collect-class": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/collect-class.py",
+    "summarize": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/summarize.py",
+    "cleanup": "/workspaces/vabi-inputs/callback-scalar-data-2026-11-04/cleanup.py"
+  },
+  "raw": "results/vabi-callback-scalar-data-2026-11-04",
+  "trials": {
+    "header": "Duplicate scalar record definition removed; existing generated task header already contains it.",
+    "intrinsic": "Both-arm allocator fixture encountered unsupported llvm.bpf.btf.type.id in modified backend.",
+    "stock_caller": "Unused eight-argument fixture definition exceeded stock backend argument ABI; excluded from that trial.",
+    "allocation": "Linked allocation trial offered 102 loads but both arms failed before new callback checks: local type ID not a struct. No linker/allocator fix or type-ID repair claimed. Final fixture removes allocation, stock caller and static-linker dependencies."
+  },
+  "cleanup": {
+    "allocated_bytes_reclaimed": 377077760,
+    "final_replay_cleanup": {
+      "allocated_bytes_reclaimed": 373555200,
+      "dedup_allocated_bytes": 345948160,
+      "dedup_paths_preserved": 952,
+      "scratch_allocated_bytes": 27607040,
+      "scratch_removed": "/var/tmp/vabi-callback-scalar-data",
+      "initial_cleanup": "No superseded unreferenced own scratch or running jobs found. Historical named inputs retained."
+    },
+    "diagnostic_cleanup": {
+      "allocated_bytes_reclaimed": 3522560,
+      "scratch_removed": "/var/tmp/vabi-callback-direct",
+      "reason": "Completed signed-count diagnostic found no additional candidate beyond existing UART; no kernel or signed-count repair made."
+    }
+  },
+  "retained_inputs": {
+    "allocated_bytes_by_du": 11908894720,
+    "command": "du -s -B1 /workspaces/vabi-inputs"
+  },
+  "limits": "These paired results isolate source contract derivation on the captured main compiler and common retained kernel/Native49 inputs. No fresh whole-image coverage result, publication, target closure, Native effect proof or Native callback execution is claimed."
+}

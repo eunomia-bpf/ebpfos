@@ -421,3 +421,11 @@ formals. Set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image BTF. The paired
 controls retain explicit untrusted roles, scalar-address and prototype
 refusals, and the next NULL-data refusal for forwarding without an access.
 Only zero-count controls execute; no Native callback executes.
+
+EBPFOS_CALLBACK_SCALAR_DATA=1 additionally checks complete scalar-only records
+in that same required-callback test, with both preceding protocol flags set.
+The positive callers use an exact scalar subrecord of the trusted current task;
+all bodies use paired production codegens. Zero-count callers execute without
+invoking a Native callback. Scalar addresses, explicit roles, wrong prototypes
+and nullable forwarding remain negative. This extends the nominal callback
+data protocol to complete records independently of pointer-bearing storage.

@@ -377,30 +377,9 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     if(!object || at>size || layout.getPointerSize(0)>size-at)return nullptr;
     return callable(object,at);
   };
-  // Scalar-only records already have a valid bounded-memory ABI. Require
-  // nominal data inputs only for records whose storage carries pointers;
-  // never strengthen a supported scalar buffer merely because it is passed.
-  SmallPtrSet<DIType *,16> storageSeen;
-  std::function<bool(DIType *)> hasPointerStorage=[&](DIType *type) {
-    if(!type || !storageSeen.insert(type).second)return false;
-    if(auto *derived=dyn_cast<DIDerivedType>(type)) {
-      auto tag=derived->getTag();
-      if(tag==dwarf::DW_TAG_pointer_type)return true;
-      return (tag==dwarf::DW_TAG_typedef || tag==dwarf::DW_TAG_const_type ||
-          tag==dwarf::DW_TAG_volatile_type || tag==dwarf::DW_TAG_restrict_type) &&
-          hasPointerStorage(derived->getBaseType());
-    }
-    auto *object=dyn_cast<DICompositeType>(type);if(!object)return false;
-    if(object->getTag()==dwarf::DW_TAG_array_type)
-      return hasPointerStorage(object->getBaseType());
-    if(object->getTag()!=dwarf::DW_TAG_structure_type &&
-        object->getTag()!=dwarf::DW_TAG_union_type)return false;
-    for(auto *node:object->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
-      if(member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember() &&
-          hasPointerStorage(member->getBaseType()))return true;
-    return false;
-  };
-  const bool pointerData=hasPointerStorage(record);
+  // A typed callback requires the exact nominal record even when all of
+  // its storage is scalar. Keep ordinary byte buffers unchanged unless an
+  // own-body checked callback actually consumes that identical record.
   DominatorTree dominance(function);
   // A source join preserves each exact loaded value and its original NULL
   // edge. This checks the selected alternatives, not a non-NULL field
@@ -461,7 +440,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     // retains its nominal input contract. Require the identical source
     // record (not equal byte size or spelling); ordinary callers must prove
     // that type. The mandatory-access/NULL-guard proof below still applies.
-    if(pointerData && !call->getCalledFunction() && !call->getFunctionType()->isVarArg() &&
+    if(!call->getCalledFunction() && !call->getFunctionType()->isVarArg() &&
         call->getCallingConv()==CallingConv::C && !call->hasOperandBundles() &&
         !targets.empty()) {
       for(unsigned index=0;index<call->arg_size();++index) {

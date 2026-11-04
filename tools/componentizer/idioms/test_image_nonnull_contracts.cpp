@@ -211,7 +211,7 @@ static void ownerRequirement(StringRef name,StringRef body,bool expected,
 // A callback's exact data formal must not be reduced to a byte-view input.
 // Each mode goes through the production descriptor and preserves other args.
 static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=false,
-    bool llvmNonnull=false) {
+    bool llvmNonnull=false,bool scalarOnly=false) {
   LLVMContext context;SMDiagnostic error;
   bool formalTarget=mode==3 || mode>=12, unguarded=mode==5;
   noAccess|=mode==4 || mode>=12;
@@ -266,7 +266,7 @@ static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=f
     return debug.createStructType(file,name,file,1,mixed?128:64,64,DINode::FlagZero,nullptr,
         debug.getOrCreateArray(fields));
   };
-  auto *data=record("payload",word,mode!=9);auto *dataPointer=debug.createPointerType(data,64);
+  auto *data=record("payload",word,mode!=9 && !scalarOnly);auto *dataPointer=debug.createPointerType(data,64);
   DIType *formal=mode==1 || mode==17 ? static_cast<DIType *>(record("other",word,true)):
       mode==2 || mode==16 ? nullptr:mode==7 ? static_cast<DIType *>(debug.createQualifiedType(dwarf::DW_TAG_const_type,data)):data;
   auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({
@@ -308,9 +308,12 @@ static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=f
 }
 int main() {
   for(unsigned mode=0;mode<19;++mode)callbackInputRequirement(mode,
-      mode==0 || mode==3 || mode==4 || mode==10 || mode==12 || mode==13);
+      mode==0 || mode==3 || mode==4 || mode==9 || mode==10 || mode==12 || mode==13);
   for(unsigned mode:{0u,1u,2u,3u,5u,9u})
-    callbackInputRequirement(mode,mode==0 || mode==3,true);
+    callbackInputRequirement(mode,mode==0 || mode==3 || mode==9,true);
+  for(unsigned mode=0;mode<19;++mode)callbackInputRequirement(mode,
+      mode==0 || mode==3 || mode==4 || mode==9 || mode==10 || mode==12 || mode==13,
+      false,false,true);
   callbackInputRequirement(8,false,true);
   callbackInputRequirement(0,false,true,true);
   const char *checkedOwner=R"(
