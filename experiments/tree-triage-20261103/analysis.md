@@ -2003,3 +2003,45 @@ No registered pytest/lit case was added. Other lanes' drafts, protected AOT
 producer paths, design files and NORULE deletions remain untouched. Raw outputs
 may retire after this extract is published; the committed driver reproduces
 the focused check through the existing builders and guest module.
+
+### BACKLOG-018 — compiler-owned section families (2026-11-04)
+
+The approved duplicate still existed at HEAD: `NativeTextFamilies` in
+`tools/componentizer/sections/native_sections.h` and Python's independent
+`TEXT_FAMILIES` literal in `tools/aot/place_sections.py`. Read that existing C++
+declaration from the Python module instead of copying its twelve values. The
+C++ `nativeBodySection` producer is unchanged; the Python family matcher and
+body-section formula are unchanged. The declaration order, including the more
+specific `.init.text.nofill` prefix, is retained. No validation, refusal,
+verifier connection or ordinary Linux call-path operation is added.
+
+The production Python file, compiler header and existing focused test file
+were clean before editing. Only the Python module and experiment-specific KVM
+recipe change. Commit992d8f9351 contains the code and the recipe before the
+post-change host job and guest job run. Execution uses the existing committed
+pytest module and `python -m tools.kvm_guest`; no private script or inline
+experiment driver is created under scratch or any input directory.
+
+| Focused result | Observation |
+|---|---|
+| Existing host suite before | 19 pass in33.83s |
+| Same host suite after | 19 pass in65.32s |
+| Native placement executions in actual KVM | All16 static linked products pass: eight before and eight after, covering four source families with/without derived export metadata |
+| Guest setup | `/workspaces/ptview-inputs/bzImage`; maintained launcher defaults;20GiB available before launch |
+| New registered host tests | None |
+
+Both host runs use `tools/aot/test_sections.py --basetemp=` with separate
+`/var/tmp/tree-backlog018/{before,after}` roots. Its existing assertions cover
+source definition lifetime, helper chains, address escape, shared permanent
+helpers, custom sections, large ELF section tables, relocations and unchanged
+instruction bytes. The actual KVM command uses committed
+`backlog018-kvm.json`, `--work /var/tmp/tree-backlog018/kvm-work` and
+`--out /var/tmp/tree-backlog018/kvm`; its16 original test-linked static
+executables all return0 and the retained launch receipt is0. Host wall times
+include shared-host work and establish no performance comparison.
+
+This qualifies section-table deduplication and native placement execution.
+It is not a BPF load, JIT export, whole-image A/B result or measurement. No
+protected producer, design file, foreign draft or NORULE-deleted check was
+changed. Raw data may retire after this extract is pushed; the existing tests
+and committed guest recipe reproduce this focused execution.
