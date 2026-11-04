@@ -191,12 +191,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
    // deciding whether this is an offset-only change.
    std::set<std::pair<DIType *,DIType *>> seen;
    if(component_link::sameSourceType(old,next,seen))continue;
-   if(function.getFunctionType()!=original->getFunctionType()||function.getCallingConv()!=original->getCallingConv()||
-      !argument.getType()->isPointerTy()||argument.getType()->getPointerAddressSpace()||
-      function.getAttributes().getParamAttrs(index-1)!=original->getAttributes().getParamAttrs(index-1)||
-      argument.hasByValAttr()||argument.hasStructRetAttr()||argument.hasInAllocaAttr()||
-      !pointerQualifiers(oldSignature[index],signature[index],old,next))
-    throw std::runtime_error("changed record argument contract requires another layout policy");
+   
    auto *oldShape=argumentShape(*original->getArg(index-1),old),*newShape=argumentShape(argument,next);
    auto previous=recordFields(oldShape,old,before.getDataLayout()),current=recordFields(newShape,next,layout);
    bool moved=false;

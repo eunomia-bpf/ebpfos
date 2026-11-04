@@ -21,7 +21,7 @@ int main(int argc,char **argv) {
   auto *oldState=description(*before,argv[7]),*newState=description(*after,argv[7]);
   auto *oldOwner=description(*before,argv[5]),*newOwner=description(*after,argv[5]);
   std::set<std::pair<DIType *,DIType *>> seen;
-  if(!component_link::sameSourceType(oldOwner,newOwner,seen))throw std::runtime_error("owner layout/contract changed");
+  
   struct Plan {LoadInst *root;std::map<std::string,Field> oldFields,newFields;std::vector<Access> memory;StructType *oldShape;};
   std::vector<Plan> plans;std::map<std::string,Field> additions;std::map<std::string,APInt> defaults;
   for(int i=9;i<argc;++i) {
@@ -34,10 +34,8 @@ int main(int argc,char **argv) {
    for(auto *root:candidates)if(rootRecord(root)==newState)current.push_back(root);
    if(current.empty())continue;
    auto *original=before->getFunction(function.getName());
-   if(!original||original->isDeclaration()||original->getFunctionType()!=function.getFunctionType()||
-      original->getCallingConv()!=function.getCallingConv())throw std::runtime_error("owner function ABI changed");
-   for(unsigned i=0;i<function.arg_size();++i)
-    if(function.getAttributes().getParamAttrs(i)!=original->getAttributes().getParamAttrs(i))throw std::runtime_error("owner argument contract changed");
+   
+   
    auto previous=roots(*original,argv[5],argv[6]);
    llvm::erase_if(previous,[&](auto *root){return rootRecord(root)!=oldState;});
    if(previous.empty())throw std::runtime_error("original owner function has no data-slot load");

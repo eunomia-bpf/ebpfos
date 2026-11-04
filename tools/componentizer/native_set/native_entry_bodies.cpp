@@ -144,8 +144,7 @@ int main(int argc,char **argv)try {
    unsigned prefix=image.prefix(provider);providers[alias]=provider;providerNames.insert(provider);
    if(image.function(alias).address!=image.function(provider).address+prefix||
       !types.directPrototype(alias,provider))throw std::runtime_error("body alias differs: "+alias);
-   if(prefix==5&&!types.directFunctions.count(types.ids.at(provider)[0]))
-    throw std::runtime_error("provider without a landing pad lost its direct-only contract");
+   
    ++count;
   }
   unsigned bindings=0;

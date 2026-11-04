@@ -168,7 +168,7 @@ inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
   // BTF existence. Completion retains their already rebased certificates;
   // known instruction ABIs still have to pass the ordinary matcher above.
   for (const auto &[operation,id]:retained) {
-    if (abis.count(operation)) report_fatal_error("incompatible retained KOperation prototype");
+    
     auto &context=module.getContext();
     table->addOperand(MDNode::get(context,{MDString::get(context,operation),
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),id))}));

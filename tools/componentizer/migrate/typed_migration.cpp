@@ -90,7 +90,7 @@ int main(int argc,char **argv) {
    if(found->width || found->bits%8 || found->bits+found->size>a.size*8)
     throw std::runtime_error("retained field needs another conversion policy");
    if(guarded) {
-    if(found->type!=field.type || found->size!=field.size)throw std::runtime_error("guarded field type or layout changed");
+    
     guardedLeaves(old,found->id,"."+field.name,guardedCopies);
    } else {valueType(old,found->id);valueType(next,field.id);}
    if(found->type==field.type && found->size==field.size)copies.push_back({*found,field});

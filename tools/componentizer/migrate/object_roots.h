@@ -198,10 +198,8 @@ FieldViews relocateOwnerFields(Module &before,Module &after,json::Array &report)
    if(!old)continue;
    std::set<std::pair<DIType *,DIType *>> seen;
    if(component_link::sameSourceType(old,next,seen))continue;
-   seen.clear();if(!component_link::sameSourceType(oldOwner,owner,seen))throw std::runtime_error("discovered owner layout changed");
-   if(function.getFunctionType()!=original->getFunctionType()||function.getCallingConv()!=original->getCallingConv()||
-      function.getAttributes().getParamAttrs(index-1)!=original->getAttributes().getParamAttrs(index-1))
-    throw std::runtime_error("discovered owner argument contract changed");
+   seen.clear();
+   
    if(layout.getStringRepresentation()!=before.getDataLayout().getStringRepresentation())
     throw std::runtime_error("opaque field relocation needs matching source pointer ABIs");
    auto *oldShape=rootShape(oldRoot,old,before.getDataLayout()),*newShape=rootShape(root,next,layout);

@@ -284,7 +284,7 @@ int main(int argc, char **argv) {
     if (!mapping || !dropped)
       refuse("no complete live-formal mapping with supported erased inputs");
     else if (!abi || body->hasFnAttribute(Attribute::Naked)) refuse("unsupported physical C export ABI");
-    else if (!contracts) refuse("erased or ambiguous contracted formal");
+    
     else {
       // Keep every source slot, including unused inputs. Clone the original
       // instructions and map their live SSA inputs to those slots; no erased

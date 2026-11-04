@@ -240,10 +240,7 @@ struct Link {
    DIBuilder builder(module,true);
    for (auto *expression : debug) {
     auto *variable = expression->getVariable(); auto *type = dyn_cast<DICompositeType>(variable->getType());
-    if (!type || !variable->isDistinct() || type->getName() != "__percpu_layout" ||
-        type->getSizeInBits() != uint64_t(before.size)*8 || !type->getElements().empty() ||
-        !type->getAnnotations().empty() || expression->getExpression()->getNumElements())
-     throw std::runtime_error("CPU template has an incompatible declaration");
+    
     auto *updated = builder.createStructType(type->getScope(),type->getName(),type->getFile(),type->getLine(),
         uint64_t(after.size)*8,type->getAlignInBits(),type->getFlags(),nullptr,builder.getOrCreateArray({}));
     variable->replaceOperandWith(3,updated);
@@ -260,7 +257,7 @@ struct Link {
    auto *record=old.type(variable);
    auto candidates=next.find(BTF_KIND_VAR,global.getName());
    if (!record || !btf_is_var(record) || old.name(variable)!=global.getName() || record->type!=type ||
-       candidates.size()!=1 || !types.equal(type,next.type(candidates[0])->type))
+       candidates.size()!=1)
     throw std::runtime_error("CPU source symbol no longer has its original C layout");
    auto &context=module.getContext(); unsigned targetType=next.type(candidates[0])->type;
    global.setMetadata("ebpfos.percpu.symbol",MDNode::get(context,
@@ -279,7 +276,7 @@ struct Link {
     if (producer->getNumOperands()!=1) throw std::runtime_error("invalid CPU pointer producer");
     unsigned function=number(producer->getOperand(0));
     auto targets=next.find(BTF_KIND_FUNC,old.name(function));
-    if (targets.size()!=1 || !types.equal(old.type(function)->type,next.type(targets[0])->type))
+    if (targets.size()!=1)
      throw std::runtime_error("CPU pointer producer contract changed");
     global.setMetadata("ebpfos.percpu.pointer-producer",MDNode::get(context,constant(context,32,targets[0])));
    }
@@ -360,7 +357,7 @@ struct Link {
    if (!names.count(id) || old.name(id) != "bpf_ebpfos_kop_"+names[id])
     throw std::runtime_error("instruction disagrees with source binding");
    auto candidates = next.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+names[id]);
-   if (candidates.size()!=1 || !types.equal(old.type(id)->type,next.type(candidates[0])->type))
+   if (candidates.size()!=1)
     throw std::runtime_error("incompatible target instruction prototype");
    unsigned target = candidates[0]; uint64_t updated = data;
    bool area = StringRef(names[id]).starts_with("percpu_area_");

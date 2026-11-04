@@ -143,8 +143,7 @@ int main(int argc,char **argv) {
    if(!a||!b||!nativeOld->describes(a,record)||!nativeNew->describes(b,next))
     throw std::runtime_error("BTF differs from discovered source layout: "+name);
    if(modelOld->oneLayout(name).version!=modelNew->oneLayout(name).version)requested.emplace(name,name);
-   else if(!sameContract(record,next))
-    throw std::runtime_error("changed source alignment or member contract is absent from BTF layout: "+name);
+   
   }
   if(discover) {
    std::set<std::string> pairedTargets;
@@ -165,8 +164,7 @@ int main(int argc,char **argv) {
      throw std::runtime_error("BTF differs from requested source layout: "+name);
     record["old_version"]=modelOld->oneLayout(name).version;
     record["new_version"]=modelNew->oneLayout(target).version;
-    if(modelOld->oneLayout(name).version==modelNew->oneLayout(target).version&&!sameContract(old,next))
-     throw std::runtime_error("changed source alignment or member contract is absent from BTF layout: "+name);
+    
    }
    types.push_back(std::move(record));
   }

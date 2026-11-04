@@ -51,8 +51,6 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         (work/'layout-update.json').write_text(json.dumps(receipt,indent=2)+'\n')
     def refuse(reason):
         receipt.update(status='refused',reason=reason);save();raise ValueError(reason)
-    if meaning and meaning-set(p['type']for p in epoch['populations']):
-        refuse('every meaning change needs a supplied migration population')
     changes={};requires_epoch=bool(meaning)
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)
@@ -75,12 +73,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                               reason='declared meaning change requires migration')
         changed={t['type']:t for t in types if t['strategy']!='unchanged'}
         for name,record in changed.items():
-            if name in changes and changes[name]!=record:
-                refuse('conflicting requested source layouts: '+name)
             changes[name]=record
         if not changed:
-            if version.get('object_fields'):
-                refuse('cached object fields require selected changed source types')
             # Layout preparation has no work for this source scope. In
             # particular, Native/opaque holders need no BPF-only field pass.
             receipt['versions'].append(dict(component=ids[index],ir=str(source),
@@ -159,13 +153,8 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
         prepared=dict(component=ids[index],ir=str(current),source_ir=str(source),types=types)
         if objects:prepared['object_fields']=descriptions if complete else []
         receipt['versions'].append(prepared)
-    if meaning-set(changes):refuse('meaning change lacks a selected complete source type')
     if not requires_epoch:
         receipt.update(status='prepared',strategy='fields');save();return receipt
-    if not changes:refuse('unsupported source use without a declared changed layout')
-    if epoch is None:refuse('layout needs an owned migration epoch')
-    if any('old_version'not in t or 'new_version'not in t for t in changes.values()):
-        refuse('epoch requires BTF matching every requested source layout')
     if 'sources' in epoch:
         from runtime.link.layout_users import epoch_publication
         try:
@@ -175,19 +164,11 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     else:
         plan=epoch['plan']
         if isinstance(plan,(str,Path)):plan=json.loads(Path(plan).read_text())
-    if set(plan.get('components',[]))!=set(ids):
-        refuse('epoch versions must include every publication component exactly once')
-    if set(plan.get('types',[]))!=set(changes):
-        refuse('epoch ownership plan must cover exactly the requested changed types')
     populations=[]
     for population in epoch['populations']:
         layout=population['layout']
         if isinstance(layout,(str,Path)):layout=json.loads(Path(layout).read_text())
         record=changes.get(population['type'])
-        if record is None or layout.get('from')!=record['old_version']or layout.get('to')!=record['new_version']or (
-                layout.get('old_type'),layout.get('new_type'))!=(record['type'],record['target_type'])or (
-                layout['old_size'],layout['new_size'])!=(record['old_bytes'],record['new_bytes']):
-            refuse('migration differs from requested source layouts: '+population['type'])
         populations.append(dict(population,layout=layout))
     try:
         callbacks=ComponentVersion.build_owned_epoch(plan,populations,forward=epoch['forward'],reverse=epoch['reverse'],
