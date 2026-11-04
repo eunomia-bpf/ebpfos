@@ -1822,3 +1822,41 @@ remains open. [KOPS's existing report](../koperation/2026-11-04/analysis.md#step
 and the same intake retain its real Source boot-capture KVM pass32.8879s,
 with native/compiled reader agreement and normal verifier prototype checks.
 TEST adopts those controls without duplicate guests or measurement claims.
+
+## Full direct-input Native2/AOT5 retry loses its VM, November 4
+
+Question: does the unchanged complete transaction finish publication, running
+workloads and rollback with the qualified direct-input transport?
+
+Setup: LIVE retries the existing aot-entry test at03:43:05 UTC on the same
+full Native2/AOT5 image, complete packed plan and typed catalog, with16GiB
+guest RAM. The original launcher uses the earlier6GiB minimum; the later
+large-guest repair cannot retroactively change that executed process. LIVE
+holds and resumes only its confirmed own processes, with17GiB available at
+the04:13:52 resume. TEST adopts terminal receipts and launches no duplicate.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full existing aot-entry test | Fail1; run guest incomplete;3888.49s; ends04:47:58 UTC | Owner `returncode.txt`, `pytest.log`, `end.txt` |
+| VM supervisor | Exit-9; guest did not complete RAM export | Owner `aot-entry/fast-export-status.json` |
+| Node resource event | Global OOM04:47:51 names a matching Workspace QEMU in the terminal window | Owner `aot-entry/node-oom-0447.json` and extract |
+| Publication, workload completion and restoration | Unknown; terminal transaction export absent | No transaction/owner workload receipt produced |
+
+The owner source is `results/live-scope/native2/corrected-direct-full/`.
+TEST retains its small deciding records and exact rerun/env at
+`results/test-20261104T052346Z/failure-summary.json`; central 20261104T052346Z.log/.rc1
+records the failed receipt adoption. LIVE5a74459d26 is the existing owner
+failure report; no compiler code change is attributed by TEST.
+
+Limits: the saved node cgroup, guest size, terminal window and independent
+supervisor support the attribution; no exact container/host NSpid mapping
+was saved before death. The earlier01:26 QEMU loss,04:01 source-worker OOM
+and Native1 component-linker SIGKILL are distinct events. Resource holds
+preserve process/input state but do not reserve later memory. The finite
+direct-input and per-scope controls do not prove full-payload completion.
+
+Conclusion: this physical full attempt fails before deciding transaction
+export. Its kernel/source images and complete inputs remain preserved;
+full publication and rollback remain unproved. LIVE owns its next resource
+candidate, unexecuted at the report; TEST keeps the function table failed
+and starts no competing full job.

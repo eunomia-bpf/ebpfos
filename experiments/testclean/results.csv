@@ -244,3 +244,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T051522Z,full-native1-composition-owner-terminal,fail,21582.934396315366,results/test-20261104T051522Z/owner-receipts.json,LINK-ae1b5ec07d/resource-signal
 20261104T051522Z,native1-private-callee-current-resource-path-kvm,pass,117.31362190749496,results/test-20261104T051522Z/owner-receipts.json,LINK-ae1b5ec07d
 20261104T051522Z,source-runtime-capture-kvm-owner-receipt,pass,32.887908935546875,results/test-20261104T051522Z/owner-receipts.json,KOPS-df0bf1db1d
+20261104T052346Z,full-native2-aot5-direct-input-owner-terminal,fail,3888.49,results/test-20261104T052346Z/failure-summary.json,LIVE5a74459d26/global-OOM-qualified
