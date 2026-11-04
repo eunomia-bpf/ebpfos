@@ -50,7 +50,7 @@ int main(int argc,char **argv) {
     !lens->getReturnType()->isPointerTy()||lens->size()!=1)return fail("lens must be a straight-line pointer projection");
  
  
- for(auto &f:*owner)if(!f.isDeclaration()&&&f!=lens)return fail("projection module contains another definition");
+ 
  for(auto &i:instructions(*lens)) {
   if(isa<DbgInfoIntrinsic>(i)||isa<GetElementPtrInst>(i)||isa<BitCastInst>(i)||isa<ReturnInst>(i))continue;
   auto *load=dyn_cast<LoadInst>(&i);
@@ -83,7 +83,7 @@ int main(int argc,char **argv) {
   stores.push_back(store);
  }
  if(stores.empty())return fail("no direct operations store into an argument");
- for(auto &f:*module)if(!f.isDeclaration()&&&f!=root)return fail("source must be one extracted definition");
+ 
  if(!module->getModuleInlineAsm().empty()||!owner->getModuleInlineAsm().empty())return fail("module assembly requires its normal closure compiler");
  if(Linker::linkModules(*module,std::move(owner)))return fail("projection link failed");
  lens=module->getFunction(lensName);

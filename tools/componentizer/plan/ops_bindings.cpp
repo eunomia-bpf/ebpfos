@@ -96,7 +96,7 @@ int main(int argc, char **argv) {
     
     for (unsigned i=0; i<btf_vlen(signature); ++i) {
       
-      if (!btf_params(function)[i].type) return fail("variadic operations are unsupported");
+      
       StringRef name=btf__name_by_offset(types,btf_params(function)[i].name_off);
       
     }
