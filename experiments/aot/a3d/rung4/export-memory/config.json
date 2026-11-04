@@ -1,0 +1,26 @@
+{
+  "question": "Does each AOT export CLI wait for the required12GiB before guest preparation and still complete real KVM export?",
+  "kernel": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/export-kernel-native-entry/native.bzImage",
+  "native": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
+  "driver": "/workspaces/rung2-inputs/build/exporter/image_export",
+  "guest_memory_mib": 8192,
+  "minimum_available_gib": 12,
+  "source": "Corrected Native37/global-VAR Source; qualified native-entry matched engine44",
+  "production_recipe": "results/rung4-isolation/full-source/function-check.json",
+  "batch": "results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit/batch-004",
+  "proof": "results/rung4-isolation/full-source/export-memory-repair.json",
+  "host_test": {
+    "argv": [
+      "/workspaces/.agent-state/full-test/venv/bin/python",
+      "-m",
+      "pytest",
+      "--noconftest",
+      "-q",
+      "tools/aot/test_export.py::test_export_cli_preserves_inputs_without_guest_block_drivers"
+    ],
+    "returncode": 0,
+    "pytest_seconds": 0.26,
+    "log": "results/rung4-isolation/full-source/export-memory-unit.log"
+  },
+  "scope": "Host resource preflight and one actual batch; complete A and B remain pending"
+}

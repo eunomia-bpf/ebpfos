@@ -1,0 +1,5 @@
+check,result,raw
+focused existing CLI controls,pass;0.26s,results/rung4-isolation/full-source/export-memory-unit.log
+below-minimum preflight,wait at7-8GiB,results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit/batch-004.log
+memory recovery,22GiB before input preparation,results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit/batch-004/memory.txt
+real KVM export,launch0;export0;batch complete;memory wait320.012615s;guest557.366922s;finish10.057706s,results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit/batch-004/timing.json

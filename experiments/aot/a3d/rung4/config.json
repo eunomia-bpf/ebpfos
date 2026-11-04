@@ -183,5 +183,6 @@
       ],
       "scope": "Only Source original/lowered IR and prepared/source.bc for completed fresh emission units. Source0 inputs are immutable. Current import providers and later binding use retained load.bc; all load.bc/program.o/compiled.o/providers/receipts/logs/queued-unit IR remain. Restore archive before any full census stage1 retry; no Source replay needed."
     }
-  ]
+  ],
+  "export_memory_report": "experiments/aot/a3d/rung4/export-memory/analysis.md"
 }

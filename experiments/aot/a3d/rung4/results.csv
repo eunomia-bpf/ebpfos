@@ -21,3 +21,4 @@ completed matched-engine Kbuild intermediates retired,pass; 656478208 allocated 
 completed emission Source IR archive,"pass; xz CRC, exact members, tar comparison and Workspace copy SHA match; net2170343424 bytes released; restore before stage1 retry",results/rung4-isolation/full-source/completed-source-ir-retirement-20261104T110756Z.json
 corrected full corpus preparation,exit0; same-invocation native-ABI providers and packaged objects ready; KVM admission pending,results/rung4-isolation/full-source/compile-04-isolation/1-status.json
 corrected full pool and target binding,exit0; same-invocation objects and export plans ready; full KVM admission in progress,results/rung4-isolation/full-source/compile-04-isolation/3-status.json
+per-batch export memory preflight,pass;12GiB preflight;existing CLI controls0.26s;actual next KVM launch0/export0;full A/B pending,results/rung4-isolation/full-source/export-memory-repair.json
