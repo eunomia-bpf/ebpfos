@@ -34,7 +34,7 @@ def test_source_live_replace(request, tmp_path, mode):
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
-    resources = document.get('runtime', rung) if full and mode != 'native' else rung
+    resources = document.get('runtime', rung) if full else rung
     placement = {}
     if mode != 'native':
         loader = inputs/'image-link'
@@ -149,11 +149,14 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
+    extra = list(rung.get('extra_qemu_args', []))
+    if resources is not rung:
+        extra.extend(resources.get('extra_qemu_args', []))
     guest(tmp_path/'guest', output, image, files, launch, 'run',
           memory_mib=resources.get('memory_mib', 2048),
           block_inputs=mode != 'native' and full,
-          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *rung.get('extra_qemu_args', [])),
-          timeout_seconds=resources.get('timeout_seconds', 180),
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *extra),
+          timeout_seconds=(rung if mode == 'native' else resources).get('timeout_seconds', 180),
           retire_staging=True)
 
     def read(name):
