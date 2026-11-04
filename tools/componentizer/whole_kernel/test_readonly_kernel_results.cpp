@@ -76,6 +76,23 @@ int main(int argc,char **argv) {
   assert(!accepts(u,inner,0)); // no active union member proof
   int incomplete=btf__add_fwd(types,"incomplete",BTF_FWD_STRUCT);
   assert(!accepts(incomplete,word,0));
+  // A checked input identity can erase its pointee without adding extent.
+  int cvoid=btf__add_const(types,0);
+  int vword=btf__add_volatile(types,word),vvoid=btf__add_volatile(types,0);
+  int alias=btf__add_typedef(types,"untyped_result",cvoid);
+  for(unsigned object:{unsigned(word),unsigned(outer),unsigned(pointer),
+                       unsigned(array),unsigned(incomplete),unsigned(u)})
+    assert(accepts(object,0,0));
+  assert(accepts(0,0,0));
+  assert(accepts(cword,cvoid,0) && accepts(couter,alias,0));
+  assert(accepts(vword,vvoid,0));
+  assert(!accepts(cword,0,0) && !accepts(vword,0,0));
+  assert(!accepts(word,cvoid,0)); // qualifiers must agree, not be invented
+  assert(!accepts(outer,0,4) && !accepts(word,0,4));
+  int prototype=btf__add_func_proto(types,word);
+  int user=btf__add_type_tag(types,"user",word);
+  assert(!accepts(prototype,0,0) && !accepts(user,0,0));
+  assert(!accepts(0,word,0)); // void grants no typed object or size
   btf__free(types);
  }
  // Materialize logical Boolean results, without deriving byte ranges

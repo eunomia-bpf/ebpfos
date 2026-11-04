@@ -1,0 +1,31 @@
+function,before_tier,before_verified_error,before_load_error,before_rejection,after_tier,after_verified_error,after_load_error,after_rejection
+bpf_iter_num_next,trusted,-91,0,"verification time 543 usec
+stack depth 0
+processed 12 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",trusted,-91,0,"verification time 281 usec
+stack depth 0
+processed 12 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+tty_ldiscs_seq_next,trusted,-91,0,"verification time 434 usec
+stack depth 0
+processed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",verified,0,0,
+tty_ldiscs_seq_start,trusted,-91,0,"verification time 334 usec
+stack depth 0
+processed 6 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",verified,0,0,
+next_zone,trusted,-91,0,"verification time 222 usec
+stack depth 0
+processed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",trusted,-91,0,"verification time 975 usec
+stack depth 0
+processed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+"
+devinfo_start,trusted,-91,0,"verification time 340 usec
+stack depth 0
+processed 6 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",verified,0,0,
+devinfo_next,trusted,-91,0,"verification time 1134 usec
+stack depth 0
+processed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0
+",verified,0,0,

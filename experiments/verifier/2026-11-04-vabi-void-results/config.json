@@ -1,0 +1,222 @@
+{
+  "cohort": "Six Native publication successors from the completed 66-root nullable replay; not a new whole-class replay",
+  "base_kernel": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+  "published_kernel": "cd2c6ce33e98fdef2c8cc60fe2ef5830fce61deb",
+  "baseline_kernel": "/workspaces/vabi-inputs/return-nullable-2026-11-04/after.bzImage",
+  "candidate_kernel": "/workspaces/vabi-inputs/return-void-2026-11-04/after.bzImage",
+  "native_and_prepared_objects": "Unchanged nullable-replay candidate prepared inputs, Native49 original provider",
+  "build_recipe": "/workspaces/vabi-inputs/return-void-2026-11-04/build-kernel.py",
+  "focused_recipe": "/workspaces/vabi-inputs/return-void-2026-11-04/focused.py",
+  "codegen": "/workspaces/vabi-inputs/return-nullable-2026-11-04/candidate-codegen",
+  "kernel_patch": "/workspaces/vabi-inputs/return-void-2026-11-04/owned-kernel__ebpfos__function_layout.h.patch",
+  "shared_peer_patch": "/workspaces/vabi-inputs/return-void-2026-11-04/peer-kernel.patch",
+  "shared_peer_comparison": {
+    "tracked_peer_patch_unchanged": false,
+    "previous_untracked_headers_equal": {
+      "kernel/ebpfos/function_entry_plt.h": true,
+      "kernel/ebpfos/rule_tasks_plt.h": true
+    }
+  },
+  "qualification": "Shared peer drafts differ between retained kernels. This is not a header-only matched-kernel causal experiment; the focused type matcher test isolates the changed rule. No whole-class preservation or M2 total is inferred.",
+  "raw": "results/vabi-return-void-2026-11-04",
+  "metrics": {
+    "before_publication": 6,
+    "before_verified": 0,
+    "after_publication": 2,
+    "after_verified": 4,
+    "newly_verified": [
+      "tty_ldiscs_seq_next",
+      "tty_ldiscs_seq_start",
+      "devinfo_start",
+      "devinfo_next"
+    ],
+    "remaining": [
+      "bpf_iter_num_next",
+      "next_zone"
+    ]
+  },
+  "validation": {
+    "host": "1 passed in 43.73s",
+    "guest": "3 passed in 93.68s",
+    "regression_loads": 23,
+    "regression_executions": 9,
+    "canonical_loads": 12,
+    "checkpatch": "0 errors and warnings",
+    "diff_check": "pass"
+  },
+  "e9": {
+    "recipe": "/workspaces/vabi-inputs/e9-direct-c-2026-11-04/replay.py",
+    "control_recipe": "/workspaces/vabi-inputs/e9-direct-c-2026-11-04/control.py",
+    "collector": "/workspaces/vabi-inputs/e9-direct-c-2026-11-04/collect-control.py",
+    "snapshot": {
+      "main": "dbbfb245a8eeeed36a30939a697a0a1c5aba966a",
+      "kernel_base": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+      "kernel_candidate": "/workspaces/vabi-inputs/return-void-2026-11-04/after.bzImage",
+      "scope": "E9 250 unchanged sample plus 25 configured targets; C investigation restricted to own-body indirect calls and callback actuals of direct callees",
+      "codegen": "/workspaces/vabi-inputs/return-nullable-2026-11-04/candidate-codegen",
+      "lowering": "retained E9 packaged load.bc, unchanged source recipe",
+      "kernel_pin": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967"
+    },
+    "control": {
+      "run_id": "vabi-direct-c-e9-control",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 4,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "offset_bounds": 3,
+        "return_abi": 1,
+        "verifier_limit": 1
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "t_image_attempt": {
+      "run_id": "vabi-direct-c-20261104",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 1,
+      "predicted_but_failed": 19,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 1,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 213,
+        "verified": 1
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 92,
+        "memory_write_authority": 4,
+        "native_sequence": 57,
+        "native_call_contract": 56,
+        "field_authority": 3,
+        "btf_prototype": 8,
+        "pointer_provenance": 20,
+        "program_context": 1,
+        "memory_bounds": 3,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 1,
+      "retained_historical_successes": [
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "lpit_read_residency_count_address",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "is_hpet_enabled",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "direct_callback_refusals": [
+      "__traceiter_block_rq_merge",
+      "__traceiter_irq_matrix_remove_reserved",
+      "__traceiter_iomap_dio_rw_begin",
+      "__traceiter_ma_op",
+      "__traceiter_sched_dl_server_stop_tp",
+      "__traceiter_mm_vmscan_direct_reclaim_begin",
+      "__traceiter_reclaim_retry_zone"
+    ],
+    "comparison_limit": "No C repair in this step. T image lacks the established E9 custom BTF build route and masks callback errors behind source extern refusals. Control reuses identical emitted/prepared objects on established E9 image; historical comparison is still cross-frontend, not a causal T or C experiment."
+  },
+  "cleanup": {
+    "path": "/var/tmp/vabi-void",
+    "allocated_bytes": 782856192,
+    "live_refs": [],
+    "finished_jobs": [
+      "kernel.done",
+      "focused.done",
+      "E9 replay.done",
+      "E9 control.done"
+    ],
+    "time_utc": "2026-11-04T05:23:04Z"
+  }
+}
