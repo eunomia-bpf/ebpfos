@@ -375,5 +375,33 @@
     "inputs": "/workspaces/uc1-inputs",
     "inputs_allocated_bytes": 11312115712,
     "note": "du traversal during active compilation/terminal retirement; below15GB scratch and20GB inputs; not an atomic filesystem snapshot"
+  },
+  "fork_first_probe_trace": {
+    "trace": "/workspaces/uc1-inputs/codegen/fork-first-host.trace.gz",
+    "reclaimed_allocated_bytes": 417792,
+    "reason": "Retained complete compressed strace; removed its redundant uncompressed copy after verifying all1024 child first syscalls."
+  },
+  "resumed_lowering_terminal_raw_20261104T064442": {
+    "time": "2026-11-04T06:44:42.868947+00:00",
+    "completed_records": 11269,
+    "journal_bytes": 1761439,
+    "files": {
+      "program.o": 509,
+      "source.bc": 509
+    },
+    "allocated_bytes_by_name": {
+      "program.o": 303919104,
+      "source.bc": 257183744
+    },
+    "reclaimed_allocated_bytes": 561102848,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/lowering-raw-retirement-20261104T064442Z.jsonl.gz",
+    "reason": "New terminal source/object copies since the previous retirement; original archives/final lowered IR/logs remain. No open/map users; census re-emits from lowered.bc."
+  },
+  "probe_checkpoint_disk_observation": {
+    "time": "2026-11-04T06:50:26.770014+00:00",
+    "scratch_allocated_bytes": 8132071424,
+    "inputs_allocated_bytes": 11578789888,
+    "note": "du traversal during active compilation; below15GB scratch and20GB inputs; not an atomic snapshot"
   }
 }
