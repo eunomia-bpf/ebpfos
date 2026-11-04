@@ -901,5 +901,23 @@
     "raw_status": "/workspaces/uc1-inputs/codegen/matched-compile-status.json",
     "raw_cache_status": "/workspaces/uc1-inputs/codegen/matched-cache-retirement-status.json",
     "wait": "/workspaces/uc1-inputs/codegen/matched-compile-wait.json"
+  },
+  "priority_memory_yield": {
+    "raw": "/workspaces/uc1-inputs/codegen/matched-compile-memory-yield.json",
+    "durable_retention": {
+      "time": "2026-11-04T17:35:48.427431+00:00",
+      "durable_pending_archive": "/workspaces/uc1-inputs/codegen/pending-source-after-yield.tar.gz",
+      "pending_archive_bytes": 1215959,
+      "retired_diagnostic_scratch_allocated_bytes": 459907072,
+      "scope": "Stopped-job durable records and unfinished IR preserved. Only completed bounded diagnostics retired; stopped compiler scratch and all retained source/ABI records remain."
+    },
+    "state": "operator-stopped; no heavy restart; no durable compiler records deleted",
+    "final_storage": {
+      "time": "2026-11-04T17:43:49.325945+00:00",
+      "inputs": "7118786560\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "stopped_scratch": "3145883648\t/var/tmp/uc1-codegen-matched",
+      "stopped_scratch_returncode": 0
+    }
   }
 }

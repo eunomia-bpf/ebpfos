@@ -156,7 +156,7 @@
   "product_config": "/workspaces/uc1-inputs/codegen/matched-native/kernel.config",
   "same_bpf_inputs": true,
   "abi_controls_separate": true,
-  "status": "matched cached native/source recaptured after original exporter producer mismatch; regenerate common BPF then export both arms; no timing result",
+  "status": "operator-stopped for rung4 terminal A; corrected extractor and normal native-symbol producer prepared; whole relink/export and timing pending",
   "setup": [
     "/bin/busybox cp /hello /tmp/hello",
     "/bin/busybox printf \"Hello world\\n\" > /tmp/hello.expected",
