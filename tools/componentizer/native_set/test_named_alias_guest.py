@@ -32,24 +32,32 @@ def test_named_alias(guest_arguments):
 
     source = here / 'named_alias_fixture.c'
     flags = ['clang-18', '-O0', '-fsigned-char', '-g', '-gdwarf-5']
-    run('native', [*flags, '-DNAMED_ALIAS_EXECUTABLE', '-no-pie', source, '-o', work / 'native'])
+    run('native-ir', [*flags, '-DNAMED_ALIAS_EXECUTABLE', '-emit-llvm', '-c', source, '-o', work / 'native-source.bc'])
+    names = build('whole_kernel/native_linkage_names.cpp', plugin=True)
+    run('native-names', ['opt-18', '-load-pass-plugin=' + str(names), '-passes=wk-native-symbol-names,verify', work / 'native-source.bc', '-o', work / 'native-named.bc'])
+    run('native', [*flags, '-no-pie', work / 'native-named.bc', '-o', work / 'native'])
     run('native-btf', [args.pahole.resolve(), '-j1', '--btf_features=var,global_var', '--btf_encode_detached=' + str(work / 'native.btf'), work / 'native'])
     run('native-image', ['llvm-objcopy-18', '--add-section=.BTF=' + str(work / 'native.btf'), work / 'native', work / 'native-image'])
     views = build('native_set/append_storage_views.cpp')
     run('views', [views, work / 'native-image', work / 'storage.btf'])
     run('image', ['llvm-objcopy-18', '--update-section=.BTF=' + str(work / 'storage.btf'), work / 'native-image', work / 'image'])
     run('source', ['clang-18', '-O1', '-Xclang', '-disable-llvm-passes', '-fsigned-char', '-g', '-gdwarf-5', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', work / 'source.bc'])
-    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step', work / 'source.bc', '-o', work / 'merged.bc'])
+    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_wide', work / 'source.bc', '-o', work / 'merged.bc'])
     merger = build('native_set/test_merged_storage.cpp')
-    run('rename', [merger, work / 'merged.bc', work / 'renamed.bc'])
+    run('rename', [merger, work / 'merged.bc', work / 'renamed.bc', work / 'image'])
     if args.before:
         before = run('before', [args.before.resolve(), work / 'renamed.bc', work / 'image', work / 'before.bc', '--require-bound'], failed=True)
         assert before.returncode == 6 and not (work / 'before.bc').exists()
     binder = build('native_set/typed_kernel_globals.cpp')
     bindings = json.loads(run('bind', [binder, work / 'renamed.bc', work / 'image', work / 'bound.bc', '--require-bound']).stdout)
     assert sum(row['status'] == 'typed kernel symbol' for row in bindings) == 2
+    # Anonymous addresses are recovered on the complete host module. The
+    # execution control below retains only alias_step's original named arrays.
+    bound_ir = run('bound-ir', ['llvm-dis-18', work / 'bound.bc', '-o', '-']).stdout.decode()
+    assert '__compiler_anonymous_' not in bound_ir
+    run('leaf', ['llvm-extract-18', '--func=alias_step', '--recursive', work / 'bound.bc', '-o', work / 'leaf.bc'])
     private_storage = build('native_set/test_array_private_storage.cpp')
-    run('fixture-storage', [private_storage, work / 'source.bc', work / 'bound.bc', work / 'private.bc'])
+    run('fixture-storage', [private_storage, work / 'source.bc', work / 'leaf.bc', work / 'private.bc'])
     run('entry', ['clang-18', '-O2', '-g', '-gdwarf-5', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'named_alias_program.c', '-o', work / 'entry.bc'])
     run('link', ['llvm-link-18', work / 'private.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)

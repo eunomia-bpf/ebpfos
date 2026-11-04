@@ -9,10 +9,12 @@
 using namespace llvm;
 int main(int argc,char **argv)
 {
- if(argc!=3)return 2;
+ if(argc!=3 && argc!=4)return 2;
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module)return 3;
- unsigned found=0;
+ unsigned found=0,anonymousFound=0;
+ ebpfos::native_set::StaticDataIdentities allocations(argc==4?argv[3]:nullptr);
+ ebpfos::native_set::SourceStaticVariables bindings(argc==4?argv[3]:nullptr,allocations);
  for(auto &global:module->globals()) {
   SmallVector<DIGlobalVariableExpression *,4> descriptions;global.getDebugInfo(descriptions);
   bool named=false,anonymous=false;
@@ -20,6 +22,40 @@ int main(int argc,char **argv)
    auto *variable=description->getVariable();
    named|=!variable->getName().empty();
    anonymous|=variable->getName().empty() && variable->getLinkageName().empty();
+  }
+  if(!named && anonymous) {
+   global.setName("__compiler_anonymous_"+std::to_string(anonymousFound++));
+   global.setLinkage(GlobalValue::WeakODRLinkage);
+   if(argc==4) {
+    auto original=bindings.find(global,false);if(!original)return 10;
+    auto *initializer=global.getInitializer();
+    auto *data=dyn_cast<ConstantDataSequential>(initializer);if(!data)return 11;
+    SmallVector<Constant *,16> values;
+    for(unsigned i=0;i<data->getNumElements();++i) {
+     auto *value=data->getElementAsConstant(i);
+     values.push_back(i?value:ConstantExpr::getXor(value,ConstantInt::get(value->getType(),1)));
+    }
+    global.setInitializer(ConstantArray::get(cast<ArrayType>(global.getValueType()),values));
+    if(!isa<ConstantDataSequential>(global.getInitializer()) || bindings.find(global,false))return 12;
+    global.setInitializer(initializer);
+    global.setConstant(false);if(bindings.find(global,false))return 13;global.setConstant(true);
+    auto *duplicate=new GlobalVariable(*module,global.getValueType(),true,
+        GlobalValue::InternalLinkage,initializer,"duplicate_source_location");
+    duplicate->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+    for(auto *description:descriptions)duplicate->addDebugInfo(description);
+    if(bindings.find(global,false))return 14;duplicate->eraseFromParent();
+    // Equal bytes at a different recorded location cannot recover identity.
+    auto *v=descriptions.front()->getVariable();
+    auto *wrong=DIGlobalVariable::getDistinct(context,v->getScope(),v->getName(),v->getLinkageName(),
+        v->getFile(),v->getLine()+1000000,v->getType(),true,true,
+        v->getStaticDataMemberDeclaration(),v->getTemplateParams(),v->getAlignInBits(),v->getAnnotations());
+    global.eraseMetadata(LLVMContext::MD_dbg);
+    global.addDebugInfo(DIGlobalVariableExpression::get(context,wrong,DIExpression::get(context,{})));
+    if(bindings.find(global,false))return 15;
+    global.eraseMetadata(LLVMContext::MD_dbg);for(auto *description:descriptions)global.addDebugInfo(description);
+    if(bindings.find(global,false)!=original)return 16;
+   }
+   continue;
   }
   if(!named||!anonymous)continue;
   using Lookup=ebpfos::native_set::SourceStaticVariables;
@@ -55,7 +91,7 @@ int main(int argc,char **argv)
   global.setLinkage(GlobalValue::WeakODRLinkage);
   global.setName("__compiler_merged_"+std::to_string(found++));
  }
- if(found!=1||verifyModule(*module,&errs()))return 5;
+ if(found!=1 || (argc==4 && anonymousFound!=2) || verifyModule(*module,&errs()))return 5;
  std::error_code ec;raw_fd_ostream out(argv[2],ec);if(ec)return 6;
  WriteBitcodeToFile(*module,out);return 0;
 }
