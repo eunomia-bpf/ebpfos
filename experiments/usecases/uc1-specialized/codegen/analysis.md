@@ -178,6 +178,19 @@ At2026-11-04T06:44:42Z, another509 terminal source copies and509 old backend obj
 
 The next thirty-minute blocking check ended at2026-11-04T06:49:24Z with11312 terminal records of21236 and job1058524 still compiling, without a final manifest. A follow-up observation is retained in frame-setup-checkpoint-20261104T064924Z.json. The concurrent disk traversal reports8132071424 scratch bytes and11578789888 input bytes, below15GB/20GB. This step has completed only the E1 probe adapter and its host correctness check. The two AOT exports, five frame pairs, E1 KVM comparison and E2 remain pending.
 
+The thirty-minute check ending2026-11-04T07:32:45Z observes11699 terminal records and the same full-source job still running. A complete journal check detects two types-stage tool timeouts (rc124/BATCH_TIMEOUT), not compiler rejections or native fallbacks. The retained pre-types inputs are real unmodified Linux bodies. Retrying the exact pass sequence and backend without the tool time limit succeeds for both; the existing lowering runner with the generic fix also compiles both inputs.
+
+| Body | Original types result | Unbounded types / backend | Patched shared lowering runner | Admission |
+| --- | --- | --- | --- | --- |
+| reclaim_clean_pages_from_list | tool timeout124 | 0 / 0 | compiled | not loaded |
+| reclaim_pages | tool timeout124 | 0 / 0 | compiled | not loaded |
+
+The existing runner now supplies timeout=None for every source-lowering command and backend emission, rather than inheriting its180-second tool limit. No compiler pass, source assumption, binary, verifier rule or JIT rule changes. The same two-line orchestration fix is applied to the retained SDK for future resumptions; the already-running process retains its loaded old code. Its original failure records remain intact, and successful final lowered inputs are retained beside them. After the current full attempt ends, use the existing resume_extracted path over the complete inventory to obtain normal backend outcomes and a corrected complete manifest before census/export. Do not manually replace failure rows or omit either body.
+
+Raw commands, failed logs, pre-types inputs, successful lowered inputs and shared-runner logs are retained in types-timeout-recovery-evidence.tar.gz, with retry/check receipts under owned inputs. Closed validation copies reclaimed4644864 bytes;330 newly terminal source/object pairs reclaimed321126400 bytes, totaling325771264 allocated bytes this turn. Failed and unfinished inputs, canonical lowered IR and logs remain. The next source checkpoint retains11990 terminal records (11988 compiled;2 original types failures), not a completed common image.
+
+A read-only controller sample also observes cache budget-lock and filesystem waits. Tracer attachment was denied without attaching to the job. These setup observations do not identify the largest build bottleneck or explain the kernel runtime gap. No new AOT boot, performance gain, verifier admission or specialization result is established; the five frame pairs, E1 and E2 remain pending.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.

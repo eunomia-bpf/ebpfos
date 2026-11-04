@@ -403,5 +403,28 @@
     "scratch_allocated_bytes": 8132071424,
     "inputs_allocated_bytes": 11578789888,
     "note": "du traversal during active compilation; below15GB scratch and20GB inputs; not an atomic snapshot"
+  },
+  "resumed_lowering_terminal_raw_20261104T072531": {
+    "time": "2026-11-04T07:25:31.227570+00:00",
+    "completed_records": 11601,
+    "journal_bytes": 1816379,
+    "files": {
+      "program.o": 330,
+      "source.bc": 330
+    },
+    "allocated_bytes_by_name": {
+      "program.o": 181243904,
+      "source.bc": 139882496
+    },
+    "reclaimed_allocated_bytes": 321126400,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/lowering-raw-retirement-20261104T072531Z.jsonl.gz",
+    "reason": "Additional terminal source/object copies; original archives/final lowered IR/logs/cache and unfinished inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "types_timeout_recovery_checks": {
+    "time": "2026-11-04T07:49:13.989529+00:00",
+    "evidence": "/workspaces/uc1-inputs/codegen/types-timeout-recovery-evidence.tar.gz",
+    "reclaimed_allocated_bytes": 4644864,
+    "scope": "Closed validation outputs only. Original failed logs/refine inputs, canonical successful lowered inputs and retry logs retained. No verifier/KVM result."
   }
 }

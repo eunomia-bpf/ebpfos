@@ -705,7 +705,7 @@ def emit_unit(kind, build, source, output, log, *, defer_outputs=False):
     from runtime.link.pipeline import BackendFailure, emit
     def execute(command):
         return cached_command(kind, command, log, {'unit':source}, {'object':output},
-                              defer_outputs=defer_outputs)
+                              defer_outputs=defer_outputs, timeout=None)
     try:
         return emit(Path(log).parent, source, output, codegen=codegen_binary(build),
                     flags=codegen_flags(), execute=execute)
@@ -720,7 +720,7 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
         rc, text = cached_command('lower/'+stage,
             ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
             '-passes='+passes, current, '-o', output], logdir/(stage+'.gz'),
-            {'unit':current}, {'unit':output}, lowering_environment(build, passes), defer_outputs=True)
+            {'unit':current}, {'unit':output}, lowering_environment(build, passes), defer_outputs=True, timeout=None)
         if rc: return stage, text, None
         if stage_complete is not None: stage_complete(stage, output)
         current = output
