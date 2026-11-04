@@ -180,5 +180,12 @@
     "native1_rule_header": "/workspaces/nums-inputs/build/runtime-prepared-intake/native1-sdk/linux/bpf_kernel_rule.h",
     "guest_memory_mib": 2048,
     "scope": "Prefer frozen prepared objects after original outputs change/disappear; transparent gzip ELF metadata; finite actual verified/trusted load plus native parity and detach on matching Native1 rule ABI. Complete runtime remains held."
+  },
+  "transaction_reprepare_20261104": {
+    "raw": "results/link-runtime-reprepare-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-reprepare",
+    "run": "/workspaces/nums-inputs/build/runtime-reprepare/run.json",
+    "guest_memory_mib": 2048,
+    "scope": "Repeated retained-object staging after producer replacement/retirement; finite mixed-tier Native1 load/publication/parity/detach, not complete runtime."
   }
 }

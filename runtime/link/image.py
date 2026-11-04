@@ -320,9 +320,12 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         destination = out / obj
         if pack_objects:
             pack_object(path, destination)
-        elif destination.is_symlink() and destination.resolve() == path:
+        elif destination.resolve() == path:
             pass
         else:
+            # Re-preparing a transaction replaces its old staged object, even
+            # when the previous producer was retired or its snapshot was local.
+            destination.unlink(missing_ok=True)
             destination.symlink_to(path)
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):

@@ -397,3 +397,24 @@ The finite real-body transaction uses the retained verified syscall stub, retain
 The actual Native1 profile is the same Linux7.1.8+ Clang/LLD18.1.3 November3 kernel as the preceding finite state test, with2048MiB guests. A queued prerequisite initially used the full-job12GiB setting; the owned unstarted waiter was retired and the tiny-object2048MiB case used the repository's existing6GiB small-guest setting. No compiler/guest command had started in that retired waiter. The preliminary host attempts also retain a fixture symbol-name collision and a missing scratch-parent setup error separately; neither is a product failure or passing regression reproduction.
 
 Limits and conclusion: staged runtime artifacts now survive producer retirement and re-emission through the shared manifest and ELF readers. The finite mixed-tier transaction loads the retained programs without native fallback, publishes the bound syscalls, matches native workload results and reports successful synchronous detach. The unbound program is qualified for loading only, and this does not establish independent post-detach table-byte equality, complete Source closure, all inline holders or full Native1 runtime acceptance. The current-header build is compile-qualified, not a new-kernel KVM result. No complete Native composition, whole-image link or guest above8GiB was started; the complete-run and shared-headroom holds remain unchanged. LIVE owns AOT live replacement and MEASURE owns the six numbers.
+
+## Re-preparing retained transaction objects, 2026-11-04
+
+Question: can a retained runtime transaction be prepared again in its existing output directory after replacing or retiring its producer objects?
+
+Setup: the same matching Native1 kernel, retained verified bodies and original Source state-writing syscall from the preceding qualification. The producer inputs are copies of the actual prepared gzip objects; the normal unpacked plan stages them by symlink. Preparing that directory with replacement producer paths raises `FileExistsError` on `object-0.o` before any compiler, verifier or JIT decision. The original failure is retained in `results/link-runtime-reprepare-20261104/{before-error.txt,before-pipeline-bug.json}`. The old producer copies are then removed before the repaired preparation runs.
+
+The existing `runtime/link/image.py` preparation now replaces a stale staged object when its resolved input changes, including a dangling link or previous local snapshot. A selected input already in the output directory is preserved. The existing host case exercises those states; no test node, pipeline, callable wrapper or admission rule is added. The current shared loader with captured Native1 rule UAPI is reused unchanged, and normal verifier-first loading remains in force.
+
+| Check | Result | Evidence under `results/link-runtime-reprepare-20261104/` |
+|---|---|---|
+| Existing preparation with replacement retained paths | Fails before load with existing staging link | `before-error.txt`, `setup.json` |
+| Existing focused host case after repair | Pass,0.7888s outer invocation | `host-status.json`, `host.log` |
+| Retried preparation after old producer retirement | Pass; final manifest/sections resolve replacement objects | `after-staging.json` |
+| Matching Native1 finite KVM transaction | Pass,17.5116s | `focused-kvm-status.json`, `kvm/` |
+| Native workload parity | Pass for file-mask state/file mode, BusyBox, accept error and virtio/console | `kvm/comparison.csv` |
+| Bound syscall publication and synchronous detach | Pass; verified stub and trusted state writer, no native fallback | `transaction-extract.json` |
+
+The initial unstarted wait on the Makefile test lock was withdrawn after identifying that the full rung4 sequence owns it. This is an infrastructure wait, not a guest or compiler failure. The focused2048MiB native/linked check ran separately after the12GiB memory preflight, with24GiB available; it starts no composition, whole-image link or heavy guest. Its actual command and terminal receipt are separate from the withdrawn wait. The priority rung4 job and every foreign input/scratch were untouched.
+
+Limits and conclusion: repeated staging now reaches the same finite mixed-tier runtime transaction instead of failing on an old symlink. The private helper is qualified for loading only; only bound syscalls receive publication/detach credit. Restoration is the synchronous kernel receipt, without an independent post-detach byte snapshot. Complete Native1 runtime, broad Source closure and sibling inline holders remain unqualified. Complete-run and shared-headroom holds remain active, LIVE owns AOT live replacement, and MEASURE owns the six numbers.

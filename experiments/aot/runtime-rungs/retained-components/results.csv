@@ -105,3 +105,6 @@ runtime-loader-current-uapi-build,pass,1.08095782995224,results/link-runtime-pre
 runtime-loader-native1-uapi-build,pass,1.0424801455810666,results/link-runtime-prepared-intake-20261104/loader-native1-uapi-status.json
 runtime-packed-input-old-loader-kvm,failed-before-verifier,15.167962122708559,results/link-runtime-prepared-intake-20261104/kvm-status.json
 runtime-packed-input-matching-loader-kvm,pass,11.426321846432984,results/link-runtime-prepared-intake-20261104/matching-kvm-status.json
+retained-reprepare-before,pipeline_bug_stale_staging_link,,results/link-runtime-reprepare-20261104/before-error.txt
+retained-reprepare-host,pass,0.7888108873739839,results/link-runtime-reprepare-20261104/host-status.json
+retained-reprepare-native1-kvm,pass,17.511560862883925,results/link-runtime-reprepare-20261104/focused-kvm-status.json

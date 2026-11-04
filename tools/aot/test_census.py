@@ -36,6 +36,26 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     entries[0].pop('field_authority')
     prepare_image(entries, retained)
     assert not (retained/authority.name).exists()
+    # Retrying the same plan can select a newly retained compiler object.
+    # Replace stale links (including dangling ones) and preserve local inputs.
+    staged = retained/'object-0.o'
+    replacement = source/'replacement.o'
+    replacement.write_bytes(b'new compiler object')
+    entries[0]['object'] = str(replacement)
+    prepare_image(entries, retained)
+    assert staged.resolve() == replacement
+    replacement.unlink()
+    entries[0]['object'] = str(source/'body.o')
+    prepare_image(entries, retained)
+    assert staged.resolve() == source/'body.o'
+    staged.unlink()
+    staged.write_bytes(b'local snapshot')
+    entries[0]['object'] = str(staged)
+    prepare_image(entries, retained)
+    assert staged.read_bytes() == b'local snapshot' and not staged.is_symlink()
+    entries[0]['object'] = str(source/'body.o')
+    prepare_image(entries, retained)
+    assert staged.resolve() == source/'body.o'
     # A staged snapshot outlives the compiler output it came from. Reuse
     # that exact object when a producer is re-emitted or retired for space.
     from tools.aot.sections import read_entry_program, load_sections
