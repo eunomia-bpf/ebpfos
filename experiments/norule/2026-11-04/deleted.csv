@@ -425,3 +425,6 @@ kernel/ebpfos/buffer_mov.c,_service,if (!insns || !service),16adde0b5c271d84a344
 kernel/ebpfos/buffer_mov.c,_service,if (!entry || index || !exceptions || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
 kernel/ebpfos/buffer_mov.c,_service,if (!capability || !effect || !sha || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
 kernel/ebpfos/buffer_mov.c,_service,if (!offset || (emit && !image) || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
+kernel/ebpfos/buffer_stos.c,stos_proof,if (!insns || !service),e681a7ebe5ff04b7a25debdd772c520495f73f5e
+kernel/ebpfos/buffer_stos.c,stos_requirements,if (!capability || !effect || !sha || !stos_valid(payload)),e681a7ebe5ff04b7a25debdd772c520495f73f5e
+kernel/ebpfos/buffer_stos.c,stos_emit,if (!offset || (emit && !image) || !stos_valid(payload)),e681a7ebe5ff04b7a25debdd772c520495f73f5e
