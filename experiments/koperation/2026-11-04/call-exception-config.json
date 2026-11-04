@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-04",
+  "lane": "KOPS",
+  "test_source": {
+    "main": "3bfdc1bb40ddce843d704f29c06dfe54c882c732",
+    "kernel": "7ff91a2b0f0b50e214f7a72adecfc088e65b51a0"
+  },
+  "kernel_commit": "e8a43f3011cb02c73c4b26a16535bbf26e6177e1",
+  "qualification": {
+    "returncode": 0
+  },
+  "kernel_config": "CONFIG_EBPFOS_KOPERATION=y; CONFIG_BPF_JIT_ALWAYS_ON=y; CONFIG_EBPFOS_VERIFIER_ABLATION unset",
+  "host_controls": 8,
+  "load_controls": 32,
+  "accepted": 13,
+  "rejected": 19,
+  "native_bpf_pairs": 1024,
+  "differences": 0,
+  "native_fault_delivery_tested": false,
+  "non_always_on_interpreter_fallback": "source audited; production test image always enables JIT",
+  "failed_attempts": [
+    "test guest object path corrected before any control load",
+    "shared test map caused RCU ownership EBUSY; rerun each admission with a fresh map"
+  ],
+  "raw": "results/kops-call-exception-20261104",
+  "commands": [
+    "family-command.json",
+    "controls/compile-command.json",
+    "controls/commands.json"
+  ],
+  "source_patches": [
+    {
+      "repo": "kernel",
+      "path": "kernel/bpf/fixups.c"
+    },
+    {
+      "repo": "kernel",
+      "path": "kernel/bpf/verifier.c"
+    },
+    {
+      "repo": "kernel",
+      "path": "arch/x86/net/bpf_jit_comp.c"
+    },
+    {
+      "repo": "kernel",
+      "path": "include/linux/bpf.h"
+    },
+    {
+      "repo": "kernel",
+      "path": "kernel/ebpfos/Makefile"
+    },
+    {
+      "repo": "kernel",
+      "path": "kernel/ebpfos/fault_call.c"
+    },
+    {
+      "repo": "root",
+      "path": "tools/componentizer/plan/asm_protected_call.h"
+    },
+    {
+      "repo": "root",
+      "path": "tools/componentizer/plan/asm_file_batch.h"
+    },
+    {
+      "repo": "root",
+      "path": "tools/componentizer/idioms/koperation_descriptors.h"
+    },
+    {
+      "repo": "root",
+      "path": "experiments/p-inline-asm/protected_call_controls.c"
+    },
+    {
+      "repo": "root",
+      "path": "tools/componentizer/plan/test_asm_direction_extraction.py"
+    }
+  ]
+}

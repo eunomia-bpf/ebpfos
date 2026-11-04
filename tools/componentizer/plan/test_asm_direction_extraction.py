@@ -32,12 +32,20 @@ df_wrapper:
  popq %rbx
  retq
 .size df_wrapper,.-df_wrapper
+.globl protected_leaf
+.type protected_leaf,@function
+protected_leaf:
+ leaq 7(%rcx),%rcx
+ retq
+.size protected_leaf,.-protected_leaf
 ''')
     run('leaf',['clang-18','-target','x86_64-linux-gnu','-O2','-c',out/'leaf.c','-o',out/'leaf.o'])
     run('wrapper',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',out/'wrapper.S','-o',out/'wrapper.o'])
     run('image',['ld.lld-18','-e','df_wrapper','--Map='+str(out/'image.map'),out/'wrapper.o',out/'leaf.o','-o',out/'image.elf'])
     catalog=dict(linker_map=str(out/'image.map'),functions=[dict(function='df_wrapper',size=1,
-        source_candidates=[dict(object=str(out/'wrapper.o'),nonrelocated_bytes_match=True)])])
+        source_candidates=[dict(object=str(out/'wrapper.o'),nonrelocated_bytes_match=True)]),
+        dict(function='protected_leaf',size=1,source_candidates=[dict(
+            object=str(out/'wrapper.o'),nonrelocated_bytes_match=True)])])
     (out/'catalog.json').write_text(json.dumps(catalog));(out/'features.tsv').write_text('7 0\n')
     source='''target triple = "x86_64-pc-linux-gnu"
 declare i64 @hidden_effect(i64)
@@ -110,5 +118,26 @@ fault:
         assert retained==expected,(name,ir)
         assert re.search(r'^define [^\n]*@protected_root\(',ir,re.M),ir
         body_rows.append(dict(control=name,body_retained=retained,expected=expected))
+    # Exercise the real MC producer without any KOperation binding table.
+    (out/'protected-source.ll').write_text('''target triple = "x86_64-pc-linux-gnu"
+define i64 @protected_source(i64 %seed) {
+ %x = call i64 asm sideeffect "1: call protected_leaf\\0A2:\\0A.pushsection __ex_table,\\22a\\22\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 3\\0A.popsection", "={cx},0,~{flags},~{dirflag}"(i64 %seed)
+ ret i64 %x
+}
+''')
+    run('protected-producer',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
+        '-passes=ebpfos-asm-file-batch,verify','-S',out/'protected-source.ll',
+        '-o',out/'protected-lifted.ll'],env)
+    lifted=(out/'protected-lifted.ll').read_text()
+    assert 'ebpfos.asm.protected-call' in lifted,lifted
+    assert '229 | (2 << 16) | (3 << 32)' in lifted,lifted
+    assert 'ebpfos.koperation.bindings' not in lifted,lifted
+    run('generated-extract',[args.units.resolve(),'--input',out/'protected-lifted.ll',
+        '--out',out/'generated-unit','--native-symbols',out/'native-symbols.txt',
+        '--select-function=protected_source'])
+    unit=next((out/'generated-unit').glob('[0-9]*.bc'))
+    ir=run('generated-unit',['llvm-dis-18',unit,'-o','-'])
+    assert re.search(r'^define [^\n]*@protected_leaf\(',ir,re.M),ir
+    body_rows.append(dict(control='generated-without-descriptor',body_retained=True,expected=True))
     (out/'protected-body-rows.json').write_text(json.dumps(body_rows,indent=2)+'\n')
     print('PASS decoded DF summary and protected CALL extraction controls; host only')

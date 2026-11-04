@@ -9,14 +9,14 @@ namespace asm_lifter {
 // Keep the CALL target in the bytecode relocation and its fault continuation
 // in ordinary CFG. The annotation owns neither the callee nor its execution.
 inline bool rebindProtectedCall(CallInst &source,Function &callee,
-    const RegisterResultProjection &projection,unsigned descriptor,
+    const RegisterResultProjection &projection,
     const MachineFeatures *features=nullptr) {
   auto scalar=[](Type *type) {
     return (type->isIntegerTy() && type->getIntegerBitWidth()<=64) ||
         (type->isPointerTy() && !type->getPointerAddressSpace());
   };
   auto *assembly=dyn_cast<InlineAsm>(source.getCalledOperand());
-  if (!descriptor || !assembly || assembly->canThrow() || source.hasOperandBundles() ||
+  if (!assembly || assembly->canThrow() || source.hasOperandBundles() ||
       source.getCallingConv()!=CallingConv::C ||
       !callee.hasFnAttribute("ebpfos.asm.requires-clear-df") ||
       callee.isDeclaration() || callee.isVarArg() ||
@@ -121,28 +121,15 @@ inline bool rebindProtectedCall(CallInst &source,Function &callee,
   }
 
   // One assembly body prevents register setup or spills splitting the
-  // sidecar/annotation/MAY_GOTO/CALL bundle. The i operand is the real callee.
-  uint64_t payload=(uint64_t(descriptor)<<8)|3;
-  unsigned char bytes[]={
-      0xb7,static_cast<unsigned char>(0x30|(payload&15)),
-      static_cast<unsigned char>((payload>>4)&255),static_cast<unsigned char>((payload>>12)&255),
-      static_cast<unsigned char>((payload>>20)&255),static_cast<unsigned char>((payload>>28)&255),
-      static_cast<unsigned char>((payload>>36)&255),static_cast<unsigned char>((payload>>44)&255),
-      0x85,0x40,0,0,static_cast<unsigned char>(descriptor&255),
-      static_cast<unsigned char>((descriptor>>8)&255),static_cast<unsigned char>((descriptor>>16)&255),
-      static_cast<unsigned char>((descriptor>>24)&255)};
-  std::string body;char byte[16];
-  for (unsigned i=0;i<sizeof(bytes);++i) {
-    std::snprintf(byte,sizeof(byte),"%s0x%02x",i%8?",":".byte ",bytes[i]);body+=byte;
-    if (i%8==7) body+='\n';
-  }
+  // exception-branch/CALL bundle. The i operand is the real callee.
+  std::string body;
   unsigned resultCount=callee.getReturnType()->isVoidTy()?0:1;
   unsigned label=resultCount+1+arguments.size();
   // Keep the exception annotation's immediate recovery forward even when
   // LLVM merges or lays out the ordinary fault continuation before this
   // site. The local recovery stub is ordinary verifier-visible JA bytecode;
   // normal CALL return skips it and reaches the callbr default successor.
-  body+=".8byte 229 | (2 << 16)\n";
+  body+=".8byte 229 | (2 << 16) | (3 << 32)\n";
   body+="call $"+std::to_string(resultCount)+"\n";
   body+=".8byte 5 | (1 << 16)\n";
   body+=".8byte 5 | ((((${"+std::to_string(label)+":l} - . - 8) / 8) & 65535) << 16)";
@@ -175,7 +162,7 @@ inline bool rebindProtectedCall(CallInst &source,Function &callee,
   auto *call=builder.CreateCallBr(signature,operation,normal,{fault},operands);
   call->setDebugLoc(source.getDebugLoc());
   call->setMetadata("ebpfos.asm.protected-call",MDNode::get(source.getContext(),{
-      ValueAsMetadata::get(&callee),ConstantAsMetadata::get(builder.getInt32(descriptor))}));
+      ValueAsMetadata::get(&callee),ConstantAsMetadata::get(builder.getInt32(3))}));
   call->setMetadata("ebpfos.asm.preserves-df",MDNode::get(source.getContext(),{}));
   builder.SetInsertPoint(normal);
   Value *success=projection.reconstruct(builder,source,call,originalInputs);

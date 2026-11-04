@@ -93,7 +93,7 @@ from source compilation to native-section replacement.
 | Whole-image evaluation | `tools/eval/whole_image/` | Coordinate compiler/load outcomes, source cohorts, workload comparisons, retained results and publication. |
 | Evaluation baselines | `tools/eval/baselines/` | Native and other baseline workloads used by evaluation. |
 | Guest transport | `tools/kvm_guest/` | Shared guest execution, console transport and owned process cleanup. |
-| Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. The submodule is pinned. |
+| Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. Ordinary CALL exception metadata stays in the core verifier/fixups/x86 JIT; no zero-byte KOperation descriptor. The submodule is pinned. |
 | Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls. |
 | Function behavior fixtures | Other directories in `tests/` | Existing layout, task, pointer, object, file, socket and operation behavior checks. |
 

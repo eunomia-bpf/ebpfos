@@ -710,3 +710,58 @@ were deleted after all owned jobs ended; no other lane's path was removed.
 | `futex_wait` | trusted | native_call_contract: native function futex_setup_timer requires a complete memory contract |
 | `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
 | `folio_mark_accessed` | trusted | field_authority: pointer store: field authority missing for func#0 type=53156 off=0 size=1 |
+
+### Ordinary direct CALL exception metadata (2026-11-04)
+
+The previous `fault_call` descriptor emitted zero bytes and only annotated the
+following ordinary BPF CALL. It was registered for SYSCALL but not the component
+program type, causing the paired E9 `cp_new_stat` registration refusal. CALL
+already has eBPF meaning. This change retires the zero-byte descriptor and puts
+EX_TYPE_UACCESS (3) in the immediate of the existing verifier-visible MAY_GOTO
+immediately before the real pseudo-CALL. The MC source decoder, source exception
+projection, real callee body extraction and trusted native bytes are unchanged.
+There is no function-name case and no new KOperation.
+
+Soundness boundary: the stock verifier analyzes the ordinary CALL's target and
+arguments, plus both MAY_GOTO successors. The recovery state is the state before
+the CALL; x86's exception table covers the CALL instruction itself, not faults
+inside its callee. A fault on this instruction precedes callee execution. The
+existing EX_TYPE_UACCESS handler redirects to the relocated recovery PC without
+claiming a return value, initialized memory or additional pointer authority.
+Normal execution follows the ordinary BPF CALL semantics. Recovery must be
+forward and inside the same function. Entry directly into the CALL, unsupported
+exception data and annotated CFG cycles are rejected. Existing private-frame,
+tail-call and CALL_THUNKS restrictions remain. The no-JIT fallback rejects this
+metadata instead of exposing it to the interpreter.
+
+The JIT emits no machine instruction for the exception branch and emits the
+ordinary single CALL using its existing emitter, plus its existing exception
+entry. It adds no dynamic check, loop counter, helper call or additional stack
+slot. The now-unused descriptor boolean remains in the native `bpf_kop` data
+layout because the unchanged Native49 source cohort accesses this structure;
+there is no descriptor registration or conditional compatibility path.
+
+Validation and replay results follow below. Normal native/BPF execution and
+load-only refusal controls do not constitute an induced native stack fault;
+actual fault delivery is not exercised by these tests.
+
+The registered host extraction test passed 8 controls, including
+MC-derived source assembly generated without a descriptor binding table and
+retention of the actual protected callee definition. The existing KVM family
+passed 1,024 native/BPF paired outputs with zero differences on the candidate
+image; all 32 load-only controls matched their expected result (13 accepted,
+19 rejected), including component admission. Every accepted load reported
+nonzero JIT bytes. The image has BPF_JIT_ALWAYS_ON; the non-always-on interpreter
+fallback branch is source-audited, not exercised by this image.
+
+The first load-only attempt reused one map across two program types; component
+admission saw the previous program's RCU-retained exclusive map ownership and
+returned EBUSY. It was not an exception-CALL refusal. The rerun creates a fresh
+test map for every admission; the missing-pointer-provenance negative then
+reaches its actual scalar-memory rejection. Failed logs remain under
+`results/kops-call-exception-20261104/controls-map-reuse/`.
+
+See `call-exception-controls.csv` and `call-exception-config.json`. The matching
+kernel code is `e8a43f3011cb02c73c4b26a16535bbf26e6177e1`. The complete Native49 sample/target
+replay is recorded separately after publication; these focused controls make
+no whole-cohort verified-count claim.

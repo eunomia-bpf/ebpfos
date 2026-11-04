@@ -89,32 +89,25 @@ static void kfunc(struct program *p,unsigned id)
 {
  instruction(p,BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KFUNC_CALL,0,(int)id);
 }
-static void annotation(struct program *p,unsigned id,unsigned data)
-{
- uint64_t payload=((uint64_t)id<<8)|data;
- instruction(p,BPF_ALU64|BPF_MOV|BPF_K,payload&15,BPF_PSEUDO_KOP_SIDECAR,
-             (payload>>4)&65535,(int)(payload>>20));
- instruction(p,BPF_JMP|BPF_CALL,0,BPF_PSEUDO_KOP_CALL,0,(int)id);
-}
-static void protected_call(struct program *p,unsigned id,unsigned target,
+static void protected_call(struct program *p,unsigned target,
                            unsigned recovery,unsigned data)
 {
- annotation(p,id,data);
  branch(p,BPF_JMP|BPF_JCOND,recovery);
+ p->insns[p->count-1].imm=data;
  call(p,target);
 }
 static void writing_leaf(struct program *p)
 {
  mark(p,LEAF); instruction(p,BPF_ST|BPF_DW|BPF_MEM,1,0,0,42); result_exit(p);
 }
-static void joined_read(struct program *p,unsigned id,int initialize,unsigned data,
+static void joined_read(struct program *p,int initialize,unsigned data,
                         int entry)
 {
  if (initialize) instruction(p,BPF_ST|BPF_DW|BPF_MEM,10,0,-8,1);
  slot(p);
  if (entry) branch(p,BPF_JMP|BPF_JA,entry==1?BUNDLE_MAY:BUNDLE_CALL);
- annotation(p,id,data);
  mark(p,BUNDLE_MAY); branch(p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);
+ p->insns[p->count-1].imm=data;
  mark(p,BUNDLE_CALL); call(p,LEAF);
  branch(p,BPF_JMP|BPF_JA,MAIN_JOIN);
  mark(p,MAIN_RECOVERY); immediate(p,0,0);
@@ -122,7 +115,7 @@ static void joined_read(struct program *p,unsigned id,int initialize,unsigned da
  instruction(p,BPF_JMP|BPF_EXIT,0,0,0,0);
  writing_leaf(p);
 }
-static void joined_pointer_read(struct program *p,unsigned id,int initialize,int map_fd)
+static void joined_pointer_read(struct program *p,int initialize,int map_fd)
 {
  /* Privileged stock loads may turn an uninitialized scalar stack word
   * into SCALAR_VALUE. Require a pointer spill before dereferencing it;
@@ -136,7 +129,7 @@ static void joined_pointer_read(struct program *p,unsigned id,int initialize,int
  instruction(p,0,0,0,0,0); /* LD_IMM64 second word: map-value offset zero. */
  if (initialize) instruction(p,BPF_STX|BPF_DW|BPF_MEM,10,2,-8,0);
  slot(p);
- protected_call(p,id,LEAF,MAIN_RECOVERY,3);
+ protected_call(p,LEAF,MAIN_RECOVERY,3);
  branch(p,BPF_JMP|BPF_JA,MAIN_JOIN);
  mark(p,MAIN_RECOVERY); immediate(p,0,0);
  mark(p,MAIN_JOIN); instruction(p,BPF_LDX|BPF_DW|BPF_MEM,0,10,-8,0);
@@ -177,77 +170,97 @@ static void fragment(const char *log,int admitted)
  }
  putchar('"');
 }
-static unsigned load_control(FILE *logs,const char *name,struct program *p,int expected)
+static unsigned load_control(FILE *logs,const char *name,struct program *p,int expected,int component)
 {
+ /* Component map ownership outlives close(fd) through RCU. Give each load
+  * its own map so sequential program types test verifier state, not reuse.
+  */
+ struct program input=*p; p=&input;
+ int map_fd=-1;
+ for (unsigned i=0;i<p->count;i++) {
+  if (p->insns[i].code!=(BPF_LD|BPF_DW|BPF_IMM) ||
+      p->insns[i].src_reg!=BPF_PSEUDO_MAP_VALUE) continue;
+  if (map_fd<0) map_fd=bpf_map_create(BPF_MAP_TYPE_ARRAY,"call_pointer",
+                                    sizeof(uint32_t),sizeof(uint64_t),1,NULL);
+  if (map_fd<0) { perror("load control map"); return 1; }
+  p->insns[i].imm=map_fd;
+ }
  struct bpf_prog_load_opts options={
-  .sz=sizeof(options),.prog_flags=BPF_F_SLEEPABLE,
+  .sz=sizeof(options),.prog_flags=component?BPF_F_EBPFOS_COMPONENT:BPF_F_SLEEPABLE,
   .log_level=2,.log_size=sizeof(verifier_log),.log_buf=verifier_log};
  finish(p);
  memset(verifier_log,0,sizeof(verifier_log)); errno=0;
- int fd=bpf_prog_load(BPF_PROG_TYPE_SYSCALL,"call_control","GPL",p->insns,p->count,&options);
+ int fd=bpf_prog_load(component?BPF_PROG_TYPE_RAW_TRACEPOINT:BPF_PROG_TYPE_SYSCALL,"call_control","GPL",p->insns,p->count,&options);
  int error=fd<0?errno:0,admitted=fd>=0;
+ struct bpf_prog_info info={0}; uint32_t info_size=sizeof(info);
+ int info_error=admitted?bpf_prog_get_info_by_fd(fd,&info,&info_size):0;
  fprintf(logs,"CONTROL_BEGIN %s admitted=%d errno=%d expected=%d instructions=%u executed=0\n",
          name,admitted,error,expected,p->count);
+ fprintf(logs,"CONTROL_TYPE component=%d jited_bytes=%u info_error=%d\n",component,info.jited_prog_len,info_error);
  fputs(verifier_log,logs); fprintf(logs,"\nCONTROL_END %s\n",name); fflush(logs);
- printf("CONTROL,%s,%s,%d,",name,admitted?"accepted":"rejected",error);
+ printf("CONTROL,%s%s,%s,%d,",component?"component_":"",name,admitted?"accepted":"rejected",error);
  fragment(verifier_log,admitted); putchar('\n'); fflush(stdout);
  if (fd>=0) close(fd);
- return admitted!=expected;
+ if (map_fd>=0) close(map_fd);
+ return admitted!=expected || (admitted && (info_error || !info.jited_prog_len));
 }
 int main(void)
 {
  struct btf *btf=btf__parse("/sys/kernel/btf/vmlinux",NULL);
  long error=libbpf_get_error(btf);
  if (!btf || error) { fprintf(stderr,"vmlinux BTF unavailable: %ld\n",error); return 2; }
- int id=btf__find_by_name_kind(btf,"bpf_ebpfos_kop_fault_call",BTF_KIND_FUNC);
  int save_id=btf__find_by_name_kind(btf,"bpf_local_irq_save",BTF_KIND_FUNC);
  int restore_id=btf__find_by_name_kind(btf,"bpf_local_irq_restore",BTF_KIND_FUNC);
  btf__free(btf);
- if (id<=0) { fprintf(stderr,"direct-CALL descriptor BTF ID missing: %d\n",id); return 2; }
  FILE *logs=fopen("/verifier.log","w"); if (!logs) { perror("/verifier.log"); return 2; }
  int pointer_map_fd=bpf_map_create(BPF_MAP_TYPE_ARRAY,"call_pointer",sizeof(uint32_t),
                                   sizeof(uint64_t),1,NULL);
  if (pointer_map_fd<0) { perror("pointer control map"); fclose(logs); return 2; }
- fprintf(logs,"CALL_BTF_IDS descriptor=%d irq_save=%d irq_restore=%d\n",id,save_id,restore_id);
+ fprintf(logs,"CALL_BTF_IDS irq_save=%d irq_restore=%d\n",save_id,restore_id);
  unsigned failures=0,cases=0;
  struct program p=program();
-#define LOAD(name,expected) do { cases++; failures+=load_control(logs,name,&p,expected); } while (0)
+#define LOAD(name,expected) do { for (int component=0;component<2;component++) { \
+ cases++; failures+=load_control(logs,name,&p,expected,component); } } while (0)
+#define LOAD_SYSCALL(name,expected) do { cases++; \
+ failures+=load_control(logs,name,&p,expected,0); } while (0)
 
- joined_pointer_read(&p,id,1,pointer_map_fd); LOAD("initialized_joined_read",1);
+ joined_pointer_read(&p,1,pointer_map_fd); LOAD("initialized_joined_read",1);
  p=program();
  instruction(&p,BPF_ST|BPF_DW|BPF_MEM,10,0,-8,1); slot(&p);
- protected_call(&p,id,MIDDLE,MAIN_RECOVERY,3);
+ protected_call(&p,MIDDLE,MAIN_RECOVERY,3);
  branch(&p,BPF_JMP|BPF_JA,MAIN_JOIN);
  mark(&p,MAIN_RECOVERY); immediate(&p,0,0);
  mark(&p,MAIN_JOIN); instruction(&p,BPF_LDX|BPF_DW|BPF_MEM,0,10,-8,0);
  instruction(&p,BPF_JMP|BPF_EXIT,0,0,0,0);
- mark(&p,MIDDLE); protected_call(&p,id,LEAF,MID_RECOVERY,3);
+ mark(&p,MIDDLE); protected_call(&p,LEAF,MID_RECOVERY,3);
  branch(&p,BPF_JMP|BPF_JA,MID_JOIN);
  mark(&p,MID_RECOVERY); immediate(&p,0,0);
  mark(&p,MID_JOIN); result_exit(&p); writing_leaf(&p);
  LOAD("nested_annotations",1);
  p=program(); immediate(&p,1,0); call(&p,WRAPPER);
  instruction(&p,BPF_JMP|BPF_EXIT,0,0,0,0);
- mark(&p,WRAPPER); joined_read(&p,id,1,3,0);
+ mark(&p,WRAPPER); joined_read(&p,1,3,0);
  LOAD("nonmain_annotation",1);
- p=program(); joined_pointer_read(&p,id,0,pointer_map_fd); LOAD("fault_skips_stack_initialization",0);
- p=program(); joined_read(&p,id,1,3,1); LOAD("entry_bypasses_annotation_to_may",0);
- p=program(); joined_read(&p,id,1,3,2); LOAD("entry_bypasses_annotation_to_call",0);
- p=program(); slot(&p); protected_call(&p,id,LEAF,LEAF,3); result_exit(&p); writing_leaf(&p);
+ p=program(); joined_pointer_read(&p,0,pointer_map_fd); LOAD("fault_skips_stack_initialization",0);
+ p=program(); joined_read(&p,1,3,1); LOAD("entry_to_exception_branch",1);
+ p=program(); joined_read(&p,1,3,2); LOAD("entry_bypasses_annotation_to_call",0);
+ p=program(); slot(&p); protected_call(&p,LEAF,LEAF,3); result_exit(&p); writing_leaf(&p);
  LOAD("cross_function_recovery",0);
  p=program(); mark(&p,BACKWARD); slot(&p);
- protected_call(&p,id,LEAF,BACKWARD,3); result_exit(&p); writing_leaf(&p);
+ protected_call(&p,LEAF,BACKWARD,3); result_exit(&p); writing_leaf(&p);
  LOAD("backward_recovery",0);
- p=program(); joined_read(&p,id,1,1,0); LOAD("wrong_exception_data",0);
- p=program(); slot(&p); annotation(&p,id,3); call(&p,LEAF); result_exit(&p); writing_leaf(&p);
- LOAD("missing_branch",0);
- p=program(); immediate(&p,1,7); annotation(&p,id,3);
- branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY); immediate(&p,0,0);
+ p=program(); joined_read(&p,1,1,0); LOAD("wrong_exception_data",0);
+ p=program(); slot(&p); call(&p,LEAF); result_exit(&p); writing_leaf(&p);
+ LOAD("ordinary_call_without_annotation",1);
+ p=program(); immediate(&p,1,7);
+ branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY); p.insns[p.count-1].imm=3; immediate(&p,0,0);
  mark(&p,MAIN_RECOVERY); result_exit(&p);
  LOAD("missing_real_call",0);
- p=program(); immediate(&p,1,7); kfunc(&p,id); result_exit(&p);
- LOAD("ordinary_descriptor_kfunc",0);
- p=program(); immediate(&p,1,7); protected_call(&p,id,LEAF,MAIN_RECOVERY,3);
+ p=program(); joined_read(&p,1,3,0);
+ for (unsigned i=0;i<p.count;i++)
+  if (p.insns[i].code==(BPF_JMP|BPF_JCOND)) p.insns[i].dst_reg=1;
+ LOAD("reserved_exception_branch_register",0);
+ p=program(); immediate(&p,1,7); protected_call(&p,LEAF,MAIN_RECOVERY,3);
  branch(&p,BPF_JMP|BPF_JA,MAIN_JOIN);
  mark(&p,MAIN_RECOVERY); immediate(&p,0,0);
  mark(&p,MAIN_JOIN); result_exit(&p); writing_leaf(&p);
@@ -261,8 +274,8 @@ int main(void)
  for (int annotated=0;annotated<2;annotated++) {
   p=program(); instruction(&p,BPF_ST|BPF_DW|BPF_MEM,10,0,-8,1); slot(&p);
   mark(&p,BACKWARD);
-  if (annotated) annotation(&p,id,3);
-  branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY); call(&p,LEAF);
+  branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);
+  p.insns[p.count-1].imm=annotated?3:0; call(&p,LEAF);
   /* A real BPF CALL clobbers R1: rebuild its argument before each repeat. */
   slot(&p); branch(&p,BPF_JMP|BPF_JA,BACKWARD);
   mark(&p,MAIN_RECOVERY); result_exit(&p); writing_leaf(&p);
@@ -273,14 +286,14 @@ int main(void)
  if (save_id>0 && restore_id>0) {
   for (int recover=1;recover>=0;recover--) {
    p=program(); slot(&p); move(&p,6,1); kfunc(&p,save_id); move(&p,1,6);
-   protected_call(&p,id,LEAF,MAIN_RECOVERY,3);
+   protected_call(&p,LEAF,MAIN_RECOVERY,3);
    branch(&p,BPF_JMP|BPF_JA,MAIN_JOIN);
    mark(&p,MAIN_RECOVERY);
    if (recover) { move(&p,1,6); kfunc(&p,restore_id); }
    mark(&p,MAIN_JOIN); result_exit(&p);
    mark(&p,LEAF); kfunc(&p,restore_id); result_exit(&p);
-   if (recover) LOAD("irq_cleanup_on_both_paths",1);
-   else LOAD("fault_skips_callee_irq_cleanup",0);
+   if (recover) LOAD_SYSCALL("irq_cleanup_on_both_paths",1);
+   else LOAD_SYSCALL("fault_skips_callee_irq_cleanup",0);
   }
  } else {
   fprintf(logs,"CONTROL_SKIPPED IRQ cleanup controls: stock kfunc BTF IDs unavailable\n");

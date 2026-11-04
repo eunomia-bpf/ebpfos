@@ -381,8 +381,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
       }
       if (!binding.created) binding.abi.directionFlagClear&=observed.directionFlagClear;
       if (observed.directionFlagClear) binding.clearCallers.insert(call);
-      if (index.singleCalls.count(call) || (index.protectedCalls.count(call) &&
-          koperation_data::descriptorId(module,"fault_call"))) {
+      if (index.singleCalls.count(call) || index.protectedCalls.count(call)) {
         binding.calls.push_back(call);
       }
       else ++binding.unresolved;
@@ -828,8 +827,7 @@ inline Expected<AssemblyBatchResult> liftAssemblyBatch(
           }
           if (index.protectedCalls.count(call)) {
             std::string owner=call->getFunction()->getName().str();
-            if (rebindProtectedCall(*call,*selected,projection,
-                    koperation_data::descriptorId(module,"fault_call"),&features)) {
+            if (rebindProtectedCall(*call,*selected,projection,&features)) {
               ++protectedBindings;++reboundCalls;
               reboundOwners.insert(std::move(owner));
             } else ++binding.unresolved;
