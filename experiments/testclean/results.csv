@@ -265,3 +265,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T070226Z,koperation-layout-neutral-option-host-diagnostic,pass,11.285968069918454,results/test-20261104T070226Z/host-status.json,KOPS972de5dc29
 20261104T070226Z,forward-repaired-fork-first-syscall-native-aot-kvm,pass,51.24673657864332,results/test-20261104T070226Z/receipt-summary.json,KOPSfa178d4ad9/tested-source-identical
 20261104T070535Z,current-protocol-on-koperation-enabled-e9-kvm,pass,86.07021483872086,results/test-20261104T070535Z/receipt-summary.json,KOPS972de5dc29/declared-e8dbdd6d-image
+20261104T073244Z,rung4-corrected-source-host-stage-terminal,pass,18024.095457845367,results/test-20261104T073244Z/source-terminal.json,IMAGE-Source0/no-A-B-credit
