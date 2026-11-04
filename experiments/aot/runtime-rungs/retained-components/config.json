@@ -236,5 +236,20 @@
     "mechanism": "entry_link",
     "keep_native": false,
     "scope": "Separate retained matching SECTION native/IR capture; selected callable component only, trusted load succeeds, publication EPROTOTYPE; no full holder closure or actual Source invocation/restoration acceptance."
+  },
+  "native1_ftrace_global_probe_20261104": {
+    "raw": "results/link-native1-ftrace-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "source_tree": "/workspaces/nums-inputs/build/runtime-source-ftrace",
+    "native_config": "/workspaces/nums-inputs/build/runtime-native-ftrace/kernel.config",
+    "source_modules": "/workspaces/nums-inputs/build/runtime-native-ftrace/source-modules.json",
+    "finite_compile": "/workspaces/nums-inputs/build/runtime-native-ftrace/finite-compiled/compilation.json",
+    "finite_composition": "/workspaces/nums-inputs/build/runtime-native-ftrace/finite-compose.json",
+    "global_function_check": "results/link-native1-ftrace-20261104/sequence-kvm-config.json",
+    "state_recipe": "/workspaces/nums-inputs/build/runtime-native-ftrace/state-run.json",
+    "guest_memory_mib": 2048,
+    "keep_native": false,
+    "kernel_build_repair": "3ed558e8ec7111f78560099c6a0def8c252660da",
+    "scope": "Native1-derived minimal ftrace cohort, matching native/Source inputs. Native boot and observer work; trivial libbpf BPF probe fails -524 with extable mismatch before Source load/publication. No complete runtime acceptance or measurement; deleted decoder discrimination not restored."
   }
 }

@@ -131,3 +131,9 @@ finite-ftrace-block-input-setup,fail,55.70139260124415,results/link-runtime-ftra
 finite-ftrace-global-publication,fail,25.583970547653735,results/link-runtime-ftrace-20261104/initramfs-kvm-status.json
 finite-ftrace-intake-replay,identical object,,results/link-runtime-ftrace-20261104/intake-replay-status.json
 finite-ftrace-observer-sdk,missing original source; no compilation,,results/link-runtime-ftrace-20261104/observer-build-status.json
+native1-ftrace-native-capture,pass,960.1675730673596,results/link-native1-ftrace-20261104/native-prepare-status.json
+native1-ftrace-orphan-code-range-host,pass,0.8252922864630818,results/link-native1-ftrace-20261104/code-range-host-status.json
+native1-ftrace-observer-module,pass,8.684965930879116,results/link-native1-ftrace-20261104/observer-status.json
+native1-ftrace-selected-source,pass,14.283257876522839,results/link-native1-ftrace-20261104/finite-source-status.json
+native1-ftrace-retained-composition,pass,11.993061857298017,results/link-native1-ftrace-20261104/finite-compose-status.json
+native1-ftrace-global-source-check,fail,13.630687317810953,results/link-native1-ftrace-20261104/sequence-kvm-status.json
