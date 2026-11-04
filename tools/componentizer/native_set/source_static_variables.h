@@ -249,12 +249,13 @@ private:
   // complete table's values only after those coordinates establish identity.
   std::optional<llvm::object::SectionedAddress> initializerReference(llvm::GlobalVariable &target) {
     using namespace llvm;
+    using namespace llvm::ELF;
     if(anonymousOrigins(target,true).empty())return {};
     auto image=object::ObjectFile::createObjectFile(path);
     if(!image){consumeError(image.takeError());return {};}
     auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
     auto &layout=target.getParent()->getDataLayout();auto pointerBytes=layout.getPointerSize();
-    if(!elf || elf->getEType()!=ELF::ET_EXEC || pointerBytes!=elf->getBytesInAddress() ||
+    if(!elf || elf->getEType()!=ET_EXEC || pointerBytes!=elf->getBytesInAddress() ||
         layout.isLittleEndian()!=elf->isLittleEndian())return {};
     std::set<object::SectionedAddress> references;
     for(auto &root:target.getParent()->globals()) {

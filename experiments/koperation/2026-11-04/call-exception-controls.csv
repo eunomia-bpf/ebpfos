@@ -40,3 +40,4 @@ load_only,annotated_forward_may_cycle,component,rejected,rejected,22,0,0,,result
 load_only,irq_cleanup_on_both_paths,syscall,accepted,accepted,0,79,0,,results/kops-call-exception-20261104/controls/bpf-verifier.log
 load_only,fault_skips_callee_irq_cleanup,syscall,rejected,rejected,22,0,0,,results/kops-call-exception-20261104/controls/bpf-verifier.log
 native_bpf,protected_calls,syscall,matched,matched,0,,1024,0,results/kops-call-exception-20261104/family/summary.json
+compile,current_btf_metadata_helpers,,pass,pass,0,,0,,results/kops-call-exception-20261104/e9/metadata-refresh.log

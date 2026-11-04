@@ -765,3 +765,12 @@ See `call-exception-controls.csv` and `call-exception-config.json`. The matching
 kernel code is `e8a43f3011cb02c73c4b26a16535bbf26e6177e1`. The complete Native49 sample/target
 replay is recorded separately after publication; these focused controls make
 no whole-cohort verified-count claim.
+
+The current-main BTF refresh exposed a compile-only integration defect in
+`SourceStaticVariables::initializerReference`: libdw's C ELF header defines
+`ET_EXEC`, expanding the qualified `ELF::ET_EXEC` spelling into `ELF::2`.
+Importing the ELF namespace locally and using `ET_EXEC` preserves the exact
+executable-image comparison in both include orders. Both current metadata
+helpers then compiled successfully and the ordinary image relink began. This
+repair changes no allocation identity or binding permission. The failed
+compile log is retained as `e9/metadata-compile-macro-collision.log`.
