@@ -42,8 +42,6 @@ def test_record_result_calls(guest_arguments):
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     entries = work / 'entries'
     entries.write_text('compiled_ro_first\ncompiled_ro_second\ncompiled_ro_only\ncompiled_ro_both\ncompiled_ro_wide\ncompiled_ro_array\n')
-    entry_abi = build('component_link/entry_abi.cpp')
-    run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o', entries, work / 'entry-abi.json'])
     run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
                    here / 'record_result_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     module = work / 'module'

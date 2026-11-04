@@ -40,9 +40,6 @@ def test_stack(guest_arguments):
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
     entries = work / 'entries'
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\n')
-    entry_abi = build('component_link/entry_abi.cpp')
-    run('entry-abi', [entry_abi, work / 'source.bc', work / 'program.o',
-                      entries, work / 'entry-abi.json'])
     run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
                    here / 'stack_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     module = work / 'module'

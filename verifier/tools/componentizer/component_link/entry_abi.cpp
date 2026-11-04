@@ -2,14 +2,14 @@
 // Audit the native register ABI of a linked library without changing it.
 // An erased scalar formal can receive a pointer-sized word without a cast,
 // memory capability or executable adapter. Packet arguments remain distinct.
-#include "../btf/btf_object_layout.h"
-#include "../native_set/native_value_abi.h"
-#include "../idioms/percpu_symbol_types.h"
-#include "opaque_address.h"
-#include "native_pointer_transport.h"
-#include "../idioms/native_used_fields.h"
-#include "native_scalar_record_registers.h"
-#include "native_register_prefix.h"
+#include "../../../../tools/componentizer/btf/btf_object_layout.h"
+#include "../../../../tools/componentizer/native_set/native_value_abi.h"
+#include "../../../../tools/componentizer/idioms/percpu_symbol_types.h"
+#include "../../../../tools/componentizer/component_link/opaque_address.h"
+#include "../../../../tools/componentizer/component_link/native_pointer_transport.h"
+#include "../../../../tools/componentizer/idioms/native_used_fields.h"
+#include "../../../../tools/componentizer/component_link/native_scalar_record_registers.h"
+#include "../../../../tools/componentizer/component_link/native_register_prefix.h"
 #include <llvm/IR/IntrinsicInst.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IRReader/IRReader.h>
