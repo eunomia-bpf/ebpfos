@@ -7,7 +7,7 @@ AI-generated working material; must not be submitted or pasted into the submissi
 - `notes/`: preserved historical AI manuscript/abstract, archived build recipe and visibly labeled PDF; prohibited for submission or copy/paste.
 - `outline.md`: section/point notes, opening-page checklist, evaluation questions and limitations.
 - `claims.csv`: candidate claim → exact committed evidence → status → limit; one candidate ledger, no acceptance inferred from status.
-- `figures/`: generated CSV/TeX/PDF/SVG/PNG displays; all committed numerical inputs pinned in `generate.py`; no archive launched by build.
+- `figures/`: generated CSV/TeX/PDF/SVG/PNG displays; all committed numerical inputs pinned in `generate.py`; no experiments launched by build.
 - `related-work-facts.md`: checked primary-paper facts and explicit reading/access gaps.
 - `agent-use.md`: coding-agent disclosure facts, missing provenance and identity-bearing material.
 - `analysis.md`, `checks.csv`: this author-support task's validation and limits; not paper text.

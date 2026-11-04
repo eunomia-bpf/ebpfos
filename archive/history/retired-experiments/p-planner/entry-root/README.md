@@ -1,4 +1,4 @@
-# Retired entry-root archive
+# Retired entry-root experiments
 
 The map-root and timer-root launchers are removed with their native entry,
 import-binding and arena adapters. Their reports are

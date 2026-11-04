@@ -154,7 +154,7 @@ source-era lessons above; four later publications are read only for indexing:
 [per-message printk limit](../lessons/printk-record-limit-truncates-case-fields.md),
 [concurrent raw removal](../lessons/concurrent-raw-removal-during-inventory.md) and
 [static-pointer work/state trade-off](../lessons/px2-static-pointer-dispatch-work-and-states-diverge.md).
-Their later archive and short structures are not promoted into this fixed
+Their later experiments and short structures are not promoted into this fixed
 source review. BZHI's former BEXTR appendix now links the distinct owner file;
 no separate start/length trap is lost. Concurrent lines and dirty files remain
 preserved. The index generator remains absent.

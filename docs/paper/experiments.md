@@ -11,7 +11,7 @@ Whole-image coverage, the verified share and AOT cost support these stories. The
 
 The pass criteria below are the coordinator's, not the operator's. A result that misses one is still reported.
 
-## Why the earlier archive did not answer the stories
+## Why the earlier experiments did not answer the stories
 
 - Fixing one scalar argument in one function removes little work (UC1), so it could not beat stock.
 - Constant-returning getters are safe but useless (UC2).

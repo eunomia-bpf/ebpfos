@@ -1,7 +1,7 @@
 # PID lookup measurement, 2026-10-13
 
 WK `20261013T140427Z` records a compiled, rejected `trace_pid_list_is_set` on
-841 overlapping BusyBox paths. The existing leading/next-layer archive
+841 overlapping BusyBox paths. The existing leading/next-layer experiments
 are reused; 588 prototype READMEs were checked before choosing this distinct
 lookup. Its question is preserving index calculation and tentative Boolean
 results across the two source sequence retries.

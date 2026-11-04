@@ -263,7 +263,7 @@ the prepared image before extracting function units. Ordinary production
 lowering records it without that flag. Both routes preserve the actual call
 and leave prototype checks to the verifier; neither generates a native
 interface module. These source metadata records do not establish final tiers,
-whole-load success or entry binding. Historical archive retain their
+whole-load success or entry binding. Historical experiments retain their
 original compiler recipes separately.
 
 `--verifier-scope D` records the existing CPU/context assumptions after all
@@ -277,7 +277,7 @@ metadata remains null. `verifier_tier` lists the recorded assumptions and
 `verifier_tier_complete` remains false while the full compiler scope is
 unrecorded; neither an empty list nor a successful root load is promoted to a
 fully proven function. [All compiled functions and frozen/current source-list
-checks](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).
+checks](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).
 
 `--verifier-scope A` applies the measured kernel-typed pointer argument rule
 to the prepared image before per-function lowering. It uses the shared C++

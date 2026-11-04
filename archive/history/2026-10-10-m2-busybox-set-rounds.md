@@ -66,7 +66,7 @@ V's native and BPF executions use separate four-vCPU KVM guests, Linux
 `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`.
 Recorded stock verifier source SHA is
 `54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1`;
-libbpf archive SHA is
+libbpf experiments SHA is
 `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
 This review repeats canonical admission and reviews the recorded execution
 guests; it does not claim a fresh pair of execution guests.
@@ -3231,7 +3231,7 @@ Final object SHA256:
 
 Raw: `results/m2-inline-source-round-20261007.tar.gz`. Selected IR and exact
 objects are retained there for the replay cited by this commit; no kernel image
-or whole linked IR is copied into results. The archive retains original U logs,
+or whole linked IR is copied into results. The experiments retains original U logs,
 map-backed rejection, byte comparisons, C++ graphs/scopes, numeric review,
 canonical guest output and report inputs. [U's pilot](../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md)
 retains its original controls and caller limits.
@@ -3540,7 +3540,7 @@ Raw: `results/m2-key-erasure-round-20261007.tar.gz`: selected cited IR/objects,
 actual fresh guest logs, producer records, frozen C++ sources, replay commands,
 state reviews, failure controls and graph/report inputs. Whole linked IR and
 images stay outside results. The adjacent receipt records every payload's
-hash-checked archive readback before removing this lane's expanded output.
+hash-checked experiments readback before removing this lane's expanded output.
 Forty-nine relevant host report controls pass; they are not KVM admissions.
 Removed product Python generators remain **0/82 present**, with none restored
 or invoked.
@@ -3881,7 +3881,7 @@ Complete subsystem, switching and two-view KVM tests remain **0**.
 Raw: `results/m2-masked-blake-round-20261007.tar.gz`, including actual guest
 logs, exact objects, cited selected IR, frozen C++ producers, command arrays,
 numerical reviews, failures and census/report inputs. No image or whole
-linked IR is copied into results. The adjacent archive receipt records every
+linked IR is copied into results. The adjacent experiments receipt records every
 payload's checked readback before deleting this lane's expanded round.
 Readback verified349 files/1,288,986,776 payload bytes; archive155,169,676
 bytes, SHA256 `84387e52140a6f9269169c4b1cd58313ed86a0d2a19423b1b24885b26f16c094`.
@@ -4286,7 +4286,7 @@ The image is Linux 7.1.8 `#10`, hash
 `b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3`,
 LLVM18.1.3, stock verifier source SHA
 `54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1`.
-libbpf archive SHA is
+libbpf experiments SHA is
 `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
 
 <a id="module-store-review-independent-execution-review"></a>
@@ -4916,7 +4916,7 @@ for replay; no kernel image or whole linked IR is copied into results.
 Every archived payload is hash-checked on readback before removing the
 expanded directory. The adjacent `.archive.json` records the receipt.
 Readback verified **277 payload files / 1,443,335,443 bytes**; compressed
-archive 223,493,363 bytes, SHA256
+experiments 223,493,363 bytes, SHA256
 `fe5cedc04b72329e1261f024307aa1bf94e165501cb25efa00796c52a3a8003a`.
 Only this lane's expanded round was removed; other lanes' raw results remain.
 
@@ -5193,7 +5193,7 @@ removed generator invocation or provider object rewrite was introduced.
 
 The 4a73 current-L1 refresh and both KVM reloads find **0/82** removed
 paths present (`results/m2-repin-4a73-20261005/{python,python-final}/`).
-refresh-pin.py orchestrates committed git archive snapshots, upstream
+refresh-pin.py orchestrates committed git experiments snapshots, upstream
 Kbuild/LLD and artifact copies; its symbol comparison reads native nm output,
 not source or IR. Code production and BTF parsing remain C++/C. The new
 runtime/build_native_cohort.py was inspected read-only: it copies whole native
@@ -5439,9 +5439,9 @@ is the saved canonical `b068d04e…`. They are not interchangeable execution bed
 | --- | --- |
 | U loaded object | `7cf6c5d78df2f82a72bdc8731ee72a56d5ac26315fa743a0037eec97b45f8437` |
 | V loaded object | `0213bf8b6ae6e41303fff06a289fdcaa93f5cf5c799abfc83e7864df89161092` |
-| U producer archive | `9e313fbafa857c996f365f2d2f5ed95f0474ba9ff97a9a6f317611fc369dd3f0` |
-| V producer archive | `b0cede58f54ff93d956d8d4e1ba33d4cfc16256ef3879cb75a1274e926d2e4be` |
-| V returned-access control archive | `56ef5c6b82530354fa76f6b36949f1f382ab7102fd67135acb1e385317ef6bb6` |
+| U producer experiments | `9e313fbafa857c996f365f2d2f5ed95f0474ba9ff97a9a6f317611fc369dd3f0` |
+| V producer experiments | `b0cede58f54ff93d956d8d4e1ba33d4cfc16256ef3879cb75a1274e926d2e4be` |
+| V returned-access control experiments | `56ef5c6b82530354fa76f6b36949f1f382ab7102fd67135acb1e385317ef6bb6` |
 
 Raw: `results/m2-range-dynptr-round-20261007.tar.gz`, including exact loaded
 objects, KVM/verifier logs, source replays, paired logs, state review, unchanged
@@ -5542,7 +5542,7 @@ M2 raw: `results/m2-rcu-stage-review-20261007.tar.gz`, containing the producer's
 actual commands/return codes/failures, original selected source/native
 projection, replay commands/projection comparison and refreshed census.
 Selected projection IR is cited here; large original IR/images stay canonical.
-Own archive payloads are individually read back and hash-compared before
+Own experiments payloads are individually read back and hash-compared before
 expanded output removal. Removed Python generators: **0/82**.
 
 <a id="refcount-inc-review"></a>
@@ -5691,7 +5691,7 @@ This projection does not establish a fresh matching-image build.
 Raw **results/m2-repin-2d3e88d-20261006.tar.gz**:86 files/12,032,107 bytes,
 compared and fully read back. It retains the initial SameFileError diagnosis;
 measure-pin now skips copying an already-retained library onto itself.
-Reload copies unchanged ELF bytes from the completed archive directly into
+Reload copies unchanged ELF bytes from the completed experiments directly into
 guest staging;no second expanded archive. No generator or ELF repair.
 Python restoration0/82;arena compat isolates,not verifies.
 
@@ -5706,7 +5706,7 @@ Own incomplete .build/m2-current-round and .build/m2-current-compiler scratch
 were removed. Active Kbuild output and persistent canonical inputs remain.
 No fresh current-pin admission or composed result is inferred.
 
-The archive also retains the unchanged839-object four-vCPU/3GiB reload:
+The experiments also retains the unchanged839-object four-vCPU/3GiB reload:
 25 admitted/107 BTF/707 verifier failures,missing fault0;zero first-outcome
 changes versus the same-image queued control. It is a diagnostic,not a
 matching current-cohort composition. All839 parsed,QEMU0,F_GUEST_END,
@@ -5891,7 +5891,7 @@ Cold exact objects/entry-role JSONs/frozen C++/cohort under
 .build/m2-unified-8e9a/. The single active M2 Kbuild tree remains
 .build/m2-canonical-de109/build,aliased by .build/m2-current-round/native.
 Completed units/objects/function scratch retired after readback;unused cut
-IR archive retired too,exact object archive retained;
+IR experiments retired too,exact object experiments retained;
 images and source IR stay on PVC. Later landings are outside frozen8e9.
 Python only orchestrates/reports;the scheduler preserves the cohort before
 compiler preparation. Arena compat isolates,not verifies.
@@ -6091,7 +6091,7 @@ old numeric KOperation BTF IDs are not portable across native images.
 <a id="repin-full-stock-control-and-current-cohort-projection"></a>
 ## Full stock control and current-cohort projection
 
-R's latest764 object archive is no longer available. This round explicitly
+R's latest764 object experiments is no longer available. This round explicitly
 uses the retained M2 **763 final real-entry objects**,C++d3d7c33a/source990/
 kernel636e. All763 cases complete in one four-vCPU/2GiB stock-verifier KVM:
 **22 admitted /24 BTF-resolution /717 verifier-load**,QEMU0,F_GUEST_END,
@@ -6229,7 +6229,7 @@ remain on PVC,large code/image data are absent from raw results.
 Raw `results/m2-repin-a402-20261006.tar.gz` contains native build/LTO/map logs,
 trace/cohort,features,producer inputs and stock/composed guest logs,paired
 outcomes,initial and bounded reloads,tests and asset verification. Its recovered
-Oct5 inputs are documented in continuation.json;partial Oct5 archive remains.
+Oct5 inputs are documented in continuation.json;partial Oct5 experiments remains.
 Next:matching1,017 rebuild through current C++ pipeline and all-admissions
 composed KVM under the shared locks. Checkpoint/projection is not running.
 
@@ -6400,7 +6400,7 @@ Minimal canonical image has no generated native-import authority table.
 ## Unchanged-object baseline and canonical projection
 
 All761 final eb543980 real-entry objects on source1,009 were recovered from
-R's validated compiled-binary archive and reloaded in four-vCPU/3GiB KVM:
+R's validated compiled-binary experiments and reloaded in four-vCPU/3GiB KVM:
 **18 admitted /three BTF-resolution /740 verifier-load**,QEMU0,all761 cases
 and guest end complete. Same admission names and every per-root outcome as
 preceding array image;compiled/admitted0/0,resolve3→3/load740→740.
@@ -6445,7 +6445,7 @@ I round was791/19/16 on exactly the same cohort and byte-identical native
 image:compiled/admitted/clean movement0/+2/+2. Machine.cpp,asm_lifter.h,
 btf_types.cpp and loops.cpp differ;no individual pass gets isolated credit.
 
-M2 froze every final R object from the completed binary archive and reloaded
+M2 froze every final R object from the completed binary experiments and reloaded
 all791 on the current636e canonical image in four-vCPU/3GiB KVM:21 admitted,
 three BTF-resolution,767 verifier-load,all cases complete,QEMU0. Missing fault
 failures0;VARs __end_rodata/__per_cpu_start,FUNC pcpu_block_refresh_hint remain.
@@ -6460,7 +6460,7 @@ Full names/outcomes retained. No fresh matching-source result inferred.
 
 freeze-unified-round.py handles the observed race in which R retired its live
 result directory during M2's copy. It reads completed report archives and
-copies only final binary objects,streaming each object archive once. No deleted
+copies only final binary objects,streaming each object experiments once. No deleted
 generator or source/IR parser. Actual791-object KVM reload validates this path.
 Raw results/m2-r-array-control-20261005.tar.gz and
 results/m2-i-array-control-20261005.tar.gz retain the independent reports,
@@ -6857,7 +6857,7 @@ tracing-import authority table is embedded in this minimal pin; composition
 supplies its instrumented variant. No authority or verification is weakened.
 
 Previous994/107,116 cohort is archived separately at
-cohorts/994-20261005-6dffecb30-5f847271/. The archive publisher now keys by
+cohorts/994-20261005-6dffecb30-5f847271/. The experiments publisher now keys by
 cohort name, preventing the observed same-count/same-kernel collision with
 the older994/106,494 cohort in cohorts/994-6dffecb30/. Regression and actual
 publication preserve both. All fresh runners should select canonical.json;
@@ -6903,7 +6903,7 @@ redecoded by M2 last round; original results/r-unified-c775-20261005.tar.gz.
 Later compiler840a1be8 caller-observation changes are excluded from e89 objects.
 
 This round's paired stock control changes compiled/admitted **+0/+0**;
-composed delta unmeasured. The archive repair itself changes all counts
+composed delta unmeasured. The experiments repair itself changes all counts
 **+0/+0/+0**, protects distinct measured inputs, and passes53 host reporting
 regressions (fixtures are not execution evidence). Removed Python paths0/82,
 none restored/copied/called. No shared kernel/gitlink edits by M2.
@@ -7140,7 +7140,7 @@ both reports. All49 reporter regressions pass; restored generators0/82,
 none restored/copied/called. Only one active M2 kernel variant was retained
 before building; earlier completed results were already compressed. Successful
 guest copies and extracted current object duplicates are retired; R's compressed
-object archive remains. Raw results/m2-repin-c775-20261005.tar.gz; no large
+object experiments remains. Raw results/m2-repin-c775-20261005.tar.gz; no large
 image or IR is placed under results. No shared kernel edits/gitlink staged.
 
 The new measure-pin.py orchestrates existing KVM/C++/C/libbpf tools: trace,
@@ -8045,7 +8045,7 @@ handover closures are still missing. No all-eBPF boot is established.
 | Source extraction | `83726a406806123d92a1d19e738e33b2788525794b650393cdffa6e8a8a555af` |
 | Default loaded object | `99bd540663392658be83b06b09640cb3c20b913fc9faea1196036ca5c0b22b96` |
 | No-LSR loaded object | `e2e8373020c0870de82c171eef08babaeaca721c6a45bb0d55957c5ec581d621` |
-| Producer archive | `061f9e575e1e281b2ca4b5b1c96d8012fa34da31488b9592d570b45ebf57108c` |
+| Producer experiments | `061f9e575e1e281b2ca4b5b1c96d8012fa34da31488b9592d570b45ebf57108c` |
 
 Source and image: `/workspaces/canonical/20261006-2d3e88d9f/`, Linux
 `2d3e88d9fb7725029ffa85e56a6374b204d77a57`, Clang/LLVM18.1.3; unchanged
@@ -8067,7 +8067,7 @@ hash-checked before removing expanded own results. Removed Python: 0/82.
 
 These are **measured Linux source operations related to switching duties**, not a selected runtime implementation, complete prerequisite set or native-call API. The future runtime and every callee must themselves be compiled and admitted. Existing scoped leaf admissions do not admit these untested callers. No execution, admission, code patch, effect reversal or component switch is added.
 
-Inputs are the original saved canonical LLVM call/idiom census and the current same-program closure ledger. The milestone archive supplies incomplete candidate envelopes with known MC dependencies. Each row follows all known direct source edges, including unavailable endpoints. Indirect functions and assembly functions are counted separately; these obligations overlap. Callback target expansion is not included in this direct closure count. Unknown targets can make the actual closure larger. No exact complete size is assigned to an open row.
+Inputs are the original saved canonical LLVM call/idiom census and the current same-program closure ledger. The milestone experiments supplies incomplete candidate envelopes with known MC dependencies. Each row follows all known direct source edges, including unavailable endpoints. Indirect functions and assembly functions are counted separately; these obligations overlap. Callback target expansion is not included in this direct closure count. Unknown targets can make the actual closure larger. No exact complete size is assigned to an open row.
 
 <a id="switching-closures-source-operation-counts"></a>
 ## Source operation counts
@@ -8257,7 +8257,7 @@ M2: `results/m2-user-memory-stage-review-20261007.tar.gz` retains original
 and diagnostic selected IR, source/intrinsic replay commands, structural
 inventories, retry snapshots, raw failures and regenerated census. Selected
 projection IR is cited here; large original IR/images stay canonical.
-Every archive payload is read back and hash-compared before removing M2's
+Every experiments payload is read back and hash-compared before removing M2's
 expanded output. [Attempt ledger](../../experiments/m2-busybox-set/closure-compilation-attempts.json) retains
 historical versus retry selections without counting roots twice as load
 failures. Removed product-path Python generators: **0/82**.
@@ -8731,7 +8731,7 @@ python3 experiments/m2-busybox-set/wait_callers.py \
   --out results/m2-wait-callers-20261007
 ```
 
-Raw: `results/m2-wait-callers-20261007.tar.gz`, including all local values, witness paths, selected names and analysis logs. Every archive payload is read back and hash-checked before expanded own output is removed. Python only orchestrates LLVM and reads JSON; no source/IR text parsing or product generation.
+Raw: `results/m2-wait-callers-20261007.tar.gz`, including all local values, witness paths, selected names and analysis logs. Every experiments payload is read back and hash-checked before expanded own output is removed. Python only orchestrates LLVM and reads JSON; no source/IR text parsing or product generation.
 
 <a id="wait-continuations"></a>
 
@@ -8823,7 +8823,7 @@ python3 experiments/m2-busybox-set/wait_liveness.py \
   --milestone-archive results/m2-bitmap-write-round-20261007.tar.gz
 ```
 
-Raw: `results/m2-wait-liveness-20261007.tar.gz`, including all site/value records, source/fixture snapshots, tests, failed attempt and successful census logs. The archive is read back byte-for-byte before expanded results are removed. Removed product Python generators: 0/82 reappeared.
+Raw: `results/m2-wait-liveness-20261007.tar.gz`, including all site/value records, source/fixture snapshots, tests, failed attempt and successful census logs. The experiments is read back byte-for-byte before expanded results are removed. Removed product Python generators: 0/82 reappeared.
 
 <a id="wait-effects"></a>
 
@@ -10028,7 +10028,7 @@ and 4096-byte ×16 root maps; caller-context and IRQ-pair lowering remain off.
 The control root plugin is the previous measured `root-complete.so`;
 the candidate is `.build/s-busybox-pointer-fields/root-select.so`, built
 from the saved `root-candidate.cpp`. Other lanes' concurrent root-array
-archive are excluded from this pair.
+experiments are excluded from this pair.
 
 The previous complete set was **222/68**. This pair loses the BPF object
 for `get_fs_type` in both arms (`backend_select`), preserving all previous
@@ -11590,7 +11590,7 @@ remains obligations only; P10/VIEWS/model extensions are deferred under the
 
 | Lane | Agent | Work | Current result / next |
 | --- | --- | --- | --- |
-| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: covered aged raw first, newly aged next, extraction holds last. Queue checked 2026-10-10 13:58 UTC | [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md): 2,866 admitted / 2,659 closure-complete of 20,965; ten named admission gains, no losses, nine closure gains, no per-rule attribution. [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 72 admitted / 58 closure-complete of 1,923 image members. [Reader repair/evidence](../lessons/frozen-core-membership-outlived-prepared-graph.md): current prepared dependency membership replaces the stale subset; frozen image membership stays fixed. [Data index](data/INDEX.md): SC indexed-field archive, audit and publication raw retired after all pages were pushed; the unresolved overrun control remains in the [analysis](data/sc-indexed-field-effects-20261009.tar.gz.md). MC and unlocked-bit records were already retired. Following-read byte-mask [host](data/p-byte-following-20261009.tar.gz.md) and [KVM](data/p-byte-following-kvm-20261009.tar.gz.md) records/CSVs pushed and raw retired. [Historical WK retention recheck/CSV](data/m2-wk-retention-recheck-20261009.tar.gz.md) also retired; its old counts do not replace the current headline. [V address-word](data/v-global-address-words-20261009.tar.gz.md), [returned-read](data/v-return-read-20261009.tar.gz.md), [saved-cursor](data/v-read-cursors-20261009.tar.gz.md) and [nullable-index](data/v-nullable-types-20261009.tar.gz.md) raw retired after source-defined table recovery and every CSV page was pushed. [Existing table lesson](../lessons/headerless-result-tables.md) records separate migration directives and fixture-image BTF IDs; no current-image identity is inferred. Newly aged [core-hub diagnosis](data/p-core-hubs-20261009.tar.gz.md) raw also retired: zero compilation/admission gains and no guest execution. Other unresolved archive holds and active WK/tool inputs remain retained. [Earlier maintenance details](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1308-utc) preserve prior results and repairs. No M2 compiler/KVM run or uncovered aged data. |
+| M2 | assistant (assistant model) | CORE/STATUS joined to completed WK `110731`; switching frozen. Oct 7+ data: covered aged raw first, newly aged next, extraction holds last. Queue checked 2026-10-10 13:58 UTC | [STATUS/CSVs](../../experiments/m2-busybox-set/STATUS.md): 2,866 admitted / 2,659 closure-complete of 20,965; ten named admission gains, no losses, nine closure gains, no per-rule attribution. [CORE/CSV](../../experiments/m2-busybox-set/CORE.md): 72 admitted / 58 closure-complete of 1,923 image members. [Reader repair/evidence](../lessons/frozen-core-membership-outlived-prepared-graph.md): current prepared dependency membership replaces the stale subset; frozen image membership stays fixed. [Data index](data/INDEX.md): SC indexed-field archive, audit and publication raw retired after all pages were pushed; the unresolved overrun control remains in the [analysis](data/sc-indexed-field-effects-20261009.tar.gz.md). MC and unlocked-bit records were already retired. Following-read byte-mask [host](data/p-byte-following-20261009.tar.gz.md) and [KVM](data/p-byte-following-kvm-20261009.tar.gz.md) records/CSVs pushed and raw retired. [Historical WK retention recheck/CSV](data/m2-wk-retention-recheck-20261009.tar.gz.md) also retired; its old counts do not replace the current headline. [V address-word](data/v-global-address-words-20261009.tar.gz.md), [returned-read](data/v-return-read-20261009.tar.gz.md), [saved-cursor](data/v-read-cursors-20261009.tar.gz.md) and [nullable-index](data/v-nullable-types-20261009.tar.gz.md) raw retired after source-defined table recovery and every CSV page was pushed. [Existing table lesson](../lessons/headerless-result-tables.md) records separate migration directives and fixture-image BTF IDs; no current-image identity is inferred. Newly aged [core-hub diagnosis](data/p-core-hubs-20261009.tar.gz.md) raw also retired: zero compilation/admission gains and no guest execution. Other unresolved experiments holds and active WK/tool inputs remain retained. [Earlier maintenance details](2026-10-10-m2-busybox-set-rounds.md#m2-maintenance-detail-before-2026-10-10-1308-utc) preserve prior results and repairs. No M2 compiler/KVM run or uncovered aged data. |
 
 
 <a id="m2-maintenance-detail-before-2026-10-10-1428-utc"></a>
@@ -11634,7 +11634,7 @@ Cursor raw is retained until its actual 15:05 UTC cutoff. No uncovered aged reco
 
 ## Data support and partial WK feedback: 2026-10-10 15:10 UTC
 
-[INDEX](data/INDEX.md) records retirement of the cursor-result archive and six further October 8 V archives: fragment ABI, source names, unused pointer arguments, bounded writer indices, enclosing writers and writer observations. Both saved snapshots’ fixture tables now have named fields and saved writer/consumer evidence in adjacent schema CSVs. Original technical observations, negative checks, separate attempts and missing input identities remain preserved. Every analysis and companion extract was pushed before raw removal.
+[INDEX](data/INDEX.md) records retirement of the cursor-result experiments and six further October 8 V archives: fragment ABI, source names, unused pointer arguments, bounded writer indices, enclosing writers and writer observations. Both saved snapshots’ fixture tables now have named fields and saved writer/consumer evidence in adjacent schema CSVs. Original technical observations, negative checks, separate attempts and missing input identities remain preserved. Every analysis and companion extract was pushed before raw removal.
 
 | Rule / record | Functions newly admitted | Differential test |
 | --- | --- | --- |
@@ -11671,7 +11671,7 @@ the saved V type-regression archive, 15:34:25 UTC; it is still younger than a da
 
 ### Writer-span raw availability correction — 2026-10-10 15:32 UTC
 
-The final availability check found the writer-span archive already removed by
+The final availability check found the writer-span experiments already removed by
 concurrent cleanup; the published index records retirement after push
 `7dfc970a`. The earlier handoff's retention statement described the intended
 hold, not current raw availability. [The corrected analysis and table review](data/v-type-writer-spans-20261008.tar.gz.md)
@@ -11852,7 +11852,7 @@ survive, while schema meaning remains unresolved.
 | --- | --- | --- |
 | [Fixed native stack-code transport](data/sc-stack-code-transport-20261009.tar.gz.md) | 0; candidate deferred, no canonical effect delta | Saved final host control passes candidate and fails baseline; no KVM differential or original Linux execution. |
 
-The archive and its audit/commit reports are condensed to one page. Every
+The experiments and its audit/commit reports are condensed to one page. Every
 previous technical narrative remains in the existing CSVs, with all companion
 pages linked through the data index. The saved decision keeps the candidate
 unshipped and its owned source restored; the existing zero-gain lesson now
@@ -11956,7 +11956,7 @@ and recovered source/schema extract were pushed before the actual cutoff.
 Raw is removed; retirement and hand-edited INDEX/inventory lines are pushed
 in `413498631`. Earlier failures and the completed saved pair remain separate.
 No uncovered aged run or eligible unheld raw remains; next cutoff is the
-prepared P fault-load archive at 16:44:21 UTC. M2 ran no compiler or guest.
+prepared P fault-load experiments at 16:44:21 UTC. M2 ran no compiler or guest.
 WK's completed `155611` prior-plugin comparison preserves canonical `132432`.
 M2 independently matches the saved named delta and identical graph; core
 remains 73 admitted/59 closed. Short CORE/STATUS comparison is prepared in
@@ -12071,7 +12071,7 @@ remains obligations only; P10/VIEWS/model extensions are deferred under the
 
 The existing [compression lesson](../lessons/nested-compressed-table-extraction.md)
 records the extensionless `logs/types.gz` selection omission. A single saved
-archive inspection verifies the fix; the shared cursor differential is counted
+experiments inspection verifies the fix; the shared cursor differential is counted
 once. The owned temporary preview was removed after publication. No compiler,
 verifier or guest was invoked. No uncovered aged run or eligible unheld raw
 remains; the next cutoff is the already-prepared P fault-load record at
@@ -12147,7 +12147,7 @@ comparison `155611`; WK `162136` remains active.
 | Preserve the normal three-hub compiler/load recipe and actual image | 0; one hub compiles but rejects, two remain uncompiled | [Core analysis/key CSV](data/p-core-20261009.tar.gz.md): saved nullable-pointer admission failure, assembly requirements and cancelled whole-image attempt; short record/reader/lessons pushed in `90918d7e2` |
 
 Reader version 11 recovers the observed extensionless stage logs under numeric
-function directories. A single saved archive inspection verifies selection;
+function directories. A single saved experiments inspection verifies selection;
 the key CSV retains complete commands/exits, saved guest output and actual
 fault-load identity separately from the later stream-image requirement. Quoting
 space-terminated CSV fields preserves decoded values while fixing the observed
@@ -12166,7 +12166,7 @@ WK `162136` remains active and its checkpoint is not a completed admission join.
 | Rule | Functions newly admitted | Differential test / saved evidence |
 | --- | --- | --- |
 | Keep incomplete inspector output separate from completed host comparisons | 0 credited | [SC analysis and inspection CSV](data/sc-core-write-provenance-20261009.tar.gz.md): empty final JSON, valid partial JSONL, timeout and local-inspector attempts preserved; stock WK admission/native-BPF execution pending |
-| Keep archive integrity separate from compiler and execution outcomes | 0 | [SC archive audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): saved member/CRC/comparison checks, no rerun |
+| Keep experiments integrity separate from compiler and execution outcomes | 0 | [SC experiments audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): saved member/CRC/comparison checks, no rerun |
 | Reconcile shared retirement after prior publication | 0; data maintenance | [Fault-init analysis/key CSV](data/p-fault-init-20261009.tar.gz.md): DA retired raw after push `9fcdf0bc`; matching analysis/CSV pushed in `b5104f18b`, no duplicate deletion claimed |
 
 SC analysis/inspection and two existing lesson recurrences were pushed in
@@ -12198,7 +12198,7 @@ The previous current-task row is retained verbatim below; the condensed row link
 | --- | --- | --- |
 | Recover saved cache-MC schemas and split the previous key-file overflow | No isolated Linux gain | [Cache analysis/recovered CSVs](data/p-cache-mc-20261008.tar.gz.md): saved matching-image register/flag/byte comparison agrees; initial and later host failures separated from passing typed-address control |
 | Retire pushed raw after actual cutoffs | 0; data maintenance | [Cache key data](data/p-cache-mc-20261008.tar.gz.md) retired in `169ea4a74`; [core key data](data/p-core-20261009.tar.gz.md) retired in `bb0b5d9ed`; raw no longer present |
-| Retire published SC write archive and audit at their actual cutoffs | 0; data maintenance | [SC analysis/inspection CSVs](data/sc-core-write-provenance-20261009.tar.gz.md) and [audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): raw retired with coherent published retention in `13181f002` |
+| Retire published SC write experiments and audit at their actual cutoffs | 0; data maintenance | [SC analysis/inspection CSVs](data/sc-core-write-provenance-20261009.tar.gz.md) and [audit/key CSV](data/sc-core-write-provenance-20261009.tar.audit.json.md): raw retired with coherent published retention in `13181f002` |
 | Preserve exact typed MOV source-footprint loads | No Linux delta; load-only controls | [Fault-bounds analysis/key CSV](data/p-fault-bounds-20261009.tar.gz.md): exact footprints admitted, invalid footprints rejected; no family execution or fault-recovery result |
 
 Cache analysis/recovered pages and existing lesson recurrences were pushed in
@@ -12234,7 +12234,7 @@ published in `cc7f0fa6a` and `0e10d5397`. The former report prose is preserved
 in CSV. Every companion is published, parseable and within the size limit;
 local analysis links resolve. No analysis or extract size is restated here.
 
-Local-storage raw remains pending actual cutoffs: archive 17:50:28 UTC,
+Local-storage raw remains pending actual cutoffs: experiments 17:50:28 UTC,
 audit 17:50:29, publication 17:52:06. Its per-function attribution is an
 effect-description improvement, not admission credit. Writer expansions and
 remaining CORE uncertainty are retained; no field set closes. The first
@@ -12498,7 +12498,7 @@ verifier, whole-image round or guest ran; boot/BusyBox remains untested.
 | Historical local arithmetic | Admission unmeasured | [Analysis/CSVs](data/p-local-arithmetic-20261008.tar.gz.md): saved compiler observations and unresolved call/exception obligations; no new execution. |
 | Historical DF/carry/relocation reporting | Admission unmeasured | [Analysis/CSVs](data/p-proof-df-20261008.tar.gz.md): original compiler counts/contracts retained; catalog proof labels confer no authority. |
 
-All four tables in each archive match historical schemas and archived
+All four tables in each experiments match historical schemas and archived
 writers/consumers. Original key extracts remain within the repository limit;
 the older extractor's lower threshold no longer justifies retention. Prior
 technical narratives, complete small summaries/source and saved stock logs
@@ -12624,7 +12624,7 @@ retained; next cutoff is V constant/union aliases at 19:35:56 UTC.
 | Rule / record | Functions newly admitted | Differential test / evidence |
 | --- | --- | --- |
 | Frozen-source LFENCE binding | None established; changed owners retain native assembly | [Analysis/CSVs](data/p-inline-lfence-20261008.tar.gz.md): matched host comparison and failed plugin/control attempts; separate published KVM record linked. |
-| Numeric union aliases and complete NULL-slot fills | No Linux body admission established in this archive | [Analysis/CSVs](data/v-const-union-alias-20261009.tar.gz.md): independent readback of final/covered native/BPF pairs, zero differences; earlier rejections and stale exclusions preserved. |
+| Numeric union aliases and complete NULL-slot fills | No Linux body admission established in this experiments | [Analysis/CSVs](data/v-const-union-alias-20261009.tar.gz.md): independent readback of final/covered native/BPF pairs, zero differences; earlier rejections and stale exclusions preserved. |
 
 LFENCE recovery/index `745ba9d53` / `5036beb0c`, retirement/index
 `65d557505` / `a473b5d05`. Union-alias recovery/index `07461e8dd` /

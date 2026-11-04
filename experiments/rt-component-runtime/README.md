@@ -122,12 +122,12 @@ python3 tools/rt.py source --functions-file FUNCTIONS.txt --native-build LINUX_B
   --work .build/RT/names --out results/RT-names
 ```
 
-The archive symbol owner and saved Kbuild recipe resolve each name's actual
+The experiments symbol owner and saved Kbuild recipe resolve each name's actual
 C translation unit, including header-defined functions. Missing definitions,
 missing recipes, ambiguous owners and unavailable selected sources retain
 per-name intake refusals. Duplicate requested names select one function.
 `named-source-manifest.json.gz` records the resolved list; later `--from-phase`
-steps reuse it without reopening the native archive or the name-list file.
+steps reuse it without reopening the native experiments or the name-list file.
 This scans native symbol metadata, then compiles only the named cut. Entry,
 execution-context and current-image verification checks remain unchanged.
 
@@ -551,7 +551,7 @@ The fresh unused-slot counterexample is fixed; existing drain and boundary
 regressions pass. This supplies entry closure for this fixture, with actual
 second-version publication and complete scheduling integration still open.
 
-The original WK archive has been removed; the same compiler and small selected
+The original WK experiments has been removed; the same compiler and small selected
 IR survive in RT's compressed artifacts. Reproduce without restoring a whole
 run or copying canonical inputs:
 
@@ -2159,7 +2159,7 @@ selects the newly published version; error returns also complete once.
 [Analysis and nineteen CSVs](binprm-arrivals-analysis.md) retain six passing
 separate native/eBPF KVM guests, eight complete conserved inputs per primary
 guest, and both preceding exec-layout and wheel recovery regressions. The
-three initial host preparations failed because the old static libbpf archive
+three initial host preparations failed because the old static libbpf experiments
 had been retired. The runner now uses the selected image's library and
 records its actual input. All four source-provider/component executables
 remain unchanged; the compiled manager's admission is measured separately.
@@ -2934,7 +2934,7 @@ name to the same checks. Use the same `link`, `unlink`, `status` and
 same executable, authority loader, compiled manager, L1 binding primitives and
 cold transition helper. [Scoped KVM evidence](../rt-live/link-interface-analysis.md)
 also checks that older batch route. Per-process selection remains a later
-extension of this command interface; existing task-view archive are not
+extension of this command interface; existing task-view experiments are not
 silently converted into global linking.
 
 Each response reports every requested name's `reason`, `stage`, negative

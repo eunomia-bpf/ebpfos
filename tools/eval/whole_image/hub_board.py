@@ -104,6 +104,6 @@ def execution_columns(text):
         lines.append(f"| {row['scope']} | {linked} | {row['entry_display']} | {row['per_call_cost_against_native']} |")
     notes = list(dict.fromkeys(row.get('note', '') for row in rows if row.get('note')))
     caption = ' '.join(notes) if notes else 'Admission adds zero real-entry credit; entry observations and timing windows remain cohort-specific.'
-    lines += ['', caption+' [Execution and costs](../../archive/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
+    lines += ['', caption+' [Execution and costs](../../docs/history/wk-runs/wk-runtime-progress-20261015/analysis.md).',EXECUTION_END]
     first,rest=text.split('\n',1)
     return first+'\n\n'+'\n'.join(lines)+'\n\n'+rest.lstrip()

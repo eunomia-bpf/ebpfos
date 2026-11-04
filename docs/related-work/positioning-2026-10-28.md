@@ -512,7 +512,7 @@ connects generated code to the byte decoder contract. A checked private-field
 reader is still not a public-key decoder, distinguishing correct translation
 and memory safety from logical compatibility. Real verified/JIT calls in KVM
 match native compilation of the same original C bodies, including retained
-reads during private-word updates. These finite archive do not prove the
+reads during private-word updates. These finite experiments do not prove the
 JIT or native C semantics; arbitrary producers/serializers, frontend/extraction,
 caller ownership and whole-system foreign observations remain interfaces.
 This closes a restricted byte/reader gap, not general compiler correctness or

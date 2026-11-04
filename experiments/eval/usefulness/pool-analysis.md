@@ -39,7 +39,7 @@ and shadow words, and makes it inaccessible. A second all-buffer COW check,
 data checks and first/last-buffer permission/guard probes follow the timer.
 Every allocation is then freed. Allocation, fork, probes and free are outside
 the loop timer. Unlike the earlier one-allocation experiment, fork/COW work
-is outside timing here; differences between archive do not isolate pool size.
+is outside timing here; differences between experiments do not isolate pool size.
 This is a custom C client of a real library, not complete application throughput.
 
 All six KVM guests pass 60 fixed jobs, 2,752,512 updates in 168 case loops,

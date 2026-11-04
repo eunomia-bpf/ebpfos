@@ -12,7 +12,7 @@ Inference: each lane optimized its local confidence while paying the global pars
 
 ## Options and trade-offs
 
-Independent full batches simplify local archive but increase peak RAM, guest count and disk writes. Targeted checks over WK’s affected functions give fast feedback but cannot establish a whole-image delta. One full watcher plus targeted owner checks preserves comparable stock results and leaves resources for differential tests; content-addressed experimental reuse reduces repeated work without changing verifier semantics.
+Independent full batches simplify local experiments but increase peak RAM, guest count and disk writes. Targeted checks over WK’s affected functions give fast feedback but cannot establish a whole-image delta. One full watcher plus targeted owner checks preserves comparable stock results and leaves resources for differential tests; content-addressed experimental reuse reduces repeated work without changing verifier semantics.
 
 ## Decision and rule location
 
@@ -45,7 +45,7 @@ or new compiler, verifier or JIT check.
 The [TRAP compression diagnostic/CSV](../../experiments/p-asm-files/trap-cluster-20261012.md)
 repeats the command-text self-match during an interruption: the selector
 matched its own bash, so its Python helper also ended with SIGTERM (143).
-The intended archive verifier ended with the same status; raw remained.
+The intended experiments verifier ended with the same status; raw remained.
 Use the recorded process identity for interruption, rather than searching
 script text that contains the selector. No watcher or guest was targeted.
 

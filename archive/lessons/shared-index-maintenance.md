@@ -1,6 +1,6 @@
 # Shared index maintenance
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../archive/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="shared-document-rewrite-lost-entries"></a>
 <a id="shared-document-rewrite-lost-entries--regenerating-a-shared-index-removed-concurrent-lessons"></a>
@@ -17,7 +17,7 @@ records below retain their evidence and design choices.
 <a id="shared-document-rewrite-lost-entries--what-happened"></a>
 ## What happened
 
-On 2026-10-10 this lessons lane regenerated `archive/lessons.md` from a scratch catalog. [275a028c](https://github.com/eunomia-bpf/ebpfos/commit/275a028c) removed the four historical entries just added by [7d987697](https://github.com/eunomia-bpf/ebpfos/commit/7d987697): callback closure, substituted addresses, verified/executed program divergence and concurrent JIT retirement. The subsequent working-tree audit found those files unindexed, along with the unread-timer lesson. Concurrent arena/BTF additions also appeared twice. [a357a0b2](https://github.com/eunomia-bpf/ebpfos/commit/a357a0b2) restored the missing entries and removed duplicate lines. The operator then required individual index edits and removal of the helper; the scratch index writer was deleted. No lesson source file was lost.
+On 2026-10-10 this lessons lane regenerated `docs/lessons.md` from a scratch catalog. [275a028c](https://github.com/eunomia-bpf/ebpfos/commit/275a028c) removed the four historical entries just added by [7d987697](https://github.com/eunomia-bpf/ebpfos/commit/7d987697): callback closure, substituted addresses, verified/executed program divergence and concurrent JIT retirement. The subsequent working-tree audit found those files unindexed, along with the unread-timer lesson. Concurrent arena/BTF additions also appeared twice. [a357a0b2](https://github.com/eunomia-bpf/ebpfos/commit/a357a0b2) restored the missing entries and removed duplicate lines. The operator then required individual index edits and removal of the helper; the scratch index writer was deleted. No lesson source file was lost.
 
 The October 11 [incremental replay publication control and CSV](../history/wk-runs/wk-replay-publication-20261011T0506.md) reproduce the same stale-document failure in WK's timing publisher. It captured the canonical page before a long replay, then dropped loss/image annotations published during that replay. Reading the current page at publication retains those annotations and the canonical counts; the captured page remains a fallback when absent. The replay's own raw count page stays separate. The before/after host control and 154 host tests establish reporting behavior only, with no new KVM verdict or latency measurement. The already running controller had imported the old publisher, so its final publication still needs reconciliation; later controller boundaries adopt the repair. Raw: `results/wk-replay-publication-20261011T0506/`.
 
@@ -58,13 +58,13 @@ Editing an index by hand preserves neighboring entries, but does not prevent add
 <a id="shared-document-rewrite-lost-entries--what-happened-1"></a>
 #### What happened
 
-On 2026-10-10 this lessons continuation added links for scalar muxes in [239a437f](https://github.com/eunomia-bpf/ebpfos/commit/239a437f) and mixed snapshot headers in [c8d5c44a](https://github.com/eunomia-bpf/ebpfos/commit/c8d5c44a). Both files already had lines in [the source-boundary index](https://github.com/eunomia-bpf/ebpfos/blob/83659f1e/archive/lessons.md). The documentation validator rejected two duplicate targets. Literal edits removed the added duplicates and combined the useful summaries into the existing lines. No index regeneration or deletion of another lesson was used.
+On 2026-10-10 this lessons continuation added links for scalar muxes in [239a437f](https://github.com/eunomia-bpf/ebpfos/commit/239a437f) and mixed snapshot headers in [c8d5c44a](https://github.com/eunomia-bpf/ebpfos/commit/c8d5c44a). Both files already had lines in [the source-boundary index](https://github.com/eunomia-bpf/ebpfos/blob/83659f1e/docs/lessons.md). The documentation validator rejected two duplicate targets. Literal edits removed the added duplicates and combined the useful summaries into the existing lines. No index regeneration or deletion of another lesson was used.
 
 `results/lessons-effects-and-context-review-20261010/` retains the compressed inventory and documentation checks, cited by [the continuation analysis and CSV](../history/2026-10-10-lessons-effects-and-context-followup.md). This is a documentation error and correction, not compiler or guest execution.
 
 On 2026-10-10 [1f97c558e](https://github.com/eunomia-bpf/ebpfos/commit/1f97c558e6)
 added another extraction-range link even though
-[439f16f41's source index](https://github.com/eunomia-bpf/ebpfos/blob/439f16f410a4bfacbbcccaa6517dda4b5a8d11cb/archive/lessons.md)
+[439f16f41's source index](https://github.com/eunomia-bpf/ebpfos/blob/439f16f410a4bfacbbcccaa6517dda4b5a8d11cb/docs/lessons.md)
 already contained that exact target. The continuation's uniqueness check
 refused the duplicate. Literal removal preserves the producer's original
 summary, and [the review analysis/CSV](../history/2026-10-10-lessons-extraction-and-state-followup.md)
@@ -86,7 +86,7 @@ Regenerating the index risks the separate observed loss of other lanes' entries 
 <a id="shared-document-rewrite-lost-entries--decision-and-rule-location-1"></a>
 #### Decision and rule location
 
-The index retains one line per target and remains manually edited. [AGENTS.md Git workflow](../../AGENTS.md) owns explicit paths and preservation of shared work; [the index](../../archive/lessons.md) records the operator's manual-edit direction. No product gate or duplicated architecture rule is added.
+The index retains one line per target and remains manually edited. [AGENTS.md Git workflow](../../AGENTS.md) owns explicit paths and preservation of shared work; [the index](../../docs/lessons.md) records the operator's manual-edit direction. No product gate or duplicated architecture rule is added.
 
 <a id="shared-document-rewrite-lost-entries--notice-it-early-1"></a>
 #### Notice it early

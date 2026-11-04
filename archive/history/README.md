@@ -1,6 +1,6 @@
 # Experiment history
 
-Current results: `archive/`. Complete technical content and round narratives moved here; source commands retain their original repository working-directory context. Historical native-route results are not current end-state coverage.
+Current results: `experiments/`. Complete technical content and round narratives moved here; source commands retain their original repository working-directory context. Historical native-route results are not current end-state coverage.
 
 ## Full report records
 
@@ -83,9 +83,9 @@ Prototype diagnostics follow lane records.
 | Posix timer periodic callbacks | [Record](2026-10-10-proto-posix-timer-periodic-callbacks-rounds.md) |
 | Core-size prototype | [Rounds](2026-10-10-proto-core-verifier-size-rounds.md) |
 
-## Stopped archive
+## Stopped experiments
 
-[Archived directories and fixtures](retired-experiments/README.md) retain source, data and diagnostics. Old `archive/` locations are compatibility links for existing tools; incoming document links use the history locations.
+[Archived directories and fixtures](retired-experiments/README.md) retain source, data and diagnostics. Old `experiments/` locations are compatibility links for existing tools; incoming document links use the history locations.
 
 ## Cleanup evidence
 
@@ -93,7 +93,7 @@ Initial cleanup: 198 shortened reports (maximum 451 words), 74 archived director
 
 [Compressed preservation, reference and path-resolution audits](../../results/docs-cleanup-20261010.tar.gz) include source snapshots/hashes, move manifests, link checks and the orchestration scripts. The [relocation lesson](../lessons/retained-archive-layout.md#archive-relocation) records the root-lookup trap.
 
-Follow-up: five additional planner trial directories (18 files) archived; V’s rule table condensed from 518 to 498 words with its full original retained. [Compressed preservation and reference checks](../../results/docs-cleanup-followup-20261010.tar.gz). No archive reran.
+Follow-up: five additional planner trial directories (18 files) archived; V’s rule table condensed from 518 to 498 words with its full original retained. [Compressed preservation and reference checks](../../results/docs-cleanup-followup-20261010.tar.gz). No experiments reran.
 
 5 existing prototype lessons restored to the grouped lesson index; source files unchanged. [Index preservation and link checks](../../results/docs-cleanup-lesson-index-20261010.tar.gz).
 
@@ -106,7 +106,7 @@ Follow-up: five additional planner trial directories (18 files) archived; V’s 
 | Record | File |
 |---|---|
 | Abandoned paths since 10-02 | [2026-10-24-abandoned-paths.md](2026-10-24-abandoned-paths.md) |
-| Experiment families, cleanup and catalog of all studies | [2026-10-24-experiment-record.md](2026-10-24-experiment-record.md), [catalog](archive-catalog-2026-10-24.csv) |
+| Experiment families, cleanup and catalog of all studies | [2026-10-24-experiment-record.md](2026-10-24-experiment-record.md), [catalog](experiments-catalog-2026-10-24.csv) |
 
 ## 2026-10-27 organization
 

@@ -2,7 +2,7 @@
   "run_id": "20261104-kops-capture-fixed",
   "cohort": {
     "sample": "experiments/verifier/2026-11-03-reachable/sample.csv",
-    "targets": "docs/paper/archive.md#target-functions",
+    "targets": "docs/paper/experiments.md#target-functions",
     "selected": 275,
     "present": 271,
     "source_ir": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",

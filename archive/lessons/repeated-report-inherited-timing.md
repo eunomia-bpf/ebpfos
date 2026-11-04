@@ -3,7 +3,7 @@
 A report reused the preceding run's timing paragraph and appended a new
 annotation when another replay was formatted. Repeating the formatter could
 therefore display two current-looking measurements without running two new
-archive. The repair had to replace the generated annotation while
+experiments. The repair had to replace the generated annotation while
 preserving the actual prior measurement and every cause-table row.
 
 ## What happened

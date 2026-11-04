@@ -242,7 +242,7 @@ cases contain a real program FD. The final audit covers **150 objects / 551
 function symbols**, with zero callx, R11 operands or invalid terminal forms.
 The original 30 form repairs remain at their LLVM IR origins.
 
-LLVM/Clang 18.1.3; pinned stock Linux 7.1.8; guest libbpf archive
+LLVM/Clang 18.1.3; pinned stock Linux 7.1.8; guest libbpf experiments
 `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
 Matching image SHA-256:
 `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`.
@@ -453,7 +453,7 @@ mutation. These are verified field-reading bodies, not claims that their
 field accesses executed in this load-only guest. Complete compiler and load
 outcomes are in the [1,028-row table](../../experiments/v-verifier/btf-d93-context-20261005.tsv).
 The published table uses `-` for absent entry modes and LF line endings;
-the original comparison table is retained in the raw archive.
+the original comparison table is retained in the raw experiments.
 
 Compared with M2's preceding 147-object build, the control additionally emits
 `__zone_watermark_ok` through the already-committed wide-entry lowering; it
@@ -523,7 +523,7 @@ compiler snapshots/plugins, object arms, source/hash and byte comparisons,
 all four guest wire logs and complete verdicts. Original source units reuse
 `results/v-btf-parameter-20261005.tar.xz`; the exact original prior objects
 reuse `results/v-btf-context-20261005.tar.xz`. Expanded evidence and owned
-build intermediates are deleted after archive integrity/artifact checks.
+build intermediates are deleted after experiments integrity/artifact checks.
 The paired native-output control has zero bindings and demonstrates no
 composed execution. V composed gain is zero.
 
@@ -603,7 +603,7 @@ form audits cover 470 emitted functions per arm, with zero indirect callx,
 reserved R11 operands or invalid terminal forms. The previous form repairs
 remain at LLVM IR origins.
 
-The initial archive configuration retained a missing finalizer-plugin path.
+The initial experiments configuration retained a missing finalizer-plugin path.
 Those failed setup builds are preserved; both complete arms were rerun after
 correcting the path, reusing their build directories. They are not admission
 results. Source inspection of the array-index cluster also shows writes that
@@ -626,7 +626,7 @@ generator was restored or invoked.
 Raw: `results/v-btf-definition-nodes-20261005.tar.xz`, with compiler sources,
 plugins, source units, final object arms, complete 1,028-row comparison,
 fixture evidence, tests, setup failures, audits and both guest wire logs.
-The archive is integrity/hash checked before expanded evidence and owned
+The experiments is integrity/hash checked before expanded evidence and owned
 build intermediates are removed.
 
 Newer canonical cohorts are not measured here. The original f696 cohort's last
@@ -702,7 +702,7 @@ differences remain uncharacterized. Both arms use the exact same retained 28
 inputs and the same fresh 37, so their comparison isolates this rule.
 An initial equality assertion failed before compilation; its raw log remains.
 The frozen whole-module inventory avoids a redundant inventory parse. Its
-65 source cuts and their hashes are explicitly retained in the cited archive
+65 source cuts and their hashes are explicitly retained in the cited experiments
 to preserve this input choice; the large transient whole-module IR is removed.
 
 | Measurement | Control | Candidate |
@@ -879,7 +879,7 @@ workers are used; no kernel build, LTO link or whole-IR extraction occurs.
 recipes, 78 newly emitted objects, pass artifacts/sources, compiler logs,
 host tests and origin diagnostics, all three guest transcripts, form audits
 and the complete table. Earlier V archives supply reused objects, the
-protected compiler and exact source cuts; this archive retains their hashes
+protected compiler and exact source cuts; this experiments retains their hashes
 instead of duplicating IR. Archive: **3,614 files / 23,876,696 bytes**;
 SHA-256:
 `9d2d8fe95f1d1ce9ac2b502b4e7727a4d5cf22bf27bdc7310a6f1c9fa8e95429`.
@@ -1000,13 +1000,13 @@ Raw: `results/v-enclosing-6531-20261006.tar.gz`, with new objects, compiler
 snapshots, recipes, host tests, comparisons, raw wire and decoded KVM logs,
 entry reports, sorted native flags and form audits. Reused exact objects are
 reconstructed from `results/v-container-6531-20261006.tar.gz` (original object
-archive overlaid with its 120 candidates), then these 47 candidates.
+experiments overlaid with its 120 candidates), then these 47 candidates.
 Four focused diagnostic IR files are retained: source and rewritten
 `probe/11845-8.bc`, `probe/13687-8.bc`, `probe/11845-container.bc`, and
 `probe/13687-container.bc`. Large linked IR and kernel images stay canonical.
 No removed Python generator is restored or called; retained Python only
 orchestrates, tests or reads evidence. Completed owned outputs are archived
-and removed after archive content/hash verification. The
+and removed after experiments content/hash verification. The
 [complete 1,006-row table](../../experiments/v-verifier/btf-enclosing-6531-20261006.tsv) distinguishes
 fresh and reused outcomes.
 
@@ -1113,7 +1113,7 @@ Linked IR:
 The control type-pass source SHA-256 is
 `e5c26261fecb13c9f3687fc2889015914c29c366dc4415c76bfead883034a328`.
 Frozen compiler sources/plugins, recipe and final hashes are in the raw
-archive. This cohort does not replace the original 1,031-function pin.
+experiments. This cohort does not replace the original 1,031-function pin.
 
 <a id="btf-global-imports-original-pinned-cohort"></a>
 ## Original pinned cohort
@@ -1141,7 +1141,7 @@ linked IR SHA-256 is
 
 The initial reload accidentally requested the newer L1 component flag,
 which f696 does not support. All 784 loads and zero admissions from that
-unsupported-flag trial remain in the raw archive. The final reload uses
+unsupported-flag trial remain in the raw experiments. The final reload uses
 the recorded ordinary FENTRY flags, with no attach. This corrects the
 measurement configuration, not the verifier.
 
@@ -1533,7 +1533,7 @@ completion-only binary was not separately retained; its objects, compiler
 logs and guest output are retained. Removed generators were never restored
 or invoked; all 82 deleted paths remain absent.
 
-LLVM/Clang 18.1.3; pinned stock Linux 7.1.8; guest libbpf archive
+LLVM/Clang 18.1.3; pinned stock Linux 7.1.8; guest libbpf experiments
 `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
 Matching image SHA-256:
 `7767923836531a11a5d2964facd290364dc481f74cbf6a5a9f821d36208d908f`.
@@ -1668,7 +1668,7 @@ recipes, 82 newly emitted objects, pass artifacts/sources, compiler logs,
 host tests and LLVM origin diagnostics, all three guest transcripts, form
 audits and the complete table. Earlier container/enclosing/join/per-CPU/
 definition archives supply the reused objects, protected compiler and exact
-source cuts; this archive retains their hashes instead of duplicating IR.
+source cuts; this experiments retains their hashes instead of duplicating IR.
 
 Archive: 4,102 files / 24,854,964 bytes; SHA-256:
 `ac1b89edc87eaa4fc4a36cd561b0d7aa0a21f46a4457301bcfb417b9ee01d23f`. Every file is content-hash checked after packing and
@@ -1821,7 +1821,7 @@ Archive SHA-256:
 results and the sole owned `.build/v-btf-record-access/` directory are removed
 only after verification. `results/v-btf-record-access-20261005-archive-check.json`
 records that check and cleanup. The small `native-abi.bc` records the reused
-C++ producer's ABI dictionary; the archive retains actual producer snapshots,
+C++ producer's ABI dictionary; the experiments retains actual producer snapshots,
 plugins and final emitted objects, not full source-unit IR or runtime images.
 
 **End counts: original 784/9, (a)/(b)/(c) 24/17/734; frozen matching c775
@@ -1993,7 +1993,7 @@ by the trial. The complete before/after messages are in the
 Eight host pipeline tests pass, including emitted-BTF tests for equivalent
 aliases and offset, qualifier, annotation, bitfield and flavor conflicts.
 The test-only C++ helper additionally checks callback parameter name/type
-distinctions. These candidate fixtures are preserved in the raw archive.
+distinctions. These candidate fixtures are preserved in the raw experiments.
 The read-only **73-object / 218-function** audit finds zero indirect callx
 forms, reserved R11 operands or invalid terminal forms. The previous 30
 invalid-form repairs remain at LLVM IR origins; this trial adds none.
@@ -2146,7 +2146,7 @@ bodies remain checked. The previous 30 invalid-form repairs stay at LLVM
 IR origins; this trial adds no form repair.
 
 With no admission gain, the candidate C++ rule, new regression and fixture
-helper are reverted; their snapshots remain in the archive. The live entry
+helper are reverted; their snapshots remain in the experiments. The live entry
 emitter and tests match their control snapshots. No full 1,031-root rebuild
 or load is repeated for this unsuccessful focused trial.
 
@@ -2356,7 +2356,7 @@ are checked.
 Archive SHA-256:
 `ffd7fe66596de4cfe99d3e8fd516ced4f8c02d4e790950eabc804bdfcc2acc9e`.
 All 63,251 regular/hardlinked files match their recorded hashes; gzip integrity
-passes. The archive is 372,187,462 bytes. Expanded evidence and
+passes. The experiments is 372,187,462 bytes. Expanded evidence and
 `.build/v-btf-native-storage` have been removed; other lanes' files are
 untouched.
 
@@ -2643,11 +2643,11 @@ failure comparisons. The cited `cited-ir/reusable-control.bc` and
 `reusable-candidate.bc` preserve the actual codegen inputs for the semantic
 comparison; `prepend.bc` and `ktime.bc` preserve the two field diagnoses.
 Full source IR and images stay outside results. Completed results are
-compressed and owned build outputs removed after archive verification.
+compressed and owned build outputs removed after experiments verification.
 
 Archive SHA-256: `cd0bf29bf59fc08920a68418d8614ecd5d6e61c6a692e216e6af8b1c68a2f92d`.
 All 68,414 regular/hardlinked files match their recorded hashes,
-gzip integrity passes and the archive is 376,402,319 bytes. Expanded
+gzip integrity passes and the experiments is 376,402,319 bytes. Expanded
 evidence and `.build/v-btf-field-access` have been removed; other lanes'
 files are untouched.
 
@@ -2734,7 +2734,7 @@ metadata. Five large closures also change executable layout:
 `complete_walk`, `serial8250_default_handle_irq`,
 `serial8250_handle_irq_locked`, `serial8250_modem_status`, and
 `serial8250_start_tx`. Replaying all five with the old BTF rule also changes
-their executable layouts relative to both the archive and candidate. This
+their executable layouts relative to both the experiments and candidate. This
 pre-existing compiler variability prevents a full byte-identity claim. All
 five retain the same pre-verifier missing `bpf_ebpfos_component_fault`
 diagnostic. The 73 focused candidate objects replay byte-identically in the
@@ -3019,9 +3019,9 @@ build. Three initially hardlinked output snapshots were overwritten by a trial
 rebuild. They were rebuilt with the frozen final recipe and all three match
 their pre-trial SHA-256 exactly. The restored 747-object snapshot matches
 all pre-trial hashes; the raw repair and restoration checks record this.
-Final archive verification and owned-output cleanup are recorded.
+Final experiments verification and owned-output cleanup are recorded.
 
-The completed archive is **388,060,465 bytes**, SHA-256
+The completed experiments is **388,060,465 bytes**, SHA-256
 `70e7a7a7c4e4bfcac1befb6da5cf70fc534a780baba5adfcc2d270a880a6364b`. All **66,648** archived files match
 source hashes and gzip CRC verification passes. Expanded results and the
 owned `.build/v-btf-intrinsic-params` root were removed after verification;
@@ -3502,7 +3502,7 @@ objects and source cuts, effective commands, source snapshots, the frozen C++
 tools, workloads, the import/ABI reports and the cache-failure diagnosis.
 Large whole-kernel IR remains canonical. The one active build variant reuses
 its Kbuild output; completed cuts and source snapshots are retired after
-archive readback and gzip validation.
+experiments readback and gzip validation.
 
 Archive SHA-256:
 `d8dcb7de492b2f6edcecc2d479b6c9758e2511aa2c917a054be5974ea00ce21b`;
@@ -4079,7 +4079,7 @@ the tag relation after that load. No BTF cast or runtime validation is added.
 A discarded pointer-returning helper exposed the separate stock prohibition
 on returning stack pointers; the current helper passes scalars only.
 
-This prototype remains opt-in for closure archive. Tagged storage,
+This prototype remains opt-in for closure experiments. Tagged storage,
 private-call producer facts and lifetime are unresolved; broad rollout
 stays stopped. All six type designs remain written. Completed source pilots
 remain lists/container-of **4 admitted / 4 running**, unions/bitfields
@@ -4252,13 +4252,13 @@ earlier sections are historical incremental records.
 
 **End counts: four distinct compiled / accepted / running roots, classes
 (a)/(b)/(c) 0/0/0; 2,816 paired cases / zero differences.** Counts exclude
-the repeated list regression and all historical substitution archive.
+the repeated list regression and all historical substitution experiments.
 
 <a id="status-end-state-complete-list-predicate-source-closures-2026-10-07"></a>
 ## End state: complete list-predicate source closures (2026-10-07)
 
 The end-state [design](../../docs/design.md) supersedes the earlier native
-substitution archive recorded below. All six type idiom notes now
+substitution experiments recorded below. All six type idiom notes now
 describe compiled closures and a separate native oracle; the remaining four
 effect notes also have their coexistence contracts retired to history.
 
@@ -4579,7 +4579,7 @@ objects are unchanged control objects. The full form audit and host tests
 pass, including 2,000 native differential inputs. See
 [report](#btf-enclosing-reads) and
 [complete table](../../experiments/v-verifier/btf-enclosing-6531-20261006.tsv).
-Raw: `results/v-enclosing-6531-20261006.tar.gz`; parent archive supplies reused
+Raw: `results/v-enclosing-6531-20261006.tar.gz`; parent experiments supplies reused
 objects. **End counts: 22 accepted, classes 126/43/599; 20 clean composed;
 V gain 0.**
 
@@ -4631,7 +4631,7 @@ Raw: `results/v-koperation-types-20261006.tar.gz`; complete objects, compiler
 snapshots, focused binary IR, raw KVM transcripts and corrected audits.
 All guests use the shared lock and 2 GiB, at most four compiler workers;
 no kernel build/LTO link. Completed build/results are removed after content
-and gzip archive verification.
+and gzip experiments verification.
 **End counts: matching 769/22, (a)/(b)/(c) 193/42/512; 20 clean composed;
 V gain 0. Original last verified 784/9, classes 24/17/734, not rerun.**
 
@@ -4659,7 +4659,7 @@ Raw: `results/v-btf-native-storage-20261005.tar.gz`. The run preserves completed
 rows across two container restarts. KVM uses the shared lock and two-GiB
 runner `97dbdc09`; this lane has four compiler workers total and no kernel
 build/LTO link. Expanded evidence and the owned build directory are removed
-after archive verification.
+after experiments verification.
 **End counts: original 784/9, (a)/(b)/(c) 24/17/734; matching c775
 747/20, classes 71/46/610; 17 clean composed, V gain 0 this step.**
 
@@ -5518,7 +5518,7 @@ reproducible with [cut_decision_table.py](../../experiments/v-verifier/cut_decis
 the full guest logs in `selected-safe-guest/`, and V's typed trial under
 `results/v-cut-typed-20261004/u-latest/`. The image SHA-256 is
 `c6bd1e7993ab1808310c0ecbf0e6808dc64b66d1489ab461e1a00e4508f39eb8`;
-the frozen static libbpf archive SHA-256 is
+the frozen static libbpf experiments SHA-256 is
 `a4b7a53989d2d236ba5f45fc6f44c77de1ae4f617d320b75712e380b5f37c092`.
 
 | First barrier | Source or emitted pattern | Rows | Typed-entry outcome |
@@ -5610,7 +5610,7 @@ kfuncs, 85 emitted forms, 68 native-data relocations, and 29 missing extern
 BTF names. The forms are 64 indirect `callx`, 18 invalid R11, and three
 helper-ended entries. The matching-source registration image is SHA-256
 `290bfa776d8feb92106ecd7426152d8d6f0d9b8bd373e8afb63cc213b984bab6`;
-the frozen integrated static libbpf archive is SHA-256
+the frozen integrated static libbpf experiments is SHA-256
 `cc0b1e6193ebd417cffc19c90b13c06d55b861afb22e3b16da89e791e9f2288b`.
 Raw cases and guest logs are in
 `results/v-cut-forms-20261004/corrected-map-callx-integrated-load/`.
@@ -5680,8 +5680,8 @@ failure, all 18 current R11 first failures have a static-stack trial. No
 retry was selected; the completed integrated cohort stays **867/187**, with
 **(a)/(b)/(c) 87/50/543** first barriers.
 
-The 867/187 count uses one frozen integrated libbpf archive. A full load
-that used a shared archive while it was being rebuilt also printed 187;
+The 867/187 count uses one frozen integrated libbpf experiments. A full load
+that used a shared experiments while it was being rebuilt also printed 187;
 that run is diagnostic and excluded. A separate matched loader pair on
 these same 867 objects used U's frozen control and arena-release archives:
 **160 admitted, (a)/(b)/(c) 53/30/624 → 172 admitted, 58/30/607**,
@@ -6919,7 +6919,7 @@ source/final graphs, original/lowered/final bitcode, object/disassembly,
 source and fixture/tool snapshots, layouts, commands, both guest logs,
 stock output, candidate scan and honest dependency rejection logs, and the
 assembly-storage regression and identical-bitcode audit. Test-image bytes
-and release verifier source remain in the earlier list archive; this archive
+and release verifier source remain in the earlier list archive; this experiments
 records the same image's configuration and identities.
 
 Object SHA256:
@@ -6928,9 +6928,9 @@ Fresh canonical admission and body accounting are in
 `results/v-bitfield-canonical-admission-2d3e88d-20261007.tar.gz`.
 [Combined outcomes](../../experiments/v-verifier/type-closure-outcomes.json) record caller limits.
 
-The source archive has 67 checked payloads, 21,508,433 compressed bytes,
+The source experiments has 67 checked payloads, 21,508,433 compressed bytes,
 SHA256 `4065198cfb3b2f6d8e6b24f605016a56cdf9ec5a27e4639c0057da59725954fa`.
-The canonical archive has 13 checked payloads, 2,474,286 compressed bytes,
+The canonical experiments has 13 checked payloads, 2,474,286 compressed bytes,
 SHA256 `39d063b7cf333dcf61c0bb5b5584f9d25e824b2aa01e443925e14651da9335d2`.
 
 **End counts: 1 compiled / 1 accepted / 1 running; classes (a)/(b)/(c)
@@ -7071,9 +7071,9 @@ snapshots, object/disassembly, commands, both full KVM logs, stock verifier
 output, per-function outcomes and post-state checks. Object SHA256:
 `2ac1d9f1eddcbe206deecd0c0f99eabd3cceb3ffec92a522a1b56cbab012a1ab`.
 Test-image bytes and release verifier source are retained in the earlier
-list archive; the new archive records matching identities/configuration.
+list archive; the new experiments records matching identities/configuration.
 Finished archives are checked before expanded results are retired.
-The source-closure archive has 52 checked payloads, 22,013,215 compressed
+The source-closure experiments has 52 checked payloads, 22,013,215 compressed
 bytes, SHA256
 `3a19fd3254e51280de3d06dc9dc1bece09b71087d218e3243ab4e483664fbe9b`.
 
@@ -7185,7 +7185,7 @@ Object SHA: `728d9438d2a5d7fff5577064df86fbd926dd475bad42abdf64c4ae23cfef398a`.
 Both admissions process 5,542 instructions, limit 1,000,000, maximum ten
 states per instruction, 408 total and 214 peak states.
 
-| Raw archive | SHA-256 | Checked payloads |
+| Raw experiments | SHA-256 | Checked payloads |
 | --- | --- | ---: |
 | `results/v-dynptr-full-access-20261007.tar.gz` | `5d23b0b06fb3f723a4755743be2cd4e404d75c2195846a8bbeebf591f8ba4b6f` | 57 |
 | `results/v-dynptr-full-access-canonical-20261007.tar.gz` | `e575be590956e26367e528f3b0f121202b721f8d367c0bbcc158de0ec0f0ba66` | 9 |
@@ -7342,7 +7342,7 @@ instruction, 405 total/194 peak states, unchanged 1,000,000 limit.
 Object SHA:
 `0213bf8b6ae6e41303fff06a289fdcaa93f5cf5c799abfc83e7864df89161092`.
 
-| Raw archive | SHA-256 | Verified payloads |
+| Raw experiments | SHA-256 | Verified payloads |
 | --- | --- | ---: |
 | `results/v-dynptr-views-2d3e88d-20261007.tar.gz` | `b0cede58f54ff93d956d8d4e1ba33d4cfc16256ef3879cb75a1274e926d2e4be` | 54 |
 | `results/v-dynptr-views-canonical-20261007.tar.gz` | `ad6a3ac459d65c4b7bc89dc79e6e9dbe640b8dda0591b5aa40646b59106e2621` | 9 |
@@ -7487,7 +7487,7 @@ image/config/compiler identities, both guest logs and raw stock admission.
 Object SHA256 is
 `f23b07e96c52c99f2f22b06fcb753db9e7ad0b2c7e6b53c925395e0576518211`.
 The actual execution image and verifier source are retained in the earlier
-list-pilot archive cited in [its report](#type-closure-lists).
+list-pilot experiments cited in [its report](#type-closure-lists).
 
 The failed global-BTF control is retained separately as
 `results/v-event-bitfield-global-btf-control-2d3e88d-20261007.tar.gz`,
@@ -7623,7 +7623,7 @@ zero; the host terminates each after its completion marker. The selected
 canonical layouts are self-contained fixtures in both arms, not accesses to
 the test image's own MM objects.
 
-The raw archive retains every relevant failed control:
+The raw experiments retains every relevant failed control:
 
 - Original `btsq` was unsupported before the MC rule. Native fentry
   attributes caused an invalid BPF backend MC instruction until removed at
@@ -7661,7 +7661,7 @@ Image SHA256:
 `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`;
 BPF object SHA256:
 `d245171781eb3fe8b7a0268da94f706d62098e95a689979db64405d3ee5e17cf`.
-The archive payload manifest is checked before expanded results are retired.
+The experiments payload manifest is checked before expanded results are retired.
 Archive SHA256:
 `e3ac9c8e6ef0b6e90a8100d0729545f4f34ff049bd28c0ba848e53475c5fdeed`
 (83 checked payload files, 39,496,616 compressed bytes).
@@ -8379,7 +8379,7 @@ The [previous inlined successor](#type-closure-tree-inlining) completes its
 native 256-case oracle but rejects stock admission at
 `R4 bitwise operator &= on pointer prohibited`, classes (a)/(b)/(c) **0/1/0**.
 That recorded control is reused; no retired generator or new baseline
-execution is claimed. Its raw archive is
+execution is claimed. Its raw experiments is
 `results/v-tree-next-library-inline-2d3e88d-20261007.tar.gz`, SHA256
 `adc70d31b16961ad5284baf620ef989cdc079c8aba82dcea23457d76a421a254`.
 
@@ -8432,7 +8432,7 @@ Source raw BTF SHA256 is
 
 Compressed archives below contain raw KVM logs, original/lowered IR, source
 and final closure graphs, source/compiler/fixture snapshots, objects and
-diagnostic controls. The canonical archive loads the exact executed object.
+diagnostic controls. The canonical experiments loads the exact executed object.
 
 | Archive under `results/` | SHA256 | Bytes |
 | --- | --- | ---: |
@@ -8579,7 +8579,7 @@ archives and their readback record are listed below.
 | `v-rcu-callback-lists-scalar-20261007.tar.gz` | 55 | `b9561a6e1bc7dc73607919c42bdb82711fbbde763952faba3244cd8a320d81f9` |
 | `v-rcu-callback-lists-canonical-20261007.tar.gz` | 9 | `d9ae2d6483c6b23bcbfa9b52afa72032b862df368872c7dfe9327d0b34ebdfb2` |
 
-Every archive payload was read back and compared with its raw file. The
+Every experiments payload was read back and compared with its raw file. The
 readback record is `results/v-rcu-callback-lists-archives-20261007.json`.
 
 <a id="type-closure-rcu-calls"></a>
@@ -8832,7 +8832,7 @@ compiler SHA256
 `06285abf935825047f4c0589a624a6d1c1adecbcae3e719428d8af4abc743a19`.
 Raw commands, logs, graphs, unit outputs and final compiler/source snapshots
 are under `results/v-closure-diagnostics-20261007/`.
-The archive `results/v-closure-diagnostics-20261007.tar.gz` contains 133
+The experiments `results/v-closure-diagnostics-20261007.tar.gz` contains 133
 files, SHA256
 `afe629520e24e7aa0f6c86b5c195f700c65cec7d35b0e54b5f0133e9a7893157`.
 Every payload was read back and compared with its expanded raw file; the
@@ -9437,7 +9437,7 @@ The actual prebuilt direction compiler is retained in the source retry's
 `frozen-direction-compiler/`; its working-tree headers changed concurrently.
 The orchestrator can now copy the supplied prebuilt source directory directly.
 
-Each archive was read back and every payload hash compared with its expanded
+Each experiments was read back and every payload hash compared with its expanded
 directory. `results/v-linker-storage-archive-readback-20261007.json` records
 the comparisons, including the excluded exploratory runs. Final evidence:
 
@@ -9787,7 +9787,7 @@ The first cross-call CFG candidate produced 64 matching outputs, but libbpf
 had discarded rejected optional BTF before loading it. A fresh canonical
 body census reported `missing function info count=0`. **That execution is
 not counted as a typed closure proof.** Retained raw summaries in its early
-archive describe bytecode admission; the function-record audit supersedes
+experiments describe bytecode admission; the function-record audit supersedes
 that interpretation. This was caught before the step was committed.
 
 A separate diagnostic preserves the exact BTF rejection:
@@ -9881,7 +9881,7 @@ Compressed untracked raw evidence, with every listed payload checked:
 | `v-tagged-complete-btf-2d3e88d-20261007.tar.gz` | 94 | 35,435,035 | `aaa46fbf82e04f997781377d3af98aeff5de8aef73acd96b2030ce0e8d374e1b` |
 | `v-tagged-canonical-admission-2d3e88d-20261007.tar.gz` | 17 | 7,087,402 | `6f75382d1af2be613d8d6d73c526be393b4123c29cfbb6e10a88f3b1216e98b6` |
 
-The final complete-BTF archive retains the successful C++ pass/plugin,
+The final complete-BTF experiments retains the successful C++ pass/plugin,
 source/final graphs and IR, exact BTF layouts/prototype report, object and
 disassembly, source/fixture snapshots, both compiler unit suites, all commands,
 separate guest logs, raw stock admission and image/config/compiler identities.
@@ -10045,11 +10045,11 @@ The positive pilot is recorded separately from confirmed source admissions.
 <a id="type-closure-tree-inlining-evidence-and-limits"></a>
 ## Evidence and limits
 
-Compressed raw evidence and archive hashes are listed below. Each archive
+Compressed raw evidence and experiments hashes are listed below. Each experiments
 contains source/compiler/fixture snapshots, source/final IR, closure graphs,
-objects and raw KVM logs; the positive archive also contains regressions,
+objects and raw KVM logs; the positive experiments also contains regressions,
 LLVM remarks, inline census and the unchanged checker's rejection. The
-canonical archive records admission of the exact executed object.
+canonical experiments records admission of the exact executed object.
 
 | Archive under `results/` | SHA256 | Bytes |
 | --- | --- | ---: |
@@ -10251,7 +10251,7 @@ stock verifier source SHA256
 Saved image-source metadata comes from prior recorded runs. Canonical
 admission uses image SHA256
 `b068d04e3e74e261e0965cd01ffe4f54b0ce3c3b590388b64130ab5476a0cba3`.
-LLVM 18 and recorded libbpf compile/load identities are in each raw archive.
+LLVM 18 and recorded libbpf compile/load identities are in each raw experiments.
 
 Run each root with the same build directory:
 
@@ -10278,8 +10278,8 @@ written; RCU and user-copy complete closure proofs remain open.
 
 Compressed raw archives under `results/` contain source/compiler snapshots,
 original and lowered IR, full KVM output and verifier logs. Each canonical
-archive contains the exact object used in its paired execution. Completed
-expanded directories were removed after every archive member was read back.
+experiments contains the exact object used in its paired execution. Completed
+expanded directories were removed after every experiments member was read back.
 
 | Archive | SHA256 | Bytes |
 | --- | --- | ---: |
@@ -10326,7 +10326,7 @@ No whole-cohort class recount or all-eBPF boot is claimed.**
 # Postorder tree closure contracts, 2026-10-07
 
 Two original-source closures compile, but **0 admitted / 0 running**.
-These are the retained-body archive below. A later
+These are the retained-body experiments below. A later
 [ordinary-inlining pilot](#type-closure-tree-inlining) runs the first-node
 algorithm inside its owning fixture; its root is excluded by the unchanged
 coverage checker, and the successor's parent decode still rejects.
@@ -10433,7 +10433,7 @@ cleared by adding a BTF layout annotation.
 
 Raw logs, source/compiler/fixture snapshots, original and lowered IR, BPF
 objects, graphs and host regressions are compressed in
-`results/v-tree-contracts-2d3e88d-20261007.tar.gz`. The archive also retains
+`results/v-tree-contracts-2d3e88d-20261007.tar.gz`. The experiments also retains
 the initial host-only ABI build error; that directory is not a KVM result.
 Archive SHA256: `926d48f58881a7c3bd87bb62c6ed74ac616d04426cdb7542fb71bdfebbdd370d`
 (183,150,320 bytes). Each executed variant's native guest completes
@@ -10576,7 +10576,7 @@ verifier log, per-function results and image identities. BPF object SHA256:
 Expanded results are retired only after checking the archive's payload
 manifest. The default list pair's regression evidence is
 `results/v-list-closure-regression-2d3e88d-20261007.tar.gz`.
-The retained-member archive has 51 checked payloads, 34,182,130 compressed
+The retained-member experiments has 51 checked payloads, 34,182,130 compressed
 bytes, SHA256
 `a48ec6fc35d85629507891a66b2c019d27c593d1f7c83aaee32c9fc95e354748`.
 Canonical stock admission and body records are in
@@ -10688,7 +10688,7 @@ source IR SHA
 frozen BTF SHA
 `2148e80a7b616c354403f1642b1d9ed0cb7375e8c6755ccb689601545fdd0798`.
 
-| Raw archive | SHA-256 | Checked payloads |
+| Raw experiments | SHA-256 | Checked payloads |
 | --- | --- | ---: |
 | `results/v-user-memory-closure-20261007.tar.gz` | `5358e703d7d197e40238aed4eb5b4c47fe8857bad59b555eee9a9fb9f05ded06` | 26 |
 | `results/v-user-memory-loops-closure-20261007.tar.gz` | `f14be2e98e51d06108d113299aa485b002123fb3c73d8fd2bf42408debd300c2` | 37 |
@@ -10886,7 +10886,7 @@ SHA256 `7ed994436eaea0a6cc4859b5eb10d71cccf3710da2972cf20d7b70f3b094821b`.
 Executing stock verifier source SHA256:
 `54413fe458bf1b579af78b76415fb27935aab82f41e4c794847dce63da1bb8b1`.
 The retained image metadata comes from the previously cited record-iterator
-archive and identifies this image, not the current checkout's verifier.
+experiments and identifies this image, not the current checkout's verifier.
 Native original x86 bodies run as a statically linked process in a separate
 four-vCPU guest with the same logical inputs and original initialized data.
 
@@ -11055,7 +11055,7 @@ python3 experiments/v-verifier/test_type_contract_audit.py \
 
 Compressed raw evidence: `results/v-type-contract-audit-2d3e88d-20261007.tar.gz`.
 Its 68 payloads total 137,587,176 uncompressed bytes; each was checked against
-the archive. Archive SHA256:
+the experiments. Archive SHA256:
 `732a15625dcdd70d8da6a038801fd3cf02c8915a5075a3bc254cddeaccffa5e9`.
 It retains commands, exact original-source measurements, superseded extraction
 failures, corrected selected per-CPU IR/graphs, original user-access IR,
@@ -11125,7 +11125,7 @@ checks two recovered fields over 100,000 inputs; this is compiler diagnostics,
 not a composed KVM execution claim. Neither spelling of the field address
 changes the verifier's register provenance. No recovered-field candidate
 replaces a selected object, and the unsuccessful pass is retained only in the
-untracked experiment archive.
+untracked experiment experiments.
 
 The 21 remaining typed (a) decisions comprise ten scalar accesses, eight
 container/variable-offset accesses, two per-CPU provenance failures and one
@@ -11172,7 +11172,7 @@ three focused guest loads and nine completed census batches are archived in
 `results/v-type-flow-20261005.tar.gz`. Disposable guest filesystem copies are
 removed; the census reuses the frozen objects in
 `/workspaces/canonical/20261004-f696333e3/selected892-boot-audited/`.
-The preceding V archive was also compacted by removing duplicate guest
+The preceding V experiments was also compacted by removing duplicate guest
 filesystems/initramfs and frozen census object copies, retaining compiler
 trial objects, source snapshots, guest logs and verdicts.
 
@@ -12295,7 +12295,7 @@ Execution image #108; core admission and new-rule admission awaits WK.
 
 Second cursor regression raw: `results/v-seq-cursor-regression-20261009.tar.gz`
 (exact WK recipe, baseline failure and repaired object; existing `480d7d97` rule).
-Uses the same differential evidence and compiler retained in the cursor-member archive.
+Uses the same differential evidence and compiler retained in the cursor-member experiments.
 
 Numeric-call read raw: `results/v-numeric-call-reads-20261009.tar.gz`
 (whole-image compiler check, core read comparison, extraction/exclusion tests,

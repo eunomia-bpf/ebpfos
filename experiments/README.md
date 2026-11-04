@@ -13,7 +13,7 @@ The [reorganization record](reorg-20261103/analysis.md) and
 | [a-asm/](a-asm/) | Current or shared lane records; directory path retained. |
 | [allbpf-20261028/](allbpf-20261028/) | Multi-part or incomplete report area; retained pending its owner. |
 | [aot/](aot/) | Ahead-of-time builds, source inputs and rung reports. |
-| [archive/](../archive/archive/) | Finished reports grouped by formal, wk, compiler, organization and pocs. |
+| [archive/](../archive/experiments/) | Finished reports grouped by formal, wk, compiler, organization and pocs. |
 | [arena-atomic-rmw/](arena-atomic-rmw/) | Current or shared lane records; directory path retained. |
 | [arena-cross-program/](arena-cross-program/) | Current or shared lane records; directory path retained. |
 | [arena-fault-semantics/](arena-fault-semantics/) | Current or shared lane records; directory path retained. |

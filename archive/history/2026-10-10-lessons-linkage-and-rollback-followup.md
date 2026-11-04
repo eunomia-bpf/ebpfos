@@ -39,7 +39,7 @@ saved prior graph/status. H1 retains its 940-path/1,203-parent-message register,
 103-project-kernel-message cross-check, 352 detailed lessons and three topic
 summaries preserving 99 unrelated mappings. H2's prior complete reading remains
 unchanged. These era records retain their own bounds; LS does not claim to
-have repeated their original historical source archive.
+have repeated their original historical source experiments.
 
 The data analyses resolve historical headings and source scope without adding
 coverage. The October 4 section comparison gains a map-only admission while
@@ -96,7 +96,7 @@ Evidence: [complete WK analysis](wk-runs/wk-20261010T110731Z.md),
 [earlier one-plugin measurement](wk-runs/wk-20261010T073245Z.md).
 
 [BPF call ABI](../lessons/bpf-call-abi.md) retains the integer-result output
-storage option and its real limits. The [frozen archive analysis and extracts](data/v-integer-results-20261010.tar.gz.md)
+storage option and its real limits. The [frozen experiments analysis and extracts](data/v-integer-results-20261010.tar.gz.md)
 record `ns_to_timespec64` and `tnum_const` stock body admissions without Linux
 body execution, plus a separate bounded generic differential control and failed
 earlier attempts. The [132432 selected checkpoint](wk-runs/wk-20261010T132432Z-early-integer-results.md)
@@ -117,7 +117,7 @@ publications read only for indexing: [ADX flag masks](../lessons/adx-carry-bits-
 [counter copyback](../lessons/px1-rollback-counter-copyback.md),
 [global record-pointer caller work](../lessons/px2-global-record-pointer-caller-exhausts-work.md)
 and [BTF void pointees](../lessons/px2-btf-void-pointee-is-type-zero.md). Their
-archive and incomplete short-file structures remain outside this source
+experiments and incomplete short-file structures remain outside this source
 review; indexing does not promote them to completed LS records. Subsequent
 pending owner entries are preserved and excluded from publication link scope.
 

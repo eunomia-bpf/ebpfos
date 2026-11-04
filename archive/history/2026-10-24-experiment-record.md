@@ -1,6 +1,6 @@
 # Experiment record (2026-10-24)
 
-On 2026-10-24, `archive/` held 2,226 study directories with 8,179 code files, including 943 per-study report scripts. (The 8,420 figure in user-instruction.md also counted files directly under each family.) Every study is listed in [archive-catalog-2026-10-24.csv](archive-catalog-2026-10-24.csv), with the first result line of its analysis, or for studies without an analysis, the commit that created it.
+On 2026-10-24, `experiments/` held 2,226 study directories with 8,179 code files, including 943 per-study report scripts. (The 8,420 figure in user-instruction.md also counted files directly under each family.) Every study is listed in [experiments-catalog-2026-10-24.csv](experiments-catalog-2026-10-24.csv), with the first result line of its analysis, or for studies without an analysis, the commit that created it.
 
 ## What was removed
 

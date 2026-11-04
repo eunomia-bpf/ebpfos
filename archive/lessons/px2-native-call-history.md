@@ -30,7 +30,7 @@ Prior target history changed the measured short-batch distributions while measur
 
 ## Options and trade-offs
 
-Long warmed batches reduce some overhead and describe sustained execution, but cannot stand in for short-entry behavior. Rotating prior target sequences, pairing order and including identical-history controls requires more diagnostic work and exposes the observed sensitivity. Controlling each hardware mechanism would need further archive. Changing product dispatch or adding per-call instrumentation based on these native timings would add cost without an established cause. The native control changes no Linux source or stock admission and supports [Design P4/P6 Measurement](../../docs/design.md); it supplies no BPF speedup or universal call price.
+Long warmed batches reduce some overhead and describe sustained execution, but cannot stand in for short-entry behavior. Rotating prior target sequences, pairing order and including identical-history controls requires more diagnostic work and exposes the observed sensitivity. Controlling each hardware mechanism would need further experiments. Changing product dispatch or adding per-call instrumentation based on these native timings would add cost without an established cause. The native control changes no Linux source or stock admission and supports [Design P4/P6 Measurement](../../docs/design.md); it supplies no BPF speedup or universal call price.
 
 ## Decision and rule location
 

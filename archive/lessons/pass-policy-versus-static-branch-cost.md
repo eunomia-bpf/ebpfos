@@ -12,7 +12,7 @@ The control changed a whole invocation path while its interpretation named one i
 
 ## Options and trade-offs
 
-Reporting full-path overhead is inexpensive and honest. Matched ablations and observation of actual context/dispatch work cost more archive and can separate contributors, with retry and helper semantics preserved. Removing source work only because a test policy ignores it changes the interface. Stock admission does not validate a performance attribution; today’s compiler/runtime must preserve Linux effects while measuring their actual complete cost.
+Reporting full-path overhead is inexpensive and honest. Matched ablations and observation of actual context/dispatch work cost more experiments and can separate contributors, with retry and helper semantics preserved. Removing source work only because a test policy ignores it changes the interface. Stock admission does not validate a performance attribution; today’s compiler/runtime must preserve Linux effects while measuring their actual complete cost.
 
 ## Decision and rule location
 

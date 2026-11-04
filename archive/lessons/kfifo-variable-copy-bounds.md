@@ -16,7 +16,7 @@ Inlining and constant specialization expose bounds, with code duplication and re
 
 ## Decision and rule location
 
-The archive reported each narrower success and raw failure; no full dynamic lifecycle claim was made. [Design Verification/Execution](../../docs/design.md) requires generic static admission and faithful bounded steps. General variable-length FIFO closure admission remains open.
+The experiments reported each narrower success and raw failure; no full dynamic lifecycle claim was made. [Design Verification/Execution](../../docs/design.md) requires generic static admission and faithful bounded steps. General variable-length FIFO closure admission remains open.
 
 ## Notice it early
 

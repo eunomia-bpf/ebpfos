@@ -27,7 +27,7 @@ Secondary cuts (intersections of the whole-image union):
 
 Open-boundary whole image: **3,698 own admitted /8,576 compiled /15,104 completed of20,965**;5,861 pending. [Immediate RT list/CSV](open-image/wk-open-image-20261019T194106Z/analysis.md). Checked native callees;compiled closure/entry execution separate.
 
-unverified: hint-able 2,080 / not hint-able 2,432 / unknown 366; hint ceiling 2,080 additional (conditional upper bound; later stops censored; 15,104/20,965 measured). [Classification](../../archive/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
+unverified: hint-able 2,080 / not hint-able 2,432 / unknown 366; hint ceiling 2,080 additional (conditional upper bound; later stops censored; 15,104/20,965 measured). [Classification](../../docs/history/wk-runs/wk-open-image-20261019T194106Z-hint-triage/analysis.md).
 
 **Last full census:** 11,229 compiled / 4,643 own admitted / 4,570 complete loads; own +46/−75 and complete +53/−77 versus its predecessor. [All 20,965 matched verdicts and loss owners](open-image/wk-open-image-20261019T033119Z/delta/analysis.md).
 
@@ -49,7 +49,7 @@ Current emitted closure: [prefix artifact audit](open-image/wk-open-image-202610
 | Unimplemented opcode | 4 | U |
 | Dependency not compiled | 0 | P/U/V/SC (callees) |
 
-Dependency0 is the open-boundary recipe. [Source-only callee ranking](../../archive/history/wk-runs/wk-source-dependencies-20261019T0336Z/analysis.md): queued_spin_lock_slowpath blocks4,765 compiled/571 BusyBox roots;counts overlap,not predicted admissions. [Current scheduler gap](open-image/wk-open-image-20261019T194106Z/scheduler-current-gap/analysis.md):368 names;btf_prototype: native argument pointee must be scalar or a scalar-only struct 90(V),historical link refusal: entry_check 43(RT/P),ownership: # must be referenced or trusted 33(U). Prior link refusals/artifacts stay distinct. [Pipe cut](pipe-current-refresh/analysis.md):40/44 compiled,11 own,2 closures,0newlinks.
+Dependency0 is the open-boundary recipe. [Source-only callee ranking](../../docs/history/wk-runs/wk-source-dependencies-20261019T0336Z/analysis.md): queued_spin_lock_slowpath blocks4,765 compiled/571 BusyBox roots;counts overlap,not predicted admissions. [Current scheduler gap](open-image/wk-open-image-20261019T194106Z/scheduler-current-gap/analysis.md):368 names;btf_prototype: native argument pointee must be scalar or a scalar-only struct 90(V),historical link refusal: entry_check 43(RT/P),ownership: # must be referenced or trusted 33(U). Prior link refusals/artifacts stay distinct. [Pipe cut](pipe-current-refresh/analysis.md):40/44 compiled,11 own,2 closures,0newlinks.
 
 **Admission losses:** pinned epoch retains2 inode wrapperPC25 stops(V/P). [V’s exact-object scoped recovery](../eval/admission-losses-20261019/analysis.md):2/2 admit,768 capable calls;privilegedunwitnessed. Both names already linked,0newnames;no backfilled full-epoch recovery.
 

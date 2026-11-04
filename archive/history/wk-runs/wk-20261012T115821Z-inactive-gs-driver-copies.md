@@ -1,4 +1,4 @@
-# Inactive GS archive retain images while duplicate driver sources retire
+# Inactive GS experiments retain images while duplicate driver sources retire
 
 Raw: `results/wk-20261012T115821Z/inactive-gs-driver-copies/`. [CSV extract](wk-20261012T115821Z-inactive-gs-driver-copies.csv).
 

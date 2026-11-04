@@ -169,7 +169,7 @@ route until that like-for-like oracle succeeds.
    across the whole build; retain only generic lowering/services that improve
    verified coverage without differential regressions.
 
-### Open risks and deciding archive
+### Open risks and deciding experiments
 
 - **Import closure:** U must show how many of P's 259-name inventory compile
   transitively, then which typed exports/effects admit and execute; count

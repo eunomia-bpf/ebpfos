@@ -1,6 +1,6 @@
 # Retained archive layout
 
-These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../archive/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
+These related records were merged on 2026-10-27. Each section retains the original observations, dates, limits and evidence. Rules remain in [AGENTS.md](../../AGENTS.md). The [lesson index](../../docs/lessons.md) links to individual records; the [merge record](../history/2026-10-27-lessons-by-topic.md) lists the source files.
 
 <a id="archive-relocation"></a>
 <a id="archive-relocation--archiving-runners-can-break-repository-lookup"></a>
@@ -235,7 +235,7 @@ Publishing an analysis before deleting raw is insufficient if later compact arch
 
 On 2026-10-10 [4e77e96e](https://github.com/eunomia-bpf/ebpfos/commit/4e77e96e) repaired a WK host archival control. It used the active `035509` compiler checkpoint and host-test metadata with a fixture completed summary. The compact archive omitted `progress.json.gz`, `compiler-checkpoint.json.gz` and `evidence-control.json.gz`; regenerating publication dropped the host-test CSV row. The preservation list now retains these inputs plus actual batch/single-pass interruption records. After repair live and archived analysis/CSV agree exactly, and 85 WK host tests pass. These are host diagnostics, including mocked orchestration; no new stock load or runtime execution was established.
 
-The [frozen analysis](https://github.com/eunomia-bpf/ebpfos/blob/926ae33a/archive/history/wk-runs/wk-20261010T035509Z.md) and [CSV](https://github.com/eunomia-bpf/ebpfos/blob/926ae33a/archive/history/wk-runs/wk-20261010T035509Z.csv) retain three fields missing before repair, zero afterward and exact extract equality. `results/wk-20261010T035509Z/` retains `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz`, the compressed reproduction script and new test log; the prior 84-test log remains separate. The active batch's full stock/closure result was still pending.
+The [frozen analysis](https://github.com/eunomia-bpf/ebpfos/blob/926ae33a/docs/history/wk-runs/wk-20261010T035509Z.md) and [CSV](https://github.com/eunomia-bpf/ebpfos/blob/926ae33a/docs/history/wk-runs/wk-20261010T035509Z.csv) retain three fields missing before repair, zero afterward and exact extract equality. `results/wk-20261010T035509Z/` retains `archive-metadata-before.json.gz`, `archive-metadata-after.json.gz`, the compressed reproduction script and new test log; the prior 84-test log remains separate. The active batch's full stock/closure result was still pending.
 
 <a id="compact-archive-lost-report-metadata--root-cause"></a>
 ## Root cause

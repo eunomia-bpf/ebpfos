@@ -1,7 +1,7 @@
 # RT progress before the compiled-provider step
 
 These preceding RT rows are preserved verbatim when replacing the current
-status with the landed9afbd655f result. They retain the earlier archive
+status with the landed9afbd655f result. They retain the earlier experiments
 and their limitations; current TODOs remain in implementation.md.
 
 Source: `docs/acceptance-pocs.md`

@@ -114,7 +114,7 @@ The standing TEST lane selects checks; exact names and the shared
 
 Current experiment inputs remain at their configured `/workspaces` paths.
 Active archive stay at the top of `archive/`; finished reports that
-have no current readers are under `archive/archive/`. See the
+have no current readers are under `archive/experiments/`. See the
 [experiment directory](../experiments/README.md) for retained paths. Module directories under
 `tools/` and `runtime/` stay in place; safe loose interfaces are grouped within
 their existing owning modules. Proposed later directory moves are in

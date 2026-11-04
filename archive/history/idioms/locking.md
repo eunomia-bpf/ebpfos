@@ -82,5 +82,5 @@ Construct lock objects through owner exports. Admit complete closures and
 exercise them in four-vCPU KVM, comparing state and outputs with a separate
 native oracle. Diagnostics must reject missing/double unlock, wrong mode,
 unmatched IRQ restore and invalid sleeping. No complete closure proof yet.
-Historical route archive are retained only in
+Historical route experiments are retained only in
 [history](../2026-10-06-effect-idiom-transitional-notes.md).

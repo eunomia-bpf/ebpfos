@@ -49,7 +49,7 @@ The remote-TLB and pipe controls use four-vCPU KVM Linux `7.1.8-00269-gb809cfaaf
 
 ## Data and checks
 
-`results/lessons-entry-and-transport-review-20261010/` retains compressed source inventory/chronology, documentation-check output and exact historical availability/reference lists. The adjacent [CSV](2026-10-10-lessons-entry-and-transport-followup.csv), **34 data rows / 2,148 bytes**, records the inventory and check counts below 1 MB. This lane runs documentation checks only; it does not rerun compiler, verifier, guest or application archive. Analysis and extract are pushed before any possible raw cleanup; the compressed raw remains retained.
+`results/lessons-entry-and-transport-review-20261010/` retains compressed source inventory/chronology, documentation-check output and exact historical availability/reference lists. The adjacent [CSV](2026-10-10-lessons-entry-and-transport-followup.csv), **34 data rows / 2,148 bytes**, records the inventory and check counts below 1 MB. This lane runs documentation checks only; it does not rerun compiler, verifier, guest or application experiments. Analysis and extract are pushed before any possible raw cleanup; the compressed raw remains retained.
 
 Checks cover requested sections, dates/evidence, manual index summaries and uniqueness, surviving-source membership, document links/anchors, and cited parent commits/exact Git paths. Removed reviewed structures use separately recorded historical references; missing raw is never asserted available. These checks validate documentation references and scope, not compiler semantics or a safety proof. The deleted Markdown/index writer remains absent. Explicit-path commits preserve other lanes' work; normal bounded retries handle shared index/ref races.
 

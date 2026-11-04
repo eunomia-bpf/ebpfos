@@ -4,7 +4,7 @@ A successful comparison of two empty logs establishes no workload behavior. A mi
 
 ## What happened
 
-On 2026-10-02 [005346f3](https://github.com/eunomia-bpf/ebpfos/commit/005346f3) recorded that `trace.c` warned about an unknown trace kind but returned zero. Its empty output could therefore compare equal on both replay arms and pass vacuously. The correction returned status 2 and made the host self-test derive the kind set from the generator's dispatch. The full archived [differential status](../history/toolchain-before-end-state/difftest/STATUS.md) preserves the defect and correction. The commit does not identify a raw failed-run archive or a new KVM run for this repair; the separately listed successful guest archive are not evidence that an unknown kind ran.
+On 2026-10-02 [005346f3](https://github.com/eunomia-bpf/ebpfos/commit/005346f3) recorded that `trace.c` warned about an unknown trace kind but returned zero. Its empty output could therefore compare equal on both replay arms and pass vacuously. The correction returned status 2 and made the host self-test derive the kind set from the generator's dispatch. The full archived [differential status](../history/toolchain-before-end-state/difftest/STATUS.md) preserves the defect and correction. The commit does not identify a raw failed-run experiments or a new KVM run for this repair; the separately listed successful guest experiments are not evidence that an unknown kind ran.
 
 ## Root cause
 

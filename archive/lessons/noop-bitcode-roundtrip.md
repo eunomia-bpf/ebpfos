@@ -24,7 +24,7 @@ The historical driver retained original `u.bc` on a no-change context pass. [Des
 
 ## Notice it early
 
-Compare no-op pass logs, serialized inputs and final objects before crediting a semantic rule. Separate the O2 change from caller-context and no-op-link changes in paired archive. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
+Compare no-op pass logs, serialized inputs and final objects before crediting a semantic rule. Separate the O2 change from caller-context and no-op-link changes in paired experiments. [caller-context comparison](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/modules/net/BUSYBOX-ENTRY-CONTEXT.md).
 
 Distinguish a semantic repeat assertion from exact artifact-byte equality; inspect the actual difference rather than dropping all metadata from the comparison. This is an inferred review step from the retained varargs test failure, not permission to normalize away source type or linkage changes. [Corrected host control](../../experiments/v-verifier/VARARGS-RESULTS-20261010.md).
 

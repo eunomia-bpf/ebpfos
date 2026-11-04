@@ -214,7 +214,7 @@ PC/SP and machine root can leave donor text/data.
    unmapped, poisoned and reclaimed. A KOperation native emission is an
    execution cache of its owning BPF component, not a native fallback.
 
-## Ranked open problems and deciding archive
+## Ranked open problems and deciding experiments
 
 1. **Import/type closure before verifier:** U binds P's unresolved imports
    from same-build C, typed component exports and L1 effects; rerun P's 139

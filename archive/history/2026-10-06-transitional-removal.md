@@ -528,7 +528,7 @@ no longer invokes takeover coverage gates. All six identical-oracle controls
 pass and all six deliberately incorrect adapters are detected (seed 7,
 400 requested operations). Both retained shell scripts pass syntax checks.
 Raw: `results/u-difftest-removal-20261007/host-controls.log` and
-`comparator-logs.tar.gz` in that directory. The archive retains traces,
+`comparator-logs.tar.gz` in that directory. The experiments retains traces,
 full byte-stream logs and divergence output, without build executables.
 
 No kernel source/build changes or new KVM claim accompany this follow-up.
@@ -544,8 +544,8 @@ Inventory before removal, 2026-10-07:
 - `kernel/kernel/ebpfos/koperation.c: ebpfos_kprog_component_filter tracing/FENTRY alternative` — Grants component KOperations to that retired native-caller tracing route; remove the alternative without changing upstream verifier rules, limits or KOperation instruction semantics.
 - `tools/component-gen/elf_audit.py` — Orphaned retired generator/admission library: produces code through Python with regex inspection of IR and a synthetic ELF/map/tool identity contract; current code production and type analysis are C++ LLVM/libbpf.
 - `tools/componentizer/plan/x86_report_round.py` — Orphaned report for the deleted partial-import/native-entry codegen round; retains the takeover metric and cannot supply complete-closure evidence. Current closure accounting stays in lane M2.
-- `tools/componentizer/FOREIGN_HANDLES.md` — Advertises the deleted opaque native-handle lowering, arena compatibility and native network effect route; archive the report instead of presenting it as a current compiler interface.
-- `tools/componentizer/indirect/README.md` — Documents deleted native identity/import dispatch, ABI packaging and arena runtime fallbacks; archive the historical report and describe only retained assembly/stack diagnostics.
+- `tools/componentizer/FOREIGN_HANDLES.md` — Advertises the deleted opaque native-handle lowering, arena compatibility and native network effect route; experiments the report instead of presenting it as a current compiler interface.
+- `tools/componentizer/indirect/README.md` — Documents deleted native identity/import dispatch, ABI packaging and arena runtime fallbacks; experiments the historical report and describe only retained assembly/stack diagnostics.
 - `tools/componentizer/compose/README.md: native boundary and arena workflow` — Sends unresolved linked declarations into a deleted native-import boundary; replace that recipe with complete compiled-closure requirements.
 - `tools/componentizer/BTF-TYPES.md: native import and FENTRY argument contracts` — Describes deleted native exports and native-caller admission as consumers of type recovery; retain source/BTF recovery and ordinary compiled-call typing, which grant no pointer trust or ownership.
 
@@ -592,8 +592,8 @@ Inventory before removal, 2026-10-07:
 
 - `tools/componentizer/idioms/field_grants.cpp` — Generates per-root native-BTF field permissions from a manually supplied publisher table for the deleted native-entry write interface; it neither derives each function's source write set nor has a retained consumer.
 - `experiments/m2-busybox-set/run-write-pilots.py` — Builds grants and runs the deleted native-cohort binding/substitution pipeline; it is not a complete compiled closure test.
-- `experiments/m2-busybox-set/write-permissions.tsv` — Hand-selected permissions for that removed native-caller entry; archive as experimental input, not current field authority.
-- `experiments/m2-busybox-set/WRITE-PILOTS.md`, `write-pilots-2d3e88d-20261006.tsv` — Native-entry substitutions/counters and stale reproduction instructions; archive the historical result and retain no active route recipe.
+- `experiments/m2-busybox-set/write-permissions.tsv` — Hand-selected permissions for that removed native-caller entry; experiments as experimental input, not current field authority.
+- `experiments/m2-busybox-set/WRITE-PILOTS.md`, `write-pilots-2d3e88d-20261006.tsv` — Native-entry substitutions/counters and stale reproduction instructions; experiments the historical result and retain no active route recipe.
 
 The retained C++ `write_contract.cpp` computes source scalar/range facts from
 original LLVM/BTF and grants no verifier authority. Its private-storage
@@ -602,13 +602,13 @@ linking/runtime algorithms, epochs, migration and KOperations stay.
 
 The same dependency audit identifies these retired caller/recipe paths:
 
-- `experiments/m2-busybox-set/design-coverage.json` — Unused design list credits native-caller pilots as current effect designs; archive these historical scopes.
+- `experiments/m2-busybox-set/design-coverage.json` — Unused design list credits native-caller pilots as current effect designs; experiments these historical scopes.
 - `experiments/m2-busybox-set/prepare-unified-round.py` — Prepares deleted native imports, typed native entries and native substitutions.
 - `experiments/m2-busybox-set/test_prepare_unified_round.py` — Tests that retired native recipe and has no retained pipeline consumer.
 - `experiments/m2-busybox-set/resume-unified-build.py` — Executes a frozen copy of the removed native-cohort compiler pipeline; recorded results remain readable without executing it.
 - `experiments/m2-busybox-set/composed-runner.c` — Installs native function routes and records fallback/native-import counters during BusyBox.
 - `experiments/m2-busybox-set/run-composed-kvm.sh` — Builds and launches that native substitution runner.
-- `experiments/m2-busybox-set/composed-oracle.md` — Advertises native-route execution and retired reproduction commands; archive the result.
+- `experiments/m2-busybox-set/composed-oracle.md` — Advertises native-route execution and retired reproduction commands; experiments the result.
 - `experiments/lk-component-linker/route.py` — Generates native-entry routing packages and staged writeback from the removed function-route pipeline.
 - `experiments/lk-component-linker/import-bridges.py` — Generates kfunc bridges to native fallback/stable native-entry stubs.
 - `experiments/lk-component-linker/build-component.py` — Uses the deleted native-cohort code-production recipe around the retained C++ linker.
@@ -623,12 +623,12 @@ The same dependency audit identifies these retired caller/recipe paths:
 - `experiments/lk-component-linker/run-pointer-entry-kvm.sh` — Runs compiled pointer entries through a native caller object oracle.
 - `experiments/lk-component-linker/typed-export-refusal-run.c` — Uses the removed typed native-entry publication runner.
 - `experiments/lk-component-linker/typed-export-refusal.bpf.c` — Fixture tags target that deleted native-entry ABI and its publication controls.
-- `experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; archive and document retained diagnostics.
+- `experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; experiments and document retained diagnostics.
 - `experiments/lk-component-linker/STATUS.md` — Native coexistence rounds and counters belong in history, not current end-state status.
 - `experiments/lk-component-linker/COORDINATION.md` — Old native bridge/route implementation instructions belong in history.
 - `experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
 - `experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
-- `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; archive rather than retain the old route recipe.
+- `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; experiments rather than retain the old route recipe.
 - `experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
 - `experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
 
@@ -833,7 +833,7 @@ The twelve foreign dirty launchers/documents listed above and untracked
 runner environment are preserved; their removal remains blocked by the
 shared-checkout no-overwrite rule, not by a retained native runtime API.
 
-## Follow-up audit: orphaned native takeover archive
+## Follow-up audit: orphaned native takeover experiments
 
 Inventory before removal, 2026-10-07. These are clean, tracked callers,
 producers and test adapters for APIs already removed from the current kernel.
@@ -1537,7 +1537,7 @@ prototype matching with independent source-debug layout facts. Both diagnostics
 are retained, with the corrected final controls. Layout facts grant no pointer
 permission. No removed Python producer is restored or executed: 0/82 present.
 
-Raw: `results/u-native-read-removal-20261007.tar.gz`, including report archive
+Raw: `results/u-native-read-removal-20261007.tar.gz`, including report experiments
 hashes, commands, failures and final host logs. Three own completed diagnostic
 build directories were deleted. Kernel remains clean at `e5604910b`; no new
 KVM run is claimed for this deletion. Latest actual U closure evidence remains
@@ -1597,7 +1597,7 @@ The removed Python generator presence audit remains 0/82. No native cast
 producer or frozen native producer binary is run or restored.
 
 Raw: `results/u-native-view-removal-20261007.tar.gz`, including current build/test
-commands, report archive hashes and final logs (25 byte-verified files).
+commands, report experiments hashes and final logs (25 byte-verified files).
 Three obsolete own type/view plugin copies were deleted; current variants
 reuse `.build/u-endstate-compiler/native-read-removal/`. Kernel stays clean at
 `e5604910b`; this removal runs no new guest. Latest real U closure evidence is
@@ -1620,8 +1620,8 @@ Inventory before removal:
 - `experiments/kfifo-ir-capacity/run-dynamic-migrate-kvm.sh` — Runs the Python migration producer and restores the frozen loader to replay old generated artifacts; delete this launcher.
 - `experiments/kfifo-ir-capacity/dynamic_migrate_runner.c` — Depends unconditionally on the Python-produced `migration_plan.h`; delete the obsolete generator-only consumer.
 - `experiments/kfifo-lifecycle/persistent_reload_runner.c`: `AUTO_LAYOUT_MIGRATION` and `RENAME_REPLACEMENT` regions — Consume the removed Python-produced copy/initialization tables; remove these branches while retaining the independent manual object-migration reference fixture.
-- `experiments/kfifo-lifecycle/README.md` — Advertises the retired producer/ELF-rewrite launcher; archive unchanged and leave a historical pointer with the scope of retained fixtures.
-- `experiments/kfifo-ir-capacity/README.md` — Advertises the retired generated migration route and its old measurements; archive unchanged and leave a historical pointer without replay instructions.
+- `experiments/kfifo-lifecycle/README.md` — Advertises the retired producer/ELF-rewrite launcher; experiments unchanged and leave a historical pointer with the scope of retained fixtures.
+- `experiments/kfifo-ir-capacity/README.md` — Advertises the retired generated migration route and its old measurements; experiments unchanged and leave a historical pointer without replay instructions.
 
 Keep the current C++ `tools/componentizer/migrate/version_pass.cpp`, its
 libbpf BTF model and host regressions, and the runtime migration/epoch/rollback
@@ -1680,7 +1680,7 @@ Inventory before removal:
 - `experiments/kfifo-ir-capacity/dynamic_probe.bpf.c`: `GENERATED_BINDING` regions — Include and call the Python-generated bind/commit helpers; remove those regions, keeping the independent manual extent fixture.
 - `experiments/kfifo-ir-capacity/dynamic_lifecycle_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving the manual reference fixture.
 - `experiments/kfifo-lifecycle/persistent_probe.bpf.c`: `GENERATED_BINDING` regions — Same generated bind/commit consumer; remove it, preserving manual reference fixture variants.
-- `experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; archive unchanged and leave a historical pointer.
+- `experiments/kfifo-descriptor-binding/README.md` — Advertises the retired producer and launcher; experiments unchanged and leave a historical pointer.
 
 Already modified by another lane and preserved under the shared-checkout rule:
 
@@ -1717,7 +1717,7 @@ No retired generator or frozen loader is restored or run. These diagnostics
 provide no new execution or admission claim.
 
 Raw: `results/u-descriptor-route-removal-20261007.tar.gz`, including commands,
-manual-fixture hashes, initial failure and final logs, and report archive hash.
+manual-fixture hashes, initial failure and final logs, and report experiments hash.
 Completed own fixture bitcode is deleted after hash comparison; the current
 extent analyzer reuses `.build/u-endstate-compiler/extent-removal/`. Kernel
 stays clean at `e5604910b`; no new guest is run. U remains 26 compiled/26
@@ -1774,7 +1774,7 @@ and 170 M2 working-checkout host tests pass. Removed Python generators remain
 LLVM fixture execution are not KVM or admission claims.
 
 Raw: `results/u-postcodegen-route-removal-20261007.tar.gz`, with current commands,
-compiler/fixture output, identities and report archive hashes. Completed own
+compiler/fixture output, identities and report experiments hashes. Completed own
 fixture IR/bitcode is deleted after recording hashes; the active copy plugin
 remains in `.build/u-kfifo-copy-host`. Kernel stays clean at `e5604910b`; no
 new guest is run for deletion. U remains 26 compiled/26 admitted/26 running
@@ -1820,7 +1820,7 @@ Raw: `results/u-planner-cohort-removal-20261007.tar.gz`, nine byte-verified
 files/3,009 bytes, SHA-256
 `9d5d285fcb524c979705c57b7d30e5b2c4d5b59e3939a879fe34345432a82599`.
 Temporary lifter build outputs were removed by its host harness, and expanded
-logs removed after archive verification. No kernel change or new KVM run.
+logs removed after experiments verification. No kernel change or new KVM run.
 Kernel stays clean at `e5604910b`; U remains 26 compiled/26 admitted/26 running
 (+0 cleanup). Latest actual U evidence is the three file-mode source closures,
 1,024 identical paired four-vCPU KVM cases, 7,467 canonical analyzed
@@ -1957,7 +1957,7 @@ Raw: `results/u-rtc-write-closures-20261007.tar.gz`, 66 byte-verified files,
 `3c43e098e314536b3f4c2bb34d7d6e0035fcbf3c7ed8cf8fac1f66ac46cc3f05`.
 Large cited source/final/object artifacts stay in `.build/u-rtc-write-closures`;
 ten redundant own outputs (135,359,028 bytes) and expanded logs are deleted
-after hash recording and archive byte verification.
+after hash recording and experiments byte verification.
 
 
 ## Final stopped-lane cleanup — 2026-10-07
@@ -2079,7 +2079,7 @@ switching, kernel views and all-eBPF boot/BusyBox remain unproved.
 [Latest source closure](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
 
 Raw: `results/u-libbpf-removal-20261007.tar.gz`, 20 files byte-compared with
-the archive before removing the expanded directory, 1,321,029 payload bytes.
+the experiments before removing the expanded directory, 1,321,029 payload bytes.
 SHA-256: `d89fdae3ae8c82b107ce217a142433377cb83bddc6e881119e5fc75b62ec0bee`.
 The new library/loader remain in `.build/u-clean-libbpf/`; the unchanged
 record source/oracle/final IR and exact object remain in

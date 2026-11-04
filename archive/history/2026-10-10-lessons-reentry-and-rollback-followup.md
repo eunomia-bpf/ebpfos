@@ -51,7 +51,7 @@ large experiment CSVs are inventory, not newly claimed complete prose reading.
 | Infrastructure | [Reader history bounds](../lessons/px1-reader-history-buffer-bound.md), completed | The same producer retains a fortified host build failure before KVM and a corrected bounded append. The post-read check did not protect the preceding destination/count arithmetic; no runtime overflow is claimed. |
 | Infrastructure | [Concatenated gzip and sequential tar](../lessons/concatenated-gzip-tar-stream-reader.md), new; [recompression costs](../lessons/cached-log-recompression.md), updated | `883d2b1d8` retains the failed `r|gz` audit and corrected `gzip.GzipFile` plus `r|` readback of all 9,765 triplets. Reader clocks, complete audit clocks and partial checkpoint clocks remain distinct. The reader trap now has its own file; compression trade-offs remain in their existing file. |
 | Infrastructure | [Executable modes](../lessons/cached-output-lost-executable-mode.md), updated | The repeated native-loop packaging observation is consolidated into its existing guest recurrence. The failed `/init` attempt supplies no benchmark result; unchanged benchmark bytes complete only after execute modes are restored. |
-| Infrastructure | [Obsolete macro body](../lessons/macro-edit-retained-obsolete-body.md), completed; [setup fields in extracts](../lessons/extract-schema-omitted-setup-fields.md), completed | `3e9f224af` and the recovered build/execution analyses retain a failed host build separately from the corrected native run and later CSV-writer exception. Re-extraction of the same intact archive supplies no second guest execution or missing raw bytes. |
+| Infrastructure | [Obsolete macro body](../lessons/macro-edit-retained-obsolete-body.md), completed; [setup fields in extracts](../lessons/extract-schema-omitted-setup-fields.md), completed | `3e9f224af` and the recovered build/execution analyses retain a failed host build separately from the corrected native run and later CSV-writer exception. Re-extraction of the same intact experiments supplies no second guest execution or missing raw bytes. |
 
 Every completed or new lesson includes its problem, dated evidence, root cause,
 design options and costs, current decision/rule location, early diagnostics and
@@ -105,7 +105,7 @@ records: native continuation, consumed-output rollback, reader bounds, debug
 intrinsic counting and gzip streaming. Two later records are read solely for
 their index summaries: [XADD output order](../lessons/xadd-sum-write-wins-over-old-value-output.md)
 and [shared-pipe draining](../lessons/px1-rollback-shared-pipe-drain.md).
-Their archive and later compiler work are outside the 49-commit review.
+Their experiments and later compiler work are outside the 49-commit review.
 Concurrent lines are preserved; no index generator is used or restored.
 
 Checks cover completed structures and dated evidence, unique grouped index

@@ -1,6 +1,6 @@
 # Checks without a safety property obstructed delivery
 
-An admission or release check can consume large effort and block archive without protecting memory safety, lifetime, context or an observed correctness defect.
+An admission or release check can consume large effort and block experiments without protecting memory safety, lifetime, context or an observed correctness defect.
 
 ## What happened
 

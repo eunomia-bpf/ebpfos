@@ -163,7 +163,7 @@ dropped so a kernel gitlink move no longer forces a re-differential, and
 generator, checks each mask still equals the manifest, and re-differentials
 them), and for every lifted asm opcode (the aggregate runs every per-opcode
 execution differential, not just the core lifter test),
-`experiments/a-asm` inventory. Paused: X (paper draft `d439246`; archive
+`experiments/a-asm` inventory. Paused: X (paper draft `d439246`; experiments
 first). Stopped: Z, M1, W, F, E1, H, C, E3, T.
 
 ## Key results so far

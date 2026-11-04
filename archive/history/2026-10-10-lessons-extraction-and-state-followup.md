@@ -7,7 +7,7 @@ The [adjacent key CSV](2026-10-10-lessons-extraction-and-state-followup.csv)
 records reading scope and documentation checks. Compressed review observations
 remain in `results/lessons-extraction-and-state-review-20261010/`. This lane
 launched no compiler, verifier or guest; cited executions belong to the
-producer archive. The two explicitly named later occupied-pipe documents
+producer experiments. The two explicitly named later occupied-pipe documents
 below supplement this fixed source audit without extending it to all later work.
 
 ## Compilation and verification first

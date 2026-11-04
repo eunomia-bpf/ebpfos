@@ -1,6 +1,6 @@
 # Report workers need an importable module
 
-Creating a module object in an orchestration process does not make its functions importable in a worker. A report batch failed while publishing its inventory because multiprocessing could not resolve the dynamically chosen module name. [Original record](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/archive/lessons/report-worker-module-import.md).
+Creating a module object in an orchestration process does not make its functions importable in a worker. A report batch failed while publishing its inventory because multiprocessing could not resolve the dynamically chosen module name. [Original record](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/docs/lessons/report-worker-module-import.md).
 
 ## What happened
 
@@ -22,7 +22,7 @@ Inference from the recorded diagnostic and [worker submission code](https://gith
 
 ## Options and trade-offs
 
-Using the existing command-line entry point is the chosen small orchestration repair and keeps the normal worker setup. Registering a dynamic module before submission could support embedded orchestration but needs care about worker import behavior; no separate successful dynamic-import control is reported. A single-process reader avoids function pickling at a possible throughput cost. None changes Linux semantics, stock verification or measured kernel performance; the record supplies no report throughput comparison. [Original failure and chosen retry](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/archive/lessons/report-worker-module-import.md).
+Using the existing command-line entry point is the chosen small orchestration repair and keeps the normal worker setup. Registering a dynamic module before submission could support embedded orchestration but needs care about worker import behavior; no separate successful dynamic-import control is reported. A single-process reader avoids function pickling at a possible throughput cost. None changes Linux semantics, stock verification or measured kernel performance; the record supplies no report throughput comparison. [Original failure and chosen retry](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/docs/lessons/report-worker-module-import.md).
 
 ## Decision and rule location
 
@@ -31,7 +31,7 @@ Repository publication and retention rules remain in
 
 ## Notice it early
 
-Test worker submission before treating inventory publication as completed inspection. Keep published inventory, inspected evidence and eligible raw retirement separate, and retain a worker import failure as a host failure. A proposed one-item dynamic-import control would test the registration path; this lane ran no such control. [Recorded failure scope](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/archive/lessons/report-worker-module-import.md).
+Test worker submission before treating inventory publication as completed inspection. Keep published inventory, inspected evidence and eligible raw retirement separate, and retain a worker import failure as a host failure. A proposed one-item dynamic-import control would test the registration path; this lane ran no such control. [Recorded failure scope](https://github.com/eunomia-bpf/ebpfos/blob/3fddfa36/docs/lessons/report-worker-module-import.md).
 
 ## Related lessons
 

@@ -199,7 +199,7 @@ def main():
     try: wk.build_all(build, run, args.jobs)
     finally: wk.ROOT = ROOT
     with tarfile.open(run/'compiler-source.tar.gz', 'w:gz') as archive:
-        for path in [snapshot/'tools', snapshot/'archive']:
+        for path in [snapshot/'tools', snapshot/'experiments']:
             archive.add(path, arcname=str(path.relative_to(snapshot)))
     compiler = {p.name: wk.digest(p) for p in build.iterdir() if p.is_file()}
     for path in build.iterdir():

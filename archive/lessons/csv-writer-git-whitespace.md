@@ -8,7 +8,7 @@ Explicit LF preserves every parsed field; initial extracts, refusal and
 Check staged new files as well as tracked worktree diffs: the latter omitted
 these newly created CSVs and did not expose their line endings.
 The October 26 [256-object verification
-wave](../../archive/experiments/wk/wk-ready-verification-20261026-wave02/analysis.md) repeats this
+wave](../../experiments/archive/wk/wk-ready-verification-20261026-wave02/analysis.md) repeats this
 at the batched publisher: default writer CRLF stops the dependent commit. Explicit LF
 preserves all parsed cells in the four extracts.
 `results/wk-ready-verification-20261026-wave02/publication-format.json.gz` records the

@@ -16,7 +16,7 @@ Two gates use native Linux wait queues, a shared spinlock and separate active
 counts. Each has generation tag 1, a closed flag and a publication flag. Entries
 use `prepare_to_wait`, `schedule` and `finish_wait`; admission and exit update
 the count under the spinlock. A native manager thread for each gate closes it
-and waits on a common drain wait queue. These are generation-tag archive;
+and waits on a common drain wait queue. These are generation-tag experiments;
 no different compiled function bodies or layouts are loaded, and no code or
 data is retired.
 

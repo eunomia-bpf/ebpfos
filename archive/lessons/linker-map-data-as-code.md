@@ -20,7 +20,7 @@ cites `results/p-linked-entries-20261010.tar.gz`, `candidate.json`,
 `scoped/summary.json` and `differential/summary.json`. No full-run gain is
 attributed; WK owns the next complete measurement.
 
-The 2026-10-10 ordinary C caller work in [133e258d](https://github.com/eunomia-bpf/ebpfos/commit/133e258d) records this classification distinction in [the contemporaneous narrow-register lesson](https://github.com/eunomia-bpf/ebpfos/blob/133e258d/archive/lessons/narrow-asm-input-upper-register-bits.md). The native caller scan uses ELF symbol types and executable section flags before decoding. [Batch analysis and CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-c-abi-20261010.tar.gz` and its decoder/parser controls. They give no separate count of map-data misclassifications or measured admission gain from this filter. The independently retained LKGS failure is in an actual executable extent and remains a different limitation.
+The 2026-10-10 ordinary C caller work in [133e258d](https://github.com/eunomia-bpf/ebpfos/commit/133e258d) records this classification distinction in [the contemporaneous narrow-register lesson](https://github.com/eunomia-bpf/ebpfos/blob/133e258d/docs/lessons/narrow-asm-input-upper-register-bits.md). The native caller scan uses ELF symbol types and executable section flags before decoding. [Batch analysis and CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-c-abi-20261010.tar.gz` and its decoder/parser controls. They give no separate count of map-data misclassifications or measured admission gain from this filter. The independently retained LKGS failure is in an actual executable extent and remains a different limitation.
 
 ## Root cause
 

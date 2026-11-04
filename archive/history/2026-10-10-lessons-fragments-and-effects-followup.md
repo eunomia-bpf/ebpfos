@@ -116,7 +116,7 @@ write accurate index summaries:
 [extract setup schema](../lessons/extract-schema-omitted-setup-fields.md),
 [obsolete macro fragment](../lessons/macro-edit-retained-obsolete-body.md),
 [named-metadata pointer iteration](../lessons/named-metadata-iterator-yields-pointer-values.md).
-Later compiler changes and guest archive are not folded into the fixed
+Later compiler changes and guest experiments are not folded into the fixed
 63-commit review. Concurrent index additions are preserved, not regenerated.
 
 Documentation checks cover 735 complete structures and dated evidence, index

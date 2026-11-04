@@ -3,7 +3,7 @@
 [Restoration failure](../migration-access-restoration-failure/README.md) left
 accepted work blocked when the producer retained its claim after rollback failed;
 its saved fields were local and disappeared at return. This measures later
-recovery with retained inputs. Earlier migration undo archive measured a
+recovery with retained inputs. Earlier migration undo experiments measured a
 saved counter's validity and exclusive undo; this instead restores continuation
 fields after real publication/rollback helper failures, without removing the
 accepted continuation's pending contribution.
@@ -83,7 +83,7 @@ GCC 13.3.0/ld 2.42. The image includes project services; these use ordinary stoc
 TC/map/atomic/helper admission and JIT paths. Neither boot logs WARNING, BUG,
 Oops or TSC instability. No timing or product-kernel boot claim is made. Stock
 bpf_loop holds the diagnostic entry; archived transport changes only its host
-archive deadline 240→600 seconds. Compressed primary raw remains; working files
+experiments deadline 240→600 seconds. Compressed primary raw remains; working files
 are removed after publication.
 
 Retaining original inputs across return recovers accepted work here. A current

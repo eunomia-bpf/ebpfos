@@ -20,6 +20,6 @@ and host fixture build coverage, with no new verifier admission or KVM
 execution claimed. Full pointer-bearing ownership and kfifo lifecycle
 closures remain unproven.
 
-[Historical substitution experiment and execution reports](../../archive/history/toolchain-before-end-state/kfifo-bsr-lowering.md)
+[Historical substitution experiment and execution reports](../../docs/history/toolchain-before-end-state/kfifo-bsr-lowering.md)
 are retained as history, not current closure evidence. The MC instruction
 lifter and its existing differential controls stay.

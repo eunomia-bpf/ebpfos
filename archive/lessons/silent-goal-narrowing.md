@@ -12,7 +12,7 @@ The audit attributes the drift to treating artifact limitations as goal limits a
 
 ## Options and trade-offs
 
-Reporting only executed results preserves honesty but need not discard the intended endpoint. Stronger representative archive cost effort and can support or refute the original hypothesis. Replacing the objective with an easier proxy reduces effort while losing source and OS fidelity. Today that distinction means keeping full Linux compilation and compiled replacement visible while reporting only actual stock-admitted closures; neither optimistic prose nor a smaller fixture proves performance or correctness.
+Reporting only executed results preserves honesty but need not discard the intended endpoint. Stronger representative experiments cost effort and can support or refute the original hypothesis. Replacing the objective with an easier proxy reduces effort while losing source and OS fidelity. Today that distinction means keeping full Linux compilation and compiled replacement visible while reporting only actual stock-admitted closures; neither optimistic prose nor a smaller fixture proves performance or correctness.
 
 ## Decision and rule location
 

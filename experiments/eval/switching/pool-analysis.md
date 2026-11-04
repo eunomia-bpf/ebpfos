@@ -31,7 +31,7 @@ after termination of a sleeping workload. Three fresh pool commands then pass
 this is code restoration followed by working normal callers, not an inverse
 for old VMA layout or proof that every in-flight frame has drained. Old graphs
 remain retained. Earlier persistent-allocation and after-refusal ordering
-archive remain [separate evidence](sodium-analysis.md).
+experiments remain [separate evidence](sodium-analysis.md).
 
 Raw: `results/ev-eval-20261016-27/`, six successful real KVM guests.
 [Setup](../overhead/pool-analysis.md), [safety limits](../safety/pool-analysis.md).

@@ -4,7 +4,7 @@ Copying a native object into verifier-friendly storage for each call, then writi
 
 ## What happened
 
-The [composed writeback record](../history/runtime-before-end-state/composed-writeback.md), [native object record](../history/runtime-before-end-state/composed-native-objects.md) and [argument write contract](../history/toolchain-before-end-state/ARGUMENT-WRITES-6531.md) preserve the October native-route archive. The [2026-10-06 removal inventory](../history/2026-10-06-transitional-removal.md) explicitly removes per-call copy-in with staged writeback. This is historical design evidence, not a claim that every staged call produced an observed mismatch.
+The [composed writeback record](../history/runtime-before-end-state/composed-writeback.md), [native object record](../history/runtime-before-end-state/composed-native-objects.md) and [argument write contract](../history/toolchain-before-end-state/ARGUMENT-WRITES-6531.md) preserve the October native-route experiments. The [2026-10-06 removal inventory](../history/2026-10-06-transitional-removal.md) explicitly removes per-call copy-in with staged writeback. This is historical design evidence, not a claim that every staged call produced an observed mismatch.
 
 ## Root cause
 

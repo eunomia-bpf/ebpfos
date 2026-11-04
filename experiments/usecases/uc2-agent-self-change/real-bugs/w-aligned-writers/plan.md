@@ -12,4 +12,4 @@ Use existing host writer controls without adding a unit registration; add valid 
 
 Positive: an existing W refusal advances under valid original scalar writes, with no lost admissions or boundary failures. Zero new verified is still useful if W refusals fall. Contradiction: no changed requirement or target refusal; do not claim progress from rows alone. Invalid: unmatched images/compiler arms, missing roots or changed oracle. Result informs the next W barrier; it does not establish whole-image coverage, workload improvement, bug discrimination or malicious-author protection.
 
-Recheck docs/paper/archive.md targets against the latest E9 receipt. E7 begins only if an eligible actual body verifies; then a real coding agent/workload uses the existing compile/verifier/effects/scoped publish path. No target was verified in the latest retained receipt.
+Recheck docs/paper/experiments.md targets against the latest E9 receipt. E7 begins only if an eligible actual body verifies; then a real coding agent/workload uses the existing compile/verifier/effects/scoped publish path. No target was verified in the latest retained receipt.

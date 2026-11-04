@@ -4,7 +4,7 @@ A selected compiler failure line can be relevant once and still produce an unusa
 
 ## What happened
 
-On 2026-10-10 [304162e2](https://github.com/eunomia-bpf/ebpfos/commit/304162e2) recorded 1,738,489 selected log rows and about 727 MB of CSV for retained `results/i-array-unified-20261005.tar.gz`. Individual compressed code-generation logs repeated BPF stack-limit diagnostics tens of thousands of times. The unpublished duplicate-heavy CSVs were discarded; retained raw was selected for rereading before publication. The reader now emits one identical selected line per member, its occurrence count and first/last source-line coordinates. These are reader changes and historical diagnostics, not new KVM runs. The frozen [original record](https://github.com/eunomia-bpf/ebpfos/blob/304162e2/archive/lessons/verifier-register-traces-versus-key-data.md) retains the observed volume and response.
+On 2026-10-10 [304162e2](https://github.com/eunomia-bpf/ebpfos/commit/304162e2) recorded 1,738,489 selected log rows and about 727 MB of CSV for retained `results/i-array-unified-20261005.tar.gz`. Individual compressed code-generation logs repeated BPF stack-limit diagnostics tens of thousands of times. The unpublished duplicate-heavy CSVs were discarded; retained raw was selected for rereading before publication. The reader now emits one identical selected line per member, its occurrence count and first/last source-line coordinates. These are reader changes and historical diagnostics, not new KVM runs. The frozen [original record](https://github.com/eunomia-bpf/ebpfos/blob/304162e2/docs/lessons/verifier-register-traces-versus-key-data.md) retains the observed volume and response.
 
 ## Root cause
 

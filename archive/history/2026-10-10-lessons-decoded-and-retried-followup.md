@@ -106,7 +106,7 @@ The other two refer to later owner publications:
 [blank table separators](../lessons/blank-table-separators-are-not-records.md)
 and [the eleventh static pointer group](../lessons/px2-static-dispatch-hits-work-limit-at-eleventh-group.md#px2-static-pointer-dispatch-eleventh-group-limit).
 Their complete records are read for accurate index summaries only; their
-later source changes and archive are outside the 53-commit history delta.
+later source changes and experiments are outside the 53-commit history delta.
 Later concurrent additions are not silently counted as this fixed review.
 
 Documentation validation checks 731 complete lesson structures and dated evidence,

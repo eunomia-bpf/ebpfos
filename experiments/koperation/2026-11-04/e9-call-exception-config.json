@@ -2,7 +2,7 @@
   "experiment": "E9",
   "sample_csv": "experiments/verifier/2026-11-03-reachable/sample.csv",
   "sample_size": 250,
-  "target_source": "docs/paper/archive.md#target-functions",
+  "target_source": "docs/paper/experiments.md#target-functions",
   "targets": [
     "vfs_read",
     "vfs_write",

@@ -12,7 +12,7 @@ The default cache location was not writable in the recorded execution environmen
 
 ## Options and trade-offs
 
-Changing a shared home cache’s ownership affects other users and archive. A task-owned cache isolates setup with extra disk/download cost; reusing a writable cache saves time but needs the actual package environment. Skipping tests saves effort while leaving coverage unavailable. None improves Linux fidelity, stock acceptance or product speed.
+Changing a shared home cache’s ownership affects other users and experiments. A task-owned cache isolates setup with extra disk/download cost; reusing a writable cache saves time but needs the actual package environment. Skipping tests saves effort while leaving coverage unavailable. None improves Linux fidelity, stock acceptance or product speed.
 
 ## Decision and rule location
 

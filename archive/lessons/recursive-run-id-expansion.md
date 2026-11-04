@@ -12,7 +12,7 @@ The reported repair made invocation identity stable. Inference: reevaluating a t
 
 ## Options and trade-offs
 
-Computing the identifier once and passing it explicitly is cheap and retains the intended observation grouping. Renaming or searching newest result directories afterward risks mixing concurrent archive. A global runtime identity gate would add unrelated machinery; the actual problem is orchestration path stability. This does not affect Linux semantics or stock verification. Correct grouping is necessary before attributing performance samples to a run.
+Computing the identifier once and passing it explicitly is cheap and retains the intended observation grouping. Renaming or searching newest result directories afterward risks mixing concurrent experiments. A global runtime identity gate would add unrelated machinery; the actual problem is orchestration path stability. This does not affect Linux semantics or stock verification. Correct grouping is necessary before attributing performance samples to a run.
 
 ## Decision and rule location
 

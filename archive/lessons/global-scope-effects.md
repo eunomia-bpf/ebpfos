@@ -4,7 +4,7 @@ A helper that opens a preemption or RCU scope for its caller cannot be treated a
 
 ## What happened
 
-The 2026-10-05 [LK STATUS archive](../history/toolchain-before-end-state/lk-native-routes/STATUS.md) records a helper opening one scope on either branch: the resolver reported zero joins and left it global, so later enable/unlock was unmatched. The same archive records scope placement applied only when `--scope-joins` reporting was requested. The fix retained caller-held members as static regardless of reporting. These native-route archive are retired; the stock verification-context fact remains.
+The 2026-10-05 [LK STATUS archive](../history/toolchain-before-end-state/lk-native-routes/STATUS.md) records a helper opening one scope on either branch: the resolver reported zero joins and left it global, so later enable/unlock was unmatched. The same experiments records scope placement applied only when `--scope-joins` reporting was requested. The fix retained caller-held members as static regardless of reporting. These native-route experiments are retired; the stock verification-context fact remains.
 
 ## Root cause
 

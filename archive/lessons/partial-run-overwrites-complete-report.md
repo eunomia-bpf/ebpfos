@@ -24,7 +24,7 @@ Keeping the last complete observation alongside an explicitly scoped checkpoint 
 
 ## Decision and rule location
 
-The historical guard exposed the weakened table. Current [Design measurement](../../docs/design.md) requires complete matching-input results for canonical changes; [AGENTS.md](../../AGENTS.md) prohibits claiming unexecuted archive. This lesson does not reinstate retired native-package admission/provenance checks.
+The historical guard exposed the weakened table. Current [Design measurement](../../docs/design.md) requires complete matching-input results for canonical changes; [AGENTS.md](../../AGENTS.md) prohibits claiming unexecuted experiments. This lesson does not reinstate retired native-package admission/provenance checks.
 
 The historical publisher retained either measured heading with its original cohort qualifier. The observed prefix failure was repaired; it did not supply the queued fresh baseline or compile the replacement architecture. [Design Measurement](../../docs/design.md) and [AGENTS.md Execution evidence](../../AGENTS.md) now own the distinction between a completed observation and an unmeasured run; the old native-route totals remain historical. [Final historical repair](https://github.com/eunomia-bpf/ebpfos/commit/9a265297334a22e8074727e489f495afd2dd97a8).
 

@@ -58,7 +58,7 @@ After successful full exports through the corrected REVIEW-063 pair, link both i
 
 ## Operator sequence from the paper experiment plan
 
-Read docs/paper/archive.md on main. Finish the existing five paired frame boots first, retaining their unchanged common-input comparison and reporting null results or reversals. The native arm has CONFIG_EBPFOS=y and is a support-enabled control, not stock Linux. This frame ablation alone cannot establish a gain against stock. Shared-host timings remain paired observations; small differences are noise until a quiet-window or second-machine run.
+Read docs/paper/experiments.md on main. Finish the existing five paired frame boots first, retaining their unchanged common-input comparison and reporting null results or reversals. The native arm has CONFIG_EBPFOS=y and is a support-enabled control, not stock Linux. This frame ablation alone cannot establish a gain against stock. Shared-host timings remain paired observations; small differences are noise until a quiet-window or second-machine run.
 
 The historical Native49 control is size-optimized with GUESS unwinding; the earlier stock build is O2 with ORC. Do not treat those images as a matched support-cost cohort. E1 needs matched ordinary options, the scoped platform's actual support flags and effective guest paging conditions, with support-only deltas reported explicitly.
 

@@ -35,7 +35,7 @@ Record dispatcher bytes remain identical within pairs. Register allocation and
 caller value flow change, so neither a single verifier mechanism nor a read/call
 cost is isolated. Four-argument steps admitting here show that argument count
 alone is insufficient to explain the earlier packing failures; this does not
-isolate return packing from every other difference in those archive.
+isolate return packing from every other difference in those experiments.
 
 All 32,768 native and 24,576 admitted-BPF final comparisons match across counts
 0–255, two recurrence cohorts, two target distributions and four command

@@ -43,7 +43,7 @@ unchanged and the original buffer is reused. `return_word` covers current
 data after accepted writes instead. `source_agreement` and
 `return_ignores_added` prove all return bytes are independent of added fields
 and other unread source bytes. These are general proofs for arbitrary finite
-populations and 32-bit values, not bounded native archive. They retain
+populations and 32-bit values, not bounded native experiments. They retain
 stopped, separate source/target buffer lifetime and compiler contracts; no
 allocation, weak-memory or arbitrary migration-extraction theorem is claimed.
 

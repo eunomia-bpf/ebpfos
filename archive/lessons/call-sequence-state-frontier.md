@@ -18,7 +18,7 @@ One counter is simpler but loses the distinction needed for coherence and recove
 
 ## Decision and rule location
 
-[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [AGENTS.md](../../AGENTS.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF archive are retired; their bounded results are not a compiled switching proof.
+[Design P4/P5 and replacement](../../docs/design.md) owns Linux state, typed exports and atomic replacement; [AGENTS.md](../../AGENTS.md) keeps runtime policy in compiled components and stock verification unchanged. These hand-written native/BPF experiments are retired; their bounded results are not a compiled switching proof.
 
 ## Notice it early
 

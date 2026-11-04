@@ -101,6 +101,6 @@ method correct or solve pointer-bearing methods.
 ## Retired pointer adapter
 
 The arena pointer adapter was removed. Its compiler/verifier rejection
-report is [archived](../../archive/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
+report is [archived](../../docs/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
 The source-only compiler probe and ARRAY-map scalar diagnostics remain; they
 do not implement general pointer ownership or an end-state object closure.

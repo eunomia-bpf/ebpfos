@@ -76,7 +76,7 @@ and `sd_degenerate`61→45 (185→149). The earlier
 [instruction/caller audit](private-arguments-analysis.md) describes their full
 native caller paths and why read helpers remain. Here the entry-byte checks
 confirm that live version1 selects the old target and version2 selects the
-optimized target. The two versions run in one guest, not separate archive.
+optimized target. The two versions run in one guest, not separate experiments.
 [Counts](arrivals-data/code-counts.csv), [instructions including native bodies](arrivals-data/jit-instructions.csv),
 [sequence differences](arrivals-data/instruction-diffs.csv),
 [JIT exports](arrivals-data/jit-roots.csv), [entry bytes](arrivals-data/entry-bytes.csv).

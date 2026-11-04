@@ -18,7 +18,7 @@ Applying through the correct repository root works for tracked files. A non-Git 
 
 ## Decision and rule location
 
-The historical archive patched their owned snapshots directly and retained the original failures. [AGENTS.md](../../AGENTS.md) owns shared-checkout protection and real compiler identities; [Design Measurement](../../docs/design.md) owns attributable archive. The recorded application failures were repaired.
+The historical experiments patched their owned snapshots directly and retained the original failures. [AGENTS.md](../../AGENTS.md) owns shared-checkout protection and real compiler identities; [Design Measurement](../../docs/design.md) owns attributable experiments. The recorded application failures were repaired.
 
 ## Notice it early
 

@@ -1,4 +1,4 @@
-# Retired archive
+# Retired experiments
 
 These directories preserve stopped-lane work and removed-route records. They are historical evidence, not current build or runtime instructions. Active lanes and prototypes are listed in [the implementation plan](../../../docs/implementation.md). Old experiment paths remain compatibility links for retained readers and fixtures.
 

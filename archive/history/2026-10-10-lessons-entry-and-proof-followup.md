@@ -9,7 +9,7 @@ H1 owns [history through September](before-2026-10-problems.md), H2 owns
 [October 1–6](2026-10-01-to-06-problems.md), and LS owns this continuation
 of [October 6–10](2026-10-06-to-now-problems.md) plus the shared index.
 Later source findings remain outside this fixed review boundary even when
-their lessons are preserved in [the index](../../archive/lessons.md).
+their lessons are preserved in [the index](../../docs/lessons.md).
 
 ## Review performed
 
@@ -112,7 +112,7 @@ The index was edited with literal individual-line patches only. All files
 at the frozen source boundary remain indexed; concurrent entries are kept,
 with summaries and group corrections when needed. The old index helper
 remains removed. Later branch-call and futex-bitset findings are indexed
-without claiming their archive within this frozen review.
+without claiming their experiments within this frozen review.
 
 Checks pass for all required sections, dates and evidence in **287 reviewed
 records**, unique index entries/summaries, source-boundary membership,

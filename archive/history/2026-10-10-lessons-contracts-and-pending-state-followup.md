@@ -45,7 +45,7 @@ H1's new boot-reservation, direct-map permission, physical-reclamation,
 call-activation-storage and GEP-scale lessons were read for coordination.
 The era retains its 940-path/1,203-parent-body register and three unrelated
 summaries with 99 preserved mappings; LS does not repeat its historical
-kernel archive or adopt the retired donor executor. H2's provider parser
+kernel experiments or adopt the retired donor executor. H2's provider parser
 and incompatible splitter option remain distinct, with its retained
 3,852-revision/2,031-parent/252-kernel reading scope. Evidence:
 [H1 coverage](before-2026-10-reading.md), [unrelated mappings](before-2026-10-consolidation.csv),
@@ -58,7 +58,7 @@ remain different cohorts; damaged serial tokens are not repaired into intact
 returns. Exact forwarding's must-alias/no-clobber controls remove false source
 writers but grant no field authority. Ten read-view records preserve their
 generic differential fixtures separately from failed original Linux bodies.
-Atomic alignment's nested archive adds saved 1,024-pair native/eBPF evidence,
+Atomic alignment's nested experiments adds saved 1,024-pair native/eBPF evidence,
 with separate admission/execution images; atomic-region and byte-flag trials
 still have no attributed image gain. New preparation-only records remain
 preparation-only at their inspection versions. Evidence:
@@ -149,7 +149,7 @@ publications are read only for indexing:
 The sixth was a duplicate BZHI file: its data-analysis reference is redirected
 to the more detailed prototype lesson, and the duplicate is removed without
 losing a distinct trap. Five lines are added by hand; later pending lines stay
-outside named-publication link scope. The later archive and short structures
+outside named-publication link scope. The later experiments and short structures
 are not promoted into this fixed-source review.
 
 The retained validator checks complete structures/date/evidence, unique index

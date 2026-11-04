@@ -64,7 +64,7 @@ type or address. M2 independently measured the same **43** missing-variable
 rows in the refreshed 12cafe unchanged-object control; that runtime has two
 additional raw admissions and is also not a composed measurement.
 
-Pending callback-naming archive were reverted on the task switch. Their
+Pending callback-naming experiments were reverted on the task switch. Their
 completed host diagnostics and interrupted native build remain archived in
 `results/i-native-btf-names-20261005.tar.gz`; no complete kernel or cohort
 execution is claimed. The existing committed source/native address resolver

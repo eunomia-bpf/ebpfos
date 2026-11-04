@@ -154,7 +154,7 @@ pointer results compare fixture object identity, not unrelated addresses.
 Report selected functions, closure members, admitted, running, cases,
 differences and raw failures. Empty objects, uncalled members, truncated
 loops and unresolved callees prove nothing. Historical substitution
-archive are not closure proofs. Current evidence and unproven subsets:
+experiments are not closure proofs. Current evidence and unproven subsets:
 [lane V status](../../../experiments/v-verifier/STATUS.md).
 
 ## Current closure evidence

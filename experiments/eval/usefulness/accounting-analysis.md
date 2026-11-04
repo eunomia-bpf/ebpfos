@@ -45,7 +45,7 @@ BusyBox timing does not improve consistently. The source-call sampling
 [follow-up](../overhead/sampling-analysis.md) also exposes why the first
 2,048-call prefix cannot represent later arithmetic paths. A scheduler-policy
 benefit, fairness objective and per-process policy isolation remain separate
-archive. The result here is concrete: an agent applies a semantics-
+experiments. The result here is concrete: an agent applies a semantics-
 preserving compiler improvement to a real kernel component, verifies it,
 switches it in live and measures lower application-level cost.
 

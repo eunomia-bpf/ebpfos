@@ -133,7 +133,7 @@ AVX2 raw: `results/p-avx2-mc-20261008.tar.gz` (all-120 CLI/pass agreement, host 
 
 Tail-transfer raw: `results/p-tail-mc-20261008.tar.gz` (all-120 CLI/pass agreement, unchanged emitted IR, controls and failed earlier attempts), `results/p-tail-wk-20261008.tar.gz` (all emitted bodies through WK’s saved compiler/stock loader), `results/p-tail-calls-kvm-20261008.tar.gz` (CALL-family differential). No task-stack binding is invented; that remains P7/P8.
 
-Intrinsic DF evidence: `results/p-df-memory-20261008.tar.gz` (matched canonical and configured-image inventories, both affected callers through WK’s saved compiler, controls and discarded zero-gain archive), `results/p-df-memory-calls-kvm-20261008.tar.gz` (family differential), `results/p-df-memory-all-20261008.tar.gz` (all 120 rows), `results/p-df-memory-file-wk-20261008.tar.gz` (all emitted bodies with stock logs). Fault recovery and typed per-CPU state remain the core prerequisites.
+Intrinsic DF evidence: `results/p-df-memory-20261008.tar.gz` (matched canonical and configured-image inventories, both affected callers through WK’s saved compiler, controls and discarded zero-gain experiments), `results/p-df-memory-calls-kvm-20261008.tar.gz` (family differential), `results/p-df-memory-all-20261008.tar.gz` (all 120 rows), `results/p-df-memory-file-wk-20261008.tar.gz` (all emitted bodies with stock logs). Fault recovery and typed per-CPU state remain the core prerequisites.
 
 Memory-prototype evidence: `results/p-memory-prototypes-all-20261008.tar.gz`
 (all 120 rows, CLI/pass agreement), `results/p-asm-next-all-20261008.tar.gz`

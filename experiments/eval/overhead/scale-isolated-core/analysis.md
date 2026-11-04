@@ -47,7 +47,7 @@ spans; thus 70 lack any matched span. [Per-protocol stops](remaining-stops.csv)
 retain actual compiler, layout, load and entry refusals. An active/unobserved
 function receives no cost estimate. All fourteen report tables and both code
 tables replay byte-for-byte; all earlier coverage price columns are unchanged.
-Eighteen distinct report controls and three archive CRC checks pass.
+Eighteen distinct report controls and three experiments CRC checks pass.
 [Readback](readback.csv). Main comparisons/diagnostics now total 84 KVM boots and
 1,380 checked windows; pilots, admission and refused attempts stay separate.
 
@@ -63,7 +63,7 @@ Only account_system_time, need_active_balance and __flush_tlb_all are replaced;
 their callers remain native. Earlier broader protocols recorded native
 account_system_time calls but no compiled calls. [Prior counts](prior-entry-counts.csv).
 This narrower replacement set recovers actual compiled entry observations.
-Inlined copies in compiled callers are a possible explanation; these archive
+Inlined copies in compiled callers are a possible explanation; these experiments
 do not isolate that cause. They use a separate profile and do not pool its
 prices with broader replacement sets.
 

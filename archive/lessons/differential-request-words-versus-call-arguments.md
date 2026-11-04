@@ -8,7 +8,7 @@ and caller masks make those descriptions different.
 
 On 2026-10-10 [9fcdf0bcf](https://github.com/eunomia-bpf/ebpfos/commit/9fcdf0bcf566380c87a6ddb3b41254c2f14d0e52)
 published the first named extract of `results/v-pruned-integer-result-20261010/`.
-Its [historical table](https://github.com/eunomia-bpf/ebpfos/blob/9fcdf0bcf566380c87a6ddb3b41254c2f14d0e52/archive/history/data/v-pruned-integer-result-20261010.paired-outputs-1.csv)
+Its [historical table](https://github.com/eunomia-bpf/ebpfos/blob/9fcdf0bcf566380c87a6ddb3b41254c2f14d0e52/docs/history/data/v-pruned-integer-result-20261010.paired-outputs-1.csv)
 labeled five printed words as `seed_hex` and arguments 0–3. The
 [C writer](../../experiments/v-verifier/scalar_differential_runner.c) prints the
 decimal case seed, all five request words and the result. The last request

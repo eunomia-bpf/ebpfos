@@ -23,7 +23,7 @@ It reuses the queued bulk image's retained archive without copying canonical
 inputs. One four-CPU/1-GiB guest has a 240-second timeout, parent/process-group
 ownership and end-of-test power-off; its exit and reclamation are recorded.
 WK's active image remains unchanged. Its [699 compiled BusyBox paths reaching
-this helper](../../archive/history/wk-runs/wk-native-gs-boundary-selection-20261013.md)
+this helper](../../docs/history/wk-runs/wk-native-gs-boundary-selection-20261013.md)
 are overlapping source reach, not predicted admission gains.
 
 P's earlier caller reports now use WK's primary ranking: missing compiled

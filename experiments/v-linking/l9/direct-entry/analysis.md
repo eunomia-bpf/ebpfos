@@ -27,7 +27,7 @@ The old retained #62 guest also rejected the direct contract despite frame tags 
 
 ## Limits
 
-This proves direct entry verification and publication for the supplied changed-member component, not all native ABI shapes or a whole-kernel instruction-cost claim. It removes reliance on the retained context-entry producer for this check. The earlier complete raw-Source holder-graph result remains a separate experiment. The real ext4/socket/scheduler and public work-constructor container archive remain separate too. Reused deferred-object origin, mutable holder coherence and precise graph release remain open; L9 is not finished and L5 has not started here.
+This proves direct entry verification and publication for the supplied changed-member component, not all native ABI shapes or a whole-kernel instruction-cost claim. It removes reliance on the retained context-entry producer for this check. The earlier complete raw-Source holder-graph result remains a separate experiment. The real ext4/socket/scheduler and public work-constructor container experiments remain separate too. Reused deferred-object origin, mutable holder coherence and precise graph release remain open; L9 is not finished and L5 has not started here.
 
 ## Conclusion
 

@@ -1,6 +1,6 @@
 # Review findings used the wrong data domain and execution state
 
-A review can report a blocker when it mistakes a mask for a count, a per-boot assertion for an aggregate, or a reused variable’s later value for its earlier state. Such findings need source rechecking before implementation or archive are changed.
+A review can report a blocker when it mistakes a mask for a count, a per-boot assertion for an aggregate, or a reused variable’s later value for its earlier state. Such findings need source rechecking before implementation or experiments are changed.
 
 ## What happened
 

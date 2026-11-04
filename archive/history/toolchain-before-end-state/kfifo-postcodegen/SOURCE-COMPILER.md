@@ -25,7 +25,7 @@ build coverage after the replacement; no fresh execution is claimed here.
 The original source/oracle fixture files remain.
 
 The arena pointer adapter is removed; its failed admission is
-[archived](../../archive/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
-The [earlier compiler/scalar reports](../../archive/history/toolchain-before-end-state/kfifo-source-closure.md)
+[archived](../../docs/history/toolchain-before-end-state/kfifo-source-closure-pointer.md).
+The [earlier compiler/scalar reports](../../docs/history/toolchain-before-end-state/kfifo-source-closure.md)
 are history. Pointer ownership, general object construction and a complete
 end-state kfifo closure remain unproven.

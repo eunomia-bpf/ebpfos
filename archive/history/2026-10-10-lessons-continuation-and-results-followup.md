@@ -122,7 +122,7 @@ SRet, debug tuple indexing, saved cursor, partial flags, decoded audit memory
 and recorder input names. Two later files are read solely for accurate index
 summaries: [fault-path byte conversion](../lessons/byte-conversion-must-follow-successful-faulting-load.md)
 and [packet-pipe queue effects](../lessons/px1-packet-pipe-read-removes-more-than-return.md).
-Their archive and later compiler/WK work are outside the 63-commit review.
+Their experiments and later compiler/WK work are outside the 63-commit review.
 Every other lane's index line is preserved; no Markdown/index generator is used.
 
 Checks cover complete lesson structures/date/evidence, unique grouped index

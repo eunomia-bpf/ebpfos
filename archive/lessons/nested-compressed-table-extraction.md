@@ -4,7 +4,7 @@ An archive member's compression suffix does not change whether its contents are 
 
 ## What happened
 
-On 2026-10-10 [76e85540](https://github.com/eunomia-bpf/ebpfos/commit/76e85540) removed the compressed-member exclusion from CSV/TSV parsing. The result reader now wraps nested gzip streams and passes their full decoded lines to the same table parser used for uncompressed members. The [frozen reader diff](https://github.com/eunomia-bpf/ebpfos/commit/76e85540) and [contemporaneous record](https://github.com/eunomia-bpf/ebpfos/blob/76e85540/archive/lessons/headerless-result-tables.md) retain that correction. This was retained-data orchestration, with no new KVM run or admission verdict. It also recognized historical binding schemas and increased a separate JSON reading bound to 128 MB; those changes do not mean every large or malformed member was recovered.
+On 2026-10-10 [76e85540](https://github.com/eunomia-bpf/ebpfos/commit/76e85540) removed the compressed-member exclusion from CSV/TSV parsing. The result reader now wraps nested gzip streams and passes their full decoded lines to the same table parser used for uncompressed members. The [frozen reader diff](https://github.com/eunomia-bpf/ebpfos/commit/76e85540) and [contemporaneous record](https://github.com/eunomia-bpf/ebpfos/blob/76e85540/docs/lessons/headerless-result-tables.md) retain that correction. This was retained-data orchestration, with no new KVM run or admission verdict. It also recognized historical binding schemas and increased a separate JSON reading bound to 128 MB; those changes do not mean every large or malformed member was recovered.
 
 ## Root cause
 

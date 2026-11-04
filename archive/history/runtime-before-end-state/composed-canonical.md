@@ -883,7 +883,7 @@ The newest per-root selection across U and V has **868 compiled / 196
 stock-verifier-admitted** functions on the same pinned 1,031-function cohort
 (`results/v-cut-denied-fallback-20261004/combined-u-v/`). This is +1 compiled
 and +29 admitted relative to U round5; those gains came from the compiler
-and verifier archive, not this route. The BTF selector supports 192/196
+and verifier experiments, not this route. The BTF selector supports 192/196
 signatures. Matching linked-IR route compilation produced 141 candidate
 objects, including twelve from V's newly admitted roots; another seventeen
 new roots failed route code generation.

@@ -11,10 +11,10 @@ lesson updates were read as chronological deltas. Data inventory inspection
 projects 29 changed run names, allocated bytes and raw statuses; it does
 not claim a fresh reading of every retained-data record.
 
-[AGENTS.md](../../AGENTS.md), the [Must read list](../../archive/lessons.md#must-read),
+[AGENTS.md](../../AGENTS.md), the [Must read list](../../docs/lessons.md#must-read),
 [design](../../docs/design.md) and the current phase/lane table were read first.
 There are no product source, kernel gitlink, design or idiom changes in this
-fixed interval. Earlier eras, stopped-lane archive and design pivots
+fixed interval. Earlier eras, stopped-lane experiments and design pivots
 remain inherited through [H1](before-2026-10-reading.md),
 [H2](2026-10-01-to-06-reading.md) and the
 [October 6–10 coverage chain](2026-10-06-to-now-problems.md).

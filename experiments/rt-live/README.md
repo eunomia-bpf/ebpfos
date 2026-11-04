@@ -62,7 +62,7 @@ L1 pair interface requires the named root's BTF ordinal to match in both
 objects. Existing same-object rows remain supported. Ten actual optimized
 versions switch in one KVM guest; unresolved arrivals retain native entries.
 Per-call costs and individual execution hits remain unmeasured. The following
-sections retain earlier archive and their limits.
+sections retain earlier experiments and their limits.
 
 The current target is [the complete scheduler module](module-analysis.md):
 all827 originals enter one source unit with its owned data/tables. The real

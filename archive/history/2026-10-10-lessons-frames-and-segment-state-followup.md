@@ -7,7 +7,7 @@ The [adjacent key CSV](2026-10-10-lessons-frames-and-segment-state-followup.csv)
 records scope and documentation checks. Raw review observations remain
 compressed in `results/lessons-frames-and-segment-state-review-20261010/`.
 No compiler, verifier or guest was launched by this lane; these are document
-and source readings, not additional executions of the producer archive.
+and source readings, not additional executions of the producer experiments.
 
 ## Compilation and verification first
 

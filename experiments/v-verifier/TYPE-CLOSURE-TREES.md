@@ -5,7 +5,7 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 ## Recorded result
 
 Two original-source closures compile, but **0 admitted / 0 running**.
-These are the retained-body archive below. A later
+These are the retained-body experiments below. A later
 [ordinary-inlining pilot](TYPE-CLOSURE-TREE-INLINING.md) runs the first-node
 algorithm inside its owning fixture; its root is excluded by the unchanged
 coverage checker, and the successor's parent decode still rejects.

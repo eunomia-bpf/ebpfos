@@ -38,11 +38,11 @@ inlining 150 and bound frame-cell replacement 428. All fail code generation
 at the unchanged 512-byte limit. The [trial CSV](../../experiments/p-asm-files/sha-inline-pressure-20261010.csv)
 and [P report](../../experiments/p-asm-files/BATCH.md) keep the trials withheld;
 removing an IR allocation neither supplies a final allocated frame nor
-isolates the register allocator's cause. Preparation and archive assessments
-describe the same diagnostics, not further archive. The separate
+isolates the register allocator's cause. Preparation and experiments assessments
+describe the same diagnostics, not further experiments. The separate
 [WK checkpoint](wk-runs/wk-20261010T162136Z-compiler-checkpoint.md) still needs
 typed source bindings for its segmented CPU storage and literal reads;
-spill archive do not close those contracts or the memory-model work.
+spill experiments do not close those contracts or the memory-model work.
 
 Two completed machine-state files cover [OS initialization of TSC_AUX labels](../lessons/tsc-aux-label-needs-cpu-initialization-contract.md)
 and [WRMSR parent-register versus full-value widths](../lessons/wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).

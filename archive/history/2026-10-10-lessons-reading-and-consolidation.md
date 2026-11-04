@@ -6,7 +6,7 @@ The exact request is retained in [user instructions](../../docs/user-instruction
 Earlier LS work was already committed and pushed; this step changes reading
 and organization rather than extending the chronological compiler review.
 
-[Must read](../../archive/lessons.md#must-read) now contains 28 single-line entries for
+[Must read](../../docs/lessons.md#must-read) now contains 28 single-line entries for
 process, verification, compilation/lifting, measurement and infrastructure.
 [59fc3a32c](https://github.com/eunomia-bpf/ebpfos/commit/59fc3a32c)
 inserted that section without changing the existing index bytes. The grouped

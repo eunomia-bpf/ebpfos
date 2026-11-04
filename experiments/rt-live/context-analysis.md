@@ -11,7 +11,7 @@ rendezvous itself and receives no additional BusyBox-path coverage credit.
 This is the newer WK 178-root cohort. Compared with the historical
 [110-entry cohort](entry-callback-analysis.md), 18 previously absent bindings
 now activate and 25 prior bindings are absent here. The current total is 103,
-not a net count gain or the sum of two archive. Fourteen prior source
+not a net count gain or the sum of two experiments. Fourteen prior source
 roots, including 13 active entries, were already absent from the newer WK
 selection. The [complete delta](context-data/cohort-delta.csv) and
 [all 178 requests](context-data/requested.csv) preserve this scope change.
@@ -133,7 +133,7 @@ The urgent disk cleanup was completed and pushed before this resumed run:
 197 cited/pushed RT outputs and 40 inactive build outputs were removed,
 18,797,961,216 allocated bytes in total. The active inputs and uncited results
 were retained; the [removal manifest](frontier-data/cleanup.csv) remains committed.
-This step creates no compressed build archive. Its inactive outputs are
+This step creates no compressed build experiments. Its inactive outputs are
 removed after this analysis and CSVs are pushed.
 
 Cleanup (2026-10-15): removed 2 cited, pushed raw run directories and 36 inactive build outputs/intermediates (722771968 allocated bytes); retained one active RT input tree and the native-replay receipts; [exact paths](context-data/cleanup.csv).

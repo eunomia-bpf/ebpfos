@@ -1,4 +1,4 @@
-# Historical kfifo extent archive
+# Historical kfifo extent experiments
 
 [Original report](../../toolchain-before-end-state/kfifo-lifecycle/IR-CAPACITY.md)
 is archived unchanged. Its commands are historical, not current recipes.

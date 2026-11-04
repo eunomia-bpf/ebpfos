@@ -41,7 +41,7 @@ The owner patches preserve H1's early KOperation/optional-build cross-check:
 358 detailed problems plus three summaries retaining the 99 unrelated-workload
 mappings. Its five new safety/interface records and extended optional-build
 lesson were read for coordination, without repeating its historical kernel
-archive. H2's source-crash, MC-probe and feature-cut records retain their
+experiments. H2's source-crash, MC-probe and feature-cut records retain their
 own October 1–6 evidence and bounds. Evidence: [H1 collection](before-2026-10-problems.md),
 [H1 reading register](before-2026-10-reading.csv), [unrelated mapping](before-2026-10-consolidation.csv),
 [H2 collection](2026-10-01-to-06-problems.md).
@@ -137,7 +137,7 @@ five later owner publications are read only for indexing:
 [nonnull global reads](../lessons/px2-global-record-pointer-needs-nonnull-contract.md),
 [nonnull caller work](../lessons/px2-nonnull-contract-does-not-reduce-caller-work.md)
 and [specialized static prototypes](../lessons/px2-static-record-specialization-retains-pointer-btf.md).
-Their new archive and short-file structures remain outside this source
+Their new experiments and short-file structures remain outside this source
 review. Later pending owner entries are preserved and excluded from the named
 publication's link scope.
 

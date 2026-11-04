@@ -6,7 +6,7 @@
   "source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
   "sample_csv": "experiments/verifier/2026-11-03-reachable/sample.csv",
   "sample_size": 250,
-  "target_source": "docs/paper/archive.md#target-functions",
+  "target_source": "docs/paper/experiments.md#target-functions",
   "source_inputs": "/workspaces/kops-inputs/e9-kops-20261104",
   "raw": "/workspaces/repository/results/kops-e9-20261104",
   "mutation": "CONFIG_EBPFOS_KOPERATION=y",

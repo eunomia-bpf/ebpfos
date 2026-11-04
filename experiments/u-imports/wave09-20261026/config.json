@@ -146,7 +146,7 @@
     "reader": "/var/tmp/ebpfos-u-wave08-20261026/reader",
     "checker": "/var/tmp/ebpfos-u-wave08-20261026/checker"
   },
-  "E_coverage_scope": "33 eligible observed own-loop failures; six fresh and 27 with retained E archive, including combined C/E variants; no whole-image acceptance",
+  "E_coverage_scope": "33 eligible observed own-loop failures; six fresh and 27 with retained E experiments, including combined C/E variants; no whole-image acceptance",
   "raw_effects": [
     "results/u-wave09-20261026/effects/effects.json",
     "results/u-wave09-20261026/residual/effects/effects.json"

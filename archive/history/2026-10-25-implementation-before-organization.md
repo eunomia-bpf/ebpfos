@@ -46,7 +46,7 @@ now on:
 5. **Detour check at every review**: is WK running and did the admitted
    count rise; is each lane fixing its largest cluster with a generic rule;
    is the core first; was scope added.
-6. **Lane rules** (the reasons are in [`lessons.md`](../../archive/lessons.md)): WK is the
+6. **Lane rules** (the reasons are in [`lessons.md`](../../docs/lessons.md)): WK is the
    only full run, and a quick check covers only the functions a rule touches;
    derive each class from WK's rows and count failures removed by its common
    mechanism, including advances without admission; fix your
@@ -91,7 +91,7 @@ V next: [unapplied field-fill patch and nine-name worklist](../../experiments/v-
 | H1 | - | Finished: docs/history/*-problems.md | - |
 | H2 | - | Finished: docs/history/*-problems.md | - |
 | DA | - | Moved to DO on local contributor on 2026-10-11 (operator: one lane on local contributor) | - |
-| DO | contributor (fleet/local-large, local-small subagents) | Documentation and data: result records and CSV extracts (AGENTS.md "Execution evidence"), the lessons index (`archive/lessons.md`, Must read at most 30), one-page STATUS pages | Index complete; no compiler, kernel, test or design changes |
+| DO | contributor (fleet/local-large, local-small subagents) | Documentation and data: result records and CSV extracts (AGENTS.md "Execution evidence"), the lessons index (`docs/lessons.md`, Must read at most 30), one-page STATUS pages | Index complete; no compiler, kernel, test or design changes |
 | RW1–RW3, OM1, OM2 | — | Stopped; their documents stay as written | — |
 | Q, I, R, S, M3, LK | — | Stopped | — |
 | contributor duty | contributor (cluster `ebpfos-supervisor`, local-large with local-small subagents only, no assistant) | Differential tests of compiled closures against native Linux run separately | Mismatches reported as defects with the failing input |
@@ -141,7 +141,7 @@ PX2 direct-binding handoff for RT (operator 2026-10-15): [clock attribution and 
 ## PX3 prototypes
 
 One hundred and seventeen controls measured and published individually through 2026-10-11. Native code
-and entry carriers are confined to the archive; these are prototype
+and entry carriers are confined to the experiments; these are prototype
 observations, not WK admission gains or whole-kernel execution claims.
 Every README gives its exact scope, image/compiler identity and compressed
 raw path. Raw logs are compressed; inputs and images were read in place.

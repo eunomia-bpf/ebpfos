@@ -1,4 +1,4 @@
-# Inactive GS archive discard unused native intermediates
+# Inactive GS experiments discard unused native intermediates
 
 Raw: `results/wk-20261012T115821Z/inactive-gs-native-intermediates/`. [CSV extract](wk-20261012T115821Z-inactive-gs-native-intermediates.csv).
 

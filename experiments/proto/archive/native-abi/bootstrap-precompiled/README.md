@@ -36,7 +36,7 @@ Source audit of current Linux `bpf_check` and its JIT allocator:
 | Timing and randomization | `ktime_get_ns`, randomized JIT image placement |
 | Executable memory and text publication | `execmem_alloc(EXECMEM_BPF)`, writable staging and RO final text |
 
-These are source dependencies, not archive calling the verifier before
+These are source dependencies, not experiments calling the verifier before
 each service initializes. Evidence is `kernel/kernel/bpf/verifier.c`
 (`bpf_check`, `bpf_get_btf_vmlinux`), `kernel/kernel/bpf/core.c`
 (`bpf_jit_binary_pack_alloc`, `bpf_jit_alloc_exec`) and the syscall load path.

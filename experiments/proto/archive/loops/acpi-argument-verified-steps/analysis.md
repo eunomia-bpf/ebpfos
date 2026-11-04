@@ -7,7 +7,7 @@ and 630 existing prototype READMEs were checked first. The earlier prototype
 stopped on its address-valued local, but U's subsequent prefix-object repair
 already measured admission and 15,920 comparisons. That repair is reused as
 a control; its admission is not claimed again as a new result. Synthetic loop
-archive do not measure this source's opcode gates, links and saved exits.
+experiments do not measure this source's opcode gates, links and saved exits.
 
 C++ first applies the existing cut and unchanged landed `prefixLocal`
 predicate. The sole source edge follows a decremented i32 index and a non-NULL

@@ -130,7 +130,7 @@ private continuation, sleeping packet mode and malformed debug stripping.
 Two later records are read solely for indexing:
 [early completion](../lessons/px2-early-completion-does-not-uniformly-reduce-work.md)
 and [old pipe-buffer modes](../lessons/px1-packet-mode-existing-buffer.md).
-Their archive and later compiler/WK changes are outside the 66-commit
+Their experiments and later compiler/WK changes are outside the 66-commit
 source review. Other lanes' index entries are preserved; no Markdown/index
 generator is used and the old writer helper remains absent.
 

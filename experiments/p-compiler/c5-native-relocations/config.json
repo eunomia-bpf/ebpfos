@@ -38,7 +38,7 @@
         "scripts",
         "tests",
         "tools",
-        "archive",
+        "experiments",
         "docs/*.md"
       ],
       "owned_source_paths": [

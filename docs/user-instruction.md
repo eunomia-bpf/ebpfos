@@ -225,7 +225,7 @@ Continue the existing implementation into the actual BusyBox/KVM execution path 
 
 ## Lessons reading and consolidation (2026-10-10)
 
-“Coordinator: archive/lessons/ now has about 1,290 files, more than any lane can read, which defeats the purpose (avoid repeating traps). Commit what you have, then put a "Must read" section at the top of archive/lessons.md: at most 30 lessons, the ones whose traps current lanes are most likely to repeat (process, verification model, compilation and lifting, measurement, infrastructure), one line each. Merge near-duplicate lesson files into one where they describe the same problem (move, never delete content). New lessons from now on only for genuinely new problems.”
+“Coordinator: archive/lessons/ now has about 1,290 files, more than any lane can read, which defeats the purpose (avoid repeating traps). Commit what you have, then put a "Must read" section at the top of docs/lessons.md: at most 30 lessons, the ones whose traps current lanes are most likely to repeat (process, verification model, compilation and lifting, measurement, infrastructure), one line each. Merge near-duplicate lesson files into one where they describe the same problem (move, never delete content). New lessons from now on only for genuinely new problems.”
 
 ## 2026-10-11: PX2 returns to ranked core blockers
 
@@ -369,7 +369,7 @@ Coordinator plan: lanes now hedge across different directions instead of all ser
 
 Coordinator plan: three new assistant lanes.
 - SCH links kernel/sched end to end on demand, file by file.
-- EV defines the research questions and runs the evaluation archive now.
+- EV defines the research questions and runs the evaluation experiments now.
 - PP builds per-process component versions for agent self-evolution: different processes bind different versions of a component and share the rest.
 
 > 实用性：让 agent 自己改进一个内核组件（比如调度策略），在线换上去，并测出收益。是不是要做普通没有 hook 点的, 比如说一些 driver?
@@ -442,7 +442,7 @@ Improved plan (fixed north star, no more metric changes): on one running Linux k
 > 是不是先做各种 poc, 然后在推进正式系统? 我们的 poc 做的怎样了? 能不能分析整理一下完整的记录, 包括之前做的很多的 poc? — repo 里面的内容也需要整理
 
 Coordinator plan:
-- A one-time assistant task (PR) reviews every prototype (about 717 under experiments/proto/ plus the evaluation and runtime archive) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
+- A one-time assistant task (PR) reviews every prototype (about 717 under experiments/proto/ plus the evaluation and runtime experiments) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
 - A second one-time task (RO) starts after PR finishes and organizes the repository: docs/repo-layout.md, archiving superseded prototypes with every reference updated, an index of prototypes, lesson consolidation, and moving bulky uncited data out of git.
 
 ---
@@ -459,12 +459,12 @@ For each group WK reports the size, the top causes and the owner, plus an estima
 
 > 我们怎么体现有效果? 改进应用性能的实验?
 
-Coordinator plan for the usefulness archive:
+Coordinator plan for the usefulness experiments:
 - Existing evidence:
   - A live kernel accounting change gave 26.1%, 31.6% and 20.2% on three workloads (experiments/eval/usefulness/accounting-analysis.md).
   - A memory-locking change cut a batch cost by about 60%, under narrow conditions.
   - No scheduler-policy benefit is established yet.
-- Needed archive:
+- Needed experiments:
   1. Agent evolution on 3-4 targets with no existing hook: memory allocation paths, file and pipe paths, and process creation/exec. Each runs real local applications (BusyBox scripts, tar, find, sort, a database on tmpfs) and measures the application speedup over native defaults, the time an evolution round takes, and how many bad proposals are rejected.
   2. Per-process versions: two co-running applications whose best policies conflict. Per-process versions beat any single global choice.
   3. Per-process specialization of a hot path: fold the configuration and drop unused generality, then measure syscall and application latency.
@@ -494,7 +494,7 @@ Coordinator: not yet as a simple operation. Linking is driven by WK's verified l
 
 Coordinator plan:
 - Framework first: one pipeline that every lane uses: compile, verify, link or unlink any named list of functions at a switch point, differential check, measure. The per-experiment runners move onto it. RT owns the link/switch interface, WK the measurement side, and P/U/V the compiler side.
-- The repository layout was organized once already (docs/repo-layout.md, 711 prototypes archived). Product code under archive/ that duplicates the framework is folded into it.
+- The repository layout was organized once already (docs/repo-layout.md, 711 prototypes archived). Product code under experiments/ that duplicates the framework is folded into it.
 - PoC progress lives in one table, docs/acceptance-pocs.md, with one row per acceptance PoC (owner, status, result, landed commit). Each owner updates its own row.
 
 > 我们的 novelty 和特征是啥? 符合吗 — 去做 poc, 和做功能组件, 去修
@@ -553,7 +553,7 @@ Coordinator review of the linking design, 2026-10-24:
 > 有没有一些重复的工作? poc 现在充分了没有? 我们的方案真的能 scale 和实用吗
 
 Coordinator review, 2026-10-24:
-- Duplication: in three days RT added 268 experiment directories and 1,153 code files, WK 147 and 538. The repository has 8,420 experiment directories and 943 per-experiment report scripts. At least four separate analyses of field writes exist (P, U, RT and the old process-version archive). Over three days RT also produced many lifecycle variants of the same credential-query syscalls.
+- Duplication: in three days RT added 268 experiment directories and 1,153 code files, WK 147 and 538. The repository has 8,420 experiment directories and 943 per-experiment report scripts. At least four separate analyses of field writes exist (P, U, RT and the old process-version experiments). Over three days RT also produced many lifecycle variants of the same credential-query syscalls.
 - Decisions: experiment directories hold only config, CSV and analysis.md. Guests run through tools/kvm_guest.py and runtime/pipeline.py. U owns one shared source-effects analysis in tools/componentizer/effects, used for hints (U), the version compatibility check (RT) and entry audits (P). RT moves per-process versions to a real component with measured benefit. WK rewrites docs/acceptance-pocs.md as the list of paper claims with acceptance tests.
 - PoCs: none of the eight acceptance PoCs is accepted, and the linking claims are not in the list yet.
 
@@ -662,7 +662,7 @@ Recorded 2026-10-25:
 > 1. Evaluation tools into tools/eval.
 > 2. One guest module.
 > 3. runtime/ grouped into link, process, native, measure and tests.
-> 4. docs/implementation.md trimmed to the current phase, with its history moved to archive/history.
+> 4. docs/implementation.md trimmed to the current phase, with its history moved to docs/history.
 > 5. tools/componentizer tests into tests/, only after P has stopped (P/STOP exists).
 > Change no behaviour. After each move, run the moved tests and the frozen in-place name lists, then update every reference in the same commit. Report one paragraph per area.
 > 6. Rewrite the "Current phase" of docs/implementation.md as this ordered list, keeping the design as the source:
@@ -1405,7 +1405,7 @@ Recorded 2026-11-03. This replaces the coordinator's reading of the earlier word
 
 > 我觉得需要这两个故事, 不要改动故事. 你去按照我定的方案写完, 并且去设计比较好的实验. 继续去做.
 
-Recorded 2026-11-03. The paper's two stories are the operator's: per-process kernels, and an agent changing its own kernel code. Whole-image coverage, the verified share and AOT cost support them. The draft in docs/paper/draft and the archive in docs/paper/archive.md follow this.
+Recorded 2026-11-03. The paper's two stories are the operator's: per-process kernels, and an agent changing its own kernel code. Whole-image coverage, the verified share and AOT cost support them. The draft in docs/paper/draft and the experiments in docs/paper/experiments.md follow this.
 
 > kops 也去做, 让本地 assistant 参与
 

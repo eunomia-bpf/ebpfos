@@ -36,7 +36,7 @@ those two measures. A one-page probe does not establish arbitrary allocation
 capacity, and the policy's guard before fragmentation does not reserve future
 headroom. Native-code restoration alone supplies no state inverse. Default-
 locked zero-hit, shared-mm/fork, larger-pool regressions and workload/copy
-variation from earlier archive remain. This is an ordinary-memory
+variation from earlier experiments remain. This is an ordinary-memory
 resource control; no scheduler policy or whole-image batch.
 
 Raw: `results/ev-eval-20261017-40/`. [Runner](../cohort_state_run.py),

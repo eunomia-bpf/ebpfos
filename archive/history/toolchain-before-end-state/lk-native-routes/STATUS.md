@@ -2694,7 +2694,7 @@ reuses the pinned IR directly, and its unused 122 MiB intermediates are removed.
 Raw: `results/lk-scopes-20261004/` (inventory, placement, paired source stock
 logs, positive/negative fixtures, failed execution diagnostics, host regression
 and `summary.json`). The full linked cohort and cyclic scope handling remain
-unfinished. Composed/cost archive are not rerun this step: retained latest
+unfinished. Composed/cost experiments are not rerun this step: retained latest
 BusyBox evidence remains **25 active / 28 cumulative programs**, **26 admitted**,
 **8 linked (2 global / 6 static)**, **24 confirmed executing** each epoch;
 12 observer loads are separate, selected verification 21.244 ms, duplication
