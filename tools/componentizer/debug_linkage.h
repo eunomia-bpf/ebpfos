@@ -39,6 +39,22 @@ inline llvm::MDNode *sourceScopeRecord(const llvm::DISubprogram *scope) {
     MDString::get(context,unit?unit->getDirectory():""),
     MDString::get(context,unit?unit->getFilename():"")});
 }
+struct SourceScopeFields {
+  llvm::StringRef directory,filename,name,linkageName,unitDirectory,unitFilename;
+  uint64_t line;
+};
+inline std::optional<SourceScopeFields> sourceScopeFields(const llvm::MDNode *record) {
+  using namespace llvm;
+  if(!record || record->getNumOperands()!=7)return std::nullopt;
+  StringRef fields[7];
+  for(unsigned index=0;index!=7;++index) {
+    auto *text=dyn_cast_or_null<MDString>(record->getOperand(index));
+    if(!text)return std::nullopt;
+    fields[index]=text->getString();
+  }
+  uint64_t line=0;if(fields[2].getAsInteger(10,line))return std::nullopt;
+  return SourceScopeFields{fields[0],fields[1],fields[3],fields[4],fields[5],fields[6],line};
+}
 inline void retainSourceScopes(llvm::Function &target,const llvm::Function &source,
     llvm::ArrayRef<llvm::Instruction *> copied={}) {
   using namespace llvm;

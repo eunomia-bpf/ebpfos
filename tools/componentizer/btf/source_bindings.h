@@ -127,13 +127,7 @@ public:
   return result;
  }
  static json::Value sourceOrigin(const MDNode *record) {
-  if(!record || record->getNumOperands()!=7)return nullptr;
-  SmallVector<StringRef,7> fields;
-  for(const MDOperand &operand:record->operands()) {
-   auto *text=dyn_cast_or_null<MDString>(operand);if(!text)return nullptr;
-   fields.push_back(text->getString());
-  }
-  uint64_t line=0;if(fields[2].getAsInteger(10,line))return nullptr;
+  auto fields=sourceScopeFields(record);if(!fields)return nullptr;
   auto path=[](StringRef directory,StringRef filename) {
    if(filename.empty())return std::string();
    SmallString<256> result;
@@ -141,9 +135,9 @@ public:
    sys::path::append(result,filename);sys::path::remove_dots(result,true);
    return result.str().str();
   };
-  return json::Object{{"file",path(fields[0],fields[1])},{"line",line},
-   {"name",fields[3].str()},{"linkage_name",fields[4].str()},
-   {"unit",path(fields[5],fields[6])}};
+  return json::Object{{"file",path(fields->directory,fields->filename)},{"line",fields->line},
+   {"name",fields->name.str()},{"linkage_name",fields->linkageName.str()},
+   {"unit",path(fields->unitDirectory,fields->unitFilename)}};
  }
  static json::Value sourceOrigin(const DISubprogram *scope) {
   return sourceOrigin(sourceScopeRecord(scope));

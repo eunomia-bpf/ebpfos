@@ -1905,3 +1905,48 @@ All own jobs terminal. Private diagnostics, snapshots, tool outputs and guest
 receipts remain under /var/tmp/tree-review095 until this analysis and CSV
 extract are pushed, then are retired. Scratch below15GiB, no large /workspaces
 output and no foreign cleanup. Next is the smallest eligible approved row.
+
+
+## REVIEW-089 — decode source scopes beside their writer
+
+The approved row holds atcf1fa9f2a5; both nominated headers are clean.
+Add sourceScopeFields beside sourceScopeRecord in debug_linkage.h, returning
+named fields and the already-parsed decimal line. SourceBindings::sourceOrigin
+uses that reader; its DISubprogram overload continues through the same MDNode
+overload, so both entry paths share the format owner. Keep path normalization,
+JSON keys and all existing null/malformed-record outcomes unchanged. No new
+program rejection, loader/verifier/JIT rule or ordinary call-path work.
+
+A private focused diagnostic calls these exact shared production APIs on27
+records, before/after. Cases cover missing records, short/long operand lists,
+each non-string field, invalid/negative/overflowing/space-prefixed line text,
+zero and large valid lines, absolute/relative/empty filenames, plus two real
+clang-generated C functions with inline debug scopes. Both overloads agree;
+retainSourceScopes and emittedOrigins preserve their observed definition and
+owner data. The first scratch diagnostic borrowed temporary case labels;
+copying those labels corrected the harness before the baseline. No production
+source was involved in that diagnostic fault.
+
+Final host before/after each pass27 records, 11.126904s/8.499292s, with identical
+parsed JSON including path normalization and missing-data behavior. Actual
+KVM on /workspaces/ptview-inputs/bzImage runs both readers on the same LLVM
+module:54 records match the host, rc0, 26.786179s; preflight21GiB available.
+This is real cold metadata-reader execution, not eBPF program loading,
+publication, full-image acceptance or a paper measurement.
+
+Scope self-review/diff-check pass. Production net +10 lines: one named-field
+reader at the seven-field format owner replaces the consumer's manual decoder.
+No new module, test, config, limit or registration; prior observed host budget
+294 is not increased by this row. Only the two clean nominated headers and
+TREE's existing records are submitted. No full make test or whole-image run.
+
+The current functions.md records corrected rung3 cancelled by coordinator,
+with retained Native36/AOT50 A/B standing; rung4 A/B remains passed. Cancellation
+is not claimed as a new corrected A pass. This step touches none of the
+operator's originally protected producer paths; those rows remain for later
+status/ownership checks. Other lanes' dirty files are untouched.
+
+Own jobs are terminal. Private sources, logs, captured tools and guest receipts
+stay under /var/tmp/tree-review089 until this analysis and CSV extract are
+pushed, then are retired. Own scratch below15GiB; no large /workspaces output
+or foreign cleanup. Next is the smallest eligible remaining approved row.
