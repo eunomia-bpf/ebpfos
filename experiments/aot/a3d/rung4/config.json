@@ -113,7 +113,7 @@
     "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
     "export_kernel_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "export_kernel_scope": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json",
-    "phase": "Corrected Source complete; sole IMAGE canonical A continuation resumed after container restart; full KVM export, MEASURE pre-B comparison and B pending",
+    "phase": "Corrected Source0 complete; native ABI providers published; sole IMAGE A closes imports and emits packaged BPF. Restore completed-IR archive before a full census stage1 retry. Full export, MEASURE pre-B comparison and B pending.",
     "extractor_pid": null,
     "source_environment_interruption": "results/rung4-isolation/full-source/source-environment-interruption.json",
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
@@ -148,7 +148,7 @@
     "setup": "results/rung4-isolation/full-source/native-entry-metadata-recovery/setup.json",
     "original_btf": "results/rung4-isolation/full-source/native-entry-metadata-recovery/btf-before.json",
     "qualified_report": "experiments/aot/a3d/rung3/verified-drop/analysis.md",
-    "scope": "Corrected Native37 metadata and matched engine44 retained; full fresh lowering completed against authoritative global VAR BTF. TEST continues canonical A. Backend-only reemit was not used for this correction. Requested per-definition comparison and B remain pending.",
+    "scope": "Corrected Native37 metadata and matched engine44 retained; full fresh lowering completed with authoritative global VAR BTF. IMAGE continues canonical A; completed-unit Source IR is durably archived with explicit restoration before any preparation retry. Full export, requested per-definition comparison and B pending.",
     "native_btf_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-proof.json",
     "native_btf_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-status.json",
     "status": "Engine44 host build and finite KVM protocol control pass; corrected Source0 complete with returncode0. Full export and A/B pending.",
@@ -163,5 +163,21 @@
     "allocated_bytes_released": 6276587520,
     "scope": "Only completed Source original emission copies after terminal Source0. All source.bc, lowered.bc and logs retained; production census reads those IR inputs and regenerates packaged program.o separately."
   },
-  "completed_kbuild_intermediates": "results/rung4-isolation/full-source/completed-kbuild-intermediate-retirement.json"
+  "completed_kbuild_intermediates": "results/rung4-isolation/full-source/completed-kbuild-intermediate-retirement.json",
+  "completed_source_ir_archives": [
+    {
+      "receipt": "results/rung4-isolation/full-source/completed-source-ir-retirement-20261104T110756Z.json",
+      "archive": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/completed-source-ir-20261104T110756Z.tar.xz",
+      "sha256": "2879d16772c9aba1740b1c14a8b5c0f1e45d16db28fef1ba7cc1089376a9e075",
+      "restore_command": [
+        "tar",
+        "--extract",
+        "--file",
+        "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/completed-source-ir-20261104T110756Z.tar.xz",
+        "--directory",
+        "/workspaces/rung1-inputs/build/rung4-source-aot/build"
+      ],
+      "scope": "Only Source original/lowered IR and prepared/source.bc for completed fresh emission units. Source0 inputs are immutable. Current import providers and later binding use retained load.bc; all load.bc/program.o/compiled.o/providers/receipts/logs/queued-unit IR remain. Restore archive before any full census stage1 retry; no Source replay needed."
+    }
+  ]
 }
