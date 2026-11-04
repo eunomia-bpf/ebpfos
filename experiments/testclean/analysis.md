@@ -2907,3 +2907,29 @@ Conclusion: current finite AOT loading and the bounded lifetime/file controls
 pass. Ftrace compatibility remains an explicit experimental failure. The
 function table records both, with exact owner intake in
 results/test-20261104T132112Z/owner-receipts.json.
+
+## Attribution of infrastructure pauses, November 4
+
+Question: did the observed rung3/rung4 stops establish a compiler or verifier
+failure? Setup: inspect existing controller states and terminal receipt
+presence only; reuse the coordinator's dated signal-owner relay. No guest,
+compiler, kernel link, Source replay or replacement job is started.
+
+| Observation | Result |
+|---|---|
+| Rung4 earlier stop/resume | Coordinator attributes12:36:53 stop and12:39:53 resume to its volume/node guard; prior IMAGE observations alone could not identify the sender |
+| Rung3 earlier pause | Coordinator attributes12:47:31 pause to that guard; TEST sends no signals |
+| Current controller state | Both existing controller/census pairs present; no corrected terminal A/B receipt |
+| New heavy stage | Not started: Workspace volume remains below40GiB; available memory was10GiB initially and14GiB at receipt sampling |
+
+Evidence: results/test-20261104T132436Z/infrastructure-observation.json and
+central log/.rc0 retain the timestamped resource and process observation.
+Limits: coordinator attribution is a supplied relay, not a TEST observation
+of the signal syscall. Process presence and completed Source receipts do not
+establish full admission or boot acceptance. Existing source-archive restore
+requirements still apply before any full rung4 stage1 retry.
+
+Conclusion: record infrastructure throttling with its attributed owner and
+keep corrected A/B pending. TEST changes no guard, live job, peer scratch or
+resource policy. No new compiler/verifier failure or breaking commit is
+inferred from these pauses.

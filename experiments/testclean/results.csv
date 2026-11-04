@@ -301,3 +301,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T132112Z,experimental-held-update-retirement-owner-kvm,pass,,results/test-20261104T132112Z/owner-receipts.json,PLTfc37cfea01/finite-lifetime
 20261104T132112Z,experimental-process-file-owner-kvm,pass,,results/test-20261104T132112Z/owner-receipts.json,PLTfc37cfea01/captured-on-creation
 20261104T132112Z,experimental-ftrace-coexistence-owner-kvm,fail,,results/test-20261104T132112Z/owner-receipts.json,PLT/kernel1891ea03/original-mechanism-limit
+20261104T132436Z,rung3-rung4-resource-pause-attribution,infrastructure,,results/test-20261104T132436Z/infrastructure-observation.json,coordinator13:20-relay/no-new-execution-verdict
