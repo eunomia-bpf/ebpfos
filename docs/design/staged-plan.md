@@ -20,8 +20,8 @@ Repository work and evidence rules live in [AGENTS.md](../../AGENTS.md).
    also satisfy the differential effects contract. The whole-image failure
    table determines the work, as specified in AGENTS.md.
 4. **End state.** All kernel code is verified eBPF except single-instruction
-   KOperations. Native and trusted exceptions are zero. New KOperation work
-   is deferred during the current stages.
+   KOperations. Native and trusted exceptions are zero. KOperation work is
+   ordered by what the verified tier needs (2026-11-04).
 
 ## Program tiers
 

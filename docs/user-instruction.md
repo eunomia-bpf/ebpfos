@@ -1406,3 +1406,7 @@ Recorded 2026-11-03. This replaces the coordinator's reading of the earlier word
 > 我觉得需要这两个故事, 不要改动故事. 你去按照我定的方案写完, 并且去设计比较好的实验. 继续去做.
 
 Recorded 2026-11-03. The paper's two stories are the operator's: per-process kernels, and an agent changing its own kernel code. Whole-image coverage, the verified share and AOT cost support them. The draft in docs/paper/draft and the experiments in docs/paper/experiments.md follow this.
+
+> kops 也去做, 让本地 assistant 参与
+
+Recorded 2026-11-04. KOperation work resumes for what the verified tier needs, in the local assistant lane KOPS; docs/design/changes.md has the dated entry.
