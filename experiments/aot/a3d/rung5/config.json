@@ -122,6 +122,7 @@
   "shared_A_verdict": "pass by identical Native37 configuration and complete IMAGE A4; not a separate run",
   "shared_A_adoption": "results/rung5-bpf/full-source/shared-A-adoption.json",
   "shared_image_state": "corrected full export and AOT image present; IMAGE A4/B4 complete",
-  "B_execution": "pass: canonical paired KVM boots, exit0/24.041252s; operator prioritized rung5 while corrected rung3 replay continued independently",
-  "canonical_B_acceptance": "results/rung5-bpf/full-source/rung5-acceptance.json"
+  "B_execution": "pass: fresh canonical paired KVM boots on corrected rung4 image; exit0/15.935411s",
+  "canonical_B_acceptance": "results/rung5-bpf/full-source/rung5-acceptance.json",
+  "latest_B_acceptance": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-validation.json"
 }

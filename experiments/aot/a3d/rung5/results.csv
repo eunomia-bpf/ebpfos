@@ -10,3 +10,4 @@ Native reference archive,historical native comparisons matched including BPF; no
 Shared corrected-cohort blocking check,pending after1800s: original Source0 and native BTF0; full shared A/manifest/AOT image absent; no A5/B5 claim,results/rung5-bpf/full-source/shared-producer-wait-20261104T0050.json
 Compiled-body A5 shared producer adoption,pass by identical Native37 configuration and actual complete IMAGE A4; no duplicate build/export; B5 pending,results/rung5-bpf/full-source/shared-A-adoption.json
 Canonical paired AOT B5,pass: Native37/AOT46 real KVM; cumulative workload plus BPF and console match; exit0/24.041252s,results/rung5-bpf/full-source/rung5-acceptance.json
+Fresh B5 after replay cancellation,pass: Native37/AOT46 corrected shared image; real KVM; all workloads and console match; exit0/15.935411s,results/rung5-bpf/full-source/recheck-20261104T194933Z/B-validation.json
