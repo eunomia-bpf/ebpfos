@@ -194,3 +194,7 @@ def main():
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='wk-workloads-', dir='/var/tmp') as temporary:
         run(json.loads(args.config.read_text()), args.out, Path(temporary))
+
+
+if __name__ == '__main__':
+    main()
