@@ -239,6 +239,47 @@ def source_copies(entries, catalog):
     return annotated
 
 
+def pack_object(path, destination):
+    """Compact one original or already-packed runtime ELF without changing its plan."""
+    path, destination = Path(path), Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    # DWARF belongs to the retained compiler/native inputs. The loader
+    # needs code, symbols, BTF and stack records in its runtime copy.
+    with tempfile.TemporaryDirectory(prefix='ebpfos-image-object-', dir='/var/tmp') as folder:
+        stripped = Path(folder)/'object.o'
+        with path.open('rb') as source:
+            compressed = source.read(2) == b'\x1f\x8b'
+        if compressed:
+            original = Path(folder)/'input.o'
+            with gzip.open(path, 'rb') as source, original.open('wb') as output:
+                shutil.copyfileobj(source, output)
+        else:
+            original = path
+        subprocess.run(['llvm-objcopy-18', '--strip-debug', original, stripped], check=True)
+        # Resume completed packed inputs by their runtime ELF bytes. A
+        # partial or stale cache is rebuilt, never offered as a program.
+        reused = False
+        if destination.is_file() and not destination.is_symlink():
+            try:
+                with stripped.open('rb') as source, gzip.open(destination, 'rb') as packed:
+                    while True:
+                        original = source.read(1024*1024)
+                        if packed.read(len(original) or 1) != original:
+                            break
+                        if not original:
+                            reused = True
+                            break
+            except (OSError, EOFError, zlib.error):
+                pass
+        if not reused:
+            if destination.is_symlink():
+                destination.unlink()
+            with stripped.open('rb') as source, destination.open('wb') as output:
+                with gzip.GzipFile(filename='', mode='wb', fileobj=output,
+                                   compresslevel=1, mtime=0) as packed:
+                    shutil.copyfileobj(source, packed)
+
+
 def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None):
     with stage(out, 'image-prepare'):
         if component_catalog is not None:
@@ -278,33 +319,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         obj = names[path]
         destination = out / obj
         if pack_objects:
-            # DWARF belongs to the retained compiler/native inputs. The loader
-            # needs code, symbols, BTF and stack records in its runtime copy.
-            with tempfile.TemporaryDirectory(prefix='ebpfos-image-object-', dir='/var/tmp') as folder:
-                stripped = Path(folder)/'object.o'
-                subprocess.run(['llvm-objcopy-18', '--strip-debug', path, stripped], check=True)
-                # Resume completed packed inputs by their runtime ELF bytes. A
-                # partial or stale cache is rebuilt, never offered as a program.
-                reused = False
-                if destination.is_file() and not destination.is_symlink():
-                    try:
-                        with stripped.open('rb') as source, gzip.open(destination, 'rb') as packed:
-                            while True:
-                                original = source.read(1024*1024)
-                                if packed.read(len(original) or 1) != original:
-                                    break
-                                if not original:
-                                    reused = True
-                                    break
-                    except (OSError, EOFError, zlib.error):
-                        pass
-                if not reused:
-                    if destination.is_symlink():
-                        destination.unlink()
-                    with stripped.open('rb') as source, destination.open('wb') as output:
-                        with gzip.GzipFile(filename='', mode='wb', fileobj=output,
-                                           compresslevel=1, mtime=0) as packed:
-                            shutil.copyfileobj(source, packed)
+            pack_object(path, destination)
         elif destination.is_symlink() and destination.resolve() == path:
             pass
         else:

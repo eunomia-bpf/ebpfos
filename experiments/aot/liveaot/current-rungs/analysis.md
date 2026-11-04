@@ -1375,3 +1375,71 @@ was started. These 31 physical entries do not establish the M4 C-definition
 count: paired original all-copy evidence and the coherent full transaction
 remain required. The common-only kernel entry-reader draft remains uncommitted
 pending coherent new-AOT qualification.
+
+
+### Compact supplied-plan inputs, not only fresh plans (2026-11-04)
+
+The live check reused an existing `image.tsv` verbatim and therefore bypassed
+`prepare(..., pack_objects=True)`. Its supplied original ELF inputs still
+occupied ramfs after extraction. The existing compactor now has one shared
+`pack_object` implementation, used by both fresh preparation and supplied-plan
+transport. It accepts original or gzip input. Fresh prepared plans avoid a
+second pass. Supplied plan names, target/binding rows, frame records and opaque
+source/authority sidecars are unchanged. No CLI mode, eligibility filter or
+ordinary-call-path work was added. This fixes the path missed by the earlier
+compaction; the retained memory timelines still give sampled lower bounds,
+not the true full-transaction peak.
+
+A complete host-only pass used every object named by the retained Native2
+producer plan `/workspaces/nums-inputs/build/repaired-prepared/image.tsv`:
+21,236/21,236 inputs, 5,111,983,736 original ELF bytes, 240,101,600 stripped ELF
+bytes and 91,020,969 gzip transport bytes (98.219459% less object payload).
+It completed in 2452.488297 seconds. Terminal process high-water marks are
+27,792 KiB for Python and 57,796 KiB for the largest child; these are separate
+process RSS values, not a simultaneous process-tree/cgroup peak. Every object
+was processed; no compiler, verifier or JIT verdict was selected or reclassified.
+This is an exact object-payload measurement, not a new complete guest result,
+archive-size projection, proof of memory fit or M4 C-definition count.
+
+Real AOT5/2-GiB checks pass for both supplied original and already-packed
+33-object plans (22.972652 and 24.916679 seconds). Original object transport
+shrinks from 475,820 to 43,853 bytes; the already-packed payload remains
+43,853 bytes. Both load 8 verified/25 trusted programs and publish/restore
+31 entries in one transaction with zero pipeline/publication/restoration
+errors. The diagnostic hook also checks unchanged plan/opaque-sidecar bytes.
+The existing three Native49 verifier-first KVM outcomes pass in 26.666022
+seconds, including publication refusal, failed-workload rollback and the
+existing cache/ELF-section preservation assertions. No test item was added.
+Independent read-only review passes; net code growth is 15 production lines
+and 10 lines in the existing live KVM check.
+
+The next finite cohort takes the first 256 objects in the original producer
+order plus the mandatory original source observer, preserving every row per
+selected object and the opaque sidecar records. Actual AOT5 KVM exits 1 after
+119.735417 seconds: 190 programs load (14 verified/176 trusted), then
+`object-66.o`, `bpf_entry_text_location`, fails before publication. libbpf
+reports `ebpfos_native_entry_functions` at both 0xffffffff81bcc090 and
+0xffffffffa0203030. The core image and observer module legitimately define
+same-named per-image entry metadata. The aggregate 67 pipeline-bug entries
+include one failed object and 66 unattempted objects after the abort; they
+are not 67 independent compiler failures. Diagnostic published/restored zeros
+are not a whole-image live-replaceable count.
+
+Read-only diagnosis identifies the all-namespace userspace scan preceding the
+existing `BPF_BTF_SOURCE` relocation path. These synthetic globals have no
+BTF VAR records in AOT5, so typed VAR lookup alone is insufficient. The next
+repair must preserve source/weak-symbol capability behavior and use the
+existing verifier/JIT authority. Source scalar declarations currently lack
+provider-module identity; module-shadowing ownership is not qualified by this
+core-plus-fixture failure. No symbol renaming, fixture removal, function skip
+or first-match exception was introduced. Details: `next-blocker-review.json`.
+
+All jobs are terminal. Own scratch was removed, reclaiming 139,759,616 allocated
+regular-file node bytes; PVC file bytes reclaimed 0. Original source inputs and
+durable finite controls remain. Raw recipes, exact byte records, KVM receipts,
+cleanup and rebuild directions are under
+`results/live-scope/current-rungs/retained-plan-transport/`. The final A-ledger
+observation still has corrected rung 3 externally stopped/pending and rung 4 pending;
+no complete transaction or guest above 8 GiB was started. Full M4 and the true
+full-transaction peak remain unknown. The common-only kernel entry-reader
+draft still requires a coherent new AOT qualification product.
