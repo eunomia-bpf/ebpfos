@@ -90,7 +90,9 @@ retains explicit roles and source NULL guards, and rejects data-pointer
 casts and scalar owners. Twelve Native-entry loads distinguish target
 diagnostic progress from the retained image's EOPNOTSUPP load refusal.
 Four compiled-call controls establish that literal NULL remains valid while
-a scalar address is rejected. No control is attached or executed.
+a scalar address is rejected. The accepted literal-NULL compiled caller is
+then executed through BPF_PROG_TEST_RUN and must return zero. Refused objects
+remain load-only; Native target execution and publication are separate checks.
 
 ## Function checks
 

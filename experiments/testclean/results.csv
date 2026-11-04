@@ -272,3 +272,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T091612Z,explicit-stage-minimum-current-protocol-kvm-and-resume,pass,137.9125222619623,results/test-20261104T091612Z/receipt-summary.json,TEST-resource-option/current-producer
 20261104T093926Z,current-protocol-after-gs-write-footprint-query,pass,64.52071256563067,results/test-20261104T093926Z/receipt-summary.json,ADMIT927c92925a/current-producer
 20261104T095219Z,native-function-capture-survives-data-only-lto-kvm,pass,114.9954461492598,results/test-20261104T095219Z/receipt-summary.json,KOPS746eaa0900/current-capture-plugin
+20261104T101305Z,nullable-callback-owner-positive-execution-kvm,pass,50.704341227188706,results/test-20261104T101305Z/receipt-summary.json,VABId9529bfe75/TEST-positive-execution
+20261104T101423Z,fresh-symbol-resolution-real-aot-kvm,pass,40.15764099545777,results/test-20261104T101423Z/receipt-summary.json,LIVEe7d3b4e3b2/current-local-libbpf
+20261104T101305Z,packed-runtime-copy-owner-kvm-adoption,pass,26.885504980571568,results/test-20261104T101305Z/packed-owner-receipts.json,LIVE7819000f69/existing-terminal-controls

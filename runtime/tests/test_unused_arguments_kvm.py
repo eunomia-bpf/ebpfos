@@ -520,6 +520,9 @@ char LICENSE[] SEC("license") = "GPL";
         launch+=f'/call-check /{arm}-caller-0.o /{arm}-caller-1.o > /output/{arm}-callers.csv 2> /output/{arm}-callers.log\n'
         for case in range(2):
             launch+=f'mv /output/control-{case}.verifier /output/{arm}-caller-{case}.verifier\n'
+    # Execute only the accepted literal-NULL fixture; negative objects remain load-only.
+    launch+='/call-check --execute /after-caller-0.o > /output/caller-execution.csv 2> /output/caller-execution.log\n'
+    launch+='echo $? > /output/caller-execution.rc\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
           files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     raw=output/'candidate';rows={}
@@ -552,3 +555,9 @@ char LICENSE[] SEC("license") = "GPL";
     assert [r['loaded']for r in callers['after']]==['1','0'],callers
     assert 'callx requires'in caller_read('before-caller-0.verifier')
     assert 'typed pointer requires a pointer or literal NULL'in caller_read('after-caller-1.verifier')
+    assert caller_read('caller-execution.rc').strip() == '0'
+    execution = list(csv.DictReader(io.StringIO(caller_read('caller-execution.csv'))))
+    assert len(execution) == 1 and execution[0]['loaded'] == '1' and execution[0]['error'] == '0'
+    values = list(csv.DictReader(io.StringIO(caller_read('run-0.csv'))))
+    assert values and len(values) == int(execution[0]['runs'])
+    assert all(row['result'] == '0' for row in values)

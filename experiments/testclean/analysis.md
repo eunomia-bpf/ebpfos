@@ -2358,3 +2358,70 @@ Conclusion: the capture fix passes the relevant actual KVM check. No new
 failure needs a lane handoff. Deciding source IR, native/BPF objects and raw
 execution remain retained; completed TEST node scratch is cleaned. No foreign
 scratch or queued input is removed.
+
+## Nullable callback execution and fresh symbols, November 4
+
+Question: does the accepted compiled caller preserve its NULL-owner source
+guard during execution, and can the production loader resolve core symbols
+while JIT symbols are present on a real AOT image?
+
+Setup: TEST extends the existing callback-owner KVM fixture with the existing
+driver's execution mode, selecting only its accepted literal-NULL object.
+It reuses VABI d9529bfe75's paired production codegens and matching composed
+kernel/BTF; the shared packager is built from the current checkout. The
+separate existing empty-export fixture uses LIVE e7d3b4e3b2's declared exporter,
+current local libbpf and retained AOT5 image. Both use 2 GiB guests through
+make kvm-test, with fresh memory checks and the existing stage prerequisite.
+Exact commands and inputs are retained in each raw command.json.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Nullable callback-owner KVM | Pass;50.7043s outer,50.34s pytest | results/test-20261104T101305Z/receipt-summary.json |
+| Accepted NULL caller execution | Normal verification and execution return zero; baseline NULL and scalar-one negatives remain refused and unexecuted | callback-owner/candidate/caller-execution.csv.gz, run-0.csv.gz and paired caller logs |
+| Fresh symbols on retained AOT5 | Pass;40.1576s outer,39.66s pytest | results/test-20261104T101423Z/receipt-summary.json |
+| Repeated load/execute/close and empty export | Fresh _stext binding matches independent core scan; live-JIT namespace scans complete; programme returns17/29 and empty export succeeds | empty-export/symbols.stdout.gz and objects/objects.csv.gz |
+
+Limits: these are finite checks with declared retained kernel/compiler inputs
+and current shared host code. The local kernel/libbpf publication remains with
+LIVE; this is not a new composed current-main kernel. The nullable Native-entry
+controls retain their EOPNOTSUPP/trusted result: executing the compiled NULL
+caller does not establish native-target admission or replacement. The symbol
+fixture makes no publication and does not complete the held full transaction.
+Neither check supplies a fresh complete rung A/B verdict or verification share.
+
+Conclusion: both relevant execution checks pass. The existing callback test
+now requires actual execution for its positive case without executing refused
+objects or adding a test item. The function table and central terminal logs
+are current. Deciding small compiled inputs and guest outputs are retained;
+completed TEST scratch is cleaned. No new failure needs a lane handoff.
+
+## Packed runtime payload transaction controls, November 4
+
+Question: does LIVE7819000f69's DWARF-free packed runtime copy still load,
+publish, run and restore through the existing transaction?
+
+Setup: TEST reuses the already-completed real KVM checks from LIVE's same
+published change. The existing verifier-first transaction fixture uses the
+matching retained Native49 image/module and modern loader, with 2 GiB guests.
+It checks code/BTF/stack preservation, unchanged original objects, packed-cache
+reuse, interrupted packed-file repair and migration of an unstripped cache.
+No duplicate producer or guest is started.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Completed finite transaction controls | Pass;26.8855s combined | results/live-scope/current-rungs/gzip-memory/qualification/native49-modern/status.json |
+| Successful publication | Native8,11,1 becomes308,411,1 during workload and restores8,11,1 | Existing success/tiers output |
+| Failed workload | Expected workload exit7; original output restored | Existing failed-workload/tiers output |
+| Rejected publication | Expected publication refusal; original behavior and restoration retained | Existing failed-publication/tiers output |
+
+Limits: the earlier AOT5/module-BTF lookup failure and old-loader mismatch
+remain owner-recorded fixture limitations. This passing matched Native49
+control does not clear the incomplete full Native1 composition, full
+Native2/AOT5 transaction, or any full rung. Source/Native debug inputs remain
+retained; TEST reports no whole-image size, admission or memory-peak result.
+
+Conclusion: the generic packed-copy change has the needed finite execution
+qualification. Exact adopted command/status/output extracts are retained in
+results/test-20261104T101305Z/packed-owner-receipts.json and the function table.
+Rung3 and rung4 A retain their sole active owners and have no terminal A/B
+receipts. IMAGE owns rung4 B after MEASURE's per-definition comparison.
