@@ -1,5 +1,15 @@
 # One process OOM killed the whole Workspace
 
+The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
+shows that an initial memory check does not cover heavy compiler jobs started
+hours later. Its linker receives SIGKILL while cgroup OOM counters are present;
+without accessible kernel logs, preserve both observations rather than infer
+a per-process cause or a native exception. The existing shared memory helper
+now accepts an explicit host-job minimum, and runtime compilation rechecks12GB
+before each actual component. Completed same-run results skip that wait and
+launch no compiler. Focused host and matching Native1 KVM controls pass. A
+start-time sample does not reserve memory against later peer growth.
+
 The [October31 independent-source extraction control](../../experiments/p-compiler/module-extraction-isolation/analysis.md)
 finds that the source driver raised immediately after one extractor exit,
 preventing later independent modules from reaching compilation. It now retains

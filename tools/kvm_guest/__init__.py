@@ -55,8 +55,7 @@ def available_memory_gib():
     raise RuntimeError('MemAvailable is unavailable')
 
 
-def wait_for_guest_memory(label='KVM start', *, argv=()):
-    minimum = 6
+def wait_for_guest_memory(label='KVM start', *, argv=(), minimum=6):
     arguments = list(map(str, argv))
     qemu = next((index for index, arg in enumerate(arguments)
                  if Path(arg).name == 'qemu-system-x86_64'), None)
@@ -73,7 +72,7 @@ def wait_for_guest_memory(label='KVM start', *, argv=()):
             if parsed:
                 unit = (parsed[2] or 'M').upper()
                 if float(parsed[1]) * 1024**'BKMGTPE'.index(unit) > 8*1024**3:
-                    minimum = 12
+                    minimum = max(minimum, 12)
     while (available:=available_memory_gib())<minimum:
         print(f'{label} waiting: {available} GiB available; repository minimum is {minimum}',flush=True)
         time.sleep(10)

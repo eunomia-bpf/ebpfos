@@ -45,6 +45,10 @@ class GuestLifecycle(unittest.TestCase):
                  patch('tools.kvm_guest.time.sleep') as sleep:
                 wait_for_guest_memory(argv=argv)
                 sleep.assert_called_once_with(10)
+        with patch('tools.kvm_guest.available_memory_gib', side_effect=[11, 12]), \
+             patch('tools.kvm_guest.time.sleep') as sleep:
+            wait_for_guest_memory('host compiler', minimum=12)
+            sleep.assert_called_once_with(10)
         with tempfile.TemporaryDirectory(dir='/var/tmp') as tmp:
             folder = Path(tmp)
             memory = folder/'meminfo'

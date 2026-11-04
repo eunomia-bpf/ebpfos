@@ -92,5 +92,12 @@
     "later_interruption": "results/link-runtime-takeover-20261103/resume/interrupted-retry-20261103T2242/interruption.json",
     "scratch_limit_gb": 15,
     "scratch_cleanup": "Existing per-component and TemporaryDirectory cleanup on job exit; preserve all other lanes' scratch"
+  },
+  "per_component_memory_check": {
+    "raw": "results/link-runtime-takeover-20261103/resource-20261104T0442",
+    "minimum_available_gib": 12,
+    "helper": "tools.kvm_guest.wait_for_guest_memory(minimum=12)",
+    "intake": "runtime/link/image_source.py:compile_one",
+    "scope": "Same operator prerequisite sampled before each actual component compile; completed results reuse without a compiler or memory wait. No memory reservation and no claim that later peer growth cannot cause OOM."
   }
 }

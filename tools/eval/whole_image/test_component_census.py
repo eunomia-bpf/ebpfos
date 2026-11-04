@@ -29,7 +29,11 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'))
     catalog = Components(dict(components=[component]))
-    entries, native = compile_catalog(catalog, ir, output, **options)
+    from unittest.mock import patch
+    with patch('tools.kvm_guest.available_memory_gib', side_effect=[12, 11, 12]), \
+         patch('tools.kvm_guest.time.sleep') as memory_wait:
+        entries, native = compile_catalog(catalog, ir, output, **options)
+    memory_wait.assert_called_once_with(10)
     assert len(entries) == 2 and len({entry['object'] for entry in entries}) == 1
     assert not native
     sections = subprocess.check_output(['llvm-readelf-18', '-SW', entries[0]['object']], text=True)
@@ -47,10 +51,11 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     # Same-run runtime resume retains complete components across interruption,
     # while a missing durable object sends the component through the compiler.
     from runtime.link.image_source import compile_components
-    from unittest.mock import patch
     runtime_options = {k: v for k, v in options.items() if k != 'window'}
     with patch('runtime.link.image_source.compile_trusted',
-               side_effect=AssertionError('completed component was recompiled')):
+               side_effect=AssertionError('completed component was recompiled')), \
+         patch('runtime.link.image_source.wait_for_guest_memory',
+               side_effect=AssertionError('completed component started compiler wait')):
         retained, refusals = compile_components(catalog, ir, output/'part-0',
                                                 resume=True, **runtime_options)
     assert retained == [{k: v for k, v in entry.items() if k != 'census_component_index'}

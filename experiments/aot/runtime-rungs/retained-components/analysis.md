@@ -199,3 +199,22 @@ The existing `runtime.link.image_source` compiler now atomically saves each comp
 The host and guest checks waited on the shared test lock held by the RUNG3 KVM run. Their outer CSV timings include that wait; actual pytest timings remain in their logs. No test node is added. The restarted full composition begins after12GB available, using the existing workspace build directory and retained unit cache. There is no competing runtime writer. No Source extraction, compiler flags, native image or frozen tool identity changes.
 
 Conclusion: completed compiler results now survive a same-run interruption, and the existing host and real KVM controls pass. Complete RT_COMPONENT_COMPLETE, workload parity and entry publication/restoration are still required. MEASURE owns the numbers after the runtime path passes; LIVE continues to own AOT live replacement.
+
+
+## Recheck available memory for each actual component compile, 2026-11-04
+
+Question: does a long complete runtime batch apply the operator's12GB available-memory prerequisite to every newly started heavy component compilation?
+
+The resumed matching Native1 batch retains completed compiler results, then its component22 linker dies with actual SIGKILL, returncode-9. The cgroup reports OOM kills; kernel-log access is denied, so those counters alone do not identify the killed process's OOM cause. The batch's terminal receipt is exit1 after21582.934396seconds. Its already-running component23 successor is deliberately retired by exact PID, parent and command, after the original error is retained. No compiler/JIT refusal or native exception is inferred from either signal. The original error, command, memory observations, successor signal and terminal status are retained under `results/link-runtime-takeover-20261103/resource-20261104T0442/`. The batch and successor end; its own scratch is absent afterward. Completed atomic component results remain reusable.
+
+The batch had checked memory only at its initial launch. The existing shared memory helper now accepts an explicit minimum for host compiler jobs, preserving its existing guest-RAM interpretation. The runtime component compiler calls it with12GB before every actual component compile. Same-run completed results reuse without that wait because they launch no compiler. This is the operator's existing resource prerequisite, not a function-admission decision or a new compiler pipeline. No kernel or ordinary call path changes.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Existing memory-launcher host case | Passes explicit host minimum and existing guest-memory cases | `resource-20261104T0442/host-status.json` |
+| Existing component packaging host case | Waits through simulated11GB to12GB on the actual component path; completed result reuse starts no compiler or wait; missing objects still rebuild | same host receipt and log |
+| Existing matching Native1 private-callee KVM case | Passes compile/resume, real export and native/compiled execution equality | `resource-20261104T0442/kvm-status.json`, `kvm/` |
+
+The first focused host pass precedes strengthening the component-path assertion and is retained under `host-previous-000/`. The strengthened host check and real KVM check pass; no test node is added. The KVM command starts after23GB available on the same Native1 image, production backend and retained exporter. The new minimum is an availability sample at compilation start, not a reservation: concurrent later allocations can still exhaust memory. It does not establish complete runtime publication, parity or restoration.
+
+Conclusion: every actual component compilation now rechecks the existing12GB prerequisite, and completed work remains resumable after a signal. The matching complete runtime retry still needs RT_COMPONENT_COMPLETE, workload equality and every entry's restoration. MEASURE owns the numbers after those execution requirements pass; LIVE owns AOT live replacement.
