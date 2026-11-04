@@ -1,0 +1,5 @@
+rank,source_form,functions,asm_sites,call_instructions,call_spellings,scope,new_descriptor
+1,preempt_thunk,1244,1635,1635,preempt_schedule_thunk:1152;preempt_schedule_notrace_thunk:483,original_Native49_native_sequence_CALL_roots_own_asm,False
+2,alternatives,147,213,213,rep_movs_alternative:166;__sw_hweight64:21;__sw_hweight32:10;rep_stos_alternative:9;write_ibpb:4;__clear_pages_unrolled:3,original_Native49_native_sequence_CALL_roots_own_asm,False
+3,uaccess_helper,84,169,169,__put_user_${4:c}:96;__get_user_${4:c}:45;__get_user_nocheck_${4:c}:17;__put_user_nocheck_${4:c}:11,original_Native49_native_sequence_CALL_roots_own_asm,False
+4,irq_stack_switch,19,19,55,${2:c}:19;irq_enter_rcu:18;irq_exit_rcu:18,original_Native49_native_sequence_CALL_roots_own_asm,False
