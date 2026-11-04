@@ -1439,3 +1439,11 @@ Recorded 2026-11-04. Coordinator's response: the "complete memory contract" requ
 > 性能啥的之前都有结果啊? 运行时路径?
 
 Recorded 2026-11-04. Coordinator's changes: verifier lanes now work by verified functions among the 21 configured paper targets; the native contract rule stops at the direct callee (eeb888c70's "complete" requirement is not in the design); PLT continues on its fix list; the BACKLOG review stops; TEST and other lanes stop committing waits and disk cleanup.
+
+> 每次都必须 review 检查许多类似的事情, 重点包括有没有绕圈之类的, 工作方式有没有问题之类的, 也要让临时的一次性 contributor 和 assistant 辅助你检查.
+
+> 我们是不是又在一个个函数修? 不应该一个个函数修吧? 另外重点的 usecase 是不是先做?
+
+> PLT 啥情况? Ftrace 啥意思? 解释一下? 和 ftrace 无关吧?
+
+Recorded 2026-11-04. The hourly check gains a circling and way-of-working review with one-shot contributor and assistant reviewers. The target-function list is withdrawn as a work list and kept only as a check; verifier lanes group rejections by root cause and fix each group with one rule. The two use cases come first: CODEGEN has first call on memory, and ADMIT runs the real agent experiment on functions that already verify. Tracing compatibility moves to the end of the PLT list.
