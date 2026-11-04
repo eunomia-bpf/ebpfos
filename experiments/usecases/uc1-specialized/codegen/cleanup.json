@@ -278,5 +278,37 @@
     "reclaimed_scratch_allocated_bytes": 7181328384,
     "end": "2026-11-04T02:40:27.460320+00:00",
     "note": "Job archived required IR/logs before removing its remaining own scratch. This removal is additional to completed_source_raw; the retained archive consumes persistent storage."
+  },
+  "producer_metadata_comparison": {
+    "record": "/workspaces/uc1-inputs/codegen/producer-metadata-compatibility.json",
+    "scratch_removed_allocated_bytes": 2162688,
+    "candidate_copy_removed_allocated_bytes": 5586944,
+    "candidate_adopted": false
+  },
+  "closed_source_cache_retirement": {
+    "time": "2026-11-04T05:05:23.184818+00:00",
+    "paths": [
+      "/workspaces/uc1-inputs/codegen/source-cache/blobs",
+      "/workspaces/uc1-inputs/codegen/source-cache/records"
+    ],
+    "reclaimed_regular_file_bytes": 5477605376,
+    "shared_link_bytes_not_claimed": 0,
+    "reason": "Retire closed optional content-cache data before lowering starts to keep owned inputs below20GB. Compiled-prefix IR/logs, original modules, ready source archives and regular worker inputs remain. Ordinary cache misses regenerate compiler outputs; no function or input is excluded.",
+    "paused_owned_parent": 1058524,
+    "parent_phase": "restoring-source"
+  },
+  "remaining_source_retention": {
+    "end": "2026-11-04T04:51:55.746058+00:00",
+    "archive": "/workspaces/uc1-inputs/codegen/common-remaining-interrupted.tar.gz",
+    "archive_bytes": 1557969184,
+    "reclaimed_scratch_allocated_bytes": 3020939264,
+    "note": "Required source bytes retained before own scratch removal; archive uses persistent storage."
+  },
+  "tail_source_retention": {
+    "end": "2026-11-04T04:31:14.727080+00:00",
+    "archive": "/workspaces/uc1-inputs/codegen/common-tail-source.tar.gz",
+    "archive_bytes": 249736703,
+    "reclaimed_scratch_allocated_bytes": 516009984,
+    "note": "Required source bytes retained before own scratch removal; archive uses persistent storage."
   }
 }
