@@ -91,7 +91,7 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
                 continue
             options = dict(item.split('=', 1) for item in argument.split(',')[1:])
             value = label[:2].encode()+b'\x00console\xff'+options['id'].encode()
-            if corrupt and label.endswith('-aot') and options['id'] == 'second':
+            if corrupt and label.rsplit('-', 1)[-1] in ('aot', 'after') and options['id'] == 'second':
                 value += b'corrupted'
             Path(options['path']).write_bytes(value)
 
@@ -110,3 +110,15 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
     assert all(row['matched'] == 'False' for row in rows if row['workload'] == 'chardev:second')
     assert {row['workload'] for row in console_rows} == {'chardev:first', 'chardev:second'}
     assert all(row['matched'] for row in comparisons)
+
+    corrupt = False
+    paired = {key: value for key, value in config.items() if key != 'aot_image'}
+    paired['aot_images'] = {'before': 'before-image', 'after': 'after-image'}
+    comparisons, _ = image_workloads.run(paired, tmp_path/'paired-good', tmp_path/'paired-work-good')
+    assert {row['arm'] for row in comparisons} == {'before', 'after'}
+    corrupt = True
+    with pytest.raises(RuntimeError, match='output mismatch'):
+        image_workloads.run(paired, tmp_path/'paired-bad', tmp_path/'paired-work-bad')
+    rows = list(csv.DictReader((tmp_path/'paired-bad/comparison.csv').open()))
+    assert all((row['matched'] == 'False') ==
+               (row['arm'] == 'after' and row['workload'] == 'chardev:second') for row in rows)

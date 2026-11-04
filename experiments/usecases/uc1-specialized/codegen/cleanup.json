@@ -310,5 +310,70 @@
     "archive_bytes": 249736703,
     "reclaimed_scratch_allocated_bytes": 516009984,
     "note": "Required source bytes retained before own scratch removal; archive uses persistent storage."
+  },
+  "resumed_lowering_terminal_raw": {
+    "time": "2026-11-04T05:39:49.190183+00:00",
+    "completed_records": 6905,
+    "journal_bytes": 1079465,
+    "files": {
+      "program.o": 6905
+    },
+    "allocated_bytes_by_name": {
+      "program.o": 2070949888
+    },
+    "reclaimed_allocated_bytes": 2070949888,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/lowering-raw-retirement-20261104T053949Z.jsonl.gz",
+    "reason": "Terminal worker source/object copies; lowereds and logs retained, no open/map users; census consumes lowered.bc and companion backend re-emits objects."
+  },
+  "runner_test_dependencies": {
+    "time": "2026-11-04T05:45:02.946285+00:00",
+    "path": "/var/tmp/uc1-codegen-testdeps",
+    "reclaimed_allocated_bytes": 15097856,
+    "reason": "Disposable pytest dependencies after focused host checks:3 passed in6.96s; no guest executed.",
+    "command": "PYTHONPATH=/var/tmp/uc1-codegen-testdeps python3 -m pytest -q runtime/tests/test_image_workloads.py",
+    "result": "3 passed in 6.96s",
+    "scope": "host orchestration only; no real guest or performance result"
+  },
+  "resumed_lowering_terminal_raw_additional": {
+    "time": "2026-11-04T06:06:00.474333+00:00",
+    "completed_records": 10760,
+    "journal_bytes": 1679877,
+    "files": {
+      "program.o": 3855,
+      "source.bc": 73
+    },
+    "allocated_bytes_by_name": {
+      "program.o": 1731227648,
+      "source.bc": 42565632
+    },
+    "reclaimed_allocated_bytes": 1773793280,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/lowering-raw-retirement-20261104T060600Z.jsonl.gz",
+    "reason": "Additional terminal worker source/object copies; lowereds and logs retained, no open/map users; census consumes lowered.bc and companion backend re-emits objects."
+  },
+  "closed_stock_build_intermediates": {
+    "time": "2026-11-04T06:04:34.636852+00:00",
+    "root": "/workspaces/uc1-inputs/stock-build",
+    "files": {
+      ".a": 481,
+      ".o": 1518
+    },
+    "allocated_bytes_by_suffix": {
+      ".a": 5488640,
+      ".o": 579776512
+    },
+    "reclaimed_allocated_bytes": 585265152,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/closed-stock-raw-retirement-20261104T060434Z.jsonl.gz",
+    "reason": "Closed earlier stock build raw object/archive intermediates; no active build or open/map users. Final bzImage/vmlinux/config/source/results retained. Future E1 needs a fresh matched O2/LTO cohort, not these raw intermediates."
+  },
+  "current_disk_observation": {
+    "time": "2026-11-04T06:09:51.651818+00:00",
+    "scratch": "/var/tmp/uc1-codegen-lowering",
+    "scratch_allocated_bytes": 8864497664,
+    "inputs": "/workspaces/uc1-inputs",
+    "inputs_allocated_bytes": 11312115712,
+    "note": "du traversal during active compilation/terminal retirement; below15GB scratch and20GB inputs; not an atomic filesystem snapshot"
   }
 }

@@ -48,7 +48,8 @@ def run(config, raw, work):
     raw, work = Path(raw).resolve(), Path(work).resolve()
     raw.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
-    aot = 'aot_image' in config
+    aot = 'aot_image' in config or 'aot_images' in config
+    aot_images = config.get('aot_images', {'aot': config.get('aot_image')})
     files = {name: Path(path).resolve() for name, path in config.get('files', {}).items()}
     transaction_files = {}
     if not aot:
@@ -79,11 +80,15 @@ def run(config, raw, work):
     (raw/'config.json').write_text(json.dumps(config, indent=2)+'\n')
     results, comparisons = [], []
     baselines = {} if aot else config.get('baseline_arms', {})
-    arms = ['native', 'aot'] if aot else ['native', 'linked', *baselines]
+    arms = ['native', *aot_images] if aot else ['native', 'linked', *baselines]
     cycles = config.get('cycles', 3 if aot else 1)
     require_tsc = not aot or any('elapsed_column' in case or 'elapsed_field' in case
                                 for case in config['workloads'])
     for cycle in range(cycles):
+        if config.get('rotate_workloads'):
+            cases = config['workloads']
+            cases = cases[cycle % len(cases):] + cases[:cycle % len(cases)]
+            script.write_text(workload_script(cases))
         outputs = {}
         for arm in arms[cycle % len(arms):] + arms[:cycle % len(arms)]:
             label = f'{cycle:02d}-{arm}' if aot else (f'c{cycle:02d}-{arm}' if cycles > 1 else arm)
@@ -105,7 +110,7 @@ def run(config, raw, work):
                            *baseline.get('teardown', []), 'exit "$status"']
             # Only the linked arm needs the prepared transaction objects.
             arm_files = {**files, **transaction_files} if arm == 'linked' else files
-            image = config[arm+'_image'] if aot else config['kernel_image']
+            image = (config['native_image'] if arm == 'native' else aot_images[arm]) if aot else config['kernel_image']
             qemu_args = list(config.get('extra_qemu_args', ()))
             # A null backend hid device output from differential comparisons.
             # Capture each declared stream separately for every arm and cycle.
@@ -162,7 +167,7 @@ def run(config, raw, work):
         for arm in arms[1:]:
             for case in [*config['workloads'], *(dict(name='chardev:'+name) for name in captured)]:
                 comparison = dict(cycle=cycle)
-                if not aot:
+                if not aot or len(aot_images) > 1:
                     comparison['arm'] = arm
                 native_out, native_err = outputs['native'][case['name']]
                 linked_out, linked_err = outputs[arm][case['name']]
