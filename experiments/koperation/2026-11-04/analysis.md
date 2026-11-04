@@ -159,3 +159,75 @@ The original CALL-family incidence is 1,443 Native49 `native_sequence` roots. In
 There is no `__SCT__` operand or `.static_call_sites` record in these CALL sites. The templated IRQ handler operand is not evidence of a static call. Static calls elsewhere in the source and source-graph callees are outside this own-asm classification. This follow-up is source evidence, not a residual census after CPU-feature selection or an E9 load result.
 
 The largest component is therefore the existing preemption CALL boundary, rather than an unimplemented universal CALL opcode descriptor. `native_set/call_declarations.h` already restores a missing registered void(void) declaration only when the original image prototype and RSP transport match; it deliberately leaves machine state, DF, stack, register outputs and memory effects to the normal CALL machinery. `component_link/constant_text_variants.cpp` already reads alternatives/static-call records. Ordinary configured alternatives, typed native-call contracts, uaccess exception continuations and IRQ stack state must be handled by those existing compiler/context modules. A CALL descriptor that ignores its callee effects would not establish the stated semantics. No descriptor, function-specific case, runtime instruction or product configuration is added by this follow-up. The coordinator's requested KOperations-on E9 replay supplies next-barrier evidence separately; no admission is inferred from this source table.
+
+## KOperations-on E9 replay (2026-11-04)
+
+The existing KOperation machinery is active, and most sampled native-sequence first barriers disappear. The actual sample still verifies **3 / 250**, with **0 newly verified and 0 lost verified** against E9 `20261104T034023Z`. Configured targets still verify **0 / 21**. Per-function tiers, deciding diagnostics and raw receipts are in [e9-kops-results.csv](e9-kops-results.csv); [e9-kops-config.json](e9-kops-config.json) records the recipe and inputs.
+
+| Scope | Prior E9 | KOperations on |
+| --- | ---: | ---: |
+| Sample verified | 3 | 3 |
+| Sample trusted | 211 | 205 |
+| Sample binding failures | 36 | 42 |
+| Sample native_sequence first barrier | 71 | 5 |
+| Configured target native_sequence first barrier | 13 | 0 |
+| Configured target trusted | 21 | 18 |
+| Configured target binding failures | 0 | 3 |
+
+The passing sample functions are unchanged: `is_hpet_enabled`, `lpit_read_residency_count_address`, and `test_ti_thread_flag`. All 71 original sample native-sequence rows are accounted for: five retain that barrier; the successors are 17 Native-callee contracts, 17 pointer-provenance failures, 19 field-authority failures, three write-authority failures, one bounds failure, two `unreachable insn` refusals, one KOperation registration refusal, and six capture-binding failures. No other sample first-barrier class changes. The 13 originally blocked targets advance to six pointer barriers, three Native contracts, one field-authority barrier and three capture-binding failures. The last three do not reach the verifier, so the falling native-sequence count is not an admission claim.
+
+### Every paper target
+
+| Function | Actual tier | Next barrier |
+| --- | --- | --- |
+| `vfs_read` | pipeline_bug | unresolved_symbol: Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3 |
+| `vfs_write` | pipeline_bug | unresolved_symbol: Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3 |
+| `ksys_read` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `ksys_write` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `rw_verify_area` | trusted | pointer_provenance: R2 invalid mem access 'untrusted_ptr_or_null_' |
+| `vfs_fstatat` | trusted | native_call_contract: native function do_getname requires a complete memory contract |
+| `vfs_statx` | trusted | native_call_contract: native function filename_lookup requires a complete memory contract |
+| `cp_new_stat` | pipeline_bug | unresolved_symbol: Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3 |
+| `vfs_getattr` | trusted | native_call_contract: native function vfs_getattr_nosec requires a complete memory contract |
+| `page_cache_sync_ra` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_async_ra` | trusted | pointer_provenance: R7 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_ra_order` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_read` | trusted | pointer_provenance: R5 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_get_pages` | trusted | pointer_provenance: R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first |
+| `generic_file_read_iter` | trusted | pointer_provenance: R7 invalid mem access 'trusted_ptr_or_null_' |
+| `ext4_file_read_iter` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `anon_pipe_read` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `anon_pipe_write` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `unix_stream_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_recvmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `futex_wake` | trusted | native_call_contract: native function get_futex_key requires a complete memory contract |
+| `futex_wait` | trusted | native_call_contract: native function futex_setup_timer requires a complete memory contract |
+| `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `folio_mark_accessed` | trusted | field_authority: pointer store: field authority missing for func#0 type=42270 off=0 size=1 |
+
+### Setup and activation
+
+The compiler snapshot is main `150b39abdc` and the native kernel is committed pin `e8dbdd6d180c4615f527dd60e62eaa2cadc47967`, excluding shared kernel drafts. The previous E9 kernel was `b9f8b0f3790a234ca5f596d941e75be8914ee5aa`; its frozen build inputs plus the six committed kernel-file changes reproduce this native build. The Native49 source cohort and its original source config are retained. The requested test-image configuration difference is **CONFIG_EBPFOS_KOPERATION=y**. Rung fragments and production configuration are unchanged. This is a composed current-main snapshot, not a causal ablation of only the KOperation switch: the kernel pin and frontend also advance.
+
+The image builds and boots in KVM. It contains 219 defined `bpf_ebpfos_kop_*` symbols; the existing binder finds **216 matching image descriptors**. Those are symbol/descriptor counts, not a claim of 216 sound, single-instruction operations. An original GS arithmetic site in `__printk_deferred_enter` is encoded with KOperation metadata by the unchanged production lifter (`activation-control-assembly.gz`). No new descriptor or per-function lowering is introduced. The two census-packaging/extraction tools and frontend are rebuilt where committed consumers changed; unchanged E9 plugins and the modified LLVM target archive are reused.
+
+All 271 present definitions are freshly extracted and lowered for the new image, then emitted and packaged with existing production modules. Five real KVM batches offer 64, 64, 64, 64 and 15 canonical functions, with **271 load attempts and zero duplicate preflight attempts**. Each batch has its complete canonical load CSV. Exporters return 1 because binding failures prevent publication; that return code does not replace the per-row outcomes. No combined AOT image is published. Admission is not a function-body execution or workload-equivalence test. The original five `native_sequence` survivors are `icl_update_topdown_event`, `bio_alloc_irq_cache_splice`, `__getname_maybe_null`, `fred_sysvec_error_interrupt`, and `__sbitmap_queue_get_batch`. `bio_chain` and `BUG_func` now reject unreachable instructions; `extract_entropy` reports `kfunc btf_id 33450 is not registered as a KOperation`. These remain actual deciding receipts.
+
+### Export-layout repair and validation
+
+The first attempted cold export stops before KVM because `source_layout` treats the KOperation availability switch as a member-layout mismatch. In the fixed kernel pin, CONFIG_EBPFOS_KOPERATION is used to select operation objects and the native-result dispatch implementation; it guards no conditional data member. The existing comparison now excludes only that switch. `config_values` still records it for JIT/cache identity, and other configuration differences retain the existing layout refusal. The focused existing host case covers both switch directions and still rejects the CGROUPS mismatch: **1 passed in 4.20 s**. The five real KVM batches above validate the corrected export path. No runtime instruction, runtime check, permission or verifier/JIT rule is added by this Python repair. Source configuration files are not relabeled to match the image.
+
+An earlier preparation attempt selected the prior frontend-only directory without the unchanged plugin set. It fails at source-control preparation and has no guest loads. Its logs are retained and excluded. The plugin set is restored from the original E9 compiler inputs, then all affected preparation is rerun. The subsequent config-mismatch attempt also has no guest loads. Only the final five actual batches contribute verdicts.
+
+### New capture barrier and limits
+
+The six new sample binding failures and three target binding failures all name `__ebpfos_captured_runtime_ptr_USER_PTR_MAX`. The new test image has the original USER_PTR_MAX symbol in BSS but lacks the captured cell. The existing storage binder reports **runtime capture is not immutable after boot**, then preserves an address-only relocation; libbpf cannot resolve that capture symbol. Reading the mutable USER_PTR_MAX instead would not establish the patched immediate semantics and is not done. The next capture work must reuse the existing native runtime-constant preparation and its original patch-point capture, rather than granting a mutable-source view or adding a per-function exception. The earlier 4096-comparison capture test used a prepared fixture image that has those native cells; it does not establish their presence in this E9 image.
+
+The remaining target barriers separate naturally into the existing lanes: Native contracts (VERIFY), pointer/storage views (VPOINTER), and field-write authority (ADMIT). This replay supplies their concrete successors; it does not implement competing contracts. Existing legacy KOperation recipes still need the per-operation single-instruction/soundness review identified above. Merely enabling them and obtaining verifier receipts is not that proof.
+
+This is the requested bounded E9 replay, **not** a replay of all 4,956 original native-sequence roots or a whole-image six-number measurement. No new whole-class count or `tools.eval measure` result is asserted. Native is zero in this bounded load cohort; the 42 sample and three target binding failures remain pipeline bugs, not trusted or Native successes.
+
+### Resources and retained evidence
+
+Before the native build, 22 GiB was available. Only this lane's preparation process was paused when shared availability fell, then resumed after at least 12 GiB returned. The final native link's sampled availability stays at or above 12 GiB. Kernel build/preparation takes 3764.384 s and peak child RSS is 3557576 KiB; final replay of the prepared objects takes 261.179 s. Raw logs and deciding compressed receipts remain under `results/kops-e9-20261104/`. Reusable image/compiler/unit inputs are under `/workspaces/kops-inputs/e9-kops-20261104/`. Finished owned native build and temporary source outputs are removed; other lanes' caches, scratch and staged edits are preserved.

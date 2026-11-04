@@ -1,0 +1,170 @@
+{
+  "experiment": "E9",
+  "run_id": "20261104-kops-on",
+  "main_snapshot": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
+  "kernel_pin": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+  "source": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+  "sample_csv": "experiments/verifier/2026-11-03-reachable/sample.csv",
+  "sample_size": 250,
+  "target_source": "docs/paper/experiments.md#target-functions",
+  "source_inputs": "/workspaces/kops-inputs/e9-kops-20261104",
+  "raw": "/workspaces/repository/results/kops-e9-20261104",
+  "mutation": "CONFIG_EBPFOS_KOPERATION=y",
+  "previous_run_id": "20261104T034023Z",
+  "fresh_extraction_and_lowering": true,
+  "whole_image": false,
+  "baseline_run": "20261104T034023Z",
+  "baseline_record": "experiments/verifier/composed/results.csv",
+  "baseline_config": "experiments/verifier/composed/config.json",
+  "delta": {
+    "newly_verified": [],
+    "lost_verified": [],
+    "sample_native_sequence_before": 71,
+    "sample_native_sequence_after": 5,
+    "target_native_sequence_before": 13,
+    "target_native_sequence_after": 0,
+    "target_tiers": {
+      "pipeline_bug": 3,
+      "trusted": 18,
+      "not_in_configuration": 4
+    }
+  },
+  "activation": {
+    "config_enabled": true,
+    "defined_koperation_symbols": 219,
+    "sample_symbols": [
+      "bpf_ebpfos_kop_atomic32",
+      "bpf_ebpfos_kop_atomic64",
+      "bpf_ebpfos_kop_bit64",
+      "bpf_ebpfos_kop_buffer_fault_load16",
+      "bpf_ebpfos_kop_buffer_fault_load16_address_seed",
+      "bpf_ebpfos_kop_buffer_fault_load32",
+      "bpf_ebpfos_kop_buffer_fault_load32_address_seed",
+      "bpf_ebpfos_kop_buffer_fault_load64"
+    ],
+    "matching_image_descriptors": 216,
+    "activation_control_function": "__printk_deferred_enter",
+    "activation_control_gs_arithmetic_sites": 1,
+    "activation_receipt": "results/kops-e9-20261104/activation-control-assembly.gz"
+  },
+  "replay_execution": {
+    "returncode": 0,
+    "seconds": 261.17867374420166
+  },
+  "kernel_build": {
+    "returncode": 0,
+    "seconds": 3764.3841545581818,
+    "max_child_rss_kib": 3557576
+  },
+  "exporter_candidate": "tools/aot/export.py: source_layout excludes only CONFIG_EBPFOS_KOPERATION from layout comparison; config_values unchanged",
+  "host_validation": {
+    "command": "python -m pytest -q tools/aot/test_export.py::test_source_and_image_member_layout",
+    "result": "1 passed in 4.20s",
+    "raw": "results/kops-e9-20261104/config-layout-test.log"
+  },
+  "preparation_diagnostics": {
+    "missing_tools": "results/kops-e9-20261104/missing-tools-diagnostic.json",
+    "config_mismatch": "results/kops-e9-20261104/config-guard-batch-000.log"
+  },
+  "whole_native_sequence_class_replayed": false,
+  "selection_input": "/workspaces/kops-inputs/e9-kops-20261104/selection.json",
+  "producer_script": "/workspaces/kops-inputs/e9-kops-20261104/replay.py",
+  "collector_script": "/workspaces/kops-inputs/e9-kops-20261104/collect.py",
+  "compiler_build": {
+    "main": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
+    "seconds": 109.52572226524353,
+    "changed_tools": [
+      "units",
+      "census-unit",
+      "bpf-codegen"
+    ],
+    "reused_from": "/workspaces/vpointer-inputs/composed-20261104T034023Z"
+  },
+  "kernel_source": {
+    "kernel": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+    "source_export_base": "b9f8b0f3790a234ca5f596d941e75be8914ee5aa",
+    "committed_delta": [
+      "include/linux/bpf.h",
+      "include/linux/bpf_verifier.h",
+      "kernel/bpf/btf.c",
+      "kernel/bpf/liveness.c",
+      "kernel/bpf/verifier.c",
+      "kernel/ebpfos/function_contract.h"
+    ],
+    "configuration_delta": "CONFIG_EBPFOS_KOPERATION=y",
+    "shared_drafts_excluded": true
+  },
+  "summary": {
+    "actual_sample_verified": 3,
+    "actual_sample_total": 250,
+    "sample_tiers": {
+      "pipeline_bug": 42,
+      "trusted": 205,
+      "verified": 3
+    },
+    "sample_barriers": {
+      "unresolved_symbol": 42,
+      "memory_write_authority": 7,
+      "native_call_contract": 89,
+      "pointer_provenance": 48,
+      "btf_metadata": 7,
+      "field_authority": 26,
+      "btf_prototype": 7,
+      "program_context": 1,
+      "native_sequence": 5,
+      "other": 2,
+      "memory_bounds": 5,
+      "register_initialization": 1,
+      "no_diagnostic": 1,
+      "koperation_registration": 1,
+      "offset_bounds": 3,
+      "return_abi": 1,
+      "verifier_limit": 1
+    },
+    "target_tiers": {
+      "pipeline_bug": 3,
+      "trusted": 18,
+      "not_in_configuration": 4
+    },
+    "canonical_load_attempts": 271,
+    "preflight_load_attempts": 0,
+    "unavailable_targets": [
+      "ext4_file_read_iter",
+      "unix_stream_sendmsg",
+      "tcp_sendmsg",
+      "tcp_recvmsg"
+    ]
+  },
+  "receipts": [
+    {
+      "batch": "batch-000",
+      "canonical_roots": 64,
+      "returncode": 1,
+      "loads": "/workspaces/repository/results/kops-e9-20261104/batch-000/run/objects/loads.csv.gz"
+    },
+    {
+      "batch": "batch-001",
+      "canonical_roots": 64,
+      "returncode": 1,
+      "loads": "/workspaces/repository/results/kops-e9-20261104/batch-001/run/objects/loads.csv.gz"
+    },
+    {
+      "batch": "batch-002",
+      "canonical_roots": 64,
+      "returncode": 1,
+      "loads": "/workspaces/repository/results/kops-e9-20261104/batch-002/run/objects/loads.csv.gz"
+    },
+    {
+      "batch": "batch-003",
+      "canonical_roots": 64,
+      "returncode": 1,
+      "loads": "/workspaces/repository/results/kops-e9-20261104/batch-003/run/objects/loads.csv.gz"
+    },
+    {
+      "batch": "batch-004",
+      "canonical_roots": 15,
+      "returncode": 1,
+      "loads": "/workspaces/repository/results/kops-e9-20261104/batch-004/run/objects/loads.csv.gz"
+    }
+  ]
+}

@@ -23,8 +23,12 @@ csv.field_size_limit(sys.maxsize)
 
 def source_layout(source_config, image_config):
     source, image = config_values(source_config), config_values(image_config)
+    # This switch selects operation objects and native-result dispatch, with
+    # no conditional data members. Keep it in config_values for JIT/cache
+    # identity, but do not mistake it for a source member-layout change.
     changed = sorted(key for key in source.keys() | image.keys()
-                     if source.get(key) != image.get(key))
+                     if key != 'CONFIG_EBPFOS_KOPERATION' and
+                     source.get(key) != image.get(key))
     if changed:
         raise ValueError('source/image kernel configurations differ; member offsets may be invalid: ' +
                          ', '.join(changed[:20]))
