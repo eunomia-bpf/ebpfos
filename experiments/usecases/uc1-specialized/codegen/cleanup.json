@@ -939,5 +939,63 @@
       "rung4_row": "| 4 isolation | in progress: same full KVM export; resource-control batch complete | pending complete A, MEASURE comparison and AOT boot | Native37/global-VAR Source; engine44 / RUNG2 exporter; IMAGE9fc08c3226 | 2026-11-04 16:59 UTC completed resource-control receipt | Source0, corpus1 and binding3 passed. Sole A supervisor38764/export802659 retained; batch-000 through batch-011 complete without reported transport failure. IMAGE9fc08c3226 enforces the operator12GiB preflight for every fresh export CLI through the existing helper. Existing host CLI controls pass0.26s. Actual batch004 waited320.012615s at7-8GiB, then recorded22GiB, completed real KVM launch0/export0 (guest557.366922s,finish10.057706s), and cleaned its own scratch. Report experiments/aot/a3d/rung4/export-memory/analysis.md; raw results/rung4-isolation/full-source/export-memory-repair.json. Full export remains active; no terminal4/A or whole-rung A verdict. Completed SourceIR archive restoration before explicit stage1 retry remains documented; normal export consumes retained objects. Full A and MEASURE per-definition comparison against published rung2 are required before B.  IMAGE9fc08c3226 per-batch preflight now explicitly requests12GiB; observed batch004 waited below threshold, then actual launch/export both return0 and collection publishes its batch manifest. Current same full export has advanced to batch006; no terminal4/A/B. This is a completed batch/resource control, not complete admission, counts or OOM-reservation proof. Raw results/test-20261104T165453Z/export-memory-owner.json. |",
       "terminal_A": false
     }
+  },
+  "closed_pending_source_consumption": {
+    "start": "2026-11-04T18:01:46.237520+00:00",
+    "state": "complete",
+    "scope": "Consume actual closed retained compiler results only; no source extraction, kernel link, KVM or admission",
+    "end": "2026-11-04T18:01:48.563167+00:00",
+    "retired_allocated_bytes": 1245184,
+    "new_compressed_ir_logical_bytes": 150579,
+    "wall_seconds": 2.3256792901083827,
+    "peak_child_rss_kib": 423728,
+    "remaining_running_compile_writes_bytes": 0,
+    "duplicate_closed_logs_retired_allocated_bytes": 186585088,
+    "reclaimed_total_allocated_bytes": 187830272,
+    "duplicate_log_retirement_time": "2026-11-04T18:04:17.603234+00:00",
+    "raw_result": "/workspaces/uc1-inputs/codegen/pending-source-consumption.json",
+    "storage": {
+      "time": "2026-11-04T18:04:35.781125+00:00",
+      "inputs": "7122173952\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "scratch": "50823168\t/var/tmp/uc1-codegen-matched",
+      "scratch_returncode": 0,
+      "rung4_row": "| 4 isolation | in progress: same full KVM export; resource-control batch complete | pending complete A, MEASURE comparison and AOT boot | Native37/global-VAR Source; engine44 / RUNG2 exporter; IMAGE9fc08c3226 | 2026-11-04 16:59 UTC completed resource-control receipt | Source0, corpus1 and binding3 passed. Sole A supervisor38764/export802659 retained; batch-000 through batch-011 complete without reported transport failure. IMAGE9fc08c3226 enforces the operator12GiB preflight for every fresh export CLI through the existing helper. Existing host CLI controls pass0.26s. Actual batch004 waited320.012615s at7-8GiB, then recorded22GiB, completed real KVM launch0/export0 (guest557.366922s,finish10.057706s), and cleaned its own scratch. Report experiments/aot/a3d/rung4/export-memory/analysis.md; raw results/rung4-isolation/full-source/export-memory-repair.json. Full export remains active; no terminal4/A or whole-rung A verdict. Completed SourceIR archive restoration before explicit stage1 retry remains documented; normal export consumes retained objects. Full A and MEASURE per-definition comparison against published rung2 are required before B.  IMAGE9fc08c3226 per-batch preflight now explicitly requests12GiB; observed batch004 waited below threshold, then actual launch/export both return0 and collection publishes its batch manifest. Current same full export has advanced to batch006; no terminal4/A/B. This is a completed batch/resource control, not complete admission, counts or OOM-reservation proof. Raw results/test-20261104T165453Z/export-memory-owner.json. |",
+      "no_heavy_restart": true,
+      "remaining_running_compile_writes_bytes": 0
+    }
+  },
+  "queued_source_retention": {
+    "start": "2026-11-04T18:07:27.036053+00:00",
+    "state": "complete",
+    "source": "/var/tmp/compiler-source-ubnkm4gg",
+    "archive": "/workspaces/uc1-inputs/codegen/queued-source-after-yield.tar.gz",
+    "write_upper_estimate_bytes": 5100000000,
+    "release_allocated_bytes": 5067448320,
+    "reason": "Stopped UC1 extractor output retained for resume; previous storage observation omitted this owned root. No source compile or heavy job started.",
+    "archive_returncode": 0,
+    "archive_seconds": 591.3082665260881,
+    "archive_logical_bytes": 2639605829,
+    "archive_allocated_bytes": 2639626240,
+    "end": "2026-11-04T18:17:53.797187+00:00",
+    "retired_allocated_bytes": 5067448320,
+    "scope": "Only stopped UC1 extractor output; archive and original modules retained. Full inventory includes unextracted entries and is not a completed split; stdout announcements in stopped-extract-0.log define actual ready inputs.",
+    "storage": {
+      "time": "2026-11-04T18:18:13.003010+00:00",
+      "inputs": "9761808384\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "scratch_roots": [
+        {
+          "path": "/var/tmp/uc1-codegen-matched",
+          "allocated_bytes": 50823168,
+          "returncode": 0
+        }
+      ],
+      "known_owned_scratch_allocated_bytes": 50823168,
+      "retired_extractor_root_exists": false,
+      "remaining_running_compile_writes_bytes": 0,
+      "rung4_row": "| 4 isolation | pass: complete corrected matched-engine canonical A | pending: comparison checked; sole B owner waits for12GiB | Native37/global-VAR Source; engine44 / RUNG2 exporter; MEASUREbec2cc2e8a | 2026-11-04 18:14 UTC IMAGE observation | A0/34707.120311577804s; full KVM export4 0/8610.550792952068s. Complete joined manifest and raw corrected-A-acceptance.json retained under results/rung4-isolation/full-source. MEASUREbec2cc2e8a publishes the requested standard per-definition comparison, with no aggregate verification count/fraction drop versus published rung2 and explicit differing-cohort limits. IMAGE checked it before B; raw pre-B-measure-comparison.json cites the publication without deriving totals. Sole normal B supervisor now waits at10GiB for the existing12GiB minimum before link/boot; no B guest or B pass claimed. Original Native37 oracle guest pass/native-only collector failure remain separate. SourceIR archive restoration is needed only before explicit stage1 retry; completed stages are reused. |"
+    },
+    "same_step_reclaimed_allocated_bytes": 5255278592
   }
 }
