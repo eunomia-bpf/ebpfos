@@ -11,5 +11,6 @@
   "superseded_logging_override": "07e44e8b934f02f8ef9397a1fe9291c2d0ab2c4a",
   "scope": "Cache policy and fixed verifier/JIT controls only; corrected rung4 Source/A/B and its verified comparison remain pending.",
   "lossless_compaction": "results/rung4-isolation/full-source/source-cache-staging-headroom.json",
-  "compaction_input": "results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/cache-metrics.json.gz"
+  "compaction_input": "results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/cache-metrics.json.gz",
+  "completed_backend_copies": "results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl"
 }

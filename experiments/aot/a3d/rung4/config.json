@@ -125,7 +125,8 @@
     "backend_cache_retirement": "results/rung4-isolation/full-source/completed-backend-cache-copy-retirement.jsonl",
     "pre_boot_review": "After complete A/export, MEASURE publishes build-stage per-definition verification for comparison with published rung2 before B; MEASURE acknowledged and awaits terminal A receipts. Do not use repeated export rows as definitions.",
     "original_source_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/step-status.json",
-    "cache_headroom": "results/rung4-isolation/full-source/source-cache-staging-headroom.json"
+    "cache_headroom": "results/rung4-isolation/full-source/source-cache-staging-headroom.json",
+    "original_backend_copy_retirement": "results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
