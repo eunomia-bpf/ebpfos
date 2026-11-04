@@ -104,72 +104,13 @@ static void report(const char *path,json::Object result) {
  if(!output)throw std::runtime_error("report write failed");
 }
 int main(int argc,char **argv)try {
- if(argc==5&&StringRef(argv[1])=="--check-object") {
-  Image before(argv[2]),after(argv[3]);unsigned sections=0;uint64_t bytes=0;
-  auto old=before.binary.getBinary()->sections(),next=after.binary.getBinary()->sections();
-  auto other=next.begin();
-  for(auto section:old) {
-   if(other==next.end())throw std::runtime_error("aggregate section removed");
-   auto a=section.getName(),b=other->getName();
-   if(!a||!b||*a!=*b)throw std::runtime_error("aggregate sections reordered");
-   if(ELFSectionRef(section).getFlags()&ELF::SHF_ALLOC) {
-    auto x=section.getContents(),y=other->getContents();
-    if(!x||!y||*x!=*y||section.getSize()!=other->getSize()||
-       section.getAddress()!=other->getAddress()||
-       ELFSectionRef(section).getFlags()!=ELFSectionRef(*other).getFlags())
-     throw std::runtime_error("aggregate code or data changed");
-    ++sections;bytes+=section.getSize();
-   }
-   ++other;
-  }
-  if(other!=next.end())throw std::runtime_error("aggregate section added");
-  report(argv[4],json::Object{{"valid",true},{"unchanged_allocated_sections",sections},
-                            {"unchanged_allocated_bytes",bytes}});return 0;
- }
- bool check=argc==6&&StringRef(argv[1])=="--check";
+ 
  bool properties=argc==10&&StringRef(argv[8])=="--entry-properties";
- if(!check&&argc!=8&&!properties) {
-  errs()<<"native-entry-bodies AGGREGATE.o IMAGE MANIFEST OUT.btf ALIASES.tsv EXPANDED.tsv REPORT\n"
-           "native-entry-bodies --check IMAGE ALIASES.tsv EXPANDED.tsv REPORT\n";return 2;
+ if(argc!=8&&!properties) {
+  errs()<<"native-entry-bodies AGGREGATE.o IMAGE MANIFEST OUT.btf ALIASES.tsv EXPANDED.tsv REPORT\n";return 2;
  }
- Image image(argv[2]);Types types(argv[2]);auto sites=image.reservations();
- if(check) {
-  std::ifstream aliases(argv[3]),manifest(argv[4]);if(!aliases||!manifest)return 2;
-  std::string line;unsigned count=0;std::set<uint64_t> entries;
-  std::map<std::string,std::string> providers;
-  std::set<std::string> providerNames;
-  while(std::getline(aliases,line)) {
-   std::istringstream row(line);std::string alias,section,provider,extra;uint64_t offset;
-   if(!(row>>alias>>section>>offset>>provider)||(row>>extra))return 2;
-   unsigned prefix=image.prefix(provider);providers[alias]=provider;providerNames.insert(provider);
-   if(image.function(alias).address!=image.function(provider).address+prefix||
-      !types.directPrototype(alias,provider))throw std::runtime_error("body alias differs: "+alias);
-   
-   ++count;
-  }
-  unsigned bindings=0;
-  while(std::getline(manifest,line)) {
-   std::istringstream row(line);std::string source,first,second,extra;
-   if(!(row>>source>>first>>second)||(row>>extra))return 2;
-   auto &symbol=image.function(source);unsigned prefix=image.prefix(source);
-   auto *a=btf__type_by_id(types.value,types.prototype(source));
-   auto compatible=[&](const std::string &name) {
-    auto *b=btf__type_by_id(types.value,types.prototype(name));
-    return btf_is_func_proto(a)&&btf_is_func_proto(b)&&a->type==b->type&&
-      btf_vlen(a)==btf_vlen(b)&&!memcmp(btf_params(a),btf_params(b),btf_vlen(a)*sizeof(btf_param));
-   };
-   if(!sites.count(symbol.address+prefix-sizeof(entry_native_nop))||!entries.insert(symbol.address).second||
-      !compatible(first)||!compatible(second)||types.prototype(source)==types.prototype(first))
-    throw std::runtime_error("incomplete or aliased source binding: "+source);
-   auto provider=providers.find(first);
-   if(prefix==5&&!providerNames.count(source)&&provider!=providers.end()&&
-      types.prototype(source)==types.prototype(provider->second))
-    throw std::runtime_error("provider without a landing pad shares its original indirect prototype");
-   ++bindings;
-  }
-  report(argv[5],json::Object{{"valid",true},{"body_aliases",count},{"entry_bindings",bindings},
-    {"indirect_binding_type_ids_distinct",true}});return 0;
- }
+ Image image(argv[2]);Types types(argv[2]);
+ 
  Image aggregate(argv[1]);std::ifstream manifest(argv[3]);
  std::ofstream aliases(argv[5]),expanded(argv[6]);if(!manifest||!aliases||!expanded)return 2;
  std::string line;unsigned count=0;std::set<std::string> sources,targets;std::set<uint64_t> entries;

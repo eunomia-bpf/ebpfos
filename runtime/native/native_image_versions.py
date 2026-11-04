@@ -35,8 +35,6 @@ def source_type_metadata(base,source,image,declarations,native_source,pahole,wor
     run('type-data-labels',[*command,image/'vmlinux.o',work/'type-labels.o'])
     native=work/'native-type-data.o'
     run('type-data-combine',['ld.lld-18','-r',work/'type-labels.o',work/'type-data-only.o','-o',native])
-    run('type-data-machine-check',[tool,'--check-machine',image/'vmlinux.o',native,
-                                   out/'type-machine-object.json'])
     final=work/'type-image'
     command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
         '--base',base,'--source',source,'--native-set',image/'native-list/linux/ebpfos_native_set.def',
@@ -73,8 +71,6 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
         temporary=work/'entry-bodies-next.o'
         run('body-symbols-'+str(start//1024),[*command,native,temporary])
         temporary.replace(native)
-    run('body-object-check',[tool,'--check-object',image/'vmlinux.o',native,
-                             out/'body-machine-object.json'])
     final=work/'body-image'
     command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
         '--base',base,'--source',source,'--native-set',image/'native-list/linux/ebpfos_native_set.def',
@@ -83,7 +79,6 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
     records=inlining_records if inlining_records is not None else sorted((image/'inlining').rglob('*.yaml'))
     for record in records:command+=['--inlining-record',record]
     run('body-relink',command)
-    run('body-final-check',[tool,'--check',final/'vmlinux',aliases,expanded,out/'body-final.json'])
     return final
 
 

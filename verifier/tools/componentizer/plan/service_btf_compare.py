@@ -6,7 +6,7 @@ import csv
 from pathlib import Path
 import subprocess
 
-from btf_set8_membership import membership
+from tools.componentizer.plan.btf_set8_membership import membership
 
 
 def main(argv=None):
