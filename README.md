@@ -81,19 +81,20 @@ Raw guest outputs and status receipts go under untracked `results/`.
 
 | Path | Purpose |
 |---|---|
-| `kernel/` | Pinned Linux source and the verifier/JIT/link support |
-| `tools/compiler.py`, `tools/componentizer/` | Shared source compiler, component discovery and packaging |
-| `tools/aot/` | Build-time export, native/AOT linking and image construction |
-| `tools/eval/`, `tools/kvm_guest/` | Evaluation commands, workloads and KVM transport |
-| `runtime/` | Component/native interfaces, observations and runtime tests |
-| `tests/`, `configs/`, `scripts/` | Shared tests, kernel fragments and build support |
-| `formal/` | Lean models, proofs and their documented assumptions |
-| `experiments/` | Current lanes and shared inputs; [directory index](experiments/README.md) |
-| `archive/experiments/` | Finished experiment reports, grouped by family |
-| `docs/` | Current design, implementation, results and [module map](docs/code-map.md) |
-| `archive/lessons/`, `archive/history/` | Indexed lessons and retained historical detail |
-| `docs/paper/` | Paper lane's writing and supporting material |
-| `results/`, `/workspaces/*-inputs/` | Untracked raw outputs and configured, reusable build inputs |
+| `kernel/` | Pinned Linux source, upstream verifier/JIT and kernel integration. |
+| `tools/` | Shared compiler, AOT image tools, evaluation and KVM transport; [guide](tools/README.md). |
+| `runtime/` | Component loading, entry links, native source versions and workload interfaces. |
+| `tests/` | Shared compiler integration and kernel-function behavior fixtures; [guide](tests/README.md). |
+| `verifier/` | Standalone verifier PoCs, tests and checks; [integration boundary](verifier/README.md). |
+| `docs/` | Living design, implementation, testing, results and the [job-to-module map](docs/code-map.md). |
+| `experiments/` | Cited reports, active work and retained inputs; [directory index](experiments/README.md). |
+| `archive/` | Historical documents, lessons and inactive experiment records; [guide](archive/README.md). |
+| `formal/` | Lean models, proofs and their documented assumptions. |
+| `configs/` | Kernel configuration fragments and delta notes; [guide](configs/README.md). |
+| `scripts/` | Existing kernel-image, BusyBox and pahole build support; [guide](scripts/README.md). |
+| `results/` | Raw job output; cited tracked reproduction records remain at their reader paths. |
+| `.devcontainer/` | Development-container configuration. |
+| `.github/` | Repository CI workflow. |
 
 Start with the [design index](docs/design/README.md),
 [execution design](docs/design.md) and [formal design](formal/design.md).

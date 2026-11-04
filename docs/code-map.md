@@ -13,6 +13,38 @@ their code. The previous per-file map is preserved in
 [inventory](../experiments/onecode/modules.csv) is historical evidence rather
 than a second source of module ownership.
 
+## Find the implementation by job
+
+| Job | Start here |
+|---|---|
+| Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
+| Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
+| Extract and assemble source-function units | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
+| Lower x86 inline assembly and KOperations | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp) |
+| Bind KOperations to the selected image | [tools/componentizer/idioms/koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) |
+| Carry BTF types and source object layouts | [tools/componentizer/btf_type_pass.cpp](../tools/componentizer/btf_type_pass.cpp) |
+| Preserve original C return types | [tools/componentizer/source_return_types.cpp](../tools/componentizer/source_return_types.cpp) |
+| Discover typed operation-table owners | [tools/componentizer/discovery/operations_owners.cpp](../tools/componentizer/discovery/operations_owners.cpp) |
+| Derive source binding domains | [tools/componentizer/binding_domains.cpp](../tools/componentizer/binding_domains.cpp) |
+| Preserve native-call declarations and C prototypes | [tools/componentizer/native_set/source_declarations.cpp](../tools/componentizer/native_set/source_declarations.cpp) |
+| Register native source boundaries | [tools/componentizer/native_set/source_boundaries.cpp](../tools/componentizer/native_set/source_boundaries.cpp) |
+| Resolve source sections and native placement | [tools/componentizer/sections/pass.cpp](../tools/componentizer/sections/pass.cpp) |
+| Prepare component entry holders and prototypes | [tools/componentizer/component_link/entry_plan.cpp](../tools/componentizer/component_link/entry_plan.cpp) |
+| Find changed-type users for layout migration | [tools/componentizer/migrate/layout_users.cpp](../tools/componentizer/migrate/layout_users.cpp) |
+| Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
+| Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
+| Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
+| Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
+| Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
+| Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
+| Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
+| Export verifier/JIT output for AOT linking | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
+| Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
+| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
+| Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
+
+Standalone verifier work is indexed by [verifier/README.md](../verifier/README.md). The source-module rows below describe the files present under `tools/` and `runtime/`.
+
 ## Commands and build
 
 | Module | Path | Responsibility |
@@ -35,28 +67,22 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Module | Path under `tools/componentizer/` | Responsibility |
 |---|---|---|
 | Driver and shared interfaces | `driver.py`, root headers and Python modules | Command discovery, shared compiler data and pass interfaces. |
-| Architecture descriptions | `arch/` | Target-specific source and machine conventions shared by lowering. |
 | ABI | `abi/` | Preserve source calls, argument/result conventions and frame interfaces, including variadic calls, discarded results and native constant-formal interfaces. |
 | BTF | `btf/` | Read, construct and reconcile type metadata and compiler containers; own source-return, debug/object-layout, array-segment and BTF storage-layout interfaces, BTF build recipes and recovery notes. |
 | Change analysis | `changes/` | Compare source effects and describe changed implementations. |
 | Component link preparation | `component_link/` | Build component ELF inputs, preserve compiler-local function identities and retain original native entry records. |
 | Composition | `compose/` | Assemble component members and their dependency/closure information. |
-| Execution contexts | `context/` | Describe source execution contexts shared by contract derivation. |
 | Discovery | `discovery/` | Discover source functions, operations-table owners, holders and component relationships; own the shared binding-domain interface. |
 | Effects and resources | `effects/` | Derive source state transitions, resource obligations and contracts. |
-| Function routes | `function_route/` | Describe function routing within the shared compiler. |
 | Idiom analysis | `idioms/` | Discover and lower generic source/machine idioms and field writes. |
 | Imports | `imports/` | Describe and prepare native/BPF import semantics. |
 | Indirect bindings | `indirect/` | Discover typed indirect targets and binding information. |
-| Indirect calls | `indirect_calls/` | Compile indirect-call representations using the shared interfaces. |
 | Link compatibility | `link_compat/` | Check source, type and component compatibility before linking. |
 | Migration | `migrate/` | Discover owned objects and layout users; prepare in-place layout transactions. |
 | Native source integration | `native_set/` | Export native source bodies, records, registers and imports; own program/side-storage roles, scalar storage-expression interfaces and opt-in diagnostic direct-native BTF contracts. |
-| Object packaging | `package/` | Package compiled objects and their metadata for the common loader. |
 | Planning | `plan/` | Construct component and source preparation plans. |
 | Verification scope | `scope/` | Derive typed argument, context and verifier-scope metadata. |
 | Sections and bindings | `sections/` | Preserve source section roles, inherited section metadata, boot lifetimes and native bindings; own the shared native-section interface. |
-| Static calls | `static_calls/` | Represent Linux static-call sites and mutable bindings. |
 | Whole-source compilation | `whole_kernel/` | Extract and compile source definitions through the shared passes; retain explicit backend outcomes. |
 | Compiler fixtures | `fixtures/` | Input fixtures used by the compiler controls. |
 | Compiler controls | `tests/` and adjacent `test_*` files | Focused controls for these same compiler modules. |
@@ -80,9 +106,7 @@ from source compilation to native-section replacement.
 | Link compatibility and context | Remaining `runtime/link/` modules | Source/type contracts, imports, binding domains, migration and restoration. |
 | Link host support | `runtime/link/host/` | Host-side support for the shared link implementation. |
 | Native versions | `runtime/native/` | Build whole-source native versions, source imports and entry preparation. |
-| Process integration | `runtime/process/` | Existing process-side runtime support. |
 | Workload observations | `runtime/measure/` | Native observations, workload controls and CSV handling. Finished-experiment execution and preparation scripts live beside their reports in `archive/experiments/v-linking/` and `archive/experiments/u-imports/`. |
-| Struct-ops controls | `runtime/structops-eval/` | Existing struct-ops evaluation fixtures. |
 | Runtime controls | `runtime/tests/` | Host fixtures and real KVM function checks for existing links, rules and object ownership; AOT section, constant-pool and source-import fixtures live with `test_section_metadata_kvm.py`. The common PLT probe/controller covers per-thread versions, default non-task execution, held-call retirement, paired syscall/fork/function costs, mapping observations, process/file operations selection and tracing coexistence. |
 
 ## Evaluation, guests and kernel
@@ -119,3 +143,1973 @@ have no current readers are under `archive/experiments/`. See the
 `tools/` and `runtime/` stay in place; safe loose interfaces are grouped within
 their existing owning modules. Proposed later directory moves are in
 [the reorganization proposal](../experiments/reorg-20261103/code-moves.md).
+
+## Module lookup by job
+
+Each row names an existing source module. Search the job, data type, pass name or entry point before adding an implementation. Controls and fixture modules are listed beside their owning area; the task index above gives the starting points.
+
+
+### runtime/aot
+
+| Job | Module |
+|---|---|
+| Exercise trusted CFG structure with raw instructions, before compiler DCE. | [cfg_control.c](../runtime/aot/cfg_control.c) |
+| Run the image's own verifier/fixups and x86 JIT in the build guest. | [export.c](../runtime/aot/export.c) |
+| Provide export compiler interfaces; entry points `aot_prog_info`, `aot_dump_export_failure`, `aot_export_fd`. | [export.h](../runtime/aot/export.h) |
+| CSV quoting preserves multiline verifier text without parsing it in C. Keep diagnostic artifacts quarantined even without the parameter sysfs view. | [image_export.c](../runtime/aot/image_export.c) |
+| Provide native result control.bpf implementation; entry points `native_result_case`. | [native_result_control.bpf.c](../runtime/aot/native_result_control.bpf.c) |
+| Use production verifier-first loading and compiler frame records. | [native_result_control.c](../runtime/aot/native_result_control.c) |
+| Provide native result control compiler interfaces; entry points `native_result_case`. | [native_result_control.h](../runtime/aot/native_result_control.h) |
+| Exercise native module patchers on actual A1 objects. Test module only. The native alternatives patcher replaced the entry NOP with LFENCE. | [patch_probe.c](../runtime/aot/patch_probe.c) |
+| Provide smoke.bpf implementation; entry points `smoke`, `numeric`, `data_reference`. | [smoke.bpf.c](../runtime/aot/smoke.bpf.c) |
+| Link and execute the actual exported JIT objects with native ABI providers. | [source_extern_aot_control.c](../runtime/aot/source_extern_aot_control.c) |
+| Provide source extern control.bpf implementation; entry points `copy_case`, `address_case`, `function_address_case`. | [source_extern_control.bpf.c](../runtime/aot/source_extern_control.bpf.c) |
+| Both source entries have no stack objects or BPF callees. | [source_extern_control.c](../runtime/aot/source_extern_control.c) |
+| Helper fixups introduce addresses even without a source .ksyms operand. | [symbols.bpf.c](../runtime/aot/symbols.bpf.c) |
+| Provide varargs fixture implementation. | [varargs_fixture.c](../runtime/aot/varargs_fixture.c) |
+| Provide vdso control implementation; entry points `main`. | [vdso_control.c](../runtime/aot/vdso_control.c) |
+
+### runtime/link
+
+| Job | Module |
+|---|---|
+| Component catalog, BPF versions, native exceptions and entry links. | [api.py](../runtime/link/api.py) |
+| Classify the opened object; never find a replacement module by name. | [btf_slots.h](../runtime/link/btf_slots.h) |
+| Create cgroup selection programs and link them through the existing kernel-rule interface. | [cgroup_rule.c](../runtime/link/cgroup_rule.c) |
+| Expose cgroup rule program construction and creation. | [cgroup_rule.h](../runtime/link/cgroup_rule.h) |
+| Borrow entry fds from distinct component objects for one cold transaction. | [component_epoch.h](../runtime/link/component_epoch.h) |
+| Open, prepare and close component versions, their callable programs, source metadata and side fields. | [component_version.c](../runtime/link/component_version.c) |
+| NULL target declares a table-only callable entry, with no native text patch. | [component_version.h](../runtime/link/component_version.h) |
+| Component BPF objects, global entry links and verified selection rules. | [component_version.py](../runtime/link/component_version.py) |
+| Read the compiler's component catalog through the shared RT command/library. | [components.py](../runtime/link/components.py) |
+| The entry-link API uses the normal BPF command and object namespace. | [entry_bpf.c](../runtime/link/entry_bpf.c) |
+| The section retains the source member even when its native name changes. Kernel UAPI from the same source as the running entry-link implementation. | [entry_bpf.h](../runtime/link/entry_bpf.h) |
+| Capture enumerated owned storage, spans and frame populations for layout epochs. | [epoch_capture.h](../runtime/link/epoch_capture.h) |
+| A generic bounded population callback; field conversion is linked from BTF. | [epoch_population.bpf.c](../runtime/link/epoch_population.bpf.c) |
+| Describe owned object populations used by epoch capture and migration. | [epoch_population.h](../runtime/link/epoch_population.h) |
+| Sorted ranges are unchanged live state, not part of any temporary copy. Optional grouped enumeration: buffers stay untouched until capture_all. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
+| Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
+| Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
+| Share the same binder with the whole-image loader, including embedded users. | [image_link.c](../runtime/link/image_link.c) |
+| List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
+| Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
+| Compile discovered source components for a trusted image transaction. | [image_source.py](../runtime/link/image_source.py) |
+| Transaction receipts. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
+| Select checked native declarations from scoped objects and load refusals. | [imports.py](../runtime/link/imports.py) |
+| Retain LLVM inlining decisions at each native compilation stage. | [inlining_records.py](../runtime/link/inlining_records.py) |
+| Load, link and update kernel selection-rule programs. | [kernel_rule.c](../runtime/link/kernel_rule.c) |
+| The rule returns a prepared set ID: zero is empty, i selects versions[i-1]. | [kernel_rule.h](../runtime/link/kernel_rule.h) |
+| Symbolic indirect-call effects, substituted separately at each source call. | [layout_callbacks.py](../runtime/link/layout_callbacks.py) |
+| Compose nominal source populations and opaque call users, without tier policy. | [layout_flow.py](../runtime/link/layout_flow.py) |
+| Read changed-type users from every member of a configured image archive. | [layout_sources.py](../runtime/link/layout_sources.py) |
+| Prepare requested layouts in CO-RE, side-field, then owned-epoch order. | [layout_update.py](../runtime/link/layout_update.py) |
+| Prepare one publication from source layout users and final native units. | [layout_users.py](../runtime/link/layout_users.py) |
+| Prepare source link units independently of a version's trust tier. | [link_units.py](../runtime/link/link_units.py) |
+| Build and install staged native members through the component interface. | [native_component.py](../runtime/link/native_component.py) |
+| Initialize, migrate and forget owned objects across layout epochs. | [object_epoch.h](../runtime/link/object_epoch.h) |
+| Construct, find and retire side-field storage for source objects. | [object_side.h](../runtime/link/object_side.h) |
+| Shared compiler command and outcome boundary for images and live versions. | [pipeline.py](../runtime/link/pipeline.py) |
+| Headers shared by runtime builders using a frozen Linux SDK. | [sdk.py](../runtime/link/sdk.py) |
+| Build source-effect inputs and native versions from full Linux C units. | [source_module.py](../runtime/link/source_module.py) |
+| Resolve a named C cut through its retained Linux archive and Kbuild recipes. | [source_names.py](../runtime/link/source_names.py) |
+| Read nominal private C record populations from configured kernel recipes. | [source_populations.py](../runtime/link/source_populations.py) |
+| Enumerate source-derived static object populations for epoch snapshots. | [static_population.h](../runtime/link/static_population.h) |
+| Compile source-derived static spans beside the original image allocations. | [static_populations.py](../runtime/link/static_populations.py) |
+
+### runtime/measure
+
+| Job | Module |
+|---|---|
+| Provide bounded readonly.bpf implementation; entry points `control`, `main`. | [bounded_readonly.bpf.c](../runtime/measure/bounded_readonly.bpf.c) |
+| Focused budget measurements start with the existing maximum verbose buffer. Reuse the census loader's contracts, verdicts and retained-success reader. This saves repeated verification after smaller diagnostic buffers fill. | [budget_load.cpp](../runtime/measure/budget_load.cpp) |
+| Provide context slot.bpf implementation; entry points `main`, `observe`. | [context_slot.bpf.c](../runtime/measure/context_slot.bpf.c) |
+| Provide context slot load implementation; entry points `observe_load`, `main`. | [context_slot_load.c](../runtime/measure/context_slot_load.c) |
+| Provide default scope load implementation; entry points `wait_flag`, `arm`, `main`. | [default_scope_load.c](../runtime/measure/default_scope_load.c) |
+| Provide default scope source.bpf implementation; entry points `wait_flag`, `control`. | [default_scope_source.bpf.c](../runtime/measure/default_scope_source.bpf.c) |
+| Cold readback for entry replacement experiments; never attached to a path. | [entry_bytes.bpf.c](../runtime/measure/entry_bytes.bpf.c) |
+| Contract consumers run only on newly allocated test objects. | [field_range.bpf.c](../runtime/measure/field_range.bpf.c) |
+| Provide field range native implementation; entry points `control`. | [field_range_native.c](../runtime/measure/field_range_native.c) |
+| Provide field range source.bpf implementation; entry points `static_writer`, `unknown_writer`, `control`. | [field_range_source.bpf.c](../runtime/measure/field_range_source.bpf.c) |
+| Original source body for the matched lcm livepatch measurement. | [image_call_livepatch.c](../runtime/measure/image_call_livepatch.c) |
+| Identical native caller for a source member in the linked image. | [image_call_probe.c](../runtime/measure/image_call_probe.c) |
+| A compact bounded loop exercises the processed-instruction budget. | [instruction_budget_load.c](../runtime/measure/instruction_budget_load.c) |
+| Drive real native program fds and entry links, with cold instruction readback. | [low_level_link.cpp](../runtime/measure/low_level_link.cpp) |
+| Userspace reference workloads for live native entry replacement. | [low_level_workload.c](../runtime/measure/low_level_workload.c) |
+| Provide mandatory readonly.bpf implementation; entry points `reader`, `forward`, `outer`. | [mandatory_readonly.bpf.c](../runtime/measure/mandatory_readonly.bpf.c) |
+| Write and read bounded CSV result tables. | [measurement.py](../runtime/measure/measurement.py) |
+| Separate native body-entry evidence from entries into containing callers. | [native_coverage.py](../runtime/measure/native_coverage.py) |
+| Userspace integrity workload held across native entry publications. | [native_pressure.c](../runtime/measure/native_pressure.c) |
+| Userspace callers for functional coverage across native entry switches. | [native_subsystems.c](../runtime/measure/native_subsystems.c) |
+| Read retained stock function traces without retaining all their lines. | [native_trace.py](../runtime/measure/native_trace.py) |
+| Provide null result.bpf implementation; entry points `program`, `load_leaf`, `load_forward`. | [null_result.bpf.c](../runtime/measure/null_result.bpf.c) |
+| Provide null result body compiler interfaces. | [null_result_body.h](../runtime/measure/null_result_body.h) |
+| Provide null result native implementation; entry points `show`, `open_probe`. | [null_result_native.c](../runtime/measure/null_result_native.c) |
+| Load-only native object tests. Never attach or execute these task writers. | [owned_native_load.cpp](../runtime/measure/owned_native_load.cpp) |
+| Use the actual configured source header, including its layout attributes. | [owned_native_source.bpf.c](../runtime/measure/owned_native_source.bpf.c) |
+| Verifier tests on program allocations, never existing Linux objects. | [owned_scalar.bpf.c](../runtime/measure/owned_scalar.bpf.c) |
+| Record independent load verdicts; optionally execute accepted test objects. | [owned_scalar_load.c](../runtime/measure/owned_scalar_load.c) |
+| Source has an allocation contract, but no owned-type annotation. | [owned_type_source.bpf.c](../runtime/measure/owned_type_source.bpf.c) |
+| Provide readonly argument.bpf implementation; entry points `oversized`, `record_reader`, `record_outer`. | [readonly_argument.bpf.c](../runtime/measure/readonly_argument.bpf.c) |
+| Provide readonly chain.bpf implementation; entry points `control`. | [readonly_chain.bpf.c](../runtime/measure/readonly_chain.bpf.c) |
+| Provide readonly entry.bpf implementation; entry points `program`, `load_result`, `load_forward`. | [readonly_entry.bpf.c](../runtime/measure/readonly_entry.bpf.c) |
+| Provide readonly entry body compiler interfaces. | [readonly_entry_body.h](../runtime/measure/readonly_entry_body.h) |
+| Provide readonly entry native implementation; entry points `show`, `open_probe`. | [readonly_entry_native.c](../runtime/measure/readonly_entry_native.c) |
+| The C qualifier cannot establish the lifetime of freed init storage. A forged scalar view cannot erase the actual native pointer fields. | [readonly_native.bpf.c](../runtime/measure/readonly_native.bpf.c) |
+| Provide readonly profile.bpf implementation; entry points `control`, `main`. | [readonly_profile.bpf.c](../runtime/measure/readonly_profile.bpf.c) |
+| Provide readonly result.bpf implementation; entry points `control`. | [readonly_result.bpf.c](../runtime/measure/readonly_result.bpf.c) |
+| A source register barrier observes the address without adding code. | [required_call.bpf.c](../runtime/measure/required_call.bpf.c) |
+| Provide scalar result.bpf implementation; entry points `program`, `load_result`, `load_forward`. | [scalar_result.bpf.c](../runtime/measure/scalar_result.bpf.c) |
+| Provide scalar result body compiler interfaces. | [scalar_result_body.h](../runtime/measure/scalar_result_body.h) |
+| Provide scalar result native implementation; entry points `show`, `open_probe`. | [scalar_result_native.c](../runtime/measure/scalar_result_native.c) |
+| A finite loop keeps one unexplored exit for each iteration. | [state_budget_load.c](../runtime/measure/state_budget_load.c) |
+| These task-field writers are load-only tests, never attached or executed. | [type_authority.bpf.c](../runtime/measure/type_authority.bpf.c) |
+| Exercise type authority with the original exact-field certificate unchanged. | [type_authority_load.cpp](../runtime/measure/type_authority_load.cpp) |
+| Provide typed result.bpf implementation; entry points `program`, `mutate`, `bpf_obj_drop_impl`. | [typed_result.bpf.c](../runtime/measure/typed_result.bpf.c) |
+| Provide typed result body compiler interfaces; entry points `u_ops_flags`. | [typed_result_body.h](../runtime/measure/typed_result_body.h) |
+| Provide typed result native implementation; entry points `u_ops_flags`, `show`, `open_probe`. | [typed_result_native.c](../runtime/measure/typed_result_native.c) |
+
+### runtime/native
+
+| Job | Module |
+|---|---|
+| Compile changed Linux C entries with their saved Kbuild recipe into a module. | [native_build.py](../runtime/native/native_build.py) |
+| Reserve native entry instructions before Linux's ordinary native link. | [native_entries.py](../runtime/native/native_entries.py) |
+| Read native image switching evidence, frozen plans and remaining classes. | [native_image_report.py](../runtime/native/native_image_report.py) |
+| Build resident same-source native versions with the stock Linux image link. | [native_image_versions.py](../runtime/native/native_image_versions.py) |
+| Expose unchanged source functions through ordinary Linux GPL exports. | [native_imports.py](../runtime/native/native_imports.py) |
+
+### runtime/tests
+
+| Job | Module |
+|---|---|
+| Exercise autobind check controls; entry points `require`, `send_byte`, `put_text`. | [autobind_check.c](../runtime/tests/autobind_check.c) |
+| Exercise autobind fixture controls; entry points `l9_inode_getattr`, `l9_page_read`, `l9_page_readahead`. | [autobind_fixture.c](../runtime/tests/autobind_fixture.c) |
+| Exercise autobind fixture controls. | [autobind_fixture.h](../runtime/tests/autobind_fixture.h) |
+| A configured source shape absent from the discovery guest's native BTF. | [binding_source.c](../runtime/tests/binding_source.c) |
+| Exercise call site check controls; entry points `check`, `module_btf`, `entry_bytes`. | [call_site_check.c](../runtime/tests/call_site_check.c) |
+| Task-context fixture for direct calls to an unpadded component entry. | [call_site_fixture.c](../runtime/tests/call_site_fixture.c) |
+| Exercise call site versions.bpf controls; entry points `load_a`. | [call_site_versions.bpf.c](../runtime/tests/call_site_versions.bpf.c) |
+| Exercise capture epoch fixture controls; entry points `capture_group`, `collect`. | [capture_epoch_fixture.h](../runtime/tests/capture_epoch_fixture.h) |
+| Real cgroup component-library and command controls, plus pipe workers. | [component_cgroup_guest.py](../runtime/tests/component_cgroup_guest.py) |
+| Diagnostic syscall versions; no authority to dereference the register frame. A source declaration supplies the two-method diagnostic component seed. | [component_cgroup_versions.bpf.c](../runtime/tests/component_cgroup_versions.bpf.c) |
+| Exercise component entries.bpf controls; entry points `first`, `second`, `extra`. | [component_entries.bpf.c](../runtime/tests/component_entries.bpf.c) |
+| Entry programs call private global or static members in a real guest. | [component_entries_guest.py](../runtime/tests/component_entries_guest.py) |
+| Component API/command epochs over the existing native scalar fixture. | [component_epoch_guest.py](../runtime/tests/component_epoch_guest.py) |
+| Host transport diagnostics: execute libbpf, intercept only its syscall. | [component_epoch_options.c](../runtime/tests/component_epoch_options.c) |
+| Exercise component epoch versions.bpf controls; entry points `sum`, `add`, `forward`. | [component_epoch_versions.bpf.c](../runtime/tests/component_epoch_versions.bpf.c) |
+| Exercise component fixture controls. | [component_fixture.c](../runtime/tests/component_fixture.c) |
+| Exercise component functions controls; entry points `rt_component_b`. | [component_functions.h](../runtime/tests/component_functions.h) |
+| KVM control for the component library and its single RT command. | [component_guest.py](../runtime/tests/component_guest.py) |
+| Real inode creation/publication; methods expose distinct scalar errors. | [component_inode_fixture.c](../runtime/tests/component_inode_fixture.c) |
+| No native pointers are dereferenced or granted write authority. | [component_inode_versions.bpf.c](../runtime/tests/component_inode_versions.bpf.c) |
+| Separate resident source-built versions; no invocation adapter. | [component_native_fixture.c](../runtime/tests/component_native_fixture.c) |
+| Native and verified members share one component object and entry link. | [component_native_guest.py](../runtime/tests/component_native_guest.py) |
+| Descriptor roots: their bytecode is never the native implementation. | [component_native_versions.bpf.c](../runtime/tests/component_native_versions.bpf.c) |
+| Exercise component object fixture controls. | [component_object_fixture.c](../runtime/tests/component_object_fixture.c) |
+| Real component-table object creation and retained-file controls. | [component_object_guest.py](../runtime/tests/component_object_guest.py) |
+| Native file bits are ignored. No pointer access is granted by this fixture. Marker for one table. Its value layout is resolved from native BTF at load. | [component_object_versions.bpf.c](../runtime/tests/component_object_versions.bpf.c) |
+| Exercise real bad_file_ops and regular/delegating filesystem open paths. Keep Linux's real file table, allowing traversal to reach its open. | [component_open_fixture.c](../runtime/tests/component_open_fixture.c) |
+| File creation callbacks must use the table chosen for that creation. | [component_open_guest.py](../runtime/tests/component_open_guest.py) |
+| Exercise component open versions.bpf controls; entry points `bad_file_open`, `changed_open`, `original_proxy`. | [component_open_versions.bpf.c](../runtime/tests/component_open_versions.bpf.c) |
+| A real socket and sock, with ordinary native allocation and destruction. | [component_socket_fixture.c](../runtime/tests/component_socket_fixture.c) |
+| The scalar fixtures ignore pointer bits; cleanup remains native and staged. | [component_socket_versions.bpf.c](../runtime/tests/component_socket_versions.bpf.c) |
+| Source-built native component installation and object lifetime in KVM. | [component_source_guest.py](../runtime/tests/component_source_guest.py) |
+| Changed native test versions with distinct results and real socket cleanup. | [component_source_versions.c](../runtime/tests/component_source_versions.c) |
+| Stock diagnostic fentry observer, outside every replacement version. | [component_trace.bpf.c](../runtime/tests/component_trace.bpf.c) |
+| Measurement only: ordinary libbpf fentry links onto the JIT global methods. | [component_trace.c](../runtime/tests/component_trace.c) |
+| Exercise component versions.bpf controls; entry points `ROOT_B`, `ROOT_A`. | [component_versions.bpf.c](../runtime/tests/component_versions.bpf.c) |
+| Exercise context contract entry.bpf controls. | [context_contract_entry.bpf.c](../runtime/tests/context_contract_entry.bpf.c) |
+| Exercise context contract fixture controls; entry points `run_owner`, `soft_fn`. | [context_contract_fixture.c](../runtime/tests/context_contract_fixture.c) |
+| Exercise context contract fixture controls. | [context_contract_fixture.h](../runtime/tests/context_contract_fixture.h) |
+| Exercise context contract methods controls. | [context_contract_methods.c](../runtime/tests/context_contract_methods.c) |
+| Exercise core fields check controls; entry points `check`, `values`, `main`. | [core_fields_check.c](../runtime/tests/core_fields_check.c) |
+| Exercise dynamic epoch check controls; entry points `check`, `put`, `second_snapshot`. | [dynamic_epoch_check.c](../runtime/tests/dynamic_epoch_check.c) |
+| Diagnostic source with an existing allocation limit and live-object list. | [dynamic_epoch_fixture.c](../runtime/tests/dynamic_epoch_fixture.c) |
+| Exercise entry link check controls; entry points `check`, `module_btf`, `probe`. | [entry_link_check.c](../runtime/tests/entry_link_check.c) |
+| Native source fixtures for BPF entry-link ownership and retirement. | [entry_link_fixture.c](../runtime/tests/entry_link_fixture.c) |
+| Exercise entry link pointer versions.bpf controls; entry points `load_pointer`. | [entry_link_pointer_versions.bpf.c](../runtime/tests/entry_link_pointer_versions.bpf.c) |
+| Exercise entry link versions.bpf controls; entry points `load_a`, `load_b`. | [entry_link_versions.bpf.c](../runtime/tests/entry_link_versions.bpf.c) |
+| Exercise enum epoch check controls; entry points `check`, `put`, `raw`. | [enum_epoch_check.c](../runtime/tests/enum_epoch_check.c) |
+| Diagnostic source: a closed population whose enum encoding changes. | [enum_epoch_fixture.c](../runtime/tests/enum_epoch_fixture.c) |
+| Exercise enum epoch types controls. | [enum_epoch_types.h](../runtime/tests/enum_epoch_types.h) |
+| Exercise epoch words.bpf controls; entry points `load_epoch_old`, `load_epoch_new`, `write_epoch_new`. | [epoch_words.bpf.c](../runtime/tests/epoch_words.bpf.c) |
+| Exercise epoch words check controls; entry points `need`, `main`. | [epoch_words_check.c](../runtime/tests/epoch_words_check.c) |
+| Exercise field readers.bpf controls; entry points `NAME`, `write_field_key32`, `write_field_private32`. | [field_readers.bpf.c](../runtime/tests/field_readers.bpf.c) |
+| Exercise field readers check controls; entry points `need`, `main`. | [field_readers_check.c](../runtime/tests/field_readers_check.c) |
+| Exercise generated operations.bpf controls; entry points `v_ops_initialize`, `step`, `other`. | [generated_operations.bpf.c](../runtime/tests/generated_operations.bpf.c) |
+| Exercise generated operations check controls; entry points `check`, `object_with_flags`, `object`. | [generated_operations_check.c](../runtime/tests/generated_operations_check.c) |
+| Exercise global writes check controls; entry points `main`. | [global_writes_check.c](../runtime/tests/global_writes_check.c) |
+| Exercise global writes entry.bpf controls; entry points `reader`, `writer`, `entry`. | [global_writes_entry.bpf.c](../runtime/tests/global_writes_entry.bpf.c) |
+| Second independent population for the multi-population epoch diagnostic. | [group_epoch_fixture.h](../runtime/tests/group_epoch_fixture.h) |
+| Exercise handle binding check controls; entry points `check`, `transfer`, `put`. | [handle_binding_check.c](../runtime/tests/handle_binding_check.c) |
+| Control-plane observations only: no hooks, counters or wrappers on I/O. | [handle_binding_fixture.c](../runtime/tests/handle_binding_fixture.c) |
+| Exercise handle binding fixture controls. | [handle_binding_fixture.h](../runtime/tests/handle_binding_fixture.h) |
+| Exercise image canary probe controls; entry points `need`, `record_io`, `join_group`. | [image_canary_probe.c](../runtime/tests/image_canary_probe.c) |
+| A real nonzero frame is needed to test the compiler frame-size handoff. | [image_link_versions.bpf.c](../runtime/tests/image_link_versions.bpf.c) |
+| Observe Linux-source entry calls and restoration off the source call path. | [image_source_probe.c](../runtime/tests/image_source_probe.c) |
+| Exercise inlineasm codegen check controls; entry points `check_frame_budget`, `main`. | [inlineasm_codegen_check.c](../runtime/tests/inlineasm_codegen_check.c) |
+| Exercise inlineasm codegen control controls; entry points `long`. | [inlineasm_codegen_control.c](../runtime/tests/inlineasm_codegen_control.c) |
+| Exercise kernel rule.bpf controls; entry points `sample`. | [kernel_rule.bpf.c](../runtime/tests/kernel_rule.bpf.c) |
+| Both Linux callback prototypes share the admitted table/member cache rule. | [kernel_rule_callbacks_check.h](../runtime/tests/kernel_rule_callbacks_check.h) |
+| Exercise kernel rule check controls; entry points `check`, `write_text`, `wait_task_ready`. | [kernel_rule_check.c](../runtime/tests/kernel_rule_check.c) |
+| Included after the common rule-controller helpers. | [kernel_rule_context_check.h](../runtime/tests/kernel_rule_context_check.h) |
+| Exercise kernel rule fixture controls; entry points `task_ready_get`, `l6_poll_original`, `l6_poll_canary`. | [kernel_rule_fixture.c](../runtime/tests/kernel_rule_fixture.c) |
+| Exercise kernel rule fixture controls. | [kernel_rule_fixture.h](../runtime/tests/kernel_rule_fixture.h) |
+| Included after the existing rule controller's helpers. | [kernel_rule_plt_check.h](../runtime/tests/kernel_rule_plt_check.h) |
+| Paired controls use this same controller and the same probe on all kernels. | [kernel_rule_plt_cost.h](../runtime/tests/kernel_rule_plt_cost.h) |
+| Dispatch-only controls reuse the rule loader, entry linker and probe. | [kernel_rule_plt_dispatch.h](../runtime/tests/kernel_rule_plt_dispatch.h) |
+| Process-at-open plus file-object selection uses the existing operations map. | [kernel_rule_plt_file.h](../runtime/tests/kernel_rule_plt_file.h) |
+| Exercise kernel rule plt fixture controls; entry points `l6_plt_cpu_stack`, `l6_plt_timer`, `l6_plt_thread`. | [kernel_rule_plt_fixture.h](../runtime/tests/kernel_rule_plt_fixture.h) |
+| Read the actual hardware root. No mapping is installed or split. | [kernel_rule_plt_pages.h](../runtime/tests/kernel_rule_plt_pages.h) |
+| Exercise kernel rule plt probe controls. | [kernel_rule_plt_probe.c](../runtime/tests/kernel_rule_plt_probe.c) |
+| Held verified callers use the existing rule and entry interfaces. This is the very first target invocation after the held syscall returns. | [kernel_rule_plt_retire.h](../runtime/tests/kernel_rule_plt_retire.h) |
+| Exercise kernel rule plt versions.bpf controls; entry points `hold`, `load`. | [kernel_rule_plt_versions.bpf.c](../runtime/tests/kernel_rule_plt_versions.bpf.c) |
+| Exercise layout callback check controls; entry points `check`, `probe`, `main`. | [layout_callback_check.c](../runtime/tests/layout_callback_check.c) |
+| Exercise layout callback fixture controls; entry points `cb_dispose_a`, `cb_observe`. | [layout_callback_fixture.c](../runtime/tests/layout_callback_fixture.c) |
+| Same source in the native image, module and replacement versions. | [layout_callback_source.h](../runtime/tests/layout_callback_source.h) |
+| Identical storage declarations for source analysis and the native guest. | [layout_population_source.h](../runtime/tests/layout_population_source.h) |
+| Follow one ancestor stack pointer through the maximum static call depth. | [liveness_depth_check.c](../runtime/tests/liveness_depth_check.c) |
+| Focused verifier tests: deep ancestor reads and reused liveness instances. | [liveness_masks_check.c](../runtime/tests/liveness_masks_check.c) |
+| Exercise memory move check controls; entry points `main`. | [memory_move_check.c](../runtime/tests/memory_move_check.c) |
+| Exercise memory move control controls. | [memory_move_control.c](../runtime/tests/memory_move_control.c) |
+| Exercise minimal components.bpf controls; entry points `first`, `second`, `third`. | [minimal_components.bpf.c](../runtime/tests/minimal_components.bpf.c) |
+| Exercise minimal components check controls; entry points `check`, `values`, `main`. | [minimal_components_check.c](../runtime/tests/minimal_components_check.c) |
+| Exercise minimal components fixture controls. | [minimal_components_fixture.c](../runtime/tests/minimal_components_fixture.c) |
+| Exercise minimal components source controls; entry points `main`. | [minimal_components_source.c](../runtime/tests/minimal_components_source.c) |
+| Exercise minimal functions controls. | [minimal_functions.h](../runtime/tests/minimal_functions.h) |
+| Exercise mixed entry check controls; entry points `check`, `update`, `module_fd`. | [mixed_entry_check.c](../runtime/tests/mixed_entry_check.c) |
+| Exercise module arguments.bpf controls; entry points `module_arguments`. | [module_arguments.bpf.c](../runtime/tests/module_arguments.bpf.c) |
+| Exercise module arguments check controls; entry points `report`, `check`, `save_log`. | [module_arguments_check.c](../runtime/tests/module_arguments_check.c) |
+| Load actual objects; execute only the explicitly requested fixture objects. | [native_call_check.c](../runtime/tests/native_call_check.c) |
+| Exercise native call entry controls; entry points `native_call_void`, `native_call_untracked_unlock`, `native_call_untracked_put`. | [native_call_entry.c](../runtime/tests/native_call_entry.c) |
+| Ordinary native entries: BTF is retained, but none is registered as a kfunc. | [native_call_fixture.c](../runtime/tests/native_call_fixture.c) |
+| Exercise native memory entry controls; entry points `bpf_task_release`, `native_memory_write`, `entry`. | [native_memory_entry.c](../runtime/tests/native_memory_entry.c) |
+| Exercise native memory other controls. | [native_memory_other.c](../runtime/tests/native_memory_other.c) |
+| Exercise native memory provider controls; entry points `native_memory_write`. | [native_memory_provider.c](../runtime/tests/native_memory_provider.c) |
+| The functions below are the shared JIT's exported bodies, linked as ELF. | [native_sequence_aot_control.c](../runtime/tests/native_sequence_aot_control.c) |
+| A small built-in control for native boot-time section processing. | [native_sequence_boot.c](../runtime/tests/native_sequence_boot.c) |
+| Exercise native sequence check controls; entry points `prepare_object`, `check_object`, `main`. | [native_sequence_check.c](../runtime/tests/native_sequence_check.c) |
+| Native differential controls for the C6 JIT test. | [native_sequence_control.c](../runtime/tests/native_sequence_control.c) |
+| Same source allocator, with nested integer fields beside live state. | [nested_epoch_fixture.h](../runtime/tests/nested_epoch_fixture.h) |
+| Exercise object epoch check controls; entry points `check`, `command`, `put`. | [object_epoch_check.c](../runtime/tests/object_epoch_check.c) |
+| Native owner protocol for first-access conversion; ordinary methods are direct. Neither ordinary body reads the version tag or calls migration. | [object_epoch_fixture.c](../runtime/tests/object_epoch_fixture.c) |
+| Exercise object factory check controls; entry points `need`, `object`, `observe`. | [object_factory_check.c](../runtime/tests/object_factory_check.c) |
+| Exercise object fields check controls; entry points `check`, `command`, `failure`. | [object_fields_check.c](../runtime/tests/object_fields_check.c) |
+| The original source operations rebuilt against the oracle's live layout. | [object_fields_entry.c](../runtime/tests/object_fields_entry.c) |
+| Exercise object fields fixture controls; entry points `rt_df_init`, `construct`, `destroy`. | [object_fields_fixture.c](../runtime/tests/object_fields_fixture.c) |
+| Source input shared by the original, candidate and separate Native oracle. | [object_fields_source.h](../runtime/tests/object_fields_source.h) |
+| Native source-owner diagnostic. No ordinary method calls the side table. | [object_side_fixture.c](../runtime/tests/object_side_fixture.c) |
+| Exercise operations composition check controls; entry points `check`, `module_fd`, `populated`. | [operations_composition_check.c](../runtime/tests/operations_composition_check.c) |
+| Exercise operations entry check controls; entry points `check`, `write_file`, `module_btf`. | [operations_entry_check.c](../runtime/tests/operations_entry_check.c) |
+| Source-built object lifetime controls; not Linux-source admissions. | [operations_entry_fixture.c](../runtime/tests/operations_entry_fixture.c) |
+| Exports use scalar register bits and never dereference the native file. | [operations_entry_versions.bpf.c](../runtime/tests/operations_entry_versions.bpf.c) |
+| Separate source units deliberately retain the same local ELF name. | [operations_storage_fixture.h](../runtime/tests/operations_storage_fixture.h) |
+| Exercise operations storage left controls. | [operations_storage_left.c](../runtime/tests/operations_storage_left.c) |
+| Exercise operations storage right controls. | [operations_storage_right.c](../runtime/tests/operations_storage_right.c) |
+| Exercise owned epoch callbacks.bpf controls; entry points `bpf_v_epoch_forward`, `bpf_v_epoch_reverse`, `v_epoch_forward`. | [owned_epoch_callbacks.bpf.c](../runtime/tests/owned_epoch_callbacks.bpf.c) |
+| Exercise owned epoch check controls; entry points `check`, `put`, `snapshot`. | [owned_epoch_check.c](../runtime/tests/owned_epoch_check.c) |
+| Exercise owned epoch conversion.bpf controls; entry points `CONVERT`, `bpf_v_epoch_prepare`, `bpf_v_epoch_commit`. | [owned_epoch_conversion.bpf.c](../runtime/tests/owned_epoch_conversion.bpf.c) |
+| Closed scalar population diagnostic; no Linux-source admission claim. | [owned_epoch_fixture.c](../runtime/tests/owned_epoch_fixture.c) |
+| Exercise owned epoch types controls. | [owned_epoch_types.h](../runtime/tests/owned_epoch_types.h) |
+| Native population adapters; the original typed bodies are another C unit. | [owned_heap_fixture.c](../runtime/tests/owned_heap_fixture.c) |
+| Original portable C body; native adapters supply allocation and list life. | [owned_heap_functions.h](../runtime/tests/owned_heap_functions.h) |
+| Exercise pointer core.bpf controls; entry points `load_pointer`. | [pointer_core.bpf.c](../runtime/tests/pointer_core.bpf.c) |
+| Exercise pointer core check controls; entry points `check`, `values`, `main`. | [pointer_core_check.c](../runtime/tests/pointer_core_check.c) |
+| Exercise pointer core fixture controls; entry points `retained`. | [pointer_core_fixture.c](../runtime/tests/pointer_core_fixture.c) |
+| Exercise pointer core functions controls. | [pointer_core_functions.h](../runtime/tests/pointer_core_functions.h) |
+| Exercise pointer globals.bpf controls; entry points `need_trust`, `check`. | [pointer_globals.bpf.c](../runtime/tests/pointer_globals.bpf.c) |
+| All unsafe controls are load-only, even if a verifier regression admits one. | [pointer_globals_check.c](../runtime/tests/pointer_globals_check.c) |
+| Exercise pointer globals fixture controls; entry points `callback`. | [pointer_globals_fixture.c](../runtime/tests/pointer_globals_fixture.c) |
+| Private source population with real live list, lock and reference fields. | [preserved_epoch_fixture.h](../runtime/tests/preserved_epoch_fixture.h) |
+| Exercise preserved epoch types controls. | [preserved_epoch_types.h](../runtime/tests/preserved_epoch_types.h) |
+| Exercise primitive readers.bpf controls; entry points `reader`, `writer`, `bounded`. | [primitive_readers.bpf.c](../runtime/tests/primitive_readers.bpf.c) |
+| Exercise primitive readers check controls; entry points `main`. | [primitive_readers_check.c](../runtime/tests/primitive_readers_check.c) |
+| Entries retain their distinct kernel-defined argument contracts. Slot zero is a native pointer. A partial read must keep rejecting. | [program_context.bpf.c](../runtime/tests/program_context.bpf.c) |
+| Exercise program context check controls; entry points `observe`, `write_log`, `execution`. | [program_context_check.c](../runtime/tests/program_context_check.c) |
+| Exercise ptview check controls; entry points `check`, `require`, `put_text`. | [ptview_check.c](../runtime/tests/ptview_check.c) |
+| optnone prevents LTO/constant propagation from removing the direct call. | [ptview_fixture.c](../runtime/tests/ptview_fixture.c) |
+| Exercise ptview fixture controls. | [ptview_fixture.h](../runtime/tests/ptview_fixture.h) |
+| End-to-end read(2) control, shared by the L8 controller's native/view boots. | [ptview_read_check.h](../runtime/tests/ptview_read_check.h) |
+| Exercise ptview target controls. | [ptview_target.c](../runtime/tests/ptview_target.c) |
+| Exercise record readers.bpf controls; entry points `reader`, `leaf`, `need_trust`. | [record_readers.bpf.c](../runtime/tests/record_readers.bpf.c) |
+| Exercise record readers check controls; entry points `main`. | [record_readers_check.c](../runtime/tests/record_readers_check.c) |
+| Original runtime-const macros, shared by native and compiler tests. | [runtime_constant_fixture.c](../runtime/tests/runtime_constant_fixture.c) |
+| Exercise scalar context check controls; entry points `main`. | [scalar_context_check.c](../runtime/tests/scalar_context_check.c) |
+| Exercise scalar context entry.bpf controls; entry points `writer`, `entry`. | [scalar_context_entry.bpf.c](../runtime/tests/scalar_context_entry.bpf.c) |
+| Exercise scalar context fixture controls; entry points `scalar_context_u32`, `show`, `open_probe`. | [scalar_context_fixture.c](../runtime/tests/scalar_context_fixture.c) |
+| Whole native-callable leaves, compiled by the ordinary LLVM backend. | [scalar_leaf.bpf.c](../runtime/tests/scalar_leaf.bpf.c) |
+| Verification/load anchors; the entry link targets the named subprograms. | [scalar_leaf_entry.bpf.c](../runtime/tests/scalar_leaf_entry.bpf.c) |
+| Exercise side fields.bpf controls; entry points `add`, `read_value`. | [side_fields.bpf.c](../runtime/tests/side_fields.bpf.c) |
+| Exercise side fields check controls; entry points `set_pointer`, `check`, `values`. | [side_fields_check.c](../runtime/tests/side_fields_check.c) |
+| Exercise side fields fixture controls; entry points `guard_set`, `retained_valid`. | [side_fields_fixture.c](../runtime/tests/side_fields_fixture.c) |
+| Exercise side fields functions controls. | [side_fields_functions.h](../runtime/tests/side_fields_functions.h) |
+| Exercise state contract fixture controls; entry points `inode_call`, `sock_call`, `release`. | [state_contract_fixture.c](../runtime/tests/state_contract_fixture.c) |
+| Exercise state contract fixture controls. | [state_contract_fixture.h](../runtime/tests/state_contract_fixture.h) |
+| Separate source unit prevents folding the original dispatch in the owner. | [state_contract_methods.c](../runtime/tests/state_contract_methods.c) |
+| Exercise storage symbols address controls; entry points `storage_address`. | [storage_symbols_address.c](../runtime/tests/storage_symbols_address.c) |
+| The same source is compiled natively and as eBPF. Another native definition must not steal an exact public-symbol binding. These names must not withhold ordinary references to the original data. | [storage_symbols_body.h](../runtime/tests/storage_symbols_body.h) |
+| Exercise storage symbols check controls; entry points `prepare`, `main`, `input`. | [storage_symbols_check.cpp](../runtime/tests/storage_symbols_check.cpp) |
+| Exercise storage symbols fixture controls. | [storage_symbols_fixture.c](../runtime/tests/storage_symbols_fixture.c) |
+| Exercise storage symbols program controls; entry points `storage_program`. | [storage_symbols_program.c](../runtime/tests/storage_symbols_program.c) |
+| Replace original Linux-source bodies through L1 and unpadded view mappings. | [test_aot_live_kvm.py](../runtime/tests/test_aot_live_kvm.py) |
+| L9: shared real objects, automatic selection, deferred origin and rollback. | [test_autobind_kvm.py](../runtime/tests/test_autobind_kvm.py) |
+| Binding discovery follows types rather than a list of Linux interfaces. | [test_binding_points.py](../runtime/tests/test_binding_points.py) |
+| Discover the real guest's binding shapes through its own BTF. | [test_binding_points_kvm.py](../runtime/tests/test_binding_points_kvm.py) |
+| Finite source offsets keep original indexed reads within checked regions. | [test_bounded_readonly_kvm.py](../runtime/tests/test_bounded_readonly_kvm.py) |
+| BusyBox pipeline and file access in the selected real guest kernel. | [test_busybox_guest.py](../runtime/tests/test_busybox_guest.py) |
+| Direct caller switching of unpadded module entries, in real KVM. | [test_call_site_kvm.py](../runtime/tests/test_call_site_kvm.py) |
+| The component library and single command select complete cgroup versions. | [test_component_cgroup_kvm.py](../runtime/tests/test_component_cgroup_kvm.py) |
+| Real KVM entry-only object load, update, metadata reopen and retirement. | [test_component_entries_kvm.py](../runtime/tests/test_component_entries_kvm.py) |
+| Real ELF/library compatibility; live migration is covered in KVM. | [test_component_epoch.py](../runtime/tests/test_component_epoch.py) |
+| Owned-layout epochs through the shared component library and command. | [test_component_epoch_kvm.py](../runtime/tests/test_component_epoch_kvm.py) |
+| Real inode_operations bindings through the component library and command. | [test_component_inode_kvm.py](../runtime/tests/test_component_inode_kvm.py) |
+| Real component object/skeleton load and one-transaction global links. | [test_component_native_kvm.py](../runtime/tests/test_component_native_kvm.py) |
+| Real Linux file table plus direct and delegated creation callbacks. | [test_component_open_kvm.py](../runtime/tests/test_component_open_kvm.py) |
+| Real socket operations with verified scalar members and native cleanup. | [test_component_socket_kvm.py](../runtime/tests/test_component_socket_kvm.py) |
+| Real source-built component module installation, binding and retirement. | [test_component_source_kvm.py](../runtime/tests/test_component_source_kvm.py) |
+| Real component object/skeleton load and one-transaction global links. | [test_component_tables_kvm.py](../runtime/tests/test_component_tables_kvm.py) |
+| Real ELF/skeleton controls; kernel execution is in the KVM companion. | [test_component_version.py](../runtime/tests/test_component_version.py) |
+| Real component object/skeleton load and one-transaction global links. | [test_component_version_kvm.py](../runtime/tests/test_component_version_kvm.py) |
+| Aligned native context loads retain pointer identity and native byte values. | [test_context_slot_kvm.py](../runtime/tests/test_context_slot_kvm.py) |
+| The compiler emits standard relocations and refuses escaping layouts. | [test_core_fields.py](../runtime/tests/test_core_fields.py) |
+| Standard CO-RE relocates changed source offsets against live module BTF. | [test_core_fields_kvm.py](../runtime/tests/test_core_fields_kvm.py) |
+| The production compiler selects E; native and BPF wait for the same producer. | [test_default_scope_compiler_kvm.py](../runtime/tests/test_default_scope_compiler_kvm.py) |
+| Dynamic live populations migrate through verified and native callbacks. | [test_dynamic_epoch_kvm.py](../runtime/tests/test_dynamic_epoch_kvm.py) |
+| Real BPF entry-link transactions; consumes source-built inputs in place. | [test_entry_link_kvm.py](../runtime/tests/test_entry_link_kvm.py) |
+| BTF enum conversions execute in entry-link epochs, with a separate Native oracle. | [test_enum_epoch_kvm.py](../runtime/tests/test_enum_epoch_kvm.py) |
+| Check whole-source range emission before adding its verifier consumer. | [test_field_range_compiler_kvm.py](../runtime/tests/test_field_range_compiler_kvm.py) |
+| Check range reads and preservation at scalar, nested and opaque writes. | [test_field_range_kvm.py](../runtime/tests/test_field_range_kvm.py) |
+| Use a production-emitted field fact on an actual native module object. | [test_field_range_native_kvm.py](../runtime/tests/test_field_range_native_kvm.py) |
+| Generated BPF table objects bind one method and retain existing objects. | [test_generated_operations_kvm.py](../runtime/tests/test_generated_operations_kvm.py) |
+| Verified source stores retain native storage, bounds and function authority. | [test_global_writes_kvm.py](../runtime/tests/test_global_writes_kvm.py) |
+| L7: real overlay files and accepted sockets in separate containers. | [test_handle_binding_kvm.py](../runtime/tests/test_handle_binding_kvm.py) |
+| Cgroup selection and concurrent container versions through image links. | [test_image_canary_kvm.py](../runtime/tests/test_image_canary_kvm.py) |
+| One real image-link owner across multiple objects, with guaranteed restore. | [test_image_link_kvm.py](../runtime/tests/test_image_link_kvm.py) |
+| Trusted native entry calls execute an unmodified Linux function's BPF body. | [test_image_source_kvm.py](../runtime/tests/test_image_source_kvm.py) |
+| Normal verifier acceptance and privileged retry in one entry transaction. | [test_image_tiers_kvm.py](../runtime/tests/test_image_tiers_kvm.py) |
+| Keep workload comparisons separate from their timing columns. | [test_image_workloads.py](../runtime/tests/test_image_workloads.py) |
+| The W3 runner on a partial entry-link fixture, not a whole eBPF kernel. | [test_image_workloads_kvm.py](../runtime/tests/test_image_workloads_kvm.py) |
+| Observed missing imports may select checked declarations, never invent them. | [test_imports.py](../runtime/tests/test_imports.py) |
+| Real KVM comparison of compiler-produced native sequences with shared C. | [test_inlineasm_codegen_kvm.py](../runtime/tests/test_inlineasm_codegen_kvm.py) |
+| Verify and execute a bounded loop that exceeds the former work budget. | [test_instruction_budget_kvm.py](../runtime/tests/test_instruction_budget_kvm.py) |
+| Exercise the shared BPF workload and its kernel-call error boundary. | [test_kernel_bpf.py](../runtime/tests/test_kernel_bpf.py) |
+| Focused L6 rule decisions and real NET_RX callbacks; no image-wide claim. | [test_kernel_rule_kvm.py](../runtime/tests/test_kernel_rule_kvm.py) |
+| Host diagnostics for guest timeout, parent death and group cleanup. | [test_kvm_guest.py](../runtime/tests/test_kvm_guest.py) |
+| Scoped KVM lifecycle controls; reads an existing image in place. | [test_kvm_guest_kvm.py](../runtime/tests/test_kvm_guest_kvm.py) |
+| Source-derived callback users publish together, preserving an unrelated type. | [test_layout_callbacks_kvm.py](../runtime/tests/test_layout_callbacks_kvm.py) |
+| Source storage geometry agrees with typed native addresses in KVM. | [test_layout_populations_kvm.py](../runtime/tests/test_layout_populations_kvm.py) |
+| Distinct source-user component objects publish through one layout epoch. | [test_layout_users_kvm.py](../runtime/tests/test_layout_users_kvm.py) |
+| A deep verifier walk must preserve ancestor stack bounds checks. | [test_liveness_depth_kvm.py](../runtime/tests/test_liveness_depth_kvm.py) |
+| Focused execution and bounds checks for heap-backed liveness masks. | [test_liveness_masks_kvm.py](../runtime/tests/test_liveness_masks_kvm.py) |
+| Unannotated mandatory source reads impose checked read-only entry regions. | [test_mandatory_readonly_kvm.py](../runtime/tests/test_mandatory_readonly_kvm.py) |
+| Compare the shared constant/dynamic overlap lowering with native memmove. | [test_memory_move_kvm.py](../runtime/tests/test_memory_move_kvm.py) |
+| A discovered component replaces its unpatchable internal chain together. | [test_minimal_components_kvm.py](../runtime/tests/test_minimal_components_kvm.py) |
+| Global publication of direct entries and operations tables in real KVM. | [test_mixed_entry_kvm.py](../runtime/tests/test_mixed_entry_kvm.py) |
+| Module type contracts retain namespaces and hold the type provider alive. | [test_module_arguments_kvm.py](../runtime/tests/test_module_arguments_kvm.py) |
+| Real Clang/LLVM controls for native source entry extraction (host diagnostics). | [test_native_build.py](../runtime/tests/test_native_build.py) |
+| Direct native calls share checked prototype contracts with typed callbacks. | [test_native_call_kvm.py](../runtime/tests/test_native_call_kvm.py) |
+| Run an unchanged Linux RCU wrapper through its verified source entry. | [test_native_call_linux_kvm.py](../runtime/tests/test_native_call_linux_kvm.py) |
+| Native provider verifier controls and compiler contract inference in KVM. | [test_native_memory_contracts_kvm.py](../runtime/tests/test_native_memory_contracts_kvm.py) |
+| The compiler/JIT handoff retains exact x86 bytes and Linux patch records. | [test_native_sequence_format.py](../runtime/tests/test_native_sequence_format.py) |
+| Compare the trusted native-sequence JIT with native x86 code in KVM. | [test_native_sequence_kvm.py](../runtime/tests/test_native_sequence_kvm.py) |
+| Checked NULL results cross native entries without granting memory access. | [test_null_result_kvm.py](../runtime/tests/test_null_result_kvm.py) |
+| First-access migration has bounded one-object workspaces and Native owner lifetime. | [test_object_epoch_kvm.py](../runtime/tests/test_object_epoch_kvm.py) |
+| Generated cached-side accesses execute as Native L1 program versions. | [test_object_fields_kvm.py](../runtime/tests/test_object_fields_kvm.py) |
+| Real livepatch side storage, under a supplied Native owner lifetime. | [test_object_side_kvm.py](../runtime/tests/test_object_side_kvm.py) |
+| Independent global operations links compose in the kernel, in real KVM. | [test_operations_composition_kvm.py](../runtime/tests/test_operations_composition_kvm.py) |
+| BTF-generated operation objects and creation-time bindings in real KVM. | [test_operations_entry_kvm.py](../runtime/tests/test_operations_entry_kvm.py) |
+| Verified JIT epoch callbacks retain a declared native conversion boundary. | [test_owned_epoch_bpf_kvm.py](../runtime/tests/test_owned_epoch_bpf_kvm.py) |
+| Owned-layout migration through entry-link update in real KVM. | [test_owned_epoch_kvm.py](../runtime/tests/test_owned_epoch_kvm.py) |
+| Load compiler-tagged scalar writes through actual kernel-BTF pointers. | [test_owned_native_compiler_kvm.py](../runtime/tests/test_owned_native_compiler_kvm.py) |
+| Exercise the upstream owned-scalar rule and its unchanged typed accesses. | [test_owned_scalar_kvm.py](../runtime/tests/test_owned_scalar_kvm.py) |
+| Compile ownership from source, then verify and execute with its emitted tag. | [test_owned_type_compiler_kvm.py](../runtime/tests/test_owned_type_compiler_kvm.py) |
+| Relocated record arguments use the original native pointer interface. | [test_pointer_core_kvm.py](../runtime/tests/test_pointer_core_kvm.py) |
+| Typed native pointer cells retain only untrusted read permission. | [test_pointer_globals_kvm.py](../runtime/tests/test_pointer_globals_kvm.py) |
+| Original scalar readers gain only upstream fault-safe read permission. | [test_primitive_readers_kvm.py](../runtime/tests/test_primitive_readers_kvm.py) |
+| Layout changes publish all private holders without patching the member. | [test_private_layout_users.py](../runtime/tests/test_private_layout_users.py) |
+| Matched individual and bundled loads use the same real kernel contexts. | [test_program_context_kvm.py](../runtime/tests/test_program_context_kvm.py) |
+| L8: actual mm mappings, ext4/overlay sharing, inherited work and rollback. | [test_ptview_kvm.py](../runtime/tests/test_ptview_kvm.py) |
+| Fixed read-only global contracts retain bounds and caller provenance. | [test_readonly_argument_kvm.py](../runtime/tests/test_readonly_argument_kvm.py) |
+| Preserve checked result lifetimes without promoting borrowed arguments. | [test_readonly_chain_kvm.py](../runtime/tests/test_readonly_chain_kvm.py) |
+| Permanent read-only results cross real native entries without map lifetimes. | [test_readonly_entry_kvm.py](../runtime/tests/test_readonly_entry_kvm.py) |
+| Checked results retain in-place permanent kernel data, never init storage. | [test_readonly_native_kvm.py](../runtime/tests/test_readonly_native_kvm.py) |
+| A single production emission checks read-only scalar byte profiles. | [test_readonly_profile_kvm.py](../runtime/tests/test_readonly_profile_kvm.py) |
+| Checked buffer results retain bounds, read-only rights and stable storage. | [test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py) |
+| Read-only record interfaces keep typed fields and reject write/trust escalation. | [test_record_readers_kvm.py](../runtime/tests/test_record_readers_kvm.py) |
+| Forward mandatory source memory requirements without changing instructions. | [test_required_call_kvm.py](../runtime/tests/test_required_call_kvm.py) |
+| Retained source requirements compose across separately compiled members. | [test_required_declaration_kvm.py](../runtime/tests/test_required_declaration_kvm.py) |
+| Forward checked source BTF preconditions without optimizer assumptions. | [test_required_explicit_kvm.py](../runtime/tests/test_required_explicit_kvm.py) |
+| Native scalar context assumptions keep one checked object and its bounds. | [test_scalar_context_kvm.py](../runtime/tests/test_scalar_context_kvm.py) |
+| Complete scalar result objects retain native bounds, lifetime and layout. | [test_scalar_result_kvm.py](../runtime/tests/test_scalar_result_kvm.py) |
+| Export sectioned source bodies with the real kernel JIT, link and execute. | [test_section_metadata_kvm.py](../runtime/tests/test_section_metadata_kvm.py) |
+| Static side fields preserve native aliases and state across a real update. | [test_side_fields_kvm.py](../runtime/tests/test_side_fields_kvm.py) |
+| Keep safety checking when the pending verifier-state budget grows. | [test_state_budget_kvm.py](../runtime/tests/test_state_budget_kvm.py) |
+| Compiler-derived original static populations use the existing live epoch. | [test_static_roots_kvm.py](../runtime/tests/test_static_roots_kvm.py) |
+| Original kernel storage through runtime binding and AOT object linking. | [test_storage_symbols_kvm.py](../runtime/tests/test_storage_symbols_kvm.py) |
+| Trusted source pointer refinements keep the native value calling convention. | [test_tier_abi_kvm.py](../runtime/tests/test_tier_abi_kvm.py) |
+| W1: privileged preparation and execution without a verifier safety claim. | [test_trusted_load_kvm.py](../runtime/tests/test_trusted_load_kvm.py) |
+| Verify F's default type permission without executing any task-field writer. | [test_type_authority_kvm.py](../runtime/tests/test_type_authority_kvm.py) |
+| Core read-only result records keep typed pointer fields and native lifetime. | [test_typed_result_kvm.py](../runtime/tests/test_typed_result_kvm.py) |
+| Actual verifier helper keeps ABI mappings and cached proof facts distinct. | [test_unused_arguments.py](../runtime/tests/test_unused_arguments.py) |
+| Unread pointer formals grant no capability and keep explicit roles checked. | [test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py) |
+| Real liveness bitmap code preserves byte ranges without large C frames. | [test_verifier_stack_masks.py](../runtime/tests/test_verifier_stack_masks.py) |
+| Exercise tier abi fixture controls. | [tier_abi_fixture.c](../runtime/tests/tier_abi_fixture.c) |
+| Exercise trusted load check controls; entry points `check`, `load`, `inspect`. | [trusted_load_check.c](../runtime/tests/trusted_load_check.c) |
+| Exercise trusted load fixture controls. | [trusted_load_fixture.c](../runtime/tests/trusted_load_fixture.c) |
+| Exercise type user check controls; entry points `check`, `put`, `state`. | [type_user_check.c](../runtime/tests/type_user_check.c) |
+| Exercise type user fixture controls; entry points `v_users_pause`, `prepare`, `commit`. | [type_user_fixture.c](../runtime/tests/type_user_fixture.c) |
+| Exercise type user functions controls; entry points `v_users_pause`. | [type_user_functions.c](../runtime/tests/type_user_functions.c) |
+| Exercise type user host controls; entry points `v_users_pause`, `main`. | [type_user_host.c](../runtime/tests/type_user_host.c) |
+| Exercise type user layout controls. | [type_user_layout.h](../runtime/tests/type_user_layout.h) |
+| Exercise type user offset controls. | [type_user_offset.c](../runtime/tests/type_user_offset.c) |
+| Real typed storage, shared by the original functions and both generations. | [type_user_storage.c](../runtime/tests/type_user_storage.c) |
+| Exercise unused arguments.bpf controls; entry points `ignored`, `leaf`, `entry`. | [unused_arguments.bpf.c](../runtime/tests/unused_arguments.bpf.c) |
+| Exercise unused arguments attach.bpf controls; entry points `ignored`, `entry`, `replacement`. | [unused_arguments_attach.bpf.c](../runtime/tests/unused_arguments_attach.bpf.c) |
+| SOCKET_FILTER needs packet input even when its source body ignores it. | [unused_arguments_attach_check.c](../runtime/tests/unused_arguments_attach_check.c) |
+| Exercise the actual ABI/liveness eligibility predicate, not BPF acceptance. | [unused_arguments_unit.c](../runtime/tests/unused_arguments_unit.c) |
+| Exercise the kernel's actual bitmap and range functions against byte ranges. | [verifier_stack_masks.c](../runtime/tests/verifier_stack_masks.c) |
+| Exercise workqueue trace controls; entry points `rt_workqueue_trace_begin`, `rt_workqueue_trace_end`. | [workqueue_trace.h](../runtime/tests/workqueue_trace.h) |
+
+### runtime/tests/fixtures
+
+| Job | Module |
+|---|---|
+| Small C6 JIT/ELF fixtures; no production instruction selection. | [asmjit.py](../runtime/tests/fixtures/asmjit.py) |
+| The same source is compiled natively and through the LLVM BPF backend. | [inlineasm_cases.h](../runtime/tests/fixtures/inlineasm_cases.h) |
+| Test input adapter: preserve every body and retarget the fixture's scalar ABI. | [inlineasm_retarget.cpp](../runtime/tests/fixtures/inlineasm_retarget.cpp) |
+| A real C aggregate assignment emits a volatile LLVM memcpy. | [memory_move.h](../runtime/tests/fixtures/memory_move.h) |
+| Reproduce the small C6 wire-format fixture; no product code generation. | [native_sequence_object.py](../runtime/tests/fixtures/native_sequence_object.py) |
+
+### tools/aot
+
+| Job | Module |
+|---|---|
+| Retire orphan native side code after its original body is replaced. | [alternatives.py](../tools/aot/alternatives.py) |
+| Bind target-image KOperations by re-emitting retained LLVM through the backend. | [bind_koperations.py](../tools/aot/bind_koperations.py) |
+| Describe unresolved imports in a JIT-exported bisection selection. | [bisect_imports.py](../tools/aot/bisect_imports.py) |
+| Pin a small bisection input set independently of its exporting lane. | [bisect_inputs.py](../tools/aot/bisect_inputs.py) |
+| Bisect prepared AOT bodies using normal Kbuild and small KVM guests. | [boot_bisect.py](../tools/aot/boot_bisect.py) |
+| Select boot milestones from Linux's sections and initcall relocations. | [boot_scope.py](../tools/aot/boot_scope.py) |
+| Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
+| Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
+| Build native and AOT kernels with the normal Kbuild link and objtool steps. | [build.py](../tools/aot/build.py) |
+| Build the A1 guest drivers against the producer kernel's own userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
+| Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
+| Prepare original function bodies from shared compiler results for AOT export. | [census.py](../tools/aot/census.py) |
+| Admit and export a census in bounded build guests, then join its manifests. | [census_export.py](../tools/aot/census_export.py) |
+| Rank all AOT census failures by the phase that actually refused a body. | [census_report.py](../tools/aot/census_report.py) |
+| Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
+| Identify constants whose source explicitly permits private copies. | [constant_names.cpp](../tools/aot/constant_names.cpp) |
+| Bind address-insignificant source constants to final-image ELF data pools. | [constant_pools.py](../tools/aot/constant_pools.py) |
+| Small ELF64 relocatable editor used by the AOT section linker. | [elf.py](../tools/aot/elf.py) |
+| Export a focused source-function batch through the image's verifier and JIT. | [export.py](../tools/aot/export.py) |
+| Read LLVM's ELF stack-size metadata without starting readelf per unit. | [frames.py](../tools/aot/frames.py) |
+| Clang -ffunction-sections does not split explicitly placed kernel bodies. | [function_sections.cpp](../tools/aot/function_sections.cpp) |
+| Finish objects emitted by the image's x86 BPF JIT with native patch tables. | [jit.py](../tools/aot/jit.py) |
+| Bind compiler KOperation names and declared payload ID fields to image BTF. | [koperation_ids.c](../tools/aot/koperation_ids.c) |
+| Kbuild LD wrapper: replace sections before the existing objtool invocation. | [ld.py](../tools/aot/ld.py) |
+| Replace native function sections before the normal vmlinux link. | [link.py](../tools/aot/link.py) |
+| Turn the build guest's A1 export records into linker input. | [manifest.py](../tools/aot/manifest.py) |
+| The census uses an offset result for closed writer calls. An ELF symbol is also callable by native Linux, so expose the original pointer and remove the corresponding compiler-owned decoder at each retained direct caller. | [native_cursor_abi.h](../tools/aot/native_cursor_abi.h) |
+| Enumerate actual native BTF call targets for census source resolution. | [native_functions.c](../tools/aot/native_functions.c) |
+| Read the compiler's integer-result storage grammar, rather than guessing a result from a particular store which optimization can split into fields. | [native_result_abi.h](../tools/aot/native_result_abi.h) |
+| Keep emitted bodies eligible; their source origin does not change the JIT verdict. | [native_scope.py](../tools/aot/native_scope.py) |
+| Place unmatched allocated inputs inside Linux's existing memory ranges. | [native_sections.py](../tools/aot/native_sections.py) |
+| Carry native-sequence ELF records from the shared JIT into an A1 object. | [native_sequence.py](../tools/aot/native_sequence.py) |
+| Build and run the small C6 native-sequence differential fixture in KVM. | [native_sequence_probe.py](../tools/aot/native_sequence_probe.py) |
+| Reverse the recorded finite-pointer result codec. Pointer PHIs/selects use the same edges and conditions as the encoded result; no new condition runs. | [native_symbol_abi.h](../tools/aot/native_symbol_abi.h) |
+| Load A1 objects through Linux's real alternatives/static-key/static-call patchers. | [patch_probe.py](../tools/aot/patch_probe.py) |
+| Restore source section placement for AOT definitions and derived helpers. | [place_sections.py](../tools/aot/place_sections.py) |
+| Prepare an AOT export batch from the retained whole-image source inputs. | [prepare.py](../tools/aot/prepare.py) |
+| Prepare pools and target KOperation bindings in one reusable input directory. | [prepare_image_inputs.py](../tools/aot/prepare_image_inputs.py) |
+| Resolve compiled callees absent from the producer's native BTF namespace. | [prepare_imports.py](../tools/aot/prepare_imports.py) |
+| Re-emit prepared boot inputs with a repaired upstream BPF backend. | [reemit.py](../tools/aot/reemit.py) |
+| Combine a relocatable JIT function with its native link context. | [replace.py](../tools/aot/replace.py) |
+| Configure an AOT kernel rung in its one reusable Kbuild directory. | [rung.py](../tools/aot/rung.py) |
+| Read the source section records carried through the LLVM BPF backend. | [sections.py](../tools/aot/sections.py) |
+| Resolve absent native imports from the census's already compiled bodies. | [source_imports.cpp](../tools/aot/source_imports.cpp) |
+| A generated callee absent from native Linux is supplied by its retained compiler output. Close these dependencies before native import spelling; the verifier and JIT then see the actual bodies and ordinary call ABI. | [source_imports.h](../tools/aot/source_imports.h) |
+| Recover original section metadata before the BPF admission object repacks it. | [source_sections.cpp](../tools/aot/source_sections.cpp) |
+| The shared compiler binds retained KOperation calls before instruction selection. | [test_bind_koperations.py](../tools/aot/test_bind_koperations.py) |
+| AOT packaging keeps boot bodies and their native call operands intact. | [test_census.py](../tools/aot/test_census.py) |
+| A fresh configured source set reaches the ordinary compiler without a census. | [test_compile_class.py](../tools/aot/test_compile_class.py) |
+| Reject the configuration mismatch observed in the first A1 image boot. | [test_export.py](../tools/aot/test_export.py) |
+| Upstream LTO gives each special kernel function its own original section. | [test_function_sections.py](../tools/aot/test_function_sections.py) |
+| The identity link must retain local calls, data references and init tables. | [test_link.py](../tools/aot/test_link.py) |
+| A real ELF link keeps unknown assembly storage within native boot ranges. | [test_native_sections.py](../tools/aot/test_native_sections.py) |
+| A rung uses one Kbuild directory; output tests do not require a timing clock. | [test_rung.py](../tools/aot/test_rung.py) |
+| An export placement failure must never publish a partial native fallback. | [test_section_refusals.py](../tools/aot/test_section_refusals.py) |
+| New init definitions keep their lifetime without freeing escaped helpers. | [test_sections.py](../tools/aot/test_sections.py) |
+| Trusted native varargs preserve the source call; ordinary proof still refuses. | [test_varargs.py](../tools/aot/test_varargs.py) |
+| Locate PC-relative fields with the upstream kernel x86 decoder. | [x86.py](../tools/aot/x86.py) |
+| Use the kernel's instruction decoder for native PC-relative field lengths. | [x86_length.c](../tools/aot/x86_length.c) |
+
+### tools
+
+| Job | Module |
+|---|---|
+| Compiler driver: run an area command or import componentizer as a library. | [compiler.py](../tools/compiler.py) |
+| Component loading and shared native build tools. | [rt.py](../tools/rt.py) |
+
+### tools/componentizer/abi
+
+| Job | Module |
+|---|---|
+| Describe generated ABI parameters so LLVM emits valid defined-function BTF. | [abi_debug_pass.cpp](../tools/componentizer/abi/abi_debug_pass.cpp) |
+| IPO can drop an integer result when every caller ignores it. Retain the actual C prototype; an original void prototype supplies no such evidence. | [discarded_result_abi.h](../tools/componentizer/abi/discarded_result_abi.h) |
+| Full source signatures can feed the existing sixteen-argument scalar packet boundary. This is evidence capture, before choosing its five-register ABI. | [native_constant_formals.h](../tools/componentizer/abi/native_constant_formals.h) |
+| AOT functions use the native call ABI from boot. Keep pointer results as pointers before optimization, so all uses retain their source meaning. The verifier still decides whether that ABI is verified or trusted. | [native_pointer_results.h](../tools/componentizer/abi/native_pointer_results.h) |
+| Specialize direct calls with available bodies before the native cut. The source SysV ABI puts integer/pointer varargs in six 8-byte GP slots, then 8-byte stack slots. Clang's body already decodes that va_list layout; keep those operations and materialize its two backing areas from typed formals. Floating/aggregate arguments and other… | [variadic_abi.h](../tools/componentizer/abi/variadic_abi.h) |
+
+### tools/componentizer
+
+| Job | Module |
+|---|---|
+| Shared context closure for configured source and LLVM binding discovery. | [binding_domains.cpp](../tools/componentizer/binding_domains.cpp) |
+| Analyze enclosing-record read addresses without manufacturing authority. | [btf_container_pass.cpp](../tools/componentizer/btf_container_pass.cpp) |
+| Source BTF lookup for compiler analyses. This creates no runtime binding. | [btf_image.h](../tools/componentizer/btf_image.h) |
+| Shared source BTF/debug matching. These are source type descriptions, not verifier provenance, bounds, ownership, or permission to call a function. | [btf_image_types.h](../tools/componentizer/btf_image_types.h) |
+| Recover source type descriptions from matching-image BTF. These descriptions are not verifier provenance, allocation bounds, ownership or pointer trust. | [btf_type_pass.cpp](../tools/componentizer/btf_type_pass.cpp) |
+| Keep emitted BTF callable visibility consistent with LLVM internalization. | [debug_linkage.h](../tools/componentizer/debug_linkage.h) |
+| Command dispatch only; compiler options and build recipes live in each area. | [driver.py](../tools/componentizer/driver.py) |
+| Both source preparation's symbolic assignments and the component linker's address-equality witnesses require the same physical storage agreement. | [linker_data_aliases.h](../tools/componentizer/linker_data_aliases.h) |
+| Callable inventories contain one complete symbol per line. Whitespace at the edges is transport formatting; whitespace inside a name is retained. | [native_import_names.h](../tools/componentizer/native_import_names.h) |
+| Keep one native spelling in ELF, DWARF and the BTF built from DWARF. Both native-source and AOT producers call this after whole-image LTO. | [native_linkage_metadata.h](../tools/componentizer/native_linkage_metadata.h) |
+| Read-only link analysis: copying a table must not change pointer comparisons. | [operations_tables.cpp](../tools/componentizer/operations_tables.cpp) |
+| Configured commands run in their build directory. A relative header name must not later be resolved in the linker's unrelated working directory. | [source_identity.h](../tools/componentizer/source_identity.h) |
+| Carry original C return-type metadata through the ebpfos-source-return-types LLVM pass. | [source_return_types.cpp](../tools/componentizer/source_return_types.cpp) |
+
+### tools/componentizer/btf
+
+| Job | Module |
+|---|---|
+| Clang can split an array initializer into a packed record containing its nonzero prefix and zero-filled tail. Compare the contiguous element runs, preserving each element's existing type check, including pointer slots. The caller checks the complete native array's extent first. | [array_storage_segments.h](../tools/componentizer/btf/array_storage_segments.h) |
+| Discover binding shapes, without an interface-name list or an admission gate. | [binding_points.cpp](../tools/componentizer/btf/binding_points.cpp) |
+| libbpf's mode(byte) spelling forces signed char even for an unsigned BTF enum. Preserve the actual width and signedness with a fixed underlying type. Query names through the same dumper so renamed duplicate tags stay distinct. Anonymous enum definitions retain libbpf's spelling and still face the ordinary logical-source and… | [btf_c_enums.h](../tools/componentizer/btf/btf_c_enums.h) |
+| BTF's zero array count cannot distinguish a GNU zero-element array from a C flexible array. Retain that distinction from the source debug type; offsets alone must not relax an import contract. C++ observers use zero-sized arrays because they do not construct or access any flexible payload. | [btf_c_layouts.h](../tools/componentizer/btf/btf_c_layouts.h) |
+| Use normal LLVM debug nodes so recovered prototypes reach LLVM's BTF emitter. Recursive records are cached before their members are imported. | [btf_debug_types.h](../tools/componentizer/btf/btf_debug_types.h) |
+| Emit the actual prototype's type closure through libbpf, without C parsing. | [btf_header.c](../tools/componentizer/btf/btf_header.c) |
+| Read BTF type shapes, function descriptions and type versions using libbpf. | [btf_model.cpp](../tools/componentizer/btf/btf_model.cpp) |
+| Provide btf model compiler interfaces; entry points `canonical`, `sha256`, `writeJson`. | [btf_model.h](../tools/componentizer/btf/btf_model.h) |
+| Retained SROA locations describe a scalar member inside the original C object. Project only an exact integer member; keep the full witness intact. | [btf_object_layout.h](../tools/componentizer/btf/btf_object_layout.h) |
+| Orchestrate the C++ BTF report tool; all type analysis stays in libbpf/C++. | [btf_report.py](../tools/componentizer/btf/btf_report.py) |
+| Internal helpers for the LLVM matching-image BTF analysis. | [btf_storage_types.h](../tools/componentizer/btf/btf_storage_types.h) |
+| Export BTF type versions and function descriptions as JSON. | [btf_versions.cpp](../tools/componentizer/btf/btf_versions.cpp) |
+| Provide build btf container implementation. | [build-btf-container.sh](../tools/componentizer/btf/build-btf-container.sh) |
+| Provide build btf tools implementation. | [build-btf-tools.sh](../tools/componentizer/btf/build-btf-tools.sh) |
+| Provide build btf types implementation. | [build-btf-types.sh](../tools/componentizer/btf/build-btf-types.sh) |
+| Provide build source return types implementation. | [build-source-return-types.sh](../tools/componentizer/btf/build-source-return-types.sh) |
+| Join component manifests with BTF field and ownership descriptions. | [field_ownership.cpp](../tools/componentizer/btf/field_ownership.cpp) |
+| Source debug types complete shapes which the image BTF did not retain. This is discovery only: neither type reader grants an execution contract. | [source_bindings.h](../tools/componentizer/btf/source_bindings.h) |
+| Carry the source return view before ordinary inlining erases the C cast. | [source_return_types.h](../tools/componentizer/btf/source_return_types.h) |
+| Check named enum width/sign preservation through real BTF header emission. | [test_btf_c_enums.py](../tools/componentizer/btf/test_btf_c_enums.py) |
+| Run compiled BTF/version and field-owner tools on real Clang BTF fixtures. | [test_btf_cpp.py](../tools/componentizer/btf/test_btf_cpp.py) |
+| A base containing only a void prototype distills to an empty base. | [test_btf_distill.c](../tools/componentizer/btf/test_btf_distill.c) |
+
+### tools/componentizer/changes
+
+| Job | Module |
+|---|---|
+| Source footprint only: effects belong to tools/componentizer/effects. | [function_spans.cpp](../tools/componentizer/changes/function_spans.cpp) |
+
+### tools/componentizer/component_link
+
+| Job | Module |
+|---|---|
+| Retain a source raw-spinlock region as an explicit, balanced stock RCU region too. The original lock, unlock and memory operations stay in place. No pointer state is asserted: the verifier checks the actual RCU calls, nullable loads, every field write and every later lifetime use. | [atomic_rcu_regions.h](../tools/componentizer/component_link/atomic_rcu_regions.h) |
+| Provide build elf implementation. | [build-elf.sh](../tools/componentizer/component_link/build-elf.sh) |
+| Provide build entry implementation. | [build-entry.sh](../tools/componentizer/component_link/build-entry.sh) |
+| Provide build link units implementation. | [build-link-units.sh](../tools/componentizer/component_link/build-link-units.sh) |
+| Provide build native component implementation. | [build-native-component.sh](../tools/componentizer/component_link/build-native-component.sh) |
+| Provide build native version implementation. | [build-native-version.sh](../tools/componentizer/component_link/build-native-version.sh) |
+| Provide build operations tables implementation. | [build-operations-tables.sh](../tools/componentizer/component_link/build-operations-tables.sh) |
+| Provide build implementation. | [build.sh](../tools/componentizer/component_link/build.sh) |
+| Build the C++ finite-symbol observer using the ordinary graph fixture. | [build_symbol_result_fixture.py](../tools/componentizer/component_link/build_symbol_result_fixture.py) |
+| Compose a pure scalar policy with one existing checked stateful boundary. This checks the added code's effect shape; it is not a BPF verifier or a proof of the native boundary's semantic domain or shared-state invariants. | [call_argument_policy.cpp](../tools/componentizer/component_link/call_argument_policy.cpp) |
+| Discover existing, read-only, typed Linux function-call cells from BTF/ELF. | [call_cells.cpp](../tools/componentizer/component_link/call_cells.cpp) |
+| Provide callsite contracts compiler interfaces; entry points `observesPointerValue`, `inferCallsiteContracts`. | [callsite_contracts.h](../tools/componentizer/component_link/callsite_contracts.h) |
+| A code address has no memory extent. A formal used only as an address value can use the integer register ABI. Indirect calls retain their pointer ABI. In particular, this does not turn data pointers into integers or grant the recipient any memory capability. Unsupported consumers retain their ABI. | [code_address_arguments.h](../tools/componentizer/component_link/code_address_arguments.h) |
+| Function values in data need compiled definitions just as direct calls do. Follow only constants actually used by a body, including referenced data initializers; module retention lists and debug metadata are not body uses. | [code_dependencies.h](../tools/componentizer/component_link/code_dependencies.h) |
+| Describe compiled imports with their provider's physical BPF prototype, after checking the original source ABI. An erased implementation result may be bound only when every direct caller discards the original C result. | [compiled_imports.cpp](../tools/componentizer/component_link/compiled_imports.cpp) |
+| A compiler implementation function still has global BTF linkage, so its argument contract is checked independently. Its symbol is local to the producing unit, rather than a Linux export shared by separately compiled products. The attribute's nonempty value records an applied namespace. | [compiler_functions.h](../tools/componentizer/component_link/compiler_functions.h) |
+| Identify only the scopes this compiler added around source atomic regions. The marker supplies no pointer fact or verifier permission. | [compiler_rcu_scopes.h](../tools/componentizer/component_link/compiler_rcu_scopes.h) |
+| A C export can retain an optimized source interface with constant formals removed. Require the same complete original signature AND the same mapping of every original formal to a physical argument or scalar/null constant. DW_CC_nocall describes the private implementation, not the public C export. | [constant_imports.h](../tools/componentizer/component_link/constant_imports.h) |
+| Refuse erased native text variants on a constant source body. A constant return alone is not a completion witness for mutable alternatives/jump sites. | [constant_text_variants.cpp](../tools/componentizer/component_link/constant_text_variants.cpp) |
+| Place source members in caller context while preserving independently checked reader contracts. Making an untrusted reader static erases its BTF entry contract; an address reloaded from component storage then becomes a scalar at its next dereference. The reader body still verifies independently. | [context_object.cpp](../tools/componentizer/component_link/context_object.cpp) |
+| Choosing caller-state verification or inlining must not erase a source interface obligation. Reuse the memory inliner's source proofs at every direct call. Address uses retain their independently checked contract. | [contextual_arguments.h](../tools/componentizer/component_link/contextual_arguments.h) |
+| A descriptor can address a field through a loaded per-CPU pointer rather than the whole CPU-area template. Its offset belongs to that pointee. Matching source/native storage preserves the address expression; it grants no pointer, lifetime, NULL, field-write or CPU-index fact to the verifier. | [cpu_descriptor_storage.h](../tools/componentizer/component_link/cpu_descriptor_storage.h) |
+| Coordinates belong to a particular Linux per-CPU allocation. Recover its original symbol and relative displacement, then bind that symbol once to the target image. Neither a neighboring allocation nor equal byte widths can replace the original C storage layout and pointer qualifications. | [cpu_relocations.h](../tools/componentizer/component_link/cpu_relocations.h) |
+| Bootstrap/compiler use of libbpf's standard BPF static linker. | [elf_link.cpp](../tools/componentizer/component_link/elf_link.cpp) |
+| Prepare BPF objects for libbpf's ordinary ELF linker. | [elf_prepare.cpp](../tools/componentizer/component_link/elf_prepare.cpp) |
+| Audit the native register ABI of a linked library without changing it. An erased scalar formal can receive a pointer-sized word without a cast, memory capability or executable adapter. Packet arguments remain distinct. | [entry_abi.cpp](../tools/componentizer/component_link/entry_abi.cpp) |
+| Discover component entry holders from original LLVM IR; describe their native attachment prototypes from the execution image's BTF. Read-only. | [entry_plan.cpp](../tools/componentizer/component_link/entry_plan.cpp) |
+| Discover existing native entry trace sites for the register-compatible set. | [entry_points.cpp](../tools/componentizer/component_link/entry_points.cpp) |
+| Import the actual stock exception prototype. The caller separately checks ORC availability and callback reachability before introducing this effect. | [exception_paths.h](../tools/componentizer/component_link/exception_paths.h) |
+| Export selected, internally optimized functions through the source C ABI. The default keeps the implementation's convention; --inline-entry emits one C body and updates its existing direct callers at compile time. | [export_abi.cpp](../tools/componentizer/component_link/export_abi.cpp) |
+| Relocate exact source write declarations between equal native storage layouts. This supplies field permissions, never a call ABI or pointer fact. | [field_relocate.cpp](../tools/componentizer/component_link/field_relocate.cpp) |
+| GlobalOpt splits record storage but leaves each scalar's dbg expression attached to the original record. LLVM's BTF emitter ignores that fragment and emits an oversized VAR. Describe the exact field at the new storage, keeping the original source binding separately. No memory access changes. | [global_fragment_debug.h](../tools/componentizer/component_link/global_fragment_debug.h) |
+| Resolve retained typed IR against an execution image before ELF emission. Only image-local instruction bindings and named per-CPU coordinates change. | [image_link.cpp](../tools/componentizer/component_link/image_link.cpp) |
+| Provide import abi compiler interfaces; entry points `compiledInputExtensionABI`, `completeArgumentRecord`, `completeArgumentRecords`. | [import_abi.h](../tools/componentizer/component_link/import_abi.h) |
+| Import readonly native bodies from retained IR using the target image BTF. | [import_readonly_bodies.cpp](../tools/componentizer/component_link/import_readonly_bodies.cpp) |
+| Assemble compiled components; outside code stays a typed unresolved import. | [link.cpp](../tools/componentizer/component_link/link.cpp) |
+| Source declarations and their surviving native copies, without BPF admission. | [link_units.cpp](../tools/componentizer/component_link/link_units.cpp) |
+| Program info and types come from the same resident program, even if the caller supplied another object's metadata by mistake. | [loaded_exports.cpp](../tools/componentizer/component_link/loaded_exports.cpp) |
+| Bootstrap/diagnostic description, never a runnable native route. The owning bpf_object must stay open while any of its descriptions are used. | [loaded_exports.h](../tools/componentizer/component_link/loaded_exports.h) |
+| Preserve null exclusion through constant memory offsets and joins. A BTF argument extent is a minimum requirement, not the maximum allocation size: a static helper may receive a larger caller-owned buffer. The stock verifier checks these pointer calculations and the complete callee range, including whether an offset leaves the actual… | [memory_call_contracts.h](../tools/componentizer/component_link/memory_call_contracts.h) |
+| The existing reader supplies final native owners and transitive inline copies. Attach private copies without merging their holders. Constant aggregates and global aliases retain address holders; indirect target sets remain open native boundaries. | [minimal_components.h](../tools/componentizer/component_link/minimal_components.h) |
+| Retain an entire source module, including its owned callback/data tables. This is source selection only, before the normal compiler and verifier. | [module_scope.cpp](../tools/componentizer/component_link/module_scope.cpp) |
+| BTF producers can coalesce fixed C array dimensions differently. Detect that representation difference only after the complete parameter layout has matched. This supplies no new element type, byte extent or capability. | [native_array_shapes.h](../tools/componentizer/component_link/native_array_shapes.h) |
+| Package compiler-selected resident bodies as one ordinary libbpf object. | [native_component.cpp](../tools/componentizer/component_link/native_component.cpp) |
+| A void/primitive input tagged solely untrusted has zero memory extent in ordinary global verification. Reuse scalar address words at a native entry with no compiled callers; retain all instructions and reverify every use. Typed objects and stronger argument contracts keep their original interface. | [native_entry_addresses.h](../tools/componentizer/component_link/native_entry_addresses.h) |
+| Compile against an explicitly selected native entry's existing interface. This narrows the global BPF precondition; it does not bless its callers. Source offsets and types stay intact. The ordinary verifier checks the body and every BPF caller; the native linker checks these requirements too. | [native_entry_contracts.h](../tools/componentizer/component_link/native_entry_contracts.h) |
+| Lowered memory graphs can erase concrete pointees to void or generated writer buffers. Recover only the type already shared by the saved source signature and actual native prototype. Preserve every supported argument tag and reverify normally; no instruction or writer row is added. | [native_entry_pointees.h](../tools/componentizer/component_link/native_entry_pointees.h) |
+| Read the same optional compiler table consumed by L1. Membership reserves an instruction; entry ABI, live text and verifier/context checks stay separate. | [native_entry_slots.h](../tools/componentizer/component_link/native_entry_slots.h) |
+| A copied pointer embeds no pointee offsets. Inspect its complete use graph: only full-word stores, equality, representation-preserving copies and independently checked forwarding calls qualify. The ordinary verifier still checks every destination, stored value and callee argument contract. | [native_pointer_transport.h](../tools/componentizer/component_link/native_pointer_transport.h) |
+| A bare OS entry has no BPF runner supplying an implicit RCU interval. Give a nonblocking pointer/current-task access its own interval. This adds ordinary stock kfunc calls, no pointer facts: the verifier still checks every load, derived lifetime, branch, write authority and release. Plain integer stores add no blocking call or… | [native_query_scopes.h](../tools/componentizer/component_link/native_query_scopes.h) |
+| Import real C readers, rather than reinterpret their unsized native pointer interface as bounded memory. Every imported access remains ordinary IR and is checked in its caller. There is no library-name or byte-pattern recipe. | [native_readonly_bodies.h](../tools/componentizer/component_link/native_readonly_bodies.h) |
+| A native suffix supplies no values or capabilities to a shorter compiled prefix. Keep this form within ordinary scalar/pointer C register classes. | [native_register_prefix.h](../tools/componentizer/component_link/native_register_prefix.h) |
+| Provide native scalar record abi compiler interfaces; entry points `scalarRecordTags`, `scalarRecordTypeTags`, `scalarRecordWordType`. | [native_scalar_record_abi.h](../tools/componentizer/component_link/native_scalar_record_abi.h) |
+| Check the original logical records and each existing scalar projection. Reordered fragments must not be accepted merely because widths agree. | [native_scalar_record_registers.h](../tools/componentizer/component_link/native_scalar_record_registers.h) |
+| This input is an address,not readable/writable object storage. Normal global verification retains untrusted probe-only access and zero memory extent. | [native_untrusted_address.h](../tools/componentizer/component_link/native_untrusted_address.h) |
+| Extract ordinary C entry bodies, with unchanged storage imported, not cloned. | [native_version.cpp](../tools/componentizer/component_link/native_version.cpp) |
+| Linking can first expose a compiled consumer's checked object requirement. Reuse the source/layout analysis to make it a precondition of its forwarder; every caller still has to satisfy that requirement. Pointer loads acquire no lifetime or trust, and explicit source contracts remain in force. | [object_arguments.h](../tools/componentizer/component_link/object_arguments.h) |
+| A named incomplete pointee supplies identity, never an object extent. | [opaque_address.h](../tools/componentizer/component_link/opaque_address.h) |
+| Source composition can forward an incomplete C record through real source definitions without needing its layout. Prove every use reaches only base pointer equality. A declaration, escape, access or recursive forwarding keeps the ordinary complete-record requirement; call memory attributes prove none of these properties. This grants… | [opaque_source_identity.h](../tools/componentizer/component_link/opaque_source_identity.h) |
+| LLVM's BPF backend expands 64-bit checked multiplication into a wide libcall after IR passes have run. Keep both intrinsic results explicit in ordinary scalar IR instead; neither a call ABI nor wide arithmetic is needed. | [overflow_results.h](../tools/componentizer/component_link/overflow_results.h) |
+| Parameter annotations can live only in debug intrinsics/records. Retain those same variables before inspecting or composing a callable contract. | [parameter_debug.h](../tools/componentizer/component_link/parameter_debug.h) |
+| Keep original pointer operands on distinct source paths through a terminal write region. Equal address bits do not establish interchangeable allocation provenance. Clone the actual acyclic suffix instead of substituting pointers. | [pointer_write_paths.h](../tools/componentizer/component_link/pointer_write_paths.h) |
+| Remove unused trailing scalar formals from closed, compiler-private bodies. Keep pointer formals, source interfaces, checks and body computations intact. | [private_arguments.cpp](../tools/componentizer/component_link/private_arguments.cpp) |
+| Describe physical registers and storage, without recovering C pointee contracts. Native declarations use this only when source DI is absent. | [private_subprograms.h](../tools/componentizer/component_link/private_subprograms.h) |
+| IPO can remove an unused pointer to an incomplete C record. That missing source formal grants no object access to a surviving register. Recover a unique, ordered projection from the full original signature to the retained argument transport. Every surviving source type still needs its ordinary layout, and every physical pointer keeps… | [projected_record_arguments.h](../tools/componentizer/component_link/projected_record_arguments.h) |
+| Recover an actual promoted pointer value from caller debug bindings and exact source field loads. This describes an existing SSA argument; it adds neither executable operations nor pointer authority. Unknown/escaping calls, ambiguous objects, unions and padding never supply a source description. | [promoted_pointer_debug.h](../tools/componentizer/component_link/promoted_pointer_debug.h) |
+| Whole-record representation copies need the original byte extent, not nominal field access. Recover only compiler-inferred roles and recheck the actual copy graph; ownership, qualifiers and explicit profiles stay intact. | [record_representation_readers.h](../tools/componentizer/component_link/record_representation_readers.h) |
+| A source-target aggregate register ABI need not match the BPF frontend ABI. For bound direct-call helpers ordinary LLVM inlining removes those calls while keeping the complete source body and its debug scopes. A noinline size/stack hint cannot make this source ABI callable on BPF; admission still checks the resulting body and stack… | [register_results.h](../tools/componentizer/component_link/register_results.h) |
+| Earlier retained units identify compiler-added atomic scopes on the function, but lack per-call identities. Recover an identity only from a complete, single-lock CFG and the checked native acquire/release calls. Neither the function marker nor an adjacent RCU call establishes protection. | [retained_rcu_scopes.h](../tools/componentizer/component_link/retained_rcu_scopes.h) |
+| Keep whole-image scalar facts for optimization, without requiring a BTF range extension at the compiled entry. Removing an inferred precondition makes the ordinary verifier check every scalar input. It changes neither instructions nor pointer contracts, and supplies no narrower initial state. | [scalar_entry_proofs.h](../tools/componentizer/component_link/scalar_entry_proofs.h) |
+| A complete scalar-only read graph needs ordinary memory, not a nominal typed object. Recover only inferred roles, require a source-mandatory access, and retain every operation for ordinary bounds checking. | [scalar_object_readers.h](../tools/componentizer/component_link/scalar_object_readers.h) |
+| A closed scalar-field writer needs its complete source byte extent, rather than nominal identity for unrelated pointer members. Complete NULL stores may clear unowned pointer representations without granting pointee access. Recheck every access; no retained extent substitutes for this use proof. Explicit source profiles stay intact.… | [scalar_object_writers.h](../tools/componentizer/component_link/scalar_object_writers.h) |
+| Compiler placement evidence for explicit stock scope kfuncs, not a proof. Cyclic CFGs/call graphs and unequal exit effects remain unresolved. This is compiler placement evidence, never an admission proof. | [scopes.h](../tools/componentizer/component_link/scopes.h) |
+| A fragment names one complete scalar field, not arbitrary storage bytes. Reject padding, overlapping alternatives, bitfields and annotated contracts. | [source_fragment_type.h](../tools/componentizer/component_link/source_fragment_type.h) |
+| Stock BPF rejects borrowed-pointer spills from a callee into a caller frame. Ordinary inlining places the complete constructor in the allocating frame. | [stack_borrows.h](../tools/componentizer/component_link/stack_borrows.h) |
+| Pointer targets retain nominal C identity and all qualifiers/contracts. A write to the pointer cell grants no permission to write its pointee. Stop at a named object, as the source object-layout classifier does; unrelated reachable objects need not share this layout version. | [storage_relocations.h](../tools/componentizer/component_link/storage_relocations.h) |
+| First retain parameters that unoptimized producers leave only in debug intrinsics. The verifier checks calls against the emitted BTF contracts. | [subprograms.cpp](../tools/componentizer/component_link/subprograms.cpp) |
+| LLVM private symbols may be omitted from ELF. Libbpf needs a FUNC symbol at every direct subprogram target. Internal linkage retains the symbol without making the helper an independently verified global or changing its body. | [subprograms.h](../tools/componentizer/component_link/subprograms.h) |
+| A real compiled provider can return a selector for its original argument, NULL, or fixed data address. Retain the full source prototype and decode existing SSA pointers or data symbols; integer bits gain no pointer authority. | [symbol_result_import.h](../tools/componentizer/component_link/symbol_result_import.h) |
+| Closed private caller paths to actual syscall roots. Native staged code only. | [task_routes.cpp](../tools/componentizer/component_link/task_routes.cpp) |
+| Use the same real kernel-macro fixture as source context derivation. No source lock body executes in this compiler diagnostic. | [test_atomic_rcu_regions.cpp](../tools/componentizer/component_link/test_atomic_rcu_regions.cpp) |
+| Recover callback type identity from actual named source table fields. | [test_callback_relocations.cpp](../tools/componentizer/component_link/test_callback_relocations.cpp) |
+| Exercise test compiler functions controls; entry points `write`, `main`. | [test_compiler_functions.cpp](../tools/componentizer/component_link/test_compiler_functions.cpp) |
+| Exercise test compiler rcu scopes controls; entry points `main`. | [test_compiler_rcu_scopes.cpp](../tools/componentizer/component_link/test_compiler_rcu_scopes.cpp) |
+| Native type-identity controls, including image-local wrapper names. | [test_field_relocate.cpp](../tools/componentizer/component_link/test_field_relocate.cpp) |
+| Build a source-IR fixture, then observe returned bytes/nullness without exporting address bits. Kernel function instructions remain unchanged. | [test_finite_data_result_fixture.cpp](../tools/componentizer/component_link/test_finite_data_result_fixture.cpp) |
+| One INTEGER-record ABI family and independent raw-word state oracle. | [test_integer_record_abi.c](../tools/componentizer/component_link/test_integer_record_abi.c) |
+| Exercise the actual cold closure walk, including callback and loader edges. | [test_native_entry_context.cpp](../tools/componentizer/component_link/test_native_entry_context.cpp) |
+| Exercise test native entry pointees controls; entry points `main`, `stream`. | [test_native_entry_pointees.cpp](../tools/componentizer/component_link/test_native_entry_pointees.cpp) |
+| Exercise test native entry slots controls; entry points `main`. | [test_native_entry_slots.cpp](../tools/componentizer/component_link/test_native_entry_slots.cpp) |
+| One family: fixed-count read-only comparisons through the actual image body. | [test_native_readonly_bodies.c](../tools/componentizer/component_link/test_native_readonly_bodies.c) |
+| The native oracle is linked from selected, unchanged image C bodies. | [test_native_readonly_execute.c](../tools/componentizer/component_link/test_native_readonly_execute.c) |
+| Exercise test opaque identity controls; entry points `main`. | [test_opaque_identity.cpp](../tools/componentizer/component_link/test_opaque_identity.cpp) |
+| Call original IR on declaratively initialized private objects; observe pointers as object/offset pairs. This test supplies no native lifetime or context. | [test_pointer_graph_fixture.cpp](../tools/componentizer/component_link/test_pointer_graph_fixture.cpp) |
+| Separate Linux native oracle or ordinary libbpf test-run, with every private object byte read back. Only declared graph pointer slots are normalized. | [test_pointer_graph_runner.cpp](../tools/componentizer/component_link/test_pointer_graph_runner.cpp) |
+| Exercise test pointer write paths controls; entry points `main`. | [test_pointer_write_paths.cpp](../tools/componentizer/component_link/test_pointer_write_paths.cpp) |
+| Build a source-IR fixture, then observe returned bytes/nullness without exporting address bits. Kernel function instructions remain unchanged. | [test_symbol_result_fixture.cpp](../tools/componentizer/component_link/test_symbol_result_fixture.cpp) |
+| Exercise test undefined operand controls; entry points `main`. | [test_undefined_operand.cpp](../tools/componentizer/component_link/test_undefined_operand.cpp) |
+| The original C signature and the current argument transport can have different arities after argument promotion. Retain the latter before address-word/packet rewrites, which preserve its argument positions. This describes existing values; it supplies no pointer or memory authority. | [transport_abi.h](../tools/componentizer/component_link/transport_abi.h) |
+| A writable byte-memory call cannot erase a kernel object's field checks. BPF definitions in the linked object have no dynamic interposition. Place the actual bound writer in the caller instead. This changes no pointer facts: all cloned operations still face ordinary verification. | [typed_memory_writers.h](../tools/componentizer/component_link/typed_memory_writers.h) |
+| Diagnose explicit LLVM undefined values at executable semantic sinks. | [undefined_operand.h](../tools/componentizer/component_link/undefined_operand.h) |
+| Enumerate complete source records once. Consumers retain their own naming, layout-schema and migration-policy rules over these module-owned types. | [unit_types.h](../tools/componentizer/component_link/unit_types.h) |
+| The current native list supplies registration flags, not a source noreturn attribute. Unknown flag aliases cannot establish a returning registration. | [unreachable_exits.h](../tools/componentizer/component_link/unreachable_exits.h) |
+| Provide unused argument compiler interfaces; entry points `unusedNativeArgument`. | [unused_argument.h](../tools/componentizer/component_link/unused_argument.h) |
+| LLVM's dead-argument/result elimination marks the old source prototype DW_CC_nocall. An integer-only record may then have only one live integer result register, even though the retained logical record is larger. Describe that actual register before recovering the remaining parameter fragments. No source layout is reconstructed and no… | [value_debug.h](../tools/componentizer/component_link/value_debug.h) |
+| Namespace prepared definitions and specialize explicit scalar source arguments. The publisher owns assumption validity; the original entry ABI is retained. | [version_object.cpp](../tools/componentizer/component_link/version_object.cpp) |
+
+### tools/componentizer/component_link/fixtures
+
+| Job | Module |
+|---|---|
+| Load-only controls; execution uses the separate native six-argument caller. | [load_native_argument_capture.c](../tools/componentizer/component_link/fixtures/load_native_argument_capture.c) |
+| Exercise native six calls controls; entry points `show`, `open_result`. | [native_six_calls.c](../tools/componentizer/component_link/fixtures/native_six_calls.c) |
+| Exercise projected record controls; entry points `oracle`. | [projected_record.c](../tools/componentizer/component_link/fixtures/projected_record.c) |
+
+### tools/componentizer/compose
+
+| Job | Module |
+|---|---|
+| Provide build implementation. | [build.sh](../tools/componentizer/compose/build.sh) |
+| Link compiled definitions before ordinary BPF codegen; unresolved calls stay unresolved. | [link.cpp](../tools/componentizer/compose/link.cpp) |
+
+### tools/componentizer/discovery
+
+| Job | Module |
+|---|---|
+| Provide binding domains compiler interfaces; entry points `contextKind`. | [binding_domains.h](../tools/componentizer/discovery/binding_domains.h) |
+| Static F2 measurement; no compilation, verification or binding admission claim. | [binding_domains.py](../tools/componentizer/discovery/binding_domains.py) |
+| Shared immutable table objects keep their address. Entry binding is local to that object only when no other owner or caller can reach the function. | [operations_owners.cpp](../tools/componentizer/discovery/operations_owners.cpp) |
+
+### tools/componentizer/idioms
+
+| Job | Module |
+|---|---|
+| A global scalar return loses its range at the BPF call boundary. Expose ordinary, finite arithmetic at address consumers after all ABI lowering. Keep the callee's linkage and independent entry check unchanged. | [address_scalar_calls.h](../tools/componentizer/idioms/address_scalar_calls.h) |
+| Forwarding an address to an ignored formal does not observe its value. Preparation records this requirement before extraction replaces bodies by declarations. Recheck available bodies, including forwarding chains; retain every call and reject any memory access, comparison, escape or special ABI. | [address_value_arguments.h](../tools/componentizer/idioms/address_value_arguments.h) |
+| Clang has already lowered an aggregate result to caller-owned storage. BPF uses that explicit pointer ABI. Keep the pointer and every instruction; describe the actual ABI in BTF and remove the target-specific sret marker. | [aggregate_returns.h](../tools/componentizer/idioms/aggregate_returns.h) |
+| Read-only MC dependency inventory, not an assembly lifter or code generator. | [assembly_calls.cpp](../tools/componentizer/idioms/assembly_calls.cpp) |
+| MC-discovered source dependencies. This does not bind or lower a call ABI. | [assembly_dependencies.h](../tools/componentizer/idioms/assembly_dependencies.h) |
+| The existing atomic descriptor writes this operand. This declares only its destination; it supplies no stored-value, lifetime or whole-call effect fact. | [atomic_memory_footprint.h](../tools/componentizer/idioms/atomic_memory_footprint.h) |
+| Recover an ordinary-memory atomic bitwise update from its strong-CAS expansion. There is no iteration bound: the winning old word is the RMW's old word. | [atomic_retry_updates.h](../tools/componentizer/idioms/atomic_retry_updates.h) |
+| Strong cmpxchg succeeds exactly when its returned old value equals the expected operand. Express that comparison late so BPF can branch on it directly, instead of materializing and testing an intermediate i1. The original atomic effect, ordering, volatility and metadata stay intact. Weak cmpxchg may fail spuriously even when the… | [atomic_success_branches.h](../tools/componentizer/idioms/atomic_success_branches.h) |
+| Preserve an existing call-result range. For the exact range [0,2), nonzero and the low bit are identical, including poison propagation. Express the low bit late, after InstCombine, so BPF does not materialize a second Boolean with a conditional branch. No range is inferred here. | [binary_call_results.h](../tools/componentizer/idioms/binary_call_results.h) |
+| Only a value of the same storage, with no intervening possible write. Loads from another alias can change the inserted bits, but not this value. | [bitfield_writes.h](../tools/componentizer/idioms/bitfield_writes.h) |
+| A sparse bitmap cursor advances past the least remaining set bit. | [bitmap_scan_bounds.h](../tools/componentizer/idioms/bitmap_scan_bounds.h) |
+| Source progress for a carried bitmap that clears its selected low bit. | [bitmap_word_progress.h](../tools/componentizer/idioms/bitmap_word_progress.h) |
+| Intersect ordinary value/guard ranges with LLVM's induction range. This analyzes the original loop; it adds no bound, assumption or runtime clamp. | [bounded_writer_offsets.h](../tools/componentizer/idioms/bounded_writer_offsets.h) |
+| A source identity, not a pointer authority or a lifetime promise. The builder may form size-remaining after discovery; discovery changes no IR. | [buffer_cursor_windows.h](../tools/componentizer/idioms/buffer_cursor_windows.h) |
+| An MC cursor may already be a full-width register word. Its identity with this load's address is checked below, not inferred from its type. | [buffer_mov_windows.h](../tools/componentizer/idioms/buffer_mov_windows.h) |
+| Multiple retained verifier layouts need not be one nominal object. This is only a capability query: require the same feature in every candidate, without selecting or equating their BTF identities. | [buffer_size_arguments.h](../tools/componentizer/idioms/buffer_size_arguments.h) |
+| Read the source ABI tags without the typed DINodeArray iterator: annotation tuples contain strings, not DINodes. Contradictory size/address roles refuse. | [buffer_size_contracts.h](../tools/componentizer/idioms/buffer_size_contracts.h) |
+| Resolve a scalar field through the real protected-call result transport. Cycles and overwritten/unknown aggregate fields refuse; each join arm must independently retain the same unsigned bound. | [buffer_suffix_sets.h](../tools/componentizer/idioms/buffer_suffix_sets.h) |
+| Provide build field write table implementation. | [build-field-write-table.sh](../tools/componentizer/idioms/build-field-write-table.sh) |
+| A fixed source memory intrinsic writes object representation, including padding and adjacent scalar fields. This describes only its destination span, not a stored value or an ordinary crossed-field scalar store. Every overlapped pointer must be a complete slot. The verifier checks each actual stored value, nullability, ownership and… | [bulk_write_region.h](../tools/componentizer/idioms/bulk_write_region.h) |
+| Measurement only: inspect the native IR; never change it or grant authority. | [census.cpp](../tools/componentizer/idioms/census.cpp) |
+| This exact tied-register asm emits no instruction and returns its input. Its sideeffect flag retains a dependency on the checked CFG path. Following the value preserves its original type/address/field obligations; it creates no pointer, extent, lifetime or non-NULL fact. | [checked_address_identity.h](../tools/componentizer/idioms/checked_address_identity.h) |
+| Follow the complete read-only address graph, including loaded pointers. Writes, atomics and unknown calls exclude the graph. Returned loaded addresses use the existing scalar result ABI and retain their logical source contract. Explicit numeric conversions are leaves only when their entire use graph stays numeric. Full-width… | [checked_pointer_reads.h](../tools/componentizer/idioms/checked_pointer_reads.h) |
+| Provide checked read body compiler interfaces; entry points `checkedReadBody`, `ordinaryCheckedReadCall`. | [checked_read_body.h](../tools/componentizer/idioms/checked_read_body.h) |
+| Run only on the complete source image, before native bodies are replaced. Later extraction may re-infer its smaller call graph; retain this original source fact separately until BTF emission checks every remaining BPF caller. This adds neither an LLVM nonnull promise nor trust, bounds or lifetime. | [closed_image_nonnull.h](../tools/componentizer/idioms/closed_image_nonnull.h) |
+| Included after SourceTypes: read-only code-reference sites, not a rebind pass. | [code_references.h](../tools/componentizer/idioms/code_references.h) |
+| Shared source identity policy for early scalar packing and the late post-dispatch code-address register ABI. Neither supplies memory authority. | [code_value_source.h](../tools/componentizer/idioms/code_value_source.h) |
+| Read-only object comparison for source-to-object experiment replay. libelf reads bytes; no BPF object is modified or emitted. | [compare_load_sections.cpp](../tools/componentizer/idioms/compare_load_sections.cpp) |
+| Provide constant loop counts fixture implementation. | [constant-loop-counts-fixture.c](../tools/componentizer/idioms/constant-loop-counts-fixture.c) |
+| Copying is a source property, independent of private linkage or ELF names. | [constant_copy_bytes.h](../tools/componentizer/idioms/constant_copy_bytes.h) |
+| Express compiler-proven constant loop counts with an independent scalar IV. | [constant_loop_counts.cpp](../tools/componentizer/idioms/constant_loop_counts.cpp) |
+| A second specialization must compose the first one's source-argument map. CloneFunction copies metadata unchanged even when physical arguments vanish. | [constant_pointer_arguments.h](../tools/componentizer/idioms/constant_pointer_arguments.h) |
+| Recover constant byte offsets in integral pointer round trips. | [constant_pointer_offsets.cpp](../tools/componentizer/idioms/constant_pointer_offsets.cpp) |
+| Fold the actual zero sentinel of an immutable record walk. The source reads the next row and tests it on every path to the backedge; the cursor starts at the complete allocation and advances exactly one row. Keep that same recurrence as a scalar row and a GEP, so the stock verifier sees the terminating index and the existing global… | [constant_record_tables.h](../tools/componentizer/idioms/constant_record_tables.h) |
+| Keep large immutable scalar muxes from making every constant live at once. | [constant_scalar_switches.cpp](../tools/componentizer/idioms/constant_scalar_switches.cpp) |
+| Select the actual contents of small immutable tables, retaining pointer roots. | [constant_table_loads.cpp](../tools/componentizer/idioms/constant_table_loads.cpp) |
+| LLVM's BPF cost model treats DIV as one instruction; x86 JIT expands it into register saves and hardware division even for a constant divisor. For an unsigned i32 non-add reciprocal, one ordinary i64 product and shift give the exact quotient for every input. Leave zero, powers of two, signed, wide and add-correction cases to their… | [constant_word_division.h](../tools/componentizer/idioms/constant_word_division.h) |
+| Retained BTF can also contain an older, unrelated record with this name. In a mixed image, use the argument state reached by the actual verifier entry's prototype, rather than selecting a record by name or size. Every retained entry must reach a supported state; a new but unused record is insufficient to enable declaration vocabulary… | [container_argument_contracts.h](../tools/componentizer/idioms/container_argument_contracts.h) |
+| Express a guarded distance loop's exit in its existing absolute index. | [coupled_bounds.cpp](../tools/componentizer/idioms/coupled_bounds.cpp) |
+| A closed direct-call writer returning a view of one input object can return its byte offset instead. Callers reconstruct the original pointer from that same actual argument. Compute the offset from source indices and control flow, never by subtracting pointer registers. This is a physical call ABI; logical source types, memory… | [cursor_result_offsets.h](../tools/componentizer/idioms/cursor_result_offsets.h) |
+| Nominal source types only. This never supplies pointer bounds or trust. | [debug_parameters.h](../tools/componentizer/idioms/debug_parameters.h) |
+| Whole-image source write declarations. No instruction or BTF is rewritten. | [effect_field_writes.cpp](../tools/componentizer/idioms/effect_field_writes.cpp) |
+| A direct compiled caller may retain its containing object as the verifier's pointer root. Locate the exact source subobject, not an equal-sized overlay. This describes write coordinates only; it supplies no pointer capability. | [embedded_writer_fields.h](../tools/componentizer/idioms/embedded_writer_fields.h) |
+| Provide exact loop counts fixture implementation. | [exact-loop-counts-fixture.c](../tools/componentizer/idioms/exact-loop-counts-fixture.c) |
+| Source BTF for a deliberately folded LLVM fixture; host analysis only. | [field-census-fixture.c](../tools/componentizer/idioms/field-census-fixture.c) |
+| Provide field authority implementation; entry points `source_function_matches`, `ebpfos_bind_field_authority`. | [field_authority.c](../tools/componentizer/idioms/field_authority.c) |
+| Provide field authority compiler interfaces; entry points `ebpfos_bind_field_authority`, `ebpfos_field_authority_open`, `ebpfos_field_authority_prepare`. | [field_authority.h](../tools/componentizer/idioms/field_authority.h) |
+| Provide field authority load implementation; entry points `ebpfos_field_authority_close`, `number`, `ebpfos_field_authority_open`. | [field_authority_load.c](../tools/componentizer/idioms/field_authority_load.c) |
+| Read-only source access inventory. BTF names fields; it grants no authority. | [field_census.cpp](../tools/componentizer/idioms/field_census.cpp) |
+| Provide finite effect loops fixture implementation; entry points `event`, `reset_events`, `event_count`. | [finite-effect-loops-fixture.c](../tools/componentizer/idioms/finite-effect-loops-fixture.c) |
+| Enumerate source-proven finite data addresses, or immutable pointer cells. No address is recovered from integer bits. The existing result encoder independently checks each actual data symbol and its caller transport. | [finite_data_addresses.h](../tools/componentizer/idioms/finite_data_addresses.h) |
+| Expose small, exact-trip memory effects to ordinary LLVM alias analysis. | [finite_effect_loops.h](../tools/componentizer/idioms/finite_effect_loops.h) |
+| A source guard or the index's actual bits can bound an immutable lookup. This is a local address proof, not an invariant about a mutable field. | [finite_global_loads.h](../tools/componentizer/idioms/finite_global_loads.h) |
+| Ordinary constant-argument inlining exposes a source bound which the general interface lacks. Never strengthen the general function's ABI. | [finite_loop_calls.h](../tools/componentizer/idioms/finite_loop_calls.h) |
+| A recursive call with literal arguments can select a nonrecursive part of the same source body. Clone and constant-fold that body, accepting the copy only when its available call closure has no path back to the original. Keep the public ABI and argument-producing effects. Code-size limits select optimizations, never limit source… | [finite_recursion.h](../tools/componentizer/idioms/finite_recursion.h) |
+| Bound compiler enumeration and generated decoder size, never source execution or verifier work budgets. Every generated body still undergoes admission. | [finite_result_globals.h](../tools/componentizer/idioms/finite_result_globals.h) |
+| A native boundary keeps its original pointer result. Reverse only the compiler's single argument/NULL result encoding: the old scalar is always zero, so every caller keeps exactly its existing decoder and observations. This restores an ABI; the native prototype still checks every argument and supplies the result's actual… | [finite_symbol_results.h](../tools/componentizer/idioms/finite_symbol_results.h) |
+| Return one representative allocation only when a scalar array base choice selects globals with exactly the same actual layout. No input pointer, nullable base, offset address or cyclic join can supply an allocation. | [fixed_global_array_indices.h](../tools/componentizer/idioms/fixed_global_array_indices.h) |
+| Expose fixed byte comparisons after O2 libcall recognition. The result must be observed only as zero/nonzero; no lexical ordering result is inferred. This supplies no address, bounds, ownership or nonnull fact. | [fixed_memory_equality.h](../tools/componentizer/idioms/fixed_memory_equality.h) |
+| A compiler byte profile can impose a checked entry requirement without making a source non-NULL fact. Only the producer's mandatory reader profile qualifies; explicit probe interfaces and optional profiles keep their roles. | [fixed_readonly_arguments.h](../tools/componentizer/idioms/fixed_readonly_arguments.h) |
+| A forwarding body supplies no new extent. Its independently checked entry retains exactly the buffer/count relation required at every real call. | [forwarded_buffer_arguments.h](../tools/componentizer/idioms/forwarded_buffer_arguments.h) |
+| These are addresses in the compiled invocation, not addresses of the original native image. The descriptor returns raw bits, never a memory capability. The x86 emitter requires a normal, non-reused BPF call frame. | [frame_addresses.h](../tools/componentizer/idioms/frame_addresses.h) |
+| Build metadata is evidence and a requested store obligation, never a read capability. A consumer must check initialization, every writer (including bulk/assembly effects), publication and replacement before promoting reads. Lower source numbers take precedence for the same exact field/property. | [generated_field_hints.h](../tools/componentizer/idioms/generated_field_hints.h) |
+| A source global field supplies address bits, never a pointee capability. Locate the complete cell through fixed record/array offsets. Const storage can be read; annotations, partial cells and ambiguous union views stay out. | [global_read_address_cells.h](../tools/componentizer/idioms/global_read_address_cells.h) |
+| Recover scalar identity after narrowing where the source guards prove it. | [guarded_integer_roundtrips.cpp](../tools/componentizer/idioms/guarded_integer_roundtrips.cpp) |
+| Full x86 source barriers, then verifier-visible BPF full-order exchanges. | [hardware_fences.cpp](../tools/componentizer/idioms/hardware_fences.cpp) |
+| A retained operation table can observe a callable's identity without ever invoking it. Close the table's uses before permitting the ordinary unused argument ABI: a load, publication, unknown call or indirect invocation keeps the original interface. This changes neither the table nor its address. | [identity_only_function_tables.h](../tools/componentizer/idioms/identity_only_function_tables.h) |
+| Instantiate a sequential field-value postcondition using actual storage at one direct call. This establishes neither an initialized/published phase nor pointer validity, non-nullness, ownership, concurrent stability or permission to reload the field. Opaque allocation producers deliberately stay unknown. | [image_field_construction.h](../tools/componentizer/idioms/image_field_construction.h) |
+| Only a complete linked image closes hidden, dso-local definitions. Public/interposable symbols remain open even in this mode. | [image_global_pointer_cells.h](../tools/componentizer/idioms/image_global_pointer_cells.h) |
+| Interprocedural evidence for the new values stored in fields. This is not a new verifier analysis or an LLVM optimization contract. Open writer graphs, initialization, publication and lifetime still prevent promoting any read. | [image_integer_bounds.h](../tools/componentizer/idioms/image_integer_bounds.h) |
+| This is a preserved source obligation, not an LLVM range promise. Width is part of the record: a later physical ABI change cannot reinterpret it. | [image_integer_contracts.h](../tools/componentizer/idioms/image_integer_contracts.h) |
+| Only the complete linked image may close otherwise externally linked | [image_nonnull_arguments.h](../tools/componentizer/idioms/image_nonnull_arguments.h) |
+| These are source call/address uses, not pointer contracts. A target named only by assembler cannot be inferred from its ordinary LLVM callers alone. | [image_nonnull_assembly.h](../tools/componentizer/idioms/image_nonnull_assembly.h) |
+| Emit a caller precondition, never an optimizer assumption or pointer trust. Existing address spaces and size/read-only contracts remain attached to the exact physical parameter. An older verifier cannot check the new untrusted combination, so retain its previous contract on that image. | [image_nonnull_contracts.h](../tools/componentizer/idioms/image_nonnull_contracts.h) |
+| A const source view may be read and its address observed. Strip only these outer read qualifiers for layout lookup; never change the retained source type or the qualifiers/ownership of any member or destination slot. | [incoming_address_copies.h](../tools/componentizer/idioms/incoming_address_copies.h) |
+| Describe a complete scalar cell in one source array element. A source record or array is a layout, not a pointer capability. Keep annotations, overlapping views, padding, bitfields and partial scalar cells excluded. | [indexed_global_scalar_reads.h](../tools/componentizer/idioms/indexed_global_scalar_reads.h) |
+| A private array interface can receive its one selected source record instead of the array base. Keep the index calculation at every actual call; ordinary global argument checks must still prove the selected object's bounds and permissions. No index bound, allocation, non-null fact or trust is inferred. | [indexed_object_arguments.h](../tools/componentizer/idioms/indexed_object_arguments.h) |
+| Read-only inline-scope inventory. Missing debug scopes never exclude owners. | [inline_owners.cpp](../tools/componentizer/idioms/inline_owners.cpp) |
+| Read-only evidence: surviving instructions attributed to inlined source bodies. | [inlined_bodies.cpp](../tools/componentizer/idioms/inlined_bodies.cpp) |
+| Register adapters can pass an address as an integer to an inlined source pointer parameter. Recover only the existing complete scalar output ABI. This is a required caller object, not an inferred pointer or nonnull fact: stock call checking must supply its extent, writability and nonnullness. The LLVM register signature, casts, stores… | [inlined_scalar_outputs.h](../tools/componentizer/idioms/inlined_scalar_outputs.h) |
+| Identify an existing integer field observation, not a writable-object contract. Every destination access keeps its original memory obligations. Do not classify padding, pointer representations, bitfields or overlapping alternatives as integer fields merely because the LLVM store is integer. | [integer_field_observations.h](../tools/componentizer/idioms/integer_field_observations.h) |
+| This storage belongs to the compiler's call, not a kernel object. Preserve the complete physical register aggregate and the logical source signature. Only integer payloads are supported: transporting a pointer as bytes would need the separate memory model. Indirect and exceptional calls stay intact. | [integer_result_abi.h](../tools/componentizer/idioms/integer_result_abi.h) |
+| Preserve every original source object of an acyclic address choice. The consumer must separately establish compatible layouts and close every argument's use graph. No nullable arm, loaded pointer or integer address can supply a writable object through a join. | [joined_writer_arguments.h](../tools/componentizer/idioms/joined_writer_arguments.h) |
+| Acyclic PHI/select addresses retain every alternative's source object and byte range. No NULL arm, other argument, loaded pointer or integer address can acquire a writer capability. Source branches, accesses and bounds stay unchanged; the caller and the stock verifier still prove the full extent. | [joined_writer_offsets.h](../tools/componentizer/idioms/joined_writer_offsets.h) |
+| Resolve instruction descriptors, never native Linux function imports. | [koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) |
+| Native prototypes identify existing instruction descriptors. This does not establish any source pointer provenance or stored-value contract. | [koperation_descriptors.h](../tools/componentizer/idioms/koperation_descriptors.h) |
+| Compiler fixture; not a Linux stack or RCU implementation. | [linker-storage-fixture.c](../tools/componentizer/idioms/linker-storage-fixture.c) |
+| Retain linker-script zero-filled reservations as ordinary LLVM storage. | [linker_storage.cpp](../tools/componentizer/idioms/linker_storage.cpp) |
+| NULL, poison-list sentinels and lock-state marker bits are representations, not pointer capabilities. A select/PHI may choose between literal bits, but no argument, load, global address, undef or poison may supply those bits. The predicate grants no dereference, reference or ownership transfer. Its caller must still prove complete… | [literal_pointer_storage.h](../tools/componentizer/idioms/literal_pointer_storage.h) |
+| A loaded integer field is already scalar, even when another use computes a lookup key or observes its tags. Close the decoded pointer's uses separately. Its origins must remain complete unannotated source words; this proves bits, not a pointee, allocation, reference, alignment or writable capability. | [loaded_word_reads.h](../tools/componentizer/idioms/loaded_word_reads.h) |
+| Test-only BTF variants: duplicate a tag or change its declared field offset. | [local-layout-btf-control.c](../tools/componentizer/idioms/local-layout-btf-control.c) |
+| Provide local layout fixture implementation; entry points `consume`, `local_alpha`, `local_beta`. | [local-layout-fixture.c](../tools/componentizer/idioms/local-layout-fixture.c) |
+| Read-only nominal local-layout inventory; no pointer or admission authority. | [local_layouts.cpp](../tools/componentizer/idioms/local_layouts.cpp) |
+| Clear an exact suffix of a fixed local object with one absolute byte index. The ordinary expansion uses base+start+iteration and length=end-start; proving each scalar independently loses that correlation. Keep every byte of the source window, including zero-length suffixes, and compare the actual object index with its original end… | [local_suffix_sets.h](../tools/componentizer/idioms/local_suffix_sets.h) |
+| Destination authority for the decoded locked AND/OR/XOR, not a stored-value fact. The proof computes and checks the actual updated value itself. | [locked_bits_footprint.h](../tools/componentizer/idioms/locked_bits_footprint.h) |
+| Keep unsupported memory transfers as visible loops, without a native libcall. | [memory_loops.cpp](../tools/componentizer/idioms/memory_loops.cpp) |
+| Constructors can link several caller-owned records without reading through any saved link. Prove their complete address-use graph together: recursive calls to the single-argument writer proof would justify each side by the other. Each record keeps its own source layout and required byte extent. Saving an address does not transfer… | [mutable_address_copies.h](../tools/componentizer/idioms/mutable_address_copies.h) |
+| BPF has no byte/halfword atomic opcode. An unused old value permits the existing exact-width LOCK AND/OR/XOR instruction. Do not widen the access, emulate a retry, or replace an observed old value with a second load. | [narrow_atomic_bits.h](../tools/componentizer/idioms/narrow_atomic_bits.h) |
+| Recover a low-byte binary search without guessing from a function name. | [narrow_bit_search.h](../tools/componentizer/idioms/narrow_bit_search.h) |
+| An opaque source declaration carries no fields. An inlined C parameter can retain the complete source definition used by this body. Recover that description only, with no instruction, pointer or argument-contract change. | [native_inlined_object_view.h](../tools/componentizer/idioms/native_inlined_object_view.h) |
+| Complete, body-derived fixed accesses. The consumer must still check every actual address against its source storage domains. This is no call contract or LLVM optimization attribute and supplies no memory permission. | [native_memory_effects.h](../tools/componentizer/idioms/native_memory_effects.h) |
+| Declare the destination layout of an actual typed native return. This is field permission only: the verifier must still establish the returned register's type, nullability, writeability and lifetime and check each value. | [native_returned_storage.h](../tools/componentizer/idioms/native_returned_storage.h) |
+| Layout compatibility is an obligation of the offsets actually embedded in this body. A changed, unused embedded child need not forbid an unchanged field. Match field identity, offset, width and complete leaf layout; neither total size nor a nominal record name alone proves an access compatible. Only an entry ABI audit can compare… | [native_used_fields.h](../tools/componentizer/idioms/native_used_fields.h) |
+| The native kernel ABI has no floating-point argument registers. Keep that source property when retargeting so the BPF backend can build its SysV register-save and overflow areas without guessing BPF's va_list layout. | [native_va_lists.h](../tools/componentizer/idioms/native_va_lists.h) |
+| BPF optimization preserves integer comparisons with this intrinsic. Its predicate result carries no address authority, like an ICmpInst. | [numeric_address_uses.h](../tools/componentizer/idioms/numeric_address_uses.h) |
+| The compiled global ABI returns integral pointer representations as scalar words and retains the logical source prototype for linking. A returned load therefore observes address bits; it supplies no reference or memory authority. Keep annotated or unidentified result contracts outside this analysis. The function-only protocol-loop tag… | [numeric_pointer_reads.h](../tools/componentizer/idioms/numeric_pointer_reads.h) |
+| A mutable union may expose the same integer through a const read alias. That alias contributes no write authority. Only a separate mutable scalar alternative can authorize the access below; annotations, pointer aliases, nested const records and a const union object keep their original exclusions. | [numeric_union_storage.h](../tools/componentizer/idioms/numeric_union_storage.h) |
+| Source proof attributes are retained independently of LLVM's optimization promises. Their emitted contracts still check every remaining BPF caller. | [object_writes.h](../tools/componentizer/idioms/object_writes.h) |
+| Recover the physical storage view of a source void * parameter from a whole local debug binding. The existing complete writer proof must independently accept that view. This changes descriptions, not executable pointer values; the logical C signature remains available to callers and ABI comparisons. | [opaque_record_arguments.h](../tools/componentizer/idioms/opaque_record_arguments.h) |
+| Both arms describe the same complete source object. The shared field proof checks every access; a scalar field cannot authorize other fields or confer a pointee/reference capability through this choice. | [optional_record_writers.h](../tools/componentizer/idioms/optional_record_writers.h) |
+| BPF's selector can sink one half of a pointer swap past a call, retaining its condition and both inputs instead of just the two resolved pointers. Resolve the swap once. No load, call, barrier or failure path is moved. | [parallel_pointer_selects.h](../tools/componentizer/idioms/parallel_pointer_selects.h) |
+| Analysis-only partition of LLVM structure inventory with measured call edges. | [partition.cpp](../tools/componentizer/idioms/partition.cpp) |
+| Loaded/formal pointers keep their actual verifier type. Peel constant field displacements into the payload. At a variable GEP, retain the complete source pointer expression as the operand: ordinary verifier pointer arithmetic and this_cpu_ptr must still establish a valid template root. Binding an operation does not prove that… | [percpu_address.h](../tools/componentizer/idioms/percpu_address.h) |
+| A metadata view of the existing section, not an allocation or a stronger pointer contract. The stock helper checks the actual template capability. | [percpu_area_types.h](../tools/componentizer/idioms/percpu_area_types.h) |
+| arch_raw_cpu_ptr in the pinned x86 header adds a GS read of this_cpu_off to a template address. This operand is an instance selector, not an integer that can authorize arbitrary address arithmetic. The compiler recognizes the exact MOV to follow the original template-address selection; recognition grants no memory capability and does… | [percpu_current_offset.h](../tools/componentizer/idioms/percpu_current_offset.h) |
+| The area operand is the actual destination capability. Keep its original source variable separately for callback-effect discovery; it supplies no selected-pointer, field-write or stored-value authority. | [percpu_effects.h](../tools/componentizer/idioms/percpu_effects.h) |
+| Recognize Linux's source CPU-instance expression without changing it. Its consumers must independently bind the offset array and template to matching native storage. This shape supplies no pointer or index proof. | [percpu_instance_expression.h](../tools/componentizer/idioms/percpu_instance_expression.h) |
+| A bitwise memory update is one unlocked instruction. A load/store pair permits a local interrupt between the accesses; LOCK adds remote ordering. Neither is the source operation. Locked XOR descriptors return SF from that same instruction; other flag outputs require their own descriptor contract. | [percpu_local_bits.h](../tools/componentizer/idioms/percpu_local_bits.h) |
+| Provide percpu local bits data compiler interfaces; entry points `emitLocalBitsData`. | [percpu_local_bits_data.h](../tools/componentizer/idioms/percpu_local_bits_data.h) |
+| Source GS updates are locally indivisible, but are not LOCK operations. Select storage exactly as for a GS read; a matching L1 descriptor performs the one unlocked memory instruction. An image without it stays unresolved. | [percpu_local_effects.h](../tools/componentizer/idioms/percpu_local_effects.h) |
+| The immediate pointee must name a CPU template. A deeper pointer's tag cannot qualify this pointer. This describes a checked type obligation; it grants no non-NULL, bounds, instance or lifetime fact for the value. | [percpu_pointer_type.h](../tools/componentizer/idioms/percpu_pointer_type.h) |
+| The per-CPU producer selects the instance of this original BTF symbol with the stock immediate this_cpu_ptr helper. It is not a source callback call. Preserve the symbol, never infer an object from a scalar helper result. Native layout, bounds and callback overlays remain the consumer's job; the verifier still checks the actual helper… | [percpu_selection.h](../tools/componentizer/idioms/percpu_selection.h) |
+| Per-unit matching-image bindings select original BTF symbols. Remote indices/dynamic allocations retain their original expressions until their source bounds and lifetimes can be carried by a typed producer. | [percpu_sources.h](../tools/componentizer/idioms/percpu_sources.h) |
+| The original template is argument zero; the selected field is encoded in the descriptor payload. This recovers source writes for the loading table, never selected-pointer provenance or a nullability/lifetime assumption. | [percpu_store_footprint.h](../tools/componentizer/idioms/percpu_store_footprint.h) |
+| The existing producer supplies its own checked pointer capability. Its return is independent of a source template initializer. This metadata is consumed only by cpuPointerRead: it grants no storage binding or writes. | [percpu_symbol_types.h](../tools/componentizer/idioms/percpu_symbol_types.h) |
+| Full-width integral address observations remain bits across a pointer select or constant tag mask. Only unannotated incoming representations and literals qualify; no loaded/global address, ownership or pointee is inferred. | [pointer_exchange_values.h](../tools/componentizer/idioms/pointer_exchange_values.h) |
+| A sequential normal-return value is only one construction obligation. It supplies no concurrent stability, publication, pointee or read contract. With returnedObject, only direct returns of that exact source root or root/NULL PHI edges are summarized. The root itself may still be nullable. | [pointer_field_postconditions.h](../tools/componentizer/idioms/pointer_field_postconditions.h) |
+| Reuse a dominating pointer when scalar evolution proves an exact identity. | [pointer_identities.cpp](../tools/componentizer/idioms/pointer_identities.cpp) |
+| Express coupled pointer/count recurrences using the existing pointer origin. | [pointer_induction.cpp](../tools/componentizer/idioms/pointer_induction.cpp) |
+| Preserve aligned pointer encodings and recover their scalar tag bits. | [pointer_low_bits.cpp](../tools/componentizer/idioms/pointer_low_bits.cpp) |
+| Read-only address-observation census. No migration or admission rule. | [pointer_observations.cpp](../tools/componentizer/idioms/pointer_observations.cpp) |
+| Reuse an index's ordinary integer extension in its source range check. Otherwise instruction selection can guard one masked 32-bit copy and index with a separately masked 64-bit copy, losing the checked register's range. | [pointer_predicates.h](../tools/componentizer/idioms/pointer_predicates.h) |
+| Local iterator records also save loaded address bits. Require an exact, fixed stack allocation and agreeing complete source declarations of its mutable, unowned pointer slot. This establishes storage only: a saved value supplies no pointee authority, and subsequent accesses keep their ordinary read-graph and stock-verifier obligations. | [pointer_representation_stores.h](../tools/componentizer/idioms/pointer_representation_stores.h) |
+| Provide pointer ssa origin compiler interfaces; entry points `sameOrigin`. | [pointer_ssa_origin.h](../tools/componentizer/idioms/pointer_ssa_origin.h) |
+| Preserve an equality already established by every direct private caller. | [private_argument_equalities.h](../tools/componentizer/idioms/private_argument_equalities.h) |
+| Preserve a proven private encoded word's pointer base as compiler state. | [private_encoded_slots.h](../tools/componentizer/idioms/private_encoded_slots.h) |
+| Recover constant slot facts before every call to a closed leaf. | [private_global_facts.cpp](../tools/componentizer/idioms/private_global_facts.cpp) |
+| A full pointer spill into a private argument frame is not publication into a kernel object. Follow the frame's addresses, including frames stored in other local frames, and require that only checked native calls consume them. IR reloads keep the ordinary use proof: this walk supplies no facts about a reloaded pointer. The emitted… | [private_pointer_spills.h](../tools/componentizer/idioms/private_pointer_spills.h) |
+| Carry LLVM-proven scalar bounds across private reloads and minimum distances. | [private_scalar_ranges.cpp](../tools/componentizer/idioms/private_scalar_ranges.cpp) |
+| Host semantic/exclusion controls, not kernel algorithms or admission proof. | [private_scalar_ranges_fixture.c](../tools/componentizer/idioms/private_scalar_ranges_fixture.c) |
+| Provide private scalar ranges support implementation; entry points `unknown_writer`, `expose_reader`. | [private_scalar_ranges_support.c](../tools/componentizer/idioms/private_scalar_ranges_support.c) |
+| Transfer proven low bits through private read-only calls, not pointer trust. | [private_tag_facts.h](../tools/componentizer/idioms/private_tag_facts.h) |
+| Shared source read-only argument proof. Describe it before outlining hides the original uses; the resulting untrusted interface grants no write, trust, bounds or lifetime permission. | [readonly_argument_contracts.h](../tools/componentizer/idioms/readonly_argument_contracts.h) |
+| A read of the incoming object does not require writable byte memory. Keep its exact source record so the ordinary BTF verifier, including pointer fields and their lifetimes, checks every access. Nothing grants trusted provenance, nonnull, an object extent, or permission to write a loaded field. | [readonly_record_arguments.h](../tools/componentizer/idioms/readonly_record_arguments.h) |
+| Detection alone is not a read contract: consumers also prove the complete address-use graph contains only scalar reads. A source member pointer can reach an enclosing record through container_of; its native BTF member extent cannot describe that view. This detects an incompatible extent, without inferring trust or an enclosing allocation. | [readonly_record_views.h](../tools/componentizer/idioms/readonly_record_views.h) |
+| These source types can describe a read graph, but supply no address trust or object extent. Preserve explicit annotations, including inner pointers. | [readonly_source_types.h](../tools/componentizer/idioms/readonly_source_types.h) |
+| Pass plugins can come from different snapshots in one LLVM process. Keep these source-role proofs local so an older weak definition cannot replace their layout recovery or the closed copy checks. | [record_representation_transfers.h](../tools/componentizer/idioms/record_representation_transfers.h) |
+| A void callback can retain a complete zero-offset C record view in its source variables. Recover only one consistent view whose entire writer graph closes under the existing scalar, NULL-slot and same-object proofs. This describes a checked byte extent; it supplies no allocation, pointer trust, stored-value authority or optimizer… | [recovered_record_writers.h](../tools/componentizer/idioms/recovered_record_writers.h) |
+| Decoding and lowering can expose a mandatory source access after an inferred optional object contract was first emitted. Strengthen only that compiler-owned contract. The existing global call checker must establish the actual non-NULL object; this grants no pointer or lifetime fact. | [required_object_arguments.h](../tools/componentizer/idioms/required_object_arguments.h) |
+| Outlined numeric writers keep the exact incoming byte-array requirement. This is a call precondition, not an effect or allocation proof. Accept the descriptor only with its matching physical prototype; every actual body and call remain independently verified, including callback bodies. | [required_writer_declarations.h](../tools/componentizer/idioms/required_writer_declarations.h) |
+| Widen source-proved nonnegative rounded tail indices before decrementing. | [rounded_indices.cpp](../tools/componentizer/idioms/rounded_indices.cpp) |
+| Integral GEP addresses are base + byte offset modulo the pointer width. Cancel an identical SSA base, including acyclic PHI/select offsets. This supplies no object bounds or pointer authority; all memory uses stay intact. | [same_object_pointer_differences.h](../tools/componentizer/idioms/same_object_pointer_differences.h) |
+| An integer result can carry explicit address bits. Keep its actual users separate from ordinary integer data produced by loads and arithmetic. | [scalar_data_results.h](../tools/componentizer/idioms/scalar_data_results.h) |
+| Proved progress for unsigned pairs and pure contracted mask scans. | [scalar_pair_progress.h](../tools/componentizer/idioms/scalar_pair_progress.h) |
+| Outline pure scalar calculations without losing facts needed by addresses. | [scalar_shift_counts.h](../tools/componentizer/idioms/scalar_shift_counts.h) |
+| Clang can carry a complete small integer record (e.g. pgprot_t) in one SSA integer. Transport those existing bits, retaining its source fields in the packet. Pointer and floating payloads need other ABIs. | [scalar_source_bits.h](../tools/componentizer/idioms/scalar_source_bits.h) |
+| Valid ABI-alignment tags describe layout, not memory authority. Keep all other annotations and const qualifications in the source storage proof. Source layouts provide byte extents, not native BTF identity. Retain const and annotated views as separate contracts; neither can grant mutable bytes. | [scalar_source_storage.h](../tools/componentizer/idioms/scalar_source_storage.h) |
+| Code generation can split a scalar store or join stores within one scalar field. Describe those widths only inside this function's existing source write coverage. Never cross an ordinary BTF field boundary, padding, a pointer slot or an unsupported union/bitfield. This grants no additional written byte, stored-value fact, field read… | [scalar_store_authority_widths.h](../tools/componentizer/idioms/scalar_store_authority_widths.h) |
+| Only arrays of scalar values have no intervening pointer, member padding or alternate representation. This is a destination-span check, not a stored value or all-writer fact. Do not infer it from a record's total byte size. | [scalar_write_region.h](../tools/componentizer/idioms/scalar_write_region.h) |
+| Keep a nonzero guard on the same scalar quotient used by its guarded loop. | [scaled_nonzero_guards.cpp](../tools/componentizer/idioms/scaled_nonzero_guards.cpp) |
+| Register the ebpfos-share-scalar-calls LLVM pass implemented in the matching header. | [shared_scalar_calls.cpp](../tools/componentizer/idioms/shared_scalar_calls.cpp) |
+| Provide shared scalar calls compiler interfaces; entry points `pure`, `equivalent`, `shareScalarCalls`. | [shared_scalar_calls.h](../tools/componentizer/idioms/shared_scalar_calls.h) |
+| An outlined worker can reload an object from an erased capture frame. Its original aggregate GEP still describes the source write, even though the capture supplies no type, lifetime or writable-pointer proof. Recover only write coordinates; every actual register and stored value remains checked. | [source_access_storage.h](../tools/componentizer/idioms/source_access_storage.h) |
+| A source declaration can name a storage layout without providing an ABI or an address capability. Share the exact record match for formals and returns. | [source_argument_storage.h](../tools/componentizer/idioms/source_argument_storage.h) |
+| A locked identity update of the native stack's red zone assigns no new source value. An unlocked read/modify/write can overwrite a concurrent change. Arbitrary addresses remain unknown: MMIO write effects can differ from their representation bits. No ordering, fault or lifetime fact follows. | [source_assembly_value_effects.h](../tools/componentizer/idioms/source_assembly_value_effects.h) |
+| Provide source call field writes compiler interfaces; entry points `sourceNonzeroBeforeCall`, `sourcePrivateObjectBeforeCall`, `sourceCallMayWriteFieldMapped`. | [source_call_field_writes.h](../tools/componentizer/idioms/source_call_field_writes.h) |
+| Extraction removes other functions' address users. Retain that source fact before choosing a private argument representation in an isolated unit. This is an ABI restriction, never a target set or a memory/entry permission. | [source_callable_abi.h](../tools/componentizer/idioms/source_callable_abi.h) |
+| Bound descriptors can expose a synthetic loader type. A retained source witness, including an explicitly empty one, remains the source. | [source_initializer_witnesses.h](../tools/componentizer/idioms/source_initializer_witnesses.h) |
+| Product of per-byte upper bounds. A bytewise writer can mix bytes from different whole values; their largest integer alone need not bound that intermediate state. Exact constants retain their individual byte bounds. | [source_integer_bounds.h](../tools/componentizer/idioms/source_integer_bounds.h) |
+| An empty operand binding may move values into its indirect output operand, even though it has no machine instructions. Only private scalar operands can make that operation irrelevant to observable loop progress. | [source_loop_progress.h](../tools/componentizer/idioms/source_loop_progress.h) |
+| A writer graph uses source bodies and intrinsic semantics, never ordinary call-site or declaration memory attributes. An opaque call may still hide a writer, even when optimization has described it as memory(none/read). | [source_memory_effects.h](../tools/componentizer/idioms/source_memory_effects.h) |
+| A source CFG can enumerate normal returns only for the retained definition. Inline assembly must preserve that CFG, including the stack pointer. A last store cannot repair a hidden return/jump before it. This is a control proof, conservative about memory effects: an unbounded assembly store could also change a return slot, even… | [source_normal_returns.h](../tools/componentizer/idioms/source_normal_returns.h) |
+| A complete empty C struct occupies no bytes. Its member is layout only: flexible arrays, incomplete layouts, const and ownership tags are not empty storage, even when the retained member size is zero. | [source_pointer_storage.h](../tools/componentizer/idioms/source_pointer_storage.h) |
+| Recover the original pointer operands of an unchanged stored integer word. This establishes representation only: each operand still needs its own source origin, NULL, pointee, lifetime and publication checks. No IR changes. In particular, integer arithmetic, reloads and freeze cannot manufacture pointer evidence. A frozen poison word… | [source_pointer_words.h](../tools/componentizer/idioms/source_pointer_words.h) |
+| Source clamps constrain the value of this write. Keep this separate from image-wide argument inference: a writer observation adds no call contract. | [source_stored_integer_bounds.h](../tools/componentizer/idioms/source_stored_integer_bounds.h) |
+| Equal physical records can share an LLVM name after LTO. A real source cast can produce the same mismatch. Neither case supplies nominal type identity from the GEP spelling alone; preserve independent argument/global evidence. | [source_write_identity.h](../tools/componentizer/idioms/source_write_identity.h) |
+| Expose fixed local record alternatives to ordinary scalar replacement. Keep each memory operation at its source point and execute exactly one arm. | [stack_record_choices.cpp](../tools/componentizer/idioms/stack_record_choices.cpp) |
+| Produced only after matching the complete retained helper body. This is a scalar data read, not an indirect source callback or callback-storage read. | [stock_helper_reads.h](../tools/componentizer/idioms/stock_helper_reads.h) |
+| Enclose offsets as constant + multiples of a stride. This is a property of the original GEP coefficients and every PHI/select arm, not an alignment or lifetime promise. Keep all source indices, branches and memory operations. | [strided_writer_offsets.h](../tools/componentizer/idioms/strided_writer_offsets.h) |
+| Read-only configured-image structure census, not a partition/code generator. | [structure.cpp](../tools/componentizer/idioms/structure.cpp) |
+| Replace pure unsigned repeated subtraction with its quotient/remainder. | [subtraction_loops.h](../tools/componentizer/idioms/subtraction_loops.h) |
+| Host checks for census measurements and its read-only property; no KVM claims. | [test_census.py](../tools/componentizer/idioms/test_census.py) |
+| A new source NULL caller must invalidate the original-image inference. | [test_closed_image_nonnull.cpp](../tools/componentizer/idioms/test_closed_image_nonnull.cpp) |
+| Exercise test container vocabulary controls; entry points `main`. | [test_container_vocabulary.cpp](../tools/componentizer/idioms/test_container_vocabulary.cpp) |
+| Host checks for ownership binding, not verifier admission. | [test_field_authority.c](../tools/componentizer/idioms/test_field_authority.c) |
+| Exercise test field authority load controls; entry points `table`, `main`. | [test_field_authority_load.c](../tools/componentizer/idioms/test_field_authority_load.c) |
+| Expose the production preparation rule directly to its compiler controls. | [test_finite_recursion_pass.cpp](../tools/componentizer/idioms/test_finite_recursion_pass.cpp) |
+| Diagnostic execution of the restored C body uses ordinary inlining; no control body is registered as a native kfunc. | [test_finite_symbol_results.cpp](../tools/componentizer/idioms/test_finite_symbol_results.cpp) |
+| Exercise test forwarded cursor reads controls; entry points `main`. | [test_forwarded_cursor_reads.cpp](../tools/componentizer/idioms/test_forwarded_cursor_reads.cpp) |
+| Exercise test frame addresses controls; entry points `main`. | [test_frame_addresses.cpp](../tools/componentizer/idioms/test_frame_addresses.cpp) |
+| Exercise test generated field hints controls; entry points `main`, `file`. | [test_generated_field_hints.cpp](../tools/componentizer/idioms/test_generated_field_hints.cpp) |
+| Exercise test header loop exits controls; entry points `write`, `main`. | [test_header_loop_exits.cpp](../tools/componentizer/idioms/test_header_loop_exits.cpp) |
+| Exercise test image field construction controls; entry points `main`. | [test_image_field_construction.cpp](../tools/componentizer/idioms/test_image_field_construction.cpp) |
+| Exercise test image global pointer cells controls; entry points `main`. | [test_image_global_pointer_cells.cpp](../tools/componentizer/idioms/test_image_global_pointer_cells.cpp) |
+| Exercise test image integer bounds controls; entry points `main`. | [test_image_integer_bounds.cpp](../tools/componentizer/idioms/test_image_integer_bounds.cpp) |
+| Exercise test image integer contracts controls; entry points `main`. | [test_image_integer_contracts.cpp](../tools/componentizer/idioms/test_image_integer_contracts.cpp) |
+| Generated integer contracts retain all-caller proof and source widths. | [test_image_integer_contracts.py](../tools/componentizer/idioms/test_image_integer_contracts.py) |
+| Exercise test image nonnull arguments controls; entry points `test`, `coalescedScalarStorage`, `flexiblePrefixRequirements`. | [test_image_nonnull_arguments.cpp](../tools/componentizer/idioms/test_image_nonnull_arguments.cpp) |
+| Exercise test image nonnull assembly controls; entry points `test`, `main`. | [test_image_nonnull_assembly.cpp](../tools/componentizer/idioms/test_image_nonnull_assembly.cpp) |
+| Exercise test image nonnull contracts controls; entry points `control`, `emittedContractIsNotSource`, `callbackRequirement`. | [test_image_nonnull_contracts.cpp](../tools/componentizer/idioms/test_image_nonnull_contracts.cpp) |
+| Preparation keeps the read graph when extraction removes its body. | [test_incoming_address_copies.cpp](../tools/componentizer/idioms/test_incoming_address_copies.cpp) |
+| Original source-address fixtures through the shared production headers. | [test_incoming_address_copies.py](../tools/componentizer/idioms/test_incoming_address_copies.py) |
+| Exercise test indexed object arguments controls; entry points `check`, `main`. | [test_indexed_object_arguments.cpp](../tools/componentizer/idioms/test_indexed_object_arguments.cpp) |
+| Exercise test joined writer offsets controls; entry points `main`. | [test_joined_writer_offsets.cpp](../tools/componentizer/idioms/test_joined_writer_offsets.cpp) |
+| Exercise test loaded address offsets controls; entry points `main`. | [test_loaded_address_offsets.cpp](../tools/componentizer/idioms/test_loaded_address_offsets.cpp) |
+| Resolve the recursive pointer to the complete native record. | [test_loaded_induction_fields.cpp](../tools/componentizer/idioms/test_loaded_induction_fields.cpp) |
+| Exercise test local pointer storage controls; entry points `main`. | [test_local_pointer_storage.cpp](../tools/componentizer/idioms/test_local_pointer_storage.cpp) |
+| Exercise test local write footprints controls; entry points `main`. | [test_local_write_footprints.cpp](../tools/componentizer/idioms/test_local_write_footprints.cpp) |
+| Exercise test mutable address copies controls; entry points `main`. | [test_mutable_address_copies.cpp](../tools/componentizer/idioms/test_mutable_address_copies.cpp) |
+| Exercise test narrow atomic bits controls; entry points `main`. | [test_narrow_atomic_bits.cpp](../tools/componentizer/idioms/test_narrow_atomic_bits.cpp) |
+| Exercise test native scalar family controls; entry points `main`. | [test_native_scalar_family.c](../tools/componentizer/idioms/test_native_scalar_family.c) |
+| Exercise test object writes controls; entry points `main`, `file`. | [test_object_writes.cpp](../tools/componentizer/idioms/test_object_writes.cpp) |
+| Real canonical scheduler bodies linked with the test caller, supplied by argv. | [test_percpu_arguments.cpp](../tools/componentizer/idioms/test_percpu_arguments.cpp) |
+| Exercise test percpu current offset controls; entry points `main`. | [test_percpu_current_offset.cpp](../tools/componentizer/idioms/test_percpu_current_offset.cpp) |
+| Storage identity, bounds and excluded semantics, using LLVM objects and MC. | [test_percpu_effects.cpp](../tools/componentizer/idioms/test_percpu_effects.cpp) |
+| Exercise test percpu local bits controls; entry points `main`. | [test_percpu_local_bits.cpp](../tools/componentizer/idioms/test_percpu_local_bits.cpp) |
+| Exercise test percpu local effects controls; entry points `main`. | [test_percpu_local_effects.cpp](../tools/componentizer/idioms/test_percpu_local_effects.cpp) |
+| Each control starts with the complete source use graph. | [test_percpu_selection.cpp](../tools/componentizer/idioms/test_percpu_selection.cpp) |
+| Exercise test private encoded slots controls; entry points `decode`, `main`. | [test_private_encoded_slots.c](../tools/componentizer/idioms/test_private_encoded_slots.c) |
+| Exercise test private encoded slots controls; entry points `require`, `main`. | [test_private_encoded_slots.cpp](../tools/componentizer/idioms/test_private_encoded_slots.cpp) |
+| Exercise test private pointer spills controls; entry points `main`. | [test_private_pointer_spills.cpp](../tools/componentizer/idioms/test_private_pointer_spills.cpp) |
+| Exercise test readonly argument contracts controls; entry points `check`, `main`. | [test_readonly_argument_contracts.cpp](../tools/componentizer/idioms/test_readonly_argument_contracts.cpp) |
+| Exercise test recovered record writers controls; entry points `check`, `main`. | [test_recovered_record_writers.cpp](../tools/componentizer/idioms/test_recovered_record_writers.cpp) |
+| Exercise test required object arguments controls; entry points `control`, `main`. | [test_required_object_arguments.cpp](../tools/componentizer/idioms/test_required_object_arguments.cpp) |
+| Exercise test returned field postconditions controls; entry points `main`. | [test_returned_field_postconditions.cpp](../tools/componentizer/idioms/test_returned_field_postconditions.cpp) |
+| Exercise test saved read cursors controls; entry points `main`. | [test_saved_read_cursors.cpp](../tools/componentizer/idioms/test_saved_read_cursors.cpp) |
+| Physical integer transport must keep its logical pointer result contract. | [test_scalar_data_results.cpp](../tools/componentizer/idioms/test_scalar_data_results.cpp) |
+| Exercise test scalar store authority widths controls; entry points `main`. | [test_scalar_store_authority_widths.cpp](../tools/componentizer/idioms/test_scalar_store_authority_widths.cpp) |
+| Exercise test scalar write region controls; entry points `main`. | [test_scalar_write_region.cpp](../tools/componentizer/idioms/test_scalar_write_region.cpp) |
+| The real KVM regression exercises writer emission; these controls isolate the source-array evidence from width, pointer and interior-address guesses. | [test_source_array_storage.cpp](../tools/componentizer/idioms/test_source_array_storage.cpp) |
+| Contradictory optimizer memory attributes cannot change machine effects. | [test_source_assembly_value_effects.cpp](../tools/componentizer/idioms/test_source_assembly_value_effects.cpp) |
+| Exercise test source call field writes controls; entry points `query`, `main`. | [test_source_call_field_writes.cpp](../tools/componentizer/idioms/test_source_call_field_writes.cpp) |
+| Test-only exposure of the preparation analysis for retained module fixtures. | [test_source_callable_abi_pass.cpp](../tools/componentizer/idioms/test_source_callable_abi_pass.cpp) |
+| Exercise test source field cell forwarding controls; entry points `query`, `main`. | [test_source_field_cell_forwarding.cpp](../tools/componentizer/idioms/test_source_field_cell_forwarding.cpp) |
+| Exercise test source initializer witnesses controls; entry points `main`. | [test_source_initializer_witnesses.cpp](../tools/componentizer/idioms/test_source_initializer_witnesses.cpp) |
+| Exercise test source integer bounds controls; entry points `main`. | [test_source_integer_bounds.cpp](../tools/componentizer/idioms/test_source_integer_bounds.cpp) |
+| Exercise test source memory effects controls; entry points `main`. | [test_source_memory_effects.cpp](../tools/componentizer/idioms/test_source_memory_effects.cpp) |
+| Exercise test source pointer words controls; entry points `main`. | [test_source_pointer_words.cpp](../tools/componentizer/idioms/test_source_pointer_words.cpp) |
+| Paired writer evidence for exact pointer words; no execution/read claim. | [test_source_pointer_words.py](../tools/componentizer/idioms/test_source_pointer_words.py) |
+| Exercise test source private object controls; entry points `main`. | [test_source_private_object.cpp](../tools/componentizer/idioms/test_source_private_object.cpp) |
+| Exercise test source stored integer bounds controls; entry points `clampControls`, `arithmeticControls`, `main`. | [test_source_stored_integer_bounds.cpp](../tools/componentizer/idioms/test_source_stored_integer_bounds.cpp) |
+| Exercise test typed memory fields controls; entry points `main`. | [test_typed_memory_fields.cpp](../tools/componentizer/idioms/test_typed_memory_fields.cpp) |
+| Exercise test typed scalar store widths controls; entry points `main`. | [test_typed_scalar_store_widths.cpp](../tools/componentizer/idioms/test_typed_scalar_store_widths.cpp) |
+| Exercise test union representation writes controls; entry points `main`. | [test_union_representation_writes.cpp](../tools/componentizer/idioms/test_union_representation_writes.cpp) |
+| Test the whole-image preparation contract without changing executable IR. | [test_user_address_values.cpp](../tools/componentizer/idioms/test_user_address_values.cpp) |
+| Emit host arithmetic controls for the native DIV instruction's defined domain. The companion harness compares quotient and remainder to divq. | [test_wide_divide.cpp](../tools/componentizer/idioms/test_wide_divide.cpp) |
+| Exercise test wide divide native controls; entry points `main`. | [test_wide_divide_native.c](../tools/componentizer/idioms/test_wide_divide_native.c) |
+| Guest correctness and code readback; intentionally collects no timings. | [test_wide_product_path.cpp](../tools/componentizer/idioms/test_wide_product_path.cpp) |
+| Duplicate BTF tags: exact source parameters, not a first-name lookup. | [test_write_fixture_types.c](../tools/componentizer/idioms/test_write_fixture_types.c) |
+| Standalone candidate measurement; the default compiler does not call the additional selector-root helper. Existing scalar-width rules do the rewrite. | [typed_cpu_store_widths.cpp](../tools/componentizer/idioms/typed_cpu_store_widths.cpp) |
+| A bulk operation may span several fields. Its individual BPF accesses must still fit the actual BTF members. These are layout cuts, not a pointer, extent, stored-value, lifetime or write-authority proof. | [typed_memory_fields.h](../tools/componentizer/idioms/typed_memory_fields.h) |
+| Native VAR identity and exact physical layout locate scalar boundaries for width retention only. No symbol is exposed and no write is authorized here. | [typed_scalar_store_widths.h](../tools/componentizer/idioms/typed_scalar_store_widths.h) |
+| A source integer or pointer store can write a union's representation without proving which alternative is live. Describe its exact bytes only. L1 still walks that same union and checks stored pointer values, partial-pointer accesses, address spaces, lifetime and read-side contracts. In particular, this is never an all-writer,… | [union_representation_writes.h](../tools/componentizer/idioms/union_representation_writes.h) |
+| Numeric unsigned induction. This is deliberately separate from modular pointer progress: wrapping subtraction is never a decreasing count. The proof reads IR and descriptor bindings; it changes no code or contract. | [unsigned_remaining_count.h](../tools/componentizer/idioms/unsigned_remaining_count.h) |
+| A compiler fact about all returns of the translated body. Extraction retains it on that exact callee declaration. It is not a verifier range annotation. | [unsigned_result_bounds.h](../tools/componentizer/idioms/unsigned_result_bounds.h) |
+| A user address is a domain-tagged representation, not kernel memory or an owned reference. Keep its logical type. Only the exact user tag qualifies; no ownership/RCU/unknown annotation is discarded by this physical word ABI. | [user_address_values.h](../tools/componentizer/idioms/user_address_values.h) |
+| Lift x86 unsigned pointer/word clipping without inventing memory provenance. | [user_pointer_clamp.cpp](../tools/componentizer/idioms/user_pointer_clamp.cpp) |
+| Host compiler diagnostics only; the returned addresses are never accessed. | [user_pointer_clamp_compare.c](../tools/componentizer/idioms/user_pointer_clamp_compare.c) |
+| Copy the original native va_list fields with their original widths and ABI. | [va_list_copies.h](../tools/componentizer/idioms/va_list_copies.h) |
+| Read-only view/object-flow census. No ownership or admission authority. | [views.cpp](../tools/componentizer/idioms/views.cpp) |
+| Read-only wait operand/CFG observations, not an effect ledger or inverse proof. | [wait_effects.cpp](../tools/componentizer/idioms/wait_effects.cpp) |
+| Read-only SSA liveness at declared scheduling calls, not restart lowering. | [wait_liveness.cpp](../tools/componentizer/idioms/wait_liveness.cpp) |
+| DIV64r's defined domain is d != 0 and high < d. For a constant word divisor, divide the two low-word limbs in radix 2^32. Each remainder is below d <= 2^32-1, so the next partial dividend fits one BPF i64 word. This retains quotient and remainder without a bit-at-a-time loop. It has the same defined-domain requirement as the general… | [wide_divide.h](../tools/componentizer/idioms/wide_divide.h) |
+| BPF has word arithmetic, but no 128-bit multiply or dynamic wide shift. | [wide_integer.cpp](../tools/componentizer/idioms/wide_integer.cpp) |
+| Integer-only records can also form output arrays. Inspect all declared alternatives: const, opaque, annotated and pointer storage grant no such byte extent. Bitfield masks and padding stay in the original instructions. | [writable_byte_arguments.h](../tools/componentizer/idioms/writable_byte_arguments.h) |
+| Storage writes cannot erase const or declared ownership/type annotations. Qualifiers on a pointer's pointee do not qualify the pointer slot itself. | [writable_record_arguments.h](../tools/componentizer/idioms/writable_record_arguments.h) |
+| This is a writable-object ABI requirement, not an LLVM nonnull inference. Keep the original scalar pointee and every instruction. Each caller must prove the complete writable extent and non-nullness under the stock ABI. Conditional stores still require that object at entry. Source NULL guards are excluded; no property of a dereference… | [writable_scalar_arguments.h](../tools/componentizer/idioms/writable_scalar_arguments.h) |
+| C bitfield reads and masked writes address their integer storage unit. The source metadata records that unit separately from the field's bit width. Keep the access and mask intact; unused bits in the unit carry no pointer authority. Any overlapping pointer, const or annotated member excludes it. | [writable_source_record_arguments.h](../tools/componentizer/idioms/writable_source_record_arguments.h) |
+| Source field-write contracts and complete-closure fixture preparation. | [write_contract.cpp](../tools/componentizer/idioms/write_contract.cpp) |
+| Describe the numeric memory ABI before a transformation hides its source stores or decoded instruction footprint. This adds a checked requirement, not an LLVM pointer fact, allocation proof or permission to write a pointer field. | [writer_argument_contracts.h](../tools/componentizer/idioms/writer_argument_contracts.h) |
+| Prove offset congruence relative to an argument, not hardware alignment or lifetime. Every GEP coefficient must preserve a complete slot boundary. | [writer_pointer_slots.h](../tools/componentizer/idioms/writer_pointer_slots.h) |
+| Test-only separation/reassembly of original bodies and their type metadata. | [writer_unit_test.cpp](../tools/componentizer/idioms/writer_unit_test.cpp) |
+| Describe every field overlapped by a fixed object-representation write. Partial fields are reported as partial, never silently dropped. Padding has no field value. Unions, bitfields and unknown extents stay unresolved. Array elements share a declaring-field invariant: the two boundary elements and one complete interior element… | [written_object_fields.h](../tools/componentizer/idioms/written_object_fields.h) |
+| MC supplies an exact-width memory XADD without LOCK. Its old word and update come from one machine instruction, not a racing reload or a stronger remote atomic operation. A missing image descriptor stays unbound. | [x86_local_effects.h](../tools/componentizer/idioms/x86_local_effects.h) |
+| The MC lifter supplies a validated, naturally aligned 32/64-bit LOCK memory operation and its exact-width operand. Keep the source access as one atomic effect. In particular, flags describe that operation's result, never a second load that could observe another CPU's update. | [x86_locked_effects.h](../tools/componentizer/idioms/x86_locked_effects.h) |
+
+### tools/componentizer/idioms/fixtures
+
+| Job | Module |
+|---|---|
+| Address identity needs neither a pointee layout nor dereference permission. | [address_equality.c](../tools/componentizer/idioms/fixtures/address_equality.c) |
+| Compiler control: a private input backed by a caller's live stack object. | [callsite_contracts.c](../tools/componentizer/idioms/fixtures/callsite_contracts.c) |
+| Generic controls: immutable integer cells and pointers to real mutable data. | [constant_data_tables.c](../tools/componentizer/idioms/fixtures/constant_data_tables.c) |
+| Generic ABI control: distinct immutable addresses occupy the same formal. | [constant_pointer_inputs.c](../tools/componentizer/idioms/fixtures/constant_pointer_inputs.c) |
+| Generic BTF control: a forward enum appears in a nested callback signature. Its complete definition belongs to the matching kernel image. No callback is executed; ordinary scalar field accesses exercise the unchanged body. | [forward_enum_descriptions.c](../tools/componentizer/idioms/fixtures/forward_enum_descriptions.c) |
+| Exercise frame address dereference controls; entry points `write_closure_driver`. | [frame_address_dereference.c](../tools/componentizer/idioms/fixtures/frame_address_dereference.c) |
+| Exercise frame addresses controls; entry points `write_closure_driver`, `main`. | [frame_addresses.c](../tools/componentizer/idioms/fixtures/frame_addresses.c) |
+| GlobalOpt splits this storage; each export still uses ordinary C values. | [global_fragments.c](../tools/componentizer/idioms/fixtures/global_fragments.c) |
+| Source global pointer cells retain their loads and ordering. | [global_read_chain.c](../tools/componentizer/idioms/fixtures/global_read_chain.c) |
+| A source NULL guard dominates the private callee, which writes its object. | [guarded_callsite.c](../tools/componentizer/idioms/fixtures/guarded_callsite.c) |
+| Exercise hardware fences compare controls; entry points `main`. | [hardware_fences_compare.c](../tools/componentizer/idioms/fixtures/hardware_fences_compare.c) |
+| Generic unused-input ABI control; operation-table contents are never read. | [identity_only_tables.c](../tools/componentizer/idioms/fixtures/identity_only_tables.c) |
+| An address is observed as integer fields; exports build all input storage. | [integer_field_observations.c](../tools/componentizer/idioms/fixtures/integer_field_observations.c) |
+| Multiword integer results, including a call that also needs scalar packets. | [integer_result.c](../tools/componentizer/idioms/fixtures/integer_result.c) |
+| Keep the complete local object, as an ordinary opaque consumer does. | [integer_stack_observations.c](../tools/componentizer/idioms/fixtures/integer_stack_observations.c) |
+| OR with zero changes no value, but the instruction still needs write authority. | [local_bits_readonly.c](../tools/componentizer/idioms/fixtures/local_bits_readonly.c) |
+| Admission control: even a failed x86 CMPXCHG requires writable memory. | [local_cmpxchg_readonly.c](../tools/componentizer/idioms/fixtures/local_cmpxchg_readonly.c) |
+| Generic ABI control: five aliased memory inputs plus dynamic scalar inputs. | [memory_call_arguments.c](../tools/componentizer/idioms/fixtures/memory_call_arguments.c) |
+| Linux arch_raw_cpu_ptr form; current, explicit and GS views share state. | [percpu_current_offset.c](../tools/componentizer/idioms/fixtures/percpu_current_offset.c) |
+| A native ELF section named "syscall" would satisfy the unresolved libc syscall symbol with the start of that section, instead of libc's wrapper. | [percpu_effects.c](../tools/componentizer/idioms/fixtures/percpu_effects.c) |
+| Test driver; the two scheduler function definitions come from canonical IR. | [percpu_selection.c](../tools/componentizer/idioms/fixtures/percpu_selection.c) |
+| Null, alias and distinct-object predicates; no pointer is dereferenced. | [pointer_predicates.c](../tools/componentizer/idioms/fixtures/pointer_predicates.c) |
+| Ordinary IPA promotes a private record input and removes an unused input. | [promoted_scalar_args.c](../tools/componentizer/idioms/fixtures/promoted_scalar_args.c) |
+| Generic address-offset/encoded-word control; source-owned storage in both VMs. | [read_address_offsets.c](../tools/componentizer/idioms/fixtures/read_address_offsets.c) |
+| Exercise read root types controls; entry points `__v_scalar_driver`. | [read_root_types.c](../tools/componentizer/idioms/fixtures/read_root_types.c) |
+| Generic read-only address graph with volatile links and full barriers. | [readonly_chain.c](../tools/componentizer/idioms/fixtures/readonly_chain.c) |
+| Exercise readonly memory controls; entry points `__v_scalar_driver`. | [readonly_memory.c](../tools/componentizer/idioms/fixtures/readonly_memory.c) |
+| Exercise readonly record controls; entry points `__v_scalar_driver`. | [readonly_record.c](../tools/componentizer/idioms/fixtures/readonly_record.c) |
+| Exact integer fields of a global record array; inputs use its own exports. | [record_array_reads.c](../tools/componentizer/idioms/fixtures/record_array_reads.c) |
+| Exercise run shift bounds controls; entry points `main`. | [run_shift_bounds.c](../tools/componentizer/idioms/fixtures/run_shift_bounds.c) |
+| Argument-ABI control: mixed scalar widths, with every tail value observable. | [scalar_arg_packets.c](../tools/componentizer/idioms/fixtures/scalar_arg_packets.c) |
+| Generic ABI control: pointers occur after the original register arguments. | [scalar_arg_pointer_tail.c](../tools/componentizer/idioms/fixtures/scalar_arg_pointer_tail.c) |
+| Exercise scalar outputs controls; entry points `__attribute__`, `v_scalar_outputs`, `v_scalar_member_update`. | [scalar_outputs.c](../tools/componentizer/idioms/fixtures/scalar_outputs.c) |
+| Exercise shift bounds control controls. | [shift_bounds_control.h](../tools/componentizer/idioms/fixtures/shift_bounds_control.h) |
+| Generic aligned private-array read control; all input state uses its exports. | [stack_array_reads.c](../tools/componentizer/idioms/fixtures/stack_array_reads.c) |
+| Generic integer compiler control; no Linux closure or source replacement. | [wide_integer.c](../tools/componentizer/idioms/fixtures/wide_integer.c) |
+| Arithmetic control only: no timers, kernel state or native entry binding. | [wide_product_path.c](../tools/componentizer/idioms/fixtures/wide_product_path.c) |
+| Exercise x86 descriptor bindings controls; entry points `cpu_words`, `write_closure_driver`, `main`. | [x86_descriptor_bindings.c](../tools/componentizer/idioms/fixtures/x86_descriptor_bindings.c) |
+| Exercise x86 locked effects controls; entry points `write_closure_driver`, `main`. | [x86_locked_effects.c](../tools/componentizer/idioms/fixtures/x86_locked_effects.c) |
+
+### tools/componentizer/imports
+
+| Job | Module |
+|---|---|
+| Provide build semantics implementation. | [build-semantics.sh](../tools/componentizer/imports/build-semantics.sh) |
+| Provide build spin regions implementation. | [build-spin-regions.sh](../tools/componentizer/imports/build-spin-regions.sh) |
+| Analyze compiled component preemption effects; never manufacture a native caller. | [entry_context.cpp](../tools/componentizer/imports/entry_context.cpp) |
+| Read Clang's AST JSON, preserving kernel capability and cleanup metadata. | [semantics.cpp](../tools/componentizer/imports/semantics.cpp) |
+| Plain-spin candidate analysis. No native wrappers or semantic replacement. A future lowering must implement the primitive and its full eBPF closure. | [spin_regions.cpp](../tools/componentizer/imports/spin_regions.cpp) |
+| Preserve each surviving C definition as a callable BPF global subprogram. | [subprograms.cpp](../tools/componentizer/imports/subprograms.cpp) |
+
+### tools/componentizer/indirect/fixtures
+
+| Job | Module |
+|---|---|
+| Ordinary C return effect; no kernel function or body is replaced here. | [module_asm.c](../tools/componentizer/indirect/fixtures/module_asm.c) |
+
+### tools/componentizer/indirect
+
+| Job | Module |
+|---|---|
+| Decode return and register-preserving assembly wrappers with MC before the cut. | [module_asm.cpp](../tools/componentizer/indirect/module_asm.cpp) |
+| Linux runtime-const patches an immediate once, before text becomes read-only. Decode its instruction and PC-relative patch record together. A template's initial immediate is a placeholder, never the value of the running image. | [runtime_constants.h](../tools/componentizer/indirect/runtime_constants.h) |
+| Check instruction/ABI exclusions through LLVM's AST, then execute the IR. | [test-module-asm.cpp](../tools/componentizer/indirect/test-module-asm.cpp) |
+| Exercise test module asm controls; entry points `main`. | [test-module-asm.py](../tools/componentizer/indirect/test-module-asm.py) |
+| Native text-patch differential for MC runtime-const lowering (host only). | [test-runtime-constants.py](../tools/componentizer/indirect/test-runtime-constants.py) |
+| Exercise test stack calls controls; entry points `main`. | [test-stack-calls.cpp](../tools/componentizer/indirect/test-stack-calls.cpp) |
+| Exercise test stack calls controls; entry points `fixture`, `main`. | [test-stack-calls.py](../tools/componentizer/indirect/test-stack-calls.py) |
+
+### tools/componentizer/migrate
+
+| Job | Module |
+|---|---|
+| Generate a new BTF struct version by appending one unsigned integer field. Growing an embedded value would also require relayout of its parent. | [add_btf_field.c](../tools/componentizer/migrate/add_btf_field.c) |
+| Evolve an argument-owned source record from BTF. Tail addition preserves addresses; a prefix addition relocates each retained scalar memory access. Direct calls retain the complete object base, so every changed callee maps its own fields exactly once. Escapes, dynamic addresses and by-value users are refused rather than receiving an… | [append_layout.cpp](../tools/componentizer/migrate/append_layout.cpp) |
+| Provide build core fields implementation. | [build-core-fields.sh](../tools/componentizer/migrate/build-core-fields.sh) |
+| Provide build layout fields implementation. | [build-layout-fields.sh](../tools/componentizer/migrate/build-layout-fields.sh) |
+| Provide build layout types implementation. | [build-layout-types.sh](../tools/componentizer/migrate/build-layout-types.sh) |
+| Provide build layout users implementation. | [build-layout-users.sh](../tools/componentizer/migrate/build-layout-users.sh) |
+| Provide build link migration implementation. | [build-link-migration.sh](../tools/componentizer/migrate/build-link-migration.sh) |
+| Provide build object fields implementation. | [build-object-fields.sh](../tools/componentizer/migrate/build-object-fields.sh) |
+| Provide build owned components implementation. | [build-owned-components.sh](../tools/componentizer/migrate/build-owned-components.sh) |
+| Provide build side fields implementation. | [build-side-fields.sh](../tools/componentizer/migrate/build-side-fields.sh) |
+| Provide build static roots implementation. | [build-static-roots.sh](../tools/componentizer/migrate/build-static-roots.sh) |
+| Provide build version pass implementation. | [build-version-pass.sh](../tools/componentizer/migrate/build-version-pass.sh) |
+| Migrate a closed, by-value object graph. Pointer equality selects a BTF subobject; no pointer bits, offset integers or unchecked addresses are copied. | [contained_graph.cpp](../tools/componentizer/migrate/contained_graph.cpp) |
+| Emit standard field CO-RE relocations for static scalar record users. | [core_fields.cpp](../tools/componentizer/migrate/core_fields.cpp) |
+| Provide enum migration compiler interfaces; entry points `bits`. | [enum_migration.h](../tools/componentizer/migrate/enum_migration.h) |
+| An epoch-only contract for closed scalar globals under a field permutation. The actual input IR is never changed or emitted. Temporary comparison functions name fields in the original layout; stock LLVM compares them. | [epoch_equivalence.cpp](../tools/componentizer/migrate/epoch_equivalence.cpp) |
+| An epoch contract only. This grants no ordinary co-running permission. | [epoch_equivalence.h](../tools/componentizer/migrate/epoch_equivalence.h) |
+| Cold descriptors from the actual fixed-address ELF, BTF and source layouts. | [epoch_metadata.cpp](../tools/componentizer/migrate/epoch_metadata.cpp) |
+| One wildcard denotes one fixed-array subscript, never an arbitrary suffix. | [field_paths.h](../tools/componentizer/migrate/field_paths.h) |
+| Kernel Native objects cannot use ELF interposition/GOT data references. Preserve their source binding; BPF imports keep their existing convention. | [field_records.h](../tools/componentizer/migrate/field_records.h) |
+| Compose supplied live populations into one stopped layout transaction. | [group_migration.h](../tools/componentizer/migrate/group_migration.h) |
+| Source facts for layout populations and opaque lifetime calls. No tier choice. | [layout_flow.h](../tools/componentizer/migrate/layout_flow.h) |
+| Unit extraction preserves a distinct copy of the original source signature. Evolving the instruction debug scope alone leaves that callable contract at the old layout. Reconcile only complete, structurally identical source types; qualifiers, annotations and different layouts remain distinct contracts. | [layout_metadata.h](../tools/componentizer/migrate/layout_metadata.h) |
+| Classify requested source layouts before choosing a physical layout change. | [layout_types.cpp](../tools/componentizer/migrate/layout_types.cpp) |
+| Nominal source type users, including interfaces and folded layout constants. | [layout_users.cpp](../tools/componentizer/migrate/layout_users.cpp) |
+| Link a BTF-generated conversion into an ordinary BPF epoch callback. | [link_migration.cpp](../tools/componentizer/migrate/link_migration.cpp) |
+| Compile a closed native epoch from its actual old/new C frontend inputs. | [native_epoch.cpp](../tools/componentizer/migrate/native_epoch.cpp) |
+| Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.cpp](../tools/componentizer/migrate/nominal_population.cpp) |
+| Pair nominal C discovery with the actual LLVM global allocation and uses. | [nominal_population.h](../tools/componentizer/migrate/nominal_population.h) |
+| Lower a source record reached through an owner's cached opaque data slot. | [object_fields.cpp](../tools/componentizer/migrate/object_fields.cpp) |
+| Provide object roots compiler interfaces; entry points `containsState`, `debugRoot`, `relocateRootFields`. | [object_roots.h](../tools/componentizer/migrate/object_roots.h) |
+| Attach original-source allocation/writer ownership to final components. | [owned_components.cpp](../tools/componentizer/migrate/owned_components.cpp) |
+| Upstream BPF's required O0 pipeline lowers preserve-access intrinsics. | [pointer_core.h](../tools/componentizer/migrate/pointer_core.h) |
+| Split added scalar fields of static objects from their original storage. Original fields remain native imports; only additions become BPF data. | [side_fields.cpp](../tools/componentizer/migrate/side_fields.cpp) |
+| Nominal C records and their users, before LLVM merges equal layouts. | [source_population.cpp](../tools/componentizer/migrate/source_population.cpp) |
+| Find the narrow class of layout populations consisting only of private, globals with closed field accesses and two equal-storage fields. This is source discovery; live code bindings and stopped publication remain linker duties. | [static_population.cpp](../tools/componentizer/migrate/static_population.cpp) |
+| Bind configured C storage geometry to its original LLVM allocations. | [static_roots.cpp](../tools/componentizer/migrate/static_roots.cpp) |
+| Host diagnostics for the BTF generator; KVM execution is recorded by RT. | [test_contained_graph.py](../tools/componentizer/migrate/test_contained_graph.py) |
+| Host checks for empty union values; execution evidence comes from RT KVM. | [test_empty_union_graph.py](../tools/componentizer/migrate/test_empty_union_graph.py) |
+| Retained source contracts must evolve with actual record layouts. | [test_layout_metadata.py](../tools/componentizer/migrate/test_layout_metadata.py) |
+| Test LLVM migration emission against real Clang BTF and native memory. | [test_version_pass.py](../tools/componentizer/migrate/test_version_pass.py) |
+| BTF-derived record migration with actual C contracts and checked domains. | [typed_migration.cpp](../tools/componentizer/migrate/typed_migration.cpp) |
+| BtfModel exposes resolved named layouts, preserving source member names. | [value_layout.h](../tools/componentizer/migrate/value_layout.h) |
+| Recompile pointer-owned integer records and statically allocated local samples. Packed loads/stores keep their widths; only their register representation changes when retained fields move inside a machine word. | [value_relayout.cpp](../tools/componentizer/migrate/value_relayout.cpp) |
+| BTF schema migration emitted as LLVM IR; the native backend owns codegen. | [version_pass.cpp](../tools/componentizer/migrate/version_pass.cpp) |
+
+### tools/componentizer/native_set
+
+| Job | Module |
+|---|---|
+| Append new substrate interfaces without renumbering retained native contracts. | [append_function_types.cpp](../tools/componentizer/native_set/append_function_types.cpp) |
+| Refresh retained image storage without replacing its nominal type graph. | [append_static_vars.cpp](../tools/componentizer/native_set/append_static_vars.cpp) |
+| Add allocation descriptions without renumbering an already linked image's function/type IDs. The native machine object and all FUNC graphs stay intact. | [append_storage_views.cpp](../tools/componentizer/native_set/append_storage_views.cpp) |
+| Recover omitted static VAR descriptions from actual native IR and encoded complete type graphs. This describes types, not storage or write authority. | [append_variable_types.cpp](../tools/componentizer/native_set/append_variable_types.cpp) |
+| Apply stock context/reference contracts to linked registration metadata. Release requires and consumes an already-owned pointer; it creates no new reference. Acquire/nullable results come from the recorded stock contract. Native instructions, prototypes, existing flags and IDs retain. | [apply_context_flags.cpp](../tools/componentizer/native_set/apply_context_flags.cpp) |
+| Provide array native fields compiler interfaces. | [array_native_fields.h](../tools/componentizer/native_set/array_native_fields.h) |
+| Provide array native reader implementation. | [array_native_reader.c](../tools/componentizer/native_set/array_native_reader.c) |
+| Check every actual address in an acyclic source selection. The leaf proof still establishes the allocation, exact member, qualifiers and lifetime; a selection itself supplies none of those facts. Keep the original value and its condition/edges, and never re-read a pointer or select a CPU here. Cycles, variable offsets, NULL and loaded… | [bound_object_consumers.h](../tools/componentizer/native_set/bound_object_consumers.h) |
+| Provide build native contexts implementation. | [build-native-contexts.sh](../tools/componentizer/native_set/build-native-contexts.sh) |
+| Provide build user contracts implementation. | [build-user-contracts.sh](../tools/componentizer/native_set/build-user-contracts.sh) |
+| Focused boundary timing diagnostic, not a replacement entry or admission gain. Every target uses this same body. The original symbol is a direct kfunc call. | [call_cost.bpf.c](../tools/componentizer/native_set/call_cost.bpf.c) |
+| Warm each loaded copy before collecting paired, alternating trials. | [call_cost.cpp](../tools/componentizer/native_set/call_cost.cpp) |
+| Inline assembly does not keep a C declaration alive in LLVM IR. Restore only the missing void(void) declaration of a registered original function from its actual image prototype. Leave all machine instructions, register outputs, DF, memory effects and stack proofs to the existing CALL machinery. | [call_declarations.h](../tools/componentizer/native_set/call_declarations.h) |
+| The checked importer validates calls whose called operand strips to this source. Follow that same relation through pointer casts/zero GEPs, rather than scanning every image instruction again for each native symbol. | [call_sites.h](../tools/componentizer/native_set/call_sites.h) |
+| LLVM's call merging can drop arbitrary instruction metadata even when both calls carry the same node. Equal call-site attributes survive that merge. Carry the already checked import, never infer an import from .ksyms alone. | [call_witness.h](../tools/componentizer/native_set/call_witness.h) |
+| Preserve and import registered native calls in one configured Linux C unit. | [compile_original_unit.py](../tools/componentizer/native_set/compile_original_unit.py) |
+| Compiler-created kfunc declarations cross the same native boundary as source imports. Match their source prototype against the actual image; this is metadata for dependency accounting, not registration or pointer authority. | [compiler_imports.h](../tools/componentizer/native_set/compiler_imports.h) |
+| Retain missing callable types from actual homogeneous function-pointer tables. Optimized wrappers may carry an inlined callee's debug prototype instead. | [complete_table_entry_types.cpp](../tools/componentizer/native_set/complete_table_entry_types.cpp) |
+| Encoded values describe their physical bytes only. Their logical-value contract must be composed before any source allocation can bind to them. | [computed_scalar_vars.h](../tools/componentizer/native_set/computed_scalar_vars.h) |
+| Source identity alone misses conditional compilation in unchanged headers. Keep final expanded tokens, resolved expression semantics, kernel configuration and defined inline dependencies. These facts only restrict an existing source substitution; spelling does not determine C semantics. | [configured_source.h](../tools/componentizer/native_set/configured_source.h) |
+| Restore the original C call before checking its native prototype. | [constant_formal_calls.h](../tools/componentizer/native_set/constant_formal_calls.h) |
+| Fold known bytes from an immutable definition into the original copy. No source address is substituted or compared, and the destination retains its original bounds and write obligations. Mutable/interposable storage, pointer relocations and indeterminate bytes stay untouched. | [constant_local_initializers.h](../tools/componentizer/native_set/constant_local_initializers.h) |
+| Recognize an entire native wrapper, not a callee spelling. Its only value operation must be the already checked, indivisible GS pointer producer. | [cpu_pointer_reads.h](../tools/componentizer/native_set/cpu_pointer_reads.h) |
+| Only the existing original-layout CPU storage producer participates. Loaded pointers, incoming formals, variable offsets and arbitrary integer addresses keep their existing lifetime/argument obligations. | [cpu_storage_calls.h](../tools/componentizer/native_set/cpu_storage_calls.h) |
+| Provide data descriptions compiler interfaces; entry points `scalarDataDescription`, `constantDataDescription`, `sameScalarDataStorage`. | [data_descriptions.h](../tools/componentizer/native_set/data_descriptions.h) |
+| Clang describes a C _Bool register through an unsigned i1-to-byte debug conversion. It changes no executable bits: the native register is still i1. | [debug_scalar_arguments.h](../tools/componentizer/native_set/debug_scalar_arguments.h) |
+| Parse the shared X-macro list as data; do not generate source/prototypes. | [declarations.h](../tools/componentizer/native_set/declarations.h) |
+| Retain source operations before inlining, including operations compiled out by a Linux configuration. This produces facts; it admits no executable code. | [derived_source_cfg.h](../tools/componentizer/native_set/derived_source_cfg.h) |
+| Bind source contract expressions to declarations. BTF context tags contain C spelling rather than ASTs when WARN_CONTEXT_ANALYSIS is disabled. Accept the direct identifier form here; complex forms stay explicit, never grants. | [derived_source_effects.h](../tools/componentizer/native_set/derived_source_effects.h) |
+| Experimental direct interfaces. These names are ignored without the single kernel ablation Kconfig and arm. Calls terminate the analysis, including callbacks: native safety/progress and Linux lifetime discipline are premises. | [diagnostic_native_contracts.h](../tools/componentizer/native_set/diagnostic_native_contracts.h) |
+| Recover omitted direct-location descriptions through the existing native type graph. This creates no type or allocation. Unsupported DWARF forms, annotations and ambiguous nominal records retain their refusal. | [direct_storage_types.h](../tools/componentizer/native_set/direct_storage_types.h) |
+| A physical VAR is usable only when source and native value expressions describe the same C declaration and bits. Loads retain the original low source bits; stores explicitly zero-extend to the native storage width. | [encoded_storage_values.h](../tools/componentizer/native_set/encoded_storage_values.h) |
+| Provide encoded value driver implementation; entry points `encoded_step`, `main`. | [encoded_value_driver.cpp](../tools/componentizer/native_set/encoded_value_driver.cpp) |
+| The same C state transitions are compiled separately for the native oracle. | [encoded_value_fixture.c](../tools/componentizer/native_set/encoded_value_fixture.c) |
+| Provide encoded value program implementation; entry points `encoded_step`, `encoded_values`. | [encoded_value_program.c](../tools/componentizer/native_set/encoded_value_program.c) |
+| Export the actual optimized Linux body through an ordinary C entry. No missing argument values or function bodies are reconstructed. | [export_body_abi.cpp](../tools/componentizer/native_set/export_body_abi.cpp) |
+| Describe real strong ELF objects through their configured C typeof witnesses. COMMON descriptions resolve to those objects; they supply no new storage. | [export_data_descriptions.cpp](../tools/componentizer/native_set/export_data_descriptions.cpp) |
+| Retain an init/exit body only when none of its executable dependencies expire. | [export_retained_code.cpp](../tools/componentizer/native_set/export_retained_code.cpp) |
+| Give an optimized load projection its own checked C prototype. Original native functions are retained without changing their instructions. | [export_scalar_loads.cpp](../tools/componentizer/native_set/export_scalar_loads.cpp) |
+| An existing ksym declaration is already a typed external boundary. Cutting an eBPF body must retain its section, debug prototype and contract metadata. Definitions cut from the closure remain ordinary unresolved eBPF callees. | [extracted_declarations.h](../tools/componentizer/native_set/extracted_declarations.h) |
+| A compiler failure selects an existing whole-function native boundary. It supplies no signature, registration, flag or argument contract. Those remain the declared catalog's data and NativeSet's ordinary checked import. | [failed_native_selection.h](../tools/componentizer/native_set/failed_native_selection.h) |
+| Provide fence body capture implementation. | [fence_body_capture.c](../tools/componentizer/native_set/fence_body_capture.c) |
+| Run after all generated descriptions have been added and before resolving BTF IDs. Generated recursive declarations can otherwise retain duplicate encodings of the same named type. Keep ordinary libbpf equivalence rules; the runtime still compares the resulting nominal IDs and full prototypes. No caller may retain numeric type IDs or… | [finalize_btf.h](../tools/componentizer/native_set/finalize_btf.h) |
+| Rebind allocation coordinates after the final kallsyms link, without changing nominal IDs, adding storage, or moving the allocated native BTF section. | [finalize_linked_storage.cpp](../tools/componentizer/native_set/finalize_linked_storage.cpp) |
+| Provide flexible native driver implementation; entry points `prepare`, `main`, `input`. | [flexible_native_driver.cpp](../tools/componentizer/native_set/flexible_native_driver.cpp) |
+| Provide flexible native fields compiler interfaces. | [flexible_native_fields.h](../tools/componentizer/native_set/flexible_native_fields.h) |
+| Native differential oracle only; no hook or extra call in compiled code. | [flexible_native_oracle.c](../tools/componentizer/native_set/flexible_native_oracle.c) |
+| Provide flexible native program implementation; entry points `flexible_storage`. | [flexible_native_program.c](../tools/componentizer/native_set/flexible_native_program.c) |
+| Provide flexible native reader implementation. | [flexible_native_reader.c](../tools/componentizer/native_set/flexible_native_reader.c) |
+| A static flexible-array initializer enlarges the allocation, not its C record type. Keep that distinction in DATASEC and never resize the record. Elements must have a complete, fixed stride. Pointer pointees do not affect that stride; by-value records and arrays must themselves be complete. | [flexible_storage_extent.h](../tools/componentizer/native_set/flexible_storage_extent.h) |
+| Parse with the matching kernel configuration and format_contracts.cpp. | [format_contract_capture.c](../tools/componentizer/native_set/format_contract_capture.c) |
+| Global arg:address accepts user address bits, never kernel-memory authority. Every executable use must pass this exact value to an imported native parameter whose matching image carries the same address-only contract. | [forwarded_addresses.h](../tools/componentizer/native_set/forwarded_addresses.h) |
+| A checked imported bound becomes an ordinary global-call precondition. This changes no instructions and supplies no range without the loader's paired caller check. Only unchanged formal operands carry the precondition. | [forwarded_scalar_bounds.h](../tools/componentizer/native_set/forwarded_scalar_bounds.h) |
+| Native arguments have independent contracts. A size/address/reference tag on another formal must not erase this formal's nominal object obligation. Function-wide and unknown annotations remain conservative; each actual native call still checks every original argument contract. | [forwarded_trusted_arguments.h](../tools/componentizer/native_set/forwarded_trusted_arguments.h) |
+| Native user pointers supply address bits, never kernel-memory authority. Propagate a leaf's checked address contract only through an exact pointer or representation cast. Integer computations may feed local comparisons; loading, storing, returning or otherwise escaping address bits is refused. | [forwarded_user_contracts.h](../tools/componentizer/native_set/forwarded_user_contracts.h) |
+| Provide function static driver implementation; entry points `main`. | [function_static_driver.cpp](../tools/componentizer/native_set/function_static_driver.cpp) |
+| Provide function static program implementation; entry points `function_static`. | [function_static_program.c](../tools/componentizer/native_set/function_static_program.c) |
+| Provide function static reader implementation. | [function_static_reader.c](../tools/componentizer/native_set/function_static_reader.c) |
+| Clang omits extern VAR debug records. Reuse a complete, retained source record only when its name and physical LLVM storage match the unique persistent image VAR, and either its full source graph matches or every use is a fixed scalar read with its complete enclosing layout checked. This emits metadata, not an import, allocation,… | [global_declarations.h](../tools/componentizer/native_set/global_declarations.h) |
+| Only the containing allocation is observed. Reuse the complete scalar/ pointer-cell layout comparison; pointee graphs are not accessed or called. Nested aggregates and bitfields remain outside this address-only rule. | [global_identities.h](../tools/componentizer/native_set/global_identities.h) |
+| Mixed field accesses and native calls must refer to the same original allocation. Only fixed, described scalar accesses and ordinary embedded object addresses participate. Loaded pointer bits may be compared, never dereferenced, stored or forwarded by this rule. | [global_object_uses.h](../tools/componentizer/native_set/global_object_uses.h) |
+| A C typedef changes a name, not the allocated object. A structure VAR must name the same record used by pointer prototypes: the verifier retains the VAR's type ID when it creates the symbol pointer. Do not cross qualifiers, type tags or declaration contracts while resolving aliases. | [global_storage_views.h](../tools/componentizer/native_set/global_storage_views.h) |
+| Provide header prototype capture implementation. | [header_prototype_capture.c](../tools/componentizer/native_set/header_prototype_capture.c) |
+| Infer native address contracts from image source bodies and checked leaves. No executable IR, image type ID, prototype or native binding is changed. | [infer_user_contracts.cpp](../tools/componentizer/native_set/infer_user_contracts.cpp) |
+| Linux's __ADDRESSABLE emits retention storage in this linker-discarded section. A missing symbol alone proves nothing about allocation: inspect the linked executable's sections, then retain every source runtime use. | [initializer_references.h](../tools/componentizer/native_set/initializer_references.h) |
+| Provide inline body capture implementation. | [inline_body_capture.c](../tools/componentizer/native_set/inline_body_capture.c) |
+| Record arguments are outside the single-register result change. | [integer_record_argument.c](../tools/componentizer/native_set/integer_record_argument.c) |
+| Clang already splits x86 INTEGER record results across RAX and RDX. Recognize that physical result while retaining the logical BTF record. Pointer and floating fields do not become untyped scalar capabilities. | [integer_record_result.h](../tools/componentizer/native_set/integer_record_result.h) |
+| Provide integer record test.bpf implementation; entry points `probe`, `indirect`, `scalar_address`. | [integer_record_test.bpf.c](../tools/componentizer/native_set/integer_record_test.bpf.c) |
+| Provide integer record test compiler interfaces. | [integer_record_test.h](../tools/componentizer/native_set/integer_record_test.h) |
+| Provide integer record test module implementation. | [integer_record_test_module.c](../tools/componentizer/native_set/integer_record_test_module.c) |
+| Diagnostic readback only. Call once after admission, outside the call path. | [jit_readback.h](../tools/componentizer/native_set/jit_readback.h) |
+| Storage needs the executable's allocation and DWARF records as well as its BTF. A detached type graph alone has no local-symbol inventory. Read all binding facts from the explicitly supplied native image; other compiler passes can keep using the detached type input. | [kernel_global_storage_pass.cpp](../tools/componentizer/native_set/kernel_global_storage_pass.cpp) |
+| Linker boundaries are not allocations. Resolve a persistent, gap-free run of complete native objects, then index those objects rather than dereferencing a fabricated boundary VAR or walking beyond the first object's BTF extent. | [kernel_linker_arrays.h](../tools/componentizer/native_set/kernel_linker_arrays.h) |
+| Select the same original CPU instance as Linux's offset-array expression. The source array must already be bound to immutable native storage. Neither its numeric contents nor a cast can manufacture the selected capability. | [kernel_percpu_storage.h](../tools/componentizer/native_set/kernel_percpu_storage.h) |
+| Only decide whether assembly can name an allocation outside its LLVM operands. This neither lowers the instruction nor licenses an access. | [kernel_storage_assembly.h](../tools/componentizer/native_set/kernel_storage_assembly.h) |
+| The const-void ksym form denotes address bits without any memory extent or callable contract. All native address producers share this description. | [kernel_symbol_addresses.h](../tools/componentizer/native_set/kernel_symbol_addresses.h) |
+| Provide kernel symbol driver implementation; entry points `main`. | [kernel_symbol_driver.cpp](../tools/componentizer/native_set/kernel_symbol_driver.cpp) |
+| Provide kernel symbol fixture implementation; entry points `label_address`, `label_delta`, `label_store`. | [kernel_symbol_fixture.c](../tools/componentizer/native_set/kernel_symbol_fixture.c) |
+| Provide local initializer driver implementation; entry points `main`. | [local_initializer_driver.cpp](../tools/componentizer/native_set/local_initializer_driver.cpp) |
+| A compiler escape keeps the real automatic-object initialization in IR. | [local_initializer_fixture.c](../tools/componentizer/native_set/local_initializer_fixture.c) |
+| Provide local initializer program implementation; entry points `local_initializer`. | [local_initializer_program.c](../tools/componentizer/native_set/local_initializer_program.c) |
+| This is used only while proving an entire original body read-only, never to recover addresses after changing a segment base. In particular it must not refine per-CPU spans in the general inline-assembly effect analysis. | [memory_effects.h](../tools/componentizer/native_set/memory_effects.h) |
+| Replay generated exports into their owning native LLVM unit before final optimization. Import no second copy of the unit's original code or data. | [merge_provider_exports.cpp](../tools/componentizer/native_set/merge_provider_exports.cpp) |
+| Provide named alias driver implementation; entry points `main`. | [named_alias_driver.cpp](../tools/componentizer/native_set/named_alias_driver.cpp) |
+| Provide named alias fixture implementation; entry points `main`. | [named_alias_fixture.c](../tools/componentizer/native_set/named_alias_fixture.c) |
+| Provide named alias program implementation; entry points `named_alias`. | [named_alias_program.c](../tools/componentizer/native_set/named_alias_program.c) |
+| Give retained original private C bodies unique linker/BTF names. No call, parameter, instruction or type is reconstructed; all owning-unit references follow the same LLVM Function value. | [namespace_private_bodies.cpp](../tools/componentizer/native_set/namespace_private_bodies.cpp) |
+| Read the physical native entries after LTO. This is an inventory, not a registration decision: debug information alone does not prove an ABI. | [native_abi_inventory.cpp](../tools/componentizer/native_set/native_abi_inventory.cpp) |
+| Inspect a direct, identically typed C alias without resolving interposition. Taking source addresses may retain a weak fallback; binding or renaming it still requires the non-interposable public alias below. | [native_alias.h](../tools/componentizer/native_set/native_alias.h) |
+| Native instructions stay intact. This only checks whether an instruction template needs symbols beyond its typed LLVM operands. Register allocation can affect assembler conditionals, which remain unresolved. Fixed section records retain normal native module assembly and relocation handling. | [native_asm_imports.h](../tools/componentizer/native_set/native_asm_imports.h) |
+| BTF ID assembly does not expose a function address to native LTO. Retain every declared definition's address independently of whether an ordinary checked callback may call it. This preserves ABI liveness, not permission. | [native_boundary_addresses.h](../tools/componentizer/native_set/native_boundary_addresses.h) |
+| A pure constant body can leave its result in callers despite noinline. ABI users still check the actual image signature and scalar result below. | [native_constant_entry.h](../tools/componentizer/native_set/native_constant_entry.h) |
+| Positive source effects become stock kfunc checks. Absence of an effect is never a proof of atomic safety, locking, RCU protection or reference ownership. | [native_context_contracts.cpp](../tools/componentizer/native_set/native_context_contracts.cpp) |
+| These are entry preconditions only. A positive stock registration can require a task context before the ordinary verifier checks the call. It grants no argument, result, memory, reference or RCU capability. | [native_context_contracts.h](../tools/componentizer/native_set/native_context_contracts.h) |
+| A source storage description, not effects or write authority. Compare field names/types as well as actual allocated cells: a same-sized field permutation must not silently bind a changed definition to a different original field. | [native_data.h](../tools/componentizer/native_set/native_data.h) |
+| Direct entry-body aliases let a transaction include its resident providers. An alias skips only the existing ENDBR and reserved NOP, never a body operation. | [native_entry_bodies.cpp](../tools/componentizer/native_set/native_entry_bodies.cpp) |
+| On Linux x86-64 a zero-argument fastcc integer/void function uses the same return register and stack call/return convention as C. There are no argument registers to remap. Retain fastcc on the body and all its native callers; the normal entry importer still checks the complete actual image prototype. Physical arity alone is… | [native_entry_convention.h](../tools/componentizer/native_set/native_entry_convention.h) |
+| Compile resident native versions from source IR, sharing the original data and calling unchanged kernel symbols. No runtime generator or code cache. | [native_image_versions.cpp](../tools/componentizer/native_set/native_image_versions.cpp) |
+| Source dependencies for trusted native versions, not shared-state effects. Stop at unchanged native functions: their storage stays in the original image. Traverse helpers that have no native body so normal LLVM inlining can retain them in the selected unit; extraction still refuses residual privates. | [native_import_plan.h](../tools/componentizer/native_set/native_import_plan.h) |
+| Make selected original C functions callable by ordinary GPL modules. | [native_imports.cpp](../tools/componentizer/native_set/native_imports.cpp) |
+| LLD's stock LTO resolution: p = prevailing, l = final definition within the linkage unit. A weak source body is usable only when both are true. | [native_link_resolution.h](../tools/componentizer/native_set/native_link_resolution.h) |
+| Register the LLVM pass that infers native memory contracts through inferNativeMemoryContracts. | [native_memory_contracts.cpp](../tools/componentizer/native_set/native_memory_contracts.cpp) |
+| Provide native memory contracts compiler interfaces; entry points `describeUnusedNativeAddresses`, `inferNativeMemoryContracts`, `tooManyUses`. | [native_memory_contracts.h](../tools/componentizer/native_set/native_memory_contracts.h) |
+| Import an existing ordinary definition before optimization. This compares both physical storage and the complete C type, including union alternatives, bitfields and opaque-pointer pointees. It grants no new memory authority. | [native_public_data.h](../tools/componentizer/native_set/native_public_data.h) |
+| LLVM permits a source global unnamed_addr constant to merge into an equal constant whose address is significant. ConstantMerge then keeps the latter's address property. Only the source must promise address insignificance; requiring it again on the original rejects that ordinary LLVM result. This applies only to complete equal byte… | [native_public_initializer.h](../tools/componentizer/native_set/native_public_initializer.h) |
+| Only gaps between complete, nonoverlapping C record members are padding. Treat each member's entire extent as live, including unions and nested records. No union alternative or missing type description establishes a gap. | [native_public_padding.h](../tools/componentizer/native_set/native_public_padding.h) |
+| An ordinary export names the original C allocation. Records, unions and per-CPU sections retain their normal Kbuild relocation handling. | [native_public_storage.h](../tools/componentizer/native_set/native_public_storage.h) |
+| One source-scope/reference family. It uses the actual configured Linux primitive definitions; the compiler must retain their stock scope calls. | [native_rcu_source_family.c](../tools/componentizer/native_set/native_rcu_source_family.c) |
+| An unaligned ordinary scalar makes the aggregate MEMORY. Bitfields have their separate declared-interval proof below. | [native_record_words.h](../tools/componentizer/native_set/native_record_words.h) |
+| Inherit existing stock reference contracts only through an exact forwarding body and the image's complete logical prototype. A pointee type alone does not identify the reference-count domain. | [native_reference_contracts.cpp](../tools/componentizer/native_set/native_reference_contracts.cpp) |
+| A two-word native result can bind only through the checked entry service. | [native_result_attach.c](../tools/componentizer/native_set/native_result_attach.c) |
+| A declaration tag cannot grant a second native result register. | [native_result_negative.bpf.c](../tools/componentizer/native_set/native_result_negative.bpf.c) |
+| Volatile targets preserve real native calls through Linux LTO. | [native_result_workload.c](../tools/componentizer/native_set/native_result_workload.c) |
+| Provide native retention.bpf implementation; entry points `probe`. | [native_retention.bpf.c](../tools/componentizer/native_set/native_retention.bpf.c) |
+| Keep declared native entries callable with their original source C ABI. The initialized address table prevents native IPO from dropping argument slots. It adds no call, body adapter, dispatcher or executed check. | [native_retention.cpp](../tools/componentizer/native_set/native_retention.cpp) |
+| Fixture for a private native body whose unused first C formal is removed. | [native_retention_module.c](../tools/componentizer/native_set/native_retention_module.c) |
+| Join source definitions by their declaration and compilation unit, not a linker-assigned numeric suffix. All renaming precedes native code generation. | [native_source_names.cpp](../tools/componentizer/native_set/native_source_names.cpp) |
+| A missing typed view is not a compilation failure. Use the upstream const-void ksym form: it relocates an address without claiming a memory extent, pointee type or lifetime. The normal verifier decides whether its uses verify; the trusted path and final linker can still consume the body. Linux owns every original initializer,… | [native_symbol_relocations.h](../tools/componentizer/native_set/native_symbol_relocations.h) |
+| Follow a real typed data alias, or the existing original-data export when LLVM retains its public name as the allocation's name. Never shorten names or reinterpret an offset/cast as the original table. | [native_table_entry.h](../tools/componentizer/native_set/native_table_entry.h) |
+| Retain actual C declaration types without recompiling existing native code. | [native_type_witnesses.cpp](../tools/componentizer/native_set/native_type_witnesses.cpp) |
+| Preserve Clang's x86 value ABI. Logical BTF records keep their identity; byval and sret attributes describe storage, not executable adapters. | [native_value_abi.h](../tools/componentizer/native_set/native_value_abi.h) |
+| Preserve a source function's completed BTF prototype on identical native IR. | [native_version_btf.cpp](../tools/componentizer/native_set/native_version_btf.cpp) |
+| Report the existing native manager's BTF name requirement before a batch. | [native_version_names.cpp](../tools/componentizer/native_set/native_version_names.cpp) |
+| Reverse only the complete decoder emitted by lowerFiniteSymbolResults. The native pointer replaces that pointer view directly; no integer becomes an address, and no selector value is guessed when an actual argument is NULL. The caller must separately check the matching native result and arguments. | [nullable_result_calls.h](../tools/componentizer/native_set/nullable_result_calls.h) |
+| An allocated original object's address can cross a checked native boundary. No field access, offset, pointer storage or unknown call is authorized here. The stock loader resolves its actual VAR, and the verifier checks the native prototype and argument contracts. Source storage stays external and mutable. | [object_arguments.h](../tools/componentizer/native_set/object_arguments.h) |
+| Exact allocated cells and padding, with run-length compression. This is a physical storage contract, not a hash or a pointer/provenance permission. | [object_formals.h](../tools/componentizer/native_set/object_formals.h) |
+| Provide pointer argument layout compiler interfaces; entry points `checkedNativePointerArgument`. | [pointer_argument_layout.h](../tools/componentizer/native_set/pointer_argument_layout.h) |
+| Provide pooled static reader implementation. | [pooled_static_reader.c](../tools/componentizer/native_set/pooled_static_reader.c) |
+| Keep generated VAR/DATASEC descriptions consistent with the actual ELF. | [prepare_global_vars.cpp](../tools/componentizer/native_set/prepare_global_vars.cpp) |
+| Upstream BPF consumes these scalar declarations as CO-RE relocation constants. They name no Linux allocation and allocate no program memory. | [program_storage.h](../tools/componentizer/native_set/program_storage.h) |
+| Anonymous immutable byte strings have no C variable identity. LLVM's global unnamed-address promise permits their private constant storage. Named variables, mutable data and instruction-capture cells do not qualify. | [program_string_storage.h](../tools/componentizer/native_set/program_string_storage.h) |
+| Load-only callers of the declared original native bodies. Never execute. | [protocol_controls.c](../tools/componentizer/native_set/protocol_controls.c) |
+| Opens and loads one caller; never attaches or calls BPF_PROG_TEST_RUN. | [protocol_load.c](../tools/componentizer/native_set/protocol_load.c) |
+| Provide prototype capture implementation. | [prototype_capture.c](../tools/componentizer/native_set/prototype_capture.c) |
+| Compare the source layout along a read, including every enclosing member's name/offset/extent. Unread pointer fields supply no capability and their pointee prototypes are not part of this read interface. | [read_globals.h](../tools/componentizer/native_set/read_globals.h) |
+| One image-driven logical C adapter for every declared native boundary. Generated source is an input to ABI/layout checking, not registration proof. | [record_adapters.cpp](../tools/componentizer/native_set/record_adapters.cpp) |
+| Native backing for generated, image-typed call frames. Only the generated typed acquire/release entries are kfuncs; these untyped internals are not. | [record_frame_memory.c](../tools/componentizer/native_set/record_frame_memory.c) |
+| Bulk native registration metadata from a generated boundary and original BTF. No bodies, prototypes, parameter tags or indirect target sets are invented. | [register_boundary.cpp](../tools/componentizer/native_set/register_boundary.cpp) |
+| Relink native registration/header bodies using retained Linux objects in place. | [relink_registered_image.py](../tools/componentizer/native_set/relink_registered_image.py) |
+| Replay complete export classes on a consumer's native IR and catalogs. | [replay_exports.py](../tools/componentizer/native_set/replay_exports.py) |
+| Preserve source addresses and proven native call ABIs, without entry padding. | [reserve_entry_slots.cpp](../tools/componentizer/native_set/reserve_entry_slots.cpp) |
+| Keep native source initcall order when only standalone objects are rebuilt. | [retained_initcalls.py](../tools/componentizer/native_set/retained_initcalls.py) |
+| Load scoped native-set callers in KVM and retain compressed verifier evidence. | [run_kvm.py](../tools/componentizer/native_set/run_kvm.py) |
+| Build native-set load-only protocol callers; optionally run the loader in a guest. | [run_protocol_controls.py](../tools/componentizer/native_set/run_protocol_controls.py) |
+| Provide runtime constant driver implementation; entry points `run`, `main`. | [runtime_constant_driver.cpp](../tools/componentizer/native_set/runtime_constant_driver.cpp) |
+| Provide runtime constant program implementation; entry points `p_runtime_native_shift`, `p_runtime_change_source`, `runtime_change`. | [runtime_constant_program.c](../tools/componentizer/native_set/runtime_constant_program.c) |
+| A source-less linker declaration can still read the exact bits of a uniquely allocated native integer. This imports no pointer or write role. | [scalar_linker_aliases.h](../tools/componentizer/native_set/scalar_linker_aliases.h) |
+| Recognize one scalar read followed by affine value operations, modeled modulo the DWARF stack width. No second read, address offset or branch fits. A logical source value may bind directly only through the identity check; a different encoding describes physical bytes with an unresolved contract. | [scalar_storage_expression.h](../tools/componentizer/native_set/scalar_storage_expression.h) |
+| Registration can retain several exports; compiler source lookup is unique. | [select_compiler_catalog.cpp](../tools/componentizer/native_set/select_compiler_catalog.cpp) |
+| Provide side storage compiler interfaces; entry points `isSideStorage`, `bindSideStorage`, `bindSideWrites`. | [side_storage.h](../tools/componentizer/native_set/side_storage.h) |
+| Provide sleepable registration delta implementation; entry points `ebpfos_sleepable_delta_filter`. | [sleepable_registration_delta.c](../tools/componentizer/native_set/sleepable_registration_delta.c) |
+| A saved compiler selection can describe IPO's scalar projection rather than a fresh C call. An explicit full registry may also retain the original ABI. Select that original only on a physical mismatch, with identical effects and no additional declaration contracts to translate. NativeSet and the ordinary verifier subsequently check… | [source_abi_views.h](../tools/componentizer/native_set/source_abi_views.h) |
+| An extern array's element comes from C. Its unspecified outer bound comes from the actual ELF allocation; an explicit bound must agree with it. | [source_array_storage.h](../tools/componentizer/native_set/source_array_storage.h) |
+| Preserve declared C call boundaries before source optimization in the eBPF preparation build. The ordinary native image does not use this plugin. This does not import a function: the later NativeSet pass still checks the matching image FUNC_PROTO, contracts and outgoing calls before importing it. | [source_boundaries.cpp](../tools/componentizer/native_set/source_boundaries.cpp) |
+| Resolve a frontend's opaque call declaration only through the current native selection. This adds no registration: NativeSet checks the declaration, image prototype, contracts and call arguments in its ordinary import loop. | [source_boundary_calls.h](../tools/componentizer/native_set/source_boundary_calls.h) |
+| Preserve a declared native interface while its ordinary checked import is deferred. Specializing its body makes an unregistered outside function and loses the original call ABI. This only inhibits source transformations: the image prototype, argument contracts and actual import still need checking. | [source_call_boundaries.h](../tools/componentizer/native_set/source_call_boundaries.h) |
+| Harvest positive source effects even when diagnostics are compiled out. Selected exact macro scopes retain their original bodies until the LLVM importer can bind an existing stock operation; unselected builds stay intact. | [source_context_effects.cpp](../tools/componentizer/native_set/source_context_effects.cpp) |
+| Provide source declaration debug compiler interfaces; entry points `sourceDeclarationDebug`. | [source_declaration_debug.h](../tools/componentizer/native_set/source_declaration_debug.h) |
+| Preserve actual extern C types which Clang omits from DWARF. The LLVM source pass consumes these compile-time witnesses before lowering. Fixed-signature imports need the same source evidence as variadic imports: a reconstructed image type cannot recover C flexible-array declarations. | [source_declarations.cpp](../tools/componentizer/native_set/source_declarations.cpp) |
+| A source-defined helper can preserve the incoming scope without exposing its implementation at each caller. Prove balanced scopes on every CFG edge and exclude opaque calls, assembly and writes outside automatic variables. This grants no pointer fact; the emitted calls still use stock checking. | [source_rcu_calls.h](../tools/componentizer/native_set/source_rcu_calls.h) |
+| A concrete native IR fragment still denotes its original C member when DWARF omits its location. Check the complete native parent layout and the existing integer projection before describing the separately allocated cell. | [source_scalar_vars.h](../tools/componentizer/native_set/source_scalar_vars.h) |
+| An exact stock source wrapper establishes the primitive's semantics. Bind only that actual static-inline source definition, before optimization can erase its scope. The ordinary kfunc checker still checks every emitted call. | [source_scope_calls.h](../tools/componentizer/native_set/source_scope_calls.h) |
+| LTO ordinals belong to one compilation, not to a C declaration. Recover the actual ELF spelling through the source declaration and native DWARF. An absent or ambiguous match leaves the ordinary unresolved relocation; this lookup never rejects a body or changes its prototype or instructions. | [source_static_functions.h](../tools/componentizer/native_set/source_static_functions.h) |
+| Compiler-local symbol suffixes are not C declaration identities. Match only a static declaration with its source identity, C name and line, including its enclosing function or retained native linkage. Typed binding separately checks the allocation, complete BTF/source type and extent. Calls, stores and escaping addresses do not change… | [source_static_variables.h](../tools/componentizer/native_set/source_static_variables.h) |
+| Resolve file-local allocation identity once per compiler invocation. C visibility changes no lifetime, but duplicate ELF names cannot be bound through a name-based typed ksym. Keep the existing extent/section checks. | [static_data_identity.h](../tools/componentizer/native_set/static_data_identity.h) |
+| Use the stock typed helper only for the exact read performed by the selected kernel's helper body. A matching GS opcode alone says nothing about the selected object, its layout, or the instruction's effects. | [stock_current_task_reads.h](../tools/componentizer/native_set/stock_current_task_reads.h) |
+| Read-only differential: emitted CPU/task helpers versus getcpu/getpid. | [stock_helper_cpu_execute.c](../tools/componentizer/native_set/stock_helper_cpu_execute.c) |
+| Captured images retain their source IR in the existing link recipe even after the original per-TU Kbuild objects are retired. Both stock readers use that owner record; their body/type/effect proofs below remain unchanged. | [stock_helper_reads.h](../tools/componentizer/native_set/stock_helper_reads.h) |
+| Read the verifier's existing special-protocol identities, not a copied function-name classifier. BTF_ID_LIST labels in Linux have zero ELF size; generated per-ID labels are elements, while the next owner bounds the list. | [stock_kfuncs.h](../tools/componentizer/native_set/stock_kfuncs.h) |
+| Exact source forwarding to an already registered stock scope kfunc. This generates compiler aliases, never registrations or pointer permissions. | [stock_scope_aliases.cpp](../tools/componentizer/native_set/stock_scope_aliases.cpp) |
+| Provide storage array driver implementation; entry points `main`. | [storage_array_driver.cpp](../tools/componentizer/native_set/storage_array_driver.cpp) |
+| Provide storage array fixture implementation; entry points `main`. | [storage_array_fixture.c](../tools/componentizer/native_set/storage_array_fixture.c) |
+| Provide storage array program implementation; entry points `storage_array`. | [storage_array_program.c](../tools/componentizer/native_set/storage_array_program.c) |
+| Native type vocabulary; allocation coordinates come from the fixture ELF. | [test_aggregate_storage.cpp](../tools/componentizer/native_set/test_aggregate_storage.cpp) |
+| Native child IDs are fixed by matched field and named-alias edges. | [test_anchored_storage.cpp](../tools/componentizer/native_set/test_anchored_storage.cpp) |
+| Native type vocabulary; allocations and DWARF come from real C objects. | [test_anonymous_storage.cpp](../tools/componentizer/native_set/test_anonymous_storage.cpp) |
+| Host fixture BTF for test_append_static_vars.py; never loaded or executed. | [test_append_static_vars.cpp](../tools/componentizer/native_set/test_append_static_vars.cpp) |
+| Differential fixture only: retain a proved native array's initializer in independent map storage. This does not demonstrate in-place Linux access. | [test_array_private_storage.cpp](../tools/componentizer/native_set/test_array_private_storage.cpp) |
+| Native record vocabulary for bitfield storage, without variable entries. | [test_bitfield_storage.cpp](../tools/componentizer/native_set/test_bitfield_storage.cpp) |
+| Exercise test bound object consumers controls; entry points `main`. | [test_bound_object_consumers.cpp](../tools/componentizer/native_set/test_bound_object_consumers.cpp) |
+| Host binding controls only: original native functions are never executed. | [test_call_declarations.cpp](../tools/componentizer/native_set/test_call_declarations.cpp) |
+| Differential enumeration against the original complete-module predicate. | [test_call_sites.cpp](../tools/componentizer/native_set/test_call_sites.cpp) |
+| Exercise test call witness controls; entry points `optimize`, `write`, `main`. | [test_call_witness.cpp](../tools/componentizer/native_set/test_call_witness.cpp) |
+| Exercise test compiler imports controls; entry points `main`. | [test_compiler_imports.cpp](../tools/componentizer/native_set/test_compiler_imports.cpp) |
+| Exercise test constant formals controls; entry points `main`, `out`. | [test_constant_formals.cpp](../tools/componentizer/native_set/test_constant_formals.cpp) |
+| Exercise test constant local initializers controls; entry points `main`. | [test_constant_local_initializers.cpp](../tools/componentizer/native_set/test_constant_local_initializers.cpp) |
+| Controls on measured native calls, using the actual image's BTF contracts. | [test_cpu_storage_calls.cpp](../tools/componentizer/native_set/test_cpu_storage_calls.cpp) |
+| Exercise test current task.bpf controls; entry points `compare_current`. | [test_current_task.bpf.c](../tools/componentizer/native_set/test_current_task.bpf.c) |
+| Only the small generic test input is completed, never a canonical image. | [test_discarded_addressability.cpp](../tools/componentizer/native_set/test_discarded_addressability.cpp) |
+| KVM differential fixture only: replace already-bound native imports with independent map cells. Native allocation identity is tested by the binder; this fixture tests executable normalization, not in-place Linux binding. | [test_encoded_private_storage.cpp](../tools/componentizer/native_set/test_encoded_private_storage.cpp) |
+| Native vocabulary and complete retained-type comparison for encoded cells. | [test_encoded_storage.cpp](../tools/componentizer/native_set/test_encoded_storage.cpp) |
+| Describe compressed native integer cells without inventing source decoding. | [test_encoded_storage.py](../tools/componentizer/native_set/test_encoded_storage.py) |
+| Execute storage-width normalization against separate native C in KVM. | [test_encoded_value_guest.py](../tools/componentizer/native_set/test_encoded_value_guest.py) |
+| Metadata controls, not an execution fixture or an alternative type checker. | [test_finalize_btf.cpp](../tools/componentizer/native_set/test_finalize_btf.cpp) |
+| Exercise test flexible kernel uses controls; entry points `main`. | [test_flexible_kernel_uses.cpp](../tools/componentizer/native_set/test_flexible_kernel_uses.cpp) |
+| Read an initialized Linux flexible allocation in place, against native C. | [test_flexible_native_guest.py](../tools/componentizer/native_set/test_flexible_native_guest.py) |
+| Keep original IR storage when present and the configured C declaration. Assembly-defined objects need only the declaration; storage stays native. | [test_flexible_native_input.cpp](../tools/componentizer/native_set/test_flexible_native_input.cpp) |
+| Host BTF vocabulary and exact ELF coordinates; no kernel execution. | [test_flexible_storage.cpp](../tools/componentizer/native_set/test_flexible_storage.cpp) |
+| A stored callback's nominal enum is not an enum value or a call ABI. | [test_forward_enum_storage.cpp](../tools/componentizer/native_set/test_forward_enum_storage.cpp) |
+| Host fixture vocabulary: actual native ELF/DWARF supplies the allocations. | [test_fresh_storage.cpp](../tools/componentizer/native_set/test_fresh_storage.cpp) |
+| Renamed C statics bind to and read the real native allocation. | [test_function_static_guest.py](../tools/componentizer/native_set/test_function_static_guest.py) |
+| Fixture only: retain one real source declaration under a different LLVM spelling, and link a reader against it. The production binder must recover the actual native allocation; the test creates no replacement storage. | [test_function_static_input.cpp](../tools/componentizer/native_set/test_function_static_input.cpp) |
+| Complete stored function-pointer prototypes without variable descriptions. | [test_function_storage.cpp](../tools/componentizer/native_set/test_function_storage.cpp) |
+| Host compiler controls, with no verifier or execution claim. | [test_global_identities.cpp](../tools/componentizer/native_set/test_global_identities.cpp) |
+| Exercise test global storage views controls; entry points `main`. | [test_global_storage_views.cpp](../tools/componentizer/native_set/test_global_storage_views.cpp) |
+| Preserve C-produced type IDs; omit only fixture variable descriptions. | [test_graph_storage.cpp](../tools/componentizer/native_set/test_graph_storage.cpp) |
+| Generate storage-liveness fixtures without modifying selected Linux bodies. | [test_inert_storage.cpp](../tools/componentizer/native_set/test_inert_storage.cpp) |
+| Exercise test integer record kvm controls; entry points `main`. | [test_integer_record_kvm.cpp](../tools/componentizer/native_set/test_integer_record_kvm.cpp) |
+| Exercise test integer record result controls; entry points `main`. | [test_integer_record_result.cpp](../tools/componentizer/native_set/test_integer_record_result.cpp) |
+| Exercise test kernel storage assembly controls; entry points `main`. | [test_kernel_storage_assembly.cpp](../tools/componentizer/native_set/test_kernel_storage_assembly.cpp) |
+| Host BTF fixture and standalone-header build check, not a kernel image. | [test_kernel_symbol_addresses.cpp](../tools/componentizer/native_set/test_kernel_symbol_addresses.cpp) |
+| Exercise live address observations and publication refusals on host inputs. | [test_kernel_symbol_addresses.py](../tools/componentizer/native_set/test_kernel_symbol_addresses.py) |
+| Keep linker addresses scalar while compiling all source uses unchanged. | [test_kernel_symbol_guest.py](../tools/componentizer/native_set/test_kernel_symbol_guest.py) |
+| Compile a local constant record without importing a nonexistent object. | [test_local_initializer_guest.py](../tools/componentizer/native_set/test_local_initializer_guest.py) |
+| Exercise test memory effects controls; entry points `main`. | [test_memory_effects.cpp](../tools/componentizer/native_set/test_memory_effects.cpp) |
+| Test the actual ConstantMerge result after compiler-local symbol renaming. | [test_merged_storage.cpp](../tools/componentizer/native_set/test_merged_storage.cpp) |
+| Fixed byte packets keep their own checked span beside a kernel object. | [test_mixed_storage_calls.cpp](../tools/componentizer/native_set/test_mixed_storage_calls.cpp) |
+| Bind a named object retained with anonymous ConstantMerge debug data. | [test_named_alias_guest.py](../tools/componentizer/native_set/test_named_alias_guest.py) |
+| One native boundary family. Unsafe-context controls are load-only; the separate source lifetime/copy families execute their valid contexts. | [test_native_context_family.c](../tools/componentizer/native_set/test_native_context_family.c) |
+| Exercise test native entry convention controls; entry points `main`. | [test_native_entry_convention.cpp](../tools/componentizer/native_set/test_native_entry_convention.cpp) |
+| Link against the generated native padding family. The C callers deliberately have no LLVM visibility of the fastcc bodies: this checks the machine ABI. | [test_native_entry_conventions.c](../tools/componentizer/native_set/test_native_entry_conventions.c) |
+| Fixture vocabulary only; the allocations and source types come from C/DWARF. | [test_native_enum_storage.cpp](../tools/componentizer/native_set/test_native_enum_storage.cpp) |
+| Native provider facts follow the complete body and preserve machine code. | [test_native_memory_contracts.py](../tools/componentizer/native_set/test_native_memory_contracts.py) |
+| Pick a real private constant with a file-static C declaration for the compiler fixture. This reads source metadata; it grants no storage rights. | [test_native_pool_input.cpp](../tools/componentizer/native_set/test_native_pool_input.cpp) |
+| One real native RCU lookup family. Invalid lifetime controls are load-only. | [test_native_rcu_family.c](../tools/componentizer/native_set/test_native_rcu_family.c) |
+| Generic class PoC executor; loads and runs the generated BPF entry. | [test_record_frames_execute.c](../tools/componentizer/native_set/test_record_frames_execute.c) |
+| Mutate the real native guard unit/aggregate, never replacement kernel bodies. | [test_refresh_internal_unit.cpp](../tools/componentizer/native_set/test_refresh_internal_unit.cpp) |
+| Retained type vocabulary with one existing allocation and a checked FUNC. | [test_retained_storage.cpp](../tools/componentizer/native_set/test_retained_storage.cpp) |
+| Native and compiled readers use the same original boot capture cells. | [test_runtime_constant_guest.py](../tools/componentizer/native_set/test_runtime_constant_guest.py) |
+| Exercise test scalar storage expression controls; entry points `main`. | [test_scalar_storage_expression.cpp](../tools/componentizer/native_set/test_scalar_storage_expression.cpp) |
+| Bind an original source import against a real kernel and record both loads. | [test_source_static_function_guest.py](../tools/componentizer/native_set/test_source_static_function_guest.py) |
+| Focused compiler fixture: the production declaration binder, without storage. | [test_source_static_functions.cpp](../tools/componentizer/native_set/test_source_static_functions.cpp) |
+| Read-only allocation metadata for test_static_storage_encoding.py. | [test_static_storage_vars.cpp](../tools/componentizer/native_set/test_static_storage_vars.cpp) |
+| Bind split array storage and compare mutable fixture cells in KVM. | [test_storage_array_guest.py](../tools/componentizer/native_set/test_storage_array_guest.py) |
+| Native type vocabulary; allocation extents come only from the fixture ELF. | [test_unsized_storage.cpp](../tools/componentizer/native_set/test_unsized_storage.cpp) |
+| One boundary family: native Linux's existing syscall caller versus verified eBPF's direct native put_timespec64 call, including complete accessible bytes. | [test_user_contract_family.c](../tools/componentizer/native_set/test_user_contract_family.c) |
+| Native vocabulary for C void pointer declarations and their qualifiers. | [test_void_storage.cpp](../tools/componentizer/native_set/test_void_storage.cpp) |
+| One stock timed-loop family; no kernel function replacement. | [timed_loop.bpf.c](../tools/componentizer/native_set/timed_loop.bpf.c) |
+| Compare the complete loop result/store prefix, including a timed escape. | [timed_loop.cpp](../tools/componentizer/native_set/timed_loop.cpp) |
+| Keep the historical flag as a driver-compatible request for production binding, not a pre-verifier refusal based on missing type descriptions. | [typed_kernel_globals.cpp](../tools/componentizer/native_set/typed_kernel_globals.cpp) |
+| Publication cannot turn a Linux allocation into private program state. Follow executable operands and every live initializer, excluding debug witnesses. Unknown source assembly prevents proving that an allocation is dead. An unreferenced external declaration allocates no program memory; unresolved assembly still has to pass ordinary… | [typed_kernel_globals.h](../tools/componentizer/native_set/typed_kernel_globals.h) |
+
+### tools/componentizer/plan
+
+| Job | Module |
+|---|---|
+| User addresses describe scalar representations. Only the kernel-buffer role carries a span, copied from the caller's already-described ABI. | [asm_argument_roles.h](../tools/componentizer/plan/asm_argument_roles.h) |
+| An empty source template emits no machine instruction. Operand flow, clobbers, branches and the consumer's proof domain remain separate facts. | [asm_barrier.h](../tools/componentizer/plan/asm_barrier.h) |
+| Recover the unspecified high halves of narrow register constraints only from the original native callers. A 32-bit constraint by itself is not a MOV32 instruction and establishes no such fact. | [asm_caller_registers.h](../tools/componentizer/plan/asm_caller_registers.h) |
+| This source ABI fact survives removal of a callee's body/debug scope during unit extraction. It concerns DF only, not LLVM argument register placement. | [asm_direction_abi.h](../tools/componentizer/plan/asm_direction_abi.h) |
+| Facts about native source state, not an instruction lowering. In particular this analysis neither replaces GS accesses nor grants pointer provenance. | [asm_direction_flag.h](../tools/componentizer/plan/asm_direction_flag.h) |
+| Provide asm fault lifter compiler interfaces; entry points `liftFaultLoad`. | [asm_fault_lifter.h](../tools/componentizer/plan/asm_fault_lifter.h) |
+| Standalone batch and a module-pass entry point for WK's preparation stage. | [asm_file_batch.cpp](../tools/componentizer/plan/asm_file_batch.cpp) |
+| Memory intrinsics retain the runtime C ABI even when LTO has removed the original library declaration. Recover that prototype, not an implementation: the selected ELF body still goes through the ordinary MC translator. TLI supplies the target's library names; arbitrary assembly entries acquire no convention from this rule, and… | [asm_file_batch.h](../tools/componentizer/plan/asm_file_batch.h) |
+| Provide asm file binding compiler interfaces; entry points `fullRegister`, `inlineABI`, `cABI`. | [asm_file_binding.h](../tools/componentizer/plan/asm_file_binding.h) |
+| Read-only join of the saved M2 graph and the configured machine image. | [asm_file_census.cpp](../tools/componentizer/plan/asm_file_census.cpp) |
+| M2's direct-call structural measurement. This does not establish that a body compiles, that its inline assembly is lowered, or that it verifies. | [asm_file_closure.h](../tools/componentizer/plan/asm_file_closure.h) |
+| Lift saved native assembly objects into LLVM IR with symbol and machine-feature inputs. | [asm_file_lift.cpp](../tools/componentizer/plan/asm_file_lift.cpp) |
+| Source-machine CFG check only. The stock verifier still checks the actual acquired token and its release after ordinary instruction lowering. | [asm_file_user_window.h](../tools/componentizer/plan/asm_file_user_window.h) |
+| Provide asm function lifter compiler interfaces; entry points `registerPortWidth`, `stringPortWidth`, `trapContextRequirement`. | [asm_function_lifter.h](../tools/componentizer/plan/asm_function_lifter.h) |
+| Select an immediate only when the source x86 constraint permits it. Otherwise an allowed register alternative retains the full input value. | [asm_immediate_constraints.h](../tools/componentizer/plan/asm_immediate_constraints.h) |
+| LLVM represents an indirect output as a pointer argument even when the constraint permits a register. Select that register allocation and expose its scalar result. Operand numbers and the source template stay unchanged; the selected instructions still go through MC and FunctionEmitter. | [asm_indirect_outputs.h](../tools/componentizer/plan/asm_indirect_outputs.h) |
+| Provide asm inline constraints compiler interfaces; entry points `bind`. | [asm_inline_constraints.h](../tools/componentizer/plan/asm_inline_constraints.h) |
+| Count MC opcodes at every source site, including instructions whose effect semantics are not yet supported. Parser failures remain explicit rows. | [asm_inline_inventory.h](../tools/componentizer/plan/asm_inline_inventory.h) |
+| Bind the source's LLVM constraints, assemble with MC, and reuse the same register/flags translator as file assembly. Ordinary memory reads can feed that computation; ordinary scalar MOV stores are IR assignments. Atomics and machine contexts need their effect lowerings. No instruction with an unsupported effect is dropped. | [asm_inline_lifter.h](../tools/componentizer/plan/asm_inline_lifter.h) |
+| The object decoder sees instruction bytes emitted by assembler directives, which the recording parser does not report as MCInsts. Keep the failed lifting attempt's diagnosis when that second parser has no instructions. | [asm_inline_requirements.h](../tools/componentizer/plan/asm_inline_requirements.h) |
+| Exact instruction-effect leaves retain their original function, pointer argument and linkage. Only caller-context stock verification can establish that this pointer denotes an IRQ-token slot and that restoration is owed. | [asm_irq_exports.h](../tools/componentizer/plan/asm_irq_exports.h) |
+| Provide asm lifter compiler interfaces; entry points `emitSymbolAttribute`, `emitCommonSymbol`, `emitZerofill`. | [asm_lifter.h](../tools/componentizer/plan/asm_lifter.h) |
+| Assemble original module-level assembly, without compiling or rewriting C. | [asm_module_object.cpp](../tools/componentizer/plan/asm_module_object.cpp) |
+| Read module-level assembler definitions structurally. An assignment is not a function prototype, and a weak alias can be overridden by the link. | [asm_module_symbols.h](../tools/componentizer/plan/asm_module_symbols.h) |
+| Own the MCContext for the whole decoding/lifting operation. MCInst operands must never outlive it, including operands supplied by symbolization. | [asm_object.h](../tools/componentizer/plan/asm_object.h) |
+| Assemble a complete LLVM inline template, including Linux metadata, in memory. The resulting bytes/relocations, not template spelling, establish the instructions executed around a literal call. | [asm_object_assembler.h](../tools/componentizer/plan/asm_object_assembler.h) |
+| A private frame is a constant allocation below the caller's stack. Entry stacks, saved-register slots and frame addresses escaping into other state are deliberately outside this model. Alignment creates a private object; its padding is never guessed from the native caller's address. | [asm_private_frames.h](../tools/componentizer/plan/asm_private_frames.h) |
+| Keep the CALL target in the bytecode relocation and its fault continuation in ordinary CFG. The annotation owns neither the callee nor its execution. | [asm_protected_call.h](../tools/componentizer/plan/asm_protected_call.h) |
+| Prove address + remaining = entry address + entry remaining, modulo the machine word. Match PHIs by predecessor, never by operand position. Cycles must return to the same pair with the same displacement; every other leaf must be the two entry operands. This is an SSA induction, not a loop bound. | [asm_register_progress.h](../tools/componentizer/plan/asm_register_progress.h) |
+| Original result positions: a proven input identity, constant, or retained result. | [asm_register_results.h](../tools/componentizer/plan/asm_register_results.h) |
+| These PC-relative records patch instruction immediates at boot. They do not make the assembly-time value a constant of the running kernel. Linked images merge the records into init data; retain the group extents from their linker symbols as well as named sections in relocatable input. | [asm_runtime_sites.h](../tools/componentizer/plan/asm_runtime_sites.h) |
+| Resolve the relative fields of Linux's packed records. ET_REL coordinates include the target section; a section-relative offset alone is ambiguous. | [asm_sections.h](../tools/componentizer/plan/asm_sections.h) |
+| Bind a CALL's SP identity, without interpreting a template's spelling. The whole-module MC pass supplies its independently decoded callee ABI. | [asm_stack_call.h](../tools/componentizer/plan/asm_stack_call.h) |
+| Native C entry has DF clear. REP STOS writes AX's low word, decrements CX to zero and advances DI; it does not change SP or the condition flags. The constraint-bound SP value is passed through, never read from BPF's SP. | [asm_string_store.h](../tools/componentizer/plan/asm_string_store.h) |
+| A result may be absent on an asm-goto successor. Ignore it only if the source caller cannot observe this dynamic result there, including PHI edges. | [asm_successor_results.h](../tools/componentizer/plan/asm_successor_results.h) |
+| These records can change trap dispatch or supply a returning continuation. Their binding is a separate rule; a no-return annotation cannot replace it. | [asm_terminal_trap.h](../tools/componentizer/plan/asm_terminal_trap.h) |
+| Decode the configured alternative, including empty originals. Template spelling cannot establish whether this CPU actually executes STAC/CLAC. | [asm_user_window.h](../tools/componentizer/plan/asm_user_window.h) |
+| LLVM MC can omit ignored legacy prefixes from MCInst flags. Source STAC and CLAC use their exact three-byte forms before acquiring/releasing a token. | [asm_user_window_opcode.h](../tools/componentizer/plan/asm_user_window_opcode.h) |
+| Scalar qwords hold pairs of dwords in overlapping XMM/YMM/ZMM registers. Legacy SSE writes preserve upper lanes; VEX/EVEX writes zero them. No LLVM vector operation is needed by the BPF backend. Unbound lanes are frozen unknowns and participate in the function emitter's ordinary live-state rejection. | [asm_vector_state.h](../tools/componentizer/plan/asm_vector_state.h) |
+| Compare one ops-slot BTF prototype with its named function in one vmlinux. | [btf_entry_compare.c](../tools/componentizer/plan/btf_entry_compare.c) |
+| Report a named BTF FUNC parameter's pointer target in one ELF image. | [btf_function_arg.c](../tools/componentizer/plan/btf_function_arg.c) |
+| Report same-image BTF FUNC prototype IDs and their coarse LLVM ABI shape. | [btf_function_probe.c](../tools/componentizer/plan/btf_function_probe.c) |
+| Report same-size BTF struct members at an LLVM GEP byte offset. | [btf_member_at_offset.c](../tools/componentizer/plan/btf_member_at_offset.c) |
+| Report named aggregate availability in one same-image BTF read. | [btf_named_type_probe.c](../tools/componentizer/plan/btf_named_type_probe.c) |
+| Audit provider BTF IDs against resolved set8 data in the same vmlinux. | [btf_set8_membership.py](../tools/componentizer/plan/btf_set8_membership.py) |
+| Provide buffer mov data compiler interfaces; entry points `emitBufferMovData`. | [buffer_mov_data.h](../tools/componentizer/plan/buffer_mov_data.h) |
+| r1..r5 use the ordinary x86 call ABI: RDI, RSI, RDX, RCX, R8. Check the complete window before making any address or memory access. All branches restore the original flags. DF is local to this operation. | [buffer_stos_data.h](../tools/componentizer/plan/buffer_stos_data.h) |
+| Inventory BUG/WARN callsite flags in saved component LLVM IR. | [bug_flags_round.py](../tools/componentizer/plan/bug_flags_round.py) |
+| Provide build asm files implementation. | [build-asm-files.sh](../tools/componentizer/plan/build-asm-files.sh) |
+| Provide build x86 implementation. | [build-x86.sh](../tools/componentizer/plan/build-x86.sh) |
+| Provide build implementation. | [build.sh](../tools/componentizer/plan/build.sh) |
+| List IR calls above the five-register BPF call limit without changing IR. | [call_abi_audit.cpp](../tools/componentizer/plan/call_abi_audit.cpp) |
+| Audit over-limit IR calls in saved BPF codegen failures. | [call_abi_frontier.py](../tools/componentizer/plan/call_abi_frontier.py) |
+| Pack direct internal calls above BPF's five-register ABI into an IR frame. | [call_abi_pack.cpp](../tools/componentizer/plan/call_abi_pack.cpp) |
+| Try the optional direct-call frame pass on saved call ABI failures. | [call_abi_pack_trial.py](../tools/componentizer/plan/call_abi_pack_trial.py) |
+| Rank all observed machine-operation blockers in a saved codegen round. | [closure_frontier.py](../tools/componentizer/plan/closure_frontier.py) |
+| Provide constructor execute fixture implementation; entry points `original_constructor`, `bound_constructor`, `constructor_effect`. | [constructor_execute_fixture.c](../tools/componentizer/plan/constructor_execute_fixture.c) |
+| Provide constructor fixture compiler interfaces; entry points `constructor_effect`. | [constructor_fixture.h](../tools/componentizer/plan/constructor_fixture.h) |
+| Provide constructor lens fixture implementation. | [constructor_lens_fixture.c](../tools/componentizer/plan/constructor_lens_fixture.c) |
+| Provide constructor source fixture implementation; entry points `original_constructor`. | [constructor_source_fixture.c](../tools/componentizer/plan/constructor_source_fixture.c) |
+| Rerun the four ownership cuts with scaled measured execution weights. | [cut_sensitivity.py](../tools/componentizer/plan/cut_sensitivity.py) |
+| Vary one matched dynamic field key at a time in a combined cut. | [cut_site_influence.py](../tools/componentizer/plan/cut_site_influence.py) |
+| Drop stack save/restore pairs after inlining removes all dynamic allocas. | [dead_stackframes.cpp](../tools/componentizer/plan/dead_stackframes.cpp) |
+| Audit which earlier E2 dynamic field keys match the planner's exact IR sites. | [dynamic_key_audit.py](../tools/componentizer/plan/dynamic_key_audit.py) |
+| Typed proof services require a readable scalar source and writable status. Linux's original exception handler supplies the emitted MOV's recovery. | [fault_load_data.h](../tools/componentizer/plan/fault_load_data.h) |
+| Provide fault rep data compiler interfaces; entry points `emitFaultRepData`. | [fault_rep_data.h](../tools/componentizer/plan/fault_rep_data.h) |
+| Provide fault store data compiler interfaces; entry points `emitFaultStoreData`. | [fault_store_data.h](../tools/componentizer/plan/fault_store_data.h) |
+| Compare direct type targets named by matched callback typedefs. | [import_callback_target_compare.py](../tools/componentizer/plan/import_callback_target_compare.py) |
+| Compare consumer and provider C prototypes in same-build object DWARF. | [import_dwarf_compare.py](../tools/componentizer/plan/import_dwarf_compare.py) |
+| Compare direct aggregate pointee layouts in same-build object DWARF. | [import_layout_compare.py](../tools/componentizer/plan/import_layout_compare.py) |
+| Compare the next named pointer targets of matching one-hop import layouts. | [import_second_hop_compare.py](../tools/componentizer/plan/import_second_hop_compare.py) |
+| Compare typedef pointer members of already-matched direct pointee layouts. | [import_typedef_member_compare.py](../tools/componentizer/plan/import_typedef_member_compare.py) |
+| Record typed callback tables and inline assembly beside E2's in-Kbuild IR. | [inventory_pass.cpp](../tools/componentizer/plan/inventory_pass.cpp) |
+| Resolve the local branch through MC's object layout. The instruction-only encoder cannot resolve labels and must not discard a pending fixup. | [irq_restore_data.h](../tools/componentizer/plan/irq_restore_data.h) |
+| Produced from the matching image by ebpfos-koperation-bindings. A present table is authoritative, including missing descriptors; stale environment IDs must not turn an unsupported image into a call to a different function. | [koperation_binding.h](../tools/componentizer/plan/koperation_binding.h) |
+| Small bootstrap entry for image-ID discovery before a pass plugin exists. The LLVM pass and this entry use the same MC-encoded C++ recipe catalog. | [koperation_bindings.cpp](../tools/componentizer/plan/koperation_bindings.cpp) |
+| Provide koperation btf id implementation; entry points `integer_size`, `is_void_type`, `matches_type`. | [koperation_btf_id.c](../tools/componentizer/plan/koperation_btf_id.c) |
+| Shared by the instruction lifter and its data-emission pass. Runtime descriptor expansion and native emission remain in the L1 substrate. | [koperation_data.h](../tools/componentizer/plan/koperation_data.h) |
+| Provide koperation emitter compiler interfaces; entry points `koperationAssembly`. | [koperation_emitter.h](../tools/componentizer/plan/koperation_emitter.h) |
+| Report C++ provider inventories against saved lowering/operation metadata. | [koperation_frontier.py](../tools/componentizer/plan/koperation_frontier.py) |
+| Provide koperation image ids implementation. | [koperation_image_ids.sh](../tools/componentizer/plan/koperation_image_ids.sh) |
+| Discovery must not register an absent metadata kind in LLVMContext. Inspect the instruction's actual tags, including when unrelated source metadata is present; getMetadata(StringRef) can change serialized input. | [koperation_result.h](../tools/componentizer/plan/koperation_result.h) |
+| Compile every ready x86 asm form through the IR pass to BPF ELF. | [koperation_smoke.py](../tools/componentizer/plan/koperation_smoke.py) |
+| Include after asm_lifter.h. Non-LOCK x86 bit-string updates, decoded by MC. | [mc_bit_update.h](../tools/componentizer/plan/mc_bit_update.h) |
+| Called while MCContext and expression operands are alive. P can pass the already-parsed instruction directly, after normalizing its operand ABI. | [mc_instruction_stream.h](../tools/componentizer/plan/mc_instruction_stream.h) |
+| LOCK BTS/BTR/BTC change one naturally aligned word. CF is that same atomic operation's old bit, not a reload that can race another CPU. | [mc_locked_bit_update.h](../tools/componentizer/plan/mc_locked_bit_update.h) |
+| A LOCK byte update inside one proved integer region has a word-atomic representation. Shift the byte mask; OR/XOR leave every other bit alone, and AND sets every other mask bit. The same atomic linearization and full ordering apply, including concurrent writes to neighboring bytes. Require the containing field and its alignment rather… | [mc_narrow_locked_bits.h](../tools/componentizer/plan/mc_narrow_locked_bits.h) |
+| Integer-capacity s/t min-cut for the ownership graph. Input: N E, then E directed edges (from, to, capacity). Nodes 0/1 are source/sink. | [mincut.cpp](../tools/componentizer/plan/mincut.cpp) |
+| Report executable module assembly retained by U's linked C closures. | [module_machine_frontier.py](../tools/componentizer/plan/module_machine_frontier.py) |
+| Lower explicit typed export bindings to construction-time operations stores. This does not infer that an object owns its table or a reference to its view. | [ops_bindings.cpp](../tools/componentizer/plan/ops_bindings.cpp) |
+| Host diagnostic only: view ownership/publication are exercised in KVM. | [ops_bindings_fixture.c](../tools/componentizer/plan/ops_bindings_fixture.c) |
+| Retarget an original operations-table store through an owner's typed lens. | [ops_constructor.cpp](../tools/componentizer/plan/ops_constructor.cpp) |
+| Host reference-accounting diagnostic; Linux file/VMA ownership runs in KVM. | [ops_owned_fixture.c](../tools/componentizer/plan/ops_owned_fixture.c) |
+| Discover a source allocation/table/publication association, not its lifetime. | [ops_owner_path.h](../tools/componentizer/plan/ops_owner_path.h) |
+| Compile an owner's declared BTF field path to a read-only LLVM projection. | [ops_projection.cpp](../tools/componentizer/plan/ops_projection.cpp) |
+| Discover a constant record table published into a declared argument field. | [ops_publication.h](../tools/componentizer/plan/ops_publication.h) |
+| Provide owner publication fixture implementation; entry points `observe_operations`, `owner_factory`. | [owner_publication_fixture.c](../tools/componentizer/plan/owner_publication_fixture.c) |
+| Inventory low pointer-tag masks in defined roots, preserving origin limits. | [pointer_tag_inventory.cpp](../tools/componentizer/plan/pointer_tag_inventory.cpp) |
+| Provide publication source fixture implementation; entry points `original_constructor`, `other_constructor`. | [publication_source_fixture.c](../tools/componentizer/plan/publication_source_fixture.c) |
+| Type 9 retains Linux's shared once-warning and original stack handler. A private status distinguishes the fault edge without assigning a source error register. MOV and balanced stack packing preserve arithmetic flags. | [rdmsr_data.h](../tools/componentizer/plan/rdmsr_data.h) |
+| Classify first BPF register-constraint failures from a whole-tree round. | [register_frontier.py](../tools/componentizer/plan/register_frontier.py) |
+| A compiled cell replaces a group of once-patched instruction immediates. Its only writer is the original boot patch loop, at the same source point. The mutable variable which supplied that value is never read by consumers. | [runtime_capture.h](../tools/componentizer/plan/runtime_capture.h) |
+| Compare proposed L1 service ABIs and static kfunc-set membership in one image. | [service_btf_compare.py](../tools/componentizer/plan/service_btf_compare.py) |
+| Bounded same-TU trace from a caller-output pointer slot to direct load uses. This identifies candidate paths; it does not prove intervening memory effects. | [table_output_slots.cpp](../tools/componentizer/plan/table_output_slots.cpp) |
+| Bounded, same-build LLVM IR trace from a pointer parameter to direct stores. Only SSA forwarding and direct calls are followed; aliases through memory, indirect calls, PHIs and selects are deliberately outside this analysis. | [table_parameter_flow.cpp](../tools/componentizer/plan/table_parameter_flow.cpp) |
+| Report immediate SSA uses of calls receiving a typed ops-table global. Stops when the returned pointer enters memory or another call. | [table_return_uses.cpp](../tools/componentizer/plan/table_return_uses.cpp) |
+| Replay saved Kbuild compile commands with the planner inventory plugin. | [table_use_replay.py](../tools/componentizer/plan/table_use_replay.py) |
+| Exercise test asm adc controls; entry points `run`, `main`. | [test_asm_adc.py](../tools/componentizer/plan/test_asm_adc.py) |
+| Exercise test asm cmpxchg controls; entry points `run`, `main`. | [test_asm_cmpxchg.py](../tools/componentizer/plan/test_asm_cmpxchg.py) |
+| A decoded native DF summary survives extraction without its hidden callee. | [test_asm_direction_extraction.py](../tools/componentizer/plan/test_asm_direction_extraction.py) |
+| Compiler diagnostics for source DF facts; no Linux/KVM coverage claim. | [test_asm_direction_flag.py](../tools/componentizer/plan/test_asm_direction_flag.py) |
+| Compare the MC DIV64r lift with native x86 divq on its defined domain. | [test_asm_div64.py](../tools/componentizer/plan/test_asm_div64.py) |
+| Exercise test asm lifter controls; entry points `run`, `main`. | [test_asm_lifter.py](../tools/componentizer/plan/test_asm_lifter.py) |
+| Locked memory arithmetic stays atomic and preserves source barriers. | [test_asm_locked_rmw.py](../tools/componentizer/plan/test_asm_locked_rmw.py) |
+| Exercise test asm memory move controls; entry points `run`, `main`. | [test_asm_memory_move.py](../tools/componentizer/plan/test_asm_memory_move.py) |
+| Exercise test asm mul64 controls; entry points `run`, `main`. | [test_asm_mul64.py](../tools/componentizer/plan/test_asm_mul64.py) |
+| Host diagnostics only: real execution evidence comes from WK/KVM. | [test_asm_runtime_sites.cpp](../tools/componentizer/plan/test_asm_runtime_sites.cpp) |
+| Host query of source DF facts; no machine instruction is executed. | [test_asm_source_direction.cpp](../tools/componentizer/plan/test_asm_source_direction.cpp) |
+| Native differentials for MC-bound REP STOS and its returned operands. | [test_asm_string_store.py](../tools/componentizer/plan/test_asm_string_store.py) |
+| Exercise test asm xadd controls; entry points `run`, `main`. | [test_asm_xadd.py](../tools/componentizer/plan/test_asm_xadd.py) |
+| Exercise test asm xchg controls; entry points `run`, `main`. | [test_asm_xchg.py](../tools/componentizer/plan/test_asm_xchg.py) |
+| Check frame-packed direct calls preserve values and emit BPF ELF. | [test_call_abi_pack.py](../tools/componentizer/plan/test_call_abi_pack.py) |
+| Construct test BTF metadata with libbpf; this fixture emits no program code. | [test_koperation_btf.c](../tools/componentizer/plan/test_koperation_btf.c) |
+| Compare LLVM memcpy loop expansion with native C, including guard bytes. | [test_memcpy_loops.py](../tools/componentizer/plan/test_memcpy_loops.py) |
+| Compare native memset with the C++ LLVM loop lowering, including guards. | [test_memset_loops.py](../tools/componentizer/plan/test_memset_loops.py) |
+| Test input transformation: removing inbounds weakens an optimization promise without changing any address computed by this instruction-family program. | [test_narrow_offsets_fixture.cpp](../tools/componentizer/plan/test_narrow_offsets_fixture.cpp) |
+| Build BTF fixtures; the driver also compiles and executes the emitted C. | [test_ops_bindings.cpp](../tools/componentizer/plan/test_ops_bindings.cpp) |
+| Boot capture and MC consumer contracts; host diagnostics only. | [test_runtime_capture.py](../tools/componentizer/plan/test_runtime_capture.py) |
+| Provide ud2 terminal data compiler interfaces; entry points `emitUd2TerminalData`. | [ud2_terminal_data.h](../tools/componentizer/plan/ud2_terminal_data.h) |
+| Provide user window data compiler interfaces; entry points `emitUserWindowData`. | [user_window_data.h](../tools/componentizer/plan/user_window_data.h) |
+| Split the scalar input with MOVs through a balanced private stack slot. SHR would change the source arithmetic flags before the faulting opcode. | [wrmsr_data.h](../tools/componentizer/plan/wrmsr_data.h) |
+| Inventory target-dependent calls in normal x86 Kbuild IR. | [x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp) |
+
+### tools/componentizer/plan/fixtures
+
+| Job | Module |
+|---|---|
+| Exercise asm call effect controls; entry points `call_effect`, `call_reset`. | [asm_call_effect.c](../tools/componentizer/plan/fixtures/asm_call_effect.c) |
+| Exercise step entry controls; entry points `retry`, `step_fixture_entry`. | [step_entry.c](../tools/componentizer/plan/fixtures/step_entry.c) |
+| Host model storage, supplied directly by the differential harness. | [step_entry.h](../tools/componentizer/plan/fixtures/step_entry.h) |
+
+### tools/componentizer/scope
+
+| Job | Module |
+|---|---|
+| Invoke the measured C++ argument rules without generating source code. | [argument_preparation.py](../tools/componentizer/scope/argument_preparation.py) |
+| Experimental argument contracts for the approved verifier scopes. This tool does not change the default compiler pipeline or insert executable checks. | [arguments.cpp](../tools/componentizer/scope/arguments.cpp) |
+| A read-only sufficient class for an empty emitted-body scope. Ordinary verifier admission still proves stack bounds, initialization and control. Reject unknown calls and memory rather than guessing from LLVM attributes. | [body_scope.h](../tools/componentizer/scope/body_scope.h) |
+| Provide build implementation. | [build.sh](../tools/componentizer/scope/build.sh) |
+| Provide build callx implementation. | [build_callx.sh](../tools/componentizer/scope/build_callx.sh) |
+| Provide build compare records implementation. | [build_compare_records.sh](../tools/componentizer/scope/build_compare_records.sh) |
+| Provide build loops implementation. | [build_loops.sh](../tools/componentizer/scope/build_loops.sh) |
+| Provide build read contracts implementation. | [build_read_contracts.sh](../tools/componentizer/scope/build_read_contracts.sh) |
+| Provide build roundtrip implementation. | [build_roundtrip.sh](../tools/componentizer/scope/build_roundtrip.sh) |
+| Provide build write type aliases implementation. | [build_write_type_aliases.sh](../tools/componentizer/scope/build_write_type_aliases.sh) |
+| Preserve indirect calls in BPF. The verifier checks the actual producer of every target and the field's BTF prototype; the compiler need not find or enumerate targets. No source instruction or argument is rewritten. | [callx.cpp](../tools/componentizer/scope/callx.cpp) |
+| Preserve indirect calls in BPF. The verifier checks the actual producer of every target and the field's BTF prototype; the compiler need not find or enumerate targets. No source instruction or argument is rewritten. | [callx.h](../tools/componentizer/scope/callx.h) |
+| Provide callx test.bpf implementation; entry points `scalar_ok`, `native_oracle`, `pointer_argument`. | [callx_test.bpf.c](../tools/componentizer/scope/callx_test.bpf.c) |
+| Test inputs and a native oracle, not a dispatcher on the compiler path. | [callx_test_module.c](../tools/componentizer/scope/callx_test_module.c) |
+| Provide callx test types compiler interfaces; entry points `long`. | [callx_test_types.h](../tools/componentizer/scope/callx_test_types.h) |
+| Read scope records and compare the rest of serialized compiler units. This diagnostic emits no bitcode and establishes no verifier admission. | [compare_records.cpp](../tools/componentizer/scope/compare_records.cpp) |
+| Ordinary kfunc registration for compiler-generated native field entries. scope-fields.def lists entries, never possible callback targets. | [field_registry.c](../tools/componentizer/scope/field_registry.c) |
+| Provide fixture.bpf implementation; entry points `scope_fixture_reset`, `scope_case`. | [fixture.bpf.c](../tools/componentizer/scope/fixture.bpf.c) |
+| Synthetic callback objects for the scope-C compiler control, never Linux replacement functions. scope-fields.def comes from the C++ compiler. | [fixture.c](../tools/componentizer/scope/fixture.c) |
+| A component owns its maps. Keep this observation readable by lookup, without an external writable mmap held by libbpf during program load. | [fixture_load.c](../tools/componentizer/scope/fixture_load.c) |
+| Experimental source-loop contract selection. No executable instruction edit. | [loops.cpp](../tools/componentizer/scope/loops.cpp) |
+| Provide narrow calls implementation. | [narrow_calls.c](../tools/componentizer/scope/narrow_calls.c) |
+| Compile approved verifier scopes at the measured image stage. | [prepare.py](../tools/componentizer/scope/prepare.py) |
+| Reporting only; an exit in a known loop does not explain an unknown one. | [protocol_loops.h](../tools/componentizer/scope/protocol_loops.h) |
+| Diagnose function annotations blocking ordinary address-result analysis. The annotation-free view exists only in this process; emit no IR or object. | [read_contracts.cpp](../tools/componentizer/scope/read_contracts.cpp) |
+| Inspect existing A argument records using the compiler's read-use analysis. No contracts, instructions or option records are changed. | [read_uses.cpp](../tools/componentizer/scope/read_uses.cpp) |
+| Compare serialized compiler inputs, including ordinary SSA use-list order. Detailed LLVM hashes are diagnostics, not an equivalence proof or admission. | [roundtrip.cpp](../tools/componentizer/scope/roundtrip.cpp) |
+| Existing per-CPU operations keep their typed instruction proofs. Their native CPU selection and preemption discipline come from Linux's source; metadata records this D reliance without altering instructions or checks. | [source_context.h](../tools/componentizer/scope/source_context.h) |
+| Check source NULL paths and unchanged instructions in candidate contracts. | [test_arguments.py](../tools/componentizer/scope/test_arguments.py) |
+| Exercise closed scalar/stack scope facts using real LLVM inputs. | [test_body_scope.py](../tools/componentizer/scope/test_body_scope.py) |
+| Exercise test callx controls; entry points `main`. | [test_callx.cpp](../tools/componentizer/scope/test_callx.cpp) |
+| Exercise test callx kvm controls; entry points `write`, `run`, `main`. | [test_callx_kvm.cpp](../tools/componentizer/scope/test_callx_kvm.cpp) |
+| Complete loop forests must support the experimental E declaration. | [test_loops.py](../tools/componentizer/scope/test_loops.py) |
+| Scope metadata is not an admission verdict or a proof of absent options. | [test_records.py](../tools/componentizer/scope/test_records.py) |
+| Check D reports, real helper IDs and propagation without rewriting inputs. | [test_source_context.py](../tools/componentizer/scope/test_source_context.py) |
+| A merged LLVM record name cannot establish a source write's nominal type. | [test_write_type_aliases.py](../tools/componentizer/scope/test_write_type_aliases.py) |
+| Preparation metadata only. An absent record does not mean fully proven. | [tiers.h](../tools/componentizer/scope/tiers.h) |
+| Report equal-sized source/IR record-name mismatches at writes. Explicit source casts can also differ; a mismatch alone proves no error. This reader emits no authority, annotations, bitcode or admission decision. | [write_type_aliases.cpp](../tools/componentizer/scope/write_type_aliases.cpp) |
+
+### tools/componentizer/sections
+
+| Job | Module |
+|---|---|
+| Provide capture features implementation. | [capture-features.sh](../tools/componentizer/sections/capture-features.sh) |
+| Provide guest features.bpf implementation; entry points `capture_features`. | [guest_features.bpf.c](../tools/componentizer/sections/guest_features.bpf.c) |
+| Provide guest features implementation; entry points `main`. | [guest_features.c](../tools/componentizer/sections/guest_features.c) |
+| The BPF load section describes a program type, not the native lifetime. Attributes survive cloning and physical ABI changes independently of it. | [native_sections.h](../tools/componentizer/sections/native_sections.h) |
+| Interpret x86 metadata-only sections before the instruction lifter runs. | [pass.cpp](../tools/componentizer/sections/pass.cpp) |
+| Differential test for the section-convention pass (U). | [test.py](../tools/componentizer/sections/test.py) |
+| Exercise x86 alt_instr feature and inverted-feature selection natively. | [test_alternative.py](../tools/componentizer/sections/test_alternative.py) |
+
+### tools/componentizer/tests/callx
+
+| Job | Module |
+|---|---|
+| Compile ordinary indirect calls and execute their field prototypes in KVM. | [test_guest.py](../tools/componentizer/tests/callx/test_guest.py) |
+
+### tools/componentizer/tests
+
+| Job | Module |
+|---|---|
+| A negative control removes only the compiler's loop declaration. | [default_scope_entry.cpp](../tools/componentizer/tests/default_scope_entry.cpp) |
+| Import the fixture's original native getter after source range analysis. | [field_native_entry.cpp](../tools/componentizer/tests/field_native_entry.cpp) |
+| Load-only harness: no generated program is attached or executed. | [owned_native_entry.cpp](../tools/componentizer/tests/owned_native_entry.cpp) |
+| Original finite index ranges describe checked read-only argument regions. | [test_bounded_readonly_arguments.py](../tools/componentizer/tests/test_bounded_readonly_arguments.py) |
+| Exercise test btf array layout controls; entry points `main`. | [test_btf_array_layout.cpp](../tools/componentizer/tests/test_btf_array_layout.cpp) |
+| Exercise test btf storage arrays controls; entry points `main`. | [test_btf_storage_arrays.cpp](../tools/componentizer/tests/test_btf_storage_arrays.cpp) |
+| A larger alternative contains pointers in the proposed byte tail. | [test_btf_storage_tails.cpp](../tools/componentizer/tests/test_btf_storage_tails.cpp) |
+| Whole-image caller facts and scalar byte profiles settle in one emission. | [test_readonly_profile_fixedpoint.py](../tools/componentizer/tests/test_readonly_profile_fixedpoint.py) |
+| Exercise test stored pointer arrays controls; entry points `main`. | [test_stored_pointer_arrays.cpp](../tools/componentizer/tests/test_stored_pointer_arrays.cpp) |
+
+### tools/componentizer/tests/frames
+
+| Job | Module |
+|---|---|
+| Exercise driver controls; entry points `main`. | [driver.cpp](../tools/componentizer/tests/frames/driver.cpp) |
+| Exercise program controls; entry points `name`, `nested`, `nested_over_budget`. | [program.c](../tools/componentizer/tests/frames/program.c) |
+| Execute native-stack frames and retain precision and budget refusals. | [test_guest.py](../tools/componentizer/tests/frames/test_guest.py) |
+
+### tools/componentizer/tests/native_abi
+
+| Job | Module |
+|---|---|
+| Exercise aggregate calls controls. | [aggregate_calls.h](../tools/componentizer/tests/native_abi/aggregate_calls.h) |
+| Exercise aggregate driver controls; entry points `main`. | [aggregate_driver.cpp](../tools/componentizer/tests/native_abi/aggregate_driver.cpp) |
+| Exercise aggregate module controls. | [aggregate_module.c](../tools/componentizer/tests/native_abi/aggregate_module.c) |
+| Exercise aggregate program controls; entry points `native_pair`, `native_wide`, `native_rollback`. | [aggregate_program.c](../tools/componentizer/tests/native_abi/aggregate_program.c) |
+| Exercise count calls controls. | [count_calls.h](../tools/componentizer/tests/native_abi/count_calls.h) |
+| Exercise count driver controls; entry points `main`. | [count_driver.cpp](../tools/componentizer/tests/native_abi/count_driver.cpp) |
+| Exercise count module controls. | [count_module.c](../tools/componentizer/tests/native_abi/count_module.c) |
+| Exercise count program controls; entry points `global_count7`, `native_count7`, `indirect_count7`. | [count_program.c](../tools/componentizer/tests/native_abi/count_program.c) |
+| Exercise driver controls; entry points `save`, `main`. | [driver.cpp](../tools/componentizer/tests/native_abi/driver.cpp) |
+| Exercise module controls. | [module.c](../tools/componentizer/tests/native_abi/module.c) |
+| Exercise native record controls. | [native_record.h](../tools/componentizer/tests/native_abi/native_record.h) |
+| Exercise native record driver controls; entry points `main`. | [native_record_driver.cpp](../tools/componentizer/tests/native_abi/native_record_driver.cpp) |
+| Exercise native record module controls. | [native_record_module.c](../tools/componentizer/tests/native_abi/native_record_module.c) |
+| Exercise native record program controls; entry points `native_first`, `indirect_first`, `native_second`. | [native_record_program.c](../tools/componentizer/tests/native_abi/native_record_program.c) |
+| Exercise pointer calls controls. | [pointer_calls.h](../tools/componentizer/tests/native_abi/pointer_calls.h) |
+| Exercise pointer driver controls; entry points `main`. | [pointer_driver.cpp](../tools/componentizer/tests/native_abi/pointer_driver.cpp) |
+| Exercise pointer module controls. | [pointer_module.c](../tools/componentizer/tests/native_abi/pointer_module.c) |
+| Exercise pointer program controls; entry points `global_pointer`, `native_pointer`, `indirect_pointer`. | [pointer_program.c](../tools/componentizer/tests/native_abi/pointer_program.c) |
+| Exercise program controls; entry points `direct_pair`, `native_pair`, `indirect_pair`. | [program.c](../tools/componentizer/tests/native_abi/program.c) |
+| Exercise record pointer controls. | [record_pointer.h](../tools/componentizer/tests/native_abi/record_pointer.h) |
+| Exercise record pointer driver controls; entry points `check_record_entry`, `main`. | [record_pointer_driver.cpp](../tools/componentizer/tests/native_abi/record_pointer_driver.cpp) |
+| A different original body makes an unintended native-entry binding visible. | [record_pointer_module.c](../tools/componentizer/tests/native_abi/record_pointer_module.c) |
+| Exercise record pointer program controls; entry points `global_pair`, `native_pair`, `indirect_pair`. | [record_pointer_program.c](../tools/componentizer/tests/native_abi/record_pointer_program.c) |
+| Exercise record result controls. | [record_result.h](../tools/componentizer/tests/native_abi/record_result.h) |
+| Exercise record result driver controls; entry points `module_btf`, `main`. | [record_result_driver.cpp](../tools/componentizer/tests/native_abi/record_result_driver.cpp) |
+| Exercise record result module controls. | [record_result_module.c](../tools/componentizer/tests/native_abi/record_result_module.c) |
+| Exercise record result program controls; entry points `ro_wide`, `ro_array`, `entry_wide`. | [record_result_program.c](../tools/componentizer/tests/native_abi/record_result_program.c) |
+| Exercise scalar calls controls. | [scalar_calls.h](../tools/componentizer/tests/native_abi/scalar_calls.h) |
+| Exercise scalar driver controls; entry points `main`. | [scalar_driver.cpp](../tools/componentizer/tests/native_abi/scalar_driver.cpp) |
+| Exercise scalar module controls. | [scalar_module.c](../tools/componentizer/tests/native_abi/scalar_module.c) |
+| Exercise scalar program controls; entry points `native7`, `native10`, `native7zero`. | [scalar_program.c](../tools/componentizer/tests/native_abi/scalar_program.c) |
+| Exercise stack controls; entry points `compiled_int_result`, `compiled_void`, `native_int_result`. | [stack.c](../tools/componentizer/tests/native_abi/stack.c) |
+| Real global contracts: these controls exercise the kernel's argument and output checks, with no trusted-load exemption and no executed bad program. | [stack_controls.h](../tools/componentizer/tests/native_abi/stack_controls.h) |
+| Exercise stack driver controls; entry points `main`. | [stack_driver.cpp](../tools/componentizer/tests/native_abi/stack_driver.cpp) |
+| Exercise stack link controls. | [stack_link.c](../tools/componentizer/tests/native_abi/stack_link.c) |
+| Exercise stack link driver controls; entry points `prepare_native_frames`, `module_btf`, `atomic_load`. | [stack_link_driver.cpp](../tools/componentizer/tests/native_abi/stack_link_driver.cpp) |
+| Separate native bodies make an unchanged/fallback entry observable. | [stack_module.c](../tools/componentizer/tests/native_abi/stack_module.c) |
+| Result lies in the component context output region. | [stack_types.h](../tools/componentizer/tests/native_abi/stack_types.h) |
+| Execute aggregate stack arguments through native kfunc and callx calls. | [test_aggregate_guest.py](../tools/componentizer/tests/native_abi/test_aggregate_guest.py) |
+| Execute count stack arguments through native kfunc and callx calls. | [test_count_guest.py](../tools/componentizer/tests/native_abi/test_count_guest.py) |
+| Execute the sixth native argument across compiled, kfunc and field calls. | [test_guest.py](../tools/componentizer/tests/native_abi/test_guest.py) |
+| Execute prototype-typed native record results through kfuncs and callx in KVM. | [test_native_record_guest.py](../tools/componentizer/tests/native_abi/test_native_record_guest.py) |
+| Execute pointer stack arguments through native kfunc and callx calls. | [test_pointer_guest.py](../tools/componentizer/tests/native_abi/test_pointer_guest.py) |
+| Execute record_pointer stack arguments through native kfunc and callx calls. | [test_record_pointer_guest.py](../tools/componentizer/tests/native_abi/test_record_pointer_guest.py) |
+| Execute checked pointer fields in native record results in KVM. | [test_record_result_guest.py](../tools/componentizer/tests/native_abi/test_record_result_guest.py) |
+| Execute scalar stack arguments through native kfunc and callx calls. | [test_scalar_guest.py](../tools/componentizer/tests/native_abi/test_scalar_guest.py) |
+| Execute native stack arguments and hidden result buffers in a real guest. | [test_stack_guest.py](../tools/componentizer/tests/native_abi/test_stack_guest.py) |
+| Link native stack-value entries and call their original symbols in KVM. | [test_stack_link_guest.py](../tools/componentizer/tests/native_abi/test_stack_link_guest.py) |
+| Exercise types controls. | [types.h](../tools/componentizer/tests/native_abi/types.h) |
+
+### tools/componentizer/tests/percpu
+
+| Job | Module |
+|---|---|
+| Exercise driver controls; entry points `main`. | [driver.cpp](../tools/componentizer/tests/percpu/driver.cpp) |
+| Exercise program controls; entry points `existing`, `selected`. | [program.c](../tools/componentizer/tests/percpu/program.c) |
+| Execute the production per-CPU lowering on each of four guest CPUs. | [test_guest.py](../tools/componentizer/tests/percpu/test_guest.py) |
+
+### tools/componentizer/tests/protocol_loops
+
+| Job | Module |
+|---|---|
+| Exercise driver controls; entry points `cpu_pid`, `cpu`, `execution`. | [driver.c](../tools/componentizer/tests/protocol_loops/driver.c) |
+| Exercise observe controls; entry points `observe`. | [observe.h](../tools/componentizer/tests/protocol_loops/observe.h) |
+| Exercise program controls; entry points `entry`. | [program.c](../tools/componentizer/tests/protocol_loops/program.c) |
+| Paired KVM diagnostics for the proposed generic protocol-loop contract. | [test_guest.py](../tools/componentizer/tests/protocol_loops/test_guest.py) |
+
+### tools/componentizer/tests/type_authority
+
+| Job | Module |
+|---|---|
+| Load-only comparison of exact-field and source-type authority. No program in this diagnostic is attached, test-run or published. | [driver.cpp](../tools/componentizer/tests/type_authority/driver.cpp) |
+| Load-only fixtures: these programs are never attached or executed. | [program.c](../tools/componentizer/tests/type_authority/program.c) |
+| Load-only KVM controls for source-type write authority; no kernel patch. | [test_guest.py](../tools/componentizer/tests/type_authority/test_guest.py) |
+
+### tools/componentizer/whole_kernel
+
+| Job | Module |
+|---|---|
+| MC calls and runtime patch records are not LLVM operand uses. Retain their existing source declarations so ordinary lowering sees their ABI or original boot-capture binding. This discovers names only: unknown symbols and local labels gain no ABI, and alternatives still need configured instruction/effect lowering. | [assembly_declarations.h](../tools/componentizer/whole_kernel/assembly_declarations.h) |
+| Classify first BPF call-ABI codegen failures in a whole-kernel census. | [audit_call_abi.py](../tools/componentizer/whole_kernel/audit_call_abi.py) |
+| Classify libbpf's missing extern BTF symbols against the matching LTO IR. | [audit_externs.py](../tools/componentizer/whole_kernel/audit_externs.py) |
+| Extract the failing register state from verifier invalid-access rows. | [audit_invalid_access.py](../tools/componentizer/whole_kernel/audit_invalid_access.py) |
+| Match first unknown-opcode failures to the saved whole-kernel guest logs. | [audit_unknown_opcodes.py](../tools/componentizer/whole_kernel/audit_unknown_opcodes.py) |
+| Expose native C entries with their original prototypes and contexts; retain the separate diagnostic load-entry interface for compiler controls. | [batch_driver.cpp](../tools/componentizer/whole_kernel/batch_driver.cpp) |
+| Measurement loader: libbpf and the guest's unmodified BPF_PROG_LOAD path. | [batch_load.cpp](../tools/componentizer/whole_kernel/batch_load.cpp) |
+| Bounded per-function extraction for the whole-image measurement. | [batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
+| Provide bit count driver implementation; entry points `main`. | [bit_count_driver.cpp](../tools/componentizer/whole_kernel/bit_count_driver.cpp) |
+| Provide bit count fixture implementation; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
+| Provide bit count fixture compiler interfaces; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) |
+| Provide bit count program implementation; entry points `bit_counts`. | [bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) |
+| Resolve image-dependent operation IDs on the retained LLVM calls. The | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
+| Pack isolated four-byte BPF scalar spills after wide frame objects. | [bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) |
+| Measurement names distinguish LTO functions whose source debug names collide. | [btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) |
+| Provide build native backend implementation. | [build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) |
+| Provide build native linkage implementation. | [build-native-linkage.sh](../tools/componentizer/whole_kernel/build-native-linkage.sh) |
+| Provide build native targets implementation. | [build-native-targets.sh](../tools/componentizer/whole_kernel/build-native-targets.sh) |
+| Provide build source image implementation. | [build-source-image.sh](../tools/componentizer/whole_kernel/build-source-image.sh) |
+| Provide build trusted component implementation. | [build-trusted-component.sh](../tools/componentizer/whole_kernel/build-trusted-component.sh) |
+| Provide build implementation. | [build.sh](../tools/componentizer/whole_kernel/build.sh) |
+| Build configured source through the shared upstream compiler pipeline. | [compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
+| Retain direct-call and hardware-event dependencies introduced by compilation. | [compiled_calls.cpp](../tools/componentizer/whole_kernel/compiled_calls.cpp) |
+| Select a whole-image source class for rebuilding retained component outputs. | [component_rebuild_inventory.cpp](../tools/componentizer/whole_kernel/component_rebuild_inventory.cpp) |
+| Select source protocols before extraction or native imports remove their original loops. E assumes native progress; it proves no termination theorem and changes no executable instruction. F is the verifier's default policy, recorded separately from options actually used by this function. | [default_scope.h](../tools/componentizer/whole_kernel/default_scope.h) |
+| Classify first missing BTF symbols by their exact linked-IR uses. | [extern_use_audit.cpp](../tools/componentizer/whole_kernel/extern_use_audit.cpp) |
+| During extraction a retained global's declaration may not yet be listed in its compile unit. Walk its real attachment too, before dead-debug cleanup. | [field_ranges.h](../tools/componentizer/whole_kernel/field_ranges.h) |
+| Enumerate fixed alternatives and bounded induction offsets for observations. This describes the diagnostic's private input domain, not a production contract. Cyclic, NULL, integer and loaded addresses remain unsupported. Keep roots separate when a diagnostic observes several independently owned objects. | [fixed_writer_addresses.h](../tools/componentizer/whole_kernel/fixed_writer_addresses.h) |
+| Provide frame probe implementation; entry points `frame_probe`. | [frame_probe.c](../tools/componentizer/whole_kernel/frame_probe.c) |
+| Provide frame probe compiler interfaces; entry points `frame_probe`. | [frame_probe.h](../tools/componentizer/whole_kernel/frame_probe.h) |
+| Provide frame probe driver implementation; entry points `main`. | [frame_probe_driver.cpp](../tools/componentizer/whole_kernel/frame_probe_driver.cpp) |
+| Find how a function uses a global whose initializer references a callback. | [global_ref_audit.cpp](../tools/componentizer/whole_kernel/global_ref_audit.cpp) |
+| Describe this function's actual fixed stores to native symbols. Bounds, storage writability and scalar layout remain verifier obligations. A tag on a caller never authorizes a callee, and an unknown destination grants nothing. Recompute after lowering so repeated emission cannot retain stale source permissions or change executable IR. | [global_writes.h](../tools/componentizer/whole_kernel/global_writes.h) |
+| Calls outside this cut keep the native ABI. The kernel stack walk follows local calls and function addresses, including callbacks passed to native iterators. Cycles among these bodies cannot form a finite BPF stack walk. | [local_recursion.h](../tools/componentizer/whole_kernel/local_recursion.h) |
+| Expand LLVM zero counts to integer operations for the BPF v3 backend. | [lower_cttz.cpp](../tools/componentizer/whole_kernel/lower_cttz.cpp) |
+| Recover optimized LLVM IR for every module in an LTO kernel build. | [modules.py](../tools/componentizer/whole_kernel/modules.py) |
+| Provide native call clobber driver implementation; entry points `prepare`, `main`, `input`. | [native_call_clobber_driver.cpp](../tools/componentizer/whole_kernel/native_call_clobber_driver.cpp) |
+| Provide native call clobber fixture implementation; entry points `native_call_clobber`. | [native_call_clobber_fixture.c](../tools/componentizer/whole_kernel/native_call_clobber_fixture.c) |
+| Provide native call clobber fixture compiler interfaces. | [native_call_clobber_fixture.h](../tools/componentizer/whole_kernel/native_call_clobber_fixture.h) |
+| Native tracing arguments occupy aligned u64 slots. Retain a full slot load through code generation: byte expansion would erase the verifier's typed pointer result. This is an entry ABI fact, not an ordinary pointer promise. | [native_context_alignment.h](../tools/componentizer/whole_kernel/native_context_alignment.h) |
+| Keep native linkage names and original boot captures for compiled readers. | [native_linkage_names.cpp](../tools/componentizer/whole_kernel/native_linkage_names.cpp) |
+| Test inputs use the configured native headers, including generated config. | [native_record_extent.c](../tools/componentizer/whole_kernel/native_record_extent.c) |
+| Provide native record extent driver implementation; entry points `main`. | [native_record_extent_driver.cpp](../tools/componentizer/whole_kernel/native_record_extent_driver.cpp) |
+| Provide native record extent program implementation; entry points `native_record_extent`. | [native_record_extent_program.c](../tools/componentizer/whole_kernel/native_record_extent_program.c) |
+| A C bool/char/short result defines only its low return-register bits. LLVM's BPF call lowering otherwise permits a wider test of that register. Keep the logical result type and prototype; materialize its width at the physical call boundary, where InstCombine cannot erase the narrowing. Compiled globals need this at address or extent… | [native_scalar_results.h](../tools/componentizer/whole_kernel/native_scalar_results.h) |
+| Source assembly reaching this point has survived the checked IR lifter. Earlier target-assembly producers must identify BPF with bpf.asm. This is needed even for data directives accepted by both assemblers. KOperations and protected BPF calls already have their own structured descriptions. | [native_sequence_inputs.h](../tools/componentizer/whole_kernel/native_sequence_inputs.h) |
+| Focused native/BPF comparisons using shared C and LLVM assembly inputs. | [native_sequence_kvm.py](../tools/componentizer/whole_kernel/native_sequence_kvm.py) |
+| A load-test caller may borrow an actual, permanently allocated kernel object. A byte-map allocation never establishes this object identity. Select only complete mutable globals or original-layout CPU-area members; pointer cells, init/exit allocations and duplicate names supply no input. | [native_storage_inputs.h](../tools/componentizer/whole_kernel/native_storage_inputs.h) |
+| Resolve source component entries against the execution image's real BTF. | [native_targets.cpp](../tools/componentizer/whole_kernel/native_targets.cpp) |
+| Provide native va list driver implementation; entry points `prepare`, `main`. | [native_va_list_driver.cpp](../tools/componentizer/whole_kernel/native_va_list_driver.cpp) |
+| The fixture constructs the same INTEGER-only SysV list as the native variadic caller, including transitions from saved registers to stack. | [native_va_list_fixture.c](../tools/componentizer/whole_kernel/native_va_list_fixture.c) |
+| Provide native va list fixture compiler interfaces. | [native_va_list_fixture.h](../tools/componentizer/whole_kernel/native_va_list_fixture.h) |
+| Provide native varargs driver implementation; entry points `prepare`, `main`, `input`. | [native_varargs_driver.cpp](../tools/componentizer/whole_kernel/native_varargs_driver.cpp) |
+| Provide native varargs fixture implementation; entry points `native_varargs`. | [native_varargs_fixture.c](../tools/componentizer/whole_kernel/native_varargs_fixture.c) |
+| Provide native varargs fixture compiler interfaces. | [native_varargs_fixture.h](../tools/componentizer/whole_kernel/native_varargs_fixture.h) |
+| Describe a NULL-only result without changing the source instructions. This is an obligation: the verifier checks every exit before any caller uses it. | [null_results.h](../tools/componentizer/whole_kernel/null_results.h) |
+| Provide owned types compiler interfaces; entry points `analyze`, `sameLayout`, `emit`. | [owned_types.h](../tools/componentizer/whole_kernel/owned_types.h) |
+| IPO can remove an unused formal from a private function while its source debug prototype keeps that slot. BTF must describe the actual calls, or the JIT's incoming stack area disagrees with the source prototype. Native entries are excluded by the caller; address escapes refuse this cut. | [private_parameter_abi.h](../tools/componentizer/whole_kernel/private_parameter_abi.h) |
+| Provide readonly results compiler interfaces; entry points `readonlyScalarStorage`, `readonlyScalarDescription`, `describeReadonlyResults`. | [readonly_results.h](../tools/componentizer/whole_kernel/readonly_results.h) |
+| Follow the source record's occupied x86 INTEGER words. The backend retains that logical record in BTF while Clang supplies one or two physical results. | [record_readonly_results.h](../tools/componentizer/whole_kernel/record_readonly_results.h) |
+| Compress completed experiment records; never changes BPF code or verdicts. | [result_codec.cpp](../tools/componentizer/whole_kernel/result_codec.cpp) |
+| Provide scalar context compiler interfaces; entry points `requireScalarContextOutputs`, `mandatoryScalarContextStore`. | [scalar_context.h](../tools/componentizer/whole_kernel/scalar_context.h) |
+| Signature-based differential driver. Source bodies and storage are cloned; the driver supplies scalar values, unobserved pointers or source-described storage for constant-offset integer and pointer-field reads, and records results. | [scalar_test_driver.cpp](../tools/componentizer/whole_kernel/scalar_test_driver.cpp) |
+| Diagnostic writer driver: clone one real direct-call unit unchanged, supply private source-sized records, and observe scalar fields / within-record link identity. Absolute addresses from independently owned guests are never compared. | [scalar_writer_test_driver.cpp](../tools/componentizer/whole_kernel/scalar_writer_test_driver.cpp) |
+| A late audit cannot recover control erased by LLVM's poison refinement. | [source_control.cpp](../tools/componentizer/whole_kernel/source_control.cpp) |
+| Read original debug source ownership without changing bodies. | [source_ownership.cpp](../tools/componentizer/whole_kernel/source_ownership.cpp) |
+| Per-function compilation units, or complete source closures for diagnostics. | [split.cpp](../tools/componentizer/whole_kernel/split.cpp) |
+| Run the existing compiler rule, then name measurement BTF functions uniquely. | [subprograms.cpp](../tools/componentizer/whole_kernel/subprograms.cpp) |
+| Per-function/source-closure extraction and compiled linking; host only. | [test-function-units.py](../tools/componentizer/whole_kernel/test-function-units.py) |
+| Compare expanded BPF zero counts against native C inside KVM. | [test_bit_count_guest.py](../tools/componentizer/whole_kernel/test_bit_count_guest.py) |
+| Exercise test code dependencies controls; entry points `controls`, `main`, `roots`. | [test_code_dependencies.cpp](../tools/componentizer/whole_kernel/test_code_dependencies.cpp) |
+| Exercise test compiled calls controls; entry points `CompiledCalls`. | [test_compiled_calls.py](../tools/componentizer/whole_kernel/test_compiled_calls.py) |
+| Host controls: one library retains every load root and real direct call. | [test_component_driver.py](../tools/componentizer/whole_kernel/test_component_driver.py) |
+| Original frame observations compile through existing KOperations in KVM. | [test_frame_probe_guest.py](../tools/componentizer/whole_kernel/test_frame_probe_guest.py) |
+| A changed source body must not inherit an earlier emission's permission. | [test_global_writes.cpp](../tools/componentizer/whole_kernel/test_global_writes.cpp) |
+| Native symbol write facts stay local to actual source stores. | [test_global_writes.py](../tools/componentizer/whole_kernel/test_global_writes.py) |
+| Lazy extraction retains exact selected IR, source contracts and inventory IDs. | [test_lazy_units.py](../tools/componentizer/whole_kernel/test_lazy_units.py) |
+| Exact linker aliases keep one mutable object across extraction and O2. | [test_linker_data_aliases.py](../tools/componentizer/whole_kernel/test_linker_data_aliases.py) |
+| A sixth argument survives a nested call that changes its native register. | [test_native_call_clobber_guest.py](../tools/componentizer/whole_kernel/test_native_call_clobber_guest.py) |
+| Native C parameters carry their actual alignment, even when the program is loaded through the tracing replacement carrier or can sleep. | [test_native_context_alignment.cpp](../tools/componentizer/whole_kernel/test_native_context_alignment.cpp) |
+| Execute the retained native-source layout expressions as ordinary BPF. | [test_native_record_extent_guest.py](../tools/componentizer/whole_kernel/test_native_record_extent_guest.py) |
+| Exercise test native scalar results controls; entry points `main`. | [test_native_scalar_results.cpp](../tools/componentizer/whole_kernel/test_native_scalar_results.cpp) |
+| Exercise test native storage inputs controls; entry points `main`. | [test_native_storage_inputs.cpp](../tools/componentizer/whole_kernel/test_native_storage_inputs.cpp) |
+| Exercise test native storage members controls; entry points `main`. | [test_native_storage_members.cpp](../tools/componentizer/whole_kernel/test_native_storage_members.cpp) |
+| Compare lowered native va_list operations with a real variadic C caller. | [test_native_va_list_guest.py](../tools/componentizer/whole_kernel/test_native_va_list_guest.py) |
+| Native x86 value arguments retain logical BTF with the register filter enabled. | [test_native_value_encoder.py](../tools/componentizer/whole_kernel/test_native_value_encoder.py) |
+| Real source va_start, va_arg and va_copy agree across GP/stack boundaries. | [test_native_varargs_guest.py](../tools/componentizer/whole_kernel/test_native_varargs_guest.py) |
+| Native scalar accesses retain their width at an honest alignment of one. | [test_native_word_memory.py](../tools/componentizer/whole_kernel/test_native_word_memory.py) |
+| Exercise test null results controls; entry points `code`, `main`. | [test_null_results.cpp](../tools/componentizer/whole_kernel/test_null_results.cpp) |
+| NULL contracts preserve source instructions and do not erase other results. | [test_null_results.py](../tools/componentizer/whole_kernel/test_null_results.py) |
+| Exercise test primitive readers controls; entry points `main`. | [test_primitive_readers.cpp](../tools/componentizer/whole_kernel/test_primitive_readers.cpp) |
+| Original primitive reader contracts remain read-only and preserve source roles. | [test_primitive_readers.py](../tools/componentizer/whole_kernel/test_primitive_readers.py) |
+| Generated input maps cannot exempt an original Linux allocation. | [test_program_storage.cpp](../tools/componentizer/whole_kernel/test_program_storage.cpp) |
+| Source ownership is compiler bookkeeping, separate from executable IR. | [test_readonly_kernel_results.cpp](../tools/componentizer/whole_kernel/test_readonly_kernel_results.cpp) |
+| Permanent result descriptions preserve the existing program-lifetime ABI. | [test_readonly_kernel_results.py](../tools/componentizer/whole_kernel/test_readonly_kernel_results.py) |
+| Production exposes the actual C entry. Restore only this fixture's program section; retain its source bodies, prototypes and metadata. | [test_record_readers.cpp](../tools/componentizer/whole_kernel/test_record_readers.cpp) |
+| Read-only record arguments retain layout and never gain write authority. | [test_record_readers.py](../tools/componentizer/whole_kernel/test_record_readers.py) |
+| Exercise test scalar context controls; entry points `main`. | [test_scalar_context.cpp](../tools/componentizer/whole_kernel/test_scalar_context.cpp) |
+| Only an original mandatory scalar output access supplies a source assumption. | [test_scalar_context.py](../tools/componentizer/whole_kernel/test_scalar_context.py) |
+| Check complete integer-result observations against the existing ABI fixture. | [test_scalar_result_driver.py](../tools/componentizer/whole_kernel/test_scalar_result_driver.py) |
+| Keep real C caller interfaces through extraction; invent none for externs. | [test_source_call_prototypes.py](../tools/componentizer/whole_kernel/test_source_call_prototypes.py) |
+| Host controls: source poison must be refused before LLVM can erase it. | [test_source_control.py](../tools/componentizer/whole_kernel/test_source_control.py) |
+| A lazy function must retain its real compilation unit; unknowns stay unknown. | [test_source_ownership.py](../tools/componentizer/whole_kernel/test_source_ownership.py) |
+| Exercise test typed readonly results controls; entry points `code`, `show`, `main`. | [test_typed_readonly_results.cpp](../tools/componentizer/whole_kernel/test_typed_readonly_results.cpp) |
+| Typed permanent results describe source storage without rewriting its uses. | [test_typed_readonly_results.py](../tools/componentizer/whole_kernel/test_typed_readonly_results.py) |
+| Unrelated LLVMContext metadata registrations must not invalidate a unit. | [test_unit_context.py](../tools/componentizer/whole_kernel/test_unit_context.py) |
+| Exercise test verifier successes controls; entry points `json`, `result`, `main`. | [test_verifier_successes.cpp](../tools/componentizer/whole_kernel/test_verifier_successes.cpp) |
+| Cut a discovered component from native source IR. Calls leaving the group keep their original ABI and bind to the native entry, not a per-call adapter. | [trusted_component.cpp](../tools/componentizer/whole_kernel/trusted_component.cpp) |
+| Expose the actual C function as the program entry. Its BTF prototype and native frame describe the arguments and results; there is no synthetic context reader or load-only caller between the entry and its body. | [trusted_entry.h](../tools/componentizer/whole_kernel/trusted_entry.h) |
+| One ordinary field of the real producer. This does not promise trust or non-nullness: the load retains its verifier type and the global call must accept that actual value. Qualified pointers need their own producer scope. | [trusted_field_inputs.h](../tools/componentizer/whole_kernel/trusted_field_inputs.h) |
+| Describe complete core records without erasing their pointer fields. NULL is allowed; every non-NULL exit must prove the exact core BTF type and lifetime. The description changes no instruction and supplies no assumed provenance. | [typed_readonly_results.h](../tools/componentizer/whole_kernel/typed_readonly_results.h) |
+| One instance belongs to one loader invocation: every retry uses the same ELF and field authority. Keep only explicit independent global successes; assumed-valid calls and the final program load result mean different things. | [verifier_successes.h](../tools/componentizer/whole_kernel/verifier_successes.h) |
+
+### tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded
+
+| Job | Module |
+|---|---|
+| Generated by the C++ p-x86-koperation-data pass. kop-atomic32-v1:xchg:seqcst:old=atomic_exchange_u32(ptr,value) kop-atomic32-v1:cmpxchg:seqcst:old=atomic_cmpxchg_u32(ptr,expected,value) kop-atomic32-v1:add:seqcst:old=atomic_fetch_add_u32(ptr,value) | [koperation_atomic32.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_atomic32.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-atomic64-v1:xchg:seqcst:old=atomic_exchange_u64(ptr,value) kop-atomic64-v1:cmpxchg:seqcst:old=atomic_cmpxchg_u64(ptr,expected,value) kop-atomic64-v1:add:seqcst:old=atomic_fetch_add_u64(ptr,value) | [koperation_atomic64.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_atomic64.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-bit64-v1:test:old=bit_load_u64(base,index) kop-bit64-v1:set:old=atomic_bit_set_u64(base,index) kop-bit64-v1:reset:old=atomic_bit_reset_u64(base,index) kop-bit64-v1:reset_nolock:non_atomic_bit_reset_u64(base,index) | [koperation_bit64.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_bit64.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-cmp-mask32-v1:result=-1-if-unsigned-right-less-than-left-else-0 kop-cmp-mask64-v1:result=-1-if-unsigned-right-less-than-left-else-0 | [koperation_cmp_mask.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_cmp_mask.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-compiler-barrier-v1:compile-order-only kop-pause-v1:no-architectural-state-change;spin-wait-hint | [koperation_compiler_barrier.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_compiler_barrier.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-current-task-v1:trusted-task-ptr=get-current-task-btf() | [koperation_current_task.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_current_task.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-load32-v1:value=load-u32(ptr) | [koperation_load32.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_load32.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. Include after linux/bpf.h and crypto/sha2.h. | [koperation_opcode.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_opcode.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-tzcnt64-v1:zero=64;otherwise=trailing-zero-count-u64 | [koperation_tzcnt64.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_tzcnt64.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. kop-xadd64-v1:seqcst:old=atomic_fetch_add_u64(ptr,delta) | [koperation_xadd64.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/koperation_xadd64.generated.h) |
+| Generated by the C++ p-x86-koperation-data pass. | [pointer_tag.generated.h](../tools/componentizer/whole_kernel/koperation-inputs-fixture/recorded/pointer_tag.generated.h) |
+
+### tools/eval
+
+| Job | Module |
+|---|---|
+| Run census and evaluation subcommands with python3 -m tools.eval. | [__main__.py](../tools/eval/__main__.py) |
+| Census and evaluation command; calculation and orchestration live in libraries. | [cli.py](../tools/eval/cli.py) |
+| Library handlers exposed by the evaluation command. | [commands.py](../tools/eval/commands.py) |
+| Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
+| Measure one AOT image; compiler and loading decisions belong to AOTALL. | [measure.py](../tools/eval/measure.py) |
+| Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |
+| L8b capability-labelled microbenchmarks and concurrent read(2) controls. | [ptview_pcid.py](../tools/eval/ptview_pcid.py) |
+| Inventory refusal diagnostics and match them to retained function failures. | [refusals.py](../tools/eval/refusals.py) |
+| Counts use original definitions and failed evidence stays unknown. | [test_measure.py](../tools/eval/test_measure.py) |
+
+### tools/eval/baselines
+
+| Job | Module |
+|---|---|
+| A measurement caller, identical in every baseline arm. | [call_probe.c](../tools/eval/baselines/call_probe.c) |
+| Measure a real exported kernel function through native/livepatch/ftrace. | [calls.py](../tools/eval/baselines/calls.py) |
+| Replay an exact saved baseline once in a fresh KVM guest. | [replay.py](../tools/eval/baselines/replay.py) |
+| Build and run the upstream scx_simple scheduler against native CFS/EEVDF. | [sched_ext.py](../tools/eval/baselines/sched_ext.py) |
+| Observe upstream sched_ext attachment and retirement from user space. | [sched_ext_switch.cpp](../tools/eval/baselines/sched_ext_switch.cpp) |
+| Measure upstream sched_ext attach/detach intervals with saved inputs. | [sched_ext_switch.py](../tools/eval/baselines/sched_ext_switch.py) |
+| Summarize retained baseline windows without mixing their timing scopes. | [summary.py](../tools/eval/baselines/summary.py) |
+| Matched native, upstream livepatch and ftrace trampoline TTY workloads. | [tty.py](../tools/eval/baselines/tty.py) |
+| Comparison fixture: ftrace IP redirection to the unchanged configured C. | [tty_trampoline.c](../tools/eval/baselines/tty_trampoline.c) |
+
+### tools/eval/whole_image
+
+| Job | Module |
+|---|---|
+| Named loss triage from completed, comparable original-function tables. | [admission_losses.py](../tools/eval/whole_image/admission_losses.py) |
+| Keep admitted typed IR as compressed runtime inputs, separate from build units. | [admitted_sources.py](../tools/eval/whole_image/admitted_sources.py) |
+| Real KVM cache controls; bounded timing, never a whole-image speed claim. | [benchmark_cache.py](../tools/eval/whole_image/benchmark_cache.py) |
+| Join canonical BusyBox trace names to measured whole-image closure flags. | [busybox_coverage.py](../tools/eval/whole_image/busybox_coverage.py) |
+| Content-addressed experiment outputs, never a runtime/verifier code cache. | [cache.py](../tools/eval/whole_image/cache.py) |
+| Bound offline cache writes after the observed node-scratch eviction. | [cache_budget.py](../tools/eval/whole_image/cache_budget.py) |
+| Share immutable compression only when the run keeps its own file reference. | [cache_input_links.py](../tools/eval/whole_image/cache_input_links.py) |
+| Audit call-free source leaves against their actual admitted ELF and receipt. | [call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) |
+| Compare immutable named prefixes, preserving own and complete-load stops. | [checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) |
+| Short canonical census headline; counts and cause examples live in CSV. | [closed_status.py](../tools/eval/whole_image/closed_status.py) |
+| Inventory declared exception-entry obligations without inferring reachability. | [closure_events.py](../tools/eval/whole_image/closure_events.py) |
+| Provide compile queue driver implementation; entry points `main`. | [compile_queue_driver.cpp](../tools/eval/whole_image/compile_queue_driver.cpp) |
+| Provide compile queue fixture implementation; entry points `queued0`, `queued1`, `queued2`. | [compile_queue_fixture.c](../tools/eval/whole_image/compile_queue_fixture.c) |
+| Reuse terminal offline compilation outcomes without restoring every stage. | [compile_results.py](../tools/eval/whole_image/compile_results.py) |
+| Retain emitted call data for historical diagnostics without load screening. | [compiled_calls.py](../tools/eval/whole_image/compiled_calls.py) |
+| Publish joined compiler outcomes before load preparation, without new tools. | [compiler_checkpoint.py](../tools/eval/whole_image/compiler_checkpoint.py) |
+| Compile and measure the compiler's components in KVM. | [component_census.py](../tools/eval/whole_image/component_census.py) |
+| Provide component load implementation; entry points `main`. | [component_load.c](../tools/eval/whole_image/component_load.c) |
+| Replace rebuilt component records and prepare one whole-image transaction. | [component_replay.py](../tools/eval/whole_image/component_replay.py) |
+| Use the shared source pipeline to distinguish body admission from entry refusal. | [context_admit.py](../tools/eval/whole_image/context_admit.py) |
+| Archive the scoped compiler inputs and replay body/entry reporting independently. | [context_finish.py](../tools/eval/whole_image/context_finish.py) |
+| Reprepare the measured context-repair cut through the ordinary shared compiler. | [context_readmission.py](../tools/eval/whole_image/context_readmission.py) |
+| Summarize actual host entry refusals and separately attributed KVM body loads. | [context_report.py](../tools/eval/whole_image/context_report.py) |
+| Retire the scoped readmission build after its exact analysis and CSVs are pushed. | [context_retire.py](../tools/eval/whole_image/context_retire.py) |
+| Retain reusable compiler inputs independently of the disposable node cache. | [durable_inputs.py](../tools/eval/whole_image/durable_inputs.py) |
+| Build the existing component entry tools; retain their small source closure. | [entry_tools.py](../tools/eval/whole_image/entry_tools.py) |
+| Keep the census sections of STATUS on one published measurement cohort. | [epoch_status.py](../tools/eval/whole_image/epoch_status.py) |
+| Publish the batch's measured analysis and small CSV before raw cleanup. | [evidence.py](../tools/eval/whole_image/evidence.py) |
+| Retain C++ source-write and field-invariant metadata in normal builds. | [field_metadata.py](../tools/eval/whole_image/field_metadata.py) |
+| Compare the completed epoch, without rerunning compilation or verification. | [full_comparison.py](../tools/eval/whole_image/full_comparison.py) |
+| Extract completed-epoch closure, cache and link-gap tables from frozen data. | [full_detail.py](../tools/eval/whole_image/full_detail.py) |
+| Select diagnostic roots with their real eBPF callee closure. | [function_selection.py](../tools/eval/whole_image/function_selection.py) |
+| Freeze the coordinator's observed headline drop and subsequent checked gains. | [headline_attribution.py](../tools/eval/whole_image/headline_attribution.py) |
+| Explain named link and witness gains/losses against published headline values. | [headline_changes.py](../tools/eval/whole_image/headline_changes.py) |
+| Read-only closure audit of actual globally admitted roots and real helpers. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
+| Classify saved open-census stops; never assert facts or issue verifier loads. | [hint_triage.py](../tools/eval/whole_image/hint_triage.py) |
+| Keep scoped hub measurements beside, and distinct from, full-run totals. | [hub_board.py](../tools/eval/whole_image/hub_board.py) |
+| Scoped, pushed-rule hub feedback; the separate full watcher stays running. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py) |
+| Build scoped compiler tools from committed sources using existing P9 recipes. | [hub_sources.py](../tools/eval/whole_image/hub_sources.py) |
+| Prepare a verifier-first image transaction in bounded component batches. | [image_tiers.py](../tools/eval/whole_image/image_tiers.py) |
+| Compare workloads in separate native, AOT or entry-linked KVM boots. | [image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
+| Join audited stock/L1 measurements without reusing image-local bindings. | [kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) |
+| Switch the sole controller at a completed stock boundary, freezing that arm. | [kernel_transition.py](../tools/eval/whole_image/kernel_transition.py) |
+| Keep the coordinator's link headline independent of application trial counts. | [link_headline.py](../tools/eval/whole_image/link_headline.py) |
+| Declare source writes after linking, scoped to the actual loaded object. | [linked_authority.py](../tools/eval/whole_image/linked_authority.py) |
+| Read saved KVM verdicts and a read-only canonical LLVM module census. | [module_readiness.py](../tools/eval/whole_image/module_readiness.py) |
+| Cause-first feedback for original callers of compiler-marked kfunc imports. | [native_callers.py](../tools/eval/whole_image/native_callers.py) |
+| Account for actual compiler-marked native kfunc edges, per caller. | [native_dependencies.py](../tools/eval/whole_image/native_dependencies.py) |
+| Audit emitted call closures using exact P9 objects and actual kernel receipts. | [object_closure.py](../tools/eval/whole_image/object_closure.py) |
+| Reparse only published open-image batches; do not run a compiler or guest. | [open_image_frontier.py](../tools/eval/whole_image/open_image_frontier.py) |
+| Own the sole image-wide open-boundary census and refresh committed rules. | [open_image_watch.py](../tools/eval/whole_image/open_image_watch.py) |
+| Commit explicit evidence paths and owned table rows without foreign hunks. | [owned_rows.py](../tools/eval/whole_image/owned_rows.py) |
+| Refresh named deltas and emitted closure using existing P9 artifacts only. | [prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) |
+| Derive cause-first clusters and matched closure movement from frozen snapshots. | [prefix_report.py](../tools/eval/whole_image/prefix_report.py) |
+| Reuse finished offline load preparation without restoring intermediate IR. | [preparation_results.py](../tools/eval/whole_image/preparation_results.py) |
+| Build a committed generic kernel without the shared checkout's private fixtures. | [prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) |
+| One durable WK publication phase across all background publishers. | [publication.py](../tools/eval/whole_image/publication.py) |
+| Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
+| Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
+| Replay closure claims from captured LLVM views, without cache or ELF parser. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
+| Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
+| Rebuild a retired compiler from its actual per-tool build commands. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) |
+| Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
+| Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
+| Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |
+| Recover exact archived source units and retain them outside the offline cache. | [restore_unit_inputs.py](../tools/eval/whole_image/restore_unit_inputs.py) |
+| Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
+| Keep generated compressed phase inputs ahead of legacy source pruning. | [retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) |
+| Retain consumed comparison/cache inputs after published raw retirement. | [retention.py](../tools/eval/whole_image/retention.py) |
+| Retire one explicitly named inactive WK raw corpus after exact evidence push. | [retire_eval_raw.py](../tools/eval/whole_image/retire_eval_raw.py) |
+| Remove completed, superseded open-census units after their data is pushed. | [retire_open_intermediates.py](../tools/eval/whole_image/retire_open_intermediates.py) |
+| Whole-image compilation and stock-KVM admission; Python only orchestrates. | [run.py](../tools/eval/whole_image/run.py) |
+| Attribute recorded running-image tiers; never decide whether code may load. | [running_coverage.py](../tools/eval/whole_image/running_coverage.py) |
+| Attribute verifier-used options to named functions in each loaded program. | [runtime_scopes.py](../tools/eval/whole_image/runtime_scopes.py) |
+| Join the complete current scheduler verdict cut to checked historical link names. | [scheduler_current_gap.py](../tools/eval/whole_image/scheduler_current_gap.py) |
+| Reporting categories for original scheduler functions, not verifier causes. | [scheduler_kinds.py](../tools/eval/whole_image/scheduler_kinds.py) |
+| Find changed load inputs from real ELF imports, retaining source closure. | [scope_affected.py](../tools/eval/whole_image/scope_affected.py) |
+| Report compiler-owned argument profiles over saved complete populations. | [scope_argument_records.py](../tools/eval/whole_image/scope_argument_records.py) |
+| Scan every compiled original for experimental A/B argument contracts. | [scope_arguments.py](../tools/eval/whole_image/scope_arguments.py) |
+| Read emitted-body scope facts over complete, saved compiled populations. | [scope_body_records.py](../tools/eval/whole_image/scope_body_records.py) |
+| Compare emitted BTF graphs, retaining every type, name and annotation. | [scope_btf_compare.py](../tools/eval/whole_image/scope_btf_compare.py) |
+| Read actual BTF function interfaces for compiler/import diagnostics. | [scope_btf_interfaces.py](../tools/eval/whole_image/scope_btf_interfaces.py) |
+| Compile retained units with the register-call ABI and compare saved objects. | [scope_callx_replay.py](../tools/eval/whole_image/scope_callx_replay.py) |
+| Report the complete indirect-call class and retained compiler controls. | [scope_callx_report.py](../tools/eval/whole_image/scope_callx_report.py) |
+| Compare an entire selected compiler class with retained source preparation. | [scope_class_compile.py](../tools/eval/whole_image/scope_class_compile.py) |
+| Load both compiler variants of a measured class using the saved WK recipe. | [scope_class_load.py](../tools/eval/whole_image/scope_class_load.py) |
+| Compare scope-only variants with every original compiled ELF. | [scope_codegen.py](../tools/eval/whole_image/scope_codegen.py) |
+| Rank a completed compiler checkpoint separately from pending admission. | [scope_compile_failures.py](../tools/eval/whole_image/scope_compile_failures.py) |
+| Count scope compiler deltas over the complete baseline, not selected pairs. | [scope_compiler_report.py](../tools/eval/whole_image/scope_compiler_report.py) |
+| Measure source-contract retention across optional C and E preparation. | [scope_composition.py](../tools/eval/whole_image/scope_composition.py) |
+| Measure positive CPU/context scope observations over all compiled functions. | [scope_context_inventory.py](../tools/eval/whole_image/scope_context_inventory.py) |
+| Extract changed prepared functions with the baseline's real unit reader. | [scope_extract_variants.py](../tools/eval/whole_image/scope_extract_variants.py) |
+| Rank saved whole-image first failures; never infer an option's gain. | [scope_failures.py](../tools/eval/whole_image/scope_failures.py) |
+| Provide scope field bindings implementation; entry points `main`. | [scope_field_bindings.c](../tools/eval/whole_image/scope_field_bindings.c) |
+| Stage shared or smaller field tables with identical bound permissions. | [scope_fields.py](../tools/eval/whole_image/scope_fields.py) |
+| Measure the experimental C field interface in one synthetic KVM fixture. | [scope_fixture.py](../tools/eval/whole_image/scope_fixture.py) |
+| Drain completed scope objects while the whole-image preparation continues. | [scope_follow.py](../tools/eval/whole_image/scope_follow.py) |
+| Rebuild a header's compiler consumers from retained commands and source trees. | [scope_header_rebuild.py](../tools/eval/whole_image/scope_header_rebuild.py) |
+| Build and compare single-register C record calls in real KVM guests. | [scope_integer_record.py](../tools/eval/whole_image/scope_integer_record.py) |
+| Extract compiler, tier and KVM results for the C record result class. | [scope_integer_record_report.py](../tools/eval/whole_image/scope_integer_record_report.py) |
+| Read finished scope intervals without changing workers, verdicts or tiers. | [scope_interval.py](../tools/eval/whole_image/scope_interval.py) |
+| Load scope variants with the existing census loader in a shared KVM guest. | [scope_load.py](../tools/eval/whole_image/scope_load.py) |
+| Check cold-loader record storage, without loading an eBPF program. | [scope_log_storage.py](../tools/eval/whole_image/scope_log_storage.py) |
+| Read whole-function native registration and compiler-class measurements. | [scope_native_report.py](../tools/eval/whole_image/scope_native_report.py) |
+| Compare complete per-function compiler output; infer no verifier gain. | [scope_object_report.py](../tools/eval/whole_image/scope_object_report.py) |
+| Rank finished A-D comparisons; incomplete measurements have no gain order. | [scope_rank.py](../tools/eval/whole_image/scope_rank.py) |
+| Verify finished scope load objects while their preparation continues. | [scope_ready.py](../tools/eval/whole_image/scope_ready.py) |
+| Read compiler scope metadata without assigning admission or final tiers. | [scope_records.py](../tools/eval/whole_image/scope_records.py) |
+| Join scope candidates and frozen names without inventing final tiers. | [scope_report.py](../tools/eval/whole_image/scope_report.py) |
+| Compare native-result normalization and regenerate changed compiled units. | [scope_result_width.py](../tools/eval/whole_image/scope_result_width.py) |
+| Reuse compiler observations only across load retries of unchanged units. | [scope_results.py](../tools/eval/whole_image/scope_results.py) |
+| Recover complete records from an interrupted finite scope loader session. | [scope_saved.py](../tools/eval/whole_image/scope_saved.py) |
+| Snapshot finished, separate scope cohorts without assigning whole-image gains. | [scope_snapshot.py](../tools/eval/whole_image/scope_snapshot.py) |
+| Inspect A/B before preparation, retaining previously uncompiled originals. | [scope_source_arguments.py](../tools/eval/whole_image/scope_source_arguments.py) |
+| Compare source-authority collectors on a class of saved terminal units. | [scope_terminal_authority.py](../tools/eval/whole_image/scope_terminal_authority.py) |
+| Place regenerable compilation work beside an explicitly relocated cache. | [scratch.py](../tools/eval/whole_image/scratch.py) |
+| WK's regenerable node-disk storage; compressed evidence stays durable. | [scratch_space.py](../tools/eval/whole_image/scratch_space.py) |
+| Import complete real KVM records while their measured objects still exist. | [seed_cache.py](../tools/eval/whole_image/seed_cache.py) |
+| Sequential full-image single-pass replay after the first cache bootstrap. | [single_pass_benchmark.py](../tools/eval/whole_image/single_pass_benchmark.py) |
+| Rank original-IR dependencies without changing open-boundary verdicts. | [source_dependency_frontier.py](../tools/eval/whole_image/source_dependency_frontier.py) |
+| Attribute stock global-function checks separately from the whole load. | [subprograms.py](../tools/eval/whole_image/subprograms.py) |
+| Supplement source write declarations with checked terminal-source footprints. | [terminal_authority.py](../tools/eval/whole_image/terminal_authority.py) |
+| Publish and share closed compiler inputs while a frozen full run continues. | [terminal_retention.py](../tools/eval/whole_image/terminal_retention.py) |
+| Observed batch hazards: closure propagation, diagnostic attribution, extraction. | [test_batch.py](../tools/eval/whole_image/test_batch.py) |
+| Cache invalidation and reuse must preserve real compiler/stock evidence. | [test_cache.py](../tools/eval/whole_image/test_cache.py) |
+| Execute real compiler outputs made through the cancellable compilation queue. | [test_compile_queue_guest.py](../tools/eval/whole_image/test_compile_queue_guest.py) |
+| Component failures, private copies and tier attribution use real products. | [test_component_census.py](../tools/eval/whole_image/test_component_census.py) |
+| Validated cached stages need disk input only when their successor executes. | [test_deferred_cache.py](../tools/eval/whole_image/test_deferred_cache.py) |
+| Committed source capture and real offline cache recipe reuse (host controls). | [test_hub_sources.py](../tools/eval/whole_image/test_hub_sources.py) |
+| Real local-Git controls for the observed concurrent shared-row trap. | [test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) |
+| Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
+| Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
+| Scope offline verdict receipts to authority rows named by the loaded ELF. | [verdict_protocol.py](../tools/eval/whole_image/verdict_protocol.py) |
+| Stateless classification of retained verifier diagnostics; no load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
+| Stream the independent-body census to real KVM and RT, using WK's P9 caches. | [whole_open.py](../tools/eval/whole_image/whole_open.py) |
+| Bound unfinished work and retire intermediates even on input loss. | [work_pool.py](../tools/eval/whole_image/work_pool.py) |
+
+### tools/kvm_guest
+
+| Job | Module |
+|---|---|
+| Bound a Linux test guest independently of its Python controller. | [__init__.py](../tools/kvm_guest/__init__.py) |
+| Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
+| Hold an immutable result archive while QEMU exports its physical pages. | [export.c](../tools/kvm_guest/export.c) |
+| QEMU physical-memory result export; no guest disk or network driver. | [memory.py](../tools/kvm_guest/memory.py) |
