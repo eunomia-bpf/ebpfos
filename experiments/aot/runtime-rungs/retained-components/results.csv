@@ -99,3 +99,9 @@ runtime-file-mask-build,pass,0.358461394906044,results/link-runtime-closure-2026
 runtime-file-mask-host,pass,0.0015787146985530853,results/link-runtime-closure-20261104/workload-host-status.json
 runtime-file-mask-protocol-host,pass,3.1041097659617662,results/link-runtime-closure-20261104/workload-protocol-host-status.json
 runtime-file-mask-kvm,pass,14.991298743523657,results/link-runtime-closure-20261104/shared-probe-kvm-status.json
+runtime-staged-input-host-before,failed-snapshot-selection,0.3727437602356076,results/link-runtime-prepared-intake-20261104/host-before-status.json
+runtime-staged-input-host,pass,0.3450939515605569,results/link-runtime-prepared-intake-20261104/host-status.json
+runtime-loader-current-uapi-build,pass,1.08095782995224,results/link-runtime-prepared-intake-20261104/loader-current-uapi-status.json
+runtime-loader-native1-uapi-build,pass,1.0424801455810666,results/link-runtime-prepared-intake-20261104/loader-native1-uapi-status.json
+runtime-packed-input-old-loader-kvm,failed-before-verifier,15.167962122708559,results/link-runtime-prepared-intake-20261104/kvm-status.json
+runtime-packed-input-matching-loader-kvm,pass,11.426321846432984,results/link-runtime-prepared-intake-20261104/matching-kvm-status.json

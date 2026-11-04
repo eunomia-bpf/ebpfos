@@ -36,6 +36,30 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     entries[0].pop('field_authority')
     prepare_image(entries, retained)
     assert not (retained/authority.name).exists()
+    # A staged snapshot outlives the compiler output it came from. Reuse
+    # that exact object when a producer is re-emitted or retired for space.
+    from tools.aot.sections import read_entry_program, load_sections
+    original, obj = source/'retiring.c', source/'retiring.o'
+    original.write_text('__attribute__((section("component/entry"))) '
+        'int entry(void *ctx){return 7;}\n'
+        'const char records[] __attribute__((section(".BPF.native_sections"),used))='
+        '"entry\\0.text";\n'
+        'char LICENSE[] __attribute__((section("license")))="GPL";\n')
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-fstack-size-section',
+                    '-c',original,'-o',obj],check=True)
+    packed = tmp_path/'packed'
+    frozen = [dict(object=str(obj),program='entry',target='body',tier='auto')]
+    prepare_image(frozen,packed,pack_objects=True)
+    (packed/'entries.json').write_text(json.dumps(frozen))
+    snapshot = packed/'object-0.o.gz'
+    for retired in (False, True):
+        if retired: obj.unlink()
+        else: obj.write_bytes(b're-emitted compiler output, not the staged snapshot')
+        prepare_export(packed,tmp_path/'packed-export')
+        files = json.loads((tmp_path/'packed-export/files.json').read_text())
+        assert files[snapshot.name] == str(snapshot)
+        assert read_entry_program(snapshot) == 'entry'
+        assert load_sections(files) == {'entry-0': {'entry': '.text'}}
     # Census partitioning must preserve the same pre-load source metadata.
     from types import SimpleNamespace
     from tools.aot import census_export

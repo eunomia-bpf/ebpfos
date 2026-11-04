@@ -46,7 +46,11 @@ def prepare(source, output):
         obj, program, function, _, frames, *binding = row
         if (program, function) != (entry['program'], entry['target']):
             raise ValueError('Prepared source entry differs from its load plan')
-        paths = {obj: str(Path(entry['object']).resolve()), frames: str(source/frames)}
+        # The plan's staged object is the frozen load input. Its producer can
+        # be re-emitted or retired after preparation without changing it.
+        staged = source/obj
+        object_path = staged if staged.is_file() else Path(entry['object'])
+        paths = {obj: str(object_path.resolve()), frames: str(source/frames)}
         for name, path in paths.items():
             if name in files and files[name] != path:
                 raise ValueError('Guest input name has two source files: '+name)

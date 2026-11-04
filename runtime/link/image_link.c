@@ -715,6 +715,10 @@ int main(int argc, char **argv)
   for (size_t i = 0; i < linked_count; ++i)
    functions[i] = (struct bpf_kernel_rule_function){.btf_obj_fd=btf_fd,.btf_id=targets[i],.prog_fd=programs[i]};
   struct bpf_kernel_rule_version version = {.function_count=linked_count,
+#ifdef BPF_KERNEL_RULE_SCOPED_FUNCTIONS
+   /* Earlier captured kernels require this bit with their matching UAPI. */
+   .function_flags=BPF_KERNEL_RULE_SCOPED_FUNCTIONS,
+#endif
    .function_btf_ids=(uintptr_t)functions,
    .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
   publication_attempted = true;

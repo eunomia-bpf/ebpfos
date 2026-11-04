@@ -6,6 +6,7 @@ No instruction decoding or code generation happens here.
 """
 from dataclasses import dataclass
 from pathlib import Path
+import gzip
 import struct
 
 EHDR = struct.Struct('<16sHHIQQQIHHHHHH')
@@ -25,6 +26,10 @@ class Section:
 class ELF:
     def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True):
         data = path if isinstance(path, bytes) else Path(path).read_bytes()
+        # Prepared runtime objects use gzip transport; their ELF contents and
+        # metadata are identical to the plain inputs accepted by the loader.
+        if data.startswith(b'\x1f\x8b'):
+            data = gzip.decompress(data)
         self.header = list(EHDR.unpack_from(data))
         if (self.header[0][:6] != b'\x7fELF\x02\x01' or
                 (machine is not None and self.header[2] != machine) or

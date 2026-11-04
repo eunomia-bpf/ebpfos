@@ -171,5 +171,14 @@
     "finite_component": "/workspaces/nums-inputs/build/runtime-finite-closure/syscall-finite-catalog.json",
     "guest_memory_mib": 2048,
     "scope": "Original state-writing syscall compiles, verifier rejects native bytes, trusted load/JIT and kernel-rule publication/detach succeed with native functional parity. Complete runtime and sibling inline holders remain unqualified."
+  },
+  "prepared_input_reuse_20261104": {
+    "raw": "results/link-runtime-prepared-intake-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-prepared-intake",
+    "source_bundle": "/workspaces/nums-inputs/build/runtime-component-control/bundle",
+    "matching_run": "/workspaces/nums-inputs/build/runtime-prepared-intake/matching-run.json",
+    "native1_rule_header": "/workspaces/nums-inputs/build/runtime-prepared-intake/native1-sdk/linux/bpf_kernel_rule.h",
+    "guest_memory_mib": 2048,
+    "scope": "Prefer frozen prepared objects after original outputs change/disappear; transparent gzip ELF metadata; finite actual verified/trusted load plus native parity and detach on matching Native1 rule ABI. Complete runtime remains held."
   }
 }
