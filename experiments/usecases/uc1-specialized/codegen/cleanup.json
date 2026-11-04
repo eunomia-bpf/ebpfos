@@ -610,5 +610,31 @@
     "returncode": 0,
     "stderr": "",
     "scope": "Scratch-only traversal after terminal raw retirement; source compilation still active. Last complete input traversal is the prior E1 preparation observation; no repeated cold whole-input traversal."
+  },
+  "oom_resume_terminal_raw_20261104T110437": {
+    "time": "2026-11-04T11:04:37.420626+00:00",
+    "pid": 30797,
+    "completed_records": 17167,
+    "journal_bytes": 2691019,
+    "files": {
+      "source.bc": 1456,
+      "program.o": 1456
+    },
+    "allocated_bytes_by_name": {
+      "source.bc": 369668096,
+      "program.o": 548950016
+    },
+    "reclaimed_allocated_bytes": 918618112,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/oom-resume-raw-retirement-20261104T110437Z.jsonl.gz",
+    "reason": "New successful terminal source/object copies; final lowered IR/logs, original source archives, active cache and unfinished/failed inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "source_progress_scratch_observation_20261104T1123": {
+    "time": "2026-11-04T11:23:25.927767+00:00",
+    "scope": "Concurrent scratch-only traversal after terminal raw retirement; source controller30797 remains active; no fresh full-input traversal.",
+    "scratch_allocated_bytes": 9672724480,
+    "returncode": 0,
+    "stderr": "",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          17           5           0           8          13\nSwap:              0           0           0\n"
   }
 }

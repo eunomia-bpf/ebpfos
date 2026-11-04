@@ -205,6 +205,8 @@ The recovery passed the old interruption point. Both formerly timed-out bodies n
 
 After the thirty-minute blocking check, the observation at 2026-11-04T08:57:12.143459+00:00 finds source controller 30797 still running, 12840 successful terminal records and no final common manifest. No failed stage is observed in this incomplete attempt. The checkpoint is oom-resume-wait-check.json; it is setup progress only. Next remains the complete common manifest, both REVIEW-063 exports/image links and five paired frame boots, followed by E1 and E2.
 
+The thirty-minute blocking check from 2026-11-04T10:52:53Z to 11:22:54Z leaves controller 30797 running with 17914 successful terminal source records and no final common manifest. No failed stage is observed in this incomplete attempt. The retained checkpoint is common-lowering-wait-20261104T1054.json. During that wait, retirement of 1456 completed source/object pairs reclaimed 918618112 allocated bytes, with no open/map users; final lowered IR, logs, original archives, active cache and unfinished inputs remain. The concurrent scratch-only traversal reports 9672724480 allocated bytes (du return code 0). This is source preparation and storage maintenance, not admission or a workload result. Finish the common manifest, package the same BPF inputs through both REVIEW-063 exporters, and run the five frame pairs before E1 and E2.
+
 ## E1 configuration preparation (no execution result)
 
 **Question.** Can the later stock/native/AOT E1 comparison hold ordinary Linux configuration options equal, instead of comparing the earlier size-optimized/GUESS native image with an O2/ORC stock image?
