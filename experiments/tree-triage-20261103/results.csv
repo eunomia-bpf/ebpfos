@@ -124,3 +124,7 @@ REVIEW-096,existing cohort/cache test before/after,expected old FAIL; new PASS 1
 REVIEW-096,exact old/new production guard execution,PASS: actual private and registered builds; second execution builds0,actual-summary.json; extract in analysis/CSV
 REVIEW-096,maintained private-holder reader inputs host/KVM,PASS: 8 host +8 guest JSON comparisons; 4 variants; 2 holders; 14.844143s;24GiB,actual-summary.json; private raw retired after push
 REVIEW-096,scope and host-test budget,PASS: production -1; existing test +12;9 functions unchanged; prior total294; no frozen/foreign edits,owned.patch; both recipes use same unchanged shared draft headers
+BACKLOG-028,retained real receipt assertions before/after,PASS: two unchanged original cohorts; old rejects missing diagnostic prints; new accepts all passed C checks,"results/autobind-l9.tar.gz; 12 extracted small gzip members, original untouched"
+BACKLOG-028,focused host assertion/mutation controls,PASS:40 evaluations; six bad values/missing check/duplicate refused; synthetic print control explicit,check-summary.json; extract in analysis and this CSV
+BACKLOG-028,actual KVM receipt-check execution,PASS:40 same evaluations; rc0; 7.616973s;24GiB; not callback workload replay,guest-summary.json; private raw retired after extract pushed
+BACKLOG-028,scope/test budget,PASS: one clean test file -6 lines; two methods and parameters unchanged; no added host cases; prior budget294,owned.patch; protected producer paths untouched

@@ -1685,3 +1685,53 @@ All own jobs are terminal. Private raw/builds/guest evidence remain under
 /var/tmp/tree-review096 until these records and the CSV extract are pushed,
 then are removed. No large output grows /workspaces; no foreign scratch is
 removed. Next is the smallest eligible remaining approved row.
+
+
+## BACKLOG-028 — keep deferred result values in checks.csv only
+
+The approved row holds at640e2ce7bf. The clean generated-operations KVM test
+repeats three printed value pairs already decided by the C controller's six
+work/timer checks. Remove those three assertions and their now-empty branch
+and comments (six lines). Keep the all-checks-passed and required-check-name
+checks, unique observation check, controller line buffering and every C value
+comparison unchanged. No production mechanism, test method or parameter changes.
+
+The historical matching prepared kernel/inputs under
+/workspaces/link-inputs/deferred-holders are absent, so no full controller or
+callback-workload rerun is claimed. Existing raw remains in
+results/autobind-l9.tar.gz. Extract only the six small gzip receipts from each
+of deferred-holder-final-kvm/deferred/run and
+module-rule-core-holder-kvm/deferred/run into private scratch.
+Both true passing receipt sets contain all six passing value checks and omit
+the three later-added diagnostic prints. The pre-change assertions reject
+these records; after the removal the same existing assertion block accepts.
+
+Execute the exact existing stage-status and dynamic-result assertion ASTs from
+both source versions. Per cohort, preserve original receipts, add an explicitly
+synthetic diagnostic-print control, corrupt each of the six passed fields,
+remove a required check, and duplicate an existing observation. All40 host
+before/after evaluations match expectations. In the new code each corrupted
+value, missing required check and duplicated observation still refuses; printed
+values are diagnostics with the unchanged CSV checks as their one authority.
+The scratch harness initially needed a function wrapper for the existing
+return statement and the archived controller.stderr input; its final checks
+are complete. No harness/helper is added to the repository.
+
+Actual KVM on /workspaces/ptview-inputs/bzImage executes the same Python AST
+checks on those original retained receipts and explicit mutations. All40
+evaluations match the host result, rc0, 7.616973s; preflight24GiB available.
+This is execution of the changed receipt-check logic, not new publication,
+new deferred callback execution, current-kernel acceptance or a measurement.
+
+Self-review: one clean nominated test file, net -6 lines; its two test
+functions, guest markers and parameter list are unchanged. No added host
+case; prior observed host budget294 is not increased. No full make test or
+full collection replay. Corrected rung3 A remains pending, so protected
+producer rows stay deferred; LIVE's other dirty paths are left in place.
+Only the nominated file and TREE's existing records are committed.
+
+Private logs, extracted archive members and KVM receipts stay under
+/var/tmp/tree-backlog028 until this analysis and CSV extract are pushed, then
+are retired. The original archive is untouched, own jobs terminal and own
+scratch below15GiB. No large /workspaces output or foreign scratch removal.
+Next is the smallest eligible remaining approved row.
