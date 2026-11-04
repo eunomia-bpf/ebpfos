@@ -429,3 +429,19 @@ all bodies use paired production codegens. Zero-count callers execute without
 invoking a Native callback. Scalar addresses, explicit roles, wrong prototypes
 and nullable forwarding remain negative. This extends the nominal callback
 data protocol to complete records independently of pointer-bearing storage.
+
+The existing source-environment record-reader smoke check requires matching
+BTF that contains both `anon_inode_getfile` and `try_module_get`; the minimal
+callback candidate lacks the latter. Its current adapter executes the actual
+C entry emitted by production, preserving instructions and source contracts.
+The matched retained Native1 invocation is:
+
+```sh
+EBPFOS_RECORD_READER_BTF=/workspaces/nums-inputs/build/runtime-native/native.vmlinux \
+PYTEST_ADDOPTS='-m guest -k test_record_reader_environment_path' \
+make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
+  KERNEL_IMAGE=/workspaces/nums-inputs/build/runtime-native/native.bzImage
+```
+
+This verifies original record-read execution and refuses unsafe trust
+forwarding; it does not publish a complete runtime image.

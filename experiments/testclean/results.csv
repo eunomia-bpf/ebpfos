@@ -349,3 +349,10 @@ test-20261104T171059Z,finite real AOT source-copy fidelity/replacement/rollback,
 test-20261104T171059Z,opaque-field/readonly type and execution KVM,pass,63.300,results/test-20261104T171059Z/receipt-summary.json,TEST after VPOINTER41c15d7b6c
 test-20261104T171059Z,runtime re-preparation with retired producer; owner KVM,pass,17.511561,results/link-runtime-reprepare-20261104/focused-kvm-status.json,LINK47dd4e5045
 test-20261104T171059Z,absent optional-frame runtime input; owner KVM,pass,22.6727,results/link-runtime-frame-sentinel-20261104/kvm-status.json,LINK266c33241b
+test-20261104T173549Z,callback-data caller protocol and zero-count execution,pass,14.129,results/test-20261104T173549Z/failure-summary.json,TEST after VABI6ed5d38d5b
+test-20261104T173549Z,record fixture needs missing native prototype in minimal BTF,fail-setup,4.258,results/test-20261104T173549Z/failure-summary.json,TEST
+test-20261104T174131Z,record fixture expected retired synthetic caller,fail-test-adapter,27.647465,results/test-20261104T174131Z/failure-summary.json,TEST; interface changed by VERIFIER4127ab9a92
+test-20261104T174826Z,actual C entry record environment/trusted-argument refusal,pass,26.412409,results/test-20261104T174826Z/receipt-summary.json,TEST adapter repair
+test-20261104T175105Z,current indirect-object/readonly KVM,pass,53.842320,results/test-20261104T175105Z/receipt-summary.json,TEST after VPOINTER6b3831b644
+test-20261104T175105Z,ordinary MOV/CALL normal-flow native/BPF and load controls; owner KVM,pass-scoped,,results/test-20261104T175105Z/kops-owner-receipts.json,KOPSb28fee7a99
+test-20261104T175105Z,retained shared-preparer replay; owner KVM,pass,8.716918,results/link-runtime-replay-20261104/final-kvm-status.json,LINKd64ab18440

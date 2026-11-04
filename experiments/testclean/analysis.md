@@ -3682,3 +3682,72 @@ per-view replacement, corrected A3/A4 or new coverage numbers. The combined
 TEST171059Z invocation takes218.511215s outer/217.71s pytest. Exact generated
 controls, actual source sidecars, raw output and summaries remain durable;
 central logs/rc are terminal and own completed scratch is removed.
+
+
+## Callback data and current direct-source record tests, November 4
+
+Question: do the updated callback/data and nominal-record rules retain checked
+callers, and can the existing source-environment check execute the current
+compiler's actual C entry without an obsolete synthetic-caller assumption?
+
+Setup: paired immutable VABI callback-data frontends use their matching
+0b258056ca kernel/BTF. The current readonly/indirect-object fixture uses that
+candidate; the record environment check uses matched Native1 BTF/image,
+which includes its required anon_inode_getfile/try_module_get declarations.
+All checks run through make kvm-test; guests use2048MiB, sequentially.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Callback/count-data callers and zero-count execution | Pass,14.129s pytest | results/test-20261104T173549Z/required-callback/ |
+| Record fixture on minimal BTF | Fail before KVM: try_module_get prototype absent | TEST173549Z/fixture-btf-diagnostic.json |
+| Matched Native1 with old fixture adapter | Fail before KVM: obsolete synthetic-caller assertion | results/test-20261104T174131Z/ |
+| Matched Native1/current direct-source adapter | Pass,26.412409s outer/26.12s pytest | results/test-20261104T174826Z/ |
+| Current indirect-object/readonly control | Pass,53.842320s outer/53.53s pytest | results/test-20261104T175105Z/ |
+
+The original mixed invocation returns Make2 despite its passing callback
+case; its failed record setup is retained. Matching the native declaration
+profile reveals a second old test assumption. VERIFIER4127ab9a92 replaced
+the synthetic load caller with the actual C entry on October31. The helper
+was still asserting that a removable __wk_load_test_ function existed.
+TEST removes that obsolete adapter operation and changes only the emitted
+source entry's fixture section. It preserves all source bodies, prototypes
+and metadata, and keeps the existing instruction-identity, verified result17
+and untrusted-to-trusted argument refusal assertions. No product/compiler/verifier
+rule or ordinary Linux call path changes, and no test item is added.
+
+VABI6ed5d38d5b's data contracts admit their expected typed callers while
+retaining scalar/prototype/role/NULL-data refusals; only zero-count controls
+execute and return0. No Native callback executes. Current indirect-object
+controls after VPOINTER6b3831b644 retain nominal metadata while rejecting
+invalid layouts/callers and executing the existing positive bodies. They
+grant no nonnull, write, byte-span, lifetime or effect permission.
+
+Completed owner evidence is retained in TEST175105Z/owner-receipts.json and
+kops-owner-receipts.json. ADMIT2543efbc9d's fixed Native49 source-class loads
+retain the corrected avg_vruntime and __kfifo_skip_r admissions. The same
+sha256_blocks_generic loader Killed remains in both arms without a verifier
+log; it is inconclusive, not a new verifier rejection, native exception or
+a fully passing class. No changed Linux writer body executes in that record.
+
+KOPSb28fee7a99 retires the old regular fault-store status wrappers in favor
+of ordinary ST/STX/MOV semantics. Actual native/BPF normal CASE outputs agree
+for register/immediate stores and protected-CALL regression; both guests
+finish, and expected load/refusal/JIT-structure controls pass. Actual induced
+page-fault delivery, NTSTORE and a full current-main kernel composition stay
+unqualified. KOPS1b9b57c3e5 fixes the separate full-frontend dispatch: missing
+bpf.asm previously caused unsupported {r1} before any guest load. Its marker
+ablation still reproduces body error8. That is host codegen evidence; the
+focused family backend does not substitute for a new composed Linux replay.
+
+LINKd64ab18440's final shared-preparer replay KVM passes8.716918s, with bound
+syscall/native state parity and synchronous detach. Nonempty operations and
+authority sidecars, empty-plan retirement and preservation of legacy producer
+metadata are host-only controls; the finite guest's sidecars are empty. This
+supplies no real operations-table replacement or complete-runtime result.
+
+Limits and conclusion: the current direct-source test adapter, callback data
+and record interfaces pass their real KVM controls. Original setup/adapter
+failures and their exact rerun commands remain separate. Current field/protocol
+checks do not establish canonical gains, full A/B, historical C identity or
+complete runtime/per-view source acceptance. Own jobs are terminal and own
+scratch is removed; original generated controls and failed packages remain.
