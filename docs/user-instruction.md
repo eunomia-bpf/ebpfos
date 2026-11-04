@@ -1418,3 +1418,13 @@ Recorded 2026-11-04. KOperation work resumes for what the verified tier needs, i
 > 拍一个 临时 lane
 
 Recorded 2026-11-04. Temporary local lane PLT runs a proof of concept: a PLT only for functions with more than one version, on the existing entry-replacement link, with no per-task table or page-table copy. The design documents stay as they are until the operator decides on the result. Records: experiments/plt-poc/2026-11-04.
+
+> 验证为啥没有长进? 怎么大规模长进? 几个在做? 别的呢?
+
+> 你想想为啥这么慢?
+
+> 内存能不能开的更大?
+
+> 过线标准（我定这个也要好好搞吧?
+
+Recorded 2026-11-04. Coordinator's response: the "complete memory contract" requirement is not in the design (verifier rule eeb888c70 from 2026-10-29, and the coordinator's own task wording). A barrier-removal experiment on the 250-function sample was dispatched to VERIFY, with diagnostic switches default off and never published as verified. VABI went back from returned values to callbacks. The PLT lane received numeric pass criteria. The production rule for callee contracts awaits the operator's decision on the experiment's result.
