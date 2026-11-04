@@ -58,7 +58,7 @@ struct sample {
  uint64_t pfn[2], lower_inode, lower_device, mount_ns, net_ns, pid_ns, loops;
  int fsync_errno;
 };
-static void container_work(int index, int channel)
+static void container_work(int index, int channel, uint64_t minimum)
 {
  join_group(index);
  need(!unshare(CLONE_NEWNS | CLONE_NEWUTS | CLONE_NEWNET | CLONE_NEWPID), "container namespaces");
@@ -84,12 +84,12 @@ static void container_work(int index, int channel)
  record_io(channel, &value, sizeof(value), 1);
  need(fcntl(channel, F_SETFL, O_NONBLOCK) == 0, "nonblocking commands");
  char wanted[8192], buffer[8192];for (size_t i = 0; i < sizeof(wanted); ++i) wanted[i] = 'a'+i%23;
- int remaining = 0, expected = 0;
+ uint64_t remaining = 0;int expected = 0;
  for (;;) {
   unsigned char command;ssize_t n = read(channel, &command, 1);
   if (n == 1) {
    if (command == 'q') break;
-   expected = command == 'v' ? EAGAIN : 0;remaining = 128;
+   expected = command == 'v' ? EAGAIN : 0;remaining = minimum;
   } else need(n < 0 && (errno == EAGAIN || errno == EINTR), "workload command");
   need(pread(input, buffer, sizeof(buffer), 0) == sizeof(buffer), "shared read");
   need(!memcmp(buffer, wanted, sizeof(buffer)), "shared read bytes");
@@ -138,7 +138,7 @@ static void restore(struct owner owner)
  int status;need(waitpid(owner.pid, &status, 0) == owner.pid, "wait owner");
  need(WIFEXITED(status) && WEXITSTATUS(status) == 0, "owner restoration");
 }
-static int containers(void)
+static int containers(uint64_t minimum)
 {
  need(!mount("none", "/sys/fs/cgroup", "cgroup2", 0, NULL), "mount cgroups");
  for (int i = 0; i < 2; ++i) {char path[128];snprintf(path, sizeof(path), "/sys/fs/cgroup/%c", 'a'+i);need(!mkdir(path, 0755), "make cgroup");}
@@ -148,7 +148,7 @@ static int containers(void)
   children[i] = fork();need(children[i] >= 0, "workload fork");
   if (!children[i]) {
    for (int j = 0; j < 2; ++j) {close(channels[j][0]);if (i != j) close(channels[j][1]);}
-   container_work(i, channels[i][1]);
+   container_work(i, channels[i][1], minimum);
   }
  }
  struct sample previous[2];
@@ -159,7 +159,7 @@ static int containers(void)
  need(previous[0].mount_ns != previous[1].mount_ns && previous[0].net_ns != previous[1].net_ns && previous[0].pid_ns != previous[1].pid_ns, "distinct namespaces");
  FILE *output = fopen("/output/versions.csv", "w");need(output != NULL, "version results");
  FILE *timing = fopen("/output/switches.csv", "w");need(timing != NULL, "switch results");
- fputs("phase,container,fsync_errno,iterations,page0_pfn,page1_pfn,lower_inode,lower_device,mount_ns,net_ns,pid_ns\n", output);
+ fputs("phase,container,fsync_errno,iterations,checked_iterations,page0_pfn,page1_pfn,lower_inode,lower_device,mount_ns,net_ns,pid_ns\n", output);
  fputs("operation,nanoseconds,settled_nanoseconds\n", timing);
  struct owner owners[2] = {};
  const char *phases[] = {"before", "b-selected", "both-selected", "b-rollback", "all-restored"};
@@ -176,9 +176,9 @@ static int containers(void)
   }
   for (int i = 0; i < 2; ++i) {
    struct sample value;record_io(channels[i][0], &value, sizeof(value), 0);
-   need(value.loops >= previous[i].loops+128, "workload continues");
-   fprintf(output, "%s,%c,%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n", phases[phase], 'a'+i,
-    value.fsync_errno, (unsigned long long)(value.loops-previous[i].loops),
+   need(value.loops >= previous[i].loops+minimum, "workload continues");
+   fprintf(output, "%s,%c,%d,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu\n", phases[phase], 'a'+i,
+    value.fsync_errno, (unsigned long long)(value.loops-previous[i].loops), (unsigned long long)minimum,
     (unsigned long long)value.pfn[0], (unsigned long long)value.pfn[1],
     (unsigned long long)value.lower_inode, (unsigned long long)value.lower_device,
     (unsigned long long)value.mount_ns, (unsigned long long)value.net_ns, (unsigned long long)value.pid_ns);
@@ -440,7 +440,12 @@ int main(int argc, char **argv)
   }
   return 0;
  }
- if (argc == 2 && !strcmp(argv[1], "--containers")) return containers();
+ if ((argc == 2 || argc == 3) && !strcmp(argv[1], "--containers")) {
+  char *end = NULL;errno = 0;
+  uint64_t minimum = argc == 3 ? strtoull(argv[2], &end, 10) : 128;
+  need(minimum && !errno && (argc == 2 || (end != argv[2] && !*end)), "iteration count");
+  return containers(minimum);
+ }
  if (argc == 4 && !strcmp(argv[1], "--uc1")) return uc1(argv[2],atoi(argv[3]));
  if (argc == 4 && !strcmp(argv[1], "--hold")) {
   int release = atoi(argv[2]), ready = atoi(argv[3]);char byte[64] = {'r'};

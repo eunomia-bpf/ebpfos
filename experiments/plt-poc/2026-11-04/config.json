@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "first functional step complete; expanded criteria not yet complete",
+  "state": "five paired current/PLT F1 boots complete; other expanded criteria pending",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -41,7 +41,7 @@
   ],
   "threads_minimum": 4,
   "criteria_source": "Coordinator update in the 2026-11-04 PLT lane user message: F1-F4, C1-C5, M1-M2, L1-L2, S1-S2 and compatibility.",
-  "validation_scope": "One boot of the retained current-route artifact and one boot of the new PLT AOT image pass the original complete AOTDEMO protocol. The expanded paired-boot and iteration requirements remain pending.",
+  "validation_scope": "Original complete AOTDEMO protocol passes five additional paired boots per current and PLT route, with one million checked calls per phase per container; first preflight boots retained separately.",
   "current_linker": "/workspaces/plt-inputs/image-link",
   "new_native": "/workspaces/plt-inputs/native.bzImage",
   "new_aot": "/workspaces/plt-inputs/aot.bzImage",
@@ -52,7 +52,7 @@
   ],
   "timing_state": "Not started. The functional AOTDEMO-derived image uses size optimization, while the supplied stock image uses O2. Prepare matched O2 timing images before the paired cost matrix.",
   "remaining": [
-    "Five paired boots and one million iterations per case on stock/current/PLT.",
+    "Five paired stock/current/PLT cost boots and one million iterations per cost case.",
     "Four-thread selection, live switch and retirement stress, softirq and kthread counters.",
     "Time and retired instructions for all costs; 2/4/16 versions; page-table dumps and memory.",
     "Stock text differences, outside-nucleus line list and removable current-route hooks.",
@@ -61,8 +61,19 @@
   ],
   "kernel_commit": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
   "completed_functional_boots": {
-    "current_legacy_artifact": 1,
-    "plt": 1,
+    "current_legacy_artifact": 6,
+    "plt": 6,
     "stock": 0
+  },
+  "functional_pairs": {
+    "raw": "results/plt-poc-2026-11-04/functional-pairs",
+    "boots_per_route": 5,
+    "checked_calls_per_phase_per_container": 1000000,
+    "total_checked_calls": 100000000,
+    "order": "current/PLT on odd pairs; PLT/current on even pairs",
+    "host_cpu": "AMD EPYC 7R12 48-Core Processor",
+    "stock": "Not applicable to replacement errno phases; stock paired cost boots remain pending",
+    "instructions": "not measured",
+    "images": "Retained size-optimized functional controls; not matched O2 timing controls"
   }
 }

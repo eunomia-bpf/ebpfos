@@ -114,12 +114,15 @@ test "$rc" = 0
 /bin/busybox umount /upper /lower
 /bin/busybox losetup -d /dev/loop0
 '''
+    iterations = int(os.environ.get('EBPFOS_AOTDEMO_ITERATIONS', '128'))
+    assert iterations > 0
+    launch = launch.replace('/probe --containers >', f'/probe --containers {iterations} >')
     output = request.config.getoption('--guest-results')
     memory = subprocess.check_output(['free', '-g'], text=True)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
     image = request.config.getoption('--kernel-image') or inputs/'aot.bzImage'
     guest(tmp_path/'guest', output, image, files, launch, 'scope-aot',
-          memory_mib=2048, timeout_seconds=180, retire_staging=True,
+          memory_mib=2048, timeout_seconds=1200 if iterations > 128 else 180, retire_staging=True,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
 
     def read(name):
@@ -140,7 +143,8 @@ test "$rc" = 0
         assert int(rows[0][key]) != 0
     for key in ('mount_ns', 'net_ns', 'pid_ns'):
         assert len({row[key] for row in rows}) == 2
-    assert all(int(row['iterations']) >= 128 for row in rows)
+    assert all(int(row['iterations']) >= iterations and int(row['checked_iterations']) == iterations
+               for row in rows)
     switches = list(csv.DictReader(io.StringIO(read('switches.csv'))))
     assert [row['operation'] for row in switches] == [phase for phase, _ in phases[1:]]
     assert all(0 < int(row['nanoseconds']) <= int(row['settled_nanoseconds']) for row in switches)
