@@ -2868,3 +2868,42 @@ Conclusion: the callback and loader controls pass, and the per-CPU check now
 proves actual source alias use followed by its ordinary normalization and
 KVM execution. Direct unnormalized alias emission remains a reported limit.
 The function table distinguishes these results from full-image acceptance.
+
+## Current mapped reader and experimental held/file controls, November 4
+
+Question: do the current finite AOT reader and completed experimental
+scope/lifetime controls execute successfully, and what compatibility fails?
+
+Setup: TEST consumes completed owner real-KVM receipts, without duplicating
+builds, guests or performance matrices. LIVE6ecf094e44 uses the unchanged
+compact Native2/AOT5 inputs and current mapped scope-record reader. PLT's
+fc37cfea01 report uses matching experimental images, the existing tightened
+held-call control and the existing process/file scope check.
+
+| Function check | Actual result | Raw evidence |
+|---|---|---|
+| Current finite AOT reader | Pass;49.342477s; publication, workload and restoration complete; source-scope records equal matched baseline | results/live-scope/current-rungs/mapped-scope-records/ |
+| Current tier failure/rollback outcomes | Pass;41.101978s; metadata survives Unicode/CRLF/EOF inputs, expected publication refusal and workload-failure rollback retained | Same owner mapped-tiers receipts |
+| Held-call updates/retirement | Pass; callers survive update/rollback and old-ID retirement, first subsequent return correct | results/plt-poc-2026-11-04/held-update-retirement-final/ |
+| Process/file scope | Pass; selection captured on creation persists across FD transfer/detach, fresh opens default | results/plt-poc-2026-11-04/process-file-conjunction-boots/ |
+| Ftrace coexistence | Compatibility miss; accepted filter/tracer observes native events and no stubbed events | Held-run ftrace status and trace output |
+
+Limits: held tests retain task/scope leases and do not isolate the stack
+scanner, deterministic in-stub suspension or physical allocator-free time.
+File-bound callbacks bypass the task-selector context guard; arbitrary queued
+user work is not qualified. Kprobes are disabled and active IBT was not run.
+The original experimental kernel1891ea03 implementation reserves/bypasses the
+fentry site; PLT's report exposes that compatibility miss, not a newly broken
+production commit. Its exact reproduction uses EBPFOS_PLT_HELD=1 with existing
+test_task_entry_versions and /workspaces/plt-inputs/retire; the owner's config
+and raw command retain matching image and argv. No speculative fix is made.
+
+The reader result is a finite real-AOT transaction. Snapshot RSS and shared-host
+timing do not establish whole-image peak savings or speedup. Corrected A3/A4,
+full runtime publication, Native2 per-view prerequisites and the pending new
+common-table kernel reader remain separate. TEST started no duplicate full job.
+
+Conclusion: current finite AOT loading and the bounded lifetime/file controls
+pass. Ftrace compatibility remains an explicit experimental failure. The
+function table records both, with exact owner intake in
+results/test-20261104T132112Z/owner-receipts.json.
