@@ -1,3 +1,191 @@
 file,function,message,commit
 kernel/bpf/verifier.c,fetch_kfunc_meta,native function %s requires a complete memory contract,db3e61836ea230a99cfc5cfc49e60b9aa3aa1f55
 kernel/bpf/verifier.c,check_jmp_fields,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,db3e61836ea230a99cfc5cfc49e60b9aa3aa1f55
+kernel/bpf/verifier.c,find_kfunc_desc_btf,source BTF native extern requires the trusted tier\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,fetch_kfunc_meta,source C call %s requires an implicit-argument contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,btf_id %u cannot be both a kernel function and KOperation\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,KOperation btf_id %u cannot be called as a kernel function\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_prog_kop_requirements,if (!prog || !capability_mask || !effect_mask || !semantic_set_sha256),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_prog_kop_requirements,if (!index || !bpf_kop_is_sidecar_insn(call - 1)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_prog_kop_requirements,if (!tab),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_prog_kop_requirements,if (!desc || !desc->kop),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,validate_call_exception_annotation,instruction exception annotations require native JIT emission\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,validate_call_exception_annotation,"if (!bpf_is_may_goto_insn(branch) || branch->dst_reg > 1 ||
+	    (branch->dst_reg ? (branch->imm != 3 && branch->imm != 14) :
+	     (branch->imm != 1 && branch->imm != 3)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,validate_call_exception_annotation,"if ((branch->dst_reg && index < 2) ||
+	    (!branch->dst_reg && index + 1 >= env->prog->len))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,validate_call_exception_annotation,if (!end || recovery < owner_start || recovery >= end),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,validate_call_exception_annotation,branch bypasses instruction exception annotation at insn %u\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,if (aux->func_info_cnt != env->subprog_cnt),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,"if (aux->func_info[i].insn_off !=
+				    env->subprog_info[i].start)",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,KOperation call must be preceded by a payload sidecar\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,KOperation sidecar crosses a subprogram boundary\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,if (!desc || !desc->kop),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,native-backedge KOperation must be no-return and precede a jump\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,native-backedge KOperation lacks an exact backward continuation\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,native-backedge KOperation target is invalid\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,native-backedge KOperation targets an ldimm64 continuation\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,native-backedge KOperation escapes its subprogram\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,if (subprog == env->subprog_cnt),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,lower_kop_proof_regions,jump bypasses native-backedge KOperation at insn %d\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,restore_kop_proof_regions,"if (WARN_ON_ONCE(region->orig_len < 2 ||
+				 region->orig_len > ARRAY_SIZE(region->orig)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,restore_kop_proof_regions,if (offset < S16_MIN || offset > -3),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,__check_reg_arg,R%d native input has only its low %u bits initialized\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_call_stack,if (callee < 0),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: immediate is not a nullable null pointer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: nullable value for nonnull field\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: read-only permission would be erased\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: incompatible address space\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: incompatible BTF pointee\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: stored value is untrusted or expired\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: stored value violates read-side trust\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: stored value has no live RCU scope\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: RCU lifetime would escape through ordinary field\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: acquired reference needs ownership transfer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: non-owning reference needs ownership transfer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_component_field_authority,pointer store: destination is not writable\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_component_field_authority,pointer store: destination modeled lifetime is not live\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_ptr_to_btf_access,write through a read-only BTF pointer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_stack_access_within_bounds,native stack access crosses argument/local area boundary\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_mem_access,cannot publish a pointer through an incoming value argument\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_buffer_size_reg,R%d does not preserve buffer R%d byte-count contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_mem_reg,fixed memory object exceeds signed access size\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_stack_arg_at,"if (!sub->native_frame || (!input_bytes || input_bytes > 8) || arg->size > 8 || arg->stack_offset > sub->native_arg_out ||
+	    8 > sub->native_arg_out - arg->stack_offset || sp->type != PTR_TO_STACK ||
+	    !tnum_is_const(sp->var_off))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_stack_arg_at,if (type != STACK_MISC && type != STACK_ZERO && type != STACK_SPILL),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_scalar_extension,if (!bits || bits > 64),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_scalar_extension,R%d lacks its native scalar extension\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_call_arg_reg,if (arg->words != 1),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_scalar_tail,anonymous input requires an initialized scalar word\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if (bpf_register_is_null(reg) || type_may_be_null(reg->type)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if ((reg->type & (MEM_USER | MEM_PERCPU)) != (arg.arg_type & (MEM_USER | MEM_PERCPU))),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if (global && (reg->ref_obj_id || (reg->type & (MEM_RCU | MEM_ALLOC | NON_OWN_REF)))),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if ((reg->type & MEM_RDONLY) && !(arg.arg_type & MEM_RDONLY)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if (base_type(reg->type) != PTR_TO_BTF_ID || !is_trusted_reg(reg) || !tnum_is_const(reg->var_off)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,"if (!btf_struct_ids_match(&env->log, reg->btf, reg->btf_id, reg->var_off.value,
+                           bpf_get_btf_vmlinux(), arg.btf_id, true))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_record_pointer_check,if (base_type(reg->type) == PTR_TO_BTF_ID),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_scalar_record_arg,"if (!sub->native_frame || sp->type != PTR_TO_STACK || !tnum_is_const(sp->var_off) ||
+	    arg->stack_offset > sub->native_arg_out || arg->size > sub->native_arg_out - arg->stack_offset)",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_scalar_record_arg,"if (type != STACK_MISC && type != STACK_ZERO &&
+		    !(type == STACK_SPILL && slot->spilled_ptr.type == SCALAR_VALUE))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_callback_arg,arg#%u requires a matching typed native callback\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,"if (!caller->native_frame || location->stack_offset > caller->native_arg_out ||
+				    max(bytes, 8u) > caller->native_arg_out - location->stack_offset)",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,if (location->size > 8),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,"if (arg->arg_type != ARG_ANYTHING || arg->has_scalar_max ||
+				    !tnum_is_const(regs[BPF_REG_ARG_SP].var_off))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,"if (type != STACK_MISC && type != STACK_ZERO &&
+					    !(type == STACK_SPILL && slot->spilled_ptr.type == SCALAR_VALUE))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,"if (location->words == 2 && arg->arg_type == ARG_ANYTHING &&
+			    regs[bpf_arg_regno(location->reg + 1)].type != SCALAR_VALUE)",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d callback requires non-NULL when count arg#%u may be nonzero\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d requires BTF object offset %u\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d modeled lifetime cannot be erased at global call\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d has incompatible address space\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d expects a user address value\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d byte buffer cannot erase untrusted provenance\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d nonzero byte count requires a non-NULL buffer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d byte buffer cannot erase typed write authority\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d scalar exceeds declared global maximum %u\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d untrusted nonnull requires a non-NULL pointer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d probe-only provenance cannot establish nonnull\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d untrusted nonnull requires the matching BTF pointee at offset zero\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d fixed memory cannot erase typed write authority\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d fixed memory cannot erase untrusted provenance\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,btf_check_func_arg_match,arg#%d typed pointer requires a pointer or literal NULL\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_func_call,if (result_buffer.type != PTR_TO_STACK || !tnum_is_const(result_buffer.var_off)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_func_call,nullable input result requires a zero-offset data pointer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_func_exit,second record result R3 is not a scalar\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_scalar_max,arg#%d scalar exceeds declared maximum %llu\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_scalar_alignment,if (t->size < sizeof(u64) && alignment > (1ULL << (t->size * 8))),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_scalar_alignment,arg#%d scalar alignment %llu is not known\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_scalar_alignment,arg#%d scalar is not aligned to %llu\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_prototype_record_result,"if (!btf_native_value_storage(btf, proto->type))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_address_arg,if (flags & ~MEM_USER),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_address_arg,arg#%d address has incompatible address space\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,native_call_named_args,variadic call requires an actual provider tail contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (!native && cell_variadic_scalar_tail(meta->btf, meta->func_decl ?:
+		btf_type_by_id(meta->btf, meta->func_id)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (!btf_native_value_storage(meta->btf, meta->func_proto->type) ||
+			    buffer->type != PTR_TO_STACK || !tnum_is_const(buffer->var_off))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (!btf_native_value_storage(meta->btf, args[i].type))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,if ((!btf_type_is_scalar(t) || t->size > 8) && !btf_type_is_ptr(t)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (is_kfunc_release(meta) || is_kfunc_arg_prog_aux(btf, &args[i]) ||
+				    is_kfunc_arg_implicit(meta, i))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,if (location->words != 1),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,native prototype cannot transfer a modeled reference\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,if ((size_arg >= 0 || nullable || address) && !btf_type_is_ptr(t)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (size_arg >= 0 || nullable ||
+			    kfunc_mem_arg_tag(meta, i, ""arg:readonly"") ||
+			    kfunc_mem_arg_tag(meta, i, ""arg:nonnull-size""))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,"if (kfunc_pointer_flags(btf, t) || !btf_type_is_int(size_t) ||
+			    size_t->size != sizeof(u64) ||
+			    count->type != SCALAR_VALUE ||
+			    (!btf_type_is_void(ref_t) && !btf_type_is_scalar(ref_t) &&
+			     !__btf_type_is_scalar_struct(env, btf, ref_t, 0)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,arg#%d byte buffer cannot erase provenance or typed write authority\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,arg#%d nonzero byte count requires a non-NULL buffer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_args,arg#%d nonzero byte count requires a non-NULL buffer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_prototype_call,if (!prototype || !btf_type_is_func_proto(prototype)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_prototype_call,if (nargs > (env->subprog_info[cur_func(env)->subprogno].native_frame ? MAX_BPF_FUNC_ARGS : MAX_BPF_NATIVE_REG_ARGS)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_prototype_call,callx arg#%d does not fit one native argument register\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_function_call,native prototype cannot transfer a modeled reference\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_function_call,native call cannot establish a lock-held target contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx requires CAP_SYS_ADMIN\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx requires a supporting JIT\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx cannot establish a lock-held target contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx requires a non-NULL trusted BTF function pointer\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx function pointer is outside its RCU lifetime\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,if (!prototype),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_callx,callx Native symbol requires its ordinary Native function contract\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_fetch_kfunc_arg_meta,"if (!env->prog->aux->ebpfos_component || !capable(CAP_SYS_ADMIN) ||
+		    kfunc.kop || btf_kfunc_is_registered(kfunc.btf, kfunc.id))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_call,kernel rule programs cannot call kfuncs outside context queries\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_kfunc_call,if (!env->prog->jit_requested || !bpf_jit_supports_native_args()),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_stable_readonly_result,record pointer result requires permanent native storage\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_stable_readonly_result,read-only result requires stable unmanaged array storage\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,hidden result must return its original buffer address\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,if (size - i < 8 || !bpf_is_spilled_reg(slot)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,hidden result has an uninitialized or pointer byte\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,global function must return NULL on every exit\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,At subprogram exit R%u is not a scalar result (%s)\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_global_subprog_return_code,Boolean result is not zero or one\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_ablation_sequence,if (!sequence),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_ablation_sequence,"if (bindings[i].reg >= MAX_BPF_REG ||
+      (bindings[i].reg == BPF_REG_FP && (bindings[i].flags & 2) && !(bindings[i].flags & 16)) ||
+      bindings[i].reg == 13 || bindings[i].reserved || !bindings[i].width)",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_ablation_sequence,if (target < env->subprog_info[owner].start || target >= env->subprog_info[owner + 1].start),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,__check_pseudo_btf_id,if (length >= sizeof(source_name)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,__check_pseudo_btf_id,if (!module),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_pseudo_btf_id,if (!btf),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_pseudo_btf_id,source BTF native extern requires the trusted tier\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,__add_used_map,map is exclusively owned by another BPF program\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_jmp_fields,callx uses invalid register or reserved fields\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_frames,if (!bpf_jit_supports_native_args() || !env->prog->jit_requested),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_frames,if (alignment < 8 || alignment > MAX_BPF_STACK || !is_power_of_2(alignment)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_frames,"if (incoming > MAX_BPF_STACK || outgoing > MAX_BPF_STACK ||
+			    local > MAX_BPF_STACK - round_up(outgoing, 8))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_frames,"if (sub->native_abi.result_buffer &&
+			    (sub->native_abi.args[0].size > BPF_TRACKED_STACK ||
+			     round_up(sub->native_abi.args[0].size, 8) >
+			     BPF_TRACKED_STACK - local - round_up(outgoing, 8) - round_up(incoming, 8)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_native_frames,native incoming argument area differs from BTF prototype\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,check_and_resolve_insns,instruction %d uses an unsupported native ABI register\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,partition_callback_counts,if (base_type(target->type) != PTR_TO_BTF_FUNC),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,partition_callback_counts,if (count->type != SCALAR_VALUE),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_check_attach_target,"if (tgt_prog || prog->sleepable ||
+			    !prog->aux->ebpfos_component ||
+			    !IS_ENABLED(CONFIG_X86_64))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,bpf_check_attach_target,replacement requires a scalar or void result\n,788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,if (!env->prog->jit_requested || bpf_prog_is_offloaded(env->prog->aux)),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,if (!env->subprog_info[i].native_frame),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,"if (copy_from_bpfptr_offset(&depth, sizes, i * sizeof(depth), sizeof(depth)))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,if (depth > MAX_BPF_STACK),788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,"if (!env->ops->get_func_proto ||
+			    !env->ops->get_func_proto(insn->imm, env->prog))",788f38b038b8dffebdc188ee0e42e6ad0a315440
+kernel/bpf/verifier.c,prepare_trusted_kernel,if (!bpf_jit_supports_callx()),788f38b038b8dffebdc188ee0e42e6ad0a315440
