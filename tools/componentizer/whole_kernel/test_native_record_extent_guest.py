@@ -48,7 +48,10 @@ def test_native_record_extent_guest(guest_arguments):
     # Native DWARF/BTF must describe IPO's promoted register, while Source
     # retains its C owner and logical ABI independently.
     run('native-before',['ld.lld-18','-r',work/'input.bc','-o',work/'before.o'])
-    for arm,expected in [('before',2),('native',1)]:
+    aot_plugin=build('../aot/function_sections.cpp',plugin=True)
+    run('aot-native-link',['ld.lld-18','-r','--save-temps',
+        '--load-pass-plugin='+str(aot_plugin),work/'input.bc','-o',work/'aot.o'])
+    for arm,expected in [('before',2),('native',1),('aot',1)]:
         run(arm+'-btf',['pahole','-J',work/(arm+'.o')])
         native_types=btf_types(work/(arm+'.o'))
         helper=next(t for t in native_types.values() if t['kind']==12 and t['name']=='extent_selector')
@@ -67,7 +70,7 @@ def test_native_record_extent_guest(guest_arguments):
     assert (work/'native-source.bc').read_bytes()==captured
     lowering=build('plan/x86_ir_pass.cpp',plugin=True)
     run('lower',['opt-18','-load-pass-plugin='+str(lowering),
-        '-passes=p-x86-lower,verify',work/'native-source.bc','-o',work/'lowered.bc'])
+        '-passes=p-x86-lower,verify',work/'aot.o.0.4.opt.bc','-o',work/'lowered.bc'])
     flags=['clang-18','-O2','-g','-gdwarf-5','-fshort-wchar']
     run('entry',[*flags,'-target','bpf','-I/usr/include/x86_64-linux-gnu',
         '-I'+str(ROOT/'kernel/tools/lib'),'-emit-llvm','-c',here/'native_record_extent_program.c',
@@ -78,7 +81,7 @@ def test_native_record_extent_guest(guest_arguments):
         '-passes=ebpfos-component-subprograms,verify',work/'linked.bc','-o',work/'program.bc'])
     run('codegen',[args.codegen.resolve(),'-stack-size-section',work/'program.bc','-o',work/'program.o'])
     run('driver',['clang++-18','-O2','-static','-I'+str(WORK/'uapi'),
-        '-I'+str(ROOT/'kernel/tools/lib'),here/'native_record_extent_driver.cpp',work/'native.o',
+        '-I'+str(ROOT/'kernel/tools/lib'),here/'native_record_extent_driver.cpp',work/'aot.o',
         libbpf(),'-lelf','-lz','-lzstd','-o',work/'driver'])
     guest(work/'guest',out,args.image.resolve(),{'driver':work/'driver','program.o':work/'program.o'},
         '/driver /program.o /output/verifier > /output/results.csv 2> /output/stderr\n'

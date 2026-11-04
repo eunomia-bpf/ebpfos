@@ -5,13 +5,20 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "../componentizer/native_linkage_metadata.h"
+#include "../componentizer/component_link/parameter_debug.h"
 
 using namespace llvm;
 
 namespace {
 struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
+  bool finalLTO;
+  explicit NativeLinkageNames(bool finalLTO = false) : finalLTO(finalLTO) {}
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
-    return ebpfos::retainNativeLinkageNames(M) ?
+    bool changed = false;
+    if (finalLTO)
+      for (Function &F : M) changed |= component_link::normalizePrivateParameters(F);
+    changed |= ebpfos::retainNativeLinkageNames(M);
+    return changed ?
         PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };
@@ -48,7 +55,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                 [](ModulePassManager &MPM, OptimizationLevel) { MPM.addPass(InitSections()); });
             PB.registerFullLinkTimeOptimizationLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {
-                  MPM.addPass(NativeLinkageNames());
+                  MPM.addPass(NativeLinkageNames(true));
                 });
             PB.registerOptimizerLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {

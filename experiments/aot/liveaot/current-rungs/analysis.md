@@ -2029,3 +2029,64 @@ All own jobs are terminal. After /proc command/cwd/exe/fd reference checks, this
 step's entire own scratch was deleted:184320 allocated regular-file node bytes
 reclaimed, PVC0bytes; observed node net free change225280bytes is not substituted
 for owned-byte accounting. Original inputs and foreign/queued scratch remain.
+
+
+## Apply physical-formal projection to the recorded AOT native producer
+
+The prior native producer repair1d7c47093f covered the standalone whole-kernel
+native-linkage producer. Native2's recorded native build instead uses the
+init-sections.so producer built by tools.aot.build from function_sections.cpp.
+That existing route retained linkage names but did not project IPO's private
+formals. Rebuilding through it alone would therefore miss the earlier repair.
+This is an integration gap, independent of the six warning interfaces whose
+trusted publication/restoration already passed in946952158d.
+
+The AOT producer now invokes the same normalizePrivateParameters implementation
+in its final-LTO NativeLinkageNames pass. Its existing frontend/OptimizerLast
+invocation remains names-only: a compiler-internal finalLTO argument selects
+the final callback, after argument promotion/dead-argument elimination. No
+function-body, calling-convention, runtime check, wrapper, tier policy or
+compatibility relaxation is added. NativeCaptures changes already present in
+the shared working file are foreign and excluded from this step's owned patch.
+
+The host control extracts the same seven actual interfaces from the original
+Native2 linked-ir.bc and runs both before/after AOT producers through real
+ld.lld full LTO. The configured native encoder retains all seven distinct
+linkage names. cell_native_prefix third-formal BTF changes from pointer to the
+actual __ebpfos_bits32 scalar. LLVM instruction comparison passes, and all577
+allocated bytes across8sections are identical between these two host LTO arms.
+These are before/after re-LTO controls, not a byte comparison against the whole
+running Native2 image. They do not establish any new full-image outcome.
+
+The existing native-record-extent KVM check now asserts the private promoted
+formal in three native BTF objects: no-plugin pointer, whole-kernel scalar64,
+and AOT-producer scalar64. It lowers the actual AOT producer's saved optimized
+IR and links that producer's native object as its execution oracle. The same
+1GiB real-KVM check passes99.9310218s outer/99.68s pytest, with all4096
+native/BPF comparisons agreeing and independent ordinary verification. The
+existing data-only-link Source-capture guard remains in the check. No test
+item was added. The existing LTO section/linkage regression also passes0.80s
+pytest; its369.1719321s outer command includes shared test prerequisite builds.
+The production compile_pass build of the AOT producer passes10.3741046s,
+child maximum400152KiB, output250032bytes. Whole finite job largest-child RSS
+871580KiB is not an aggregate or full-transaction peak.
+
+Read-only review found no blocking issue. The live before/after producer
+controls include the same unrelated foreign NativeCaptures working changes;
+the extent fixture does not exercise initializer lowering, and this step makes
+no claim for or ownership of that draft. Raw exact commands, producer sources,
+owned patches, before/after real-input BTF and executable bytes, fixture BTF,
+actual guest and rebuild recipe remain in
+results/live-scope/current-rungs/aot-native-physical-abi/.
+
+The recorded native production route is now wired to the qualified projection;
+the already-built Native2/AOT5 objects and resident BTF remain unchanged.
+Next regenerate a coherent native/AOT pair before replaying the retained
+fresh257 failed cohort. Its last actual bulk result remains EPROTOTYPE before
+publication; subsequent blockers and the full C-definition M4 number remain
+unknown. Corrected rung3 A was still pending at this step's ledger observation,
+so no complete transaction or guest above8GiB was started. Retained sparse
+full-attempt phase-memory bounds remain unchanged; no new full peak reduction
+is claimed. All own jobs finished. After process-reference checks, all own
+test/header/compiler scratch was deleted:258265088 allocated regular-file node
+bytes reclaimed, PVC0bytes. Original and foreign/queued inputs were preserved.
