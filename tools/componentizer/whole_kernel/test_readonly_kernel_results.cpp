@@ -115,17 +115,23 @@ int main(int argc,char **argv) {
  }
  assert(argc==2);LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);assert(module);
- auto *erased=module->getFunction("erased_identity");assert(erased);
- auto *scope=erased->getSubprogram();auto *source=scope->getType();
- erased->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{source}));
- SmallVector<Metadata *,4> types;
- for(auto *type:source->getTypeArray())types.push_back(type);
- types[0]=DIBasicType::get(context,dwarf::DW_TAG_base_type,"__ebpfos_address_result",
-     64,0,dwarf::DW_ATE_unsigned,DINode::FlagZero);
- scope->replaceType(DISubroutineType::get(context,source->getFlags(),source->getCC(),
-     MDTuple::get(context,types)));
+ for(StringRef name:{"erased_identity","nullable_argument"}) {
+  auto *erased=module->getFunction(name);assert(erased);
+  auto *scope=erased->getSubprogram();auto *source=scope->getType();
+  erased->setMetadata("ebpfos.source.value-abi",MDNode::get(context,{source}));
+  SmallVector<Metadata *,4> types;
+  for(auto *type:source->getTypeArray())types.push_back(type);
+  types[0]=DIBasicType::get(context,dwarf::DW_TAG_base_type,"__ebpfos_address_result",
+      64,0,dwarf::DW_ATE_unsigned,DINode::FlagZero);
+  scope->replaceType(DISubroutineType::get(context,source->getFlags(),source->getCC(),
+      MDTuple::get(context,types)));
+ }
  auto before=code(*module);assert((ebpfos::describeReadonlyResults(*module)+ebpfos::describeArgumentResults(*module)));assert(before==code(*module));
- assert(erased->getSubprogram()->getType()->getTypeArray()[0]==source->getTypeArray()[0]);
+ for(StringRef name:{"erased_identity","nullable_argument"}) {
+  auto *erased=module->getFunction(name);
+  auto *source=cast<DISubroutineType>(erased->getMetadata("ebpfos.source.value-abi")->getOperand(0));
+  assert(erased->getSubprogram()->getType()->getTypeArray()[0]==source->getTypeArray()[0]);
+ }
  show(*module,0);
  auto *late=module->getNamedGlobal("late_bytes");assert(late);late->setSection(".ksyms");
  before=code(*module);assert((ebpfos::describeReadonlyResults(*module)+ebpfos::describeArgumentResults(*module)));assert(before==code(*module));show(*module,1);

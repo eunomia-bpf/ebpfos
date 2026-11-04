@@ -1,0 +1,230 @@
+{
+  "cohort": "all 66 original passing Native49/AOT51 return_abi roots",
+  "main_base": "c9fa26168d7838e3761de6c8b84e7f35e7feecdf",
+  "kernel_base": "b9f8b0f3790a234ca5f596d941e75be8914ee5aa",
+  "published_kernel": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+  "selection": "/workspaces/vabi-inputs/return-nullable-2026-11-04/selection.json",
+  "source_lowered": "/workspaces/vabi-inputs/return-nullable-2026-11-04/compiled",
+  "original_native_types": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "baseline_codegen": "/workspaces/vabi-inputs/return-nullable-2026-11-04/baseline-codegen",
+  "candidate_codegen": "/workspaces/vabi-inputs/return-nullable-2026-11-04/candidate-codegen",
+  "baseline_preprocessed": "/workspaces/vabi-inputs/return-nullable-2026-11-04/baseline.ii.gz",
+  "candidate_preprocessed": "/workspaces/vabi-inputs/return-nullable-2026-11-04/candidate.ii.gz",
+  "frontend_recipe": "/workspaces/vabi-inputs/return-nullable-2026-11-04/build-frontends.py",
+  "prepare_recipe": "/workspaces/vabi-inputs/return-nullable-2026-11-04/prepare.py",
+  "replay_recipe": "/workspaces/vabi-inputs/return-nullable-2026-11-04/replay.py",
+  "kernel_recipe": "/workspaces/vabi-inputs/return-nullable-2026-11-04/build-kernel.py",
+  "common_kernel": "/workspaces/vabi-inputs/return-nullable-2026-11-04/after.bzImage",
+  "common_vmlinux": "/workspaces/vabi-inputs/return-nullable-2026-11-04/after.vmlinux",
+  "common_kernel_config": "/workspaces/vabi-inputs/return-nullable-2026-11-04/kernel.config",
+  "focused_baseline_kernel": "/workspaces/vabi-inputs/return-subobject-2026-11-03/after.bzImage",
+  "loader": "/workspaces/vabi-inputs/variadic-2026-11-03/image_export",
+  "census": "/workspaces/vabi-inputs/return-nullable-2026-11-04/census-unit",
+  "llvm": "18.1.3, existing modified target /workspaces/asm-inputs/build",
+  "shared_kernel_patch_at_build_start": "/workspaces/vabi-inputs/return-nullable-2026-11-04/tested-kernel.patch",
+  "shared_kernel_patch_at_publication": "/workspaces/vabi-inputs/return-nullable-2026-11-04/publication-shared-kernel.patch",
+  "peer_untracked_capture": "/workspaces/vabi-inputs/return-nullable-2026-11-04/peer-untracked.json",
+  "qualification": "Shared private-entry/task-rule, slot and verifier read-bound drafts are preserved and excluded. Peer untracked headers were captured at publication; that later capture is not a source identity proof for every object. Both class arms use the same retained image. Foreign musttail and other shared frontend drafts occur identically in both archived preprocessed sources.",
+  "raw": "results/vabi-return-nullable-2026-11-04",
+  "class_receipts": "results/vabi-return-nullable-2026-11-04/class/root-receipts.json.gz",
+  "results": {
+    "before": {
+      "tiers": {
+        "trusted": 56,
+        "verified": 8,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "return_abi": 40,
+        "verified": 8,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "native_entry_abi": 6
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 56,
+        "verified": 8,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "native_entry_abi": 12,
+        "return_abi": 34,
+        "verified": 8,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10
+      }
+    },
+    "selection_size": 66,
+    "paired_normal_tier_verdicts": 64,
+    "new_verified_roots": [],
+    "lost_verified_roots": [],
+    "new_verified_count": 0,
+    "transitions": [
+      {
+        "before": "return_abi",
+        "after": "return_abi",
+        "count": 34
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "unresolved_symbol",
+        "count": 10
+      },
+      {
+        "before": "verified",
+        "after": "verified",
+        "count": 8
+      },
+      {
+        "before": "return_abi",
+        "after": "native_entry_abi",
+        "count": 6
+      },
+      {
+        "before": "native_entry_abi",
+        "after": "native_entry_abi",
+        "count": 6
+      },
+      {
+        "before": "pipeline_bug",
+        "after": "pipeline_bug",
+        "count": 2
+      }
+    ]
+  },
+  "cleared_root_instruction_proofs": [
+    {
+      "function": "devinfo_next",
+      "processed_instructions": 8,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-000/run/objects/loads.csv.gz",
+      "verified_error": -91
+    },
+    {
+      "function": "devinfo_start",
+      "processed_instructions": 6,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-000/run/objects/loads.csv.gz",
+      "verified_error": -91
+    },
+    {
+      "function": "next_zone",
+      "processed_instructions": 8,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-000/run/objects/loads.csv.gz",
+      "verified_error": -91
+    },
+    {
+      "function": "bpf_iter_num_next",
+      "processed_instructions": 12,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-001/run/objects/loads.csv.gz",
+      "verified_error": -91
+    },
+    {
+      "function": "tty_ldiscs_seq_next",
+      "processed_instructions": 8,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-001/run/objects/loads.csv.gz",
+      "verified_error": -91
+    },
+    {
+      "function": "tty_ldiscs_seq_start",
+      "processed_instructions": 6,
+      "receipt": "results/vabi-return-nullable-2026-11-04/class/candidate/batch-001/run/objects/loads.csv.gz",
+      "verified_error": -91
+    }
+  ],
+  "derived_nullable": [
+    {
+      "function": "bpf_iter_num_next",
+      "id": "9043",
+      "tags": [
+        "ret:arg_or_null:0:0"
+      ]
+    },
+    {
+      "function": "next_zone",
+      "id": "11730",
+      "tags": [
+        "ret:arg_or_null:0:1216"
+      ]
+    },
+    {
+      "function": "devinfo_start",
+      "id": "15016",
+      "tags": [
+        "ret:arg_or_null:1:0"
+      ]
+    },
+    {
+      "function": "devinfo_next",
+      "id": "15018",
+      "tags": [
+        "ret:arg_or_null:2:0"
+      ]
+    },
+    {
+      "function": "int_seq_start",
+      "id": "15021",
+      "tags": [
+        "ret:arg_or_null:1:0"
+      ]
+    },
+    {
+      "function": "int_seq_next",
+      "id": "15023",
+      "tags": [
+        "ret:arg_or_null:2:0"
+      ]
+    },
+    {
+      "function": "tty_ldiscs_seq_start",
+      "id": "19260",
+      "tags": [
+        "ret:arg_or_null:1:0"
+      ]
+    },
+    {
+      "function": "tty_ldiscs_seq_next",
+      "id": "19262",
+      "tags": [
+        "ret:arg_or_null:2:0"
+      ]
+    }
+  ],
+  "executable_delta": {
+    "compared": 66,
+    "unchanged": 66,
+    "changed": []
+  },
+  "validation": {
+    "host_items": 1,
+    "host_seconds": 46.47,
+    "nullable_loads": 18,
+    "nullable_executions": 2,
+    "nullable_negative_controls_per_arm": 7,
+    "nullable_seconds": 203.85,
+    "regression_items": 2,
+    "regression_loads": 14,
+    "regression_executions": 7,
+    "regression_seconds": 78.56,
+    "class_load_attempts": 132,
+    "load_csvs": 6,
+    "full_make_test": false
+  },
+  "resources": {
+    "guests_mib": 2048,
+    "prepare_jobs": 2,
+    "kernel_jobs": 2,
+    "retained_inputs": "9.3 GiB",
+    "memory": "25 GiB available before kernel build; bounded class guests share the existing launcher guard; composing regressions waited until 12 GiB was available."
+  },
+  "cleanup": {
+    "paths": [
+      "/var/tmp/vabi-nullable"
+    ],
+    "reclaimed_allocated_bytes": 801161216,
+    "total_this_turn_reclaimed_bytes": 801161216,
+    "process_references": [],
+    "prepared_scratch_dependencies": [],
+    "time_utc": "2026-11-04T04:09:24Z"
+  }
+}

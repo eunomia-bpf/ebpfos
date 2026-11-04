@@ -51,6 +51,7 @@ const char *suffix(const char *p){return p+3;}
 const char *prefix(const char *p){return p-2;}
 const char *argument_choice(unsigned n,const char *a,const char *b){return n ? a : b;}
 const char *nullable_argument(unsigned n,const char *p){return n ? p : 0;}
+const char *nullable_wrong_origin(unsigned n,unsigned m,const char *a,const char *b){return n ? a : (m ? b : 0);}
 const char *dynamic_argument(const char *p,unsigned n){return p+n;}
 const char *loaded_argument(const char **p){return *p;}
 const char *same_join(unsigned n,const char *p){
@@ -93,7 +94,8 @@ def test_readonly_kernel_results(tmp_path):
         assert tags['suffix']=='ret:arg:0:3'
         assert tags['prefix']=='ret:arg:0:-2'
         assert tags['same_join']=='ret:arg:1:3'
-        for name in ('argument_choice','nullable_argument','dynamic_argument','loaded_argument',
+        assert tags['nullable_argument']=='ret:arg_or_null:1:0'
+        for name in ('argument_choice','nullable_wrong_origin','dynamic_argument','loaded_argument',
                      'different_offsets','stack_escape'):
             assert name not in tags
     assert phases[0]['late_result']=='ret:ro_mem:8'

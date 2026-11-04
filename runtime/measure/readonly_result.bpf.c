@@ -7,7 +7,49 @@
 const unsigned char short_bytes[4] = {7,2,3,4};
 const unsigned char long_bytes[8] = {7,2,3,4,5,6,7,8};
 volatile unsigned choice;
-#if CASE == 26 || CASE == 27
+#if CASE >= 28
+static unsigned values[2] = {7, 9};
+#if CASE == 30 || CASE == 31
+#define RESULT_CONTRACT __attribute__((btf_decl_tag("ret:arg_or_null:1:0")))
+#elif CASE == 32
+#define RESULT_CONTRACT __attribute__((btf_decl_tag("ret:arg:1:0"),btf_decl_tag("ret:arg_or_null:1:0")))
+#else
+#define RESULT_CONTRACT
+#endif
+__attribute__((noinline)) RESULT_CONTRACT
+const unsigned *nullable_result(unsigned pick, const unsigned *input
+  __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly"))),
+  const unsigned *other
+  __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly"))))
+{
+#if CASE == 30
+  return pick ? other : 0;
+#elif CASE == 31 || CASE == 36
+  return pick ? input + 1 : 0;
+#else
+  return pick ? input : 0;
+#endif
+}
+SEC("syscall") int control(void *ctx)
+{
+#if CASE == 34
+  const unsigned *input = (const unsigned *)short_bytes;
+#else
+  const unsigned *input = values;
+#endif
+  const unsigned *p = nullable_result(CASE != 29, input, &values[1]);
+#if CASE == 33
+  return *p;
+#elif CASE == 34
+  if (p) *(unsigned *)p = 11;
+  return 0;
+#elif CASE == 35
+  return p ? p[2] : 0;
+#else
+  return p ? *p : *input + 1;
+#endif
+}
+#elif CASE == 26 || CASE == 27
 struct boolean_record { unsigned prefix; _Bool flag; };
 __attribute__((noinline)) _Bool boolean_result(const struct boolean_record *p
  __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly"))))

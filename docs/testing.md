@@ -239,3 +239,8 @@ commit, time, failing case and evidence limits. Focused host checks do not
 replace a function's last KVM result. The existing Makefile lock serializes
 TEST's function checks, focused checks and full suite. A full suite runs when
 a change affects many modules or a schedule item finishes.
+
+The nullable borrowed-result check in runtime/tests/test_readonly_result_kvm.py
+executes both NULL and input alternatives and refuses wrong origins, wrong offsets,
+conflicting contracts, unchecked NULL uses, read-only writes, out-of-bounds reads
+and nullable interior views the verifier cannot yet represent.

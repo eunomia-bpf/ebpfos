@@ -241,8 +241,10 @@ inline unsigned describeArgumentResults(llvm::Module &module) {
       }
     if(described)continue;
     std::optional<std::pair<unsigned,int64_t>> origin;
+    bool nullable=false;
     SmallPtrSet<Value *,16> active;
     auto same=[&](auto &&self,Value *value,int64_t displacement)->bool {
+      if(isa<ConstantPointerNull>(value)) {nullable=true;return displacement==0;}
       if(!active.insert(value).second)return false;
       auto pop=make_scope_exit([&]{active.erase(value);});
       int64_t offset=0;
@@ -276,7 +278,8 @@ inline unsigned describeArgumentResults(llvm::Module &module) {
     }
     if(!valid || !returned || !origin)continue;
     tags.push_back(MDTuple::get(module.getContext(),{MDString::get(module.getContext(),"btf_decl_tag"),
-        MDString::get(module.getContext(),"ret:arg:"+std::to_string(origin->first)+":"+std::to_string(origin->second))}));
+        MDString::get(module.getContext(),std::string(nullable ? "ret:arg_or_null:":"ret:arg:")+
+            std::to_string(origin->first)+":"+std::to_string(origin->second))}));
     // The source boundary retains pointer-valued machine results while its
     // BTF result can still be the old scalar address view. Restore only that
     // return slot, together with an independently checked result obligation.

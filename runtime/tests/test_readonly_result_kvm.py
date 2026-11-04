@@ -161,3 +161,59 @@ def test_boolean_results(request,tmp_path):
         if accepted:
             assert [row['return_value']for row in rows]==['0','1'],rows
             assert all(row['run_error']=='0'for row in rows),rows
+
+
+@pytest.mark.guest
+def test_nullable_argument_results(request,tmp_path):
+    """A nullable borrow preserves its input's bounds and access rights."""
+    output=request.config.getoption('--guest-results')/'nullable-argument-results'
+    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+              '-I/usr/include/x86_64-linux-gnu']
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
+        (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
+    generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    loader=tmp_path/'loader'
+    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',
+         library,'-lelf','-lz','-lzstd','-o',loader])
+    files={'loader':loader};positive={28:7,29:8};negative=range(30,37)
+    for case in [*positive,*negative]:
+        before=tmp_path/f'before-{case}.bc';bc=tmp_path/f'nullable-{case}.bc'
+        obj=tmp_path/f'nullable-{case}.o'
+        run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g',
+             f'-DCASE={case}',*includes,'-emit-llvm','-c',
+             ROOT/'runtime/measure/readonly_result.bpf.c','-o',before])
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',before,'-o',bc])
+        run([generator,bc,'-o',obj]);files[obj.name]=obj
+        assert any(t['kind']==17 and t['name'].startswith('ret:arg_or_null:')
+                   for t in btf_types(obj).values()),case
+    baseline=os.environ.get('BPF_ARGUMENT_RESULT_BASELINE_IMAGE')
+    arms=([('baseline',Path(baseline),False)]if baseline else[])
+    arms.append(('candidate',request.config.getoption('--kernel-image'),True))
+    for label,image,accepted in arms:
+        launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/nullable-{c}.o'for c in positive)+' > /output/positive.csv 2> /output/positive.log\n'
+        launch+='mkdir /output/positive-verifiers; mv /output/control-*.verifier /output/positive-verifiers/\n'
+        launch+='/loader '+' '.join(f'/nullable-{c}.o'for c in negative)+' > /output/negative.csv 2> /output/negative.log\n'
+        guest(tmp_path/label,output,image.resolve(),files,launch,label,
+              memory_mib=2048,timeout_seconds=240,retire_staging=True)
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(gzip.decompress(
+                (output/label/(name+'.csv.gz')).read_bytes()).decode())))
+        positives=rows('positive');negatives=rows('negative')
+        assert len(positives)==2 and len(negatives)==7,(positives,negatives)
+        assert all((r['loaded']=='1')==accepted for r in positives),positives
+        assert all(r['loaded']=='0'for r in negatives),negatives
+        if accepted:
+            assert [r['return_value']for r in positives]==list(map(str,positive.values())),positives
+            assert all(r['run_error']=='0'for r in positives),positives
+            expected={0:'result must retain its declared input pointer and offset',
+                      1:'result must retain its declared input pointer and offset',
+                      2:'invalid argument-derived result contract',
+                      3:'invalid mem access',4:'write into map forbidden',5:'invalid access',
+                      6:'nullable input result requires a zero-offset data pointer'}
+            for i,message in expected.items():
+                log=gzip.decompress((output/label/f'control-{i}.verifier.gz').read_bytes()).decode()
+                assert message in log,(i,log[-3000:])
