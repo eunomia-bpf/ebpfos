@@ -4042,3 +4042,32 @@ The retained bulk native ABI mismatch and Native1 global-publication failure
 remain open. functions.md records these limits. Raw TEST adoption evidence
 is results/test-20261104T192832Z/owner-receipts.json; central20261104T192832Z.log/.rc0.
 All owner jobs are terminal; TEST starts no new job or cleanup.
+
+
+## Shared-header may_goto guest probes, November 4
+
+Question: do the official upstream loop and pointer-walk guest checks still
+execute after TREEfd20c7b28b replaces manual kernel-header staging?
+
+Setup: existing make kvm-test selects test_may_goto, current shared runner
+and exact repository UAPI header through tests.toolchain.kernel_headers.
+The retained matching ptview kernel boots the compiled loop/walk probes.
+No compiler, verifier, kernel, workload or test mechanism is changed by TEST.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Official may_goto loop and pointer-walk KVM probes | Pass,24.270688s outer/22.00s pytest | results/test-20261104T193036Z/receipt-summary.json |
+
+The expected MAY_GOTO_LOOP_PROBE_DONE and MAY_GOTO_BOUND_PROBE_PASS markers
+pass through the actual guest runner, retaining the probes' original refusal
+and result checks. Generated binaries, guest output and commands are retained.
+Arena execution is not claimed: its prepared operation/frontend is absent,
+and owner-reported host build parity is separate. These upstream verification/
+JIT controls do not establish whole-image or C-definition admission gains.
+
+Conclusion: the affected official guest checks pass. Retained rung1-4 A/B
+acceptance remains unchanged, corrected rung3 has no terminal full A/B, and
+prior global-publication/fresh-bulk-ABI failures stay open. Runtime/per-scope
+code and inputs are unchanged, so their existing scoped verdicts are retained.
+No new failure handoff is needed. Own test/publication work is terminal after
+pushing this extract; own scratch is removed and foreign edits preserved.
