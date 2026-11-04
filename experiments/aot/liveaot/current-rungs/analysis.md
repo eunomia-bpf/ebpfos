@@ -1171,3 +1171,42 @@ no new blocker in this finite overlap path. After terminal validation, LIVE
 removed only its own completed `/var/tmp/live-owner-conflict-*` scratch,
 reclaiming **12,288 allocated regular-file node bytes; 0 PVC bytes**. Durable
 finite inputs and foreign scratch were preserved; no full transaction started.
+
+
+### 2026-11-04: finite reacquisition after rejected-owner cleanup
+
+With corrected rung3/rung4 A still pending, LIVE kept the complete-transaction/
+>8 GiB guest hold and ran one **2 GiB AOT5** guest using the same durable compact
+33-object source cohort. The existing finite overlap diagnostic was extended
+only in a disposable pytest plugin: after the first owner detaches, a fresh
+existing `image-link` immediately loads and publishes the same plan. A fresh
+continuing-worker handshake distinguishes retry observation from an old marker.
+No compiler, loader, kernel, configuration or admission code changed.
+
+All three attempts reach the verifier/trusted loader and JIT, loading 8 verified
+and 25 trusted programs each. The contender is rejected by kernel publication
+with `EBUSY` (-16), with zero publication/restoration and no workload execution.
+The first and subsequent owners each have their own terminal receipt showing
+**31 published and 31 restored entries**, returncode 0, zero publication and
+restoration errors and zero pipeline bugs. The subsequent successful receipt
+rules out a stale ownership reservation blocking this finite retry. These are
+two separate transactions over the same physical entries, not 62 distinct
+running definitions or a complete M4 count.
+
+Independent retry snapshots show the hex entry patched during reacquisition
+and original before and after; the continuing observer sees the reacquired
+version and retains all 256 correct results across 736 records. Its stream
+also spans the first owner and conflict cleanup. Original and reacquired
+BusyBox/virtio stdout/stderr agree. The existing first transaction function
+check remains intact and passes. Supervised elapsed is 21.118441 seconds
+(pytest 20.86 seconds). No new blocker is observed in this finite lifecycle.
+
+Exact diagnostic plugin/command, unchanged input paths, all three actual
+receipts, observer stream and snapshots remain under
+`results/live-scope/current-rungs/finite-aot5-reacquire/`. After terminal guest
+and receipt validation, LIVE retired its own completed `/var/tmp/live-reacquire-*`
+scratch: **12,288 allocated regular-file node bytes; 0 PVC bytes**. Durable
+inputs and foreign scratch remain. Full-image peak memory and the C-definition
+M4 count remain unknown; the real common-table reader qualification still
+needs coherent AOT preparation, and per-view selection on this Native2/AOT5
+artifact still faces its compiled-out PTVIEW/cgroup configuration described above.
