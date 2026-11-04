@@ -1,0 +1,3 @@
+case,exit,evidence
+ordinary_native_before,1,native-before.log.gz; native-before-status.json
+actual_Kbuild_object_after,0,object-argv.json; object-after.log.gz; object-after-status.json
