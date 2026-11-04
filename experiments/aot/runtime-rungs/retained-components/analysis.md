@@ -227,3 +227,20 @@ The same-input retry completes the previously killed component22 and interrupted
 | Successor retirement and own scratch cleanup | Finished; original failure remains the batch's terminal error | `resource-20261104T072455/successor-retirement.json`, `cleanup.json` |
 
 This repeat makes the limit concrete: a start-time availability sample does not protect an existing compiler from later shared-node pressure. The linker already streams selected units and reuses LLVM's linker state. No additional compiler transformation is justified by the signal alone. Completed results remain retained for the same-input continuation; complete KVM publication, parity and restoration remain pending.
+
+
+## Retained-unit memory diagnostic, 2026-11-04
+
+Question: do unused declarations or allocator-retained free pages explain the repeated retained-unit linker SIGKILLs?
+
+Setup: the unchanged matching Native1 UNITS products and existing finite compiler control, with current linker sources built at the existing host toolchain's O0 setting. This is a host compiler diagnostic; it executes no kernel and establishes no runtime publication or coverage result. The examined HPET and task-cloning units retain substantial source-type metadata. The normal linker continues to stream selected units and reuse LLVM linker state. Raw commands, compiler artifact paths, inputs, original launch/build errors, allocator-only patch and terminal results are under `results/link-runtime-takeover-20261103/memory-reader/`.
+
+| Diagnostic | Result | Evidence |
+| --- | --- | --- |
+| LLVM dead-prototype removal on retained HPET and task products | Both products retain their original bitcode byte size; this does not explain the pressure | `hpet-strip-status.json`, `task-strip-status.json`, before/after LLVM bitcode analyses |
+| Current linker on the existing finite actual-unit control | Completes; peak child RSS485444KiB | `allocation-before-status.json`, `allocation-before-resource.json` |
+| Same linker returning unused allocator pages between joins | Completes; peak child RSS485312KiB, with byte-identical bitcode and call graph | `allocation-trim-status.json`, `allocation-trim-resource.json`, `allocation-comparison.json` |
+
+Limits: these are finite host resource observations. Shared storage/cache conditions differ, so wall-time differences are not an isolated performance result. Neither a physical bitcode block summary nor global cgroup counters identify the killed process's exact OOM cause. The allocator sample does not establish a whole-rung memory bound.
+
+Conclusion: the allocator candidate has no useful demonstrated RSS effect and is removed. No declaration cleanup, metadata stripping, member exclusion, ODR type uniquing or compiler setting change is retained. All diagnostic processes ended and only their own rebuildable scratch was removed, as recorded in `cleanup.json`. The existing complete runtime check is queued under the repository's existing Makefile test lock with the unchanged native image, Source/catalog, compiler tools and same-run results; publication, parity and restoration remain pending.

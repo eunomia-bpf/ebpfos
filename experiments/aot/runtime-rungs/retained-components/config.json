@@ -104,5 +104,9 @@
       "returncode": 1,
       "scope": "Same unchanged inputs and compiler tools. Completed retained components survive; a later linker receives SIGKILL before a complete runtime plan. Exact successor retired; parent ended and own scratch absent. Global OOM counters alone do not identify a victim. Full runtime KVM publication/parity/restoration remain pending."
     }
+  },
+  "retained_unit_memory_diagnostic": {
+    "raw": "results/link-runtime-takeover-20261103/memory-reader",
+    "scope": "Host compiler resource diagnostic only; allocator candidate removed after byte-identical output and negligible RSS change; no production compiler change, new test node, runtime or coverage claim. Rebuildable own scratch cleaned after jobs ended."
   }
 }
