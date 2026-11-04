@@ -1577,3 +1577,77 @@ standalone native binding remains unresolved. No complete transaction or
 guest above 8 GiB was started. Full M4 C-definition coverage and the true
 complete-transaction peak remain unknown; the common-only kernel entry-reader
 draft is still uncommitted.
+
+
+### Stage the real prepared plan and expose the rollback blocker (2026-11-04)
+
+The existing live check could not consume a real census output directory:
+it staged every child beside `image.tsv` as a file. The same 257-root input
+fails before guest launch with `IsADirectoryError` on compilation directory
+`0_10086` (8.126043 seconds). Host compiler inputs, directories, markers and
+logs are not runtime dependencies. The check now stages every object named
+by the plan, existing referenced frame files, the plan itself and the loader's
+opaque functions/operations/field-authority sidecars. It preserves relative
+names and the shared strip/gzip transport. `-`, empty and absent legacy frame
+files retain the loader's existing fallback; kernel frame checks still decide.
+No function, program, private root or source row is filtered, and no limit,
+new helper or ordinary-call-path work was added.
+
+The prior standalone binding failure was resolved through existing AOT
+preparation inputs, not a raw-address fallback or manual row deletion.
+The shared planner reads actual Native2 DWARF and AOT5 entry sites. It marks
+`entry_prepare` private to holders despite its reserved instruction. Native
+callable names use the same BTF-name/private-role authority as the current
+rung pipeline. The host-only role discovery completes in 75.738190 seconds
+with terminal child maxRSS 3087752 KiB; this is that process's RSS, not a full
+guest/transaction peak. The existing `census.prepare` API repackages the same
+257 original roots against all 21236 retained providers, so required private
+callees outside the finite root set can close in their callers. Every selected
+root compiles and emits (168.622812 seconds); none is dropped after a verdict.
+The new producer plan contains 243 text targets and 14 unbound loads. These
+are placement records, not a measured M4 C-definition count.
+
+With corrected staging, real AOT5/2-GiB KVM loads all 257 programs
+(25 verified/232 trusted), and **publishes 243 physical entries in one
+transaction**. The source observer's entry changes from its original NOP to
+a jump; all 256 source outputs and the BusyBox/virtio workloads match before
+and during replacement. Actual object transport is 197768936 original ELF
+bytes -> 1834844 stripped/gzip bytes, with plan and opaque sidecar bytes
+checked unchanged. The run then faults on detach and correctly fails the
+function check (58.142613 seconds). `entry_tables_publish+0x41` dereferences
+the noncanonical table pointer `0x441f0f1ed3adc7e9` while restoring through
+`entry_link_detach`. The owner log contains `linked 243`; there is no final
+transaction/restoration receipt. **Restored entries are unknown, and 243 is
+not the live-replaceable number.** This is a rollback kernel fault, not a
+successful transaction or evidence of a full-image memory fit.
+
+Read-only diagnosis narrows the next problem without assigning an unproven
+cause. Replacement `entry_switch` builds a 24-byte publication context and
+passes it as native argument five. Native2 DWARF confirms the actual five-
+argument C ABI; actual AOT5 code preserves R8 and later supplies transaction
+data at offset0x20 to the callback. A missing-fifth-argument explanation is
+therefore unsupported. The bad second word resembles jump/NOP bytes in a
+text-poke pair; pointer confusion is a hypothesis, not a demonstrated cause.
+The next check follows the executing detach holder's emitted native-call
+operands and source-BTF prototype. Small matching IR/objects for detach,
+switch, native-pairs and table-publish/undo are retained in `rollback-inputs`.
+
+The unchanged 33-object AOT5 control passes in 18.400378 seconds: 8 verified/
+25 trusted loads, 31 entries published and restored in one transaction, and
+zero pipeline/publication/restoration errors. Three temporary host transport
+checks pass for nested relative names, dash frame sentinel and missing legacy
+frames, while preserving opaque sidecars; no guest or new repository test
+item is claimed for those checks. Independent read-only review passes the
+staging patch. The larger finite check remains an explicit failure on rollback.
+
+All jobs are terminal. Own scratch was removed after checking process
+references: 399167488 allocated regular-file node bytes reclaimed; PVC file
+bytes reclaimed 0. The exact compact failing runtime baseline is retained
+(5116446 regular-file bytes) for the next finite repair; transient Source/
+compiler directories are rebuildable and deleted. Original/full producer
+inputs and all foreign/queued scratch remain untouched. Commands, raw KVM
+receipts, role/preparation results, host controls, cleanup and rebuild recipes
+are in `results/live-scope/current-rungs/private-holder-plan/`. No complete
+transaction or guest above8GiB was started. Corrected A3/A4 receipts remain
+the condition for lifting the hold. Full all-copy C-definition coverage,
+full M4 and the true complete-transaction peak remain unknown.

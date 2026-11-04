@@ -62,20 +62,29 @@ def test_source_live_replace(request, tmp_path, mode):
         operations = plan.parent/'operations.tsv'
         methods = {(row[0], row[3]) for line in operations.read_text().splitlines()
                    if (row := line.split('\t')) and len(row) >= 4} if operations.is_file() else set()
-        runtime_objects = set()
+        runtime_objects, runtime_inputs = set(), {'image.tsv'}
         for line in plan.read_text().splitlines():
             row = line.split('\t')
             runtime_objects.add(row[0])
+            runtime_inputs.add(row[0])
+            if len(row) > 4 and row[4] not in ('', '-') and (plan.parent/row[4]).is_file():
+                runtime_inputs.add(row[4])
             bound = not (len(row) > 6 and row[6] == 'table') or (row[0], row[1]) in methods
             placement.setdefault((row[1], row[2]), set()).add(bound)
-        for path in plan.parent.iterdir():
+        # Real preparation directories also contain compiler inputs and logs.
+        # Stage the loader's plan closure, preserving opaque sidecars verbatim.
+        for name in ('functions.tsv', 'operations.tsv', 'field-authority.tsv'):
+            if (plan.parent/name).is_file():
+                runtime_inputs.add(name)
+        for name in sorted(runtime_inputs):
+            path = plan.parent/name
             staged = path
-            if full and supplied_plan and path.name in runtime_objects:
+            if full and supplied_plan and name in runtime_objects:
                 # Supplied plans keep their original names and opaque sidecars.
                 # Compact their runtime bytes just as fresh preparation does.
-                staged = tmp_path/'runtime-objects'/path.name
+                staged = tmp_path/'runtime-objects'/name
                 pack_object(path, staged)
-            files['image/'+path.name] = staged
+            files['image/'+name] = staged
     view = mode.endswith('view')
 
     def workloads(phase):
