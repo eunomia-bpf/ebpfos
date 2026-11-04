@@ -146,7 +146,8 @@
     "B_returncode": 0,
     "B_seconds": 308.088779787533,
     "link_seconds": 294.1395683288574,
-    "acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json"
+    "acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json",
+    "coordinator_throttle_attribution": "results/rung4-isolation/full-source/external-pause-observation-20261104T1238.json"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
@@ -193,9 +194,16 @@
         "--directory",
         "/workspaces/rung1-inputs/build/rung4-source-aot/build"
       ],
-      "scope": "Only Source original/lowered IR and prepared/source.bc for completed fresh emission units. Source0 inputs are immutable. Current import providers and later binding use retained load.bc; all load.bc/program.o/compiled.o/providers/receipts/logs/queued-unit IR remain. Restore archive before any full census stage1 retry; no Source replay needed."
+      "scope": "Only Source original/lowered IR and prepared/source.bc for completed fresh emission units. Source0 inputs are immutable. Current import providers and later binding use retained load.bc; all load.bc/program.o/compiled.o/providers/receipts/logs/queued-unit IR remain. Restore archive before any full census stage1 retry; no Source replay needed. This describes archive time; prepared load IR was later retired after complete A/B. Current reuse instructions are in post_acceptance_retirement."
     }
   ],
   "export_memory_report": "experiments/aot/a3d/rung4/export-memory/analysis.md",
-  "pool_relocations_report": "experiments/aot/a3d/rung4/pool-relocations/analysis.md"
+  "pool_relocations_report": "experiments/aot/a3d/rung4/pool-relocations/analysis.md",
+  "post_acceptance_retirement": {
+    "report": "experiments/aot/a3d/rung4/post-AB-retirement/analysis.md",
+    "summary": "results/rung4-isolation/full-source/post-AB-retirement-summary.json",
+    "remaining_preparation_write_bytes": 0,
+    "allocated_bytes_released": 31632187392,
+    "rebuild_limit": "Prepared load.bc/provider modules have retired; providers.json is retained as evidence, not a ready IR provider set. Restore existing completed SourceIR archive and regenerate the prepared modules/providers together with the existing census stage1 before an explicit new binding run. No Source0 replay is needed for that regeneration. Normal export uses retained BPF; normal B uses retained JIT manifest."
+  }
 }

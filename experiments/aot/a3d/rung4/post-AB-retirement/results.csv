@@ -1,0 +1,4 @@
+item,allocated_bytes,result,receipt
+remaining preparation writes,0,complete A/B;no further preparation needed,results/rung4-isolation/full-source/rung4-acceptance.json
+completed Kbuild link intermediates,795226112,retired;single-link;no live reference,results/rung4-isolation/full-source/post-AB-kbuild-retirement.json
+consumed prepared load IR,30836961280,retired;single-link;no live reference,results/rung4-isolation/full-source/prepared-load-ir-retirement.json

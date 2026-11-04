@@ -1,0 +1,16 @@
+{
+  "question": "How much more rung4 preparation must write before releasing completed outputs, and which owned bytes can now retire?",
+  "remaining_preparation_write_bytes": 0,
+  "reason": "Canonical A and complete production B already terminal/pass",
+  "acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json",
+  "pause_attribution": "results/rung4-isolation/full-source/external-pause-observation-20261104T1238.json",
+  "coordinator_guard_log": "/workspaces/.agent-state/claude/vol-throttle.log",
+  "retirements": [
+    "results/rung4-isolation/full-source/post-AB-kbuild-retirement.json",
+    "results/rung4-isolation/full-source/prepared-load-ir-retirement.json"
+  ],
+  "summary": "results/rung4-isolation/full-source/post-AB-retirement-summary.json",
+  "allocated_bytes_retired": 31632187392,
+  "retained": "Emitted prepared BPF objects/frames/constants, complete JIT manifest/objects, original Native37 source/oracle/object, matched engine44 and final AOT image/ELF, compilation and execution metadata/raw receipts",
+  "reuse_limit": "Prepared load.bc/provider modules have retired; providers.json is retained as evidence, not a ready IR provider set. Restore existing completed SourceIR archive and regenerate the prepared modules/providers together with the existing census stage1 before an explicit new binding run. No Source0 replay is needed for that regeneration. Normal export uses retained BPF; normal B uses retained JIT manifest."
+}

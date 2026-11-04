@@ -28,3 +28,4 @@ pool native binding repair,698f925af7;host pass1.27s;focused actual KVM native0/
 MEASURE required pre-B comparison,bec2cc2e8a published standard verification stage;checked before B;no aggregate drop;different cohorts,results/rung4-isolation/full-source/pre-B-measure-comparison.json
 complete repaired production link,pass;exit0;294.139568329s;full export manifest;698f925af7,results/rung4-isolation/full-source/link-04-isolation/0-status.json
 complete paired B,pass;exit0;308.088779788s;all declared workload outputs and exact console bytes match Native37,results/rung4-isolation/full-source/rung4-acceptance.json
+post-A/B consumed output retirement,complete;31632187392 allocated bytes released;remaining preparation writes0;coordinator SIGSTOP attribution corrected,results/rung4-isolation/full-source/post-AB-retirement-summary.json
