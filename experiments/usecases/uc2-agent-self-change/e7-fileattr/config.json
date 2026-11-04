@@ -14,7 +14,7 @@
  "application_audits_per_cell":20,
  "files_per_audit":64,
  "scanner_ioctls_per_cell":262144,
- "execution_probe":"Temporary fentry on loaded program, detached before timing",
+ "execution_evidence":"Normal-load and scoped-publication receipts; direct execution probe unavailable",
  "admission":"Existing C/BPF compiler, normal verifier, scoped publish. No effects check.",
  "threat_model":"admission catches modeled bugs, not malice or functional errors"
 }

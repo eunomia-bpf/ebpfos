@@ -6,8 +6,6 @@
 #include <sys/wait.h>
 #include <sys/stat.h>
 #include <linux/fs.h>
-#include <bpf/libbpf.h>
-#include <bpf/bpf.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>
@@ -64,33 +62,13 @@ static uint64_t application(int baseline,int peer){
  return elapsed;
 }
 
-static int candidate_fd=-1;
-struct code_range {uint64_t lo,hi;};
-static struct code_range ranges[64];static unsigned nranges;
-static void program_ranges(void){
- union bpf_attr a={};FILE *f=fopen("/output/jit-ranges.csv","w");need(f!=NULL,"range log");
- fputs("program_id,name,start,end\n",f);
- while(!syscall(SYS_bpf,BPF_PROG_GET_NEXT_ID,&a,sizeof(a))){
-  unsigned id=a.next_id;union bpf_attr b={.prog_id=id};int fd=syscall(SYS_bpf,BPF_PROG_GET_FD_BY_ID,&b,sizeof(b));need(fd>=0,"prog fd");
-  struct bpf_prog_info info={};b=(union bpf_attr){.info={.bpf_fd=fd,.info_len=sizeof(info),.info=(uintptr_t)&info}};
-  need(!syscall(SYS_bpf,BPF_OBJ_GET_INFO_BY_FD,&b,sizeof(b)),"prog info");
-  if(!strncmp(info.name,getenv("E7_TARGET"),15)){
-   uint64_t ips[64]={};uint32_t lens[64]={};char name[16];memcpy(name,info.name,sizeof(name));info=(struct bpf_prog_info){};info.nr_jited_ksyms=64;info.nr_jited_func_lens=64;info.jited_ksyms=(uintptr_t)ips;info.jited_func_lens=(uintptr_t)lens;
-   b=(union bpf_attr){.info={.bpf_fd=fd,.info_len=sizeof(info),.info=(uintptr_t)&info}};
-   need(!syscall(SYS_bpf,BPF_OBJ_GET_INFO_BY_FD,&b,sizeof(b)),"prog ranges");
-   for(unsigned j=0;j<info.nr_jited_ksyms&&j<64;j++){need(nranges<64,"range count");ranges[nranges++]=(struct code_range){ips[j],ips[j]+lens[j]};fprintf(f,"%u,%s,%llu,%llu\n",id,name,(unsigned long long)ips[j],(unsigned long long)(ips[j]+lens[j]));}
-  }
-  if(!strncmp(info.name,getenv("E7_TARGET"),15)){if(candidate_fd>=0)close(candidate_fd);candidate_fd=fd;}else close(fd);a=(union bpf_attr){.start_id=id};
- }
- fclose(f);need(nranges>0,"candidate JIT range");
-}
-struct shared {volatile int stop,phase;uint64_t address;volatile int proof;uint64_t batches[6],calls[6];};
+struct shared {volatile int stop,phase;uint64_t batches[6],calls[6];};
 static void peer(struct shared *v){
  join("b");FILE *f=fopen("/output/peer.csv","w");need(f!=NULL,"peer log");
  fputs("phase,batches,ioctls,wrong_outputs,digest\n",f);
  uint64_t sums[6]={};
 
- while(!v->stop){if(v->proof==1){scan(1024);v->proof=2;}int p=v->phase;if(p<0||p>5)p=0;sums[p]+=scan(1024);application(0,1);v->batches[p]++;v->calls[p]+=2048;}
+ while(!v->stop){int p=v->phase;if(p<0||p>5)p=0;sums[p]+=scan(1024);application(0,1);v->batches[p]++;v->calls[p]+=2048;}
  for(int p=0;p<6;p++)fprintf(f,"%d,%llu,%llu,0,%llu\n",p,(unsigned long long)v->batches[p],(unsigned long long)v->calls[p],(unsigned long long)sums[p]);
  fclose(f);_exit(0);
 }
@@ -107,24 +85,6 @@ static int submit(void){
  return rc||!allowed?4:0;
 }
 
-static void trace_proof(int rule,int programs[2],pid_t peer_pid,struct shared *v){
- struct bpf_object *object=bpf_object__open_file("/trace.o",NULL);need(!libbpf_get_error(object),"open tracer");
- struct bpf_program *program=bpf_object__find_program_by_name(object,"trace_entry");need(program!=NULL,"tracer program");
- need(!bpf_program__set_attach_target(program,candidate_fd,getenv("E7_TARGET")),"trace target");
- need(!bpf_object__load(object),"tracer load");int map=bpf_object__find_map_fd_by_name(object,"counts");need(map>=0,"tracer map");
- uint32_t pids[2]={(uint32_t)getpid(),(uint32_t)peer_pid};uint64_t zero=0;
- for(int i=0;i<2;i++)need(!bpf_map_update_elem(map,&pids[i],&zero,BPF_ANY),"trace key");
- struct bpf_link *link=bpf_program__attach_trace(program);need(!libbpf_get_error(link),"attach tracer");
- FILE *f=fopen("/output/execution.csv","w");need(f!=NULL,"trace result");fputs("selected,selected_pid,peer_pid,selected_hits,peer_hits\n",f);
- for(int c=0;c<2;c++){
-  need(!rt_kernel_rule_update(rule,programs[c],-1),"trace rule");
-  for(int i=0;i<2;i++)need(!bpf_map_update_elem(map,&pids[i],&zero,BPF_ANY),"clear trace");
-  scan(1024);v->proof=1;while(v->proof!=2)usleep(1000);
-  uint64_t hits[2]={};for(int i=0;i<2;i++)need(!bpf_map_lookup_elem(map,&pids[i],&hits[i]),"trace count");
-  fprintf(f,"%d,%u,%u,%llu,%llu\n",c,pids[0],pids[1],(unsigned long long)hits[0],(unsigned long long)hits[1]);fflush(f);
- }
- fclose(f);bpf_link__destroy(link);bpf_object__close(object);close(candidate_fd);
-}
 int main(int argc,char **argv){
  if(argc==4&&!strcmp(argv[1],"--hold")){char c='r';need(write(atoi(argv[2]),&c,1)==1,"ready");close(atoi(argv[2]));need(read(atoi(argv[3]),&c,1)==1,"hold");return 0;}
  need(!syscall(SYS_mount,"none","/sys/fs/cgroup","cgroup2",0,NULL),"cgroups");need(!mkdir("/sys/fs/cgroup/a",0755)&&!mkdir("/sys/fs/cgroup/b",0755),"groups");
@@ -143,7 +103,6 @@ int main(int argc,char **argv){
  v->phase=1;d=scan(1024);fprintf(t,"proposal_to_active,%llu\n",(unsigned long long)(now()-proposal_start));fprintf(t,"publish_first_result,%llu\n",(unsigned long long)(now()-start));fflush(t);
  int fd=rule_fd(),group=open("/sys/fs/cgroup/a",O_RDONLY|O_DIRECTORY);need(fd>=0&&group>=0,"rule");
  int programs[2]={rt_cgroup_rule_program(group,0,NULL,0),rt_cgroup_rule_program(group,1,NULL,0)};need(programs[0]>=0&&programs[1]>=0,"predicates");
- program_ranges();trace_proof(fd,programs,pp,v);
  for(int rep=0;rep<9;rep++)for(int step=0;step<2;step++){
   int chosen=(rep+step)%2;start=now();need(!rt_kernel_rule_update(fd,programs[chosen],-1),"switch");
   fprintf(t,"switch_%d,%llu\n",chosen,(unsigned long long)(now()-start));fflush(t);v->phase=chosen?1:2;

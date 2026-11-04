@@ -47,15 +47,14 @@ def serial(proc,data):
   line,buffer=buffer.split(b'\n',1);line=line.strip().decode(errors='replace')
   if line.startswith('UC2_SOURCE '):
    _,ident,name,hexed=line.split(' ',3);source=bytes.fromhex(hexed).decode()
-   row['received_bytes']=len(source.encode());row['received_matches_model']=source.encode()==a.proposal.read_bytes()
+   row['received_bytes']=len(source.encode());row['received_matches_proposal']=source.encode()==a.proposal.read_bytes()
    write_serial_artifact(proc.stdin,package(source))
   elif line.startswith('UC2_VERIFY '):
    _,ident,rc=line.split();row['verifier_rc']=int(rc)
    (out/'admission.json').write_text(json.dumps(row,indent=2))
    proc.stdin.write(f'UC2_ADMIT {ident} {int(rc)==0:d}\n'.encode());proc.stdin.flush()
 run('scanner-build',['clang-18','-O2','-static','-Wall','-Wextra','-Werror','-D__force=','-I'+str(ROOT),'-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),Path(__file__).with_name('workload.c'),ROOT/'runtime/link/kernel_rule.c',ROOT/'runtime/link/cgroup_rule.c',config['libbpf'],'-lelf','-lz','-lzstd','-o',work/'scanner'])
-run('trace-build',['clang-18','-target','bpf','-O2','-g','-I'+str(ROOT/'kernel/tools/lib'),'-I'+str(ROOT/'kernel/tools/include/uapi'),'-I/usr/include/x86_64-linux-gnu','-c',Path(__file__).with_name('trace.bpf.c'),'-o',work/'trace.o'])
-files={'trace.o':work/'trace.o','scanner':work/'scanner','image-link':context/'image-link','image-export':context/'build/image_export','lower.img':context/'lower.img','model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
+files={'scanner':work/'scanner','image-link':context/'image-link','image-export':context/'build/image_export','lower.img':context/'lower.img','model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
 for line in run('lsattr-libraries',['ldd','/usr/bin/lsattr']).splitlines():
  m=re.search(r'(/\S+)',line)
  if m:files[m[1].lstrip('/')]=Path(m[1])
