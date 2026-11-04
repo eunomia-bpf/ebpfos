@@ -169,3 +169,14 @@ Raw continuation-20261104T044106Z.json closes this check. Regenerated complete
 KVM export/A, production link/B, the coordinator's1448-definition recovery result
 and MEASURE republication remain pending. The accepted original rung3 A/B and
 the published numbers remain unchanged.
+
+Continuation 05:18:21-05:48:33 UTC lasted1812.508926 seconds. The same
+controller891552 and Source901604 remain active; the repaired manifest/image
+and Source/A/B terminal receipts remain absent. No preparation error is present
+in the partial journal. Active extractor scratch remains preserved; no further
+superseded payload was available in the checked directories, so this turn
+reclaimed0 additional bytes. Workspace free space is38916714496 bytes and
+available memory17GiB. IMAGE corrected rung4 manifest/image remain absent.
+Raw rebuild/continuation-20261104T051821Z.json records this continuation.
+Original rung3 A/B stays accepted; regenerated A/B, the exact1448 recovery
+comparison, MEASURE handoff and rung5 remain pending.
