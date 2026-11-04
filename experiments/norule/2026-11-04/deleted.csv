@@ -282,3 +282,45 @@ arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_link >= seq->elf
 arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_info >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
 arch/x86/net/bpf_jit_native.h,native_aot_data,if (size > U32_MAX),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
 kernel/bpf/backtrack.c,backtrack_insn,if (!sequence),8a11840809705d2c5537446c669983944e05dd13
+kernel/bpf/btf.c,btf_struct_walk,if (!btf_type_is_ptr(t) || off || size != sizeof(void *)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_record_ro_size,"if (err || pointer_arg.arg_type != (ARG_PTR_TO_MEM | MEM_RDONLY) ||
+     !btf_type_is_int(element) || element->size != 1)",8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_argument_result,if (!fn || !btf_type_is_func(fn)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_argument_result,if (!IS_ERR(other) || PTR_ERR(other) != -ENOENT),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_argument_result,if (!proto || !btf_type_is_func_proto(proto)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,conflicting read-only result lifetime contracts\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,invalid NULL result contract\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,invalid typed read-only result contract\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,"if (!btf_type_is_int(count) || btf_int_encoding(count) & BTF_INT_SIGNED ||
+				    btf_int_bits(count) != count->size * 8 ||
+				    (count->size != 4 && count->size != 8))",8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d scalar maximum requires an integer\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d conditional callback requires an ordinary callable input\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (sub->args[i].callback_count_mask && pointer_flags),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,"if (prog->type == BPF_PROG_TYPE_EXT || pointer_flags ||
+				    tags != ARG_TAG_TRUSTED || size_arg >= 0 ||
+				    read_only || user_address)",8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d byte-count/address contract is unsupported for freplace\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d address requires an otherwise unqualified user pointer\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d byte buffer has incompatible qualifiers\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d byte count must be an unsigned 64-bit integer\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d fixed readonly has incompatible qualifiers\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d RCU pointer requires a modeled global lifetime\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d qualified pointer has incompatible argument contract\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!btf_type_is_struct(ref_t) || btf_offset >= ref_t->size),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d untrusted nonnull is unsupported for freplace\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (t->size != sizeof(u32) && t->size != sizeof(u64)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d scalar maximum is unsupported for freplace\n,8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_pointer_arg,if (!p || !btf_type_is_ptr(p)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_pointer_arg,if (flags & MEM_RCU),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_func_null_args,"if (!prog->aux->func_info || !prog->aux->func_info_aux ||
+	    subprog >= prog->aux->func_info_cnt)",8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_check_kfunc_protos,if (!ret_type || !btf_type_is_void(ret_type)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_check_kfunc_protos,"if (func_flags & (KF_ACQUIRE | KF_RELEASE | KF_RET_NULL | KF_ITER_NEW |
+				  KF_ITER_NEXT | KF_ITER_DESTROY | KF_FASTCALL |
+				  KF_ARENA_RET | KF_RCU_PROTECTED))",8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_populate_kfunc_set,if (hook >= BTF_KFUNC_HOOK_MAX),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_populate_kfunc_set,if (add_filter && hook_filter->nr_filters == BTF_KFUNC_FILTER_MAX_CNT),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_func_proto_id,if (!function || !btf_type_is_func(function)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_func_proto_id,if (length < 0 || length >= sizeof(name)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf.c,btf_native_func_proto_id,if (!proto || !btf_type_is_func_proto(proto)),8ecee25195a616088ba01c31819f519141bc9c53
