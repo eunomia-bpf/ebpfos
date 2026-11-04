@@ -31,8 +31,6 @@ def build_library(work, *, kernel_source=None):
                         '-I'+str(kernel/'include/uapi'),
                         '-I'+str(kernel/'tools/lib'), ROOT/'runtime/link/component_version.c',
                         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
-                        ROOT/'runtime/link/state_contract.c',
-                        ROOT/'runtime/link/context_contract.c',
                         ROOT/'runtime/link/entry_bpf.c',
                         archive, '-lelf', '-lz', '-lzstd', '-lpthread', '-o', temporary], check=True)
         os.replace(temporary, library)
@@ -156,13 +154,6 @@ def _text(value):
     return os.fsencode(value) if value is not None else None
 
 
-def _admit_context(versions, contract):
-    if contract is None:
-        return
-    if any(program['fd'] < 0 for version in versions for program in version.programs()):
-        raise OSError(errno.EBADF, 'load programs before context admission')
-    from runtime.link.context_contract import admit
-    admit(versions[0].lib, contract)
 
 
 class ComponentVersion:
@@ -541,19 +532,12 @@ class ComponentVersion:
                 return program['fd']
         raise OSError(errno.ENOENT, 'component member is absent: '+member)
 
-    def link(self, *, module=None, epoch=False, context_contract=None):
-        _admit_context([self], context_contract)
+    def link(self, *, module=None, epoch=False):
         function = (_epoch_function(self.lib, 'rt_component_version_link_epoch')
                     if epoch else self.lib.rt_component_version_link)
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
-    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False, state_families=(), context_contract=None):
-        _admit_context([self], context_contract)
-        if state_families:
-            if any(program['fd'] < 0 for program in self.programs()):
-                raise OSError(errno.EBADF, 'load programs before shared-state admission')
-            from runtime.link.state_contract import admit
-            admit(self.lib, state_families)
+    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False):
         if epoch and scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
@@ -595,15 +579,13 @@ class ComponentEpoch:
     def _handles(self):
         return (C.c_void_p * len(self.versions))(*[version._open().value for version in self.versions.values()])
 
-    def link(self, *, module, context_contract=None):
-        _admit_context(list(self.versions.values()), context_contract)
+    def link(self, *, module):
         function = _epoch_function(self.lib, 'rt_component_versions_link_epoch')
         function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_char_p]
         function.restype = C.c_int
         return ComponentLink(_check(function(self._handles(), len(self.versions), _text(module))), self.lib)
 
-    def update(self, link, *, expected=None, migration, reverse, context_contract=None):
-        _admit_context(list(self.versions.values()), context_contract)
+    def update(self, link, *, expected=None, migration, reverse):
         if expected and expected.plan['targets'] != self.plan['targets']:
             raise ValueError('expected epoch has different layout users')
         function = _epoch_function(self.lib, 'rt_component_versions_update_epoch')
@@ -646,13 +628,7 @@ class ComponentLink:
         _check(self.lib.rt_component_link_pin(self.fd, _text(path)))
         return self
 
-    def update(self, version, *, expected=None, migration=None, reverse=None, state_families=(), context_contract=None):
-        _admit_context([version], context_contract)
-        if state_families:
-            if any(program['fd'] < 0 for program in version.programs()):
-                raise OSError(errno.EBADF, 'load programs before shared-state admission')
-            from runtime.link.state_contract import admit
-            admit(self.lib, state_families)
+    def update(self, version, *, expected=None, migration=None, reverse=None):
         previous = expected._open() if expected else None
         if migration is not None or reverse is not None:
             function = _epoch_function(self.lib, 'rt_component_version_update_epoch')

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Discover existing native entry trace sites for the register-compatible set.
 #include "../btf_image.h"
-#include "native_entry_abi.h"
+#include "native_scalar_record_abi.h"
 #include "native_entry_slots.h"
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
@@ -123,23 +123,7 @@ int main(int argc,char**argv) {
   const auto *prototype=image.type(image.type(f[0])->type);
   const auto *result=prototype->type?image.type(image.strip(prototype->type)):nullptr;
   unsigned recordResult=ebpfos::component_link::singleScalarRecordBits(image.data,prototype->type);
-  if(compiled){
-   auto functions=compiled->find(BTF_KIND_FUNC,name);
-   auto reason=functions.size()==1?ebpfos::component_link::entryTypeRefusal(image.data,f[0],compiled->data,functions[0]):"function";
-   if(!reason.empty()){
-    refuse("emitted_native_contract_"+reason);
-    if(functions.size()==1){
-     auto *emitted=compiled->type(compiled->type(functions[0])->type);
-     unsigned index=0;StringRef detail=reason;
-     bool argument=detail.consume_front("argument_")&&!detail.getAsInteger(10,index);
-     if(emitted&&btf_is_func_proto(emitted)&&(reason=="result"||
-        (argument&&index<btf_vlen(prototype)&&index<btf_vlen(emitted))))
-      row["contract_difference"]=json::Object{{"position",reason},
-       {"native",contractType(image.data,argument?btf_params(prototype)[index].type:prototype->type)},
-       {"compiled",contractType(compiled->data,argument?btf_params(emitted)[index].type:emitted->type)}};
-    }
-   }
-  }
+  
   const auto &sym=symbol->second[0].value;
   row["entry_address"]=int64_t(sym.st_value);
   auto site=sites.lower_bound(sym.st_value);

@@ -13,7 +13,6 @@ COMMANDS = {
     'imports': ('runtime.link.imports', 'main'),
     'plan-native-imports': ('runtime.native.native_imports', 'main'),
     'link-units': ('runtime.link.link_units', 'main'),
-    'compatibility': ('runtime.link.compatibility', 'main'),
 }
 
 def main(arguments=None):
