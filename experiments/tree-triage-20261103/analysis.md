@@ -2168,3 +2168,52 @@ matrix in a real guest. It is not a BPF load, JIT execution, whole-image A/B
 result or measurement. Raw data may retire after this extract is pushed; the
 existing fixture and committed recipe reproduce the focused check after its
 before/after tool artifacts are rebuilt.
+
+## BACKLOG-012: one Native/Source owner identity encoding
+
+The approved row still holds: catalog emission, component ownership decoding,
+caller intake selectors and emitted-copy joins independently spell the same
+Source identity. Source71bf05cc65 centralizes the C++ JSON encoder/decoder in
+the existing link_units module, and the Python key in runtime/link/components.
+The selector remains `[native_symbol, unit, file, line, source_function]`;
+the emitted origin's existing `name` spelling is adapted through the same key.
+The join's tuple order changes bijectively on both sides. Complete records,
+missing-field join behavior and the existing `all(key)` policy are preserved;
+caller intake now shares nullable field extraction rather than adding a new
+missing-key refusal. No verifier code is connected, and no production guard,
+validation, assertion or failure condition is added.
+
+The experiment driver7245761de8 was committed before running. It uses the
+existing syscall/CU fixture, real Clang/LLVM products, maintained tool builder,
+existing component assertions and the actual source_copies consumer. It keeps
+the original native image, source IR and compilation-unit identity paths fixed
+across both source versions. C++ metadata and Python joins are compared as full
+objects, and a literal independent selector expectation protects wire order.
+The changed files were clean before editing and contain only TREE changes.
+LIVE's native_entry_slots.h draft is read by the existing builder but is neither
+edited nor staged; this is qualification of the actual shared inputs, not a
+claim that the whole tree or its image is clean. Source commit messages hand
+that ownership back to LIVE.
+
+| Focused result | Observation |
+|---|---|
+| Real host reader, default and task view, before/after | Existing syscall component assertions pass; complete catalog and copy-join objects identical |
+| Python identity data | Literal five-field selector, alternate name key, distinct CU and nullable missing fields pass |
+| Existing boot-body/Native-call packaging test | 1 pass in39.11s; selected function AST matches HEAD despite unrelated LINK drafts in test_census.py |
+| Actual KVM reader execution | Six real reader calls exit0; three before/after JSON pairs byte-identical; launch.rc0 |
+| Guest setup | Retained /workspaces/ptview-inputs/bzImage; maintained launcher defaults;21GiB available before launch |
+
+The first after-build failed because the extracted LLVM JSON return used copy
+initialization with an explicit constructor. Forward correction23adec477e uses
+`json::Object{...}`; the corrected build, host checks and actual guest all pass.
+This failure happened before any guest launch; no failed build is represented
+as a guest result. No new registered host tests are added, no full test/image
+job is started, and no measurement or BPF/JIT replacement result is claimed.
+
+Reproduce using the committed backlog012.py twice with `--mode before` on the
+parent source and `--mode after` on the corrected source, the same private
+`--output` and `EBPFOS_TEST_TOOLS` root. The driver stores the actual old/new
+binaries, derives guest shared libraries from their ldd output, executes both
+inside KVM and compares their three catalog products. The existing pytest case
+runs with --noconftest and its own basetemp. Raw files are private data under
+/var/tmp/tree-backlog012 and may retire after this extract is pushed.
