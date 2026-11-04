@@ -50,6 +50,26 @@ static uint64_t syscalls(void)
  require(syscall(0x7fffffff) == -1 && errno == ENOSYS, "unknown syscall result");
  return 32769;
 }
+static uint64_t file_mask(void)
+{
+ mode_t initial = umask(0027);
+ require(umask(010077) == 0027, "previous creation mask");
+ require(umask(0027) == 0077, "creation mask discards high bits");
+ char directory[] = "/tmp/wk-mask-XXXXXX";
+ require(mkdtemp(directory) != NULL, "creation mask directory");
+ int parent = open(directory, O_RDONLY | O_DIRECTORY);
+ require(parent >= 0, "creation mask parent");
+ int fd = openat(parent, "created", O_CREAT | O_EXCL | O_RDWR, 0666);
+ require(fd >= 0, "masked file creation");
+ struct stat status;
+ require(fstat(fd, &status) == 0 && (status.st_mode & 0777) == 0640,
+         "creation mask changes file mode");
+ require(close(fd) == 0 && unlinkat(parent, "created", 0) == 0 &&
+         close(parent) == 0 && rmdir(directory) == 0, "creation mask cleanup");
+ require(umask(initial) == 0027, "restore creation mask");
+ return status.st_mode & 0777;
+}
+
 static uint64_t syscall_cost(uint64_t *elapsed)
 {
  const unsigned calls = 1048576;
@@ -311,6 +331,7 @@ int main(int argc, char **argv)
  else if (!strcmp(argv[1], "file-read") || !strcmp(argv[1], "file-write") ||
           !strcmp(argv[1], "file-stat")) { value = file_cost(argv[1], &elapsed); timed = 1; }
  else if (!strcmp(argv[1], "syscall")) value = syscalls();
+ else if (!strcmp(argv[1], "file-mask")) value = file_mask();
  else if (!strcmp(argv[1], "page-fault")) value = faults();
  else if (!strcmp(argv[1], "context-switch")) value = switches();
  else if (!strcmp(argv[1], "file-fault")) value = file_faults();

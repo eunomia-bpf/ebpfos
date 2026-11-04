@@ -158,5 +158,18 @@
     "path_bytes": "retired-inputs-20261104.csv",
     "restore_note": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/retired-link-inputs.md",
     "scope": "Historical LINK expanded inputs only. Current matching Native1 inputs remain retained. No complete runtime or heavy stage started."
+  },
+  "finite_stateful_syscall_20261104": {
+    "raw": "results/link-runtime-closure-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-finite-closure",
+    "kernel_image": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "native_image": "/workspaces/nums-inputs/build/runtime-native/native.vmlinux",
+    "source": "/workspaces/nums-inputs/build/runtime-native/linked-ir.bc",
+    "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+    "workload": "runtime/measure/low_level_workload.c file-mask",
+    "run": "/workspaces/nums-inputs/build/runtime-finite-closure/syscall-file-mask-run.json",
+    "finite_component": "/workspaces/nums-inputs/build/runtime-finite-closure/syscall-finite-catalog.json",
+    "guest_memory_mib": 2048,
+    "scope": "Original state-writing syscall compiles, verifier rejects native bytes, trusted load/JIT and kernel-rule publication/detach succeed with native functional parity. Complete runtime and sibling inline holders remain unqualified."
   }
 }

@@ -54,3 +54,9 @@ BusyBox commands and the existing low-level page-fault/context-switch
 workloads can run through the same command. Those workloads do not prove
 that their kernel paths were compiled; that requires a complete linked
 image and separate execution evidence.
+
+`low-level file-mask` checks the previous `umask` value, masking of high
+argument bits, the resulting mode of a newly created file and restoration
+of the original mask. Compare its first three CSV columns; its fourth is
+elapsed time. This is a functional state check. A compiled syscall claim
+also needs the actual program-load, publication and restoration receipt.

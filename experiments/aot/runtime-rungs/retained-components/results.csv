@@ -88,3 +88,14 @@ runtime-old-module-fixture,setup-failed-missing-module-btf,15.348667004145682,re
 historical-link-input-archive,pass,945.933109395206,results/link-input-retirement-20261104/archive-status.json
 historical-link-input-archive-integrity,pass,49.48487301915884,results/link-input-retirement-20261104/archive-integrity-status.json
 historical-link-expanded-input-retirement,pass,32.000669470988214,results/link-input-retirement-20261104/cleanup-status.json
+runtime-omitted-provider-extraction,extracted-not-compiled,9.838383441790938,results/link-runtime-closure-20261104/provider-extract-status.json
+runtime-descriptor-closure-extraction,extracted-not-compiled,49.660523862577975,results/link-runtime-closure-20261104/descriptor-extract-status.json
+runtime-stateful-syscall-extract,pass,13.687190415337682,results/link-runtime-closure-20261104/syscall-extract-status.json
+runtime-stateful-syscall-source,compiled,21.928757028654218,results/link-runtime-closure-20261104/syscall-source-status.json
+runtime-stateful-syscall-discover,pass,25.64669055584818,results/link-runtime-closure-20261104/syscall-discover-status.json
+runtime-stateful-syscall-compose,pass,5.868357223458588,results/link-runtime-closure-20261104/syscall-compose-status.json
+runtime-stateful-syscall-preliminary-kvm,pass,44.49526260513812,results/link-runtime-closure-20261104/syscall-kvm-status.json
+runtime-file-mask-build,pass,0.358461394906044,results/link-runtime-closure-20261104/workload-build-status.json
+runtime-file-mask-host,pass,0.0015787146985530853,results/link-runtime-closure-20261104/workload-host-status.json
+runtime-file-mask-protocol-host,pass,3.1041097659617662,results/link-runtime-closure-20261104/workload-protocol-host-status.json
+runtime-file-mask-kvm,pass,14.991298743523657,results/link-runtime-closure-20261104/shared-probe-kvm-status.json
