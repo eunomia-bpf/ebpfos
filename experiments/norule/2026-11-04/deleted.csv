@@ -435,3 +435,7 @@ kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!entry || index || !fault_mov##wi
 kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!capability || !effect || !sha || !fault_mov##width##_valid(payload)),a9296d192d0f840d0fe2311978213d474bf627d9
 kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!offset || (emit && !image) || !fault_mov##width##_valid(payload)),a9296d192d0f840d0fe2311978213d474bf627d9
 kernel/ebpfos/fault_loads.c,fault_mov_register,if (fault_mov##width##_ids.cnt != 1 || fault_mov##width##_services.cnt != 1),a9296d192d0f840d0fe2311978213d474bf627d9
+kernel/ebpfos/fault_movzx.c,,if (!insns || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
+kernel/ebpfos/fault_movzx.c,,if (!entry || index || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
+kernel/ebpfos/fault_movzx.c,,if (!capability || !effect || !sha || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
+kernel/ebpfos/fault_movzx.c,,if (!offset || (emit && !image) || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
