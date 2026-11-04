@@ -15,7 +15,7 @@ work=inputs/args.run;work.mkdir(parents=True)
 context=args.image_inputs or aot
 image_types=context/('native.vmlinux'if args.image_inputs else'component-aot-fixed.vmlinux')
 image_kernel=context/('native.bzImage'if args.image_inputs else'component-aot-fixed.bzImage')
-exporter=context/'image_export'
+exporter=(args.compiler/'image_export') if args.compiler and (args.compiler/'image_export').is_file() else context/'image_export'
 image_exporter=exporter if exporter.is_file() else aot/'build/image_export'
 (out/'workload.c.gz').write_bytes(gzip.compress(Path(__file__).with_name('proposal.c').read_bytes()))
 (out/'driver.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes()))
@@ -87,7 +87,8 @@ if args.real_fixes:
     front=inputs/'real-fixes/source-pairs/frontend'
     pairs=json.loads((front/'pairs.json').read_text())['pairs']
     comparator=work/'effects-checker';shutil.copy2(checker(),comparator)
-    reader=work/'effects-reader';shutil.copy2(inputs/'effects-reader',reader)
+    reader=work/'effects-reader'
+    run('effects-reader-build',[sys.executable,ROOT/'tools/compiler.py','effects','build',reader])
     (out/'effects-toolchain.json').write_text(json.dumps(dict(reader=str(reader),comparator=str(comparator)),indent=2)+'\n')
     if args.reuse_compiled:
         previous=inputs/args.reuse_compiled
@@ -98,16 +99,21 @@ if args.real_fixes:
             row['directory']=str(work/f"{row['pair']:03d}-{row['version']}");Path(row['directory']).mkdir()
         compiled=previous/'compiled';compilation=json.loads((compiled/'compilation.json').read_text())
         if args.compiler:
-            sources=[row['source']for row in sorted((r for r in members if 'module'in r),key=lambda r:r['module'])]
+            sources=[]
+            for row in sorted((r for r in members if 'module'in r),key=lambda r:r['module']):
+                folder=previous/'extracted'/str(row['module'])
+                selected=next(x for x in csv.DictReader((folder/'functions-0.tsv').open(),delimiter='\t') if x['function']==row['function'])
+                sources.append(folder/(selected['id']+'.bc'))
             compiled=work/'compiled'
-            compilation=compile_source(sources,args.compiler,image_types,compiled,resume_extracted=previous/'extracted')
+            compilation=compile_source(sources,args.compiler,image_types,compiled)
     else:
         sources=[];members=[];extracted=work/'extracted'
         for ident,pair in enumerate(pairs):
             for version in ['old','new']:
                 d=work/f'{ident:03d}-{version}';d.mkdir()
                 artifact=Path(pair[version]['ir']).relative_to('/workspaces/repository/results/u-global-declarations-20261024/frontend')
-                source=d/'source.bc';source.write_bytes(gzip.decompress((front/artifact).read_bytes()))
+                source=d/'source.bc'
+                if not args.source_c:source.write_bytes(gzip.decompress((front/artifact).read_bytes()))
                 row=dict(pair=ident,commit=pair['commit'],function=pair['function'],version=version,directory=str(d),source=str(source),stage='pending')
                 try:
                     if args.source_c:
@@ -134,19 +140,22 @@ if args.real_fixes:
                     if not manifest:
                         row.update(stage='source_root_unavailable',error='source extractor emitted no selected root')
                     else:
-                        sources.append(source);row['module']=module
+                        selected=next(x for x in manifest if x['function']==pair['function'])
+                        sources.append(extracted/str(module)/(selected['id']+'.bc'));row['module']=module
                 except Exception as error:row.update(stage='C_frontend_or_extraction_failed'if args.source_c else'extraction_failed',error=str(error))
                 members.append(row)
                 (out/'members.json').write_text(json.dumps(members,indent=2)+'\n')
         compiler=args.compiler or Path('/workspaces/rung1-inputs/compiler-20261031-lazy')
-        compilation=compile_source(sources,compiler,image_types,work/'compiled',resume_extracted=extracted)
-        by_module={int(r['id'].split('_')[0]):r for r in compilation}
+        compilation=compile_source(sources,compiler,image_types,work/'compiled')
         compiled=work/'compiled'
-    by_module={int(r['id'].split('_')[0]):r for r in compilation}
+    by_module={((int(r['id'].split('_')[0]) if '_' in r['id'] else 0),r['function']):r for r in compilation}
     files={'image-export':image_exporter};launch='';loaded=[]
     for row in members:
         if 'module' not in row:continue
-        r=by_module[row['module']];row.update(stage=r['stage'],compiler_error=r['error'])
+        r=by_module.get((row['module'],row['function']))
+        if r is None:
+            row.update(stage='source_root_unavailable',compiler_error='current compiler emitted no selected root');continue
+        row.update(stage=r['stage'],compiler_error=r['error'])
         if r['stage']!='compiled':continue
         d=Path(row['directory']);name=row['function'];label=f"{row['pair']:03d}-{row['version']}"
         try:
@@ -155,9 +164,10 @@ if args.real_fixes:
             (unit/'lowered.bc').symlink_to(compiled/r['id']/'lowered.bc')
             if args.source_constants:(unit/'source.bc').symlink_to(compiled/r['id']/'source.bc')
             (census/'compilation.json').write_text(json.dumps([r]))
-            prepare_census(census,context/'native.o',d/'prepared',args.packager or aot/'census-unit',aot/'bpf-codegen')
+            prepare_census(census,context/'native.o',d/'prepared',args.packager or (args.compiler/'census-unit' if args.compiler else aot/'census-unit'),args.compiler/'bpf-codegen' if args.compiler else aot/'bpf-codegen')
             entries=json.loads((d/'prepared/entries.json').read_text())
-            prepare([{**entry,'tier':'verified'}for entry in entries],d/'package')
+            authority=context/'field-authority.tsv'
+            prepare([{**entry,'tier':'verified',**({'field_authority':str(authority)} if authority.is_file() else {})}for entry in entries],d/'package')
             row['stage']='packaged'
             for f in (d/'package').iterdir():
                 if f.is_file():files[label+'/'+f.name]=f

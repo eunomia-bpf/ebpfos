@@ -1,0 +1,125 @@
+{
+  "raw": "results/uc2/w-scope-03",
+  "inputs": "/workspaces/uc2-inputs/w-scope-03",
+  "scratch": "/var/tmp/uc2-w-narrow",
+  "class_roots": 4887,
+  "real_fix_pairs": 103,
+  "role": "supporting W composition",
+  "threat_model": "modeled bugs not malice",
+  "changed_guest_input": "field-authority.tsv",
+  "manual_cleanup_allocated_bytes": 5924777984,
+  "source_head": "525e9ec07c50a14c7514c948f57a9fbbd8ed7a01",
+  "source_table_delta": {
+    "before_rows": 1852599,
+    "after_rows": 1853423,
+    "added_rows": 824,
+    "removed_rows": 0,
+    "functions_adding": 81
+  },
+  "focused_host_checks": {
+    "passed": 7,
+    "source": "d5724826bb^:tools/componentizer/plan/test_asm_narrow_atomic_words.py",
+    "new_tests": 0
+  },
+  "tables_complete": [
+    {
+      "arm": "before",
+      "rc": 0,
+      "seconds": 236.37067031860352
+    },
+    {
+      "arm": "after",
+      "rc": 0,
+      "seconds": 211.68991661071777
+    }
+  ],
+  "e6_scope": "fresh retained-C frontend at01ca with unchanged frontend/extractor closure reused; downstream compiler df59eb1d plus W; fixed Native48 verifier image, not current-main verifier composition",
+  "ablation_cache": {
+    "before_reused": 4887,
+    "before_executed": 0,
+    "after_reused": 0,
+    "after_executed": 4887
+  },
+  "e6_frontend_source": {
+    "revision": "01ca3d76ee3fdafddcfaf6eb819e6150aa539517",
+    "candidate_patch": "/workspaces/repository/results/uc2/w-scope-03/mechanism.patch",
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          17           3           0          10          13\nSwap:              0           0           0\n",
+    "started": 1793754315.9754975,
+    "sdk": "/var/tmp/uc2-w-narrow/e6-sdk",
+    "profile": "/var/tmp/uc2-w-narrow/e6-profile",
+    "jobs": 2
+  },
+  "e6_compiler_source": {
+    "revision": "df59eb1d975cde1b43a2bc27789a1cdbcf19acb9",
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          11           7           0          12          19\nSwap:              0           0           0\n",
+    "started": 1793766074.653714,
+    "sdk": "/var/tmp/uc2-w-narrow/current-sdk",
+    "profile": "/var/tmp/uc2-w-narrow/current-profile",
+    "jobs": 2,
+    "completed": true,
+    "finished": 1793766653.0279884
+  },
+  "e6_original_context": {
+    "native_roots": 97,
+    "current_lowered_roots": 65,
+    "type_pipeline_timeout_rc124": 32,
+    "authority_before_rows": 4181,
+    "authority_after_rows": 4236
+  },
+  "e6_summary": {
+    "before": {
+      "post": {
+        "C_frontend_or_extraction_failed": 10,
+        "verifier_refused": 86,
+        "loader_failed": 5,
+        "verified": 1,
+        "codegen": 1
+      },
+      "pre": {
+        "C_frontend_or_extraction_failed": 11,
+        "verifier_refused": 85,
+        "loader_failed": 5,
+        "verified": 1,
+        "codegen": 1
+      },
+      "post_joint": 1,
+      "pre_defect_attributed": 0,
+      "field_authority": 6
+    },
+    "after": {
+      "post": {
+        "C_frontend_or_extraction_failed": 10,
+        "verifier_refused": 86,
+        "loader_failed": 5,
+        "verified": 1,
+        "codegen": 1
+      },
+      "pre": {
+        "C_frontend_or_extraction_failed": 11,
+        "verifier_refused": 85,
+        "loader_failed": 5,
+        "verified": 1,
+        "codegen": 1
+      },
+      "post_joint": 1,
+      "pre_defect_attributed": 0,
+      "field_authority": 6
+    }
+  },
+  "e6_negative_controls": 4,
+  "e6_benchmark_loads_per_arm": 183,
+  "e6_existing_positive_controls_excluded": 2,
+  "storage_snapshot_allocated_bytes": {
+    "scratch": 5481132032,
+    "uc2_inputs": 16361377792
+  },
+  "e6_raw": "results/uc2/w-scope-03-e6-current",
+  "scratch_removed": true,
+  "cleanup_receipts": [
+    "cleanup.json",
+    "cleanup-mid.json",
+    "cleanup-final.json"
+  ],
+  "final_input_upper_bound_allocated_bytes": 16978153472,
+  "final_input_upper_bound_basis": "snapshot total plus entire final current replay directory and entire later before-files manifest; intentionally double-counts existing current-run files"
+}

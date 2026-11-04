@@ -34,6 +34,7 @@
 #include "../plan/asm_lifter.h"
 #include "../plan/mc_locked_bit_update.h"
 #include "../plan/mc_bit_update.h"
+#include "../plan/mc_narrow_locked_bits.h"
 #include "../native_set/global_storage_views.h"
 #include "../native_set/encoded_storage_values.h"
 #include "../native_set/read_globals.h"
@@ -105,14 +106,20 @@ static std::optional<asm_lifter::LockedBitWriteFootprint> sourceLockedBitStore(I
   if(!assembly || !asm_lifter::liftLockedMemoryBitUpdate(call,assembly,&result))return {};
   return result;
 }
-static std::optional<asm_lifter::AtomicWriteFootprint> sourceAtomicStore(Instruction &instruction) {
+static std::optional<asm_lifter::AtomicWriteFootprint> sourceAtomicStore(Instruction &instruction,
+    std::shared_ptr<GetElementPtrInst> &address) {
   auto *call=dyn_cast<CallInst>(&instruction);
   auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
   asm_lifter::AtomicWriteFootprint result{};
-  if(!assembly || (!asm_lifter::liftCmpxchg(call,assembly,nullptr,nullptr,&result) &&
-      !asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result) &&
-      !asm_lifter::liftMemoryRmw(call,assembly,nullptr,nullptr,&result)))return {};
-  return result;
+  if(!assembly)return {};
+  if(asm_lifter::liftCmpxchg(call,assembly,nullptr,nullptr,&result) ||
+      asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result) ||
+      asm_lifter::liftMemoryRmw(call,assembly,nullptr,nullptr,&result))return result;
+  asm_lifter::IntegerWord word;
+  if(!asm_lifter::liftNarrowLockedBits(call,assembly,&word))return {};
+  address.reset(GetElementPtrInst::Create(Type::getInt8Ty(call->getContext()),
+      word.base,ConstantInt::get(Type::getInt64Ty(call->getContext()),word.offset)));
+  return asm_lifter::AtomicWriteFootprint{address.get(),4,true};
 }
 // A declaration names one scalar member and precisely the source access span.
 // Partial scalar accesses stay subject to the upstream BTF walker/alignment
@@ -1363,6 +1370,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       }
       Value *destination=nullptr,*value=nullptr;
       unsigned bytes=0;
+      std::shared_ptr<GetElementPtrInst> atomicAddress;
       StringRef decodedAtomic;
       bool conditionalWrite=false;
       std::optional<ebpfos::StoredIntegerOperation> storedOperation;
@@ -1385,7 +1393,7 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=rmw->getPointerOperand();value=rmw->getValOperand();
         storedOperation=ebpfos::sourceAtomicStoredOperation(*rmw);
-      } else if (auto source=sourceAtomicStore(instruction)) {
+      } else if (auto source=sourceAtomicStore(instruction,atomicAddress)) {
         // Use the same strict MC query as destination authority. The query
         // accepts one complete non-GS instruction and does not rewrite IR.
         destination=source->memory;bytes=source->bytes;
@@ -1943,7 +1951,7 @@ int main(int argc,char **argv) {
             }
           }
       Value *destination=nullptr,*value=nullptr;
-      std::shared_ptr<GetElementPtrInst> cpuAddress;
+      std::shared_ptr<GetElementPtrInst> cpuAddress,atomicAddress;
       bool atomic=false,isVolatile=false;unsigned sourceBytes=0;
       if (auto *store=dyn_cast<StoreInst>(&instruction)) {
         destination=store->getPointerOperand();value=store->getValueOperand();
@@ -1960,7 +1968,7 @@ int main(int argc,char **argv) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if(auto source=sourceLockedBitStore(instruction)) {
         destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;
-      } else if(auto source=sourceAtomicStore(instruction)) {
+      } else if(auto source=sourceAtomicStore(instruction,atomicAddress)) {
         destination=source->memory;sourceBytes=source->bytes;
         atomic=source->locked;
         auto *assembly=cast<InlineAsm>(cast<CallInst>(&instruction)->getCalledOperand());

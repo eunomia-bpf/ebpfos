@@ -104,7 +104,8 @@ inline std::optional<IntegerWord> sourceIntegerWord(Value *memory,CallBase *call
   return {};
 }
 
-inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
+inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly,
+    IntegerWord *footprint=nullptr) {
   if (!isa<CallInst>(call) ||
       (!call->getType()->isVoidTy() && !call->getType()->isIntegerTy(8)) ||
       !assembly->hasSideEffects() || assembly->canThrow() ||
@@ -195,6 +196,9 @@ inline bool liftNarrowLockedBits(CallBase *call,InlineAsm *assembly) {
     word=IntegerWord{global,start,unsigned((uint64_t(offset)-start)*8)};
   } else word=sourceIntegerWord(memory,call);
   if (!word) return false;
+  // The authority reader needs the same proved containing scalar word as
+  // emission, without adding instructions or bypassing the source proof.
+  if (footprint) {*footprint=*word;return true;}
   IRBuilder<> builder(call);builder.SetCurrentDebugLocation(call->getDebugLoc());
   unsigned shift=word->shift;
   Value *byte=immediate?static_cast<Value *>(builder.getInt8(inst.getOperand(5).getImm())):
