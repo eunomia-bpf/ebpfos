@@ -879,3 +879,17 @@ retained source-copy provenance still has the previously recorded missing
 baseline optimization inputs. The generic compact-object preparation is
 independently qualified above; this diagnostic deliberately retains the old
 canonical packed bytes, so no full-payload memory reduction is inferred.
+
+
+REVIEW-045's remaining kernel-reader cleanup is still an unqualified draft.
+The existing writer and compiler reader already use the common entry table,
+but the actual Native9 native.vmlinux has all three common-table symbols as
+undefined weak symbols, with value and size zero, and no AOT-site symbols.
+There is no Native9 AOT image or prepared transaction yet. A native-only
+control would therefore exercise fallback behavior rather than the AOT
+canonical-NOP table route; a module control would exercise the unchanged
+module reader. No fabricated table, copied kernel pointer or new AOT demo
+was used to claim coverage. The twenty-line header draft stays pending a
+coherent real AOT table and the existing finite entry/rollback check after
+the priority hold permits that preparation. Evidence is
+`results/live-scope/current-rungs/review045-native9-feasibility.json`.
