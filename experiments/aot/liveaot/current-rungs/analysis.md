@@ -2090,3 +2090,59 @@ full-attempt phase-memory bounds remain unchanged; no new full peak reduction
 is claimed. All own jobs finished. After process-reference checks, all own
 test/header/compiler scratch was deleted:258265088 allocated regular-file node
 bytes reclaimed, PVC0bytes. Original and foreign/queued inputs were preserved.
+
+
+## Real AOT rollback after workload error and termination
+
+After the finite successful publication in946952158d, the next question was
+whether the same actual AOT5 transaction restores its entries when the workload
+returns an error or is terminated. This step reuses every original complete
+object for the six earlier EPROTOTYPE warning interfaces, plus entry_switch
+and hex_to_bin. The retained fresh Source objects, compiler/provider closures,
+frames, opaque source-copy metadata and automatic tier selection are unchanged.
+No production code, compatibility rule, wrapper or tier override was added.
+
+One2GiB real-KVM guest runs two independent transactions sequentially. Each
+runs the original configured BusyBox and virtio/block workloads while published;
+one workload then exits7, the other terminates itself with SIGTERM. The live
+image-link parent survives, observes that child outcome, explicitly detaches,
+writes its existing transaction receipt and returns the original status. These
+are workload-failure checks, not abrupt owner-process death or crash recovery.
+
+| Case | Owner status | Loaded | Published in this transaction | Restored in this transaction | Publication / restoration errors |
+|---|---:|---|---:|---:|---|
+| Workload exits7 | 7 | 1verified,7trusted | 8 | 8 | 0 / 0 |
+| Workload receives SIGTERM | 143 | 1verified,7trusted | 8 | 8 | 0 / 0 |
+
+Both actual receipts have publication_attempted=true and pipeline_bugs=0; each
+of the eight target records says published=true and restored=true. The external
+continuing worker remains live across both transactions. Its observations and
+the direct before/during/after snapshots show original NOP, installed JMP and
+exact original-byte restoration, with all256 source results agreeing in every
+record. Configured BusyBox and virtio/block stdout/stderr agree across each
+transaction's before/during/after phases. The complete finite diagnostic passes
+in17.3932096s, including preparation/staging and both transactions. Its largest
+reported child RSS165256KiB is not a guest/full-transaction aggregate peak.
+
+The target selection covers all six previously logged non-cell warning
+interfaces and retains whole objects rather than removing individual members.
+This closes two real workload-outcome rollback controls on the full AOT5 image;
+it is not a complete-image replacement. The eight physical entries in each
+receipt are not a C-definition M4 number, and the two transactions must not be
+summed into a sixteen-definition result. Required-copy/baseline gaps remain
+unchanged. The retained fresh257 bulk input still aborts at the observed
+cell_native_prefix physical-scalar versus old resident-pointer BTF mismatch.
+Producer integration6347fe2dfe is qualified but has not regenerated the running
+Native2/AOT5 pair. Coherent regeneration and the subsequent bulk blockers
+remain next work; full-image M4 remains unknown.
+
+Corrected rung4 has terminal A/B; corrected rung3 A remained pending in the
+ledger at this step's observation. No complete transaction or guest above8GiB
+was started. Retained full-attempt sparse phase-memory analysis and unknown
+true peaks are unchanged; no new full peak-memory reduction is claimed. Actual
+guest/serial, exact launch, original input locators, validation recipe, both
+per-target receipts and the rebuild recipe remain under
+results/live-scope/current-rungs/workload-rollback/. All own jobs finished.
+Process-reference checks preceded deleting the entire own completed scratch:
+110592 allocated regular-file node bytes reclaimed, PVC0bytes. Original inputs,
+prior failure capsules and all foreign/queued scratch were preserved.
