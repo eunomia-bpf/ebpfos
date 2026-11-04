@@ -3943,3 +3943,66 @@ existing matched component pass is retained without another guest.
 Conclusion: the branch-union callback check passes; canonical acceptance
 and open publication failures keep their existing scopes. All own jobs are
 terminal, own scratch removed and foreign edits untouched.
+
+
+## Current typed fields, production protocol and AOT rollback, November 4
+
+Question: do current shared compiler/type changes retain checked execution,
+and do actual AOT entries restore through both the normal workload and
+reported workload errors?
+
+Setup: existing make kvm-test runs current readonly/type and production
+protocol checks against the matched retained VABI count-protocol image, plus
+the configured real AOT5 replacement check on the retained holder plan.
+Guests run sequentially with2048MiB; memory preflight reports25GiB available.
+Generated own control inputs and raw guest receipts are retained before own
+terminal scratch cleanup. Foreign working edits are preserved. Completed
+LIVE/KOPS/TREE controls are adopted without another full producer or guest.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current finite AOT-entry workload/publication/rollback | Pass,91.210s pytest | results/test-20261104T192053Z/receipt-summary.json |
+| Production compile/verify/execute | Pass,90.833s pytest | same receipt; default-scope-compiler raw |
+| Current coalesced-field/readonly argument KVM | Pass,39.536s pytest | same receipt; readonly-argument raw |
+| LIVE workload exit7 and SIGTERM rollback | Pass,17.393210s owner job | results/live-scope/current-rungs/workload-rollback/ |
+| Existing native/AOT producer physical-formal KVM | Pass,99.68s pytest | results/live-scope/current-rungs/aot-native-physical-abi/kvm.log |
+| KOPS matched REP normal/load and instruction/fault controls | Pass within recorded scopes | experiments/koperation/2026-11-04/rep-config.json |
+
+Combined TEST make exits0 in231.656389s. Plain production input refuses;
+native/tagged executions return7 and the tagged program verifies. The prior
+E10 diagnostic arm is absent from this retained candidate, so no new ablation
+claim follows. Typed-field positive executions and invalid-caller refusals
+pass after VPOINTERca226ae7c5.
+
+The finite AOT transaction has no publication/restoration errors and restores
+all linked entries; continuing-worker, output and source-copy fidelity checks
+pass. Separately, LIVE04aae4788c keeps the image-link owner alive while its
+workload exits7 or receives SIGTERM: per-target receipts and exact original
+entry bytes show successful restoration, with external worker observations.
+This does not test abrupt owner death or crash recovery.
+
+LIVE6347fe2dfe reuses private-formal normalization in the AOT native producer;
+its existing real layout-expression execution and physical-scalar BTF checks
+pass. The whole host/KVM job takes592.344109s, separate from99.68s pytest.
+Resident Native2/AOT5 was not regenerated. Whole-object finite publication
+qualifies the earlier non-cell verified-load warnings, but the retained fresh
+bulk input still aborts at cell_native_prefix's actual scalar versus old
+resident-pointer ABI mismatch. No stale compatibility relaxation or complete
+C-definition/copy claim is made. Native1 global publication ENOENT also remains
+failed.
+
+KOPSb52bec9a69 paired REP execution and load/refusal controls use the matching
+new descriptor ABI. Its injected page-fault diagnostic compares instruction
+and fixup behavior with verification bypassed for deliberately invalid
+addresses; this is not verified Linux-body fault execution. Recompile/rebind
+for the descriptor change. Machine-check, user-range SMAP and general
+termination remain outside this diagnostic. TREE640e2ce7bf existing real KVM
+reader variants qualify shared link-unit builder reuse, not full corrected
+rung acceptance.
+
+Conclusion: current focused compiler/type and retained finite replacement
+checks pass. Retained rungs1-4 A/B remain accepted; corrected rung3's separate
+continuation has no terminal A/B yet. Per-scope code/inputs are unchanged, so
+its matched component pass is retained. No new failure handoff, canonical
+measurement or duplicate full run is needed. Own jobs finished and scratch
+removed; TESTCUT and all foreign edits are untouched.

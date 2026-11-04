@@ -366,3 +366,9 @@ test-20261104T184051Z,corrected rung4 production AOT link; owner receipt,pass,29
 test-20261104T184051Z,corrected rung4 real native/AOT functional B; owner receipt,pass,308.088780,results/test-20261104T184051Z/rung4-B-receipt.json,IMAGE; MEASURE pre-B comparison published
 test-20261104T184051Z,post-LTO native ABI metadata and layout KVM; owner receipt,pass,77.721000,results/test-20261104T184051Z/native-abi-owner-receipt.json,LIVE1d7c47093f; resident finite ABI failure unchanged
 test-20261104T184435Z,source branch-union callback load/refusal and zero-count KVM,pass,28.928729,results/test-20261104T184435Z/receipt-summary.json,TEST after VABId3b4302c86
+test-20261104T192053Z,current retained real-AOT replacement/workload/rollback,pass,91.210,results/test-20261104T192053Z/receipt-summary.json,TEST current runner and retained holder plan
+test-20261104T192053Z,current production compile/verify/execute,pass,90.833,results/test-20261104T192053Z/receipt-summary.json,TEST after shared compiler changes
+test-20261104T192053Z,current coalesced-field and readonly argument KVM,pass,39.536,results/test-20261104T192053Z/receipt-summary.json,TEST after VPOINTERca226ae7c5
+test-20261104T192053Z,real AOT rollback after workload exit7 and SIGTERM; owner KVM,pass,17.393210,results/test-20261104T192053Z/owner-receipts.json,LIVE04aae4788c
+test-20261104T192053Z,native/AOT producer physical-formal KVM; owner receipt,pass,99.68,results/test-20261104T192053Z/owner-receipts.json,LIVE6347fe2dfe
+test-20261104T192053Z,matched REP normal/load and fault instruction controls; owner receipts,pass-scoped,,results/test-20261104T192053Z/owner-receipts.json,KOPSb52bec9a69; injected faults bypass verification
