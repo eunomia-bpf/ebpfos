@@ -37,7 +37,7 @@ def main():
     if helper.exists():
         files['repo/tools/aot/kernel_config.sh'] = helper
     commands = ('make', 'cmp', 'dirname', 'mkdir', 'readlink', 'mktemp', 'rm',
-                'cat', 'awk', 'cp', 'sed', 'grep', 'nproc')
+                'cat', 'awk', 'cp', 'mv', 'sed', 'grep', 'nproc')
     for command in commands:
         files['bin/'+command] = Path(shutil.which(command)).resolve()
     for binary in list(files.values()):
@@ -63,7 +63,7 @@ def main():
             'cp /workspaces/TREE_'+label.upper()+'-inputs/build/.config /output/'+label+'-default.config']
     subprocess.run(['free', '-g'], check=True)
     wait_for_guest_memory('TREE BACKLOG-023', minimum=12)
-    guest(out/'work', out/args.mode, args.kernel_image, files, '\n'.join(launch),
+    guest(out/('work-'+args.mode), out/args.mode, args.kernel_image, files, '\n'.join(launch),
           'config', retire_staging=True)
     raw = out/args.mode/'config'
     read = lambda name: gzip.decompress((raw/(name+'.gz')).read_bytes())
