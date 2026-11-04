@@ -1043,3 +1043,55 @@ and durable-input checks, reclaiming 16,244,736 allocated regular-file bytes.
 The completed diagnostic scratch then released another 16,384 bytes: total
 **16,261,120 node bytes this turn, 0 PVC bytes**. Retained durable finite inputs
 were preserved; no foreign scratch was removed.
+
+
+### 2026-11-04: finite real-AOT workload failure and ABI publication refusal
+
+The corrected rung3 and rung4 A receipts remain pending, so LIVE kept the
+whole-image/>8 GiB guest hold. Two sequential **2 GiB AOT5** controls reuse the
+durable compact 33-object Linux-source cohort, existing fixture/loader and
+BusyBox/virtio workloads. No compiler, loader, kernel or admission code changed.
+These are deliberate negative proposals, not newly discovered failures of the
+unchanged input or causes assigned to unmeasured full-image definitions.
+
+| Control | Actual loads | Publication/restoration | Result |
+|---|---|---|---|
+| Workload exits 7 after real published workloads | 8 verified, 25 trusted | 31 published, 31 restored | Original exit 7 retained; publication/restoration errors 0 |
+| Propose `hex_to_bin` for zero-argument `schedule` | 7 verified, 26 trusted | 0 published, 0 restored | Kernel publication error -91 (`EPROTOTYPE`); workload not run |
+
+The workload control uses the existing `test_source_live_replace[aot-entry]`
+through a disposable diagnostic plugin. It appends `exit 7` to the already
+published workload and captures/validates that owner status before allowing
+the controller to finish its original checks. The existing 256-input hex
+checks, continuing-worker changed/original entry observations and all
+before/during/after workload comparisons pass. Its receipt independently
+reports returncode 7 and all 31 entries restored. Supervised test elapsed is
+11.333642 seconds (pytest 11.03 seconds), with zero pipeline bugs.
+
+The publication control changes only the proposed target for the existing
+`hex_to_bin` program to actual Linux `schedule`; the other input rows, compiled
+program bytes and producer records remain. Every program reaches the verifier/
+trusted loader and JIT. The target resolves successfully before the real kernel
+link rejects its incompatible ABI with `EPROTOTYPE`. Its receipt says
+publication_attempted=true, publication_error=-91, restoration_error=0 and
+pipeline_bugs=0; bound copies carry published=false/restored=false. No during
+workload file exists. The continuing hex observer retains its original bytes
+and all 256 native outputs across 175 records before/after; BusyBox/virtio
+outputs still match. This observer covers one real entry, not an independent
+byte snapshot of every other proposed target; zero publication is reported
+from the actual kernel-link receipt, without claiming that stronger byte proof.
+
+Both guests completed. The first host parse of the negative observer stream
+omitted explicit binary mode on a nested `gzip.GzipFile`; that assertion failed
+after guest completion. Correcting the reader validated the same retained
+output offline, with no guest rerun. Publication guest elapsed time was not
+retained before this parse error and remains unknown rather than reconstructed
+from file timestamps. Exact launch, mutation/inputs, plugin, status and raw
+guest receipts remain in `results/live-scope/current-rungs/finite-aot5-failures/`.
+
+After both terminal controls and validation, LIVE retired only its completed
+`/var/tmp/live-finite-failures-*` directory, reclaiming **851,968 allocated
+regular-file node bytes; 0 PVC bytes**. Durable input dependencies and foreign
+scratch were preserved. These controls add failure-path evidence for the
+existing transaction; the full-image M4 C-definition count and peak memory
+remain unknown, and no complete transaction was started.
