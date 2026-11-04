@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
-#include "image_nonnull_arguments.h"
+#include "image_nonnull_contracts.h"
 #include "llvm/AsmParser/Parser.h"
+#include "llvm/Bitcode/BitcodeReader.h"
+#include "llvm/Bitcode/BitcodeWriter.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/Support/SourceMgr.h"
@@ -61,6 +64,15 @@ int main() {
       if(inferred)module->getFunction("leaf")->getArg(0)->addAttr(
           Attribute::get(context,ebpfos::InferredMemoryContractAttribute));
     }
+    if(tag.empty()) {
+      SmallVector<char,0> encoded;raw_svector_ostream output(encoded);WriteBitcodeToFile(*module,output);
+      LLVMContext lazyContext;
+      auto lazy=getLazyBitcodeModule(MemoryBufferRef(StringRef(encoded.data(),encoded.size()),"source"),lazyContext);
+      if(!lazy) {consumeError(lazy.takeError());std::exit(15);}
+      auto *entry=(*lazy)->getFunction("entry");
+      if(!entry->isMaterializable() ||
+          ebpfos::requiresIncomingMemoryObject(*entry->getArg(0),bytes)!=expected)std::exit(16);
+    }
     auto *function=module->getFunction("entry");std::string before;raw_string_ostream stream(before);
     module->print(stream,nullptr);stream.flush();
     bool actual=ebpfos::requiresIncomingMemoryObject(*function->getArg(0),bytes);
@@ -80,11 +92,14 @@ int main() {
     debug.createParameterVariable(scope,"p",1,file,1,pointer,true);
     debug.finalize();
     unsigned instructions=0;for(auto &instruction:llvm::instructions(*function))++instructions;
-    unsigned retained=ebpfos::retainRequiredMemoryArguments(*module);
+    unsigned retained=ebpfos::retainRequiredMemoryArguments(*function);
     auto attribute=function->getAttributes().getParamAttr(0,ebpfos::RequiredMemoryAttribute);
     if(retained!=unsigned(expected) || attribute.isStringAttribute()!=expected ||
         (expected && attribute.getValueAsString()!=std::to_string(bytes)) ||
         function->getArg(0)->hasNonNullAttr() || ebpfos::retainRequiredMemoryArguments(*module))std::exit(13);
+    if(ebpfos::describeImageNonnullArguments(*module,true)!=unsigned(expected) ||
+        ebpfos::describeImageNonnullArguments(*module,true) ||
+        (expected && ebpfos::sourceNonnullArgument(*function->getArg(0))))std::exit(17);
     unsigned final=0;for(auto &instruction:llvm::instructions(*function))++final;
     if(instructions!=final)std::exit(14);
     ++cases;

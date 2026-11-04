@@ -20,7 +20,10 @@ inline unsigned requireInferredObjectArguments(llvm::Function &function) {
     if(!function.getAttributes().hasParamAttr(argument.getArgNo(),"ebpfos.typed.object"))continue;
     auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
     auto *record=writableSourceRecordType(argument,source);
-    if(!record || !requiresIncomingMemoryObject(argument,record->getSizeInBits()/8))continue;
+    auto retained=function.getAttributes().getParamAttr(argument.getArgNo(),RequiredMemoryAttribute);
+    if(!record || !(requiresIncomingMemoryObject(argument,record->getSizeInBits()/8) ||
+        (retained.isStringAttribute() && retained.getValueAsString()==
+            std::to_string(record->getSizeInBits()/8))))continue;
     SmallPtrSet<DILocalVariable *,8> variables;
     bool valid=true;
     auto inspect=[&](DILocalVariable *variable) {

@@ -157,7 +157,14 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
                                               bool untrustedSupported) {
   return describeNonnullArguments(module,untrustedSupported,[](llvm::Argument &argument) {
     auto &function=*argument.getParent();unsigned index=argument.getArgNo();
-    return function.getAttributes().hasParamAttr(index,InferredNonnullAttribute) ||
+    auto required=function.getAttributes().getParamAttr(index,RequiredMemoryAttribute);
+    uint64_t bytes=0;
+    // The retained original-source access is a caller obligation too. Keep
+    // it when an earlier pass selected a nullable/untrusted byte view; this
+    // grants neither pointee trust nor an optimizer nonnull assumption.
+    bool memory=required.isStringAttribute() &&
+        !required.getValueAsString().getAsInteger(10,bytes) && bytes;
+    return memory || function.getAttributes().hasParamAttr(index,InferredNonnullAttribute) ||
         function.getAttributes().hasParamAttr(index,ClosedImageNonnullAttribute);
   });
 }

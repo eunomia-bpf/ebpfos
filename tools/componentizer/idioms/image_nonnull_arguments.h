@@ -134,6 +134,12 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
       argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||
       argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
       argument.hasPreallocatedAttr())return false;
+  Function &function=*argument.getParent();
+  // A lazy linked source still owns its real body. Inspect that body before
+  // extraction turns it into a declaration; unavailable IR supplies no fact.
+  if(function.isMaterializable())
+    if(auto error=function.materialize()) {consumeError(std::move(error));return false;}
+
   SmallVector<Value *,16> pending{&argument};SmallPtrSet<Value *,32> seen;
   while(!pending.empty()) {
     Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
@@ -149,7 +155,7 @@ static inline bool requiresIncomingMemoryObjectImpl(llvm::Argument &argument,uin
         if(user->getType()->isPointerTy())pending.push_back(user);
     }
   }
-  Function &function=*argument.getParent();DominatorTree dominance(function);
+  DominatorTree dominance(function);
   SmallVector<ReturnInst *,8> returns;
   for(BasicBlock &block:function)
     if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
@@ -251,8 +257,9 @@ static inline bool requiresIncomingMemoryObject(llvm::Argument &argument,uint64_
 // Preserve this checked source requirement before scalar packets introduce
 // their own missing-packet return. This descriptor is never an LLVM nonnull
 // fact and does not authorize a store, stored value or pointee access.
-inline unsigned retainRequiredMemoryArguments(llvm::Module &module) {
+inline unsigned retainRequiredMemoryArguments(llvm::Function &function) {
   using namespace llvm;
+  Module &module=*function.getParent();
   unsigned count=0;
   auto ordinary=[](DIType *type) {
     while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
@@ -264,31 +271,34 @@ inline unsigned retainRequiredMemoryArguments(llvm::Module &module) {
     }
     return type;
   };
-  for(Function &function:module) {
-    auto *scope=function.getSubprogram();
-    if(function.isDeclaration() || !scope || !scope->getType())continue;
-    auto signature=scope->getType()->getTypeArray();
-    if(signature.size()!=function.arg_size()+1)continue;
-    for(Argument &argument:function.args()) {
-      auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
-      auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(source));
-      auto *extent=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
-          !pointer->getDWARFAddressSpace() ? ordinary(pointer->getBaseType()) : nullptr;
-      if(!extent || !extent->getSizeInBits() || extent->getSizeInBits()%8 ||
-          pointer->getSizeInBits()!=module.getDataLayout().getPointerSizeInBits(0) ||
-          (isa<DICompositeType>(extent) && cast<DICompositeType>(extent)->isForwardDecl()))continue;
-      bool described=false,conflict=false;
-      for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
-        if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1) {
-          described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
-        }
-      if(!described || conflict ||
-          function.getAttributes().hasParamAttr(argument.getArgNo(),RequiredMemoryAttribute) ||
-          !requiresIncomingMemoryObject(argument,extent->getSizeInBits()/8))continue;
-      argument.addAttr(Attribute::get(module.getContext(),RequiredMemoryAttribute,
-          std::to_string(extent->getSizeInBits()/8)));++count;
-    }
+  auto *scope=function.getSubprogram();
+  if(function.isDeclaration() || !scope || !scope->getType())return 0;
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=function.arg_size()+1)return 0;
+  for(Argument &argument:function.args()) {
+    auto *source=dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1]);
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(source));
+    auto *extent=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+        !pointer->getDWARFAddressSpace() ? ordinary(pointer->getBaseType()) : nullptr;
+    if(!extent || !extent->getSizeInBits() || extent->getSizeInBits()%8 ||
+        pointer->getSizeInBits()!=module.getDataLayout().getPointerSizeInBits(0) ||
+        (isa<DICompositeType>(extent) && cast<DICompositeType>(extent)->isForwardDecl()))continue;
+    bool described=false,conflict=false;
+    for(DINode *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+      if(variable->getScope()==scope && variable->getArg()==argument.getArgNo()+1) {
+        described=true;conflict|=variable->getType()!=source || !variable->getAnnotations().empty();
+      }
+    if(!described || conflict ||
+        function.getAttributes().hasParamAttr(argument.getArgNo(),RequiredMemoryAttribute) ||
+        !requiresIncomingMemoryObject(argument,extent->getSizeInBits()/8))continue;
+    argument.addAttr(Attribute::get(module.getContext(),RequiredMemoryAttribute,
+        std::to_string(extent->getSizeInBits()/8)));++count;
   }
+  return count;
+}
+inline unsigned retainRequiredMemoryArguments(llvm::Module &module) {
+  unsigned count=0;
+  for(llvm::Function &function:module)count+=retainRequiredMemoryArguments(function);
   return count;
 }
 

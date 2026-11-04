@@ -131,6 +131,10 @@ public:
       // Source result/prototype descriptions can depend on the real body or
       // its debug attachments, even though the extracted callee is a declaration.
       materializeBody(*f);
+      // Retain the original bounded-access requirement while this actual
+      // source definition is available. The extracted declaration carries
+      // the same checked caller obligation, never an LLVM nonnull promise.
+      ebpfos::retainRequiredMemoryArguments(*f);
       auto *copy = Function::Create(f->getFunctionType(), GlobalValue::ExternalLinkage,
           f->getAddressSpace(), f->getName(), &unit);
       copy->copyAttributesFrom(f); copy->setLinkage(f->hasExternalWeakLinkage() ?
