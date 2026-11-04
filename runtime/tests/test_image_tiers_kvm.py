@@ -22,7 +22,15 @@ def test_verifier_first_transaction(request, tmp_path, outcome):
     inputs = Path(supplied)
     source = tmp_path/'tiers.c'
     source.write_text('''
-__attribute__((noinline)) long entry_target_a(long x) { return x+301; }
+extern void ebpfos_native_entry_functions __attribute__((section(".ksyms")));
+extern void ebpfos_native_entry_offsets __attribute__((weak, section(".ksyms")));
+extern void __libbpf_absent_weak __attribute__((weak, section(".ksyms")));
+__attribute__((noinline)) long entry_target_a(long x) {
+    volatile unsigned long strong = (unsigned long)&ebpfos_native_entry_functions;
+    volatile unsigned long weak = (unsigned long)&ebpfos_native_entry_offsets;
+    volatile unsigned long absent = (unsigned long)&__libbpf_absent_weak;
+    return x+301+!strong+!weak+!!absent;
+}
 __attribute__((noinline)) long entry_target_b(long x) {
     if (x==0x12345678) return *(volatile long *)x;
     return x+402;
@@ -192,7 +200,8 @@ def test_empty_aot_export_is_valid_without_a_live_publication(request, tmp_path)
     plan = tmp_path/'image.tsv'
     plan.write_text('')
     # Read the full namespace while real JIT symbols are live, and again
-    # after their owner closes. Keep this in the existing load/export check.
+    # after their owner closes. Force the older-kernel weak-symbol route so
+    # source resolution cannot bypass this reader check.
     from tests.toolchain import ROOT, libbpf
     probe = tmp_path/'symbols.bpf.c'
     probe.write_text('''
@@ -206,6 +215,7 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     source = tmp_path/'symbols.c'
     source.write_text(r'''
 #include <bpf/libbpf.h>
+#include <bpf/libbpf_internal.h>
 #include <bpf/bpf.h>
 #include <assert.h>
 #include <stdio.h>
@@ -254,7 +264,10 @@ int main(void) {
  scan(0);libbpf_set_print(record_binding);
  for(unsigned cycle=0;cycle<8;++cycle) {
   struct bpf_object *object=bpf_object__open_file("/symbols.o",NULL);
-  assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
+  struct kern_feature_cache *cache=calloc(1,sizeof(*cache));assert(cache);
+  cache->res[FEAT_SOURCE_WEAK_SYMBOL]=FEAT_MISSING;
+  assert(!libbpf_get_error(object));bpf_object_set_feat_cache(object,cache);
+  assert(!bpf_object__load(object));
   assert(bindings==cycle+1);check_execution(object);
   scan(1);scan(1);bpf_object__close(object);scan(0);
  }
@@ -264,7 +277,7 @@ int main(void) {
     library = libbpf()
     binary = tmp_path/'symbols'
     subprocess.run(['clang-18','-O2','-static','-I'+str(ROOT/'kernel/tools/lib'),
-                    source,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
+                    '-I'+str(ROOT/'kernel/tools/include'), source,library,'-lelf','-lz','-lzstd','-o',binary],check=True)
     output = request.config.getoption('--guest-results')
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'),
           {'image_export': Path(supplied), 'image.tsv': plan,

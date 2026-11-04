@@ -1443,3 +1443,65 @@ observation still has corrected rung 3 externally stopped/pending and rung 4 pen
 no complete transaction or guest above 8 GiB was started. Full M4 and the true
 full-transaction peak remain unknown. The common-only kernel entry-reader
 draft still requires a coherent new AOT qualification product.
+
+
+### Let supported source operands reach kernel symbol resolution (2026-11-04)
+
+The unchanged first-256-object producer cohort plus the original source
+observer reproduces the entry-table name collision in real AOT5/2-GiB KVM.
+The previous loader stops on `object-66.o` (`bpf_entry_text_location`) after
+190 loads (14 verified/176 trusted), before publication: the flat userspace
+namespace rejects core and observer-module addresses for the same name.
+The fresh baseline takes 37.511724 seconds; it reproduces the retained failure.
+
+The existing libbpf extern resolver now records whether the kernel supports
+resolving each address-only source operand, using the existing scalar or
+weak-symbol capability as appropriate. Such operands bypass the preliminary
+flat scan and unresolved-userspace check and retain their BTF name/weak role
+through the existing `BPF_BTF_SOURCE` relocation. The existing verifier/JIT
+lookup decides them. Typed imports, unsupported source operands and the
+resolved-weak/scalar-only fallback retain their previous paths. No symbol-name
+exception, renamed metadata, provider guess, eligibility gate, duplicate
+resolver or ordinary-call-path work was added. The private flag does not
+pretend that userspace already found the address.
+
+With only this loader repair, the same real cohort loads all 257 programs
+(25 verified/232 trusted) in 59.029316 seconds with zero pipeline bugs. It then
+stops at binding `entry_prepare`: `ENOENT`, before publication. These zeros
+are a finite pre-publication diagnostic, not a whole-image live count. The
+next repair must establish that target through the existing binding mechanism;
+this step does not classify the cause of its missing target. No failed row
+was skipped to produce a passing transaction.
+
+The unchanged real 33-object AOT5 control passes in 13.223979 seconds,
+publishing and restoring 31 physical entries in one transaction, with zero
+pipeline/publication/restoration errors. Original `hex_to_bin` output over
+256 inputs, its continuing worker and BusyBox/virtio workloads match across
+phases. The existing three Native49 tier outcomes pass in 36.555183 seconds,
+including failed-workload rollback and actual kernel publication refusal.
+Their source now checks a strong present, weak present and weak absent
+address-only import, preserving the existing arithmetic oracle. The existing
+namespace-reader/empty-export check explicitly exercises its older-kernel
+weak-symbol path via the existing feature-cache test API; fresh scans while
+JIT programs are live and after close pass on Native49 and Native2
+(26.962854/27.048091 seconds). No test item was added. Initial diagnostic runs
+with a missing kernel-image argument and a misspelled fixture symbol are
+retained separately; the final corrected commands pass.
+
+A temporary host harness calls the actual extern resolver for all 16
+capability/weakness/presence combinations using the existing feature cache;
+all pass. This checks dispatch and fallback, not kernel execution. Independent
+read-only review passes for production and existing-test changes. Source
+scalar operands still carry no provider-module identity: this repair does not
+qualify module-only duplicate or module-shadowed ownership. Older kernels can
+still diagnose ambiguous weak names through their retained fallback.
+
+All jobs are terminal. Own scratch was deleted after checking that no process
+held it: 37,707,776 allocated regular-file node bytes reclaimed; PVC file bytes
+reclaimed 0. The tested loader atomically replaces the existing durable finite
+loader; original/queued inputs and all foreign scratch are preserved. Raw
+commands, before/after receipts, host controls, review, cleanup and rebuild
+directions are in `results/live-scope/current-rungs/source-symbol-authority/`.
+Corrected A3/A4 remain pending; no complete transaction or guest above 8 GiB
+was started. The full M4 C-definition count and true complete-transaction peak
+remain unknown. The common-only kernel entry-reader draft stays uncommitted.
