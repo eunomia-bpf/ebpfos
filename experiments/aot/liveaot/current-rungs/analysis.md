@@ -893,3 +893,99 @@ was used to claim coverage. The twenty-line header draft stays pending a
 coherent real AOT table and the existing finite entry/rollback check after
 the priority hold permits that preparation. Evidence is
 `results/live-scope/current-rungs/review045-native9-feasibility.json`.
+
+
+### 2026-11-04: pressure retirement and packed finite AOT5 transaction
+
+The operator requested at least 15 GB of immediate LIVE retirement while rung 4
+preparation writes to the PVC. LIVE terminated only its already stopped Source9
+supervisor/controller/extractor (43447/43767/44798; all subsequently absent),
+then removed `scoped-rung2-recorded` and `native2-holder-intake-20261103` in
+full. The old `native2-live/image` now retains only the 33 finite-cohort objects,
+their frame sidecars and original producer metadata. Unused full-image aliases
+were removed. Current finite inputs are durable under
+`/workspaces/LIVEAOT-inputs/native2-live/{finite-original,finite-packed}`;
+the whole remaining `native2-live` occupies 3,973,120 allocated bytes.
+Small configuration, partial Source journal and command records were retained;
+the previous 632-row Source checkpoint is incomplete and cannot resume alone.
+
+The retirement selected 274,070 regular files and released **19,195,543,552
+allocated file bytes**, excluding external hardlinks and uncounted directory
+blocks. During that interval volume free space increased from 9,123,753,984 to
+28,435,324,928 bytes (**19,311,570,944 net bytes gained**). Concurrent lane
+activity means net free-space change is distinct from attributed file release.
+After the finite run it was 27,597,660,160 bytes. This adds to the previous
+85,997,686,784 PVC bytes for 105,193,230,336 cumulative explicit allocated file
+bytes retired; node retirement remains 11,378,544,640 bytes. The exact receipt,
+retained controls and dependency checks are under
+`results/live-scope/current-rungs/storage-retirement-20261104/`.
+
+The same first-32-original-objects-plus-hex observer cohort was passed through
+`runtime.link.image.prepare(..., pack_objects=True)`, exercising the landed
+DWARF removal on real input objects. The 33 gzip objects shrink from 475,820 to
+43,853 bytes. Compiler frame sidecars compare equal. Original opaque
+`functions.tsv` copy records are preserved with only object names renumbered;
+the older pre-planner `entries.json` alone does not reproduce those records.
+An initial setup assertion caught that distinction, and a second setup retry
+attempted an existing symlink. Neither launched a guest; both were corrected
+without changing production code or discarding producer evidence.
+
+The existing `test_source_live_replace[aot-entry]` passes on the same real AOT5
+image with a **2 GiB KVM guest**, BusyBox/virtio workloads and continuing hex
+observer: 27.036819 seconds supervised (pytest 25.03 seconds), command-tree
+maximum RSS 140,912 KiB. Its actual transaction receipt loads 8 verified and
+25 trusted programs, publishes and restores 31 physical entries in one
+transaction, with zero publication/restoration errors and pipeline bugs. The
+two retired init entries remain unbound. All 256 hex results and workloads
+agree before/during/after, including restoration of the original entry bytes.
+This is a finite packing/publication result, not the full M4 C-definition
+number or a measured reduction in full-transaction peak memory. Commands,
+setup corrections, packed sizes and raw guest receipt are under
+`results/live-scope/current-rungs/finite-aot5-33-packed/`.
+
+For the retained packed finite case, the existing invocation is:
+
+```sh
+EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs/native2-live/finite-packed \
+EBPFOS_LIVEAOT_CONFIG=experiments/aot/liveaot/current-rungs/finite-aot5.json \
+/workspaces/.agent-state/full-test/venv/bin/python -m pytest -q --guest \
+  --guest-results=results/live-scope/current-rungs/finite-aot5-33-packed-next \
+  'runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]'
+```
+
+The complete-transaction and >8 GiB guest hold remains in force. No new full
+Source, census, Native/AOT build or complete guest was started for this work.
+
+Rebuilding after the hold is lifted:
+
+- Native2 retains `/workspaces/nums-inputs/build/repaired-native` (Native ELF,
+  config and Source modules), `repaired-compiled` (manifest and lowered IR),
+  the original repaired catalog and the existing codegen. Rebuild the existing
+  census-unit, constant-names and native-functions tools; reconstruct the public
+  namespace from Native BTF names minus the original private roles recorded in
+  `results/live-aot-native2-holder-intake-20261103/private-role-causes.json`.
+  Run a fresh `tools.aot.census` with that public namespace and
+  `tools.aot.prepare_image_inputs` with the retained `bindings.csv`, then the
+  existing catalog join and `runtime.link.image.prepare(..., pack_objects=True)`.
+  The original argv/config records remain in the same results directory.
+  Do not use deleted `--reuse-prepared` or `--providers` paths. Current-code
+  regeneration need not reproduce the old intake byte for byte.
+- Native9 requires a **new coherent capture**, not restoration of the deleted
+  Native/three Source modules/1,130 paired optimizer inputs. The retained
+  `configure.log` records tinyconfig plus `configs/busybox-minimal.config`,
+  `configs/aot-minimal.config`, `configs/aot-network.config` and
+  `experiments/aot/liveaot/scoped.config`. Existing entry points are
+  `tools.aot.rung.configure` and `tools.aot.build.build(native_only=True,
+  native_ir=...)`. The original complete capture argv was not retained;
+  exact historical replay is not established. Save the new paired frontend/LTO
+  observations and `link.json` together with the new Native output.
+- Rebuild compiler tools through existing `hub_sources.snapshot` and
+  `hub_sources.build_all`. Historical revision was
+  `2904af5c26e27ac069385937cbd0c73cfc2c1842`; its kernel SDK was not frozen.
+  Actual historical parameters remain in
+  `results/live-scope/scoped-rung2-recorded/{compiler-build-queued-api,source-queued-command,catalog-queued-command}.json`.
+  Run the existing `tools/compiler.py whole-kernel compile-source` with the new
+  Native and all three new Source modules; do not use old success receipts to
+  skip deleted outputs. The subsequent catalog must receive
+  `--inline-inputs NEW/link.json` for that same capture. These instructions
+  record how to regenerate; none of these jobs was started during the hold.
