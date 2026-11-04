@@ -692,3 +692,38 @@ its reusable archive on the existing owning persistent path, preserving the
 same format and reader, plus qualification of the existing-parser change.
 The observed parse work and host CPU improvement do not establish overall
 load-time attribution or solve the external container-exit dependency.
+
+### Fresh kallsyms parsing on the real AOT5 image (2026-11-04)
+
+The existing libbpf per-object symbol resolver now buffers physical lines
+instead of performing a stdio conversion for every field. Every object still
+reads the complete current namespace; no namespace or address survives object
+load. Later duplicate/conflicting addresses, callback order and early return,
+499-byte names, cross-line whitespace, malformed input and stream errors keep
+the original decisions. This changes loader preparation only.
+
+The exact production function passed differential comparison with the prior
+function over 50,000 seeded byte inputs in four callback modes, explicit
+boundary/conflict cases, open/read errors and all 56,246 records captured from
+actual AOT5. Five alternating namespace parses used 19.8--20.5 ms CPU before
+and 15.5--16.0 ms after; this is host parser CPU evidence, not attribution of
+whole-image loading time. The existing empty-export KVM item passed in
+44.93 seconds on the real AOT5 with 2 GiB: eight object load/close cycles
+resolved `_stext` to the independently scanned address, executed both programs
+with results 17/29 and scanned the complete namespace while JIT owners were
+live and after close.
+
+Raw source, namespace, differential output and KVM receipts are under
+`results/live-scope/current-rungs/kallsyms-parser`. Caller setup failures are
+retained separately: two incorrect exporter include recipes, a missing test
+temporary parent, and binding assertions that assumed raw userspace or
+queryable kernel instructions on this source-symbol kernel. The final control
+uses the existing resolver callback plus actual program execution. Kernel
+implementation commit: `effc0b6f76168b06fcbda646f12fb5cce11c66d2`.
+No complete transaction, publication/rollback result or M4 number follows from
+this parser control. The current user HOLD on full and >8 GiB guests remains.
+
+The kernel code is committed locally, but two GitHub pushes returned server
+`Internal Server Error` on 2026-11-04 at 09:59:22/09:59:59 UTC. The remote
+branch still names `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`; the parent
+gitlink remains there until the kernel commit has been pushed successfully.

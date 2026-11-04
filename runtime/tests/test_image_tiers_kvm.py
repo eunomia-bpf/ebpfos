@@ -168,8 +168,9 @@ def test_empty_aot_export_is_valid_without_a_live_publication(request, tmp_path)
     from tests.toolchain import ROOT, libbpf
     probe = tmp_path/'symbols.bpf.c'
     probe.write_text('''
-__attribute__((section("syscall"))) int symbol_left(void *ctx) { return 17; }
-__attribute__((section("syscall"))) int symbol_right(void *ctx) { return 29; }
+extern const void _stext __attribute__((weak,section(".ksyms")));
+__attribute__((section("syscall"))) int symbol_left(void *ctx) { return &_stext ? 17 : -1; }
+__attribute__((section("syscall"))) int symbol_right(void *ctx) { return &_stext ? 29 : -1; }
 char LICENSE[] __attribute__((section("license"))) = "GPL";
 ''')
     obj = tmp_path/'symbols.o'
@@ -177,25 +178,56 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     source = tmp_path/'symbols.c'
     source.write_text(r'''
 #include <bpf/libbpf.h>
+#include <bpf/bpf.h>
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
+static unsigned scans;
+static unsigned long long core_address;
 static void scan(int live) {
  char line[1024];int left=0,right=0;
  FILE *file=fopen("/proc/kallsyms","r");assert(file);
+ FILE *snapshot=scans++==0?fopen("/output/kallsyms","w"):NULL;
+ if(scans==1)assert(snapshot);
  while(fgets(line,sizeof(line),file)) {
+  unsigned long long address;char kind,name[500];
+  if(snapshot)assert(fputs(line,snapshot)>=0);
+  if(sscanf(line,"%llx %c %499s",&address,&kind,name)==3&&!strcmp(name,"_stext"))core_address=address;
   if(!strstr(line,"[bpf]"))continue;
   left|=strstr(line,"_symbol_left")!=NULL;
   right|=strstr(line,"_symbol_right")!=NULL;
  }
  assert(!ferror(file));fclose(file);
+ if(snapshot)assert(!fclose(snapshot));
+ assert(core_address);
  if(live)assert(left&&right);
 }
+static unsigned bindings;
+static int record_binding(enum libbpf_print_level level,const char *format,va_list args) {
+ char message[1024];vsnprintf(message,sizeof(message),format,args);
+ const char *prefix="extern (ksym) '_stext': set to 0x";
+ char *found=strstr(message,prefix);
+ if(found) {
+  unsigned long long address;
+  assert(sscanf(found+strlen(prefix),"%llx",&address)==1);
+  assert(address==core_address);++bindings;
+ }
+ return 0;
+}
+static void check_execution(struct bpf_object *object) {
+ struct bpf_program *program;
+ bpf_object__for_each_program(program,object) {
+  LIBBPF_OPTS(bpf_test_run_opts,run);
+  assert(!bpf_prog_test_run_opts(bpf_program__fd(program),&run));
+  assert(run.retval==(!strcmp(bpf_program__name(program),"symbol_left")?17:29));
+ }
+}
 int main(void) {
- scan(0);
+ scan(0);libbpf_set_print(record_binding);
  for(unsigned cycle=0;cycle<8;++cycle) {
   struct bpf_object *object=bpf_object__open_file("/symbols.o",NULL);
   assert(!libbpf_get_error(object));assert(!bpf_object__load(object));
+  assert(bindings==cycle+1);check_execution(object);
   scan(1);scan(1);bpf_object__close(object);scan(0);
  }
  puts("symbol_reader_pass");return 0;
