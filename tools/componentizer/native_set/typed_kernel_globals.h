@@ -13,7 +13,6 @@
 #include "kernel_linker_arrays.h"
 #include "scalar_linker_aliases.h"
 #include "flexible_storage_extent.h"
-#include "kernel_storage_assembly.h"
 #include "data_descriptions.h"
 #include "program_storage.h"
 #include "side_storage.h"
@@ -29,9 +28,7 @@
 namespace ebpfos::native_set {
 // Publication cannot turn a Linux allocation into private program state.
 // Follow executable operands and every live initializer, excluding debug
-// witnesses. Unknown source assembly prevents proving that an allocation is
-// dead. An unreferenced external declaration allocates no program memory;
-// unresolved assembly still has to pass ordinary lowering and verification.
+// witnesses. An unreferenced external declaration allocates no program memory.
 struct KernelStorageUses {
   llvm::SmallPtrSet<llvm::Constant *,32> live;
   bool opaque=false;
@@ -42,9 +39,6 @@ inline KernelStorageUses kernelStorageUses(llvm::Module &module) {
   SmallVector<Constant *,32> pending;
   for(Function &function:module)for(Instruction &instruction:instructions(function)) {
     if(isa<DbgInfoIntrinsic>(instruction))continue;
-    if(auto *call=dyn_cast<CallBase>(&instruction))
-      if(auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-        uses.opaque |= !kernelStorageAssemblyOperands(*call);
     for(Value *operand:instruction.operands())
       if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
   }
