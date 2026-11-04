@@ -2,6 +2,7 @@
 
 This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
 
+- **2026-11-04 (operator: "派去一个全部删除所有新增的规则代码"):** every rejection added to the verifier, JIT and loader since stock v7.1.8 is being deleted (lane NORULE, experiments/norule/2026-11-04/deleted.csv), including the conditions on typed pointer stores, kfunc-style argument contracts and option rules described in this directory. Until the operator says otherwise, this order takes precedence over those descriptions, and a function passing the verifier no longer carries those checks. A new rejection needs the operator's own words.
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
 - **2026-10-25:** fixing function by function is forbidden. The verified tier scales only through a whole-image failure table ranked by class, one generic compiler rule or one generic, upstreamable verifier rule per class, and acceptance by whole-image gain (rule in AGENTS.md).
 - **2026-10-25:** the layout-change epoch with migration ("Components, data and versions") must be implemented as part of dyn link, after the organization pass.

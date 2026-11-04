@@ -1447,3 +1447,11 @@ Recorded 2026-11-04. Coordinator's changes: verifier lanes now work by verified 
 > PLT 啥情况? Ftrace 啥意思? 解释一下? 和 ftrace 无关吧?
 
 Recorded 2026-11-04. The hourly check gains a circling and way-of-working review with one-shot contributor and assistant reviewers. The target-function list is withdrawn as a work list and kept only as a check; verifier lanes group rejections by root cause and fix each group with one rule. The two use cases come first: CODEGEN has first call on memory, and ADMIT runs the real agent experiment on functions that already verify. Tracing compatibility moves to the end of the PLT list.
+
+> 218 个里有 185 个来自我们加的规则 我们自己加的规则总共都有哪些? 是不是严格禁止自己加规则? 派去一个全部删除所有新增的规则代码, 不允许看别的, 立刻马上我要看到删除
+
+> 还有没有我明确反对和禁止的你做了?
+
+> 为啥新增? 如何阻止新增?
+
+Recorded 2026-11-04. NORULE lane started to delete every rejection added since stock v7.1.8. AGENTS.md no longer lets a lane add a verifier rule, and the hourly audit counts added rejections.
