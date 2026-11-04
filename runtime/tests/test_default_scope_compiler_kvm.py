@@ -10,7 +10,7 @@ import subprocess
 import pytest
 
 from tests.toolchain import build, libbpf
-from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 from tools.eval.whole_image.subprograms import SUCCESS, source_name

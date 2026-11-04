@@ -10,7 +10,7 @@ import pytest
 from tests.toolchain import build,libbpf
 from runtime.link.image import prepare
 from tools.kvm_guest import guest
-from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tests.compiler.btf import btf_types
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest

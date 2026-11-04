@@ -9,7 +9,7 @@ This map describes modules, not lane ownership. Current work is in
 [implementation.md](implementation.md); architecture is in
 [design/README.md](design/README.md). Commands and exact interfaces live beside
 their code. The previous per-file map is preserved in
-[history/code-map-2026-11-03.md](history/code-map-2026-11-03.md); the static
+[history/code-map-2026-11-03.md](../archive/history/code-map-2026-11-03.md); the static
 [inventory](../experiments/onecode/modules.csv) is historical evidence rather
 than a second source of module ownership.
 
@@ -94,7 +94,7 @@ from source compilation to native-section replacement.
 | Evaluation baselines | `tools/eval/baselines/` | Native and other baseline workloads used by evaluation. |
 | Guest transport | `tools/kvm_guest/` | Shared guest execution, console transport and owned process cleanup. |
 | Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. Ordinary CALL and MOV-store exception metadata stays in the core verifier/fixups/x86 JIT; neither uses a multi-instruction or zero-byte KOperation descriptor. REP MOVSB/MOVSQ descriptors emit one instruction with fixed RDI/RSI/RCX inputs; their post-effect exception metadata retains partial progress. The submodule is pinned. |
-| Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls. |
+| Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls; `btf.py` owns shared test ELF/BTF inspection and storage extents. |
 | Function behavior fixtures | Other directories in `tests/` | Existing layout, task, pointer, object, file, socket and operation behavior checks. |
 
 ## Where a change is checked
@@ -113,8 +113,8 @@ The standing TEST lane selects checks; exact names and the shared
 | Performance baseline | Image workloads, guest timing and low-level workload controls. |
 
 Current experiment inputs remain at their configured `/workspaces` paths.
-Active experiments stay at the top of `experiments/`; finished reports that
-have no current readers are under `experiments/archive/`. See the
+Active archive stay at the top of `archive/`; finished reports that
+have no current readers are under `archive/experiments/`. See the
 [experiment directory](../experiments/README.md) for retained paths. Module directories under
 `tools/` and `runtime/` stay in place; safe loose interfaces are grouped within
 their existing owning modules. Proposed later directory moves are in

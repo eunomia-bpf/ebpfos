@@ -6,7 +6,7 @@ from pathlib import Path
 import struct
 import subprocess
 
-from tools.componentizer.tests.test_abi_frame_types import btf_types
+from tests.compiler.btf import btf_types
 from tests.compiler.btf import storage_size
 
 SOURCE=r'''
