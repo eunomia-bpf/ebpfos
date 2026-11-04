@@ -1,0 +1,26 @@
+kind,route,condition,metric,unit,samples,iterations,value,minimum,maximum,status,raw,notes
+function,current_legacy_artifact,before_a,fsync_errno,errno,1,368,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,before_b,fsync_errno,errno,1,2188,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,b-selected_a,fsync_errno,errno,1,106902,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,b-selected_b,fsync_errno,errno,1,108482,11,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,both-selected_a,fsync_errno,errno,1,35395,11,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,both-selected_b,fsync_errno,errno,1,35470,11,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,b-rollback_a,fsync_errno,errno,1,973,11,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,b-rollback_b,fsync_errno,errno,1,954,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,all-restored_a,fsync_errno,errno,1,642,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,current_legacy_artifact,all-restored_b,fsync_errno,errno,1,782,0,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+check,current_legacy_artifact,complete_container_protocol,shared_pages_inode_retained_fd_and_baseline_ids,boolean,1,,1,,,pass,results/plt-poc-2026-11-04/current-control/scope-aot,All original function-check assertions passed.
+function,plt,before_a,fsync_errno,errno,1,4006,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,before_b,fsync_errno,errno,1,5524,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,b-selected_a,fsync_errno,errno,1,347317,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,b-selected_b,fsync_errno,errno,1,252461,11,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,both-selected_a,fsync_errno,errno,1,135459,11,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,both-selected_b,fsync_errno,errno,1,106608,11,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,b-rollback_a,fsync_errno,errno,1,7804,11,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,b-rollback_b,fsync_errno,errno,1,7985,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,all-restored_a,fsync_errno,errno,1,7107,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+function,plt,all-restored_b,fsync_errno,errno,1,2360,0,,,pass,results/plt-poc-2026-11-04/containers/scope-aot/versions.csv.gz,Original AOTDEMO protocol; one boot only; expanded requirements pending.
+check,plt,complete_container_protocol,shared_pages_inode_retained_fd_and_baseline_ids,boolean,1,,1,,,pass,results/plt-poc-2026-11-04/containers/scope-aot,All original function-check assertions passed.
+check,build,first_step,affected_objects_mode_on,boolean,1,,1,,,pass,results/plt-poc-2026-11-04/logs/core-final.log.gz,
+check,build,first_step,affected_objects_mode_off,boolean,1,,1,,,pass,results/plt-poc-2026-11-04/logs/off-objects.log.gz,
+check,build,first_step,native_sequence_format_host,boolean,1,,1,,,pass,results/plt-poc-2026-11-04/logs/host-tests-2.log.gz,

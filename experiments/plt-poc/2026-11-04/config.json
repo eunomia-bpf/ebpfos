@@ -1,0 +1,68 @@
+{
+  "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
+  "state": "first functional step complete; expanded criteria not yet complete",
+  "workspace": "yunwei356/ebpfos-dev",
+  "inputs": "/workspaces/plt-inputs",
+  "scratch": "/var/tmp/plt-poc",
+  "raw": "results/plt-poc-2026-11-04",
+  "config_base": "/workspaces/AOTDEMO-inputs/kernel.config",
+  "option": "CONFIG_EBPFOS_PLT",
+  "default": false,
+  "current_control": "/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage",
+  "stock_record": "experiments/usecases/uc1-specialized/stock-build.json",
+  "main_baseline": "current route; stock is an upstream lower-bound control",
+  "hypothesis": "Only multi-version entries pay direct compare-and-jump dispatch; task and text-page-table copies are unnecessary.",
+  "interpretation": "Correctness failure or a material cost miss rejects replacing the current routes; small shared-host differences are inconclusive.",
+  "plan": [
+    "Run existing AOTDEMO two-container ovl_fsync phases, identities, retained handles and teardown unchanged.",
+    "Run different thread versions, live multi-thread switch, and default softirq/kernel-thread entries.",
+    "Pair stock/current/PLT no-rule/unselected/selected timing runs on this host with repeated syscall, fork-first-call, direct function, unrelated function and link-update/rollback samples.",
+    "Report medians and ranges, retired instructions if available, actual task allocation/shared scope/stub footprints, text mapping levels and Linux line delta."
+  ],
+  "corrections": [
+    "A task token identifies an interned composite of all selected function bindings.",
+    "Fork notification follows process-list and cgroup publication because the earlier fork hook precedes task_works initialization.",
+    "TWA_RESUME does not constrain task_work_run to user return; retain the existing resume tail for binding publication."
+  ],
+  "limits": [
+    "Queued-work decision propagation is outside this PoC; IRQ and PF_KTHREAD entries default. User-task queued callbacks require separate accounting.",
+    "Working kernel source includes preserved foreign drafts; no clean-source claim."
+  ],
+  "commands": {
+    "objects": "make -C kernel O=/workspaces/plt-inputs/build LLVM=-18 -j2 kernel/ebpfos/function_entries.o kernel/ebpfos/rule_tasks.o kernel/ebpfos/views.o kernel/ebpfos/kernel_rule.o arch/x86/entry/syscall_64.o kernel/fork.o",
+    "function_check": "EBPFOS_AOTDEMO_LINKER=/workspaces/plt-inputs/image-link EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/aot.vmlinux /workspaces/.agent-state/full-test/venv/bin/python -m pytest --guest --kernel-image=/workspaces/plt-inputs/aot.bzImage --guest-results=results/plt-poc-2026-11-04/containers -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image"
+  },
+  "paired_boots_minimum": 5,
+  "iterations_per_case_minimum": 1000000,
+  "cost_version_counts": [
+    2,
+    4,
+    16
+  ],
+  "threads_minimum": 4,
+  "criteria_source": "Coordinator update in the 2026-11-04 PLT lane user message: F1-F4, C1-C5, M1-M2, L1-L2, S1-S2 and compatibility.",
+  "validation_scope": "One boot of the retained current-route artifact and one boot of the new PLT AOT image pass the original complete AOTDEMO protocol. The expanded paired-boot and iteration requirements remain pending.",
+  "current_linker": "/workspaces/plt-inputs/image-link",
+  "new_native": "/workspaces/plt-inputs/native.bzImage",
+  "new_aot": "/workspaces/plt-inputs/aot.bzImage",
+  "new_btf": "/workspaces/plt-inputs/aot.vmlinux",
+  "input_corrections": [
+    "Current linker combines native and JIT entry reservations. The existing function check now supports both formats and requires the final ELF JIT tier and the actual entry NOP for current images.",
+    "The retained AOTDEMO loader uses an older rule interface. Rebuilding the existing image_link.c against current headers resolves its EINVAL publication failure."
+  ],
+  "timing_state": "Not started. The functional AOTDEMO-derived image uses size optimization, while the supplied stock image uses O2. Prepare matched O2 timing images before the paired cost matrix.",
+  "remaining": [
+    "Five paired boots and one million iterations per case on stock/current/PLT.",
+    "Four-thread selection, live switch and retirement stress, softirq and kthread counters.",
+    "Time and retired instructions for all costs; 2/4/16 versions; page-table dumps and memory.",
+    "Stock text differences, outside-nucleus line list and removable current-route hooks.",
+    "Process-plus-file selection on ovl_fsync; execution and deferred-work map for all 25 paper targets.",
+    "ftrace/kprobe/stack-trace compatibility and unverified generator LOC."
+  ],
+  "kernel_commit": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+  "completed_functional_boots": {
+    "current_legacy_artifact": 1,
+    "plt": 1,
+    "stock": 0
+  }
+}

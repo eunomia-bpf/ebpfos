@@ -43,11 +43,32 @@ def test_per_scope_versions_on_aot_image(request, tmp_path):
         offset = symbol[4] - data.header[3]
         return data.data[offset:offset+size]
 
-    count, = struct.unpack('<I', symbol_bytes('ebpfos_aot_entry_site_count', 4))
-    sites = list(struct.iter_unpack('<QII', symbol_bytes('ebpfos_aot_entry_sites', count*16)))
     target = symbols['ovl_fsync'][0][4]
-    assert any(address == target and size >= offset+5 for address, offset, size in sites), (
-        'this function check requires the workload component itself in the AOT image')
+    if 'ebpfos_aot_entry_site_count' in symbols:
+        count, = struct.unpack('<I', symbol_bytes('ebpfos_aot_entry_site_count', 4))
+        sites = list(struct.iter_unpack('<QII', symbol_bytes('ebpfos_aot_entry_sites', count*16)))
+        assert any(address == target and size >= offset+5 for address, offset, size in sites)
+    else:
+        # Current images merge native reservations and JIT entries. Require
+        # actual JIT placement too, so a native control cannot satisfy this.
+        from tools.eval.measure import image_tiers
+        assert any(row['function'] == 'ovl_fsync' and row['replacement'] == 'jit'
+                   and row['tier'] in ('verified', 'trusted') for row in image_tiers(btf))
+
+        def address_bytes(address, size):
+            for section in linked.sections:
+                offset = address - section.header[3]
+                if 0 <= offset and offset + size <= len(section.data):
+                    return section.data[offset:offset+size]
+            raise AssertionError('entry data is outside the final image')
+
+        count, = struct.unpack('<I', symbol_bytes('ebpfos_native_entry_function_count', 4))
+        table, = struct.unpack('<Q', symbol_bytes('ebpfos_native_entry_functions', 8))
+        offsets, = struct.unpack('<Q', symbol_bytes('ebpfos_native_entry_offsets', 8))
+        entries = struct.unpack('<'+'Q'*count, address_bytes(table, count*8))
+        assert any(address == target and address_bytes(address+(offset & 0x7f), 5)
+                   == bytes.fromhex('0f 1f 44 00 00')
+                   for address, offset in zip(entries, address_bytes(offsets, count)))
     (tmp_path/'native_types.h').write_text(subprocess.check_output([header, btf, 'ovl_fsync'], text=True))
     source = tmp_path/'version.c'
     source.write_text('''
@@ -66,7 +87,7 @@ int ovl_fsync(struct file *file, long long start,
     probe = tmp_path/'probe'
     subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
                     str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
-    files = {'probe': probe, 'image-link': inputs/'image-link', 'lower.img': inputs/'lower.img'}
+    files = {'probe': probe, 'image-link': Path(os.environ.get('EBPFOS_AOTDEMO_LINKER', inputs/'image-link')), 'lower.img': inputs/'lower.img'}
     files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     launch = '''exec 2>/output/demo.stderr
 set -e
