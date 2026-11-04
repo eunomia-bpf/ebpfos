@@ -548,3 +548,12 @@ and missing-plugin failures remain raw. This completes both priority
 checks for rung3; it is not a coverage or all-body-execution measurement.
 No artifact is deleted in this turn; reclaimed bytes0. IMAGE's rung4
 Source/export work remains its own; RUNG2 proceeds to rung5.
+
+REVIEW-081: export_engine.source_input now records the pushed kernel commit
+on the frozen-baseline branch instead of the untracked diff path. Its parent
+is the retained source-pin.txt revision; its sole changed file exactly matches
+the Native49 VFS fixups.c input. The existing recursive-call KVM qualification
+passed in16.585236s, and the original complete A/B receipts remain applicable.
+Raw results/rung3-filesystems/full-source/review-081.json records the object
+comparison and remote branch verification. No rebuild, new guest, replay-input
+change, kernel checkout switch or parent gitlink change was performed.
