@@ -1,0 +1,3 @@
+case,result,evidence
+shared_target_and_existing_consumers,passed,fresh bpftool executable; installed BPF headers; libbpf archive; actual collector/helper builds
+matching_native_KVM_feature_capture,passed,FEATURE_CAPTURE_RC 0; 24 unique words; 768 feature/bug bits

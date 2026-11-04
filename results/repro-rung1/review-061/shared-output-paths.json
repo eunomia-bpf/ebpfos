@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/workspaces/repro-inputs/review-061-features/bpftool/bpftool",
+    "bytes": 2362552
+  },
+  {
+    "path": "/workspaces/repro-inputs/review-061-features/bpftool/libbpf/include/bpf/bpf_helpers.h",
+    "bytes": 16601
+  },
+  {
+    "path": "/workspaces/repro-inputs/review-061-features/bpftool/libbpf/libbpf.a",
+    "bytes": 3809506
+  }
+]
