@@ -1,6 +1,66 @@
 # E9: composed admission across main snapshots
 
-## Latest result: 20261104T0500Z
+## Current matched replay: 20261104T060612Z
+
+Committed main `ac4bcf30723f2dbb78187c4185fb372d68b7ac59` with kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9` verifies **3 / 250** sampled functions. The frozen 20-function conditional prediction again gives **3 predicted-and-passed, 17 predicted-but-failed, and 0 passed-unpredicted**. Newly verified **0**, lost verified **0**. There are **271 canonical KVM load attempts**, covering every available source definition among the 250 sample functions and 25 paper targets. All 21 configured targets load trusted; four remain explicitly absent from Native49. Native remains zero.
+
+| Outcome | Previous 20261104T0500Z | Current 20261104T060612Z |
+| --- | ---: | ---: |
+| Sample verified | 3 | 3 |
+| Sample trusted | 205 | 218 |
+| Sample original/native binding failure | 42 | 29 |
+| Predicted-and-passed | 3 | 3 |
+| Predicted-but-failed | 17 | 17 |
+| Passed-unpredicted | 0 | 0 |
+| Target trusted | 18 | 21 |
+| Target binding failure | 3 | 0 |
+| Target absent from source configuration | 4 | 4 |
+
+The passing sample functions remain `lpit_read_residency_count_address`, `test_ti_thread_flag`, and `is_hpet_enabled`. The missing targets remain `ext4_file_read_iter`, `unix_stream_sendmsg`, `tcp_sendmsg`, and `tcp_recvmsg`. A missing definition is neither a Native decision nor an admission.
+
+### Correction to the earlier binding-regression interpretation
+
+I omitted the existing production native preparation pass from the earlier reconstructed images. The retained Native49 `native.o` has seven boot runtime-capture allocations; the prior reconstructed image lacked them. Once landed units extraction preserved those source definitions, six sampled functions and three targets consequently exposed the missing `__ebpfos_captured_runtime_ptr_USER_PTR_MAX`. That was a reconstruction mismatch, **not a demonstrated regression in current main**. The earlier rows and receipts remain historical observations; they are not a matched causal ablation of KOPS.
+
+This reconstruction runs the committed `whole_kernel/native_linkage_names.cpp` pass at full LTO, including its boot-capture preparation, and its `NativeSource` callback records the actual final source IR through `EBPFOS_NATIVE_SOURCE_IR`. All seven capture names now match the retained Native49 object exactly: **7 present, 0 missing, 0 additional**. The existing runtime-capture fixture also passes a focused native link check. Actual allocation, canonical fresh BTF and original/native storage binding are used; no old BTF substitution, function-specific alias, copied literal buffer, or byte-only identity shortcut is introduced.
+
+### Successor barriers after binding
+
+Thirteen sample functions move from binding failure to trusted rejection. Five of the six runtime-capture samples next reject a native sequence: `devkmsg_read`, `put_timespec64`, `copy_compat_iovec_from_user`, `environ_read`, and `futex_wait_multiple_setup`. `blk_rq_map_user` instead reaches `blk_rq_map_user_iov` and next lacks a complete Native memory contract. The three restored targets, `vfs_read`, `vfs_write`, and `cp_new_stat`, next reject native sequences.
+
+Seven earlier string-binding failures also reach the verifier:
+
+| Function | Actual next barrier |
+| --- | --- |
+| `arch_early_irq_init` | native sequence |
+| `__sysvec_apic_timer_interrupt` | missing kernel-function BTF prototype |
+| `trace_raw_output_vector_free_moved` | complete Native contract for `trace_raw_output_prep` |
+| `intel_microcode_sanity_check` | complete Native contract for `vprintk_emit` |
+| `taa_update_mitigation` | pointer-store field authority |
+| `regs_bounds_sanity_check_branches` | pointer arithmetic on `mem_or_null` before a null check |
+| `amd_e400_c1e_apic_setup` | native sequence |
+
+Compared with the earlier 20261104T034023Z snapshot, sample binding failures fall **36 -> 29**, with those seven tier changes and `blk_rq_map_user` changing its next barrier from native sequence to Native contract. Compared with the immediately preceding mismatched snapshot, they fall **42 -> 29**. These are composed outcomes with corrected native inputs and newer committed code; they do not isolate a new VPOINTER mechanism or establish that every later barrier has cleared.
+
+Current sample first barriers include 75 Native contracts, 72 native sequences, 32 pointer-provenance, 8 field-authority and 8 BTF-prototype rejections. Pointer provenance rises **31 -> 32** because binding exposes the null-pointer-arithmetic rejection above. The 17 predicted misses retain their earlier deciding classes: 13 pointer provenance, one write authority (`blk_rq_set_mixed_merge`), one binding (`acpi_ut_get_region_name`), one Native contract (`btf_record_equal` -> `bcmp`), and one extent (`nr_free_zone_pages`). Configured targets have 13 native-sequence, four Native-contract and four pointer-provenance barriers. Each concrete diagnostic, tier and deciding raw receipt is retained per function in [results.csv](results.csv).
+
+### Setup, validation and limits
+
+The passing Native49/AOT51 configuration, 250-function sample, 25 targets and conditional `B;E;G;P;R;T;W` comparison scope remain frozen before loads. Requirements outside that conditional scope are `predicted_mechanisms_still_missing`; included families not established by a failed load remain explicit in their separate field. No full-family delivery is inferred. Targets receive no fabricated sample predictions. [curve.csv](curve.csv) records the 16 conditional intersections, [summary.csv](summary.csv) the requested confusion counts, and [config.json](config.json) the exact snapshot, build, native-input correction, load receipts and before/after transitions.
+
+All 271 bodies are freshly extracted, lowered, packaged and emitted using captured committed sources. The changed frontend is rebuilt against the unchanged modified LLVM 18.1.3 BPF backend; unchanged units and lowering binaries are reused. Shared uncommitted G/E and peer drafts are excluded. The matching native build recompiles **935 dependency objects and reuses 81** from the retained Native49 Kbuild cache, then runs production full-LTO preparation, final native IR capture, objtool, canonical pahole 1.31, global-storage completion and Linux boot packaging. PLT remains disabled in this unchanged configuration. This is a selected-function eBPF replay with a matching native control, not a complete eBPF image build.
+
+Five real KVM batches offer 64, 64, 64, 64 and 15 unique roots, with no duplicate preflight loads. Their exporter return codes are 1, 1, 1, 1 and 0; binding failures account for the nonzero batch returns and remain `pipeline_bug`, not trusted or Native successes. All offered roots join exactly to fresh canonical load rows. The private verdict cache begins empty. Validation covers the focused native-capture link check, all seven physical capture allocations, native build completion, 271 successful emissions, 271 actual load attempts, frozen sample membership, unique joins, nonempty deciding diagnostics and comparison with both prior snapshots. Admission does not claim execution equivalence or workload performance. No `tools.eval measure` or whole-class replay was run.
+
+The producer and collector are retained under `/workspaces/vpointer-inputs/composed-20261104T060612Z/`; raw deciding output is under `results/vpointer-composed-20261104T060612Z/`. The reusable native object archive retains the expensive build inputs. This turn reclaimed **1362604032 allocated bytes** from superseded packaging outputs, completed linker/frontend/verdict-cache scratch, compression of an older generated native IR, and byte-identical immutable input deduplication. All per-function source/load paths, current native IR, final images, active inputs, reusable archives and raw deciding receipts remain; no peer scratch was removed. These are reclaimed allocations, not a concurrent free-space delta.
+
+Only **3 of 20** conditional predictions actually pass. The result still fails the proposed scope-sufficiency expectation and must accompany the forecast in the paper. Next continue G exact original/native binding, then E enclosing-object and offset proof, and repeat E9 after landed mechanisms within the operator's cadence. G/E drafts remain unlanded; this commit changes experiment records only.
+
+## Earlier snapshot reports
+
+The following reports retain their original observations and setup. Their descriptions of the prior missing runtime-capture allocation must be read with the reconstruction correction above.
+
+### Latest result: 20261104T0500Z
 
 On committed main `150b39abdc8e53131a166b97c502bfb0dbdb2896`, with kernel pin `e8dbdd6d180c4615f527dd60e62eaa2cadc47967`, **3 / 250 sample functions verify**, unchanged from the preceding replay. The frozen 20-function conditional prediction gives **3 predicted-and-passed, 17 predicted-but-failed, and 0 passed-unpredicted**. Newly verified: **0**; lost verified: **0**. This is a composed admission observation, not a whole-image M2 measurement or evidence that every predicted mechanism family is complete.
 
@@ -18,7 +78,7 @@ On committed main `150b39abdc8e53131a166b97c502bfb0dbdb2896`, with kernel pin `e
 
 All **271 available definitions received canonical load attempts**, in five real KVM batches of 64, 64, 64, 64 and 15. The record includes all 250 sampled functions and 25 targets. Native remains zero. The three verified functions are still `lpit_read_residency_count_address`, `test_ti_thread_flag`, and `is_hpet_enabled`. The four absent targets remain `ext4_file_read_iter`, `unix_stream_sendmsg`, `tcp_sendmsg`, and `tcp_recvmsg`; no load is claimed for them.
 
-### The new binding regression
+#### The new binding regression
 
 Nine functions move from trusted/native-sequence rejection to an earlier binding failure: sampled `devkmsg_read`, `put_timespec64`, `copy_compat_iovec_from_user`, `blk_rq_map_user`, `environ_read`, and `futex_wait_multiple_setup`; targets `vfs_read`, `vfs_write`, and `cp_new_stat`. All fail with `Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3`. This is not progress on native-sequence verification: those bodies no longer reach that decision. Sample native-sequence first barriers fall 71 -> 65 while G binding failures rise 36 -> 42. Pointer-provenance barriers stay **31 -> 31**. No admission or target rejection reduction is attributed to a VPOINTER repair.
 
@@ -26,7 +86,7 @@ The captured snapshot contains KOPS commit `df0bf1db1d`, which retains runtime p
 
 The 17 prediction misses retain their previous deciding classes: 13 pointer provenance, one write authority (`blk_rq_set_mixed_merge`), one original binding (`acpi_ut_get_region_name`), one Native call contract (`btf_record_equal` -> `bcmp`), and one extent (`nr_free_zone_pages`). Each miss keeps its concrete next barrier. The remaining configured targets have 10 native-sequence, four Native-contract and four pointer-provenance barriers. Clearing one barrier is not a verified result, and an earlier binding failure does not establish that its later barriers disappeared.
 
-### Setup, validation and cleanup
+#### Setup, validation and cleanup
 
 The unchanged Native49/AOT51 source cohort, sample and target selection are frozen before loads. This run freshly extracts and lowers all 271 present source bodies, packages them, and emits their BPF objects using the captured committed compiler. The frontend and units extractor are rebuilt; unchanged tool binaries and the modified LLVM 18.1.3 BPF backend archive are reused. The clean SDK snapshot includes landed nullable-result and runtime-capture mechanisms. Shared uncommitted files are not build inputs.
 
@@ -40,11 +100,11 @@ This turn reclaimed **724586496 allocated bytes**: 66076672 bytes from supersede
 
 Next, continue G exact original/native storage binding (including the observed capture gap), then E enclosing-object/offset proof. Repeat E9 after landed mechanisms within the operator's two-hour cadence; use a new committed snapshot and fresh load receipts. The current G/E code remains unlanded pending its own focused tests and target-class comparison.
 
-## Earlier snapshots (historical reports)
+### Earlier snapshots (historical reports)
 
 The following report describes the two earlier snapshots; its setup, cleanup totals and uses of "current" refer to those historical runs.
 
-### Question and result
+#### Question and result
 
 Do sampled functions predicted by the barrier curve really verify when landed mechanisms run together? The current snapshot again verifies **3 / 250**. Against the plan's 20-function conditional `views_and_write_scopes` prediction, the result is **3 predicted-and-passed, 17 predicted-but-failed, and 0 passed-unpredicted**. There are **0 newly verified and 0 lost verified** relative to the first E9 snapshot. Every function retains its prediction requirements, actual tier, named next barrier and raw deciding receipt in [results.csv](results.csv).
 
@@ -57,7 +117,7 @@ Both use kernel `b9f8b0f3790a234ca5f596d941e75be8914ee5aa`. Native remains zero.
 
 All 21 configured paper targets again load in the trusted tier: 13 next reject native sequences, four Native memory contracts and four pointer provenance. `ext4_file_read_iter`, `unix_stream_sendmsg`, `tcp_sendmsg`, and `tcp_recvmsg` have no definition in this retained rung-1 linked IR. Their four `not_in_configuration` rows remain explicit gaps, rather than verifier refusals, Native decisions, or admissions. The result therefore accounts for all 25 targets without claiming loads for absent definitions.
 
-### Current setup and reuse
+#### Current setup and reuse
 
 The refresh pins main `9f19e7f5b3da5b839a6f226855822316d2e919c0`; shared main may advance afterward. The source cohort and configuration remain the passing Native49/AOT51 inputs. The unchanged sample and target list select 275 records, including 271 existing source definitions. Production lowering passes and the census packager are unchanged since the first snapshot, so their retained `load.bc` modules are reused. No old load verdict substitutes for a current attempt.
 
@@ -69,7 +129,7 @@ Five real KVM batches offer 64, 64, 64, 64 and 15 canonical functions: **271 cur
 
 The executable recipe is `/workspaces/vpointer-inputs/composed-20261104T034023Z/replay.py`, which calls existing production modules. This commit changes experiment records only. The frontend build, complete re-emission, 271 actual loads, row/receipt joins and before/after comparison provide validation; no product test or alternate verifier is added. No `tools.eval measure`, whole-class replay, full BPF image build or function-body execution benchmark was run. Admission is not a claim of workload equivalence.
 
-### Predictions, misses and interpretation
+#### Predictions, misses and interpretation
 
 The declared conditional scope remains `B;E;G;P;R;T;W`, selected before loads. `predicted_mechanisms_still_missing` lists requirements outside that assumed scope. It does not declare that the included capability families are complete on main. Failed rows retain `assumed_scope_families_not_established_by_load`; current implementations cover bounded members of several families. [curve.csv](curve.csv) compares these actual outcomes with each original cumulative-curve step. Those intersections are not separate ablations.
 
@@ -79,7 +139,7 @@ The complete sample retains 36 unresolved original/native externs, often anonymo
 
 The measured fact is three passing sample functions, not delivery of the proposed 17-percent share. Only three of the 20 freeze-scope predictions pass today. The conditional curve still assumes completed capabilities that these misses show remain partial. Retain that distinction for the paper and show the actual composed-admission table beside the forecast.
 
-### History, cleanup and next run
+#### History, cleanup and next run
 
 The CSVs append snapshots by `run_id`: 275 per-function rows per run, 250 of them sampled functions. Filter a run before counting; repeated functions are not a larger sampled population. `summary.csv` has one row per snapshot, and `config.json` describes the latest. The first complete configuration and report remain in commit `e7dd5d4511342e874bfe2edafa325244629fd4be`. Its earlier 64-load preflight and its cleanup totals are historical and are not counted again here.
 

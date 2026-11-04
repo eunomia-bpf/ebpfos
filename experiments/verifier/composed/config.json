@@ -1,7 +1,7 @@
 {
   "experiment": "E9",
-  "main_snapshot": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
-  "kernel_pin": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
+  "main_snapshot": "ac4bcf30723f2dbb78187c4185fb372d68b7ac59",
+  "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
   "sample_csv": "experiments/verifier/2026-11-03-reachable/sample.csv",
   "sample_size": 250,
   "target_source": "docs/paper/experiments.md#target-functions",
@@ -1780,9 +1780,9 @@
       ]
     }
   ],
-  "source_inputs": "/workspaces/vpointer-inputs/composed-20261104T0500Z",
-  "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z",
-  "command": "PYTHONPATH=/workspaces/vpointer-inputs/composed-20261104T0500Z/compiler-inputs python3 /workspaces/vpointer-inputs/composed-20261104T0500Z/replay.py",
+  "source_inputs": "/workspaces/vpointer-inputs/composed-20261104T060612Z",
+  "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z",
+  "command": "PYTHONPATH=/workspaces/vpointer-inputs/composed-20261104T060612Z/compiler-inputs python3 /workspaces/vpointer-inputs/composed-20261104T060612Z/replay.py",
   "config_or_tier_changes": false,
   "whole_class_run": false,
   "whole_image_measurement": false,
@@ -1791,46 +1791,87 @@
     "lpit_read_residency_count_address",
     "test_ti_thread_flag"
   ],
-  "run_id": "20261104T0500Z",
-  "previous_snapshot_commit": "348879c0def15d66d8fbfda252ef243a4a8fa6ee",
-  "previous_run_id": "20261104T034023Z",
+  "run_id": "20261104T060612Z",
+  "previous_snapshot_commit": "b60c7f4b4c1dd67467ceb8dc77c387c1faf06b2c",
+  "previous_run_id": "20261104T0500Z",
   "fresh_source_extraction": true,
   "uncommitted_G_E_excluded": true,
-  "kernel_recipe": "/workspaces/vpointer-inputs/composed-20261104T0500Z/build-kernel.py",
-  "frontend_recipe": "/workspaces/vpointer-inputs/composed-20261104T0500Z/build-frontend.py",
+  "kernel_recipe": "/workspaces/vpointer-inputs/composed-20261104T060612Z/build-kernel.py",
+  "frontend_recipe": "/workspaces/vpointer-inputs/composed-20261104T060612Z/build-frontend.py",
   "fresh_native_DWARF_BTF": true,
+  "changed_sdk_files": [
+    "runtime/link/image_source.py",
+    "runtime/tests/image_canary_probe.c",
+    "runtime/tests/test_aot_live_kvm.py",
+    "runtime/tests/test_image_canary_kvm.py",
+    "runtime/tests/test_kvm_guest.py",
+    "tools/aot/test_constant_pools.py",
+    "tools/componentizer/effects/field_writes.cpp",
+    "tools/componentizer/plan/mc_narrow_locked_bits.h",
+    "tools/componentizer/whole_kernel/test_readonly_kernel_results.cpp",
+    "tools/eval/whole_image/test_component_census.py",
+    "tools/kvm_guest/__init__.py"
+  ],
+  "compiler_reuse": "Rebuild bpf-codegen for changed mc_narrow_locked_bits.h; unchanged units extractor and lowering plugins reuse committed binaries from prior snapshots",
   "preflight": {
     "roots": [],
-    "reason": "prior real route and first canonical batch, no duplicate preflight loads"
+    "reason": "First canonical batch supplies current real route preflight; no duplicate loads"
   },
   "preflight_is_not_added_to_unique_function_counts": true,
   "kernel_source": {
-    "main": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
-    "kernel_pin": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
-    "prior_main": "9f19e7f5b3da5b839a6f226855822316d2e919c0",
+    "main": "ac4bcf30723f2dbb78187c4185fb372d68b7ac59",
+    "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+    "prior_main": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
     "changed_kernel_files": [
+      "arch/x86/entry/syscall_64.c",
       "include/linux/bpf.h",
+      "include/linux/bpf_entry.h",
+      "include/linux/bpf_kernel_rule.h",
       "include/linux/bpf_verifier.h",
+      "include/linux/ebpfos_task_rule.h",
+      "include/linux/sched.h",
+      "init/init_task.c",
       "kernel/bpf/btf.c",
       "kernel/bpf/liveness.c",
       "kernel/bpf/verifier.c",
-      "kernel/ebpfos/function_contract.h"
+      "kernel/ebpfos/Kconfig",
+      "kernel/ebpfos/function_contract.h",
+      "kernel/ebpfos/function_entries.c",
+      "kernel/ebpfos/function_entry_plt.h",
+      "kernel/ebpfos/function_layout.h",
+      "kernel/ebpfos/kernel_rule.c",
+      "kernel/ebpfos/rule_tasks.c",
+      "kernel/ebpfos/rule_tasks_plt.h",
+      "kernel/ebpfos/views.c",
+      "kernel/fork.c"
     ],
-    "changed_sdk_files": 16,
+    "changed_sdk_files": [
+      "runtime/link/image_source.py",
+      "runtime/tests/image_canary_probe.c",
+      "runtime/tests/test_aot_live_kvm.py",
+      "runtime/tests/test_image_canary_kvm.py",
+      "runtime/tests/test_kvm_guest.py",
+      "tools/aot/test_constant_pools.py",
+      "tools/componentizer/effects/field_writes.cpp",
+      "tools/componentizer/plan/mc_narrow_locked_bits.h",
+      "tools/componentizer/whole_kernel/test_readonly_kernel_results.cpp",
+      "tools/eval/whole_image/test_component_census.py",
+      "tools/kvm_guest/__init__.py"
+    ],
     "uncommitted_G_E_excluded": true,
-    "source": "b9f frozen Native49 Kbuild objects plus every object depending on committed changed files rebuilt through captured source overlay",
+    "source": "Native49 retained Kbuild objects plus every object depending on changed committed kernel files rebuilt through frozen VFS overlay",
     "new_IR": "source-native.bc",
     "btf": "fresh canonical pahole 1.31 plus production typed storage completion; no retained old BTF substituted"
   },
   "kernel_build": {
     "returncode": 0,
-    "main": "150b39abdc8e53131a166b97c502bfb0dbdb2896",
-    "kernel_pin": "e8dbdd6d180c4615f527dd60e62eaa2cadc47967",
-    "recompiled": 291,
-    "reused": 725
+    "main": "ac4bcf30723f2dbb78187c4185fb372d68b7ac59",
+    "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+    "recompiled": 935,
+    "reused": 81
   },
-  "build_log": "/workspaces/vpointer-inputs/composed-20261104T0500Z/frontend-build.log",
-  "replay_log": "/workspaces/vpointer-inputs/composed-20261104T0500Z/replay.log",
+  "build_log": "/workspaces/vpointer-inputs/composed-20261104T060612Z/frontend-build.log",
+  "replay_log": "/workspaces/vpointer-inputs/composed-20261104T060612Z/replay.log",
   "receipts": [
     {
       "batch": "batch-000",
@@ -1905,33 +1946,33 @@
         "-m",
         "tools.aot.export",
         "--files",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-000/export/files.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-000/export/files.json",
         "--constant-pools",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-000/export/pools.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-000/export/pools.json",
         "--driver",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/exporter/image_export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/exporter/image_export",
         "--kernel-image",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/native.bzImage",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/native.bzImage",
         "--run",
-        "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-000",
+        "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-000",
         "--output",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-000-export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-000-export",
         "--native",
         "/workspaces/VERIFIER-inputs/rung1-current/native.o",
         "--objtool",
         "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
         "--config",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/kernel.config",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/kernel.config",
         "--source-config",
         "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
         "--memory-mib",
         "2048",
         "--cache",
-        "/var/tmp/vpointer-e9-current-cache"
+        "/var/tmp/vpointer-e9-20261104T060612Z-cache"
       ],
       "returncode": 1,
-      "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-000",
-      "output": "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-000-export"
+      "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-000",
+      "output": "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-000-export"
     },
     {
       "batch": "batch-001",
@@ -2006,33 +2047,33 @@
         "-m",
         "tools.aot.export",
         "--files",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-001/export/files.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-001/export/files.json",
         "--constant-pools",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-001/export/pools.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-001/export/pools.json",
         "--driver",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/exporter/image_export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/exporter/image_export",
         "--kernel-image",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/native.bzImage",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/native.bzImage",
         "--run",
-        "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-001",
+        "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-001",
         "--output",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-001-export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-001-export",
         "--native",
         "/workspaces/VERIFIER-inputs/rung1-current/native.o",
         "--objtool",
         "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
         "--config",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/kernel.config",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/kernel.config",
         "--source-config",
         "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
         "--memory-mib",
         "2048",
         "--cache",
-        "/var/tmp/vpointer-e9-current-cache"
+        "/var/tmp/vpointer-e9-20261104T060612Z-cache"
       ],
       "returncode": 1,
-      "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-001",
-      "output": "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-001-export"
+      "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-001",
+      "output": "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-001-export"
     },
     {
       "batch": "batch-002",
@@ -2107,33 +2148,33 @@
         "-m",
         "tools.aot.export",
         "--files",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-002/export/files.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-002/export/files.json",
         "--constant-pools",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-002/export/pools.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-002/export/pools.json",
         "--driver",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/exporter/image_export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/exporter/image_export",
         "--kernel-image",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/native.bzImage",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/native.bzImage",
         "--run",
-        "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-002",
+        "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-002",
         "--output",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-002-export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-002-export",
         "--native",
         "/workspaces/VERIFIER-inputs/rung1-current/native.o",
         "--objtool",
         "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
         "--config",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/kernel.config",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/kernel.config",
         "--source-config",
         "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
         "--memory-mib",
         "2048",
         "--cache",
-        "/var/tmp/vpointer-e9-current-cache"
+        "/var/tmp/vpointer-e9-20261104T060612Z-cache"
       ],
       "returncode": 1,
-      "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-002",
-      "output": "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-002-export"
+      "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-002",
+      "output": "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-002-export"
     },
     {
       "batch": "batch-003",
@@ -2208,33 +2249,33 @@
         "-m",
         "tools.aot.export",
         "--files",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-003/export/files.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-003/export/files.json",
         "--constant-pools",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-003/export/pools.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-003/export/pools.json",
         "--driver",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/exporter/image_export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/exporter/image_export",
         "--kernel-image",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/native.bzImage",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/native.bzImage",
         "--run",
-        "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-003",
+        "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-003",
         "--output",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-003-export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-003-export",
         "--native",
         "/workspaces/VERIFIER-inputs/rung1-current/native.o",
         "--objtool",
         "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
         "--config",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/kernel.config",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/kernel.config",
         "--source-config",
         "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
         "--memory-mib",
         "2048",
         "--cache",
-        "/var/tmp/vpointer-e9-current-cache"
+        "/var/tmp/vpointer-e9-20261104T060612Z-cache"
       ],
       "returncode": 1,
-      "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-003",
-      "output": "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-003-export"
+      "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-003",
+      "output": "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-003-export"
     },
     {
       "batch": "batch-004",
@@ -2260,37 +2301,37 @@
         "-m",
         "tools.aot.export",
         "--files",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-004/export/files.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-004/export/files.json",
         "--constant-pools",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-004/export/pools.json",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-004/export/pools.json",
         "--driver",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/exporter/image_export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/exporter/image_export",
         "--kernel-image",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/native.bzImage",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/native.bzImage",
         "--run",
-        "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-004",
+        "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-004",
         "--output",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-004-export",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-004-export",
         "--native",
         "/workspaces/VERIFIER-inputs/rung1-current/native.o",
         "--objtool",
         "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
         "--config",
-        "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel/kernel.config",
+        "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel/kernel.config",
         "--source-config",
         "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
         "--memory-mib",
         "2048",
         "--cache",
-        "/var/tmp/vpointer-e9-current-cache"
+        "/var/tmp/vpointer-e9-20261104T060612Z-cache"
       ],
-      "returncode": 1,
-      "raw": "/workspaces/repository/results/vpointer-composed-20261104T0500Z/batch-004",
-      "output": "/workspaces/vpointer-inputs/composed-20261104T0500Z/batch-004-export"
+      "returncode": 0,
+      "raw": "/workspaces/repository/results/vpointer-composed-20261104T060612Z/batch-004",
+      "output": "/workspaces/vpointer-inputs/composed-20261104T060612Z/batch-004-export"
     }
   ],
   "summary": {
-    "run_id": "20261104T0500Z",
+    "run_id": "20261104T060612Z",
     "scope": "views_and_write_scopes",
     "capabilities": "B;E;G;P;R;T;W",
     "predicted": 20,
@@ -2300,19 +2341,19 @@
     "actual_sample_verified": 3,
     "actual_sample_total": 250,
     "sample_tiers": {
-      "pipeline_bug": 42,
-      "trusted": 205,
+      "pipeline_bug": 29,
+      "trusted": 218,
       "verified": 3
     },
     "sample_barriers": {
-      "unresolved_symbol": 42,
+      "unresolved_symbol": 29,
       "memory_write_authority": 4,
-      "native_sequence": 65,
-      "native_call_contract": 72,
+      "native_sequence": 72,
+      "native_call_contract": 75,
       "btf_metadata": 7,
-      "field_authority": 7,
-      "btf_prototype": 7,
-      "pointer_provenance": 31,
+      "field_authority": 8,
+      "btf_prototype": 8,
+      "pointer_provenance": 32,
       "program_context": 1,
       "memory_bounds": 4,
       "register_initialization": 1,
@@ -2322,8 +2363,7 @@
       "verifier_limit": 1
     },
     "target_tiers": {
-      "pipeline_bug": 3,
-      "trusted": 18,
+      "trusted": 21,
       "not_in_configuration": 4
     },
     "newly_verified_vs_original_trusted_sample": 3,
@@ -2360,160 +2400,538 @@
       "tcp_recvmsg"
     ]
   },
-  "finished_utc": "2026-11-04T06:01:22.915934+00:00",
+  "finished_utc": "2026-11-04T07:57:58.911859+00:00",
   "delta_from_previous": {
     "new_verified": [],
     "lost_verified": [],
     "tier_or_barrier_transitions": [
       {
+        "function": "arch_early_irq_init",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.3.2606'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
         "function": "devkmsg_read",
         "group": "sample",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
       },
       {
         "function": "put_timespec64",
         "group": "sample",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "__sysvec_apic_timer_interrupt",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.34.2504'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "btf_prototype",
+        "after_diagnostic": "failed to find BTF for kernel function"
+      },
+      {
+        "function": "trace_raw_output_vector_free_moved",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.53.839'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function trace_raw_output_prep requires a complete memory contract"
       },
       {
         "function": "copy_compat_iovec_from_user",
         "group": "sample",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "intel_microcode_sanity_check",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.1.2215'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function vprintk_emit requires a complete memory contract"
+      },
+      {
+        "function": "taa_update_mitigation",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.123'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "field_authority",
+        "after_diagnostic": "pointer store: field authority missing for func#0 type=34639 off=0 size=4"
+      },
+      {
+        "function": "regs_bounds_sanity_check_branches",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.747'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "pointer_provenance",
+        "after_diagnostic": "R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+      },
+      {
+        "function": "amd_e400_c1e_apic_setup",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.3.1281'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "blk_rq_map_user",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function blk_rq_map_user_iov requires a complete memory contract"
+      },
+      {
+        "function": "environ_read",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "futex_wait_multiple_setup",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "vfs_read",
+        "group": "target",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "vfs_write",
+        "group": "target",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "cp_new_stat",
+        "group": "target",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      }
+    ]
+  },
+  "comparison_to_earlier_pre_capture_extraction_snapshot": {
+    "previous_run": "20261104T034023Z",
+    "transitions": [
+      {
+        "function": "arch_early_irq_init",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.3.2606'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
+      },
+      {
+        "function": "__sysvec_apic_timer_interrupt",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.34.2504'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "btf_prototype",
+        "after_diagnostic": "failed to find BTF for kernel function"
+      },
+      {
+        "function": "trace_raw_output_vector_free_moved",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.53.839'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function trace_raw_output_prep requires a complete memory contract"
+      },
+      {
+        "function": "intel_microcode_sanity_check",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.1.2215'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function vprintk_emit requires a complete memory contract"
+      },
+      {
+        "function": "taa_update_mitigation",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.123'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "field_authority",
+        "after_diagnostic": "pointer store: field authority missing for func#0 type=34639 off=0 size=4"
+      },
+      {
+        "function": "regs_bounds_sanity_check_branches",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.747'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "pointer_provenance",
+        "after_diagnostic": "R2 pointer arithmetic on mem_or_null prohibited, null-check it first"
+      },
+      {
+        "function": "amd_e400_c1e_apic_setup",
+        "group": "sample",
+        "before_tier": "pipeline_bug",
+        "before_barrier": "unresolved_symbol",
+        "before_diagnostic": "Unresolved original/native extern '.str.3.1281'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier": "native_sequence",
+        "after_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified"
       },
       {
         "function": "blk_rq_map_user",
         "group": "sample",
         "before_tier": "trusted",
         "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
         "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
-      },
-      {
-        "function": "environ_read",
-        "group": "sample",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
-      },
-      {
-        "function": "futex_wait_multiple_setup",
-        "group": "sample",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
-      },
-      {
-        "function": "vfs_read",
-        "group": "target",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
-      },
-      {
-        "function": "vfs_write",
-        "group": "target",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
-      },
-      {
-        "function": "cp_new_stat",
-        "group": "target",
-        "before_tier": "trusted",
-        "before_barrier": "native_sequence",
-        "after_tier": "pipeline_bug",
-        "after_barrier": "unresolved_symbol",
-        "before_diagnostic": "native sequence requires the privileged trusted kernel tier; x86 bytes are not verified",
-        "after_diagnostic": "Unresolved original/native extern '__ebpfos_captured_runtime_ptr_USER_PTR_MAX'; load_error=-3"
+        "after_tier": "trusted",
+        "after_barrier": "native_call_contract",
+        "after_diagnostic": "native function blk_rq_map_user_iov requires a complete memory contract"
       }
     ]
   },
   "cleanup": {
-    "allocated_bytes_reclaimed": 724586496,
-    "initial_cleanup_bytes": 66076672,
-    "initial_receipt": "/workspaces/vpointer-inputs/bounded-offsets/cleanup-20261104T0404.json",
-    "immutable_files_deduplicated": 519,
-    "immutable_input_allocated_bytes_reclaimed": 138604544,
-    "finished_scratch_bytes": 519905280,
+    "allocated_bytes_reclaimed": 1362604032,
+    "initial_cleanup_bytes": 250294272,
     "paths": [
       {
-        "path": "/var/tmp/vpointer-e9-current-frontend",
-        "allocated_bytes": 282624
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1.BTF_ids",
+        "allocated_bytes": 4096
       },
       {
-        "path": "/var/tmp/vpointer-e9-current-native/vmlinux.o",
-        "allocated_bytes": 190369792
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1.syms",
+        "allocated_bytes": 1818624
       },
       {
-        "path": "/var/tmp/vpointer-e9-current-native/packaged",
-        "allocated_bytes": 329232384
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux2",
+        "allocated_bytes": 14340096
       },
       {
-        "path": "/var/tmp/vpointer-e9-current-cache",
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux2.kallsyms.S",
+        "allocated_bytes": 9740288
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp-final-storage.btf",
+        "allocated_bytes": 2551808
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux2.kallsyms.o",
+        "allocated_bytes": 1855488
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1",
+        "allocated_bytes": 75706368
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1.kallsyms.o",
+        "allocated_bytes": 1859584
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux.nm-sort",
+        "allocated_bytes": 3158016
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1.btf.o",
+        "allocated_bytes": 2551808
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux2.syms",
+        "allocated_bytes": 1818624
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux0.kallsyms.S",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux0.kallsyms.o",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux0.syms",
+        "allocated_bytes": 0
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-after/.tmp_vmlinux1.kallsyms.S",
+        "allocated_bytes": 9732096
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1.BTF_ids",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1.syms",
+        "allocated_bytes": 1814528
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux2",
+        "allocated_bytes": 14340096
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux2.kallsyms.S",
+        "allocated_bytes": 9740288
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp-final-storage.btf",
+        "allocated_bytes": 2551808
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux2.kallsyms.o",
+        "allocated_bytes": 1855488
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1",
+        "allocated_bytes": 75710464
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1.kallsyms.o",
+        "allocated_bytes": 1855488
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux.nm-sort",
+        "allocated_bytes": 3158016
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1.btf.o",
+        "allocated_bytes": 2551808
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux2.syms",
+        "allocated_bytes": 1818624
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux0.kallsyms.S",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux0.kallsyms.o",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux0.syms",
+        "allocated_bytes": 0
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/.tmp_vmlinux1.kallsyms.S",
+        "allocated_bytes": 9732096
+      }
+    ],
+    "reason": "Superseded completed E-only and G+E packaging intermediates; final images and future replay inputs preserved",
+    "completed_intermediates_bytes": 168431616,
+    "completed_intermediates_paths": [
+      {
+        "path": "/var/tmp/vpointer-offset-after/vmlinux.unstripped",
+        "allocated_bytes": 84066304
+      },
+      {
+        "path": "/var/tmp/vpointer-offset-composed/vmlinux.unstripped",
+        "allocated_bytes": 84062208
+      },
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-frontend/frontend.o",
+        "allocated_bytes": 229376
+      },
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-frontend/frontend.d",
+        "allocated_bytes": 53248
+      },
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-capture-check",
         "allocated_bytes": 20480
       }
     ],
-    "completion_receipts": [
-      "replay.done",
-      "kernel.done",
-      "build.done"
+    "immutable_source_files_deduplicated": 542,
+    "immutable_source_bytes_reclaimed": 231362560,
+    "superseded_native_IR_compression": {
+      "original": "/workspaces/vpointer-inputs/composed-20261104T0500Z/source-native.bc",
+      "compressed": "/workspaces/vpointer-inputs/composed-20261104T0500Z/source-native.bc.gz",
+      "allocated_bytes_reclaimed": 63610880
+    },
+    "completed_current_native_link_bytes": 532901888,
+    "completed_current_native_link_paths": [
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-native/vmlinux.o",
+        "allocated_bytes": 192421888
+      },
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-native/packaged",
+        "allocated_bytes": 340480000
+      }
     ],
-    "preserved": [
-      "native-cache.tar.gz",
-      "source-native.bc",
-      "kernel/native.vmlinux",
-      "kernel/native.bzImage",
-      "raw KVM receipts",
-      "all original source/load input paths"
+    "final_source_copy_bytes_reclaimed": 115621888,
+    "final_source_copy_files_deduplicated": 271,
+    "finished_private_cache_bytes": 380928,
+    "finished_private_cache_paths": [
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-cache",
+        "allocated_bytes": 376832
+      },
+      {
+        "path": "/var/tmp/vpointer-e9-20261104T060612Z-frontend",
+        "allocated_bytes": 4096
+      }
+    ]
+  },
+  "native_preparation": {
+    "reason": "Native reconstruction omitted production Full-LTO boot-capture pass; resume completed compile markers with corrected linker recipe",
+    "parent": 1321627,
+    "children": [
+      1334453,
+      1334472
     ],
-    "reason": "Finished output-only linker, frontend and verdict-cache scratch; no queued input or peer scratch removed"
+    "completed_objects": 68,
+    "source_capture": "Production NativeSource callback writes final full-LTO IR from the actual machine link",
+    "source_capture_environment": {
+      "EBPFOS_NATIVE_SOURCE_IR": "/workspaces/vpointer-inputs/composed-20261104T060612Z/source-native.bc"
+    },
+    "second_resume": {
+      "parent": 1335240,
+      "children": [
+        1341160,
+        1341207
+      ]
+    }
   },
-  "replay_execution": {
-    "returncode": 0,
-    "finished_utc": "2026-11-04T05:57:44.234339+00:00"
+  "native_capture_link_check": {
+    "status": "passed",
+    "commands": [
+      [
+        "llvm-as-18",
+        "/var/tmp/vpointer-e9-20261104T060612Z-capture-check/source.ll",
+        "-o",
+        "/var/tmp/vpointer-e9-20261104T060612Z-capture-check/source.bc"
+      ],
+      [
+        "ld.lld-18",
+        "-r",
+        "--load-pass-plugin=/workspaces/vpointer-inputs/composed-20261104T060612Z/compiler/native-linkage-names.so",
+        "/var/tmp/vpointer-e9-20261104T060612Z-capture-check/source.bc",
+        "-o",
+        "/var/tmp/vpointer-e9-20261104T060612Z-capture-check/native.o"
+      ]
+    ],
+    "native_source_environment": "/var/tmp/vpointer-e9-20261104T060612Z-capture-check/captured.bc",
+    "capture_symbol_present": true,
+    "fixture": "existing plan/test_runtime_capture.py INITIALIZER+READER",
+    "scratch": "/var/tmp/vpointer-e9-20261104T060612Z-capture-check"
   },
-  "frontend_build_commands": "/workspaces/vpointer-inputs/composed-20261104T0500Z/frontend-commands.json",
-  "kernel_build_commands": "/workspaces/vpointer-inputs/composed-20261104T0500Z/kernel-commands.json",
-  "producer_script": "/workspaces/vpointer-inputs/composed-20261104T0500Z/replay.py",
-  "collector_script": "/workspaces/vpointer-inputs/composed-20261104T0500Z/collect.py",
-  "kernel_build_reused": false,
-  "incremental_native_build": true,
+  "native_capture_sanity": {
+    "retained_native_capture_count": 7,
+    "reconstructed_native_capture_count": 7,
+    "retained_names_missing": [],
+    "new_names": [],
+    "reconstructed_names": [
+      "__ebpfos_captured_runtime_ptr_USER_PTR_MAX",
+      "__ebpfos_captured_runtime_ptr___bfilp_cache",
+      "__ebpfos_captured_runtime_ptr___dentry_cache",
+      "__ebpfos_captured_runtime_ptr___filp_cache",
+      "__ebpfos_captured_runtime_ptr___names_cache",
+      "__ebpfos_captured_runtime_ptr_dentry_hashtable",
+      "__ebpfos_captured_runtime_shift_d_hash_shift"
+    ]
+  },
   "native_cache": {
-    "archive": "/workspaces/vpointer-inputs/composed-20261104T0500Z/native-cache.tar.gz",
-    "allocated_bytes": 50688000,
+    "archive": "/workspaces/vpointer-inputs/composed-20261104T060612Z/native-cache.tar.gz",
+    "allocated_bytes": 87064576,
     "base_archive": "/workspaces/vpointer-inputs/bounded-offsets/kernel-base-b9f8b0f3.tar.gz",
     "restore_base": "/var/tmp/vpointer-offset-kernel",
-    "restore_updated": "/var/tmp/vpointer-e9-current-native",
-    "contents": "291 changed committed native objects and their thin-archive order; all other members come from the retained b9f Native49 base",
+    "restore_updated": "/var/tmp/vpointer-e9-20261104T060612Z-native",
+    "contents": "935 current committed native dependency objects and thin-archive order; 81 unchanged members use retained Native49 base",
+    "native_preparation": "Production whole_kernel/native_linkage_names.cpp full-LTO plugin and final NativeSource IR callback",
     "replaces_rebuildable_node_cache": true
-  }
+  },
+  "native_preparation_plugin_source": "tools/componentizer/whole_kernel/native_linkage_names.cpp",
+  "native_preparation_plugin_build_command": [
+    "clang++-18",
+    "-I/usr/lib/llvm-18/include",
+    "-std=c++17",
+    "-fno-exceptions",
+    "-funwind-tables",
+    "-D_GNU_SOURCE",
+    "-D__STDC_CONSTANT_MACROS",
+    "-D__STDC_FORMAT_MACROS",
+    "-D__STDC_LIMIT_MACROS",
+    "-L/usr/lib/llvm-18/lib",
+    "-lLLVM-18",
+    "-O2",
+    "-std=c++17",
+    "-fexceptions",
+    "-shared",
+    "-fPIC",
+    "/workspaces/vpointer-inputs/composed-20261104T060612Z/compiler-inputs/tools/componentizer/whole_kernel/native_linkage_names.cpp",
+    "-o",
+    "/workspaces/vpointer-inputs/composed-20261104T060612Z/compiler/native-linkage-names.so"
+  ],
+  "frontend_build_commands": "/workspaces/vpointer-inputs/composed-20261104T060612Z/frontend-commands.json",
+  "kernel_build_commands": "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel-commands.json",
+  "producer_script": "/workspaces/vpointer-inputs/composed-20261104T060612Z/replay.py",
+  "collector_script": "/workspaces/vpointer-inputs/composed-20261104T060612Z/collect.py",
+  "kernel_build_reused": false,
+  "incremental_native_build": true,
+  "replay_execution": {
+    "returncode": 0,
+    "finished_utc": "2026-11-04T07:50:48.877424+00:00"
+  },
+  "previous_run_qualification": "Previous nine runtime-capture binding failures came from this lane native reconstruction omitting the existing production native preparation pass, not demonstrated current-main regressions; old observations are retained, not treated as a matched ablation."
 }
