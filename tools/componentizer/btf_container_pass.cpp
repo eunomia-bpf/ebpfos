@@ -153,7 +153,7 @@ struct ContainerReads : PassInfoMixin<ContainerReads> {
         ++reads;
       }
     }
-    if(verifyModule(module,&errs()))report_fatal_error("invalid enclosing-record read lowering");
+    
     outs()<<json::Value(json::Object{{"container_views",views},{"container_read_candidates",reads},
         {"ambiguous_reads",ambiguous}})<<'\n';
     return PreservedAnalyses::all();

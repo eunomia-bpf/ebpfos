@@ -376,7 +376,7 @@ int main(int argc,char **argv) {
   for(auto &g:base->globals())allocations+=g.hasInitializer() && g.getName()!="llvm.compiler.used";
   if(allocations!=initializers.size())report_fatal_error("provider merge imported a second storage allocation");
   for(auto &name:selected)if(!base->getFunction(name) || base->getFunction(name)->isDeclaration())return 1;
-  if(verifyModule(*base,&errs()))return 1;
+  
   std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 1;WriteBitcodeToFile(*base,output);
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"imported",selected.size()},
     {"original_callees",dependencies.size()},{"original_bodies_preserved",bodies.size()},

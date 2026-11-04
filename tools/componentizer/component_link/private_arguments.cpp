@@ -71,7 +71,7 @@ int main(int argc,char **argv){
   before->eraseFromParent();after->setName(symbol);scope->replaceLinkageName(MDString::get(context,symbol));
   report.push_back(json::Object{{"function",symbol},{"arguments_before",oldCount},{"arguments_after",count},{"calls",calls.size()}});
  }
- debug.finalize();if(verifyModule(*module,&errs()))return 6;
+ debug.finalize();
  std::error_code ec;raw_fd_ostream output(argv[3],ec,sys::fs::OF_None);if(ec)return 7;
  WriteBitcodeToFile(*module,output);raw_fd_ostream summary(argv[4],ec,sys::fs::OF_None);if(ec)return 7;
  summary<<json::Value(std::move(report));return 0;

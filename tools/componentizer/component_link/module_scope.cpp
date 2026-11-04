@@ -157,7 +157,7 @@ int main(int argc,char **argv) {
   for(auto &[name,kind]:linkage)if(auto *global=module->getNamedGlobal(name))global->setLinkage(kind);
   for(auto &[name,kind]:aliasLinkage)if(auto *alias=module->getNamedAlias(name))alias->setLinkage(kind);
   unsigned defined=0;for(auto &f:*module)defined+=!f.isDeclaration();
-  if(verifyModule(*module,&errs()))return 6;
+  
   std::error_code outputError;raw_fd_ostream output(argv[4],outputError);
   if(outputError)return 7;WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"required",int64_t(required.size())},

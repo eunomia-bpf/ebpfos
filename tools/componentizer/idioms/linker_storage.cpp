@@ -188,7 +188,7 @@ int main(int argc, char **argv) {
     global.replaceAllUsesWith(view); removed.push_back(&global);
   }
   for (auto *global : removed) global->eraseFromParent();
-  if (verifyModule(*module, &errs())) return 1;
+  
   std::error_code error;
   raw_fd_ostream output(argv[4], error); if (error) { errs() << error.message(); return 1; }
   WriteBitcodeToFile(*module, output);

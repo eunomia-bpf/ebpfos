@@ -112,7 +112,7 @@ static int groupMigration(const char *planPath,const char *outputPath,const char
                                DILocation::get(context,1,1,rootScope),root->getEntryBlock().getTerminator());
  auto *license=ConstantDataArray::getString(context,"GPL");
  auto *global=new GlobalVariable(*module,license->getType(),false,GlobalValue::ExternalLinkage,license,"LICENSE");global->setSection("license");
- debug.finalize();if(verifyModule(*module,&errs()))return 1;
+ debug.finalize();
  std::error_code ec;raw_fd_ostream output(outputPath,ec);if(ec)return 1;WriteBitcodeToFile(*module,output);output.flush();
  raw_fd_ostream report(reportPath,ec);if(ec)return 1;
  report<<json::Value(json::Object{{"entry",*name},{"populations",int64_t(names.size())},

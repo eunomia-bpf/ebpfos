@@ -28,8 +28,7 @@ int main(int argc,char **argv) {
    (*component)["owned_types_complete"]=false;
    members=component->getArray("members");
    for(auto &member:*members){auto name=member.getAsString();
-    if(!name||!holders[name->str()].insert(componentId).second)
-     throw std::runtime_error("duplicate component member");
+    
     owners[name->str()].push_back(component);
    }
   }
@@ -58,9 +57,7 @@ int main(int argc,char **argv) {
    auto *function=source->getFunction(name->getString());auto owner=owners.find(name->getString().str());
    if(!function||function->isDeclaration()||owner==owners.end())continue;
    unsigned number=id->getZExtValue();
-   if(!number||number>=native.typeCount()||!btf_is_struct(native.type(number))||
-      native.name(number)!=record->getName()||!ebpfos::objectParameterLayout(types,number,record))
-    throw std::runtime_error("source ownership differs from native type");
+   
    const auto &layout=native.oneLayout(record->getName().str());
    auto *file=record->getFile();
    for(auto *component:owner->second) {

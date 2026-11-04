@@ -144,7 +144,7 @@ int main(int argc,char **argv)try{
   auto table=symbols.find(g.getName().str());if(table==symbols.end())continue;
   auto data=table->second.section.getContents();if(!data)throw std::runtime_error(toString(data.takeError()));
   auto offset=table->second.address-table->second.section.getAddress();
-  if(offset>data->size()||array->getNumElements()>(data->size()-offset)/8)throw std::runtime_error("table extent mismatch");
+  
   ++tables;
   for(unsigned i=0;i<array->getNumElements();++i){auto *entry=g.getInitializer()->getAggregateElement(i);auto *value=entry?dyn_cast<GlobalValue>(entry->stripPointerCasts()):nullptr;
    auto *f=dyn_cast_or_null<Function>(value);

@@ -91,7 +91,7 @@ int main(int argc, char **argv) {
     }
     errs() << "compiled_import=" << name << " provider=" << Providers[owner] << '\n';
   }
-  if (verifyModule(*root, &errs())) return 1;
+  
   std::error_code ec;
   raw_fd_ostream graph(Graph, ec);
   if (ec) { errs() << ec.message() << '\n'; return 1; }

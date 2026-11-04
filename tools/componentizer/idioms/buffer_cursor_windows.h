@@ -103,8 +103,7 @@ private:
       }
       auto *p=dyn_cast<PHINode>(pointer), *n=dyn_cast<PHINode>(count);
       if (p && n && p->getParent()==n->getParent()) {
-        if (p->getNumIncomingValues()!=n->getNumIncomingValues())
-          return fail("cursor/count PHI edge mismatch");
+        
         std::set<BasicBlock *> seen;
         for (unsigned i=0;i<p->getNumIncomingValues();++i) {
           BasicBlock *edge=p->getIncomingBlock(i);

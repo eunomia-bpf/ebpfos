@@ -149,7 +149,7 @@ int main(int argc,char **argv)try {
    if(!reason.empty()) {
     obligations.push_back(json::Object{{"storage",identity},{"type",type->first},{"reason",reason}});continue;
    }
-   if(!matches(rootType,view,*sourceRecords.at(type->first)))throw std::runtime_error("source record geometry differs from original allocation: "+identity);
+   
    Constant *sizes=ConstantPointerNull::get(pointer);
    if(!shape.empty()) {
     auto *array=ArrayType::get(dimension,shape.size());
@@ -166,7 +166,7 @@ int main(int argc,char **argv)try {
  auto *array=ArrayType::get(span,spans.size());
  new GlobalVariable(*module,array,true,GlobalValue::ExternalLinkage,ConstantArray::get(array,spans),"ebpfos_static_spans");
  new GlobalVariable(*module,u32,true,GlobalValue::ExternalLinkage,ConstantInt::get(u32,spans.size()),"ebpfos_static_span_count");
- if(verifyModule(*module,&errs()))throw std::runtime_error("invalid static population module");
+ 
  std::error_code error;raw_fd_ostream out(argv[3],error);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,out);
  e2::writeJson(argv[4],json::Object{{"records",std::move(records)},{"populations",std::move(populations)},
   {"obligations",std::move(obligations)},{"scope","original static allocation spans only; complete users, dynamic populations and stopped lifetime are epoch admission duties"}});

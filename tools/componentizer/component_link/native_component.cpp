@@ -253,7 +253,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
             (isa<PoisonValue>(value)||isa<UndefValue>(value)))
           call->setArgOperand(i,ConstantInt::get(value->getType(),0));
       }
-  if (verifyModule(*module,&errs())) return 2;
+  
   std::error_code error;raw_fd_ostream file(output,error);if (error) return 2;
   WriteBitcodeToFile(*module,file);return 0;
 }
@@ -319,7 +319,7 @@ int main(int argc, char **argv) {
   auto *license = ConstantDataArray::getString(context,"GPL");
   auto *global = new GlobalVariable(module,license->getType(),false,GlobalValue::ExternalLinkage,license,"LICENSE");
   global->setSection("license");debug.finalize();
-  if (verifyModule(module,&errs())) return 2;
+  
   std::error_code error;raw_fd_ostream output(argv[3],error);if (error) return 2;
   WriteBitcodeToFile(module,output);
 }

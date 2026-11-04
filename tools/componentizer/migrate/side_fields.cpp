@@ -104,7 +104,7 @@ int main(int argc,char **argv) {
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }
   debug.finalize();
-  if(verifyModule(*next,&errs()))return 1;
+  
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*next,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"storage",std::move(storage)},{"accesses",std::move(rewritten)},

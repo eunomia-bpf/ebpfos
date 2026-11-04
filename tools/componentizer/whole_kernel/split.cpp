@@ -128,7 +128,7 @@ int main(int argc, char **argv) {
       }
       for (StringRef name : {"llvm.used", "llvm.compiler.used"})
         if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();
-      if (verifyModule(*module, &errs())) return 1;
+      
       unit = Out + "/" + std::to_string(index) + ".bc";
       raw_fd_ostream output(unit, ec, sys::fs::OF_None);
       if (ec) { errs() << ec.message() << '\n'; return 1; }

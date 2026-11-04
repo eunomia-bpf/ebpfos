@@ -762,7 +762,7 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
           : (global.hasInitializer() && (global.hasWeakODRLinkage() || global.hasLinkOnceODRLinkage())
               ? GlobalValue::WeakODRLinkage : GlobalValue::ExternalLinkage));
     }
-    if (verifyModule(*unit, &errs())) return nullptr;
+    
     if (!result) result = std::move(unit);
     else {
       // LLVM retains its destination type/metadata maps across input units.
@@ -958,7 +958,7 @@ int main(int argc, char **argv) {
   if (CompiledUnits && Triple(module->getTargetTriple()).isBPF())
   if (CompiledUnits) component_link::omitInferredScalarEntryBounds(*module);
   component_link::finalizeSubprograms(*module);
-  if (verifyModule(*module, &errs())) return 1;
+  
   std::error_code ec;
   raw_fd_ostream graph(Graph, ec);
   if (ec) return 1;

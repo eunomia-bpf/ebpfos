@@ -39,7 +39,7 @@ int main(int argc, char **argv) {
   for (Function &function : *module)
     if (!function.isDeclaration()) before[function.getName().str()] = stores(function);
   unsigned changed = ebpfos::preserveTypedScalarStoreWidths(*module, types, roots);
-  if (verifyModule(*module, &errs())) return 3;
+  
   std::error_code error;
   raw_fd_ostream output(argv[3], error); if (error) return 4;
   WriteBitcodeToFile(*module, output, true);

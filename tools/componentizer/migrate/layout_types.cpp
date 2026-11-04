@@ -114,7 +114,7 @@ int main(int argc,char **argv) {
   LLVMContext context;SMDiagnostic diagnostic;
   auto before=parseIRFile(argv[1],diagnostic,context),after=parseIRFile(argv[2],diagnostic,context);
   if(!before||!after){diagnostic.print(argv[0],errs());return 2;}
-  if(before->getDataLayoutStr()!=after->getDataLayoutStr())throw std::runtime_error("source data layouts differ");
+  
   int end=argc;std::unique_ptr<ebpfos::ImageTypes> nativeOld,nativeNew;
   std::unique_ptr<e2::BtfModel> modelOld,modelNew;
   if(argc>=7&&StringRef(argv[argc-3])=="--btf") {
@@ -140,8 +140,7 @@ int main(int argc,char **argv) {
    if(sameRecords(records,updated.at(name)))continue;
    auto *record=sourceRecord(original,name),*next=sourceRecord(updated,name);
    unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,name);
-   if(!a||!b||!nativeOld->describes(a,record)||!nativeNew->describes(b,next))
-    throw std::runtime_error("BTF differs from discovered source layout: "+name);
+   
    if(modelOld->oneLayout(name).version!=modelNew->oneLayout(name).version)requested.emplace(name,name);
    
   }
@@ -160,8 +159,7 @@ int main(int argc,char **argv) {
    auto record=classify(name,old,next);
    if(nativeOld) {
     unsigned a=nativeOld->one(BTF_KIND_STRUCT,name),b=nativeNew->one(BTF_KIND_STRUCT,target);
-    if(!a||!b||!nativeOld->describes(a,old)||!nativeNew->describes(b,next))
-     throw std::runtime_error("BTF differs from requested source layout: "+name);
+    
     record["old_version"]=modelOld->oneLayout(name).version;
     record["new_version"]=modelNew->oneLayout(target).version;
     

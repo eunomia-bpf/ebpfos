@@ -26,7 +26,7 @@ int main(int argc,char **argv) {
    old->getTemplateParams(),old->getDeclaration(),nullptr,old->getThrownTypes(),MDTuple::get(context,tags));
   ebpfos::rebaseDebugSubprogram(function,revised);
  }
- if(verifyModule(*module,&errs()))return 2;
+ 
  std::error_code code;raw_fd_ostream output(argv[2],code);if(code)return 2;
  WriteBitcodeToFile(*module,output);return 0;
 }

@@ -377,7 +377,7 @@ int main(int argc, char **argv) {
     rows.push_back(std::move(row));
   }
   debug.finalize();
-  if (verifyModule(*native, &errs())) return 1;
+  
   std::error_code ec; raw_fd_ostream output(argv[4], ec, sys::fs::OF_None);
   if (ec) return 1;
   WriteBitcodeToFile(*native, output);

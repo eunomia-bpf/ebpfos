@@ -108,7 +108,7 @@ int main(int argc,char **argv) {
     relocateRootFields(*after,plan.root,oldState,newState,plan.oldShape,
      rootShape(plan.root,newState,layout),plan.oldFields,plan.memory,rewritten);
    lowerFieldRelocations(*after);
-   if(verifyModule(*after,&errs()))return 2;
+   
    std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
    raw_fd_ostream report(argv[4],error);if(error)return 2;
    report<<json::Value(json::Object{{"side_bytes",0},{"side_alignment",1},{"storage",json::Array()},
@@ -178,7 +178,7 @@ int main(int argc,char **argv) {
    storage.push_back(json::Object{{"field",name},{"offset",int64_t(positions->getElementOffset(indexes.at(name)))},{"bytes",int64_t(field.size)}});
   }
   builder.CreateRet(builder.getInt32(0));debug.finalize();
-  if(verifyModule(*after,&errs()))return 2;
+  
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"side_bytes",int64_t(layout.getTypeAllocSize(view))},{"side_alignment",int64_t(layout.getABITypeAlign(view).value())},

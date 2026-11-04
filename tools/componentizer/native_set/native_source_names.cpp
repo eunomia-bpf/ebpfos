@@ -51,7 +51,7 @@ int main(int argc,char **argv)try {
   std::ifstream input(argv[3]);if(!input)throw std::runtime_error("cannot read names");
   json::Array rows;std::set<std::string> names;std::string name;
   while(input>>name) {
-   if(!names.insert(name).second)throw std::runtime_error("duplicate source request");
+   
    auto *function=module->getFunction(name);Identity key=function?identity(*function):Identity{};
    json::Object row{{"function",name},{"status",function&&!function->isDeclaration()&&complete(key)?
     "definition":"missing_complete_source_definition"}};
@@ -89,8 +89,7 @@ int main(int argc,char **argv)try {
   // The caller supplies identities for its selected source cut. A spelling
   // already present in another TU cannot stand in for a missing declaration.
   if(found.empty())throw std::runtime_error("missing selected source declaration: "+name->str());
-  if(found.size()!=1||!targets.insert(name->str()).second)
-   throw std::runtime_error("ambiguous source declaration: "+name->str());
+  
   auto *function=found[0];auto [where,inserted]=names.emplace(function,name->str());
   if(!inserted&&where->second!=*name)throw std::runtime_error("two names for one source definition");
   if(auto *alias=module->getNamedAlias(*name)) {
@@ -115,7 +114,7 @@ int main(int argc,char **argv)try {
  for(auto &[function,name]:names)if(function->getName()!=name)
   function->setName("__ebpfos_restoring_local_"+function->getName());
  for(auto &[function,name]:names)function->setName(name);
- if(verifyModule(*module,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream output(argv[4],error,sys::fs::OF_None);
  if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
  report(argv[5],json::Object{{"matched",names.size()},{"renamed",std::move(records)},

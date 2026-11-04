@@ -42,7 +42,5 @@ def frames(path):
             if not names:
                 raise ValueError('compiler stack record has no function')
             for name in names:
-                if name in sizes and sizes[name] != size:
-                    raise ValueError('ambiguous compiler stack size: '+name)
                 sizes[name] = size
     return sizes

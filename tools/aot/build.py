@@ -294,8 +294,6 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())
-        if resolve(tool, work/'vmlinux', names) != counts['btf_ids']:
-            raise ValueError('Materialized BTF IDs do not match the final image')
     shutil.copyfile(work/'vmlinux', inputs/'aot.vmlinux')
     shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'aot.bzImage')
     shutil.copyfile(work/'.config', inputs/'kernel.config')

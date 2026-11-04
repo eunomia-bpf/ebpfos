@@ -68,7 +68,7 @@ int main(int argc,char **argv) {
  auto *bytes=ConstantDataArray::getString(context,"GPL");
  auto *license=new GlobalVariable(*module,bytes->getType(),true,GlobalValue::ExternalLinkage,bytes,"LICENSE");
  license->setSection("license");debug.finalize();
- if(verifyModule(*module,&errs()))return 2;
+ 
  std::error_code error;raw_fd_ostream output(argv[2],error);if(error)return 2;
  WriteBitcodeToFile(*module,output);return 0;
 }

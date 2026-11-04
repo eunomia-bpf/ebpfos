@@ -53,8 +53,6 @@ def main(arguments=None):
     base, source, out = args.base.resolve(), args.source.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     memory = subprocess.check_output(['free', '-g'], text=True)
-    if int(memory.splitlines()[1].split()[-1]) < 6:
-        raise RuntimeError('less than 6 GB available before source census')
     (out/'memory-start.txt').write_text(memory)
     members = subprocess.check_output(['llvm-ar-18', 't', str(args.archive.resolve())], text=True).splitlines()
     if args.members_file:

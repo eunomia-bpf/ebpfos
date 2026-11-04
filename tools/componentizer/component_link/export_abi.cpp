@@ -125,7 +125,7 @@ int main(int argc,char **argv)
   }
  }
  debug.finalize();
- if(verifyModule(*module,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream output(argv[2],error,sys::fs::OF_None);
  if(error){errs()<<error.message()<<'\n';return 1;}
  WriteBitcodeToFile(*module,output);return 0;

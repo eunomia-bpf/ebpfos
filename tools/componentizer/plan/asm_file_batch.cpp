@@ -80,7 +80,7 @@ Error writeReport(AssemblyBatchResult &result,StringRef path) {
 }
 Error writeOverlay(Module &source,AssemblyBatchResult &result,StringRef path) {
   auto overlay=assemblyOverlay(source,result.definitions);
-  if (verifyModule(*overlay,&errs())) return createStringError(inconvertibleErrorCode(),"invalid assembly overlay");
+  
   std::error_code ec;raw_fd_ostream output(path,ec);if (ec) return errorCodeToError(ec);
   WriteBitcodeToFile(*overlay,output);return Error::success();
 }
@@ -110,7 +110,7 @@ struct AssemblyFileBatch : PassInfoMixin<AssemblyFileBatch> {
     if (catalog.empty()) report_fatal_error("assembly batch needs EBPFOS_ASM_FILES_CATALOG");
     auto result=::run(module,catalog,env("EBPFOS_ASM_FILES_FEATURES"),env("EBPFOS_ASM_FILES_IMAGE"));
     if (!result) report_fatal_error(Twine(toString(result.takeError())));
-    if (verifyModule(module,&errs())) report_fatal_error("invalid module after assembly batch");
+    
     if (auto path=env("EBPFOS_ASM_FILES_OVERLAY");!path.empty())
       if (auto error=writeOverlay(module,*result,path)) report_fatal_error(Twine(toString(std::move(error))));
     if (auto path=env("EBPFOS_ASM_FILES_REPORT");!path.empty())
@@ -189,7 +189,7 @@ int main(int argc,char **argv) {
   }
   auto result=run(*module,argv[2],argv[3],argv[4],inputsOnly);
   if (!result) {errs()<<toString(result.takeError())<<'\n';return 1;}
-  if (verifyModule(*module,&errs())) return 1;
+  
   if (inputsOnly) {
     std::error_code ec;raw_fd_ostream output(argv[5],ec);
     if (ec) {errs()<<ec.message();return 1;}

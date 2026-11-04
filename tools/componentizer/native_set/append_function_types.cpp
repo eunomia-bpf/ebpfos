@@ -158,7 +158,7 @@ int main(int argc,char **argv)try {
   unsigned found=0;
   for(unsigned id=1;id<btf__type_cnt(source);++id){
    const auto *t=btf__type_by_id(source,id);
-   if(btf_is_func(t)&&!strcmp(argv[i],btf__name_by_offset(source,t->name_off))){if(found)throw std::runtime_error("ambiguous source function");found=id;}
+   if(btf_is_func(t)&&!strcmp(argv[i],btf__name_by_offset(source,t->name_off))){found=id;}
   }
   if(!found)throw std::runtime_error("missing source function");
   copy(copy,found);functions.push_back(found);

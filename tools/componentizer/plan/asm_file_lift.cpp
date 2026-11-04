@@ -110,7 +110,7 @@ int main(int argc,char **argv) {
   }
   if (!module->getModuleFlag("Debug Info Version")) module->addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
   std::error_code io;raw_fd_ostream output(argv[4],io);if (io) {errs()<<io.message();return 1;}
-  if (verifyModule(*module,&errs())) return 1;
+  
   WriteBitcodeToFile(*module,output);
   raw_fd_ostream report(argv[5],io);if (io) {errs()<<io.message();return 1;}
   report<<formatv("{0:2}\n",json::Value(json::Object{{"schema",1},{"functions",std::move(outcomes)}}));

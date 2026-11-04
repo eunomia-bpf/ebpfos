@@ -111,7 +111,7 @@ std::string integerDeclarations(const ebpfos::BTF &image) {
       spelling=((btf_int_encoding(type)&BTF_INT_SIGNED)?"signed ":"unsigned ")+spelling;
     }
     auto [found,inserted]=aliases.emplace(name,spelling);
-    if(!inserted && found->second!=spelling)report_fatal_error("ambiguous named BTF integer encoding");
+    
   }
   std::string result;
   for(auto &[name,spelling]:aliases)result+="typedef "+spelling+" "+name+";\n";

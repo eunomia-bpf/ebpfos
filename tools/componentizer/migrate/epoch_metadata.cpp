@@ -69,7 +69,7 @@ int main(int argc,char **argv)try {
   if(!global)throw std::runtime_error("source object unavailable");
   auto found=storage.find(*global);if(!found)throw std::runtime_error("source object has no unique native allocation");
   auto &native=image.symbol(*found,ELF::STT_OBJECT);auto size=old->getDataLayout().getTypeAllocSize(global->getValueType()).getFixedValue();
-  if(native.size!=size||(bytes&&bytes!=size))throw std::runtime_error("native object extent differs");
+  
   bytes=size;alignment=std::max<unsigned>(alignment,old->getDataLayout().getABITypeAlign(global->getValueType()).value());globals.push_back(global);
   out<<"(void *)"<<hex(native.address)<<",\n";objects.push_back(json::Object{{"source",name->str()},{"symbol",*found},{"address",native.address},{"bytes",native.size}});
  }

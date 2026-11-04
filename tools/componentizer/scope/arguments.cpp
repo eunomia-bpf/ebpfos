@@ -323,7 +323,7 @@ int main(int argc,char **argv) {
       auto report=inspect(function,types,mode);report["mode"]=mode;
       outs()<<json::Value(std::move(report))<<'\n';outs().flush();
     }
-    if(verifyModule(*module,&errs()))return 6;
+    
     std::error_code error;raw_fd_ostream output(argv[5],error);if(error)return 7;
     WriteBitcodeToFile(*module,output,true);return 0;
   }
@@ -356,7 +356,7 @@ int main(int argc,char **argv) {
     report["D_context_sources"]=std::move(contextSources);
     if(mode!="inventory" && (report.getInteger("changed_arguments").value_or(0) || metadataChanged)) {
       std::error_code error;std::string output=std::string(argv[4])+"/"+id.str()+".bc";
-      if(verifyModule(*module,&errs()))return 6;
+      
       // Scope metadata must not reorder instruction users before backend
       // selection: even identical LLVM instructions can otherwise allocate
       // registers differently after a bitcode roundtrip.

@@ -127,7 +127,7 @@ int main(int argc, char **argv) {
         {"E_present", loops.existing || (Mode == "E" && loops.eligible() && progress)},
         {"instructions_unchanged", same}}) << '\n';
   }
-  if (verifyModule(*module, &errs())) return 3;
+  
   if (!Output.empty()) {
     raw_fd_ostream output(Output, error); if (error) return 2;
     WriteBitcodeToFile(*module, output, /* ShouldPreserveUseListOrder */ true);

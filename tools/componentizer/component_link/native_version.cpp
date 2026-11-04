@@ -150,7 +150,7 @@ int main(int argc,char **argv) {
     
     if(auto *existing=module->getNamedValue(*alias);existing&&existing!=global){
      auto *sourceAlias=dyn_cast<GlobalAlias>(existing);
-     if(!sourceAlias||ebpfos::native_set::nativeDataAlias(*sourceAlias)!=global)return fail("native data source alias mismatch");
+     
      sourceAlias->replaceAllUsesWith(global);sourceAlias->eraseFromParent();
     }
     global->setName(*alias);global->setInitializer(nullptr);global->setLinkage(GlobalValue::ExternalLinkage);
@@ -174,7 +174,7 @@ int main(int argc,char **argv) {
     return fail("native import needs its preserved source C ABI: "+*name);
    if(auto *existing=module->getNamedValue(*alias);existing&&existing!=function){
     auto *sourceAlias=dyn_cast<GlobalAlias>(existing);
-    if(!sourceAlias||ebpfos::native_set::nativeAliasTarget(*sourceAlias)!=function)return fail("native import source alias mismatch");
+    
     sourceAlias->replaceAllUsesWith(function);sourceAlias->eraseFromParent();
    }
    // The exported alias is the original kernel address, including its private

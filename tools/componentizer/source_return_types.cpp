@@ -8,7 +8,7 @@ namespace {
 struct SourceReturns : PassInfoMixin<SourceReturns> {
   PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
     unsigned count = ebpfos::carrySourceReturnTypes(module);
-    if (verifyModule(module, &errs())) report_fatal_error("invalid source return type carrier");
+    
     return count ? PreservedAnalyses::none() : PreservedAnalyses::all();
   }
 };

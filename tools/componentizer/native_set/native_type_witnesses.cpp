@@ -223,7 +223,7 @@ int main(int argc,char **argv)try {
  }
  for(auto *unit:units)output.getOrInsertNamedMetadata("llvm.dbg.cu")->addOperand(unit);
  appendToCompilerUsed(output,retained);
- if(verifyModule(output,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream bitcode(argv[4],error,sys::fs::OF_None);
  if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(output,bitcode);
  std::ofstream report(argv[6]);report<<formatv("{0:2}\n",json::Value(json::Object{

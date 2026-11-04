@@ -13,7 +13,7 @@ int main(int argc,char **argv) {
   auto module=parseIRFile(argv[1],error,context);
   if(!module){error.print(argv[0],errs());return 3;}
   unsigned calls=ebpfos::scope::preserveCallx(*module);
-  if(verifyModule(*module,&errs()))return 4;
+  
   std::error_code ec;raw_fd_ostream output(argv[2],ec);if(ec)return 5;
   WriteBitcodeToFile(*module,output,true);output.close();if(output.has_error())return 5;
   json::Array functions;

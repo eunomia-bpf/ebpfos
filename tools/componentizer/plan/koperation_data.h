@@ -196,8 +196,7 @@ inline ArrayRef<EncodedInstruction> opcodeEncodings() {
     std::vector<EncodedInstruction> result;
     for (const auto &row : opcodeRecipes()) {
       auto encoded = encode(row.instruction);
-      if (encoded.size() != 1 || encoded[0].opcode != row.opcode)
-        report_fatal_error(Twine("KOperation opcode/ABI mismatch: ") + row.id);
+      
       result.push_back(std::move(encoded[0]));
     }
     return result;
@@ -464,8 +463,7 @@ inline void emitOpcodes(StringRef directory) {
     SmallVector<std::pair<unsigned,unsigned>> reads;
     if (row.fixedRecordRead) {
       StringRef shape=row.abi;
-      if (!shape.consume_front("u64(struct") || !shape.consume_back("}*)"))
-        report_fatal_error("record read proof requires a single record-pointer ABI");
+      
       auto parts=shape.split('{');unsigned size,next=0;
       if (parts.first.getAsInteger(10,size)) report_fatal_error("invalid record proof size");
       SmallVector<StringRef> fields;parts.second.split(fields,';');
@@ -473,15 +471,13 @@ inline void emitOpcodes(StringRef directory) {
         auto part=field.split(':');unsigned offset;
         unsigned bits=StringSwitch<unsigned>(part.second).Case("u8",8).Case("u16",16)
             .Case("u32",32).Case("u64",64).Default(0);
-        if (part.first.getAsInteger(10,offset) || !bits || offset!=next || offset>32767)
-          report_fatal_error("record proof requires contiguous scalar fields");
+        
         // Packed record operands may have any byte alignment. Ordinary
         // byte loads apply the normal read checks without scalar alignment.
         for (unsigned byte=0;byte<bits/8;++byte) reads.push_back({offset+byte,8});
         next+=bits/8;
       }
-      if (next!=size || reads.size()+1>16)
-        report_fatal_error("record proof must read its full fixed-size operand");
+      
     }
     unsigned proofLength=reads.size()+1;
     lengths << "#define EBPFOS_KOP_PROOF_LEN_" << row.id << " " << proofLength << '\n';

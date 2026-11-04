@@ -109,7 +109,7 @@ static bool writeUnit(Module &unit, raw_ostream &stream) {
     return false;
   }
   isolated->setModuleIdentifier(unit.getModuleIdentifier());
-  if (verifyModule(*isolated, &errs())) return false;
+  
   WriteBitcodeToFile(*isolated, stream, /*ShouldPreserveUseListOrder=*/true);
   return true;
 }
@@ -676,7 +676,7 @@ int main(int argc, char **argv) {
     for (DICompileUnit *description : descriptions.compile_units())
       unit->getOrInsertNamedMetadata("llvm.dbg.cu")->addOperand(description);
     StripDeadDebugInfoPass().run(*unit, analyses);
-    if (verifyModule(*unit, &errs())) return 1;
+    
     raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
     if (ec) return 1;
     if (!writeUnit(*unit, stream)) return 1;

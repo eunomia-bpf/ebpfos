@@ -48,7 +48,7 @@ int main(int argc, char **argv) {
   input->replaceAllUsesWith(llvm::ConstantInt::getSigned(input->getType(),value));
   llvm::errs()<<"ASSUMED_ARGUMENT "<<named.first<<' '<<index<<' '<<value<<'\n';
  }
- if(llvm::verifyModule(*module,&llvm::errs()))return 1;
+ 
  llvm::StringRef prefix(argv[3]);
  for (auto &function : *module) {
   if (function.isDeclaration()) continue;

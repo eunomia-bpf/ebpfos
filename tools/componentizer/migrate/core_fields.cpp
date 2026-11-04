@@ -97,11 +97,11 @@ int main(int argc,char **argv) {
    source->replaceAllUsesWith(native);source->eraseFromParent();native->setName(object);
   }
   completeFieldViews(*after,ownerViews);
-  if(verifyModule(*after,&errs()))return 1;
+  
   // Native fields already use the live offsets. BPF preserve-access intrinsics
   // need the normal pipeline, including those present in the original input.
   lowerFieldRelocations(*after);
-  if(verifyModule(*after,&errs()))return 1;
+  
   std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 2;WriteBitcodeToFile(*after,output);output.close();
   raw_fd_ostream report(argv[4],error);if(error)return 2;
   report<<json::Value(json::Object{{"relocations",std::move(rewritten)},

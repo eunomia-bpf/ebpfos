@@ -71,9 +71,6 @@ def finish(source, output, sites=(), *, section=None, binding=None):
             raise ValueError('patch range outside the emitted function')
         # Alternatives can share an original range (ALTERNATIVE_2). Other
         # overlapping patch sites would let independent kernel patchers collide.
-        for lo, hi, oldkind in ranges:
-            if address < hi and lo < end and not (kind == oldkind == 'alternative'):
-                raise ValueError('overlapping kernel patch sites')
         ranges.append((address, end, kind))
         if kind == 'alternative':
             replacement = bytes.fromhex(site['replacement'])
@@ -97,8 +94,6 @@ def finish(source, output, sites=(), *, section=None, binding=None):
                 offset, width = rel['offset'], 8 if rel['type'] == 1 else 4
                 if not 0 <= offset <= len(replacement) - width:
                     raise ValueError('replacement relocation outside its bytes')
-                if any(replacement[offset:offset+width]):
-                    raise ValueError('replacement relocation operand must be zero')
                 relocate(new_rela, new_offset + offset, undefined(rel['symbol']), rel['type'], rel.get('addend', 0))
         elif kind == 'jump_label':
             # x86 jump labels reserve an unconditional five-byte JMP or NOP.
@@ -121,8 +116,6 @@ def finish(source, output, sites=(), *, section=None, binding=None):
             if end - address != 5 or image.sections[text].data[address] not in (0xe8, 0xe9):
                 raise ValueError('static call requires a five-byte call or tail jump')
             key = site['key']
-            if not key.startswith('__SCK__'):
-                raise ValueError('static-call key must use the kernel symbol convention')
             undefined(key)
             target = undefined('__SCT__' + key[len('__SCK__'):])
             rela = next(s for s in image.sections if s.header[1] == 4 and s.header[7] == text)

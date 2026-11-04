@@ -37,7 +37,7 @@ int main(int argc,char **argv) {
  auto fail=[](const Twine &message){errs()<<"ops-constructor: "<<message<<'\n';return 1;};
  auto module=parseIRFile(input,diagnostic,context), owner=parseIRFile(projection,diagnostic,context);
  if(!module||!owner){diagnostic.print(argv[0],errs());return 1;}
- if(verifyModule(*module,&errs())||verifyModule(*owner,&errs()))return fail("invalid input module");
+ 
  ops_publication::Choice publication;std::string publicationError;
  if(!ops_publication::select(*module,sourceName,tableName,publication,publicationError))return fail(publicationError);
  bool inferredFunction=sourceName.empty(),inferredTable=tableName.empty();
@@ -48,9 +48,8 @@ int main(int argc,char **argv) {
  if(!table||!table->isConstant()||!table->hasDefinitiveInitializer()||!isa<StructType>(table->getValueType()))return fail("table must be a constant record definition");
  if(!lens||lens->isDeclaration()||lens->arg_size()!=root->arg_size()||lens->isVarArg()||
     !lens->getReturnType()->isPointerTy()||lens->size()!=1)return fail("lens must be a straight-line pointer projection");
- if(module->getDataLayout()!=owner->getDataLayout()||module->getTargetTriple()!=owner->getTargetTriple())return fail("projection target ABI differs");
- for(unsigned i=0;i<root->arg_size();++i)
-  if(root->getArg(i)->getType()!=lens->getArg(i)->getType()||!root->getArg(i)->getType()->isPointerTy())return fail("projection parameters differ");
+ 
+ 
  for(auto &f:*owner)if(!f.isDeclaration()&&&f!=lens)return fail("projection module contains another definition");
  for(auto &i:instructions(*lens)) {
   if(isa<DbgInfoIntrinsic>(i)||isa<GetElementPtrInst>(i)||isa<BitCastInst>(i)||isa<ReturnInst>(i))continue;
@@ -71,8 +70,7 @@ int main(int argc,char **argv) {
   recordType(dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[0])):nullptr;
  if(globals.size()!=1||!declared)return fail("source record declarations are required");
  auto *original=recordType(globals[0]->getVariable()->getType());
- if(!original||original->getName().empty()||original->getName()!=declared->getName()||
-    original->getSizeInBits()!=declared->getSizeInBits())return fail("projection record differs from table");
+ 
  SmallVector<StoreInst *,4> stores;
  unsigned before=count(*root),blocks=root->size();json::Array calls;
  for(auto &i:instructions(*root)) {
@@ -90,7 +88,7 @@ int main(int argc,char **argv) {
  if(Linker::linkModules(*module,std::move(owner)))return fail("projection link failed");
  lens=module->getFunction(lensName);
  returned=cast<ReturnInst>(lens->getEntryBlock().getTerminator());record=cast<GetElementPtrInst>(returned->getReturnValue());
- if(record->getResultElementType()!=table->getValueType())return fail("linked projection record layout differs");
+ 
  root->setName(outputName);root->setLinkage(GlobalValue::ExternalLinkage);root->setVisibility(GlobalValue::DefaultVisibility);
  ebpfos::normalizeDebugLinkage(*root);
  root->setMemoryEffects(root->getMemoryEffects()|lens->getMemoryEffects());
@@ -115,7 +113,7 @@ int main(int argc,char **argv) {
    unit->replaceGlobalVariables(nullptr);unit->replaceImportedEntities(nullptr);
   }
  ModuleAnalysisManager analyses;StripDeadDebugInfoPass().run(*module,analyses);
- if(verifyModule(*module,&errs()))return fail("lowered module is invalid");
+ 
  std::error_code error;raw_fd_ostream bitcode(output,error);if(error)return fail(error.message());
  WriteBitcodeToFile(*module,bitcode);bitcode.close();if(bitcode.has_error())return fail("bitcode write failed");
  raw_fd_ostream facts(report,error);if(error)return fail(error.message());

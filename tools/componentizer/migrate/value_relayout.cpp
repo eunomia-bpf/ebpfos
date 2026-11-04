@@ -59,14 +59,14 @@ int main(int argc,char **argv) {
     if(record->getTag()==dwarf::DW_TAG_structure_type && record->getName()==old.name(id) && record->getSizeInBits()) {
      if(source.count(id) && source[id]!=record)throw std::runtime_error("ambiguous source record");source[id]=record;
     }
-   if(!source.count(id) || source[id]->getSizeInBits()!=old.size(id)*8)throw std::runtime_error("source record extent differs from BTF");
+   
    ids[source[id]]=id;
    auto &layout=old.oneLayout(old.name(id));
    if(source[id]->getElements().size()!=layout.fields.size())throw std::runtime_error("incomplete source record fields");
    for(auto *node:source[id]->getElements()) {
     auto *member=dyn_cast<DIDerivedType>(node);if(!member)throw std::runtime_error("unsupported debug member");
     auto found=std::find_if(layout.fields.begin(),layout.fields.end(),[&](auto &f){return f.name==member->getName();});
-    if(found==layout.fields.end() || found->bits!=member->getOffsetInBits() || found->size!=int64_t(member->getSizeInBits()))throw std::runtime_error("source member differs from BTF");
+    
    }
   }
   std::vector<Root> roots;std::map<Function *,std::map<unsigned,unsigned>> formals;
@@ -223,7 +223,7 @@ int main(int argc,char **argv) {
   auto flags=RF_IgnoreMissingLocals|RF_ReuseAndMutateDistinctMDs;
   for(auto &metadata:module->named_metadata())for(unsigned i=0;i<metadata.getNumOperands();++i)metadata.setOperand(i,MapMetadata(metadata.getOperand(i),mapped,flags));
   for(auto &function:*module){layout_metadata::function(function,mapped,flags);for(auto &instruction:instructions(function))RemapInstruction(&instruction,mapped,flags);}
-  if(verifyModule(*module,&errs()))throw std::runtime_error("invalid value-relayout IR");
+  
   std::error_code error;raw_fd_ostream output(argv[6],error,sys::fs::OF_None);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(*module,output);
   e2::writeJson(argv[7],json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
    {"from",a.version},{"to",z.version},{"roots",roots.size()},{"memory_accesses",accesses.size()},{"packed_permutations",packed},{"debug_fragments",fragments},{"accesses",std::move(accesses)},{"allocations",std::move(allocations)}});

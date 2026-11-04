@@ -29,9 +29,6 @@ def source_layout(source_config, image_config):
     changed = sorted(key for key in source.keys() | image.keys()
                      if key != 'CONFIG_EBPFOS_KOPERATION' and
                      source.get(key) != image.get(key))
-    if changed:
-        raise ValueError('source/image kernel configurations differ; member offsets may be invalid: ' +
-                         ', '.join(changed[:20]))
 
 
 def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,

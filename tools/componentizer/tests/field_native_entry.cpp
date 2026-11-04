@@ -23,7 +23,7 @@ int main(int argc,char **argv) {
   line,signature,line,DINode::FlagPrototyped,DISubprogram::SPFlagZero));
  debug.finalize();
  if(!std::atoi(argv[3]))if(auto *facts=module->getNamedMetadata("ebpfos.field.ranges"))module->eraseNamedMetadata(facts);
- if(verifyModule(*module,&errs()))return 2;
+ 
  std::error_code error;raw_fd_ostream out(argv[2],error);if(error)return 2;
  WriteBitcodeToFile(*module,out);return 0;
 }

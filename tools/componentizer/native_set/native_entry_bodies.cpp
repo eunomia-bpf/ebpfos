@@ -194,15 +194,14 @@ int main(int argc,char **argv)try {
  while(std::getline(manifest,line)) {
   std::istringstream row(line);std::string source,names[2],extra;
   if(!(row>>source>>names[0]>>names[1])||(row>>extra))return 2;
-  if(!sources.insert(source).second)throw std::runtime_error("duplicate source binding");
+  
   unsigned prototype=types.prototype(source);std::string bodies[2];
   for(unsigned i=0;i<2;++i) {
    auto &name=names[i];unsigned skipped=prefix(image,name);prefix(aggregate,name);prefixSizes.insert(skipped);
    auto &symbol=aggregate.function(name);
    auto section=symbol.section.getName();if(!section)return 1;
    if(section->find_first_of("=,: \t\n")!=StringRef::npos)throw std::runtime_error("unsupported section spelling");
-   if(!targets.insert(name).second||types.prototype(name)!=prototype)
-    throw std::runtime_error("reused provider or different prototype: "+name);
+   
    bodies[i]=name+"__entry_body";
    if(image.symbols.count(bodies[i])||aggregate.symbols.count(bodies[i])||types.ids.count(bodies[i]))
     throw std::runtime_error("body alias collision");

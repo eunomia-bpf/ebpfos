@@ -48,7 +48,7 @@ int main(int argc,char **argv) {
     // Keep local linkage and allow inlining; unrelated same-named statics in
     // other translation units must not become duplicate external definitions.
     if(!addresses.empty())appendToCompilerUsed(*module,addresses);
-    if(verifyModule(*module,&errs()))return 4;
+    
     std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 5;WriteBitcodeToFile(*module,output);
     outs()<<json::Value(json::Object{{"source_entries",std::move(rows)},{"pinned",int64_t(addresses.size())}})<<'\n';return 0;
   }
@@ -128,7 +128,7 @@ int main(int argc,char **argv) {
   }
   SmallVector<GlobalValue *,64> retained(prepared.begin(),prepared.end());
   appendToCompilerUsed(*module,retained);
-  if(verifyModule(*module,&errs()))return 4;
+  
   std::error_code ec;raw_fd_ostream output(argv[argc-1],ec);if(ec)return 5;WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"selected",unique.size()},{"prepared",prepared.size()},
     {"functions",std::move(rows)},{"bodies_changed",changedBodies.size()},

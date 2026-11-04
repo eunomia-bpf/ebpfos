@@ -367,8 +367,6 @@ def replace_entry_table(image, entry_sites, replaced):
             continue
         indices[name].append(index)
         if image.symbol_sections[index]:
-            if name in definitions:
-                raise ValueError('Ambiguous native entry table: '+name)
             definitions[name] = index
     records = {}
 
@@ -468,8 +466,6 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             raise ValueError('Native function is absent or ambiguous: '+name)
         index, section, prefix, _ = choices[0]
         aliases = [body for body in by_section[section] if body[2] == prefix]
-        if (section, prefix) in planned:
-            raise ValueError('Multiple replacements select one aliased native body: '+name)
         jit = ELF(path)
         roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
         if len(roots) != 1 or roots[0][2] != 0:

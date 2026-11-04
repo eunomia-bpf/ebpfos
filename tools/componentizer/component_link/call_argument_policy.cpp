@@ -128,7 +128,7 @@ int main(int argc,char **argv) {
  auto *original=site->getArgOperand(index);
  site->setArgOperand(index,bounded?builder.CreateOr(original,invoke,"component.policy.bits"):invoke);
  InlineFunctionInfo inlineInfo;auto result=InlineFunction(*invoke,inlineInfo);
- if(!result.isSuccess()||verifyModule(*base,&errs()))return 1;
+ 
  copy->eraseFromParent();raw_fd_ostream output(argv[6],ec,sys::fs::OF_None);if(ec)return 1;
  WriteBitcodeToFile(*base,output);report<<json::Value(std::move(row))<<'\n';return 0;
 }

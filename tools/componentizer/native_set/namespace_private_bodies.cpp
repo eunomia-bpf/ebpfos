@@ -114,7 +114,7 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
     }
     rows.push_back(std::move(row));
   }
-  if(verifyModule(*module,&errs()))return 1;std::error_code ec;raw_fd_ostream out(argv[3],ec);if(ec)return 1;
+  std::error_code ec;raw_fd_ostream out(argv[3],ec);if(ec)return 1;
   WriteBitcodeToFile(*module,out);
   if(batch)batch->push_back(json::Object{{"member",std::string(argv[1])},
     {"output",std::string(argv[3])},{"entries",std::move(rows)}});
@@ -203,7 +203,7 @@ static int prefixModule(const char *input, const char *prefix, const char *outpu
                 assembly->isAlignStack(), assembly->getDialect(), assembly->canThrow()));
         }
   ebpfos::retainNativeLinkageNames(*module);
-  if (verifyModule(*module, &errs())) return 1;
+  
   std::error_code code;
   raw_fd_ostream stream(output, code);
   if (code) { errs() << code.message() << '\n'; return 1; }

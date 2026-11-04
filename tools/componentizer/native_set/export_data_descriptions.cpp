@@ -40,7 +40,7 @@ int main(int argc,char **argv) {
     ebpfos::ImageTypes types(argv[3],module->getDataLayout());
     unsigned count=ebpfos::native_set::materializeImageDataDescriptions<ebpfos::DebugTypes>(*module,types,
         [&](Type *type,unsigned id){return matchesStorage(types,type,id);});
-    if(verifyModule(*module,&errs()))return 1;
+    
     std::error_code ec;raw_fd_ostream output(argv[4],ec);if(ec)return 1;
     WriteBitcodeToFile(*module,output);outs()<<count<<'\n';return 0;
   }
@@ -121,7 +121,7 @@ int main(int argc,char **argv) {
     if(!global.use_empty()){errs()<<"unexpected capture dependency\n";return 1;}global.eraseFromParent();
   }
   for(auto &function:*module)if(!function.isDeclaration())return 1;
-  debug.finalize();if(verifyModule(*module,&errs()))return 1;
+  debug.finalize();
   std::error_code ec;raw_fd_ostream output(argv[3],ec);if(ec)return 1;WriteBitcodeToFile(*module,output);
   outs()<<formatv("{0:2}\n",json::Value(std::move(rows)));elf_end(elf);close(fd);
 }

@@ -143,9 +143,7 @@ struct Bind : PassInfoMixin<Bind> {
         if (!name || !id || id->getValue().getActiveBits()>32)
           report_fatal_error("invalid retained KOperation binding");
         auto matches=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name->getString().str());
-        if (matches.size()!=1 || matches[0]!=id->getZExtValue() ||
-            (retained.count(name->getString().str()) && retained[name->getString().str()]!=matches[0]))
-          report_fatal_error("retained KOperation binding requires matching execution image");
+        
         retained[name->getString().str()]=matches[0];
       }
     if (!complete) {

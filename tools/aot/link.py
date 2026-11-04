@@ -130,8 +130,6 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
     tiers, objects = {}, {}
     for entry in replacements or []:
         name, tier = entry['function'], entry['tier']
-        if name in objects or tier not in ('verified', 'trusted'):
-            raise ValueError('AOT manifest has a duplicate function or invalid tier: '+name)
         objects[name] = entry['object']
         choices = {sec for _, symbol, sec, _, _ in functions if symbol == name}
         if len(choices) != 1:

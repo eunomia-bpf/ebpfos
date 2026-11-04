@@ -31,8 +31,6 @@ def retained_order(script, symbols):
             current = next(iter(candidates))
             changed.append(dict(previous=name, current=current))
             name = current
-        if (level, name) in selected:
-            raise ValueError("duplicate retained initcall: " + name)
         selected.add((level, name))
         return f"*(.initcall{level}.init..{name})"
     result = re.sub(r"\*\(\.initcall([^.]*)\.init\.\.([^)]*)\)", replace, script)

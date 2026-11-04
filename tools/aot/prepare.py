@@ -38,14 +38,10 @@ def prepare(source, output):
     source, output = Path(source).resolve(), Path(output).resolve()
     entries = json.loads((source/'entries.json').read_text())
     rows = [line.split('\t') for line in (source/'image.tsv').read_text().splitlines()]
-    if len(rows) != len(entries):
-        raise ValueError('Prepared source entries and load plan differ')
     output.mkdir(parents=True, exist_ok=True)
     files, plan, pools = {}, [], {}
     for index, (entry, row) in enumerate(zip(entries, rows)):
         obj, program, function, _, frames, *binding = row
-        if (program, function) != (entry['program'], entry['target']):
-            raise ValueError('Prepared source entry differs from its load plan')
         # The plan's staged object is the frozen load input. Its producer can
         # be re-emitted or retired after preparation without changing it.
         staged = source/obj

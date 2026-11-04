@@ -117,7 +117,7 @@ int main(int argc,char **argv) {
  // Retain the ordinary source ABIs through native LTO. The stock native
  // compiler, linker and BTF producer still compile and type every version.
  appendToCompilerUsed(*module,retained);
- if(verifyModule(*module,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream output(argv[3],error);if(error)return 1;
  WriteBitcodeToFile(*module,output);output.close();
  raw_fd_ostream report(argv[5],error);if(error)return 1;

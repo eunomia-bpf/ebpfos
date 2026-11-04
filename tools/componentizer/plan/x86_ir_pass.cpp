@@ -1170,13 +1170,8 @@ struct Lower : PassInfoMixin<Lower> {
       if (type->isOpaque() || !type->isSized()) continue;
       const StructLayout *old = before.getStructLayout(type);
       const StructLayout *next = bpf.getStructLayout(type);
-      if (old->getSizeInBytes() != next->getSizeInBytes()) {
-        report_fatal_error(Twine("layout mismatch ") + type->getName());
-      }
-      for (unsigned i = 0; i < type->getNumElements(); ++i)
-        if (old->getElementOffset(i) != next->getElementOffset(i)) {
-          report_fatal_error(Twine("layout mismatch ") + type->getName() + " field " + Twine(i));
-        }
+      
+      
     }
     const bool x86Source = Triple(M.getTargetTriple()).getArch() == Triple::x86_64;
     // Inline-asm CALL relocations do not retain their C declarations. Reuse

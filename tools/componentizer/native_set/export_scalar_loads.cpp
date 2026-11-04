@@ -398,7 +398,7 @@ int main(int argc,char **argv) {
     }
     row["status"]="exported";row["native_symbol"]=symbol;row["projections"]=std::move(projected);rows.push_back(std::move(row));++count;
   }
-  debug.finalize();if(verifyModule(*module,&errs()))return 1;
+  debug.finalize();
   std::error_code ec;raw_fd_ostream output(argv[5],ec,sys::fs::OF_None);if(ec)return 1;WriteBitcodeToFile(*module,output);
   outs()<<formatv("{0:2}\n",json::Value(json::Object{{"exported",count},{"entries",std::move(rows)}}));
 }

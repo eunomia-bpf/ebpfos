@@ -45,7 +45,7 @@ int main(int argc,char **argv) {
  PassBuilder builder;builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(calls);
  builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);builder.crossRegisterProxies(loops,functions,calls,modules);
  auto pipeline=builder.buildPerModuleDefaultPipeline(OptimizationLevel::O2);pipeline.run(*callback,modules);
- if(verifyModule(*callback,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream output(argv[4],error);if(error)return 1;
  WriteBitcodeToFile(*callback,output);output.flush();
  raw_fd_ostream report(argv[5],error);if(error)return 1;

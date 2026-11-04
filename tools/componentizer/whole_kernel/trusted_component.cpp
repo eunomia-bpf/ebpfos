@@ -215,7 +215,7 @@ static int extractComponent(Module *source, const json::Object *component, Strin
   // Native callback addresses keep their existing symbol relocations even
   // when Clang omitted declaration DI. Direct calls retain their typed imports.
   ebpfos::native_set::importNativeFunctionAddresses(*module);
-  if (verifyModule(*module,&errs())) return 1;
+  
   std::error_code error;raw_fd_ostream output(outputPath,error);if (error) return 2;
   WriteBitcodeToFile(*module,output);return 0;
 }

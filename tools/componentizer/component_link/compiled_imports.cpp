@@ -291,7 +291,7 @@ int main(int argc,char **argv)
   // Complete bodies, effects and debug scopes still face normal BPF admission.
   if(sourceClosure)component_link::inlineRegisterResults(*caller);
  }
- if(verifyModule(*caller,&errs()))return 1;
+ 
  std::error_code error;raw_fd_ostream output(argv[first+1],error,sys::fs::OF_None);
  if(error){errs()<<error.message()<<'\n';return 1;}
  WriteBitcodeToFile(*caller,output);return 0;

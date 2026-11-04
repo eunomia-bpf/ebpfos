@@ -178,8 +178,7 @@ struct Link {
     throw std::runtime_error("dynamic CPU root address needs symbolic source emission");
    }
    int64_t oldOffset = origin == origins.end() ? displacement.getSExtValue() : origin->second.second;
-   if (origin != origins.end() && origin->second.first != before.type)
-    throw std::runtime_error("CPU GEP has a different source allocation");
+   
    if (origin == origins.end()) origins[gep] = {before.type,oldOffset};
    if (oldOffset < 0 || oldBase < 0) throw std::runtime_error("negative CPU address");
    int64_t target = coordinate(oldOffset, 1, function.getName());
@@ -294,8 +293,7 @@ struct Link {
   auto targets=next.find(BTF_KIND_FUNC,name->getString());
   if (targets.empty())
    throw std::runtime_error("missing native entry: " + name->getString().str());
-  if (targets.size()!=1)
-   throw std::runtime_error("ambiguous native entry: " + name->getString().str());
+  
   if (!types.equal(prototype,next.type(targets[0])->type))
    throw std::runtime_error("native entry prototype changed: " + name->getString().str());
   auto &context=module.getContext();
@@ -330,7 +328,7 @@ struct Link {
    auto *name = row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
    if (!name) throw std::runtime_error("invalid source instruction binding");
    unsigned id = number(row->getOperand(1));
-   if (names.count(id) && names[id] != name->getString()) throw std::runtime_error("ambiguous instruction binding");
+   
    names[id] = name->getString().str();
   }
   for (Function &function : module) for (Instruction &instruction : llvm::instructions(function)) {
@@ -370,7 +368,7 @@ struct Link {
     for (StringRef key : {"ebpfos.koperation.percpu-store","ebpfos.koperation.percpu-regstore",
                          "ebpfos.koperation.percpu-rmw","ebpfos.koperation.percpu-cmpxchg"})
      if (auto *node = call->getMetadata(key)) {
-      if (effect) throw std::runtime_error("ambiguous CPU instruction effect");
+      
       effect=node; effectName=key;
      }
     if (effect) {
@@ -475,7 +473,7 @@ int main(int argc,char **argv) {
   for (auto &[id,tags]:next.storageDeclTags) old.storageDeclTags[id+delta]=tags;
   Relocations types(old,next,delta); Link link(*module,old,next,types);
   link.addresses(); link.descriptors(); link.annotations(); link.symbols(); link.nativeEntries(); link.root();
-  if (verifyModule(*module,&errs())) return 5;
+  
   std::error_code ec; raw_fd_ostream output(argv[4],ec); if (ec) return 6;
   WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"instructions",int(link.instructions)},

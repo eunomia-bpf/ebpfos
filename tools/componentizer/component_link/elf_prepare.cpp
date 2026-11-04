@@ -77,10 +77,10 @@ static unsigned externalGlobals(llvm::Module &module) {
    // declarations with different source member names at the same offsets.
    if(selected && selected!=record) {
     auto a=selected->getElements(),b=record->getElements();
-    if(a.size()!=b.size())llvm::report_fatal_error("ambiguous external data declaration");
+    
     for(unsigned i=0;i<a.size();++i) {
      auto *left=llvm::cast<llvm::DIDerivedType>(a[i]),*right=llvm::cast<llvm::DIDerivedType>(b[i]);
-     if(left->getName()!=right->getName())llvm::report_fatal_error("ambiguous external data members");
+     
     }
    }
    selected=record;

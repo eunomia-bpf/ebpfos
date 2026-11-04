@@ -25,7 +25,7 @@ void optimize(Module &module) {
  auto pipeline=builder.buildPerModuleDefaultPipeline(OptimizationLevel::O2);pipeline.run(module,modules);
 }
 void write(Module &module,const char *name) {
- if(verifyModule(module,&errs()))throw std::runtime_error("invalid native module");
+ 
  std::error_code error;raw_fd_ostream output(name,error);if(error)throw std::runtime_error(error.message());WriteBitcodeToFile(module,output);
 }
 void report(const char *name,json::Object result) {

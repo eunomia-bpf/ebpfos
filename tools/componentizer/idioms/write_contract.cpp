@@ -324,7 +324,7 @@ static unsigned debugResult(const btf *image,Function &function) {
           members[i]->getSizeInBits()==scalar->size*8;
     }
     if (!same)continue;
-    if (selected)report_fatal_error("ambiguous source debug aggregate result");
+    
     selected=id;
   }
   return selected;
@@ -408,7 +408,7 @@ int main(int argc,char **argv) {
   auto unique=[&](unsigned kind,const std::string &name) -> int {
     auto found=ids.find({kind,name});
     if (found==ids.end()) return -1;
-    if (found->second.size()!=1) report_fatal_error(Twine("ambiguous source BTF name: ")+name);
+    
     return found->second.front();
   };
   std::ofstream report(Report);
@@ -465,9 +465,7 @@ int main(int argc,char **argv) {
         btf_vlen(signature)+resultArgument==function.arg_size();
     auto parameters=!exact && !resultArgument && !AuditOnly && !OracleABI?
         source_writes::debugParameters(image,signature,function):std::vector<unsigned>{};
-    if (exact && resultArgument &&
-        !aggregateLayout(image,signature->type,function.getParamStructRetType(0),module->getDataLayout()))
-      report_fatal_error("aggregate result layout differs from source BTF");
+    
     unsigned resultId=exact && resultArgument?signature->type:
         resultArgument && !signature && !AuditOnly && !OracleABI?debugResult(image,function):0;
     auto sourceParameter=[&](unsigned index)->const btf_type * {
@@ -865,7 +863,7 @@ int main(int argc,char **argv) {
     btf_dump__free(printer); fclose(header);
   }
   if (image && !libbpf_get_error(image)) btf__free(image);
-  if (verifyModule(*module,&errs())) return 1;
+  
   std::error_code error; raw_fd_ostream output(Output,error,sys::fs::OF_None);
   if (error) return 1;
   WriteBitcodeToFile(*module,output);

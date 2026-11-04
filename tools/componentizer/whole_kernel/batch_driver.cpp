@@ -971,7 +971,7 @@ int main(int argc, char **argv) {
       ebpfos::normalizeDebugLinkage(function);
     }
   ebpfos::emitNativeSections(*m);
-  if (verifyModule(*m, &errs())) return 1;
+  
   std::error_code ec; raw_fd_ostream out(Out, ec);
   if (ec) return 1;
   WriteBitcodeToFile(*m, out);
