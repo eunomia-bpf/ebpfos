@@ -989,3 +989,57 @@ Rebuilding after the hold is lifted:
   skip deleted outputs. The subsequent catalog must receive
   `--inline-inputs NEW/link.json` for that same capture. These instructions
   record how to regenerate; none of these jobs was started during the hold.
+
+
+### 2026-11-04: finite transaction memory observations after compaction
+
+The current ledger still has no terminal A receipt for corrected rung 3 or
+rung 4. LIVE kept the complete-transaction and >8 GiB guest hold. The retained
+full-run phase analysis remains `retained-memory-summary.json`: the shared-RAM
+attempt's largest observed QEMU RSS is 4,883,968 KiB in the inferred post-read/
+load interval, but its true peak and publication boundary remain unknown.
+The longest retained sample gap is about 26 minutes, with the final eight
+minutes unsampled. No exact full-image peak can be recovered from these data.
+
+Using the same durable original and compact 33-object inputs on actual AOT5,
+LIVE ran the existing `test_source_live_replace[aot-entry]` twice, sequentially,
+with 2 GiB KVM guests. A disposable diagnostic pytest plugin adds BusyBox
+`time -v` around the unchanged loader command and meminfo snapshots before
+loading, during the published workload and after rollback. The existing test
+still checks all 256 hex outputs, continuing-worker entry bytes, restored
+bytes, transaction receipts and BusyBox/virtio outputs. No production code,
+loader tier rule, input membership or kernel configuration changed.
+
+| Observation (KiB) | Original payload | Compact payload |
+|---|---:|---:|
+| Loader command terminal maximum RSS | 30,240 | 28,208 |
+| Guest MemAvailable before load | 2,007,760 | 2,007,008 |
+| Guest MemAvailable during published workload | 1,982,300 | 1,988,448 |
+| Guest MemAvailable after rollback | 1,985,912 | 1,986,712 |
+| Sampled QEMU RSS maximum | 152,624 | 147,088 |
+
+Both receipts load 8 verified and 25 trusted programs, publish and restore
+31 physical entries in one transaction, and report zero publication and
+restoration errors or pipeline bugs. The two retired-init loads remain
+unbound. Supervised elapsed times are 15.718966 and 19.294925 seconds
+(pytest 12.31 and 18.90 seconds). There is no timing improvement claim.
+
+This single original-then-compact pair is a bounded qualification of the
+existing generic packed-object reduction, not a performance estimate or
+projection to the complete image. BusyBox's terminal wait4 RSS describes the
+loader command and descendants, not total simultaneous guest memory. Guest
+meminfo values are boundary snapshots rather than phase peaks. Sampled QEMU
+RSS/high-water fields remain lower bounds on its full lifetime; they are not
+added to guest figures or host command-tree rusage. Post-rollback snapshots
+include asynchronous reclamation and the continuing observer. These checks
+reveal no new finite publication/restoration failure; the full M4 C-definition
+number remains unknown.
+
+Raw exact commands, diagnostic plugin, guest receipts, boundary memory,
+terminal timing and 48/55 QEMU samples are under
+`results/live-scope/current-rungs/finite-packed-memory/`. Both jobs are terminal.
+LIVE removed six older completed scratch directories only after active-reference
+and durable-input checks, reclaiming 16,244,736 allocated regular-file bytes.
+The completed diagnostic scratch then released another 16,384 bytes: total
+**16,261,120 node bytes this turn, 0 PVC bytes**. Retained durable finite inputs
+were preserved; no foreign scratch was removed.
