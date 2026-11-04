@@ -1173,6 +1173,35 @@ so the existing stage receipts can reuse completed preparation. TEST's central
 `20261103T220911Z.{log,rc}` and `20261103T225350Z-source-origins.{log,rc}`
 retain the separate focused owner qualifications.
 
+On November4, RUNG2 `c9fa26168d` starts a separate repaired cohort from
+Native36 source with authoritative global-variable BTF and matched engine52.
+Its inherited explicit provider list named retired old load inputs; that
+input-copy attempt was intentionally terminated (A-15,514.6865s) before
+Source. RUNG2 `e06dcd7117` replaces it with automatic provider derivation from
+the fresh census cohort. The sole replacement owner812620 starts03:34:36 UTC.
+This is not a compiler refusal or a replay of the original accepted image.
+
+TEST aligns canonical rung3 with that actual active Source command, corrected
+native inputs, durable repaired compiled/prepared directories, matched engine
+and separate repaired image output. The owner template's `{work}` paths are
+resolved to its existing durable build directory. The original published boot
+recipe keeps the same native oracle and consumed workload fields; the test
+selects the new AOT image explicitly. Original Native36/AOT50 artifacts remain
+retained separately.
+
+| Corrected-cohort check | Result | Evidence |
+|---|---|---|
+| Existing production protocol KVM on engine52 | Pass; outer66.5844s, pytest66.06s; untagged rejects, native and verified tagged return7 | `results/test-20261104T034136Z/receipt-summary.json` |
+| Canonical Source/outputs/build/boot alignment | Matches active owner and fresh providers | `results/test-20261104T034345Z/canonical-adoption.json` |
+| Existing recipe orchestration host control | Pass; outer1.6660s, pytest1.06s | Same run's `status.json`, central log/rc0 |
+| Complete corrected A3/B3 | Pending under the sole RUNG2 owner | `results/rung3-filesystems/verified-drop/rebuild/` |
+
+The real engine52 guest version, current compiler commands and loader outputs
+are retained at `20261104T034136Z.{log,rc}` and its raw directory. That finite
+verification control is not complete repaired A/B acceptance. TEST starts no
+duplicate Source, kernel link or full export. Continue using the owner's
+rebuild result directory so existing stage receipts can reuse completed work.
+
 Limits: retained Source/preparation and resumed successful export batches are
 reused; these are not fresh cold-build timings. Verified/trusted loading is
 the pipeline's real decision, not an all-verified claim. The stated workloads
@@ -1181,9 +1210,10 @@ matching Native1 runtime composition still lack complete acceptance. Finite
 replacement and shared-page per-scope passes remain distinct from full-producer
 publication, restoration and layout evolution.
 
-Conclusion: complete rung3 A/B passes on Native36/AOT50, and TEST's canonical
-data now selects that chain. The priority table advances to rung4 while
-retaining failed, interrupted and finite-control results separately.
+Conclusion: original complete rung3 A/B passes on Native36/AOT50 remain
+retained. TEST's canonical recipe now follows the separate corrected cohort;
+its complete A3/B3 remain pending. Failed, interrupted and finite-control
+results stay distinct from both cohorts.
 
 The existing recipe/retry diagnostic initially stopped in global fixture
 setup because the replacement Workspace lacked Clang AST headers (exit3,
