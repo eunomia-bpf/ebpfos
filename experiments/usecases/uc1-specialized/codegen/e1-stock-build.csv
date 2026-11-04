@@ -1,0 +1,6 @@
+command,compiler,optimization,lto_flags_in_order,project_plugin_or_profile_flags,linux_ftrace_flags
+kernel/.fork.o.cmd,clang-18,-O2,-fno-lto -flto,none,-pg -mfentry
+kernel/.sys.o.cmd,clang-18,-O2,-fno-lto -flto,none,-pg -mfentry
+fs/.read_write.o.cmd,clang-18,-O2,-fno-lto -flto,none,-pg -mfentry
+fs/.stat.o.cmd,clang-18,-O2,-fno-lto -flto,none,-pg -mfentry
+fs/.namei.o.cmd,clang-18,-O2,-fno-lto -flto,none,-pg -mfentry
