@@ -20,17 +20,13 @@ def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
     def one(entry):
         obj = Path(entry['object'])
         folder = obj.parent
-        original = folder/'compiled.o'
-        # Retain the current compiler input, not a second expanded build. This
-        # hard link also lets an interrupted transformation restart from BPF
-        # IDs belonging to the source image rather than rebinding target IDs.
-        if not original.exists():
-            os.link(obj.resolve(), original)
+        # Target IDs and pool names are re-emitted from the retained load.bc.
+        # The existing BPF object is never an input to this binding step.
         with_pools, bound = folder/'pools.tmp.o', folder/'bound.tmp.o'
         sidecar = folder/'constants.o'
         for path in (with_pools, bound):
             path.unlink(missing_ok=True)
-        relocate(original, bound, bindings,
+        relocate(obj, bound, bindings,
                  codegen=codegen or Path(names_tool).resolve().parent/'bpf-codegen',
                  pool_namespace=folder.name)
         present = pool(bound, with_pools, sidecar)

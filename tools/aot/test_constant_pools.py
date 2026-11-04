@@ -2,6 +2,7 @@
 import subprocess
 import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -76,5 +77,26 @@ def prepare_source_constant_pool(folder, *, control=False):
             providers=providers)
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
-    bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1, codegen=pool_codegen())
+    names = build('../aot/constant_names.cpp')
+    codegen = pool_codegen()
+    bind(prepared, names, {}, jobs=1, codegen=codegen)
+    entries = json.loads((prepared/'entries.json').read_text())
+    objects = [Path(entry['object']) for entry in entries]
+    expected = {path: path.read_bytes() for path in objects}
+    assert all(not (path.parent/'compiled.o').exists() for path in objects)
+    # An interruption after real backend/pool emission must preserve the last
+    # complete object. Retrying uses retained LLVM, never old BPF target IDs.
+    from tools.aot import prepare_image_inputs
+    original_pool = prepare_image_inputs.pool
+    def interrupted_pool(*args, **kwargs):
+        original_pool(*args, **kwargs)
+        raise InterruptedError('pool emission completed before publication')
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(prepare_image_inputs, 'pool', interrupted_pool)
+        with pytest.raises(InterruptedError):
+            bind(prepared, names, {}, jobs=1, codegen=codegen)
+    assert all(path.read_bytes() == data for path, data in expected.items())
+    bind(prepared, names, {}, jobs=1, codegen=codegen)
+    assert all(path.read_bytes() == data for path, data in expected.items())
+    assert all(not (path.parent/'compiled.o').exists() for path in objects)
     return native, prepared
