@@ -214,3 +214,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T010542Z,verification-argument-result-owner-receipt,pass,27.42,results/test-20261104T010542Z/receipt-summary.json,VABIc63427644c/kernel-b9f8b0f379
 20261104T010616Z,compiler-lit,fail,339.4910313067958,results/test-20261104T010616Z/status.json,LIVEbb86fb9528
 20261104T011315Z,scope-loop-matched-causal-diagnostic,pass,15.851020353846252,results/test-20261104T011315Z/failure-summary.json,LIVEbb86fb9528
+20261104T012824Z,source-protocol-kvm-on-subobject-candidate,pass,52.04333657678217,results/test-20261104T012824Z/receipt-summary.json,VABIc63427644c/kernel-b9f8b0f379

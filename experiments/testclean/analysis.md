@@ -1338,6 +1338,7 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 | Same item on VABI argument-result candidate kernel after `333ade69fc` | Pass; outer53.7386s, pytest53.42s | `results/test-20261103T235408Z/receipt-summary.json` |
 | Current checkout after enclosing source-argument inference `d21e827f75` | Pass; outer132.3123s, pytest131.22s including tool rebuild | `results/test-20261104T000220Z/receipt-summary.json` |
 | Later VABI returned-subobject candidate `c63427644c`, kernel `b9f8b0f379` | Owner real KVM argument-result control passes27.42s; expected accepted executions and negative refusals | TEST receipt adoption `results/test-20261104T010542Z/receipt-summary.json`; original focused guest output retained |
+| Current production protocol check on the later VABI returned-subobject candidate | Pass; outer52.0433s, pytest46.34s; untagged rejects, native and verified tagged return7 | `results/test-20261104T012824Z/receipt-summary.json`, central log/rc0 |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
 | Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
@@ -1377,6 +1378,19 @@ programs execute with expected returns2/7, invalid contracts reject -13, and
 the guest launch succeeds. Its prepared kernel includes the peer edits recorded
 in the owner config; this is a finite-control result, not full class or rung
 completion. Central `20261104T010542Z.{log,rc}` records that receipt adoption.
+
+The later TEST replay uses current checkout `38d0384ee6` and the prepared
+returned-subobject kernel `/workspaces/vabi-inputs/return-subobject-2026-11-03/after.bzImage`
+(VABI `c63427644c`, kernel `b9f8b0f379`). It waits while available memory is
+below12GiB and starts after a fresh13GiB preflight. The existing production
+source-protocol check passes: untagged loading refuses, native and verified
+tagged execution both return7, and optionE/caller mappings hold. The owner
+config records peer edits in this prepared image; this is not a clean-commit
+kernel reconstruction. Separate TREE `33f94b281b` frontend qualification
+retains identical replay bitcode and actual native Linux sort/ctype KVM
+execution; that native control does not establish eBPF load or AOT acceptance.
+Small owner observations are retained beside the new TEST receipt, without
+duplicating the original rung4 Source or runtime composition.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an
