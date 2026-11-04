@@ -1055,3 +1055,13 @@ tools/componentizer/idioms/write_contract.cpp,write metadata inference,write is 
 tools/componentizer/migrate/epoch_equivalence.cpp,module,standalone epoch equivalence checker disconnected,1b57d66e54c8c1be6f7c0381b5784bf8eeea84a8,switching_protocol
 tools/componentizer/native_set/select_compiler_catalog.cpp,main,selected registration/effects/contracts changed: catalog identity,1f451b82abc56ed2bec40001f83466b17e33746d,differential_effects
 tools/componentizer/native_set/select_compiler_catalog.cpp,main,selected registration/effects/contracts changed: strongerChecks,1f451b82abc56ed2bec40001f83466b17e33746d,differential_effects
+tools/componentizer/migrate/pointer_core.h,layout preparation,changed record argument is not an offset-only layout,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,compiled_argument_contract
+tools/componentizer/migrate/object_roots.h,layout preparation,opaque source contract is not an offset-only change,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/object_roots.h,layout preparation,opaque state result needs another layout policy,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/object_roots.h,layout preparation,unaccounted opaque state variable needs another layout policy,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/typed_migration.cpp,layout preparation,incomplete changed-layout correspondence,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/append_layout.cpp,layout preparation,unclosed object call requires another relayout policy,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/append_layout.cpp,layout preparation,object passed to unchanged formal,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/append_layout.cpp,layout preparation,owned local/container requires allocation relayout,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/value_relayout.cpp,layout preparation,unclosed object call requires another relayout policy,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+tools/componentizer/migrate/value_relayout.cpp,layout preparation,object passed to unchanged formal,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
