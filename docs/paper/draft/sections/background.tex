@@ -11,7 +11,7 @@
 \setlength{\itemsep}{0pt}
 \item \textbf{Unmodified source.} Function bodies come from the Linux C source, built with the upstream Clang LTO configuration. No function is rewritten by hand or by a model.
 \item \textbf{Every instance at once.} A mechanism covers all functions, types and binding points, derived from source and BTF. A failure class gets one generic rule, however small the class. There are no per-function cases.
-\item \textbf{Nothing on the ordinary path.} Nothing is inserted on a call path that the original function did not run. Checks happen at build, load or link time.
+\item \textbf{Nothing on the ordinary path.} Nothing is inserted on a call path that the original function did not run. Checks happen at build, load or link time. \S\ref{sec:scope} names the one known exception.
 \item \textbf{Data in place.} Every version operates on the same objects, with the same layouts, in one memory.
 \item \textbf{No early refusal.} No tool refuses a function before the compiler, verifier or JIT decides. A check that only predicts their decision is deleted when found.
 \end{itemize}

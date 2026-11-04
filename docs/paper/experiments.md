@@ -1,0 +1,45 @@
+# Experiments for the paper's two stories
+
+Set by the coordinator on 2026-11-03, on the operator's direction: "我觉得需要这两个故事, 不要改动故事. 你去按照我定的方案写完, 并且去设计比较好的实验."
+
+The paper tells two stories, in the operator's words:
+
+- **Per-process kernels:** "对每个 request / 每个文件和进程的组合定义特定的内核 function, 性能改进".
+- **An agent changing its own kernel:** "允许 agent 进程自己安全的修改自己的内核代码". Admission catches bugs, not malice.
+
+Whole-image coverage, the verified share and AOT cost support these stories. They are not the story.
+
+The pass criteria below are the coordinator's, not the operator's. A result that misses one is still reported.
+
+## Why the earlier experiments did not answer the stories
+
+- Fixing one scalar argument in one function removes little work (UC1), so it could not beat stock.
+- Constant-returning getters are safe but useless (UC2).
+- Every hot or policy-bearing function is trusted today, including `vfs_read`, `filemap_read`, `page_cache_sync_ra` and `tcp_sendmsg`. On rung 2 only a few policy leaves verify, such as `tcp_slow_start`, `tcp_cong_avoid_ai` and `round_pipe_size`.
+- Native and AOT images both set `CONFIG_EBPFOS=y`, so native-versus-AOT comparisons hide what our own kernel changes cost against stock Linux.
+
+## Experiments
+
+| # | Question | Method | Baselines | Pass criterion | Owner |
+|---|---|---|---|---|---|
+| E1 | What does our support code cost against stock? | Microbenchmarks (null syscall, fork plus first syscall, stat, read) and the application set on three kernels | Stock v7.1.8 O2 LTO; same source with `CONFIG_EBPFOS=y`; AOT | Each gap is attributed to support code or to AOT code | CODEGEN |
+| E2 | Does a whole-path specialized version beat stock, per file? | Specialize the whole private call chain of a read or stat path, not one function: known `f_op` devirtualized, unused LSM and fsnotify branches removed under recorded assumptions, inlining across the chain. Generic transform, retired when an assumption changes. Workloads: hot-cache reads, SQLite and RocksDB cached reads, `git status`, `find` | Stock O2 | Faster than stock on a real workload, in most paired boots | CODEGEN |
+| E3 | Does per-process PGO beat any single global kernel? | Two real tenants at once, such as a static web server and a key-value store. Each view is built with its own profile. Same source, so this is level 1 in the design and needs no assumptions | Stock; global PGO for tenant A; global PGO for tenant B; BOLT if available | Each tenant does better than under the other tenant's global profile, and neither loses against stock | CODEGEN, after E2 |
+| E4 | Does a different policy per file or request pay off? | Change a function with no existing hook or knob for one file or connection, such as readahead (`page_cache_sync_ra`, `page_cache_async_ra`) under a cold random or strided workload. Count I/Os as well as time, because counts resist host noise | Stock; `posix_fadvise` and existing sysctls where they apply | A gain the existing knobs cannot reach | CODEGEN, after E2 |
+| E5 | Can selection really work per process, per file and per request together? | One workload with all three granularities active: cgroup rule, per-open-file operations table, per-socket table. Measure selection cost and that peers are unaffected | Same image with no rule | Peers unchanged; cost reported per granularity | LIVE, after the full transaction |
+| E6 | Does admission separate bugs from fixes in real Linux code? | Replay the 103 fix pairs at each landed mechanism, on current main, by bug kind | The 2026-11-03 baseline | Post-fix admitted rises; at least one pre-fix version refused because of its defect | ADMIT |
+| E7 | Can a real agent improve its own workload by changing kernel code? | Give a coding agent a real workload and a goal. It reads the source, proposes C changes, and each goes through compile, verifier, effects check and scoped publish. Record proposals, refusals with causes, gains, time to first gain, and rollback after a regression. Never ask for harmful code; bad proposals are only those that occur naturally | Tuned stock knobs; a `sched_ext` or `struct_ops` hook where one exists | A measured gain from a function that has no hook, with a verified body | ADMIT, after targets verify |
+| E8 | What does an agent's churn cost its neighbours? | Peer tenant p50 and p99 while another tenant switches and rolls back thousands of times, because text patching interrupts every CPU | Same peer with no churn | Output errors zero; peer latency cost reported | LIVE |
+| E9 | Is the barrier model right? | Replay the 250-function sample and the target list on current main, each time mechanisms land, at most every two hours. Compare with the sample's predicted mechanism sets. Report predicted-and-passed, predicted-but-failed, and passed-unpredicted | The sample's `conditional_required_mechanisms` | Most predicted functions pass; each miss gets a named new barrier | VPOINTER |
+
+## Target functions
+
+The verifier work goes vertically as well as by class, so that both stories have verified bodies to use. A changed version needs its own body verified and contracts for what it calls.
+
+`vfs_read`, `vfs_write`, `ksys_read`, `ksys_write`, `rw_verify_area`, `vfs_fstatat`, `vfs_statx`, `cp_new_stat`, `vfs_getattr`, `page_cache_sync_ra`, `page_cache_async_ra`, `page_cache_ra_order`, `filemap_read`, `filemap_get_pages`, `generic_file_read_iter`, `ext4_file_read_iter`, `anon_pipe_read`, `anon_pipe_write`, `unix_stream_sendmsg`, `tcp_sendmsg`, `tcp_recvmsg`, `futex_wake`, `futex_wait`, `balance_dirty_pages`, `folio_mark_accessed`.
+
+This list selects what to look at first. It selects no rule: a repair still covers all instances ("Every mechanism applies to all instances at once"), and no function gets an annotation or exception.
+
+## Measurement conditions
+
+Timing runs need a quiet machine, which the shared Workspace is not. Final timing runs either on a second machine or in a window with the lanes stopped. Until then, report paired ratios, I/O counts and retired instructions, and treat small differences as noise. The baseline for every performance claim is stock Linux, not our native build.
