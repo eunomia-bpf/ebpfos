@@ -3185,3 +3185,43 @@ Both TEST jobs ended and their own node scratch was removed.
 Conclusion: the namespace load blocker clears and finite replacement remains
 correct. The expanded function check is still failed at native target binding;
 keep that failure and the exact LIVE/LINK handoff visible in functions.md.
+
+## Guarded callback joins with current shared libbpf, November 4
+
+Question: does the existing guarded callback check retain its load boundaries
+and original accepted execution when composed with the newly published source
+resolver, rather than only the preceding pinned SDK's libbpf?
+
+Setup: run the existing callback-owner KVM node through make kvm-test with
+CALLBACK_JOIN, optional-owner, callback-input and matching unsigned-char
+namespace modes. Use VABIe935813cc4's paired frozen baseline/candidate
+frontends, the retained namespace-repaired image/BTF, and freshly built
+current shared libbpf7ff/exporter. The guest uses2GiB; no full compiler stage,
+kernel link or source replay is started.
+
+| Existing check | Actual result | Evidence |
+|---|---|---|
+| Guarded joins, current shared resolver | Pass;52.391204s outer,51.94s pytest | results/test-20261104T144321Z/receipt-summary.json |
+| Original accepted NULL/early-return caller | Executes expected zero/17 results | callback-owner/candidate execution output |
+| Joined data callers | Valid producer loads and scalar/NULL/incompatible-target refusals preserved; load-only | callback-owner/data-verdicts.json and raw verifier logs |
+
+Limits: paired frontends are the declared immutable compiler products, not
+fresh builds of every current shared header. Joined data does not execute a
+Native target, attach or publish a component. The Native-entry EOPNOTSUPP
+controls and field-authority successor remain separate refusals. No Linux
+admission total, whole-rung acceptance, complete runtime or new per-scope
+version proof is inferred. The owner SDK result and this current-libbpf
+composition result qualify their respective inputs, not an isolated timing
+comparison.
+
+The same IMAGE rung4 A owner retains completed Source0/corpus preparation;
+no terminal binding/export/full A receipt exists at this check. IMAGE owns
+the sole continuation and pre-B MEASURE handoff. TEST starts no duplicate
+full job, restores no archive during live binding, and leaves peer scratch
+and the coordinator's rung3 disk pause intact.
+
+Conclusion: guarded callback boundaries and the original accepted execution
+remain correct with current shared cold resolution. Raw commands, compiled
+controls and central log/.rc0 are retained; the TEST job ended and its own
+node scratch was removed. Full A/B and the expanded entry_prepare binding
+failure remain open in functions.md.

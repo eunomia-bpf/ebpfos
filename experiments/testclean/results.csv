@@ -319,3 +319,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T142727Z,source-strong-weak-absent-owner-kvm,pass,36.55518324486911,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/Native49-tier-outcomes
 20261104T142727Z,forced-legacy-weak-native49-owner-kvm,pass,26.962853983975947,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader
 20261104T142727Z,forced-legacy-weak-native2-owner-kvm,pass,27.04809142742306,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader
+20261104T144321Z,guarded-callback-join-current-libbpf-kvm,pass,52.391204374842346,results/test-20261104T144321Z/receipt-summary.json,VABIe935813cc4/LIVE7ff/current-shared-exporter/load-only-joined-data
