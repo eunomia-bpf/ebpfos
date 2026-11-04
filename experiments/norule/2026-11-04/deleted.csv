@@ -1375,3 +1375,6 @@ runtime/tests/generated_operations_check.c,main,writable operations binding refu
 runtime/tests/test_generated_operations_kvm.py,test_generated_operations,writable binding refusal assertions deleted,92923f77a138cd18097816481e243754c17f0b29,
 kernel/ebpfos/function_contract.h,ebpfos_function_binding_open_pure,typed fd lookup rejects an existing program of another program type,7e699e9a5738643efad562811f2cec73f620c56b,link_type_context
 kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,typed fd lookup rejects an existing program of another program type,7e699e9a5738643efad562811f2cec73f620c56b,
+tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,"CPU source symbol original name, type and unique BTF ID equality",d6f208ef146d87130ad92219d8eee94593bbe096,
+tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,CPU area original metadata coordinates must equal source extent,d6f208ef146d87130ad92219d8eee94593bbe096,
+tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,CPU pointer producer BTF declaration must be unique,d6f208ef146d87130ad92219d8eee94593bbe096,
