@@ -5,7 +5,6 @@ Run each phase explicitly; only ``full`` starts complete composition.
 """
 import argparse
 import csv
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -117,6 +116,31 @@ def native(inputs, raw, scratch):
         minimum_memory=12)
 
 
+def finish_native(inputs, raw, scratch):
+    # The interrupted build finished Kbuild but not its retained-input copy.
+    # Reuse the build module's actual-source capture, without another link.
+    from tools.aot.build import capture_native_sources, compile_pass
+    work = inputs.parent/'runtime-kbuild'
+    for source, target in ((work/'vmlinux', inputs/'native.vmlinux'),
+            (work/'arch/x86/boot/bzImage', inputs/'native.bzImage'),
+            (work/'.config', inputs/'kernel.config')):
+        shutil.copyfile(source, target)
+    namespace = inputs/'namespace-private-bodies'
+    compile_pass(ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp',
+        namespace, plugin=False, libraries=('all',))
+    observations = []
+    units = capture_native_sources(work, inputs/'native-units', namespace,
+        optimizer_inputs=observations)
+    capture = json.loads((inputs/'link.json').read_text())
+    capture['native_inline_inputs'] = dict(source_archive=str(work/'vmlinux.a'),
+        frontend=observations, lto=dict(input=str(inputs/'linked-ir.preopt.bc'),
+        remarks=str(inputs/'linked-ir.opt.yaml')))
+    (inputs/'link.json').write_text(json.dumps(capture, indent=2)+'\n')
+    (inputs/'source-modules.json').write_text(json.dumps(
+        [str(inputs/'linked-ir.bc'), *map(str, units)], indent=2)+'\n')
+    print('Completed retained native/Source publication from the finished Kbuild', flush=True)
+
+
 def finite(inputs, raw, scratch):
     compiler = Path('/workspaces/asm-inputs/build/rung2-compiler-global-types')
     extracted = inputs/'decoder-extracted'
@@ -183,50 +207,47 @@ def full(inputs, raw, scratch):
     for phase in ('sequence-kvm', 'state-kvm'):
         if json.loads((raw/(phase+'-status.json')).read_text())['returncode']:
             raise RuntimeError('Complete composition awaits the finite global publication pass')
-    print('Finite global checks passed; waiting for the existing test lock', flush=True)
-    with Path('/workspaces/.agent-state/locks/make-test.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        compiler = Path('/workspaces/asm-inputs/build/rung2-compiler-global-types')
-        sources = json.loads((inputs/'source-modules.json').read_text())
-        compiled = inputs/'full-compiled'
-        argv = [sys.executable, '-m', 'tools.componentizer.whole_kernel.compile_source',
-            '--compiler', str(compiler), '--native', str(inputs/'native.vmlinux'),
-            '--output', str(compiled), '--cache', str(scratch/'cache'), '--jobs', '2']
-        for source in sources:
-            argv += ['--source', source]
-        # Reuse available unit-cache records without growing node scratch
-        # alongside another lane's cache. Actual products stay reusable inputs.
-        run_step(raw, 'full-source', argv, minimum_memory=12,
-            env=dict(os.environ, EBPFOS_WK_CACHE_POLICY='read-only'))
-        catalog = inputs/'full-catalog/catalog.json'
-        argv = [sys.executable, 'tools/rt.py', 'components', 'discover',
-            '--ir', sources[0], '--image', str(inputs/'native.vmlinux'),
-            '--reader', str(inputs.parent/'runtime-reader-static'),
-            '--work', str(catalog.parent), '--out', str(catalog), '--after-initmem']
-        for source in sources[1:]:
-            argv += ['--source-module', source]
-        run_step(raw, 'full-discovery', argv, minimum_memory=12)
-        os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
-        from tests.toolchain import build
-        recipe = json.loads((inputs/'finite-compose.json').read_text())
-        recipe.update(catalog=str(catalog), units=str(compiled/'compilation.json'),
-            linker=str(build('component_link/link.cpp')), resume=False, jobs=1)
-        (inputs/'full-compose.json').write_text(json.dumps(recipe, indent=2)+'\n')
-        run_step(raw, 'full-compose', [sys.executable, '-m', 'runtime.link.image_source',
-            '--config', str(inputs/'full-compose.json'), '--out', str(inputs/'full-composed')],
-            minimum_memory=12)
-        config = json.loads((inputs/'state-run.json').read_text())
-        config.update(bundle=str(inputs/'full-composed'), keep_native=False,
-            coverage='complete-matching-runtime-input-set-global-publication')
-        (inputs/'full-run.json').write_text(json.dumps(config, indent=2)+'\n')
-        run_step(raw, 'full-runtime', [sys.executable, '-m', 'tools.eval', 'image-workloads',
-            '--config', str(inputs/'full-run.json'), '--out', str(raw/'full-runtime')],
-            minimum_memory=12)
+    print('Finite global checks passed; starting without the test lock per operator', flush=True)
+    compiler = Path('/workspaces/asm-inputs/build/rung2-compiler-global-types')
+    sources = json.loads((inputs/'source-modules.json').read_text())
+    compiled = inputs/'full-compiled'
+    argv = [sys.executable, '-m', 'tools.componentizer.whole_kernel.compile_source',
+        '--compiler', str(compiler), '--native', str(inputs/'native.vmlinux'),
+        '--output', str(compiled), '--cache', str(scratch/'cache'), '--jobs', '2']
+    for source in sources:
+        argv += ['--source', source]
+    # Reuse available unit-cache records without growing node scratch.
+    run_step(raw, 'full-source', argv, minimum_memory=12,
+        env=dict(os.environ, EBPFOS_WK_CACHE_POLICY='read-only'))
+    catalog = inputs/'full-catalog/catalog.json'
+    argv = [sys.executable, 'tools/rt.py', 'components', 'discover',
+        '--ir', sources[0], '--image', str(inputs/'native.vmlinux'),
+        '--reader', str(inputs.parent/'runtime-reader-static'),
+        '--work', str(catalog.parent), '--out', str(catalog), '--after-initmem']
+    for source in sources[1:]:
+        argv += ['--source-module', source]
+    run_step(raw, 'full-discovery', argv, minimum_memory=12)
+    os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
+    from tests.toolchain import build
+    recipe = json.loads((inputs/'finite-compose.json').read_text())
+    recipe.update(catalog=str(catalog), units=str(compiled/'compilation.json'),
+        linker=str(build('component_link/link.cpp')), resume=False, jobs=1)
+    (inputs/'full-compose.json').write_text(json.dumps(recipe, indent=2)+'\n')
+    run_step(raw, 'full-compose', [sys.executable, '-m', 'runtime.link.image_source',
+        '--config', str(inputs/'full-compose.json'), '--out', str(inputs/'full-composed')],
+        minimum_memory=12)
+    config = json.loads((inputs/'state-run.json').read_text())
+    config.update(bundle=str(inputs/'full-composed'), keep_native=False,
+        coverage='complete-matching-runtime-input-set-global-publication')
+    (inputs/'full-run.json').write_text(json.dumps(config, indent=2)+'\n')
+    run_step(raw, 'full-runtime', [sys.executable, '-m', 'tools.eval', 'image-workloads',
+        '--config', str(inputs/'full-run.json'), '--out', str(raw/'full-runtime')],
+        minimum_memory=12)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('host', 'native', 'finite', 'full'))
+    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/nums-inputs/build/runtime-native-ftrace'))
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/link-exception-decoder'))
