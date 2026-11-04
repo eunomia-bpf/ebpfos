@@ -1307,6 +1307,31 @@ receipts at `results/test-20261103T233842Z/`, with central
 IMAGE through its lane record; no foreign workload-runner draft is changed
 and no duplicate native guest or Source is launched by TEST.
 
+On November4, IMAGE `02dc7045e0` lands the qualified read-only cache
+provider and starts the sole corrected Source owner614915 at02:22:07 UTC.
+TEST now adopts that exact `env EBPFOS_WK_CACHE_POLICY=read-only` Source
+command, with `native-global-vars.vmlinux` and no backend-only re-emission.
+The original source modules, UNITS profile, shared cache and durable output
+chain stay in the same cohort. Census consumes that actual durable compiled
+output; binding and export consume its durable prepared output. The owner
+raw template's transient `{work}` paths are resolved to those directories.
+
+The canonical AOT build also adopts the owner's explicit global-VAR
+`MAKEFLAGS`, equal to the successful engine-build environment. Published
+boot inputs equal every consumed field in the owner workload recipe. No
+other rung or baseline config changes. These data checks are retained in
+`results/test-20261104T022541Z/canonical-adoption.json`. The existing recipe
+orchestration item passes again after this change (outer1.2639s, pytest0.74s),
+central `20261104T022541Z.{log,rc}` terminal0. The actual corrected engine44
+protocol KVM pass at020909Z and the owner's read-only cache KVM control remain
+separate qualifications; no complete corrected A4 or B4 pass is inferred.
+
+TEST starts no duplicate Source or kernel build. Continue the existing
+`results/rung4-isolation/full-source` result directory so completed stage
+receipts can be reused after the active owner finishes. Source owner614915
+is still active at this adoption; fresh lowering, complete export and B
+remain pending.
+
 Limits: this is recipe alignment and preparation qualification. It is not a
 new compiled-body load, AOT boot or complete rung4 result. No Source, link or
 guest was duplicated. IMAGE's full A/B and LINK's full Native1 runtime remain

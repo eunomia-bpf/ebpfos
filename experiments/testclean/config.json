@@ -362,6 +362,8 @@
       "compile_and_load": {
         "commands": [
           [
+            "env",
+            "EBPFOS_WK_CACHE_POLICY=read-only",
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "tools/compiler.py",
             "whole-kernel",
@@ -369,7 +371,7 @@
             "--compiler",
             "/workspaces/asm-inputs/build/rung2-compiler-global-types",
             "--native",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
             "--output",
             "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
             "--source",
@@ -379,10 +381,11 @@
             "--source",
             "/workspaces/rung1-inputs/04-isolation-dynamic-matched/native-units/arch/x86/boot/startup/map_kernel.pi.bc",
             "--cache",
-            "/var/tmp/ebpfos-source-cache",
-            "--reemit-codegen"
+            "/var/tmp/ebpfos-source-cache"
           ],
           [
+            "env",
+            "EBPFOS_WK_CACHE_POLICY=read-only",
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "-m",
             "tools.aot.census",
@@ -398,11 +401,15 @@
             "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
+            "env",
+            "EBPFOS_WK_CACHE_POLICY=read-only",
             "/workspaces/rung1-inputs/compiler/koperation-ids",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.vmlinux"
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux"
           ],
           [
+            "env",
+            "EBPFOS_WK_CACHE_POLICY=read-only",
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "-m",
             "tools.aot.prepare_image_inputs",
@@ -416,6 +423,8 @@
             "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],
           [
+            "env",
+            "EBPFOS_WK_CACHE_POLICY=read-only",
             "/workspaces/.agent-state/full-test/venv/bin/python",
             "-m",
             "tools.aot.census_export",
@@ -426,7 +435,7 @@
             "--driver",
             "/workspaces/rung2-inputs/build/exporter/image_export",
             "--kernel-image",
-            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/export-kernel-matched/native.bzImage",
+            "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/export-kernel-native-entry/native.bzImage",
             "--run",
             "{raw}/verification-kvm-matched-jit",
             "--output",
@@ -450,6 +459,8 @@
       "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
       "aot_build": [
         [
+          "env",
+          "MAKEFLAGS=PAHOLE_FLAGS=-j\\ --btf_features=encode_force,var,float,enum64,decl_tag,type_tag,optimized_func,consistent_func,decl_tag_kfuncs\\ --btf_features=attributes\\ --btf_features=layout\\ --btf_features=global_var",
           "/workspaces/.agent-state/full-test/venv/bin/python",
           "-m",
           "tools.aot.build",
