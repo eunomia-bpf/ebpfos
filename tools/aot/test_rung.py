@@ -247,6 +247,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     executions = {}
     executing_stage = None
     pool_failure = True
+    reader_builds = []
     actual_step = measure.run_step
     llvm_libdir = subprocess.check_output(['llvm-config-18', '--libdir'], text=True)
 
@@ -322,6 +323,11 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
             assert (unit/'lowered.bc').read_bytes() == b'lowered.bc'
             assert (prepared/'program.o').read_bytes() == b'bound BPF'
             assert (inputs/'linked-ir.bc').read_bytes() == b'original configured Native module'
+        elif argv[:4] == [sys.executable, rung.ROOT/'tools/compiler.py', 'component-link', 'build-link-units']:
+            assert options['check']
+            assert argv[4] == inputs/'compiler/link-units'
+            reader_builds.append(argv)
+            argv[4].touch()
         elif argv[0] == 'clang-18' and '-o' in argv:
             Path(argv[argv.index('-o')+1]).touch()
         return subprocess.CompletedProcess(argv, 0)
@@ -330,6 +336,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     monkeypatch.setattr(subprocess, 'run', execute)
     monkeypatch.setattr(rung, 'configure', configure)
     def build_aot_tool(source, binary, **options):
+        assert binary.name != 'link-units'
         binary.touch()
         if binary.name == 'census-unit':
             assert '-I'+str(tmp_path/'kernel/tools/lib') in options['extra_flags']
@@ -384,6 +391,11 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert resumed['link']['manifest'] == recipe['link']['manifest']
     assert executions == dict(compile=1, prepare=1, pools=2, A=1)
     assert json.loads((raw/'retired-compiler-originals.json').read_text()) == retired
+    assert len(reader_builds) == 1
+    (inputs/'compiler/link-units').unlink()
+    rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
+    assert len(reader_builds) == 2
+    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
 
     # A later rung reuses the lane's existing Kbuild tree; the additional
     # mechanism fragment follows that rung's ordinary configuration.

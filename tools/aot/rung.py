@@ -145,9 +145,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
     # Reuse the original Native/Source planner's role authority; physical AOT
     # entry sites do not turn a private body into a public call boundary.
     if not (tools/'link-units').exists():
-        compile_pass(ROOT/'tools/componentizer/component_link/link_units.cpp',
-                     tools/'link-units', plugin=False, libraries=('all',),
-                     extra_flags=('-fexceptions',))
+        subprocess.run([sys.executable, ROOT/'tools/compiler.py', 'component-link',
+                        'build-link-units', tools/'link-units'], check=True)
     run_step(raw, 'native-entry-roles', [str(tools/'link-units'), modules[0],
              str(inputs/'native.vmlinux'),
              *[arg for module in modules[1:] for arg in ('--source-module', module)]], resume=resume)

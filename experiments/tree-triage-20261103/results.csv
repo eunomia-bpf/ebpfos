@@ -120,3 +120,7 @@ REVIEW-093,19 existing measurement host cases,PASS: 19 tests; no added method,af
 REVIEW-093,actual KVM old/current receipt evaluator,PASS: old rc1/one failure; new rc0/two pass; 10.735585s;25GiB available,guest-summary.json; extract in this CSV; private raw retired after push
 REVIEW-093,host test budget,294 =232 pytest selected +62 lit; no new methods; collection rc2 on foreign guest draft,VABI runtime/tests/test_unused_arguments_kvm.py:264; five HEAD test functions guest-marked
 REVIEW-093,scope/self-review,PASS: 2 clean source/test paths; production -1; tests +17; frozen files untouched,owned.patch; raw private until push
+REVIEW-096,existing cohort/cache test before/after,expected old FAIL; new PASS 1 case/10.85s; registration unchanged,before-host.log / after-host.log; private until pushed extract
+REVIEW-096,exact old/new production guard execution,PASS: actual private and registered builds; second execution builds0,actual-summary.json; extract in analysis/CSV
+REVIEW-096,maintained private-holder reader inputs host/KVM,PASS: 8 host +8 guest JSON comparisons; 4 variants; 2 holders; 14.844143s;24GiB,actual-summary.json; private raw retired after push
+REVIEW-096,scope and host-test budget,PASS: production -1; existing test +12;9 functions unchanged; prior total294; no frozen/foreign edits,owned.patch; both recipes use same unchanged shared draft headers

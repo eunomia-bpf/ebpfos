@@ -1635,3 +1635,53 @@ REVIEW-093 publication correction:97c47c55ef normalized one historical
 REVIEW-065 results-row CRLF while updating the owned CSV. A forward-only
 correction restores its exact original bytes; no values, source or tests
 change. The complete pre-step CSV prefix now matches its parent byte for byte.
+
+
+## REVIEW-096 — reuse the registered link-units builder
+
+The approved duplication still holds: rung.rebuild compiles the shared reader
+with its private compile_pass recipe while runtime/link/components.py uses the
+registered component-link build-link-units command. Replace only that private
+call with the existing command, preserving the binary-exists guard. Both
+rung.py and its existing test were clean. No frozen census/export/whole-image
+or runtime/aot path changes; corrected rung3 A still has no terminal receipt.
+
+Extend the existing cohort/cache test, with no new method or registration:
+require the registered command for the independent reader, preserve it across
+successful resumes, and reconstruct it when only that cached reader is absent.
+The old route fails the focused assertion; the new route passes the complete
+existing test (10.85s), including stage retry, input retirement and real recursive
+GNU make controls. Completed compile/prepare/A stages do not rerun for a missing
+reader. Both actual extracted production guard blocks also skip their second
+execution when their binaries exist.
+
+Execute each exact production block with the actual compiler/build command.
+Using the maintained type_user_functions.c/type_user_offset.c/type_user_host.c
+private-layout inputs, both built readers agree on inventory, components,
+relocated entry image and missing-publication-binding catalogs. The existing
+two private holders, three relocated reserved entries and unbound entry
+properties are checked. All8 host invocations and8 actual KVM invocations
+return0 with matching parsed JSON. Guest time 14.844143s; memory preflight24GiB.
+This qualifies the builder/reader route on maintained inputs, not a full rung
+rebuild, kernel-rule transaction or new measurement number.
+
+The shared reader inputs include LIVE's dirty native_entry_slots.h. Both
+recipes consume the same current tree; observed dirty componentizer files
+remain byte-identical across the builds and are never staged. This is current
+shared-source qualification, not a claim that those drafts are landed.
+REVIEW-079 (native_entry_slots.h) and097 (kernel_symbol_addresses.h) stay with
+LIVE until their drafts land. REVIEW-098's proposed component_census change
+and other frozen producer rows remain deferred while corrected3 A is pending.
+
+Production net -1 line, existing test +12 lines; its9 test functions and all
+registrations are unchanged. The prior observed host budget is294, with no
+increase here. No full make test or full collection replay is run; the last
+collection's foreign VABI guest-draft syntax error is not declared repaired.
+Only the two clean nominated files and TREE's existing records are submitted.
+Self-review confirms the command matches runtime/link/components.py, guard
+behavior remains, and no new helper, config, policy or call-path work is added.
+
+All own jobs are terminal. Private raw/builds/guest evidence remain under
+/var/tmp/tree-review096 until these records and the CSV extract are pushed,
+then are removed. No large output grows /workspaces; no foreign scratch is
+removed. Next is the smallest eligible remaining approved row.
