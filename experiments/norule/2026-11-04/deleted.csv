@@ -360,3 +360,5 @@ kernel/bpf/fixups.c,bpf_fixup_call_args,instruction exception annotations requir
 kernel/bpf/fixups.c,bpf_do_misc_fixups,"if ((!insn->dst_reg && i + 1 >= insn_cnt) ||
 			    (insn->dst_reg && !i))",e4c933c28022eb4a6739c7d4ebf822738bf87a3b
 kernel/bpf/fixups.c,bpf_do_misc_fixups,orphan KOperation payload sidecar\n,e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/map_in_map.c,bpf_map_fd_get_ptr,"if (!inner_map_meta->ops->map_meta_equal(inner_map_meta, inner_map))",54ab0ebef504ea9b6c4e76322ced35a58178f21b
+kernel/bpf/map_in_map.c,bpf_map_fd_get_ptr,if (!bpf_ebpfos_map_external_get(inner_map)),54ab0ebef504ea9b6c4e76322ced35a58178f21b
