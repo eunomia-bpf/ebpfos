@@ -1162,3 +1162,38 @@ baseline below 300 (no fresh global collection is claimed). Guest preflight saw
 removed; cleanup.json retains its byte count. Raw logs, inputs, compiler tool
 paths, invocation scripts and guest receipts are under
 results/tree-triage-20261103/review065/.
+
+
+### REVIEW-066: one LLVM storage-expression operation reader
+
+The approved row still held. The owner moved to
+native_set/scalar_storage_expression.h; current HEAD has four repeated LLVM
+DIExpression readers, including two in EncodedStorageValues. All four assigned
+headers were clean. The existing operation-owning header now supplies
+storageValueOperations(const llvm::DIExpression *), directly including its IR
+metadata dependency. Each consumer uses it with unchanged operation order, full
+opcode width and first-argument-or-zero semantics. The separate raw DWARF byte
+decoder, affine recognizer, type/annotation/allocation rules and binding
+requirements remain unchanged. Production change is +12/-12, net zero lines;
+no new module, runtime call, configuration or registered test.
+
+The existing scalar_fragment_read_contract passes before (101.82s) and after
+(82.83s), including scalar fragments, missing-location Boolean/native source
+storage, encoded declarations and nonmatching value/type/identity/width/escape
+controls. The existing scalar_storage_expression executable passes its 95
+identity, affine and refusal controls before and after. The foreign draft in
+test_native_memory_contracts.py is only read/run, never edited or staged. Both
+production encoder and typed binder rebuild through tests.toolchain. Real KVM
+on /workspaces/ptview-inputs/bzImage runs the current encoder on positive, wrong
+Boolean type and wrong expression inputs (all three BTF outputs byte-identical
+to host), the current binder on encoded, uncomposed, fragment and bad-offset
+inputs (all four JSON decisions identical to host), and all 95 expression
+controls. These are compiler controls, not whole-image, live binding, verifier
+admission or workload measurements. Preflight saw 23 GB available.
+
+Independent exact frozen-patch review passes. Fresh collection finds 232 host
+pytest plus 58 lit cases, total 290; this row adds zero registered cases. All
+own jobs are terminal; only /var/tmp/tree-review066 was removed, with bytes and
+path-user check recorded in cleanup.json. Raw commands, inputs, tool locations,
+compiler logs and guest receipts remain under
+results/tree-triage-20261103/review066/.

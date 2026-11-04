@@ -117,9 +117,7 @@ public:
            logical->getSizeInBits()!=32 && logical->getSizeInBits()!=64) ||
           (logical->getEncoding()!=dwarf::DW_ATE_signed && logical->getEncoding()!=dwarf::DW_ATE_unsigned &&
            logical->getEncoding()!=dwarf::DW_ATE_signed_char && logical->getEncoding()!=dwarf::DW_ATE_unsigned_char))return {};
-      std::vector<StorageValueOperation> operations;
-      for(auto op:description->getExpression()->expr_ops())
-        operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+      auto operations=storageValueOperations(description->getExpression());
       auto expression=scalarStorageExpression(operations);
       if(!expression || expression->bytes!=1 || !expression->factor)return {};
       std::string value="ebpfos.storage.encoded_source:";
@@ -160,9 +158,7 @@ public:
     }
     std::optional<ScalarStorageExpression> expression;
     for(auto *description:source) {
-      std::vector<StorageValueOperation> operations;
-      for(auto op:description->getExpression()->expr_ops())
-        operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+      auto operations=storageValueOperations(description->getExpression());
       auto parsed=scalarStorageExpression(operations);
       if(!parsed || parsed->bytes!=physical->size || !parsed->factor ||
           !description->getVariable()->getAnnotations().empty())return false;

@@ -408,9 +408,7 @@ llvm::json::Array importTypedKernelGlobals(llvm::Module &module,ImageTypes &type
                 field->getAnnotations().empty() && !field->getOffsetInBits() &&
                 field->getSizeInBits()==view->getSizeInBits())type=field->getBaseType();
         auto *native=types.image.type(types.image.strip(value));
-        std::vector<StorageValueOperation> expression;
-        for(auto op:description->getExpression()->expr_ops())
-          expression.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+        auto expression=storageValueOperations(description->getExpression());
         bool addressOnly=!storageUses.opaque && kernelGlobalEqualityOnly(global) &&
             type && type->getSizeInBits()==uint64_t(bytes)*8;
         bool identity=global.getValueType()->isIntegerTy() &&

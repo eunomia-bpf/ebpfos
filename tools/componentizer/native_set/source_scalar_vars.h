@@ -111,9 +111,7 @@ inline std::vector<ComputedScalar> sourceScalarVariables(const char *sourcePath,
         meaning=alias->getBaseType();
       }
       bool bit=integer && integer->getBitWidth()==1;
-      std::vector<StorageValueOperation> operations;
-      for(auto op:description->getExpression()->expr_ops())
-        operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+      auto operations=storageValueOperations(description->getExpression());
       bool representation=projected || description->getExpression()->getNumElements()==0 ||
           (!global.isDeclaration() && identityScalarStorage(operations,bytes)) ||
           (bit && booleanDescription(expression,meaning));

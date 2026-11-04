@@ -2,11 +2,19 @@
 #pragma once
 #include "llvm/ADT/ArrayRef.h"
 #include "llvm/BinaryFormat/Dwarf.h"
+#include "llvm/IR/DebugInfoMetadata.h"
 #include <cstdint>
 #include <optional>
 #include <vector>
 namespace ebpfos {
 struct StorageValueOperation { uint64_t code; uint64_t argument=0; };
+inline std::vector<StorageValueOperation>
+storageValueOperations(const llvm::DIExpression *expression) {
+  std::vector<StorageValueOperation> operations;
+  for(auto op:expression->expr_ops())
+    operations.push_back({op.getOp(),op.getNumArgs()?op.getArg(0):0});
+  return operations;
+}
 struct ScalarStorageExpression { unsigned bytes; uint64_t factor,constant; };
 // Recognize one scalar read followed by affine value operations, modeled
 // modulo the DWARF stack width. No second read, address offset or branch fits.
