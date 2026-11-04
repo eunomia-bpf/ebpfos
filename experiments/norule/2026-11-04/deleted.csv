@@ -497,3 +497,7 @@ kernel/ebpfos/function_entries.c,bpf_entry_link_update,"if (link->ops != &entry_
        (attr->link_update.entry.old_prog_fds || attr->link_update.entry.old_operations_fds)))",4cb2070368c1ca36f5f6fe31d79abde8400a774d
 kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (!!attr->link_update.entry.migration_prog_fd != !!attr->link_update.entry.reverse_prog_fd),4cb2070368c1ca36f5f6fe31d79abde8400a774d
 kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (!set->epoch_mode || operations_count),4cb2070368c1ca36f5f6fe31d79abde8400a774d
+kernel/ebpfos/function_entry_calls.h,entry_module_calls,"if (module_address_is_exported(set->source_module, address))",02f214862bb7ed341c40965112636ebf9f263a78
+kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (!count),02f214862bb7ed341c40965112636ebf9f263a78
+kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (set->slot_count == start),02f214862bb7ed341c40965112636ebf9f263a78
+kernel/ebpfos/function_entry_calls.h,entry_module_calls,"if (!entry_native_instruction(&slots[i], 1, instruction))",02f214862bb7ed341c40965112636ebf9f263a78
