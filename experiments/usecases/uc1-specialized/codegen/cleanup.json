@@ -252,5 +252,31 @@
       }
     ],
     "reclaimed_allocated_bytes": 185856000
+  },
+  "completed_source_raw": {
+    "observed_at": "2026-11-04T01:27:59.947505+00:00",
+    "reclaimed_allocated_bytes": 4630806528,
+    "allocated_bytes_by_name": {
+      "source.bc": 2386636800,
+      "program.o": 2244169728
+    },
+    "files_by_name": {
+      "source.bc": 7286,
+      "program.o": 7286
+    },
+    "skipped_open_or_changed_files": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/common-raw-retirement-20261104T012759Z.jsonl.gz",
+    "completed_journal_bytes": 1073364,
+    "completion_journal": "/var/tmp/uc1-codegen/compiled/compilation.partial.jsonl",
+    "purpose": "Retire only source.bc and old program.o after successful terminal records. Worker cache save precedes the journal write; cache close only snapshots bookkeeping. The active census packager consumes retained lowered.bc and re-emits through the common companion backend. Final IR, logs, original modules, cache and unfinished units remain.",
+    "consumer": "/workspaces/uc1-inputs/codegen/compiler-sdk/tools/aot/census.py"
+  },
+  "interrupted_source_final_cleanup": {
+    "source_status": "/workspaces/uc1-inputs/codegen/common-durable-resume4-status.json",
+    "archive": "/workspaces/uc1-inputs/codegen/common-interrupted.tar.gz",
+    "archive_bytes": 1963204637,
+    "reclaimed_scratch_allocated_bytes": 7181328384,
+    "end": "2026-11-04T02:40:27.460320+00:00",
+    "note": "Job archived required IR/logs before removing its remaining own scratch. This removal is additional to completed_source_raw; the retained archive consumes persistent storage."
   }
 }
