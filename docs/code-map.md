@@ -83,7 +83,7 @@ from source compilation to native-section replacement.
 | Process integration | `runtime/process/` | Existing process-side runtime support. |
 | Workload observations | `runtime/measure/` | Native observations, workload controls and CSV handling. |
 | Struct-ops controls | `runtime/structops-eval/` | Existing struct-ops evaluation fixtures. |
-| Runtime controls | `runtime/tests/` | Host checks, fixtures and real KVM function checks. |
+| Runtime controls | `runtime/tests/` | Host checks, fixtures and real KVM function checks, including task entry versions and default non-task execution in the existing kernel-rule fixture. |
 
 ## Evaluation, guests and kernel
 

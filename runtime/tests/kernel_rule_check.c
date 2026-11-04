@@ -95,6 +95,7 @@ static uint32_t sampling_hash(uint64_t identity)
 {return (identity * UINT64_C(0x61c8864680b583eb)) >> 32;}
 #include "kernel_rule_context_check.h"
 #include "kernel_rule_callbacks_check.h"
+#include "kernel_rule_plt_check.h"
 int main(void)
 {
  checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,expected,actual,passed\n",checks);
@@ -106,6 +107,7 @@ int main(void)
  struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);
  check("module_types",libbpf_get_error(types),0);
  int btf=module_btf();check("module_btf_fd",btf>=0,1);
+ if(getenv("L6_PLT_POC"))return plt_checks(types,btf);
  int type=btf__find_by_name_kind(types,"l6_methods",BTF_KIND_STRUCT),variable=btf__find_by_name_kind(types,"l6_original",BTF_KIND_VAR);
  check("methods_type",type>0,1);check("original_table",variable>0,1);
  const char *bodies[]={"l6_step_canary","l6_poll_canary"};uint64_t value[2];int programs[2];

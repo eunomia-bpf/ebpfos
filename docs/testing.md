@@ -254,3 +254,15 @@ The nullable borrowed-result check in runtime/tests/test_readonly_result_kvm.py
 executes both NULL and input alternatives and refuses wrong origins, wrong offsets,
 conflicting contracts, unchecked NULL uses, read-only writes, out-of-bounds reads
 and nullable interior views the verifier cannot yet represent.
+
+The opt-in task-entry mode has a focused check at
+`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Prepare the
+existing `kernel_rule_fixture.c` module against the supplied PLT image, and
+compile `kernel_rule_check.c` with pthreads and the normal link libraries.
+Compile `kernel_rule_plt_versions.bpf.c` twice with `L6_PLT_BIAS=94` and `194`
+as `body-101.o` and `body-201.o`. Point `EBPFOS_KERNEL_RULE_INPUTS` at these
+objects, `controller` and `fixture.ko`. The check requires four different thread
+IDs, a million checked calls per thread, repeated rule updates at user-return
+boundaries, and a million default calls each from softirq and a kernel thread.
+Post-detach program-ID reclamation is checked; this alone does not establish
+safe reclamation while a caller is deliberately held inside a retiring body.

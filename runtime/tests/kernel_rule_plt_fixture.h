@@ -1,0 +1,80 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Direct calls through the same source entry in task, timer and kthread
+ * contexts. This extends the rule fixture; it installs no binding system. */
+#include <linux/kthread.h>
+long l6_plt_target(long value);
+BODY long l6_plt_target(long value) { return value + 10; }
+struct l6_plt_context {
+ struct completion done;
+ struct timer_list timer;
+ struct l6_plt_sample *sample;
+};
+static u32 l6_plt_token(void)
+{
+#ifdef CONFIG_EBPFOS_PLT
+ return READ_ONCE(current->ebpfos_version);
+#else
+ return 0;
+#endif
+}
+static void l6_plt_timer(struct timer_list *timer)
+{
+ struct l6_plt_context *ctx = timer_container_of(ctx, timer, timer);
+ struct l6_plt_sample *s = ctx->sample;
+ for (u64 i = 0; i < s->iterations; ++i) {
+  long value = l6_plt_target(7);
+  ++s->softirq_calls;s->softirq_wrong += value != 17;
+  s->softirq_context += !!in_serving_softirq();
+ }
+ complete(&ctx->done);
+}
+static int l6_plt_thread(void *opaque)
+{
+ struct l6_plt_context *ctx = opaque;
+ struct l6_plt_sample *s = ctx->sample;
+ for (u64 i = 0; i < s->iterations; ++i) {
+  long value = l6_plt_target(7);
+  ++s->kthread_calls;s->kthread_wrong += value != 17;
+  s->kthread_context += !!(current->flags & PF_KTHREAD);
+ }
+ complete(&ctx->done);
+ while (!kthread_should_stop()) msleep(1);
+ return 0;
+}
+BODY static u64 l6_plt_timed(struct l6_object *object, u64 iterations)
+{
+ u64 sum = 0;
+ for (u64 i = 0; i < iterations; ++i) sum += l6_plt_target(7);
+ return sum;
+}
+static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
+{
+ struct l6_plt_sample s;
+ if (number == L6_PLT_CALL) return l6_plt_target(7);
+ if (copy_from_user(&s, (void __user *)argument, sizeof(s))) return -EFAULT;
+ if (!s.iterations) return -EINVAL;
+ s.token = l6_plt_token();
+ if (number == L6_PLT_CONTEXT) {
+  struct l6_plt_context ctx = {.sample = &s};
+  struct task_struct *thread;
+  init_completion(&ctx.done);timer_setup(&ctx.timer, l6_plt_timer, 0);
+  mod_timer(&ctx.timer, jiffies + 1);wait_for_completion(&ctx.done);timer_delete_sync(&ctx.timer);
+  reinit_completion(&ctx.done);
+  thread = kthread_run(l6_plt_thread, &ctx, "l6-plt-default");
+  if (IS_ERR(thread)) return PTR_ERR(thread);
+  wait_for_completion(&ctx.done);kthread_stop(thread);
+ } else {
+  struct perf_event_attr attr = {.type=PERF_TYPE_HARDWARE,.size=sizeof(attr),
+   .config=PERF_COUNT_HW_INSTRUCTIONS,.disabled=1,.pinned=1,.exclude_user=1,.exclude_hv=1};
+  struct perf_event *event = perf_event_create_kernel_counter(&attr, -1, current, NULL, NULL);
+  u64 before = 0, after, enabled, running, start;
+  s.perf_error = IS_ERR(event) ? PTR_ERR(event) : 0;
+  if (!IS_ERR(event)) {perf_event_enable(event);before = perf_event_read_value(event, &enabled, &running);}
+  start = ktime_get_ns();s.result = l6_plt_timed(object, s.iterations);s.ns = ktime_get_ns() - start;
+  if (!IS_ERR(event)) {
+   after = perf_event_read_value(event, &enabled, &running);
+   perf_event_disable(event);s.instructions = after - before;perf_event_release_kernel(event);
+  }
+ }
+ return copy_to_user((void __user *)argument, &s, sizeof(s)) ? -EFAULT : 0;
+}

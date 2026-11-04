@@ -145,3 +145,63 @@ exit "$rc"
     assert {'shared_pointer_within_outer_inherits',
             'shared_pointer_parent_restored', 'shared_pointer_parallel_versions',
             'shared_pointer_same_epoch'} <= {row['check'] for row in checks}
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_task_entry_versions(request, tmp_path):
+    """Four thread decisions, resume boundaries, and default non-task calls."""
+    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to the prepared rule inputs')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image and output
+    files = {name: inputs / name for name in ('controller', 'fixture.ko', 'body-101.o', 'body-201.o')}
+    launch = '''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?
+echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+L6_PLT_POC=1 /controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+/bin/busybox dmesg > /output/dmesg
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+attempt=0
+while :; do
+ /bin/busybox rmmod kernel_rule_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+ rc=$?
+ if [ "$rc" = 0 ] || [ "$attempt" -ge 100 ]; then break; fi
+ attempt=$((attempt+1))
+ /bin/busybox sleep 0.1
+done
+echo "$rc" > /output/rmmod.rc
+exit "$rc"
+'''
+    guest(tmp_path, output, image, files, launch, 'task-entries', memory_mib=2048,
+          timeout_seconds=1200, retire_staging=True,
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
+
+    def read(name):
+        return gzip.decompress((output / 'task-entries' / (name + '.gz')).read_bytes()).decode()
+
+    for phase in ('insmod', 'controller', 'rmmod'):
+        assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert checks and all(row['passed'] == '1' for row in checks)
+    threads = list(csv.DictReader(io.StringIO(read('threads.csv'))))
+    assert len(threads) == 4 and len({row['tid'] for row in threads}) == 4
+    assert all(int(row['strict_calls']) == 1_000_000 and int(row['load_calls']) >= 1_000_000
+               and row['wrong'] == '0' for row in threads)
+    contexts = list(csv.DictReader(io.StringIO(read('thread-contexts.csv'))))
+    assert {row['context'] for row in contexts} == {'softirq', 'kthread'}
+    assert all(row['calls'] == row['context_matches'] == '1000000' and row['wrong'] == '0'
+               and int(row['initiating_token']) > 0 for row in contexts)
+    updates = list(csv.DictReader(io.StringIO(read('thread-updates.csv'))))
+    assert len(updates) == 64 and {row['operation'] for row in updates} == {'switch', 'rollback'}
+    assert all(row['threads_acknowledged'] == '4' for row in updates)
+    retirement = list(csv.DictReader(io.StringIO(read('thread-retirement.csv'))))
+    assert len(retirement) == 2 and all(row['reclaimed'] == '1' for row in retirement)
+    assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))

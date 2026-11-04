@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "five paired current/PLT F1 boots complete; other expanded criteria pending",
+  "state": "F1, F2 and F4 five-boot protocols complete; remaining matrix pending",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -48,12 +48,13 @@
   "new_btf": "/workspaces/plt-inputs/aot.vmlinux",
   "input_corrections": [
     "Current linker combines native and JIT entry reservations. The existing function check now supports both formats and requires the final ELF JIT tier and the actual entry NOP for current images.",
-    "The retained AOTDEMO loader uses an older rule interface. Rebuilding the existing image_link.c against current headers resolves its EINVAL publication failure."
+    "The retained AOTDEMO loader uses an older rule interface. Rebuilding the existing image_link.c against current headers resolves its EINVAL publication failure.",
+    "Raw programs and bare ELF program roots do not supply the callable export required by the existing link contract. The thread fixture uses the existing verified global-export pattern with a scalar target, preserving the contract."
   ],
   "timing_state": "Not started. The functional AOTDEMO-derived image uses size optimization, while the supplied stock image uses O2. Prepare matched O2 timing images before the paired cost matrix.",
   "remaining": [
     "Five paired stock/current/PLT cost boots and one million iterations per cost case.",
-    "Four-thread selection, live switch and retirement stress, softirq and kthread counters.",
+    "Deliberately held in-flight body/stub retirement stress and exact first-user-return observation beyond the current acknowledgement protocol.",
     "Time and retired instructions for all costs; 2/4/16 versions; page-table dumps and memory.",
     "Stock text differences, outside-nucleus line list and removable current-route hooks.",
     "Process-plus-file selection on ovl_fsync; execution and deferred-work map for all 25 paper targets.",
@@ -75,5 +76,23 @@
     "stock": "Not applicable to replacement errno phases; stock paired cost boots remain pending",
     "instructions": "not measured",
     "images": "Retained size-optimized functional controls; not matched O2 timing controls"
+  },
+  "thread_protocol": {
+    "boots": 5,
+    "raw": [
+      "results/plt-poc-2026-11-04/thread-preflight-scalar",
+      "results/plt-poc-2026-11-04/thread-boots/2",
+      "results/plt-poc-2026-11-04/thread-boots/3",
+      "results/plt-poc-2026-11-04/thread-boots/4",
+      "results/plt-poc-2026-11-04/thread-boots/5"
+    ],
+    "worker_threads": 4,
+    "strict_checked_calls": 20000000,
+    "load_calls": 89786721,
+    "context_checked_calls": 10000000,
+    "link_updates": 320,
+    "replacement_tier": "verified BPF global exports; JIT code; normal libbpf loader",
+    "retirement": "Both body IDs reclaimed after detach in every boot. Deliberately held in-flight retirement remains pending.",
+    "pmu": "Four million-iteration sanity probes return nonzero retired instructions with perf_error=0. Exact cost matrix remains pending."
   }
 }

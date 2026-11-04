@@ -294,10 +294,13 @@ static int measure_cost(struct l6_object *object, void __user *output)
 release_cycles:
  perf_event_release_kernel(cycles);return error;
 }
+#include "kernel_rule_plt_fixture.h"
 static long command(struct file *file, unsigned int number, unsigned long argument)
 {
  struct l6_object *object = file->private_data;
  long result = 0;
+ if (number >= L6_PLT_CALL && number <= L6_PLT_CONTEXT)
+  return l6_plt_command(object, number, argument);
  mutex_lock(&object->lock);
  if (number == L6_ID) {result = object->identity;goto out;}
  if (number == L6_QUIESCENT) {

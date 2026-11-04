@@ -20,6 +20,15 @@
 #define L6_SHARED_QUIESCENT 0x60f
 #define L6_CASCADE_PREPARE 0x610
 #define L6_CASCADE_ORPHAN 0x611
+#define L6_PLT_CALL 0x620
+#define L6_PLT_SAMPLE 0x621
+#define L6_PLT_CONTEXT 0x622
+struct l6_plt_sample {
+ __u64 iterations, ns, instructions, result, wrong;
+ __u64 softirq_calls, softirq_wrong, softirq_context;
+ __u64 kthread_calls, kthread_wrong, kthread_context;
+ __s32 perf_error;__u32 token;
+};
 struct l6_cost {
  __u64 native_ns, cached_ns, iterations, result;
  __u64 native_cycles, cached_cycles, native_instructions, cached_instructions;
