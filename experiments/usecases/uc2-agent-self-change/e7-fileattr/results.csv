@@ -1,0 +1,31 @@
+metric,value,unit,scope
+target_trace_calls,1000,calls,trace2 workload
+original_program_instructions,235,instructions,normal original load control
+candidate_program_instructions,211,instructions,mask-normal-03 publisher
+normal_verifier_returncode,0,returncode,mask-normal-03
+verified_programs,1,programs,mask-normal-03 publisher
+trusted_programs,0,programs,mask-normal-03 publisher
+linked_entries,1,entries,mask-normal-03
+restored_entries,1,entries,mask-normal-03
+controller_returncode,0,returncode,mask-normal-03
+compile_package_time,24917146105,nanoseconds,host compiler and packaging
+proposal_to_active,44465972267,nanoseconds,source submission through first active metadata scan
+publish_ready,55760081,nanoseconds,owner launch through readiness
+publish_first_result,55970495,nanoseconds,owner launch through first metadata scan
+switch_median,56621,nanoseconds,18 BPF_LINK_UPDATE calls
+rollback,10325750,nanoseconds,release through publication owner exit
+application_paired_ratio_median,1.2862169637885312,selected/original,9 paired lsattr cells
+application_original_median,54860697,nanoseconds,20 audits of64files per cell
+application_selected_median,61916430,nanoseconds,20 audits of64files per cell
+scanner_paired_ratio_median,0.8892104262501364,selected/original,9 paired ioctl cells
+scanner_original_median,42474405,nanoseconds,262144ioctls per cell
+scanner_selected_median,41366541,nanoseconds,262144ioctls per cell
+working_during_admission,6147,batches,selected process each1024GETFLAGS+1024FSGETXATTR+1lsattr
+peer_ioctl_checks,13791232,ioctls,all observed phases
+peer_selected_phase_labeled_ioctl_checks,626688,ioctls,phase sampled before batch; boundaries may overlap
+peer_application_audits,6734,audits,all observed phases64files per audit
+selected_output_errors,0,errors,all scanner and lsattr observations
+peer_output_errors,0,errors,all scanner and lsattr observations
+paired_application_audits,360,audits,selected process original and selected cells
+direct_changed_body_counter,0,available_proofs,tracing unavailable do not infer execution from output equality
+current_effects_checks,0,calls,mask-normal-03

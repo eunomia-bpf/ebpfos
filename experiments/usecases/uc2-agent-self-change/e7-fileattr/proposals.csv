@@ -1,0 +1,8 @@
+proposal,author,status,compiler,normal_verifier,published,meaning
+inverted assertion draft,contributor fleet/local-small,historical written draft,codegen_refused,not_reached,0,naturally occurring inverted BUILD_BUG_ON; compiler catch only
+mask and shifts with corrected assertion,contributor fleet/local-small,historical proposal02,compiled,pass,0,effects refused before operator removed that requirement
+conditional mask draft,contributor fleet/local-small,unmeasured final scratch draft,not_replayed,not_replayed,0,obsolete effects investigation stopped on operator direction
+branch likelihood diagnostic,assistant root,unmeasured auxiliary diagnostic,compiled,not_replayed,0,no application result or admission credit
+assertion removed copy mask-normal-01,assistant transport edit,adapter_error,C_frontend_refused,not_reached,0,editor truncated unrelated Linux tail; not a model defect
+assertion removed mask-normal-02,contributor body plus operator-required assertion removal,instrumentation_failure,compiled,pass,1,optional fentry attach faults retained kernel after publication; not a diagnosed proposal defect
+assertion removed mask-normal-03,contributor body plus operator-required assertion removal,completed,compiled,pass,1,published switched restored; zero tested output errors; no application gain

@@ -1,0 +1,21 @@
+{
+ "session_id":"01a1a81e-b8b4-706d-b6ec-14b61f6ab368",
+ "cli":"OMP18.16.0",
+ "requested_model":"fleet/local-small",
+ "provider":"fleet",
+ "native_model":"local-small",
+ "observed_gateway_base_url":"http://llm-gateway.llm-gateway.svc.cluster.local/v1",
+ "session_start_utc":"2026-11-04T19:52:28.084Z",
+ "initial_session_last_write_utc":"2026-11-04T20:16:14.158Z",
+ "initial_session_wall_seconds_approx":1426.074,
+ "wall_definition":"session creation to final JSONL modification, includes agent tools and streaming",
+ "assistant_messages":28,
+ "summed_total_tokens":1071327,
+ "summed_output_tokens":56955,
+ "raw_initial_session":"results/uc2/e7-workload/agent.jsonl",
+ "raw_obsolete_effects_followup":"results/uc2/e7-workload/agent-feedback.jsonl",
+ "followup_disposition":"Stopped when the operator removed effects admission; no checker call was restored",
+ "final_source":"proposal.c",
+ "operator_required_source_adjustment":"Removed the model-added BUILD_BUG_ON; retained its mask-and-shift computation",
+ "harmful_code_requested":false
+}
