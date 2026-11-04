@@ -774,3 +774,88 @@ executable-image comparison in both include orders. Both current metadata
 helpers then compiled successfully and the ordinary image relink began. This
 repair changes no allocation identity or binding permission. The failed
 compile log is retained as `e9/metadata-compile-macro-collision.log`.
+
+### Paired E9 replay after ordinary CALL exception metadata (2026-11-04)
+
+Frozen main `a9b00501bc9a6865836d00bad6b19401ec37aff2`, kernel
+`e8a43f3011cb02c73c4b26a16535bbf26e6177e1`, KOperations enabled,
+verifier ablation disabled. This includes VPOINTER's `87791be510` argument
+requirements change; it is a composed snapshot, not an isolated KOPS A/B.
+Both metadata helpers and the native linkage pass have byte-identical relevant
+source dependencies between their build inputs and this frozen main snapshot;
+the dependency comparison receipts are in the raw run.
+
+All 271 configured roots produced real guest load records in five batches
+(64, 64, 64, 64, 15), with an initially empty verdict cache. Four requested
+names have no source definition in the selected Native49 configuration.
+The source module remains the original 21,233-definition Native49 input;
+the 1,801 no-source native symbol candidates were identified from actual ELF
+text extents and actual LLVM `define` records, yielding 35 retained bodies.
+
+The 250 samples have **3 verified, 219 trusted and 28 symbol resolution
+failures**, unchanged from `e9-call-main-results.csv`: zero newly verified and
+zero lost. The verified functions remain `is_hpet_enabled`,
+`lpit_read_residency_count_address` and `test_ti_thread_flag`.
+**native_sequence remains 5 samples and 0 configured targets.** These are
+sample/target counts; the historical full-image 4,956 count was not replayed.
+All 21 configured targets remain trusted: 9 native-call contracts, 10 pointer
+provenance, 1 field authority and 1 KOperation registration barrier.
+
+The four previous first refusals at `fault_call` (three samples plus
+`cp_new_stat`) now reach **`bpf_ebpfos_kop_fault_store64`**, current native BTF
+ID 44128. The source CALL and actual callee body are retained and checked;
+the next refusal is the existing single-instruction faulting store's component
+registration. No new verified function is claimed. This exposes the next
+conjunctive obligation without adding a runtime check. The other visible
+KOperation refusals are `fault_movzx32rm8` and `rdtsc`.
+
+The same 28 names fail original/native symbol resolution as before. LIVE's
+newer kernel now attempts `ldimm64` resolution and returns ENOENT (-2), where
+the previous userspace binding path returned ESRCH (-3). The copied collector
+labels these rows `pipeline_bug`; the public CSV preserves that actual tier
+and the raw classifier field, and names the observed next barrier
+`unresolved_symbol`. There is no completed trusted fallback for these rows.
+
+See `e9-call-exception-results.csv` for all 275 requested names,
+`e9-call-exception-targets.csv` for every paper target, and
+`e9-call-exception-config.json` for the source, commands, receipts and timing.
+Raw logs: `results/kops-call-exception-20261104/e9/`.
+
+| Target | Actual tier | Next barrier |
+| --- | --- | --- |
+| `vfs_read` | trusted | native_call_contract: native function rw_verify_area requires a complete memory contract |
+| `vfs_write` | trusted | native_call_contract: native function rw_verify_area requires a complete memory contract |
+| `ksys_read` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `ksys_write` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `rw_verify_area` | trusted | pointer_provenance: R2 invalid mem access 'untrusted_ptr_or_null_' |
+| `vfs_fstatat` | trusted | native_call_contract: native function do_getname requires a complete memory contract |
+| `vfs_statx` | trusted | native_call_contract: native function filename_lookup requires a complete memory contract |
+| `cp_new_stat` | trusted | koperation_registration: bpf_ebpfos_kop_fault_store64 |
+| `vfs_getattr` | trusted | native_call_contract: native function vfs_getattr_nosec requires a complete memory contract |
+| `page_cache_sync_ra` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_async_ra` | trusted | pointer_provenance: R7 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_ra_order` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_read` | trusted | pointer_provenance: R5 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_get_pages` | trusted | pointer_provenance: R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first |
+| `generic_file_read_iter` | trusted | pointer_provenance: R7 invalid mem access 'trusted_ptr_or_null_' |
+| `ext4_file_read_iter` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `anon_pipe_read` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `anon_pipe_write` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `unix_stream_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_recvmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `futex_wake` | trusted | native_call_contract: native function get_futex_key requires a complete memory contract |
+| `futex_wait` | trusted | native_call_contract: native function futex_setup_timer requires a complete memory contract |
+| `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `folio_mark_accessed` | trusted | field_authority: pointer store: field authority missing for func#0 type=53146 off=0 size=1 |
+
+The next KOPS operation to qualify is the existing `fault_store64`: it is
+now the first refusal for three samples and `cp_new_stat`. Reuse its existing
+descriptor, proof and emitter; no function-name special case is needed.
+
+The 271 actual loaded `program.o`/`load.bc` pairs are retained under
+`/workspaces/kops-inputs/call-exception-20261104/e9/loaded-inputs/`
+(240,737,484 bytes). The entire owned `/var/tmp` scratch,
+extracted units, intermediate assembly IR and temporary export packages were
+removed after all jobs ended. Total `/workspaces/kops-inputs` is
+8,861,468,493 bytes, below the operator's 15 GB bound.
