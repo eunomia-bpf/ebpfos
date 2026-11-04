@@ -153,7 +153,9 @@
     "original_flags": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/native-kcflags.txt",
     "config_and_private_symbols": "results/rung3-filesystems/full-source/export-kernel-matched-symbols.json",
     "focused_qualification": "results/rung3-filesystems/full-source/matched-current/qualification.json",
-    "native_oracle_retained": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched"
+    "native_oracle_retained": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
+    "payload_state": "historical Native49 regenerable engine binaries/capture objects retired; configs, committed source hash, command and KVM receipts retained",
+    "retirement_receipt": "results/rung3-filesystems/verified-drop/rebuild/paused-engine-cleanup-retirement.json"
   },
   "canonical_A_acceptance_original": "results/rung3-filesystems/full-source/native36-original-acceptance/A-status.json",
   "previous_current_jit_failure": "results/rung3-filesystems/full-source/A-current-jit-stop-for-binding-repair.json",

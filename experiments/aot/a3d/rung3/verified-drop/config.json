@@ -19,7 +19,7 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "Source0 complete; preparation resumed after Workspace OOM; complete A/B pending",
+    "status": "coordinator SIGSTOP at11:10 UTC for disk pressure; not a crash; no RUNG2 SIGCONT; rung4 first",
     "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
     "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner-after-oom-20261104T0819.json",
     "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv",
@@ -158,7 +158,7 @@
     "controller_pid": 9108,
     "source_status": "complete: returncode0; 14673.569983s",
     "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T081328Z.json",
-    "status": "first packaging pass complete; provider index published; second packaging pass active; complete regenerated A/B pending",
+    "status": "coordinator SIGSTOP at11:10 UTC for disk pressure; not a crash; no RUNG2 SIGCONT; rung4 first",
     "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T101141Z.json",
     "resumed_blocking_seconds": 1800.0032495995983,
     "preparation_pid": 9533,
@@ -178,7 +178,8 @@
       "image": false,
       "available_gib": 20,
       "disk_free": 22680313856
-    }
+    },
+    "coordinator_pause": "results/rung3-filesystems/verified-drop/rebuild/coordinator-pause-20261104T1110.json"
   },
   "latest_source_emission_retirement": {
     "utc": "2026-11-04T09:04:30.998271+00:00",
@@ -187,5 +188,18 @@
     "candidate_receipt": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-candidates-20261104T0859.json",
     "raw": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-retirement-20261104T0859.json"
   },
-  "completed_source_scratch_retirement": "results/rung3-filesystems/verified-drop/rebuild/completed-source-scratch-retirement.json"
+  "completed_source_scratch_retirement": "results/rung3-filesystems/verified-drop/rebuild/completed-source-scratch-retirement.json",
+  "paused_disk_review": {
+    "estimate": "results/rung3-filesystems/verified-drop/rebuild/paused-preparation-disk-estimate.json",
+    "planning_additional_live_bytes": 26336874496,
+    "estimate_is_upper_bound": false,
+    "cleanup_receipts": [
+      "results/rung3-filesystems/verified-drop/rebuild/paused-engine-cleanup-retirement.json",
+      "results/rung3-filesystems/verified-drop/rebuild/paused-extra-payload-retirement.json"
+    ],
+    "allocated_bytes_reclaimed_this_turn": 1344069632,
+    "engine_citations": "Historical engine paths retained as provenance; their regenerable payloads are retired. Native52 boot image and all stopped-job inputs remain.",
+    "resume_owner": "coordinator; at least40GB free; rung4 first",
+    "signals_sent": []
+  }
 }

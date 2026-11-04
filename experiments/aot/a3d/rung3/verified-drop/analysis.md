@@ -320,3 +320,46 @@ exact1448 recovery and the MEASURE manifest handoff remain pending.
 IMAGE's corrected rung4 manifest/image remain absent, so rung5 waits.
 Original accepted rung3 A/B and MEASURE's published numbers are unchanged.
 Raw continuation-20261104T101141Z.json retains the observations and postcheck.
+
+At11:10 UTC the coordinator deliberately SIGSTOPped the corrected replay for
+Workspace disk pressure. This is not a crash or an A/B failure. The copied
+pause receipt records every listed PID in State T. This lane sends no SIGCONT;
+the coordinator owns resumption after at least40GB free, with rung4 first.
+
+The paused tree contains8215478272 allocated bytes of prepared program.o and
+18375901184 bytes of load.bc. The passing rung3's final prepared objects
+occupied26879397888 bytes (the prior retirement plus preserved controls), an
+object gap of18663919616 bytes. Its bound-input cleanup observed52928253952
+bytes more free space after retiring load.bc and unbound compiled.o.
+Subtracting the old object footprint gives an approximate26048856064-byte
+load-IR footprint, or7672954880 bytes more than the paused tree.
+Thus plan for about26.3GB (26336874496 bytes)
+of additional live output before the next consumer boundary.
+This is an estimate, not an upper bound or a total-I/O measurement: the old
+df delta can include other-lane activity, bound and unbound object sizes can
+differ, and corrected BTF/imports can change output sizes. Binding re-emits
+objects and may write more bytes than its net space growth.
+The passing composition completed before its first Source-IR retirement;
+load.bc/program.o remained needed by binding. The current Source originals
+alone occupy10840354816 allocated bytes, but remain queued inputs now.
+Existing post-pools retirement is a later boundary. No paused input is deleted.
+
+Before cleanup, actual command/FD/mapping readers and resolved Source,
+engine, linker and workload inputs were checked. Tracked citations to old
+Native48/49/51 engines are historical diagnostics; their configs/flags/link
+records, committed frozen kernel provenance and all raw results remain.
+Rebuildable binaries/objects from export-kernel-current, export-kernel-matched
+and export-kernel-global-vars were retired, reclaiming938713088 allocated
+bytes. Failed AOT46/47 image payloads were already retired. Remaining unused
+failed-boot filesystem copies and Native52 capture native.o/native.vmlinux
+were also retired after inode/protected-input checks, reclaiming405356544
+bytes. Native52 native.bzImage, corrected Native36 metadata, original oracle,
+passing AOT50/JIT manifest and every stopped-job input remain.
+Total reclamation this turn is1344069632 allocated bytes (1.34GB).
+Immediate free-space snapshots are8289783808->9228488704 and
+27315007488->27719749632 bytes. Larger intervening volume changes are not
+attributed to this cleanup. Latest recorded free space is27719749632 bytes,
+below40GB. No compiler/build recipe, MEASURE number or acceptance verdict changes.
+Raw paused-input-disk-20261104T1115.json, paused-preparation-disk-estimate.json,
+paused-engine-cleanup-candidates.json and both retirement receipts retain
+the evidence. Complete corrected A/B and MEASURE handoff remain pending.
