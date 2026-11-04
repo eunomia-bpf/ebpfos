@@ -647,3 +647,48 @@ The obsolete Source7 continuation was released after the coherent Native9 route 
 The actual `0_34` source/lowered/object witness remains in place, preserving the frozen helper's missing-owner evidence. Original Native images/config, all three original Source modules, available original capture inputs, frozen compiler/cache, metadata, partial journals, logs and incomplete-stage diagnostics remain retained. The current full Native2 transaction and Native9 inputs were untouched. The removed split files are products of the existing extractor over those preserved original modules and frozen reader; no old Source7 continuation is queued. Existing published gaps remain unknown rather than being upgraded by regeneration or retirement.
 
 This explicit retirement adds 8,872,562,688 allocated PVC bytes to the prior 77,125,124,096, for 85,997,686,784 cumulative allocated PVC bytes retired. Cumulative allocated node retirement remains 11,378,544,640 bytes. These gross retirement figures do not promise a corresponding current free-space increase amid other writes, and add no M4 replacement/restoration evidence.
+
+
+## Full AOT#5 transaction interrupted by the Workspace container exit
+
+The third complete Native2/AOT#5 attempt started at 2026-11-04 05:26:38 UTC,
+using all 21,236 prepared producer entries, the same 16 GiB runtime allocation,
+shared file-backed QEMU RAM and the qualified direct-read block archive. The
+matching untraced native oracle was already qualified. No replacement body,
+input subset or compiler/verifier decision was substituted during this run.
+
+The container exited at 08:13:28 before result export. The Pod recorded
+`OOMKilled`, but the direct previous-agent log records a Tailscale watchdog
+`UpdateStatus` call lasting 61.917 seconds, followed by fatal/reaper exit 1.
+The last confirmed node OOM was the separate 07:23 `component_link-` event;
+there is no new node OOM evidence establishing the cause of the 08:13 exit.
+The actual container-status and previous-log evidence has one home:
+`results/live-scope/native2/corrected-shared-full/aot-entry/container-exit-0813.json`.
+
+PVC reconciliation at 08:21 found no `launch.rc`, transaction receipt, owner
+stdout/stderr, fast-export status, wrapper return code or normal end marker;
+`pytest.log` is empty. The old supervisor, pytest, timeout and QEMU processes
+are absent. Their node-local input archive and unlinked RAM backing are gone;
+the complete packed inputs, producer entries and typed catalog survive.
+This is an interrupted execution, not a normal test failure or a compiler/JIT
+refusal. Publication and restoration remain unknown, rather than zero, and
+this attempt admits no live-replaceable measurement value.
+
+The last actual resource sample, at 08:05:32, had 8,827,944,960 allocated bytes
+in the 16 GiB logical RAM file and 5,196,242,944 allocated bytes in the input
+archive. All inventoried lane node storage totalled 14,040,858,624 bytes,
+within the 15 GB budget; available memory was 19 GiB and the old cgroup OOM
+counter was 6. The new container's counter is a different epoch. Automatic
+scratch loss is credited as no cleanup. Typed reads saw the BPF ID allocation
+cursor advance 13,490 to 18,955 to 25,421; those are cursor observations, not
+loaded-entry, publication or restoration counts. The preserved 06:49:04 to
+06:49:59 QMP pause followed an outdated growth sample; a fresh allocation
+plateau led to resuming the same VM. No input device, backend or payload was
+removed or modified.
+
+Raw observations, configuration, launch script and reconciliation are under
+`results/live-scope/native2/corrected-shared-full`. The next full retry needs
+its reusable archive on the existing owning persistent path, preserving the
+same format and reader, plus qualification of the existing-parser change.
+The observed parse work and host CPU improvement do not establish overall
+load-time attribution or solve the external container-exit dependency.
