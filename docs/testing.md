@@ -289,3 +289,27 @@ IDs, a million checked calls per thread, repeated rule updates at user-return
 boundaries, and a million default calls each from softirq and a kernel thread.
 Post-detach program-ID reclamation is checked; this alone does not establish
 safe reclamation while a caller is deliberately held inside a retiring body.
+
+
+The no-rule cost check is
+`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_no_rule_cost`.
+Build `kernel_rule_plt_probe.c` as `kernel_rule_fixture.ko` against each image,
+using the shared fixture headers, and reuse the same static controller.
+Each boot runs a million real null syscalls and a million fork/first-getpid/
+exit/wait protocols; function loops call the same source or unrelated probe
+entry a million times per sample. The CSV records kernel retired instructions, perf errors and enabled/running
+time. Syscall/fork samples sum counters on all online guest CPUs; direct-call
+loops count the calling task. The parent remains pinned to one guest CPU. The fork result
+includes child exit and parent wait; it is not an isolated clone latency.
+Page-table observations walk the actual CR3 and count leaf mappings without
+installing or splitting any mapping. They do not count allocated page-table
+pages. The fixture reports task/mm layout and existing private binding
+allocation separately. Inputs are supplied through `EBPFOS_KERNEL_RULE_INPUTS`.
+The no-rule branch runs before BTF parsing so the compared parents do not
+retain route-dependent BTF heaps. The cost-only branch re-execs with
+`ADDR_NO_RANDOMIZE`, preserving other personality flags. `process.csv` and
+process maps record the parent layout before and after fork measurement;
+`counter-cpus.csv` records counter coverage. Perf FDs add common child FD
+references, and postinterval deferred cleanup is outside instruction totals.
+The paired boot order and image preparation belong to the PLT experiment's
+config and raw results, rather than to a second test runner.

@@ -109,8 +109,19 @@ echo "$rc" > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 set -e
 test "$rc" = 0
-/bin/busybox sleep 1
-/probe --bpf-ids > /output/bpf-after.csv
+# Program retirement can include task-work, workqueue and Tasks-RCU grace
+# periods. Observe actual identity restoration rather than assuming one second.
+wait_seconds=0
+while [ "$wait_seconds" -le 30 ]; do
+ /probe --bpf-ids > /output/bpf-after.csv
+ echo "wait_seconds=$wait_seconds" >> /output/bpf-retirement.log
+ /bin/busybox cat /output/bpf-after.csv >> /output/bpf-retirement.log
+ if /bin/busybox cmp -s /output/bpf-before.csv /output/bpf-after.csv; then break; fi
+ if [ "$wait_seconds" = 30 ]; then break; fi
+ /bin/busybox sleep 1
+ wait_seconds=$((wait_seconds + 1))
+done
+/bin/busybox dmesg > /output/dmesg
 /bin/busybox umount /upper /lower
 /bin/busybox losetup -d /dev/loop0
 '''

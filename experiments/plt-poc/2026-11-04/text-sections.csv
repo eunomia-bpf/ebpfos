@@ -1,0 +1,6 @@
+section,stock_bytes,current_bytes,plt_bytes,stock_plt_bytes_equal
+.altinstr_aux,27440,27165,27165,0
+.altinstr_replacement,20840,21182,21202,0
+.exit.text,1984,1984,1984,0
+.init.text,296144,308707,308707,0
+.text,11525144,11924904,11904328,0

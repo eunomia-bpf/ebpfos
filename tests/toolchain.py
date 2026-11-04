@@ -52,14 +52,16 @@ def libbpf():
     output = WORK / 'libbpf'
     output.mkdir(parents=True, exist_ok=True)
     with locked('libbpf'):
-        exported = WORK / 'uapi/linux/bpf.h'
-        source = ROOT / 'kernel/include/uapi/linux/bpf.h'
+        uapi = ROOT / 'kernel/include/uapi'
+        sources = [uapi / 'linux/bpf.h', *sorted((uapi / 'linux/byteorder').glob('*.h'))]
         installer = ROOT / 'kernel/scripts/headers_install.sh'
-        if not exported.exists() or max(source.stat().st_mtime, installer.stat().st_mtime) > exported.stat().st_mtime:
-            exported.parent.mkdir(parents=True, exist_ok=True)
-            temporary = exported.with_suffix('.h.new')
-            subprocess.run(['sh', str(installer), str(source), str(temporary)], cwd=ROOT / 'kernel', check=True)
-            os.replace(temporary, exported)
+        for source in sources:
+            exported = WORK / 'uapi' / source.relative_to(uapi)
+            if not exported.exists() or max(source.stat().st_mtime, installer.stat().st_mtime) > exported.stat().st_mtime:
+                exported.parent.mkdir(parents=True, exist_ok=True)
+                temporary = exported.with_suffix('.h.new')
+                subprocess.run(['sh', str(installer), str(source), str(temporary)], cwd=ROOT / 'kernel', check=True)
+                os.replace(temporary, exported)
         subprocess.run(['make', '-s', '-C', str(ROOT / 'kernel/tools/lib/bpf'),
                         'OUTPUT=' + str(output) + '/',
                         'EXTRA_CFLAGS=-fPIC -I' + str(WORK / 'uapi'),

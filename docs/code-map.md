@@ -83,7 +83,7 @@ from source compilation to native-section replacement.
 | Process integration | `runtime/process/` | Existing process-side runtime support. |
 | Workload observations | `runtime/measure/` | Native observations, workload controls and CSV handling. |
 | Struct-ops controls | `runtime/structops-eval/` | Existing struct-ops evaluation fixtures. |
-| Runtime controls | `runtime/tests/` | Host checks, fixtures and real KVM function checks, including task entry versions and default non-task execution in the existing kernel-rule fixture. |
+| Runtime controls | `runtime/tests/` | Host checks, fixtures and real KVM function checks, including task entry versions and default non-task execution in the existing kernel-rule fixture. The common PLT probe and controller also supply no-rule syscall/fork/direct-call costs and read-only page-table leaf observations on stock, current and PLT kernels. |
 
 ## Evaluation, guests and kernel
 

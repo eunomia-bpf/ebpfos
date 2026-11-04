@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "F1, F2 and F4 five-boot protocols complete; remaining matrix pending",
+  "state": "F1, F2 and F4 five-boot protocols complete; matched no-rule cost matrix complete with raw C1 instruction misses; selected costs and remaining PoC cases pending",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -26,7 +26,10 @@
   ],
   "limits": [
     "Queued-work decision propagation is outside this PoC; IRQ and PF_KTHREAD entries default. User-task queued callbacks require separate accounting.",
-    "Working kernel source includes preserved foreign drafts; no clean-source claim."
+    "Working kernel source includes preserved foreign drafts; no clean-source claim.",
+    "io_uring PF_USER_WORKER/PF_IO_WORKER tasks are not PF_KTHREAD; inherited or worker-resolved tokens can remain selected. Generic user task_work callbacks are not guaranteed default.",
+    "Reused task_view metadata still embeds an NR_syscalls table per shared request/view; no per-task table in PLT. Global selected-mode memory remains unmeasured.",
+    "Outside-core removable-hook inventory is a conservative 65-line minimum; legacy syscall backend adds 118 core lines and ptview implementation 477. No hooks removed."
   ],
   "commands": {
     "objects": "make -C kernel O=/workspaces/plt-inputs/build LLVM=-18 -j2 kernel/ebpfos/function_entries.o kernel/ebpfos/rule_tasks.o kernel/ebpfos/views.o kernel/ebpfos/kernel_rule.o arch/x86/entry/syscall_64.o kernel/fork.o",
@@ -51,11 +54,10 @@
     "The retained AOTDEMO loader uses an older rule interface. Rebuilding the existing image_link.c against current headers resolves its EINVAL publication failure.",
     "Raw programs and bare ELF program roots do not supply the callable export required by the existing link contract. The thread fixture uses the existing verified global-export pattern with a scalar target, preserving the contract."
   ],
-  "timing_state": "Not started. The functional AOTDEMO-derived image uses size optimization, while the supplied stock image uses O2. Prepare matched O2 timing images before the paired cost matrix.",
+  "timing_state": "Five interleaved stock/current/PLT no-rule O2 groups complete. Fixed process maps; same controller/probe code. All 330 PMU samples hardware-valid. C1 literal instruction threshold missed; attribution and counter-window limits are explicit.",
   "remaining": [
-    "Five paired stock/current/PLT cost boots and one million iterations per cost case.",
     "Deliberately held in-flight body/stub retirement stress and exact first-user-return observation beyond the current acknowledgement protocol.",
-    "Time and retired instructions for all costs; 2/4/16 versions; page-table dumps and memory.",
+    "Rule-unselected/selected costs at 2/4/16 versions, matched link update/rollback, selected memory and allocated page-table pages.",
     "Stock text differences, outside-nucleus line list and removable current-route hooks.",
     "Process-plus-file selection on ovl_fsync; execution and deferred-work map for all 25 paper targets.",
     "ftrace/kprobe/stack-trace compatibility and unverified generator LOC."
@@ -94,5 +96,73 @@
     "replacement_tier": "verified BPF global exports; JIT code; normal libbpf loader",
     "retirement": "Both body IDs reclaimed after detach in every boot. Deliberately held in-flight retirement remains pending.",
     "pmu": "Four million-iteration sanity probes return nonzero retired instructions with perf_error=0. Exact cost matrix remains pending."
+  },
+  "no_rule_cost": {
+    "raw": "results/plt-poc-2026-11-04/no-rule-pairs-fixed",
+    "boots_per_route": 5,
+    "total_boots": 15,
+    "iterations_per_sample": 1000000,
+    "trials_per_boot": {
+      "null_syscall": 5,
+      "fork_first_syscall": 1,
+      "source_function": 8,
+      "unrelated_function": 8
+    },
+    "fork_protocol": "raw fork, child first getpid and exit, parent wait4 and status check",
+    "optimization": "O2, Clang/LLD 18.1.3 kernels",
+    "controller": "/workspaces/plt-inputs/timing/controller-fixed",
+    "parent_layout": {
+      "virtual_pages": 683,
+      "data_pages": 99,
+      "resident_pages": 367,
+      "page_bytes": 4096,
+      "maps": "identical before fork in all 15 boots",
+      "personality": "preserve flags; ADDR_NO_RANDOMIZE and re-exec before setup; BTF is not parsed"
+    },
+    "instructions": "Syscall/fork totals sum kernel events on guest CPUs 0..3. Probe loops count calling task. Four ordinary perf FD references are inherited by children; no per-child event inheritance. Counts include other guest kernel work and exclude postinterval cleanup.",
+    "pmu_valid_samples": 330,
+    "counter_window": "Sequential enable/disable extends outside timer. Aggregate enabled/elapsed range 4.00011 to 4.76856; running==enabled is coverage, not window alignment.",
+    "C1_primary": "Ratio of route medians of five boot medians; timing median inside pooled stock boot-median range. Report paired-delta sensitivity separately.",
+    "C1_null": {
+      "time_percent": 0.8608577495593295,
+      "time_median_status": "pass",
+      "instructions_percent": 0.3076301599695963,
+      "instructions_status": "miss",
+      "paired_instructions_median_percent": 0.05684923836721811
+    },
+    "C1_fork": {
+      "time_percent": 3.0532448866623207,
+      "time_median_status": "pass",
+      "instructions_percent": 1.235023659739909,
+      "instructions_status": "miss",
+      "paired_time_median_percent": 4.561021080424288
+    },
+    "interpretation": "Raw instruction-envelope thresholds miss; not an established PLT-only code delta. All five paired fork times are slower. Pooled-range timing pass does not establish unchanged speed.",
+    "images": {
+      "stock": "/workspaces/uc1-inputs/stock-build/arch/x86/boot/bzImage",
+      "current": "/workspaces/plt-inputs/timing/current/aot.bzImage",
+      "plt": "/workspaces/plt-inputs/timing/plt/aot.bzImage"
+    }
+  },
+  "diagnostic_cohorts": [
+    {
+      "raw": "results/plt-poc-2026-11-04/no-rule-pairs",
+      "boots": 15,
+      "limit": "Controller retained parsed route-dependent BTF heaps before fork; confounded for fork support-overhead attribution."
+    },
+    {
+      "raw": "results/plt-poc-2026-11-04/no-rule-pairs-small",
+      "boots": 15,
+      "limit": "BTF-free controller but ASLR changes maps/page count; counts cover only pinned guest CPU and omit work moved elsewhere. Not C1 qualification."
+    }
+  ],
+  "o2_container_controls": {
+    "current_passed": "results/plt-poc-2026-11-04/off-o2-containers",
+    "plt_one_second_snapshot_failed": "results/plt-poc-2026-11-04/no-rule-pairs/plt-container-control",
+    "plt_observed_retirement_passed": [
+      "results/plt-poc-2026-11-04/o2-retirement-observed",
+      "results/plt-poc-2026-11-04/o2-retirement-final"
+    ],
+    "correction": "Observe exact baseline identities for up to 30 seconds, retaining timeline; capture final dmesg after retirement. No production grace-period change. The failed first boot does not prove it would have converged later."
   }
 }

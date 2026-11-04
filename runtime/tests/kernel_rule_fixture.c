@@ -299,7 +299,7 @@ static long command(struct file *file, unsigned int number, unsigned long argume
 {
  struct l6_object *object = file->private_data;
  long result = 0;
- if (number >= L6_PLT_CALL && number <= L6_PLT_CONTEXT)
+ if (number >= L6_PLT_CALL && number <= L6_PLT_UNRELATED)
   return l6_plt_command(object, number, argument);
  mutex_lock(&object->lock);
  if (number == L6_ID) {result = object->identity;goto out;}

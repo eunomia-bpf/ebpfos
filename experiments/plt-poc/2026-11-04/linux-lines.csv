@@ -1,0 +1,30 @@
+file,change,line,source
+arch/x86/entry/syscall_64.c,delete,62,#ifdef CONFIG_EBPFOS
+arch/x86/entry/syscall_64.c,add,62,#if defined(CONFIG_EBPFOS) && !defined(CONFIG_EBPFOS_PLT)
+include/linux/bpf_entry.h,add,6,#ifdef CONFIG_EBPFOS_PLT
+include/linux/bpf_entry.h,add,7,struct ebpfos_function_binding;
+include/linux/bpf_entry.h,add,8,struct bpf_entry_scope;
+include/linux/bpf_entry.h,add,9,"struct bpf_entry_scope *bpf_entry_scope_get(const struct ebpfos_function_binding *, u32);"
+include/linux/bpf_entry.h,add,10,void bpf_entry_scope_put(struct bpf_entry_scope *);
+include/linux/bpf_entry.h,add,11,u32 bpf_entry_scope_id(const struct bpf_entry_scope *);
+include/linux/bpf_entry.h,add,12,#endif
+include/linux/bpf_kernel_rule.h,add,19,#ifdef CONFIG_EBPFOS_PLT
+include/linux/bpf_kernel_rule.h,add,20,u64 ebpfos_rule_decision_epoch(const struct ebpfos_rule_decision *);
+include/linux/bpf_kernel_rule.h,add,21,"bool ebpfos_rule_decision_same(const struct ebpfos_rule_decision *, const struct ebpfos_rule_decision *);"
+include/linux/bpf_kernel_rule.h,add,22,#endif
+include/linux/ebpfos_task_rule.h,add,11,#ifdef CONFIG_EBPFOS_PLT
+include/linux/ebpfos_task_rule.h,add,12,struct ebpfos_function_binding;
+include/linux/ebpfos_task_rule.h,add,13,"typedef int (*ebpfos_rule_binding_visit)(const struct ebpfos_function_binding *, void *);"
+include/linux/ebpfos_task_rule.h,add,14,"int ebpfos_rule_task_bindings(struct ebpfos_task_view_request *, ebpfos_rule_binding_visit, void *);"
+include/linux/ebpfos_task_rule.h,add,15,"int ebpfos_rule_selected_bindings(struct ebpfos_rule_decision *, ebpfos_rule_binding_visit, void *);"
+include/linux/ebpfos_task_rule.h,add,16,void ebpfos_task_rule_started(struct task_struct *);
+include/linux/ebpfos_task_rule.h,add,17,#endif
+include/linux/sched.h,add,1654,#ifdef CONFIG_EBPFOS_PLT
+include/linux/sched.h,add,1655,	u32 ebpfos_version;
+include/linux/sched.h,add,1656,#else
+include/linux/sched.h,add,1658,#endif
+init/init_task.c,delete,256,#if defined(CONFIG_EBPFOS) && defined(CONFIG_X86_64)
+init/init_task.c,add,256,#if defined(CONFIG_EBPFOS) && defined(CONFIG_X86_64) && !defined(CONFIG_EBPFOS_PLT)
+kernel/fork.c,add,2530,#ifdef CONFIG_EBPFOS_PLT
+kernel/fork.c,add,2531,	ebpfos_task_rule_started(p);
+kernel/fork.c,add,2532,#endif

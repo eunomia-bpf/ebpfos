@@ -4,6 +4,9 @@
 #include <linux/kthread.h>
 long l6_plt_target(long value);
 BODY long l6_plt_target(long value) { return value + 10; }
+long l6_plt_unrelated(long value);
+BODY long l6_plt_unrelated(long value) { return value + 10; }
+#include "kernel_rule_plt_pages.h"
 struct l6_plt_context {
  struct completion done;
  struct timer_list timer;
@@ -47,9 +50,16 @@ BODY static u64 l6_plt_timed(struct l6_object *object, u64 iterations)
  for (u64 i = 0; i < iterations; ++i) sum += l6_plt_target(7);
  return sum;
 }
+BODY static u64 l6_plt_unrelated_timed(u64 iterations)
+{
+ u64 sum = 0;
+ for (u64 i = 0; i < iterations; ++i) sum += l6_plt_unrelated(7);
+ return sum;
+}
 static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
 {
  struct l6_plt_sample s;
+ if (number == L6_PLT_INFO) return l6_plt_pages(argument);
  if (number == L6_PLT_CALL) return l6_plt_target(7);
  if (copy_from_user(&s, (void __user *)argument, sizeof(s))) return -EFAULT;
  if (!s.iterations) return -EINVAL;
@@ -67,13 +77,16 @@ static long l6_plt_command(struct l6_object *object, unsigned number, unsigned l
   struct perf_event_attr attr = {.type=PERF_TYPE_HARDWARE,.size=sizeof(attr),
    .config=PERF_COUNT_HW_INSTRUCTIONS,.disabled=1,.pinned=1,.exclude_user=1,.exclude_hv=1};
   struct perf_event *event = perf_event_create_kernel_counter(&attr, -1, current, NULL, NULL);
-  u64 before = 0, after, enabled, running, start;
+  u64 before = 0, after, enabled = 0, running = 0, en0 = 0, run0 = 0, start;
   s.perf_error = IS_ERR(event) ? PTR_ERR(event) : 0;
-  if (!IS_ERR(event)) {perf_event_enable(event);before = perf_event_read_value(event, &enabled, &running);}
-  start = ktime_get_ns();s.result = l6_plt_timed(object, s.iterations);s.ns = ktime_get_ns() - start;
+  if (!IS_ERR(event)) {perf_event_enable(event);before = perf_event_read_value(event, &en0, &run0);}
+  start = ktime_get_ns();
+  s.result = number == L6_PLT_UNRELATED ? l6_plt_unrelated_timed(s.iterations) : l6_plt_timed(object, s.iterations);
+  s.ns = ktime_get_ns() - start;
   if (!IS_ERR(event)) {
    after = perf_event_read_value(event, &enabled, &running);
-   perf_event_disable(event);s.instructions = after - before;perf_event_release_kernel(event);
+   perf_event_disable(event);s.instructions = after - before;
+   s.enabled = enabled - en0;s.running = running - run0;perf_event_release_kernel(event);
   }
  }
  return copy_to_user((void __user *)argument, &s, sizeof(s)) ? -EFAULT : 0;

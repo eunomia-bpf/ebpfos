@@ -1,0 +1,14 @@
+file,current_lines_removable,upstream_lines_to_restore,scope,qualification
+arch/x86/kernel/alternative.c,15,0,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+arch/x86/kernel/nmi.c,7,0,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+arch/x86/mm/pgtable.c,2,0,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+kernel/kthread.c,9,1,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+kernel/sched/core.c,12,1,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+kernel/softirq.c,5,0,PTVIEW-specific outside-core hooks only,Preserve common text patcher and original lazy-TLB path; counts include comments/braces.
+arch/x86/entry/syscall_64.c,5,0,Conditional syscall indirect-call route,Keep direct x64_sys_call line; remove selection preprocessor wrapper and indirect-call/comment.
+include/linux/sched.h,1,0,Old per-task syscall table pointer,PLT token/shared binding pointer/pending flag remain; surrounding option scaffolding is not included.
+init/init_task.c,3,0,Old syscall table initializer and wrapper,No other initializer changes included.
+arch/x86/include/asm/mmu.h,3,0,PTVIEW-specific outside-core state,Per-mm PTVIEW pointer and conditional wrapper.
+arch/x86/include/asm/mmu_context.h,3,0,PTVIEW-specific outside-core state,Per-mm PTVIEW initialization and conditional wrapper.
+kernel/ebpfos/rule_tasks.c,118,0,Existing route implementation inside excluded core,Legacy conditional backend only; keep PLT implementation and shared fork/resume/free hooks.
+kernel/ebpfos/ptview.c,477,0,Existing route implementation inside excluded core,Retiring all per-view table callers makes this implementation obsolete; keep or move generic native-read fallback currently in its header.

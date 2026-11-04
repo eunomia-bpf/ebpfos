@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/personality.h>
 #include <sys/mount.h>
 #include <sys/stat.h>
 #include <sys/sysmacros.h>
@@ -96,12 +97,23 @@ static uint32_t sampling_hash(uint64_t identity)
 #include "kernel_rule_context_check.h"
 #include "kernel_rule_callbacks_check.h"
 #include "kernel_rule_plt_check.h"
+#include "kernel_rule_plt_cost.h"
 int main(void)
 {
+ if(getenv("L6_PLT_COST")) {
+  int flags=personality(0xffffffffUL);
+  if(flags<0){perror("cost personality");return 2;}
+  if(!(flags&ADDR_NO_RANDOMIZE)) {
+   if(personality(flags|ADDR_NO_RANDOMIZE)<0){perror("cost fixed layout");return 2;}
+   execl("/proc/self/exe","/controller",(char *)NULL);perror("cost reexec");return 2;
+  }
+ }
+
  checks=fopen("/output/checks.csv","w");if(!checks)return 2;fputs("check,expected,actual,passed\n",checks);
  FILE *dev=fopen("/sys/class/misc/l6-rules/dev","r");unsigned major,minor;
  check("device_file",!!dev,1);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor),2);fclose(dev);
  check("device_node",!mknod("/dev/l6-rules",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST,1);
+ if(getenv("L6_PLT_COST"))return plt_cost_checks();
  struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);
  check("vmlinux_btf",libbpf_get_error(base),0);
  struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);

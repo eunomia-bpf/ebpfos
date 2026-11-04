@@ -23,8 +23,16 @@
 #define L6_PLT_CALL 0x620
 #define L6_PLT_SAMPLE 0x621
 #define L6_PLT_CONTEXT 0x622
+#define L6_PLT_INFO 0x623
+#define L6_PLT_UNRELATED 0x624
+struct l6_plt_range { __u64 start, end, pages4k, pages2m, pages1g, first_pfn; };
+struct l6_plt_info {
+ __u64 task_bytes, mm_bytes, private_task_binding_bytes, private_root;
+ struct l6_plt_range text, direct, target;
+};
 struct l6_plt_sample {
  __u64 iterations, ns, instructions, result, wrong;
+ __u64 enabled, running;
  __u64 softirq_calls, softirq_wrong, softirq_context;
  __u64 kthread_calls, kthread_wrong, kthread_context;
  __s32 perf_error;__u32 token;

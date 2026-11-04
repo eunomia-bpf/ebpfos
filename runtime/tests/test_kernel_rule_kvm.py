@@ -205,3 +205,62 @@ exit "$rc"
     retirement = list(csv.DictReader(io.StringIO(read('thread-retirement.csv'))))
     assert len(retirement) == 2 and all(row['reclaimed'] == '1' for row in retirement)
     assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_task_entry_no_rule_cost(request, tmp_path):
+    """The same no-rule syscall, fork and function controls on all three kernels."""
+    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to the prepared cost inputs')
+    inputs = Path(supplied)
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image and output
+    files = {name: inputs / name for name in ('controller', 'fixture.ko')}
+    launch = '''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?
+echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+L6_PLT_COST=1 /controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+/bin/busybox dmesg > /output/dmesg
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+/bin/busybox rmmod kernel_rule_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+rc=$?
+echo "$rc" > /output/rmmod.rc
+exit "$rc"
+'''
+    guest(tmp_path, output, image, files, launch, 'no-rule-cost', memory_mib=2048,
+          retire_staging=True, extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'),
+          kernel_args='pti=off')
+
+    def read(name):
+        return gzip.decompress((output / 'no-rule-cost' / (name + '.gz')).read_bytes()).decode()
+
+    for phase in ('insmod', 'controller', 'rmmod'):
+        assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert checks and all(row['passed'] == '1' for row in checks)
+    cost = list(csv.DictReader(io.StringIO(read('cost.csv'))))
+    assert len(cost) == 22 and all(row['iterations'] == '1000000' for row in cost)
+    assert {row['case'] for row in cost} == {'null_syscall', 'fork_first_syscall',
+                                           'source_function', 'unrelated_function'}
+    memory = list(csv.DictReader(io.StringIO(read('memory.csv'))))
+    assert [row['mode'] for row in memory] == ['no_rule', 'after_no_rule']
+    assert all(row['private_root'] == '0' and int(row['target_pfn']) > 0 for row in memory)
+    if 'counter_scope' in cost[0]:
+        assert all(row['counter_scope'] == ('all_guest_cpus' if row['case'] in
+                   ('null_syscall', 'fork_first_syscall') else 'calling_task') for row in cost)
+        cpus = list(csv.DictReader(io.StringIO(read('counter-cpus.csv'))))
+        assert cpus and len({row['cpu'] for row in cpus}) == len(cpus)
+        assert all(int(row['online_cpus']) == len(cpus) == int(row['counters']) for row in cpus)
+    process_file = output / 'no-rule-cost' / 'process.csv.gz'
+    if process_file.exists():
+        process = list(csv.DictReader(io.StringIO(read('process.csv'))))
+        assert [row['mode'] for row in process] == ['before_fork', 'after_fork']
+        assert all(int(row['page_bytes']) > 0 and int(row['data_pages']) > 0 for row in process)
+    assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))

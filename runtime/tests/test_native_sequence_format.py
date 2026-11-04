@@ -14,6 +14,11 @@ def test_native_entry_context_keeps_trust_and_helper_restrictions(tmp_path):
     binary = tmp_path/'context'
     source = tmp_path/'context.c'
     from runtime.tests.test_verifier_stack_masks import definition
+    # Use the real selector and its configuration branches without importing
+    # the unrelated kernel-C sequence helpers into this C++ model.
+    sequence = (ROOT/'kernel/include/linux/bpf_native_seq.h').read_text()
+    prefix = sequence[:sequence.index('/* runtime/link/native-sequence.md')]
+    (include/'linux/bpf_native_seq.h').write_text(prefix + chr(10) + '#endif' + chr(10))
     subprocess.run(['clang++-18', '-std=c++17', '-O2', '-I'+str(include),
                     '-I'+str(WORK/'uapi'),
                     ROOT/'tools/componentizer/component_link/test_native_entry_context.cpp',
