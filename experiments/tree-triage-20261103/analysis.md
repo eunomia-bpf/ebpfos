@@ -1588,3 +1588,45 @@ Private raw receipts, Python payload, regressions and guest logs remain under
 /var/tmp/tree-review092 until this analysis/CSV extract is pushed, then are
 retired. All own jobs are terminal and private usage is below15GiB. No large
 output grows /workspaces and no foreign scratch is removed.
+
+
+## REVIEW-093 — one source-copy rule for both live receipt paths
+
+The approved row still holds after059472d5e0: replacement_rows requests copy
+coverage, while per-cycle runtime receipts call the default that can skip it.
+This step removes that parameter and the conditional. All callers use the
+same existing unique-carrier, binding and required/observed-holder comparison.
+The six definitions in docs/measurement.md and production receipt producers
+are unchanged. Both nominated files were clean; no protected rung path is
+edited. Corrected rung3 A remains pending, so the freeze still applies.
+
+The existing runtime receipt case now carries a complete source-copy witness
+and exercises six damaged coverage forms, alongside its four original
+publication negatives. The old production evaluator fails the missing-witness
+assertion (1 != unknown); all19 host cases pass after the fix. Existing
+retired-init controls now provide the same copy evidence, preserving their
+observed value0 classification, loaded-ID and publication negatives.
+
+Actual KVM executes the two existing receipt cases against the old and new
+Python modules on /workspaces/ptview-inputs/bzImage. The old module returns1
+with one expected failure; the new module returns0 with both cases passing.
+This runs the evaluator on controlled receipt fixtures, not kernel-rule
+publication or a new full-image measurement. Guest time 10.735585s; preflight25GiB
+available;652 payload files. A first private runner attempt lacked PYTHONPATH
+and stopped before KVM; correcting its invocation produced the passing run.
+
+Production net -1 line (mostly unindent); existing tests net +17, no new test
+method or registration, no helper added to the repository. A fresh collection
+selected232 host cases plus62 lit, total294. Collection itself exits2 because
+VABI's dirty runtime/tests/test_unused_arguments_kvm.py:264 has a literal
+backslash-n syntax error. Its five HEAD test functions are guest-marked, excluded from
+the host limit; do not claim collection passed or change that foreign draft.
+Return that diagnostic through this commit to VABI. Focused checks are green.
+
+Only measure.py, test_measure.py and TREE's existing records are committed.
+Source bytes and the complete owned diff were checked before publication.
+Private logs, Python payload and KVM receipts stay under
+/var/tmp/tree-review093 until the analysis and CSV extract are pushed, then
+are retired. Own jobs are terminal; no large /workspaces output or foreign
+scratch removal. Next is the smallest eligible approved duplicate row;
+frozen producers and other lanes' dirty files remain deferred.

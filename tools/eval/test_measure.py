@@ -145,14 +145,16 @@ class Measurement(unittest.TestCase):
             (p/'preparation.json').write_text(json.dumps(dict(inventory=[str(p/'definitions.tsv')])))
             (p/'files.json').write_text(json.dumps({'object.o':'/source/body.o','frames.tsv':'/source/frames.tsv'}))
             config=dict(staged=True,definitions_manifest=str(p/'preparation.json'),census=str(p),native_vmlinux='native',runtime=dict(cycles=1,files_manifest=str(p/'files.json')))
-            load=dict(program_id=7,target_btf_id=42,
+            load=dict(target='f',program_id=7,target_btf_id=42,
                       publication=dict(mechanism='entry_link',published=True,restored=True))
+            scope=dict(source_copy=dict(holder='f',target='f',observed=True),
+                       source_copy_coverage=dict(required=[dict(holder='f',target='f')],gaps=[]))
             def step(raw,stage,*args,**kwargs):
                 if stage=='runtime':
                     forwarded=json.loads((raw/'runtime.json').read_text())
                     self.assertEqual(forwarded['files'],{'image/object.o':'/source/body.o','image/frames.tsv':'/source/frames.tsv'})
                     folder=raw/'runtime/linked';folder.mkdir(parents=True,exist_ok=True)
-                    receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',copies=[dict(load=load)])])
+                    receipt=dict(returncode=0,functions=[dict(function='f',tier='trusted',copies=[dict(load=load,scope_record=scope)])])
                     (folder/'tiers.json.gz').write_bytes(gzip.compress(json.dumps(receipt).encode()))
             with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr') as comparison:
                 self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
@@ -176,6 +178,21 @@ class Measurement(unittest.TestCase):
                     self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
                     self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
                     load=original
+            complete=scope
+            for damaged in ({}, dict(source_copy=complete['source_copy']),
+                            dict(source_copy_coverage=complete['source_copy_coverage']),
+                            dict(complete,source_copy=dict(complete['source_copy'],observed=False)),
+                            dict(complete,source_copy=dict(complete['source_copy'],target='wrong')),
+                            dict(complete,source_copy_coverage=dict(required=[],gaps=[]))):
+                scope=damaged
+                with patch.object(measure,'image_definitions',return_value=[dict(id='0',function='f')]),patch.object(measure,'run_step',side_effect=step),patch.object(measure,'compare_stderr'):
+                    self.assertEqual(measure.measure(config,p/'today.csv',p/'raw'),0)
+                rows=list(csv.DictReader((p/'today/stages/runtime.csv').open()))
+                self.assertEqual(next(r['value'] for r in rows if r['metric']=='live_replaceable'),'')
+                failed=next(r for r in rows if r['record']=='function')
+                self.assertTrue(failed['live_cause'])
+                self.assertEqual(next(r['value'] for r in rows if r['metric']=='running_ebpf_runtime'),'1')
+            scope=complete
 
     def test_runtime_failure_does_not_suppress_aot_and_sets_command_failure(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -268,21 +285,21 @@ class Measurement(unittest.TestCase):
                         observed_lto=1,consumed_pairs=2,gaps=[])))))
             active=dict(load=dict(load,target='target'),scope_record=dict(source_copy=dict(
                 holder='holder',target='target',observed=True,candidate_only=False)))
-            self.assertEqual(measure.publication_outcome(dict(copies=[candidate,active]),require_copy_coverage=True),
+            self.assertEqual(measure.publication_outcome(dict(copies=[candidate,active])),
                              (True,dict(value=1,cause='')))
-            unbound=measure.publication_outcome(dict(copies=[candidate]),require_copy_coverage=True)[1]
+            unbound=measure.publication_outcome(dict(copies=[candidate]))[1]
             self.assertEqual(unbound['value'],'')
             self.assertIn('required_holder_copy_mismatch',unbound['cause'])
             retired=dict(reason='retired_init_text',load=dict(load,publication=None))
-            mixed=dict(function='f',copies=[retired,dict(load=load)])
+            mixed=dict(function='f',copies=covered([retired,dict(load=load)]))
             self.assertEqual(measure.publication_outcome(mixed),(True,dict(value=1,cause='')))
-            mixed['copies']=[retired]
+            mixed['copies']=covered([retired])
             self.assertEqual(measure.publication_outcome(mixed),(False,dict(value=0,cause='retired_init_text')))
             missing_init=dict(reason='retired_init_text',load=dict(load,program_id=0,publication=None))
-            mixed['copies']=[retired,missing_init]
+            mixed['copies']=covered([retired,missing_init])
             self.assertEqual(measure.publication_outcome(mixed),
                              (False,dict(value='',cause='missing_loaded_program_id')))
-            mixed['copies']=[retired,dict(load=dict(load,publication=None))]
+            mixed['copies']=covered([retired,dict(load=dict(load,publication=None))])
             self.assertEqual(measure.publication_outcome(mixed),
                              (False,dict(value='',cause='missing_publication_record')))
             receipt.update(returncode=-2,publication_error=-2,restoration_error=0)
