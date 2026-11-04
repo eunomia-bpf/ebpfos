@@ -22,7 +22,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
         if plugin:args+=['-shared','-fPIC','-Wl,-z,defs']
         args+=[str(source/'tools/componentizer/component_link'/unit),str(source/'tools/componentizer/btf/btf_model.cpp'),'-l:libbpf.so.1','-lelf','-lz','-o',str(tools/name)]
         q=subprocess.run(args,capture_output=True);(out/(name+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,returncode=q.returncode)).encode()+b'\n'+q.stdout+q.stderr));q.check_returncode()
-    tasks=[('entry-abi','entry_abi.cpp',False),('entry-points','entry_points.cpp',False),('export-abi','export_abi.cpp',False),('library-audit','library_audit.cpp',False),('prepare.so','elf_prepare.cpp',True),('image-link','image_link.cpp',False),('field-relocate','field_relocate.cpp',False),('compiled-imports','compiled_imports.cpp',False)]
+    tasks=[('entry-abi','entry_abi.cpp',False),('entry-points','entry_points.cpp',False),('export-abi','export_abi.cpp',False),('prepare.so','elf_prepare.cpp',True),('image-link','image_link.cpp',False),('field-relocate','field_relocate.cpp',False),('compiled-imports','compiled_imports.cpp',False)]
     if selected_tools is not None:tasks=[item for item in tasks if item[0]in selected_tools]
     with ThreadPoolExecutor(max_workers=jobs)as pool:list(pool.map(command,tasks))
     for name,target in [('driver','driver'),('field-tool','field-tool'),('storage.so','kernel-globals.so'),('publication.so','types.so'),('linker','linker')]:

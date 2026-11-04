@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Audit ordinary component calls and the image-local instruction relocations
 // retained in compiled IR. No bytecode, bodies or contracts are rewritten.
-#include "../btf_image.h"
-#include "undefined_operand.h"
-#include "../plan/koperation_result.h"
+#include "../../../../tools/componentizer/btf_image.h"
+#include "../../../../tools/componentizer/component_link/undefined_operand.h"
+#include "../../../../tools/componentizer/plan/koperation_result.h"
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/Module.h>
 #include <llvm/IRReader/IRReader.h>

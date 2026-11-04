@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Relinking controls: preserve source guards and bind only named storage.
 #define main image_link_main
-#include "image_link.cpp"
+#include "../../../../tools/componentizer/component_link/image_link.cpp"
 #undef main
 #define main field_relocate_main
-#include "field_relocate.cpp"
+#include "../../../../tools/componentizer/component_link/field_relocate.cpp"
 #undef main
 #define main library_audit_main
 #include "library_audit.cpp"

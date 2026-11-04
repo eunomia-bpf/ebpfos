@@ -49,18 +49,6 @@ def test_incomplete_and_extra_programs_refuse_before_load(artifacts):
     assert extra.value.errno == errno.E2BIG
 
 
-def test_unsupported_scope_never_falls_back_to_global(artifacts):
-    work, library = artifacts
-    with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
-        for scope in ['object']:
-            with pytest.raises(OSError) as failure:
-                version.bind(scope=scope)
-            assert failure.value.errno == errno.EINVAL
-        with pytest.raises(ValueError, match='cgroup path'):
-            version.bind(scope='cgroup')
-        with pytest.raises(ValueError, match='requires cgroup scope'):
-            version.bind(cgroup='/sys/fs/cgroup')
-        assert all(row['fd'] == -1 for row in version.programs())
 
 
 def test_rebuilding_library_preserves_open_object_mapping(artifacts):

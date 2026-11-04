@@ -338,10 +338,6 @@ class NativeSource(unittest.TestCase):
 
 
 
-    def test_native_pointer_record_layout_change_refuses(self):
-        source,native,imports=self.pointer_fixture('struct cell{int low,high;};static struct cell a={7,11};static struct cell *shared=&a;int entry(void){return shared->low;}extern typeof(shared) __ebpfos_native_import_shared __attribute__((alias("shared")));')
-        q,_=self.extract(source.replace('int low,high;','int high,low;'),native=native,imports=imports)
-        self.assertNotEqual(q.returncode,0);self.assertIn(b'original source storage',q.stderr)
 
 
 

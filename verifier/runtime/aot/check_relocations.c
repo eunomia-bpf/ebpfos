@@ -4,7 +4,7 @@
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <linux/btf.h>
-#include "export.h"
+#include "../../../runtime/aot/export.h"
 
 extern unsigned long aot_smoke(unsigned long x);
 extern unsigned long aot_branch(unsigned long x);

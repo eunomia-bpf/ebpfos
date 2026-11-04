@@ -93,7 +93,7 @@ def inventory(root, failures):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path,
-                        default=Path(__file__).resolve().parents[1])
+                        default=Path(__file__).resolve().parents[2])
     parser.add_argument('--checkpoint', type=Path, required=True)
     parser.add_argument('--frozen', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)

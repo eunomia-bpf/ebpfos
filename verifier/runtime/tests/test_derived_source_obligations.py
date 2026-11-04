@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from tests.toolchain import build, libbpf
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def derive_fixture(arguments, **kwargs):

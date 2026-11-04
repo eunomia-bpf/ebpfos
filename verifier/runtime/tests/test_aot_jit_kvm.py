@@ -13,7 +13,7 @@ from tools.aot.elf import ELF, RELA
 from tools.aot.jit import finish, objtool
 from tools.kvm_guest import guest
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 @pytest.mark.guest
