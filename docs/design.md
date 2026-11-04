@@ -115,7 +115,7 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 The stock verifier, extended by generic, upstreamable rules (typed pointer stores,
 kfunc-style argument contracts for compiled global functions, and the later rules in
 [design/changes.md](design/changes.md)), checks every
-program. Admission comes only from static
+program. Checks may be relaxed. A verifier, runtime or compiler check the design does not require is not added without the operator's explicit approval. Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
 `docs/idioms/<idiom>.md` and shown on real functions. Pointers that enter a

@@ -70,7 +70,7 @@ The design is the frozen baseline. Change it only through a dated entry in `docs
 - An unlowerable construct must not block other functions. A function the LLVM BPF backend or the JIT cannot emit stays native as a whole, in place, called across the native boundary and counted in the declared native set. Never add a call per site (`docs/design/compilation.md`; P6).
 - Fixing function by function is forbidden (operator, 2026-10-15, 2026-10-25). Work in three steps:
   1. Take the failure classes from the MEASURE report, largest first.
-  2. Fix each class with one generic compiler rule. Do not add any rejection to the verifier, JIT or loader. A new check that refuses a program needs the operator's own words (operator, 2026-11-04: "派去一个全部删除所有新增的规则代码").
+  2. Fix each class by relaxing a check or with one generic compiler lowering. Add no verifier, runtime or compiler check that the design does not require; adding one needs the operator's explicit approval. Relaxing is allowed, adding is not (operator, 2026-11-04: "禁止增加非设计要求的任何 verifier / 运行时检查/编译器检查规则. 需要增加的话需要我明确批准. 可以放宽, 不能增加. 改").
   3. Prove the fix with focused unit and KVM tests and commit it; do not wait for a measurement. A mechanism that many failures share (for example the call boundary) is fixed once, directly (operator, 2026-10-31).
 - The six numbers in `docs/measurement.md` are fixed. Do not redefine them.
 - Host unit tests (pytest plus lit, not counting KVM function tests) stay at most 300, one focused test per behavior the design needs; a new unit test replaces an old one. Each needed function has one KVM function check, listed in docs/testing.md (operator, 2026-10-31: "unit test 最多 300 个").
