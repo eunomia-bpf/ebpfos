@@ -412,3 +412,9 @@ kernel/bpf/syscall.c,bpf_prog_test_run_syscall,"if (kattr->test.data_in || kattr
 	    kattr->test.batch_size)",19b1db021360dd0d6940be33e4ed3ca77fba494e
 kernel/bpf/syscall.c,bpf_prog_test_run_syscall,"if (ctx_size_in < prog->aux->max_ctx_offset ||
 	    ctx_size_in > U16_MAX)",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/trampoline.c,bpf_tramp_ftrace_ops_func,if (tr->flags & BPF_TRAMP_F_NATIVE_REPLACE),6e06586fa2dbd17f7fd8b1d7c7c0b1186c4cf456
+kernel/bpf/trampoline.c,__bpf_trampoline_link_prog,"if (link->link.prog->expected_attach_type == BPF_TRACE_REPLACE &&
+	    (tr->func.model.ret_size > sizeof(u64) || tr->func.model.native_stack))",6e06586fa2dbd17f7fd8b1d7c7c0b1186c4cf456
+kernel/bpf/trampoline.c,__bpf_trampoline_link_prog,"if ((link->link.prog->expected_attach_type == BPF_TRACE_REPLACE &&
+	     (cnt || (tr->flags & BPF_TRAMP_F_SHARE_IPMODIFY))) ||
+	    (cnt && (tr->flags & BPF_TRAMP_F_NATIVE_REPLACE)))",6e06586fa2dbd17f7fd8b1d7c7c0b1186c4cf456
