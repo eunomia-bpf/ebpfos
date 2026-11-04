@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Remove unused trailing scalar formals from closed, compiler-private bodies.
 // Keep pointer formals, source interfaces, checks and body computations intact.
+#include "../native_import_names.h"
 #include <llvm/IR/DIBuilder.h>
 #include <llvm/IR/InstIterator.h>
 #include <llvm/IR/IntrinsicInst.h>
@@ -23,8 +24,8 @@ int main(int argc,char **argv){
  if(argc!=5){errs()<<"usage: private-arguments INPUT.bc MEMBERS OUTPUT.bc REPORT.json\n";return 2;}
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module){error.print(argv[0],errs());return 3;}
- std::ifstream input(argv[2]);std::set<std::string> selected;std::string name;
- while(std::getline(input,name))if(!name.empty())selected.insert(name);
+ std::ifstream input(argv[2]);
+ auto selected=ebpfos::readNameList(input);
  if(!input.eof()||selected.empty())return 4;
  SmallVector<Function *,16> candidates;json::Array report;
  for(auto &function:*module){

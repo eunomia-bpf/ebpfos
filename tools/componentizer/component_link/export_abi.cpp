@@ -2,6 +2,7 @@
 // Export selected, internally optimized functions through the source C ABI.
 // The default keeps the implementation's convention; --inline-entry emits
 // one C body and updates its existing direct callers at compile time.
+#include "../native_import_names.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/DIBuilder.h"
@@ -25,7 +26,7 @@ int main(int argc,char **argv)
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  std::set<std::string> selected;
- if(direct){std::ifstream input(argv[4]);std::string name;while(std::getline(input,name))if(!name.empty())selected.insert(name);if(!input.eof()||selected.empty())return 1;}
+ if(direct){std::ifstream input(argv[4]);selected=ebpfos::readNameList(input);if(!input.eof()||selected.empty())return 1;}
  std::vector<Function *> exports;
  for(auto &function:*module)if(!function.isDeclaration() &&
     (direct ? selected.count(function.getName().str()) &&

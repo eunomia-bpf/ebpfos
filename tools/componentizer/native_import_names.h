@@ -5,10 +5,23 @@
 #include "idioms/source_initializer_witnesses.h"
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Support/ErrorHandling.h"
+#include <istream>
 #include <optional>
+#include <set>
 #include <string>
 
 namespace ebpfos {
+// Callable inventories contain one complete symbol per line. Whitespace at
+// the edges is transport formatting; whitespace inside a name is retained.
+inline std::set<std::string> readNameList(std::istream &input) {
+  std::set<std::string> names;
+  for (std::string line; std::getline(input, line);) {
+    auto name=llvm::StringRef(line).trim();
+    if (!name.empty()) names.insert(name.str());
+  }
+  return names;
+}
+
 // libbpf removes the last X___Y suffix, with non-underscore X and Y.
 // A native symbol can itself contain that spelling. Its import needs another
 // suffix so that the entire actual symbol remains the essential name.

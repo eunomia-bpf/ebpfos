@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
+#include "../native_import_names.h"
 // Bounded per-function extraction for the whole-image measurement.
 #include "../debug_linkage.h"
 #include "../sections/native_sections.h"
@@ -476,8 +477,7 @@ int main(int argc, char **argv) {
   if (!NativeSymbols.empty()) {
     std::ifstream inventory(NativeSymbols);
     if (!inventory) { errs() << "cannot read native code symbols\n"; return 1; }
-    std::string name;
-    while (inventory >> name) nativeSymbols.insert(name);
+    nativeSymbols=ebpfos::readNameList(inventory);
     if (inventory.bad() || nativeSymbols.empty()) {
       errs() << "invalid or empty native code symbols\n"; return 1;
     }

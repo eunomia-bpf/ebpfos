@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Closed private caller paths to actual syscall roots. Native staged code only.
+#include "../native_import_names.h"
 #include "unit_types.h"
 #include "../native_set/native_entry_convention.h"
 #include "../native_set/native_data.h"
@@ -22,8 +23,8 @@
 using namespace llvm;
 using Names=std::set<std::string>;
 static Names names(const char *file) {
- std::ifstream input(file);Names result;std::string name;
- while(input>>name)result.insert(name);
+ std::ifstream input(file);
+ auto result=ebpfos::readNameList(input);
  if(!input.eof()||result.empty())throw std::runtime_error("empty or unreadable name list");return result;
 }
 struct Route {

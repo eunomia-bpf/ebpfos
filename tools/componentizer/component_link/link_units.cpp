@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source declarations and their surviving native copies, without BPF admission.
+#include "../native_import_names.h"
 #include "native_entry_slots.h"
 #include "../native_set/native_alias.h"
 #include "../native_set/native_constant_entry.h"
@@ -194,7 +195,7 @@ int main(int argc,char **argv) {
  if(!nativeSymbolsPath.empty()) {
   std::ifstream input(nativeSymbolsPath);
   if(!input){errs()<<"cannot read native callable names\n";return 1;}
-  for(std::string name;std::getline(input,name);)if(!name.empty())callableNames.insert(name);
+  callableNames=ebpfos::readNameList(input);
  }
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
