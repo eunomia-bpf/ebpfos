@@ -289,3 +289,17 @@ Final Workspace free space is14625148928 bytes, with
 21GiB memory available. Current queued IR is preserved.
 Complete corrected A/B, exact1448 recovery, MEASURE handoff and rung5 remain
 pending; the original accepted A/B is retained. Raw continuation-20261104T090004Z.json.
+
+The blocking check 2026-11-04T09:35:11.381992+00:00 to 2026-11-04T10:05:11.382260+00:00 lasted
+1800.017233s. The same controller9108/A9118/preparation9533 remains
+active, without providers.json, terminal preparation/A/B receipts, or a
+corrected manifest/image. Source0 remains accepted. The checked rung2
+prepared path resolves to the retained passing inputs; sampled loose
+object paths resolve to the same files as the manifest inputs. These are
+not reclaimable duplicates and were preserved. No additional bytes were
+reclaimed this turn; current queued IR and foreign scratch remain.
+Workspace free space fell during this check and then rose without a cleanup
+by this lane; final free space is27017052160 bytes, with
+22GiB memory available. The postcheck records worker
+state and I/O pressure. Complete corrected A/B, exact1448 recovery, MEASURE
+handoff and rung5 remain pending. Raw continuation-20261104T093511Z.json.
