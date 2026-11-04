@@ -30,6 +30,34 @@ def test_readonly_argument(request,tmp_path):
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=build('btf_type_pass.cpp',plugin=True);files={'loader':loader}
+    # A stored pointer's nominal target is enough for address observation;
+    # accessing that target still requires its complete source/native layout.
+    fixture=tmp_path/'pointee.c'
+    native='typedef unsigned long word; struct child { word value; }; struct middle { struct child *next; }; struct holder { struct middle *middle; word spare; }; word profile(const struct holder *p) { return p->middle->next ? p->middle->next->value : 0; }'
+    fixture.write_text(native)
+    native_flags=['clang-18','-target','bpf','-O2','-g','-fstandalone-debug','-fno-delete-null-pointer-checks','-c',fixture,'-o']
+    run([*native_flags,tmp_path/'pointee-incomplete.o'])
+    # Force complete BTF for the accessed intermediate and its opaque child.
+    fixture.write_text(native+' struct middle native_middle; struct child native_child;')
+    run([*native_flags,tmp_path/'pointee-native.o'])
+    for label,child,prefix,access,nominal in (
+        ('opaque','struct child;','',False,True),
+        ('unused-layout','struct child { word extra,value; };','',False,True),
+        ('matching-access','struct child { word value; };','',True,True),
+        ('changed-access','struct child { word extra,value; };','',True,False),
+        ('changed-owner','struct child;','word prefix;',False,False)):
+        fixture.write_text('typedef unsigned long word; '+child+' struct middle { struct child *next; }; struct holder { '+prefix+' struct middle *middle; word spare; }; word profile(const struct holder *p) { return '+('p->middle->next ? p->middle->next->value : 0' if access else 'p->middle->next != 0')+'; }')
+        original=tmp_path/(label+'.bc');typed=tmp_path/(label+'-typed.bc')
+        run(['clang-18','-target','bpf','-O2','-g','-fstandalone-debug','-fno-delete-null-pointer-checks','-emit-llvm','-c',fixture,'-o',original])
+        if label=='opaque':
+            run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-native-object-arguments,verify',original,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(tmp_path/'pointee-incomplete.o')))
+            incomplete=run(['llvm-dis-18',typed,'-o','-'])
+            assert '"ebpfos.typed.object"' not in next(line for line in incomplete.splitlines() if line.startswith('define ') and '@profile(' in line)
+        run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-native-object-arguments,verify',original,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(tmp_path/'pointee-native.o')))
+        run(['llvm-diff-18',original,typed])
+        ir=run(['llvm-dis-18',typed,'-o','-'])
+        definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@profile(' in line)
+        assert ('"ebpfos.typed.object"' in definition)==nominal,(label,definition)
     baseline=os.environ.get('BPF_READONLY_ARGUMENT_BASELINE')
     for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'

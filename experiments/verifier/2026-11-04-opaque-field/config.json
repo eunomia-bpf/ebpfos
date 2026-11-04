@@ -1,0 +1,164 @@
+{
+  "recorded_utc": "2026-11-04T17:05:56.412611+00:00",
+  "base": {
+    "main": "90b9e2c3ef982cccf0fdce83bc54a51ee875c356",
+    "baseline": "/workspaces/vpointer-inputs/composed-20261104T153128Z",
+    "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9"
+  },
+  "selection": "All 19 typed_field roots in preserved A3 pointer-origins.csv; no diagnostic switches.",
+  "input_root": "/workspaces/vpointer-inputs/typed-field-20261104T161216Z",
+  "before": "Production E9 20261104T153128Z, current main source-contract composition 87791be510; reused unchanged extracted units and compiler consumers.",
+  "after": "Same compiler, extraction and Native49 image with rebuilt btf_type_pass.cpp types.so only.",
+  "build_command": [
+    "clang++-18",
+    "-O2",
+    "-I/usr/lib/llvm-18/include",
+    "-std=c++17",
+    "-fno-exceptions",
+    "-funwind-tables",
+    "-D_GNU_SOURCE",
+    "-D__STDC_CONSTANT_MACROS",
+    "-D__STDC_FORMAT_MACROS",
+    "-D__STDC_LIMIT_MACROS",
+    "-L/usr/lib/llvm-18/lib",
+    "-lLLVM-18",
+    "-fexceptions",
+    "-std=c++17",
+    "-I",
+    "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/sdk/kernel/tools/lib",
+    "-I",
+    "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/sdk/kernel/tools/include",
+    "-shared",
+    "-fPIC",
+    "-Wl,-z,defs",
+    "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/sdk/tools/componentizer/btf_type_pass.cpp",
+    "-l:libbpf.so.1",
+    "-lelf",
+    "-lz",
+    "-lzstd",
+    "-o",
+    "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/compiler/types.so"
+  ],
+  "replay_command": [
+    "python3",
+    "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/replay.py"
+  ],
+  "receipts": [
+    {
+      "batch": "batch-000",
+      "roots": [
+        "class_compat_unregister",
+        "kernfs_fop_release",
+        "atime_needs_update",
+        "__kfifo_out_linear_r",
+        "native_aot_data",
+        "set_cred_ucounts",
+        "perf_mmap_open",
+        "page_cache_pipe_buf_confirm",
+        "srcu_batches_completed",
+        "vfs_mkobj",
+        "tracing_buffers_ioctl",
+        "__d_unalias",
+        "vp_bus_name",
+        "acpi_device_get_match_data",
+        "virtqueue_dma_dev",
+        "tp_rcu_cond_sync",
+        "vp_set_vq_affinity",
+        "vfs_clone_file_range",
+        "pcie_bus_configure_settings"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "tools.aot.export",
+        "--files",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/batch-000/export/files.json",
+        "--constant-pools",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/batch-000/export/pools.json",
+        "--driver",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/exporter/image_export",
+        "--kernel-image",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/kernel/native.bzImage",
+        "--run",
+        "/workspaces/repository/results/vpointer-typed-field-20261104T161216Z/batch-000",
+        "--output",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/batch-000-export",
+        "--native",
+        "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+        "--objtool",
+        "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+        "--config",
+        "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/kernel/kernel.config",
+        "--source-config",
+        "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+        "--memory-mib",
+        "2048",
+        "--cache",
+        "/var/tmp/vpointer-typed-field-20261104T161216Z-cache"
+      ],
+      "returncode": 0,
+      "raw": "/workspaces/repository/results/vpointer-typed-field-20261104T161216Z/batch-000",
+      "output": "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/batch-000-export"
+    }
+  ],
+  "summary": {
+    "before": {
+      "scalar_field_errors": 6,
+      "pointer_provenance": 13,
+      "verified": 0,
+      "barriers": {
+        "pointer_provenance": 13,
+        "native_sequence": 5,
+        "native_call_contract": 1
+      }
+    },
+    "after": {
+      "scalar_field_errors": 5,
+      "pointer_provenance": 13,
+      "verified": 0,
+      "barriers": {
+        "pointer_provenance": 13,
+        "native_sequence": 5,
+        "native_call_contract": 1
+      }
+    }
+  },
+  "changed": [
+    "atime_needs_update"
+  ],
+  "tests": {
+    "command": [
+      "python3",
+      "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/run-focused.py"
+    ],
+    "log": "/workspaces/vpointer-inputs/typed-field-20261104T161216Z/test.log",
+    "host_layout_controls": 6,
+    "llvm_instruction_diffs": 5,
+    "positive_kvm_executions": 4,
+    "invalid_callers_rejected": 11,
+    "result": "1 passed, 1 marker warning in 11.53s",
+    "raw": "results/vpointer-typed-field-focused/readonly-argument/candidate",
+    "harness": "Register frozen conftest once via pytest.main plugins and --noconftest; shared CLI otherwise duplicated --guest. No framework changes."
+  },
+  "memory": "Waited while available memory was 7-8 GiB; launched KVM after it reached 22 GiB. One own KVM job at a time.",
+  "cleanup": {
+    "allocated_bytes_reclaimed": 46190592,
+    "removed": [
+      "/var/tmp/vpointer-field-diag",
+      "/var/tmp/vpointer-field-host-controls",
+      "/var/tmp/vpointer-field-tests",
+      "/var/tmp/vpointer-field-case",
+      "/var/tmp/vpointer-field-pydeps",
+      "/var/tmp/vpointer-field-pydeps-install.log",
+      "/var/tmp/vpointer-typed-field-20261104T161216Z-cache"
+    ],
+    "accounting": "Allocated blocks; hard-linked files counted only when all links were removed; directory blocks counted once."
+  },
+  "e9_refreshed": false,
+  "last_250_sample": {
+    "run": "20261104T153128Z",
+    "verified": 3,
+    "total": 250,
+    "measured_before_this_repair": true
+  }
+}

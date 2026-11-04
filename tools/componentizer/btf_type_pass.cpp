@@ -1247,28 +1247,34 @@ static DIType *objectFieldSource(DIType *source,int64_t offset,uint64_t bytes) {
 // layout before its offsets can reach ordinary BTF reads or writes.
 static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned pointer,DIType *source,
                                 bool &publication,bool &writer) {
-  struct State {Value *value;unsigned object;DIType *source;int64_t offset;};
+  struct State {Value *value;unsigned object;DIType *source;int64_t offset;bool layout;};
   SmallVector<State,16> work;
-  DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t>> seen;
-  auto enter=[&](Value *value,unsigned id,DIType *description,int64_t offset)->bool {
-    auto key=std::make_tuple(id,description,offset);
+  DenseMap<Value *,std::tuple<unsigned,DIType *,int64_t,bool>> seen;
+  auto enter=[&](Value *value,unsigned id,DIType *description,int64_t offset,bool layout)->bool {
+    auto key=std::make_tuple(id,description,offset,layout);
     auto [where,inserted]=seen.try_emplace(value,key);
     if (!inserted)return where->second==key;
-    work.push_back({value,id,description,offset});return true;
+    work.push_back({value,id,description,offset,layout});return true;
   };
-  auto pointee=[&](Value *value,unsigned id,DIType *description)->bool {
+  auto pointee=[&](Value *value,unsigned id,DIType *description,bool incoming=false)->bool {
     id=types.image.strip(id,false);
     auto *ptr=types.image.type(id);
     auto *debug=dyn_cast_or_null<DIDerivedType>(description);
-    if (!ptr || !btf_is_ptr(ptr) || !debug || debug->getTag()!=dwarf::DW_TAG_pointer_type ||
-        !objectParameterLayout(types,id,description))return false;
+    if (!ptr || !btf_is_ptr(ptr) || !debug || debug->getTag()!=dwarf::DW_TAG_pointer_type)return false;
+    bool layout=objectParameterLayout(types,id,description);
+    // A stored pointer carries nominal identity even when its source target
+    // is opaque or has an unused layout difference. Require the complete
+    // layout at every access, not at an address comparison or forwarding use.
+    // The incoming object itself still requires its complete matching layout.
+    if(!layout && (incoming || types.image.name(types.image.strip(ptr->type)).empty() ||
+        !objectParameterLayout(types,id,description,true)))return false;
     unsigned object=types.image.strip(ptr->type,false);
     auto *record=types.image.type(object);
     // Opaque or scalar pointees may be compared/published, but this walk
     // grants them no dereference or address arithmetic.
-    return enter(value,record && btf_is_struct(record) ? object : 0,debug->getBaseType(),0);
+    return enter(value,record && btf_is_struct(record) ? object : 0,debug->getBaseType(),0,layout);
   };
-  if (!pointee(&argument,pointer,source))return false;
+  if (!pointee(&argument,pointer,source,true))return false;
   for (unsigned i=0;i<work.size();++i) {
     auto state=work[i];
     for (User *user:state.value->users()) {
@@ -1276,13 +1282,13 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       if (!instruction || isa<DbgInfoIntrinsic>(instruction))continue;
       if (auto *gep=dyn_cast<GetElementPtrInst>(instruction)) {
         APInt offset(types.layout.getIndexTypeSizeInBits(gep->getType()),0);
-        if (!state.object || gep->getPointerOperand()!=state.value || !gep->accumulateConstantOffset(types.layout,offset) ||
+        if (!state.layout || !state.object || gep->getPointerOperand()!=state.value || !gep->accumulateConstantOffset(types.layout,offset) ||
             !offset.isSignedIntN(64))return false;
         int64_t delta=offset.getSExtValue();
         if ((delta>0 && state.offset>INT64_MAX-delta) || (delta<0 && state.offset<INT64_MIN-delta) ||
-            !enter(gep,state.object,state.source,state.offset+delta))return false;
+            !enter(gep,state.object,state.source,state.offset+delta,state.layout))return false;
       } else if (auto *load=dyn_cast<LoadInst>(instruction)) {
-        if (load->getPointerOperand()!=state.value)return false;
+        if (!state.layout || load->getPointerOperand()!=state.value)return false;
         auto width=types.layout.getTypeStoreSize(load->getType());
         if (width.isScalable())return false;
         auto field=types.field(state.object,state.offset,width.getFixedValue());
@@ -1352,7 +1358,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         // A native object's exact destination keeps its checked type. This
         // adds a caller obligation, never field authority or a stored-value
         // lifetime proof.
-        if (store->getPointerOperand()!=state.value || store->isAtomic())return false;
+        if (!state.layout || store->getPointerOperand()!=state.value || store->isAtomic())return false;
         auto width=types.layout.getTypeStoreSize(store->getValueOperand()->getType());
         if (width.isScalable())return false;
         auto field=types.field(state.object,state.offset,width.getFixedValue());
@@ -1386,7 +1392,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         if (!call->getCalledFunction() || call->getCalledOperand()==state.value)return false;
         // The independently checked callee contract governs its accesses.
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
-        if (!enter(instruction,state.object,state.source,state.offset))return false;
+        if (!enter(instruction,state.object,state.source,state.offset,state.layout))return false;
       } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {
         // Linux's scalar assembly ABI can carry a pointer unchanged into a
         // typed CPU slot. That consumer requires a BTF pointer at the compiled
