@@ -2486,3 +2486,38 @@ Conclusion: the needed container-scope function passes on its current declared
 inputs. No new failure requires a lane handoff. The function table and central
 terminal log are updated. Small deciding compiled controls and all guest output
 remain retained; completed TEST scratch is cleaned without touching peer files.
+
+## Guarded optional callback owner execution, November 4
+
+Question: does VABI39bec2a511 preserve both the original NULL guard and an
+independent early return when deriving an optional callback-owner interface?
+
+Setup: TEST runs the existing callback-owner KVM fixture through make kvm-test
+with EBPFOS_CALLBACK_OPTIONAL_OWNER=1. It uses the repair's paired production
+compilers and matching retained custom-BTF kernel/Native ELF, plus the current
+shared packager. Only the accepted literal-NULL compiled caller is executed;
+its volatile selector distinguishes the original guarded path from the early
+return. Refused scalar-address and explicit-role controls remain load-only.
+The 2 GiB guest starts after fresh memory checks meet the operator prerequisite.
+Exact commands and declared input paths are retained in raw command.json.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current optional-owner KVM fixture | Pass;49.6515s outer,49.27s pytest | results/test-20261104T104218Z/receipt-summary.json |
+| Accepted NULL caller execution | Normal verifier accepts; selector zero returns0 and nonzero returns17, so both source paths execute | callback-owner/candidate/run-0.csv.gz and caller-execution.csv.gz |
+| Refusal controls | Baseline optional caller remains refused; scalar address1 remains refused in both arms and unexecuted | Paired callers.csv.gz and verifier logs |
+
+Limits: this is a finite compiler/interface check on the named retained kernel,
+not a newly composed latest-main image. The Native-entry fixture retains its
+EOPNOTSUPP/trusted result; the executed NULL-owner caller does not establish
+non-NULL Native callback effects or publication. No complete rung A/B, canonical
+verification share or full-image result is inferred. Corrected rung3 has now
+published its provider index and continues the second host packaging pass;
+rung3/rung4 A remain incomplete with sole owners. IMAGE owns rung4 B after
+MEASURE's required comparison.
+
+Conclusion: the new optional-owner rule passes its relevant actual execution
+check with distinct source-path results. No new failure needs a lane handoff.
+The function table and central terminal logs are updated. Small deciding
+compiled controls and guest output remain retained; completed TEST node scratch
+is cleaned without touching peer or queued files.
