@@ -1,0 +1,11 @@
+metric,before,after,note
+attempted,66,66,all original canonical roots
+verified,3,6,three newly verified; no losses
+trusted,61,58,remaining refusals retain trusted tier
+pipeline_failure,2,2,source extern rejection then trusted ENOENT
+native,0,0,no Native promotion
+native_entry_abi,9,6,target -EPROTOTYPE barrier
+global_return_exit,42,42,other return protocols remain
+source_extern,10,10,unchanged trusted refusal
+focused_accepted_executed,,5,candidate; seven negative controls refused
+manual_reclaimed_bytes,,782209024,"allocated blocks, this turn only"

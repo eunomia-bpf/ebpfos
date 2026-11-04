@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "readonly_results.h"
+#include <bpf/btf.h>
+#include "../../../kernel/kernel/ebpfos/function_layout.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/Support/SourceMgr.h"
@@ -28,6 +30,52 @@ static void show(Module &module,unsigned phase) {
  }
 }
 int main(int argc,char **argv) {
+ // Input-relative Native results retain complete original subobjects.
+ {
+  auto *types=btf__new_empty();assert(types);
+  int word=btf__add_int(types,"word",4,0);
+  int cword=btf__add_const(types,word);
+  int inner=btf__add_struct(types,"inner",8);
+  assert(!btf__add_field(types,"first",word,0,0));
+  assert(!btf__add_field(types,"last",word,32,0));
+  int pointer=btf__add_ptr(types,inner);
+  int array=btf__add_array(types,word,inner,3);
+  int flexible=btf__add_array(types,word,word,0);
+  int outer=btf__add_struct(types,"outer",48);
+  assert(!btf__add_field(types,"prefix",word,0,0));
+  assert(!btf__add_field(types,"nested",inner,32,0));
+  assert(!btf__add_field(types,"items",array,96,0));
+  assert(!btf__add_field(types,"pointer",pointer,320,0));
+  // A deliberately malformed/outside member must not authorize a result.
+  assert(!btf__add_field(types,"outside",word,384,0));
+  assert(!btf__add_field(types,"tail",flexible,384,0));
+  int cinner=btf__add_const(types,inner),couter=btf__add_const(types,outer);
+  auto accepts=[&](unsigned object,unsigned result,unsigned offset) {
+   return cell_result_subobject(types,object,result,offset,0,0);
+  };
+  assert(accepts(outer,inner,4));
+  assert(accepts(outer,word,8));
+  assert(accepts(outer,inner,20));
+  assert(accepts(outer,word,32));
+  assert(accepts(couter,cinner,4));
+  assert(accepts(couter,cword,32));
+  assert(!accepts(couter,inner,4)); // aggregate const reaches its member
+  assert(!accepts(outer,inner,8)); // spans two separate subobjects
+  assert(!accepts(outer,inner,44)); // beyond complete input extent
+  assert(!accepts(outer,word,48)); // outside member/flexible storage
+  assert(!accepts(outer,inner,2)); // interior bytes are not a typed member
+  assert(!accepts(outer,inner,40)); // no traversal through pointer field
+  assert(!accepts(outer,word,~0u)); // no negative/enclosing displacement
+  int bits=btf__add_struct(types,"bits",4);
+  assert(!btf__add_field(types,"partial",word,0,16));
+  assert(!accepts(bits,word,0));
+  int u=btf__add_union(types,"variant",8);
+  assert(!btf__add_field(types,"member",inner,0,0));
+  assert(!accepts(u,inner,0)); // no active union member proof
+  int incomplete=btf__add_fwd(types,"incomplete",BTF_FWD_STRUCT);
+  assert(!accepts(incomplete,word,0));
+  btf__free(types);
+ }
  assert(argc==2);LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);assert(module);
  auto *erased=module->getFunction("erased_identity");assert(erased);

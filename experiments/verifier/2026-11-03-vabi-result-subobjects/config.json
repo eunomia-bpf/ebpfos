@@ -1,0 +1,138 @@
+{
+  "cohort": "all 66 original passing Native49/AOT51 return_abi roots",
+  "selection": "/workspaces/vabi-inputs/return-subobject-2026-11-03/selection.json",
+  "source_lowered": "/workspaces/vabi-inputs/return-2026-11-03/compiled",
+  "source_native_types": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "prepared": "/workspaces/vabi-inputs/return-subobject-2026-11-03/prepared",
+  "same_prepared_inputs_for_both_arms": true,
+  "codegen": "/workspaces/vabi-inputs/return-subobject-2026-11-03/codegen",
+  "census_unit": "/workspaces/vabi-inputs/return-subobject-2026-11-03/census-unit",
+  "kernel_base": "24aa2544afaef02ed26423131d099904ef644b19",
+  "main_start": "57f091f245793efe8e0c0c21b6a50adad51834c2",
+  "compiler_built_main": "d5834564fb4b4c5902a1663aad27d7d753214209",
+  "replay_input_main": "023c11132feae665436e8820432429993853b52d",
+  "baseline_kernel": "/workspaces/vabi-inputs/return-2026-11-03/after.bzImage",
+  "candidate_kernel": "/workspaces/vabi-inputs/return-subobject-2026-11-03/after.bzImage",
+  "candidate_types": "/workspaces/vabi-inputs/return-subobject-2026-11-03/after.vmlinux",
+  "candidate_config": "/workspaces/vabi-inputs/return-subobject-2026-11-03/kernel.config",
+  "tested_peer_kernel_patch": "/workspaces/vabi-inputs/return-subobject-2026-11-03/preserved-peer-kernel.patch",
+  "peer_verifier_edit": "kernel/bpf/verifier.c changed 00:32:48 UTC after candidate build; excluded from this commit and tested image",
+  "llvm": "Clang/LLVM 18.1.3 with existing modified BPF target archive /workspaces/asm-inputs/build",
+  "raw": "results/vabi-return-subobject-2026-11-03/class",
+  "focused": "results/vabi-return-subobject-2026-11-03/focused",
+  "host_log": "results/vabi-return-subobject-2026-11-03/unit-final.log",
+  "kernel_build_log": "results/vabi-return-subobject-2026-11-03/kernel-build.log",
+  "checkpatch": "results/vabi-return-subobject-2026-11-03/checkpatch.log",
+  "validation": {
+    "host_items": 1,
+    "host_seconds": 11.28,
+    "focused_kvm_loads": 12,
+    "focused_seconds": 27.42,
+    "focused_accepted_executed": 5,
+    "focused_refused": 7,
+    "class_attempts_per_arm": 66,
+    "class_receipt_files": 6,
+    "returncode": 0,
+    "elapsed_seconds": 254.8931041099131,
+    "max_child_rss_kib": 472272
+  },
+  "results": {
+    "before": {
+      "tiers": {
+        "trusted": 61,
+        "pipeline_bug": 2,
+        "verified": 3
+      },
+      "classes": {
+        "return_abi": 42,
+        "no_diagnostic": 9,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "verified": 3
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 58,
+        "verified": 6,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "return_abi": 42,
+        "verified": 6,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "no_diagnostic": 6
+      }
+    },
+    "selection_size": 66,
+    "paired_normal_tier_verdicts": 64,
+    "new_verified_roots": [
+      "btf_get_name",
+      "btf_header",
+      "from_mnt_ns"
+    ],
+    "lost_verified_roots": [],
+    "new_verified_count": 3,
+    "transitions": [
+      {
+        "before": "return_abi",
+        "after": "return_abi",
+        "count": 42
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "unresolved_symbol",
+        "count": 10
+      },
+      {
+        "before": "no_diagnostic",
+        "after": "no_diagnostic",
+        "count": 6
+      },
+      {
+        "before": "no_diagnostic",
+        "after": "verified",
+        "count": 3
+      },
+      {
+        "before": "verified",
+        "after": "verified",
+        "count": 3
+      },
+      {
+        "before": "pipeline_bug",
+        "after": "pipeline_bug",
+        "count": 2
+      }
+    ],
+    "classified_outcomes": {
+      "before": {
+        "return_abi": 42,
+        "native_entry_abi": 9,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "verified": 3
+      },
+      "after": {
+        "return_abi": 42,
+        "verified": 6,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "native_entry_abi": 6
+      }
+    }
+  },
+  "cleanup": {
+    "path": "/var/tmp/vabi-subobject",
+    "reclaimed_allocated_bytes": 12398592,
+    "build_reclaimed_allocated_bytes": 769810432,
+    "total_this_turn_reclaimed_bytes": 782209024,
+    "process_references": [],
+    "prepared_scratch_dependencies": 0,
+    "time_utc": "2026-11-04T00:44:06Z"
+  },
+  "tested_makefile_draft_matches_f71bc1cf9": true,
+  "published_kernel": "b9f8b0f3790a234ca5f596d941e75be8914ee5aa",
+  "publication_main_parent": "a7ecc38e850da12bc985bb4076f45efcd8321de0"
+}
