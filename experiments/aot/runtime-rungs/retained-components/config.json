@@ -209,5 +209,13 @@
     "run": "/workspaces/nums-inputs/build/runtime-replay/run.json",
     "guest_memory_mib": 2048,
     "scope": "Replay delegates final bundling to existing runtime image preparer; actual finite selected-body loading/publication/parity/detach, host-only nonempty sidecar and empty-plan controls. Not complete runtime."
+  },
+  "global_entry_native1_20261104": {
+    "raw": "results/link-runtime-global-entry-20261104",
+    "run": "/workspaces/nums-inputs/build/runtime-global-entry/run.json",
+    "guest_memory_mib": 2048,
+    "mechanism": "entry_link",
+    "keep_native": false,
+    "scope": "Actual global publication fails ENOENT after successful body load. Previous kernel_rule syscall passes remain separate; no global workload/restoration acceptance."
   }
 }

@@ -476,3 +476,22 @@ The migration control also reproduces writes through legacy bundle metadata syml
 An initial delegate-only KVM run also passes11.3485s (`kvm-status.json`); the final run includes the metadata-writer repair. The KVM check uses the unchanged matching Native1 image and loader with its captured rule UAPI,2048MiB guests, and a fresh12GiB memory preflight. The verified bodies remain verified; the state writer retains its normal native-sequence refusal and trusted retry. The private body is load-only. The finite KVM sidecar is empty for operations and has no field-authority table; nonempty operations/authority transport, native-member preservation, retiring a no-entry plan and preservation of legacy producer metadata are host controls only. This does not qualify real operations-table replacement or an all-native runtime execution policy.
 
 Limits and conclusion: replay now uses the selected retained input set and the same preparation mechanism as direct transactions, preserving companion metadata rather than silently omitting it. The bound syscalls publish, native workloads agree and synchronous detach reports restoration, without an independent post-detach byte snapshot. Complete runtime, broad Source closure and sibling inline holders remain unqualified. No complete composition, whole-image link or heavy guest starts; both standing resource holds remain active. LIVE owns AOT live replacement; MEASURE owns the six numbers.
+
+## Native1 global entry-link publication, 2026-11-04
+
+Question: do the same finite retained bodies that pass cgroup syscall selection also publish through the global entry-replacement link required by the runtime path?
+
+Setup: the unchanged matching Native1 image and current loader with its captured UAPI, using the repaired replay bundle. The workload recipe removes cgroup selection and its setup, sets `keep_native` false, and otherwise keeps the same retained objects and workloads. This is a2048MiB finite KVM check after a fresh12GiB memory preflight (20GiB available); no Source rebuild, whole-image link or heavy guest is started. Raw commands, output and terminal receipt are under `results/link-runtime-global-entry-20261104/`.
+
+| Check | Result | Evidence under that raw directory |
+|---|---|---|
+| Native oracle boot/workloads | Completes | `kvm/native/` |
+| Retained body loads in the linked guest | Verified stub/private body and trusted state writer load; no JIT emission failure | `transaction-extract.json`, `kvm/linked/owner.stdout.gz` |
+| Bound target resolution | Succeeds | `transaction-extract.json` |
+| Global entry-link publication | Attempted, fails `ENOENT`(-2); owner exits before workload | `transaction-extract.json`, `kvm/linked/owner.stderr.gz` |
+| Standard workload runner | Terminal failure,13.8011s | `kvm-status.json`, `kvm.log` |
+| Native-image patch-location observations | Function tracing disabled; native target symbols present; no defined entry-reservation table symbols | `source-observations.json`, `native-symbols-selected.txt` |
+
+The captured Native1 kernel base is `f92b76f8f`; its original revision/patch evidence remains in the runtime-native capture. The entry implementation uses Linux's existing ftrace location or the compiler-recorded native-entry table for core text and returns `ENOENT` if no supported global text location exists. The image has `CONFIG_FUNCTION_TRACER` disabled and no defined native entry-function/count/offset tables. These observations are consistent with the publication refusal; this run does not instrument the exact failing kernel branch. The existing vmlinux BTF opener already returns zero, so changing a supposedly nonzero global BTF target argument would not repair this case. The actual result is a publication failure after load, not a compiler/verifier failure. No target-argument, kernel, tracing-policy or padding change is landed.
+
+Limits and conclusion: the passing cgroup `kernel_rule` syscall-view runs do not establish global entry replacement. This actual global route remains failed on the Native1 capture. Its workload never executes under the global link, and no global restoration pass is claimed. Matching native runtime acceptance needs supported global patch locations in addition to the already qualified finite body loads and preparation repairs. Rebuilding a complete comparison image remains subject to the explicit complete-run hold and separate shared-headroom restriction; a new entry mechanism is not inferred from this failure. LIVE owns AOT live replacement and MEASURE owns the six numbers.
