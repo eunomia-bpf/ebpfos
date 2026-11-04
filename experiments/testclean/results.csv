@@ -314,3 +314,8 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T140427Z,supplied-plan-tier-owner-kvm,pass,26.66602172423154,results/test-20261104T140427Z/receipt-summary.json,LIVEa882c117de/expected-refusal-rollback
 20261104T140427Z,expanded-supplied-plan-owner-kvm,fail,119.73541689943522,results/test-20261104T140427Z/expanded-owner-failure-intake.json,LIVE/libbpf-core-module-ambiguity/pre-publication
 20261104T140427Z,aligned-writer-native48-negative-owner-loads,pass,,results/test-20261104T140427Z/receipt-summary.json,ADMITad7876b958/refusals-only/no-changed-body-execution
+20261104T142727Z,source-lookup-current-finite-real-aot-kvm,pass,19.77087213937193,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/libbpf7ff91a2b0f/finite-only
+20261104T142727Z,source-lookup-current-expanded-plan-kvm,fail,80.22912760823965,results/test-20261104T142727Z/receipt-summary.json,LIVE-LINK/entry_prepare-ENOENT/pre-publication
+20261104T142727Z,source-strong-weak-absent-owner-kvm,pass,36.55518324486911,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/Native49-tier-outcomes
+20261104T142727Z,forced-legacy-weak-native49-owner-kvm,pass,26.962853983975947,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader
+20261104T142727Z,forced-legacy-weak-native2-owner-kvm,pass,27.04809142742306,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader

@@ -3121,3 +3121,67 @@ Conclusion: supplied original and packed transport preserve the existing
 finite AOT function check. The larger input exposes a pre-publication namespace
 ambiguity; keep it failed and route its exact reproducer through the commit
 record without assigning an unsupported new regression or weakening lookup.
+
+## Kernel source resolution clears loading; native binding remains open, November 4
+
+Question: does LIVE's published source-operand resolution repair clear the
+recorded ambiguity without claiming a transaction that has not published?
+
+Setup: TEST reruns the existing make kvm-test/function_check entry check with
+the current durable loader built from libbpf7ff91a2b0f, parentLIVEc0c8d20aaf.
+The guest remains the matching retained AOT5 image; the libbpf source revision
+is not a claim of a rebuilt guest kernel. Run the existing finite original
+control, then TEST's durable exact expanded-plan reproducer. Each guest uses
+2GiB; there is no full compile, link, Source replay or duplicate owner job.
+
+| Existing KVM check | Actual result | Raw evidence |
+|---|---|---|
+| Finite original control | Pass;19.770872s; publication, continuing observer/workloads and synchronous restoration | results/test-20261104T142727Z/finite/ |
+| Recorded expanded plan | Fail;80.229128s; Make2/pytest1, entry_prepare bindingENOENT before publication | Same raw root expanded/ |
+| Strong/weak/absent source controls | Owner pass;36.555183s; existing Native49 tier/refusal/workload rollback outcomes | source-symbol-authority/tiers-final-status.json |
+| Forced legacy weak-source reader | Owner pass on Native49/Native2;26.962854/27.048091s | Same owner empty-native49/2-status.json |
+
+The current expanded guest no longer reports the core/module symbol ambiguity.
+Every recorded selected program name appears among actual verified/trusted
+loads, and the transaction reports no load pipeline error. Its next diagnostic
+is native target entry_prepare: No such file or directory(-2), followed by
+image-linkENOENT. The transaction returns-2 before publication; it has no
+published/restored entry. Zero publication/restoration-error fields mean
+those operations were not attempted, not that a live transaction succeeded.
+The finite passing control does not clear this expanded failure.
+
+Causal handoff to LIVE/LINK: this is a newly exposed next barrier after the
+userspace namespace repair, not an established new breaking commit. An older
+Native2 full AOT attempt already recorded the same named missing target; a
+separate Native9 private-holder report also records that name. Those other
+cohorts do not isolate the exact cause in the present guest. The existing
+binding/component closure must establish the real target and ABI. TEST does
+not invent a public prototype, rename metadata, remove the observer, skip a
+failed row or change another lane's code.
+
+The repair leaves supported address-only source operands to the existing
+kernel verifier/JIT lookup, preserving source/weak roles. Existing real
+controls exercise strong/weak-present/weak-absent inputs and the forced
+older-kernel weak path. The intermediate owner tiers-checked failure remains
+historical; only its corrected final run supplies the pass above. Source
+scalar imports still carry no provider-module identity, so module-only
+duplicates and module-shadowed ownership remain unqualified. Host capability
+matrix checks are not kernel execution proof.
+
+Rerun the existing entry function check using the structured env/argv in
+results/test-20261104T140427Z/expanded-failure-rerun.json and retained
+/workspaces/TEST-inputs/build/live-prefix-repro. This selects the exact
+recorded plan and current durable owner loader. The current terminal loader
+is also retained separately under TEST-inputs/build/source-symbol-tested-loader
+for diagnosis; neither owner loader nor queued input was overwritten.
+
+Limits: raw commands, actual guest stderr/stdout, transaction and current
+scope are results/test-20261104T142727Z/receipt-summary.json. Central log/.rc2
+records the combined failing Make run. There is no whole-image acceptance,
+full live-replaceability result, admission total or complete peak-memory
+measurement. Corrected A3/A4 and complete runtime/live remain held/pending.
+Both TEST jobs ended and their own node scratch was removed.
+
+Conclusion: the namespace load blocker clears and finite replacement remains
+correct. The expanded function check is still failed at native target binding;
+keep that failure and the exact LIVE/LINK handoff visible in functions.md.
