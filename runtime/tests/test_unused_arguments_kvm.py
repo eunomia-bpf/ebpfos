@@ -344,6 +344,7 @@ def test_required_callback_arguments(request, tmp_path):
     if not candidate or not baseline:
         pytest.skip('set paired production callback codegens')
     count_protocol=bool(os.environ.get('EBPFOS_CALLBACK_COUNT'))
+    data_protocol=bool(os.environ.get('EBPFOS_CALLBACK_DATA_PROTOCOL'))
     output = request.config.getoption('--guest-results') / 'required-callback'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
@@ -360,9 +361,23 @@ def test_required_callback_arguments(request, tmp_path):
     driver = tmp_path/'driver'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/native_call_check.c',
          library,'-lelf','-lz','-lzstd','-o',driver])
+    if data_protocol:
+        header=tmp_path/'header'
+        run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',
+             library,'-lelf','-lz','-lzstd','-o',header])
+        supplied=os.environ['EBPFOS_UNUSED_ARGUMENT_BTF']
+        (tmp_path/'task-native.h').write_bytes(subprocess.check_output([header,supplied,'wake_up_process']))
     source = tmp_path/'callback.c'
     source.write_text(r"""
+#if CASE >= 30
+#include <asm-generic/int-ll64.h>
+#include "task-native.h"
+typedef __u16 __be16;
+typedef __u32 __be32;
+typedef __u32 __wsum;
+#else
 #include <linux/bpf.h>
+#endif
 #include <bpf/bpf_helpers.h>
 extern unsigned long long sched_clock(void) __ksym;
 #define CAT_(a,b) a##b
@@ -431,11 +446,64 @@ __attribute__((noinline)) unsigned long long stacked(unsigned p0,unsigned p1,uns
   return 0;
 }
 #endif
+#if CASE >= 30
+extern int wake_up_process(struct task_struct *) __ksym;
+#if CASE == 38
+#define DATA_FORMAL void
+#else
+#define DATA_FORMAL struct task_struct
+#endif
+#if CASE == 39
+#define DATA_ROLE __attribute__((btf_decl_tag("arg:untrusted")))
+#else
+#define DATA_ROLE
+#endif
+#if CASE == 37
+#define DATA_COUNT unsigned long long
+#else
+#define DATA_COUNT unsigned
+#endif
+__attribute__((noinline)) unsigned long long data_counted(struct task_struct *task DATA_ROLE,
+    int (*callback)(DATA_FORMAL *),DATA_COUNT n) {
+#if CASE != 35
+  int pid=*(volatile int *)&task->pid;
+#endif
+#if CASE == 36
+  if(callback) callback(task);
+#else
+  if(n) callback(task);
+#endif
+#if CASE == 35
+  return 0;
+#else
+  return n ? pid:0;
+#endif
+}
+#endif
 SEC("syscall") int control(void *ctx) {
 #if CASE == 8 || CASE == 10 || CASE == 13
   unsigned a=bpf_get_prandom_u32(),b=bpf_get_prandom_u32();
 #endif
-#if CASE == 4
+#if CASE >= 30
+#if CASE == 33
+  struct task_struct *task=(struct task_struct *)1UL;
+#elif CASE == 40
+  struct task_struct *task=0;
+#else
+  struct task_struct *task=(struct task_struct *)bpf_get_current_task_btf();
+#endif
+#if CASE == 31 || CASE == 36 || CASE == 40
+  return data_counted(task,0,0);
+#elif CASE == 32
+  return data_counted(task,0,1);
+#elif CASE == 34
+  return data_counted(task,(int (*)(struct task_struct *))sched_clock,1);
+#elif CASE == 38
+  return data_counted(task,(int (*)(void *))wake_up_process,1);
+#else
+  return data_counted(task,wake_up_process,1);
+#endif
+#elif CASE == 4
   return counted(sched_clock,1,0);
 #elif CASE == 5
   return counted(0,0,0);
@@ -490,11 +558,12 @@ SEC("syscall") int control(void *ctx) {
 char LICENSE[] SEC("license") = "GPL";
 """)
     files = {'driver':driver}
-    cases=range(30 if count_protocol else 4)
+    cases=range(41 if data_protocol else 30 if count_protocol else 4)
     for case in cases:
         bc = tmp_path/f'case-{case}.bc'
         original = tmp_path/f'original-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',*includes,
+             *(['-funsigned-char'] if data_protocol and case>=30 else []),
              f'-DCASE={case}','-emit-llvm','-c',source,'-o',original])
         run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
         for arm,codegen in [('before',baseline),('after',candidate)]:
@@ -509,7 +578,8 @@ char LICENSE[] SEC("license") = "GPL";
         for case in cases:
             launch += f'mv /output/control-{case}.verifier /output/{arm}-{case}.verifier\n'
     if count_protocol:
-        launch+='/driver --execute '+' '.join(f'/after-{case}.o'for case in [5,11,15,19,22])
+        execution_cases=[5,11,15,19,22]+([31] if data_protocol else [])
+        launch+='/driver --execute '+' '.join(f'/after-{case}.o'for case in execution_cases)
         launch+=' > /output/execution.csv 2> /output/execution.log\n'
         launch+='echo $? > /output/execution.rc\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
@@ -520,24 +590,36 @@ char LICENSE[] SEC("license") = "GPL";
     rows = {arm:list(csv.DictReader(io.StringIO(read(arm+'.csv'))))
             for arm in ['before','after']}
     assert all(read(arm+'.rc').strip()=='0'for arm in rows),rows
-    before_expected=['1','1','0','0']+['0']*26 if count_protocol else ['0','1','0','0']
-    assert [r['loaded']for r in rows['before']]==before_expected,rows
     positives={4,5,10,11,13,14,15,18,19,21,22}
     after_expected=['1','1','0','0']+['1' if case in positives else '0'for case in range(4,30)] if count_protocol else ['1','1','0','0']
+    before_expected=after_expected.copy() if data_protocol else ['1','1','0','0']+['0']*26 if count_protocol else ['0','1','0','0']
+    if data_protocol:
+        before_expected+=['1' if case==36 else '0'for case in range(30,41)]
+        after_expected+=['1' if case in {30,31,36,37}else '0'for case in range(30,41)]
+    assert [r['loaded']for r in rows['before']]==before_expected,rows
     assert [r['loaded']for r in rows['after']]==after_expected,rows
     if not count_protocol:
         assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier')
     else:
-        assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-4.verifier')
+        if not data_protocol:
+            assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-4.verifier')
         for case in [6,7,8,12,16,17,20,23,29]:
             assert 'callback requires non-NULL when count' in read(f'after-{case}.verifier')
     assert 'matching typed native callback'in read('after-2.verifier')
     assert 'matching typed native callback'in read('after-3.verifier')
+    if data_protocol:
+        for case in [30,31,37]:
+            assert 'fixed memory cannot erase typed write authority' in read(f'before-{case}.verifier')
+        assert 'callback requires non-NULL when count' in read('after-32.verifier')
+        assert 'typed pointer requires a pointer or literal NULL' in read('after-33.verifier')
+        assert 'Possibly NULL pointer passed to trusted arg0' in read('after-35.verifier')
+        assert 'matching typed native callback' in read('after-34.verifier')
+
 
     if count_protocol:
         assert read('execution.rc').strip()=='0'
         execution=list(csv.DictReader(io.StringIO(read('execution.csv'))))
-        assert len(execution)==5 and all(r['loaded']=='1' and r['error']=='0'for r in execution)
+        assert len(execution)==len(execution_cases) and all(r['loaded']=='1' and r['error']=='0'for r in execution)
         for index,r in enumerate(execution):
             values=list(csv.DictReader(io.StringIO(read(f'run-{index}.csv'))))
             assert len(values)==int(r['runs']) and all(int(v['result'])==0 for v in values)

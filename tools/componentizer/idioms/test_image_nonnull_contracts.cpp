@@ -213,11 +213,19 @@ static void ownerRequirement(StringRef name,StringRef body,bool expected,
 static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=false,
     bool llvmNonnull=false) {
   LLVMContext context;SMDiagnostic error;
-  bool formalTarget=mode==3, unguarded=mode==5;
-  noAccess|=mode==4;
-  std::string body="define i64 @entry(ptr %data,ptr %target,i1 %skip) {\n";
+  bool formalTarget=mode==3 || mode>=12, unguarded=mode==5;
+  noAccess|=mode==4 || mode>=12;
+  std::string body="define i64 @entry(ptr %data,ptr %target,"+
+      std::string(mode>=12 ? "i32 %skip":"i1 %skip")+") {\n";
   if(!noAccess)body+="%observed=load i64,ptr %data\n";
-  if(mode>=10)body+=R"(
+  if(mode>=12) {
+    if(mode==18)body+="call void @escape(ptr %target)\n";
+    if(mode!=12)body+="%zero=icmp eq i32 %skip,"+std::string(mode==15?"1":"0")+
+        "\nbr i1 %zero,label %done,label %call\ncall:\n";
+    body+="%v=call i64 %target(ptr %data)\nret i64 0\n";
+    if(mode!=12)body+="done: ret i64 0\n";
+    body+="}\ndeclare void @escape(ptr)\n";
+  } else if(mode>=10)body+=R"(
     br i1 %skip,label %left,label %right
   left: %first=load ptr,ptr %target
     %one=icmp ne ptr %first,null
@@ -259,14 +267,17 @@ static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=f
         debug.getOrCreateArray(fields));
   };
   auto *data=record("payload",word,mode!=9);auto *dataPointer=debug.createPointerType(data,64);
-  DIType *formal=mode==1 ? static_cast<DIType *>(record("other",word,true)):
-      mode==2 ? nullptr:mode==7 ? static_cast<DIType *>(debug.createQualifiedType(dwarf::DW_TAG_const_type,data)):data;
+  DIType *formal=mode==1 || mode==17 ? static_cast<DIType *>(record("other",word,true)):
+      mode==2 || mode==16 ? nullptr:mode==7 ? static_cast<DIType *>(debug.createQualifiedType(dwarf::DW_TAG_const_type,data)):data;
   auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({
       word,debug.createPointerType(formal,64)}));
   auto *code=debug.createPointerType(prototype,64);
   DIType *target=formalTarget ? static_cast<DIType *>(code):
       debug.createPointerType(record("callbacks",code),64);
-  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,dataPointer,target,word}));
+  auto *count=debug.createBasicType("count",32,
+      mode==14 ? dwarf::DW_ATE_signed:dwarf::DW_ATE_unsigned);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({
+      word,dataPointer,target,mode>=12 ? count:word}));
   auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
       DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   function->setSubprogram(scope);
@@ -296,7 +307,8 @@ static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=f
   ++cases;
 }
 int main() {
-  for(unsigned mode=0;mode<12;++mode)callbackInputRequirement(mode,mode==0 || mode==3 || mode==4 || mode==10);
+  for(unsigned mode=0;mode<19;++mode)callbackInputRequirement(mode,
+      mode==0 || mode==3 || mode==4 || mode==10 || mode==12 || mode==13);
   for(unsigned mode:{0u,1u,2u,3u,5u,9u})
     callbackInputRequirement(mode,mode==0 || mode==3,true);
   callbackInputRequirement(8,false,true);

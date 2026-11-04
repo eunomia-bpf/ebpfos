@@ -414,3 +414,10 @@ Native callback. The existing host harness covers the source CFG derivation,
 including loops, call-path unions, signed/short counts and partial conditions.
 The compiler emits checked BTF preconditions only; the verifier partitions
 entry states and checks ordinary callers, without inserting runtime branches.
+
+EBPFOS_CALLBACK_DATA_PROTOCOL=1 extends that same count check with exact
+pointer-bearing data records forwarded to mandatory/count-checked callback
+formals. Set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image BTF. The paired
+controls retain explicit untrusted roles, scalar-address and prototype
+refusals, and the next NULL-data refusal for forwarding without an access.
+Only zero-count controls execute; no Native callback executes.

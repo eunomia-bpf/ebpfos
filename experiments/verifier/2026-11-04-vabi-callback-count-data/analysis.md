@@ -120,3 +120,13 @@ publication/closure, Native effects, general lifetime, or a non-NULL invariant
 for forwarding-only data. Next C work must derive remaining direct callback
 protocols from actual source and BTF obligations; it cannot erase the observed
 NULL-data refusals.
+
+## Forward publication correction
+
+The first publication reused the preceding input directory. Commit
+e2556f89d5 contains only these six report files under the prior step's commit
+message; its already-applied patches changed no code. A forward implementation
+commit selects this step's input directory, owns the four code/test/doc
+patches and reports the correct 5 -> 2 target comparison. The accidentally
+overwritten prior input receipt was restored to 2301f41890. No foreign draft
+was changed and no commit was rewritten.

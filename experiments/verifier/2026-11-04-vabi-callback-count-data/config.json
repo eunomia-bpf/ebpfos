@@ -422,5 +422,10 @@
   "retained_inputs_usage": {
     "allocated_bytes": 11481206784,
     "unique_files": 286302
+  },
+  "publication_correction": {
+    "report_only_commit": "e2556f89d52e874e7219412235dcbf2771436f8b",
+    "reason": "Publication reused the previous input directory, so its old commit message and already-applied patches were selected. That commit contains the six new report files only. The forward implementation commit selects this step input directory and owned patches; no amend/reset/revert.",
+    "previous_input_receipt_restored": "2301f418901b5ae1cf08cfa5bc489a8d86723741"
   }
 }

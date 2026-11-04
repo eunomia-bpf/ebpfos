@@ -240,7 +240,8 @@ inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
 // A byte view cannot retain a callback field's prototype. Require the exact
 // source object when this function uses its callback field as a call target,
 // or passes the object to an identical source-record callback formal,
-// and the source retains the exact owner and callback NULL guards. A
+// and the source retains the owner guard and either the callback's NULL
+// guard or its checked incoming mandatory/count protocol. A
 // nullable typed input may be unused on an early-return path; its checked
 // type requirement does not assert that such a path dereferences it.
 // Non-nullable owners still need an access on every returning path. This
@@ -435,7 +436,17 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
         }
         return true;
       }
-      if(!guarded)return false;
+      if(!guarded) {
+        // An exact incoming callable may instead have a checked mandatory
+        // or count-dependent source protocol. Its data formal still names
+        // the original record. This retains only that nominal data ABI:
+        // neither its NULL domain nor the callback's checks are waived.
+        auto *formal=dyn_cast<Argument>(value);
+        if(!formal || !(requiresIncomingCallback(*formal) ||
+            any_of(function.args(),[&](Argument &count) {
+              return requiresIncomingCallback(*formal,&count);
+            })))return false;
+      }
       if(!isa<ConstantPointerNull>(value))leaves.push_back(value);
       return true;
     };
@@ -446,8 +457,8 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
   for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
     if(call->isInlineAsm())continue;
     auto targets=callbackTargets(*call);
-    // A source object passed to a guarded typed callback retains its own
-    // nominal input contract too. Require the identical retained source
+    // A source object passed to a guarded or protocol-checked typed callback
+    // retains its nominal input contract. Require the identical source
     // record (not equal byte size or spelling); ordinary callers must prove
     // that type. The mandatory-access/NULL-guard proof below still applies.
     if(pointerData && !call->getCalledFunction() && !call->getFunctionType()->isVarArg() &&
@@ -509,7 +520,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     accesses.insert(&instruction);
   }
   if(accesses.empty()) {
-    // Passing the exact record to a guarded typed callback is itself a
+    // Passing the exact record to a checked typed callback is itself a
     // nominal data protocol. No dereference proves non-NULL here: retain
     // literal NULL as an input, and let each callback argument check decide
     // whether its selected path permits it. This grants no loaded-field
