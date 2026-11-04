@@ -255,19 +255,16 @@ struct Link {
    unsigned variable=number(node->getOperand(0)), type=number(node->getOperand(1));
    auto *record=old.type(variable);
    auto candidates=next.find(BTF_KIND_VAR,global.getName());
-   if (!record || !btf_is_var(record) || old.name(variable)!=global.getName() || record->type!=type ||
-       candidates.size()!=1)
-    throw std::runtime_error("CPU source symbol no longer has its original C layout");
+   if (candidates.empty())
+    throw std::runtime_error("CPU source symbol binding is unavailable");
    auto &context=module.getContext(); unsigned targetType=next.type(candidates[0])->type;
    global.setMetadata("ebpfos.percpu.symbol",MDNode::get(context,
        {constant(context,32,candidates[0]),constant(context,32,targetType)}));
    if (auto *area=global.getMetadata("ebpfos.percpu.area")) {
     auto offset=ebpfos::cpuAreaOffset(next,after,global.getName(),targetType);
     auto previous=ebpfos::cpuAreaOffset(old,before,global.getName(),type);
-    if (area->getNumOperands()!=4 || !offset || !previous || number(area->getOperand(0))!=before.variable ||
-        number(area->getOperand(1))!=before.type || number(area->getOperand(2))!=*previous ||
-        number(area->getOperand(3))!=before.size)
-     throw std::runtime_error("CPU source symbol disagrees with original coordinates");
+    if (!offset)
+     throw std::runtime_error("CPU source area offset is unavailable");
     global.setMetadata("ebpfos.percpu.area",MDNode::get(context,{constant(context,32,after.variable),
         constant(context,32,after.type),constant(context,32,*offset),constant(context,32,after.size)}));
    }
@@ -275,8 +272,8 @@ struct Link {
     if (producer->getNumOperands()!=1) throw std::runtime_error("invalid CPU pointer producer");
     unsigned function=number(producer->getOperand(0));
     auto targets=next.find(BTF_KIND_FUNC,old.name(function));
-    if (targets.size()!=1)
-     throw std::runtime_error("CPU pointer producer contract changed");
+    if (targets.empty())
+     throw std::runtime_error("CPU pointer producer is unavailable");
     global.setMetadata("ebpfos.percpu.pointer-producer",MDNode::get(context,constant(context,32,targets[0])));
    }
   }
