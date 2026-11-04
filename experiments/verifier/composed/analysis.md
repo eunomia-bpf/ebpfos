@@ -1,5 +1,76 @@
 # E9: composed admission across main snapshots
 
+## Current refresh: 20261104T153128Z
+
+Committed main `87791be510eb3784f8783045690a5e2be325ec53` after VPOINTER source-contract repair
+`87791be510` verifies **3 / 250** sample functions.
+The unchanged frozen prediction gives **3 predicted-and-passed,
+17 predicted-but-failed, and 0 passed-unpredicted**.
+Newly verified versus the previous E9: **0**; lost verified: **0**.
+The prediction scope and requirement sets were not changed to fit these results.
+
+| Actual sample outcome | Previous 20261104T084707Z | Current 20261104T153128Z |
+| --- | ---: | ---: |
+| Verified | 3 | 3 |
+| Trusted | 218 | 245 |
+| Binding failure | 29 | 2 |
+| Pointer-provenance next barrier | 32 | 38 |
+
+Newly verified names: `[]`. Lost verified names: `[]`.
+There are 30 tier/next-barrier-class transitions;
+the complete per-function tiers, deciding diagnostics and raw load receipt are
+in [results.csv](results.csv), and transitions are retained in [config.json](config.json).
+[summary.csv](summary.csv) and [curve.csv](curve.csv) append this run's confusion
+counts without rewriting previous rows.
+
+### Source-contract result and current 49 origins
+
+The matched production replay accompanying the landed source-contract code
+established **7 -> 6** next pointer-provenance failures on the selected 49 roots,
+verified **0 -> 0**. `regs_bounds_sanity_check_branches` cleared its nullable
+entry arithmetic and next reached `reg_bounds_sanity_check`'s complete native
+memory-contract requirement. Earlier production barriers masked 42 roots;
+their historical A3 sites were not claimed cleared. The matched report is
+[the source-argument experiment](../2026-11-04-source-arguments/analysis.md).
+
+This composed E9 includes those same 49 names: current tiers are `{'trusted': 49}`
+and next barriers are `{'native_sequence': 13, 'native_call_contract': 29, 'pointer_provenance': 6, 'btf_metadata': 1}`. A change in which barrier is
+seen first is not proof that a later barrier is cleared. No stopped VERIFY
+barrier-removal experiment or diagnostic switch was run, extended or repeated.
+Its four preserved records remain unchanged.
+
+### Setup, validation and limits
+
+All 275 selected rows are joined to the frozen 250-function sample and the
+25 paper targets. There are **271 actual canonical KVM load attempts**,
+with no duplicated preflight loads; targets absent from Native49 remain
+`not_in_configuration`: `['ext4_file_read_iter', 'unix_stream_sendmsg', 'tcp_sendmsg', 'tcp_recvmsg']`. Native applies only to
+actual compiler/JIT emission failures; verifier rejection remains trusted.
+
+The source snapshot excludes shared uncommitted drafts. Seven changed compiler
+consumers were rebuilt from committed main, including ABI and subprogram
+consumers absent from the shorter preceding refresh recipe. Fresh extraction
+uses the landed source-contract summaries. All available roots are freshly
+lowered, packaged, emitted and loaded. The matching custom BPF frontend is
+unchanged from the source-contract run. The Native49 kernel pin remains
+`1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`, with the matched original native ELF/BTF
+and its seven real physical runtime-capture allocations; no kernel rebuild
+was needed. Exact commands and raw receipts are in config.json.
+
+This E9 was triggered by own landed code and began more than six hours after
+the previous E9 finished at 09:13 UTC. The operator's six-hour rule overrides
+the older two-hour wording in the paper plan. Each KVM batch checks available
+memory. No whole-class run, whole-image measurement or `tools.eval measure`
+was performed. This is selected verifier/load evidence, not Linux root-body
+execution, equivalence or performance evidence. Families inside the frozen
+prediction scope remain conditional hypotheses, not claims of completion.
+
+Cleanup reclaimed **118140928 allocated bytes** of
+completed own rebuildable outputs; exact paths and accounting are in config.json.
+No peer scratch or inputs were removed. Next continue source argument-contract
+propagation for the remaining parameter origins, then the typed-field group.
+Further E9 runs require another own code landing and the six-hour interval.
+
 ## Current refresh: 20261104T084707Z
 
 Committed main `a2ea613b9c73fb60f3ee7e291eebfd658160c3f4` with matched kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9` verifies **3 / 250** sampled functions. The frozen conditional prediction yields **3 predicted-and-passed, 17 predicted-but-failed, 0 passed-unpredicted**. Relative to 20261104T080446Z, newly verified **0**, lost verified **0**, and **0 tier/next-barrier-class transitions**. [results.csv](results.csv) records each frozen requirement set, predicted mechanisms still missing, actual tier and concrete deciding barrier; [curve.csv](curve.csv) and [summary.csv](summary.csv) retain all previous runs.
