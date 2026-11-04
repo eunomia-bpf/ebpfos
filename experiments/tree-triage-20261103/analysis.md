@@ -1735,3 +1735,46 @@ Private logs, extracted archive members and KVM receipts stay under
 are retired. The original archive is untouched, own jobs terminal and own
 scratch below15GiB. No large /workspaces output or foreign scratch removal.
 Next is the smallest eligible remaining approved row.
+
+
+## BACKLOG-033 — stage both probe headers through the shared helper
+
+The approved duplication holds at e3249e85ff. Both clean probe harnesses copy
+kernel/include/uapi/linux/bpf.h by hand although tests.toolchain.kernel_headers
+already stages selected real kernel headers. Replace each mkdir/copy pair
+with that helper, drop unused shutil imports and use its uapi child as the
+include root. The helper intentionally retains the requested path (uapi/linux/
+bpf.h); using only its returned directory as -I would fall back to the host
+linux/bpf.h. Keep the existing helper unchanged and select returned/uapi so
+both harnesses continue including the repository's exact header.
+
+Execute the before/after harness build paths for arena storage and both
+may_goto probes. Intercept only their guest-launch calls during this host
+build diagnostic, not compiler invocations. All6 actual cc builds succeed;
+all3 old/new preprocessed pairs and resulting static-binary pairs are byte
+identical. The new symlinks resolve to the exact repository UAPI header and
+its bytes remain unchanged across the builds. This host interception is not
+reported as passing guest execution or an official pytest workload run.
+
+Actual KVM on /workspaces/ptview-inputs/bzImage then runs the original/new
+may_goto loop and pointer-walk binaries: all4 return0 with their existing
+MAY_GOTO_LOOP_PROBE_DONE / MAY_GOTO_BOUND_PROBE_PASS markers. The existing
+walk retains its ordinary-loop rejection and complete-chain result checks.
+Guest time 13.480417s; memory preflight24GiB. No prepared arena operation and no
+clang19 frontend are available, so arena execution is not run or claimed;
+its actual before/after compile, preprocessed source and binary match are
+checked. No compiler/verifier mechanism, image or Linux workload changes.
+
+Only the two nominated harnesses and TREE's existing records are submitted.
+Net -4 test lines, no production change or new helper/config. Test names,
+guest markers and parameter decorations are exactly preserved; no new host
+case and prior observed budget294 is not increased. No full make test or
+full collection replay. Source-scope self-review and focused diff-check pass.
+Corrected rung3 A still has no terminal receipt in the observed functions.md;
+protected producer rows remain deferred and other lanes' drafts untouched.
+
+Private compilers' outputs, diagnostics and KVM receipts stay under
+/var/tmp/tree-backlog033 until this analysis and CSV extract are pushed, then
+are retired. All own jobs terminal, private scratch below15GiB, no large
+/workspaces output and no foreign scratch removal. Next is the smallest
+eligible remaining approved row.

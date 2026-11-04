@@ -128,3 +128,7 @@ BACKLOG-028,retained real receipt assertions before/after,PASS: two unchanged or
 BACKLOG-028,focused host assertion/mutation controls,PASS:40 evaluations; six bad values/missing check/duplicate refused; synthetic print control explicit,check-summary.json; extract in analysis and this CSV
 BACKLOG-028,actual KVM receipt-check execution,PASS:40 same evaluations; rc0; 7.616973s;24GiB; not callback workload replay,guest-summary.json; private raw retired after extract pushed
 BACKLOG-028,scope/test budget,PASS: one clean test file -6 lines; two methods and parameters unchanged; no added host cases; prior budget294,owned.patch; protected producer paths untouched
+BACKLOG-033,actual before/after probe build paths,PASS:6 cc builds;3 identical preprocessed and binary pairs; selected header symlinks match repository,host-summary.json / commands.json; extract in analysis and CSV
+BACKLOG-033,actual KVM may_goto loop and pointer-walk old/new,PASS:4 probes rc0 and existing markers; 13.480417s;24GiB,probe-results.json / summary.json; private raw retired after extract pushed
+BACKLOG-033,arena execution availability,NOT RUN: no prepared operation and clang19; build/preprocessor/binary parity passes,existing operation source and probe unchanged; no execution claim
+BACKLOG-033,scope and host-test budget,PASS: two clean harnesses net -4; names/guest markers/parameter decorators identical; prior budget294 unchanged,owned.patch; shared helper and frozen producer paths untouched

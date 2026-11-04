@@ -1,11 +1,11 @@
 """Run the upstream arena storage probe with a prepared BPF instruction file."""
 import argparse
 from pathlib import Path
-import shutil
 import subprocess
 
 import pytest
 
+from tests.toolchain import kernel_headers
 from tools.kvm_guest import run_test as run
 
 
@@ -18,13 +18,11 @@ def test_arena_storage(request, tmp_path, guest_arguments):
     parser.add_argument('--expected-marker', default='ARENA_POINTER_STORAGE_EXECUTION_PASS')
     args = parser.parse_args(guest_arguments)
     root = Path(__file__).resolve().parents[2]
-    headers = tmp_path / 'include/linux'
-    headers.mkdir(parents=True)
-    shutil.copy2(root / 'kernel/include/uapi/linux/bpf.h', headers / 'bpf.h')
+    headers = kernel_headers(tmp_path / 'include', 'uapi/linux/bpf.h') / 'uapi'
     binary = tmp_path / 'probe'
     subprocess.run(['cc', '-Os', '-nostdlib', '-static', '-Wall', '-Wextra', '-Werror',
                     '-include', str(root / 'kernel/tools/include/nolibc/nolibc.h'),
-                    '-I' + str(headers.parent), str(args.probe_source),
+                    '-I' + str(headers), str(args.probe_source),
                     '-lgcc', '-o', str(binary)], check=True, capture_output=True)
     text = run(request, tmp_path, {'probe': binary, 'operation.bin': args.operation},
                '/bin/probe /bin/operation.bin')
