@@ -39,6 +39,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--mode', choices=('before', 'after'), required=True)
+    parser.add_argument('--census-compiler', type=Path)
+    parser.add_argument('--test', choices=('no-debug', 'constant'))
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -47,10 +49,14 @@ def main():
     for name in ('SECTION_SYMBOL_EXPORT_DRIVER', 'WK_NATIVE_CODEGEN', 'SECTION_CENSUS_COMPILER'):
         os.environ.pop(name, None)
     os.environ.update(recipe['test_environment'])
+    if args.census_compiler is not None:
+        os.environ['SECTION_CENSUS_COMPILER'] = str(args.census_compiler.resolve())
     os.environ['EBPFOS_TEST_TOOLS'] = str(out/'tools')
     options = GuestOptions(args.mode)
     tests = ('test_no_source_debug_info_exports_btf_and_calls_native',
              'test_guest_constant_import_executes_original_initializer')
+    if args.test:
+        tests = (tests[args.test == 'constant'],)
     arguments = ['--noconftest', '-o', 'addopts=--import-mode=importlib --tb=short -ra',
                  '-q', '-s', '--kernel-image', recipe['kernel_image'],
                  '--guest-results', str(out/('raw-'+args.mode)),
@@ -62,7 +68,7 @@ def main():
                    census_override=os.environ.get('SECTION_CENSUS_COMPILER'))
     (out/(args.mode+'-summary.json')).write_text(json.dumps(summary, indent=2)+'\n')
     wanted = 'skipped' if args.mode == 'before' else 'passed'
-    assert rc == 0 and [row['outcome'] for row in options.calls] == [wanted, wanted], summary
+    assert rc == 0 and [row['outcome'] for row in options.calls] == [wanted]*len(tests), summary
 
 
 if __name__ == '__main__':
