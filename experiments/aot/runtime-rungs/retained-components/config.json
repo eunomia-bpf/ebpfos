@@ -246,6 +246,15 @@
     "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
     "scope": "Release original LLVM module after partial-selection clone; existing host and retained Native1 private-callee KVM checks only. No peak-memory bound, global publication or complete runtime acceptance."
   },
+  "exception_decoder_global_repair_20261104": {
+    "raw": "results/link-exception-decoder-20261104",
+    "controller": "experiments/aot/runtime-rungs/retained-components/continue_runtime.py",
+    "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "kernel_repair": "28d294236",
+    "guest_memory_mib": 2048,
+    "keep_native": false,
+    "scope": "Actual decoder host control and fresh matching native/Source capture; global seq_putc execution and independent entry-byte restoration pass, global state-writer publication/native workload parity/detach pass. Complete continuation queued under the existing test lock; no complete acceptance or measurement."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
