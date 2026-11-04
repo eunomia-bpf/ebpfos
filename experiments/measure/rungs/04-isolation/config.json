@@ -1,107 +1,45 @@
 {
   "staged": true,
   "measurement_rung": "04-isolation",
-  "census": "/workspaces/measure-inputs/staged-rungs/04-isolation/compiled-lazy",
-  "native_vmlinux": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.vmlinux",
-  "verification_records": [
-    "/workspaces/measure-inputs/staged-rungs/04-isolation/export/functions.csv"
+  "definitions": [
+    "/workspaces/measure-inputs/build/rung4-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/build/rung4-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/build/rung4-inventory/2/functions.tsv"
   ],
-  "export_records": [
-    "/workspaces/measure-inputs/staged-rungs/04-isolation/export/functions.csv"
-  ],
-  "input_scope": "Configured rung source set from its own native build. All emitted source bodies go through the shared verifier-first export and transaction. Missing stages remain unknown; no clean kernel/compiler snapshot is asserted.",
-  "compiler_identity": "Source and terminal profile: /workspaces/IMAGE-inputs/compiler-20261031-lazy, per COMPILER d0ba3a9d22 and IMAGE 0079bbe44a; source driver includes independent-module extraction error handling 2979174d95. Source workers remain16 and shared cache remains /var/tmp/ebpfos-source-cache. New source output compiled-lazy preserves interrupted compiled inputs and receipts. No completed recovery is asserted.",
+  "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
+  "native_vmlinux": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
   "native_source_root": "/workspaces/aotinit-inputs/source",
   "inventory_source_root": "aotinit-inputs/source",
-  "definitions_manifest": "/workspaces/measure-inputs/staged-rungs/04-isolation/preparation.json",
-  "boot": {
-    "native_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
-    "aot_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.bzImage",
-    "cycles": 1,
-    "mode": "aot",
-    "memory_mib": 2048,
-    "timeout_seconds": 180,
-    "extra_qemu_args": [
-      "-device",
-      "virtio-serial-pci",
-      "-chardev",
-      "null,id=rungconsole",
-      "-device",
-      "virtconsole,chardev=rungconsole",
-      "-drive",
-      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
-    ],
-    "workloads": [
-      {
-        "name": "busybox",
-        "argv": [
-          "/bin/busybox",
-          "sh",
-          "-c",
-          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
-        ]
-      },
-      {
-        "name": "virtio",
-        "argv": [
-          "/bin/busybox",
-          "sh",
-          "-ec",
-          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
-        ]
-      }
-    ],
-    "aot_vmlinux": "/workspaces/measure-inputs/staged-rungs/04-isolation/aot.vmlinux",
-    "export_transport": "serial"
-  },
-  "link": {
-    "kernel_source": "/workspaces/aotinit-inputs/source",
-    "work": "/workspaces/measure-inputs/build",
-    "inputs": "/workspaces/measure-inputs/staged-rungs/04-isolation",
-    "config": "/workspaces/measure-inputs/staged-rungs/04-isolation/kernel.config",
-    "function_pass": "/workspaces/rung1-inputs/01-minimal-matched/init-sections.so",
-    "link_only": true,
-    "manifest": "/workspaces/measure-inputs/staged-rungs/04-isolation/export/manifest.json",
-    "jobs": 2
-  },
-  "runtime": {
-    "kernel_image": "/workspaces/measure-inputs/staged-rungs/04-isolation/native.bzImage",
-    "bundle": "/workspaces/measure-inputs/staged-rungs/04-isolation/prepared/export",
-    "loader": "/workspaces/LIVEAOT-inputs/build/image-link",
-    "files_manifest": "/workspaces/measure-inputs/staged-rungs/04-isolation/prepared/export/files.json",
-    "workloads": [
-      {
-        "name": "busybox",
-        "argv": [
-          "/bin/busybox",
-          "sh",
-          "-c",
-          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
-        ]
-      },
-      {
-        "name": "virtio",
-        "argv": [
-          "/bin/busybox",
-          "sh",
-          "-ec",
-          "test -c /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
-        ]
-      }
-    ],
-    "cycles": 1,
-    "memory_mib": 2048,
-    "timeout_seconds": 180,
-    "extra_qemu_args": [
-      "-device",
-      "virtio-serial-pci",
-      "-chardev",
-      "null,id=rungconsole",
-      "-device",
-      "virtconsole,chardev=rungconsole",
-      "-drive",
-      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on"
-    ],
-    "coverage": "All compiled C definitions from this rung; runtime publication counts require completed transaction and workload parity"
-  }
+  "verification_records": [
+    "results/measure-rung4-native37-admission-20261104/selected-export-001.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-002.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-003.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-004.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-005.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export.csv"
+  ],
+  "export_records": [
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-000/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-001/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-002/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-003/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-004/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-005/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-006/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-007/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-008/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-009/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-010/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-011/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-012/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-013/objects/functions.csv"
+  ],
+  "input_scope": "Corrected Native37 rung4 build/admission stage after complete canonical A0; original configured C ELF definitions joined with original module source inventory and completed corrected Source compilation metadata. Full selected export manifest supplies preboot verdicts. No link, boot, runtime or live replacement result is claimed; no Source/preparation/export is replayed.",
+  "kernel_identity": "Retained Native37 oracle/object with global-VAR BTF re-encoding in native-global-vars.vmlinux; executable sections byte-identical to original Native37 (native-btf-proof.json). Qualified matched engine44 contains complete published native-entry support953da4cd20 and global VAR BTF. Retained source includes shared changes; no clean pinned-source claim.",
+  "compiler_identity": "Qualified RUNG2 global-types compiler; full fresh Source lowering/binding against Native37 global VAR metadata, without --reemit-codegen. Completed preparation, pool binding and full matched-engine44 KVM export; exact commands in Source/corpus/export receipts.",
+  "source_receipts": "results/rung4-isolation/full-source/corrected-A-acceptance.json and A-status.json; compile-04-isolation/0-status.json through4-status.json. Full A0/34707.120311577804s; export4 0/8610.550792952068s. Native37 oracle guest pass and native-only collector failure remain separate.",
+  "selected_manifest": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
+  "selected_tier_intake": "selected-export*.csv in the raw directory transcribes function/tier/object/section fields from the final joined producer-selected manifest, without aggregation. Existing measurement framework performs the configured-ELF per-definition join. Repeated/unselected helper export rows are not the denominator.",
+  "comparison_reference": "Published rung2 Native42/AOT45 build-time verification: experiments/measure/rungs/02-network/2026-11-03/stages/verification.csv and numbered parts, verified2179/definitions25877. These are distinct configurations, not a same-input causal compiler comparison.",
+  "build_retention": "Only inventory metadata under existing /workspaces/measure-inputs/build. No MEASURE compiled/image outputs or /var/tmp scratch. Shared IMAGE inputs preserved. Completed Source IR archive restore rule applies before any full census stage1 retry; this measurement runs none."
 }

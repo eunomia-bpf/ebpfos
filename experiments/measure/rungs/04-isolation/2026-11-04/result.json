@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "stage": "verification",
+  "error": "",
+  "raw": "results/measure-rung4-native37-admission-20261104",
+  "definition_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
+  "step_seconds": 119.73526506032795,
+  "completed_items": [],
+  "timestamp": "2026-11-04T18:11:14.525636+00:00"
+}

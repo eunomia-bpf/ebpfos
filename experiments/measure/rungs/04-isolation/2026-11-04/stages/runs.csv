@@ -1,0 +1,2 @@
+run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable,native,step_seconds,raw
+verification,verified,27953,27953,,2811,,0,119.73526506032795,results/measure-rung4-native37-admission-20261104
