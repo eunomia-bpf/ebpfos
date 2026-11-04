@@ -278,3 +278,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T102023Z,readonly-import-native-facts-owner-kvm-adoption,pass,15.104066845960915,results/test-20261104T102023Z/owner-receipts.json,LIVE478c55f211/existing-terminal-controls
 20261104T102456Z,current-component-aot-container-scope-kvm,pass,91.44813016336411,results/test-20261104T102456Z/receipt-summary.json,TEST-current-libbpf/retained-matched-component-image
 20261104T104218Z,guarded-optional-callback-owner-kvm,pass,49.6515385909006,results/test-20261104T104218Z/receipt-summary.json,VABI39bec2a511/declared-paired-compilers
+20261104T105425Z,current-native1-compiled-import-closure-kvm,pass,84.89067223016173,results/test-20261104T105425Z/receipt-summary.json,TEST-current-shared-tools/retained-Native1
+20261104T105425Z,finite-real-aot-entry-replacement-owner-kvm,pass,21.130918101407588,results/test-20261104T105425Z/finite-aot-entry-owner.json,LIVEfec1e52119/complete-image-still-held
+20261104T105425Z,finite-real-aot-view-owner-kvm,fail,8.608482060953975,results/test-20261104T105425Z/finite-aot-view-failure.json,LIVEfec1e52119/Native2-configuration-prerequisite

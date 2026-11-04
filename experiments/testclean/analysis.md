@@ -2521,3 +2521,73 @@ check with distinct source-path results. No new failure needs a lane handoff.
 The function table and central terminal logs are updated. Small deciding
 compiled controls and guest output remain retained; completed TEST node scratch
 is cleaned without touching peer or queued files.
+
+## Current Native1 compiled import closure, November 4
+
+Question: do current shared component compiler/linker changes preserve compiled
+private-callee execution and completed-component resume on the retained Native1
+control?
+
+Setup: TEST runs the existing import-closure KVM fixture through make kvm-test.
+It uses the matching retained Native1 image/exporter and qualified production
+backend, builds the current shared host tools in TEST-owned node scratch, and
+executes the original native and linked JIT versions in a real 2 GiB guest.
+Fresh available memory meets the operator prerequisite. No complete runtime
+composition, full kernel link or duplicate rung producer is started.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing finite import-closure KVM | Pass;84.8907s outer,84.24s pytest | results/test-20261104T105425Z/receipt-summary.json |
+| Compilation and resume | Compiled private callee is retained; completed component is reused without recompilation | Existing fixture assertions and compiled-control/ |
+| Actual execution | Normal-verifier export succeeds; original native and linked JIT results agree | guest-import-closure/export/ and execution/ |
+
+Limits: the finite source fixture is a synthetic root/private-callee component,
+not a complete Linux-source takeover. It qualifies the current shared builder
+and import/calling path on the named retained kernel; it makes no live-native
+entry publication, complete-runtime parity or every-image-entry restoration
+claim. The complete Native1 retry stays held for corrected rung3/rung4 A.
+
+Conclusion: the relevant compiled import-closure execution passes. Original
+small source/object inputs and guest output remain retained; completed TEST
+scratch is cleaned without touching peer or queued inputs.
+
+## Finite real-AOT replacement and missing scope prerequisites, November 4
+
+Question: can the original compiled payload on the actual Native2/AOT5 image
+replace entries under the existing workloads, and can that same artifact run
+the per-view function check?
+
+Setup: TEST adopts LIVEfec1e52119's completed existing function checks, without
+a duplicate guest. They use the real Native2/AOT5 image and original compiled
+payload subset plus the existing live hex observer. Selection retains the
+original plan order and bindings and does not filter load/publication outcomes.
+Both checks retain the original BusyBox, virtio console/block and continuing
+observer workload with 2 GiB guests. Exact inputs/config and commands are under
+results/live-scope/current-rungs/finite-aot5-33/.
+
+| Existing function check | Result | Evidence |
+|---|---|---|
+| aot-entry replacement | Pass;21.1309s; workloads and observer agree before/during/after, published entries restore | TEST105425Z/finite-aot-entry-owner.json and original guests/aot-entry/run/ |
+| aot-view selection | Fail before publication;8.6085s; mkdir /sys/fs/cgroup returns EPERM | TEST105425Z/finite-aot-view-failure.json and original scoped/ |
+
+The owning Native2 kernel configuration disables cgroups and PTVIEW and uses
+the guess unwinder rather than reliable stack support. This is a prerequisite
+failure of that artifact, not a newly identified compiler/verifier regression.
+LIVE already records the error and the coherent Native9 configuration that has
+the needed facilities. Its full Source remains held for rung3/rung4 A. No
+selector fallback, test weakening, foreign configuration change or full writer
+is requested. The exact failed test, error, configuration and rerun argv/env
+are retained in the failure JSON and this commit's record for LIVE.
+
+Limits: the entry pass is finite; it does not complete whole-image replacement
+or the held full transaction. It uses the old canonical packed bytes and
+supplies no compact-payload memory result or M4 C-definition result. Loaded
+retired-init bodies remain unbound under their original producer reason. The
+same-artifact per-view failure remains visible alongside the independent
+passing retained component-scope and experimental task controls.
+
+Conclusion: actual finite AOT entry replacement/restoration passes; per-view
+acceptance is unavailable on this Native2 artifact and remains open for the
+coherent supported inputs. The function table and central receipts preserve
+both outcomes and the complete-image hold. No new breaking code commit is
+inferred, and no peer job or scratch is touched.
