@@ -171,8 +171,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
     if(!function.isDeclaration() || function.isVarArg() || function.getSection()!=".ksyms" ||
         !record || record->getNumOperands()!=4)continue;
     auto *name=dyn_cast<MDString>(record->getOperand(1));
-    auto *id=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-    auto *protoId=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+    auto [id,protoId]=ebpfos::nativeEntryIds(*record);
     auto ids=types.image.find(BTF_KIND_FUNC,function.getName());
     if(!name || name->getString()!=function.getName() || !id || !protoId ||
         ids.size()!=1 || id->getZExtValue()!=ids[0])continue;
@@ -582,7 +581,7 @@ inline unsigned describeForwardedTrustedArguments(llvm::Module &module,
             if(found==contract->second.end()) {
               auto *native=callee->getMetadata("ebpfos.native.entry");
               auto *protoId=native && native->getNumOperands()==4 ?
-                  mdconst::dyn_extract<ConstantInt>(native->getOperand(3)) : nullptr;
+                  ebpfos::nativeEntryIds(*native).second : nullptr;
               auto *proto=protoId ? types.image.type(protoId->getZExtValue()) : nullptr;
               auto *pointer=proto && btf_is_func_proto(proto) && i<btf_vlen(proto) ?
                   types.image.type(types.image.strip(btf_params(proto)[i].type)) : nullptr;

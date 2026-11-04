@@ -95,10 +95,8 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     for (GlobalAlias &alias:module.aliases())
       if (alias.getAliaseeObject()==&function) spellings.push_back(&alias);
     auto *binding=function.getMetadata("ebpfos.native.entry");
-    auto *nativeId=binding && binding->getNumOperands()==4 ?
-      mdconst::dyn_extract<ConstantInt>(binding->getOperand(2)):nullptr;
-    auto *prototype=binding && binding->getNumOperands()==4 ?
-      mdconst::dyn_extract<ConstantInt>(binding->getOperand(3)):nullptr;
+    auto [nativeId,prototype]=binding && binding->getNumOperands()==4 ?
+      ebpfos::nativeEntryIds(*binding):ebpfos::NativeEntryIds{};
     bool callable=nativeId && prototype && !nativeId->isZero() && !prototype->isZero();
     auto integerAddress=[](Use &use) {
       return isa<PtrToIntInst>(use.getUser()) ||

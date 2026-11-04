@@ -42,8 +42,7 @@ inline const btf_type *checkedNativePrototype(llvm::CallBase &call,ImageTypes &t
       call.getCallingConv()!=function->getCallingConv())return nullptr;
   for(unsigned i=1;i<4;++i)if(actual->getOperand(i)!=record->getOperand(i))return nullptr;
   auto *name=dyn_cast<MDString>(record->getOperand(1));
-  auto *id=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-  auto *signature=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+  auto [id,signature]=ebpfos::nativeEntryIds(*record);
   auto ids=types.image.find(BTF_KIND_FUNC,function->getName());
   if(!name || name->getString()!=function->getName() || !id || !signature ||
       ids.size()!=1 || id->getZExtValue()!=ids[0])return nullptr;

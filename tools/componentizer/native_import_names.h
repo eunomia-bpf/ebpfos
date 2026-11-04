@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "llvm/IR/Constants.h"
 #include "llvm/IR/Module.h"
 #include "debug_linkage.h"
 #include "idioms/source_initializer_witnesses.h"
@@ -9,6 +10,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <utility>
 
 namespace ebpfos {
 // Callable inventories contain one complete symbol per line. Whitespace at
@@ -20,6 +22,16 @@ inline std::set<std::string> readNameList(std::istream &input) {
     if (!name.empty()) names.insert(name.str());
   }
   return names;
+}
+
+// Read only the numeric slots of an already selected four-field record.
+// Each field stays independent: this accessor adds no name, width or value
+// policy and leaves record selection and error handling with its callers.
+using NativeEntryIds=std::pair<llvm::ConstantInt *,llvm::ConstantInt *>;
+inline NativeEntryIds nativeEntryIds(const llvm::MDNode &record) {
+  return {
+    llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(record.getOperand(2).get()),
+    llvm::mdconst::dyn_extract_or_null<llvm::ConstantInt>(record.getOperand(3).get())};
 }
 
 // libbpf removes the last X___Y suffix, with non-underscore X and Y.

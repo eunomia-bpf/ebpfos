@@ -196,8 +196,7 @@ inline unsigned outlineStorageCalls(llvm::Module &module) {
         (!call->getType()->isVoidTy() && (!call->getType()->isIntegerTy() ||
           call->getType()->getIntegerBitWidth()>64)))continue;
     auto *name=dyn_cast<MDString>(record->getOperand(1));
-    auto *id=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-    auto *prototype=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+    auto [id,prototype]=ebpfos::nativeEntryIds(*record);
     auto ids=types.image.find(BTF_KIND_FUNC,native->getName());
     if(!name || name->getString()!=native->getName() || !id || !prototype || ids.size()!=1 ||
         id->getZExtValue()!=ids[0])continue;

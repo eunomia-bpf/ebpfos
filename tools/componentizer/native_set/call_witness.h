@@ -12,8 +12,7 @@ inline std::optional<std::string> nativeCallKey(const llvm::MDNode *record) {
   if(!record || record->getNumOperands()!=4)return {};
   auto *source=dyn_cast<MDString>(record->getOperand(0));
   auto *native=dyn_cast<MDString>(record->getOperand(1));
-  auto *function=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-  auto *prototype=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+  auto [function,prototype]=ebpfos::nativeEntryIds(*record);
   if(!source || source->getString().empty() || !native || native->getString().empty() ||
       !function || !function->getType()->isIntegerTy(32) || function->isZero() ||
       !prototype || !prototype->getType()->isIntegerTy(32) || prototype->isZero())return {};

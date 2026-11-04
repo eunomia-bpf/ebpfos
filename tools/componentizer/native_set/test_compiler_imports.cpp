@@ -24,6 +24,31 @@ int main(int argc,char **argv) {
   std::ofstream(argv[1],std::ios::binary).write(static_cast<const char *>(bytes),size);
   btf__free(native);setenv("EBPFOS_TYPE_BTF",argv[1],1);
   unsigned errors=0;
+  {
+    LLVMContext context;
+    auto *id=ConstantInt::get(Type::getInt32Ty(context),17);
+    auto *proto=ConstantInt::get(Type::getInt32Ty(context),23);
+    auto *zero=ConstantInt::get(Type::getInt32Ty(context),0);
+    auto *wide=ConstantInt::get(context,APInt::getOneBitSet(128,100));
+    auto *idMD=ConstantAsMetadata::get(id),*protoMD=ConstantAsMetadata::get(proto);
+    auto *zeroMD=ConstantAsMetadata::get(zero),*wideMD=ConstantAsMetadata::get(wide);
+    auto *wrong=MDString::get(context,"not-an-id");
+    struct Case {const char *name;Metadata *left,*right;ConstantInt *native,*prototype;};
+    for(const Case &item:{
+        Case{"entry_ids_both",idMD,protoMD,id,proto},
+        Case{"entry_ids_missing_native",nullptr,protoMD,nullptr,proto},
+        Case{"entry_ids_wrong_native",wrong,protoMD,nullptr,proto},
+        Case{"entry_ids_missing_proto",idMD,nullptr,id,nullptr},
+        Case{"entry_ids_wrong_proto",idMD,wrong,id,nullptr},
+        Case{"entry_ids_zero_and_wide",zeroMD,wideMD,zero,wide},
+        Case{"entry_ids_wide_and_zero",wideMD,zeroMD,wide,zero}}) {
+      auto *record=MDNode::get(context,{MDString::get(context,""),
+          MDString::get(context,""),item.left,item.right});
+      auto ids=nativeEntryIds(*record);
+      bool pass=ids.first==item.native && ids.second==item.prototype;
+      errors+=!pass;std::cout<<item.name<<','<<pass<<'\n';
+    }
+  }
   for(StringRef test:{"exact","flavored","wrong_section","definition","varargs",
       "wrong_convention","wrong_width","missing_debug","wrong_pointee",
       "missing_native","existing_record","inconsistent_call"}) {

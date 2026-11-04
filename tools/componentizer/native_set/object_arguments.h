@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../native_import_names.h"
 #include "read_globals.h"
 
 namespace ebpfos::native_set {
@@ -42,8 +43,7 @@ inline unsigned importGlobalObjectArguments(llvm::Module &module, ebpfos::ImageT
           callRecord->getOperand(2)!=record->getOperand(2) ||
           callRecord->getOperand(3)!=record->getOperand(3)) {complete=false;break;}
       auto *name=dyn_cast<MDString>(record->getOperand(1));
-      auto *function=mdconst::dyn_extract<ConstantInt>(record->getOperand(2));
-      auto *prototype=mdconst::dyn_extract<ConstantInt>(record->getOperand(3));
+      auto [function,prototype]=ebpfos::nativeEntryIds(*record);
       auto ids=types.image.find(BTF_KIND_FUNC,callee->getName());
       if(!name || name->getString()!=callee->getName() || !function || !prototype ||
           ids.size()!=1 || function->getZExtValue()!=ids[0]) {complete=false;break;}

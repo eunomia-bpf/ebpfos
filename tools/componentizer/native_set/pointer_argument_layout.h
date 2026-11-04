@@ -11,8 +11,8 @@ inline bool checkedNativePointerArgument(ImageTypes &types,unsigned id,
  if(!record)return false;
  auto name=cast<MDString>(record->getOperand(1))->getString();
  auto functions=types.image.find(BTF_KIND_FUNC,name);
- unsigned function=mdconst::extract<ConstantInt>(record->getOperand(2))->getZExtValue();
- unsigned prototype=mdconst::extract<ConstantInt>(record->getOperand(3))->getZExtValue();
+ auto ids=ebpfos::nativeEntryIds(*record);
+ unsigned function=ids.first->getZExtValue(),prototype=ids.second->getZExtValue();
  if(functions.size()!=1 || functions[0]!=function ||
      types.image.type(function)->type!=prototype)return false;
  auto *native=types.image.type(prototype);
