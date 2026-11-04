@@ -90,6 +90,35 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
         image.add_global(name, section, size=size)
         image.symbols[-1][1] = 0x12  # STB_GLOBAL | STT_FUNC
         existing.add(name)
+    if pools:
+        # Data sidecars are separate ELF inputs: the ordinary linker cannot
+        # bind their externs to native local symbols. Retain the native
+        # allocation/entry itself, using an alias only when unambiguous.
+        definitions = {}
+        for number, symbol in enumerate(image.symbols):
+            if image.symbol_sections[number]:
+                definitions.setdefault(image.symbol_name(symbol), []).append(number)
+        for number, symbol in enumerate(image.symbols):
+            if image.symbol_sections[number]:
+                continue
+            name = image.symbol_name(symbol)
+            choices = definitions.get(name, [])
+            # kernel_symbol_addresses.h encodes the native target in this
+            # compiler relocation identity; it denotes address bits, no stub.
+            prefix = '__ebpfos_native_address_'
+            if not choices and name.startswith(prefix):
+                try:
+                    target = bytes.fromhex(name[len(prefix):]).decode('utf-8')
+                except (ValueError, UnicodeDecodeError):
+                    continue
+                choices = definitions.get(target, [])
+            global_choices = [i for i in choices if image.symbols[i][1] >> 4]
+            choices = global_choices or choices
+            if len(choices) == 1:
+                original = image.symbols[choices[0]]
+                symbol[1] = (symbol[1] & 0xf0) | (original[1] & 15)
+                symbol[3:] = original[3:]
+                image.symbol_sections[number] = image.symbol_sections[choices[0]]
     separate_function_sections(image, [entry['function'] for entry in replacements or []], decoder)
     functions = list(image.functions())
     selected = {section for _, _, section, _, _ in functions

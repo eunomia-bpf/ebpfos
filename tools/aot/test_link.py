@@ -289,13 +289,15 @@ def test_extended_section_indices(tmp_path):
 
 def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     source = tmp_path/'source.c'
-    source.write_text('int original(int x) { return x+1; }')
+    source.write_text('int original(int x) { return x+1; }\n'
+                      '__attribute__((used)) static const int secret=11;\n')
     native = tmp_path/'native.o'
     execute('clang-18', '-O2', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
             '-c', str(source), '-o', str(native))
     entries = []
     for name, body, new in [
-        ('original', 'extern int outlined(int); int original(int x) { return outlined(x)+3; }', False),
+        ('original', 'extern int outlined(int); extern const int *pool; '
+                     'int original(int x) { return outlined(x)+3+*pool; }', False),
         ('outlined', 'int outlined(int x) { return x*7; }', True),
     ]:
         source.write_text(body)
@@ -303,13 +305,33 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
         execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig',
                 '-ffunction-sections', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj))
         entries.append(dict(function=name, object=str(obj), tier='trusted', new=new))
+    source.write_text('extern const int secret; const int *pool=&secret;\n'
+                      'extern int address(int) __asm__("__ebpfos_native_address_6F726967696E616C");\n'
+                      'int (*callback)(int)=address;\n')
+    sidecar = tmp_path/'constants.o'
+    execute('clang-18', '-c', str(source), '-o', str(sidecar))
+    entries[0]['data'] = str(sidecar)
     output = tmp_path/'image.o'
     counts = link(native, output, tmp_path/'tiers.csv', replacements=entries)
-    assert counts['trusted'] == 2 and counts['native'] == 0
-    source.write_text('extern int original(int); int main(void) { return original(4) != 31; }')
+    assert counts['mode'] == 'jit'
+    source.write_text('extern int original(int); extern int (*callback)(int); '
+                      'int main(void) { return original(4) != 42 || callback != original || callback(4) != 42; }')
     binary = tmp_path/'image'
     execute('clang-18', '-no-pie', str(source), str(output), '-o', str(binary))
     subprocess.run([binary], check=True)
+
+    # Two private allocations with the same spelling cannot be chosen by
+    # filename or order. Leave that extern for the real final linker.
+    source.write_text('__attribute__((used)) static const int secret=99;')
+    other = tmp_path/'other.o'
+    execute('clang-18', '-c', str(source), '-o', str(other))
+    ambiguous = tmp_path/'ambiguous.o'
+    execute('ld.lld-18', '-r', str(native), str(other), '-o', str(ambiguous))
+    link(ambiguous, output, tmp_path/'ambiguous.csv', replacements=entries)
+    source.write_text('extern int original(int); int main(void) {return original(4);}')
+    result = subprocess.run(['clang-18', '-no-pie', str(source), str(output),
+                             '-o', str(binary)], capture_output=True, text=True)
+    assert result.returncode and 'secret' in result.stderr
 
 
 def test_consumed_runtime_capture_removes_only_the_old_patch_operand(tmp_path):

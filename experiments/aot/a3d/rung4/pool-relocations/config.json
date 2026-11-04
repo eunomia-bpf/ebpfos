@@ -1,0 +1,16 @@
+{
+  "question": "Can native data sidecars bind private native allocations and compiler-encoded function addresses without stubs, filtering or instruction changes?",
+  "production_failure": "results/rung4-isolation/full-source/first-B-link-failure.json",
+  "native37": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.o",
+  "compiler_address_identity": "tools/componentizer/native_set/kernel_symbol_addresses.h::nativeFunctionAddressName",
+  "host_test": "tools/aot/test_link.py::test_compiler_subprogram_is_linked_with_its_original_caller",
+  "host_log": "results/rung4-isolation/full-source/pool-relocations-unit.log",
+  "host_pytest_seconds": 1.27,
+  "kvm_command": "results/rung4-isolation/full-source/pool-relocations/focused-kvm-command.json",
+  "kvm_status": "results/rung4-isolation/full-source/pool-relocations/focused-kvm-status.json",
+  "kernel": "/workspaces/TEST-inputs/rung1-native49-aot-pass/native.bzImage",
+  "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
+  "census_compiler": "/workspaces/rung2-inputs/build/census-unit",
+  "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
+  "scope": "Focused actual export and native/linked execution; complete rung4 B retry remains pending"
+}

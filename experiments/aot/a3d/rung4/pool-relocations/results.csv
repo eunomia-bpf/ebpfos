@@ -1,0 +1,4 @@
+check,result,raw
+initial full B final link,exit1;316.369983529s;no guest,results/rung4-isolation/full-source/first-B-link-failure.json
+host link and execution,pass;1.27s;private data and callback identity;ambiguous private negative,results/rung4-isolation/full-source/pool-relocations-unit.log
+focused real KVM,exit0;40.347778576s outer;39.89s pytest;native0/jit0;stdout agrees,results/rung4-isolation/full-source/pool-relocations/focused-kvm-status.json

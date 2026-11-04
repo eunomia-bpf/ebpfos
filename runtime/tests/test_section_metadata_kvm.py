@@ -764,6 +764,26 @@ def test_source_constant_pools_reach_the_image_link(request, tmp_path):
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER for the current source-export guest')
     from tools.aot.test_constant_pools import prepare_source_constant_pool
     native, prepared = prepare_source_constant_pool(tmp_path, control=True)
+    # Original native data can remain local while a separately emitted pool
+    # points to it. The weak original pointer supplies the differential arm.
+    assembly = tmp_path/'private-native.S'
+    assembly.write_text('''
+.section .rodata,"a",@progbits
+.type private_value,@object
+private_value: .quad 19
+.size private_value,8
+.data
+.weak pool_pointer
+pool_pointer: .quad private_value
+.weak pool_callback
+pool_callback: .quad root
+.section .note.GNU-stack,"",@progbits
+''')
+    private = tmp_path/'private-native.o'
+    subprocess.run(['clang-18', '-c', assembly, '-o', private], check=True)
+    with_private = tmp_path/'native-private.o'
+    subprocess.run(['ld.lld-18', '-r', native, private, '-o', with_private], check=True)
+    native = with_private
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'source-constant-pool'
     output.mkdir(parents=True, exist_ok=True)
@@ -776,6 +796,21 @@ def test_source_constant_pools_reach_the_image_link(request, tmp_path):
     retained = Path(next(entry for entry in exports if entry['function']=='root')['data'])
     assert retained.parent == tmp_path/'objects'
     assert retained.read_bytes() == (prepared/'7/constants.o').read_bytes()
+    assembly.write_text('''
+.data
+.globl pool_pointer
+pool_pointer: .quad private_value
+.globl pool_callback
+pool_callback: .quad __ebpfos_native_address_726F6F74
+.section .note.GNU-stack,"",@progbits
+''')
+    pointer_pool = tmp_path/'pointer-pool.o'
+    subprocess.run(['clang-18', '-c', assembly, '-o', pointer_pool], check=True)
+    combined = tmp_path/'combined-pools.o'
+    subprocess.run(['ld.lld-18', '-r', retained, pointer_pool, '-o', combined], check=True)
+    for entry in exports:
+        if entry.get('data') == str(retained):
+            entry['data'] = str(combined)
     # The exported JIT body must still link after its compiler scratch retires.
     import shutil
     shutil.rmtree(prepared)
@@ -783,7 +818,10 @@ def test_source_constant_pools_reach_the_image_link(request, tmp_path):
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked, r'''#include <stdio.h>
 extern unsigned long root(unsigned long);
+extern const unsigned long *pool_pointer;
+extern unsigned long (*pool_callback)(unsigned long);
 int main(void) {
+ if(*pool_pointer!=19 || pool_callback!=root || pool_callback(3)!=(63^(3*13)))return 2;
  const unsigned long values[]={5,17,31,63};
  for(unsigned long n=0;n<256;n++)if(root(n)!=(values[n&3]^(n*13)))return 1;
  puts("source constant pool values agree");return 0;
