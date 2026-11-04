@@ -45,7 +45,7 @@ the comparison checks frame counts, call sites, references, registers and
 stack compatibility. The helper indexes current frame/stack storage using
 the ancestor's layout, so it cannot establish those preconditions itself.
 The initial candidate put these operations in the opposite order; the review
-and correction are recorded in the [state review](../../../experiments/u-imports/loop-state-20261026/analysis.md).
+and correction are recorded in the [state review](../../experiments/u-imports/loop-state-20261026/analysis.md).
 No guest crash is claimed from that source finding.
 
 A successful comparison goes through the existing loop-hit path rather than
@@ -92,7 +92,7 @@ node. The source classifier follows PHI/select and pointer-bitcast joins only
 when every arm advances through such a load. A self edge, cyclic join, unrelated
 base, ordinary cursor arithmetic or opaque called result stays unqualified.
 This recognizes compiler joins without changing an instruction or establishing
-the native progress premise. [Whole-source and matched measurements](../../../experiments/u-imports/wave16-20261027/analysis.md).
+the native progress premise. [Whole-source and matched measurements](../../experiments/u-imports/wave16-20261027/analysis.md).
 
 An exit can also depend on a locked scalar compare-exchange or fetch-add
 written as inline assembly. The selector queries the existing MC decoder's
@@ -131,14 +131,14 @@ does not transfer a progress assumption. Neither check supplies E's premise.
 
 ## Evidence and open acceptance
 
-The [paired KVM controls](../../../experiments/u-imports/protocol-loops-20261026/analysis.md)
+The [paired KVM controls](../../experiments/u-imports/protocol-loops-20261026/analysis.md)
 retain 22 load verdicts, including invalid memory, reference leaks and invalid
 contracts; the accepted flag loop has three separate native/BPF result pairs.
 Those synthetic observations are not a proof of state abstraction or general
 Linux equivalence. The [complete-module source controls](../../../experiments/u-imports/loop-inputs-20261026/analysis.md)
 retain all 20,965 prepared functions byte for byte and both frozen source name
 lists, while demonstrating initializer, helper and producer counterexamples.
-The [state-review CSVs](../../../experiments/u-imports/loop-state-20261026/analysis.md)
+The [state-review CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
 distinguish the new candidate's regression measurements from these earlier
 results. A matched post-A–D whole-image delta, complete function tiers and
 binding losses remain necessary before default integration.

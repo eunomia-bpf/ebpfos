@@ -6,13 +6,13 @@ CPU-array index. Its meaning depends on software initialization and decoding.
 ## What happened
 
 On 2026-10-10 [30b284e9b](https://github.com/eunomia-bpf/ebpfos/commit/30b284e9be9e9a5003a6a5edd30f737d951836a0)
-published the native controls below. The [producer](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
+published the native controls below. The [producer](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
 retains GCC 13.3.0, GNU ld 2.42, QEMU 8.2.2 and native Linux build #63.
 
-The [native TSC_AUX prototype](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
+The [native TSC_AUX prototype](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
 executed 256 calls on four KVM vCPUs, including 128 hard-timer calls. Its
 analysis cites `results/px3-tsc-aux-cpu-labels-20261010-01/`; the adjacent
-[260-row CSV](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/measurements.csv)
+[260-row CSV](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/measurements.csv)
 retains full results, original/restored values, contexts and timings.
 
 The original TSC_AUX labels were 0–3, matching the respective Linux CPU
@@ -45,7 +45,7 @@ not establish that stock BPF admits any proposed CPU-base operation.
 
 RDPID and RDTSCP read a privileged-software-programmed TSC_AUX field. Linux's
 CPU/node encoding supplies the meaning of a label that initially resembles
-a CPU number. The [non-CPU-label controls and frozen setup source](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
+a CPU number. The [non-CPU-label controls and frozen setup source](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
 demonstrate that changing the label changes no actual CPU. Neither zero upper
 register bits nor a node-zero boot value supplies a pointer/bounds proof.
 
@@ -66,7 +66,7 @@ or isolated instruction cost.
 ## Decision and rule location
 
 [Design Compilation and Bootstrap](../../docs/design.md) owns instruction and CPU-state
-semantics. The [probe](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/probe.c) restores
+semantics. The [probe](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/probe.c) restores
 actual MSR state before C resumes and keeps Linux's separate CPU observation.
 This is a bounded native oracle, not a proposed product CPU-pointer primitive.
 
@@ -75,7 +75,7 @@ This is a bounded native oracle, not a proposed product CPU-pointer primitive.
 Change labels independently of the actual CPU; include maximal unsigned labels
 and inspect full destination halves and restoration. Record initialization and
 decoding source, all CPU/context checks and absent migration/hotplug/NMI tests.
-[Complete measurements](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/measurements.csv).
+[Complete measurements](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/measurements.csv).
 
 ## Related lessons
 
@@ -83,4 +83,4 @@ decoding source, all CPU/context checks and absent migration/hotplug/NMI tests.
 [FS-base scalars and pointer authority](fsbase-width-and-canonicality-do-not-grant-pointer-authority.md),
 [WRMSR value widths](wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).
 
-The [October18 real-global comparison/CSVs](../../experiments/u-imports/global-spans-20261018/analysis.md) catches a separate CPU-observation trap in its native oracle:Clang reuses a nonvolatile CPUID intrinsic after affinity changes. The first KVM pair returns zero for every native CPU label while the compiled kernel table supplies distinct APIC IDs. Explicit volatile observations preserve each post-affinity read;all2,048 final records match. A labeled source reconstruction has two CPUID instructions (capability plus one value);the corrected client has four fresh values. Affinity calls alone do not force a compiler to reevaluate a pure instruction intrinsic. This is oracle/compiler evidence,not a new CPU-bound or pointer capability.
+The [October18 real-global comparison/CSVs](../experiments/u-imports/global-spans-20261018/analysis.md) catches a separate CPU-observation trap in its native oracle:Clang reuses a nonvolatile CPUID intrinsic after affinity changes. The first KVM pair returns zero for every native CPU label while the compiled kernel table supplies distinct APIC IDs. Explicit volatile observations preserve each post-affinity read;all2,048 final records match. A labeled source reconstruction has two CPUID instructions (capability plus one value);the corrected client has four fresh values. Affinity calls alone do not force a compiler to reevaluate a pure instruction intrinsic. This is oracle/compiler evidence,not a new CPU-bound or pointer capability.

@@ -5,8 +5,8 @@ export is the already-linked `__x64_sys_dup3`; each distinct O0/O2 ten-export
 base shares the resident munmap, mseal and dup3 graphs. There are23 loaded graphs
 and26 initial bindings. This step adds no global linked name: RT's last joint
 common-image readback remains2,518, scheduler272/canonical BusyBox149. No
-whole-image guest or admission batch ran. [Initial and trial bindings](file-effects-data/compiled-bindings.csv),
-[unchanged preceding objects/authority](file-effects-data/unchanged-inputs.csv).
+whole-image guest or admission batch ran. [Initial and trial bindings](../../archive/experiments/rt-live/file-effects-data/compiled-bindings.csv),
+[unchanged preceding objects/authority](../../archive/experiments/rt-live/file-effects-data/unchanged-inputs.csv).
 
 The [controller](file_effects_demo.cpp) applies the existing generic
 [verified sparse merge](task_views.bpf.c),
@@ -25,9 +25,9 @@ observations equal the separate native arm. Seven common controller controls
 use native placeholder acknowledgments or expected refusal codes rather than
 native view operations; four additional compiled-only checks exercise owner
 initialization/base selection. These11 controls receive no native-equivalence
-credit. [Arms](file-effects-data/arms.csv),
-[differential accounting](file-effects-data/differential.csv),
-[all observed checks](file-effects-data/compiled-functional.csv).
+credit. [Arms](../../archive/experiments/rt-live/file-effects-data/arms.csv),
+[differential accounting](../../archive/experiments/rt-live/file-effects-data/differential.csv),
+[all observed checks](../../archive/experiments/rt-live/file-effects-data/compiled-functional.csv).
 
 The native oracle boots the same retained L1-enabled Linux7.1.8#6 image separately
 and loads no target programs. It is not a separately built stock kernel. All
@@ -35,8 +35,8 @@ three arms retain TSC. Six final BusyBox subprocesses each complete eight
 file-copy/compare/remove iterations and reap before the retirement checkpoints.
 An earlier native/compiled four-effect control also passed; its exact closure
 and outputs remain separate and give no final five-effect credit.
-[BusyBox](file-effects-data/busybox.csv),
-[earlier controls](file-effects-data/four-effect-controls.csv).
+[BusyBox](../../archive/experiments/rt-live/file-effects-data/busybox.csv),
+[earlier controls](../../archive/experiments/rt-live/file-effects-data/four-effect-controls.csv).
 
 Two CLONE_FILES process groups have separate address spaces but share the real
 file table, two retained memfd open-file descriptions, descriptor aliases and
@@ -52,7 +52,7 @@ getuid calls** at real syscall entries:670 calls/five unique exports. Eight othe
 bound exports have no execution credit in this workload; this includes mseal,
 whose separate previous execution evidence remains in the
 [memory-view step](memory-shared-analysis.md). No BPF test entry supplies these
-counts. [Per-function counts and empty timing cells](file-effects-data/per-call.csv).
+counts. [Per-function counts and empty timing cells](../../archive/experiments/rt-live/file-effects-data/per-call.csv).
 
 ## A committed peer and a partial inverse
 
@@ -86,12 +86,12 @@ and target0's retained original file/flags, without replaying the completed
 unmap, permission or offset actions. The helper then restores generation1300.
 The peer's committed byte225, offset4160, target1 binding/flags and read-only VMA
 remain intact. Native runs the same real apply/undo operations directly.
-[Five parent checkpoints](file-effects-data/compiled-graph.csv),
-[view generations](file-effects-data/compiled-versions.csv).
+[Five parent checkpoints](../../archive/experiments/rt-live/file-effects-data/compiled-graph.csv),
+[view generations](../../archive/experiments/rt-live/file-effects-data/compiled-versions.csv).
 
 Each trial really executes mmap from the opposite base version, once per group,
 while its effects run. The counters join the actual worker PID to that other
-loaded graph, supplementing owner fdinfo. [Trial-entry witnesses](file-effects-data/trial-entry-calls.csv).
+loaded graph, supplementing owner fdinfo. [Trial-entry witnesses](../../archive/experiments/rt-live/file-effects-data/trial-entry-calls.csv).
 Mprotect, pwrite and lseek remain native workload/oracle operations below this
 component; no compiled coverage is claimed for them.
 
@@ -104,15 +104,15 @@ version retires and thirteen shared/current graphs remain. Restoring the first
 task leaves those thirteen for the peer; restoring the second retires all23
 while both tasks are still alive. Only ENOENT counts as retirement. There are69
 post-observer-detach graph checks in the observed arm and92 checks in the
-probe-free arm,161 total. [Probe-free lifetimes](file-effects-data/leases-lifetime-counts.csv),
-[all graph observations](file-effects-data/leases-leases.csv).
+probe-free arm,161 total. [Probe-free lifetimes](../../archive/experiments/rt-live/file-effects-data/leases-lifetime-counts.csv),
+[all graph observations](../../archive/experiments/rt-live/file-effects-data/leases-leases.csv).
 
 Code restoration preserves the peer's committed effects. Its retained new alias
 still reads225 after native selection; mappings release during normal task
 cleanup. The rolled-back temporary alias was already removed by the inverse.
 Source descriptors, private backups, mappings and tasks have explicit owners;
 no callback/worker/IRQ is introduced. The
-[compatibility obligations](file-effects-data/compatibility.csv) distinguish
+[compatibility obligations](../../archive/experiments/rt-live/file-effects-data/compatibility.csv) distinguish
 representation, synchronization/lock order, ownership/lifetimes, callbacks,
 in-flight calls, migration and rollback.
 
@@ -135,10 +135,10 @@ native is9/28 through return, plus four alignment int3 bytes. The35 additional
 static instructions are four entry/frame instructions, three null/trap
 instructions,26 net instructions in the three guarded pt_regs-load sequences,
 one return conversion and leave. No removal or measured cost for these checks
-is claimed. [Decoded instructions](file-effects-data/instructions.csv),
-[body versus allocation sizes](file-effects-data/code-counts.csv).
+is claimed. [Decoded instructions](../../archive/experiments/rt-live/file-effects-data/instructions.csv),
+[body versus allocation sizes](../../archive/experiments/rt-live/file-effects-data/code-counts.csv).
 Each complete manager still processes348,700 instructions under the unchanged
-1,000,000 limit. [Admission work](file-effects-data/verifier-work.csv).
+1,000,000 limit. [Admission work](../../archive/experiments/rt-live/file-effects-data/verifier-work.csv).
 
 Raw: `results/rt-file-effects-20261018-01/`, including all five KVM boots,
 commands, source/loader closure, exact graph objects/authority/IR, image
@@ -158,5 +158,5 @@ ZIPs pass CRC and all10 retained canonical/archive/image files remain exact.
 The expanded KVM/code paths above are historical; their complete contents are
 in outputs.zip. Two RT build roots remain. Inventory, deletion plan and receipt
 are retained under the raw run's `cleanup/`.
-[Removed roots](file-effects-data/cleanup.csv),
-[Retained artifacts](file-effects-data/retained.csv).
+[Removed roots](../../archive/experiments/rt-live/file-effects-data/cleanup.csv),
+[Retained artifacts](../../archive/experiments/rt-live/file-effects-data/retained.csv).

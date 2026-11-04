@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-HERE = ROOT / 'experiments/wk-whole-kernel'
+HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 START, END = '<!-- WK HUB BOARD -->', '<!-- END WK HUB BOARD -->'
 MEASUREMENT_LABELS = ('Scoped open boundary BusyBox:', 'Pending scoped BusyBox:',
                       'Active BusyBox ', 'Completed BusyBox ', 'Target **', 'VFS core **', 'PX2 paired scheduler', 'BusyBox worklist', 'Cache bound:',

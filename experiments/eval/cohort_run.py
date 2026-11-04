@@ -12,7 +12,7 @@ import tarfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 
@@ -21,16 +21,16 @@ def prepare(a,selected_functions=None,extra_source=None):
     inputs,source=work/'inputs',work/'source'
     inputs.mkdir(parents=True);source.mkdir();out.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(a.handoff/'inputs.zip') as archive:
-        names=['experiments/rt-live/'+n for n in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','workload.sh']]+['tools/componentizer/idioms/field_authority.h']
+        names=['archive/experiments/rt-live/'+n for n in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','workload.sh']]+['tools/componentizer/idioms/field_authority.h']
         for name in names:
             path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(archive.read('source/'+name))
         for name in ['field_authority.o','field_authority_load.o']:
             (inputs/name).write_bytes(archive.read('tools/'+name))
     own=['controller.cpp','bench.c','invalid.bpf.c','coverage/hits.bpf.c','overhead/cohort_spans.bpf.c']
-    own += [str(p.relative_to(ROOT/'experiments/eval'))for p in sorted((ROOT/'experiments/eval').rglob('*.h'))]
+    own += [str(p.relative_to(ROOT/'archive/experiments/eval'))for p in sorted((ROOT/'archive/experiments/eval').rglob('*.h'))]
     for name in own:
-        path=source/'experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_bytes((ROOT/'experiments/eval'/name).read_bytes())
+        path=source/'archive/experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes((ROOT/'archive/experiments/eval'/name).read_bytes())
     # The sample-map ABI is evaluation-owned and accompanies the frozen loader.
     header=source/'experiments/rt-live/function_entries_observe.h'
     header.write_bytes((ROOT/'experiments/rt-live/function_entries_observe.h').read_bytes())

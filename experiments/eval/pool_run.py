@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tarfile
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest,packed
 
 
@@ -32,9 +32,9 @@ def main():
         for name in wanted:
             matches=[m for m in t if m.isfile()and m.name.endswith('/'+name)];assert len(matches)==1,(name,len(matches))
             dest=source/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(t.extractfile(matches[0]).read())
-    own=['controller.cpp','usefulness/sodium_pool.c','coverage/pool_hits.bpf.c']+[str(p.relative_to(ROOT/'experiments/eval'))for p in (ROOT/'experiments/eval').rglob('*.h')]
+    own=['controller.cpp','usefulness/sodium_pool.c','coverage/pool_hits.bpf.c']+[str(p.relative_to(ROOT/'archive/experiments/eval'))for p in (ROOT/'archive/experiments/eval').rglob('*.h')]
     for name in own:
-        dest=source/'experiments/eval'/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((ROOT/'experiments/eval'/name).read_bytes())
+        dest=source/'archive/experiments/eval'/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes((ROOT/'archive/experiments/eval'/name).read_bytes())
     path=source/'experiments/rt-live/function_entries_observe.h';path.write_bytes((ROOT/'experiments/rt-live/function_entries_observe.h').read_bytes())
     for name in ['field_authority.o','field_authority_load.o']:(inputs/name).write_bytes((a.authority/name).read_bytes())
     sdk=a.sdk.resolve();inc=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]

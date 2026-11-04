@@ -2,7 +2,7 @@
 
 The explicit-check hedge remains **286 known admitted bodies of827**, compared
 with150 in the matched reference without inserted NULL/backedge passes or
-prototype bounds rules. The existing [827-row table](../../typed-memory/sched-record-word-checks/functions.csv)
+prototype bounds rules. The existing [827-row table](../../../../../archive/experiments/proto/archive/typed-memory/sched-record-word-checks/functions.csv)
 retains337 refusals,155 unexamined bodies and49 compiler failures. It is a
 partial admission count, not proof that every remaining function is inadmissible.
 This step prices the last added record-field rule; it changes no census row.

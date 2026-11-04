@@ -30,7 +30,7 @@ and normal-producer regressions pass, and KVM loads the repaired helper before
 the next missing native import stops publication. Full-image execution remains pending.
 Raw: `results/wk-w4-recursive-paths/linked/owner.stderr.gz`.
 
-The [scheduler priority-list prototype](../../experiments/proto/archive/loops/rt-pushable-verified-steps/analysis.md),
+The [scheduler priority-list prototype](../experiments/proto/archive/loops/rt-pushable-verified-steps/analysis.md),
 October 13, clears source debug records but accidentally includes the newly
 added diagnostic `observed_trap` helper. LLVM emits its instructions and ELF
 symbol; libbpf refuses missing `.BTF.ext` function information with -ENOENT
@@ -42,7 +42,7 @@ remain unmeasured. Raw failed/final snapshots and attempts stay in the
 prototype's analysis and CSV; limit and fixture-memory obligations are not
 supplied by this metadata repair.
 
-The October 14 [retained-rotation prototype](../../experiments/proto/archive/loops/fair-dequeue-outlined-rotation/analysis.md)
+The October 14 [retained-rotation prototype](../experiments/proto/archive/loops/fair-dequeue-outlined-rotation/analysis.md)
 repeats this missing-function-info failure through module-wide debug removal:
 source layout checks finish, then `StripDebugInfo` also removes the already-linked
 reader's description. Libbpf reports `probe_read: missing .BTF.ext function info`
@@ -54,7 +54,7 @@ native originals. All three function/entry instruction sections and both native
 code sections are byte-identical across attempts. This repairs packaging;
 limits and source effects are unchanged, and the failed loads earn no verdict.
 
-The October 14 [glob class-region prototype](../../experiments/proto/archive/loops/glob-class-outlined-region/analysis.md) repeats the call-site part of this metadata problem: outlining five blocks after the step already has a debug scope creates an unlocated call. LLVM rejects `inlinable function call in a function with debug info must have a !dbg location` in `results/proto-glob-region-20261014-preflight-02/`, before variant-2 code generation or any guest. Give the new call its actual caller location. The corrected `results/proto-glob-region-20261014-01/` independently checks the step, reader and class helper, then matches 4,788 separate-native/BPF comparisons and all 82,756 record snapshots in corresponding pairs. The failed IR construction earns no verifier verdict; the corrected outline increases proof work 737→781, so metadata repair supplies no optimization gain.
+The October 14 [glob class-region prototype](../experiments/proto/archive/loops/glob-class-outlined-region/analysis.md) repeats the call-site part of this metadata problem: outlining five blocks after the step already has a debug scope creates an unlocated call. LLVM rejects `inlinable function call in a function with debug info must have a !dbg location` in `results/proto-glob-region-20261014-preflight-02/`, before variant-2 code generation or any guest. Give the new call its actual caller location. The corrected `results/proto-glob-region-20261014-01/` independently checks the step, reader and class helper, then matches 4,788 separate-native/BPF comparisons and all 82,756 record snapshots in corresponding pairs. The failed IR construction earns no verifier verdict; the corrected outline increases proof work 737→781, so metadata repair supplies no optimization gain.
 
 On 2026-10-05, `cputime_adjust` failed libbpf relocation with **-4005**, `no .text section found yet sub-program call exists`. `.text` existed, but the MC division helper lacked an ELF FUNC at its target. [02a0bf60](https://github.com/eunomia-bpf/ebpfos/commit/02a0bf60) retained helpers with internal/static linkage and named BTF parameters describing their actual lowered ABI. Unsupported helper signatures still required producer metadata. Raw: `results/lk-private-subprograms-20261005/`. [LK report](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
@@ -81,7 +81,7 @@ helper's actual boundary; the Linux step, reader and copy remain independently
 checked globals. All three raw attempts and function/code CSVs are cited in
 the prototype analysis.
 
-The [separate caller/callee prototype](../../experiments/proto/continuation-caller-callee/README.md),
+The [separate caller/callee prototype](../experiments/proto/continuation-caller-callee/README.md),
 October 12, clones source helpers with inherited ELF `GLOBAL HIDDEN` but global
 BTF. The caller-context run admits and passes all 4,413 source comparisons;
 its logs contain no named independent child checks. The report assertion
@@ -109,7 +109,7 @@ The complete retry also passes that holder's packaging and emits its BPF
 object. Other holders and full runtime publication remain pending. No debug
 stripping, member exclusion or runtime check is needed.
 
-The [trace-event iterator prototype](../../experiments/proto/archive/loops/trace-event-next-verified-steps/analysis.md)
+The [trace-event iterator prototype](../experiments/proto/archive/loops/trace-event-next-verified-steps/analysis.md)
 repeats the diagnostic-helper metadata omission on October 13. Its inherited
 read-only prototype cleanup preserves `probe_read` and the trace helper but
 clears the newly retained `probe_write` function record. Native KVM passes;
@@ -210,7 +210,7 @@ interfaces, and read actual ELF/BTF/log names when attributing checks.
 
 ## A global shared its BPF section name, 2026-10-12
 
-Attempt 04 of the [caller-local output prototype](../../experiments/proto/archive/loops/continuation-caller-local-output/analysis.md)
+Attempt 04 of the [caller-local output prototype](../experiments/proto/archive/loops/continuation-caller-local-output/analysis.md)
 passes LLVM verification but BPF assembly rejects `char license[]` in section
 `license`: “symbol 'license' is already defined” and “license changed binding
 to STB_GLOBAL”. No guest runs. Naming the actual global `parser_license` while
@@ -262,7 +262,7 @@ private timer state, with 144 requests/eight switches and zero failures each.
 
 ## A private hold callback lost its return bound, October 14
 
-The [real BusyBox entry switch/CSVs](../../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+The [real BusyBox entry switch/CSVs](../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
 repeats the context problem for compiler-generated private loop helpers.
 Two KVM loads refuse after71 processed instructions because the outer bpf_loop
 callback calls an independently checked global whose result is not bounded
@@ -281,7 +281,7 @@ The [RT original-member step/CSVs](../../experiments/rt-component-runtime/native
 
 ## Call-cost private helpers, 2026-10-15
 
-The [21-body call-cost study](../../experiments/proto/archive/performance/admitted-call-cost/README.md)
+The [21-body call-cost study](../experiments/proto/archive/performance/admitted-call-cost/README.md)
 repeats the linkage mismatch: private LLVM helpers without local debug scope
 receive independent global checking with a nullable frame. Attempt 07 admits 15
 forms and rejects 37 at frame access, including the budget error path. Emit

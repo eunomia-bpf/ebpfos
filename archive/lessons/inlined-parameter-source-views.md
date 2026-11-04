@@ -8,7 +8,7 @@ On 2026-10-06, e0b6ed10 inspected mnt_put_write_access: its own parameter had no
 
 ## Root cause
 
-The [October 24 ABI repair/CSV](../../experiments/p-asm-files/inlined-object-entry-20261024/analysis.md)
+The [October 24 ABI repair/CSV](../experiments/p-asm-files/inlined-object-entry-20261024/analysis.md)
 finds the same lost source view in zstd_reset_dstream: its declaration is
 opaque, while an inlined ZSTD_DCtx_reset parameter retains the full definition.
 The compiler now accepts that field layout only with the original inline
@@ -31,6 +31,6 @@ Only an explicitly inlined parameter from another source subprogram qualified; u
 
 Compare an entry parameter and an inlined callee parameter with the same argument number. Inspect debug expression and owner together; test missing inlined locations, wrong embedding and conflicting layouts. [Whole inlined-container report](https://github.com/eunomia-bpf/ebpfos/blob/2eb32452/experiments/v-verifier/BTF-INLINED-CONTAINERS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/e0b6ed10).
 
-The [opaque word-transport entry repair/CSV](../../experiments/p-asm-files/word-transport-entry-20261024/analysis.md) separates copying an address from interpreting its object. A full-width ptrtoint spill embeds no more pointee offsets than a pointer-valued spill; the complete use walk must still reject narrowing, arithmetic, dereferences and unknown direct calls. Only after that audit may the actual native prototype complete the physical forward description, with original source ABI and all argument roles retained. Both real roots keep identical instructions; ordinary verification of the original pointer spills and callees remains required.
+The [opaque word-transport entry repair/CSV](../experiments/p-asm-files/word-transport-entry-20261024/analysis.md) separates copying an address from interpreting its object. A full-width ptrtoint spill embeds no more pointee offsets than a pointer-valued spill; the complete use walk must still reject narrowing, arithmetic, dereferences and unknown direct calls. Only after that audit may the actual native prototype complete the physical forward description, with original source ABI and all argument roles retained. Both real roots keep identical instructions; ordinary verification of the original pointer spills and callees remains required.
 
-The [packet-prefix entry repair/CSV](../../experiments/p-asm-files/packet-prefix-entry-20261024/analysis.md) applies that same nominal copy audit to retained registers beside private packet arguments. Recheck after inlining and stack cleanup: an initially spilled pointer can then expose a dereference, which must refuse the entire draft. The compiler pass must also complete the physical native description just as the CLI does; three real units produce identical objects through both paths, while original source signatures and argument tags remain retained.
+The [packet-prefix entry repair/CSV](../experiments/p-asm-files/packet-prefix-entry-20261024/analysis.md) applies that same nominal copy audit to retained registers beside private packet arguments. Recheck after inlining and stack cleanup: an initially spilled pointer can then expose a dereference, which must refuse the entire draft. The compiler pass must also complete the physical native description just as the CLI does; three real units produce identical objects through both paths, while original source signatures and argument tags remain retained.

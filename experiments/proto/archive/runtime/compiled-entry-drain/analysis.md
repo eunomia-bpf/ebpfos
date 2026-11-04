@@ -3,7 +3,7 @@
 The [previous publication test](../two-helper-publication/README.md) withheld
 entries in the controller. This prototype places the entry decision, closed
 bit, active count and release in admitted C++ BPF code, and executes actual
-late entries on another CPU. The earlier [native gate](../quiescent-entry-gate/README.md)
+late entries on another CPU. The earlier [native gate](../../../../../archive/experiments/proto/archive/runtime/quiescent-entry-gate/README.md)
 used condition variables; it did not execute this stock-JIT gate or replace
 compiled helper bindings.
 

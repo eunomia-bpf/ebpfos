@@ -8,7 +8,7 @@ On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) 
 
 ## Root cause
 
-The [October20 scalar overhead cohort](../../experiments/eval/hook-free-scalars-20261020/analysis.md)
+The [October20 scalar overhead cohort](../experiments/eval/hook-free-scalars-20261020/analysis.md)
 recurs in generated wrappers linked directly into selected kernel IR. Its
 first native KVM boot faults at the timer's aligned `movaps`, before pricing.
 The test-driver generator sets the separate userspace module boundary to16

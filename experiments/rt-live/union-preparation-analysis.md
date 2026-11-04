@@ -19,8 +19,8 @@ units rebind, with1355 source authority rows. Source compilers differ (scheduler
 4f73cbf6b1135acb4080d48af429e85016839114; BusyBox6aeb17076128798f294601d03cee9b82c70c4ea1),
 so this is a composed cohort, not an isolated compiler delta. The native image
 and original source caller code are unchanged from the135-entry baseline.
-[Requests](union-preparation-data/requests.csv), [duplicates](union-preparation-data/duplicate-roots.csv),
-[counts](union-preparation-data/counts.csv), [execution-image identity](union-preparation-data/identity.csv).
+[Requests](../../archive/experiments/rt-live/union-preparation-data/requests.csv), [duplicates](../../archive/experiments/rt-live/union-preparation-data/duplicate-roots.csv),
+[counts](../../archive/experiments/rt-live/union-preparation-data/counts.csv), [execution-image identity](../../archive/experiments/rt-live/union-preparation-data/identity.csv).
 
 The first static pipeline emitted190 originals/180 candidate entries. Its
 entry-site filter also propagated missing trace sites through compiled call
@@ -30,7 +30,7 @@ entry has no trace site. The generic pipeline now keeps those bodies and lets
 the final plan report their unbound entries; register-ABI, physical-call and
 missing-body checks remain. It emits238 originals and199 candidate entries,
 including all135 previous bindings. This recovers a preparation regression;
-it is not new execution. [Every site-closure control](union-preparation-data/site-closure-controls.csv).
+it is not new execution. [Every site-closure control](../../archive/experiments/rt-live/union-preparation-data/site-closure-controls.csv).
 
 KVM then rejects all four source loads before checking a body: BTF34007 names
 the existing per-CPU store8 primitive, but its registration filter excludes
@@ -58,13 +58,13 @@ failure is a compiled formal/caller contract, not a private global map.
 contract when composing scalar-only writer formals. Do not relax the stock
 typed-write check or substitute anonymous memory. Both loads bind1337 actual
 writer records before checking; no source body runs and no journal publishes.
-[Every failed load](union-preparation-data/load-refusals.csv).
+[Every failed load](../../archive/experiments/rt-live/union-preparation-data/load-refusals.csv).
 
 The revised audit replays both refusal classes against the real linked
 libraries: ordinary and unrelated-ID controls remain accepted, actual refusals
 report exactly one direct failing body each, and IR/call graphs stay unchanged.
 All nine earlier physical-ABI and dispatch controls also pass:15 host controls
-total. [Controls](union-preparation-data/controls.csv). These are diagnostics,
+total. [Controls](../../archive/experiments/rt-live/union-preparation-data/controls.csv). These are diagnostics,
 not additional admission, execution or function differentials. The following
 runtime step must measure the largest remaining set under BusyBox and keep
 these prior failures and any binding losses visible.
@@ -83,9 +83,9 @@ rebuilds, capacity-derived generic tooling and cold group preparation from
 actual refusal logs. Syntax checks pass; their first automatic attempt was
 interrupted during component preparation, before any KVM phase or ready
 receipt. They are checkpointed work, not a verified automatic activation.
-[Checkpoint rows](union-preparation-data/checkpoint.csv). The operator redirected
+[Checkpoint rows](../../archive/experiments/rt-live/union-preparation-data/checkpoint.csv). The operator redirected
 RT to machine-code inspection and fixes, with no new timing studies.
 
 Cleanup: removed six superseded, cited/pushed build directories after52b8e5c52
 (2397511680 allocated bytes); active inputs and all raw evidence remain.
-[Exact paths](union-preparation-data/cleanup.csv).
+[Exact paths](../../archive/experiments/rt-live/union-preparation-data/cleanup.csv).

@@ -16,7 +16,7 @@ def signature(snapshot):
 
 @lru_cache(maxsize=32)
 def published_snapshot(root, revision):
-    directory = 'experiments/wk-whole-kernel/linked-coverage/'
+    directory = 'archive/experiments/wk-whole-kernel/linked-coverage/'
     def read(name):
         data = subprocess.check_output(['git', 'show', revision+':'+directory+name], cwd=root)
         return list(csv.DictReader(io.StringIO(data.decode())))

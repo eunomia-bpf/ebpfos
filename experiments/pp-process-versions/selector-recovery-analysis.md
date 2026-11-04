@@ -75,12 +75,12 @@ show an individual execution hit or state differential for every linked source
 function. Lifetime regression checks retain program-ID disappearance after the
 last child VMA release, without claiming physical JIT memory reclamation.
 
-[Outcomes](selector-recovery-data/outcomes.csv),
-[failure ledger](selector-recovery-data/faults.csv),
-[methods](selector-recovery-data/methods.csv) and
-[objects](selector-recovery-data/objects.csv) keep the new cases separate from
-[before](selector-recovery-data/before-regression/outcomes.csv) and
-[after](selector-recovery-data/after-regression/outcomes.csv) retained regressions.
+[Outcomes](../../archive/experiments/pp-process-versions/selector-recovery-data/outcomes.csv),
+[failure ledger](../../archive/experiments/pp-process-versions/selector-recovery-data/faults.csv),
+[methods](../../archive/experiments/pp-process-versions/selector-recovery-data/methods.csv) and
+[objects](../../archive/experiments/pp-process-versions/selector-recovery-data/objects.csv) keep the new cases separate from
+[before](../../archive/experiments/pp-process-versions/selector-recovery-data/before-regression/outcomes.csv) and
+[after](../../archive/experiments/pp-process-versions/selector-recovery-data/after-regression/outcomes.csv) retained regressions.
 The guest asserts `EOWNERDEAD`; the extracted failure rows label that checked
 assertion rather than inventing a separately logged numeric errno.
 
@@ -100,16 +100,16 @@ not a JIT binary comparison or speedup claim. All five known C/C++ header client
 pass their actual host syntax builds. An initial C diagnostic accidentally used
 kernel UAPI include flags and failed on `__user`; it is retained and corrected
 by using the C clients' system-header flags, with no source annotation change.
-[Policy bytes](selector-recovery-data/policy-code.csv),
-[compatibility](selector-recovery-data/client-compatibility.csv),
-[diagnostic](selector-recovery-data/diagnostics.csv),
-[images](selector-recovery-data/images.csv) and
-[input hashes](selector-recovery-data/inputs.csv).
+[Policy bytes](../../archive/experiments/pp-process-versions/selector-recovery-data/policy-code.csv),
+[compatibility](../../archive/experiments/pp-process-versions/selector-recovery-data/client-compatibility.csv),
+[diagnostic](../../archive/experiments/pp-process-versions/selector-recovery-data/diagnostics.csv),
+[images](../../archive/experiments/pp-process-versions/selector-recovery-data/images.csv) and
+[input hashes](../../archive/experiments/pp-process-versions/selector-recovery-data/inputs.csv).
 
 The x86_64 owner grows48→64 bytes; the selected field stays at offset40.
 **Users must rebuild the source owner; migration of an already allocated old
 owner was not implemented or tested.** Kernel task/runqueue/VMA and the112-byte
-policy layouts stay unchanged. [Measured owner layout](selector-recovery-data/owner-layout.csv).
+policy layouts stay unchanged. [Measured owner layout](../../archive/experiments/pp-process-versions/selector-recovery-data/owner-layout.csv).
 All writers and constructors must use the same owner. Do not manipulate its
 selected/backup slots or fork/exec while recovery is pending. Recovery restores
 only selector and flags; the caller repairs the resource limit, and external
@@ -140,4 +140,4 @@ output; committed extracts retain the observations. All1076 latest358 artifact/i
 references, its manifest, the PP replay bundle and source-input archive stayed
 hash-identical. The source archive passes CRC and the replay bundle passes gzip
 integrity checks; both remain. Two reusable RT build roots remain.
-[Removal inventory](selector-recovery-data/retirement.csv).
+[Removal inventory](../../archive/experiments/pp-process-versions/selector-recovery-data/retirement.csv).

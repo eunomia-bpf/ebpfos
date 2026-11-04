@@ -15,8 +15,8 @@ subsequent opens return EBUSY instead of their specific preparation errors.
 This is host evidence of the setup bug,not a pre-fix kernel execution result.
 The corrected public API returns the actual EINVAL,ENOENT and EPROTOTYPE errors,
 leaves the caller's zero record reusable and preserves real fd counts/flags.
-[Before](owner-open-20261019-01-data/open-before-host.csv),
-[KVM checks](owner-open-20261019-01-data/open-retry.csv).
+[Before](../../archive/experiments/rt-live/owner-open-20261019-01-data/open-before-host.csv),
+[KVM checks](../../archive/experiments/rt-live/owner-open-20261019-01-data/open-retry.csv).
 
 One separate native/compiled KVM pair runs the same four failed-open cases
 before **each of two process-group owners** starts its application: malformed
@@ -28,7 +28,7 @@ Both mixed assignments execute,and all five application windows overlap.
 The shared `tools/rt.py run` interface freshly checks both candidates on the
 current image and drains exec descendants before rolling back both producer
 journals to native. No extra loader or function-specific route is introduced.
-[Commands and rollbacks](owner-open-20261019-01-data/live/named-commands.csv).
+[Commands and rollbacks](../../archive/experiments/rt-live/owner-open-20261019-01-data/live/named-commands.csv).
 
 The pair checks **20 CLI batches,1,080 SQL queries,64 mapping/error/alias
 compatibility checks and4 exact stdout/database-hash comparisons**. Both groups
@@ -38,9 +38,9 @@ outside the workload root are excluded. Both actual resident versions execute
 in descendants of both owners. Existing mappings/connections remain usable and
 the database hash is unchanged. These are bounded observations,not proofs of
 arbitrary interleaving,asynchronous callback quiescence or layout migration.
-[Application results](owner-open-20261019-01-data/applications.csv),
-[attribution](owner-open-20261019-01-data/entry-attribution.csv),
-[counts](owner-open-20261019-01-data/acceptance.csv).
+[Application results](../../archive/experiments/rt-live/owner-open-20261019-01-data/applications.csv),
+[attribution](../../archive/experiments/rt-live/owner-open-20261019-01-data/entry-attribution.csv),
+[counts](../../archive/experiments/rt-live/owner-open-20261019-01-data/acceptance.csv).
 
 This is a functional observation with an attached observer,not another timing
 study. The existing extractor's `measured_CLI_batches` field counts20 checked
@@ -85,14 +85,14 @@ CSV tables with:
 ```sh
 python3 experiments/rt-live/sqlite-named/cli_analyze.py \
   --raw results/rt-owner-open-20261019-01 \
-  --out experiments/rt-live/owner-open-20261019-01-data --observed-only
+  --out archive/experiments/rt-live/owner-open-20261019-01-data --observed-only
 ```
 
 Landed repair and KVM evidence: `6cbcd4d8a`. After it reached origin/main,
 retired131 own regular files,89,104,007 logical bytes,no symlinks. This removes
 the completed nested build and expanded run receipts;it is not a net disk-space
 claim. Both remaining RT roots are below3GB. Borrowed SDK/libbpf/compiler inputs
-are untouched. [Retirement](owner-open-20261019-01-data/retirement.csv).
+are untouched. [Retirement](../../archive/experiments/rt-live/owner-open-20261019-01-data/retirement.csv).
 
 `inputs.zip` retains this step's exact configured image,candidates,managers,
 client,database and plan;`outputs.zip` retains the raw receipts,source snapshots

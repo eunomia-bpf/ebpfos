@@ -22,8 +22,8 @@ readers; it also checks the retained source failures and active-upgrade refusal.
 |2|39.742ms|42.008ms, original|5.396%|0.9269–0.9627|27/32|
 
 All six mixed/native, original, eager paired intervals are below parity. All five
-assignments, including reverse placement, remain in [the comparisons](memory-source-20261019-01-data/comparisons.csv)
-and [every paired window](memory-source-20261019-01-data/pairs.csv).
+assignments, including reverse placement, remain in [the comparisons](../../archive/experiments/rt-live/memory-source-20261019-01-data/comparisons.csv)
+and [every paired window](../../archive/experiments/rt-live/memory-source-20261019-01-data/pairs.csv).
 Tail losses remain: worst mixed/original 3.202x/9.444x; worst mixed/native 2.388x/9.638x.
 The second repetition even loses one mixed/eager block (2.081x). No trimming,
 rerun or no-loss claim. The results concern this declared policy catalogue and
@@ -39,7 +39,7 @@ Each price includes process creation, loader/CLI work, queries, validation, wait
 and result export; it excludes cold compilation/loading/selection and hashing.
 Observed calls are counted in a separate unpriced run. Native Linux runs in
 separate guests. This adds application-usefulness evidence, not a per-call timing
-study. [Prices and tails](memory-source-20261019-01-data/application-distributions.csv).
+study. [Prices and tails](../../archive/experiments/rt-live/memory-source-20261019-01-data/application-distributions.csv).
 
 The six workload boots pass 1,300 CLI batches, 70,200 query results, 192 existing
 compatibility checks, 108 unmap checks and 12 exact stdout/hash comparisons.
@@ -49,9 +49,9 @@ survive switching; zero-length and unaligned unmaps return native errors, and
 middle-page unmaps preserve both neighboring aliases. The observed pair has
 **1,204 actual compiled entries: 746 mmap/458 munmap**, including 1,136 calls in
 actual CLI descendants. Each export is witnessed in both groups and versions.
-[Counts](memory-source-20261019-01-data/acceptance.csv),
-[entry attribution](memory-source-20261019-01-data/entry-attribution.csv),
-[unmap state](memory-source-20261019-01-data/unmap-state.csv).
+[Counts](../../archive/experiments/rt-live/memory-source-20261019-01-data/acceptance.csv),
+[entry attribution](../../archive/experiments/rt-live/memory-source-20261019-01-data/entry-attribution.csv),
+[unmap state](../../archive/experiments/rt-live/memory-source-20261019-01-data/unmap-state.csv).
 
 Before that observed workload, the interface tries to expand the already-active
 two-export view with original `__vm_munmap` and `ksys_mmap_pgoff`. The complete
@@ -62,8 +62,8 @@ versions, history depth 2, known selection and clear recovery state remain exact
 equal. The subsequent workload executes those previous views; two ordinary
 rollbacks finish with no active bindings and history 0. This checks atomic refusal
 while a useful component is resident, not just refusal from native/empty state.
-[Per-member refusals](memory-source-20261019-01-data/upgrade-refusals.csv),
-[state before and after](memory-source-20261019-01-data/upgrade-state.csv).
+[Per-member refusals](../../archive/experiments/rt-live/memory-source-20261019-01-data/upgrade-refusals.csv),
+[state before and after](../../archive/experiments/rt-live/memory-source-20261019-01-data/upgrade-state.csv).
 
 ## The source failure was a real layout mismatch
 
@@ -83,10 +83,10 @@ The existing checked current-task read producer binds; the initializer/storage
 obligation remains refused and grants no writable storage. Nine existing
 positive/negative producer controls pass. No prefix-layout exemption, forged
 pointer trust, initializer waiver or new producer is introduced.
-[Source outcomes](memory-source-20261019-01-data/source-outcomes.csv),
-[layout diagnostic](memory-source-20261019-01-data/header-bindings.csv),
-[unchanged original C](memory-source-20261019-01-data/source-comparison.csv),
-[controls](memory-source-20261019-01-data/host-controls.csv).
+[Source outcomes](../../archive/experiments/rt-live/memory-source-20261019-01-data/source-outcomes.csv),
+[layout diagnostic](../../archive/experiments/rt-live/memory-source-20261019-01-data/header-bindings.csv),
+[unchanged original C](../../archive/experiments/rt-live/memory-source-20261019-01-data/source-comparison.csv),
+[controls](../../archive/experiments/rt-live/memory-source-20261019-01-data/host-controls.csv).
 
 Admission still gains **0**. Two actual source-load guests stop in libbpf before
 stock verifier instruction analysis: the old-source mmap helper lacks
@@ -101,11 +101,11 @@ seven-import boundary class, then the actual pointer/reference obligations.
 WK's different open-boundary image already reports ownership failures for both
 helpers; clearing imports here is not predicted to establish ownership. The
 per-task substrate's syscall-table-only routing also remains an independent
-later blocker. [Whole import class](memory-source-20261019-01-data/native-imports.csv).
+later blocker. [Whole import class](../../archive/experiments/rt-live/memory-source-20261019-01-data/native-imports.csv).
 
 These two source-load boots plus six workload boots account for all eight.
 The two earlier archived-IR diagnostic compilations stop on the host and start
-no guest. [Boot census](memory-source-20261019-01-data/boots.csv).
+no guest. [Boot census](../../archive/experiments/rt-live/memory-source-20261019-01-data/boots.csv).
 
 ## Scope, identity and replay
 
@@ -114,7 +114,7 @@ SHA256 `3384ad26e22e7534c2a82ebe4d516aabd9c7bf94fc906fe6de7020d593aa9e40`.
 The controller is the retained 54ee5b215 task-reason controller; the two source
 versions are the prior correctly registered memory graphs, and the application
 is the retained catalogue-complete client. Actual file hashes remain in
-[the consumed inputs](memory-source-20261019-01-data/inputs.csv).
+[the consumed inputs](../../archive/experiments/rt-live/memory-source-20261019-01-data/inputs.csv).
 The compiler is LLVM 18.1.3; the inherited 2,048-subprogram limit
 versus upstream 256 remains unchanged. No helper program reaches instruction
 analysis in these source-load failures.
@@ -135,14 +135,14 @@ implementation is native. This is not two independent compiled mutable
 algorithms, joint shared-write inversion, migration, arbitrary-stack quiescence,
 zero-cost task routing or a per-function differential proof. The earlier
 writable/inverse experiment 150431211 remains separate evidence. No new name is
-added to the frozen af1010181 union of 3,686. [Headline](memory-source-20261019-01-data/headline.csv).
+added to the frozen af1010181 union of 3,686. [Headline](../../archive/experiments/rt-live/memory-source-20261019-01-data/headline.csv).
 
 ```sh
 python3 tools/rt.py source --manifest MANIFEST --source-tree IMAGE_SOURCE [recorded options]
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH_BUILD --out RUN --guest-jobs 1
 python3 experiments/rt-live/memory-source/analyze.py \
   --raw results/rt-memory-source-20261019-01 \
-  --out experiments/rt-live/memory-source-20261019-01-data
+  --out archive/experiments/rt-live/memory-source-20261019-01-data
 ```
 
 The complete actual commands are retained as raw JSON. Native config preparation
@@ -157,7 +157,7 @@ bytes. All 31 core CSVs reproduce byte-for-byte from CRC/member-SHA-checked
 outputs.zip before and after deletion, with zero new compiler/KVM calls.
 inputs.zip retains exact scoped code, image, programs, client, database, native
 configuration, header variants, diagnostic tools, borrowed recipe/tools and plans.
-Two RT roots remain, each below 3 GB. [Cleanup](memory-source-20261019-01-data/retirement.csv).
+Two RT roots remain, each below 3 GB. [Cleanup](../../archive/experiments/rt-live/memory-source-20261019-01-data/retirement.csv).
 
 Largest older inactive RT outputs retired first: the pushed memory-helper
 outputs.zip (55,608,678 bytes), after all 38 core CSVs reproduce exactly.
@@ -170,4 +170,4 @@ pushed outputs.zip (2,928,918 bytes), the largest inactive
 RT output archive, after31 core reader CSVs reproduced byte-for-byte. inputs.zip,
 analysis and committed extracts remain;earlier full output-replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](memory-release-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-release-20261019-01-data/retirement.csv).

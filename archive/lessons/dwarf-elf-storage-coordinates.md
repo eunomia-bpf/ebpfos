@@ -32,7 +32,7 @@ that growth. Focused tests retain local-name ambiguity and reproduce an
 incorrect earlier-anchor result; the real KVM transaction exercises the
 original Source socket and scheduler methods with ext4 peers and rollback.
 
-The [variable linkage-name repair](../../experiments/v-linking/l9/variable-linkage/analysis.md)
+The [variable linkage-name repair](../experiments/v-linking/l9/variable-linkage/analysis.md)
 finds another identity loss in that same producer: the encoder used a global
 variable's C spelling while DWARF already supplied its actual linker name. The
 existing linkage patch now retains standard and MIPS variable linkage names,
@@ -44,7 +44,7 @@ symbol remains at the same address. Focused controls preserve allocated bytes,
 and the renamed holder publishes verified eBPF in KVM with rollback. No address-
 based rename, hand-written BTF declaration or owner adoption repairs the input.
 
-The [static flexible-holder continuation](../../experiments/v-linking/l9/static-flexible/analysis.md)
+The [static flexible-holder continuation](../experiments/v-linking/l9/static-flexible/analysis.md)
 finds that exact C-size matching in that local lookup discards a named larger
 initializer before the complete-allocation check runs. The encoder now retains
 only its nominal prefix when the declared linker identity and actual base/section

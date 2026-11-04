@@ -70,7 +70,7 @@ actual call drain; do not let ID probing itself retain a program descriptor.
 
 ## Published native-entry graphs are a different retained owner
 
-On2026-10-18 WK's [dup3 preflight and CSVs](../../experiments/eval/dup3-entry-costs/analysis.md),
+On2026-10-18 WK's [dup3 preflight and CSVs](../experiments/eval/dup3-entry-costs/analysis.md),
 both direct-entry roots verify,count exactly once per actual syscall and restore
 the native entry,then remain visible after descriptor release and5000 bounded
 ID lookups each. The exact execution-image pin's native-entry substrate marks
@@ -85,7 +85,7 @@ task-view pricing can proceed independently. Raw
 release results and failed-retirement diagnostic. Lookup attempt counts do
 not establish wall-clock reclamation bounds or physical code-page release.
 
-The subsequent [separate direct-entry cost protocol and counted readback](../../experiments/eval/dup3-direct-costs/analysis.md)
+The subsequent [separate direct-entry cost protocol and counted readback](../experiments/eval/dup3-direct-costs/analysis.md)
 keeps the failed retirement preflight unchanged while separating its lifecycle
 question from steady-state syscall pricing. Safe retained graph ownership
 does not require withholding all call measurements. The new counted KVM

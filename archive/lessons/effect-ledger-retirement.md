@@ -4,7 +4,7 @@ A component can leave code reachable through timers, work, notifiers, RCU callba
 
 ## What happened
 
-The [October 20 direct-BPF export differential](../../experiments/rt-component-runtime/sha-init/effects-analysis.md)
+The [October 20 direct-BPF export differential](../experiments/rt-component-runtime/sha-init/effects-analysis.md)
 extends registration identity to the real executable-link inverse. Code review
 found that a code handle alone cannot distinguish repeated publications of
 that same resident code. The fixed inverse checks its registration epoch;
@@ -288,7 +288,7 @@ exports here. Design Safety and the frozen obligations remain the rule location.
 
 ## Real link removal needs an inverse before descriptor release, October 14
 
-The [real-entry inverse/CSVs](../../experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
+The [real-entry inverse/CSVs](../experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
 retains a duplicate link descriptor while compiled C removes its actual
 registration. The previous L1 helper refuses-22; the journal correctly remains
 BOUND at epoch9. Generic native non-sleepable tracing detach now stops new

@@ -7,13 +7,13 @@ This run does not activate or execute the component. Whole-set direct binding,
 quiescence, rollback, compiled differentials and per-call TSC costs remain open.
 
 Raw evidence is `results/rt-scheduler-reemit-20261015-04/`.
-[Counts](reemit-data/counts.csv), [all functions](reemit-data/functions.csv),
-[coordinates](reemit-data/coordinates.csv), [host controls](reemit-data/controls.csv),
-[complete write table](reemit-data/write-authority.csv),
-[guest clocks](reemit-data/guests.csv) and
-[preparation repeat](reemit-data/preparation-repeat.csv) are committed.
+[Counts](../../archive/experiments/rt-live/reemit-data/counts.csv), [all functions](../../archive/experiments/rt-live/reemit-data/functions.csv),
+[coordinates](../../archive/experiments/rt-live/reemit-data/coordinates.csv), [host controls](../../archive/experiments/rt-live/reemit-data/controls.csv),
+[complete write table](../../archive/experiments/rt-live/reemit-data/write-authority.csv),
+[guest clocks](../../archive/experiments/rt-live/reemit-data/guests.csv) and
+[preparation repeat](../../archive/experiments/rt-live/reemit-data/preparation-repeat.csv) are committed.
 Regenerate with `reemit_extract.py --raw
-results/rt-scheduler-reemit-20261015-04 --out experiments/rt-live/reemit-data`.
+results/rt-scheduler-reemit-20261015-04 --out archive/experiments/rt-live/reemit-data`.
 
 ## Complete-object KVM result
 

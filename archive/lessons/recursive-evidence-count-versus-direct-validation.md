@@ -22,7 +22,7 @@ The historical shared boot boundary and negative fixtures were repaired. [AGENTS
 
 Move one required file beneath the checked depth, then add extra nested evidence beside a complete matrix. Ensure both discovery and validation report the same boot set.
 
-The [P INTEGER-record receipt discovery/CSV](../../experiments/p-asm-files/integer-record-entry-20261019/pipeline-discovery.csv)
+The [P INTEGER-record receipt discovery/CSV](../experiments/p-asm-files/integer-record-entry-20261019/pipeline-discovery.csv)
 found the converse on 2026-10-19: 20 validated named bindings were stored under
 `after-live/`, outside WK’s literal `*/**/live/functions.csv` discovery glob.
 Moving the same complete receipt family to the framework’s `live/` namespace

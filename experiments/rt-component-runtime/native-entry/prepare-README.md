@@ -8,8 +8,8 @@ The new compiled C program journal immediately releases the loaded prefix,
 keeps its epoch history, retries with fresh maps and rejects stale cleanup
 after descriptor-number reuse. The published primary journal stays unchanged.
 
-[Analysis](prepare-analysis.md), [ownership history](prepare-data/preparation.csv),
-[checks](prepare-data/checks.csv), [verifier results](prepare-data/primary-verifier.csv).
+[Analysis](prepare-analysis.md), [ownership history](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/preparation.csv),
+[checks](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/checks.csv), [verifier results](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/primary-verifier.csv).
 The timer receives no additional replacement credit. Its separate buffer replay
 is compared with native timer inputs collected during BusyBox terminal reads.
 

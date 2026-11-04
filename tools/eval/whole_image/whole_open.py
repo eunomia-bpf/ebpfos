@@ -64,7 +64,7 @@ def publish(runner, args, raw, identity, rows, roots, number, batch):
 def _publish(runner, args, raw, identity, rows, roots, number, batch, phase):
     from report import cause, owner
     root=runner.ROOT
-    out=root/'experiments/wk-whole-kernel/open-image'/raw.name
+    out=root/'archive/experiments/wk-whole-kernel/open-image'/raw.name
     out.mkdir(parents=True,exist_ok=True)
     selected=sorted((r for r in rows.values() if r['function'] in roots),key=lambda r:r['id'])
     counts=dict(total=20965,completed=len(selected),pending=20965-len(selected),

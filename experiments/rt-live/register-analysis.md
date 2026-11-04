@@ -9,13 +9,13 @@ median/tail nanosecond costs remain unmeasured. No timing study is run.
 
 Raw: `results/rt-register-20261016-01/`. Extract with
 `register_review.py --run RAW --out EXTRACTS`.
-[Module counts](register-data/modules.csv), [all140 linked functions/cost cells](register-data/functions.csv),
-[47 candidate outcomes](register-data/candidates.csv), [register classes](register-data/register-counts.csv),
-[canonical BusyBox members](register-data/busybox-members.csv), [guest outcomes](register-data/arms.csv),
-[publication progress](register-data/progress.csv), [entry bytes](register-data/entry-bytes.csv),
-[journals](register-data/journals.csv), [BusyBox blocks](register-data/workload.csv),
-[JIT root extents](register-data/jit-roots.csv), [compiler controls](register-data/host-controls.csv)
-and [shared parser controls](register-data/shared-parser-controls.csv) retain the evidence.
+[Module counts](../../archive/experiments/rt-live/register-data/modules.csv), [all140 linked functions/cost cells](../../archive/experiments/rt-live/register-data/functions.csv),
+[47 candidate outcomes](../../archive/experiments/rt-live/register-data/candidates.csv), [register classes](../../archive/experiments/rt-live/register-data/register-counts.csv),
+[canonical BusyBox members](../../archive/experiments/rt-live/register-data/busybox-members.csv), [guest outcomes](../../archive/experiments/rt-live/register-data/arms.csv),
+[publication progress](../../archive/experiments/rt-live/register-data/progress.csv), [entry bytes](../../archive/experiments/rt-live/register-data/entry-bytes.csv),
+[journals](../../archive/experiments/rt-live/register-data/journals.csv), [BusyBox blocks](../../archive/experiments/rt-live/register-data/workload.csv),
+[JIT root extents](../../archive/experiments/rt-live/register-data/jit-roots.csv), [compiler controls](../../archive/experiments/rt-live/register-data/host-controls.csv)
+and [shared parser controls](../../archive/experiments/rt-live/register-data/shared-parser-controls.csv) retain the evidence.
 
 This consumes the47 `needs_register_abi_lowering` rows from the
 [preceding retained-source delta](refresh-analysis.md), using their exact WK
@@ -97,9 +97,9 @@ Thus the headline is140 linked entries, not140 functions observed running
 under BusyBox. All140 lie in kernel/sched (98 logic/42 probe stubs); the canonical
 BusyBox intersection is8/1,012 and gets no new execution credit this round.
 
-The actual machine-code audit is [every root/helper instruction](register-data/jit-instructions.csv),
-[native instructions](register-data/native-instructions.csv), [two actual calls](register-data/code-calls.csv)
-and [native caller readback](register-data/native-callers.csv). The native export
+The actual machine-code audit is [every root/helper instruction](../../archive/experiments/rt-live/register-data/jit-instructions.csv),
+[native instructions](../../archive/experiments/rt-live/register-data/native-instructions.csv), [two actual calls](../../archive/experiments/rt-live/register-data/code-calls.csv)
+and [native caller readback](../../archive/experiments/rt-live/register-data/native-callers.csv). The native export
 is34 bytes/10 static instructions including landing/padding. The JIT root is
 106 bytes/37 instructions and calls the same69-byte/22-instruction read helper
 twice. These are static lists, not dynamic instruction counts or timings.
@@ -128,9 +128,9 @@ new code cache, source-specific fast path, unsafe pointer cast, or weakened
 verifier check. No zero-overhead/few-nanosecond whole-body claim is made.
 
 The final default installation reproduces all nine KVM-input ELFs and field
-tables byte for byte ([production controls](register-data/product-controls.csv));
-[explicit CLI](register-data/final-object-controls.csv) and
-[installed suite](register-data/installed-object-controls.csv) controls also match.
+tables byte for byte ([production controls](../../archive/experiments/rt-live/register-data/product-controls.csv));
+[explicit CLI](../../archive/experiments/rt-live/register-data/final-object-controls.csv) and
+[installed suite](../../archive/experiments/rt-live/register-data/installed-object-controls.csv) controls also match.
 Nine host compiler controls compare4,386 complete return/two-word-state cases
 against independently compiled original C, retain write-owner metadata and
 refuse malformed layouts/descriptors/used scalar address bits. The shared parser
@@ -156,7 +156,7 @@ no new KOperation or whole-image eBPF batch is involved.
 
 After cb30f8c82 pushed this analysis and extracts, retire850,354,626 logical
 bytes of completed candidate/guest builds, duplicate source/control trees and
-the preceding cited refresh raw root ([retirement](register-data/retirement.csv)).
+the preceding cited refresh raw root ([retirement](../../archive/experiments/rt-live/register-data/retirement.csv)).
 Keep the current nine emitted object/IR/field inputs,140-entry JIT/refusal/code
 evidence, compiler suite, native images and shared SDK/provider inputs. Two
 owned RT build roots remain. Restore the existing build script's executable

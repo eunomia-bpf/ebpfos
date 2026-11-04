@@ -2,7 +2,7 @@
 
 The last instruction printed before verifier rejection need not be the program's last instruction. Treating a store-ending log as a missing-exit error sends compiler work toward control flow when the observed failure concerns memory access.
 
-The [October 20 witnessed scaling analysis/CSV](../../experiments/eval/witnessed-scale-20261020/analysis.md) retains a statistics-only recurrence: two scheduler-query logs print an optional static-argument type-tag note before their actual jump-sequence complexity rejection, with no instruction trace. Skip that exact note only when a later explicit diagnostic exists; keep it when alone and leave the instruction unknown. Host-only reader replay corrects attribution without changing objects, limits, verdicts or prices.
+The [October 20 witnessed scaling analysis/CSV](../experiments/eval/witnessed-scale-20261020/analysis.md) retains a statistics-only recurrence: two scheduler-query logs print an optional static-argument type-tag note before their actual jump-sequence complexity rejection, with no instruction trace. Skip that exact note only when a later explicit diagnostic exists; keep it when alone and leave the instruction unknown. Host-only reader replay corrects attribution without changing objects, limits, verdicts or prices.
 
 ## What happened
 

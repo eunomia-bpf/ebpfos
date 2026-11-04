@@ -53,9 +53,9 @@ These are callback-plus-loop window averages from one measured code copy per
 version, not individual-call tails, a causal speedup or zero-cycle overhead.
 The original 71-byte caller prefix remains byte-identical to the previous
 image: rebinding adds no per-call version-selection instructions; ordinary
-stock JIT prologues remain. [Costs](rebind-data/costs.csv),
-[phase distributions](rebind-data/phase-costs.csv),
-[caller comparison](rebind-data/call-path.csv).
+stock JIT prologues remain. [Costs](../../archive/experiments/pp-process-versions/rebind-data/costs.csv),
+[phase distributions](../../archive/experiments/pp-process-versions/rebind-data/phase-costs.csv),
+[caller comparison](../../archive/experiments/pp-process-versions/rebind-data/call-path.csv).
 
 The update unit is one mm, so tasks sharing an mm update together. FD selection
 is a separate caller action; this is not an atomic FD-selection/mapping or
@@ -76,14 +76,14 @@ pristine upstream-budget admission. Exact image, objects, tool snapshot,
 verifier/JIT output, compiler versions, commands and guest logs are compressed
 in those roots; the unchanged matching SDK remains in
 `results/pp-rt-image-20261016-04/native-sdk.tar.gz`.
-[Outcomes](rebind-data/outcomes.csv), [phases](rebind-data/phases.csv),
-[refusals](rebind-data/refusals.csv), [lifetime](rebind-data/lifetime.csv),
-[RT journal](rebind-data/rt-integration.csv), [requests](rebind-data/requests.csv)
-and [attempts](rebind-data/attempts.csv) reproduce through `rebind_report.py`.
+[Outcomes](../../archive/experiments/pp-process-versions/rebind-data/outcomes.csv), [phases](../../archive/experiments/pp-process-versions/rebind-data/phases.csv),
+[refusals](../../archive/experiments/pp-process-versions/rebind-data/refusals.csv), [lifetime](../../archive/experiments/pp-process-versions/rebind-data/lifetime.csv),
+[RT journal](../../archive/experiments/pp-process-versions/rebind-data/rt-integration.csv), [requests](../../archive/experiments/pp-process-versions/rebind-data/requests.csv)
+and [attempts](../../archive/experiments/pp-process-versions/rebind-data/attempts.csv) reproduce through `rebind_report.py`.
 
 After evidence commit `52a1de4ad` reached origin/main, the owned build tree was
 removed with no live cwd/file/mapping references. The
-[retirement extract](rebind-data/build-retirement.csv) records 475,545,600
+[retirement extract](../../archive/experiments/pp-process-versions/rebind-data/build-retirement.csv) records 475,545,600
 allocated bytes of removed outputs. Exact image/raw evidence and borrowed
 inputs remain; no `.build/pp-*` tree remains. Raw retirement record:
 `results/pp-rebind-20261016-01/build-retirement.json.gz`.

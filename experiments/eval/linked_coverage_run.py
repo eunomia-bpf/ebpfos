@@ -18,7 +18,7 @@ import tarfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'experiments/rt-live'))
+sys.path.insert(0, str(ROOT / 'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 
@@ -86,12 +86,12 @@ def main():
                 (inputs / Path(m.name).name).write_bytes(t.extractfile(m).read())
     own = ['controller.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/hits.bpf.c',
            'overhead/reservoir.bpf.c']
-    own += [str(p.relative_to(ROOT / 'experiments/eval'))
-            for p in sorted((ROOT / 'experiments/eval').rglob('*.h'))]
+    own += [str(p.relative_to(ROOT / 'archive/experiments/eval'))
+            for p in sorted((ROOT / 'archive/experiments/eval').rglob('*.h'))]
     for name in own:
-        path = source / 'experiments/eval' / name
+        path = source / 'archive/experiments/eval' / name
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes((ROOT / 'experiments/eval' / name).read_bytes())
+        path.write_bytes((ROOT / 'archive/experiments/eval' / name).read_bytes())
     (source / 'experiments/rt-live/function_entries_observe.h').write_bytes(
         (ROOT / 'experiments/rt-live/function_entries_observe.h').read_bytes())
     (inputs / 'functions.json').write_text(json.dumps(functions, indent=2))

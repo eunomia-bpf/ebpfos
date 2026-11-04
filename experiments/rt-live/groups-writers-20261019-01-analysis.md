@@ -9,8 +9,8 @@ entry calling the comparator. **New linked names0; new witnessed names1**:
 the frozen canonical ledger already links gid_cmp but has no observed entry
 witness for it. This does not replace the credential constructor or close
 mutable-writer PoC6.
-[Real entry/calls](groups-writers-20261019-01-data/live/functions.csv),
-[frozen ledger membership](groups-writers-20261019-01-data/headline.csv).
+[Real entry/calls](../../archive/experiments/rt-live/groups-writers-20261019-01-data/live/functions.csv),
+[frozen ledger membership](../../archive/experiments/rt-live/groups-writers-20261019-01-data/headline.csv).
 
 The source command resumes its prepared seven-name cut with `--from-phase run`,
 which delegates to the same `tools/rt.py batch --interface named` service.
@@ -19,8 +19,8 @@ names keep their recorded source, assembly, binding and verifier refusals;
 only the comparator publishes. The global journal runs **1→0→1→0** with five
 matching entry-word observations and two decoded direct targets. Its original
 entry prefix restores. This is global selection, not a per-process helper route.
-[Commands and refusals](groups-writers-20261019-01-data/live/named-outcomes.csv),
-[byte readback](groups-writers-20261019-01-data/live/entry-bytes.csv).
+[Commands and refusals](../../archive/experiments/rt-live/groups-writers-20261019-01-data/live/named-outcomes.csv),
+[byte readback](../../archive/experiments/rt-live/groups-writers-20261019-01-data/live/entry-bytes.csv).
 
 The separate native boot runs one workload window; the compiled boot runs five
 windows, two with the comparator selected. All six outputs match exactly. Each
@@ -32,7 +32,7 @@ checks the full257-ID vector plus primary GID0. Across the six windows that is
 These are bounded whole-workload/state observations, not a separate exhaustive
 function differential. Fork/COW references retain the old graph; no kernel
 object-address identity observation is claimed in this follow-up.
-[All windows](groups-writers-20261019-01-data/workload-checks.csv).
+[All windows](../../archive/experiments/rt-live/groups-writers-20261019-01-data/workload-checks.csv).
 
 The compiled comparator reads its two original arguments and returns ordering;
 it does not write the mutable credential graph. Native Linux still allocates,
@@ -57,7 +57,7 @@ restoring archived inputs, then extract:
 ```sh
 python3 experiments/rt-live/groups-writers/analyze.py \
   --raw results/rt-groups-writers-20261019-01 \
-  --out experiments/rt-live/groups-writers-20261019-01-data
+  --out archive/experiments/rt-live/groups-writers-20261019-01-data
 ```
 
 This step runs two additional KVM boots. The seven predecessor source-check
@@ -69,11 +69,11 @@ step’s expanded build/raw files while retaining CRC/SHA-checked inputs.zip and
 outputs.zip. Restore them from the repository root for replay; borrowed frozen
 SDK/image inputs remain unchanged. All12 callback extract tables replay
 byte-for-byte after expanded-original retirement, without compiler/KVM calls.
-[Combined retirement/readback](cooperative-recovery-20261019-01-data/retirement.csv).
+[Combined retirement/readback](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/retirement.csv).
 
 On subsequent copied-transfer lease repair `80ba5c027`, this run's pushed
 outputs.zip (2,136,733 bytes), the largest inactive RT
 output archive, was retired after 12 core CSVs reproduced byte-for-byte. The
 analysis,extract and inputs.zip remain; earlier full-output replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](transfer-alias-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/retirement.csv).

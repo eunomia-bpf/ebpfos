@@ -48,11 +48,11 @@ The failure reply contains `errno:-74`, `reason:stdout_differential`,
 nested rollback receipt: errno0, three version1 bindings, history depth1.
 The failed PID's calls retain its version2 birth binding; the next group0
 worker executes version1 while its peer uses version2. Both session journals
-end native with history depth0. [Every command and actual reply](file-oracle-20261019-01-data/application/commands.csv),
-[oracle and output bytes, including the negative reference](file-oracle-20261019-01-data/oracles.csv),
-[rollback receipt](file-oracle-20261019-01-data/application/rollbacks.csv),
-[matched execution readback](file-oracle-20261019-01-data/matched-live/readback.csv),
-[mismatch execution readback](file-oracle-20261019-01-data/mismatch-live/readback.csv).
+end native with history depth0. [Every command and actual reply](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/commands.csv),
+[oracle and output bytes, including the negative reference](../../archive/experiments/rt-live/file-oracle-20261019-01-data/oracles.csv),
+[rollback receipt](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/rollbacks.csv),
+[matched execution readback](../../archive/experiments/rt-live/file-oracle-20261019-01-data/matched-live/readback.csv),
+[mismatch execution readback](../../archive/experiments/rt-live/file-oracle-20261019-01-data/mismatch-live/readback.csv).
 
 The host reader recomputes each comparison from exported oracle/stdout bytes;
 a reported comparator flag alone receives no credit. Host process controls
@@ -79,9 +79,9 @@ transaction sequence is contiguous, without gaps or duplicates; both groups
 retain one stable nonzero device/inode identity. All size, zero-fill, data,
 alias-position, invalid-argument and owner-count checks pass. The compiled
 selected phases show641–973 ownership changes with positive request-loop
-overlap; mismatch's restored phase shows811. [All16,384 transaction rows](file-oracle-20261019-01-data/application/jobs.csv),
-[object/process checks](file-oracle-20261019-01-data/application/processes.csv),
-[overlap and ownership order](file-oracle-20261019-01-data/application/windows.csv).
+overlap; mismatch's restored phase shows811. [All16,384 transaction rows](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/jobs.csv),
+[object/process checks](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/processes.csv),
+[overlap and ownership order](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/windows.csv).
 
 Representation, kernel locking, ownership and lifetime obligations remain the
 previous bounded same-source/native-helper case. The application directory
@@ -116,16 +116,16 @@ comparison. They are neither per-call binding prices nor causal policy gains.
 | mismatch/after |15.355|13.441|0.875|
 | mismatch/native restored |13.096|9.128|0.697|
 
-[Exact cost windows](file-oracle-20261019-01-data/costs.csv) and
-[transaction median/p95/p99/max](file-oracle-20261019-01-data/application/distributions.csv).
+[Exact cost windows](../../archive/experiments/rt-live/file-oracle-20261019-01-data/costs.csv) and
+[transaction median/p95/p99/max](../../archive/experiments/rt-live/file-oracle-20261019-01-data/application/distributions.csv).
 The matching task-capable image is bzImage SHA256
 `c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf`,
 vmlinux SHA256 `5320f468cbedeea50395264ebe1c18f9070db6eaa93a3d8db844a0238ed83af3`.
 Actual guests report Linux7.1.8, Clang/LLD18.1.3, #6 SMP PREEMPT Oct12,
 TSC before/after. This is the retained task-catalog image, not the current
 checkout kernel gitlink. Native is a separate boot of that image without
-selected compiled entries. [Input hashes](file-oracle-20261019-01-data/identities.csv),
-[actual clock/version readback](file-oracle-20261019-01-data/clocks.csv).
+selected compiled entries. [Input hashes](../../archive/experiments/rt-live/file-oracle-20261019-01-data/identities.csv),
+[actual clock/version readback](../../archive/experiments/rt-live/file-oracle-20261019-01-data/clocks.csv).
 
 Exact build, plan and run argv, frozen runtime sources, raw candidate load/
 entry refusals and execution outputs remain under the raw root. The final
@@ -138,7 +138,7 @@ use the same `tools/rt.py run`. Extract with:
 ```sh
 python3 experiments/rt-live/file_trial_analyze.py \
   --raw results/rt-file-oracle-20261019-01 --runs matched mismatch \
-  --out experiments/rt-live/file-oracle-20261019-01-data/application
+  --out archive/experiments/rt-live/file-oracle-20261019-01-data/application
 python3 tools/rt.py report-task \
   --run results/rt-file-oracle-20261019-01/mismatch --out LIVE
 python3 -m unittest runtime.tests.test_native_oracle runtime.tests.test_task_workload runtime.tests.test_failure_rollback
@@ -155,4 +155,4 @@ source archives, input/build/run receipts and original plan data remain. Both
 RT build roots remain below3GiB. The raw arm paths in the reproduction commands
 above are now historical; all33 host controls and both compact named execution
 readbacks still pass after cleanup. The committed CSVs retain every transaction,
-comparison byte and command/reply. [Retirement inventory](file-oracle-20261019-01-data/retirement.csv).
+comparison byte and command/reply. [Retirement inventory](../../archive/experiments/rt-live/file-oracle-20261019-01-data/retirement.csv).

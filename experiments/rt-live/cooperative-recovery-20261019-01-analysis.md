@@ -53,8 +53,8 @@ native/unchanged/eager/mixed/reverse batches run; worker close and both producer
 journal rollbacks finish native. The common exec receipt confirms descendant
 drain. These four frozen failures are pre-dispatch failures; this run does not
 inject loss of a reply after a successful selection.
-[All 48 recovery rows](cooperative-recovery-20261019-01-data/recovery.csv),
-[named receipts](cooperative-recovery-20261019-01-data/live/named-commands.csv).
+[All 48 recovery rows](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/recovery.csv),
+[named receipts](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/live/named-commands.csv).
 
 There are 24 actual compiled recovery/control observations and 24 native-arm
 rows; native rows skip the transport fault injection and retain the same real
@@ -66,9 +66,9 @@ hits. Both versions retain native Linux mapping synchronization, lifetimes,
 reference handling and state transitions. Application queries pause during
 pending recovery; cold manager loading itself may issue ordinary syscalls and
 both compatible pinned versions remain available for them.
-[Objects](cooperative-recovery-20261019-01-data/objects.csv),
-[checks](cooperative-recovery-20261019-01-data/checks.csv),
-[native leaders](cooperative-recovery-20261019-01-data/leaders.csv).
+[Objects](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/objects.csv),
+[checks](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/checks.csv),
+[native leaders](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/leaders.csv).
 
 The 462 worker counts include diagnostics and transport-related calls; they
 are aggregate per thread/version, not per-cell or post-recovery call attribution.
@@ -78,8 +78,8 @@ arbitrary suspended-stack quiescence, asynchronous routing, layout migration,
 joint effect undo or atomic process-wide sibling switch is inferred. Completed
 mapping effects survive code restoration. Native allocation algorithms still
 own the mutable state; these are not two independent compiled allocators.
-[Counts](cooperative-recovery-20261019-01-data/worker-counts.csv),
-[shared readback](cooperative-recovery-20261019-01-data/live/readback.csv).
+[Counts](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/worker-counts.csv),
+[shared readback](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/live/readback.csv).
 
 All workload intervals are observer-attached diagnostics with no price credit.
 The previous probe-free policy-catalogue benefit is a separate result; no new
@@ -118,8 +118,8 @@ links it and records136,300 actual callback calls; it adds an execution witness,
 not a new linked name or a compiled constructor. Callback admission alone does not make
 the sorting component complete. This bounds the constructor attempt and feeds
 the exact source/assembly/bounds stops back to the existing pipeline.
-[Every final outcome](cooperative-recovery-20261019-01-data/constructor-outcomes.csv),
-[cut counts](cooperative-recovery-20261019-01-data/constructor-scope.csv).
+[Every final outcome](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/constructor-outcomes.csv),
+[cut counts](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/constructor-scope.csv).
 
 ## Identity, controls and replay
 
@@ -131,7 +131,7 @@ admission/entry contracts again. Separate native Linux uses the same L1-enabled
 Linux7.1.8#6 image at kernel28f4a530b0, four CPUs,4GiB and TSC, with no target
 graphs. This is not a separately built stock-kernel image. The inherited
 2,048-subprogram cap differs from upstream256 and is unchanged here.
-[Actual recovery inputs](cooperative-recovery-20261019-01-data/inputs.csv).
+[Actual recovery inputs](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/inputs.csv).
 Constructor cuts use the separately retained image71/image72 and frozen compiler
 tools from their recorded commands; they do not measure the current gitlink.
 
@@ -157,7 +157,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/s
 python3 experiments/rt-live/sqlite-named/recovery_analyze.py \
   --raw results/rt-cooperative-recovery-20261019-01 \
   --constructors results/rt-groups-writers-20261019-01 \
-  --out experiments/rt-live/cooperative-recovery-20261019-01-data
+  --out archive/experiments/rt-live/cooperative-recovery-20261019-01-data
 ```
 
 Every key CSV is below1MB. Raw inputs/outputs are retained until analysis and
@@ -171,4 +171,4 @@ after retirement reproduces **21 recovery guest-data tables and12 callback
 tables byte-for-byte**, with zero compiler/KVM calls. Host-control and source-
 boot inventory CSVs remain separate. Both RT SDK roots remain763MiB/1.2GiB;
 completed groups-writers,sqlite-recovery and restored sqlite-named trees are
-gone. [Combined retirement](cooperative-recovery-20261019-01-data/retirement.csv).
+gone. [Combined retirement](../../archive/experiments/rt-live/cooperative-recovery-20261019-01-data/retirement.csv).

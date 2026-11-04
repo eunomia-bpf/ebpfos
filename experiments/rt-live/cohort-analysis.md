@@ -4,7 +4,7 @@
 The [118-entry predecessor](timed-group-analysis.md) contributes117 retained
 bindings;18 enter and `sd_degenerate` is absent from WK's newer own-admitted
 source selection. This is a changed cohort, not a same-input compiler delta.
-The [complete binding delta](cohort-data/binding-delta.csv) keeps every row.
+The [complete binding delta](../../archive/experiments/rt-live/cohort-data/binding-delta.csv) keeps every row.
 The failed136-entry attempt below is not verified growth.
 
 WK's completed `wk-sched-compiler-refresh-20261015T205136Z/sched` provides all
@@ -13,9 +13,9 @@ originals and18 support globals in one object, checks all at18,001 instructions
 under the unchanged1,000,000 limit, and binds372 actual write records before
 both independent loads. The emitted native contract still refuses
 `get_avenrun` and `min_vruntime_cb_rotate`;135 entries prepare together.
-[Requests](cohort-data/requests.csv), [root refusals](cohort-data/selection-refusals.csv),
-[actual body checks](cohort-data/admission.csv), [actual bound authority](cohort-data/bound-authority.csv),
-[bindings](cohort-data/bindings.csv) and [counts](cohort-data/counts.csv)
+[Requests](../../archive/experiments/rt-live/cohort-data/requests.csv), [root refusals](../../archive/experiments/rt-live/cohort-data/selection-refusals.csv),
+[actual body checks](../../archive/experiments/rt-live/cohort-data/admission.csv), [actual bound authority](../../archive/experiments/rt-live/cohort-data/bound-authority.csv),
+[bindings](../../archive/experiments/rt-live/cohort-data/bindings.csv) and [counts](../../archive/experiments/rt-live/cohort-data/counts.csv)
 separate source admission, final ABI, installation and execution. There is no
 native fallback for a missing compiled internal dependency or new own-body
 admission claim.
@@ -25,8 +25,8 @@ native/compiled/forced-failure comparison; `negative-member/` is the whole-set
 refusal control. `paired/`, `paired-coherent/` and `paired-substrate/` retain
 three earlier attempts, including the two real kernel faults. `component*`,
 source/relocation/build logs and image-build evidence retain all preparation
-attempts. [Every attempt](cohort-data/attempts.csv) and
-[every program load](cohort-data/preparation.csv) preserve their actual failures.
+attempts. [Every attempt](../../archive/experiments/rt-live/cohort-data/attempts.csv) and
+[every program load](../../archive/experiments/rt-live/cohort-data/preparation.csv) preserve their actual failures.
 
 ## One object, one journal, no per-entry fallback
 
@@ -37,14 +37,14 @@ second, cancels, reactivates and returns to native. The separately injected
 workload failure cancels all135 before close. Both normal controllers exit0;
 the expected failure exits1/errors2. No final guest faults.
 All270 detached native direct-JMP targets and270 JIT prefixes match.
-[Journal](cohort-data/journal.csv), [entry bytes](cohort-data/entry-code.csv),
-[workloads](cohort-data/workloads.csv).
+[Journal](../../archive/experiments/rt-live/cohort-data/journal.csv), [entry bytes](../../archive/experiments/rt-live/cohort-data/entry-code.csv),
+[workloads](../../archive/experiments/rt-live/cohort-data/workloads.csv).
 
 The controller's old fallback that probed entries separately and silently
 selected a smaller set is removed. A malformed final compiled member now
 rejects the complete135-entry request: exit8, two refused whole-set opens,
 zero per-entry probes, no publication, state/descriptor-1.
-[Negative control](cohort-data/negative-member.csv). The successful ordinary
+[Negative control](../../archive/experiments/rt-live/cohort-data/negative-member.csv). The successful ordinary
 call path remains a direct entry jump to JIT code; activation adds no lock,
 atomic, lookup, ticket or counter to a call. Removable observers remain active
 only for measurement.
@@ -68,8 +68,8 @@ fresh DWARF encoding for a retained machine object, with pahole still required.
 All136 candidate original native bodies are byte-identical in the aggregate;
 all283 prior initcall labels and the original281-entry ordering across12
 sections remain, with one L1 initcall added.
-[Native payloads](cohort-data/native-payload.csv), [initcall order](cohort-data/initcall-order.csv),
-[labels](cohort-data/initcalls.csv), [image inputs](cohort-data/image-inputs.csv).
+[Native payloads](../../archive/experiments/rt-live/cohort-data/native-payload.csv), [initcall order](../../archive/experiments/rt-live/cohort-data/initcall-order.csv),
+[labels](../../archive/experiments/rt-live/cohort-data/initcalls.csv), [image inputs](../../archive/experiments/rt-live/cohort-data/image-inputs.csv).
 The resulting boot SHA256 is
 `da123ff079d62ae1bcf958236f855405aca7c4436113a0da02e3586805b0331f`;
 its ELF is `d33310104045b143a8927c150c6c0550b5a8178c6c0de56ad44036111f0da524`.
@@ -81,7 +81,7 @@ attempts fault in `sched_cgroup_fork`. Its real Linux caller reaches the
 `__ebpfos_checked_status_p4990` failure branch; status remains1, and the retained
 invalid-op operation executes at JIT offset0xc0. The handler's registered ABI
 and BPF admission did not prove that its catalog accepts all valid source
-callbacks. The [two extracted faults](cohort-data/runtime-faults.csv) retain the JIT site
+callbacks. The [two extracted faults](../../archive/experiments/rt-live/cohort-data/runtime-faults.csv) retain the JIT site
 and kernel warnings. Both journals restore native bindings and close; they do not undo
 the source's completed stores or locks, and the guests report IRQ/preemption
 state warnings. These are actual failed workload differentials, not successful
@@ -93,7 +93,7 @@ unestablished runtime target set and propagates that closure refusal. The
 refreshed set loses this caller automatically; no function-name allowlist,
 per-function setup, deleted guard or replacement native fallback is added.
 Existing ordinary native calls and reference getters remain accepted.
-[Call-audit controls](cohort-data/call-audit-controls.csv) include all five old
+[Call-audit controls](../../archive/experiments/rt-live/cohort-data/call-audit-controls.csv) include all five old
 ABI controls and four new namespace controls, all9 passing.
 
 ## Bind source pointer cells through their actual allocation
@@ -106,7 +106,7 @@ endpoint through qualifiers/typedefs. Conflicting owners, duplicate variables,
 changed layouts, contracts and qualifiers, or duplicate pointer endpoints
 continue to refuse. This changes metadata coordinates, not source instructions
 or pointer authority. The previously refusing real `account_process_tick`
-input relocates. All44 [relocation controls](cohort-data/relocation-controls.csv)
+input relocates. All44 [relocation controls](../../archive/experiments/rt-live/cohort-data/relocation-controls.csv)
 pass. The final component is rebuilt from all234 inputs against the actual
 runtime image with this resolver and U's real global/per-CPU lowering enabled.
 
@@ -122,7 +122,7 @@ completes50/400/450. The intentional-failure arm completes15 blocks plus28
 lines and128 workers/144 queries before cancellation. All final snapshots
 show CPUs0–3 online. These asynchronous counts do not establish throughput or
 stateful source-function equality.
-[Workload counts and inputs](cohort-data/scheduler-workload.csv).
+[Workload counts and inputs](../../archive/experiments/rt-live/cohort-data/scheduler-workload.csv).
 
 Twenty-two compiled functions are observed,21 in the first copy and22 in the
 second. Twenty-one have paired timing spans. `double_rq_lock` has370 native
@@ -162,7 +162,7 @@ Per-function median/p99, ns:
 | `task_tick_stop` | 285.0 / 840 | unavailable / unavailable | 265.0 / 500 |
 | `vruntime_eligible` | 80 / 540 | 91.0 / 520 | 80.0 / 500 |
 
-The [complete table](cohort-data/per-call.csv) retains both copies and all
+The [complete table](../../archive/experiments/rt-live/cohort-data/per-call.csv) retains both copies and all
 missing cells. Matched medians differ by-365 to+900ns. `balance_stop`'s second
 p99 is8,460ns from84 samples versus920ns native from240 samples. Code placement,
 input/state, instrumentation and vCPU interruption remain unresolved;
@@ -170,13 +170,13 @@ direct-call-equivalent performance is not proved. The first2,048 windows per
 CPU/function/version retain57,411 native and96,144 compiled spans, omitting
 293,687/216,027. Native has665 unpaired events; compiled338 unpaired and one
 task-switch exclusion, with no migration/insertion losses.
-[Sampling](cohort-data/sampling.csv).
+[Sampling](../../archive/experiments/rt-live/cohort-data/sampling.csv).
 
 Two empty-input/no-effect hooks match in both versions: four versioned
 comparisons, zero failed functions among those checks. **133 active functions
 lack a function-level differential.** Worker checksums, query sanity checks and
 whole-workload success do not fill that gap.
-[Differentials](cohort-data/differential.csv), [cases](cohort-data/differential-cases.csv).
+[Differentials](../../archive/experiments/rt-live/cohort-data/differential.csv), [cases](../../archive/experiments/rt-live/cohort-data/differential-cases.csv).
 The initial136-entry workload failure remains separately recorded.
 
 The previous protocol limits remain: stock batch text synchronization followed

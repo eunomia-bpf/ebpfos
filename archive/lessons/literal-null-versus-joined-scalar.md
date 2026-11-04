@@ -32,7 +32,7 @@ Inspect the fact at every incoming edge before inserting a representation-changi
 
 ## A joined NULL argument became a trap, October 19
 
-The [RQ2 counterexample and CSV](../../experiments/eval/overhead/task-null-contract/analysis.md)
+The [RQ2 counterexample and CSV](../experiments/eval/overhead/task-null-contract/analysis.md)
 executes `settimeofday(NULL, NULL)` in separate native/compiled KVM guests:
 native returns zero; compiled faults at its inserted UD2. Both optional source
 arguments reach the native call through joins. Recognizing only a direct NULL
@@ -51,7 +51,7 @@ The actual optional-callee closure and containing WK acceptance remain open.
 
 ## A user address was guarded as kernel memory, October 19
 
-The [query-wrapper comparison](../../experiments/eval/overhead/scale-queries/analysis.md)
+The [query-wrapper comparison](../experiments/eval/overhead/scale-queries/analysis.md)
 finds another legal-NULL failure: native `getresuid(NULL,NULL,NULL)` returns
 `EFAULT`, while compiled execution hits an inserted invalid-instruction trap.
 The actual native user-write helper already has an `arg:address` parameter.

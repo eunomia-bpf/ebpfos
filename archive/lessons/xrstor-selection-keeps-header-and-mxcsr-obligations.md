@@ -1,16 +1,16 @@
 # XRSTOR selection keeps header checks and MXCSR obligations
 
-State selection, saved-state presence and header format are separate inputs to a restore instruction. Collapsing them can lose initialization, MXCSR effects and faults even when the final vector words agree. The [standard](../../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) and [compacted](../../experiments/proto/archive/native-abi/xrstor-compacted-header/analysis.md) controls measure this problem.
+State selection, saved-state presence and header format are separate inputs to a restore instruction. Collapsing them can lose initialization, MXCSR effects and faults even when the final vector words agree. The [standard](../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) and [compacted](../../experiments/proto/archive/native-abi/xrstor-compacted-header/analysis.md) controls measure this problem.
 
 ## What happened
 
 Both controls ran on 2026-10-10 using GCC 13.3, QEMU 8.2.2, AMD EPYC 7R12 and native Linux 7.1.8-b809cfaaf37b-dirty #63; their linked analyses retain actual tools and four-vCPU KVM scope. The observations below belong to those native guests.
 
-The [native XRSTOR64 prototype](../../experiments/proto/archive/native-abi/xrstor-header-selection/README.md)
+The [native XRSTOR64 prototype](../experiments/proto/archive/native-abi/xrstor-header-selection/README.md)
 ran 896 task-side calls in one four-vCPU KVM guest. Its
-[analysis](../../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) cites
+[analysis](../experiments/proto/archive/native-abi/xrstor-header-selection/analysis.md) cites
 `results/px3-xrstor-header-selection-20261010-01/`; adjacent
-[900-row CSV](../../experiments/proto/archive/native-abi/xrstor-header-selection/measurements.csv)
+[900-row CSV](../experiments/proto/archive/native-abi/xrstor-header-selection/measurements.csv)
 retains full instruction inputs, selected-state results, actual recoveries,
 restoration snapshots and timings. No build or guest warning occurred.
 

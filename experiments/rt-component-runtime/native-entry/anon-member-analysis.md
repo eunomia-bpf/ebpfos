@@ -17,7 +17,7 @@ additional original-function credit.
 
 ## Component, calls and types
 
-The [selected WK row](anon-member-data/wk-selection.csv) admits the helper's
+The [selected WK row](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/wk-selection.csv) admits the helper's
 body and closure in completed open-boundary `20261014T221552Z`. The existing
 primary component contains the original VMA entry functions
 `can_vma_merge_left` and `can_vma_merge_right`, reached by real mapping callers.
@@ -37,10 +37,10 @@ extent or lifetime permission is added.
 
 One component object per version contains the original entry functions and
 members. The diagnostic keeps the source member as a direct subprogram through
-ordinary optimization. Its [actual final calls](anon-member-data/direct-calls.csv)
+ordinary optimization. Its [actual final calls](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/direct-calls.csv)
 are `can_vma_merge_left → is_mergeable_anon_vma.observed` and
 `can_vma_merge_right → is_mergeable_anon_vma`, in each version. Both have
-[actual ELF function symbols in `.text`](anon-member-data/member-symbols.csv).
+[actual ELF function symbols in `.text`](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/member-symbols.csv).
 The observed copy is the same original helper with entry/return diagnostics;
 the right closure has no writable observation storage. Calls have no runtime
 component lookup. They still use the actual emitted argument ABI and undergo
@@ -55,7 +55,7 @@ kfunc call or new KOperation in this source closure.
 
 ## Admission and in-flight calls
 
-The [left roots](anon-member-data/entry-code.csv) have **586/588 BPF slots**,
+The [left roots](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/entry-code.csv) have **586/588 BPF slots**,
 ten functions and **2,845/2,855 JIT bytes**. They admit at **6,121/6,132**
 processed instructions. The right roots keep **349 slots**, ten functions,
 **1,707 JIT bytes** and **804** processed instructions, matching the preceding
@@ -71,16 +71,16 @@ inside the replaced left entry. The group publisher runs on CPU 0 and the
 observer on CPU 2. The observer releases the old helper only after the group
 and its first binding are UPDATING, while that helper is still incomplete.
 The reused SIGRTMAX diagnostic bit is explicitly consumed before the next
-trial. All [eight release records](anon-member-data/anon-gates.csv) observe
+trial. All [eight release records](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/anon-gates.csv) observe
 that release at a positive progress count below the diagnostic loop limit;
 none expires. This loop is observation code, not a cap on a Linux loop.
 
-All [eight primary histories](anon-member-data/group-trials.csv) retain old
+All [eight primary histories](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/group-trials.csv) retain old
 version markers before/after the source member, commit the next group epoch
 and preserve the existing refused-prefix reversal behavior. Each version
 completes four held member calls. These replace the previous primary exec
 holds; they are **not eight additional group switches**. The full run still
-contains [64 held switches across eight groups](anon-member-data/group-switches.csv),
+contains [64 held switches across eight groups](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/group-switches.csv),
 including 56 holds in the other groups. The primary switch median is
 **3,620.745 ms**; it includes deliberate holds, eight entry updates, grace
 periods and transport, not isolated ordinary-call cost.
@@ -93,7 +93,7 @@ frozen switching obligations.
 
 ## Differential state and retirement
 
-Each of eight trials runs eight [fork/remap cases](anon-member-data/fork-cases.csv).
+Each of eight trials runs eight [fork/remap cases](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/fork-cases.csv).
 A child inherits a real faulted anonymous mapping, removes its middle two
 pages, maps fresh private pages there, writes them and changes/restores their
 permissions. Its three mappings must stay separate. The parent must retain
@@ -109,7 +109,7 @@ parent contents. These cases force the source predicate's false fork-child
 path as well as successful ordinary merging. The earlier 256 mapping cases
 and other component differentials still pass.
 
-The [left-member prefixes](anon-member-data/member-prefixes.csv) match native
+The [left-member prefixes](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/member-prefixes.csv) match native
 at every trial: **16 more false results** and **1,090 more genuine BusyBox
 calls** each time, ending at **128 false results / 8,720 BusyBox calls** during
 the eight trial phases. Each compiled version executes both Boolean results.
@@ -126,7 +126,7 @@ The diagnostic retains the completed old member snapshot after each switch;
 further workloads/cases leave it byte-identical. After all primary entry
 inverses, the journal is ABSENT at epoch ten. An additional 32-line BusyBox
 workload matches native and leaves both compiled member counters stopped.
-[Removal records](anon-member-data/anon-removal.csv) make that scope explicit.
+[Removal records](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/anon-removal.csv) make that scope explicit.
 Completed memory effects stay with their original objects; removal reverses
 entry registrations, not completed mapping operations. The source member
 registers no callbacks/timers/work. This is not automatic source-effect
@@ -134,16 +134,16 @@ ledger discovery or physical code/map reclamation.
 
 ## Regressions, failures and scope
 
-[Check scopes](anon-member-data/checks-summary.csv) contain **85 member checks**,
+[Check scopes](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/checks-summary.csv) contain **85 member checks**,
 **95 timestamp checks**, **75 lifetime checks**, and **424 inherited checks**
 in each of the current and fresh preceding KVM pairs. These scopes overlap.
-All [46 executable sections of the other fourteen objects](anon-member-data/other-components-code.csv)
+All [46 executable sections of the other fourteen objects](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/other-components-code.csv)
 match the fresh regression. The final topology workload and the preceding
 successful member pair have [all 74 executable sections of sixteen objects
 identical](anon-member-data/topology-workload-code.csv). The latter adds C++
 observations and syscalls; it does not repair or rewrite BPF code.
 
-[Every attempt](anon-member-data/run-history.csv) has compressed raw evidence:
+[Every attempt](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/run-history.csv) has compressed raw evidence:
 
 - `results/rt-busybox-anon-member-20261015-01/`: native completes; the compiled
   controller exits3 after manager admission because it requests the old exec
@@ -170,7 +170,7 @@ observations and syscalls; it does not repair or rewrite BPF code.
   eight-component pair retains the original primary exec holds and passes
   its timestamp/lifetime/earlier reports independently.
 
-The [execution record](anon-member-data/execution.csv) uses four-vCPU,
+The [execution record](../../../archive/experiments/rt-component-runtime/native-entry/anon-member-data/execution.csv) uses four-vCPU,
 1,024-MiB KVM guests and the retained L1 SHA256
 `a97dc24dffb5fd5e71d5ea08705c36aeb427b4544efc8cda1046dc99734d15f7`,
 kernel pin `afcb9745d94a`, LLVM18.1.3 bundles and the committed context packager.

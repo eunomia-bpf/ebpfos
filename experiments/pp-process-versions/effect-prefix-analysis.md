@@ -7,7 +7,7 @@ deliberately split-publication controls, both write results exist but the prefix
 still contains only the first; an explicitly unsafe replay then produces
 `AuvBCC`. Recording individual results does not make a separate progress counter
 consistent with them.
-[Cases](effect-prefix-data/cases.csv), [outcomes](effect-prefix-data/outcomes.csv).
+[Cases](../../archive/experiments/pp-process-versions/effect-prefix-data/cases.csv), [outcomes](../../archive/experiments/pp-process-versions/effect-prefix-data/outcomes.csv).
 
 [The shared header](../rt-live/function_view_effect.h) adds a caller-owned
 array/capacity/completed ledger and `rt_function_view_effect_append`. One cold
@@ -18,7 +18,7 @@ refuses with EINVAL; full capacity refuses with ENOSPC before invoking the
 operation or changing any slot/prefix. KVM controls retain−1/EIO followed by
 2^40/0, advance the prefix to two even for the failed attempt, and preserve both
 entries through a full-capacity refusal.
-[Controls](effect-prefix-data/controls.csv).
+[Controls](../../archive/experiments/pp-process-versions/effect-prefix-data/controls.csv).
 
 This is an explicit caller contract: initialize the ledger before publishing
 the interruptible inverse; serialize access; retain entries, arguments, code and
@@ -55,8 +55,8 @@ duplicate byte. Its final logical3/3 progress does not erase that extra byte.
 Protected histories total160 bytes; controls192, including32 duplicate bytes.
 This is a constructed bad composition/replay control, not required legacy API
 behavior. The migrated records are owned work records, not Linux VMA/file layouts.
-[Objects](effect-prefix-data/objects.csv), [methods](effect-prefix-data/methods.csv),
-[explicit checked obligations and limits](effect-prefix-data/compatibility.csv).
+[Objects](../../archive/experiments/pp-process-versions/effect-prefix-data/objects.csv), [methods](../../archive/experiments/pp-process-versions/effect-prefix-data/methods.csv),
+[explicit checked obligations and limits](../../archive/experiments/pp-process-versions/effect-prefix-data/compatibility.csv).
 
 The [reader](effect_prefix_report.py) compares new native/compiled cases and
 methods. Existing strict readers get a temporary view excluding only
@@ -68,8 +68,8 @@ separate ledger is24 bytes on the executed LP64 ABI. Six host C/C++ syntax check
 pass and four BPF policy sections are byte-identical to the preceding effect
 handoff run. **Zero new timing samples**; ordinary component calls unchanged,
 total per-call binding cost unisolated.
-[Scope](effect-prefix-data/retained-scope.csv), [layout](effect-prefix-data/owner-layout.csv),
-[clients](effect-prefix-data/client-compatibility.csv), [policy bytes](effect-prefix-data/policy-code.csv).
+[Scope](../../archive/experiments/pp-process-versions/effect-prefix-data/retained-scope.csv), [layout](../../archive/experiments/pp-process-versions/effect-prefix-data/owner-layout.csv),
+[clients](../../archive/experiments/pp-process-versions/effect-prefix-data/client-compatibility.csv), [policy bytes](../../archive/experiments/pp-process-versions/effect-prefix-data/policy-code.csv).
 
 The compiled guest links and restores the historical272-original/230-scheduler
 PP cohort with2,062 matching entry-byte checks, zero controller errors and
@@ -79,8 +79,8 @@ actual Linux7.1.8 #6 image,4 vCPUs/2GiB and TSC readback; LLVM18.1.3 BPF and
 GCC13.3.0 native bootstrap stimulus. Existing L1 extensions and inherited
 2,048-subprogram/1,000,000 processed-instruction limits remain. No kernel,
 verifier, JIT, budget or KOperation change.
-[Runtime](effect-prefix-data/shared-runtime.csv), [images](effect-prefix-data/images.csv),
-[all boots](effect-prefix-data/guest-attempts.csv), [inputs](effect-prefix-data/retained-artifacts.csv).
+[Runtime](../../archive/experiments/pp-process-versions/effect-prefix-data/shared-runtime.csv), [images](../../archive/experiments/pp-process-versions/effect-prefix-data/images.csv),
+[all boots](../../archive/experiments/pp-process-versions/effect-prefix-data/guest-attempts.csv), [inputs](../../archive/experiments/pp-process-versions/effect-prefix-data/retained-artifacts.csv).
 
 **Whole image linked in place remains2,336 together** at this publication.
 An independent bounded two-offer preparation emits `bpf_get_current_pid_tgid`;
@@ -92,10 +92,10 @@ compatibility inference, two stateful scheduler algorithms, workers/IRQ,
 arbitrary sleeping compiled frames and agent-evolution acceptance remain open.
 
 Raw:`results/rt-pp-effect-prefix-20261017-01/validated/{native,compiled}/`.
-[Archives](effect-prefix-data/archives.csv) retain exact frozen sources,
+[Archives](../../archive/experiments/pp-process-versions/effect-prefix-data/archives.csv) retain exact frozen sources,
 executables, generated migration, recipes and compact observations; both ZIPs
 pass full CRC and the835-member historical PP bundle remains a dependency.
 Owned completed scratch/raw retire after analysis/extract publication; two RT
 build roots remain below3GiB each.
 
-After `4d02167a0` was pushed, [retirement](effect-prefix-data/retirement.csv) removed 3,705 completed files/417,202,176 allocated bytes across two owned build/raw paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,011 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 43 effect-prefix and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](effect-prefix-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
+After `4d02167a0` was pushed, [retirement](../../archive/experiments/pp-process-versions/effect-prefix-data/retirement.csv) removed 3,705 completed files/417,202,176 allocated bytes across two owned build/raw paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,011 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 43 effect-prefix and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](../../archive/experiments/pp-process-versions/effect-prefix-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.

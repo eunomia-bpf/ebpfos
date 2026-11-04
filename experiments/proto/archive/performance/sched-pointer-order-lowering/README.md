@@ -8,7 +8,7 @@ Setup: a generic C++ LLVM rule in final component preparation. It recognizes
 complementary pointer selections with one condition, available inputs and
 both results live across a call that consumes a selected pointer. It chooses
 both pointers at one branch/join before the original effects. This is
-integration of the [earlier named prototype](../sched-lock-body-cost/README.md),
+integration of the [earlier named prototype](../../../../../archive/experiments/proto/archive/performance/sched-lock-body-cost/README.md),
 not a repeat timing study. Compare every linked JIT body and the matching
 native machine code in KVM, then switch the composed object under BusyBox.
 

@@ -10,9 +10,9 @@ bodies with RT's retained cohort; it claims no duplicate source admission.
 All retained entry sites and complete graphs are freshly rebound to the same
 execution image. New entries use the existing generic C-ABI planner, direct
 entry binding and cold transaction journal, with no per-function adapter.
-[Integration](native-arrivals-data/integration.csv),
-[functions](native-arrivals-data/functions.csv),
-[modules](native-arrivals-data/modules.csv).
+[Integration](../../archive/experiments/rt-live/native-arrivals-data/integration.csv),
+[functions](../../archive/experiments/rt-live/native-arrivals-data/functions.csv),
+[modules](../../archive/experiments/rt-live/native-arrivals-data/modules.csv).
 
 The original 8,459-entry image lacks the first required typed `seq_vprintf`
 import. RT builds the minimal image integration itself rather than waiting
@@ -23,8 +23,8 @@ object: its definition described 8,517 entries, but real KVM reported 8,459.
 Both arrivals refused at the first new native call, after 20 instructions;
 all 352 prior bindings still loaded, switched and restored. Source declarations
 and retained BTF alone do not establish live registration.
-[Actual mismatch](native-arrivals-data/registration-mismatch-arms.csv),
-[raw first stops](native-arrivals-data/registration-mismatch-loads.csv).
+[Actual mismatch](../../archive/experiments/rt-live/native-arrivals-data/registration-mismatch-arms.csv),
+[raw first stops](../../archive/experiments/rt-live/native-arrivals-data/registration-mismatch-loads.csv).
 
 The corrected aggregate uses the matching registration, inline and machine
 object set, including its existing probe initializer. The 281 original
@@ -33,8 +33,8 @@ appended for 282, with two console initializers retained. This refresh uses
 existing registered prototypes and checks; it changes no kernel source,
 verifier semantics or budget. The native image's task/runqueue layout remains
 fixed during each live function switch. The native image is cold-booted,
-not hot-swapped into a running kernel. [Image identities](native-arrivals-data/images.csv),
-[actual runtime inputs](native-arrivals-data/runtime-inputs.csv).
+not hot-swapped into a running kernel. [Image identities](../../archive/experiments/rt-live/native-arrivals-data/images.csv),
+[actual runtime inputs](../../archive/experiments/rt-live/native-arrivals-data/runtime-inputs.csv).
 
 Separate four-vCPU, 2-GiB native, compiled and forced-failure KVM guests use
 the corrected image, which reports 8,517 registrations with registration and
@@ -48,10 +48,10 @@ partial tail. All complete output bodies equal native; the intentional workload
 failure triggers rollback and is not recorded as a successful workload.
 All 352 old names remain: 328 exact object/IR/field triples are unchanged, while
 24 are re-emitted for the new image. This changed image is not a causal
-performance comparison. [Arms](native-arrivals-data/arms.csv),
-[workload](native-arrivals-data/workload.csv),
-[publication waves](native-arrivals-data/progress.csv),
-[artifact comparison](native-arrivals-data/artifact-rebase.csv).
+performance comparison. [Arms](../../archive/experiments/rt-live/native-arrivals-data/arms.csv),
+[workload](../../archive/experiments/rt-live/native-arrivals-data/workload.csv),
+[publication waves](../../archive/experiments/rt-live/native-arrivals-data/progress.csv),
+[artifact comparison](../../archive/experiments/rt-live/native-arrivals-data/artifact-rebase.csv).
 
 Publication follows the existing protocol: stock ftrace/native text-poke
 synchronization for entry text, followed by stop-machine publication. This is
@@ -68,7 +68,7 @@ The image configuration disables both facilities. Neither trial activated any
 replacement. Native machine code contains the original calls from
 `print_rt_stats`/`print_dl_stats`, but those static edges do not establish
 workload hits. The final test uses the standard BusyBox workload.
-[Diagnostic outcomes](native-arrivals-data/diagnostics.csv).
+[Diagnostic outcomes](../../archive/experiments/rt-live/native-arrivals-data/diagnostics.csv).
 The runner now accepts an explicit workload path, preserving the existing
 workload by default; the same generic option drove these scoped attempts.
 
@@ -85,10 +85,10 @@ calls. Source formatting branches and native printk locking are original
 logic, not framework overhead. The retained 8,240-row instruction catalog
 includes duplicate native/execution-image readbacks and unselected sibling
 bodies; summing it would overstate per-call work.
-[Root sizes](native-arrivals-data/new-code-counts.csv),
-[calls](native-arrivals-data/new-calls.csv),
-[original caller edges](native-arrivals-data/new-native-callers.csv),
-[instructions, part 1 of 5](native-arrivals-data/new-instructions-01.csv).
+[Root sizes](../../archive/experiments/rt-live/native-arrivals-data/new-code-counts.csv),
+[calls](../../archive/experiments/rt-live/native-arrivals-data/new-calls.csv),
+[original caller edges](../../archive/experiments/rt-live/native-arrivals-data/new-native-callers.csv),
+[instructions, part 1 of 5](../../archive/experiments/rt-live/native-arrivals-data/new-instructions-01.csv).
 
 The existing generic native-direct pass finds 247 retained forwarders already
 direct and inlines the one remaining GUP packet forwarder in the rebuilt
@@ -96,8 +96,8 @@ native image. It reserves the same 48 entry sites without changing their
 original bodies. Neither this cold-image simplification nor the remaining
 JIT instruction differences establish a measured speedup. The guards and
 probe loads remain; this step does not claim they have all been removed.
-[Forwarders](native-arrivals-data/native-forwarders.csv),
-[reservations](native-arrivals-data/native-reservations.csv).
+[Forwarders](../../archive/experiments/rt-live/native-arrivals-data/native-forwarders.csv),
+[reservations](../../archive/experiments/rt-live/native-arrivals-data/native-reservations.csv).
 
 There are zero timing samples. Per-function hit counts and differentials
 remain unmeasured; median/tail cost cells stay empty. The hot binding is the
@@ -129,4 +129,4 @@ their observations. All 1064 current artifact/image references stay hash-identic
 all 4 exact source/input archives pass CRC checks, and native IR/aggregates
 pass gzip integrity checks. Canonical images, manifests, function triples and
 archives remain. Two reusable RT build roots remain.
-[Removal inventory](native-arrivals-data/retirement.csv).
+[Removal inventory](../../archive/experiments/rt-live/native-arrivals-data/retirement.csv).

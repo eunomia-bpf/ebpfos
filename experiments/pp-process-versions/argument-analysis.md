@@ -4,8 +4,8 @@ Process-view publication now refuses an export whose verified argument
 requirements exceed its native interface. The check runs once during
 preparation. It adds nothing to policy calls and changes no verifier, JIT or
 budget. Kernel change `d74a8c86a` is pushed before this parent update.
-[Publication cases](argument-data/argument-publications.csv),
-[host cases](argument-data/argument-host.csv).
+[Publication cases](../../archive/experiments/pp-process-versions/argument-data/argument-publications.csv),
+[host cases](../../archive/experiments/pp-process-versions/argument-data/argument-host.csv).
 
 Equal register widths and record layouts do not establish an additional
 scalar maximum, byte-count pairing or interior-pointer offset. The cold L1
@@ -31,7 +31,7 @@ exports whose compiler-derived maxima are absent from native BTF. This is
 **argument compatibility only**, not pure-view admission. The existing RT
 entry path is unchanged: this new check applies to `open_pure`. Applying it
 to RT entries would first require carrying those compiler-derived caller
-facts into their interface. [Census](argument-data/argument-census.csv), raw
+facts into their interface. [Census](../../archive/experiments/pp-process-versions/argument-data/argument-census.csv), raw
 `results/pp-arguments-20261016-01/`.
 
 The final separate native/compiled four-vCPU/2GiB KVM pair passes the existing
@@ -43,9 +43,9 @@ VMA-field policy. Per guest,96 process updates/776 requests pass392 settled
 and384 racing checks, with128 ambiguous races kept ambiguous, plus64MiB of
 alias reads. The additional24 field decisions,12 shared-alias and12 private
 COW checks pass. Raw: `results/pp-argument-integration-20261016-02/`.
-[Shared bindings](argument-data/shared-runtime.csv),
-[concurrency](argument-data/three-outcomes.csv),
-[field cases](argument-data/field-cases.csv).
+[Shared bindings](../../archive/experiments/pp-process-versions/argument-data/shared-runtime.csv),
+[concurrency](../../archive/experiments/pp-process-versions/argument-data/three-outcomes.csv),
+[field cases](../../archive/experiments/pp-process-versions/argument-data/field-cases.csv).
 
 The field policy's callback-plus-loop medians are:
 
@@ -59,7 +59,7 @@ The field policy's callback-plus-loop medians are:
 Each cell uses256 windows of1,024 calls and one loaded copy. These window
 averages are not individual-call tails, syscall costs, a causal speedup or a
 measurement of the cold check's cost. The shared host has concurrent lanes.
-All tails remain in [the cost CSV](argument-data/field-costs.csv).
+All tails remain in [the cost CSV](../../archive/experiments/pp-process-versions/argument-data/field-costs.csv).
 The60-byte ordinary caller prefix through its existing callback call remains
 identical, with no added version lookup or accounting instruction. All272
 selected executable sections, source-write tables and native IDs remain
@@ -72,15 +72,15 @@ uncommitted RT entry changes. PP's three source collectors now retain the
 new header. The final reader uses the existing type getter, avoiding a new
 unexported dependency for module-based carriers. All74,648 old type records
 remain identical in the seed; final linking changes four old DATASEC
-coordinates. [Image types](argument-data/image-types.csv),
-[rebase](argument-data/rebase.csv). Actual tools remain Clang/LLVM/LLD18.1.3
+coordinates. [Image types](../../archive/experiments/pp-process-versions/argument-data/image-types.csv),
+[rebase](../../archive/experiments/pp-process-versions/argument-data/rebase.csv). Actual tools remain Clang/LLVM/LLD18.1.3
 and GCC13.3; Linux7.1.8 #6 retains its2,048-subprogram and million-instruction
 limits. The memory-policy bodies, verifier rules, JIT and budgets are unchanged; no
 whole-image compiler batch runs.
 Image raw is `results/pp-argument-image-20261016-03/`; the retained RT type
 baseline is `results/rt-export-symbol-20261016-01/execution-image/vmlinux`.
 
-[All nine preparations/runs](argument-data/attempts.csv) include the first
+[All nine preparations/runs](../../archive/experiments/pp-process-versions/argument-data/attempts.csv) include the first
 compile's unavailable helper spelling, a fixture whose unused operands were
 removed before verification, the corrected operand-live fixture, and the
 passing intermediate pair before the final type-reader adjustment. No
@@ -94,6 +94,6 @@ native callers' lifetime or functional-correctness obligations.
 
 After evidence commit `962a60ad0` was pushed, all nine owned build trees
 were removed: 2,155,782,144 allocated bytes (2055.9MiB), with no
-live process references. [Retirement](argument-data/build-retirement.csv) retains
+live process references. [Retirement](../../archive/experiments/pp-process-versions/argument-data/build-retirement.csv) retains
 the record. Raw images, source/type inputs and failed runs remain; borrowed
 builds and concurrent source edits were untouched.

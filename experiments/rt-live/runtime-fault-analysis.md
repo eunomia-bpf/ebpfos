@@ -5,8 +5,8 @@ The next32-offer arrival cut hit an actual invalid-opcode fault in compiled
 export or successful rollback; neither earns new-link or timing credit.
 Whole-image coverage stays **2,230** until a completed retry. One newly failed
 function joins the earlier `will_become_orphaned_pgrp` failed version.
-[Actual failures](image-intake-data/batch-15/runtime-faults.csv),
-[exact-object feedback](image-intake-data/runtime-failures.csv).
+[Actual failures](../../archive/experiments/rt-live/image-intake-data/batch-15/runtime-faults.csv),
+[exact-object feedback](../../archive/experiments/rt-live/image-intake-data/runtime-failures.csv).
 
 The fault is at JIT offset `0x57`. The captured code saves the native third
 argument, reloads it, tests it and executes UD2 on zero. Registers show
@@ -17,7 +17,7 @@ speculated `ww_acquire_ctx` field GEP, ahead of that source condition. The
 prepared final IR retains the same premature guard. Native source, complete
 native root/caller disassembly, offered/final IR, BPF disassembly, actual JIT
 fault bytes/registers and both full failed serial logs are retained in the
-[checked fault archive](image-intake-data/batch-15/fault-archive.csv):
+[checked fault archive](../../archive/experiments/rt-live/image-intake-data/batch-15/fault-archive.csv):
 `results/rt-image-intake-20261017-01/batch-15/runtime-faults.zip`.
 This is a source-control-flow mismatch, not an inferred layout error or a
 reason to weaken verifier semantics. No corrected body is claimed.
@@ -39,7 +39,7 @@ receipt and remain unattributed if ambiguous. The original guest error is
 re-raised, so attribution never turns failure into success. This adds no
 ordinary-call instructions and no kernel/verifier/JIT/budget change.
 
-[Seven host replay controls](image-intake-data/batch-15/fault-feedback-controls.csv)
+[Seven host replay controls](../../archive/experiments/rt-live/image-intake-data/batch-15/fault-feedback-controls.csv)
 run the new recorder against both actual KVM serials, producing one index
 entry. Five negative controls—native first RIP, unknown symbol, missing object,
 no kernel fault, ambiguous object versions—leave that index unchanged. These
@@ -56,4 +56,4 @@ remain unchanged. [Arrival identity and scope](image-intake-analysis.md).
 The generic source guard-placement repair and a successful differential for
 this function remain open; no all-image or general compatibility proof follows.
 
-After `6a3fde124` was pushed, [retirement](image-intake-data/batch-15/fault-retirement.csv) removed 9,105 completed failed-launch/raw/code-duplicate files / 696,803,328 allocated bytes across four owned paths. The failed1 raw citation is now historical;the full fault archive and all6,690 current canonical artifact references remain hash-identical. The active retry,its28 offered triples,source units and both images remain. No live reader referenced a removed path;two RT build roots remain below3GiB.
+After `6a3fde124` was pushed, [retirement](../../archive/experiments/rt-live/image-intake-data/batch-15/fault-retirement.csv) removed 9,105 completed failed-launch/raw/code-duplicate files / 696,803,328 allocated bytes across four owned paths. The failed1 raw citation is now historical;the full fault archive and all6,690 current canonical artifact references remain hash-identical. The active retry,its28 offered triples,source units and both images remain. No live reader referenced a removed path;two RT build roots remain below3GiB.

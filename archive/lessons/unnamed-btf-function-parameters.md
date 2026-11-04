@@ -1,6 +1,6 @@
 # The generated global’s unnamed parameter invalidated program BTF
 
-The [October15 publication caller control](../../experiments/u-imports/pointer-publication-20261015/analysis.md)
+The [October15 publication caller control](../experiments/u-imports/pointer-publication-20261015/analysis.md)
 recurs with a new independently verified global: creating a parameter variable
 alone emitted neither its name nor its untrusted tag. The first rejection
 was BTF `Invalid arg#1`, not the intended pointer-contract rejection. A debug
@@ -179,7 +179,7 @@ without changing the helper body. The final named helper admits and matches
 2,048 separate-native records. Initial units and receipts remain compressed
 alongside the final receipts; neither earlier failure receives admission credit.
 
-The [scheduler-set binding prototype](../../experiments/proto/archive/native-abi/sched-set-binding/README.md)
+The [scheduler-set binding prototype](../experiments/proto/archive/native-abi/sched-set-binding/README.md)
 recurs on64 generated scalar globals: all256 parameter names are absent and
 libbpf discards program BTF. The diagnostic stops before publication when
 callable function records are missing; that ordinary fallback load is not an
@@ -189,7 +189,7 @@ KVM loads retain65 function records and64 explicit global validations each;
 all238896 compiled-arm timing windows use that corrected mode. The adjacent metadata CSV
 and compressed failed objects keep the256→0 missing-name count explicit.
 
-The October16 [wide-division prototype/attempts](../../experiments/proto/archive/performance/sched-wide-digit-division/analysis.md) repeats this prerequisite in a C++ fixture: an unnamed context parameter emits `Invalid arg#1` and optional BTF fallback. Naming the parameter repairs BTF; an anonymous namespace-scope map type separately has static linkage, so the corrected fixture uses a named map type with external C linkage. These preparation failures execute no arithmetic. The later configured syscall fixture uses a named parameter and matches65,536 separate-native quotient/remainder records; initial receipts remain under results/proto-sched-wide-digit-division-20261016-01/.
+The October16 [wide-division prototype/attempts](../experiments/proto/archive/performance/sched-wide-digit-division/analysis.md) repeats this prerequisite in a C++ fixture: an unnamed context parameter emits `Invalid arg#1` and optional BTF fallback. Naming the parameter repairs BTF; an anonymous namespace-scope map type separately has static linkage, so the corrected fixture uses a named map type with external C linkage. These preparation failures execute no arithmetic. The later configured syscall fixture uses a named parameter and matches65,536 separate-native quotient/remainder records; initial receipts remain under results/proto-sched-wide-digit-division-20261016-01/.
 
 The October16 [scheduler word-extraction prototype](../../experiments/proto/archive/performance/sched-word-extraction-width/analysis.md) repeats both C++ fixture prerequisites. An anonymous map type first refuses at libbpf with `unsupported map linkage static`, before verification. A named external-C map then exposes an unnamed context argument: optional BTF is rejected while ordinary scalar bytecode still loads. The final fixture names the context, records a nonzero program BTF ID and matches8,192 separate-native records/65,536 output words per form. Executable sections are identical across the context-name repair; the superseded optional-BTF runs remain distinct from the final evidence. Its real scheduler objects keep their complete BTF/native replacement contracts throughout. Raw: `results/proto-sched-word-extraction-width-20261016-01/`.
 
@@ -213,4 +213,4 @@ The October16 [RT independent-export control](../../experiments/rt-live/export-s
 
 The October17 [independent WK callback-linkage readback/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T234507Z/callback-linkage-readback.md) checks the boundary directly:20 actual triplets,416 nonempty real provider definition occurrences and13 address-target global→local bindings. Entries remain global and field-authority tables remain identical. All10 named roots advance past static linkage but remain rejected:9 code-pointer stores and1 FUNC_PROTO extent. Fixing function locality grants neither a data-pointer type nor callback-storage/argument authority;linked scheduler functions remain240. Raw paired KVM logs/objects are results/sch-callback-linkage-20261017-15/, with the independent compressed reader/checks under results/wk-sched-compiler-refresh-20261016T234507Z/sched/callback-linkage-readback/.
 
-The October18 [record-register family/CSVs](../../experiments/p-asm-files/record-registers-20261018/analysis.md) repeats the builder-order trap in a host control: adding a PTR inside `btf__add_func_param` ends the active prototype and the assertion fails. Build all referenced types first. The initial C++ parity build also requires explicit typed casts from the kernel C header's raw BTF payload. Both failed host receipts remain under `results/p-record-registers-20261018/`;neither is a verifier result.32 corrected host checks include refusal of reordered, swapped, shortened and late argument descriptions.
+The October18 [record-register family/CSVs](../experiments/p-asm-files/record-registers-20261018/analysis.md) repeats the builder-order trap in a host control: adding a PTR inside `btf__add_func_param` ends the active prototype and the assertion fails. Build all referenced types first. The initial C++ parity build also requires explicit typed casts from the kernel C header's raw BTF payload. Both failed host receipts remain under `results/p-record-registers-20261018/`;neither is a verifier result.32 corrected host checks include refusal of reordered, swapped, shortened and late argument descriptions.

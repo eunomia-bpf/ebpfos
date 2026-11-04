@@ -8,8 +8,8 @@ either group exits. Separate native and compiled four-vCPU/2GiB KVM boots pass
 **64 graph-lifetime observations** across four stages. The native control
 publishes the same eight graphs but selects native: all eight disappear as
 soon as view descriptors close. Only `ENOENT` counts as retirement.
-[Lifetime rows](task-only-leases-data/leases.csv),
-[arms](task-only-leases-data/arms.csv).
+[Lifetime rows](../../archive/experiments/rt-live/task-only-leases-data/leases.csv),
+[arms](../../archive/experiments/rt-live/task-only-leases-data/arms.csv).
 
 The three primary boots—original Linux, native selection on the retained task
 image, and compiled selection on that image—pass **3,096 functional rows**,
@@ -22,9 +22,9 @@ parent's graph readback and restore. Invalid descriptor/type selections still
 refuse without losing the current binding. The two groups share a real
 `MAP_SHARED` object, while original mmap locking and other native stateful
 callees remain under the checked declared boundary.
-[Functional results](task-only-leases-data/functional.csv),
-[BusyBox](task-only-leases-data/busybox.csv),
-[selection/restore](task-only-leases-data/selection.csv).
+[Functional results](../../archive/experiments/rt-live/task-only-leases-data/functional.csv),
+[BusyBox](../../archive/experiments/rt-live/task-only-leases-data/busybox.csv),
+[selection/restore](../../archive/experiments/rt-live/task-only-leases-data/selection.csv).
 
 The previous test retained parent view descriptors and compiled observers
 until groups finished; its collective graph release did not isolate a task
@@ -37,8 +37,8 @@ one group restore through the native BPF syscall, checks independent graph
 retirement while both group tasks are still held, then releases the peer.
 The manager program and diagnostic BTF objects own none of the eight target
 graphs. Final ID checks report eight releases in each non-oracle guest.
-[Admissions](task-only-leases-data/admission.csv),
-[final releases](task-only-leases-data/released.csv).
+[Admissions](../../archive/experiments/rt-live/task-only-leases-data/admission.csv),
+[final releases](../../archive/experiments/rt-live/task-only-leases-data/released.csv).
 
 A fourth, separately observed compiled regression preserves the earlier
 native/O0/O2/swap/restore phases and matches **810/810 expected actual entry
@@ -47,8 +47,8 @@ BusyBox blocks also pass. This observer-bearing arm is explicitly separate
 from the task-only evidence: there is no exact compiled-call-count claim for
 the observer-free primary. Across all four boots:4,128 functional rows,
 32 BusyBox blocks,24 final graph releases,zero controller errors.
-[Regression routing](task-only-leases-data/regression-routing.csv),
-[raw counters](task-only-leases-data/regression-observed.csv).
+[Regression routing](../../archive/experiments/rt-live/task-only-leases-data/regression-routing.csv),
+[raw counters](../../archive/experiments/rt-live/task-only-leases-data/regression-observed.csv).
 
 The four roots are `__x64_sys_sched_get_priority_max`,
 `__x64_sys_sched_get_priority_min`, `__x64_sys_mmap` and `__x64_sys_time`.
@@ -57,8 +57,8 @@ previous canonical inputs:16 retained artifact references. This step changes
 only the cold experiment controller. No kernel, compiler, BPF/JIT component
 code or call-path instruction changes; existing task-table load/indirect call
 stays. No new timing samples; per-call medians/tails remain unknown.
-[Canonical readback](task-only-leases-data/canonical-inputs.csv),
-[exact image identities](task-only-leases-data/images.csv).
+[Canonical readback](../../archive/experiments/rt-live/task-only-leases-data/canonical-inputs.csv),
+[exact image identities](../../archive/experiments/rt-live/task-only-leases-data/images.csv).
 
 This is bounded same-source specialization and ownership/restore evidence,
 not acceptance of PoC5 or6. No deterministic selected sleeping-frame witness,
@@ -67,8 +67,8 @@ inverse contracts, two different stateful scheduler algorithms, or checked
 worker/IRQ propagation is established. Explicit representation,
 synchronization/lock-order, ownership/lifetime, callback, in-flight, migration
 and rollback obligations retain those gaps.
-[Compatibility obligations](task-only-leases-data/compatibility-obligations.csv),
-[scope](task-only-leases-data/scope.csv).
+[Compatibility obligations](../../archive/experiments/rt-live/task-only-leases-data/compatibility-obligations.csv),
+[scope](../../archive/experiments/rt-live/task-only-leases-data/scope.csv).
 
 Unique linked function count is unchanged by these four already published
 roots. The common2,422-entry runtime358 cohort and these task-context boots
@@ -81,7 +81,7 @@ Exact runnable inputs, frozen controller dependencies, build/KVM recipes and
 all four guest transcripts/outputs are retained in CRC-read `inputs.zip` and
 `outputs.zip` under that run. The actual images and canonical source inputs
 remain in `results/rt-task-syscall-context-20261017-01/`; original Linux boots
-the retained earlier task image. [Replay archives](task-only-leases-data/archives.csv).
+the retained earlier task image. [Replay archives](../../archive/experiments/rt-live/task-only-leases-data/archives.csv).
 Prior pushed cleanupaa11b0ce8 removed47,880 files/1,116,962,816 allocated bytes;
 current duplicates retire after this report and extracts are pushed.
 
@@ -90,5 +90,5 @@ KVM trees: **344 files/15,806,464 allocated bytes**. All16 canonical
 references,four retained image files and two replay ZIPs remain SHA256-identical;
 ZIP CRC readbacks pass. Two RT build roots remain. Counts sum unique owned
 file blocks,not net filesystem reclamation.
-[Retirement](task-only-leases-data/retirement.csv),
-[readbacks](task-only-leases-data/retirement-checks.csv).
+[Retirement](../../archive/experiments/rt-live/task-only-leases-data/retirement.csv),
+[readbacks](../../archive/experiments/rt-live/task-only-leases-data/retirement-checks.csv).

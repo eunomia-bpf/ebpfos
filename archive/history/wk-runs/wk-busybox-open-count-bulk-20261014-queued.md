@@ -14,7 +14,7 @@ V's two selected semaphore callers newly compile but reject per-CPU writes;
 its focused admission gain is zero. [V's evidence/CSV](../../../experiments/v-verifier/SINGLE-SYMBOL-NATIVE-20261014.md).
 U's original ptrace body admits under a supplemental typed caller, while the
 unchanged 29-root cohort gains zero; this is no WK BusyBox closure gain.
-[U's evidence/CSV](../../../experiments/u-imports/trusted-source-callers-20261014/analysis.md).
+[U's evidence/CSV](../../experiments/u-imports/trusted-source-callers-20261014/analysis.md).
 
 The serialized launcher still waits for the active `065004Z` result/audit and
 pushed extracts. The current compiler, image and all root/callee preparations

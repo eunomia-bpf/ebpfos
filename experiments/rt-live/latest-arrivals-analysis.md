@@ -14,15 +14,15 @@ The common `compile` stage emits2 entries and refuses43. `batch --interface
 named` offers both emitted entries in one switch point and links both:
 `is_string_insn` and `read_current_timer`. The whole-image checked union is
 **3,378→3,380**. This is a union across scoped runs,not3,380 simultaneous
-activations. [Headline](latest-arrivals-data/headline.csv),
-[all45 outcomes](latest-arrivals-data/outcomes.csv),
-[checked bindings](latest-arrivals-data/live/functions.csv).
+activations. [Headline](../../archive/experiments/rt-live/latest-arrivals-data/headline.csv),
+[all45 outcomes](../../archive/experiments/rt-live/latest-arrivals-data/outcomes.csv),
+[checked bindings](../../archive/experiments/rt-live/latest-arrivals-data/live/functions.csv).
 
 All refusals have an actual reason:29 missing trace sites,7 unsupported
 pointer/nonscalar results,3 emitted argument-zero contracts,3 unestablished
 runtime target sets and1 poison-control refusal. No load refusal follows the
 2 successful emissions. No guessed entry or execution-context exception is
-introduced. [Classes](latest-arrivals-data/refusal-classes.csv).
+introduced. [Classes](../../archive/experiments/rt-live/latest-arrivals-data/refusal-classes.csv).
 
 Separate native/compiled KVM boots use the shared named runtime. The command
 sequence links2,unlinks2,rolls back to2,and rolls back to native;all10 entry-byte
@@ -43,7 +43,7 @@ union;it does not turn refusals into links. PoCs5/6 remain unaccepted.
 The shared `tools/rt.py report-batch` command checks all receipts and writes
 the committed tables. Exact inputs,tools and outputs are CRC-checked in
 `results/rt-unused-marker-20261018-01/arrivals-inputs.zip` and
-`arrivals-outputs.zip`;[archive counts/hashes](latest-arrivals-data/archives.csv).
+`arrivals-outputs.zip`;[archive counts/hashes](../../archive/experiments/rt-live/latest-arrivals-data/archives.csv).
 The active same-input compiler repair is separate;its incomplete measurements
 supply no result for this batch.
 
@@ -51,5 +51,5 @@ supply no result for this batch.
 After `38755c98a` was pushed,retirement removes2,028 expanded files and
 19,587,072 summed allocated path bytes,not measured net free space. Shared
 report replay from the checked archives reproduces every table after deletion.
-[Receipt](latest-arrivals-data/retirement.csv). Only the separate active
+[Receipt](../../archive/experiments/rt-live/latest-arrivals-data/retirement.csv). Only the separate active
 compiler-repair build remains;no canonical/other-lane inputs are removed.

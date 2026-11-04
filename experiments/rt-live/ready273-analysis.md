@@ -3,20 +3,20 @@
 **273 functions linked in place together (+1):231 kernel/sched plus42 across
 11 other source modules.** Canonical BusyBox membership remains69/1,012.
 These are installed bindings, not measured execution counts.
-[Every binding/cost column](ready273-data/functions.csv),
-[modules](ready273-data/modules.csv), [intake](ready273-data/ready-intake.csv).
+[Every binding/cost column](../../archive/experiments/rt-live/ready273-data/functions.csv),
+[modules](../../archive/experiments/rt-live/ready273-data/modules.csv), [intake](../../archive/experiments/rt-live/ready273-data/ready-intake.csv).
 
-SCH's [checked-provider handoff](../sch-file-link/provider-abi-20261016/analysis.md)
+SCH's [checked-provider handoff](../../archive/experiments/sch-file-link/provider-abi-20261016/analysis.md)
 has one new ready name, init_dl_rq. Consume it at the next arrival switch
 without waiting for its enclosing module. Preserve every selected row of
 RT's272-function snapshot, including optimized/reordered resident graphs.
 The producer's other preparation/load refusals remain refused; they receive
-no installation credit. [Exact residents](ready273-data/retained-residents.csv),
-[candidate](ready273-data/candidates.csv). Rebase the new object through the
+no installation credit. [Exact residents](../../archive/experiments/rt-live/ready273-data/retained-residents.csv),
+[candidate](../../archive/experiments/rt-live/ready273-data/candidates.csv). Rebase the new object through the
 frozen C++ image/field/ABI/entry tools to the existing RT execution image.
 Executable text and source-authority bytes remain identical to the producer's
 input. No manually added object trust, field write, lifetime or context fact,
-source-function adapter or activation case. [Rebase](ready273-data/rebase-census.csv).
+source-function adapter or activation case. [Rebase](../../archive/experiments/rt-live/ready273-data/rebase-census.csv).
 
 Raw:`results/rt-ready273-20261016-01/`. Three fresh four-vCPU/2GB KVM boots run
 native Linux separately, normal activation and forced workload failure.
@@ -25,15 +25,15 @@ all273. Load, offered-cold, selected-cold and controller errors are zero.
 The initial272 use the unchanged234-entry journal capacity as234+38; the
 single newly completed arrival has one subsequent journal/publication point.
 All272 duplicate resident observations preserve the selected objects.
-[Arms](ready273-data/arms.csv), [journals](ready273-data/journals.csv),
-[progress](ready273-data/progress.csv).
+[Arms](../../archive/experiments/rt-live/ready273-data/arms.csv), [journals](../../archive/experiments/rt-live/ready273-data/journals.csv),
+[progress](../../archive/experiments/rt-live/ready273-data/progress.csv).
 
 All5,766 entry-byte checks pass: actual direct-JMP targets for both loaded
 versions, invalid-wave preservation, reverse rollback and native restoration.
-[Bytes](ready273-data/entry-bytes.csv). Native completes two BusyBox blocks;
+[Bytes](../../archive/experiments/rt-live/ready273-data/entry-bytes.csv). Native completes two BusyBox blocks;
 normal completes38, including two with273 installed; forced failure completes
 34 plus279 partial bytes. Every complete body equals separate native Linux;
-the partial tail is not credited. [Workload](ready273-data/workload.csv).
+the partial tail is not credited. [Workload](../../archive/experiments/rt-live/ready273-data/workload.csv).
 Existing scheduling state/layouts remain in place. Stock text patching and
 the following stop-machine publication point remain unchanged; this is not
 a claim that all patch writes occur with CPUs stopped. Old graphs remain
@@ -48,19 +48,19 @@ inventing an edge. The reporting reader initially asserted on this valid
 empty result after all three KVM arms had passed. Its generic correction
 writes a header-only caller CSV while keeping nonempty body-dump assertions.
 The original reader, stop receipt and correction are retained; only the
-reader is rerun, with no new execution or timing. [Caller census](ready273-data/native-callers.csv).
+reader is rerun, with no new execution or timing. [Caller census](../../archive/experiments/rt-live/ready273-data/native-callers.csv).
 Per-function hits, return/state differentials, failed individual differentials
 and median/tail costs remain unmeasured. Cost columns stay blank and new timing
 samples are zero. Whole-workload equality proves neither individual execution
 nor full state equivalence. EV267's prior observations keep their own cohort.
 
 The dumps contain209 decoded instructions across new JIT bodies, native
-bodies and the actual execution image. [Every instruction](ready273-data/instructions.csv),
-[extents](ready273-data/code-counts.csv), [transfers](ready273-data/calls.csv).
+bodies and the actual execution image. [Every instruction](../../archive/experiments/rt-live/ready273-data/instructions.csv),
+[extents](../../archive/experiments/rt-live/ready273-data/code-counts.csv), [transfers](../../archive/experiments/rt-live/ready273-data/calls.csv).
 All117 JIT instructions are individually classified, including source work,
 without treating a whole helper as framework overhead.
-[Instruction attribution](ready273-data/instruction-attribution.csv),
-[category counts](ready273-data/attribution-counts.csv).
+[Instruction attribution](../../archive/experiments/rt-live/ready273-data/instruction-attribution.csv),
+[category counts](../../archive/experiments/rt-live/ready273-data/attribution-counts.csv).
 
 | Body | Compiled JIT | Native |
 |---|---:|---:|
@@ -126,7 +126,7 @@ resident triples keep their exact prior RT-owned paths. Actual image remains
 After feature76c0e532b and its extracts were pushed, retired the finished
 ready273 scratch (1,698 files/248,447,751 logical bytes) and the preceding
 ready272 verifier/transport bulk (1,094 files/6,683,044 logical bytes).
-The [retirement inventory](ready273-data/retirement.csv) totals2,792 files/
+The [retirement inventory](../../archive/experiments/rt-live/ready273-data/retirement.csv) totals2,792 files/
 255,130,795 logical bytes, not measured filesystem reclamation. A complete
 per-file plan preceded deletion. All273 selected object/IR/authority triples,
 operational image/controller/manager, code/control/source evidence and this
@@ -136,7 +136,7 @@ was removed and no execution/count/performance claim changes.
 After the successor [single-journal step](single-journal-analysis.md) and its
 extracts were pushed, retired this run's superseded verifier/guest-transport
 bulk:1,098 files/6,701,573 logical bytes, with a complete plan written first.
-[Successor inventory](single-journal-data/retirement.csv). Exact selected
+[Successor inventory](../../archive/experiments/rt-live/single-journal-data/retirement.csv). Exact selected
 triples, actual JIT/code, source/controls and compact KVM receipts remain;
 latest complete raw KVM output is now
 `results/rt-single-journal-20261016-01/kvm/`. Retired deep guest transport

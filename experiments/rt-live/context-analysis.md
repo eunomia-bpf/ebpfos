@@ -13,15 +13,15 @@ This is the newer WK 178-root cohort. Compared with the historical
 now activate and 25 prior bindings are absent here. The current total is 103,
 not a net count gain or the sum of two experiments. Fourteen prior source
 roots, including 13 active entries, were already absent from the newer WK
-selection. The [complete delta](context-data/cohort-delta.csv) and
-[all 178 requests](context-data/requested.csv) preserve this scope change.
+selection. The [complete delta](../../archive/experiments/rt-live/context-data/cohort-delta.csv) and
+[all 178 requests](../../archive/experiments/rt-live/context-data/requested.csv) preserve this scope change.
 
 Raw evidence is `results/rt-scheduler-context-20261015-08/`. Extracts include
-[counts](context-data/counts.csv), [actual bindings](context-data/bindings.csv),
-[all preparation refusals](context-data/selection-refusals.csv),
-[admission](context-data/admission.csv), [journal](context-data/journal.csv),
-[entry bytes](context-data/entry-code.csv), [workloads](context-data/workloads.csv),
-and [execution identities](context-data/identity.csv). Every normal native and
+[counts](../../archive/experiments/rt-live/context-data/counts.csv), [actual bindings](../../archive/experiments/rt-live/context-data/bindings.csv),
+[all preparation refusals](../../archive/experiments/rt-live/context-data/selection-refusals.csv),
+[admission](../../archive/experiments/rt-live/context-data/admission.csv), [journal](../../archive/experiments/rt-live/context-data/journal.csv),
+[entry bytes](../../archive/experiments/rt-live/context-data/entry-code.csv), [workloads](../../archive/experiments/rt-live/context-data/workloads.csv),
+and [execution identities](../../archive/experiments/rt-live/context-data/identity.csv). Every normal native and
 compiled controller exits zero; the injected-failure exit one/two reported
 errors are intentional. No guest reports an Oops or panic.
 
@@ -34,7 +34,7 @@ Read-only attribution of the **actual translated** bytecode resolves all 126
 loaded functions: 23 ordinary calls target `bpf_per_cpu_ptr`, while two target
 `arch_bpf_timed_may_goto`. The latter occur in `dl_clear_root_domain` and
 `rto_next_cpu`. Linux's stock timed-loop fixup introduced them after admission.
-[Call attribution](context-data/context-calls.csv) retains every resolved call.
+[Call attribution](../../archive/experiments/rt-live/context-data/context-calls.csv) retains every resolved call.
 
 The stock architecture helper uses the current function's initialized loop
 stack slots and `bpf_check_timed_may_goto`; it does not require a BPF run
@@ -46,7 +46,7 @@ A three-line cold-substrate candidate recognizes that stock internal call.
 The C object builds, but its native image relink fails because two borrowed
 thin-archive metadata members have been retired:
 `common-catalog/probe.o` and `common-catalog/prototype-source/types.o`.
-[Missing-input records](context-data/image-refusals.csv) retain both paths.
+[Missing-input records](../../archive/experiments/rt-live/context-data/image-refusals.csv) retain both paths.
 The candidate was never booted or credited as a fix. Its patch and failed
 build commands remain raw; the live kernel edit was reverted. The executed
 kernel remains `e96d53bd85913f540a76d132d39646061aa1befd` and the existing
@@ -67,7 +67,7 @@ cause. The resulting 106-original library has no unsupported timed-loop fixup.
 Both copies independently check all 106 originals and ten support globals at
 **4,907 instructions** under the unchanged 1,000,000 limit. All **55** surviving
 source-write declarations bind through the matching ordinary libbpf; the
-[bound-record extract](context-data/bound-authority.csv) captures each load's
+[bound-record extract](../../archive/experiments/rt-live/context-data/bound-authority.csv) captures each load's
 actual cold options separately from the compiler input. Linux
 globals and per-CPU storage remain the real objects. No verifier, budget,
 JIT, interpreter, cache, native-set entry or KOperation changes in this run.
@@ -111,7 +111,7 @@ counts or the isolated price of entry binding.
 | `task_tick_stop` | unavailable | unavailable | 315 / 380 |
 
 The last row has four compiled samples and no native comparison. The complete
-[per-function CSV](context-data/per-call.csv) includes blank cells for every
+[per-function CSV](../../archive/experiments/rt-live/context-data/per-call.csv) includes blank cells for every
 unobserved entry. Matched-input effects, code placement and observation effects
 remain unresolved; these measurements do not establish direct-call-equivalent
 performance. Paired medians differ by -20 to +260 ns in these observed rows.
@@ -119,21 +119,21 @@ performance. Paired medians differ by -20 to +260 ns in these observed rows.
 The fixed first-2,048-per-CPU/function/version windows retain 17,742 native
 and 28,308 compiled spans, omitting 154,955/110,347 later spans. These p99s
 are bounded-window quantiles, not complete workload tails. The
-[sampling extract](context-data/sampling.csv) retains both arms' context,
+[sampling extract](../../archive/experiments/rt-live/context-data/sampling.csv) retains both arms' context,
 pairing and omission counters.
 
 One shared empty-input, no-memory-effect case (`arch_cpu_idle_exit`) matches
 in both versions: one checked function, two versioned comparisons, zero failed
 functions. **102 active functions lack a function-level differential.** The
-[differential](context-data/differential.csv) and
-[captured cases](context-data/differential-cases.csv) do not promote BusyBox
+[differential](../../archive/experiments/rt-live/context-data/differential.csv) and
+[captured cases](../../archive/experiments/rt-live/context-data/differential-cases.csv) do not promote BusyBox
 completion or unpaired stateful observations to a general semantic proof.
 
 The urgent disk cleanup was completed and pushed before this resumed run:
 197 cited/pushed RT outputs and 40 inactive build outputs were removed,
 18,797,961,216 allocated bytes in total. The active inputs and uncited results
-were retained; the [removal manifest](frontier-data/cleanup.csv) remains committed.
+were retained; the [removal manifest](../../archive/experiments/rt-live/frontier-data/cleanup.csv) remains committed.
 This step creates no compressed build experiments. Its inactive outputs are
 removed after this analysis and CSVs are pushed.
 
-Cleanup (2026-10-15): removed 2 cited, pushed raw run directories and 36 inactive build outputs/intermediates (722771968 allocated bytes); retained one active RT input tree and the native-replay receipts; [exact paths](context-data/cleanup.csv).
+Cleanup (2026-10-15): removed 2 cited, pushed raw run directories and 36 inactive build outputs/intermediates (722771968 allocated bytes); retained one active RT input tree and the native-replay receipts; [exact paths](../../archive/experiments/rt-live/context-data/cleanup.csv).

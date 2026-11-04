@@ -1,6 +1,6 @@
 # A split-BTF copy borrowed a string invalidated by its destination
 
-The [RT component-table execution report and CSVs](../../experiments/rt-linking/component-tables-execution-20261028/analysis.md)
+The [RT component-table execution report and CSVs](../experiments/rt-linking/component-tables-execution-20261028/analysis.md)
 retain a real module-build resolver SIGSEGV. Source and destination split BTF
 shared the same raw base. `btf_rewrite_str` borrowed a name from that base;
 `btf__add_str` built its string index and freed the borrowed storage before

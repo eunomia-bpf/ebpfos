@@ -22,10 +22,10 @@ per-call costs or usefulness measurements.
 
 Raw evidence is `results/rt-delivery-20261019-01/`. Final `pipes/` is the only
 pair credited above; the earlier `run/` failed pair is retained separately.
-[Extracted summary](delivery-20261019-01-data/summary.csv),
-[worker phases](delivery-20261019-01-data/workers.csv),
-[shared objects](delivery-20261019-01-data/objects.csv) and
-[named receipts](delivery-20261019-01-data/live/named-commands.csv) are committed.
+[Extracted summary](../../archive/experiments/rt-live/delivery-20261019-01-data/summary.csv),
+[worker phases](../../archive/experiments/rt-live/delivery-20261019-01-data/workers.csv),
+[shared objects](../../archive/experiments/rt-live/delivery-20261019-01-data/objects.csv) and
+[named receipts](../../archive/experiments/rt-live/delivery-20261019-01-data/live/named-commands.csv) are committed.
 The reader uses the shared task collector, which checks offered history,
 candidate/version bindings, acknowledged worker/index, entry observations and
 separate native output. Receipts establish ownership; observed calls establish
@@ -103,7 +103,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/d
   --out results/rt-delivery-replay --guest-jobs 1
 python3 experiments/rt-live/cooperative-delivery/analyze.py \
   --run results/rt-delivery-20261019-01/pipes \
-  --out experiments/rt-live/delivery-20261019-01-data
+  --out archive/experiments/rt-live/delivery-20261019-01-data
 ```
 
 After retirement restore this step's inputs.zip/outputs.zip from the repository

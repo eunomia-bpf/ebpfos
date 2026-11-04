@@ -5,8 +5,8 @@ across11 other source modules;72 canonical BusyBox members/1,012.** All281
 preceding function names survive on the new coherent image. Zero distinct
 functions are added. These are fresh-image links of relocated graphs; the old
 ELF/authority/IR triples are preserved in their preceding raw runs, while this
-run retains the actual new triples. [Functions](catalog8459-data/functions.csv),
-[modules](catalog8459-data/modules.csv), [intake](catalog8459-data/intake.csv).
+run retains the actual new triples. [Functions](../../archive/experiments/rt-live/catalog8459-data/functions.csv),
+[modules](../../archive/experiments/rt-live/catalog8459-data/modules.csv), [intake](../../archive/experiments/rt-live/catalog8459-data/intake.csv).
 
 The previous RT guest used the older native catalog while WK/SCH's current
 source boundary requires8,459 interfaces. SC's [final-storage guest](../sc-static-calls/FINAL-LINK-STORAGE-20261016.md)
@@ -25,10 +25,10 @@ keep each original VAR and extent;3,529 allocation coordinates move to their
 actual final-ELF positions. Twenty types append the five existing RT APIs and
 their original complete closures. Each actual guest registers8,459 native
 interfaces with registration/replacement returns0/0.
-[Type preservation](catalog8459-data/type-preservation.csv),
-[moved coordinates](catalog8459-data/moved-storage.csv),
-[actual registry](catalog8459-data/registry.csv),
-[actual images/hashes](catalog8459-data/images.csv).
+[Type preservation](../../archive/experiments/rt-live/catalog8459-data/type-preservation.csv),
+[moved coordinates](../../archive/experiments/rt-live/catalog8459-data/moved-storage.csv),
+[actual registry](../../archive/experiments/rt-live/catalog8459-data/registry.csv),
+[actual images/hashes](../../archive/experiments/rt-live/catalog8459-data/images.csv).
 
 The common C++ relocation and field tools remap every retained graph before
 code generation and native-entry planning:281/281 pass host preparation;
@@ -44,7 +44,7 @@ five emit entry-ready objects, four refuse a logical source-ABI mismatch with
 the cpu_util provider, and fair_server_pick_task retains its emitted result-ABI
 refusal. This is a fresh cross-image/recipe result, not an isolated compiler-rule
 delta or ten admissions. Every remaining host refusal is kept.
-[All ten next stops/owners](catalog8459-data/class-next-stops.csv).
+[All ten next stops/owners](../../archive/experiments/rt-live/catalog8459-data/class-next-stops.csv).
 
 Five emitted offers—sched_set_fifo, sched_set_fifo_low,
 sched_set_fifo_secondary, sched_setscheduler and sched_setscheduler_nocheck—then
@@ -56,7 +56,7 @@ The FIFO roots stop at instruction121/147 processed; the other two at127/151.
 The root's simple own-body admission is not a complete dependency-graph proof.
 No cold request follows these load refusals; their carried cold_link−22 column
 is not a kernel cold-link refusal.
-[Every load, actual scope/PC/count](catalog8459-data/all-load-refusals.csv).
+[Every load, actual scope/PC/count](../../archive/experiments/rt-live/catalog8459-data/all-load-refusals.csv).
 U/V own this common typed-memory caller obligation; SCH/U own the four provider
 source-ABI stops, P/V the result ABI. No failed graph is installed.
 
@@ -67,7 +67,7 @@ profile does not allow a compiled caller to erase an existing typed pointer's
 write authority. An already linked callee is not evidence that this caller
 contract passes. The verifier refusal remains enforced; no pointer cast,
 stronger tag, larger span, native fallback or same-name substitution is used
-to hide it. [Actual emitted profiles](catalog8459-data/callee-profiles.csv).
+to hide it. [Actual emitted profiles](../../archive/experiments/rt-live/catalog8459-data/callee-profiles.csv).
 
 Three fresh four-vCPU/2GiB KVM boots use the actual new image: separate native
 Linux, normal compiled switch and injected workload failure. Each compiled arm
@@ -76,17 +76,17 @@ switches versions and restores every native prefix. Both report0 controller/
 cold-link errors and5 logical whole-object load refusals. All **2,810
 entry-byte observations match**. The second ready snapshot offers the five new
 emissions immediately; their verification failures leave all existing links
-intact. [Arms](catalog8459-data/arms.csv),
-[journals](catalog8459-data/journals.csv),
-[bytes](catalog8459-data/entry-bytes.csv),
-[offer receipts](catalog8459-data/offer-receipts.csv).
+intact. [Arms](../../archive/experiments/rt-live/catalog8459-data/arms.csv),
+[journals](../../archive/experiments/rt-live/catalog8459-data/journals.csv),
+[bytes](../../archive/experiments/rt-live/catalog8459-data/entry-bytes.csv),
+[offer receipts](../../archive/experiments/rt-live/catalog8459-data/offer-receipts.csv).
 
 Native completes2 BusyBox blocks, normal
 50 including2 at281;
 forced failure completes46 plus
 25 partial tail bytes. Every complete body equals
 the separate native oracle. No partial block gets completed-work credit.
-[Workload](catalog8459-data/workload.csv). This is output evidence, not individual
+[Workload](../../archive/experiments/rt-live/catalog8459-data/workload.csv). This is output evidence, not individual
 source return/state equivalence. Individual failed-differential counts remain
 unmeasured, separate from the five actual load refusals.
 
@@ -101,16 +101,16 @@ Code inspection retains283 decoded JIT/native rows for entity_eligible and its
 vruntime_eligible helper:22 instructions/77B and189/707B versus native4/18B and
 32/109B. The static native-caller search finds0 aligned edges; no dynamic stack
 or hit is inferred. Both actual JIT bodies match the preceding image after known transfer-address
-normalization; [comparison](catalog8459-data/old-new-code.csv).
+normalization; [comparison](../../archive/experiments/rt-live/catalog8459-data/old-new-code.csv).
 No body instruction reduction is claimed. The seven
 compared cold-manager executable/relocation/map/data/license/symbol sections
 are byte-identical to the preceding manager. The installed entry still has
 one5-byte direct JMP, with no ordinary-call controller, program-run wrapper,
 lock, atomic, lookup, ticket, counter or version test. Source checks and
-synchronization remain. [All instructions](catalog8459-data/instructions.csv),
-[extents](catalog8459-data/code-counts.csv), [transfers](catalog8459-data/calls.csv),
-[caller search](catalog8459-data/native-callers.csv),
-[manager](catalog8459-data/manager-sections.csv).
+synchronization remain. [All instructions](../../archive/experiments/rt-live/catalog8459-data/instructions.csv),
+[extents](../../archive/experiments/rt-live/catalog8459-data/code-counts.csv), [transfers](../../archive/experiments/rt-live/catalog8459-data/calls.csv),
+[caller search](../../archive/experiments/rt-live/catalog8459-data/native-callers.csv),
+[manager](../../archive/experiments/rt-live/catalog8459-data/manager-sections.csv).
 
 Per-call median/tail costs and per-function hits are unmeasured on this new
 image. New timing samples0. The prior281 EV observations/prices remain with
@@ -130,7 +130,7 @@ pristine upstream-budget evidence. The compiler is not represented by one
 latest-main identity: source-based relocation/entry/import tools are frozen
 at 54dab0909, while the
 preparation SDK/plugins come from the retained SCH archive.
-[Every actual tool hash/role](catalog8459-data/tools.csv).
+[Every actual tool hash/role](../../archive/experiments/rt-live/catalog8459-data/tools.csv).
 
 Host diagnostics stay raw: LLVM's default no-exceptions flags initially refuse
 the image-link tool's existing throw paths, fixed with its required exception
@@ -152,7 +152,7 @@ Raw:`results/rt-catalog8459-20261016-01/`. Canonical new-image manifest:
 current-functions.json.gz; actual durable image:execution-image/.
 All accepted triples, failed candidate inputs/full load logs, initial packaging
 failures, exact compiler/runtime/source recipes and final native aggregate are
-retained. [Archives](catalog8459-data/archives.csv). Reusable capacity281 tools
+retained. [Archives](../../archive/experiments/rt-live/catalog8459-data/archives.csv). Reusable capacity281 tools
 are promoted under `.build/rt-whole-scheduler-20261016-01/arrivals/catalog8459/`.
 Finished scratch retires after analysis/extract push and a complete inventory;
 two RT build roots remain. Existing SC/WK borrowed inputs are preserved.
@@ -162,4 +162,4 @@ catalog8459 scratch:5,139 files/1,088,328,066 logical bytes.
 The complete per-file inventory preceded deletion. All281 canonical triples,
 actual image, promoted tools, complete input archives, native/normal/failure
 KVM, all20 refused loads and code readback remain. Two RT build roots remain.
-[Retirement](catalog8459-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/catalog8459-data/retirement.csv).

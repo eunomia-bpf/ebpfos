@@ -5,8 +5,8 @@ across11 other source modules;72 canonical BusyBox members/1,012.** The explicit
 control links280 before and281 after this repair. This recovers a discarded
 eligible binding in that control, not a new distinct canonical function.
 All281 prior rows and ELF/authority/final-IR triples stay exact.
-[Bindings/cost columns](cold-choice-data/functions.csv),
-[modules](cold-choice-data/modules.csv), [before/after](cold-choice-data/before-after.csv).
+[Bindings/cost columns](../../archive/experiments/rt-live/cold-choice-data/functions.csv),
+[modules](../../archive/experiments/rt-live/cold-choice-data/modules.csv), [before/after](../../archive/experiments/rt-live/cold-choice-data/before-after.csv).
 
 The [preceding repair](second-arrival-analysis.md) selects the second graph
 when the first fails loading. It still drops a callable second graph when both
@@ -17,7 +17,7 @@ ID and goes through the unchanged L1 native prototype/context/entry checks.
 A successful candidate occupies both journal slots. Uncertain transport or
 release ownership still stops publication; it never triggers another selection.
 No failed graph is bound and no per-function runtime case is added.
-[Controller](ondemand_switch.cpp), [all selection legs](cold-choice-data/selections.csv).
+[Controller](ondemand_switch.cpp), [all selection legs](../../archive/experiments/rt-live/cold-choice-data/selections.csv).
 
 The absent-export controls use real, unmodified, independently admitted lock
 and unlock graphs with equal void(void) C signatures: the requested unlock's
@@ -36,9 +36,9 @@ offered;282 have an admitted graph, one fails both loads. Before keeps/restores
 Both corrected compiled arms link237 scheduler/281 total, switch and restore
 all281 in one journal each, with **2,810 matching entry-byte checks** and0
 controller errors. One logical cold-entry refusal and one load refusal remain.
-[Arms](cold-choice-data/arms.csv), [journals](cold-choice-data/journals.csv),
-[corrected bytes](cold-choice-data/entry-bytes.csv),
-[before bytes](cold-choice-data/before-entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/cold-choice-data/arms.csv), [journals](../../archive/experiments/rt-live/cold-choice-data/journals.csv),
+[corrected bytes](../../archive/experiments/rt-live/cold-choice-data/entry-bytes.csv),
+[before bytes](../../archive/experiments/rt-live/cold-choice-data/before-entry-bytes.csv).
 
 For unlock, pair/first-only resolution returns ENOENT locally because that
 first object lacks the requested BTF export: no L1 request or lease is issued.
@@ -51,16 +51,16 @@ be referenced or trusted at _raw_spin_lock_irqsave; no cold request follows.
 The three offered-resolution failures include local missing-export results;
 they are not three kernel refusals or three lost functions. Load/admission,
 export resolution, entry availability and actual binding counts stay separate.
-[Exact selections/requests](cold-choice-data/selections.csv),
-[distinct counts](cold-choice-data/intake.csv).
+[Exact selections/requests](../../archive/experiments/rt-live/cold-choice-data/selections.csv),
+[distinct counts](../../archive/experiments/rt-live/cold-choice-data/intake.csv).
 
 Native completes2 BusyBox blocks; normal
 39 including2 at281;
 forced failure37 plus42 partial
 tail bytes. Every complete body equals separate native Linux. The before
 control's36 complete blocks also match. Partial output gets no
-completed-block credit. [Current workload](cold-choice-data/workload.csv),
-[before workload](cold-choice-data/before-workload.csv).
+completed-block credit. [Current workload](../../archive/experiments/rt-live/cold-choice-data/workload.csv),
+[before workload](../../archive/experiments/rt-live/cold-choice-data/before-workload.csv).
 
 The old collector asserts that a selected second graph implies a first-load
 failure. Replaying it on the corrected actual guest receipts reproduces that
@@ -70,8 +70,8 @@ objects/authority/IDs/targets and all existing journal/byte/workload checks.
 Two read-only legacy replays, on the previous first-load-refusal and latest
 BusyBox-intake guests, preserve each exact281-row canonical manifest; no extra
 guest or new execution credit.
-[Reader controls](cold-choice-data/reader-controls.csv),
-[legacy replays](cold-choice-data/legacy-readers.csv).
+[Reader controls](../../archive/experiments/rt-live/cold-choice-data/reader-controls.csv),
+[legacy replays](../../archive/experiments/rt-live/cold-choice-data/legacy-readers.csv).
 
 The old code reader also assumes an unlinked root was dumped from its first
 graph. It fails FileNotFoundError on the before control's missing first export.
@@ -84,13 +84,13 @@ now linked unlock root remain19 instructions/70B, and its compiled slowpath
 forwarder9/27B; both actual machine bodies agree after known transfer-address
 normalization. Nothing was removed from either body. Native root9/44B and the
 existing three-instruction C-ABI forwarder remain visible.
-[Machine comparison](cold-choice-data/loaded-code-comparison.csv),
-[all extents](cold-choice-data/code-counts.csv),
-[all instructions](cold-choice-data/instructions.csv),
-[transfers](cold-choice-data/calls.csv),
-[whole native callers](cold-choice-data/native-callers.csv).
+[Machine comparison](../../archive/experiments/rt-live/cold-choice-data/loaded-code-comparison.csv),
+[all extents](../../archive/experiments/rt-live/cold-choice-data/code-counts.csv),
+[all instructions](../../archive/experiments/rt-live/cold-choice-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/cold-choice-data/calls.csv),
+[whole native callers](../../archive/experiments/rt-live/cold-choice-data/native-callers.csv).
 
-[All31 root/compiled-forwarder/native-boundary instructions and origins](cold-choice-data/instruction-attribution.csv)
+[All31 root/compiled-forwarder/native-boundary instructions and origins](../../archive/experiments/rt-live/cold-choice-data/instruction-attribution.csv)
 identify landing/frame work, descriptor-only R13 saves, argument copies,
 global address materialization, atomic-result comparison and boundary calls.
 Original source work remains separate. These static paths are not observed
@@ -102,7 +102,7 @@ The manager's seven compared executable/relocation/map/data/license/symbol
 sections remain identical. All changes are cold selection and readback; the
 installed entry still uses one5-byte direct JMP and no per-call controller,
 program-run wrapper, lock, atomic, lookup, ticket, counter or version test.
-Source synchronization/checks remain. [Manager](cold-choice-data/manager-sections.csv).
+Source synchronization/checks remain. [Manager](../../archive/experiments/rt-live/cold-choice-data/manager-sections.csv).
 The host report initially duplicated the existing patch-phase column; its exact
 failed script/receipt and corrected run_phase column are retained, with0 guests
 rerun and no execution change.
@@ -138,4 +138,4 @@ cold-choice scratch:2,341 files/354,457,812 logical bytes.
 The complete per-file inventory preceded deletion. All281 canonical triples,
 actual image, promoted tools, source/controls archive, full current and
 before KVM and code readback remain. Two RT build roots remain.
-[Retirement](cold-choice-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/cold-choice-data/retirement.csv).

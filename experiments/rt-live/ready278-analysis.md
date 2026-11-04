@@ -4,17 +4,17 @@
 other modules;69 canonical BusyBox members/1,012.** RT's current set grows
 276→277→278 across two immediate intake steps. This consumes two previously
 SCH-verified functions, not two further unique global admissions. All277
-preceding RT selections stay exact. [Functions/cost columns](ready278-data/functions.csv),
-[modules](ready278-data/modules.csv), [residents](ready278-data/retained-residents.csv).
+preceding RT selections stay exact. [Functions/cost columns](../../archive/experiments/rt-live/ready278-data/functions.csv),
+[modules](../../archive/experiments/rt-live/ready278-data/modules.csv), [residents](../../archive/experiments/rt-live/ready278-data/retained-residents.csv).
 
 Offer every new eligible name from SCH's committed
-[compiled-provider handoff](../sch-file-link/body-providers-20261016/analysis.md)
+[compiled-provider handoff](../../archive/experiments/sch-file-link/body-providers-20261016/analysis.md)
 and WK's [three-function intake](../../archive/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md).
 set_cpus_allowed_fair passes the full load and links at the next switch.
 update_deadline passes ordinary host emission/entry ABI planning, then its
 full native-entry load refuses. Its native entry stays untouched; no offered
 program is treated as verified based only on host preparation or a WK body
-verdict. [Intake](ready278-data/ready-intake.csv), [every outcome](ready278-data/candidates.csv).
+verdict. [Intake](../../archive/experiments/rt-live/ready278-data/ready-intake.csv), [every outcome](../../archive/experiments/rt-live/ready278-data/candidates.csv).
 
 Raw:`results/rt-ready279-20261016-01/` (the offer capacity is279; actual
 installed count is278). Three fresh four-vCPU/2GB KVM boots run separate
@@ -24,12 +24,12 @@ candidate load failure (both copies reject), have zero cold/controller errors,
 and restore278. The initial277 and next admitted arrival use two journals;
 the arrival is published as soon as checked. All4,442 entry-byte checks match,
 including invalid-arrival preservation, compiled targets and native restoration.
-[Arms](ready278-data/arms.csv), [journals](ready278-data/journals.csv),
-[entry-check parts](ready278-data/entry-byte-parts.csv).
+[Arms](../../archive/experiments/rt-live/ready278-data/arms.csv), [journals](../../archive/experiments/rt-live/ready278-data/journals.csv),
+[entry-check parts](../../archive/experiments/rt-live/ready278-data/entry-byte-parts.csv).
 
 Native completes two BusyBox blocks; normal40 including two at278; forced38
 plus320 incomplete tail bytes. Every complete body equals separate native;
-the tail receives no credit. [Workload](ready278-data/workload.csv).
+the tail receives no credit. [Workload](../../archive/experiments/rt-live/ready278-data/workload.csv).
 Installed bindings and output agreement do not establish individual source
 execution, return/state equivalence or current call cost. Every per-function
 hit/differential/median/tail remains unmeasured and timing samples remain0.
@@ -44,9 +44,9 @@ processes78 instructions under the unchanged1,000,000 budget. Both copies in
 both arms retain this same first stop. U/V/SCH own source-object writability
 through the imported call; no permission, trust, writable flag or field grant
 is invented here. This is a load refusal, not a failed source differential.
-[Exact stop](ready278-data/refusals.csv). Raw verifier logs remain complete.
+[Exact stop](../../archive/experiments/rt-live/ready278-data/refusals.csv). Raw verifier logs remain complete.
 
-The [preceding intake](ready277-data/wk-intake.csv) also keeps the two newly
+The [preceding intake](../../archive/experiments/rt-live/ready277-data/wk-intake.csv) also keeps the two newly
 WK-admitted I/O wrappers native. It extracts exactly3 original typed sources
 from WK121809's admitted archive. Installing the already checked import tool
 repairs a host SDK omission and emits update_deadline. Rebasing all40 committed
@@ -62,15 +62,15 @@ The new source rebase changes14 call/descriptor image-ID encodings, all resolvin
 to the same actual BTF functions. Its544B BPF text length stays fixed; field
 identities relocate through the ordinary allocation/type checks. update_deadline
 already targets this image:768B text and authority remain byte-identical.
-[Rebase](ready278-data/rebase-census.csv), [actual IDs](ready278-data/rebase-ids.csv).
+[Rebase](../../archive/experiments/rt-live/ready278-data/rebase-census.csv), [actual IDs](../../archive/experiments/rt-live/ready278-data/rebase-ids.csv).
 
 The loaded set_cpus_allowed_fair root is14 instructions/40B versus native8/27B;
 its compiled set_cpus_allowed_common helper is82/302B versus native25/93B.
 The296-row census retains every decoded JIT/native instruction and bounded
 native callees. Native callers use a class-table pointer or inline the source;
 there are zero aligned direct-native-call edges, and no observed-stack claim.
-[Counts](ready278-data/code-counts.csv), [instructions](ready278-data/instructions.csv),
-[calls](ready278-data/calls.csv), [caller extract](ready278-data/native-callers.csv).
+[Counts](../../archive/experiments/rt-live/ready278-data/code-counts.csv), [instructions](../../archive/experiments/rt-live/ready278-data/instructions.csv),
+[calls](../../archive/experiments/rt-live/ready278-data/calls.csv), [caller extract](../../archive/experiments/rt-live/ready278-data/native-callers.csv).
 This intake removes no body instructions. Existing native entry JMP remains
 outside these body extents; ordinary source calls gain no manager/program-run
 wrapper, lock, atomic, lookup, ticket, counter or version check.
@@ -100,7 +100,7 @@ superseded raw bulk retire after analysis/extracts push, with prior inventory.
 After feature9ca91e50d and its extracts were pushed, retired finished ready279
 scratch:1,747 files/255,431,921 logical bytes, plus prior ready277 main-arm
 superseded verifier/transport bulk:1,112 files/7,659,618 logical bytes.
-The [inventory summary](ready278-data/retirement.csv) totals2,859 files/
+The [inventory summary](../../archive/experiments/rt-live/ready278-data/retirement.csv) totals2,859 files/
 263,091,539 logical bytes; complete per-file inventory preceded deletion.
 All278 selected triples, promoted capacity279 tools, actual image, frozen
 source/graphs, latest complete KVM output and update_deadline failure logs

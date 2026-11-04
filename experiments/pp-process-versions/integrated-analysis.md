@@ -81,7 +81,7 @@ Clang/LLVM/LLD18.1.3 and GCC13.3 build the scoped tools/callers. The historical
 2,048-subprogram cap remains; no pristine upstream256-budget claim is made.
 No kernel/verifier/JIT/budget change or whole-image compiler batch occurs.
 
-[Attempts](integrated-data/attempts.csv) retains both image preparations,
+[Attempts](../../archive/experiments/pp-process-versions/integrated-data/attempts.csv) retains both image preparations,
 three host stops, the earlier passing pair with disordered parent output,
 the final ordered pair and two host-control runs. The first prototype copied
 13 records without deduplication, making common type names ambiguous; ABI
@@ -93,10 +93,10 @@ parent printed before configuring stdout buffering, so collector ordering
 checks correctly failed. Final code sets line buffering before output and
 reruns both guests with unchanged rebased objects. Raw failures are retained.
 
-[Shared runtime](integrated-data/shared-runtime.csv),
-[process calls](integrated-data/three-calls.csv),
-[updates](integrated-data/three-updates.csv), [costs](integrated-data/costs.csv),
-[rebase](integrated-data/rebase.csv), [image types](integrated-data/image-types.csv)
+[Shared runtime](../../archive/experiments/pp-process-versions/integrated-data/shared-runtime.csv),
+[process calls](../../archive/experiments/pp-process-versions/integrated-data/three-calls.csv),
+[updates](../../archive/experiments/pp-process-versions/integrated-data/three-updates.csv), [costs](../../archive/experiments/pp-process-versions/integrated-data/costs.csv),
+[rebase](../../archive/experiments/pp-process-versions/integrated-data/rebase.csv), [image types](../../archive/experiments/pp-process-versions/integrated-data/image-types.csv)
 and adjacent tables are the extracts. Execution tables reproduce with
 `integrated_report.py --run results/pp-integrated-20261016-05 --out <directory>`;
 image/rebase tables with `integrated_image_report.py --image-run
@@ -110,7 +110,7 @@ VMA-field-reading policies and larger per-process components remain open.
 
 After evidence commit `cd0ab8a35` was pushed, all nine owned build trees
 were removed: 1,444,532,224 allocated bytes (1377.6 MiB), with no live process
-references and no PP build trees remaining. [Retirement CSV](integrated-data/build-retirement.csv)
+references and no PP build trees remaining. [Retirement CSV](../../archive/experiments/pp-process-versions/integrated-data/build-retirement.csv)
 and raw `results/pp-integrated-20261016-05/build-retirement.json.gz` retain the
 record. Exact compressed images, source/header snapshots, tools, all failed
 attempts and complete KVM output remain. Borrowed builds were untouched.

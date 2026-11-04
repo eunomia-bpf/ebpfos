@@ -51,8 +51,8 @@ Changing only the fixture source path restores all19 controls, including
 erased and unknown pointer-result refusals. The actual loaded image's type
 comparator equals the tested slice; this still does not establish pointer-result
 activation, which has separate emitted-representation, replace-interface and
-global-verifier restrictions. [Controls](../../experiments/rt-live/ready276-data/abi-controls.csv),
-[boundary](../../experiments/rt-live/ready276-data/pointer-boundary.csv). Original
+global-verifier restrictions. [Controls](../experiments/rt-live/ready276-data/abi-controls.csv),
+[boundary](../experiments/rt-live/ready276-data/pointer-boundary.csv). Original
 host failure and repaired output remain in results/rt-ready276-20261016-01/;
 no verifier relaxation or extra KVM claim follows from this fixture repair.
 

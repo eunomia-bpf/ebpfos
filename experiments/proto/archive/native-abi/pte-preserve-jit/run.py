@@ -16,7 +16,7 @@ def main():
  out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir()
  packed(out/'image-config.gz',(IMAGE.parents[3]/'.config').read_bytes())
  for name in ('abi.h','component.cpp','control.cpp','run.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'archive/experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  try:
   command(out,['clang++-18','--version'],'compiler')
   command(out,['qemu-system-x86_64','--version'],'qemu')

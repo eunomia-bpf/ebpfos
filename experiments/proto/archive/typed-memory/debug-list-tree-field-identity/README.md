@@ -5,7 +5,7 @@ when the canonical LLVM record spelling names an equal-layout record instead?
 Which selected writers still lack that identity?
 
 **Setup.** A read-only C++ LLVM 18/libbpf diagnostic selects 208 direct stores in
-20 canonical functions from the published [writer census](../list-tree-writer-phases/README.md).
+20 canonical functions from the published [writer census](../../../../../archive/experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md).
 The input includes 192 layout-only candidates and 16 BTF-identified controls.
 The canonical linked module is decoded once in place; only these functions
 are analyzed, and IR/BTF inputs are never copied. The analyzer follows constant GEP offsets to dominating `dbg.value`

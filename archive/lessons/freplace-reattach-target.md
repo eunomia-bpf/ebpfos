@@ -2,12 +2,12 @@
 
 ## What happened
 
-In the [active helper prototype](../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md),
+In the [active helper prototype](../experiments/proto/archive/runtime/active-helper-rebind/analysis.md),
 `bpf_program__attach_freplace(ext, 0, nullptr)` attached once and detached
 successfully, then refused the same program's next attachment with `-EINVAL`.
 Two compiled mixed-version cases ran before controller exit 14. Raw:
 `results/proto-active-helper-rebind-20261011-02/compiled/control.log.gz` and
-`cases.csv.gz`; the [attempt/case extracts](../../experiments/proto/archive/runtime/active-helper-rebind/analysis.md)
+`cases.csv.gz`; the [attempt/case extracts](../experiments/proto/archive/runtime/active-helper-rebind/analysis.md)
 retain the partial run.
 
 ## Root cause
@@ -44,4 +44,4 @@ first attachment does not establish the repeated publication path.
 [Mutable static-call bindings](static-call-bindings.md),
 [Publication and retirement](px1-rcu-publication-retirement.md).
 
-The [October20 WK witnessed replacement comparison/CSV](../../experiments/eval/witnessed-replacement-20261020/analysis.md) repeats the implicit-target failure: three source functions attach once, then reject reuse with `-EINVAL`. Its corrected fresh-load recipe completes192 attach/detach pairs across four KVM boots and589824 matching native/BPF requests. Load, attachment and detach times are recorded separately from per-call windows. This measures the reload option, not explicit-target reuse or compiled-runtime publication. Raw attempts remain under `results/wk-witnessed-replacement-20261020-{02,03}/`.
+The [October20 WK witnessed replacement comparison/CSV](../experiments/eval/witnessed-replacement-20261020/analysis.md) repeats the implicit-target failure: three source functions attach once, then reject reuse with `-EINVAL`. Its corrected fresh-load recipe completes192 attach/detach pairs across four KVM boots and589824 matching native/BPF requests. Load, attachment and detach times are recorded separately from per-call windows. This measures the reload option, not explicit-target reuse or compiled-runtime publication. Raw attempts remain under `results/wk-witnessed-replacement-20261020-{02,03}/`.

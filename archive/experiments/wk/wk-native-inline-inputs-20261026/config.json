@@ -1,6 +1,6 @@
 {
   "source_commit": "da3d225c1ce16609fb1ddcb6d36807bb2658f7ca",
-  "source_report": "experiments/v-linking/f1-inline-inputs-20261026",
+  "source_report": "archive/experiments/v-linking/f1-inline-inputs-20261026",
   "primary_raw": "results/v-f1-inline-inputs-20261026",
   "reused_execution": "results/v-f1-source-closure-20261026/closure-variant02-link",
   "generic_rows": 106,

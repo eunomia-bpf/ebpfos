@@ -15,13 +15,13 @@ put the largest differences beside actual checks, calls, loop state and code
 growth, with separate protocol/compiler versions and explicit causal limits.
 [Recorded stops and observation gaps](scale-current-stops.csv) retain 233 rows covering every one
 of the 50 remaining names, retaining source and protocol distinctions.
-The [retained syscall-entry study](scale-kept-entries/analysis.md) adds four
+The [retained syscall-entry study](../../../archive/experiments/eval/overhead/scale-kept-entries/analysis.md) adds four
 prices in a separate native build that keeps these exports out of line.
 Its probe-free request differences are1.72–6.37ns/call across both batch sizes
 and repeats, including the unchanged client loop.
-The preceding [access-time and iterator study](scale-atime-input/analysis.md) adds two
+The preceding [access-time and iterator study](../../../archive/experiments/eval/overhead/scale-atime-input/analysis.md) adds two
 real-entry prices through original helper composition and checked listing reads.
-Its earlier [source-callee replay](source-callees/analysis.md) retains the older
+Its earlier [source-callee replay](../../../archive/experiments/eval/overhead/source-callees/analysis.md) retains the older
 image's clock-helper refusal.
 Counts are unions across separate images
 and replacement sets, not functions active together. No completed eBPF-kernel
@@ -39,7 +39,7 @@ logical scalar argument words; numeric address words retain all bits, while
 other pointers generally match only NULL state.
 Headline body prices give equal weight to matched class medians. Sparse calls,
 including creation of controller output logs, can therefore outweigh repeated
-workload calls in that statistic. The [shared-memory filesystem study](scale-shmem/analysis.md)
+workload calls in that statistic. The [shared-memory filesystem study](../../../archive/experiments/eval/overhead/scale-shmem/analysis.md)
 also reports prices for each workload/input class and the retained-call distribution.
 The task fixtures additionally preserve actual syscall words and checked fixed
 user-page contents. Mutable kernel objects and allocation histories are not
@@ -48,38 +48,38 @@ source input. Prices from different protocols are never pooled.
 
 | Comparison or diagnostic | KVM boots | Checked windows | Data and analysis |
 |---|---:|---:|---|
-| Native syscall calls retained before LTO | 8 | 264 | [Four new prices; actual syscall words and ordinary request windows](scale-kept-entries/analysis.md) |
-| Access-time decisions and input iterator cleanup | 8 | 312 | [Two new prices, checked timestamps and listing bytes](scale-atime-input/analysis.md) |
-| Broader native-call catalog and frame-decoder control | 10 | 312 | [Four new body prices; uncalled wrappers unpriced](scale-catalog/analysis.md) |
-| Shared-memory filesystem creation | 12 | 268 | [One new price plus nested-helper diagnostic](scale-shmem/analysis.md) |
-| First broad workloads | 8 | 240 | [112 common functions](scale-primary/scale-functions.csv) |
-| Expanded devices/performance work | 8 | 192 | [142 common functions](scale-supplement/scale-functions.csv) |
-| Pipe-limit/kernel-log controls | 4 | 12 | [2 additional functions](scale-controls/scale-functions.csv) |
+| Native syscall calls retained before LTO | 8 | 264 | [Four new prices; actual syscall words and ordinary request windows](../../../archive/experiments/eval/overhead/scale-kept-entries/analysis.md) |
+| Access-time decisions and input iterator cleanup | 8 | 312 | [Two new prices, checked timestamps and listing bytes](../../../archive/experiments/eval/overhead/scale-atime-input/analysis.md) |
+| Broader native-call catalog and frame-decoder control | 10 | 312 | [Four new body prices; uncalled wrappers unpriced](../../../archive/experiments/eval/overhead/scale-catalog/analysis.md) |
+| Shared-memory filesystem creation | 12 | 268 | [One new price plus nested-helper diagnostic](../../../archive/experiments/eval/overhead/scale-shmem/analysis.md) |
+| First broad workloads | 8 | 240 | [112 common functions](../../../archive/experiments/eval/overhead/scale-primary/scale-functions.csv) |
+| Expanded devices/performance work | 8 | 192 | [142 common functions](../../../archive/experiments/eval/overhead/scale-supplement/scale-functions.csv) |
+| Pipe-limit/kernel-log controls | 4 | 12 | [2 additional functions](../../../archive/experiments/eval/overhead/scale-controls/scale-functions.csv) |
 | Explicit task-context syscalls | 8 | 120 | [21 additional functions](scale-task-analysis.md) |
-| Additional syscall wrappers | 8 | 120 | [4 additional functions](scale-syscall-more/analysis.md) |
-| Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](scale-arrivals/analysis.md) |
-| Larger per-CPU allocations | 8 | 24 | [1 additional function](scale-percpu/analysis.md) |
-| Unchanged sysfs permissions | 8 | 24 | [1 additional function](scale-kernfs/analysis.md) |
-| Corrected serial and kernel-log helpers | 8 | 24 | [2 refreshed comparisons](scale-serial-controls/analysis.md) |
-| Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](scale-serio/analysis.md) |
-| Group sorting, ramfs and console palettes | 8 | 264 | [2 additional functions; six source/load refusals retained](scale-witnesses/analysis.md) |
-| No-fault reads with numeric address inputs | 8 | 264 | [1 additional function; recursive observer repaired](scale-nofault/analysis.md) |
-| Concurrent BPF code allocations | 8 | 24 | [1 additional function](scale-jitpack/analysis.md) |
+| Additional syscall wrappers | 8 | 120 | [4 additional functions](../../../archive/experiments/eval/overhead/scale-syscall-more/analysis.md) |
+| Newly available file/pipe/memory bodies | 8 | 192 | [19 additional functions](../../../archive/experiments/eval/overhead/scale-arrivals/analysis.md) |
+| Larger per-CPU allocations | 8 | 24 | [1 additional function](../../../archive/experiments/eval/overhead/scale-percpu/analysis.md) |
+| Unchanged sysfs permissions | 8 | 24 | [1 additional function](../../../archive/experiments/eval/overhead/scale-kernfs/analysis.md) |
+| Corrected serial and kernel-log helpers | 8 | 24 | [2 refreshed comparisons](../../../archive/experiments/eval/overhead/scale-serial-controls/analysis.md) |
+| Corrected narrow-result calls and new sysfs nodes | 8 | 264 | [1 additional function; 7 refreshed comparisons](../../../archive/experiments/eval/overhead/scale-serio/analysis.md) |
+| Group sorting, ramfs and console palettes | 8 | 264 | [2 additional functions; six source/load refusals retained](../../../archive/experiments/eval/overhead/scale-witnesses/analysis.md) |
+| No-fault reads with numeric address inputs | 8 | 264 | [1 additional function; recursive observer repaired](../../../archive/experiments/eval/overhead/scale-nofault/analysis.md) |
+| Concurrent BPF code allocations | 8 | 24 | [1 additional function](../../../archive/experiments/eval/overhead/scale-jitpack/analysis.md) |
 | Isolated scheduler bodies and expanded CPU/program-load work | 8 | 240 | [2 additional functions](scale-isolated-core/analysis.md) |
-| Absolute monotonic timer requests | 8 | 24 | [1 additional function](scale-timers/analysis.md) |
-| User-output and count-query wrappers | 8 | 120 | [5 additional functions; native fault behavior repaired](scale-queries/analysis.md) |
-| Personality query and identity source refresh | 8 | 120 | [1 additional function; eight entry/load stops retained](scale-identities/analysis.md) |
-| File checks and memory-pin arguments | 8 | 264 | [3 additional functions; one unmount input mismatch retained](scale-file-core/analysis.md) |
-| VMA merge predicates and serial baud changes | 8 | 264 | [3 additional functions; original local helper closure retained](scale-vma-serial/analysis.md) |
-| Verifier register-state helpers | 8 | 264 | [2 additional functions; fixed initializer widths and bounded BPF-load differential](scale-verifier-state/analysis.md) |
-| Further witnessed verifier initializer | 8 | 264 | [1 additional function; two original-body controls unchanged](scale-reg-not-init/analysis.md) |
-| Signal layout and source-based unmount argument roles | 8 | 288 | [2 additional functions; same unmount object and authority](scale-signal-layout/analysis.md) |
-| Scalar record in the verifier | 8 | 264 | [1 additional function; all three machine argument words retained](scale-tnum/analysis.md) |
-| File-reference release with original local helper | 8 | 240 | [1 additional function; locked atomic instruction preserved](scale-file-ref/analysis.md) |
-| Scheduler helper call tree | 4 | 96 | [Real helper work](scale-boundary/scale-boundary-summary.csv) |
-| Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](scale-arrivals-boundary/analysis.md) |
+| Absolute monotonic timer requests | 8 | 24 | [1 additional function](../../../archive/experiments/eval/overhead/scale-timers/analysis.md) |
+| User-output and count-query wrappers | 8 | 120 | [5 additional functions; native fault behavior repaired](../../../archive/experiments/eval/overhead/scale-queries/analysis.md) |
+| Personality query and identity source refresh | 8 | 120 | [1 additional function; eight entry/load stops retained](../../../archive/experiments/eval/overhead/scale-identities/analysis.md) |
+| File checks and memory-pin arguments | 8 | 264 | [3 additional functions; one unmount input mismatch retained](../../../archive/experiments/eval/overhead/scale-file-core/analysis.md) |
+| VMA merge predicates and serial baud changes | 8 | 264 | [3 additional functions; original local helper closure retained](../../../archive/experiments/eval/overhead/scale-vma-serial/analysis.md) |
+| Verifier register-state helpers | 8 | 264 | [2 additional functions; fixed initializer widths and bounded BPF-load differential](../../../archive/experiments/eval/overhead/scale-verifier-state/analysis.md) |
+| Further witnessed verifier initializer | 8 | 264 | [1 additional function; two original-body controls unchanged](../../../archive/experiments/eval/overhead/scale-reg-not-init/analysis.md) |
+| Signal layout and source-based unmount argument roles | 8 | 288 | [2 additional functions; same unmount object and authority](../../../archive/experiments/eval/overhead/scale-signal-layout/analysis.md) |
+| Scalar record in the verifier | 8 | 264 | [1 additional function; all three machine argument words retained](../../../archive/experiments/eval/overhead/scale-tnum/analysis.md) |
+| File-reference release with original local helper | 8 | 240 | [1 additional function; locked atomic instruction preserved](../../../archive/experiments/eval/overhead/scale-file-ref/analysis.md) |
+| Scheduler helper call tree | 4 | 96 | [Real helper work](../../../archive/experiments/eval/overhead/scale-boundary/scale-boundary-summary.csv) |
+| Formatter/CPU-offline call trees | 4 | 96 | [Real helper work and unexplained delays](../../../archive/experiments/eval/overhead/scale-arrivals-boundary/analysis.md) |
 
-The [file-reference comparison](scale-file-ref/analysis.md) adds one body price
+The [file-reference comparison](../../../archive/experiments/eval/overhead/scale-file-ref/analysis.md) adds one body price
 after240 passing windows/3,144 samples. Both native/compiled forms retain one
 locked compare-and-exchange; roots grow13→22 instructions and full graphs26→38.
 Body medians110→110/115→115ns round equally; retained calls all take the final
@@ -88,7 +88,7 @@ source refresh retains local callees; a finite seven-provider wave and a
 current-linker replay expose later source/entry barriers without native-call
 registrations. These admissions are separate from measured root coverage.
 
-The [scalar-record comparison](scale-tnum/analysis.md) adds tnum_step after
+The [scalar-record comparison](../../../archive/experiments/eval/overhead/scale-tnum/analysis.md) adds tnum_step after
 264 passing windows and 1,536 samples. Both repeats round to30→30ns despite
 25→108 instructions; the highest-set-bit calculation alone expands3→70
 instructions, with no memory guards, native calls or saved loop state.
@@ -96,7 +96,7 @@ All9,984 program-load decisions and1,792 retained mathematical set results
 including the pilot agree. The observer now retains all three machine argument
 words; the prior216 priced functions have no affected multiword records.
 
-The [signal/unmount comparison](scale-signal-layout/analysis.md) adds two body
+The [signal/unmount comparison](../../../archive/experiments/eval/overhead/scale-signal-layout/analysis.md) adds two body
 prices after 288 passing windows and 1,344 samples. Both repeat orders agree on
 2,304 checked signal/child records and 768 ramfs cycles. Generic source/entry
 argument analysis repairs the unmount observation classes without changing its
@@ -104,7 +104,7 @@ object or authority. The signal body measures 40→30/30→30 ns; the unmount bo
 100→120/70→70 ns. Their complete generated graphs have 143/35 instructions,
 respectively. No fixed cost per check or whole-command speedup follows.
 
-The [query comparison](scale-queries/analysis.md) adds five original syscall
+The [query comparison](../../../archive/experiments/eval/overhead/scale-queries/analysis.md) adds five original syscall
 entries with exact request words and checked user-output bytes. A legal NULL
 destination first exposed an incorrect compiler trap; honoring the helper's
 existing address-word contract fixes it without changing the verifier.
@@ -114,14 +114,14 @@ state and calls generated loop functions even for a zero-size query. Full
 generated code is retained beside root counts. Source annotations added: zero;
 containing WK acceptance is pending.
 
-The [identity refresh](scale-identities/analysis.md) adds personality, whose
+The [identity refresh](../../../archive/experiments/eval/overhead/scale-identities/analysis.md) adds personality, whose
 ordinary unchanged-query windows add 1.170/1.193 ns per request despite rounded
 40→40 ns body medians. The other eight selected functions receive no price:
 four admit but lack native BTF entries, and four lack registered native callees.
 Ten available images confirm the four missing BTF entries; an unavailable
 eleventh image and a failed source-intake attempt remain explicit.
 
-The [file-core refresh](scale-file-core/analysis.md) adds rw_verify_area,
+The [file-core refresh](../../../archive/experiments/eval/overhead/scale-file-core/analysis.md) adds rw_verify_area,
 generic_file_rw_checks and is_valid_gup_args after 264 passing windows and
 6,759 samples. The file command now performs checked kernel copies, reaching
 the original copy check. Its 30→40 ns body medians accompany four NULL guards
@@ -131,7 +131,7 @@ restores, but its full address words do not match in that historical study.
 The later signal/unmount study derives actual argument roles and adds its price.
 Six other selected roots retain native-callee admission refusals.
 
-The [VMA/serial comparison](scale-vma-serial/analysis.md) adds three prices after
+The [VMA/serial comparison](../../../archive/experiments/eval/overhead/scale-vma-serial/analysis.md) adds three prices after
 264 passing windows/7,717 samples. Retaining original local helper bodies
 admits the two VMA predicates. Their exact address-word classes match only in
 the reversed-order repeat; unmatched samples remain unpriced. The serial job
@@ -144,7 +144,7 @@ committed execution witnesses extend the current union to 278; only the baud
 encoder gains a price here. The frozen run itself selected 276 names, before
 two additional committed V execution receipts were joined into current coverage.
 
-The [verifier-state comparison](scale-verifier-state/analysis.md) adds two
+The [verifier-state comparison](../../../archive/experiments/eval/overhead/scale-verifier-state/analysis.md) adds two
 original register-state helpers after 264 passing windows/1,920 samples.
 All9,984 fixed BPF-load requests retain equal decisions, including bounds and
 released-pointer refusals. A generic short-fill rule preserves source bytes
@@ -157,7 +157,7 @@ charge per inserted check. The initial wrong-context zero-active attempt stays
 separate; the corrected source snapshot and both run orders pass. WK acceptance
 of the generic compiler change remains pending; annotations added zero.
 
-The [further witnessed register initializer](scale-reg-not-init/analysis.md)
+The [further witnessed register initializer](../../../archive/experiments/eval/overhead/scale-reg-not-init/analysis.md)
 adds bpf_mark_reg_not_init to a frozen279-name scope. Both repeat medians round
 to30→30ns, while its root grows29→86 instructions and adds two explicit NULL
 checks, without native boundaries or saved loop state. All264 windows and
@@ -178,7 +178,7 @@ work from unexplained delays; neither a small root nor subtracting a traced
 callee isolates ordinary binding cost. Each linked report gives the actual
 counts and the limits of its attribution.
 
-The [new witness comparison](scale-witnesses/analysis.md) adds group sorting and
+The [new witness comparison](../../../archive/experiments/eval/overhead/scale-witnesses/analysis.md) adds group sorting and
 console palettes through normal Linux interfaces. All 1,536 group-sort requests,
 768 ramfs cycles and 768 palette readbacks pass, plus the ordinary workloads.
 Group medians are rounded 30/30 ns; palette medians stay around 2 ms, including
@@ -186,13 +186,13 @@ actual I/O delays. Code inspection identifies two checked-read calls in the
 group root and four checked reads/four NULL guards/ten native boundaries in the
 palette root, with no loop-state sites in either. Six other new witnesses initially remain
 unpriced after explicit source-layout, argument-contract or load refusals.
-The [no-fault follow-up](scale-nofault/analysis.md) recovers one using the landed
+The [no-fault follow-up](../../../archive/experiments/eval/overhead/scale-nofault/analysis.md) recovers one using the landed
 address-word packet rule and a typed current-task observer: 4,896 samples/twelve
 common classes, full observed address values, zero pairing or recursion losses.
 Its generated JIT memory guard explains ten of the sixteen extra static root
 instructions, while body medians round to 30/30 ns in both repeats.
 
-The [timer protocol](scale-timers/analysis.md) obtains 1,125 common real converter
+The [timer protocol](../../../archive/experiments/eval/overhead/scale-timers/analysis.md) obtains 1,125 common real converter
 input classes during fixed absolute requests. This 250 Hz image does not deliver
 high-resolution timer events: none of those matched helper inputs equals an
 unrounded request/slack endpoint. Actual periodic expiries, request records and
@@ -202,11 +202,11 @@ The timer job's near-equal duration largely consists of waiting, not CPU work.
 
 In the frozen original 266-name tables, seventy functions lack common body prices without suspension: 59 inactive,
 seven without completed samples and four without common non-suspended classes.
-Two of those four have [15 matched suspended classes](scale-suspended/analysis.md)
+Two of those four have [15 matched suspended classes](../../../archive/experiments/eval/overhead/scale-suspended/analysis.md)
 for cpuhp_kick_ap and preempt_schedule_irq. Their wall latencies include waiting
 and other tasks' execution; they are kept separate from body prices. Thus 198
 functions have some matching observed span, while 68 lack even that comparison.
-[Every remaining name's actual per-protocol stops](scale-serio/remaining-stops.csv)
+[Every remaining name's actual per-protocol stops](../../../archive/experiments/eval/overhead/scale-serio/remaining-stops.csv)
 retains entry-layout/argument/site refusals, missing native helper registrations
 and load failures. The three syscall wrappers that lack native-entry calls also
 refuse on the task image because their real native callees are unregistered in
@@ -217,7 +217,7 @@ native and recovers actual account_system_time and need_active_balance calls.
 The latter adds twelve NULL guards and five per-CPU/runqueue address-helper
 sites; its body medians vary 160/335→655/785 ns. This profile's BusyBox, file,
 pipe and process jobs pass, with ordinary ratios and probe disturbance retained.
-The later [larger code-allocation workload](scale-jitpack/analysis.md) reaches
+The later [larger code-allocation workload](../../../archive/experiments/eval/overhead/scale-jitpack/analysis.md) reaches
 __flush_tlb_all, obtaining 24 common classes/660 samples. Both forms retain two
 CR4-write call sites; the compiled form adds interrupt-helper boundaries. Body
 medians reverse 26,663/26,738.5→26,610.5/25,847.75 ns. Sparse scheduler classes,
@@ -226,18 +226,18 @@ inserted check or helper.
 
 Creating new sysfs nodes exposed a second correctness defect: a native boolean
 returned in AL was tested through EAX, so leftover pointer bits made false appear
-true and left nodes inactive. The [generic late narrow-result repair](native-result-width/analysis.md)
+true and left nodes inactive. The [generic late narrow-result repair](../../../archive/experiments/eval/overhead/native-result-width/analysis.md)
 materializes the defined bool/byte/short result bits; 20 compiler controls and
 four original-source pilot boots pass. Eight affected graphs then pass 264
 windows, with seven fresh common-class prices and one new kernfs_activate_one
-comparison. The [serial/kernel-log profile](scale-serial-controls/analysis.md)
+comparison. The [serial/kernel-log profile](../../../archive/experiments/eval/overhead/scale-serial-controls/analysis.md)
 then completes fresh comparisons for all eight affected names: prb_next_seq has
 a boolean mask and one loop-check site, with rounded 50/50 ns medians in both
 repeats. Old compiler prices remain historical columns, not measurements of
 the repair. Containing WK acceptance is pending; source annotations added: zero.
 
 The task study exposed an unsound trap on a legal NULL source call. Its
-[generic compiler repair](task-null-contract/analysis.md) preserves the NULL
+[generic compiler repair](../../../archive/experiments/eval/overhead/task-null-contract/analysis.md) preserves the NULL
 path and obtains strict verifier refusal; containing WK acceptance is pending.
 Source annotations added: **0**; one existing observer-only type relocation
 attribute is reused. No verifier budget or native registration changes obtain
@@ -255,9 +255,9 @@ choice uses counts, not favorable timings. Workload children disable ASLR in
 both arms so stack-address arguments can match. Device work adds 256 null/full
 checks, 512 PTY roundtrips and an actual UART write per job; all eight serial
 logs contain all three UART markers. Eight software performance counters per
-job open successfully. [Expanded per-function data](scale-supplement/scale-functions.csv),
-[all 192 windows](scale-supplement/scale-workloads.csv),
-[ordinary/observed ratios](scale-supplement/scale-workload-ratios.csv).
+job open successfully. [Expanded per-function data](../../../archive/experiments/eval/overhead/scale-supplement/scale-functions.csv),
+[all 192 windows](../../../archive/experiments/eval/overhead/scale-supplement/scale-workloads.csv),
+[ordinary/observed ratios](../../../archive/experiments/eval/overhead/scale-supplement/scale-workload-ratios.csv).
 The ordinary pipe ratios are 1.110–1.147, file ratios 1.112–1.143, and device
 ratios 1.001–1.006. Other job families retain substantial run variation, including
 the syscall mixture's 1.130–2.785 range; these are two repeat medians, not bounds.
@@ -268,8 +268,8 @@ interrupt-context key could not find their start record at return. Stack
 overflow discards timing records and increments a loss counter; it does not
 bound kernel execution. The separate four-boot pilot pairs all 744 native and
 732 compiled irq_enter_rcu calls, with no pairing/recursion losses, and supplies
-1,805 retained samples across four functions. [Pilot](scale-pairing-pilot/scale-summary.csv),
-[counters](scale-pairing-pilot/scale-counter-totals.csv). The expanded protocol
+1,805 retained samples across four functions. [Pilot](../../../archive/experiments/eval/overhead/scale-pairing-pilot/scale-summary.csv),
+[counters](../../../archive/experiments/eval/overhead/scale-pairing-pilot/scale-counter-totals.csv). The expanded protocol
 retains 210,850 samples from 148 compiled functions, with common classes for
 142; its 8,907 observer recursion misses remain explicit. Together with the
 primary protocol this gives 143 common-class names, not 266.
@@ -287,8 +287,8 @@ functions but observes only push_rt_tasks and its real native callee,
 push_rt_task. All 96 workload windows pass. Parent and callee timestamps use
 the same monotonic clock; nested child intervals are counted as a union rather
 than added twice. All 1,522 records fit inside their parent interval, and
-observer recursion misses are zero. [All records](scale-boundary/scale-boundary-samples.csv),
-[per-call-count summary](scale-boundary/scale-boundary-summary.csv).
+observer recursion misses are zero. [All records](../../../archive/experiments/eval/overhead/scale-boundary/scale-boundary-samples.csv),
+[per-call-count summary](../../../archive/experiments/eval/overhead/scale-boundary/scale-boundary-summary.csv).
 Most calls invoke the helper once: native/compiled parent medians are both
 130 ns, helper medians 40–50 ns and remaining observed time 80–90 ns. Equal
 rounded medians do not establish zero overhead. Calls with two to four helper
@@ -303,8 +303,8 @@ per-repeat compiled/native ratios 517.81 and 120.6. Actual root code is only
 11→35 instructions, one added NULL guard and one static JIT loop-check call;
 both versions call the same native helper. The call-tree observations above
 show why that coarse pointer class cannot support attributing a 120–518×
-penalty to code generation. [Expanded code counts](scale-supplement/scale-code-counts.csv)
-and [decoded edges](scale-supplement/scale-code-edges.csv) preserve this negative
+penalty to code generation. [Expanded code counts](../../../archive/experiments/eval/overhead/scale-supplement/scale-code-counts.csv)
+and [decoded edges](../../../archive/experiments/eval/overhead/scale-supplement/scale-code-edges.csv) preserve this negative
 alongside the earlier structural attribution. chacha_permute separately carries
 a 168-byte loop context and generated group call; its 220/485 ns class medians
 include that work. Its smaller root excludes generated callees, so it does not
@@ -316,8 +316,8 @@ kernel-log end seeks per window. All 12 windows match. do_proc_uint_conv_pipe_ma
 has 768 native and 768 compiled samples, with 30/40 ns class medians;
 prb_next_seq has the same counts and 50/50 ns medians. These remain observed
 body/callee spans, not zero-overhead or binding-price claims.
-[Control data](scale-controls/scale-functions.csv),
-[workloads](scale-controls/scale-workloads.csv). The coverage union becomes
+[Control data](../../../archive/experiments/eval/overhead/scale-controls/scale-functions.csv),
+[workloads](../../../archive/experiments/eval/overhead/scale-controls/scale-workloads.csv). The coverage union becomes
 145; control prices are separate columns rather than pooled with earlier jobs.
 
 Before the task-context extension, the comparison protocols and two diagnostics have
@@ -341,10 +341,10 @@ is not yet met.** Eight real KVM boots offer every name, link 162 functions on
 one image, and complete 240 checked workload windows with no workload or entry
 restoration errors. The two run orders retain 194,799 call samples and 21,588
 observer recursion misses. Missing observations never receive a zero price.
-[Every function](scale-primary/scale-functions.csv),
-[summary](scale-primary/scale-summary.csv),
-[actual preparation/load stops](scale-primary/scale-input-stops.csv),
-[each repeat](scale-primary/scale-function-repeats.csv).
+[Every function](../../../archive/experiments/eval/overhead/scale-primary/scale-functions.csv),
+[summary](../../../archive/experiments/eval/overhead/scale-primary/scale-summary.csv),
+[actual preparation/load stops](../../../archive/experiments/eval/overhead/scale-primary/scale-input-stops.csv),
+[each repeat](../../../archive/experiments/eval/overhead/scale-primary/scale-function-repeats.csv).
 
 Native and compiled arms boot separately on the same image, use the same six
 fixed jobs and use CLOCK_MONOTONIC, including bpf_ktime_get_ns in probes.
@@ -361,9 +361,9 @@ probe-free whole-command** ratios, compiled/native:
 | 2,048 protection changes and page sentinels | 0.702–1.155 |
 | 256 credential, CPU, signal-zero and error-path sets | 1.225–1.276 |
 
-[All complete windows and checked-output hashes](scale-primary/scale-workloads.csv),
-[ratios](scale-primary/scale-workload-ratios.csv),
-[observation disturbance](scale-primary/scale-observer-cost.csv).
+[All complete windows and checked-output hashes](../../../archive/experiments/eval/overhead/scale-primary/scale-workloads.csv),
+[ratios](../../../archive/experiments/eval/overhead/scale-primary/scale-workload-ratios.csv),
+[observation disturbance](../../../archive/experiments/eval/overhead/scale-primary/scale-observer-cost.csv).
 Every output agrees with its native counterpart. Timings include process launch,
 the user loop, functional checks and cleanup, and exclude program loading and
 publication. The large reversal between repeats remains visible: these shared-
@@ -380,9 +380,9 @@ equated. Call durations include tracing and actual callees; the entry binding
 jump is outside this source-body bracket. They do not isolate a complete
 ordinary-call or binding-only price. Returns stay visible independently of the
 input join, including naturally different clock readings.
-[All comparison classes](scale-primary/scale-matched-classes-00.csv),
-[retained-sample medians/tails](scale-primary/scale-retained-distributions.csv),
-[observer misses](scale-primary/scale-observer-loss.csv).
+[All comparison classes](../../../archive/experiments/eval/overhead/scale-primary/scale-matched-classes-00.csv),
+[retained-sample medians/tails](../../../archive/experiments/eval/overhead/scale-primary/scale-retained-distributions.csv),
+[observer misses](../../../archive/experiments/eval/overhead/scale-primary/scale-observer-loss.csv).
 Per-function prices are medians of matched class medians, with equal class
 weighting. Sampled p99s describe the retained samples, not population tails.
 Sparse cells, unmatched arguments, migrations and nesting losses stay explicit.
@@ -411,8 +411,8 @@ unmeasured nanoseconds to individual instructions:
   191 instructions, with 4→19 conditional branches and 4→14 stack-memory
   instructions; its medians are 70/112.5 ns.
 
-[Code counts](scale-primary/scale-code-counts.csv),
-[decoded calls and jumps](scale-primary/scale-code-edges.csv).
+[Code counts](../../../archive/experiments/eval/overhead/scale-primary/scale-code-counts.csv),
+[decoded calls and jumps](../../../archive/experiments/eval/overhead/scale-primary/scale-code-edges.csv).
 These are structural explanations, not timed ablations. No checks or loop
 operations were removed. The workload does not force loop-check exhaustion;
 the existing loop-completion limitation remains open. A native-equal bounded
@@ -446,7 +446,7 @@ compiled or loaded; no whole-image batch or canonical IR/BTF/image copy ran.
 
 The corrected initial pilot uses four KVM boots, passes 24 workload windows
 and retains 667 samples with three common-class functions.
-[Pilot extract](scale-pilot/scale-summary.csv). Raw is
+[Pilot extract](../../../archive/experiments/eval/overhead/scale-pilot/scale-summary.csv). Raw is
 `results/u-overhead-scale-20261019/pilot-v2/`. The earlier four-boot diagnostic
 at `pilot/` compares unused upper register bits and undefined void-return
 bits. The corrected observer masks logical values to BTF widths. Its first

@@ -8,7 +8,7 @@ changes the workload from [the equal-volume case](groups-inline-20261019-01-anal
 not the component algorithms. It asks whether paired inventory plus scalar
 authorization improves **whole-batch completion** against separate native Linux.
 It does not supply conflicting best algorithms or supersede the equal-volume
-mixed-assignment regression. [Declared inputs](groups-aggregate-20261019-01-data/workload.csv).
+mixed-assignment regression. [Declared inputs](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/workload.csv).
 
 The public plan-data helper now accepts --jobs-per-group INVENTORY AUTHORIZATION.
 The existing --jobs default still produces a semantically identical plan and
@@ -17,8 +17,8 @@ host compatibility diagnostic,not execution. Native commands,compiled exec
 commands and expected job counts all use the same request-count vector.
 No loop is duplicated:the unchanged tools/rt.py run entry point executes each
 plan and the unchanged strict reader derives counts from actual process tables.
-[Control](groups-aggregate-20261019-01-data/controls.csv),
-[public command](shared-groups/README.md).
+[Control](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/controls.csv),
+[public command](../../archive/experiments/rt-live/shared-groups/README.md).
 
 The scalar original,conversion-inlined paired and incompatible writer are the
 same already verified objects as 25da4486c. The source compiler/native image,
@@ -28,7 +28,7 @@ image. The retained matching ed435a749 Linux image is used separately for
 native and compiled guests;checkout kernel bb9c7a44d remains pinned. There is
 no new native registration,KOperation,verifier semantic/budget/permission
 change,per-call operation,or per-function runtime configuration.
-[Executable inputs](groups-aggregate-20261019-01-data/identities.csv).
+[Executable inputs](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/identities.csv).
 
 ## Execution and compatibility checks
 
@@ -39,10 +39,10 @@ batch intervals in every native/compiled window. The observed pair attributes
 copies retain distinct version counters;two algorithms and both mixed directions
 observe one shared nonzero group_info. The third copy remains scalar control,
 not a third algorithm or another linked function.
-[Summary](groups-aggregate-20261019-01-data/summary.csv),
-[calls](groups-aggregate-20261019-01-data/counts.csv),
-[objects](groups-aggregate-20261019-01-data/objects.csv),
-[actual overlap](groups-aggregate-20261019-01-data/overlap.csv).
+[Summary](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/summary.csv),
+[calls](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/counts.csv),
+[objects](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/objects.csv),
+[actual overlap](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/overlap.csv).
 
 The unchanged compatibility obligations cover matching group/credential
 layouts;no good-version kernel-field write authority;immutable shared state
@@ -53,8 +53,8 @@ match native in every window. Every real request first poisons the destination,
 then validates all IDs,count,digest and allow/deny. The actual incompatible
 ngroups writer still refuses its verification and require-all offer without
 changing selection/history. All rollback journals drain.
-[Checks](groups-aggregate-20261019-01-data/checks.csv),
-[commands/refusals/rollback](groups-aggregate-20261019-01-data/commands.csv).
+[Checks](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/checks.csv),
+[commands/refusals/rollback](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/commands.csv).
 These bounded obligations do not prove mutable competing writers,layout
 migration,worker/IRQ routing or undo completed user copies.
 
@@ -74,9 +74,9 @@ it must not become a claimed39% causal policy gain. Native-sham joint ratios
 0.94965/0.96676/1.00044 also show run variation. Scalar authorization remains
 slower per request,but finishes before the larger paired inventory workload.
 Paired inventory median ratio0.88615 andscalar peer1.32454 preserve that tradeoff.
-[Every joint interval](groups-aggregate-20261019-01-data/batch-contrasts.csv),
-[request distributions](groups-aggregate-20261019-01-data/distributions.csv),
-[matched request ratios](groups-aggregate-20261019-01-data/contrasts.csv).
+[Every joint interval](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/batch-contrasts.csv),
+[request distributions](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/distributions.csv),
+[matched request ratios](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/contrasts.csv).
 
 Uniform paired completes in148.89/149.76ms;both workloads still favor paired,
 and the mixed assignment does not beat that uniform choice. Reversing the
@@ -104,7 +104,7 @@ After cd8b11679 is pushed, two more native/compiled KVM boots rerun the same
 passes again, reusing the first observed pair only for version/object evidence.
 Six distinct workload boots total **221,184 requests, 1,152 compatibility checks
 and 72 native-equal output comparisons**. The 27,774 witnessed compiled calls
-are counted once, not once per extraction. [Unique runs](groups-aggregate-20261019-01-data/unique-runs.csv).
+are counted once, not once per extraction. [Unique runs](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/unique-runs.csv).
 
 Repeated mixed joint completion is **139.54/277.76ms** versus native
 166.23/159.94ms: ratios **0.83943/1.73663**. Thus the second mixed window
@@ -114,10 +114,10 @@ with3 of4 windows below native. This does **not** pass a reliable mixed joint
 benefit criterion; retain the adverse tail, rather than accepting on that median.
 The request-median ratio for paired inventory remains0.89364, while scalar
 peer1.45306 regresses. Uniform paired joint0.86482/0.95178 remains below native
-in this repeat. [All four mixed windows](groups-aggregate-20261019-01-data/mixed-all-windows.csv),
-[repeat request distributions](groups-aggregate-20261019-01-data/repeat/distributions.csv),
-[repeat ratios](groups-aggregate-20261019-01-data/repeat/contrasts.csv),
-[complete repeat joint intervals](groups-aggregate-20261019-01-data/repeat/batch-contrasts.csv).
+in this repeat. [All four mixed windows](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/mixed-all-windows.csv),
+[repeat request distributions](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/repeat/distributions.csv),
+[repeat ratios](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/repeat/contrasts.csv),
+[complete repeat joint intervals](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/repeat/batch-contrasts.csv).
 
 The native-restored compiled sham05 is2.14978 times the separate native arm;
 its paired client p95 is778.5us versus95.9us in the native arm. Other sham
@@ -138,7 +138,7 @@ Disk: after cd8b11679 publication, retire13 duplicate expanded first-pair
 sample parts/12,214,402 logical bytes. Original compressed
 per-arm request rows and all current component/source inputs remain; the common
 reader can regenerate the extract. Repeat-derived samples remain until this
-analysis is pushed. [Retirement](groups-aggregate-20261019-01-data/sample-retirement.csv).
+analysis is pushed. [Retirement](../../archive/experiments/rt-live/groups-aggregate-20261019-01-data/sample-retirement.csv).
 Two RT roots stay below3GiB each.
 
 After63f18b981 is pushed,retire the repeat's13 expanded request-sample

@@ -183,7 +183,7 @@ def prepare(runner, build, raw, *, module_mode=False, preserve_source_bodies=Fal
         '--out',build/'assembly-catalog.json'],raw/'assembly-catalog.gz')
     if rc:raise RuntimeError(text[-2000:])
     source=runner.prepare_native_set(build,raw,runner.CANONICAL/'linked-ir.bc',catalog=module_mode)
-    sys.path.insert(0,str(runner.ROOT/'experiments/p-asm-files'))
+    sys.path.insert(0,str(runner.ROOT/'archive/experiments/p-asm-files'))
     from image_input import read_original_elf
     image=read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
         'p-asm-files-20261007/image.elf',runner.CANONICAL/'image.bzImage')

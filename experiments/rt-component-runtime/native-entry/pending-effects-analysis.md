@@ -10,8 +10,8 @@ Replacement coverage stays **18 of 1,012 BusyBox entries (1.78%) in nine groups*
 19 distinct original bodies have execution evidence. This adds recovery evidence,
 not another admission, source registration idiom or layout migration.
 
-The [105 new checks](pending-effects-data/checks.csv) pass alongside the
-[103 preceding signal checks](pending-effects-data/preceding-checks.csv),
+The [105 new checks](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/checks.csv) pass alongside the
+[103 preceding signal checks](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/preceding-checks.csv),
 85 member checks, 95 timestamp checks, 75 tracefs lifetime checks and the
 inherited reports. These scopes overlap. All nine existing groups execute their
 72 held switches again. No source, runtime algorithm, kernel rule, native-set
@@ -34,9 +34,9 @@ CPU-0 publisher has entered UPDATING, observed from CPU 2. Each held call ends
 in the version where it began, without diagnostic-loop expiry. After commit,
 three timed waits return exactly the three original payloads in order; a fourth
 returns EAGAIN. No pending count or source object is restored from a snapshot.
-[Failures](pending-effects-data/failures.csv),
-[boundaries](pending-effects-data/boundaries.csv),
-[payloads](pending-effects-data/receipts.csv).
+[Failures](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/failures.csv),
+[boundaries](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/boundaries.csv),
+[payloads](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/receipts.csv).
 
 ## A refused inverse keeps the registration live
 
@@ -47,7 +47,7 @@ inverse retains REMOVING, cursor zero, epoch 9 and the existing binding. Another
 publication refuses EBUSY without modifying that state. All other journals
 remain unchanged. More BusyBox handlers finish while the actual compiled
 signal entry continues receiving calls; the already retired version remains
-stopped. [Call progress](pending-effects-data/inverse-progress.csv).
+stopped. [Call progress](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/inverse-progress.csv).
 
 The test repairs only the deliberately replaced descriptor, retaining the
 failure, cursor, transaction token, binding epochs and current source state.
@@ -83,8 +83,8 @@ switches have median **410.991 ms** (193.941–610.956 ms), including diagnostic
 holds, entry changes, grace periods and transport. Four ordinary queue cases
 have medians 45.250 microseconds native and 46.520 microseconds compiled, eight
 samples each. These instrumented workload timings do not isolate ordinary
-source-call overhead. [Timings](pending-effects-data/timings.csv),
-[switch and queue-case timings](pending-effects-data/preceding-timings.csv).
+source-call overhead. [Timings](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/timings.csv),
+[switch and queue-case timings](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/preceding-timings.csv).
 
 The compiled signal versions complete 46,777 calls, including 44,128 labeled
 BusyBox calls, with zero bad results and 16 true-flag checks each. While removal
@@ -93,16 +93,16 @@ version's complete observation stays unchanged. The native observer continues
 through the absent-entry workload and ends at 46,534 calls and 44,250 BusyBox
 calls; unrelated totals are not equated. The source versions process
 5,580/5,591 verifier instructions and the manager 4,113, with the same budgets
-as before. [Counters](pending-effects-data/preceding-counts.csv),
-[verifier work](pending-effects-data/preceding-verifier.csv).
+as before. [Counters](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/preceding-counts.csv),
+[verifier work](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/preceding-verifier.csv).
 
 The source modules and field tables match the preceding same-image signal
 run. All **84 executable sections** in the 18 component objects and manager
 match byte for byte. The prior native/compiled KVM evidence is reused for that
 comparison; it is not called a fresh unfeatured regression run. The complete
 existing workload and switch protocols run again in the two current pairs.
-[Executable comparison](pending-effects-data/executable-regression.csv),
-[source comparison](pending-effects-data/source-regression.csv).
+[Executable comparison](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/executable-regression.csv),
+[source comparison](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/source-regression.csv).
 
 The initial complete pair is retained at
 `results/rt-busybox-pending-effects-20261015-01/`. The final pair adds direct
@@ -129,8 +129,8 @@ updater's non-scalar writes. The position-pointer case is an interface/code
 inspection, not a submitted verifier rejection. None is loaded, executed or
 counted here. Earlier restored-tool and current-tool failures stay distinct in
 `results/rt-fileref-entry-source-20261015-01/`.
-[Completed WK selection](pending-effects-data/wk-selection.csv),
-[preparation results](pending-effects-data/candidate-preparation.csv).
+[Completed WK selection](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/wk-selection.csv),
+[preparation results](../../../archive/experiments/rt-component-runtime/native-entry/pending-effects-data/candidate-preparation.csv).
 
 Source layouts remain unchanged. Complete users and aliases, source-effect
 registrations, saved task/interrupt frames, joint all-user BTF migration and

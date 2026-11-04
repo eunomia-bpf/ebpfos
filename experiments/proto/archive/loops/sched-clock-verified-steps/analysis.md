@@ -10,7 +10,7 @@ actually ran. Native `-02` and final BPF `-04` controllers return zero.
 the emitted native leaf object and static controller; they do not run new
 native guests. Their `native-reuse.json.gz` records that reuse.
 
-The [fixed priority list](../integer-parser-verified-steps/priority.csv) ranks
+The [fixed priority list](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv) ranks
 `native_sched_clock` eighteenth: WK `20261011T175901Z`, ID 1250, loop-bound
 rejection, 12,263 overlapping compiled callers. Other blockers remain; no
 isolated admission gain follows. Existing prototype READMEs did not measure

@@ -17,8 +17,8 @@ The repository's existing workflow, safety and evidence rules remain in
 | `tools/`, `runtime/`, `cmd/`, `components/`, `contracts/` | Product compiler, compiled runtime, commands and component interfaces; small test inputs accompany their implementation. |
 | `kernel/` | The pinned Linux submodule, managed independently. |
 | `tests/`, `configs/`, `scripts/` | Focused controls, build configurations and shared host orchestration. |
-| `experiments/proto/<name>/` | Adopted-mechanism controls and new work not yet classified by a review. |
-| `experiments/proto/archive/<theme>/<name>/` | Reviewed superseded (S) and not-adopted (N) prototypes, with source, analysis and small extracts together. Archive status does not authorize restoring abandoned architecture. |
+| `archive/experiments/proto/<name>/` | Adopted-mechanism controls and new work not yet classified by a review. |
+| `archive/experiments/proto/archive/<theme>/<name>/` | Reviewed superseded (S) and not-adopted (N) prototypes, with source, analysis and small extracts together. Archive status does not authorize restoring abandoned architecture. |
 | `experiments/proto/INDEX.md` | Theme-grouped navigation and reviewed status, including new work separately labelled unreviewed. |
 | `experiments/<lane-or-study>/` | Active integration/evaluation studies and their adjacent analyses and CSV extracts. |
 | `docs/` | Current architecture, plan, idioms, navigation and operator instructions. |
@@ -112,7 +112,7 @@ current targets without changing measurements or raw-retirement records.
 Uncited generated evaluation-table copies under the WK historical progress
 directory were moved intact to
 `results/repo-layout-20261017/generated/docs/history/wk-runs/wk-runtime-progress-20261015/`.
-Each has an identical primary table under `experiments/eval/`; the small cleanup
+Each has an identical primary table under `archive/experiments/eval/`; the small cleanup
 extract records that retained location. Original readback analyses still
 describe their actual saved-data replays, not new executions. Numbered source
 manifest and blocking-callee parts mentioned collectively by their analyses
@@ -169,7 +169,7 @@ navigation repairs add a small amount of text. Git history is retained.
 | `experiments/` | 750,509,734 | 789,565,283 | 26,375 | 26,508 |
 | `archive/history/data/` | 10,455,990,424 | 10,399,797,770 | — | — |
 | `archive/lessons/` | 8,711,147 | 8,757,804 | — | — |
-| `experiments/proto/` | 211,560,445 | 211,736,696 | — | — |
+| `archive/experiments/proto/` | 211,560,445 | 211,736,696 | — | — |
 
 | Directory / content count | Before | After |
 |---|---:|---:|
@@ -200,9 +200,9 @@ Runtime code is grouped under `runtime/link`, `runtime/process`, `runtime/native
 
 [implementation.md](../../docs/implementation.md) now contains the current ordered phase and active handoffs. The [prior plan](2026-10-25-implementation-before-organization.md) preserves the full earlier text; historical section references follow it. [Plan move/check report](../../experiments/org-20261025/implementation/analysis.md). Componentizer tests remain in their existing locations until `P/STOP` exists.
 
-The kernel view implementations now share `kernel/kernel/ebpfos/views.c`; unused `step_scope` is removed, while tracked consumers retain the other handle files and `admission.c` stays unchanged. Matching full builds and current task/file/handle KVM controls pass. Both frozen cohorts have identical before/after admission and publication verdicts, with two shared failing batches explicitly retained. [Kernel move/check report](../../experiments/org-20261025/kernel-views/analysis.md).
+The kernel view implementations now share `kernel/kernel/ebpfos/views.c`; unused `step_scope` is removed, while tracked consumers retain the other handle files and `admission.c` stays unchanged. Matching full builds and current task/file/handle KVM controls pass. Both frozen cohorts have identical before/after admission and publication verdicts, with two shared failing batches explicitly retained. [Kernel move/check report](../experiments/org-20261025/kernel-views/analysis.md).
 
-The design supplement's code map, tools layout and adjacent references now name those organized paths; its original design text is unchanged. [Design path/check report](../../experiments/org-20261025/design-paths/analysis.md). The remaining componentizer test move requires the actual `P/STOP` file, which is absent at this handoff.
+The design supplement's code map, tools layout and adjacent references now name those organized paths; its original design text is unchanged. [Design path/check report](../experiments/org-20261025/design-paths/analysis.md). The remaining componentizer test move requires the actual `P/STOP` file, which is absent at this handoff.
 
 
 The ABI description pass is under [tools/componentizer/abi](../../tools/componentizer/abi/abi_debug_pass.cpp). Its public pass name and artifact name are unchanged; current builders and archive replay paths follow the move. [Compiler ABI organization/checks](../../experiments/org-20261025/compiler-abi/analysis.md) records the whole-source comparison, both frozen lists and the existing nonintegral-pointer control failure.

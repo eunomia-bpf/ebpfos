@@ -47,7 +47,7 @@ remain pending.
 
 ## INTEGER-record encoder and depth controls, 2026-10-19
 
-The [P whole-class entry repair/CSVs](../../experiments/p-asm-files/integer-record-entry-20261019/analysis.md)
+The [P whole-class entry repair/CSVs](../experiments/p-asm-files/integer-record-entry-20261019/analysis.md)
 found that plain `pahole -J` encoded the floating negative as BTF INT.
 The independent Clang SysV signature still used floating registers and caught
 the fixture error. Encoding with `--btf_gen_floats`, as Linux Makefile.btf

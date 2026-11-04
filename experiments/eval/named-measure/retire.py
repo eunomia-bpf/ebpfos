@@ -4,7 +4,7 @@ import argparse,csv,gzip,hashlib,json,shutil,subprocess,sys,tempfile,time,zipfil
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/named-measure-current.json'
 OLD=ROOT/'results/wk-entry-reserved-source-20261018T081812Z'
-OLD_REPORT=ROOT/'experiments/wk-whole-kernel/entry-reserved-source'
+OLD_REPORT=ROOT/'archive/experiments/wk-whole-kernel/entry-reserved-source'
 def table(path,rows):
  with path.open('w')as f:w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  assert path.stat().st_size<=1_000_000

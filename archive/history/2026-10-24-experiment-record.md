@@ -5,14 +5,14 @@ On 2026-10-24, `experiments/` held 2,226 study directories with 8,179 code files
 ## What was removed
 
 The cleanup removed one-off code files (`.py`, `.c`, `.cpp`, `.h`, `.sh`) from 405 older studies, 1,668 files in total. A study qualified only if all of the following held:
-- it is outside `experiments/proto`;
+- it is outside `archive/experiments/proto`;
 - it has an analysis;
 - no file in it changed in the last 12 hours;
 - no code elsewhere in the repository names it.
 
 The analysis, CSV, config and patch files stay in place. The catalog marks these studies with `scripts_removed=1`. To restore a study's code, run `git checkout <cleanup commit>^ -- <study>`.
 
-`experiments/proto` (717 prototypes) was left as the 2026-10-17 review arranged it ([repo-layout.md](../repo-layout.md)).
+`archive/experiments/proto` (717 prototypes) was left as the 2026-10-17 review arranged it ([repo-layout.md](../repo-layout.md)).
 
 ## Families
 
@@ -36,5 +36,5 @@ The analysis, CSV, config and patch files stay in place. The catalog marks these
 - **Guests:** `tools/kvm_guest.py`.
 - **Pipeline stages:** `runtime/link/pipeline.py`.
 - **Linking stages:** `tools/rt.py`.
-- **Effects analysis:** `tools/componentizer/effects` (owner U). It replaces the field-write analyses in `experiments/p-asm-files` (record and address-copy writers), `experiments/pp-process-versions` (field and effect reports), `experiments/u-imports` (field writers) and `experiments/rt-linking` (source effects).
+- **Effects analysis:** `tools/componentizer/effects` (owner U). It replaces the field-write analyses in `archive/experiments/p-asm-files` (record and address-copy writers), `archive/experiments/pp-process-versions` (field and effect reports), `archive/experiments/u-imports` (field writers) and `archive/experiments/rt-linking` (source effects).
 - **Kept for now:** 370 studies whose code other code still references (`kept_referenced=1` in the catalog). They are candidates for moving into `tools/`.

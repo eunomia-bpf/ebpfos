@@ -9,14 +9,14 @@ next missing array write declarations are also emitted, but the complete
 before instruction verification. No partial set is activated.
 
 Raw evidence is `results/rt-scheduler-publication-20261015-02/`.
-[Counts](publication-data/counts.csv), [attempts](publication-data/attempts.csv),
-[every source function](publication-data/functions.csv),
-[actual write declarations](publication-data/write-authority.csv) and
-[caller controls](publication-data/caller-controls.csv) are committed.
+[Counts](../../archive/experiments/rt-live/publication-data/counts.csv), [attempts](../../archive/experiments/rt-live/publication-data/attempts.csv),
+[every source function](../../archive/experiments/rt-live/publication-data/functions.csv),
+[actual write declarations](../../archive/experiments/rt-live/publication-data/write-authority.csv) and
+[caller controls](../../archive/experiments/rt-live/publication-data/caller-controls.csv) are committed.
 Regenerate with `publication_extract.py --raw
 results/rt-scheduler-publication-20261015-02 --baseline
 results/rt-scheduler-component-20261015-01 --out
-experiments/rt-live/publication-data`.
+archive/experiments/rt-live/publication-data`.
 
 ## A checked publication input
 

@@ -7,10 +7,10 @@ use21 publication/rollback journals,and restore2,518 after normal completion
 or injected workload failure. Errors,load refusals and cold refusals are zero.
 All186,202 actual target-byte checks match;all7,551 preceding object/IR/authority
 references remain byte-identical before and after every boot.
-[Arms](image-intake-data/batch-38/arms.csv),
-[byte-check parts](image-intake-data/batch-38/entry-byte-parts.csv),
-[retained triples](image-intake-data/batch-38/retained-triples.csv),
-[scopes](image-intake-data/batch-38/coverage-scopes.csv).
+[Arms](../../archive/experiments/rt-live/image-intake-data/batch-38/arms.csv),
+[byte-check parts](../../archive/experiments/rt-live/image-intake-data/batch-38/entry-byte-parts.csv),
+[retained triples](../../archive/experiments/rt-live/image-intake-data/batch-38/retained-triples.csv),
+[scopes](../../archive/experiments/rt-live/image-intake-data/batch-38/coverage-scopes.csv).
 
 The existing emitted object failed four Batch37 loads at26 processed
 instructions:EACCES,missing eight-byte authority for tty_struct.flags at376.
@@ -25,13 +25,13 @@ component pipeline already joins these generated rows automatically;there is
 no per-function binding configuration,new KOperation or source replacement.
 The exact previously refused object and IR remain unchanged. Both copies now
 verify at61 processed instructions under the unchanged1,000,000 limit.
-[Old refusals](image-intake-data/batch-38/preceding-loads.csv),
-[new loads](image-intake-data/batch-38/recovered-loads.csv),
-[field rows](image-intake-data/batch-38/field-authority.csv),
-[unchanged bytes](image-intake-data/batch-38/unchanged-component.csv).
+[Old refusals](../../archive/experiments/rt-live/image-intake-data/batch-38/preceding-loads.csv),
+[new loads](../../archive/experiments/rt-live/image-intake-data/batch-38/recovered-loads.csv),
+[field rows](../../archive/experiments/rt-live/image-intake-data/batch-38/field-authority.csv),
+[unchanged bytes](../../archive/experiments/rt-live/image-intake-data/batch-38/unchanged-component.csv).
 
 Previous/fixed tools are built from the same frozen compiler closure,changing
-only this header. Twenty-six [host controls](image-intake-data/batch-38/controls.csv)
+only this header. Twenty-six [host controls](../../archive/experiments/rt-live/image-intake-data/batch-38/controls.csv)
 cover both locked recipes,missing/readonly/wrong footprints,unknown/unlocked
 recipes,descriptor disagreement,misalignment,negative/outside addresses and a
 pointer slot. A pointer slot can retain a destination-only loading declaration,
@@ -49,8 +49,8 @@ no completed-block credit. Its counter records zero calls to the new entry.
 A separate native/compiled BusyBox microcom diagnostic also records zero:
 TCSETSF flushes the line discipline without traversing tty_unthrottle.
 Those linked/zero-hit results remain distinct from observed execution.
-[Workload](image-intake-data/batch-38/workload.csv),
-[route negatives](image-intake-data/batch-38/terminal/route-negatives.csv).
+[Workload](../../archive/experiments/rt-live/image-intake-data/batch-38/workload.csv),
+[route negatives](../../archive/experiments/rt-live/image-intake-data/batch-38/terminal/route-negatives.csv).
 
 The next focused16-entry TTY run uses an ordinary
 [terminal client](terminal-input.c):open the terminal,tcgetattr,four
@@ -65,10 +65,10 @@ checked flush calls;each completed block equals native. The forced349-byte tail
 gets no complete-block credit. Reaping reaches ECHILD before binding restoration
 and program release in both cohorts. These16 names overlap the2,518,so there
 is no second count gain or joint-residency claim for their hit interval.
-[Entry counts](image-intake-data/batch-38/terminal/recovered-entry-calls.csv),
-[terminal workload](image-intake-data/batch-38/terminal/workload.csv),
-[cycles](image-intake-data/batch-38/terminal/cycles.csv),
-[retirement order](image-intake-data/batch-38/terminal/workload-retirement.csv).
+[Entry counts](../../archive/experiments/rt-live/image-intake-data/batch-38/terminal/recovered-entry-calls.csv),
+[terminal workload](../../archive/experiments/rt-live/image-intake-data/batch-38/terminal/workload.csv),
+[cycles](../../archive/experiments/rt-live/image-intake-data/batch-38/terminal/cycles.csv),
+[retirement order](../../archive/experiments/rt-live/image-intake-data/batch-38/terminal/workload-retirement.csv).
 
 Runtime workload inputs now accept arbitrary application files by basename,
 without replacing controller inputs. The collector's first readback encountered
@@ -82,7 +82,7 @@ native comparison,normal/forced restoration and actual target bytes. Two reader
 regressions retain that distinction. RT supplied this minimal reader piece
 rather than waiting for another lane.
 
-Static [code readback](image-intake-data/batch-38/code-counts.csv) retains the
+Static [code readback](../../archive/experiments/rt-live/image-intake-data/batch-38/code-counts.csv) retains the
 62-instruction/222-byte JIT root,21-instruction/85-byte native root,three aligned
 callers and their dumped call paths. The metadata repair adds zero component
 bytes;it does not remove the existing native/compiled instruction gap. Per-call
@@ -100,8 +100,8 @@ no upstream-stock-verifier identity is claimed. The source object,manager,
 SDK and execution image retain their prior identities. A frozen named union
 readback is2,625→2,626 with this one previously absent name;it is not one
 jointly resident cohort. Scheduler and BusyBox denominators do not move.
-[Images](image-intake-data/batch-38/images.csv),
-[union readback](image-intake-data/batch-38/headline-readback.csv).
+[Images](../../archive/experiments/rt-live/image-intake-data/batch-38/images.csv),
+[union readback](../../archive/experiments/rt-live/image-intake-data/batch-38/headline-readback.csv).
 
 Raw:`results/rt-bit-writer-20261018-01/`,also reachable as
 `results/rt-image-intake-20261017-01/batch-38/`.
@@ -113,5 +113,5 @@ failures remain distinct from successful guests. Canonical
 `current-functions.json.gz` and artifacts export the next2,518 cohort.
 Expanded owned duplicates retire only after this analysis and CSVs are pushed.
 
-After `17d39f7de` was pushed,[retirement](image-intake-data/batch-38/retirement.csv) removed 41,697 completed owned files/317,149,184 allocated bytes. The pre-deletion inventory and hashes remain under raw cleanup/. All7,610 retained canonical/archive/image references stay hash-identical;all four replay ZIPs pass CRC. No live reader or foreign path was removed. Deep raw directory citations above now identify retired expanded outputs;the exact archives,canonical2,518/16 manifests and two RT build roots remain.
+After `17d39f7de` was pushed,[retirement](../../archive/experiments/rt-live/image-intake-data/batch-38/retirement.csv) removed 41,697 completed owned files/317,149,184 allocated bytes. The pre-deletion inventory and hashes remain under raw cleanup/. All7,610 retained canonical/archive/image references stay hash-identical;all four replay ZIPs pass CRC. No live reader or foreign path was removed. Deep raw directory citations above now identify retired expanded outputs;the exact archives,canonical2,518/16 manifests and two RT build roots remain.
 The verified field-tool binary is also retained at `.build/rt-whole-scheduler-20261016-01/image-intake/tools/field-tool-bit-writes`,byte-identical to `inputs.zip:tools/field-tool-fixed`,for the next scoped preparation. The older frozen tool names are unchanged.

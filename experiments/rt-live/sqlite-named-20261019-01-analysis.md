@@ -44,14 +44,14 @@ exporter inlines that body into its ordinary native entry. The scoped declaratio
 retains destructive-call restrictions and additionally requires sleepable
 context. Two host ABI controls and the existing 13 packet/4 bulk controls with
 12,288 host comparisons pass. These host comparisons are not KVM executions.
-[Generated interface](sqlite-named-20261019-01-data/native-interface.csv).
+[Generated interface](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/native-interface.csv).
 
 Both versions now compile and admit in their own scoped KVM source checks.
 They also load freshly through the named task service before linking at the
 actual mmap entry. No KOperation, verifier, JIT or budget change is introduced.
 The image rebuild uses the existing landed L1 units at kernel 28f4a530b0;
 the pinned checkout/submodule is unchanged.
-[Source admission](sqlite-named-20261019-01-data/source-admission.csv).
+[Source admission](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/source-admission.csv).
 
 ## Functional runtime checkpoint, landed 76b166978
 
@@ -69,9 +69,9 @@ Each total includes five diagnostic mmap calls per selected version; the other
 432 calls are real SQLite requests. These are per-worker/version totals,
 not per-cell counter observations. The common reader checks actual
 kernel-observed ancestry and the offered versions; per-cell call timing is not measured.
-[Worker counts](sqlite-named-20261019-01-data/worker-counts.csv),
-[setup counts](sqlite-named-20261019-01-data/setup-counts.csv),
-[named journals](sqlite-named-20261019-01-data/live/named-commands.csv).
+[Worker counts](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/worker-counts.csv),
+[setup counts](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/setup-counts.csv),
+[named journals](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/live/named-commands.csv).
 
 All 32 compatibility checks per boot pass, including actual SYS_mmap requests
 with nonzero file offset, invalid offset/fd and zero length. Direct syscalls in
@@ -80,9 +80,9 @@ SQLite's ordinary library call path supplies the workload. Live mappings and
 connections remain valid across local view changes; full database SHA256 stays
 unchanged before/after both boots. Both producer journals restore native after
 the workload drains, and workers close their own selection owners.
-[Checks](sqlite-named-20261019-01-data/checks.csv),
-[objects](sqlite-named-20261019-01-data/objects.csv),
-[comparisons](sqlite-named-20261019-01-data/differentials.csv).
+[Checks](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/checks.csv),
+[objects](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/objects.csv),
+[comparisons](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/differentials.csv).
 
 ## Probe-free workload result
 
@@ -91,8 +91,8 @@ pairs ran without observers. The application, database, component objects,
 controller and libraries remain byte-identical across all three primary pairs.
 Actual loaded original/eager JIT addresses differ between the two priced loads;
 their exported body sizes stay 348/373 bytes. These are static code sizes, not
-per-call costs. [Run inputs](sqlite-named-20261019-01-data/run-inputs.csv),
-[actual exports](sqlite-named-20261019-01-data/jit-exports.csv).
+per-call costs. [Run inputs](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/run-inputs.csv),
+[actual exports](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/jit-exports.csv).
 
 | Assignment in compiled boot | First load median ms | Second load median ms |
 |---|---:|---:|
@@ -104,16 +104,16 @@ per-call costs. [Run inputs](sqlite-named-20261019-01-data/run-inputs.csv),
 The paired mixed/unchanged bootstrap intervals are [0.9165, 0.9554] and
 [0.9164, 0.9583]. All native, unchanged, eager and reverse controls remain;
 the report neither drops tails nor selects the faster load.
-[Every pair](sqlite-named-20261019-01-data/pairs.csv),
-[comparisons and wins](sqlite-named-20261019-01-data/comparisons.csv),
-[summaries](sqlite-named-20261019-01-data/summary.csv).
+[Every pair](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/pairs.csv),
+[comparisons and wins](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/comparisons.csv),
+[summaries](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/summary.csv).
 
 The conflicting preferences are conditional on the peer's policy. Holding
 lookup unchanged, eager scan lowers the scan's median from 40.063 to 37.258 ms
 and 39.922 to 37.301 ms. Holding scan eager, unchanged lookup lowers lookup's
 median from 191.708 to 7.833 ms and 193.562 to 7.763 ms. Uniform eager can also
 slow the scan through interference; no additive independent-client gain is
-assumed. [All client distributions](sqlite-named-20261019-01-data/application-distributions.csv).
+assumed. [All client distributions](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/application-distributions.csv).
 
 This is a median criterion. Mixed wins 28/32 and 27/32 matched blocks against
 the best uniform, with worst paired ratios 1.30 and 2.57. It does not establish
@@ -129,8 +129,8 @@ All six primary workload boots pass **70,200 measured SQLite requests**,
 Warmup and diagnostic queries are additional and receive no measured-request
 credit. The separate native boots run every labelled cell with native bindings;
 their cell labels align work/order, not eager native policies.
-[Scope counts](sqlite-named-20261019-01-data/checks-summary.csv),
-[all application batches](sqlite-named-20261019-01-data/applications.csv).
+[Scope counts](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/checks-summary.csv),
+[all application batches](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/applications.csv).
 
 ## Compatibility scope
 
@@ -164,7 +164,7 @@ credit. Linux 7.1.8 #6 and Clang/LLD 18.1.3 remain, with four vCPUs/4 GiB and TS
 before/after. Limits remain 1M instructions and the inherited 2,048-subprogram
 cap versus upstream 256. Final image SHA256:
 `4822d9fa4783fecc8baa4e0321d28671fef3826ef89663912f81d99c36e8ad67`.
-[Actual inputs](sqlite-named-20261019-01-data/inputs.csv).
+[Actual inputs](../../archive/experiments/rt-live/sqlite-named-20261019-01-data/inputs.csv).
 
 Replay uses only the shared framework:
 
@@ -174,7 +174,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/s
   --out results/rt-sqlite-replay --guest-jobs 1
 python3 experiments/rt-live/sqlite-named/analyze.py \
   --raw results/rt-sqlite-named-20261019-01 \
-  --out experiments/rt-live/sqlite-named-20261019-01-data
+  --out archive/experiments/rt-live/sqlite-named-20261019-01-data
 ```
 
 After `3988abc98` and all extracted tables reached origin/main, retired 16,811 own build/raw files and 55 owned symlinks (1,216,195,447 logical bytes), largest files first. The redundant 399,891,151-byte intermediate archive was also retired. Kept inputs.zip is a 42,652,803-byte runtime replay bundle with the final native ELF, component/source graphs and byte-identical consumed libraries; outputs.zip keeps original execution and failure records. Unexecuted build-intermediate hashes remain in retired-intermediate-inputs.json.gz. Both ZIPs passed CRC/member SHA256 readback, and all 27 CSVs reproduce byte-identically after expanded-output retirement, with zero compiler/KVM calls. Replay-only plans rebase library paths to the archived identical bytes; actual executed plans remain unchanged in raw. Borrowed canonical inputs are untouched, and the two RT build roots remain below 3 GiB.

@@ -11,7 +11,7 @@ come from saved same-image execution, not another rseq run in this step.
 
 ## Selection and original source
 
-[Selection](setup-data/selection.csv) starts with WK's completed scoped
+[Selection](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/selection.csv) starts with WK's completed scoped
 `144219Z` own-body/closure table. `d_op_flags` (13311) and `vm_stat_account`
 (12077) both admit with closure. The first derives dentry operation flags from
 its actual operations table; the second updates live address-space totals and
@@ -125,7 +125,7 @@ observation unchanged. The compiled group inverse removes both registrations
 before all four program descriptors close. Publication remains per root;
 there is no atomic graph view for a native caller spanning both entries.
 
-[Nineteen controls](setup-data/controls.csv) cover component/context/target
+[Nineteen controls](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/controls.csv) cover component/context/target
 restrictions, preserved old fmod_ret policy, exact writer authority, zero-return
 attachment semantics, duplicate binding and eight stale epochs. A literal-zero
 rseq attachment diagnostic runs before these originals bind; it earns no
@@ -134,7 +134,7 @@ future producers is not supplied by these actual runtime entry registrations.
 
 ## Measurements and earlier regression
 
-[Timings](setup-data/timings.csv) measure synchronous return, not the instant
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/timings.csv) measure synchronous return, not the instant
 new machine entries become visible:
 
 | Operation | Minimum | Median | Maximum |
@@ -150,9 +150,9 @@ page faults, scheduling, entry trampolines and fixture comm/TID/readback
 instrumentation. Their large spread precludes an isolated switching-overhead
 or zero-cost claim. The runtime adds no ordinary-call journal lookup.
 
-[Readback](setup-data/programs.csv) reports directory117 slots/six functions/
+[Readback](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/programs.csv) reports directory117 slots/six functions/
 693 JIT bytes in each version, accounting173/175 slots, three functions and
-1,122/1,132 JIT bytes. [Verifier work](setup-data/verifier.csv) is2,218 for
+1,122/1,132 JIT bytes. [Verifier work](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/verifier.csv) is2,218 for
 directory,278/288 for accounting and3,945 for the compiled manager. Every limit
 remains1,000,000. LLVM18.1.3 and actual frozen recipes/artifacts are retained.
 
@@ -167,7 +167,7 @@ the two new entries; saved rseq evidence remains separately labeled.
 
 ## Attempts and limits
 
-[Attempts](setup-data/attempts.csv) accounts for all ten new raw roots. Dcache01
+[Attempts](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/attempts.csv) accounts for all ten new raw roots. Dcache01
 stops on the wrapper writer contract;02/03 stop on the proposed combined type
 graphs, including the rebuilt fixture-tool control. Dcache04 completes native
 and admits the readonly predicate but refuses the inode writer before any

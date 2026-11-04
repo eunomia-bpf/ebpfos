@@ -9,8 +9,8 @@ cases,256 type cases and eight BusyBox outputs. Eight held exec switches,
 eight partial-update reversals and six final registration inverses pass77
 checks. Both compiled versions additionally match512 actual native Linux scalar
 results each. A fresh preceding scheduler regression passes68 checks.
-[Analysis](load-analysis.md), [checks](load-data/checks.csv),
-[scalar comparison](load-data/pelt-replay.csv), [runs](load-data/runs.csv).
+[Analysis](load-analysis.md), [checks](../../../archive/experiments/rt-component-runtime/native-entry/load-data/checks.csv),
+[scalar comparison](../../../archive/experiments/rt-component-runtime/native-entry/load-data/pelt-replay.csv), [runs](../../../archive/experiments/rt-component-runtime/native-entry/load-data/runs.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-load \

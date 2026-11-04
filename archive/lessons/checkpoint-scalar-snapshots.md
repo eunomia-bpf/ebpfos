@@ -8,7 +8,7 @@ A resumable loop must retain source values computed before the loop, including v
 
 ## Root cause
 
-The [October 14 trace-type parser](../../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) exposes the same capture obligation in a report model: canonical `strchr` reads the next byte in its latch, compares it with the target, then carries the nonmatching byte and cursor into the header. The first report places its edge marker before that read and fails after both KVM guests pass. Correcting the report to the actual edge order audits the same complete outputs. The compiler cut was already correct: words 194/195 preserve the already-read byte/cursor, and resumption tests the saved byte for NUL without rereading it. Failed/repaired scripts and assertions remain under `results/proto-filter-type-20261014-03/`; no executable or guest changes. A source read before a cut remains a captured value even when its corresponding test occurs after resumption.
+The [October 14 trace-type parser](../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) exposes the same capture obligation in a report model: canonical `strchr` reads the next byte in its latch, compares it with the target, then carries the nonmatching byte and cursor into the header. The first report places its edge marker before that read and fails after both KVM guests pass. Correcting the report to the actual edge order audits the same complete outputs. The compiler cut was already correct: words 194/195 preserve the already-read byte/cursor, and resumption tests the saved byte for NUL without rereading it. Failed/repaired scripts and assertions remain under `results/proto-filter-type-20261014-03/`; no executable or guest changes. A source read before a cut remains a captured value even when its corresponding test occurs after resumption.
 
 Inference from the control: a value invariant in the source loop is not necessarily repeatable at a new physical entry. Its load or call has a source-time meaning, and completion code can still depend on it.
 
@@ -53,7 +53,7 @@ existing capture obligation; no scalar-pointer storage rule is introduced.
 
 ## Nested string scans retain the first reject byte, 2026-10-11
 
-The [actual LLVM strcspn cut](../../experiments/proto/archive/loops/strcspn-compiled-steps/analysis.md)
+The [actual LLVM strcspn cut](../experiments/proto/archive/loops/strcspn-compiled-steps/analysis.md)
 now carries both nested scan states and pre-loop captures in a 184-byte scalar
 record. Separate native original/cut objects in KVM agree on all 6,348 fixed
 string comparisons and every read's address/byte sequence. Six further cases
@@ -81,7 +81,7 @@ only the inner loop is resumed.
 
 ## Retry reloads and per-attempt head capture, 2026-10-11
 
-The [printk sequence retry cut](../../experiments/proto/archive/loops/printk-sequence-verified-steps/analysis.md)
+The [printk sequence retry cut](../experiments/proto/archive/loops/printk-sequence-verified-steps/analysis.md)
 tests both source-time meanings in one real closure. Sixty controlled native
 histories advance the finalized sequence by four on every retry; descriptor
 validation also advances the live head by 17 after its earlier load. The cut
@@ -94,4 +94,4 @@ incorrect variants were not separately executed. Raw `results/proto-printk-seque
 and adjacent CSVs retain the measured scope. These staged private fixtures
 establish no arbitrary SMP publication or lifetime contract.
 
-The [October26 V cold-manager snapshot repair/CSVs](../../experiments/v-linking/f1-init-lifetime-20261026/analysis.md) exposes the same distinction across an ordinary helper call: after a new lifecycle probe, the manager reloads the map's count and the stock verifier cannot reuse the earlier bound for the journal's memory/length arguments. Capture count once, check that scalar, and use the same snapshot for preparation and append. The original rejection remains under run02; the final unchanged-budget manager loads and switches 44,082 entries in KVM. This is cold control code, with no added work in a replaced function.
+The [October26 V cold-manager snapshot repair/CSVs](../experiments/v-linking/f1-init-lifetime-20261026/analysis.md) exposes the same distinction across an ordinary helper call: after a new lifecycle probe, the manager reloads the map's count and the stock verifier cannot reuse the earlier bound for the journal's memory/length arguments. Capture count once, check that scalar, and use the same snapshot for preparation and append. The original rejection remains under run02; the final unchanged-budget manager loads and switches 44,082 entries in KVM. This is cold control code, with no added work in a replaced function.

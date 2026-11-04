@@ -9,8 +9,8 @@ happens when a peer violates that premise: the inverse returns0 and claims
 The original first byte remains changed. Three negative-control checks fail;
 this is a cold-helper counterexample outside its earlier stable-flags contract,
 not a compiled Linux-body differential failure.
-[Before-fix observations](file-flags-data/before-fix-probe.csv),
-[control outcomes](file-flags-data/probe-outcomes.csv),
+[Before-fix observations](../../archive/experiments/rt-live/file-flags-data/before-fix-probe.csv),
+[control outcomes](../../archive/experiments/rt-live/file-flags-data/probe-outcomes.csv),
 [diagnostic source](file_append_probe.cpp).
 
 The generic [snapshot helper](file_snapshot.h) now reads the current OFD flags
@@ -50,9 +50,9 @@ selection. Both groups subsequently validate the entire original snapshot
 through all four aliases. The unrelated descriptor that reused the snapshot's
 source fd stays unchanged. Native-bound length-growth refusal/recovery controls
 from the preceding step also pass.
-[Shared-flag observations](file-flags-data/shared-flags.csv),
-[all effects](file-flags-data/effects.csv),
-[compatibility obligations](file-flags-data/compatibility.csv).
+[Shared-flag observations](../../archive/experiments/rt-live/file-flags-data/shared-flags.csv),
+[all effects](../../archive/experiments/rt-live/file-flags-data/effects.csv),
+[compatibility obligations](../../archive/experiments/rt-live/file-flags-data/compatibility.csv).
 
 ## KVM evidence and unchanged execution scope
 
@@ -65,11 +65,11 @@ The standalone fixed native diagnostic passes all18 checks, including refusal
 without appending followed by successful retry after flag repair. Its calls
 supply no compiled-entry witness. The before-fix native diagnostic remains
 separate and intentionally returns1.
-[Arms](file-flags-data/arms.csv),
-[differential accounting](file-flags-data/differential.csv),
-[excluded controls](file-flags-data/control-scope.csv),
-[fixed diagnostic](file-flags-data/fixed-probe.csv),
-[BusyBox](file-flags-data/busybox.csv).
+[Arms](../../archive/experiments/rt-live/file-flags-data/arms.csv),
+[differential accounting](../../archive/experiments/rt-live/file-flags-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-flags-data/control-scope.csv),
+[fixed diagnostic](../../archive/experiments/rt-live/file-flags-data/fixed-probe.csv),
+[BusyBox](../../archive/experiments/rt-live/file-flags-data/busybox.csv).
 
 All four boots use the same retained L1-enabled Linux7.1.8#6 image,4 CPUs/2GiB,
 with TSC before/after. The native arms load no target graphs; they are separate
@@ -78,19 +78,19 @@ compiler, verifier, budgets, registrations, task selector and all26 target objec
 files are unchanged. Only the native cold inverse and test controllers change.
 The new F_GETFL is rollback work, not ordinary component-call work. No timing
 study or new latency/zero-total-overhead claim is made.
-[Images](file-flags-data/images.csv),
-[actual versions](file-flags-data/versions.csv),
-[identical hot objects](file-flags-data/hot-objects.csv).
+[Images](../../archive/experiments/rt-live/file-flags-data/images.csv),
+[actual versions](../../archive/experiments/rt-live/file-flags-data/versions.csv),
+[identical hot objects](../../archive/experiments/rt-live/file-flags-data/hot-objects.csv).
 
 Actual entry counters record942 compiled calls across eight distinct exports,
 including eight ftruncate calls and129 dup3 calls. Sixteen exports per group are
 bound; eight remain unobserved. Both compiled boots retire26→16→0 graph IDs
 while both workers remain alive, with all156 lifetime observations passing.
 Observers and producer descriptors close before these observations.
-[Bindings](file-flags-data/compiled-bindings.csv),
-[calls and blank median/tail cells](file-flags-data/per-call.csv),
-[observed retirement](file-flags-data/compiled-lifetime-counts.csv),
-[probe-free retirement](file-flags-data/leases-lifetime-counts.csv).
+[Bindings](../../archive/experiments/rt-live/file-flags-data/compiled-bindings.csv),
+[calls and blank median/tail cells](../../archive/experiments/rt-live/file-flags-data/per-call.csv),
+[observed retirement](../../archive/experiments/rt-live/file-flags-data/compiled-lifetime-counts.csv),
+[probe-free retirement](../../archive/experiments/rt-live/file-flags-data/leases-lifetime-counts.csv).
 
 The last frozen whole-image named union remains3,037; this step adds0 names and
 runs no whole-image batch. The largest common RT cohort remains2,518;the named
@@ -102,7 +102,7 @@ allocator/resize implementation. Kernel workers/IRQ propagation, two independent
 replacement stateful algorithms, metadata/sparse/PTE rollback, layout migration
 and process-death recovery remain open. General PoCs5/6 remain unaccepted with
 their closed timebox; the previous SQLite usefulness result keeps its own scope.
-[Headline](file-flags-data/headline.csv).
+[Headline](../../archive/experiments/rt-live/file-flags-data/headline.csv).
 
 Raw output: `results/rt-append-rollback-20261018-01/`. `outputs.zip` preserves all
 four guest cohorts, actual failed diagnostic, old helper and binary, final
@@ -111,14 +111,14 @@ final controllers/binaries, unchanged target objects/fields, frozen users source
 and transport closure, and recipes. Image and SDK build dependencies remain in
 the preceding retained resize replay. Archives have unique members and pass CRC;
 expanded raw paths become historical after post-push retirement.
-[Archives](file-flags-data/archives.csv),
-[retained replay dependencies](file-flags-data/replay-dependencies.csv).
+[Archives](../../archive/experiments/rt-live/file-flags-data/archives.csv),
+[retained replay dependencies](../../archive/experiments/rt-live/file-flags-data/replay-dependencies.csv).
 
 Post-push cleanup retired433 owned files/15,278,080 allocated
 bytes:the scoped append-rollback build,expanded four-boot raw and old diagnostic
 binary. Six retained replay/image paths are SHA-identical;two new archives have
 unique members and pass CRC. Post-retirement archive readback recovers all
 11,832 passing final child checks and the old32KiB append counterexample. Two
-RT build roots remain. [Cleanup](file-flags-data/cleanup.csv),
-[retained paths](file-flags-data/retained.csv),
-[post-retirement readback](file-flags-data/cleanup-readback.csv).
+RT build roots remain. [Cleanup](../../archive/experiments/rt-live/file-flags-data/cleanup.csv),
+[retained paths](../../archive/experiments/rt-live/file-flags-data/retained.csv),
+[post-retirement readback](../../archive/experiments/rt-live/file-flags-data/cleanup-readback.csv).

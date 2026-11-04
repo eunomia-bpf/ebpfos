@@ -71,7 +71,7 @@ With INVLPG every access uses B. Unflushed outcomes are observations, not an
 asserted universal retention guarantee. There are 1,024 updates and zero
 native check failures. Source preservation requires the invalidation in
 addition to store ordering; MFENCE alone did not select the new translation.
-The prior [immediate-access control](../tlb-immediate-access/README.md) found
+The prior [immediate-access control](../../../../../archive/experiments/proto/archive/native-abi/tlb-immediate-access/README.md) found
 the same distinction in a Linux kernel module.
 
 LFENCE/RDTSC/LFENCE measures both function paths including the warmed access,

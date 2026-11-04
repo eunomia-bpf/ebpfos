@@ -1,6 +1,6 @@
 # Signed counts reached a host allocation warning
 
-The [rung-2 exporter repair](../../experiments/p-compiler/kallsyms-allocation/analysis.md)
+The [rung-2 exporter repair](../experiments/p-compiler/kallsyms-allocation/analysis.md)
 records GCC rejecting the libbpf index draft's `calloc(obj->nr_extern, size)`:
 range analysis included negative internal counts converted to large `size_t`
 values, and the production allocation-size warning was fatal. Clang accepting

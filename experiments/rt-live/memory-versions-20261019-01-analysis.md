@@ -13,8 +13,8 @@ two source checks, two initial workload boots whose outer readback lacked expect
 refusal annotations, and four accepted workload boots using the shared interface.
 This is five scoped source instances, not a whole-image eBPF batch. The two initial
 boots and their failed outer check remain separate from accepted evidence.
-[Boots](memory-versions-20261019-01-data/boots.csv),
-[scope](memory-versions-20261019-01-data/scope.csv).
+[Boots](../../archive/experiments/rt-live/memory-versions-20261019-01-data/boots.csv),
+[scope](../../archive/experiments/rt-live/memory-versions-20261019-01-data/scope.csv).
 
 The accepted writable pair records302 compiled entry calls, including131 calls in
 three actual SQLite CLI processes. The groups share one8,409,088-byte writable
@@ -25,9 +25,9 @@ owner rollbacks include24 mapping/12 descriptor inverses, two real ENOMEM partia
 inverse refusals and retries, two failed restoration transports and recoveries,
 and two ownership transfers on commit. Final code rollback restores native.
 Separate native Linux produces exactly equal application output.
-[Actual calls](memory-versions-20261019-01-data/entry-attribution.csv),
-[checks](memory-versions-20261019-01-data/checks.csv),
-[inverses](memory-versions-20261019-01-data/inverse.csv).
+[Actual calls](../../archive/experiments/rt-live/memory-versions-20261019-01-data/entry-attribution.csv),
+[checks](../../archive/experiments/rt-live/memory-versions-20261019-01-data/checks.csv),
+[inverses](../../archive/experiments/rt-live/memory-versions-20261019-01-data/inverse.csv).
 
 The same index also drives the observed scan/lookup pair across all five declared
 assignments: native, uniform original, uniform eager, scan-eager/lookup-original,
@@ -36,7 +36,7 @@ and reverse. It passes20 CLI batches,1,080 query results,64 compatibility checks
 The observer records1,204 compiled entries, including1,136 in real CLI descendants;
 every export is observed in both groups and versions. These are instrumented
 observation windows with **no timing credit**, not a new policy-price study.
-[Acceptance](memory-versions-20261019-01-data/observed/acceptance.csv).
+[Acceptance](../../archive/experiments/rt-live/memory-versions-20261019-01-data/observed/acceptance.csv).
 
 Combined accepted observations are1,506 entry calls and1,267 CLI calls. The
 previous expanded-body experiment's6.59%/7.24% mixed-policy median benefit and
@@ -45,7 +45,7 @@ from `8353534b2`; this cold catalogue change inherits no current price or per-ca
 cost claim. Both current emitted mmap versions still define compiled original
 `ksys_mmap_pgoff`, importing `fget`, `fput` and the checked lower VM packet rather
 than the former native ksys packet.
-[Actual object witnesses](memory-versions-20261019-01-data/body-artifacts.csv).
+[Actual object witnesses](../../archive/experiments/rt-live/memory-versions-20261019-01-data/body-artifacts.csv).
 
 ## Observed identity losses and generic fixes
 
@@ -57,7 +57,7 @@ refused diagnostic instance. Separately, the old compiled-provider updater turns
 caller IDs `[1,2]` into `[2,2]` in a host fixture because updates use the shared
 function name. That fixture fails against the prior code and passes after the
 fix; it is not an old kernel-execution result.
-[Before diagnostics](memory-versions-20261019-01-data/before-diagnostics.csv).
+[Before diagnostics](../../archive/experiments/rt-live/memory-versions-20261019-01-data/before-diagnostics.csv).
 
 Preparation now returns the input ID and version on both success and refusal.
 Source merging and compiled-provider updates preserve each instance by ID;
@@ -89,7 +89,7 @@ changes no kernel code, controller, runtime call path, KOperation, compiler
 lowering, verifier rule or budget. Fifty-seven focused host controls pass,
 including the old-path plan producer, version selection/staging, refused-version
 retention, local-source failure, separate caller updates and failed growth.
-[Controls](memory-versions-20261019-01-data/host-controls.csv).
+[Controls](../../archive/experiments/rt-live/memory-versions-20261019-01-data/host-controls.csv).
 
 Five fresh C source instances compile; four admit. The original/eager mmap roots
 include compiled original ksys, and a shared munmap export remains available.
@@ -99,8 +99,8 @@ reference id=3 alloc_insn=7`. It never executes. Its version catalogue still
 contains that refusal alongside the valid shared munmap export. The separate
 ksys own-entry `native_register_limit` refusal remains visible in the full report;
 it is a private compiled provider here, not a new own-entry link.
-[Instances](memory-versions-20261019-01-data/source-instances.csv),
-[all version catalogues](memory-versions-20261019-01-data/catalogues.csv).
+[Instances](../../archive/experiments/rt-live/memory-versions-20261019-01-data/source-instances.csv),
+[all version catalogues](../../archive/experiments/rt-live/memory-versions-20261019-01-data/catalogues.csv).
 
 ## Live refusals preserve the selected component
 
@@ -116,8 +116,8 @@ identities, versions, history depth, known selection and clear recovery state.
 The subsequent real workload executes the original selected views; two normal
 rollbacks restore native/history0. No unverified diagnostic body is loaded by
 the live service and no version is silently omitted to accept a partial component.
-[Every refused member](memory-versions-20261019-01-data/refused-offers.csv),
-[binding/history equality](memory-versions-20261019-01-data/binding-history.csv).
+[Every refused member](../../archive/experiments/rt-live/memory-versions-20261019-01-data/refused-offers.csv),
+[binding/history equality](../../archive/experiments/rt-live/memory-versions-20261019-01-data/binding-history.csv).
 
 The first workload pair completed this same command stream, but its outer check
 correctly rejected the two negative replies because the orchestration omitted
@@ -135,8 +135,8 @@ private descriptors/mappings. The existing representation, synchronization/lock
 order, lifetime, callback, in-flight, migration and rollback checks retain their
 bounded scope. General task-entry routing, arbitrary-frame quiescence, layout
 migration, physical reclamation and joint shared-write inversion remain open.
-[Compatibility](memory-versions-20261019-01-data/compatibility.csv),
-[resource obligations](memory-versions-20261019-01-data/resource-compatibility.csv).
+[Compatibility](../../archive/experiments/rt-live/memory-versions-20261019-01-data/compatibility.csv),
+[resource obligations](../../archive/experiments/rt-live/memory-versions-20261019-01-data/resource-compatibility.csv).
 
 The image is the preceding FILE_LOCKING=y/kernel28f4a530b0 image353d4ca3cbd1,
 with the same31 selected native registrations. Native Linux runs separately on
@@ -156,7 +156,7 @@ python3 tools/rt.py source --manifest MANIFEST --component-closure \
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH_WORK --out RUN --guest-jobs 1
 python3 experiments/rt-live/memory-versions/analyze.py \
   --raw results/rt-memory-versions-20261019-01 \
-  --out experiments/rt-live/memory-versions-20261019-01-data
+  --out archive/experiments/rt-live/memory-versions-20261019-01-data
 ```
 
 All58 core CSVs total68,545 bytes; each is below1MB. Output-only replay needs
@@ -171,7 +171,7 @@ outputs.zip before and after deletion, with zero new compiler/KVM calls.
 inputs.zip retains the scoped image/source/tools, programs, applications,
 databases and plans;source-forms.zip retains before/executed/final code.
 Two RT roots remain, each below 3 GB.
-[Retirement](memory-versions-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/memory-versions-20261019-01-data/retirement.csv).
 
 Largest inactive RT output archive retired first: the preceding memory-imports
 outputs.zip (36,146,634 bytes), after all 61 core CSVs reproduce exactly.
@@ -185,4 +185,4 @@ pushed outputs.zip (2,177,255 bytes), the largest inactive
 RT output archive, after58 core reader CSVs reproduced byte-for-byte. inputs.zip,
 analysis and committed extracts remain;earlier full output-replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](live-delegation-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/live-delegation-20261019-01-data/retirement.csv).

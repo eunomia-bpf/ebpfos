@@ -3,8 +3,8 @@
 **Functions linked in place:338 (+16), including239 kernel/sched and99 other
 functions. Canonical BusyBox membership:129/1,012 (+16).** All16 arrivals are
 actual context refusals from the preceding completed BusyBox intake; this step
-adds no scheduler name. [Class before/after](context8459-data/class-before-after.csv),
-[modules](context8459-data/modules.csv), [all functions and cost cells](context8459-data/functions.csv).
+adds no scheduler name. [Class before/after](../../archive/experiments/rt-live/context8459-data/class-before-after.csv),
+[modules](../../archive/experiments/rt-live/context8459-data/modules.csv), [all functions and cost cells](../../archive/experiments/rt-live/context8459-data/functions.csv).
 Per-call medians/tails, individual execution hits and per-function differentials
 remain unmeasured. New timing samples:0, following the operator's stop.
 
@@ -16,7 +16,7 @@ export with the existing complete native callable contract first, then follows
 Linux jit_subprogs' retained subprogram indices in pseudo calls and function
 addresses. Every address-taken callback joins the closure, even if not called
 on a particular path. A bounded queue visits each loaded function once.
-[Actual unchanged graphs and diagnostic calls](context8459-data/context-calls.csv).
+[Actual unchanged graphs and diagnostic calls](../../archive/experiments/rt-live/context8459-data/context-calls.csv).
 
 Every reached function still requires JIT code and no private stack. The helper
 allowlist is unchanged; stock timed-may-goto fixups keep their original frame
@@ -35,7 +35,7 @@ stock-inlined loop callback and retained function-address callback. The last
 pair uses unknown loop flags so stock loop inlining cannot erase that edge.
 Positive controls close their inactive descriptors cleanly. None of these
 synthetic randomize_page bodies is published or counted as a replacement.
-[Control matrix](context8459-data/context-controls.csv). Complete verifier logs,
+[Control matrix](../../archive/experiments/rt-live/context8459-data/context-controls.csv). Complete verifier logs,
 actual loaded JITs, exported addresses and journal transport are retained.
 
 All338 real graphs emit and load in both compiled arms. Each boot publishes
@@ -46,16 +46,16 @@ failure runs restore every338 native entry, with zero controller errors,
 load/cold failures or duplicate observations. All **6,998 entry-byte checks**
 match the real native locations and dumped JIT exports. The preceding322
 executable objects and authority tables, and all16 arriving executable objects
-and authority tables, remain byte-identical. [Arms](context8459-data/arms.csv),
-[progress](context8459-data/progress.csv), [journals](context8459-data/journals.csv),
-[entry-byte parts](context8459-data/entry-byte-parts.csv),
-[receipts](context8459-data/offer-receipts.csv),
-[retained-byte comparison](context8459-data/retained-byte-comparison.csv).
+and authority tables, remain byte-identical. [Arms](../../archive/experiments/rt-live/context8459-data/arms.csv),
+[progress](../../archive/experiments/rt-live/context8459-data/progress.csv), [journals](../../archive/experiments/rt-live/context8459-data/journals.csv),
+[entry-byte parts](../../archive/experiments/rt-live/context8459-data/entry-byte-parts.csv),
+[receipts](../../archive/experiments/rt-live/context8459-data/offer-receipts.csv),
+[retained-byte comparison](../../archive/experiments/rt-live/context8459-data/retained-byte-comparison.csv).
 
 Separate native Linux completes2 BusyBox blocks; normal completes47, including2
 with338 active; forced failure completes45 plus139 partial tail bytes. Every
 complete output body equals the separate native oracle. Partial output has no
-completed-work credit. [Workload](context8459-data/workload.csv). These are
+completed-work credit. [Workload](../../archive/experiments/rt-live/context8459-data/workload.csv). These are
 workload differentials and binding observations, not individual return/state
 proofs, per-function hits, a measured failed-differential count or latency data.
 
@@ -72,10 +72,10 @@ difference selects mmap_read_lock_maybe_expand:249 instructions/1,003B versus
 98/404B, difference151. This selection is not a timing ranking. The complete
 readback retains5,037 decoded rows across the emitted graph, original/native
 helpers and one-hop native callees; those rows are not an execution count.
-The aligned original caller is get_arg_page. [Root shapes](context8459-data/new-root-shapes.csv),
-[instruction parts](context8459-data/new-root-instruction-parts.csv),
-[focus code](context8459-data/code-counts.csv),
-[caller](context8459-data/native-callers.csv), [transfers](context8459-data/calls.csv).
+The aligned original caller is get_arg_page. [Root shapes](../../archive/experiments/rt-live/context8459-data/new-root-shapes.csv),
+[instruction parts](../../archive/experiments/rt-live/context8459-data/new-root-instruction-parts.csv),
+[focus code](../../archive/experiments/rt-live/context8459-data/code-counts.csv),
+[caller](../../archive/experiments/rt-live/context8459-data/native-callers.csv), [transfers](../../archive/experiments/rt-live/context8459-data/calls.csv).
 
 Every249 focused JIT instruction and every98 native root instruction is assigned
 to a semantic group. Twelve stock x86 BPF_PROBE_MEM filters, global address
@@ -84,26 +84,26 @@ landing/frame setup, a lock-address spill/reload, pointer guards, boolean maskin
 and split memory arithmetic; several native return jumps disappear through
 branch layout. Native helper calls and source memory operations remain. Every
 saved BPF register has ordinary uses; none is a descriptor-only save.
-[Instruction attribution](context8459-data/root-attribution.csv),
-[group comparison](context8459-data/root-comparison.csv),
-[register uses](context8459-data/register-mentions.csv).
+[Instruction attribution](../../archive/experiments/rt-live/context8459-data/root-attribution.csv),
+[group comparison](../../archive/experiments/rt-live/context8459-data/root-comparison.csv),
+[register uses](../../archive/experiments/rt-live/context8459-data/register-mentions.csv).
 This cold eligibility repair removes no hot instruction and claims no speedup.
 The binding remains one direct JMP, resolved once, without a per-call table
 lookup, lock, atomic, controller or bpf_prog_run wrapper. Compiler removal of
 remaining source/JIT extras remains open under their actual safety obligations.
 
 The five credited execution/control boots use4-vCPU/2GiB KVM; each registers8,459 native
-interfaces with registration/replacement0/0. [Registry](context8459-data/registry.csv).
+interfaces with registration/replacement0/0. [Registry](../../archive/experiments/rt-live/context8459-data/registry.csv).
 The actual final ELF is3e8f9bd6039b42ed6ab74fd262930c0e6559782c1f153a1ed4dba92c3b842f7c;
 boot image9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d.
 Both survive under results/rt-context8459-20261016-01/execution-image/.
-[Images](context8459-data/images.csv). Assembly reuses the coherent SC8459 native
+[Images](../../archive/experiments/rt-live/context8459-data/images.csv). Assembly reuses the coherent SC8459 native
 aggregate, changes only the RT entry object, and keeps the preceding actual RT
 contract/binding headers and frozen compiler/SDK mixture. Linux7.1.8 build6,
 LLVM18.1.3/BPFv4 bodies and the unchanged BPFv3 manager are the actual identities.
 All78,020 non-DATASEC records and10 storage sections retain their type graphs,
 IDs, membership and extents; no storage coordinate moves.
-[Type preservation](context8459-data/type-preservation.csv). The inherited2048
+[Type preservation](../../archive/experiments/rt-live/context8459-data/type-preservation.csv). The inherited2048
 subprogram ceiling remains distinct from upstream256 and is unchanged.
 Later PP interface headers are not silently mixed into this assembled image.
 The exact changed entry source is kernel commit82e05fed7; that kernel change is
@@ -123,7 +123,7 @@ objects and logs remain under the same raw root. A readback initially inspected
 the intake table's pre-publication linked column; its assertion stopped and the
 reader now joins final linked.csv. Instruction attribution initially omitted
 one native return jump; complete offset coverage caught it before publication.
-[Diagnostics](context8459-data/diagnostics.csv). None of these diagnostics is
+[Diagnostics](../../archive/experiments/rt-live/context8459-data/diagnostics.csv). None of these diagnostics is
 promoted to an admission, active binding or successful semantic experiment.
 
 Unchanged data layout requires no state migration in this step. Stock ftrace
@@ -149,4 +149,4 @@ logical bytes. The per-file inventory preceded deletion; both input archives
 and all three compressed machine/storage inputs passed full readback. All338
 canonical triples, actual final/diagnostic images, reusable runtime, complete
 control/input/graph closure, eight raw boots and decoded code remain. Two RT
-build roots remain. [Retirement](context8459-data/retirement.csv).
+build roots remain. [Retirement](../../archive/experiments/rt-live/context8459-data/retirement.csv).

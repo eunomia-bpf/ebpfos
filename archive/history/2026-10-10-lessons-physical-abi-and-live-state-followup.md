@@ -46,9 +46,9 @@ spill experiments do not close those contracts or the memory-model work.
 
 Two completed machine-state files cover [OS initialization of TSC_AUX labels](../lessons/tsc-aux-label-needs-cpu-initialization-contract.md)
 and [WRMSR parent-register versus full-value widths](../lessons/wrmsr-parent-bits-and-msr-bits-have-different-contracts.md).
-The [TSC producer](../../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
+The [TSC producer](../experiments/proto/archive/native-abi/tsc-aux-cpu-labels/README.md)
 records 256 native calls: changed labels leave the actual CPU fixed, including
-out-of-array values. The [WRMSR producer](../../experiments/proto/archive/native-abi/wrmsr-width-vendor/README.md)
+out-of-array values. The [WRMSR producer](../experiments/proto/archive/native-abi/wrmsr-width-vendor/README.md)
 records 128 native calls in each of two guest-vendor profiles: dirty parent
 halves do not change results, while high MSR-value bits distinguish successful
 discard from Linux safe-write recovery. These are configured KVM observations,
@@ -74,9 +74,9 @@ bindings and page storage remain different kinds of state.
 Completed [window reversal](../lessons/px2-resident-jit-timing-spread.md#px2-window-reversal-does-not-select-argument-order)
 and [repeated loads](../lessons/px2-resident-jit-timing-spread.md#px2-repeated-loads-change-argument-cost)
 files keep code, stock work and cycle observations separate. The
-[window producer](../../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
+[window producer](../experiments/proto/archive/loops/bpf-private-continuation-window-order/README.md)
 retains fixed-code forward/reverse controls whose signs oppose parts of the
-preceding guest. The [repeated-load producer](../../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
+preceding guest. The [repeated-load producer](../experiments/proto/archive/loops/bpf-private-continuation-repeated-loads/README.md)
 retains 40 resident stock-admitted programs from the same ELF, with matching
 work/stack/JIT sizes but different placed code and argument rankings. Native
 reference contrasts are smaller. Quartiles describe these samples; JIT and

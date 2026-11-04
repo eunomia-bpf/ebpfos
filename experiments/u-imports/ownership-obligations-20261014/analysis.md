@@ -53,7 +53,7 @@ verification with libbpf reporting
 `__ebpfos_native_abi___mutex_unlock_slowpath` not found; `pidfs_add_pid` reports
 `__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock` not found.
 The earlier text interpreted these as absent image exports. The later
-[complete paired name-resolution check](../literal-native-imports-20261014/analysis.md)
+[complete paired name-resolution check](../../../archive/experiments/u-imports/literal-native-imports-20261014/analysis.md)
 corrects that diagnosis: both literal ELF/BTF symbols are present, but
 libbpf's type-flavor suffix rule shortens the lookup names. Final compiler
 name emission clears all 11 lookups and exposes later verifier failures;

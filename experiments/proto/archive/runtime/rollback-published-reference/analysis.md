@@ -150,9 +150,9 @@ and adjacent CSV are published before any raw deletion; raw is retained.
 Rollback of a publication is not rollback of references that escaped while
 it was visible. Linux RCU and reference counting preserve safe object lifetime;
 they do not revoke that identity or reverse its users' observations and writes.
-The earlier [unpublished migration rollback](../migration-rollback/README.md)
+The earlier [unpublished migration rollback](../../../../../archive/experiments/proto/archive/runtime/migration-rollback/README.md)
 could keep old state intact because its candidate never escaped. The earlier
-[interior-pointer migration](../migration-interior-pointers/README.md) established
+[interior-pointer migration](../../../../../archive/experiments/proto/archive/runtime/migration-interior-pointers/README.md) established
 that copying scalar state does not translate aliases. This experiment adds
 the concurrent acquisition and actual lifetime consequence after failed
 publication. See the [lesson](../../../../../archive/lessons/px1-rollback-published-reference.md).

@@ -54,7 +54,7 @@ not loop admission or pointer validity.
 
 The first two-address XADD control stalled the per-block traversal after its helper split the block; opt was terminated with SIGTERM. Moving this block-splitting rewrite into the existing source-call snapshot passes all eight host controls with LLVM verification, including two emitted source alternatives. The executed global matches 1,024 native records. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.
 
-The [October15 finite CPU-cache compare group](../../experiments/u-imports/cpu-compare-choices-20261015/analysis.md)
+The [October15 finite CPU-cache compare group](../experiments/u-imports/cpu-compare-choices-20261015/analysis.md)
 recurs in the remaining instruction traversal: a new exact-offset dispatch
 splits a block, and the block-local early-increment iterator stalls. The owned
 candidate process was terminated before KVM. That traversal now snapshots

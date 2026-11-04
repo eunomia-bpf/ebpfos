@@ -3016,7 +3016,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot loadexports \
   --results results/u-load-export-closures-20261007
 python3 tools/componentizer/idioms/test_write_contract.py \
   --tool .build/u-load-export-closures/write-contract
-python3 -m unittest discover -s experiments/m2-busybox-set -p 'test_*.py'
+python3 -m unittest discover -s archive/experiments/m2-busybox-set -p 'test_*.py'
 ```
 
 <a id="load-tick-closures"></a>
@@ -3155,7 +3155,7 @@ python3 tools/componentizer/plan/test_asm_memory_rmw.py
 python3 tools/componentizer/plan/test_asm_memory_flag.py
 python3 tools/componentizer/idioms/test_global_write_contract.py \
   --tool .build/u-load-tick-closures/write-contract
-python3 -m unittest discover -s experiments/m2-busybox-set -p 'test_*.py'
+python3 -m unittest discover -s archive/experiments/m2-busybox-set -p 'test_*.py'
 ```
 
 <a id="masked-write-closures"></a>

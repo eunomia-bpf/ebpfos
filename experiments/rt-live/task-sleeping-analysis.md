@@ -20,9 +20,9 @@ interpreter, JIT, kfunc registration or kernel source changes were made.
 | Task component per group, separate task image | 4 | 10 | Two versions coexist; twenty loaded target graphs |
 | Common scheduler / canonical BusyBox | 272 / 148 of 1,012 | unchanged | None of these six new names belongs to the canonical BusyBox list |
 
-[Functions](task-sleeping-data/functions.csv),
-[count scopes](task-sleeping-data/named-scopes.csv) and
-[canonical executable/field/IR artifacts](task-sleeping-data/canonical-artifacts.csv).
+[Functions](../../archive/experiments/rt-live/task-sleeping-data/functions.csv),
+[count scopes](../../archive/experiments/rt-live/task-sleeping-data/named-scopes.csv) and
+[canonical executable/field/IR artifacts](../../archive/experiments/rt-live/task-sleeping-data/canonical-artifacts.csv).
 The frozen 2,475-name CSV was captured **after these boots, before report
 publication**, at `c50239971a707c03309e250e89a4ace398289e8f`. Its missing `time`
 row is reconciliation of earlier task-context evidence, not a seventh new
@@ -41,7 +41,7 @@ physical C ABI and unused pointer arguments. It appends missing FUNC records
 without changing existing type/string prefixes: seven tables, 535 direct entries,
 514 existing entries and 21 missing interfaces retained; type-count including
 void 78,254 to 78,275. These 21 records are metadata, not 21 admissions,
-registrations or activations. [Table receipts](task-sleeping-data/retained-table-types.csv).
+registrations or activations. [Table receipts](../../archive/experiments/rt-live/task-sleeping-data/retained-table-types.csv).
 
 The unchanged native machine object/archive is relinked using the existing image
 builder. Strict final storage resolution matches 10,767 coordinates in ten
@@ -62,22 +62,22 @@ before/after binaries change seven `logical_argument_layout` refusals to seven
 successes. Twelve paired host controls (24 results) retain refusals for a used
 word, nominal/kind/extent/qualifier mismatch, pointer width/address space and
 wrong physical form. Pointer/pointee typedef positives pass only after the rule.
-[Audits](task-sleeping-data/entry-abi-audits.csv),
-[controls](task-sleeping-data/unused-address-controls.csv).
+[Audits](../../archive/experiments/rt-live/task-sleeping-data/entry-abi-audits.csv),
+[controls](../../archive/experiments/rt-live/task-sleeping-data/unused-address-controls.csv).
 
 Four host-only mutated definitions (used pointer, fastcc, byval, return width)
 and one wrong actual table target are refused while unrelated missing types stay
 retained. Reapplying to the completed image appends zero. The final null-error
 path rejects an ELF without BTF; its positive output is byte-identical to the
 actually relinked BTF. No mutated body or table is offered, loaded or executed.
-[Table controls](task-sleeping-data/table-controls.csv).
+[Table controls](../../archive/experiments/rt-live/task-sleeping-data/table-controls.csv).
 
 Fourteen real KVM cold cases all load and release their target graphs. Syscall
 publication accepts six and refuses aliased `ni_syscall` with -76. Native-entry
 publication retains the existing implicit-RCU guard (-95) for the four credential
 getters, refuses the alias with -76, and accepts pause/restart. These outcomes
 select the six new syscall exports automatically from the successful rows.
-[Cold results](task-sleeping-data/cold-contexts.csv).
+[Cold results](../../archive/experiments/rt-live/task-sleeping-data/cold-contexts.csv).
 
 The raw archives retain the failed source/image preparations: intake initially used the target
 image as its source identity, causing instruction-binding/source-field refusals;
@@ -99,8 +99,8 @@ versions, each with signal-return and SIGKILL arms. All controllers return zero:
 read/remove iterations each), twelve real S-state `SYS_pause` sleepers and four
 compiled stack witnesses. Both native roles have no BPF frame. Both compiled
 roles show `bpf_prog_*___x64_sys_pause` above `do_syscall_64` and syscall entry.
-[Arms](task-sleeping-data/arms.csv), [functional rows](task-sleeping-data/functional.csv),
-[BusyBox](task-sleeping-data/busybox.csv), [sleeping witnesses](task-sleeping-data/sleeping.csv).
+[Arms](../../archive/experiments/rt-live/task-sleeping-data/arms.csv), [functional rows](../../archive/experiments/rt-live/task-sleeping-data/functional.csv),
+[BusyBox](../../archive/experiments/rt-live/task-sleeping-data/busybox.csv), [sleeping witnesses](../../archive/experiments/rt-live/task-sleeping-data/sleeping.csv).
 
 Each group owns a separate immutable ten-root version and shares real kernel
 state. Work exercises priority queries, identity, restart/EINTR, valid and invalid
@@ -109,8 +109,8 @@ before and after restoration/death. BusyBox descendants finish before the sleep
 witness. The two compiled primary boots observe 112 entry calls: 44 known explicit
 calls across forty PID/export cells, plus 68 BusyBox-lineage calls. Every one of
 the twenty version/export cells executes in each compiled boot.
-[Explicit routing](task-sleeping-data/explicit-routing.csv),
-[all observations](task-sleeping-data/observed.csv).
+[Explicit routing](../../archive/experiments/rt-live/task-sleeping-data/explicit-routing.csv),
+[all observations](../../archive/experiments/rt-live/task-sleeping-data/observed.csv).
 
 All target producer/view descriptors close; inherited observer references close
 in both children. Parent observers snapshot counters and detach while both actual
@@ -123,12 +123,12 @@ graphs remain live. Reaping then releases all ten. Four non-oracle primary boots
 pass 280 graph observations and retire eighty loaded target instances. Only
 ENOENT means retirement; unexpected lookup errors fail. Eight invalid-index
 publication controls reject with -91.
-[Graph observations](task-sleeping-data/leases.csv),
-[admissions](task-sleeping-data/admission.csv), [refusals](task-sleeping-data/refusals.csv).
+[Graph observations](../../archive/experiments/rt-live/task-sleeping-data/leases.csv),
+[admissions](../../archive/experiments/rt-live/task-sleeping-data/admission.csv), [refusals](../../archive/experiments/rt-live/task-sleeping-data/refusals.csv).
 
 This is binding/code-lifetime rollback preserving already committed alias writes,
 not effect undo. The original shared task/runqueue/mm layouts stay in place.
-[Seven explicit compatibility obligations](task-sleeping-data/compatibility-obligations.csv)
+[Seven explicit compatibility obligations](../../archive/experiments/rt-live/task-sleeping-data/compatibility-obligations.csv)
 record representation, synchronization/lock order, ownership/lifetimes, callbacks,
 in-flight calls, migration and rollback, including what this bounded check does
 not establish. Native implementation/locking is still shared beneath mmap.
@@ -141,8 +141,8 @@ graph checks and twenty final releases. Its results are separate from the six
 primary totals. Dumps include the original/rebuilt native syscall caller,
 switch/table path, ten roots, schedule and scheduler body. [Every decoded
 instruction](task-sleeping-data/instructions.csv),
-[counts](task-sleeping-data/code-counts.csv), and
-[resolved emitted call/branch targets](task-sleeping-data/code-edges.csv).
+[counts](../../archive/experiments/rt-live/task-sleeping-data/code-counts.csv), and
+[resolved emitted call/branch targets](../../archive/experiments/rt-live/task-sleeping-data/code-edges.csv).
 
 The two cold rules add zero call-path instructions. Existing task dispatch still
 loads the selected table and calls its resolved entry indirectly, so the user's
@@ -156,7 +156,7 @@ expanded address checks and a pointer-validity trap. Native pause uses two
 RIP-relative tracepoint loads; emitted code materializes globals and performs
 range tests. Calls resolve to existing schedule/tracepoint/may-goto and checked
 native-boundary functions. This step does not remove those existing checks or
-claim native-equivalent instruction cost. [Metadata identities](task-sleeping-data/native-metadata.csv) and [per-function cost cells](task-sleeping-data/per-call-cost.csv) retain these boundaries. No new timing study was run; median,
+claim native-equivalent instruction cost. [Metadata identities](../../archive/experiments/rt-live/task-sleeping-data/native-metadata.csv) and [per-function cost cells](../../archive/experiments/rt-live/task-sleeping-data/per-call-cost.csv) retain these boundaries. No new timing study was run; median,
 tail and per-call costs of all ten functions remain unknown.
 
 ## Acceptance and retained evidence
@@ -172,13 +172,13 @@ acceptance is claimed. The rule already applies to this bounded source-table cut
 and moves actual task-entry coverage by six; no whole-image batch was run.
 
 Raw execution/build/failure outputs are under
-`results/rt-task-sleeping-20261017-01/`. [Replay archives](task-sleeping-data/archives.csv)
+`results/rt-task-sleeping-20261017-01/`. [Replay archives](../../archive/experiments/rt-live/task-sleeping-data/archives.csv)
 retain exact tools, same-header before/after sources, actual O0/O2 objects,
 manager capacities, field authorities, failed attempts, commands, eight KVM arms
-and dumps. [Native member reuse](task-sleeping-data/native-reuse.csv) and
-[prior archive identities](task-sleeping-data/retained-native-archives.csv)
+and dumps. [Native member reuse](../../archive/experiments/rt-live/task-sleeping-data/native-reuse.csv) and
+[prior archive identities](../../archive/experiments/rt-live/task-sleeping-data/retained-native-archives.csv)
 retain byte-identical native IR/machine/archive members in the prior replay;
-[actual new images](task-sleeping-data/execution-images.csv) stay separately
+[actual new images](../../archive/experiments/rt-live/task-sleeping-data/execution-images.csv) stay separately
 addressable. Canonical ten-root objects/IR/fields are retained outside the build
 tree. Raw expanded duplicates and completed owned builds retire only after this
 analysis and CSVs are pushed.
@@ -188,19 +188,19 @@ consumes the generic sleeping-task receipts directly, checking actual PID/export
 calls, publication targets, native oracles and observer-free retirement stages.
 The complete receipts accept ten exports; five host-only receipt mutations
 (zero calls, missing BPF witness, premature peer release, failed oracle and zero
-publication target) reject. [Reader controls](task-sleeping-data/coverage-reader-controls.csv).
-Its [canonical union readback](task-sleeping-data/coverage-union.csv) records
+publication target) reject. [Reader controls](../../archive/experiments/rt-live/task-sleeping-data/coverage-reader-controls.csv).
+Its [canonical union readback](../../archive/experiments/rt-live/task-sleeping-data/coverage-union.csv) records
 **2,482 named linked functions**, scheduler286, BusyBox150/1,012; the common
 cohort remains2,450/scheduler272/BusyBox148. These distinct scope counts were
 reconciled from committed evidence with zero new compiler or KVM calls.
 
-After `83d2f7a8b` and the runtime step were pushed, [retirement](task-sleeping-data/retirement.csv) removed 12,187 completed owned files/940,679,168 allocated bytes across 10 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,409 canonical common/repair/prior-task/new-task references and 7,453 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](task-sleeping-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
+After `83d2f7a8b` and the runtime step were pushed, [retirement](../../archive/experiments/rt-live/task-sleeping-data/retirement.csv) removed 12,187 completed owned files/940,679,168 allocated bytes across 10 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,409 canonical common/repair/prior-task/new-task references and 7,453 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](../../archive/experiments/rt-live/task-sleeping-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
 
 A real accounting regression followed the first reconciliation: the resident WK
 watcher still held its old Python reader and republished2,475 after2,482. The
 watch loop now re-execs its original interpreter/flags when its source changes,
 only between refreshes after releasing the publication lock. The old watcher
 was restarted once while sleeping outside a refresh; the new watch PID reports
-2,482 and its canonical reconciliation is pushed. [Readback](task-sleeping-data/watch-reload.csv).
+2,482 and its canonical reconciliation is pushed. [Readback](../../archive/experiments/rt-live/task-sleeping-data/watch-reload.csv).
 The small additional watch replay retains its exact source, restart command and
 readback; no compiler, admission or KVM experiment was repeated.

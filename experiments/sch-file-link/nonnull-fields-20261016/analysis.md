@@ -54,7 +54,7 @@ the native wake routine's opaque key argument. U/V: `destroy_sched_domain`
 receives map storage where its typed global requires a kernel object in the
 load test; its later body is unproved. [Arrivals](arrivals.csv). Earlier core,
 fair, RT and deadline refusals retain the
-[preceding handoff](../provider-abi-20261016/analysis.md); no class authority or
+[preceding handoff](../../../archive/experiments/sch-file-link/provider-abi-20261016/analysis.md); no class authority or
 callback binding is fabricated.
 
 Two final owned four-CPU/2GB KVM boots admit/link/restore274, preserving all273

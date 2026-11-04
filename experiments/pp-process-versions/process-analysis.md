@@ -11,8 +11,8 @@ VMA splitter then calls the existing operations slot with no process lookup,
 version branch or invocation wrapper. Other Linux code and layouts are shared.
 
 Raw: `results/pp-process-tables-20261016-01/`.
-[Phases](process-data/phases.csv), [outcomes](process-data/outcomes.csv),
-[costs](process-data/costs.csv). Reproduce with `run.py --process-views
+[Phases](../../archive/experiments/pp-process-versions/process-data/phases.csv), [outcomes](../../archive/experiments/pp-process-versions/process-data/outcomes.csv),
+[costs](../../archive/experiments/pp-process-versions/process-data/costs.csv). Reproduce with `run.py --process-views
 --reuse-objects PRIOR_SOURCE_RAW --work SMALL_BUILD --out NEW_RAW`, then
 `process_report.py --run NEW_RAW --out EXTRACTS`.
 
@@ -39,7 +39,7 @@ This uses no new task field, fork hook, context-switch hook or verifier rule.
 The diagnostic consumer uses descriptor127 and one typed policy slot; those
 choices are outside the generic table interface.
 
-The [object extract](process-data/objects.csv) records unchanged bytes.
+The [object extract](../../archive/experiments/pp-process-versions/process-data/objects.csv) records unchanged bytes.
 Both programs are the unchanged objects from the preceding original-Linux-IR
 run: deny is original special_mapping_split, allow is the intentional policy
 for fixture-private pages. Both are freshly verified; no verifier verdict is

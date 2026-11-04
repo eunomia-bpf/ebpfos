@@ -8,8 +8,8 @@ same frozen original objects as the larger cohort. They receive execution
 credit here;the generic Batch37 workload alone supplies no observed new calls.
 The 15 names are already in Batch37's2,517 joint cohort,so this adds zero new
 names and does not put both experiments in one residency interval.
-[Functions](tty-data/functions.csv), [executed entries](tty-data/executed.csv),
-[raw counters](tty-data/sampled-entry-counts.csv).
+[Functions](../../archive/experiments/rt-live/tty-data/functions.csv), [executed entries](../../archive/experiments/rt-live/tty-data/executed.csv),
+[raw counters](../../archive/experiments/rt-live/tty-data/sampled-entry-counts.csv).
 
 Separate native,compiled and forced-rollback boots pass. Both switched arms
 restore all15 entries through one journal;all150 target-byte checks match.
@@ -21,9 +21,9 @@ four BusyBox stty save/idempotent9600/restore cycles on /dev/ttyS0,console write
 and384 checked scheduler yields. Thus8/248/148 full cycles restore the captured
 termios strings. The forced129-byte partial tail is excluded. Controller-owned
 workload ECHILD precedes restoration/program release in every arm.
-[Arms](tty-data/arms.csv), [workload](tty-data/workload.csv),
-[cycles](tty-data/cycles.csv), [drain](tty-data/workload-retirement.csv),
-[journal](tty-data/journals.csv), [bytes](tty-data/entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/tty-data/arms.csv), [workload](../../archive/experiments/rt-live/tty-data/workload.csv),
+[cycles](../../archive/experiments/rt-live/tty-data/cycles.csv), [drain](../../archive/experiments/rt-live/tty-data/workload-retirement.csv),
+[journal](../../archive/experiments/rt-live/tty-data/journals.csv), [bytes](../../archive/experiments/rt-live/tty-data/entry-bytes.csv).
 
 The first native workload attempted changes through /dev/console and exited1:
 BusyBox reported it could not perform all requested operations. No compiled
@@ -36,8 +36,8 @@ retained xtrace lines recovers a base64-valid,gzip-CRC-valid tar. Original seria
 all four exclusions,decoded diagnostic and reader are archived. Only this native
 diagnostic uses recovered transport;all three final boots decode unchanged.
 The initial failed workload/source/plan/controller and full raw output remain
-separate. [Attempt dispositions](tty-data/native-attempts.csv),
-[exact replay](tty-data/archives.csv).
+separate. [Attempt dispositions](../../archive/experiments/rt-live/tty-data/native-attempts.csv),
+[exact replay](../../archive/experiments/rt-live/tty-data/archives.csv).
 
 All15 callable targets have counter observations;the other11 record zero calls.
 No timing or scalar comparison is collected. The four entered roots have
@@ -46,8 +46,8 @@ per-call median/tail cost. Removable observers affect these counted runs and
 are distinct from direct entry binding. Static JIT/native/caller dumps belong
 to the separately loaded Batch37 copies;they are not measurements of these
 copies' latency. Both boots use the same L1-enabled Linux7.1.8 image;native is a
-separate boot,not a separately built stock kernel. [Images](tty-data/images.csv),
-[cost cells](tty-data/sampled-costs.csv), [differential cells](tty-data/sampled-differentials.csv).
+separate boot,not a separately built stock kernel. [Images](../../archive/experiments/rt-live/tty-data/images.csv),
+[cost cells](../../archive/experiments/rt-live/tty-data/sampled-costs.csv), [differential cells](../../archive/experiments/rt-live/tty-data/sampled-differentials.csv).
 
 This adds a component workload,not function-specific linking configuration.
 No compiler/kernel/verifier/JIT/budget/hot-path/KOperation change occurs.
@@ -64,4 +64,4 @@ raw receipts,commands and original diagnostic serial. Canonical source images
 remain at`results/rt-cpu-arrivals-20261017-01/execution-image/`.
 Expanded duplicates retire only after this evidence is pushed.
 
-After `7ec811a5d` was pushed,[retirement](tty-data/retirement.csv) removed 501 completed raw/build files/49,012,736 allocated bytes across7 owned paths. Inventory was saved before deletion;no live reader or foreign path was removed. All45 canonical object/authority/IR references and53 retained paths remain hash-identical;both replay ZIPs pass CRC. Raw directory citations above are historical;replay archives,canonical inputs and two RT build roots remain.
+After `7ec811a5d` was pushed,[retirement](../../archive/experiments/rt-live/tty-data/retirement.csv) removed 501 completed raw/build files/49,012,736 allocated bytes across7 owned paths. Inventory was saved before deletion;no live reader or foreign path was removed. All45 canonical object/authority/IR references and53 retained paths remain hash-identical;both replay ZIPs pass CRC. Raw directory citations above are historical;replay archives,canonical inputs and two RT build roots remain.

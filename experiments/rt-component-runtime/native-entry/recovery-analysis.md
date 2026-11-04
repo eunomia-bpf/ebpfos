@@ -7,7 +7,7 @@ unfinished prefix of the eight-entry component. Seven deliberately damaged
 inverse descriptors cause real typed update refusals; repairing only the
 bad descriptor lets recovery finish. All completed BusyBox file writes remain.
 Separate native/compiled KVM passes **409 current checks**: 86 new recovery
-checks plus the preceding 323. [The check summary](recovery-data/checks-summary.csv)
+checks plus the preceding 323. [The check summary](../../../archive/experiments/rt-component-runtime/native-entry/recovery-data/checks-summary.csv)
 retains their scopes.
 
 ## Product behavior
@@ -80,7 +80,7 @@ Actual L1 entry 30957, prototype 16570, rejects after 213 processed
 instructions under the unchanged 1,000,000 limit. Instruction 190 adds a
 sign-extended, unbounded `highest_zoneidx` to the typed zone address before
 accessing `lowmem_reserve`. The exact terminal message is retained in
-[the candidate result](recovery-data/zone-candidate.csv):
+[the candidate result](../../../archive/experiments/rt-component-runtime/native-entry/recovery-data/zone-candidate.csv):
 `math between ptr_ pointer and register with unbounded min value is not allowed`.
 The loader reports -22 and never attaches or executes the candidate. Native
 BTF describes this index as `int`; it does not provide a bounded caller
@@ -121,7 +121,7 @@ compiler rule, native registration or KOperation change. No whole-image batch
 or canonical IR/BTF/image copy is made. Only the active RT L1 input tree stays.
 
 The actual manager admits at **3,031 processed instructions**, with the
-unchanged 1,000,000 limit. [Per-request timing](recovery-data/timings.csv)
+unchanged 1,000,000 limit. [Per-request timing](../../../archive/experiments/rt-component-runtime/native-entry/recovery-data/timings.csv)
 records a 21.925-microsecond cancellation median and 444.350 ms median
 inverse invocation (29 samples, including empty-prefix completion). Successful
 forward-entry median is 446.151 ms. These include request transport and

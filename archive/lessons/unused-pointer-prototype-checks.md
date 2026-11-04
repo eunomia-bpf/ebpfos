@@ -8,7 +8,7 @@ On 2026-10-10 [6f97305a](https://github.com/eunomia-bpf/ebpfos/commit/6f97305a) 
 
 ## Root cause
 
-The [October 24 entry refresh/CSV](../../experiments/p-asm-files/entry-refusals-refresh-20261024/analysis.md)
+The [October 24 entry refresh/CSV](../experiments/p-asm-files/entry-refusals-refresh-20261024/analysis.md)
 finds the same unnecessary extent check after packet inlining: two shrink-slab
 stubs retain only debug uses of opaque address fields. Keep the nominal source
 check, then skip the field-use proof for an actually unused word. Observed
@@ -70,7 +70,7 @@ Compare source uses, physical global BTF and the exact failing argument, includi
 
 ## Separate component imports, October14
 
-The [RT real-entry differential/CSVs](../../experiments/rt-component-runtime/rseq-entry/analysis.md)
+The [RT real-entry differential/CSVs](../experiments/rt-component-runtime/rseq-entry/analysis.md)
 found the same zero-word ABI at a separate-compilation boundary: original
 `__x64_sys_rseq` had an unused integer physical argument, but its caller still
 passed a pointer. The importer now binds zero only after inspecting the actual
@@ -108,9 +108,9 @@ The [compiled-unit integration/CSVs](../../experiments/sc-static-calls/COMPILED-
 
 The [callback-import repair/CSVs](../../experiments/sc-static-calls/CALLBACK-IMPORTS-20261015.md) distinguishes real callback storage/forwarding from metadata-only witnesses in both remaining scheduler address-stop pairs. Replacing caller pointer arguments with zero cannot repair a function value's original prototype. With full matching source/register contracts and an actual unobserved definition formal, restore that public pointer formal; preserve provider annotations, unchanged instructions and argument-producing effects. Scalar direct callers use NULL only at the proved unused slot. Combined units expose another trap: pointer/scalar declarations may meet before their provider, or a scalar caller may arrive after restoration. Lazily prepare the selected real provider for that conflict, retain its physical debug signature on adapted declarations and reconcile both orders; do not preload the image or guess from declarations alone.59 controls include four composed orders,8,738 native host differential pairs and1,028 composition cases. Both real provider instruction bodies compare unchanged;31 previous objects are byte-identical. The initial reverse-order harness assigned units to the wrong roots and failed before linking; its corrected inputs and all diagnostics remain compressed in `results/sc-callback-imports-20261015/`. This ordinary compiled-definition proof does not make the standalone importer mutate unknown providers or supply native/eBPF address publication. Original admission/closure remain WK's measurements.
 
-The [packet callback follow-up/CSV](../../experiments/p-asm-files/packet-callbacks-20261020/analysis.md) extends the same unused-formal proof through matching overflow argument packets. Retained transport types and the checked register map identify each physical slot; the packet pointer, reads, checks and provider instructions stay intact. Matched relinking advances53 first refusals;20 KVM load attempts still stop at missing imports, yielding no admission or closure gain.
+The [packet callback follow-up/CSV](../experiments/p-asm-files/packet-callbacks-20261020/analysis.md) extends the same unused-formal proof through matching overflow argument packets. Retained transport types and the checked register map identify each physical slot; the packet pointer, reads, checks and provider instructions stay intact. Matched relinking advances53 first refusals;20 KVM load attempts still stop at missing imports, yielding no admission or closure gain.
 
-The [compound import follow-up/CSV](../../experiments/p-asm-files/compound-abi-20261020/analysis.md) composes unused-pointer restoration with an independent narrow-scalar extension proof. A pointer/word mismatch must not prevent checking an unchanged scalar input, but the actual unused formal, complete source record and register map still govern restoration; native boundaries, result promises and storage contracts retain their checks. Relinking all 75 remaining captured ABI refusals advances 29, including the largest 23-root class; 28 next require state bindings and one KVM load stops at a missing import. Admission and closure gain remain zero.
+The [compound import follow-up/CSV](../experiments/p-asm-files/compound-abi-20261020/analysis.md) composes unused-pointer restoration with an independent narrow-scalar extension proof. A pointer/word mismatch must not prevent checking an unchanged scalar input, but the actual unused formal, complete source record and register map still govern restoration; native boundaries, result promises and storage contracts retain their checks. Relinking all 75 remaining captured ABI refusals advances 29, including the largest 23-root class; 28 next require state bindings and one KVM load stops at a missing import. Admission and closure gain remain zero.
 
 ## Unused forward declarations at real native entries, 2026-10-17
 
@@ -121,7 +121,7 @@ Same-header before/after checkers compare identical real IR:three advance and th
 
 ## An unused address retained a different image record variant, 2026-10-18
 
-The [eight file-entry audits and controls](../../experiments/wk-whole-kernel/entry-abi-refresh/analysis.md)
+The [eight file-entry audits and controls](../experiments/wk-whole-kernel/entry-abi-refresh/analysis.md)
 first reproduce every refusal with the current auditor;an old binary was not
 the cause. The actual image's function prototypes still refer to a160-byte
 file record,while the retained complete source matches a second168-byte file
@@ -177,7 +177,7 @@ these3 refusals were an attribution bug,not a verifier failure.
 
 ## Packet restoration checked an unused address before suffix removal, October19
 
-The [complete50-name entry replay](../../experiments/u-imports/entry-registers-20261019/analysis.md)
+The [complete50-name entry replay](../experiments/u-imports/entry-registers-20261019/analysis.md)
 finds the same unused-address case inside native packet restoration. Its
 early logical-layout check rejected an incomplete mnt_idmap before reaching
 the existing physical-register and dead-suffix checks. Apply the same nominal
@@ -198,7 +198,7 @@ separately from this one-name compiler delta.
 
 ## A stored pointer needed identity but no pointee extent, October19
 
-The [P full entry-layout cut and CSVs](../../experiments/p-asm-files/pointer-transport-entry-20261019/analysis.md) finds tty_port_link_wq copying its incoming workqueue pointer into a typed field. Native BTF retains only a forward declaration; requiring the complete pointee layout blocks that valid ABI. The read-only auditor now checks nominal identity only after the complete use graph proves pointer-value stores, equality and representation-preserving copies. Dereferences, arithmetic, calls, returns, qualifiers, nominal conflicts and special ABI arguments still refuse; ordinary stored-value verification and cold argument contracts remain unchanged. No IR, tag or field permission is rewritten.
+The [P full entry-layout cut and CSVs](../experiments/p-asm-files/pointer-transport-entry-20261019/analysis.md) finds tty_port_link_wq copying its incoming workqueue pointer into a typed field. Native BTF retains only a forward declaration; requiring the complete pointee layout blocks that valid ABI. The read-only auditor now checks nominal identity only after the complete use graph proves pointer-value stores, equality and representation-preserving copies. Dereferences, arithmetic, calls, returns, qualifiers, nominal conflicts and special ABI arguments still refuse; ordinary stored-value verification and cold argument contracts remain unchanged. No IR, tag or field permission is rewritten.
 
 All33 compiled bodies in the complete44-name cut receive paired audits: layout refusals9→8, compatible23→24, five earlier entry objects/authorities identical. KVM adds one scoped link with5 matching byte checks and6 equal BusyBox windows; observed tty calls0. One userspace native-backend ABI family passes4096 state pairs in each window, separately from BPF body execution. The first family attempt omitted the explicit workload.sh input and stopped before switching; its failed receipts remain under results/p-entry-layouts-20261019/transport-after/runtime/, while family-runtime/ holds the corrected accepted run.
 
@@ -207,9 +207,9 @@ All33 compiled bodies in the complete44-name cut receive paired audits: layout r
 The [RT same-source KVM replay](../../experiments/rt-live/unused-entry-20261019-01-analysis.md) finds an independently admitted integer64 unused input reconstructed as void* during native-register restoration. Its emitted entry passed the cold audit but live global-call loading rejected UNKNOWN reference size. Preserve the already-scalar physical register,debug/BTF type and attributes while retaining the logical native signature. Require no executable users and retain the existing additional-contract and special-ABI refusals; do not supply pointee authority. Both standalone and automatic restoration use the same rule.38 host controls/25,220 native state pairs pass;KVM grows0→1 linked entry,observes16 real BusyBox unmount calls and restores native through1→0→1→0. The complete89-name historical result class still contains86 unsupported pointer results and two earlier source stops. Aggregate workload equality does not establish an individual differential or per-call price.
 
 
-The [October19 complete residual-entry application/CSVs](../../experiments/v-verifier/ENTRY-UNUSED-REGISTERS-20261019/analysis.md) reproduces all5 remaining UNKNOWN reference-size entries with a borrowed CLI that predates b0da5edeb. Rebuilding the current compiler pass alone is insufficient:the actual entry-restoration executable recreates their ignored void pointers. A matched CLI build reverses only b0da5edeb in the same complete header tree;linked1→6 includes the unchanged address-word control. All5 residuals link with no added NULL guard and one extra BPF slot each;64 actual input_seq_stop calls accompany192 separate-native-equal procfs readbacks. Current-source dependency mtimes and77 committed-source hash records identify what was built. The LZ4 address-word application adds the sixth new name;its body is cold. Raw: `results/v-entry-bounds-20261019/`;no new verifier,argument privilege or hint follows.
+The [October19 complete residual-entry application/CSVs](../experiments/v-verifier/ENTRY-UNUSED-REGISTERS-20261019/analysis.md) reproduces all5 remaining UNKNOWN reference-size entries with a borrowed CLI that predates b0da5edeb. Rebuilding the current compiler pass alone is insufficient:the actual entry-restoration executable recreates their ignored void pointers. A matched CLI build reverses only b0da5edeb in the same complete header tree;linked1→6 includes the unchanged address-word control. All5 residuals link with no added NULL guard and one extra BPF slot each;64 actual input_seq_stop calls accompany192 separate-native-equal procfs readbacks. Current-source dependency mtimes and77 committed-source hash records identify what was built. The LZ4 address-word application adds the sixth new name;its body is cold. Raw: `results/v-entry-bounds-20261019/`;no new verifier,argument privilege or hint follows.
 
-The [October21 RT terminal operations batch](../../experiments/rt-live/terminal-operations-batches-20261021/analysis.md) retains a separate entry-ABI refusal for the no-op console open/close callbacks. Both native and compiled signatures have two arguments, but only one address formal erases; logical_argument_layout stops preparation before any guest load. A no-op body does not justify forcing the remaining signature match. Three independent helpers publish, with 1,024 observed pseudoterminal write-space calls; the two callback refusals retain their original diagnostics.
+The [October21 RT terminal operations batch](../experiments/rt-live/terminal-operations-batches-20261021/analysis.md) retains a separate entry-ABI refusal for the no-op console open/close callbacks. Both native and compiled signatures have two arguments, but only one address formal erases; logical_argument_layout stops preparation before any guest load. A no-op body does not justify forcing the remaining signature match. Three independent helpers publish, with 1,024 observed pseudoterminal write-space calls; the two callback refusals retain their original diagnostics.
 
 The static side-field KVM run repeats the prototype duty for an unused integer:
 Clang passes `poison` to the unobserved scalar formal, leaving R1 as a context

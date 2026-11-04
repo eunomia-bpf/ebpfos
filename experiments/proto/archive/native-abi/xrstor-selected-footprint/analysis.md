@@ -2,7 +2,7 @@
 
 Question: can XRSTOR64 initialize a selected state component marked absent
 without a mapping for that component's saved-state area? This follows the
-[fully mapped header control](../xrstor-header-selection/README.md), which
+[fully mapped header control](../../../../../archive/experiments/proto/archive/native-abi/xrstor-header-selection/README.md), which
 measured initialization but could not determine the necessary mappings.
 
 Setup: one native Linux task-side module in one four-vCPU, 512 MiB KVM

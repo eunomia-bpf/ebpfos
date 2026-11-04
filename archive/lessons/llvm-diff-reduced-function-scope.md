@@ -39,7 +39,7 @@ subprogram identities:115 retained native bodies and124 canonical bodies stay
 unchanged. Exporter decisions and generated definition text also match. The
 initial false text comparison remains under `results/sc-reference-declarations-20261016/`.
 
-The [NULL-ABI committed-source replay/CSV](../../experiments/p-asm-files/native-null-formals-20261016/reproducibility.csv)
+The [NULL-ABI committed-source replay/CSV](../experiments/p-asm-files/native-null-formals-20261016/reproducibility.csv)
 finds `llvm-diff` returning0 while reporting two declarations present only on
 the left. A zero comparison status does not establish identical symbol sets.
 Check definition presence independently:all243 definitions remain and214
@@ -47,11 +47,11 @@ native imports reproduce;only two unused declarations disappear. Executable
 instructions match,but enclosing bitcode identity is not claimed. The exact
 comparison and definition-set readback are retained in the cited raw run.
 
-The [GP-variadic refresh/CSVs](../../experiments/p-asm-files/native-variadic-direct-20261016/checks.csv)
+The [GP-variadic refresh/CSVs](../experiments/p-asm-files/native-variadic-direct-20261016/checks.csv)
 repeats the LLVM18 broad-comparison crash(rc139) after reporting the expected
 changed entries. Comparing the three original functions explicitly succeeds;
 matched scoped machine code agrees too. The partial broad diagnostic stays
 in compressed raw and supports no enclosing-module equality claim.
 
 
-The October16 [fixed-callback bulk audit](../../experiments/p-asm-files/native-callback-bulk-20261016/analysis.md) repeats the LLVM18 SIGSEGV while comparing ten selected originals in their native modules. An analysis-only clone maps every original global to its same-named retained identity before LLVM FunctionComparator: nine match; its conservative migration_cpu_stop nonmatch supplies no equality claim. Reducing that one original with llvm-extract lets llvm-diff return0 with empty output. These scoped checks establish instruction/attribute agreement, not enclosing bitcode identity. The initial helper build also shows LLVM ValueMap iteration returns a ValueTypeProxy temporary: iterate by value rather than auto&. Failed comparison/build receipts remain in the cited raw run and [diagnostics CSV](../../experiments/p-asm-files/native-callback-bulk-20261016/diagnostics.csv).
+The October16 [fixed-callback bulk audit](../experiments/p-asm-files/native-callback-bulk-20261016/analysis.md) repeats the LLVM18 SIGSEGV while comparing ten selected originals in their native modules. An analysis-only clone maps every original global to its same-named retained identity before LLVM FunctionComparator: nine match; its conservative migration_cpu_stop nonmatch supplies no equality claim. Reducing that one original with llvm-extract lets llvm-diff return0 with empty output. These scoped checks establish instruction/attribute agreement, not enclosing bitcode identity. The initial helper build also shows LLVM ValueMap iteration returns a ValueTypeProxy temporary: iterate by value rather than auto&. Failed comparison/build receipts remain in the cited raw run and [diagnostics CSV](../experiments/p-asm-files/native-callback-bulk-20261016/diagnostics.csv).

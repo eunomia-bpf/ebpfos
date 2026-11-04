@@ -51,15 +51,15 @@ def compiler_entries(data):
     for row in data.split(b'\0'):
         if not row:continue
         name=row.split(b'\t',1)[1].decode();path=Path(name)
-        if name in REPORTING_ONLY or name.replace('experiments/wk-whole-kernel/', 'tools/eval/whole_image/') in REPORTING_ONLY or (path.suffix=='.py'and path.name.startswith('test_')):continue
+        if name in REPORTING_ONLY or name.replace('archive/experiments/wk-whole-kernel/', 'tools/eval/whole_image/') in REPORTING_ONLY or (path.suffix=='.py'and path.name.startswith('test_')):continue
         if path.suffix in {'.c','.cc','.cpp','.h','.inc','.def','.py'} or name.endswith('canonical-catalog.csv'):
             relevant.append(row)
     return relevant
 
 def compiler_key(revision):
     data=subprocess.check_output(['git','ls-tree','-rz',revision,'--','tools/componentizer',
-        'tools/componentizer/btf','tools/eval/whole_image','experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
-        'experiments/p-asm-files','tools/kvm_guest','tools/kvm_guest.py'],cwd=ROOT)
+        'tools/componentizer/btf','tools/eval/whole_image','archive/experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
+        'archive/experiments/p-asm-files','tools/kvm_guest','tools/kvm_guest.py'],cwd=ROOT)
     return hashlib.sha256(b'\0'.join(compiler_entries(data))).hexdigest()
 
 def refresh_ready(started, now, interval, previous_key, current_key):
@@ -116,7 +116,7 @@ def finish_closures(raw,jobs=4,update_status=True):
     snapshot=json.loads(gzip.decompress(publication.read_bytes()))
     if counts.get('completed')!=counts.get('total')or snapshot['counts']!=counts:
         raise ValueError('terminal result and published whole-image cohort differ')
-    out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name/'closure-completed'
+    out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/raw.name/'closure-completed'
     capsule=raw/'object-closure/closure-completed/completion.json.gz'
     if capsule.is_file():
         result=json.loads(gzip.decompress(capsule.read_bytes()))
@@ -197,7 +197,7 @@ def finish_completed_run(raw):
         # results, and keep the existing refresh loop alive for the next epoch.
         import csv
         raw=Path(raw);write_packed(raw/'closure-finalization-error.json.gz',dict(error=repr(error)))
-        out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name;out.mkdir(parents=True,exist_ok=True)
+        out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/raw.name;out.mkdir(parents=True,exist_ok=True)
         analysis=out/'closure-finalization-error.md';data=out/'closure-finalization-error.csv'
         analysis.write_text(f'# Closure accounting remains incomplete\n\nRaw: `{raw.relative_to(ROOT)}/closure-finalization-error.json.gz`. '
             f'The reporting reader failed with `{error!r}`. No final closure count is established by this attempt. '
@@ -263,7 +263,7 @@ def main():
             build=str(build),phase='launched; compilation and admission pending',canonical_inputs_copied=0,
             cpus=4,memory_mb=4096,total_originals=20965)
         write_packed(raw/'launch.json.gz',record)
-        out=ROOT/'experiments/wk-whole-kernel/open-image'/name;out.mkdir(parents=True)
+        out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/name;out.mkdir(parents=True)
         analysis=out/'analysis.md';counts=out/'counts.csv'
         analysis.write_text(f'''# Whole-image independent-body open boundary
 

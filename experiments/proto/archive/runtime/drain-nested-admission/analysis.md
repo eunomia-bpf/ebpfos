@@ -161,7 +161,7 @@ adjacent CSV are published before any raw deletion; raw is retained.
 
 ## What it teaches
 
-The earlier [entry-gate experiment](../quiescent-entry-gate/README.md) excluded
+The earlier [entry-gate experiment](../../../../../archive/experiments/proto/archive/runtime/quiescent-entry-gate/README.md) excluded
 fresh batches while waiting for independent existing work. Here an existing
 call needs an entry that the gate has excluded. Closure must account for
 that continuation dependency rather than treating every entry as fresh work.

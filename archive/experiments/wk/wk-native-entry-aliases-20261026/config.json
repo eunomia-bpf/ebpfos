@@ -1,6 +1,6 @@
 {
   "source_commit": "f0721afe24b19a2e26c2b1aadfa849fd4c2be070",
-  "source_report": "experiments/v-linking/f1-entry-aliases-20261026",
+  "source_report": "archive/experiments/v-linking/f1-entry-aliases-20261026",
   "primary_raw": "results/v-f1-entry-aliases-20261026",
   "reused_execution": "results/v-f1-source-closure-20261026/closure-variant02-link",
   "generic_rows": 94,

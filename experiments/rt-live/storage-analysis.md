@@ -7,10 +7,10 @@ This is compiler progress, not module admission, activation or a speed result.
 No KVM guest or timing study ran in this step.
 
 Raw: `results/rt-whole-scheduler-storage-20261016-02/`, with the final comparison
-under `retargeted/`. [Counts](storage-data/counts.csv),
-[every refused allocation and binding reason](storage-data/storage.csv),
-[17 liveness controls](storage-data/controls.csv) and
-[evidence records](storage-data/evidence.csv) are committed. The input is the
+under `retargeted/`. [Counts](../../archive/experiments/rt-live/storage-data/counts.csv),
+[every refused allocation and binding reason](../../archive/experiments/rt-live/storage-data/storage.csv),
+[17 liveness controls](../../archive/experiments/rt-live/storage-data/controls.csv) and
+[evidence records](../../archive/experiments/rt-live/storage-data/evidence.csv) are committed. The input is the
 [previous complete source link](module-analysis.md), all827 originals plus4
 generated bodies. No admitted subset or function-name exception is selected.
 
@@ -122,9 +122,9 @@ one of the827 originals. **All860 lowered function bodies compare equal**
 between baseline and repaired liveness; the earlier831 count describes the
 pre-lowering source unit. These diagnostic IRs deliberately contain unresolved
 storage and are not executable or admission-ready modules. The strict product
-pass still refuses them. [Selector controls](storage-data/selector-controls.csv),
-[IR counts](storage-data/selector-IR.csv) and
-[exact recovered compiler binaries](storage-data/restored-tools.csv) retain the
+pass still refuses them. [Selector controls](../../archive/experiments/rt-live/storage-data/selector-controls.csv),
+[IR counts](../../archive/experiments/rt-live/storage-data/selector-IR.csv) and
+[exact recovered compiler binaries](../../archive/experiments/rt-live/storage-data/restored-tools.csv) retain the
 scope. Raw final replay and comparisons are under `scope3/`.
 
 Resolving native linker arrays again **after** storage binding removes both
@@ -144,13 +144,13 @@ definitions, so they became source witnesses instead of native bindings; the
 corrected fixture uses explicit source retention. Its deliberately different
 initializers do not replace real native state. The late diagnostic unit is
 LLVM-valid and still retains all827 originals; strict compilation still
-refuses the [ten remaining allocations](storage-data/remaining-storage.csv).
-[Phase counts](storage-data/phase-counts.csv), [all cases](storage-data/array-controls.csv)
-and [changed functions](storage-data/array-functions.csv) retain the result.
+refuses the [ten remaining allocations](../../archive/experiments/rt-live/storage-data/remaining-storage.csv).
+[Phase counts](../../archive/experiments/rt-live/storage-data/phase-counts.csv), [all cases](../../archive/experiments/rt-live/storage-data/array-controls.csv)
+and [changed functions](../../archive/experiments/rt-live/storage-data/array-functions.csv) retain the result.
 Raw: `late-arrays/`, including the failed fixture. No codegen, KVM admission,
 activation, function execution or new timing is claimed.
 
-After `ea2835453` was pushed, [retirement records](storage-data/retired.csv)
+After `ea2835453` was pushed, [retirement records](../../archive/experiments/rt-live/storage-data/retired.csv)
 record removal of seven published, analysis-cited output paths:1,441 files
 and1,811,984,384 allocated bytes whose links were all removed. This includes
 five retired scheduler/BusyBox union build directories, the recovered full
@@ -185,9 +185,9 @@ overrun/dynamic-offset counterparts refuse. All11 direct-access function
 comparisons preserve their complete operations. Existing section, type,
 lifetime, alias and allocation-extent refusals still pass. The projector's
 initial missing-libdw link failure is retained; the corrected build links the
-existing dependency explicitly. [Counts](storage-data/atomic-counts.csv),
-[controls](storage-data/atomic-controls.csv) and the updated
-[eight remaining storage bindings](storage-data/remaining-storage.csv) are
+existing dependency explicitly. [Counts](../../archive/experiments/rt-live/storage-data/atomic-counts.csv),
+[controls](../../archive/experiments/rt-live/storage-data/atomic-controls.csv) and the updated
+[eight remaining storage bindings](../../archive/experiments/rt-live/storage-data/remaining-storage.csv) are
 committed; raw commands/source/identities are under `atomic-access/`.
 Whole-module active remains0/827; no new KVM, execution differential or timing
 study ran. The inputs are not ready for admission or activation.
@@ -195,7 +195,7 @@ study ran. The inputs are not ready for admission or activation.
 
 The follow-up native metadata audit inspects the same ELF/DWARF and complete
 assembly input without another compiler or guest experiment. The
-[eight source/native allocation observations](storage-data/native-identities.csv)
+[eight source/native allocation observations](../../archive/experiments/rt-live/storage-data/native-identities.csv)
 record exact physical forms, native symbols/extents, debug expressions and
 existing VAR IDs. They are diagnostic candidates, **zero automatic bindings**.
 Source file suffixes in this report are observations, not a source-identity
@@ -212,7 +212,7 @@ The cpuidle integer at source `off.24409` corresponds to the observed native
 alone would therefore be an unsafe binding rule.
 
 Native clock debug information describes `1 - stored_byte`, confirming U's
-[published encoding refusal](../u-imports/computed-scalar-storage-20261015/analysis.md).
+[published encoding refusal](../../archive/experiments/u-imports/computed-scalar-storage-20261015/analysis.md).
 The current prepared source carries an artificial physical eight-bit debug
 view and an i1 global. The cpuidle `initialized` object is also one byte while
 native debug reports an int computed by an identity byte read. The original
@@ -241,7 +241,7 @@ native image. No execution, admission or timing claim follows.
 Removed8 superseded RT build paths,3878 regular files and110788608 allocated
 bytes after their analyses/extracts were pushed: old whole-catalog/storage
 snapshots, late-binding tools/IR, old selector and finished fixture projector.
-[Retirement](storage-data/atomic-retired.csv) records each path. The active
+[Retirement](../../archive/experiments/rt-live/storage-data/atomic-retired.csv) records each path. The active
 compiler symlink now selects `atomic-globals.so`; the complete827-original
 assembly input, latest diagnostic/tool sources, SDK, borrowed P provider and
 native baseline remain. Two RT build roots remain; no foreign path or raw
@@ -251,7 +251,7 @@ output was removed in this follow-up.
 After both current repairs and the metadata audit were pushed, removed
 **82 historical RT raw archives and four finished raw directories** backed
 by already-pushed analyses and CSVs: **3397689344 allocated bytes**.
-[Every deletion and its published analysis/extracts](storage-data/published-raw-retired.csv)
+[Every deletion and its published analysis/extracts](../../archive/experiments/rt-live/storage-data/published-raw-retired.csv)
 is retained. This supersedes earlier raw-availability statements for those
 paths, including historical inventory entries; the committed analyses and
 extracts remain. Three archives without an exact committed analysis citation

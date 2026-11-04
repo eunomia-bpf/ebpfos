@@ -46,7 +46,7 @@ admits [`hrtimer_bases_first`](../core-mask-unfold/README.md), which is already
 admitted and closed in later WK. Its historical differential used one guest
 and a different execution image, so it is excluded from the separate-guest
 total above. The higher allocator blocker
-[`pcpu_next_md_free_region`](../percpu-region-source-bound/README.md) affects
+[`pcpu_next_md_free_region`](../../../../../archive/experiments/proto/archive/loops/percpu-region-source-bound/README.md) affects
 848 later BusyBox paths: both a capacity and a nonnegative initial-offset
 bound admit its loop, but those are diagnostic caller facts, not an inferred
 Linux-wide contract. Scalar block outlining alone failed the original
@@ -54,7 +54,7 @@ watermark/allocation controls; those failures remain in [analysis.md](analysis.m
 
 ## RT answer
 
-The [entry-count prototype](../../runtime/entry-drain-scaling/README.md) measures actual
+The [entry-count prototype](../../../../../archive/experiments/proto/archive/runtime/entry-drain-scaling/README.md) measures actual
 compiled close, execution-record inspection and reopen functions:
 
 | Entries / records | Close ns | Idle inspection ns | Reopen ns | Total ns | Total after held records complete ns |

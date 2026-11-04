@@ -20,7 +20,7 @@ import traceback
 from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[3]
-HERE = ROOT / 'experiments/wk-whole-kernel'
+HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 from publication import submit, flush, published
 from hub_board import HUBS, merge
 from hub_sources import snapshot, build_all, assembly_passes

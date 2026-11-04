@@ -12,9 +12,9 @@ removal succeeds after every mapping is gone.
 Raw: `results/pp-process-versions-20261016-13/`. Failed source attempts:
 `results/pp-process-versions-20261016-10/`, `-11/`, `-12/`; host compiler
 controls remain in `results/pp-process-versions-20261016-01/`.
-[Outcomes](source-data/outcomes.csv), [workers](source-data/workload.csv),
-[costs](source-data/costs.csv), [source](source-data/source.csv),
-[callable BTF](source-data/callable-types.csv), [attempts](source-data/attempts.csv),
+[Outcomes](../../archive/experiments/pp-process-versions/source-data/outcomes.csv), [workers](../../archive/experiments/pp-process-versions/source-data/workload.csv),
+[costs](../../archive/experiments/pp-process-versions/source-data/costs.csv), [source](../../archive/experiments/pp-process-versions/source-data/source.csv),
+[callable BTF](../../archive/experiments/pp-process-versions/source-data/callable-types.csv), [attempts](../../archive/experiments/pp-process-versions/source-data/attempts.csv),
 and [image/module offsets](data/header-layout.csv) retain small extracts.
 
 The C++ packager consumes the existing definition, uses the compiler's
@@ -62,6 +62,6 @@ avoids that cost by binding where Linux already has an object operation table.
 
 After acbe8de02 and its extracts are pushed, remove the completed owned
 `.build/pp-process-versions-20261016` tree: 357175296 allocated bytes
-([retirement](source-data/retirement.csv)). No active command/open file uses it;
+([retirement](../../archive/experiments/pp-process-versions/source-data/retirement.csv)). No active command/open file uses it;
 all compressed raw outputs and the borrowed RT inputs remain. Zero PP build
 trees remain.

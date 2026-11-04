@@ -15,7 +15,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args()
  out=a.out.resolve();out.mkdir();w=out/'work';w.mkdir()
  for name in ('abi.h','body.h','gate_trace.h','Makefile','probe.c','component.cpp','control.cpp','run.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
- spec=importlib.util.spec_from_file_location('transport',ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ spec=importlib.util.spec_from_file_location('transport',ROOT/'archive/experiments/proto/archive/native-abi/percpu-gs-origin/run.py');transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
  try:
   source=w/'source';source.mkdir()
   with tarfile.open(HEADERS,'r:gz') as t:t.extractall(source,filter='data')

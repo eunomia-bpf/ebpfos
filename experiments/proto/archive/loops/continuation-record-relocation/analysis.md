@@ -8,7 +8,7 @@ The inherited constructor unused-main warning and nonfatal libbpf BPF-token
 diagnostic remain in logs. Expanded compiler/guest/report scratch is archived
 and checked before removal, after publication.
 
-This answers the question left by [byte storage](../continuation-byte-storage/README.md).
+This answers the question left by [byte storage](../../../../../archive/experiments/proto/archive/loops/continuation-byte-storage/README.md).
 Earlier timer/watermark and string-cut prototypes moved records during native
 execution while separately measuring BPF admission. The
 [capture lesson](../../../../../archive/lessons/checkpoint-scalar-snapshots.md) records

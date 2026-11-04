@@ -8,11 +8,11 @@ executed partial scheduler set; 22 functions were observed there. No new guest,
 activation, function differential or timing study ran in this step.
 
 Raw evidence is `results/rt-whole-scheduler-link-20261016-01/`. The adjacent
-[counts](module-data/counts.csv), [originals](module-data/originals.csv),
-[entry requirements](module-data/entry-requirements.csv),
-[owned data](module-data/owned-data.csv), [commands](module-data/commands.csv),
-[stages](module-data/stages.csv), [inputs](module-data/identity.csv) and
-[controls](module-data/controls.csv) preserve the result. This is a focused
+[counts](../../archive/experiments/rt-live/module-data/counts.csv), [originals](../../archive/experiments/rt-live/module-data/originals.csv),
+[entry requirements](../../archive/experiments/rt-live/module-data/entry-requirements.csv),
+[owned data](../../archive/experiments/rt-live/module-data/owned-data.csv), [commands](../../archive/experiments/rt-live/module-data/commands.csv),
+[stages](../../archive/experiments/rt-live/module-data/stages.csv), [inputs](../../archive/experiments/rt-live/module-data/identity.csv) and
+[controls](../../archive/experiments/rt-live/module-data/controls.csv) preserve the result. This is a focused
 `kernel/sched` build, not a whole-image compilation batch.
 
 `tools/componentizer/component_link/module_scope.cpp` reads the complete
@@ -47,7 +47,7 @@ Source linking, native-boundary lowering, idiom lowering and assembly lowering
 succeed. U's real-global/per-CPU path is enabled. It then refuses **328 live
 allocations without real kernel storage**, returning SIGABRT/-6 with
 `live Linux allocation lacks real kernel storage`. The complete
-[storage refusals](module-data/unbound-storage.csv) include `next_early_pgt`,
+[storage refusals](../../archive/experiments/rt-live/module-data/unbound-storage.csv) include `next_early_pgt`,
 `gdt_page`, `init_struct_pid`, tracepoint strings/tables and captured runtime
 storage. This is the actual compiler stop, before final optimization, ABI
 lowering, code generation or verifier admission. Unlowered assembly and retained
@@ -68,7 +68,7 @@ retained final inputs, 380 compiled inputs missing and 165 functions not compile
 recovers **380**, producing a separate archive with **662 retained, zero missing
 compiled inputs and 165 not compiled**. It preserves every manifest row and
 own-body verdict; it does not alter the source archive or gain admissions.
-[Recovered input receipts](module-data/recovered-inputs.csv) retain the cohort.
+[Recovered input receipts](../../archive/experiments/rt-live/module-data/recovered-inputs.csv) retain the cohort.
 The initial zero-recovery diagnostic compared load-prepared object hashes with
 pre-link terminal hashes. The corrected lookup uses the actual same-run terminal
 input identity and final typed-IR blob; divergent final units remain ambiguous.
@@ -84,7 +84,7 @@ not Linux scheduler differentials.
 
 The prior RT image also needs an explicit qualification: its actual
 `add_subprog` machine code compares against 2,048, from an earlier kernel budget
-change; the upstream parent uses 256. The [limit extract](module-data/limits.csv)
+change; the upstream parent uses 256. The [limit extract](../../archive/experiments/rt-live/module-data/limits.csv)
 records the actual instruction. Previous 156-global object runs are historical
 executions on that image, not a fresh upstream-budget replay. This source unit's
 831 definitions alone do not determine its final post-inlining BPF subprogram
@@ -115,14 +115,14 @@ and failing storage command also survive in the committed commands CSV. Keep
 the matching source, compiler, catalog and BTF together when resuming the build.
 
 Code review of the actual storage pass separates the
-[328 terminal storage rows](module-data/storage-causes.csv): 285 have a missing
+[328 terminal storage rows](../../archive/experiments/rt-live/module-data/storage-causes.csv): 285 have a missing
 or ambiguous image VAR, 37 have no persistent allocation, three are not handled
 by the ordinary binding loop, and one each fails flexible-access, source-layout
 and runtime-capture checks. These rows still include conservatively live data.
 The pass sets opaque liveness for nonempty unrecognized inline assembly; the
 module has no file-level assembly, but retains two source locked pointer
 compare/exchanges in `wake_q_add`/`wake_q_add_safe` and four generated protected
-callbr sequences in scheduler syscalls. Their [six exact IR sites](module-data/assembly-sites.csv)
+callbr sequences in scheduler syscalls. Their [six exact IR sites](../../archive/experiments/rt-live/module-data/assembly-sites.csv)
 are distinct from the 948 existing bound KOperation sites. The MC inventory
 decodes 1,014 of 1,018 other inline sites (including empty barriers); its four
 constraint refusals are generated protected calls, not four new source
@@ -137,7 +137,7 @@ A real source-scope failure control checks that a missing original produces
 exit1, a recorded source-link stop and no module object. The compile-status
 exit is independent of the later, still-unimplemented admission/activation.
 
-After publication of `377ada2df`, [retirement records](module-data/retired.csv)
+After publication of `377ada2df`, [retirement records](../../archive/experiments/rt-live/module-data/retired.csv)
 record removal of 13 outputs/436,107,050 bytes: the recovered archive and
 superseded selector/incorrect-boundary intermediates. The final complete source,
 boundary, idiom and assembly IR remain in the second RT build root for the

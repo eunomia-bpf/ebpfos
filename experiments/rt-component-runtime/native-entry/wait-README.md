@@ -28,7 +28,7 @@ python3 experiments/rt-component-runtime/native-entry/extract_wait.py \
   --run results/rt-wait-entry --out /tmp/rt-wait-tables
 ```
 
-[Analysis](wait-analysis.md) and [checks](wait-data/checks.csv) distinguish
+[Analysis](wait-analysis.md) and [checks](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/checks.csv) distinguish
 actual entry replacement, current regressions and saved historical extracts.
 One ELF object per component/version contains its entry and member subprograms.
 The source predicate is a closed read-only leaf; it needs no native kfunc call

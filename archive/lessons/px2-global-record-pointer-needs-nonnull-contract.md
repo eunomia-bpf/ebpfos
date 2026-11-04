@@ -7,7 +7,7 @@ that contract follows from the actual source calls.
 ## What happened
 
 On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
-published the [one-visit pointer prototype](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md). It
+published the [one-visit pointer prototype](../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md). It
 removed the caller loop that exhausted work in the bound-40 predecessor.
 Canonical stock Linux 7.1.8 #10 in one-vCPU KVM reached independent global
 verification and rejected the first record read with `R3 invalid mem access
@@ -92,7 +92,7 @@ tagged controls distinct from this source API repair.
 
 ## C++ parameter annotation spelling, 2026-10-16
 
-The operator-requested [explicit-check cost fixture](../../experiments/proto/archive/typed-memory/sched-explicit-checks/analysis.md)
+The operator-requested [explicit-check cost fixture](../experiments/proto/archive/typed-memory/sched-explicit-checks/analysis.md)
 uses `p __attribute__((btf_decl_tag("arg:nonnull")))`. Clang18 warns that this
 spelling is ignored in its C++ fixture: emitted metadata lacks the parameter
 tag and the ordinary checker rejects the memory read as nullable. Compiling

@@ -8,12 +8,12 @@ All eight process-view refusals remain. Native and compiled module removal
 both succeed.
 
 Raw: `results/pp-process-ownership-20261016-01/`.
-[Lifetime/error results](ownership-data/ownership.csv),
-[process phases](ownership-data/phases.csv), [outcomes](ownership-data/outcomes.csv)
-and [costs](ownership-data/costs.csv). The default per-device interface also
+[Lifetime/error results](../../archive/experiments/pp-process-versions/ownership-data/ownership.csv),
+[process phases](../../archive/experiments/pp-process-versions/ownership-data/phases.csv), [outcomes](../../archive/experiments/pp-process-versions/ownership-data/outcomes.csv)
+and [costs](../../archive/experiments/pp-process-versions/ownership-data/costs.csv). The default per-device interface also
 passes its136-check compiled KVM regression against the unchanged original
 source objects: raw `results/pp-process-tables-legacy-20261016-01/`,
-[extract](ownership-data/legacy.csv). Both are focused runs, not image batches.
+[extract](../../archive/experiments/pp-process-versions/ownership-data/legacy.csv). Both are focused runs, not image batches.
 
 A two-member table acquires its first verified program, then refuses the
 second native type with EINVAL. Nothing publishes. Closing the source object
@@ -57,6 +57,6 @@ inherited descriptor representation and its private-mapping scope.
 
 After the analysis and extracts are pushed in7a05007b1, retire the completed
 owned build tree: 187600896 allocated bytes
-([receipt](ownership-data/retirement.csv)). No live command or open file uses
+([receipt](../../archive/experiments/pp-process-versions/ownership-data/retirement.csv)). No live command or open file uses
 it; all compressed raw outputs and borrowed RT inputs remain. Zero PP build
 trees remain.

@@ -9,10 +9,10 @@ No compiled BusyBox differential or per-call timing is claimed.
 Raw commands, failures, guest serial output, verifier logs, native control
 output and retained build inputs are under
 `results/rt-scheduler-component-20261015-01/`. The small committed extracts are
-[counts](component-data/counts.csv), [every original function](component-data/functions.csv)
-and [whole-object attempts](component-data/attempts.csv). Regenerate them with
+[counts](../../archive/experiments/rt-live/component-data/counts.csv), [every original function](../../archive/experiments/rt-live/component-data/functions.csv)
+and [whole-object attempts](../../archive/experiments/rt-live/component-data/attempts.csv). Regenerate them with
 `component_extract.py --raw results/rt-scheduler-component-20261015-01 --out
-experiments/rt-live/component-data --final kvm-10`.
+archive/experiments/rt-live/component-data --final kvm-10`.
 
 ## One complete source set
 

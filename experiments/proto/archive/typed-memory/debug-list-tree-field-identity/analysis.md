@@ -24,7 +24,7 @@ permissions or stock admissions. No kernel execution is claimed.
 
 ## Inputs and smallest setup
 
-The [previous census](../list-tree-writer-phases/analysis.md) keeps LLVM layout
+The [previous census](../../../../../archive/experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md) keeps LLVM layout
 matches separate from BTF-identified fields after a real hlist/list mismatch.
 Its raw `results/proto-list-tree-writer-phases-20261010/writers.tsv.gz` supplies
 the [selected input rows](input-sites.csv). Seven functions cover the known

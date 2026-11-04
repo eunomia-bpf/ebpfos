@@ -6,8 +6,8 @@ old code checked only the creator TID. A shallow copy therefore owned the same
 numeric descriptor twice: releasing the copy closed the original outgoing
 lease; after descriptor reuse, releasing the original closed an unrelated file.
 The host and actual KVM component-lease controls both reproduce this failure.
-[Alias outcomes](transfer-alias-20261019-01-data/aliases.csv),
-[host reproduction](transfer-alias-20261019-01-data/host-aliases.csv).
+[Alias outcomes](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/aliases.csv),
+[host reproduction](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/host-aliases.csv).
 
 **Four KVM boots: two diagnostic old-code boots and two accepted fixed-code
 boots.** The fixed separate-native/compiled SQLite pair passes 20 CLI batches /
@@ -16,7 +16,7 @@ Twenty transfer checks pass over four real outgoing component leases. Existing
 runtime exports stay **2**, new linked names **0**, per-call cost **unmeasured**.
 Full PoCs 5/6 remain unaccepted. This repairs a real ownership failure in the
 shared framework; it does not close the native lower-VM writer or establish a
-new application benefit. [Summary](transfer-alias-20261019-01-data/summary.csv).
+new application benefit. [Summary](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/summary.csv).
 
 ## Actual failure and the generic repair
 
@@ -68,8 +68,8 @@ an invalid capability.
 The failure path still restores native selection, drains descendants, releases
 its one retained controller offer lease and observes all eight candidate program
 IDs absent. Keeping those successful cleanup observations does not relabel the
-failed workload a pass. [Both final lifetime sets](transfer-alias-20261019-01-data/lifetimes.csv),
-[boot census](transfer-alias-20261019-01-data/boots.csv).
+failed workload a pass. [Both final lifetime sets](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/lifetimes.csv),
+[boot census](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/boots.csv).
 
 In the fixed compiled guest, each of four transfers checks:
 
@@ -92,7 +92,7 @@ owner; the controller unlinks, commits and retires all eight producer candidates
 before releasing CLI batches. Independent receiver leases retain the graphs.
 Final join drains the complete owned tree and all eight program-ID lookups
 return ENOENT. This checks reference release, not physical JIT-page reclamation.
-[Shared journal](transfer-alias-20261019-01-data/live/named-commands.csv).
+[Shared journal](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/live/named-commands.csv).
 
 The accepted pair passes **20 CLI batches / 1,080 query results**, 64 compatibility
 checks, 36 unmap checks, 64 failed-open/retry checks, eight worker offer/trial rows,
@@ -100,8 +100,8 @@ four exact stdout/hash comparisons and ten positive paired overlap windows.
 The compiled guest records **1,208 compiled calls**, including **1,136 ordinary
 CLI/loader calls**, through both exports, both groups and actual versions 3/4.
 Initial prepared versions 1/2 remain separately attributed to setup/worker
-controls. [Checks](transfer-alias-20261019-01-data/checks.csv),
-[actual entries](transfer-alias-20261019-01-data/entry-attribution.csv).
+controls. [Checks](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/checks.csv),
+[actual entries](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/entry-attribution.csv).
 
 Representation and source prototypes remain checked on the real image. Native
 lower VM code still supplies mutable locking, ownership, callbacks and final
@@ -149,4 +149,4 @@ two RT roots remain, each below 3GB. The largest inactive RT output archive,
 prior groups-writers outputs.zip (2,136,733 bytes), was
 also retired after 12 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain; complete prior raw-output replay is no longer available.
-[Retirement](transfer-alias-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/transfer-alias-20261019-01-data/retirement.csv).

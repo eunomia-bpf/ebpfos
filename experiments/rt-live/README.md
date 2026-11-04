@@ -30,7 +30,7 @@ no verification or activation claim and the runtime ignores them as entries.
 Native entry ABI restoration applies when preparing an actual replacement;
 compiler-private bodies retain their source call ABI. All imported bodies and
 their original write declarations still undergo the caller's normal verifier
-check. [Scheduler provider bodies and entry contracts](../sch-file-link/body-providers-20261016/analysis.md)
+check. [Scheduler provider bodies and entry contracts](../../archive/experiments/sch-file-link/body-providers-20261016/analysis.md)
 records77 callers,27 additional emissions and278 bindings together, including
 236 scheduler entries; per-file counts and the unchanged42 entry contracts
 are retained separately.
@@ -40,7 +40,7 @@ together (scheduler143 plus42 others), including52 canonical BusyBox members.
 The existing `compiled-imports` tool checks the complete retained C source ABI
 before resolving an optimizer-selected Fast call to a C provider. The component
 builder discovers that tool next to `export-abi` or accepts `--compiled-imports`
-and requires it for needed providers. [Checked provider packets](../sch-file-link/provider-abi-20261016/analysis.md)
+and requires it for needed providers. [Checked provider packets](../../archive/experiments/sch-file-link/provider-abi-20261016/analysis.md)
 retain original SSA pointers and source positions before LLVM joins definitions;
 on-demand preparation keeps available providers out of native import until that
 join. Native and unresolved compiled packet interfaces retain their refusals.

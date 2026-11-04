@@ -3,8 +3,8 @@
 **230 functions linked in place together:188 kernel/sched plus42 across11
 other source modules, up six over the retained224.** Canonical BusyBox
 membership remains60/1,012. These are checked direct bindings, not230
-measured source executions. [Functions and cost columns](descriptor-data/functions.csv),
-[module counts](descriptor-data/modules.csv).
+measured source executions. [Functions and cost columns](../../archive/experiments/rt-live/descriptor-data/functions.csv),
+[module counts](../../archive/experiments/rt-live/descriptor-data/modules.csv).
 
 Raw: `results/rt-descriptor-link-20261016-01/`. Three owned four-vCPU/2GB KVM
 boots run native Linux separately, normal activation and forced workload
@@ -13,13 +13,13 @@ residents, publish the six new ready entries in one arrival journal, update
 versions and restore all230. One additional candidate refuses load in both
 copies; no cold-link or controller errors occur. All3,644 entry-byte checks
 pass, including direct-JMP targets, invalid-prefix preservation and reverse
-restoration. [Arms](descriptor-data/arms.csv), [journals](descriptor-data/journals.csv),
-[entry bytes](descriptor-data/entry-bytes.csv).
+restoration. [Arms](../../archive/experiments/rt-live/descriptor-data/arms.csv), [journals](../../archive/experiments/rt-live/descriptor-data/journals.csv),
+[entry bytes](../../archive/experiments/rt-live/descriptor-data/entry-bytes.csv).
 
 The native arm has two complete BusyBox output blocks. Positive activation
 has28, including two at the final230 cohort; forced failure has27 plus320
 partial bytes. Every complete body equals native. The partial tail gets no
-complete-block credit. [Workload](descriptor-data/workload.csv). BusyBox
+complete-block credit. [Workload](../../archive/experiments/rt-live/descriptor-data/workload.csv). BusyBox
 fork/file/console/signal work, scheduler workers and CPU hotplug continue
 through the existing cold switch protocol. Source storage/layouts stay in
 place. The existing stop-machine publication and retained old graphs do not
@@ -55,9 +55,9 @@ reproduces all ten original refusals before and advances all ten through
 image linking after. Seven emit; six pass fresh native-entry-context loads
 and bind together. The earlier frozen-reader diagnostic and one failed host
 build with LLVM's default no-exceptions flag remain raw, with no guest credit.
-[Exact replay](descriptor-data/link-replay.csv),
-[57 image-link controls](descriptor-data/host-controls.csv),
-[18 typed-producer controls](descriptor-data/producer-controls.csv). The latter
+[Exact replay](../../archive/experiments/rt-live/descriptor-data/link-replay.csv),
+[57 image-link controls](../../archive/experiments/rt-live/descriptor-data/host-controls.csv),
+[18 typed-producer controls](../../archive/experiments/rt-live/descriptor-data/producer-controls.csv). The latter
 also checks repeated identical output, layout mismatch, GS widths, original
 CPU selection points and template storage. It uses a captured ordinary
 assembly plugin, not a replacement verifier or JIT. Source snapshots,
@@ -74,7 +74,7 @@ wait_woken. Four candidates stay native:
 - default_idle_call lacks compiled cond_tick_broadcast_enter/exit bodies.
 - idle_inject_timer_fn retains emitted_native_contract_argument_0.
 
-[All candidate outcomes](descriptor-data/candidates.csv). These are distinct
+[All candidate outcomes](../../archive/experiments/rt-live/descriptor-data/candidates.csv). These are distinct
 from failed source differentials. Individual function hit counts, individual
 return/state comparisons, failed individual differentials and per-call
 median/tail costs remain **unmeasured**. Every cost column is blank; there
@@ -84,15 +84,15 @@ the source-call path. Source synchronization remains part of each body.
 
 The actual loaded JIT roots/callees and native functions contain676 decoded
 instructions; complete native caller dumps retain nine aligned static
-edges. [Extents](descriptor-data/code-counts.csv),
-[every instruction](descriptor-data/instructions.csv),
-[calls](descriptor-data/calls.csv), [native callers](descriptor-data/native-callers.csv).
+edges. [Extents](../../archive/experiments/rt-live/descriptor-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/descriptor-data/instructions.csv),
+[calls](../../archive/experiments/rt-live/descriptor-data/calls.csv), [native callers](../../archive/experiments/rt-live/descriptor-data/native-callers.csv).
 Static callers are possible paths, not execution observations. Generated
 read/native-member helpers have no original native body; missing symbols
 are not credited as zero-cost code.
 
 Both new mutex roots are22 JIT instructions/80B versus native9/44B. The
-[26 exact extra static instructions](descriptor-data/mutex-extra-instructions.csv)
+[26 exact extra static instructions](../../archive/experiments/rt-live/descriptor-data/mutex-extra-instructions.csv)
 identify every net addition: four entry/frame instructions, one register
 copy, one materialized global address, six success-boolean instructions and
 one frame teardown per root. Ordinary strong cmpxchg remains in the final
@@ -114,6 +114,6 @@ instruction. It does not fix these separate compiler/JIT costs. All prior
 224 bindings and their loaded-code obligations remain; independently loaded
 compiled graphs retain their old imports until explicitly republished.
 
-After the feature/CSV push, retirement removed272001733 logical bytes across3987 files: the finished descriptor build leaf and published224-run verifier/transport bulk. All230 active triples, current KVM/code, exact refused inputs and the open P JIT/export handoff remain. Two RT build roots remain for active images/providers. [Removal inventory](descriptor-data/retirement.csv).
+After the feature/CSV push, retirement removed272001733 logical bytes across3987 files: the finished descriptor build leaf and published224-run verifier/transport bulk. All230 active triples, current KVM/code, exact refused inputs and the open P JIT/export handoff remain. Two RT build roots remain for active images/providers. [Removal inventory](../../archive/experiments/rt-live/descriptor-data/retirement.csv).
 
-After the [paired atomic-branch successor](atomic-branch-analysis.md) pushed, its [removal inventory](atomic-branch-data/retirement.csv) retires this run's superseded verifier/transport bulk. Failed call_cpuidle logs, actual JIT/export/code, exact compiler/refusal inputs and still-referenced source triples remain. Latest full KVM output resides with that successor.
+After the [paired atomic-branch successor](atomic-branch-analysis.md) pushed, its [removal inventory](../../archive/experiments/rt-live/atomic-branch-data/retirement.csv) retires this run's superseded verifier/transport bulk. Failed call_cpuidle logs, actual JIT/export/code, exact compiler/refusal inputs and still-referenced source triples remain. Latest full KVM output resides with that successor.

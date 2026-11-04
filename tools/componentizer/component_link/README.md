@@ -340,7 +340,7 @@ allocation; actual referenced globals must still bind individually through the
 normal typed-global pass. Neither tool creates pointer, lifetime or caller-ABI
 facts. Complete validation precedes opening output tables. Host controls are in
 `test_image_link.cpp` and `test_field_relocate.cpp`; the complete scheduler
-measurement is recorded in `experiments/rt-live/`.
+measurement is recorded in `archive/experiments/rt-live/`.
 
 Build the standalone tools with LLVM 18, the matching kernel tool headers,
 `-std=c++17 -fexceptions`, LLVM core/IRReader/BitWriter libraries and libbpf,

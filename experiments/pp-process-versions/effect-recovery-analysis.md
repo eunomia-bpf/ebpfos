@@ -39,12 +39,12 @@ mean already-delivered Linux I/O disappeared. Callback cancellation remains
 deferred under the owner. Fork/exec and independent manipulation of owned
 selector/backup slots during update or pending recovery remain outside the
 owner contract. All five existing C/C++ clients compile with the expanded
-initializer. [Client builds](effect-recovery-data/client-compatibility.csv).
+initializer. [Client builds](../../archive/experiments/pp-process-versions/effect-recovery-data/client-compatibility.csv).
 
 The x86_64 owner grows64→88 bytes while the selected descriptor stays at40.
 Users rebuild the source owner. Migration of an already allocated64-byte owner
 is not implemented. Linux's112-byte file-operations policy representation stays
-unchanged. [Owner layout](effect-recovery-data/owner-layout.csv).
+unchanged. [Owner layout](../../archive/experiments/pp-process-versions/effect-recovery-data/owner-layout.csv).
 
 ## Actual alias graph, sleeping call and escaped output
 
@@ -63,7 +63,7 @@ with `reserved=0`. Generated size/offset assertions match both actual ELF BTF
 layouts. The reverse checks the current default before any target store.
 Regenerating emits byte-identical C. Both directions execute natively inside
 the cold callbacks; no new eBPF migrator admission is claimed.
-[Migration](effect-recovery-data/migration.csv).
+[Migration](../../archive/experiments/pp-process-versions/effect-recovery-data/migration.csv).
 
 After candidate selection and record migration, apply writes `A`. The child
 consumes it, independently writes `uv` into the same pipe, then acknowledges
@@ -98,7 +98,7 @@ retain the same close-on-exec old descriptor. Successful retries restore the
 exact descriptor flags and old selection; later idempotent recovery leaves a
 freshly opened descriptor and completed inverse count untouched. Four NULL
 inverse controls per final guest refuse before apply.
-[Cases](effect-recovery-data/cases.csv), [outcomes](effect-recovery-data/outcomes.csv).
+[Cases](../../archive/experiments/pp-process-versions/effect-recovery-data/cases.csv), [outcomes](../../archive/experiments/pp-process-versions/effect-recovery-data/outcomes.csv).
 
 Existing files continue executing both methods during pending recovery. After
 recovery, old and newly constructed files both bind the restored methods. Each
@@ -108,9 +108,9 @@ selector-recovery/success/exec regressions. The separately extracted original
 actual shared/private VMA and policy version. The original program-ID lifetime
 checks still observe both compiled graphs absent after their final child VMA
 owners release; no physical JIT-memory reclamation is claimed.
-[Methods](effect-recovery-data/methods.csv), [bindings](effect-recovery-data/objects.csv),
-[regressions](effect-recovery-data/regressions.csv),
-[lifetime subset](effect-recovery-data/after-regression/lifetime.csv).
+[Methods](../../archive/experiments/pp-process-versions/effect-recovery-data/methods.csv), [bindings](../../archive/experiments/pp-process-versions/effect-recovery-data/objects.csv),
+[regressions](../../archive/experiments/pp-process-versions/effect-recovery-data/regressions.csv),
+[lifetime subset](../../archive/experiments/pp-process-versions/effect-recovery-data/after-regression/lifetime.csv).
 
 Two additional native/compiled control boots use the exact legacy owner with
 the same new stimulus. For the32 post-effect cases per guest it leaves the
@@ -132,15 +132,15 @@ bytes remain accepted work. Existing native VMA/file locks and ownership stay
 Linux's implementation. A native pipe sleeper and queued bytes exercise this
 recovery path; they do not establish kernel workqueue, timer, IRQ/NMI callback
 coverage, arbitrary suspended compiled frames or global migration of all
-processes sharing a changed kernel type. [Obligations](effect-recovery-data/compatibility.csv).
+processes sharing a changed kernel type. [Obligations](../../archive/experiments/pp-process-versions/effect-recovery-data/compatibility.csv).
 
 No new kernel service, verifier, interpreter, JIT, budget or KOperation is
 introduced. Four executable BPF ELF sections are byte-identical between control
 and new owner; no ordinary component-call instruction changes. This is an ELF
 comparison, not a new JIT-cost result. Functional-only runs add zero timing
 samples. Isolated per-call overhead remains unmeasured by this step.
-[Policy bytes](effect-recovery-data/policy-code.csv),
-[retained runtime checks](effect-recovery-data/after-regression/shared-runtime.csv).
+[Policy bytes](../../archive/experiments/pp-process-versions/effect-recovery-data/policy-code.csv),
+[retained runtime checks](../../archive/experiments/pp-process-versions/effect-recovery-data/after-regression/shared-runtime.csv).
 
 Raw: `results/rt-pp-effects-20261017-01/{before,after}/{native,compiled}/`.
 All four KVM boots pass on the same Linux7.1.8 #6 image, four vCPUs/2GiB,
@@ -150,22 +150,22 @@ The retained L1 verifier/extensions and inherited2,048-subprogram ceiling
 Both compiled arms independently check/link/restore all272 retained originals
 with2,062 matching entry-byte observations and zero runtime errors. Their
 complete BusyBox bodies equal their respective separate native controls.
-[Image identities](effect-recovery-data/images.csv),
-[compiled programs](effect-recovery-data/after-regression/programs.csv).
+[Image identities](../../archive/experiments/pp-process-versions/effect-recovery-data/images.csv),
+[compiled programs](../../archive/experiments/pp-process-versions/effect-recovery-data/after-regression/programs.csv).
 
 Initial host diagnostics missed the SDK libbpf include, the existing tool's
 exception flag and its BTF model implementation; a dependent fixture build
 then lacked the not-yet-generated header. The existing migration build recipe
 supplies those dependencies. All four host failures remain recorded, with no
 execution credit. The four first complete KVM boots pass.
-[Diagnostics](effect-recovery-data/diagnostics.csv).
+[Diagnostics](../../archive/experiments/pp-process-versions/effect-recovery-data/diagnostics.csv).
 
 The checked `source-inputs.zip` retains frozen old/new source closures, actual
 workers/controllers/managers/policies, generated migration/schema/tool,
 commands and build/refusal logs. It reuses the retained835-member PP bundle
 for the actual image and272 original artifacts instead of duplicating them.
-[Exact replay](effect-recovery-data/archive.csv), [selected inputs](effect-recovery-data/inputs.csv).
+[Exact replay](../../archive/experiments/pp-process-versions/effect-recovery-data/archive.csv), [selected inputs](../../archive/experiments/pp-process-versions/effect-recovery-data/inputs.csv).
 Raw/build copies retire after this analysis and its small CSVs are pushed;
 two RT build roots remain under3GiB.
 
-After `78660f5aa` and arrival `bad1cc330` were pushed, RT retired only the completed effect replay build and its four guest-export trees as part of the [joint cleanup](../rt-live/image-intake-data/batch-12/retirement.csv). These raw citations are now historical. Exact frozen source/controllers/migration replay, the835-member shared PP bundle, all CSVs, both execution-image inputs and canonical2192 references remain checked and hash-identical. Two reusable RT build roots remain.
+After `78660f5aa` and arrival `bad1cc330` were pushed, RT retired only the completed effect replay build and its four guest-export trees as part of the [joint cleanup](../../archive/experiments/rt-live/image-intake-data/batch-12/retirement.csv). These raw citations are now historical. Exact frozen source/controllers/migration replay, the835-member shared PP bundle, all CSVs, both execution-image inputs and canonical2192 references remain checked and hash-identical. Two reusable RT build roots remain.

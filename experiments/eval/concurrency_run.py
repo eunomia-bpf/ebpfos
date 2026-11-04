@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tarfile
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest,packed
 
 
@@ -24,7 +24,7 @@ def main():
             elif m.name.startswith('include/')or m.name=='source/experiments/rt-live/function_entries.h':
                 path=work/m.name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(t.extractfile(m).read())
     for name in ['usefulness/sodium_concurrency.c','usefulness/sodium_pool.c','coverage/concurrency_hits.bpf.c']:
-        path=source/'experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'experiments/eval'/name).read_bytes())
+        path=source/'archive/experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'archive/experiments/eval'/name).read_bytes())
     sdk=a.sdk.resolve();includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
     builds=[('concurrency-bench',['gcc','-O2','-Wall','-Wextra','-pthread','-I'+str(work/'include'),str(source/'experiments/eval/usefulness/sodium_concurrency.c'),str(inputs/'libsodium.so.23'),'-Wl,-rpath,/']),('hits.o',['clang-18','-target','bpf','-mcpu=v3','-O2','-g','-DRT_ENTRY_CAPACITY=272','-DRT_INDEPENDENT_OBJECTS',*includes,'-I/usr/include/x86_64-linux-gnu','-c',str(source/'experiments/eval/coverage/concurrency_hits.bpf.c')])]
     deps=set()

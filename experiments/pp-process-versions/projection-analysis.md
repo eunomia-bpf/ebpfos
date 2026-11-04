@@ -8,15 +8,15 @@ compiled owner locates its embedded 112-byte operations table at offset 8 in
 the 120-byte owner. The final `void *` bridge to `policy_file` is an explicit
 owner contract. The compiler generates two pointer loads and the table address;
 there are no Linux function/member cases in it. The tools use Clang/LLVM
-18.1.3 and libbpf's C BTF API; the verifier comes from the retained RT image. [Path](projection-data/projection-path.csv).
+18.1.3 and libbpf's C BTF API; the verifier comes from the retained RT image. [Path](../../archive/experiments/pp-process-versions/projection-data/projection-path.csv).
 
 The existing constructor pass inlines that projection at the original table
 store. All five original blocks and the `touch_atime` call remain; 22 original
 instructions become 27, adding five construction instructions. The resulting
 73-byte native constructor body matches the preceding C-projection version.
 Only `__fentry__` and `touch_atime` call relocations remain; no projection helper
-or handwritten constructor wrapper is linked. [Lowering](projection-data/projection-lowering.csv),
-[calls](projection-data/constructor-calls.csv).
+or handwritten constructor wrapper is linked. [Lowering](../../archive/experiments/pp-process-versions/projection-data/projection-lowering.csv),
+[calls](../../archive/experiments/pp-process-versions/projection-data/constructor-calls.csv).
 
 Final host diagnostics reject nine cases: source/BTF offset drift without a
 record-size change, volatile pointer storage, scalar and missing path fields,
@@ -24,7 +24,7 @@ an empty path member, an embedded record used as a pointer, wrong owner,
 scalar target, and a pointer-to-pointer root. 64 comparisons preserve source
 results and effects, including NULL owners on the original refusal path.
 These are host diagnostics, not general constructor proofs.
-[Controls](projection-data/projection-controls.csv).
+[Controls](../../archive/experiments/pp-process-versions/projection-data/projection-controls.csv).
 
 The initial compiler incorrectly accepts the pointer-to-pointer case because
 its debug-type walk strips both pointer layers. That compiler, input, output
@@ -32,7 +32,7 @@ and acceptance remain at `results/pp-projection-root-20261016-01/`. The repair
 consumes exactly one root pointer and refuses further indirection when a record
 is required. The valid constructor, projection and probe objects remain
 byte-identical between initial and corrected image builds.
-[Earlier acceptance and repair](projection-data/projection-origin-repair.csv).
+[Earlier acceptance and repair](../../archive/experiments/pp-process-versions/projection-data/projection-origin-repair.csv).
 
 Host outputs are retained separately at `results/pp-projection-host-20261016-02/`
 (initial ten checks) and `results/pp-projection-host-20261016-03/` (final eleven).
@@ -40,7 +40,7 @@ Initial image `results/pp-projection-image-20261016-01/` builds but is not execu
 Corrected image `results/pp-projection-image-20261016-02/` refreshes the owner's
 BTF and regenerates the Linux initcall selectors. It is the only image used by
 this step's KVM run. Commands, source bitcode, compilers, configured headers,
-owner BTF and images remain archived. [Attempts](projection-data/attempts.csv).
+owner BTF and images remain archived. [Attempts](../../archive/experiments/pp-process-versions/projection-data/attempts.csv).
 
 Separate four-vCPU/2 GiB native and compiled KVM runs pass at
 `results/pp-projection-kvm-20261016-01/{native,compiled}/`. Two UID/GID-1000
@@ -54,8 +54,8 @@ retain the sender's version. VMA references retain all three program IDs after
 selectors, file descriptors and parent mappings close; those IDs disappear
 after child exit. This is not a physical JIT-memory reclamation measurement.
 BusyBox `dd` reads matching peer-file bytes; C workers issue the split requests.
-[Outcomes](projection-data/factory-outcomes.csv),
-[tables](projection-data/table-preservation.csv), [lifetimes](projection-data/factory-lifetimes.csv).
+[Outcomes](../../archive/experiments/pp-process-versions/projection-data/factory-outcomes.csv),
+[tables](../../archive/experiments/pp-process-versions/projection-data/table-preservation.csv), [lifetimes](../../archive/experiments/pp-process-versions/projection-data/factory-lifetimes.csv).
 
 Callback-plus-loop cell medians span 2.148–3.267 ns compiled versus
 3.037–4.854 ns native. None of 96 compiled medians exceeds its native partner;
@@ -64,8 +64,8 @@ maximum window averages are 64.396/46.632 ns respectively. Each guest performs
 the timer. These shared-host measurements establish no general speedup,
 whole-system-call cost or individual-call tail. The allowance/field/shared
 function graphs verify at 8/18/14 processed instructions, two functions each,
-under unchanged limits. [Costs](projection-data/factory-costs.csv),
-[windows](projection-data/factory-samples.csv), [programs](projection-data/factory-programs.csv).
+under unchanged limits. [Costs](../../archive/experiments/pp-process-versions/projection-data/factory-costs.csv),
+[windows](../../archive/experiments/pp-process-versions/projection-data/factory-samples.csv), [programs](../../archive/experiments/pp-process-versions/projection-data/factory-programs.csv).
 
 The original 60-byte `__split_vma` prefix is unchanged: zero added per-call
 selection instructions. All 272 shared RT bindings, including 230 scheduler
@@ -73,8 +73,8 @@ functions, restore; 2,062 entry-byte checks and 35 complete compiled BusyBox
 blocks match native. No new shared-function timing or per-function hit credit
 is claimed. All 272 shared BPF objects and write tables remain identical after
 focused rebasing of the existing ready set.
-[Call path](projection-data/call-path.csv), [RT workload](projection-data/shared-runtime.csv),
-[rebase](projection-data/rebase.csv), [types](projection-data/image-types.csv).
+[Call path](../../archive/experiments/pp-process-versions/projection-data/call-path.csv), [RT workload](../../archive/experiments/pp-process-versions/projection-data/shared-runtime.csv),
+[rebase](../../archive/experiments/pp-process-versions/projection-data/rebase.csv), [types](../../archive/experiments/pp-process-versions/projection-data/image-types.csv).
 
 This removes the handwritten field projection for the selected constructor.
 The owner type, pointer path, allocation and lifetime contract remain explicit;
@@ -89,5 +89,5 @@ After evidence commit `195cb9d72` was pushed, all three owned build trees
 were removed with no live process references: 1,415,303,168 allocated regular-file
 bytes (1349.7 MiB), counted by unique inode rather than net filesystem
 reclamation. All 26 generated tables reproduce byte-for-byte after deletion.
-[Build retirement](projection-data/build-retirement.csv) retains the path counts;
+[Build retirement](../../archive/experiments/pp-process-versions/projection-data/build-retirement.csv) retains the path counts;
 raw runs, borrowed inputs and foreign work remain.

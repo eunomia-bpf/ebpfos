@@ -17,7 +17,7 @@ so both acquired `R_X86_64_REX_GOTPCRELX` data references. Preserve those source
 bindings on Native imported and added storage; retain BPF's existing import
 convention. The kernel-code-model host comparison checks that these data
 references do not use the GOT. The real failed module load and subsequent runs
-are retained under `results/v-l5-mixed-fields/` and in the [L5 CSV](../../experiments/v-linking/l5/results.csv).
+are retained under `results/v-l5-mixed-fields/` and in the [L5 CSV](../experiments/v-linking/l5/results.csv).
 
 These are native L1 build requirements, not changes to BPF verification or
 permission to change kernel text. Borrow the actual kernel configuration and

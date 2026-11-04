@@ -7,9 +7,9 @@ It removes33 extra native forwarding edges:32 register tail jumps and one
 packet call. All33 whole boundary paths are smaller, with92 fewer static
 instructions in total. No new timing study runs; every individual hit,
 differential and median/tail cost cell remains unmeasured.
-[Functions and cost cells](native-direct-data/functions.csv),
-[modules](native-direct-data/modules.csv), [intake](native-direct-data/intake.csv),
-[all boundary shapes](native-direct-data/native-boundary-shapes.csv).
+[Functions and cost cells](../../archive/experiments/rt-live/native-direct-data/functions.csv),
+[modules](../../archive/experiments/rt-live/native-direct-data/modules.csv), [intake](../../archive/experiments/rt-live/native-direct-data/intake.csv),
+[all boundary shapes](../../archive/experiments/rt-live/native-direct-data/native-boundary-shapes.csv).
 
 The intake began at342. WK then published complete admissions for
 update_rq_clock and cpu_util. The ordinary RT pipeline exports the complete
@@ -22,9 +22,9 @@ and was refused. Preparation uses the archived complete joined graphs and
 normal C++ tools instead. SCH published update_rq_clock's343-function runtime
 result in6a8214c00 before this run completed. This step coalesces that committed
 baseline and credits **zero additional names**, preserving all343 on the new
-native image. [Candidates](native-direct-data/candidates.csv),
-[canonical changes](native-direct-data/canonical-changes.csv),
-[SCH's credited arrival](../sch-file-link/cpu-offset-joins-20261017/entry-analysis.md).
+native image. [Candidates](../../archive/experiments/rt-live/native-direct-data/candidates.csv),
+[canonical changes](../../archive/experiments/rt-live/native-direct-data/canonical-changes.csv),
+[SCH's credited arrival](../../archive/experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md).
 
 The actual registration list legitimately retains several checked exports for
 one source function. The standalone inliner previously called the parser in
@@ -38,8 +38,8 @@ original,unregistered/unknown-prefix entries and extra-store/second-call
 forwarder refusals. Independent native before/after implementations match
 16,384 complete return/state pairs on the host and in one actual KVM family
 run. That bounded family is not33 individual Linux boundary proofs.
-[Controls](native-direct-data/compiler-controls.csv),
-[KVM family](native-direct-data/family-KVM.csv).
+[Controls](../../archive/experiments/rt-live/native-direct-data/compiler-controls.csv),
+[KVM family](../../archive/experiments/rt-live/native-direct-data/family-KVM.csv).
 
 The inliner refreshes33 of248 existing ABI/packet entries in the current
 137,516,668-byte native IR. It copies each original body through LLVM's normal
@@ -49,9 +49,9 @@ forwarding transfer to the original. This is the same generic transformation
 P measured,integrated into RT's later image without transplanting P's ELF or
 later headers. Existing RT entry substrate and its compiled object are exact
 retained inputs;SC's concurrent entry-slot source is not consumed.
-[Every entry status](native-direct-data/native-class.csv),
-[actual tools](native-direct-data/tools.csv),
-[image hashes](native-direct-data/images.csv).
+[Every entry status](../../archive/experiments/rt-live/native-direct-data/native-class.csv),
+[actual tools](../../archive/experiments/rt-live/native-direct-data/tools.csv),
+[image hashes](../../archive/experiments/rt-live/native-direct-data/images.csv).
 
 The complete old forwarding entry plus original body contains3,623 decoded
 instructions;the new entries contain3,531. The32 register boundaries account
@@ -64,9 +64,9 @@ CSV labels these origins rather than pretending every removed old instruction
 has an identical new counterpart. Instructions outside actual symbol extents
 are excluded. All decoded rows remain in the native-instructions-* and
 native-attribution-* CSVs;raw old/new disassembly is retained.
-[Origins](native-direct-data/native-attribution-summary.csv),
-[all transfers](native-direct-data/native-boundary-transfers.csv),
-[whole-path totals](native-direct-data/native-code-summary.csv).
+[Origins](../../archive/experiments/rt-live/native-direct-data/native-attribution-summary.csv),
+[all transfers](../../archive/experiments/rt-live/native-direct-data/native-boundary-transfers.csv),
+[whole-path totals](../../archive/experiments/rt-live/native-direct-data/native-code-summary.csv).
 
 Only one of the retained342 graphs statically calls these changed native
 boundaries:has_pid_permissions calls __ebpfos_native_abi_in_group_p. Actual
@@ -76,14 +76,14 @@ reads the complete loaded update_rq_clock graph and aligned native callers,
 including outlined/provider bodies;neither a symbol's presence nor static
 reachability proves an original-call hit. The remaining32 boundary changes
 receive no BusyBox-hit or per-call-speed credit.
-[IR call witness](native-direct-data/native-call-witnesses.csv),
-[actual JIT/native transfers](native-direct-data/linked-calls.csv),
-[decoded callable code](native-direct-data/linked-instructions.csv),
-[aligned native callers](native-direct-data/linked-native-callers.csv).
+[IR call witness](../../archive/experiments/rt-live/native-direct-data/native-call-witnesses.csv),
+[actual JIT/native transfers](../../archive/experiments/rt-live/native-direct-data/linked-calls.csv),
+[decoded callable code](../../archive/experiments/rt-live/native-direct-data/linked-instructions.csv),
+[aligned native callers](../../archive/experiments/rt-live/native-direct-data/linked-native-callers.csv).
 All33 original native bodies remain present for their other callers. Direct
 entry copies therefore grow .text by13440 bytes;removing the extra
 transfer is a code-path improvement with a code-size trade-off,not a measured
-nanosecond result. [Section sizes](native-direct-data/image-code-size.csv).
+nanosecond result. [Section sizes](../../archive/experiments/rt-live/native-direct-data/image-code-size.csv).
 Existing compiled loop transport,private contexts,spills,source guards and
 read-helper filters remain open compiler work. The framework retains its one
 switch-time-resolved entry JMP,with no added per-call lookup,lock,atomic,
@@ -103,12 +103,12 @@ no completed-work credit. These are workload/binding differentials,not
 per-function result/state proofs or a measured individual failure count.
 All arms register8,459 native interfaces with return0/0 and retain TSC.
 The controller and BPFv3 capacity281 manager are unchanged.
-[Arms](native-direct-data/arms.csv),[workload](native-direct-data/workload.csv),
-[journals](native-direct-data/journals.csv),
-[entry-check parts](native-direct-data/entry-byte-parts.csv),
-[offers](native-direct-data/offer-receipts.csv),
-[load attempts](native-direct-data/all-load-attempts.csv),
-[actual runtime inputs](native-direct-data/runtime-inputs.csv).
+[Arms](../../archive/experiments/rt-live/native-direct-data/arms.csv),[workload](../../archive/experiments/rt-live/native-direct-data/workload.csv),
+[journals](../../archive/experiments/rt-live/native-direct-data/journals.csv),
+[entry-check parts](../../archive/experiments/rt-live/native-direct-data/entry-byte-parts.csv),
+[offers](../../archive/experiments/rt-live/native-direct-data/offer-receipts.csv),
+[load attempts](../../archive/experiments/rt-live/native-direct-data/all-load-attempts.csv),
+[actual runtime inputs](../../archive/experiments/rt-live/native-direct-data/runtime-inputs.csv).
 
 The first native assembly recipe generated initcall order from an already
 merged IR member. Linux's per-object counter map collapsed repeated source
@@ -121,8 +121,8 @@ no selector substitutions. The final image boots and registers correctly.
 A missing Python transport import,reusable selector executable bit and final
 family collector path were setup/extraction errors;their corrections change
 no verifier decision. The successful family guest was not repeated merely to
-repair its output path. The failed boot and refused preparation records remain under this run;the host-only setup and extraction corrections are [listed separately](native-direct-data/diagnostics.csv).
-[Initcalls](native-direct-data/initcall-preservation.csv).
+repair its output path. The failed boot and refused preparation records remain under this run;the host-only setup and extraction corrections are [listed separately](../../archive/experiments/rt-live/native-direct-data/diagnostics.csv).
+[Initcalls](../../archive/experiments/rt-live/native-direct-data/initcall-preservation.csv).
 
 All78,020 non-DATASEC BTF records,10 storage descriptions and their member
 extents remain unchanged;no storage cell moves. Every graph/authority is
@@ -134,7 +134,7 @@ Actual final ELF is e118bae3452e167c46c32a09a3be511e83e83579b34a0cb5dcd0cdd54954
 boot f3f8d7f9ad7e8a5fb32f70cc5d7732bb2ce565f3acf798aec9acd516da9c5c3b.
 Linux7.1.8 build6,LLVM18.1.3/BPFv4 source graphs and actual retained L1
 82e05fed7 are the measured identities. The inherited2048 subprogram ceiling
-is unchanged and differs from upstream256. [Types](native-direct-data/type-preservation.csv).
+is unchanged and differs from upstream256. [Types](../../archive/experiments/rt-live/native-direct-data/type-preservation.csv).
 
 Data layout and task/runqueue state remain in place. Stock ftrace batching
 uses its own CPU synchronization,followed by stop-machine publication;the text
@@ -149,8 +149,8 @@ Archives preserve all343 offered triples,the failed and corrected recipes,
 complete controls/source,exact RT entry object/headers,38 original machine
 inputs and470 actual inliner build dependencies. Forty-nine unchanged compiler
 tools are byte-checked against their earlier archives;the new native inliner
-is retained here. [Archives](native-direct-data/archives.csv),
-[build inputs](native-direct-data/inliner-build-inputs.csv).
+is retained here. [Archives](../../archive/experiments/rt-live/native-direct-data/archives.csv),
+[build inputs](../../archive/experiments/rt-live/native-direct-data/inliner-build-inputs.csv).
 No whole-image eBPF batch,new KOperation,kernel verifier/JIT change,code cache,
 new timing study or budget increase is part of this step.
 
@@ -161,4 +161,4 @@ All343 canonical triples,actual final image,native IR/aggregates,raw KVM,
 controls and checked archives remain. The reusable inliner is
 .build/rt-whole-scheduler-20261016-01/arrivals/native-direct/inline-packet-entries. Its executable mode is retained. Exactly two RT
 build roots remain;no borrowed or foreign tree was removed.
-[Retirement](native-direct-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/native-direct-data/retirement.csv).

@@ -12,11 +12,11 @@ the real `_ctype` initializer from
 This is a new selected-input comparison, not recovery of the removed module
 or a compiler-wide delta against WK's prepared pipeline.
 
-The [priority CSV](../integer-parser-verified-steps/priority.csv) ranks this
+The [priority CSV](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv) ranks this
 root fifteenth: WK `175901`, load ID 20747, loop-bound rejection, 12,264
 overlapping compiled callers. Other blockers remain in their closures, so
 this predicts no isolated admission gain. The earlier
-[bounded case comparison](../strncasecmp-verified-steps/README.md) reads table
+[bounded case comparison](../../../../../archive/experiments/proto/archive/loops/strncasecmp-verified-steps/README.md) reads table
 entries only for unequal nonzero bytes and can stop at its length bound.
 This source always reads string A, table A, string B, table B, folds both
 bytes, and stops only on folded inequality or folded NUL. That terminating

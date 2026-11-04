@@ -14,12 +14,12 @@ four worker code rollbacks after completed updates. Both retained children
 continue to read their original 4,097-ID vector in all seven phases. Both
 workers return to native; producer journals unwind independently.
 
-[Summary](credentials-20261019-01-data/summary.csv),
-[current worker state](credentials-20261019-01-data/workers.csv),
-[retained children](credentials-20261019-01-data/retained-credentials.csv),
-[preserved effects](credentials-20261019-01-data/preserved-effects.csv),
-[object identities](credentials-20261019-01-data/objects.csv) and
-[shared named receipts](credentials-20261019-01-data/live/named-commands.csv)
+[Summary](../../archive/experiments/rt-live/credentials-20261019-01-data/summary.csv),
+[current worker state](../../archive/experiments/rt-live/credentials-20261019-01-data/workers.csv),
+[retained children](../../archive/experiments/rt-live/credentials-20261019-01-data/retained-credentials.csv),
+[preserved effects](../../archive/experiments/rt-live/credentials-20261019-01-data/preserved-effects.csv),
+[object identities](../../archive/experiments/rt-live/credentials-20261019-01-data/objects.csv) and
+[shared named receipts](../../archive/experiments/rt-live/credentials-20261019-01-data/live/named-commands.csv)
 are extracted from raw `results/rt-credentials-20261019-01/final/`.
 
 This is bounded copy-on-write state/lifetime evidence. The two compiled
@@ -66,7 +66,7 @@ checks establish current/retained contents separately from pointer identity.
 
 The two full-vector phases with different algorithms overlap in both arms.
 Compiled overlaps are **6.210 ms in phase1 and 4.144 ms in phase5**.
-All signed phase intervals remain in [overlap.csv](credentials-20261019-01-data/overlap.csv):
+All signed phase intervals remain in [overlap.csv](../../archive/experiments/rt-live/credentials-20261019-01-data/overlap.csv):
 empty/small phases2/3 do not overlap in this pair and receive no concurrency
 credit. Selection of different versions does not itself imply simultaneous
 execution. These observed workload intervals are not per-call prices.
@@ -101,7 +101,7 @@ failed worker: the common service reports EPROTO(-71), closes that channel,
 then joins with ECHILD(-10) and `children_drained:true`. Both producer journals
 have already restored native. The normal shared pipeline rejects the pair
 (returncode1); it is not an expected-success run or a compiler refusal.
-[Observed counterexample](credentials-20261019-01-data/stale-snapshot.csv).
+[Observed counterexample](../../archive/experiments/rt-live/credentials-20261019-01-data/stale-snapshot.csv).
 The underlying guest launcher records0, which does not override failed named
 receipts; the existing pipeline checks catch the actual failures. No bad
 kernel algorithm was admitted or published: the deliberately wrong snapshot
@@ -124,7 +124,7 @@ that missing observer object, also before boot. Their logs remain. The first
 real pair passed both output differentials; its initial reader incorrectly
 required every phase to overlap and refused native phase2 at −820,317 ns.
 Every initial signed interval remains in
-[initial-overlap.csv](credentials-20261019-01-data/initial-overlap.csv).
+[initial-overlap.csv](../../archive/experiments/rt-live/credentials-20261019-01-data/initial-overlap.csv).
 The corrected reader requires the relevant full-vector concurrency and
 retains short-phase non-overlap explicitly. The final application additionally
 writes each retained child's actual credential table.
@@ -146,7 +146,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/c
 python3 experiments/rt-live/evolving-credentials/analyze.py \
   --run results/rt-credentials-20261019-01/final \
   --negative results/rt-credentials-20261019-01/stale \
-  --out experiments/rt-live/credentials-20261019-01-data
+  --out archive/experiments/rt-live/credentials-20261019-01-data
 ```
 
 After f25adabf9 and its extracts were pushed, retired 2,313 own build/raw files (52,674,108 logical bytes) under the six recorded paths. inputs.zip andoutputs.zip passed CRC and exact member/hash readback before removal. Existing borrowed kernel/candidates remain;the two RT roots stay below3GiB each.

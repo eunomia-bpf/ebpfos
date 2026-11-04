@@ -16,7 +16,7 @@ exports were recovered;there are no applied bindings or execution credit. Rebuil
 source-image relocation and fresh complete admission. All23 compile,7 admit
 and all7 emit. The other16 retain actual native-call permission refusals.
 This is retargeting between different images,not a paired compiler regression.
-[All outcomes and object/authority hashes](task-domain-20261018-01-data/outcomes.csv).
+[All outcomes and object/authority hashes](../../archive/experiments/rt-live/task-domain-20261018-01-data/outcomes.csv).
 
 The shared source frontend now accepts `--native-inline-ir FILE.bc` and passes
 that same retained real input through native lowering and entry preparation.
@@ -27,7 +27,7 @@ command completes the scoped compile/verify/prepare pipeline. This is the
 minimal generic missing frontend option,not a per-function adapter. No admission
 gain is attributed to the option. All23 shared source/pool/report/cohort host
 controls pass. [Command](../rt-component-runtime/README.md),
-[controls](task-domain-20261018-01-data/controls.csv).
+[controls](../../archive/experiments/rt-live/task-domain-20261018-01-data/controls.csv).
 
 The final independent native/compiled KVM pair runs two process groups in one
 compiled guest:one task view selects six filesystem syscall entries and one
@@ -39,9 +39,9 @@ names are fallocate,fchown,fdatasync,fsync,ftruncate andsync_file_range
 (their `__x64_sys_` wrappers). Removable counters observe16 ordinary calls per
 entry,96 total. Every positive count belongs to the two exec PIDs with the
 compiled view;the native windows and co-running unselected group have no hits.
-[Commands](task-domain-20261018-01-data/commands.csv),
-[functions](task-domain-20261018-01-data/functions.csv),
-[per-PID counters](task-domain-20261018-01-data/call-counts-pid.csv).
+[Commands](../../archive/experiments/rt-live/task-domain-20261018-01-data/commands.csv),
+[functions](../../archive/experiments/rt-live/task-domain-20261018-01-data/functions.csv),
+[per-PID counters](../../archive/experiments/rt-live/task-domain-20261018-01-data/call-counts-pid.csv).
 
 All six workload windows pass176 checks each,1,056 total. Five compiled/control
 outputs match the separately booted native oracle byte for byte. The workload
@@ -53,15 +53,15 @@ and selection evidence,not individual function equivalence or a field-invariant
 proof under arbitrary interleaving. No competing algorithms,usefulness result,
 layout migration or joint state/effect rollback is established. PoCs5/6 remain
 unaccepted with their timeboxes closed.
-[Windows](task-domain-20261018-01-data/windows.csv),
-[differentials](task-domain-20261018-01-data/differentials.csv).
+[Windows](../../archive/experiments/rt-live/task-domain-20261018-01-data/windows.csv),
+[differentials](../../archive/experiments/rt-live/task-domain-20261018-01-data/differentials.csv).
 
 All six names were already linked in previous task scopes:headline gain**0**.
 The throughput improvement remains the preceding bulk step's5,991→7,409 repeat
 activations/hour;this small run is not a new throughput estimate. Calls are
 counted but individual differentials and median/tail per-call costs remain
 unmeasured. Diagnostic counters are removable and do not describe the ordinary
-call path's overhead. [Counts](task-domain-20261018-01-data/counts.csv).
+call path's overhead. [Counts](../../archive/experiments/rt-live/task-domain-20261018-01-data/counts.csv).
 
 Read the actual RT image's native registration set and the IDs in the16 real
 verifier failures:all13 distinct blocked callees are absent from its8,518-entry
@@ -77,8 +77,8 @@ retirement;it is explicitly not retained,not inferred from the catalog
 registration,ABI,authority or verifier-budget check is loosened. The next image
 integration needs the existing task substrate and the declared registered
 native dependencies together;reusing an admission from the other image cannot
-satisfy that obligation. [Native-set readback](task-domain-20261018-01-data/native-registry.csv),
-[classes](task-domain-20261018-01-data/refusal-classes.csv).
+satisfy that obligation. [Native-set readback](../../archive/experiments/rt-live/task-domain-20261018-01-data/native-registry.csv),
+[classes](../../archive/experiments/rt-live/task-domain-20261018-01-data/refusal-classes.csv).
 
 Five actual boots occur:two failed-interface runtime boots,one23-object
 admission guest,and the final native/compiled pair. Final runtime uses L1 Linux
@@ -90,10 +90,10 @@ from the later diagnostic extraction source;the pending launch-isolation change
 is not part of these frozen runtime boots. The failed P image hash is recorded
 alongside the final image. No whole-image batch,kernel change,new KOperation,
 JIT,interpreter,code cache or timing study is introduced.
-[Identities](task-domain-20261018-01-data/identities.csv).
+[Identities](../../archive/experiments/rt-live/task-domain-20261018-01-data/identities.csv).
 
 The common source-union readback is**3,402 linked/244 witnessed**,unchanged by
-this task step. [Current readback](task-domain-20261018-01-data/current-union.csv).
+this task step. [Current readback](../../archive/experiments/rt-live/task-domain-20261018-01-data/current-union.csv).
 
 After `8ca85a0f6` pushed the evidence,retirement removes the current owned build
 and raw roots:3,301 files/76,091,392 summed allocated path bytes (not measured
@@ -102,6 +102,6 @@ remains23 offered,7 admitted,6 selected,96 calls and1,056 checks;common coverage
 remains3,402/244 witnessed and**RT build trees0**. The compact refusal table now
 separates verification origin from runtime catalog errno;the unextracted numeric
 verifier errno is explicitly unavailable.
-[Attempts](task-domain-20261018-01-data/attempts.csv),
-[retirement](task-domain-20261018-01-data/retirement.csv),
-[post-deletion readback](task-domain-20261018-01-data/post-retirement.csv).
+[Attempts](../../archive/experiments/rt-live/task-domain-20261018-01-data/attempts.csv),
+[retirement](../../archive/experiments/rt-live/task-domain-20261018-01-data/retirement.csv),
+[post-deletion readback](../../archive/experiments/rt-live/task-domain-20261018-01-data/post-retirement.csv).

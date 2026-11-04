@@ -2,35 +2,35 @@
 
 A field census can identify observed writes without proving that no other alias, callback or source path accesses the object. Unsupported metadata cannot be silently treated as absent.
 
-The [differential follow-up](../../experiments/u-imports/differential-effects-20261025/analysis.md) matches original/changed IR and resolves only effects reached by changed data, control or memory. Unchanged opaque operations need no full description. Changed reads must still propagate through calls, pointer publication and later writes; unresolved memory dependencies refuse. The [reaching-write repair](../../experiments/u-imports/memory-dependencies-20261025/analysis.md) can remove killed writes or bind a read to one full source store on every incoming path. Observed input words compare exactly, including under range extensions; ambiguous, native and cyclic inputs remain unknown. Publishing a pointer exposes its object as well as its pointer cell, so distinct destination addresses alone cannot exclude earlier object writes. Preserve callee bodies, global source types, protocol order and overlapping-storage restrictions. Pair checkability replaces individual completeness; neither establishes memory safety, termination or execution. Cached checkers must include every transitive resolver header. The [source-memory summary](../../experiments/u-imports/source-memory-20261025/analysis.md) requires emitted, nonreplaceable definitions: hidden inline copies do not identify linked bodies, and recursive calls retain all read/write/frame uses.
+The [differential follow-up](../experiments/u-imports/differential-effects-20261025/analysis.md) matches original/changed IR and resolves only effects reached by changed data, control or memory. Unchanged opaque operations need no full description. Changed reads must still propagate through calls, pointer publication and later writes; unresolved memory dependencies refuse. The [reaching-write repair](../experiments/u-imports/memory-dependencies-20261025/analysis.md) can remove killed writes or bind a read to one full source store on every incoming path. Observed input words compare exactly, including under range extensions; ambiguous, native and cyclic inputs remain unknown. Publishing a pointer exposes its object as well as its pointer cell, so distinct destination addresses alone cannot exclude earlier object writes. Preserve callee bodies, global source types, protocol order and overlapping-storage restrictions. Pair checkability replaces individual completeness; neither establishes memory safety, termination or execution. Cached checkers must include every transitive resolver header. The [source-memory summary](../experiments/u-imports/source-memory-20261025/analysis.md) requires emitted, nonreplaceable definitions: hidden inline copies do not identify linked bodies, and recursive calls retain all read/write/frame uses.
 
-The [change-study pointer recovery](../../experiments/u-imports/study-effects-20261024/analysis.md) recovers declared layouts for exact SSA values, call results and record/array paths while retaining every address expression. These layouts supply no write authority, lifetime or index bound. Narrowing a stored interval can still change a later reference target: preserve the value expression unless scalar definedness and read independence are established. Reads after a callee returns and reads on later loop iterations count too. The common comparison requires the same proof for both versions; unsupported addresses and conflicting declarations stay unresolved.
+The [change-study pointer recovery](../experiments/u-imports/study-effects-20261024/analysis.md) recovers declared layouts for exact SSA values, call results and record/array paths while retaining every address expression. These layouts supply no write authority, lifetime or index bound. Narrowing a stored interval can still change a later reference target: preserve the value expression unless scalar definedness and read independence are established. Reads after a callee returns and reads on later loop iterations count too. The common comparison requires the same proof for both versions; unsupported addresses and conflicting declarations stay unresolved.
 
-The [assembly-effects follow-up](../../experiments/u-imports/asm-effects-20261024/analysis.md) uses the shared instruction decoder to bind machine accesses to source operands. A matching footprint alone cannot justify a changed operation: preserve its instruction stream, constraints, widths, flags, arguments and ordering. Assembly reads also prevent relaxing an earlier store, including when LLVM's optimizer memory attributes omit a clobber. Private stack scratch requires the decoder's complete stack-use check, an existing no-red-zone frame and no explicit stack-pointer operand; it proves no termination or lifetime. Newly exposed source-layout obligations remain unresolved.
+The [assembly-effects follow-up](../experiments/u-imports/asm-effects-20261024/analysis.md) uses the shared instruction decoder to bind machine accesses to source operands. A matching footprint alone cannot justify a changed operation: preserve its instruction stream, constraints, widths, flags, arguments and ordering. Assembly reads also prevent relaxing an earlier store, including when LLVM's optimizer memory attributes omit a clobber. Private stack scratch requires the decoder's complete stack-use check, an existing no-red-zone frame and no explicit stack-pointer operand; it proves no termination or lifetime. Newly exposed source-layout obligations remain unresolved.
 
-The [extern-declaration follow-up](../../experiments/u-imports/global-declarations-20261024/analysis.md) reuses the existing Clang declaration plugin: ordinary debug output omits extern variables' C types. Preserve every alias declaration, rather than selecting the first type for a shared assembler symbol, and retain global contract tags. Metadata replay compares original function IR and data, aliases and module assembly; printed anonymous LLVM type numbers may change, so data comparisons use physical types and constant values. LLVM's difference command can print missing-symbol diagnostics with success status; enumerate actual definitions and require a complete comparison. Restoring a C type supplies no stored-value, lifetime or loop bound.
+The [extern-declaration follow-up](../experiments/u-imports/global-declarations-20261024/analysis.md) reuses the existing Clang declaration plugin: ordinary debug output omits extern variables' C types. Preserve every alias declaration, rather than selecting the first type for a shared assembler symbol, and retain global contract tags. Metadata replay compares original function IR and data, aliases and module assembly; printed anonymous LLVM type numbers may change, so data comparisons use physical types and constant values. LLVM's difference command can print missing-symbol diagnostics with success status; enumerate actual definitions and require a complete comparison. Restoring a C type supplies no stored-value, lifetime or loop bound.
 
-The [address-conversion follow-up](../../experiments/u-imports/address-conversions-20261024/analysis.md) retains exact pointer/integer value expressions rather than treating every conversion as unknown. This supplies no memory object: reject integer-derived memory destinations through indexed addresses, pointer alternatives and helper return/argument paths before using local C declarations, in both comparison modes. A complete pointer-value comparison supplies no field range, lifetime or loop bound.
+The [address-conversion follow-up](../experiments/u-imports/address-conversions-20261024/analysis.md) retains exact pointer/integer value expressions rather than treating every conversion as unknown. This supplies no memory object: reject integer-derived memory destinations through indexed addresses, pointer alternatives and helper return/argument paths before using local C declarations, in both comparison modes. A complete pointer-value comparison supplies no field range, lifetime or loop bound.
 
-The [integer byte-offset follow-up](../../experiments/u-imports/byte-views-20261025/analysis.md) retains the declared integer behind a byte stride and compares the exact offset expression. It supplies no pointer-cell identity, allocation extent or loop bound. Pointer, aggregate and floating-point representations still need their own source views; casting a word read back to a pointer cannot manufacture a source pointer cell.
+The [integer byte-offset follow-up](../experiments/u-imports/byte-views-20261025/analysis.md) retains the declared integer behind a byte stride and compares the exact offset expression. It supplies no pointer-cell identity, allocation extent or loop bound. Pointer, aggregate and floating-point representations still need their own source views; casting a word read back to a pointer cannot manufacture a source pointer cell.
 
-The [flexible-field follow-up](../../experiments/u-imports/flexible-fields-20261025/analysis.md) retains source-declared trailing array elements without an allocation length or index/loop bound. Keep explicit record views over byte tails and raw intrinsic operands for source lookup; LLVM convenience accessors can strip a zero-offset element view. Integer writes overlapping declared pointer storage must compare exactly: a narrower byte range can still retarget a reference. Compare migrations against the current committed reader when another lane changes entry-result handling.
+The [flexible-field follow-up](../experiments/u-imports/flexible-fields-20261025/analysis.md) retains source-declared trailing array elements without an allocation length or index/loop bound. Keep explicit record views over byte tails and raw intrinsic operands for source lookup; LLVM convenience accessors can strip a zero-offset element view. Integer writes overlapping declared pointer storage must compare exactly: a narrower byte range can still retarget a reference. Compare migrations against the current committed reader when another lane changes entry-result handling.
 
-The [pointer-cell follow-up](../../experiments/u-imports/memory-origins-20261024/analysis.md) separates a complete pointer cell from its forward-declared target: reading the cell needs its declared pointer type, while dereferencing the result still needs a complete target layout. Carry source array dimensions through split address calculations, preserve genuine local views of flexible-array elements and retain every prior binding. A full-width atomic or decoded machine read can recover only an actual source pointer cell; an integer cell or adjusted/partial read cannot supply one. Diagnostic traversal must not mutate source bindings or refusals.
+The [pointer-cell follow-up](../experiments/u-imports/memory-origins-20261024/analysis.md) separates a complete pointer cell from its forward-declared target: reading the cell needs its declared pointer type, while dereferencing the result still needs a complete target layout. Carry source array dimensions through split address calculations, preserve genuine local views of flexible-array elements and retain every prior binding. A full-width atomic or decoded machine read can recover only an actual source pointer cell; an integer cell or adjusted/partial read cannot supply one. Diagnostic traversal must not mutate source bindings or refusals.
 
-The [union-effects follow-up](../../experiments/u-imports/union-effects-20261024/analysis.md) records a complete overlapping layout and exact byte access without selecting an active C union member. Preserve member flags and annotations as well as names, widths and offsets. A scalar word can also represent a pointer or reference in another view: neither a numeric interval proof nor a word-range extension permits relaxing that write. The reader marks overlaps and the common RT comparison enforces exact values independently of the numeric proof flag. This gives no pointer lifetime, write authority or field-read fact; negative offsets remain unresolved.
+The [union-effects follow-up](../experiments/u-imports/union-effects-20261024/analysis.md) records a complete overlapping layout and exact byte access without selecting an active C union member. Preserve member flags and annotations as well as names, widths and offsets. A scalar word can also represent a pointer or reference in another view: neither a numeric interval proof nor a word-range extension permits relaxing that write. The reader marks overlaps and the common RT comparison enforces exact values independently of the numeric proof flag. This gives no pointer lifetime, write authority or field-read fact; negative offsets remain unresolved.
 
-The [function-address follow-up](../../experiments/u-imports/function-addresses-20261024/analysis.md) retains referenced source bodies and their callees without treating address-taking as a call or inventing indirect targets. Available callbacks still require their complete source effects; unavailable implementations remain unresolved. Preserve callback results, ABI and source annotations, including an escaped entry’s return value. A caller outside the current graph may observe callback writes, so local read independence cannot justify a numeric range relaxation. Scanning previously hidden callbacks can expose more memory failures without completing another source pair.
+The [function-address follow-up](../experiments/u-imports/function-addresses-20261024/analysis.md) retains referenced source bodies and their callees without treating address-taking as a call or inventing indirect targets. Available callbacks still require their complete source effects; unavailable implementations remain unresolved. Preserve callback results, ABI and source annotations, including an escaped entry’s return value. A caller outside the current graph may observe callback writes, so local read independence cannot justify a numeric range relaxation. Scanning previously hidden callbacks can expose more memory failures without completing another source pair.
 
-The [qualified-pointer follow-up](../../experiments/u-imports/qualified-pointers-20261024/analysis.md) retains source pointer tags in formal signatures and accessed storage before recovering tagged pointees. Dropping an rcu tag from a formal parameter previously passed the source comparison; preserving tags closes that omission. A tag supplies no RCU section, pointer lifetime, NULL or index fact, while matching tags retain the existing scalar range and extension checks. LLVM stores BTF annotations as raw tuples: traversing the typed DINode iterator asserts, so inspect the raw operands and validate their shape. Cache declaration descriptions without dropping conflicting views.
+The [qualified-pointer follow-up](../experiments/u-imports/qualified-pointers-20261024/analysis.md) retains source pointer tags in formal signatures and accessed storage before recovering tagged pointees. Dropping an rcu tag from a formal parameter previously passed the source comparison; preserving tags closes that omission. A tag supplies no RCU section, pointer lifetime, NULL or index fact, while matching tags retain the existing scalar range and extension checks. LLVM stores BTF annotations as raw tuples: traversing the typed DINode iterator asserts, so inspect the raw operands and validate their shape. Cache declaration descriptions without dropping conflicting views.
 
-The [constant-data contract repair](../../experiments/u-imports/global-effects-20261024/analysis.md) retains source globals' physical types, address spaces, alignment and constness, plus complete constant initializers and their referenced globals. A helper reading a constant that changed from 3 to 4096 previously produced identical complete effects and passed RT preflight. Source names and layouts alone did not bind that written value. Mutable initializers supply no current-state invariant; partial global debug bindings remain unresolved. Cycles are retained without dropping referenced data. This comparison adds no field-read fact, lifetime proof or loop bound.
+The [constant-data contract repair](../experiments/u-imports/global-effects-20261024/analysis.md) retains source globals' physical types, address spaces, alignment and constness, plus complete constant initializers and their referenced globals. A helper reading a constant that changed from 3 to 4096 previously produced identical complete effects and passed RT preflight. Source names and layouts alone did not bind that written value. Mutable initializers supply no current-state invariant; partial global debug bindings remain unresolved. Cycles are retained without dropping referenced data. This comparison adds no field-read fact, lifetime proof or loop bound.
 
-The [fixed pointer-array follow-up](../../experiments/u-imports/array-effects-20261024/analysis.md) resolves only whole pointer cells inside complete, fixed source arrays. The declared dimensions must exactly cover the element storage; unknown counts, nonzero lower bounds, strides, partial cells and dynamic indices remain unresolved. This recovers `__kmem_cache_empty`'s source effects without changing its instructions or control flow. A known array element identifies the declared pointee layout; it establishes neither a live pointer nor a range for a stored field or a loop counter. The whole-image writer obligations and blocked field hints remain unchanged.
+The [fixed pointer-array follow-up](../experiments/u-imports/array-effects-20261024/analysis.md) resolves only whole pointer cells inside complete, fixed source arrays. The declared dimensions must exactly cover the element storage; unknown counts, nonzero lower bounds, strides, partial cells and dynamic indices remain unresolved. This recovers `__kmem_cache_empty`'s source effects without changing its instructions or control flow. A known array element identifies the declared pointee layout; it establishes neither a live pointer nor a range for a stored field or a loop counter. The whole-image writer obligations and blocked field hints remain unchanged.
 
 ## What happened
 
-The [October 17 qualified/union batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)
+The [October 17 qualified/union batch](../experiments/u-imports/field-family-authority-20261017/analysis.md)
 recovers `init_file`'s original credential bookkeeping store through a
 qualified source pointer and a mixed union. The source operation justifies
 only its exact destination bytes. Six invalid real-field loads still reject,
@@ -40,7 +40,7 @@ keeps every value and read obligation open. Recovering two source destinations
 also adds two unresolved scalar spans; improved authority must not erase these
 counterexamples from a future all-writer proof.
 
-The [next image-wide memory-effect step](../../experiments/u-imports/bulk-field-effects-20261017/analysis.md)
+The [next image-wide memory-effect step](../experiments/u-imports/bulk-field-effects-20261017/analysis.md)
 describes fixed copies/fills at their actual typed destination instead of
 dropping their fields behind one opaque-call count. It retains partial and
 unknown values, invalidates163 earlier bounded observations, and preserves all
@@ -52,7 +52,7 @@ Lifetime transitions remain obligations, while optimizer assumptions supply
 no stored-byte effect or source fact. The normal build now retains these
 generated records, with authority published only after their successful export.
 
-The [October 17 image-wide bound census](../../experiments/u-imports/field-bound-evidence-20261017/analysis.md)
+The [October 17 image-wide bound census](../experiments/u-imports/field-bound-evidence-20261017/analysis.md)
 collects executable branch conditions and original integer initializers for
 field writers. It retains all 96,538 unresolved writer effects and 22,592
 unresolved scalar spans rather than treating a bounded observed store as an
@@ -63,11 +63,11 @@ field hints. Every read remains disabled, and no replacement or execution gain
 is attributed to the census. An initializer of 100 beside a later store masked
 to 3 retains the maximum 100; partial writes keep closure open. Warning-only
 paths, optimizer assumptions and a guard on another SSA value supply no bound.
-The [October 24 assertion check](../../experiments/u-imports/field-assertions-20261024/analysis.md)
+The [October 24 assertion check](../experiments/u-imports/field-assertions-20261024/analysis.md)
 also separates a local BUG precondition from a universal field condition: real
 NULL writes remain for `dentry.d_inode`, `fs_context.root` and `uart_port.state`.
 Check all recorded writers and initializers before proposing a field rule.
-The [exact-write check](../../experiments/u-imports/exact-field-writes-20261024/analysis.md)
+The [exact-write check](../experiments/u-imports/exact-field-writes-20261024/analysis.md)
 distinguishes exact assignments/fills/initializers (`exact_value=1`) from loose
 upper bounds: 348 exact observations refute five scalar candidates, including
 21 `xarray.xa_flags` writes/initializers. A loose upper bound alone is not a
@@ -84,7 +84,7 @@ bound retries or list walks. The detailed per-export compatibility check
 still refuses unresolved effects. Four private annotation-query scripts are
 retired; historical runtime workloads do not become inferred contracts.
 
-The [shared effect-contract check](../../experiments/u-imports/effect-contracts-20261024/analysis.md)
+The [shared effect-contract check](../experiments/u-imports/effect-contracts-20261024/analysis.md)
 compares source-derived bounds at each ordinary scalar store while retaining
 its exact destination, layout, calls, atomic operations and control-flow
 order. Word width alone does not authorize a changed value expression;
@@ -93,72 +93,72 @@ extensions require explicit declarations and never waive unresolved effects.
 RT's resident-version preflight and the standalone checker use the same C++
 comparison. These source envelopes supply no memory-safety, termination,
 field-read capability or guard-fault rollback proof. The
-[upstream arithmetic pairs](../../experiments/u-imports/effect-free-history-20261024/analysis.md)
+[upstream arithmetic pairs](../experiments/u-imports/effect-free-history-20261024/analysis.md)
 recognize an empty shared-state envelope only for integer entries without
 memory operations, calls or pointer operations; effectful control flow and
 helper results remain exact. An empty envelope does not bound a loop. Keep
 source preparation matched: optimizing away a loop also changed inferred IR
 attributes in the retained failed control; those attributes stay exact.
-The [scalar-merge history controls](../../experiments/u-imports/scalar-effects-history-20261024/analysis.md)
+The [scalar-merge history controls](../experiments/u-imports/scalar-effects-history-20261024/analysis.md)
 retain integer recurrence equations and predecessor edges without inferring
 termination. A changed graph refuses even when both self-comparisons succeed;
 this conservative refusal does not establish that an upstream fix is unsafe.
 Mutation controls must check that a mutation occurred: one configured Linux
 closure had no rsp operand, and simplifycfg folded another test into a select.
-The [every-write field audit](../../experiments/u-imports/field-write-contracts-20261024/analysis.md)
+The [every-write field audit](../experiments/u-imports/field-write-contracts-20261024/analysis.md)
 retains scalar widths and checks initializers alongside writes. An overlapping
 conservative interval is an unproved bound, not a demonstrated out-of-range
 value. Partial/bulk effects and unresolved writers still withhold read facts.
-The [atomic writer inventory](../../experiments/u-imports/atomic-field-writers-20261024/analysis.md)
+The [atomic writer inventory](../experiments/u-imports/atomic-field-writers-20261024/analysis.md)
 reuses strict complete-instruction MC footprints. CMPXCHG's desired operand is
 conditional; XADD's delta and return are not its new word. Known destinations
 retain phase/value obligations, while unsupported spans stay unresolved.
-The [fixed byte-effect controls](../../experiments/u-imports/byte-effects-20261024/analysis.md)
+The [fixed byte-effect controls](../experiments/u-imports/byte-effects-20261024/analysis.md)
 retain both copy endpoints, exact extent, fill expression, alignment and volatility.
 Only spans inside resolved source objects compare; at that step, unions, loaded
 pointers and variable extents remained unknown. Equality supplies no field-read or lifetime fact.
-The [storage-wrapper correction](../../experiments/u-imports/byte-storage-20261024/analysis.md)
+The [storage-wrapper correction](../experiments/u-imports/byte-storage-20261024/analysis.md)
 follows typedefs and qualifiers for their represented object's extent; their own
 debug size can be zero. The full declared type still participates in comparison.
 An absent underlying storage type remains unknown rather than acquiring an extent.
-The [protocol-use correction](../../experiments/u-imports/protocol-uses-20261024/analysis.md)
+The [protocol-use correction](../experiments/u-imports/protocol-uses-20261024/analysis.md)
 retains both families for combined reference/lock APIs and classifies linked local
 functions by their actual source debug name, preserving the real callee symbol.
 Neither a familiar name nor an inlined scope supplies a trusted primitive contract.
-The [guarded-effect comparison](../../experiments/u-imports/guarded-effects-20261024/analysis.md)
+The [guarded-effect comparison](../experiments/u-imports/guarded-effects-20261024/analysis.md)
 permits only acyclic complete-or-empty ordinary updates. Partial updates, loops,
 protocols and changed attributes stay strict; LLVM's lost `nocapture` still refuses
 the Linux NULL-guard case. Effect containment supplies no guard-correctness proof.
-The [address-graph replay](../../experiments/u-imports/address-effects-20261024/analysis.md)
+The [address-graph replay](../experiments/u-imports/address-effects-20261024/analysis.md)
 records pointer choices, merge predecessors and variable indices exactly; this
 supplies no index bound or storage/lifetime fact. Linux `get_data` now passes
 both self-comparisons but its changed call/control graph still refuses. Retain
 compressed input IR before reading borrowed builds: the study inputs disappeared
 before public RT preflight, which succeeded from the captured copies.
-The [local-storage comparison](../../experiments/u-imports/local-effects-20261024/analysis.md)
+The [local-storage comparison](../experiments/u-imports/local-effects-20261024/analysis.md)
 requires one complete source declaration and a matching fixed allocation size.
 Every local byte or scalar access must fit it; fragments, ambiguous bindings,
 unions and variable extents still refuse. Recording the complete local access
 and copy graph supplies no field-read, stored-pointer lifetime or loop-bound fact.
 
-The [loaded-record comparison](../../experiments/u-imports/loaded-effects-20261024/analysis.md)
+The [loaded-record comparison](../experiments/u-imports/loaded-effects-20261024/analysis.md)
 follows only whole pointer cells identified by the owning source declaration and
 compares each accessed pointee's complete layout separately. Otherwise an unused
 field's name or signedness can change while the recorded IR effects stay equal.
 At that step, pointer merges, erased addresses, arrays and overlapping members remained unresolved;
 the declared pointee extent supplies no live allocation, NULL or lifetime proof.
-The [record-choice comparison](../../experiments/u-imports/choice-effects-20261024/analysis.md)
+The [record-choice comparison](../experiments/u-imports/choice-effects-20261024/analysis.md)
 joins acyclic alternatives only when their complete source record layouts agree,
 retaining every address, condition and predecessor edge. Two Linux originals gain
 complete source self-comparisons, while cyclic walks and read permissions remain
 unproved. A type join supplies no field range, allocation, lifetime or loop bound.
-The [read-binding correction](../../experiments/u-imports/read-effects-20261024/analysis.md)
+The [read-binding correction](../experiments/u-imports/read-effects-20261024/analysis.md)
 finds that two volatile reads from the same address were serialized as one value,
 allowing an acquire of the second pointer to match a release of the first. Retain
 each read's function-local identity in its consumers; address/type equality does
 not make separately observed values equal. Stripping labels is only a same-input
 report audit, never a compatibility comparison or permission to bind old reports.
-The [stack-writer census](../../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals. The [bulk-write follow-up](../../experiments/u-imports/bulk-stack-effects-20261024/analysis.md) adds 7,371 writes with the same obligations and newly refutes three non-NULL proposals; zero-filled local pointers are writers even when the later shared copy remains unresolved.
+The [stack-writer census](../experiments/u-imports/stack-effects-20261024/analysis.md) retains named constructor writes after matching the local declaration, physical allocation and native BTF. A cast to another record layout still names the declared object’s fields. Each recovered store keeps its construction phase and the old unknown writer; source observations add no compiler write authority. Recheck the same old proposals before regenerating bounds, so newly observed values cannot hide earlier counterexamples behind wider proposals. The [bulk-write follow-up](../experiments/u-imports/bulk-stack-effects-20261024/analysis.md) adds 7,371 writes with the same obligations and newly refutes three non-NULL proposals; zero-filled local pointers are writers even when the later shared copy remains unresolved.
 
 The [M3 discovery archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md) records interior array aliases, empty members versus unknown size, folded source-type ambiguities and a null debug location crash whose partial inventory was discarded. The [kfifo lifecycle archive](../history/toolchain-before-end-state/kfifo-lifecycle/README.md) records a parser emitting a plan after skipping the fifth `void *data` member. The 2026-10-05 [M3 port archive](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/CPP-PORT.md) rejects stale ownership layout versions.
 
@@ -218,7 +218,7 @@ The [array-join source](https://github.com/eunomia-bpf/ebpfos/commit/a2709c0a) p
 
 The [initial selection source](https://github.com/eunomia-bpf/ebpfos/commit/8fdbf734) had put all table_use records into registrars, allowing a call-argument reference to participate as a registration store. Inference: passing a table to a function was taken as evidence that the function installed it; without the callee's effect and destination that is an unsupported conclusion.
 
-The [whole-source numeric follow-up](../../experiments/u-imports/image-value-bounds-20261017/analysis.md)
+The [whole-source numeric follow-up](../experiments/u-imports/image-value-bounds-20261017/analysis.md)
 finds another boundary between observations and invariants. All-caller source
 inference bounds the CPU value passed into `init_cpu_worker_pool` by7, but
 another writer stores-1, so `worker_pool.cpu` remains bounded only by its full
@@ -257,22 +257,22 @@ Keep root argument ordinals, LLVM field indices and byte offsets separate. Dedup
 
 ## Related lessons
 
-The [October24 stack-writer correction](../../experiments/u-imports/stack-field-writers-20261024/analysis.md)
+The [October24 stack-writer correction](../experiments/u-imports/stack-field-writers-20261024/analysis.md)
 retains11,376 direct stack writes that the field census skipped. The NULL-field
 control formerly omitted its stack write while reporting a complete writer graph.
 Nine controls now retain those construction/publication obligations and withhold
 six unsupported source candidates. This changes no read permission or admission.
 
-The [source aggregate writer correction](../../experiments/u-imports/aggregate-field-writers-20261024/analysis.md)
+The [source aggregate writer correction](../experiments/u-imports/aggregate-field-writers-20261024/analysis.md)
 retained10,913 writes behind erased or loop-carried instance bindings, withdrawing
-94 bounded-value observations. The [layout attribution correction](../../experiments/u-imports/field-layout-candidates-20261024/analysis.md)
+94 bounded-value observations. The [layout attribution correction](../experiments/u-imports/field-layout-candidates-20261024/analysis.md)
 then found optimized VMA accesses using a timestamp struct's prefix layout. Such a
 GEP supplies a physical layout candidate, not a declaring field identity: retain
 its diagnostic span and unknown writer, but exclude it from field value summaries
 unless an independent object binding identifies the field. An optimized-away
 zero-offset GEP stays unknown; no permission or postcondition comes from this census.
 
-The [initializer-binding correction](../../experiments/u-imports/field-initializers-20261024/analysis.md)
+The [initializer-binding correction](../experiments/u-imports/field-initializers-20261024/analysis.md)
 withholds eight unsupported closed source censuses behind missing constant
 initializers or replaceable bindings. The canonical image adds31 obligations,
 reclassifying one existing unknown; no observed value or read permission changes.

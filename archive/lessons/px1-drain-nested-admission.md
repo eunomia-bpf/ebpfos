@@ -64,6 +64,6 @@ successful cleanup after an override does not prove unaided progress.
 
 ## Related lessons
 
-[Entry-gate prototype](../../experiments/proto/archive/runtime/quiescent-entry-gate/README.md),
+[Entry-gate prototype](../experiments/proto/archive/runtime/quiescent-entry-gate/README.md),
 [release-work descendants](px1-release-work-descendant.md) and
 [producer removal order](px1-effect-removal-order.md).

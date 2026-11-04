@@ -12,11 +12,11 @@ The removable observer samples16 prepared names;11 successfully attached linked
 functions record zero calls. The other15 linked functions are unobserved.
 Consequently this run adds26 linked names and no witnessed names;the witnessed
 union stays261. Per-call costs and per-function equivalence are unmeasured.
-[Functions](runtime-refusal-20261018-01-data/fixed/live/functions.csv),
-[commands](runtime-refusal-20261018-01-data/fixed/live/named-commands.csv),
-[workloads](runtime-refusal-20261018-01-data/fixed/live/named-workload.csv),
-[entry bytes](runtime-refusal-20261018-01-data/fixed/live/entry-bytes.csv),
-[headline](runtime-refusal-20261018-01-data/fixed/headline.csv).
+[Functions](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/live/functions.csv),
+[commands](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/live/named-commands.csv),
+[workloads](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/live/named-workload.csv),
+[entry bytes](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/live/entry-bytes.csv),
+[headline](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/headline.csv).
 
 The historical missing-native-registration runtime class supplies60 original
 source bodies. Initial retargeting against the larger current native catalog
@@ -28,14 +28,14 @@ initial overly broad diagnosis of one shared syscall-only filter:the per-CPU
 families already permit raw tracepoints,but reject replacement tracing loads;
 some core instructions are registered only for syscall programs. The exact
 first error remains in every raw diagnostic extract.
-[Initial preparation](runtime-refusal-20261018-01-data/preparation.csv),
-[resolved instruction names](runtime-refusal-20261018-01-data/instruction-refusal-names.csv),
-[initial outcomes](runtime-refusal-20261018-01-data/runtime-outcomes.csv).
+[Initial preparation](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/preparation.csv),
+[resolved instruction names](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/instruction-refusal-names.csv),
+[initial outcomes](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/runtime-outcomes.csv).
 
 The initial native/replacement pair activates zero entries. Its generated
 rollback requests return `no_transaction`;the shared protocol check correctly
 fails. Native fallback output earns no execution or throughput credit.
-[Failed-run commands](runtime-refusal-20261018-01-data/commands.csv).
+[Failed-run commands](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/commands.csv).
 
 Kernel `67bd856e7`,parent `d7e635e16`,extends the common syscall registration
 filter only for existing instruction descriptors and their actual proof-service
@@ -46,8 +46,8 @@ The ordinary verifier,proof expansion and cold native-entry closure checks still
 run. No new KOperation,verifier analysis,budget,interpreter,JIT,code cache or
 ordinary-call instruction is introduced. Fifteen host controls exercise the
 actual filter;configured wrmsr,rdmsr andpercpu_arithmetic compilation passes.
-[Controls](runtime-refusal-20261018-01-data/context-controls.csv),
-[builds](runtime-refusal-20261018-01-data/kernel-builds.csv).
+[Controls](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/context-controls.csv),
+[builds](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/kernel-builds.csv).
 
 The common `tools/rt.py image` command builds the updated substrate with31
 existing native declarations selected from this cut's imports,retaining their
@@ -57,8 +57,8 @@ from the initial full-catalog image in native catalog and task layout as well
 as instruction registration. These runs are not a matched compiler-admission
 delta. Every original body is retargeted,compiled and admitted again against the
 new image;no old image's receipt or local instruction ID authorizes linking.
-[Actual native registry](runtime-refusal-20261018-01-data/fixed/native-registry.csv),
-[identities](runtime-refusal-20261018-01-data/fixed/identities.csv).
+[Actual native registry](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/native-registry.csv),
+[identities](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/identities.csv).
 
 Offer all60 original names plus is_endbr from the scalar-span step. Of61 names,
 54 compile,52 pass complete source admission and45 prepare. All45 emitted
@@ -69,14 +69,14 @@ layout mismatches,two missing image storage/bindings,one pointer-store authority
 refusal,one per-CPU pointer-bounds refusal and one live cold-entry check(-91).
 The live entry check has no finer acknowledged diagnostic;its successful verifier
 log does not explain that later refusal. No safety check is removed to admit
-any of these names. [Every outcome](runtime-refusal-20261018-01-data/fixed/outcomes.csv),
-[classes](runtime-refusal-20261018-01-data/fixed/refusal-classes.csv).
+any of these names. [Every outcome](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/outcomes.csv),
+[classes](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/refusal-classes.csv).
 
 The18 remaining instruction errors resolve to11 per-CPU store/CMPXCHG callers,
 six core-instruction callers and one faulting-load caller(is_endbr). These are
 real residual program-context restrictions,not missing native functions or
 unverified successes. The largest next subset is the11 per-CPU callers.
-[Resolved residuals](runtime-refusal-20261018-01-data/fixed/instruction-refusal-names.csv).
+[Resolved residuals](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/instruction-refusal-names.csv).
 The91 historical pointer-result runtime refusals remain a separate unsupported
 replacement ABI;no pointer is hidden in a scalar return.
 
@@ -89,14 +89,14 @@ source compilation/admission,preparation and both guests. It excludes prior
 failure diagnosis and implementation work and is not a sustained lane rate.
 All candidate loads and cold checks remain;only the whole-workload differential
 is shared at each switch point. No serial per-function differential or new timing
-study is added. [Guest scope](runtime-refusal-20261018-01-data/fixed/throughput.csv),
-[integration scope](runtime-refusal-20261018-01-data/fixed/integration-throughput.csv).
+study is added. [Guest scope](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/throughput.csv),
+[integration scope](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/integration-throughput.csv).
 
 This is unchanged-layout global code binding and rollback. It establishes no
 state/effect rollback,new per-process compatibility,two different compatible
 algorithms or usefulness win. PoCs5/6 remain unaccepted with their timeboxes
 closed. Missing native entries and static linked-caller connections remain
-[separate](entry-contract-20261018-01-data/missing-entry-summary.csv) from own-entry
+[separate](../../archive/experiments/rt-live/entry-contract-20261018-01-data/missing-entry-summary.csv) from own-entry
 and witnessed counts.
 
 A final shared-reader refresh initially stopped on an incomplete lane's
@@ -108,14 +108,14 @@ checks that the name stays out of the ledger while complete cohorts refresh;
 the existing missing-source-analysis regression also passes. RT implemented
 this small shared reporting fix directly instead of waiting for another lane.
 The refreshed reader confirms3,446 linked/261 witnessed,scheduler299,VFS198 and
-BusyBox166. [Current union](runtime-refusal-20261018-01-data/fixed/current-union.csv),
-[pending claims](runtime-refusal-20261018-01-data/fixed/pending-lane-claims.csv),
-[reader controls](runtime-refusal-20261018-01-data/fixed/reader-controls.csv).
+BusyBox166. [Current union](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/current-union.csv),
+[pending claims](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/pending-lane-claims.csv),
+[reader controls](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/reader-controls.csv).
 The historical gap join now leaves670 entry checks(argument-zero217),337
 missing native entries,and240 runtime refusals. Later checked names supersede
 their original refusals;the original1,735-offer outcomes remain unchanged.
-[Historical class join](runtime-refusal-20261018-01-data/fixed/historical-gap-current-classes.csv),
-[remaining reasons](runtime-refusal-20261018-01-data/fixed/historical-gap-current-reasons.csv).
+[Historical class join](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/historical-gap-current-classes.csv),
+[remaining reasons](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/historical-gap-current-reasons.csv).
 
 After KVM evidence commit `b10df4e47` was pushed,retirement removed24,196 owned
 files and1,218,322,432 summed allocated path bytes(not net freed). Both current
@@ -134,8 +134,8 @@ rollback. The common union reader now reports3,447/261:concurrent U commit
 batch readback. RT's two repairs contribute28 links and one witnessed name;the
 concurrent addition is not credited to RT. These post-retirement checks are
 host readback,not new execution.
-[Retirement](runtime-refusal-20261018-01-data/fixed/retirement.csv),
-[retained inputs](runtime-refusal-20261018-01-data/fixed/retained-inputs.csv),
-[active references](runtime-refusal-20261018-01-data/fixed/active-inputs-retained.csv),
-[receipt check](runtime-refusal-20261018-01-data/fixed/post-retirement.csv),
-[union check](runtime-refusal-20261018-01-data/fixed/post-retirement-union.csv).
+[Retirement](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/retirement.csv),
+[retained inputs](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/retained-inputs.csv),
+[active references](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/active-inputs-retained.csv),
+[receipt check](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/post-retirement.csv),
+[union check](../../archive/experiments/rt-live/runtime-refusal-20261018-01-data/fixed/post-retirement-union.csv).

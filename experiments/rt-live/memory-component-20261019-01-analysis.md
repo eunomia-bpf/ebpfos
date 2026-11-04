@@ -9,8 +9,8 @@ component through the existing named interface. Both real call paths execute:
 per-process export set **1→2**,with four resident program graphs. **New
 whole-image linked names0**;both names already belong to the frozen3,681-name
 union. No per-call median/tail is measured.
-[Every function](memory-component-20261019-01-data/live/functions.csv),
-[component/headline](memory-component-20261019-01-data/headline.csv).
+[Every function](../../archive/experiments/rt-live/memory-component-20261019-01-data/live/functions.csv),
+[component/headline](../../archive/experiments/rt-live/memory-component-20261019-01-data/headline.csv).
 
 The shared `runtime.link.catalogs.component_names` helper derives the complete
 function list from the offered catalogues,including refused rows. Versions
@@ -22,7 +22,7 @@ export catalogues;the new planner includes both in each require_all request,
 and assigns distinct observer slots. The live loader remains the admission
 and context authority. No per-function loader branch or new component-call
 operation is introduced.
-[Before/after selections](memory-component-20261019-01-data/selection-completeness.csv).
+[Before/after selections](../../archive/experiments/rt-live/memory-component-20261019-01-data/selection-completeness.csv).
 
 All image construction,source compilation,verification,preparation and workload
 execution use `tools/rt.py image/source/run`. The plan generators supply command
@@ -37,12 +37,12 @@ and BTF function already exist in that image;this message is **not** proof of
 missing kernel BTF. The native callable declaration and compiled extern
 classification are missing. The helper's own compiled body separately refuses
 current_task storage binding and remains unaccepted.
-[All stages](memory-component-20261019-01-data/source-outcomes.csv).
+[All stages](../../archive/experiments/rt-live/memory-component-20261019-01-data/source-outcomes.csv).
 
 The existing native-interface builder registers the original __vm_munmap with
 its exact three-argument C prototype and sleepable/destructive flags. It retains
 the original body;no replacement implementation or KOperation is created.
-The [declaration input](memory-component/native-abi.def) also retains the
+The [declaration input](../../archive/experiments/rt-live/memory-component/native-abi.def) also retains the
 previous ksys_mmap_pgoff scalar-tail boundary. Re-verifying the old unclassified
 BPF objects still fails. Fresh original-source compilation against the checked
 boundary then admits/prepares both unmap wrappers:11/14 driver instructions.
@@ -63,7 +63,7 @@ remain. Fresh original/eager mmap source builds on the new image admit and
 prepare independently (25/30 driver instructions);the final trial uses all
 four newly checked graphs. No stale object is relabeled current or repaired
 by weakening a loader check.
-[Failed trial](memory-component-20261019-01-data/stale-image-refusal.csv).
+[Failed trial](../../archive/experiments/rt-live/memory-component-20261019-01-data/stale-image-refusal.csv).
 
 The final native/compiled pair passes **20 CLI batches,1,080 SQL queries,64
 mapping/error/retained-connection checks,36 unmap state checks and4 exact
@@ -71,8 +71,8 @@ stdout/database-hash comparisons**. Both groups share one actual immutable
 SQLite database inode;all five batch windows overlap. Each selected view
 contains both exports. Both versions execute in CLI descendants of each group.
 After children drain,the two producer rollbacks finish native/history0.
-[Attribution](memory-component-20261019-01-data/entry-attribution.csv),
-[shared receipts](memory-component-20261019-01-data/live/named-commands.csv).
+[Attribution](../../archive/experiments/rt-live/memory-component-20261019-01-data/entry-attribution.csv),
+[shared receipts](../../archive/experiments/rt-live/memory-component-20261019-01-data/live/named-commands.csv).
 
 The unmap controls use ordinary syscalls,not a test entry. Zero length and
 unaligned requests return EINVAL without destroying the existing alias.
@@ -80,7 +80,7 @@ Removing a middle page leaves a real VMA hole (mincore returns ENOMEM),while
 both neighboring file-backed pages retain the expected bytes. Final unmap
 cleans up the surviving islands. These three cases run under native,original
 and eager selections in both groups and match the separate native boot.
-[Actual state checks](memory-component-20261019-01-data/unmap-state.csv).
+[Actual state checks](../../archive/experiments/rt-live/memory-component-20261019-01-data/unmap-state.csv).
 
 Compatibility remains bounded:layouts and field representation are unchanged;
 Linux's original mapping/unmapping helpers retain locking,ownership and VMA
@@ -105,7 +105,7 @@ This is a fresh declared-boundary/image application,not an isolated compiler
 rule comparison. All raw native build commands and actual source receipts are
 retained. Twelve catalogue/complete-selection host controls pass;the preceding
 single-export owner-open run still reproduces all21 core CSVs exactly offline.
-[All boots](memory-component-20261019-01-data/boots.csv).
+[All boots](../../archive/experiments/rt-live/memory-component-20261019-01-data/boots.csv).
 
 This observed run supplies **no new price credit**. Its captured application
 intervals are functional diagnostics;`measured_CLI_batches` in the common reader
@@ -121,21 +121,21 @@ Extract the final workload,all source stages and retained failures with:
 ```sh
 python3 experiments/rt-live/memory-component/analyze.py \
   --raw results/rt-memory-component-20261019-01 \
-  --out experiments/rt-live/memory-component-20261019-01-data
+  --out archive/experiments/rt-live/memory-component-20261019-01-data
 ```
 
 Landed component/planner/native-boundary evidence: `6b322a923`. After that
 commit reached origin/main,retired14,014 own regular files and47 symlinks,
 900,610,738 logical bytes from this completed step's nested build and expanded
 raw outputs. Both remaining RT roots are below3GB;canonical/native base and
-borrowed compiler inputs are untouched. [Step retirement](memory-component-20261019-01-data/retirement.csv).
+borrowed compiler inputs are untouched. [Step retirement](../../archive/experiments/rt-live/memory-component-20261019-01-data/retirement.csv).
 
 Largest inactive older outputs retire separately after their analyses/extracts
 are confirmed pushed:the original SQLite-named and mutable-CLI outputs.zip
 files,total155,962,913 bytes. Their committed analyses,CSVs and input archives
 remain;their complete historical output replay is retired. Current component
 receipts and the preceding single-export control's active readback remain.
-[Older outputs](memory-component-20261019-01-data/older-output-retirement.csv).
+[Older outputs](../../archive/experiments/rt-live/memory-component-20261019-01-data/older-output-retirement.csv).
 Combined removal is14,016 regular files/47 symlinks and1,056,573,651 logical
 bytes,not a claim of net physical disk space freed.
 
@@ -157,4 +157,4 @@ After the later writable component evidence150431211 was pushed and this
 run's26 core CSVs reproduced exactly with the current reader,the inactive
 outputs.zip archive was retired. inputs.zip,committed analyses/extracts and
 archive/retirement manifests remain;full historical output replay is retired.
-[Retirement record](memory-helper-20261019-01-data/older-output-retirement.csv).
+[Retirement record](../../archive/experiments/rt-live/memory-helper-20261019-01-data/older-output-retirement.csv).

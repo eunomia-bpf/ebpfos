@@ -19,7 +19,7 @@ same-source mapping specializations, not two independent stateful algorithms.
 Raw evidence is `results/rt-named-refresh-20261018-01/`; `inputs.zip` retains
 exact program objects, authority tables, SDK, final source, before/final cold
 binaries, plans and commands. `outputs.zip` retains all fourteen KVM boot
-exports and host receipts. [Small extracts](named-refresh-data/arms.csv) are
+exports and host receipts. [Small extracts](../../archive/experiments/rt-live/named-refresh-data/arms.csv) are
 committed; raw is untracked. Native runs boot separately on the retained
 L1-capable Linux7.1.8#6 image, SHA256
 `3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b`.
@@ -40,9 +40,9 @@ native. Both groups use a real shared inode, descriptor aliases, the same
 `flock` synchronization, and separately owned byte regions. All eight workload
 outputs match their separately booted native counterparts:736 checks per arm.
 Both the unobserved `task` pair and final observed `final` pair pass.
-[Commands](named-refresh-data/commands.csv),
-[binding history](named-refresh-data/bindings.csv), and
-[final checks](named-refresh-data/final-checks.csv) preserve this distinction
+[Commands](../../archive/experiments/rt-live/named-refresh-data/commands.csv),
+[binding history](../../archive/experiments/rt-live/named-refresh-data/bindings.csv), and
+[final checks](../../archive/experiments/rt-live/named-refresh-data/final-checks.csv) preserve this distinction
 between active names and selected versions.
 
 A missing catalog returns errno-2. A real loaded object with the wrong named
@@ -64,7 +64,7 @@ The final removable observer records36 calls across four sampled exports,
 including selected cold-controller calls. Multiple loaded copies share an
 aggregate slot; per-copy and workload-only attribution is unavailable.
 Unsampled exports remain unobserved rather than being assigned zero calls.
-The [per-name cost table](named-refresh-data/per-call-cost.csv) leaves median
+The [per-name cost table](../../archive/experiments/rt-live/named-refresh-data/per-call-cost.csv) leaves median
 and tail costs unavailable. No new timing study ran.
 
 ## Counterexample and counter repair
@@ -83,7 +83,7 @@ has two attachments sharing one aggregate key, and that key is emitted twice
 both attachments while registering the output slot once. The final KVM pair
 has16 unique rows per group and no duplicate keys. This repairs reporting;
 it changes neither selection nor a component call path. Initial duplicate
-reports are retained in [counter readback](named-refresh-data/counter-readback.csv).
+reports are retained in [counter readback](../../archive/experiments/rt-live/named-refresh-data/counter-readback.csv).
 
 ## Remaining obligations
 
@@ -96,7 +96,7 @@ existing kernel leases retain published code. This step does not inject a
 lost switch reply or establish abrupt-death recovery. Global per-name
 journals remain independent visibility points, not an atomic module switch.
 
-The frozen [committed WK evidence union](named-refresh-data/headline.csv)
+The frozen [committed WK evidence union](../../archive/experiments/rt-live/named-refresh-data/headline.csv)
 remains3,283, RT gain0. It is not3,283 simultaneous activations. PoCs5/6 and
 the conflicting-policy usefulness experiment remain unaccepted. No whole-image
 batch ran. RT's old319KB implementation row is preserved verbatim in history,
@@ -107,6 +107,6 @@ build/expanded-raw files (68676467 logical bytes;79351808 summed allocated
 path bytes). Both archives retain their recorded CRC/SHA256. Task binding
 rollback, all eight phase differentials, unique counter rows and both global
 sequences pass direct archive readback. No RT build tree remains.
-[Removal](named-refresh-data/cleanup.csv),
-[readback](named-refresh-data/post-retirement-readback.csv), and
-[remaining builds](named-refresh-data/remaining-builds.csv).
+[Removal](../../archive/experiments/rt-live/named-refresh-data/cleanup.csv),
+[readback](../../archive/experiments/rt-live/named-refresh-data/post-retirement-readback.csv), and
+[remaining builds](../../archive/experiments/rt-live/named-refresh-data/remaining-builds.csv).

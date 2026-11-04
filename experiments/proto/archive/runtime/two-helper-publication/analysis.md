@@ -1,6 +1,6 @@
 # Separate helper bindings do not roll back together
 
-The earlier [active helper replacement](../active-helper-rebind/README.md)
+The earlier [active helper replacement](../../../../../archive/experiments/proto/archive/runtime/active-helper-rebind/README.md)
 measured one binding changing between two calls. This prototype instead tests
 a failed publication across two distinct global helpers, after all candidates
 have passed verification. It measures the surviving binding and state effects,

@@ -30,7 +30,7 @@ original template. Cycles, foreign tables, unknown leaves and arithmetic on
 offset values remain unresolved. No offset becomes pointer provenance, no
 index is clamped and no lifetime or writer permission is added. Dead old
 offset expressions are removed only when ordinary LLVM dead-code analysis
-permits it. [Core/fair paired checks](../../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
+permits it. [Core/fair paired checks](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
 retain complete admission and actual linking as separate results.
 
 Image relocation also retains the allocation of already-selected CPU bases
@@ -43,7 +43,7 @@ area at offset zero. Each subsequent field address binds by its original
 allocation name, relative displacement, C layout and contracts. The source
 selection, NULL check and memory operation remain unchanged; no index bound,
 lifetime, non-null fact or write permission follows from this allocation
-tracking. [Eight real scheduler graphs and separate-native KVM control](../../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
+tracking. [Eight real scheduler graphs and separate-native KVM control](../../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
 retain own-body admission and real-callee refusals separately.
 
 Loaded/formal GS operands may contain variable source pointer arithmetic.
@@ -72,7 +72,7 @@ must be its single pointer conversion. Numeric escapes, ordered comparisons,
 nonzero comparison constants and extra conversions retain the original
 expression. The existing typed selector replaces the GS read at that exact
 point; it never samples the CPU later. No new bounds, permission, lifetime or
-source branch follows from this change. The [paired scheduler replay](../../../experiments/sch-file-link/current-cpu-tests-20261016/analysis.md)
+source branch follows from this change. The [paired scheduler replay](../../experiments/sch-file-link/current-cpu-tests-20261016/analysis.md)
 records the actual remaining verifier stops and linked-in-place counts.
 
 [Original-area compiler/KVM control and CSVs](../../../experiments/u-imports/percpu-area-effects-20261011.md):
@@ -120,7 +120,7 @@ without another load. Pointer exchanges remain outside this scalar rule.
 Original `mod_node_page_state` now compiles but its nullable entry argument
 still rejects before CPU storage. No annotation or read promotion is added.
 
-[Finite compare operands](../../../experiments/u-imports/cpu-compare-choices-20261015/analysis.md)
+[Finite compare operands](../../experiments/u-imports/cpu-compare-choices-20261015/analysis.md)
 can dispatch a compiler-proved source index range to exact original-area
 offsets. The entire range must fit the source object; the sixteen-choice
 expansion limit changes no source loop bound. Each path executes the existing
@@ -128,7 +128,7 @@ descriptor once and retains its ordinary load/store/type checks. Both current
 CPU-cache bodies compile; neither gains admission. Their remaining byte-memory
 input and typed writer-interface failures require checked source contracts.
 
-[Publication input contracts](../../../experiments/u-imports/pointer-publication-20261015/analysis.md)
+[Publication input contracts](../../experiments/u-imports/pointer-publication-20261015/analysis.md)
 preserve an unchanged source pointer carried through the scalar assembly ABI
 as a checked trusted-or-NULL argument requirement. Only the desired stored
 value participates; comparing an expected word supplies no publication
@@ -177,7 +177,7 @@ and exact source write permission. No annotation, permission or trusted
 pointer fact is introduced. General Linux cleanup/error-path equivalence is
 not established by this check. The scoped scheduler comparison and its
 limits are recorded in
-[the SCH analysis](../../../experiments/sch-file-link/percpu-null-20261016/analysis.md).
+[the SCH analysis](../../experiments/sch-file-link/percpu-null-20261016/analysis.md).
 
 ## Checked fixed-array instruction displacements
 
@@ -207,4 +207,4 @@ writes, retaining the function's other source writes. The verifier checks each
 instruction against those rows and the actual CPU object; no authority is
 added after admission. The product replay, unchanged-byte missing-permission
 control and per-file counts are in
-[the SCH analysis](../../../experiments/sch-file-link/percpu-array-20261016/analysis.md).
+[the SCH analysis](../../experiments/sch-file-link/percpu-array-20261016/analysis.md).

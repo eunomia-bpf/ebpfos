@@ -9,12 +9,12 @@ cut and resumption destination in compiler terms.
 
 | Rank / function | Overlapping BusyBox paths | Comparisons | Processed instructions, one / sixteen calls | Compiler shape |
 |---|---:|---:|---:|---|
-| 1 `_find_next_zero_bit` | 847 | 2,456 | 292 / 355 | [Save advanced word index after an all-ones read](../bitmap-zero-verified-steps/README.md#exact-compiler-shape-for-u) |
+| 1 `_find_next_zero_bit` | 847 | 2,456 | 292 / 355 | [Save advanced word index after an all-ones read](../../../../../archive/experiments/proto/archive/loops/bitmap-zero-verified-steps/README.md#exact-compiler-shape-for-u) |
 | 2 `pcpu_chunk_refresh_hint` | 847 | 960 | 57,046 / 57,109 | [Three loops after real-helper inlining; retain scan position and written hints](../percpu-hint-verified-steps/README.md#exact-compiler-shape-for-u) |
 | 5 `_find_last_bit` | 846 | 1,392 | 841 / 910 | [Save decremented index and next-word mask; keep exhaustion exit](../bitmap-last-verified-steps/README.md#exact-compiler-shape-for-u) |
-| 6 `ktime_get_coarse_real_ts64_mg` | 846 | 588 | 436 / 501 | [Two retry headers; retain pre-loop floor and timestamp writes](../coarse-clock-verified-steps/README.md#exact-compiler-shape-for-u) |
-| 9 `strcmp` | 846 | 748 | 142 / 2,010 | [Save both incremented pointers after equal nonzero bytes](../strcmp-verified-steps/README.md#exact-compiler-shape-for-u) |
-| 14 `__lookup_mnt` | 845 | 760 | 268 / 400 | [Save the already-read next node and search keys](../mount-lookup-verified-steps/README.md#exact-compiler-shape-for-u) |
+| 6 `ktime_get_coarse_real_ts64_mg` | 846 | 588 | 436 / 501 | [Two retry headers; retain pre-loop floor and timestamp writes](../../../../../archive/experiments/proto/archive/loops/coarse-clock-verified-steps/README.md#exact-compiler-shape-for-u) |
+| 9 `strcmp` | 846 | 748 | 142 / 2,010 | [Save both incremented pointers after equal nonzero bytes](../../../../../archive/experiments/proto/archive/loops/strcmp-verified-steps/README.md#exact-compiler-shape-for-u) |
+| 14 `__lookup_mnt` | 845 | 760 | 268 / 400 | [Save the already-read next node and search keys](../../../../../archive/experiments/proto/archive/loops/mount-lookup-verified-steps/README.md#exact-compiler-shape-for-u) |
 
 These are **6,904 separate-native comparisons**, zero recorded errors, and
 twelve accepted forms under unchanged 1,000,000-instruction limits. Five

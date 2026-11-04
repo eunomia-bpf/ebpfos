@@ -59,7 +59,7 @@ def render(raw):
     raw=raw.resolve()
     published=read(raw/'stream-publication.json.gz')
     number=published['batch']
-    out=ROOT/'experiments/wk-whole-kernel/open-image'/raw.name
+    out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/raw.name
     rows=[];changed=[];paths=[];positions=0
     for index in range(number+1):
         arm=raw/'batches'/f'{index:04d}'

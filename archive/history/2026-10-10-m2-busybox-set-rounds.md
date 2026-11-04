@@ -141,7 +141,7 @@ After unpacking the review archive:
 ```sh
 python3 experiments/m2-busybox-set/review-assembly-calls.py \
   --raw results/m2-assembly-calls-review-20261007
-python3 -m unittest discover -s experiments/m2-busybox-set \
+python3 -m unittest discover -s archive/experiments/m2-busybox-set \
   -p test_assembly_call_review.py
 ```
 
@@ -8726,7 +8726,7 @@ Headline, closure-wide idiom coverage, candidate recommendation and partition co
 Reproduction:
 
 ```sh
-python3 -m unittest discover -s experiments/m2-busybox-set -p test_wait_liveness.py -v
+python3 -m unittest discover -s archive/experiments/m2-busybox-set -p test_wait_liveness.py -v
 python3 experiments/m2-busybox-set/wait_callers.py \
   --out results/m2-wait-callers-20261007
 ```
@@ -8817,7 +8817,7 @@ Thirteen host regression controls check edge-specific PHIs, loop-carried progres
 Canonical IR SHA-256: `d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df291d356fea`. Reproduction:
 
 ```sh
-python3 -m unittest discover -s experiments/m2-busybox-set -p test_wait_liveness.py -v
+python3 -m unittest discover -s archive/experiments/m2-busybox-set -p test_wait_liveness.py -v
 python3 experiments/m2-busybox-set/wait_liveness.py \
   --out results/m2-wait-liveness-20261007 \
   --milestone-archive results/m2-bitmap-write-round-20261007.tar.gz
@@ -8903,7 +8903,7 @@ Eight focused host controls check wrong heads/entries, cleanup order, branch exi
 Reproduction:
 
 ```sh
-python3 -m unittest discover -s experiments/m2-busybox-set -p test_wait_effects.py -v
+python3 -m unittest discover -s archive/experiments/m2-busybox-set -p test_wait_effects.py -v
 python3 experiments/m2-busybox-set/wait_effects.py \
   --out results/m2-wait-effects-20261007
 ```

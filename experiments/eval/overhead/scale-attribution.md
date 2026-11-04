@@ -31,34 +31,34 @@ the binding jump. Kernel object contents and helper work generally are not match
 | getgroups query, queries | 30→50 | 30→50 | 40→50 root instructions; 56-byte saved loop state and generated group/callback calls even for the zero-size query. The full generated graph is 296 instructions/1,050 bytes. Ordinary requests add 22.715/24.691 ns. |
 | tty_termios_encode_baud_rate, vma-serial | 155→617.5 | 187.5→657.5 | 93→58 root instructions hides a 697-instruction generated graph and 128-byte loop context. Its step has three switches/63 constant arms; static counts do not price individual branches. |
 
-The [signal/unmount study](scale-signal-layout/analysis.md) adds two small
+The [signal/unmount study](../../../archive/experiments/eval/overhead/scale-signal-layout/analysis.md) adds two small
 comparisons with complete generated graphs: signal layout 40→30/30→30 ns and
 54→143 instructions, unmount 100→120/70→70 ns and5→35 instructions. The unmount
 graph includes a checked read; signal arithmetic helpers serve branches outside
 the sampled nonpositive-code inputs. No native calls or loop state occur in
 either graph. Rounded equality does not erase the additional code.
 
-The [scalar-record comparison](scale-tnum/analysis.md) gives30→30ns in both
+The [scalar-record comparison](../../../archive/experiments/eval/overhead/scale-tnum/analysis.md) gives30→30ns in both
 repeats despite25→108 instructions. Its highest-set-bit computation expands
 3→70 instructions/12 conditional branches, with no memory checks, calls or loop
 state. This isolates a static code-generation cost without a per-instruction
 timing charge; the observed medians remain below useful timing resolution.
 
-The [file-reference study](scale-file-ref/analysis.md) retains the single
+The [file-reference study](../../../archive/experiments/eval/overhead/scale-file-ref/analysis.md) retains the single
 locked compare-and-exchange in both forms. Root growth13→22 instructions and
 full graph growth26→38 coexist with110→110/115→115ns medians. The compiled
 root compares the returned old value where native uses condition flags. The
 cold helper and its source guard are outside every retained input path; the
 actual helper has no NULL test. A backward return-join jump is not a loop.
 
-The [retained syscall study](scale-kept-entries/analysis.md) uses a separate
+The [retained syscall study](../../../archive/experiments/eval/overhead/scale-kept-entries/analysis.md) uses a separate
 native build with four compiler noinline attributes, not source annotations.
 Both forms retain these call boundaries. The original instruction payloads
 compare equally before native LTO; actual entry counters cover all fixtures.
 Its four roots each have one native operation boundary and zero loop state.
 
 Inserted source checks and generated machine checks are different counts. The
-[no-fault code](scale-nofault/analysis.md) has a guarded load despite zero IR
+[no-fault code](../../../archive/experiments/eval/overhead/scale-nofault/analysis.md) has a guarded load despite zero IR
 checked-read/NULL-guard sites. One native byte-load instruction corresponds to
 eleven JIT instructions including address setup and the failure path: ten of
 the net sixteen added static instructions occur around that load. This is a
@@ -72,12 +72,12 @@ with actual generated group calls. Their generated callees are additional code;
 a smaller root does not imply a smaller complete graph. Sparse samples and
 unmeasured trip counts limit timing attribution.
 
-Separate [scheduler call-tree measurements](scale-boundary/scale-boundary-summary.csv)
+Separate [scheduler call-tree measurements](../../../archive/experiments/eval/overhead/scale-boundary/scale-boundary-summary.csv)
 find native/compiled parent medians of 130 ns for common one-helper cases,
 with 40–50 ns inside that helper. Repeated helper calls can take tens or hundreds
 of microseconds. This shows why a coarse pointer class cannot establish a
 120–518× code-generation penalty. The
-[formatter/CPU-offline diagnostic](scale-arrivals-boundary/analysis.md) finds large
+[formatter/CPU-offline diagnostic](../../../archive/experiments/eval/overhead/scale-arrivals-boundary/analysis.md) finds large
 delays both inside and outside helpers. Those separate runs do not retroactively
 price each earlier sample; subtracting traced helper intervals does not isolate
 ordinary binding cost.
@@ -106,7 +106,7 @@ the preceding source tables remain in `results/u-overhead-source-closure-2026101
 the latest opaque-source/callee tables, coverage and collector are frozen in
 `results/u-overhead-kept-entries-20261019/comparison-inputs.zip`.
 
-The [shared-memory filesystem comparison](scale-shmem/analysis.md) adds one price
+The [shared-memory filesystem comparison](../../../archive/experiments/eval/overhead/scale-shmem/analysis.md) adds one price
 and two repeat/code rows. Its repeated mode0600 file classes measure310→320/320→320 ns;
 exclusive tmpfs classes measure300→320/310→435 ns. The larger class-weighted
 summary above gives sparse output-log calls the same weight as repeated creates.
@@ -115,7 +115,7 @@ in both forms;it does not price the three checks or a standalone boundary tax.
 All98 rows retain their own protocol. Latest readers/source tables are frozen in
 `results/u-overhead-kept-entries-20261019/comparison-inputs.zip`.
 
-The [broader-catalog run](scale-catalog/analysis.md) adds four measured functions
+The [broader-catalog run](../../../archive/experiments/eval/overhead/scale-catalog/analysis.md) adds four measured functions
 and six top-three repeat/code rows. All four prepared syscall wrappers remain
 unpriced:the image dispatcher inlines them andcalls their underlying helpers,
 so successful requests produce zero calls to the replaced wrapper symbols.

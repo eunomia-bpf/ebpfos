@@ -16,7 +16,7 @@ from open_image_watch import published_run
 def main():
     name=sys.argv[1]
     raw=ROOT/'results'/name
-    out=ROOT/'experiments/wk-whole-kernel/open-image'/name
+    out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/name
     while published_run(raw).resolve()==raw.resolve():
         assert '--watch' in sys.argv,'preserve the active RT-offer source'
         time.sleep(30)

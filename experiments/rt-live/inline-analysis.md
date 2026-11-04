@@ -7,11 +7,11 @@ Zero bounded BusyBox output/status differentials fail. These are isolated
 replacements, one active at a time. This does not replace the scheduler as a
 whole and does not meet the operator's direct-call or full-coverage targets.
 
-[Per-function records](inline-data/functions.csv), [counts](inline-data/counts.csv),
-[first stops](inline-data/first-stops.csv), [per-call comparisons](inline-data/costs.csv),
-[call distributions](inline-data/calls.csv), [ownership checks](inline-data/protocols.csv),
-[switch requests](inline-data/operations.csv), [guest identities](inline-data/guest-identity.csv)
-and [counterexamples](inline-data/counterexamples.csv) retain the actual scope.
+[Per-function records](../../archive/experiments/rt-live/inline-data/functions.csv), [counts](../../archive/experiments/rt-live/inline-data/counts.csv),
+[first stops](../../archive/experiments/rt-live/inline-data/first-stops.csv), [per-call comparisons](../../archive/experiments/rt-live/inline-data/costs.csv),
+[call distributions](../../archive/experiments/rt-live/inline-data/calls.csv), [ownership checks](../../archive/experiments/rt-live/inline-data/protocols.csv),
+[switch requests](../../archive/experiments/rt-live/inline-data/operations.csv), [guest identities](../../archive/experiments/rt-live/inline-data/guest-identity.csv)
+and [counterexamples](../../archive/experiments/rt-live/inline-data/counterexamples.csv) retain the actual scope.
 There are no function names or function-specific argument lists in the product
 adapter, publication manager or workload controller.
 

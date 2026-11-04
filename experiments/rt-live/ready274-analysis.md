@@ -3,8 +3,8 @@
 **274 functions linked in place together (+1):232 kernel/sched plus42 across
 11 other source modules.** Canonical BusyBox membership remains69/1,012.
 These are installed bindings, not execution counts.
-[Every binding/cost column](ready274-data/functions.csv),
-[modules](ready274-data/modules.csv), [intake](ready274-data/ready-intake.csv).
+[Every binding/cost column](../../archive/experiments/rt-live/ready274-data/functions.csv),
+[modules](../../archive/experiments/rt-live/ready274-data/modules.csv), [intake](../../archive/experiments/rt-live/ready274-data/ready-intake.csv).
 
 Take the sole newly ready name, set_cpus_allowed_common, from SCH's
 [non-null stored-value handoff](../sch-file-link/nonnull-fields-20261016/analysis.md).
@@ -13,13 +13,13 @@ whose existing image contract requires non-NULL. The producer's old compiler
 refusal and other refused candidates remain in its analysis; RT grants no
 pointer type, trust, lifetime, field permission or read promotion. No source
 operation is replaced with an always-trapping substitute. Every273-entry
-resident selection stays unchanged. [Residents](ready274-data/retained-residents.csv),
-[candidate](ready274-data/candidates.csv).
+resident selection stays unchanged. [Residents](../../archive/experiments/rt-live/ready274-data/retained-residents.csv),
+[candidate](../../archive/experiments/rt-live/ready274-data/candidates.csv).
 
 Rebase the arrival to the existing execution image with the frozen C++ image,
 field, ABI and emitted-entry tools. Its480-byte BPF text and authority table
 remain identical to the producer's input. Read-only section extraction uses a
-distinct output ELF. [Rebase](ready274-data/rebase-census.csv). Build the common
+distinct output ELF. [Rebase](../../archive/experiments/rt-live/ready274-data/rebase-census.csv). Build the common
 controller/manager directly from the merged274-name snapshot using the
 [ready-set capacity builder](single-journal-analysis.md). No source-function
 adapter, per-function configuration, kernel change or capacity/budget override
@@ -33,15 +33,15 @@ The273 resident names publish under one journal. All newly ready names (one)
 publish at the next switch point under one arrival journal, without awaiting
 the enclosing module. Both journals transition to the second loaded generation;
 failure restores them in reverse order. All273 duplicate observations retain
-the existing graphs. [Arms](ready274-data/arms.csv),
-[journals](ready274-data/journals.csv), [progress](ready274-data/progress.csv).
+the existing graphs. [Arms](../../archive/experiments/rt-live/ready274-data/arms.csv),
+[journals](../../archive/experiments/rt-live/ready274-data/journals.csv), [progress](../../archive/experiments/rt-live/ready274-data/progress.csv).
 
 All4,378 entry-byte checks pass: actual first/second direct-JMP targets,
 invalid-arrival preservation, reverse rollback and native-byte restoration.
-[Entry bytes](ready274-data/entry-bytes.csv). Native completes two BusyBox
+[Entry bytes](../../archive/experiments/rt-live/ready274-data/entry-bytes.csv). Native completes two BusyBox
 blocks; normal completes38, including two at274; forced failure completes36
 plus299 partial bytes. Every complete body equals separate native Linux; the
-partial tail is not credited. [Workload](ready274-data/workload.csv). Scheduler
+partial tail is not credited. [Workload](../../archive/experiments/rt-live/ready274-data/workload.csv). Scheduler
 state/layouts stay in place. Stock batch text patching and each following
 stop-machine publication point are unchanged; text writes do not all occur
 with CPUs stopped. Published old graphs remain retained for suspended frames.
@@ -56,12 +56,12 @@ the native path. The generic reader now includes direct native callees of the
 compared bodies, even when BPF inlines the corresponding work. This is a
 bounded one-hop census plus its existing tail-forwarder walk, not an unbounded
 native closure. Here the added helper has no further callees.
-[All extents](ready274-data/code-counts.csv), [every instruction](ready274-data/instructions.csv),
-[transfers](ready274-data/calls.csv).
+[All extents](../../archive/experiments/rt-live/ready274-data/code-counts.csv), [every instruction](../../archive/experiments/rt-live/ready274-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/ready274-data/calls.csv).
 
 All82 JIT instructions are individually categorized:
-[attribution](ready274-data/instruction-attribution.csv),
-[counts](ready274-data/attribution-counts.csv).
+[attribution](../../archive/experiments/rt-live/ready274-data/instruction-attribution.csv),
+[counts](../../archive/experiments/rt-live/ready274-data/attribution-counts.csv).
 
 | Static category | JIT instructions |
 |---|---:|
@@ -91,7 +91,7 @@ instruction or safety check and claims no performance improvement.
 
 Three decoded direct native caller edges are retained: set_cpus_allowed_fair,
 set_cpus_allowed_dl and init_idle. Scheduler-class table entry paths remain
-indirect; they are not invented direct edges. [Callers](ready274-data/native-callers.csv).
+indirect; they are not invented direct edges. [Callers](../../archive/experiments/rt-live/ready274-data/native-callers.csv).
 These static caller/body dumps and original-entry byte checks do not establish
 observed stacks or that this function executed during BusyBox. The frozen1,012
 name CSV reproduces all prior69 membership flags; the new affinity root is
@@ -124,7 +124,7 @@ in inputs.zip. Finished build scratch retires after publication.
 After feature84534f572 and its extracts were pushed, retired finished
 ready274 scratch (1,709 files/250,227,207 logical bytes) and preceding
 single-journal verifier/guest-transport bulk (1,094 files/6,440,691 logical
-bytes). The [inventory](ready274-data/retirement.csv) totals2,803 files/
+bytes). The [inventory](../../archive/experiments/rt-live/ready274-data/retirement.csv) totals2,803 files/
 256,667,898 logical bytes, not measured filesystem reclamation. The complete
 per-file plan preceded deletion. All274 selected triples, promoted ready274
 controller/manager, actual execution image, frozen source/code/control evidence
@@ -133,6 +133,6 @@ RT build roots remain. No execution, count or performance result changes.
 
 After [RT276](ready276-analysis.md) feature9293141f4 and extracts were pushed,
 retired this run's superseded verifier/guest-transport bulk only:1,100 files/
-6,617,849 logical bytes. [Successor inventory](ready276-data/retirement.csv).
+6,617,849 logical bytes. [Successor inventory](../../archive/experiments/rt-live/ready276-data/retirement.csv).
 Selected triples, code/JIT dumps, source/controls and compact readbacks remain;
 the successor retains the latest complete276-entry KVM output.

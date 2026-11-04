@@ -41,7 +41,7 @@ completion policy.
 
 ## After-allocation restart permuted spill offsets
 
-The October 16 [composed word-arithmetic prototype](../../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
+The October 16 [composed word-arithmetic prototype](../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
 also finds a successful, non-identical restart. Stopping after `virtregrewriter`
 and resuming changes nine cputime and four scalar-fixture spill offsets while
 vruntime remains exact. All other BPF bytes match under a bijective aligned

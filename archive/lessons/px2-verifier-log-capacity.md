@@ -1,6 +1,6 @@
 # Verbose verifier logs can fail a valid timing load
 
-The [October 28 budget-class logging repair/CSV](../../experiments/u-verifier/budget-log-retention-20261028/analysis.md) recovers the iov_iter_alignment body marker in both kernels with stock fixed-buffer logging; that earlier admissible body is not a budget gain. Keep a fixed verbose attempt before a quiet retry overwrites its final filename. Starting quiet mode at its maximum also must not restart with smaller buffers. Statistics-only logging resolves one saturated refusal without supplying a body marker; a second program still times out, and neither ENOSPC nor a missing triplet supplies a body verdict. The diagnostic source/loader snapshots and every incomplete guest remain retained.
+The [October 28 budget-class logging repair/CSV](../experiments/u-verifier/budget-log-retention-20261028/analysis.md) recovers the iov_iter_alignment body marker in both kernels with stock fixed-buffer logging; that earlier admissible body is not a budget gain. Keep a fixed verbose attempt before a quiet retry overwrites its final filename. Starting quiet mode at its maximum also must not restart with smaller buffers. Statistics-only logging resolves one saturated refusal without supplying a body marker; a second program still times out, and neither ENOSPC nor a missing triplet supplies a body verdict. The diagnostic source/loader snapshots and every incomplete guest remain retained.
 
 The recorded failure or scope limit shows why verbose verifier logs can fail a valid timing load.
 The V BTF-conversion epoch repeats this in `results/v-l5-conversion/guest02`:
@@ -11,28 +11,28 @@ logging keeps the actual verdict without changing bytecode or verifier budgets;
 compares every saved population byte. This fixture is not a whole-image
 per-function proof count, and the saturated attempt gets no execution credit.
 
-The [October 27 completed census audit/CSVs](../../experiments/wk-whole-kernel/audit-reader-publication-20261027/analysis.md) catches the corresponding reader error: the loader retained literal independent global-function successes across same-ELF diagnostic retries, while the independent audit inspected only the final log. Its original consistency assertion failed after all source work completed. Reading those retained stock messages repairs the audit over all 11,775 actual KVM load records; assumed-valid text still supplies no proof. The selected reader exactly matches the archived successful audit, and the 3,707-name and current 1,997-name lists retain all recorded results. Three host reader tests and the existing verdict control pass. No compiler, guest, verifier budget, body-proof count or binding changes.
+The [October 27 completed census audit/CSVs](../experiments/wk-whole-kernel/audit-reader-publication-20261027/analysis.md) catches the corresponding reader error: the loader retained literal independent global-function successes across same-ELF diagnostic retries, while the independent audit inspected only the final log. Its original consistency assertion failed after all source work completed. Reading those retained stock messages repairs the audit over all 11,775 actual KVM load records; assumed-valid text still supplies no proof. The selected reader exactly matches the archived successful audit, and the 3,707-name and current 1,997-name lists retain all recorded results. Three host reader tests and the existing verdict control pass. No compiler, guest, verifier budget, body-proof count or binding changes.
 
-The [October 23 counter replay/CSV](../../experiments/p-asm-files/multidigit-source-counters-20261023/analysis.md) repeats a successful HID load whose level-one fallback loses the named root check. Reconstructing only leaf-loop counters restores its independent level-two body verdict. A successful load with compact diagnostics still supplies no missing per-body proof.
+The [October 23 counter replay/CSV](../experiments/p-asm-files/multidigit-source-counters-20261023/analysis.md) repeats a successful HID load whose level-one fallback loses the named root check. Reconstructing only leaf-loop counters restores its independent level-two body verdict. A successful load with compact diagnostics still supplies no missing per-body proof.
 
-The [October 22 scalar-entry proof/CSV](../../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) retains seven failed 16-MiB verbose fixture loads with ENOSPC, alongside five real pre-change refusals. Level-one execution diagnostics load the identical after-change objects and permit 81,920 comparisons against separate native Linux. Failed attempts receive no execution credit. Whole-image measurement retains detailed named-function logs; execution summaries do not supply missing global-body proofs. No verifier budget or program changes for the logging retry.
+The [October 22 scalar-entry proof/CSV](../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) retains seven failed 16-MiB verbose fixture loads with ENOSPC, alongside five real pre-change refusals. Level-one execution diagnostics load the identical after-change objects and permit 81,920 comparisons against separate native Linux. Failed attempts receive no execution credit. Whole-image measurement retains detailed named-function logs; execution summaries do not supply missing global-body proofs. No verifier budget or program changes for the logging retry.
 
 ## What happened
 
-The [October 20 OpenSSL application/CSV](../../experiments/eval/openssl-sha-20261020/analysis.md)
+The [October 20 OpenSSL application/CSV](../experiments/eval/openssl-sha-20261020/analysis.md)
 repeats this at 16 MiB: verbose logging returns ENOSPC after reporting the
 SHA body safe at 101,298 processed instructions. Statistics logging admits
 the byte-identical baseline and proposal objects; four KVM boots then run
 the application. The logging repair changes no instructions or verifier budget.
 
-The [October 20 scalar-helper replay/CSV](../../experiments/p-asm-files/scalar-log-20261020/analysis.md)
+The [October 20 scalar-helper replay/CSV](../experiments/p-asm-files/scalar-log-20261020/analysis.md)
 loads the identical 180-instruction object at 198,437 processed instructions
 in both attempts. Falling back after 64 MiB to level one loses its root's
 named success; 128 MiB retains all 131,268,662 level-two log bytes and that
 independent global-body verdict. The measurement loader permits up to 256 MiB
 of verbose diagnostics; no program or verifier work limit changes.
 
-The [perf page-cursor prototype/CSVs](../../experiments/proto/archive/loops/perf-skip-verified-steps/analysis.md)
+The [perf page-cursor prototype/CSVs](../experiments/proto/archive/loops/perf-skip-verified-steps/analysis.md)
 repeats negative-log saturation: `results/proto-perf-skip-20261014-01/`
 returns ENOSPC with 67,108,863 bytes even though its tail reports
 1,000,001 processed instructions. Both accepted forms independently admit
@@ -43,7 +43,7 @@ and guest case streams match; rebuild debug paths differ, so entire-object
 identity is not claimed. The corrected controller begins negative controls
 with compact logging. No bytecode instruction or verifier budget changes.
 
-The [protection-batch scan prototype/CSVs](../../experiments/proto/archive/loops/mprotect-pte-verified-steps/analysis.md)
+The [protection-batch scan prototype/CSVs](../experiments/proto/archive/loops/mprotect-pte-verified-steps/analysis.md)
 repeats the negative-log saturation: its first uncut load returns ENOSPC
 with 67,108,863 bytes, while the tail records the 8,193-jump stop. The
 `results/proto-mprotect-pte-verified-steps-20261013-02/` KVM guest reloads
@@ -54,7 +54,7 @@ states, matching the saturated attempt. It executes no source entry;
 in `-01/`. Future negative controls use compact logging. No program or
 verifier budget changes to repair the diagnostic.
 
-The [skipped allocator interval prototype/CSVs](../../experiments/proto/archive/loops/percpu-zero-area-verified-steps/analysis.md)
+The [skipped allocator interval prototype/CSVs](../experiments/proto/archive/loops/percpu-zero-area-verified-steps/analysis.md)
 repeats this with a 16-MiB level-six buffer: the exact admitted step returns
 ENOSPC with 16,777,215 logged bytes in
 `results/proto-percpu-zero-area-20261012-03/`. Its success messages and final
@@ -64,7 +64,7 @@ execution objects on the same image with 64-MiB diagnostic storage. Complete
 their 99,692/99,755 work counts. This load-only retry changes no bytecode or
 verifier budget; 6,070 separate native/JIT comparisons remain in `-04/`.
 
-The [allocator region source-bound prototype/CSVs](../../experiments/proto/archive/loops/percpu-region-source-bound/analysis.md)
+The [allocator region source-bound prototype/CSVs](../experiments/proto/archive/loops/percpu-region-source-bound/analysis.md)
 retains the same named-log limitation in
 `results/proto-percpu-region-source-bound-20261012-03/`: level five (basic
 logging plus statistics) admits all four objects, but retains only the last
@@ -75,7 +75,7 @@ the largest log is 26,646,447 bytes. Neither retry executes a source entry.
 The 1,488 separate native/JIT comparisons remain in `-02/`. Statistics-only
 negative logs there retain complete jump-budget failures; no limit is changed.
 
-The [October 12 PTE source-bound prototype/CSVs](../../experiments/proto/archive/loops/folio-pte-source-bound/analysis.md)
+The [October 12 PTE source-bound prototype/CSVs](../experiments/proto/archive/loops/folio-pte-source-bound/analysis.md)
 retains two 64-MiB level-two ENOSPC logs in
 `results/proto-folio-pte-source-bound-20261012-02/`, each exactly 67,108,863
 bytes. Their tails show different budget stops but do not make the saturated
@@ -87,7 +87,7 @@ in the retry. The already complete step/group successes and 11,232 separate
 native/JIT comparisons remain in `-02/`. No verifier budget, image or program
 is changed to address log capacity.
 
-The [RT entry-count prototype/CSVs](../../experiments/proto/archive/runtime/entry-drain-scaling/README.md)
+The [RT entry-count prototype/CSVs](../experiments/proto/archive/runtime/entry-drain-scaling/README.md)
 repeats both logging traps. Attempts `-04/` and `-05/` execute successfully
 at level one, but preserve only the last named global success; extraction
 does not infer the other seven. Attempt `-06/` retains all eight successes
@@ -256,7 +256,7 @@ The 2026-10-10 [guarded subtraction summary](guarded-subtraction-loops.md) keeps
 
 [global verification attribution](global-verification-attribution.md), [guest output attribution](interleaved-serial-records.md).
 
-The [retained-success follow-up](../../experiments/p-asm-files/retained-body-verdicts-20261023/analysis.md) recovers independent global successes present in earlier same-ELF rolling logs but discarded by the final quiet retry. Keep those explicit markers in loader metadata, clear stale metadata before a new measurement, and preserve the final load failure separately. Label each load attempt with its own errno, logging mode and true/captured size. Preserve the first syscall failure before reporting or retrying, and avoid printing the same saturated buffer twice over serial. An unchanged-million-instruction limit does not mean every complexity budget was reached: this retained request hit the jump-sequence limit at 100,617 processed instructions. These are diagnostic observations from the [retained console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt), not a new load.
+The [retained-success follow-up](../experiments/p-asm-files/retained-body-verdicts-20261023/analysis.md) recovers independent global successes present in earlier same-ELF rolling logs but discarded by the final quiet retry. Keep those explicit markers in loader metadata, clear stale metadata before a new measurement, and preserve the final load failure separately. Label each load attempt with its own errno, logging mode and true/captured size. Preserve the first syscall failure before reporting or retrying, and avoid printing the same saturated buffer twice over serial. An unchanged-million-instruction limit does not mean every complexity budget was reached: this retained request hit the jump-sequence limit at 100,617 processed instructions. These are diagnostic observations from the [retained console](https://github.com/eunomia-bpf/ebpfos/blob/4408fdf4bfd18f2c75cfa094abc7769adbcf209f/results/jit-call-result-traversal-65ff-diagnostic-kvm-20260921/stdout.txt), not a new load.
 
 ## Even a 256-MiB trace hid the terminal arithmetic-loop refusal
 
@@ -355,7 +355,7 @@ load also reports errno0 rather than an unrelated stale libbpf errno.
 
 ## Retained accounting operations exceed the small trace buffer, October 12
 
-The [October 14 trace-type parser](../../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
+The [October 14 trace-type parser](../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
 
 [RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)
 retain `rt-busybox-arrivals-20261012-01`: native completes 336 source calls,
@@ -384,7 +384,7 @@ not an instruction-budget rejection, and reducing verbosity does not change
 the program or relax verification.
 
 
-The October15 [complete-object scheduler timing](../../experiments/proto/archive/performance/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.
+The October15 [complete-object scheduler timing](../experiments/proto/archive/performance/sched-linked-body-cost/analysis.md) loads the same135-original object successfully at15,517 processed, but level1 success logs retain only the final function's safe message. That log does not enumerate135 named checks. Final runs use normal level2 logging in16MiB, retaining every named independent check without changing any program, check or work budget. Earlier level1 controls remain raw and receive no named-check extract.
 
 The October16 [observer-free scheduler switch/CSVs](../history/wk-runs/wk-runtime-progress-20261015/observer-free-code-readback.md) again returns ENOSPC when both verbose16-MiB component logs fill. Statistics-only level4 admits the same changed historical137-original library in the replacement context and permits the135-entry BusyBox switch without increasing a buffer or verifier budget. Preserve the saturated attempt as a diagnostic capacity failure; the whole-object statistics-only success does not supply WK's required named subprogram attribution. The committed primary extracts remain after PX2's pushed raw retirement.
 
@@ -404,6 +404,6 @@ scalar dereference is not claimed reached. Real-entry KVM reaches339/restores339
 with7104 matching byte observations;no new timing samples or per-function proof.
 
 
-The October18 [ordinary kernel-call measurement](../../experiments/eval/kernel-call-costs/analysis.md) repeats ENOSPC at levels2/1, including a109-byte rewound final log, with the identical driver BPF object. Statistics-only level4 admits andexecutes8192PID-getter calls at163,988processed instructions under the unchanged1,000,000limit. Raw `results/wk-kernel-call-costs-20261018T092424Z/kvm/` keeps all five pilots; four later matched guests areseparate from these diagnostics. No budget orprogram semantics changes.
+The October18 [ordinary kernel-call measurement](../experiments/eval/kernel-call-costs/analysis.md) repeats ENOSPC at levels2/1, including a109-byte rewound final log, with the identical driver BPF object. Statistics-only level4 admits andexecutes8192PID-getter calls at163,988processed instructions under the unchanged1,000,000limit. Raw `results/wk-kernel-call-costs-20261018T092424Z/kvm/` keeps all five pilots; four later matched guests areseparate from these diagnostics. No budget orprogram semantics changes.
 
-The October20 [contract-preserving compiler replay/CSV](../../experiments/p-asm-files/pointer-contracts-20261020/analysis.md) repeats the distinction between diagnostic attempts and measured verdicts. Six loads in a16-member batch leave empty final JSON files while retaining ENOSPC attempts and final E2BIG libbpf text. Those files supply no parseable final verdict; all six complete on individual KVM retries. Preserve the original archive and count only the completed measurements. Level2 remains necessary for independent global-check attribution; a smaller log or a successful byte-for-byte console transfer cannot supply missing named proofs. Raw: `results/p-pointer-contracts-20261020/after-final/kvm/`.
+The October20 [contract-preserving compiler replay/CSV](../experiments/p-asm-files/pointer-contracts-20261020/analysis.md) repeats the distinction between diagnostic attempts and measured verdicts. Six loads in a16-member batch leave empty final JSON files while retaining ENOSPC attempts and final E2BIG libbpf text. Those files supply no parseable final verdict; all six complete on individual KVM retries. Preserve the original archive and count only the completed measurements. Level2 remains necessary for independent global-check attribution; a smaller log or a successful byte-for-byte console transfer cannot supply missing named proofs. Raw: `results/p-pointer-contracts-20261020/after-final/kvm/`.

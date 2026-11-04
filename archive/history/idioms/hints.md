@@ -43,7 +43,7 @@ literal stored result. Other atomic updates need a separate old-value
 invariant and remain unresolved. This preserves bytewise summaries: an atomic
 minimum with256 can store127, so its mask/limit cannot be treated as an exact
 constant with a zero low byte. No atomic ordering, volatility, CPU selection,
-instruction or existing field authority is changed. The [new-value batch](../../../experiments/u-imports/stored-value-bounds-20261017/analysis.md)
+instruction or existing field authority is changed. The [new-value batch](../../experiments/u-imports/stored-value-bounds-20261017/analysis.md)
 resolves125 writer observations and26 field-value obligations, with every
 alias, initialization and phase obligation still open and no stronger reads.
 
@@ -61,7 +61,7 @@ even if another writer stores a small constant. Initializers participate in
 the maximum. These are writer evidence, not additional accepted field hints.
 Direct stack writes also remain construction-phase obligations in this ledger;
 stock stack verification alone does not separate their source fields from
-published instances. [Stack-writer correction/CSV](../../../experiments/u-imports/stack-field-writers-20261024/analysis.md).
+published instances. [Stack-writer correction/CSV](../../experiments/u-imports/stack-field-writers-20261024/analysis.md).
 
 Opaque call and assembly effects remain writer obligations even when an LLVM
 declaration or call carries `memory(none)` or `memory(read)`. An exactly bound,
@@ -71,11 +71,11 @@ cannot override its definition. Assembly additionally needs a complete decoded
 instruction proof; its attributes supply none. Lifetime transitions still leave
 phase obligations. The field census and pointer-cell inference share this rule;
 neither an alias guess nor an optimization attribute closes a writer graph.
-The [opaque-writer correction](../../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
+The [opaque-writer correction](../../experiments/u-imports/opaque-writer-closure-20261017/analysis.md)
 retains5,348 previously omitted obligations across3,571 original functions,
 including354 obligations in192 scheduler functions. No stronger read follows.
 
-A [complete-stream value-effect proof](../../../experiments/u-imports/assembly-value-effects-20261017/analysis.md)
+A [complete-stream value-effect proof](../../experiments/u-imports/assembly-value-effects-20261017/analysis.md)
 now distinguishes assembly that cannot assign source bytes. Empty barriers emit
 no instruction; ordinary register operations and read-only loads qualify only
 after binding the actual constraints, encoding and decoding every instruction.
@@ -84,7 +84,7 @@ update of native stack scratch: ADD/SUB/OR/XOR zero or AND all ones, with
 fixed RSP-relative bytes inside the native red zone. Unlocked updates can lose
 concurrent changes; arbitrary addresses can have MMIO write effects, so neither
 qualifies. Semantic prefixes and operand widths remain checked. This
-[follow-up](../../../experiments/u-imports/atomic-stack-values-20261018/analysis.md)
+[follow-up](../../experiments/u-imports/atomic-stack-values-20261018/analysis.md)
 removes361 obligations in216 bodies without strengthening any read. Calls,
 branches, traps, other implicit stack writes, stack-pointer changes and unmodeled
 effects remain unresolved. Literal bytes, relocations,
@@ -103,7 +103,7 @@ cell, intervening calls are rechecked from source; an attributed hidden writer
 invalidates that value. LLVM's fixed intrinsic semantics and complete assembly
 value-effect proofs remain usable. These summaries describe only the value on
 normal source returns, not an initialized/published phase or permission to read.
-The [constructor correction](../../../experiments/u-imports/construction-source-effects-20261017/analysis.md)
+The [constructor correction](../../experiments/u-imports/construction-source-effects-20261017/analysis.md)
 withdraws63 unsupported real summaries and recovers3, retaining all actual writer
 observations and write authority. No read is promoted.
 
@@ -113,11 +113,11 @@ disjunctions that are false and BPF identity intrinsics retain their actual
 conditions. PHI inputs use their own predecessor edges. At stores, unsigned
 minimum intrinsics and a select's own condition also bound the selected value;
 each select arm uses its own outcome. This additional stored-value evidence
-does not strengthen argument contracts. [Whole-image comparison/CSV](../../../experiments/u-imports/field-store-clamps-20261024/analysis.md).
+does not strengthen argument contracts. [Whole-image comparison/CSV](../../experiments/u-imports/field-store-clamps-20261024/analysis.md).
 Stored arithmetic also propagates operand bounds through non-wrapping unsigned
 addition, multiplication and constant shifts/division, AND, zero extension and
 truncation. Calculations use the actual integer width and ignore `nuw`/`nsw`;
-continuing warnings supply no bound. [Writer comparison/CSV](../../../experiments/u-imports/field-write-arithmetic-20261024/analysis.md).
+continuing warnings supply no bound. [Writer comparison/CSV](../../experiments/u-imports/field-write-arithmetic-20261024/analysis.md).
 A warning that
 continues, a comparison of another value, range metadata or an optimizer
 assumption supplies no such evidence. The analysis keeps modular arithmetic
@@ -181,7 +181,7 @@ retains all writer checks and enables no stronger reads. It adds no annotations
 or runtime instructions. Future consumers must discharge the recorded writer
 and phase obligations before using these records on a hot read path.
 
-The [qualified/union write-declaration regression batch](../../../experiments/u-imports/field-family-authority-20261017/analysis.md)
+The [qualified/union write-declaration regression batch](../../experiments/u-imports/field-family-authority-20261017/analysis.md)
 recovers actual store coordinates without deriving a read fact. Ordinary C
 qualifiers may be stripped only for layout evidence of an existing store;
 annotated/address-space pointers and return/capability contracts stay strict.
@@ -205,7 +205,7 @@ record arguments and incompatible descriptions remain unsupported.
 This checks producers used by the field-writer analysis. A bounded argument
 still cannot establish a field bound when another writer stores a larger
 value, or initialization, unknown effects or lifetime phases remain open.
-The [producer-contract batch](../../../experiments/u-imports/inferred-bound-contracts-20261017/analysis.md)
+The [producer-contract batch](../../experiments/u-imports/inferred-bound-contracts-20261017/analysis.md)
 therefore enables no field-read promotion. Its load-only reachability callers
 retain their existing explicit precondition guards; they are never activation
 adapters or executed source paths.
@@ -213,7 +213,7 @@ adapters or executed source paths.
 Stored callback descriptions may retain a nominal forward enum when no enum
 value is embedded in that pointer slot. The real kernel allocation still
 requires its complete enclosing record and persistent VAR; direct enum data
-and actual call ABIs remain complete checks. This [storage batch](../../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+and actual call ABIs remain complete checks. This [storage batch](../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
 removes181 layout stops and links32 new names through the common framework.
 It derives no field invariant: every writer, initializer and phase must still
 satisfy the property before a read can assume it.
@@ -224,12 +224,12 @@ jump or unknown stack/control effect cannot be repaired by a later LLVM store.
 The common proof conservatively rejects unbounded assembly writes too: they
 may alter a return slot without changing RSP. Numeric producer summaries use
 the same assembly requirement, retaining proved barriers/register instructions.
-The [control-flow batch](../../../experiments/u-imports/field-return-control-20261017/analysis.md)
+The [control-flow batch](../../experiments/u-imports/field-return-control-20261017/analysis.md)
 withdraws52 unsupported field values and3 mapped values, recovers173 numeric
 results/2 formals, and promotes no reads. Every writer and phase obligation
 remains; an enumerated normal return is not object initialization or stability.
 
-The [symbolic-data effect proof](../../../experiments/u-imports/symbolic-field-effects-20261017/analysis.md)
+The [symbolic-data effect proof](../../experiments/u-imports/symbolic-field-effects-20261017/analysis.md)
 checks the trailing 32/64-bit operand's MC fixup layout and exact decoded opcode
 before accepting a symbolic read/address instruction for source effects.
 Concrete binding still rejects unresolved symbols; literal/layout/control/store
@@ -238,7 +238,7 @@ sequential values without changing any writer, authority, field qualifier or
 read fact. Current-task/list initialization, every writer, alias/lifetime and
 publication/replacement remain separate obligations; inferred hints still0.
 
-The [pointer-word writer batch](../../../experiments/u-imports/pointer-word-evidence-20261017/analysis.md)
+The [pointer-word writer batch](../../experiments/u-imports/pointer-word-evidence-20261017/analysis.md)
 traces unchanged native-width integer representations back to their pointer
 operands, including grounded select/PHI joins. Every alternative must remain
 exact; arithmetic, truncation, reloads, freeze and other address spaces refuse.
@@ -248,7 +248,7 @@ value has the missing source NULL proof. Every destination and scalar permission
 is unchanged; initialization, all writers, CPU selection and publication still
 need checks. Hints remain inference0/Linux213/proposal1; read promotions0.
 
-The [CPU writer-root batch](../../../experiments/u-imports/cpu-writer-roots-20261017/analysis.md)
+The [CPU writer-root batch](../../experiments/u-imports/cpu-writer-roots-20261017/analysis.md)
 uses existing immediate per-CPU pointer annotations to retain the template role
 of loaded fields and formals when analyzing GS stores. Ordinary record types
 and qualifiers on deeper pointers supply no such role. A declaration-only

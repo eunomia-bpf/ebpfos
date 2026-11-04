@@ -28,7 +28,7 @@ Test pointer-to-integer round trips, arithmetic cancellation, narrowing/widening
 
 [Derived callable storage](callable-storage-derived-pointers.md), [integer-field observations without pointer authority](integer-field-address-bits-versus-pointer-authority.md), [array-member bounds](array-member-bounds-versus-allocation.md), [pointer round-trip origin](pointer-roundtrip-origin.md), [declaration dominance control](dominance-self-use-control.md).
 
-The [integer union initializer repair](../../experiments/v-linking/l9/integer-initializers/analysis.md)
+The [integer union initializer repair](../experiments/v-linking/l9/integer-initializers/analysis.md)
 finds a narrower identity loss in holder discovery. Clang represents a callback
 initialized through a union's integer member as a pointer-to-integer constant;
 the previous initializer walk lost its operations holder. The same reader now

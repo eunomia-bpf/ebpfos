@@ -13,6 +13,6 @@ are checked normally; the representative then loads at 4142 instructions
 and matches 2048 complete records on separate native Linux. This supplies
 neither a verifier-budget change nor a pointer or memory contract.
 
-[Rule, failed attempts and paired group evidence](../../experiments/u-imports/affine-read-states-20261014/analysis.md)
+[Rule, failed attempts and paired group evidence](../experiments/u-imports/affine-read-states-20261014/analysis.md)
 show that xattr still hits the 8193-jump limit after the repair. Never promote
 a smaller scalar control's admission to an admission of the source group.

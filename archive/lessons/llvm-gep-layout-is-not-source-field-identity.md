@@ -4,11 +4,11 @@ A compiler can preserve a kernel store's byte address while losing the source
 record that owns that field. Treating the remaining LLVM record name and
 equal layout as BTF field identity can therefore grant the wrong function's
 write authority. The actual hlist counterexample and the excluded candidate
-population are retained in the [producer analysis](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
+population are retained in the [producer analysis](../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
 
 ## What happened
 
-The [October 13 ID lookup prototype](../../experiments/proto/archive/loops/serio-match-verified-steps/analysis.md)
+The [October 13 ID lookup prototype](../experiments/proto/archive/loops/serio-match-verified-steps/analysis.md)
 finds a preparation recurrence: canonical `serio_match_port` uses a four-byte
 `struct.anon.50` layout where source names `serio_device_id`. A literal LLVM
 name query aborts before BPF emission; following the original GEPs supplies
@@ -21,22 +21,22 @@ with the prototype's attempt extract.
 On 2026-10-10,
 [407b44cd](https://github.com/eunomia-bpf/ebpfos/commit/407b44cd525d5910a39fe844f5041a4da6fc2b1d)
 published the census, both native guests, original candidate counts and the
-source-field counterexample. The [attempt CSV](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/attempts.csv)
+source-field counterexample. The [attempt CSV](../experiments/proto/archive/typed-memory/list-tree-writer-phases/attempts.csv)
 keeps the two 36-case guests separate; their node-state checks do not validate
 the discarded field attribution.
 
-The [list/tree writer prototype](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
+The [list/tree writer prototype](../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
 tried a diagnostic fallback from LLVM's GEP record name and byte layout to BTF.
 Canonical `__vector_schedule_cleanup` instruction 43 spells its destination
 `struct.list_head`, element one. Source scope `hlist_add_head`, Linux list.h
 line 1075, instead writes `hlist_node.pprev`. The lazy inspection also reports
 that LLVM's `struct.hlist_node` is absent and `struct.list_head` is `{ptr, ptr}`.
-[One-row counterexample](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/layout-counterexample.csv),
+[One-row counterexample](../experiments/proto/archive/typed-memory/list-tree-writer-phases/layout-counterexample.csv),
 raw `results/proto-list-tree-writer-phases-20261010/layout-counterexample.gz`.
 
 ## Root cause
 
-The [October 15 enclosing-lock comparison/CSVs](../../experiments/u-imports/native-forwarding-20261015/analysis.md)
+The [October 15 enclosing-lock comparison/CSVs](../experiments/u-imports/native-forwarding-20261015/analysis.md)
 finds two conservative stops when deriving an incoming allocation
 requirement: the native lock sits in anonymous union storage, and BTF has
 two typedef pointer spellings of the same exact enclosing record. Following
@@ -87,7 +87,7 @@ admission delta was measured by the census. Source-exact field authority fits
 [Design Verification](../../docs/design.md#verification); its published field facts
 exclude these candidates. These are inferred engineering trade-offs, rather
 than additional measured compiler alternatives.
-[Final coverage and exclusions](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
+[Final coverage and exclusions](../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md).
 
 ## Decision and rule location
 
@@ -95,7 +95,7 @@ The prototype retains 2,294 layout-only candidates separately and excludes
 them from its BTF-identified field facts. It introduces no product rule,
 annotation or read promotion. [Design](../../docs/design.md#verification) and
 [memory model](../history/idioms/memory-model.md) own exact source write authority.
-The [analysis and CSVs](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md)
+The [analysis and CSVs](../experiments/proto/archive/typed-memory/list-tree-writer-phases/analysis.md)
 also retain unresolved writers and legitimate NULL/poison states. Its 36-case
 native KVM control is separate evidence about node states, not this fallback's
 safety or a whole-image proof. Two native guests retain the same 36 cases:
@@ -189,4 +189,4 @@ and operands/attributes unchanged; five new and 86 existing host controls pass.
 Raw: `results/sc-key-span-domains-20261014/`. No KVM or admission follows.
 
 
-The same [promoted-field composition/CSVs](../../experiments/p-asm-files/promoted-fields-20261017/analysis.md) finds reassociated rq GEPs addressing cfs_rq fields directly from their parent. Match the exact complete embedded source subobject and fixed displacement for every real caller;unknown layouts,unions,overlap,volatile/atomic observations and conflicting callers still refuse. This recovers representation only,never trust,lifetime or write authority.31 controls and24,576 complete KVM userspace C return/store pairs pass,including aliased/NULL values and embedded callers. One negative initially changed no metadata,and a reorder changed only the first caller;the assertions catch both,with final mutations and every caller retained in raw.
+The same [promoted-field composition/CSVs](../experiments/p-asm-files/promoted-fields-20261017/analysis.md) finds reassociated rq GEPs addressing cfs_rq fields directly from their parent. Match the exact complete embedded source subobject and fixed displacement for every real caller;unknown layouts,unions,overlap,volatile/atomic observations and conflicting callers still refuse. This recovers representation only,never trust,lifetime or write authority.31 controls and24,576 complete KVM userspace C return/store pairs pass,including aliased/NULL values and embedded callers. One negative initially changed no metadata,and a reorder changed only the first caller;the assertions catch both,with final mutations and every caller retained in raw.

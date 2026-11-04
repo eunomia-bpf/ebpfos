@@ -14,16 +14,16 @@ verified getgroups implementations on one observed immutable `group_info`.
 Observers attribute **800 compiled calls**. Four trial rollbacks and subsequent
 requests preserve the preceding worker version; both workers restore native.
 All nine batches have positive measured cross-client overlap.
-[Summary](cooperative-20261019-01-data/summary.csv),
-[workers](cooperative-20261019-01-data/workers.csv),
-[overlap](cooperative-20261019-01-data/overlap.csv).
+[Summary](../../archive/experiments/rt-live/cooperative-20261019-01-data/summary.csv),
+[workers](../../archive/experiments/rt-live/cooperative-20261019-01-data/workers.csv),
+[overlap](../../archive/experiments/rt-live/cooperative-20261019-01-data/overlap.csv).
 
 **New linked names: 0**, one existing function, four resident version graphs
 across the two named sessions. Per-call cost is unmeasured. The previous
 getgroups usefulness case remains closed negative: uniform adaptive defeated
 mixed selection. This lifecycle extension supplies no new benefit or mutable
 shared-writer acceptance. Full PoCs5/6 and the requested stronger usefulness
-demonstration remain open. [Headline](cooperative-20261019-01-data/headline.csv).
+demonstration remain open. [Headline](../../archive/experiments/rt-live/cooperative-20261019-01-data/headline.csv).
 
 ## Shared protocol and quiescence
 
@@ -68,8 +68,8 @@ exported version for a cooperative worker, while ordinary workloads retain
 single birth-version attribution. It does not infer an offered view was
 executed: actual positive per-PID/per-version observer counts supply that claim.
 Wrong candidate, version, position, missing/unsolicited receipt and boolean
-position mutations all refuse. [Named receipts](cooperative-20261019-01-data/live/named-commands.csv),
-[counts](cooperative-20261019-01-data/live/task-counts.csv).
+position mutations all refuse. [Named receipts](../../archive/experiments/rt-live/cooperative-20261019-01-data/live/named-commands.csv),
+[counts](../../archive/experiments/rt-live/cooperative-20261019-01-data/live/task-counts.csv).
 
 ## Real workload and compatibility scope
 
@@ -90,8 +90,8 @@ shared-object address is nonzero and identical across both versions and both
 servers. Their credential objects differ, as expected. The four mixed/opposite
 batches overlap by1.440–5.289ms in the final compiled guest. These clock intervals
 establish overlap, not per-call or causal performance attribution.
-[Objects](cooperative-20261019-01-data/objects.csv),
-[all worker rows](cooperative-20261019-01-data/workers.csv).
+[Objects](../../archive/experiments/rt-live/cooperative-20261019-01-data/objects.csv),
+[all worker rows](../../archive/experiments/rt-live/cooperative-20261019-01-data/workers.csv).
 
 The existing compatibility obligations remain: same BTF/layout and native
 entry prototypes; no good-version group-field write authority; immutable
@@ -121,14 +121,14 @@ Clang/LLVM18.1.3, bzImage SHA256
 It differs from the current kernel gitlink. Native boots load no target graph.
 Both final clock readbacks are tsc. Actual application/controller/managers,
 source, observer, prepared-object and field hashes are extracted.
-[Identities](cooperative-20261019-01-data/identities.csv).
+[Identities](../../archive/experiments/rt-live/cooperative-20261019-01-data/identities.csv).
 
 Forty-seven host tests pass: real process fd transfer and parent flag isolation,
 stale environment removal, forbidden non-task export, actual KVM receipt
 counterfactuals, ordinary birth-version preservation, failure rollback, native
 oracle, process drain and the two manager-layout configurations. They are
 host controls, separate from execution evidence.
-[Controls](cooperative-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/cooperative-20261019-01-data/controls.csv).
 
 Four scoped native/compiled pairs (eight KVM boots) are retained. The first
 three are protocol/application diagnostics; only settled/ supplies the final
@@ -140,7 +140,7 @@ pairs pass their outputs. A duplicate fixture request-struct definition fails
 host compilation before the first guest; its failure log remains. A stale
 frozen-framework path and an initial edit assertion stop setup before build;
 the archived runtime snapshot supplies the corrected build.
-[All boots](cooperative-20261019-01-data/arms.csv).
+[All boots](../../archive/experiments/rt-live/cooperative-20261019-01-data/arms.csv).
 
 After analysis/CSV commit `1e23c4ccb` was pushed, exact archive-to-file
 readback preceded retirement of2,354 own files/26,148,484 logical bytes from
@@ -148,5 +148,5 @@ the cooperative build subtree and five expanded output directories. Checked
 ZIPs and top-level source,build/run logs and publication records remain;two
 RT SDK roots and borrowed active inputs remain. Restore outputs.zip from the
 repository root to re-extract. inputs.zip retains controller/application/manager
-products and exact candidate objects. [Archives](cooperative-20261019-01-data/archives.csv),
-[retirement](cooperative-20261019-01-data/retirement.csv).
+products and exact candidate objects. [Archives](../../archive/experiments/rt-live/cooperative-20261019-01-data/archives.csv),
+[retirement](../../archive/experiments/rt-live/cooperative-20261019-01-data/retirement.csv).

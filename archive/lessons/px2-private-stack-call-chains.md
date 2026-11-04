@@ -4,7 +4,7 @@ Per-function stack size alone does not describe a chain’s admission limit, and
 
 ## What happened
 
-On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) loaded six raw syscall-tracepoint controls with Clang 18/BPF v3 against unchanged stock `2d3e88d9f` in KVM. Two reachable 320-byte frames admitted without a tail-call branch; the same chain with a visible possible tail call rejected as combined 640 bytes. Two 256-byte frames with that branch still loaded. [The report](../../experiments/proto/archive/performance/call-chain-stack/README.md) and `results/proto-call-chain-stack-tail-control-20261010/` retain named accepted globals, stack metadata and the terminal rejection.
+On 2026-10-10 [145c193a](https://github.com/eunomia-bpf/ebpfos/commit/145c193a) loaded six raw syscall-tracepoint controls with Clang 18/BPF v3 against unchanged stock `2d3e88d9f` in KVM. Two reachable 320-byte frames admitted without a tail-call branch; the same chain with a visible possible tail call rejected as combined 640 bytes. Two 256-byte frames with that branch still loaded. [The report](../experiments/proto/archive/performance/call-chain-stack/README.md) and `results/proto-call-chain-stack-tail-control-20261010/` retain named accepted globals, stack metadata and the terminal rejection.
 
 The program-array map was empty, but verification still accounted for the possible call. No fixture was attached or executed. This lane did not repeat the loads.
 

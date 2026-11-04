@@ -5,7 +5,7 @@ preserving declared program roots and native `.ksyms` declarations. Separate
 native and compiled KVM guests pass **709 current checks** after this repair.
 The existing five BusyBox components still switch all **fourteen original
 Linux entries**. A fresh preceding five-component pair passes **293 checks**.
-[Check scopes](random-data/checks-summary.csv) separate these fresh checks from
+[Check scopes](../../../archive/experiments/rt-component-runtime/native-entry/random-data/checks-summary.csv) separate these fresh checks from
 historical tables retained by the earlier report extractors.
 
 The next selected original, `randomize_page`, does **not** become a sixth live
@@ -19,7 +19,7 @@ BusyBox replacement credit: fourteen of 1,012 remains about **1.38%**.
 ## Selection, source and checked linking
 
 WK's completed open-boundary `20261014T200028Z` lists `randomize_page` as
-compiled, own-body admitted and closed. The [selected row](random-data/wk-selection.csv)
+compiled, own-body admitted and closed. The [selected row](../../../archive/experiments/rt-component-runtime/native-entry/random-data/wk-selection.csv)
 records that result without promoting it to actual-entry admission. This small
 scalar function runs during actual BusyBox execs and exercises a dependency
 already registered by the execution image. It was chosen to extend runtime
@@ -37,7 +37,7 @@ export utility preserves its C interface and checked native declaration;
 source-derived field extraction finds an empty kernel write set in both versions.
 The closed-source write-contract utility is not changed to accept external
 bodies. Normal typed imports, BTF checking, field extraction and final verifier
-checks still run. [Source scope](random-data/source-writes.csv) records the
+checks still run. [Source scope](../../../archive/experiments/rt-component-runtime/native-entry/random-data/source-writes.csv) records the
 empty write set and native dependency.
 
 Each candidate version has its own BPF object, with original members as direct
@@ -51,7 +51,7 @@ compiled calling context for replacing the original exec path.
 
 ## Compiler repair and counterexamples
 
-[Run history](random-data/run-history.csv) retains all seven attempts under
+[Run history](../../../archive/experiments/rt-component-runtime/native-entry/random-data/run-history.csv) retains all seven attempts under
 `results/rt-busybox-random-20261014-01/` through `-07/`.
 
 1. In `-01`, an outlined native-return observer helper inherits its parent's
@@ -93,7 +93,7 @@ outputs and verifier logs remain compressed alongside the successful run.
 The existing product C `ebpfos_program_batch` executes inside the verified
 compiled manager. C++ prepares ELF objects, transports commands and observes
 results; Python builds and extracts reports. No native implementation of the
-runtime policy is added. The [five candidate states](random-data/random-candidate-history.csv)
+runtime policy is added. The [five candidate states](../../../archive/experiments/rt-component-runtime/native-entry/random-data/random-candidate-history.csv)
 are measured while all five real component journals are present:
 
 | Operation | Result | Candidate epoch | Owned program descriptors |
@@ -112,10 +112,10 @@ publication records compare byte-for-byte with their saved values at every
 candidate stage. These are unpublished programs; closing their descriptors
 does not establish physical code reclamation or reverse completed RNG effects.
 
-The two [private programs](random-data/random-programs.csv) each have 104 BPF
+The two [private programs](../../../archive/experiments/rt-component-runtime/native-entry/random-data/random-programs.csv) each have 104 BPF
 slots, three functions and 527 JIT bytes, and process **173** instructions.
-The compiled manager processes **3,605**. The [program-context table](random-data/context-boundary.csv)
-and [verifier records](random-data/verifier.csv) distinguish successful private
+The compiled manager processes **3,605**. The [program-context table](../../../archive/experiments/rt-component-runtime/native-entry/random-data/context-boundary.csv)
+and [verifier records](../../../archive/experiments/rt-component-runtime/native-entry/random-data/verifier.csv) distinguish successful private
 loads from the two actual-entry refusals. All limits remain **1,000,000**.
 
 ## Native differential for the random result
@@ -135,7 +135,7 @@ the original exact relationship:
 
 `result = start + 4096 * (observed_random_word % (range / 4096))`.
 
-[Joined records](random-data/word-offset-relations.csv) preserve every argument,
+[Joined records](../../../archive/experiments/rt-component-runtime/native-entry/random-data/word-offset-relations.csv) preserve every argument,
 source result, observed RNG word and derived page. Both modes use the observed
 exec profile `start=6352896`, `range=1073741824`. Independent guests' random
 words are never equated. This is a differential of source computation with
@@ -146,7 +146,7 @@ their program candidates are discarded.
 
 The word observer retains its first 8,192 returns; it sees 17,640 in the native
 guest and 17,768 in the compiled guest. All needed joins precede capacity
-exhaustion. [Capacity counts](random-data/random-word-capacity.csv) expose that
+exhaustion. [Capacity counts](../../../archive/experiments/rt-component-runtime/native-entry/random-data/random-word-capacity.csv) expose that
 limit; the bulk word streams remain compressed raw output. No claim covers
 later unrecorded RNG values.
 
@@ -163,10 +163,10 @@ four journals and stops both retired counters. The 96 exact fault results,
 Linux. Earlier groups retain their file, exec, mapping, allocator and wait
 differentials in the nested CSVs.
 
-The [candidate timings](random-data/timings.csv) measure cold management:
+The [candidate timings](../../../archive/experiments/rt-component-runtime/native-entry/random-data/timings.csv) measure cold management:
 two actual-import refusals have median **1.208 ms**, two private preparations
 **2.177 ms**, and stale cleanup **890 ns**. These include request transport and
-verifier work. The existing live classifier's [switch timings](random-data/prior-timings.csv)
+verifier work. The existing live classifier's [switch timings](../../../archive/experiments/rt-component-runtime/native-entry/random-data/prior-timings.csv)
 have median **357.713 ms**, including the held-call diagnostic and L1 grace
 periods. Instrumented ordinary 32-page map/fault/read/unmap batches have medians
 **127.8565 us native**, **143.000 us compiled**. They establish no zero-total-cost
@@ -175,7 +175,7 @@ import to an ordinary live call because both actual candidates refuse.
 
 The fresh preceding run, `results/rt-random-fault-regression-20261014-01/`, uses
 the same repaired packager with the preceding five-component mode. Its
-[293 checks](random-data/checks-summary.csv) pass separately; its manager
+[293 checks](../../../archive/experiments/rt-component-runtime/native-entry/random-data/checks-summary.csv) pass separately; its manager
 processes 2,709 instructions. It contains no randomization candidate.
 
 ## Execution identity and remaining obligations
@@ -189,7 +189,7 @@ it contains the previously recorded typed-store/global-contract extensions
 and exclusive entry replacement substrate. It is **not unmodified stock
 Linux or the latest WK checker image**. No newer WK admission or invalid-caller
 result is inferred from these older-image runs. The selected source uses only
-scalar native-call arguments. [Execution records](random-data/execution.csv)
+scalar native-call arguments. [Execution records](../../../archive/experiments/rt-component-runtime/native-entry/random-data/execution.csv)
 and raw compiler/runtime bundle records retain the actual identities.
 
 No kernel, native registration, verifier semantics, budget or KOperation is

@@ -6,7 +6,7 @@ EXDEV before invoking an inverse or selecting a view. Parent recovery remains
 valid. The creator must remain alive and callers must stay in its PID namespace:
 this is cooperative active-journal ownership,not durable task identity or an
 ownership-transfer protocol. Ordinary component calls never consult this field.
-[Controller](rollback.cpp), [regression](effect-fork-data/regression.csv).
+[Controller](rollback.cpp), [regression](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/regression.csv).
 
 The preceding pushed header fails seven actual KVM subject checks. A parent
 moves a shared open-file offset8192→12288,then forks between trial begin and
@@ -18,8 +18,8 @@ copies of bookkeeping do not give independent ownership of this shared effect.
 The old-header boot exits1 with one parent summary error;all seven raw failures
 are retained. The unchanged regression controller with the fixed header records
 EXDEV,child inverse count0,parent inverse count1,and restored8192.
-[Old failures](effect-fork-data/preceding-failures.csv),
-[header-only comparison](effect-fork-data/source-comparison.csv).
+[Old failures](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/preceding-failures.csv),
+[header-only comparison](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/source-comparison.csv).
 
 Three final KVM boots pass **584 checks**,including **114 common observations
 equal to native**,24 probe-free graph-lifetime checks and14 required control/peer
@@ -32,9 +32,9 @@ requests;the peer completes23 native,42 observed and40 probe-free scans,with
 fresh progress inside every phase. Observed compiled entry calls total173:
 128 planned lookup,two lost-begin probes,one recovered-close probe and42 peer
 calls. Database hashes stay unchanged in all four boots,including the failed
-preceding-header run. [Summary](effect-fork-data/summary.csv),
-[checks](effect-fork-data/checks.csv), [phases](effect-fork-data/phases.csv),
-[routing](effect-fork-data/routing.csv), [overlap](effect-fork-data/switch-overlap.csv).
+preceding-header run. [Summary](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/summary.csv),
+[checks](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/checks.csv), [phases](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/phases.csv),
+[routing](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/routing.csv), [overlap](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/switch-overlap.csv).
 
 All previous partial-apply,partial-inverse,failed-selector and lost-reply cases
 pass again. The probe-free guest installs no observers. Its24 graph checks
@@ -42,8 +42,8 @@ retain the previous backup-only old-graph lifetime/retirement scope;all four
 loaded graph instances across the final compiled guests retire. Fork children
 are explicitly reaped before the parent continues;their inherited references
 end through normal kernel cleanup. This is not a new exclusive-child-lease or
-queued-callback proof. [Effects](effect-fork-data/effects.csv),
-[leases](effect-fork-data/leases.csv), [release](effect-fork-data/released.csv).
+queued-callback proof. [Effects](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/effects.csv),
+[leases](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/leases.csv), [release](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/released.csv).
 
 The new task_id occupies offset36 of the existing40-byte LP64 cold record's
 trailing padding;the base view owner stays20 bytes. These sizes are a host ABI
@@ -54,17 +54,17 @@ entire controller. Both exact executed and clarified headers are archived.
 Public C/C++ clients pass. No kernel data layout,compiler,verifier,JIT,budget or
 KOperation changes. Both mapping-policy objects,authority,manager,observer,
 SQLite3.45.1 library and database remain identical to the usefulness confirmation.
-[Layouts](effect-fork-data/owner-layout.csv), [clients](effect-fork-data/client-syntax.csv),
-[unchanged inputs](effect-fork-data/unchanged-inputs.csv),
-[archives](effect-fork-data/archives.csv).
+[Layouts](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/owner-layout.csv), [clients](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/client-syntax.csv),
+[unchanged inputs](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/unchanged-inputs.csv),
+[archives](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/archives.csv).
 
-The [obligation table](effect-fork-data/obligations.csv) distinguishes this
+The [obligation table](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/obligations.csv) distinguishes this
 checked ownership failure from caller requirements. Parent/child effect actions
 are serialized;arbitrary concurrent writers,two different stateful algorithms,
 PID-namespace transitions,creator death,workers/IRQ and live layout migration
 remain unestablished. General PoCs5/6 remain unaccepted with their earlier
 closed timebox unchanged. This safety fix adds zero linked names;the separate
-[headline readback](effect-fork-data/linked-headline.csv) is a union of scoped
+[headline readback](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/linked-headline.csv) is a union of scoped
 cohorts,not one joint residency interval. RT's joint cohort remains2,517;
 existing task-table/indirect dispatch remains and total per-call cost is
 unisolated. No new timing study or whole-image compiler/admission batch ran.
@@ -78,4 +78,4 @@ Exact source/guest closures,controllers,commands and all observations are in
 retire after this evidence is pushed;canonical inputs and two RT build roots
 remain. No operator or lane was awaited.
 
-After `15a5ec80a` was pushed,[retirement](effect-fork-data/retirement.csv) removed 259 completed raw/build files/122,191,872 allocated bytes. Inventory and retained hashes were persisted before deletion. No live reader or foreign path was removed;all12 retained canonical/archive/image paths stay hash-identical and all six replay ZIPs pass CRC. Expanded raw citations above are historical;exact replay archives and two RT build roots remain.
+After `15a5ec80a` was pushed,[retirement](../../../archive/experiments/rt-live/policy-conflict/effect-fork-data/retirement.csv) removed 259 completed raw/build files/122,191,872 allocated bytes. Inventory and retained hashes were persisted before deletion. No live reader or foreign path was removed;all12 retained canonical/archive/image paths stay hash-identical and all six replay ZIPs pass CRC. Expanded raw citations above are historical;exact replay archives and two RT build roots remain.

@@ -4,8 +4,8 @@
 other source modules;73 canonical BusyBox-path functions/1,012 (+1).** The new
 entry is set_task_cpu. Every preceding281 function remains linked. This is a
 new distinct binding on the same coherent8459 image, not a count of observed
-function executions. [Functions](admitted-refresh-data/functions.csv),
-[modules](admitted-refresh-data/modules.csv), [intake](admitted-refresh-data/intake.csv).
+function executions. [Functions](../../archive/experiments/rt-live/admitted-refresh-data/functions.csv),
+[modules](../../archive/experiments/rt-live/admitted-refresh-data/modules.csv), [intake](../../archive/experiments/rt-live/admitted-refresh-data/intake.csv).
 
 RT takes every row in WK's committed current-201949 gap table with own-body
 admission and either a retained native-entry load refusal, an unjoined runtime
@@ -14,8 +14,8 @@ all eight old processed-zero no-diagnostic rows and the two unjoined runtime
 rows. The entire selection uses the same ordinary preparation and entry-link
 framework, without per-function code/configuration. All17 source units come
 from WK's retained admitted-sources archive and match its recorded IR hashes.
-[Source inputs](admitted-refresh-data/source-units.csv),
-[every selected row and next stop](admitted-refresh-data/class-next-stops.csv).
+[Source inputs](../../archive/experiments/rt-live/admitted-refresh-data/source-units.csv),
+[every selected row and next stop](../../archive/experiments/rt-live/admitted-refresh-data/class-next-stops.csv).
 
 All17 emit entry-ready objects. The frozen compiler tools, preparation source,
 50 real compiled-only providers, field declarations, controller, manager and
@@ -34,15 +34,15 @@ publication and injected workload failure. Both compiled arms reach282 active
 together through two journals, restore every282 native entry and report zero
 controller/cold-link errors or duplicate observations. All **4,506 entry-byte
 observations match**; each installed prefix decodes to one five-byte E9 targeting
-the actual dumped JIT export. [Arms](admitted-refresh-data/arms.csv),
-[journals](admitted-refresh-data/journals.csv),
-[byte-check parts](admitted-refresh-data/entry-byte-parts.csv),
-[all offers acknowledged](admitted-refresh-data/offer-receipts.csv).
+the actual dumped JIT export. [Arms](../../archive/experiments/rt-live/admitted-refresh-data/arms.csv),
+[journals](../../archive/experiments/rt-live/admitted-refresh-data/journals.csv),
+[byte-check parts](../../archive/experiments/rt-live/admitted-refresh-data/entry-byte-parts.csv),
+[all offers acknowledged](../../archive/experiments/rt-live/admitted-refresh-data/offer-receipts.csv).
 
 The native arm completes2 BusyBox output blocks; normal completes48, including2
 at282 active; forced failure completes40 plus25 partial tail bytes. Every
 complete output body equals the separate native oracle. The incomplete tail
-gets no completed-work credit. [Workload](admitted-refresh-data/workload.csv).
+gets no completed-work credit. [Workload](../../archive/experiments/rt-live/admitted-refresh-data/workload.csv).
 This is workload-output agreement, not individual source return/state equivalence.
 Per-function execution hits, failed-differential counts and per-call median/tail
 costs remain unmeasured. New timing samples0, as instructed. Older EV observations
@@ -52,7 +52,7 @@ Sixteen logical whole graphs are refused in both copies in both compiled arms:
 **64 refused loads**, plus4 successful arrival loads. No refused graph is
 installed and no cold request follows a failed load. The functions.csv carried
 cold_link failure value for these graphs is their load result, not16 kernel
-cold-link refusals. [All68 actual arrival loads, scopes and PCs](admitted-refresh-data/all-loads.csv).
+cold-link refusals. [All68 actual arrival loads, scopes and PCs](../../archive/experiments/rt-live/admitted-refresh-data/all-loads.csv).
 
 | Current stop | Functions | Owner |
 |---|---:|---|
@@ -65,7 +65,7 @@ cold-link refusals. [All68 actual arrival loads, scopes and PCs](admitted-refres
 | Tracing attach policy |1|RT/P|
 | Native pointee contract |1|P/V|
 
-[Names, exact messages and owners](admitted-refresh-data/classes.csv).
+[Names, exact messages and owners](../../archive/experiments/rt-live/admitted-refresh-data/classes.csv).
 Seven of the eight old opaque processed-zero rows are pointer-result replacement
 contract refusals; migrate_disable is rejected by tracing attach policy. The
 previously unjoined pick_task_stop has the same pointer-result refusal;
@@ -89,10 +89,10 @@ move_queued_task, push_rt_task and push_dl_task. Full caller assembly is retaine
 The selected root has **115 instructions/433 bytes**, versus native
 **43 instructions/150 bytes**. Every one of115 root instructions is attributed,
 and the group comparison accounts for the72-instruction static difference.
-[All instructions](admitted-refresh-data/instructions.csv),
-[root attribution](admitted-refresh-data/root-attribution.csv),
-[group comparison](admitted-refresh-data/root-comparison.csv),
-[native callers](admitted-refresh-data/native-callers.csv).
+[All instructions](../../archive/experiments/rt-live/admitted-refresh-data/instructions.csv),
+[root attribution](../../archive/experiments/rt-live/admitted-refresh-data/root-attribution.csv),
+[group comparison](../../archive/experiments/rt-live/admitted-refresh-data/root-comparison.csv),
+[native callers](../../archive/experiments/rt-live/admitted-refresh-data/native-callers.csv).
 
 The differences include entry/frame/register work, source nonnull and bitmap
 bounds/traps, split BPF load/compare and read/modify/write sequences, four x86
@@ -106,9 +106,9 @@ dynamic stack or a proof of every indirect target. Static body counts are not
 executed instruction counts or nanoseconds. No instruction elimination or
 near-native performance is claimed. Removing the callback checks requires a
 real target/type/lifetime proof; they are not removed as framework bookkeeping.
-[Transfers](admitted-refresh-data/calls.csv), [body counts](admitted-refresh-data/code-counts.csv).
+[Transfers](../../archive/experiments/rt-live/admitted-refresh-data/calls.csv), [body counts](../../archive/experiments/rt-live/admitted-refresh-data/code-counts.csv).
 All three preserved BPF callee registers have ordinary uses; there is no
-descriptor-only save in this root. [Register use](admitted-refresh-data/register-mentions.csv).
+descriptor-only save in this root. [Register use](../../archive/experiments/rt-live/admitted-refresh-data/register-mentions.csv).
 
 Binding still resolves at switch time to one direct entry JMP, without a per-call
 controller, program-run wrapper, binding table lookup, lock, atomic, ticket,
@@ -122,7 +122,7 @@ undo and layout migration remain open; immutable internal compiled calls retain
 their binding until their callers are re-emitted.
 
 All three guests register8459 interfaces with registration/replacement0/0.
-[Actual registry](admitted-refresh-data/registry.csv). The unchanged ELF is
+[Actual registry](../../archive/experiments/rt-live/admitted-refresh-data/registry.csv). The unchanged ELF is
 5ed9d92306ca707c79107978731e763073c890a0d94a661dda0dd93a9d2f5514;
 boot image1f87687bce82d890bce59c55df9bc8243787feeb0c98cd20ff8224f76d4ecbd1,
 retained under results/rt-catalog8459-20261016-01/execution-image/.
@@ -131,7 +131,7 @@ Linux7.1.8 build6, LLVM18.1.3/BPFv4 source bodies, BPFv3 manager. The historical
 SC final-storage L1/catalog plus the already committed RT entry substrate;
 no kernel, verifier, JIT, native-interface or budget change is made here.
 Actual tools retain the catalog step's mixed frozen-source/archived-SDK identity,
-not a claim that every tool is latest main. [Tool hashes](admitted-refresh-data/tools.csv).
+not a claim that every tool is latest main. [Tool hashes](../../archive/experiments/rt-live/admitted-refresh-data/tools.csv).
 
 Raw evidence: results/rt-admitted-refresh-20261016-01/. Canonical handoff:
 current-functions.json.gz, with the new accepted executable/authority/IR triple
@@ -141,12 +141,12 @@ The new inputs.zip and retained preceding catalog archives form the complete
 input closure:17 source units, all preparation intermediates and executed
 recipes, common source/SDK/tools,50 provider graphs and source-producing ELF.
 Images/common tools are reused without redundant copies.
-[Archives and shared input references](admitted-refresh-data/archives.csv).
+[Archives and shared input references](../../archive/experiments/rt-live/admitted-refresh-data/archives.csv).
 
 The first host failure-table reader assumed linked.csv also listed refused
 names and raised KeyError. It now treats an absent name as unlinked while
 retaining the actual load result and diagnostic. The failed script/error are
-preserved; no input or guest rerun changed. [Diagnostic](admitted-refresh-data/diagnostics.csv).
+preserved; no input or guest rerun changed. [Diagnostic](../../archive/experiments/rt-live/admitted-refresh-data/diagnostics.csv).
 Finished scratch retires only after this analysis/extracts are pushed; all
 canonical triples, actual image, reusable runtime and complete evidence remain.
 
@@ -156,4 +156,4 @@ logical bytes. The complete per-file inventory preceded deletion and both input
 archives passed full readback. All282 canonical triples, shared actual image,
 reusable controller/manager,17 source units/preparation graphs, three KVM
 outputs,64 refusal logs and machine-code readback remain. Two RT build roots
-remain. [Retirement](admitted-refresh-data/retirement.csv).
+remain. [Retirement](../../archive/experiments/rt-live/admitted-refresh-data/retirement.csv).

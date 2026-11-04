@@ -49,7 +49,7 @@ def report(raw,out,publish_raw=True):
  # Use the existing byte-bounded partitioner; retain every dependency and body.
  table_parts(out,'per-subprogram',named)
  write(out,'summary',[dict(metric=k,value=v)for k,v in dict(functions=827,compiled=result['compiled'],own_body_admitted=result['admitted'],complete_load_admitted=sum(r['complete_load_admitted']for r in functions),closure_complete=result['closure_complete'],actual_load_triplets=audit['complete_triplets'],per_subprogram_records=len(named),new_link_credit=0,real_entry_execution_measured=False).items()])
- before={r['function']:r for r in csv.DictReader((ROOT/'experiments/p-asm-files/binding-frontier-20261017/functions.csv').open())}
+ before={r['function']:r for r in csv.DictReader((ROOT/'archive/experiments/p-asm-files/binding-frontier-20261017/functions.csv').open())}
  joined=[]
  for n,p in sorted(before.items()):
   r=roots[n];joined.append(dict(function=n,P_before_compiled=p['before_compiled'],P_after_compiled=p['after_compiled'],P_after_own_body=p['after_own_body'],WK_full_cut_compiled=bool(r['compiled']),WK_full_cut_own_body=r['own_body_verdict'],WK_full_cut_closure_complete=bool(r['closure_complete']),WK_cause=r.get('normalized_cause')or'',WK_instruction=r.get('verifier_instruction',''),comparison='Different complete cut/preparation; not an isolated rule delta'))

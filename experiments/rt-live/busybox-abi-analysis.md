@@ -4,8 +4,8 @@
 VFS core15; canonical BusyBox136/1,012.** Both `generic_fillattr` and
 `inode_init_owner` join the retained364 at the next switch point. This adds
 runtime bindings for already admitted source bodies, with no new WK own-body
-or closure admission credit. [Modules](busybox-abi-data/modules.csv),
-[functions](busybox-abi-data/functions.csv).
+or closure admission credit. [Modules](../../archive/experiments/rt-live/busybox-abi-data/modules.csv),
+[functions](../../archive/experiments/rt-live/busybox-abi-data/functions.csv).
 
 The complete five-member BusyBox register-ABI refusal class is replayed from
 WK's completed235158Z typed source archive. Two entries had a named opaque
@@ -28,9 +28,9 @@ or produce no output. Controls are never activated. Thirty-two native packet
 and26 unused-address regression results remain clean. Same-header before tools
 reproduce the five original failures and byte-identical register libraries;
 final current-source replay preserves all five outcomes and all six executed
-object/IR/field products. [Controls](busybox-abi-data/opaque-controls.csv),
-[paired baseline](busybox-abi-data/paired-baseline.csv),
-[final products](busybox-abi-data/final-replay.csv).
+object/IR/field products. [Controls](../../archive/experiments/rt-live/busybox-abi-data/opaque-controls.csv),
+[paired baseline](../../archive/experiments/rt-live/busybox-abi-data/paired-baseline.csv),
+[final products](../../archive/experiments/rt-live/busybox-abi-data/final-replay.csv).
 
 The other three functions remain native with explicit reasons:
 `__zone_watermark_ok` exceeds five native arguments; `mprotect_folio_pte_batch`
@@ -38,7 +38,7 @@ has an unsupported register type; `rw_verify_area` fails source/native layout
 at prototype index2. The common preparation reader now reads the register
 report from its actual build directory, retaining these diagnoses instead of
 only `needs_register_abi_lowering`. No refusal decision changes.
-[All outcomes](busybox-abi-data/class-outcomes.csv).
+[All outcomes](../../archive/experiments/rt-live/busybox-abi-data/class-outcomes.csv).
 
 Raw: `results/rt-busybox-abi-20261017-01/kvm/`. Separate native Linux, normal
 compiled and forced-failure guests boot the same image, four vCPUs/2GiB.
@@ -49,10 +49,10 @@ unchanged1,000,000 limit. All364 resident triples/sites stay exact. Normal62
 complete BusyBox output blocks (two with366 active) and failure58 equal the
 two separate-native blocks;383 failure-tail bytes receive no differential
 credit. The forced workload failure restores all entries.
-[Arms](busybox-abi-data/arms.csv), [progress](busybox-abi-data/progress.csv),
-[journals](busybox-abi-data/journals.csv),
-[loads](busybox-abi-data/offer-loads.csv),
-[bounded workload comparison](busybox-abi-data/workload.csv).
+[Arms](../../archive/experiments/rt-live/busybox-abi-data/arms.csv), [progress](../../archive/experiments/rt-live/busybox-abi-data/progress.csv),
+[journals](../../archive/experiments/rt-live/busybox-abi-data/journals.csv),
+[loads](../../archive/experiments/rt-live/busybox-abi-data/offer-loads.csv),
+[bounded workload comparison](../../archive/experiments/rt-live/busybox-abi-data/workload.csv).
 
 Ordinary SROA removes the private8-byte argument packet. Root BPF instructions
 fall93→88 and57→56; the old objects were never admitted at native entries, so
@@ -66,10 +66,10 @@ checks9,identity lowering8 and source fields/branches2. The existing GS-read
 KOperation retains its declared register clobbers; no unchecked clobber is
 removed. Two20-instruction read helpers and one8-byte mask spill remain in
 `generic_fillattr`; static helper counts do not price a dynamic call path.
-[Bytecode](busybox-abi-data/packet-code.csv),
-[each root instruction](busybox-abi-data/instruction-origins.csv),
-[category differences](busybox-abi-data/instruction-deltas.csv),
-[callers](busybox-abi-data/code-native-callers.csv).
+[Bytecode](../../archive/experiments/rt-live/busybox-abi-data/packet-code.csv),
+[each root instruction](../../archive/experiments/rt-live/busybox-abi-data/instruction-origins.csv),
+[category differences](../../archive/experiments/rt-live/busybox-abi-data/instruction-deltas.csv),
+[callers](../../archive/experiments/rt-live/busybox-abi-data/code-native-callers.csv).
 
 This step collected no timing samples or individual hit/state comparisons.
 The bounded workload and byte restoration checks are not366 individual
@@ -87,15 +87,15 @@ recipe compiler census. All five source units, before/tested/final compiler
 closures, tools, controls, actual inputs, runtime, code readbacks and commands
 are retained in this run's `inputs.zip`; canonical366 manifest/triples and
 borrowed canonical images stay in place. Six prior dependency archives are
-referenced by hash. [Identities](busybox-abi-data/tools.csv),
-[compiler closure](busybox-abi-data/compiler-inputs.csv),
-[dependencies](busybox-abi-data/dependencies.csv).
+referenced by hash. [Identities](../../archive/experiments/rt-live/busybox-abi-data/tools.csv),
+[compiler closure](../../archive/experiments/rt-live/busybox-abi-data/compiler-inputs.csv),
+[dependencies](../../archive/experiments/rt-live/busybox-abi-data/dependencies.csv).
 
 Two host diagnostics are retained: the first draft kept a pointer debug type
 for a physical word and correctly failed emitted ABI checks; corrected physical
 metadata then passes. Initial BPF root counts stopped at local labels; complete
 .text disassembly filtered by STT_FUNC bounds gives the counts above. Neither
-failed diagnostic was activated. [Diagnostics](busybox-abi-data/diagnostics.csv).
+failed diagnostic was activated. [Diagnostics](../../archive/experiments/rt-live/busybox-abi-data/diagnostics.csv).
 
 After `42b18f62c` and its scoped CSVs were pushed, RT removed only its completed
 busybox-abi build leaf, three guest outputs, preparation/code trees and raw packages:
@@ -106,4 +106,4 @@ committed extracts retain observations. All1100 current366 artifact/image
 references, its manifest and7 retained archives remain hash-identical; all7
 archives pass CRC. Canonical366 triples and all older referenced artifacts,
 actual images and archives remain, with two reusable RT build roots.
-[Removal inventory](busybox-abi-data/retirement.csv).
+[Removal inventory](../../archive/experiments/rt-live/busybox-abi-data/retirement.csv).

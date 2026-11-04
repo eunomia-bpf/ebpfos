@@ -37,8 +37,8 @@ They establish neither compiled BPF lowering nor scheduler/NMI behavior.
 The additional completed [inline MSR exception-record lesson](../lessons/inline-msr-reads-add-exception-records.md)
 explains the failed two-entry host audit after the successful 512-call guest:
 inline observations add two records, and repairing the auditor needs no rerun.
-[Selector/base producer](../../experiments/proto/archive/native-abi/fs-selector-base-restore/README.md),
-[fault-recovery producer and key CSV](../../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md).
+[Selector/base producer](../experiments/proto/archive/native-abi/fs-selector-base-restore/README.md),
+[fault-recovery producer and key CSV](../experiments/proto/archive/native-abi/fs-selector-fault-recovery/README.md).
 
 ## Components, switching and measurement
 
@@ -58,8 +58,8 @@ files retain physical signatures, code, frames, matching stock counters and
 workload-dependent cycle signs. Equal counters predict neither equal paths
 nor execution cost. Forty-visit failed prefixes are not eventual-work
 measurements; timed final snapshots do not observe every replay. The
-[argument producer](../../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md)
-and [cycle producer](../../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md)
+[argument producer](../experiments/proto/archive/loops/bpf-private-continuation-argument-order/README.md)
+and [cycle producer](../experiments/proto/archive/loops/bpf-private-continuation-argument-cycles/README.md)
 retain actual identities, budgets, controls and every sample.
 
 The related [stock-load/count lesson](../lessons/new-stock-loads-versus-changed-objects.md)

@@ -158,7 +158,7 @@ bound. The upstream BPF backend emits these from the existing incoming-frame
 alias, including native frame-chain depths and return-slot loads. The source
 KOperation rule remains first. Focused units and a shared native/JIT KVM control
 with a 32-byte aligned local pass in results/asm/frame-intrinsics-kvm/. The
-[PoC](../c5-frame-addresses/analysis.md) records execution at depth zero and
+[PoC](../../../archive/experiments/p-compiler/c5-frame-addresses/analysis.md) records execution at depth zero and
 object-only nonzero-depth checks. No new helper, check, verifier capability or
 coverage claim. This is a backend-only rule for a future normal image emission;
 do not restart or mutate IMAGE's current prepared inputs or compiler aliases.
@@ -349,4 +349,4 @@ original RCX-convention entry keeps the actual upstream JIT errno 95 and stays
 native in place; the trusted C caller/view match native fixture memory and
 results. This native entry is not a JIT follow-up item. Continue with actual
 inline-assembly or other backend failure classes within the current design.
-[PoC and historical limits](../register-entry-preservation/analysis.md).
+[PoC and historical limits](../../../archive/experiments/p-compiler/register-entry-preservation/analysis.md).

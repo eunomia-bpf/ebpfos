@@ -10,7 +10,7 @@ journal retains that prefix and candidate lease, refuses commit, and resumes
 the remaining4,096 bytes after repair. A forked journal copy refuses before
 undo. This extends the previous manual tail write; it adds **zero globally
 linked names** and does not complete the general PoCs5/6.
-[Controller](file_journal_demo.cpp), [effect observations](file-journal-data/effects.csv).
+[Controller](file_journal_demo.cpp), [effect observations](../../archive/experiments/rt-live/file-journal-data/effects.csv).
 
 Three final, separate four-CPU/2GiB KVM boots—native, observed compiled and
 probe-free compiled—each pass3,928 child checks and12 supervisor checks, with
@@ -19,10 +19,10 @@ descriptor-table and six policy observations. Fourteen owner/selector/refusal
 controls receive no native-equivalence credit: their native-arm receipts are
 placeholders, while the compiled arm executes the actual owner operations.
 Both groups complete eight BusyBox copy/compare/remove rounds per boot.
-[Arms](file-journal-data/arms.csv),
-[differential accounting](file-journal-data/differential.csv),
-[excluded controls](file-journal-data/control-scope.csv),
-[BusyBox](file-journal-data/busybox.csv).
+[Arms](../../archive/experiments/rt-live/file-journal-data/arms.csv),
+[differential accounting](../../archive/experiments/rt-live/file-journal-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-journal-data/control-scope.csv),
+[BusyBox](../../archive/experiments/rt-live/file-journal-data/busybox.csv).
 
 All boots use the exact retained L1-enabled Linux7.1.8#6 image from the preceding
 resize step, with TSC before and after. The native boot loads no target graphs;
@@ -33,11 +33,11 @@ The observed arm witnesses942 real calls across eight distinct exports,
 including eight ftruncate calls and129 dup3 calls. Sixteen exports are bound
 per group,32 bindings total; the other eight exports are unobserved. The legacy
 priority queries remain bound and unexecuted; no scheduler policy is exercised.
-[Image identities](file-journal-data/images.csv),
-[actual kernel versions](file-journal-data/versions.csv),
-[unchanged objects](file-journal-data/hot-objects.csv),
-[bindings](file-journal-data/compiled-bindings.csv),
-[per-function calls and empty latency cells](file-journal-data/per-call.csv).
+[Image identities](../../archive/experiments/rt-live/file-journal-data/images.csv),
+[actual kernel versions](../../archive/experiments/rt-live/file-journal-data/versions.csv),
+[unchanged objects](../../archive/experiments/rt-live/file-journal-data/hot-objects.csv),
+[bindings](../../archive/experiments/rt-live/file-journal-data/compiled-bindings.csv),
+[per-function calls and empty latency cells](../../archive/experiments/rt-live/file-journal-data/per-call.csv).
 
 ## Ownership and the interrupted inverse
 
@@ -47,8 +47,8 @@ supervisor release producer and observer-independent source references before
 lifetime checks. The workers still share the same original backing OFD and
 its file position64. Each initially suspends inside an actual compiled pause
 frame; native and compiled stack expectations both pass.
-[Sleeping calls](file-journal-data/compiled-sleeping.csv),
-[descriptor tables](file-journal-data/compiled-tables.csv).
+[Sleeping calls](../../archive/experiments/rt-live/file-journal-data/compiled-sleeping.csv),
+[descriptor tables](../../archive/experiments/rt-live/file-journal-data/compiled-tables.csv).
 
 After64 rounds of checked peer writes and shared aliases, workload barriers
 quiesce all accesses to the backing file. Group0 captures its complete16KiB
@@ -91,8 +91,8 @@ own OFD and completed prefix on failure, and never changes the shared cursor.
 The surrounding effect API supplies task ownership and code rollback ordering;
 the inverse and its callback context are caller-owned native bootstrap code.
 This is not an automatically inferred or fully compiled effect ledger.
-[All final file/effect controls](file-journal-data/effects.csv),
-[observed child checks](file-journal-data/compiled-functional.csv).
+[All final file/effect controls](../../archive/experiments/rt-live/file-journal-data/effects.csv),
+[observed child checks](../../archive/experiments/rt-live/file-journal-data/compiled-functional.csv).
 
 ## Lifetime, scope and headline
 
@@ -102,9 +102,9 @@ roots retire after its journal recovers; group1 and the six shared graphs
 retire after its owner closes. All156 graph observations pass. A prior three-
 boot byte-prefix version also passed3,914 child checks per boot; its outputs
 remain separately archived and receive no final length-frontier credit.
-[Observed lifetime](file-journal-data/compiled-lifetime-counts.csv),
-[probe-free lifetime](file-journal-data/leases-lifetime-counts.csv),
-[earlier controls](file-journal-data/earlier-controls.csv).
+[Observed lifetime](../../archive/experiments/rt-live/file-journal-data/compiled-lifetime-counts.csv),
+[probe-free lifetime](../../archive/experiments/rt-live/file-journal-data/leases-lifetime-counts.csv),
+[earlier controls](../../archive/experiments/rt-live/file-journal-data/earlier-controls.csv).
 
 Compatibility obligations are explicit and checked only within the stated
 workload: unchanged representation, original Linux locking/callbacks,
@@ -116,7 +116,7 @@ native allocator/resize implementation; these are not two independent
 replacement stateful algorithms or a general invariant proof. General PoCs5/6
 remain unaccepted and their earlier six-hour timebox remains closed. The
 previous SQLite usefulness result retains its own declared-catalogue scope.
-[Obligations and limits](file-journal-data/compatibility.csv).
+[Obligations and limits](../../archive/experiments/rt-live/file-journal-data/compatibility.csv).
 
 The last frozen whole-image named union stays3,037 (scheduler289, VFS186,
 BusyBox156); this step contributes0 new names. It reuses already-linked
@@ -125,7 +125,7 @@ named scoped KVM cohorts, not one jointly resident kernel; the largest common
 RT cohort remains2,518. No timing study runs: this step adds only cold work,
 with unchanged target objects and image. Total existing dispatch/JIT overhead
 is not zero or newly measured. Per-call median/tail cells remain blank.
-[Headline scope](file-journal-data/headline.csv).
+[Headline scope](../../archive/experiments/rt-live/file-journal-data/headline.csv).
 
 Raw output: `results/rt-resize-journal-20261018-01/`. `outputs.zip` preserves all
 six actual guest cohorts, serial/command records, compiler receipt and the
@@ -135,14 +135,14 @@ recipes. Image and SDK/build inputs remain in the preceding retained replay;
 restore that dependency and the archived users tree to replay the binary
 without rebuilding the kernel. Every archive passes CRC and has unique member
 names. Expanded raw paths are historical after post-push retirement.
-[Replay archives](file-journal-data/archives.csv),
-[retained prior dependencies](file-journal-data/replay-dependencies.csv).
+[Replay archives](../../archive/experiments/rt-live/file-journal-data/archives.csv),
+[retained prior dependencies](../../archive/experiments/rt-live/file-journal-data/replay-dependencies.csv).
 
 Post-push cleanup retired731 owned files/21,721,088 allocated bytes:the
 scoped resize-journal build,expanded six-boot raw and preliminary binary. Both
 new archives pass CRC with unique members;all six retained replay/image paths
 keep identical SHA256s. Reading outputs.zip after retirement recovers all
 11,784 passing final child checks,including both real EFBIG frontiers. Two RT
-build roots remain. [Cleanup](file-journal-data/cleanup.csv),
-[retained paths](file-journal-data/retained.csv),
-[post-retirement readback](file-journal-data/cleanup-readback.csv).
+build roots remain. [Cleanup](../../archive/experiments/rt-live/file-journal-data/cleanup.csv),
+[retained paths](../../archive/experiments/rt-live/file-journal-data/retained.csv),
+[post-retirement readback](../../archive/experiments/rt-live/file-journal-data/cleanup-readback.csv).

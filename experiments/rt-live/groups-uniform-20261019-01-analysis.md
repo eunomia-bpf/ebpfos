@@ -21,7 +21,7 @@ Clang/LLD18.1.3, bzImage SHA256
 It is distinct from the shared checkout's newer kernel gitlink. Final controller,
 application, manager, prepared objects and field tables are byte-identical to
 [the in-flight step](groups-inflight-20261019-01-analysis.md).
-[Actual inputs](groups-uniform-20261019-01-data/identities.csv).
+[Actual inputs](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/identities.csv).
 
 ## Full workload and checks
 
@@ -52,11 +52,11 @@ although both cost extractions reference it. It attributes **11,616 actual
 compiled calls** to expected worker versions;264 warmup calls are excluded.
 Four copies of three algorithms remain resident per session. Mixed workloads
 execute two genuinely different implementations concurrently on the same
-observed group_info. [Summary](groups-uniform-20261019-01-data/summary.csv),
-[generic readback](groups-uniform-20261019-01-data/live/readback.csv),
-[counts](groups-uniform-20261019-01-data/first/counts.csv),
-[shared objects](groups-uniform-20261019-01-data/first/objects.csv),
-[checks](groups-uniform-20261019-01-data/first/checks.csv).
+observed group_info. [Summary](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/summary.csv),
+[generic readback](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/live/readback.csv),
+[counts](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/first/counts.csv),
+[shared objects](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/first/objects.csv),
+[checks](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/first/checks.csv).
 
 The compatibility obligations are unchanged: native credential/group layout,
 read-only good-version field authority, immutable shared storage held by native
@@ -65,8 +65,8 @@ calls, independent task-view leases and complete descendant drain before return.
 The previously unadmitted ngroups writer still refuses before selection with
 -ECANCELED/not_verified_current_image; this run does not claim a new verifier
 failure or a newly admitted writer. All final selections restore native.
-[Commands](groups-uniform-20261019-01-data/live/named-commands.csv),
-[all refusal receipts](groups-uniform-20261019-01-data/refusals.csv).
+[Commands](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/live/named-commands.csv),
+[all refusal receipts](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/refusals.csv).
 
 This does not demonstrate competing writers, mutable graph invariants, layout
 migration, joint state/effect rollback, queued worker/IRQ routing or remote
@@ -92,9 +92,9 @@ but that does not satisfy the requirement to beat any single uniform choice.
 The independently loaded paired copy also varies:877.521ms first versus654.609ms
 repeat. Identical source bytes cannot justify choosing the favorable copy or
 attributing these outcomes to task binding.
-[Joint table](groups-uniform-20261019-01-data/joint.csv),
-[first complete distributions](groups-uniform-20261019-01-data/first/distributions.csv),
-[repeat distributions](groups-uniform-20261019-01-data/repeat/distributions.csv).
+[Joint table](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/joint.csv),
+[first complete distributions](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/first/distributions.csv),
+[repeat distributions](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/repeat/distributions.csv).
 
 The optional application reader now exports **every** mixed/opposite window
 against every requested uniform window:80 comparisons across the two cost
@@ -104,8 +104,8 @@ native counterpart. These normalizations retain native variation; they are not
 confidence intervals or causal correction. Whole-request distributions include
 IPC, poisoning and validation; joint batch time includes client setup and drain.
 Neither is an isolated syscall or per-call binding measurement.
-[First comparisons](groups-uniform-20261019-01-data/first/uniform-comparisons.csv),
-[repeat comparisons](groups-uniform-20261019-01-data/repeat/uniform-comparisons.csv).
+[First comparisons](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/first/uniform-comparisons.csv),
+[repeat comparisons](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/repeat/uniform-comparisons.csv).
 
 Code inspection explains why this case cannot establish the intended policy
 conflict: both record layouts expose their distinguishing alignment in the
@@ -125,8 +125,8 @@ calibration could not determine TSC khz; Linux marked TSC unstable and stayed on
 HPET. The native launcher skipped its workload, while the compiled arm completed.
 That entire pair gets no differential or timing credit. Subsequent serial arms
 all retain TSC before/after. The existing strict clock checks remain unchanged.
-[All eight boot clock records](groups-uniform-20261019-01-data/clocks.csv),
-[all attempts](groups-uniform-20261019-01-data/attempts.csv).
+[All eight boot clock records](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/clocks.csv),
+[all attempts](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/attempts.csv).
 
 Twenty host controls pass, including six comparison checks replaying earlier
 actual KVM tables. The reader retains the earlier adaptive counterexample and
@@ -134,10 +134,10 @@ rejects short controls, missing clients/policies, duplicate windows and
 non-overlap. The short32-request controls of the previous16,384-request
 in-flight workload cannot price that long batch. Existing reports keep their
 original extraction unless uniform comparisons are explicitly requested.
-[Controls](groups-uniform-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/controls.csv).
 
 Generate ordinary `application_plan.py` plans as documented in
-[the fixture README](shared-groups/README.md), with `--algorithms pairs bulk`,
+[the fixture README](../../archive/experiments/rt-live/shared-groups/README.md), with `--algorithms pairs bulk`,
 the same adaptive catalog, `--transport wire --jobs 8192`. Add the observer and
 `--jobs 512` only for the observed plan. Execute each using the sole shared
 `tools/rt.py run --guest-jobs 1` command. All exact generation/run commands and
@@ -163,4 +163,4 @@ These include duplicate per-request extracts, raw arm tables/serial archives and
 this step’s build staging. The raw workload paths are now historical; source
 snapshots, command/input/build receipts, compact analyses/CSVs, actual component
 objects and the matching image/SDK remain. Both retained RT build roots stay
-below3GiB. [Retirement inventory](groups-uniform-20261019-01-data/retirement.csv).
+below3GiB. [Retirement inventory](../../archive/experiments/rt-live/groups-uniform-20261019-01-data/retirement.csv).

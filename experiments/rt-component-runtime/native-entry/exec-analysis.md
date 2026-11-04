@@ -6,9 +6,9 @@ KVM guests match256 file cases,256 directory/symlink cases,256 real exec
 results and eight32-line BusyBox outputs. Eight switches hold an old exec
 call; every held call finishes in its original version. Eight wrong-target
 partial updates reverse correctly, and the final compiled inverse removes all
-three registrations. All61 [extracted checks](exec-data/checks.csv) pass.
+three registrations. All61 [extracted checks](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/checks.csv) pass.
 
-The [selection](exec-data/selection.csv) comes from WK's completed scoped
+The [selection](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/selection.csv) comes from WK's completed scoped
 `144219Z` table: IDs13311,13029,12077 all admit their own bodies and closures.
 `bprm_stack_limits` is the new runtime original. It owns the lower argument
 stack bound used by exec, is reached during real BusyBox execution, and has a
@@ -29,7 +29,7 @@ The original code is unchanged.
 
 The new source write is eight bytes at offset16 of native BTF49961,
 `linux_binprm.argmin`. The four existing mapping-accounting declarations remain
-eight-byte fields at offsets296,320,328,336 of BTF50800. [Field declarations](exec-data/fields.csv)
+eight-byte fields at offsets296,320,328,336 of BTF50800. [Field declarations](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/fields.csv)
 are supplied before verification, for the source function that performs each
 write. The new entry binds native BTF function38604, with its actual
 `linux_binprm *` argument and integer return. Missing authority and authority
@@ -67,7 +67,7 @@ three registrations before source descriptors close. This covers the runtime's
 entry registration ledger. These bodies do not register timers or work items;
 automatic collection/rebinding of general source effects is not established.
 
-The [exec cases](exec-data/exec-cases.csv) use stack limits128 KiB,1 MiB and8 MiB
+The [exec cases](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/exec-cases.csv) use stack limits128 KiB,1 MiB and8 MiB
 and six argument shapes: one64-byte argument; eight4096-byte arguments;
 32 or128 arguments of8192 bytes; and17,000 or40,000 two-byte arguments.
 An empty environment keeps the compared input fixed. A close-on-exec pipe
@@ -79,7 +79,7 @@ Both compiled versions return source E2BIG24 times and successfully update
 the live argument bound:972 and916 changed-bound observations. The readback
 checks `argmin <= p` on success, not a general refinement proof for every exec.
 
-[Final counters](exec-data/counts.csv) show1,936 original stack-limit entries,
+[Final counters](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/counts.csv) show1,936 original stack-limit entries,
 1,664 attributed to actual tasks named BusyBox. Directory flags sees3,776
 BusyBox calls; accounting sees26,722 total calls,18,437 attributed to BusyBox.
 Every entry/version has positive BusyBox attribution, conserved entry/exit
@@ -88,7 +88,7 @@ deltas; its other three declared field stores are not independently read back.
 Task command attribution describes this workload and is not a uniform
 whole-kernel census. No object is copied per ordinary call.
 
-[Timings](exec-data/timings.csv) include deliberately held calls and existing
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/timings.csv) include deliberately held calls and existing
 grace periods. They measure completion of publication, not the instant an
 individual call site changes:
 
@@ -106,7 +106,7 @@ compiled, with substantial spread. There is no ordinary-call journal lookup
 or added runtime switching counter, but these timings do not isolate its cost
 or establish zero overhead.
 
-[Program readback](exec-data/programs.csv) shows117/175/73 instruction slots
+[Program readback](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/programs.csv) shows117/175/73 instruction slots
 for directory/exec/accounting in version1 and117/177/73 in version2. Exec JIT
 sizes are1,187/1,197 bytes. The manager verifies at3,945 processed instructions;
 exec at327/336, directory at2,218, accounting at79. Every limit stays1,000,000.
@@ -118,7 +118,7 @@ compressed. The reused L1 image has source commit
 typed replacement substrate and verifier extensions, not an unmodified stock
 kernel or the newer concurrent gitlink. No kernel/compiler rule is changed.
 
-[Run history](exec-data/attempts.csv) retains all four new raw roots. Run01
+[Run history](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/attempts.csv) retains all four new raw roots. Run01
 already matches all cases with a held accounting call, but does not hold exec
 or exercise source pointer-space refusal. Run02 holds actual exec and adds
 many-small-argument cases; its controller completes without failures. Run03
@@ -126,7 +126,7 @@ adds ordinary fork/exec/wait timing; it supplies the final61 checks above.
 There are no rejected or failed KVM attempts in this step.
 `results/rt-exec-setup-regression-20261014-01/` freshly repeats the preceding
 two-entry setup group on the final shared harness:48 checks,256 file cases,
-256 type cases and eight BusyBox outputs pass. [Source regression](exec-data/source-regression.csv)
+256 type cases and eight BusyBox outputs pass. [Source regression](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/source-regression.csv)
 confirms its source and both field tables match the earlier setup run04.
 The extractor additionally rechecks saved119 filesystem lifecycle checks and
 saved130 rseq checks; those are retained execution, not new runs here.

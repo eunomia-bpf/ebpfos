@@ -7,7 +7,7 @@ adds 21 common-input names to the earlier 145: **166/266 have common sampled
 classes, with 100 still unpriced**. Across the separate image profiles, 183
 names have active bindings and 172 have compiled samples; this is a union,
 not 183 simultaneously active functions. [Named coverage](scale-coverage.csv),
-[task summary](scale-task/scale-summary.csv).
+[task summary](../../../archive/experiments/eval/overhead/scale-task/scale-summary.csv).
 
 The missing registrations were already present in the retained task-context
 image. The original 22 selected definitions are retargeted, compiled, checked
@@ -22,8 +22,8 @@ registration, verifier relaxation or budget increase is made.
 Each repeat has native/compiled, ordinary/observed arms. The second repeat
 reverses both arm orders. Three rounds per arm run the same five jobs: syscall
 fixtures, BusyBox script/scheduling workers, files, pipes and process creation.
-All outputs match. [Every job](scale-task/scale-workloads.csv),
-[ratios and both repeats](scale-task/scale-workload-ratios.csv).
+All outputs match. [Every job](../../../archive/experiments/eval/overhead/scale-task/scale-workloads.csv),
+[ratios and both repeats](../../../archive/experiments/eval/overhead/scale-task/scale-workload-ratios.csv).
 Ordinary compiled/native median ratios across the two repeats are:
 
 | Workload | Ratio |
@@ -38,7 +38,7 @@ These are partial-kernel cohort costs, not the cost of a complete compiled OS
 or a bound on future runs. The process result changes sign; the syscall job's
 apparent gain is accompanied by large native-window variation below. Neither
 establishes a causal speedup. The earlier 162-function image's workload prices
-remain separate. Observation disturbance is [retained](scale-task/scale-observer-cost.csv)
+remain separate. Observation disturbance is [retained](../../../archive/experiments/eval/overhead/scale-task/scale-observer-cost.csv)
 and is never subtracted from ordinary timing.
 
 The client uses CLOCK_MONOTONIC for 64- and 256-call windows, four of each per
@@ -48,9 +48,9 @@ argument moves, result recording and loop work. Adjacent empty store-loop
 windows are retained without subtraction. There are 675,840 timed requests:
 645,120 for eligible functions, including 322,560 under compiled selection,
 plus 30,720 uncredited native-control requests.
-[Costs by repeat and length](scale-task/scale-syscall-costs.csv),
-[paired windows](scale-task/scale-syscall-pairs-00.csv),
-[actual argument windows](scale-task/scale-syscall-windows-00.csv).
+[Costs by repeat and length](../../../archive/experiments/eval/overhead/scale-task/scale-syscall-costs.csv),
+[paired windows](../../../archive/experiments/eval/overhead/scale-task/scale-syscall-pairs-00.csv),
+[actual argument windows](../../../archive/experiments/eval/overhead/scale-task/scale-syscall-windows-00.csv).
 Numbered CSV parts retain all rows and stay below 1 MB each.
 
 Inputs are root credential no-ops, nonexistent-TID signal-zero requests,
@@ -74,8 +74,8 @@ All 38,304 retained samples are accounted for, with zero observer recursion
 loss. The syscall jobs observe 169,362 body entries in each form across its
 two observed boots, covering all 169,344 requested calls/warmups plus 18 setup
 calls. Exact fixture-word and unswitched CPU/window joins retain 126 comparisons
-across all 21 names. [Fixture body spans](scale-task/scale-syscall-fixture-body.csv),
-[entry counters](scale-task/scale-counter-totals.csv).
+across all 21 names. [Fixture body spans](../../../archive/experiments/eval/overhead/scale-task/scale-syscall-fixture-body.csv),
+[entry counters](../../../archive/experiments/eval/overhead/scale-task/scale-counter-totals.csv).
 These spans include probes and exclude task dispatch before body entry.
 Rounded 30/30 ns fsync medians do not establish zero overhead: ordinary
 256-call fsync windows add 0.799/0.822 ns per request in the two repeats.
@@ -97,8 +97,8 @@ ordinary additions are 0.994/13.496 ns. Every selected compiled root has one
 explicit NULL guard, one native-helper boundary and zero loop-context bytes,
 outlined groups or JIT loop-check calls. Loop state explains none of this
 cohort's costs. Root size excludes helper bodies and dispatch.
-[All 21 roots in every loaded copy](scale-task/scale-code-counts.csv),
-[actual transfers](scale-task/scale-code-edges.csv). A backward native tail jump
+[All 21 roots in every loaded copy](../../../archive/experiments/eval/overhead/scale-task/scale-code-counts.csv),
+[actual transfers](../../../archive/experiments/eval/overhead/scale-task/scale-code-edges.csv). A backward native tail jump
 in those tables is not a source loop. These are structural attributions, not
 timed removals of checks or a universal instruction price.
 
@@ -106,7 +106,7 @@ Raw: `results/u-overhead-task-20261019/primary/`, including consumed objects,
 authority, source/dependencies, exact build and KVM commands, selection and
 restoration receipts, timestamps/counters and compressed serial/output.
 Four corrected pilot boots pass 20 windows with 6,384 retained samples; their
-older frame-pointer classes remain [separate](scale-task-pilot/scale-summary.csv).
+older frame-pointer classes remain [separate](../../../archive/experiments/eval/overhead/scale-task-pilot/scale-summary.csv).
 The initial failing compiled guest, refused-row harness failure and three
 admission runs remain separately retained and receive no passing timing credit.
 Fourteen report controls pass, including changed arguments, missing windows,

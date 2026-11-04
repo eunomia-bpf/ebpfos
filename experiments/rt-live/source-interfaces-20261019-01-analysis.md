@@ -24,7 +24,7 @@ Real frontend controls at-O0,-O2 and-Os preserve fixed/variadic source types,
 assembler names and flexible arrays while refusing tagged witness inputs.
 Their executable function bodies and emitted machine text remain identical to
 ordinary compilation,and LLVM verification passes.
-[Controls](source-interfaces-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/controls.csv).
 
 **The real fifo_open/stream_open import ABI refusal clears.** The existing
 checked linker joins pipe_lock,pipe_unlock and stream_open bodies,including
@@ -34,9 +34,9 @@ refuses its actual reference/argument contract. No native fallback is counted.
 The incomplete round_pipe_size_ul source record still refuses. All13 previous
 complete admissions retain: **45 compile,13 completely admit,8 prepare,6 link;
 new own-entry names0,frozen union3552 unchanged.**
-[All73 paired outcomes](source-interfaces-20261019-01-data/comparison.csv),
-[actual imports/refusals](source-interfaces-20261019-01-data/provider-imports.csv),
-[current refusal classes](source-interfaces-20261019-01-data/refusal-classes.csv).
+[All73 paired outcomes](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/comparison.csv),
+[actual imports/refusals](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/provider-imports.csv),
+[current refusal classes](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/refusal-classes.csv).
 This generic compiler repair is shared by component source builds;there is no
 per-function handling or second experiment runner,and no whole-image batch.
 
@@ -48,10 +48,10 @@ zero observed calls. Entry binding and observed execution remain separate.
 Per-function equivalence and per-call median/tail remain unmeasured;there is
 no new timing study. New-link throughput is0/hour across129.438s of the
 source-through-runtime replay. No verifier semantics or budget changes.
-[Readback](source-interfaces-20261019-01-data/live/readback.csv),
-[function observations](source-interfaces-20261019-01-data/live/functions.csv),
-[background checks](source-interfaces-20261019-01-data/background.csv),
-[guest-only revalidation rate](source-interfaces-20261019-01-data/throughput.csv).
+[Readback](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/live/readback.csv),
+[function observations](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/live/functions.csv),
+[background checks](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/background.csv),
+[guest-only revalidation rate](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/throughput.csv).
 
 Complete pipe and allocation replacement and mutable/shared-state two-algorithm
 PoC6 remain unaccepted. The original allocation23 remains a subset of305 roots.
@@ -64,7 +64,7 @@ Disk:retire1335 files/185242097 bytes of pushed inactive build
 products,including the baseline provider-wave products after5832e74c8 is
 confirmed pushed. Keep both RT roots below3GiB,the current active build and
 native image,and raw inputs/extracts used by the comparison.
-[Build retirement](source-interfaces-20261019-01-data/build-retirement.csv).
+[Build retirement](../../archive/experiments/rt-live/source-interfaces-20261019-01-data/build-retirement.csv).
 
 After the [manifest/provider replay](manifest-providers-20261019-01-analysis.md)
 is pushed,its predecessor build andconsumed raw pipeline/runtime products retire.

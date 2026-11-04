@@ -6,13 +6,13 @@ BusyBox page faults. Two compiled versions switch while an original call is
 held. Separate native and compiled four-vCPU KVM runs pass **293 current
 checks**, including 96 exact address/result/signal differentials. A fresh
 preceding four-component cancellation run also passes **409 checks**.
-[Check scopes](fault-data/checks-summary.csv) distinguish fresh execution
+[Check scopes](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/checks-summary.csv) distinguish fresh execution
 from the retained historical filesystem/rseq tables inside earlier reports.
 
 ## Selection and compilation
 
 WK's completed open-boundary `20261014T200028Z` admits this function's body
-and closure. Its [selected row](fault-data/wk-selection.csv) is a scalar
+and closure. Its [selected row](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/wk-selection.csv) is a scalar
 address predicate with no external source calls, mutable kernel fields,
 allocation or registration. BusyBox supplies frequent real callers. This
 adds one actual replaceable entry alongside the existing state-owning groups;
@@ -32,10 +32,10 @@ source guard, prototype, verifier condition or KOperation is added.
 
 The existing C++ source/BTF/import/context tools compile one object per
 component/version, ten objects total. The new source has an
-[empty kernel write set](fault-data/source-writes.csv); its original C body
+[empty kernel write set](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/source-writes.csv); its original C body
 is a direct subprogram, without a call to the native classifier. The entry
 binds native BTF function **44921**, prototype **20134**, with one scalar
-argument. Its two [program records](fault-data/fault-programs.csv) have
+argument. Its two [program records](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-programs.csv) have
 438/440 BPF slots, four functions and 2,361/2,371 JIT bytes. The instrumented
 entries process **6,055/6,065** instructions and the compiled manager **2,709**,
 under the unchanged **1,000,000** verifier limit.
@@ -45,14 +45,14 @@ fifth group. Loading, publication, quiescent waits and inverse operations all
 execute in verified compiled C. C++ prepares objects, transports requests and
 checks observations; Python orchestrates and reports. The preceding source
 modules and eight authority tables remain
-[byte-identical](fault-data/source-regression.csv).
+[byte-identical](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/source-regression.csv).
 
 ## Actual calls, switches and inverses
 
 The existing four groups run their preceding file/type/exec/mapping,
 allocator and process-wait differentials, thirty-two held switches and
 sixteen partial publication reversals. The new
-[eight histories](fault-data/fault-trials.csv) alternate the classifier
+[eight histories](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-trials.csv) alternate the classifier
 versions while a child is inside its old entry. Children are forked before
 threads and registrations. The publisher is created before releasing the
 child; publisher CPU 0, held child CPU 1 and observer CPU 2 keep diagnostic
@@ -61,13 +61,13 @@ release independent of the held fault.
 The observer sees both the group and actual binding UPDATING before setting
 a distinct blocked signal bit in the child's parent. The compiled diagnostic
 observes that bit and leaves its bounded hold. All eight
-[release records](fault-data/fault-gates.csv) report explicit release before
+[release records](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-gates.csv) report explicit release before
 expiry and no bad count. Every completed old call keeps the same version
 before and after the original predicate. Group epochs advance from one to
 nine; all four other registration journals remain unchanged.
 
 Both classifier versions execute actual BusyBox faults. After removal,
-[final counters](fault-data/fault-counts.csv) conserve **489,443** entered
+[final counters](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-counts.csv) conserve **489,443** entered
 and completed calls, including **396,477** with BusyBox's command name.
 Each version takes both predicate branches; all eight held calls finish.
 Retired observations stay unchanged across later workloads. The compiled
@@ -76,7 +76,7 @@ other four journals remain unchanged; a later BusyBox workload changes
 neither removed version's counters. This tests the runtime's actual entry
 registration ledger. The classifier itself performs no source registrations.
 
-The [96 user fault cases](fault-data/fault-cases.csv) exercise twelve
+The [96 user fault cases](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-cases.csv) exercise twelve
 addresses per switch: zero, small unmapped addresses, either side of the
 selected task limit, canonical kernel addresses, and either side/interior
 of the vsyscall page. Each child produces one actual classifier observation
@@ -87,7 +87,7 @@ These are actual Linux entry calls, not private object or scalar replays.
 
 ## Counterexamples retained and repaired
 
-[Run history](fault-data/run-history.csv) records three host-only failures.
+[Run history](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/run-history.csv) records three host-only failures.
 The source unit's unused task debug descriptions are ambiguous, so the
 diagnostic uses the complete task/signal header already derived for the
 same image's actual wait entry. No pointer contract is guessed. Compiling a
@@ -104,13 +104,13 @@ sequence loads the address limit in RAX, then writes only AL with `setbe`.
 On those false returns RAX is `140737488351232`, while its declared Boolean
 byte is zero. The source implementation and compiled predicate were correct.
 The corrected observer reads the declared byte and retains the full word in
-[96 records per guest](fault-data/fault-return-words.csv). The corrected pair
+[96 records per guest](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/fault-return-words.csv). The corrected pair
 matches all 96 results; all 32 high-word/false-byte observations remain
 visible. No source, physical ABI check or verifier rule is weakened.
 
 ## Timings and execution scope
 
-[Timing samples](fault-data/timings.csv) give new entry switch median
+[Timing samples](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/timings.csv) give new entry switch median
 **357.871 ms**, range **155.701–370.974 ms**, and one removal **187.516 ms**.
 These include request transport, diagnostic release and synchronous L1 grace
 periods. Eight ordinary map/fault/read/unmap batches of 32 pages have medians
@@ -122,7 +122,7 @@ calls do not consult the runtime's publication journal.
 
 Both guests use the retained L1 image, Linux **7.1.8 #6**, Clang/LLD
 **18.1.3**, four virtual CPUs and 1 GiB with `-enable-kvm -cpu host`.
-[Execution identities](fault-data/execution.csv) retain the image SHA and
+[Execution identities](../../../archive/experiments/rt-component-runtime/native-entry/fault-data/execution.csv) retain the image SHA and
 actual guest versions. The source pin is
 `afcb9745d94aecc2c106f8908342d2ff27172d3b`; the image has the previously
 landed generic typed-store/global-contract extensions and exclusive entry

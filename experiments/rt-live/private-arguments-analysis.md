@@ -4,9 +4,9 @@
 across other modules.** Canonical BusyBox membership remains49/1,012; individual
 execution hits and source-level differentials remain unmeasured. This step
 removes measured-in-code argument setup, without a new timing study. All per-call
-median/tail cells remain unavailable. [Module counts](private-arguments-data/modules.csv),
-[all181 functions/cost cells](private-arguments-data/functions.csv),
-[root instruction comparisons](private-arguments-data/root-code.csv).
+median/tail cells remain unavailable. [Module counts](../../archive/experiments/rt-live/private-arguments-data/modules.csv),
+[all181 functions/cost cells](../../archive/experiments/rt-live/private-arguments-data/functions.csv),
+[root instruction comparisons](../../archive/experiments/rt-live/private-arguments-data/root-code.csv).
 
 Raw: `results/rt-private-args-20261016-01/`; extract with
 `python3 experiments/rt-live/private_arguments_review.py --run RAW --out EXTRACTS`.
@@ -46,36 +46,36 @@ configuration occur in the pass.
 Across181 previously verified artifacts, **10 programs change**, with17 copied
 helper definitions (not17 Linux functions),68 removed formal slots and35
 source helper-call sites. All181 source field-authority tables remain equal.
-[Preparation](private-arguments-data/preparation.csv),
-[helper instances](private-arguments-data/helpers.csv).
+[Preparation](../../archive/experiments/rt-live/private-arguments-data/preparation.csv),
+[helper instances](../../archive/experiments/rt-live/private-arguments-data/helpers.csv).
 Eight compiler controls protect exported/source interfaces, escaping addresses,
 used arguments and pointer tails, and check idempotence. A writer fixture's
 4,097 separate native before/after return-and-memory records match.
-[Controls](private-arguments-data/controls.csv). These are host diagnostics,
+[Controls](../../archive/experiments/rt-live/private-arguments-data/controls.csv). These are host diagnostics,
 not Linux function differentials or a proof over all arguments.
 
 The actual old/new KVM JIT dumps remove **140 scalar-register zeroing
 instructions at35 static call sites**, four per call. This is a sum of static
 sites, not140 instructions removed on every invocation. Each of17 helper
 machine-code bodies is byte-identical; no load, NULL/probe guard, trap or source
-memory effect is deleted. [Byte comparisons](private-arguments-data/helper-code-controls.csv).
+memory effect is deleted. [Byte comparisons](../../archive/experiments/rt-live/private-arguments-data/helper-code-controls.csv).
 The two scheduler roots change `group_balance_cpu`37→29 instructions
 (106→88 bytes) and `sd_degenerate`61→45 (185→149). The largest other root,
 `is_mergeable_anon_vma`, changes169→117 (501→380). Register allocation exchanges
 r14/r15 in seven retained instructions there, and branch displacements follow
 layout changes; these are listed separately from deleted zeroings.
-[All root/helper instructions](private-arguments-data/jit-instructions.csv),
-[sequence differences](private-arguments-data/instruction-diffs.csv),
-[function counts](private-arguments-data/code-counts.csv),
-[resolved helper calls](private-arguments-data/calls.csv).
+[All root/helper instructions](../../archive/experiments/rt-live/private-arguments-data/jit-instructions.csv),
+[sequence differences](../../archive/experiments/rt-live/private-arguments-data/instruction-diffs.csv),
+[function counts](../../archive/experiments/rt-live/private-arguments-data/code-counts.csv),
+[resolved helper calls](../../archive/experiments/rt-live/private-arguments-data/calls.csv).
 
 The native Linux ELF is independently disassembled for all10 changed roots:
 205 instructions total. The retained native caller scan checks E8/E9 targets
 and confirms instruction alignment within each owning function. It finds12
 static native call/tail-jump edges, including two to `sd_degenerate`; four
 roots, including `group_balance_cpu`, have no confirmed direct edge.
-[Native instructions](private-arguments-data/native-instructions.csv),
-[caller edges](private-arguments-data/native-callers.csv). Raw includes whole
+[Native instructions](../../archive/experiments/rt-live/private-arguments-data/native-instructions.csv),
+[caller edges](../../archive/experiments/rt-live/private-arguments-data/native-callers.csv). Raw includes whole
 caller disassemblies. These are possible native caller paths, not recorded
 execution hits. Installed entry bytes prove the JMP into the queried JIT
 export; the per-root JIT exports retain the helper portion of the path.
@@ -100,10 +100,10 @@ then kills the workload and restores181; its259-byte partial tail gets no
 complete-block credit. All complete bodies match two separate native blocks:
 CPU hotplug, eight RR workers, nine interval checks, file/console/process/signal
 work. Each compiled arm passes905 actual entry-byte/target observations and
-loads all181 without a refusal. [Arms](private-arguments-data/arms.csv),
-[workload](private-arguments-data/workload.csv), [progress](private-arguments-data/progress.csv),
-[journals](private-arguments-data/journals.csv), [entry bytes](private-arguments-data/entry-bytes.csv),
-[JIT extents](private-arguments-data/jit-roots.csv).
+loads all181 without a refusal. [Arms](../../archive/experiments/rt-live/private-arguments-data/arms.csv),
+[workload](../../archive/experiments/rt-live/private-arguments-data/workload.csv), [progress](../../archive/experiments/rt-live/private-arguments-data/progress.csv),
+[journals](../../archive/experiments/rt-live/private-arguments-data/journals.csv), [entry bytes](../../archive/experiments/rt-live/private-arguments-data/entry-bytes.csv),
+[JIT extents](../../archive/experiments/rt-live/private-arguments-data/jit-roots.csv).
 
 The normal compiler-path check rebuilds eight changed BusyBox roots from the
 still-retained WK source archive. The older scheduler source archive has been
@@ -112,8 +112,8 @@ source or new WK verdict is invented. Both scheduler programs are transformed
 from the exact previously verified final IR in the primary arm. For the eight
 regenerated programs, code sections and field tables equal the primary inputs;
 full ELFs differ in BTF/debug/symbol metadata, and one load-fixture map extent
-also differs. [Full-object comparison](private-arguments-data/product-controls.csv),
-[section differences](private-arguments-data/product-sections.csv). Two further
+also differs. [Full-object comparison](../../archive/experiments/rt-live/private-arguments-data/product-controls.csv),
+[section differences](../../archive/experiments/rt-live/private-arguments-data/product-sections.csv). Two further
 KVM guests therefore load the actual regenerated objects with the other173,
 keeping181 linked together. They complete21/23 matching blocks and restore181
 on normal/forced exits; partial failure tail362 bytes. Together the four
@@ -137,7 +137,7 @@ push. `a282707af` normalizes those CSV fields without changing raw bytes,
 instruction counts or KVM outcomes; the feature commit stays in shared history.
 After both commits are pushed, retire **319,886,020 logical bytes** of completed
 guest/preparation/diagnostic builds and the preceding published BusyBox raw.
-[Retirement](private-arguments-data/retirement.csv). Keep the181-entry
+[Retirement](../../archive/experiments/rt-live/private-arguments-data/retirement.csv). Keep the181-entry
 `compact/current-functions.json` artifacts (two scheduler and eight regenerated
 BusyBox changes plus171 unchanged), current code evidence and the small prior
 poison/source handoff under this raw run's `prior-poison/`. Only two RT build
@@ -149,6 +149,6 @@ The source/fault handoff is retained at
 `results/rt-provider-closure-20261016-01/prior-poison/`, and complete native
 caller dumps at that run's `prior-native-callers/`. The successor also retains
 actual old/new JIT dumps from one running guest and the current182 artifacts.
-Its [retirement record](arrivals-data/retirement.csv) includes this removal.
-The later [provider retirement](provider-data/retirement.csv) moves the small
+Its [retirement record](../../archive/experiments/rt-live/arrivals-data/retirement.csv) includes this removal.
+The later [provider retirement](../../archive/experiments/rt-live/provider-data/retirement.csv) moves the small
 handoff and distinct-version code forward again before retiring arrival raw.

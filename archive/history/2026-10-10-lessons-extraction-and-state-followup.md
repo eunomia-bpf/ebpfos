@@ -37,9 +37,9 @@ are retained; independent scalar admission is not source-equivalence evidence.
 Completed [XGETBV](../lessons/xgetbv-needs-control-state-and-index-specific-semantics.md)
 and [XSETBV](../lessons/xsetbv-masks-have-dependencies-and-read-write-asymmetry.md)
 files now state their design alternatives and early controls. Their
-[read producer](../../experiments/proto/archive/native-abi/xgetbv-control-state/README.md) records
+[read producer](../experiments/proto/archive/native-abi/xgetbv-control-state/README.md) records
 256 native calls, distinguishing enabled and in-use state and changed exception
-classes when OS support is disabled. The [write producer](../../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md)
+classes when OS support is disabled. The [write producer](../experiments/proto/archive/native-abi/xsetbv-feature-dependencies/README.md)
 records 224 calls, including supported subsets that violate dependencies and
 a readable but unwritable index. Both preserve actual restoration and Linux
 recovery effects. Neither establishes a KOperation proof, compiled BPF
@@ -81,9 +81,9 @@ from the later two-run producer. LS deletes no lesson or raw artifact.
 Completed [shared-map timing](../lessons/px2-resident-jit-timing-spread.md#px2-shared-data-does-not-remove-load-variation)
 and [retained-load phase timing](../lessons/px2-resident-jit-timing-spread.md#px2-retained-load-ranking-across-phases)
 files preserve map IDs, stock work, JIT bytes, actual placement and descriptive
-quartiles. The [shared-map producer](../../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md)
+quartiles. The [shared-map producer](../experiments/proto/archive/loops/bpf-private-continuation-shared-map-loads/README.md)
 keeps recurrence code identical while argument rankings vary between copies.
-The [two-phase producer](../../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/README.md)
+The [two-phase producer](../experiments/proto/archive/loops/bpf-private-continuation-timing-phases/README.md)
 keeps all forty loads/map alive and preserves sampled BPF signs in a second
 sweep, while fixed native timing slots still vary. Neither isolates one CPU
 mechanism or selects a general compiler argument order. Final snapshots do not

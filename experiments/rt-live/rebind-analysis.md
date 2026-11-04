@@ -7,9 +7,9 @@ than skipping them. Two accepted arrivals replace entity_eligible through the
 same276-entry journal, slots1→2→1. An incompatible sched_domains_mutex_unlock
 offer refuses EPROTOTYPE and leaves its resident selected. All275 unaffected
 bindings keep their exact rebased source selections and active JIT targets.
-[Functions/cost columns](rebind-data/functions.csv), [modules](rebind-data/modules.csv),
-[retained selections](rebind-data/retained-residents.csv),
-[update admissions](rebind-data/update-admissions.csv).
+[Functions/cost columns](../../archive/experiments/rt-live/rebind-data/functions.csv), [modules](../../archive/experiments/rt-live/rebind-data/modules.csv),
+[retained selections](../../archive/experiments/rt-live/rebind-data/retained-residents.csv),
+[update admissions](../../archive/experiments/rt-live/rebind-data/update-admissions.csv).
 
 `bpf_ebpfos_function_entries_prepare` checks and resolves an entire inactive
 generation before changing that journal's target hash. It requires the same
@@ -41,32 +41,32 @@ native entries. Controller/initial load/cold failures are zero. Stale preparatio
 returns ESTALE; an invalid final compiled ID returns EPROTOTYPE. Every active
 entry remains unchanged after refusal and successful preparation, then targets
 the selected JIT after switching. **6,624 entry checks pass.**
-[Arms](rebind-data/arms.csv), [update controls](rebind-data/update-controls.csv),
-[journals](rebind-data/journals.csv), [entry-check parts](rebind-data/entry-byte-parts.csv).
+[Arms](../../archive/experiments/rt-live/rebind-data/arms.csv), [update controls](../../archive/experiments/rt-live/rebind-data/update-controls.csv),
+[journals](../../archive/experiments/rt-live/rebind-data/journals.csv), [entry-check parts](../../archive/experiments/rt-live/rebind-data/entry-byte-parts.csv).
 
 Native completes two BusyBox blocks; normal41, including two after the final
 276-binding update; forced39 plus219 incomplete tail bytes. Every complete
 body equals the separate native output. The partial tail receives no credit.
 This is workload-output agreement, not an individual source-function state
-or return differential. [Workload](rebind-data/workload.csv).
+or return differential. [Workload](../../archive/experiments/rt-live/rebind-data/workload.csv).
 
 The first later graph delivers the already verified private-packet cleanup:
 entity root24→22 JIT instructions/88→77B, with the189-instruction/707B
 vruntime_eligible helper byte-identical. The second reorders ordinary graph
 definitions without body changes: the root's loaded BTF ordinal changes41→65
 and the helper63→40. Cold binding resolves the new export, with distinct JIT
-addresses and unchanged native contracts. [Exports](rebind-data/updated-exports.csv),
-[code counts](rebind-data/code-counts.csv), [delta](rebind-data/instruction-delta.csv).
+addresses and unchanged native contracts. [Exports](../../archive/experiments/rt-live/rebind-data/updated-exports.csv),
+[code counts](../../archive/experiments/rt-live/rebind-data/code-counts.csv), [delta](../../archive/experiments/rt-live/rebind-data/instruction-delta.csv).
 This step adds no further compiler optimization. All496 before/after/native
 instructions remain individually listed and annotated; residual overhead is
 unchanged from the [packet analysis](packet-cleanup-analysis.md): checked
 untrusted reads/null guards, stock frames, wide-arithmetic expansion, copies
 and spills. Those safety checks are retained.
-[Instructions](rebind-data/instruction-attribution.csv).
+[Instructions](../../archive/experiments/rt-live/rebind-data/instruction-attribution.csv).
 
 The complete surviving native yield_task_fair caller dump is retained under
 raw code/. Native inlines entity_eligible; there are zero aligned direct root
-callers, and no observed-stack claim. [Caller relation](rebind-data/source-callers.csv).
+callers, and no observed-stack claim. [Caller relation](../../archive/experiments/rt-live/rebind-data/source-callers.csv).
 The installed entry still has one5-byte direct JMP outside the JIT body.
 Invocation gains no manager, bpf_prog_run wrapper, lock, atomic, table lookup,
 ticket, counter or version test. This is an additional transfer, not zero
@@ -80,7 +80,7 @@ predecessor controller (before its error-only selected-output guard) and the
 new weak-symbol manager. All276 initial bindings load/switch/restore,1,380
 entry checks pass and44 complete BusyBox blocks match native. This boot does
 not exercise late preparation: absence of the new kfunc remains EOPNOTSUPP.
-[Compatibility](rebind-data/legacy-compatibility.csv), exact binaries/source in
+[Compatibility](../../archive/experiments/rt-live/rebind-data/legacy-compatibility.csv), exact binaries/source in
 raw legacy-inputs.zip.
 
 Preparation diagnostics are retained honestly. An actual first compiled boot
@@ -93,7 +93,7 @@ retaining74,698 preceding IDs. The final link resolves all entry APIs.
 Earlier native-image assembly variants were never booted. Source counter/line
 changes also moved the initcall section name; regenerate Linux's initcall
 selector from the final object before relinking. These repairs change no
-verification rule. [Failures](rebind-data/preparation-failures.csv).
+verification rule. [Failures](../../archive/experiments/rt-live/rebind-data/preparation-failures.csv).
 
 Actual tools: LLVM18.1.3/BPFv4 source emitter, BPFv3 cold manager, Linux7.1.8
 build6 native aggregate. The historical2,048-subprogram cap is unchanged;
@@ -127,7 +127,7 @@ After featuref5a9a0363 and its extracts were pushed, retired finished rebind
 scratch (7,211 files/2,883,863,847 logical bytes) and superseded pushed packet-
 cleanup verifier/guest-transport bulk (1,106 files/7,421,100 logical bytes).
 The complete per-file inventory preceded deletion; the
-[summary](rebind-data/retirement.csv) totals8,317 files/2,891,284,947 logical
+[summary](../../archive/experiments/rt-live/rebind-data/retirement.csv) totals8,317 files/2,891,284,947 logical
 bytes, not measured filesystem reclamation. All276 selected triples, promoted
 tools, current full KVM output, source/control archives and both final/failed
 execution images remain. The failed image is retained under raw

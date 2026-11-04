@@ -5,8 +5,8 @@ Raw: `results/rt-unused-entry-20261019-01/`. The shared
 **umount_check at its real fs/dcache.c entry, with16 observed BusyBox calls**.
 The frozen checked union gains one name,3,623→3,624; this is a scoped union
 delta, not a claim that all those functions ran together. Scheduler gain0.
-[Counts and scope](unused-entry-20261019-01-data/summary.csv),
-[checked entry/call receipts](unused-entry-20261019-01-data/after/live/functions.csv).
+[Counts and scope](../../archive/experiments/rt-live/unused-entry-20261019-01-data/summary.csv),
+[checked entry/call receipts](../../archive/experiments/rt-live/unused-entry-20261019-01-data/after/live/functions.csv).
 
 The independently admitted body already represented its unused first input
 as integer64. Native packet restoration instead rebuilt that input as void*,
@@ -30,8 +30,8 @@ All3 eligible names are freshly compiled from the original configured source:
 2 compile,1 independently admits. irq_forced_thread_fn stops at actual
 LEA64r assembly requirements; handle_irq_event_percpu lacks the registered
 __handle_irq_event_percpu import. Only umount_check reaches entry loading.
-[Entire class](unused-entry-20261019-01-data/native-result-class.csv),
-[all selected outcomes](unused-entry-20261019-01-data/outcomes.csv).
+[Entire class](../../archive/experiments/rt-live/unused-entry-20261019-01-data/native-result-class.csv),
+[all selected outcomes](../../archive/experiments/rt-live/unused-entry-20261019-01-data/outcomes.csv).
 The larger argument-zero group remains a separate contract problem: native
 void pointers do not establish stronger compiled object requirements.
 
@@ -50,8 +50,8 @@ aggregate workload comparisons, not individual function return/state
 differentials. Switching occurs between completed workload windows; arbitrary
 in-flight kernel-stack quiescence is not demonstrated here. Completed effects
 are retained; no migration or effect inversion is claimed.
-[Transitions](unused-entry-20261019-01-data/after/live/named-commands.csv),
-[workloads](unused-entry-20261019-01-data/after/live/named-workload.csv).
+[Transitions](../../archive/experiments/rt-live/unused-entry-20261019-01-data/after/live/named-commands.csv),
+[workloads](../../archive/experiments/rt-live/unused-entry-20261019-01-data/after/live/named-workload.csv).
 
 Five KVM boots run in total:one source-check guest plus the two paired
 workload runs. Both arms use the same L1-enabled Linux7.1.8#6 image from
@@ -83,7 +83,7 @@ Extract with:
 ```sh
 python3 experiments/rt-live/unused_entry_analyze.py \
   --raw results/rt-unused-entry-20261019-01 \
-  --out experiments/rt-live/unused-entry-20261019-01-data
+  --out archive/experiments/rt-live/unused-entry-20261019-01-data
 ```
 
 The positive packaged per-process policy benefit and capability-retirement
@@ -91,11 +91,11 @@ checks remain in their preceding analyses. This additional real-entry link
 does not establish independent compiled mutable algorithms, joint effect
 rollback or full PoCs5/6 acceptance.
 
-After b0da5edeb reached origin/main, retired1,501 regular files/31,730,008 logical bytes and24 own symlinks from this completed step. CRC/SHA-checked inputs.zip and outputs.zip retain the exact scoped inputs,source snapshots,failed diagnostics and KVM exports. All25 evidence CSVs reproduce byte-for-byte after expanded-original removal,with0 new compiler/KVM calls. The earlier result-class evidence and borrowed images/tools remain unchanged. Both RT build roots stay below3GB. [Retirement/readback](unused-entry-20261019-01-data/retirement.csv). Restore both ZIPs at the repository root with unzip to retain executable and symlink modes;borrowed SDK/image paths are still required for a fresh execution.
+After b0da5edeb reached origin/main, retired1,501 regular files/31,730,008 logical bytes and24 own symlinks from this completed step. CRC/SHA-checked inputs.zip and outputs.zip retain the exact scoped inputs,source snapshots,failed diagnostics and KVM exports. All25 evidence CSVs reproduce byte-for-byte after expanded-original removal,with0 new compiler/KVM calls. The earlier result-class evidence and borrowed images/tools remain unchanged. Both RT build roots stay below3GB. [Retirement/readback](../../archive/experiments/rt-live/unused-entry-20261019-01-data/retirement.csv). Restore both ZIPs at the repository root with unzip to retain executable and symlink modes;borrowed SDK/image paths are still required for a fresh execution.
 
 On the subsequent accepted-generation step `a804e09a5`, retired this run's
 pushed outputs.zip (2,598,454 bytes), the largest inactive
 RT output archive, after25 core reader CSVs reproduced byte-for-byte. inputs.zip,
 analysis and committed extracts remain;earlier full output-replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](memory-generation-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-generation-20261019-01-data/retirement.csv).

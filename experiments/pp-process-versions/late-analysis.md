@@ -77,10 +77,10 @@ a diagnostic carrier; publication and policy bodies are verified eBPF, while
 page-cache/COW code remains native Linux. General direct-call routing,
 VMA-field-reading policies and full current RT workload integration remain open.
 
-[Progress](late-data/late-progress.csv), [imports](late-data/late-imports.csv),
-[refusals](late-data/late-refusals.csv), [outcomes](late-data/late-outcomes.csv),
-[attempts](late-data/late-attempts.csv), [policy costs](late-data/aligned-costs.csv),
-[phase results](late-data/aligned-phases.csv) and [RT journal](late-data/rt-integration.csv)
+[Progress](../../archive/experiments/pp-process-versions/late-data/late-progress.csv), [imports](../../archive/experiments/pp-process-versions/late-data/late-imports.csv),
+[refusals](../../archive/experiments/pp-process-versions/late-data/late-refusals.csv), [outcomes](../../archive/experiments/pp-process-versions/late-data/late-outcomes.csv),
+[attempts](../../archive/experiments/pp-process-versions/late-data/late-attempts.csv), [policy costs](../../archive/experiments/pp-process-versions/late-data/aligned-costs.csv),
+[phase results](../../archive/experiments/pp-process-versions/late-data/aligned-phases.csv) and [RT journal](../../archive/experiments/pp-process-versions/late-data/rt-integration.csv)
 reproduce with `late_report.py --run results/pp-late-20261016-02 --failed-run
 results/pp-late-20261016-01 --out <directory>`. `rt_run.py --late-views` builds
 only focused C/C++ workers/controllers and the small manager/policy objects.
@@ -89,7 +89,7 @@ reporter.
 
 After evidence commit `d80505171` reached origin/main, both owned attempt
 build trees were removed with no live cwd/file/mapping references. The
-[retirement extract](late-data/build-retirement.csv) records 78,200,832
+[retirement extract](../../archive/experiments/pp-process-versions/late-data/build-retirement.csv) records 78,200,832
 allocated bytes removed. Exact compressed sources/binaries and both raw
 attempts remain, together with the reused image; no `.build/pp-*` tree
 remains. Raw receipt: `results/pp-late-20261016-02/build-retirement.json.gz`.

@@ -13,7 +13,7 @@ import tempfile
 
 
 PREFIXES = ('tools', 'runtime/link', 'runtime/tests',
-            'experiments/wk-whole-kernel', 'experiments/p-asm-files', 'experiments/rt-live')
+            'archive/experiments/wk-whole-kernel', 'archive/experiments/p-asm-files', 'archive/experiments/rt-live')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
 
 
@@ -210,7 +210,7 @@ def build_sources(runner, captured, repository):
     try:
         runner.ROOT = source
         runner.TOOLS = source / 'tools/componentizer'
-        runner.HERE = source / 'experiments/wk-whole-kernel'
+        runner.HERE = source / 'archive/experiments/wk-whole-kernel'
         if cache is not None:
             def command(recipe, *args, **kwargs):
                 if not recipe.get('kind', '').startswith('build/'):

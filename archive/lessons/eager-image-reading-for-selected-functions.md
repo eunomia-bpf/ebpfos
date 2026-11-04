@@ -76,7 +76,7 @@ Measure missed links with small real member sets and inspect when bodies are mat
 
 [Recursive source walks](repeated-recursive-source-closure-walks.md), [evidence-cache validity](offline-cache-validity.md), [actual retained source closure](retained-local-closure.md), [host memory kills](../../docs/lessons/workspace-group-oom.md), [materializer name lookup](materializer-method-hid-body-helper.md), [result readiness](result-manifest-before-payload-completion.md).
 
-The [October31 alias extraction follow-up](../../experiments/p-compiler/lazy-function-aliases/analysis.md)
+The [October31 alias extraction follow-up](../experiments/p-compiler/lazy-function-aliases/analysis.md)
 compares direct and addressed aliases, pointer-result contracts, closures and
 text input against eager output. A synthetic selected-root control uses less
 peak RSS without changing its unit bytes; the existing split-product KVM

@@ -10,9 +10,9 @@ The committed P/SC handoff (`90f02f2b5`) verified a common five-body graph:
 linked. RT offers every new name together and offers the new complete graph
 for the existing name through the same version-update path. This is combined
 runtime installation credit, not new compiler admission credit.
-[P/SC's scoped source/ABI evidence](../p-asm-files/cpu-util-physical-abi-20261017/analysis.md),
-[functions](cpu-arrivals-data/functions.csv),
-[modules](cpu-arrivals-data/modules.csv).
+[P/SC's scoped source/ABI evidence](../../archive/experiments/p-asm-files/cpu-util-physical-abi-20261017/analysis.md),
+[functions](../../archive/experiments/rt-live/cpu-arrivals-data/functions.csv),
+[modules](../../archive/experiments/rt-live/cpu-arrivals-data/modules.csv).
 
 The handoff needs the one newly registered checked NULL-task specialization
 of `cpu_util`. RT constructs its matching 8,518-entry native image itself,
@@ -25,8 +25,8 @@ makes 282, and the retained RT substrate appends its existing initializer.
 The image is cold-booted separately in every guest. No live task/runqueue
 layout is changed or migrated. All retained bindings and complete source
 field tables are freshly relocated to the execution image before admission.
-[Image identities](cpu-arrivals-data/images.csv),
-[machine inputs](cpu-arrivals-data/machine-inputs.csv).
+[Image identities](../../archive/experiments/rt-live/cpu-arrivals-data/images.csv),
+[machine inputs](../../archive/experiments/rt-live/cpu-arrivals-data/machine-inputs.csv).
 
 Separate native, normal and forced-failure four-vCPU/2-GiB KVM guests boot
 the matching image and each report 8,518 live registrations, with zero
@@ -38,17 +38,17 @@ Native completes 2 BusyBox blocks, normal 58 including
 55 complete blocks plus 179 partial-tail bytes.
 All complete bodies equal native. The intended failure triggers successful
 rollback and receives no successful-workload credit; partial tails receive no
-complete-block credit. [Arms](cpu-arrivals-data/arms.csv),
-[journal](cpu-arrivals-data/journals.csv),
-[workload](cpu-arrivals-data/workload.csv),
-[entry bytes](cpu-arrivals-data/entry-bytes.csv).
+complete-block credit. [Arms](../../archive/experiments/rt-live/cpu-arrivals-data/arms.csv),
+[journal](../../archive/experiments/rt-live/cpu-arrivals-data/journals.csv),
+[workload](../../archive/experiments/rt-live/cpu-arrivals-data/workload.csv),
+[entry bytes](../../archive/experiments/rt-live/cpu-arrivals-data/entry-bytes.csv).
 
 All 354 previous names remain. 338 prior object/IR/field triples remain
 byte-identical; 16 previous names select changed graphs, including
 the offered `effective_cpu_util` graph. Fresh sites are retained for every
 binding. The changed image/source coordinates mean this is not a causal
-performance comparison. [Artifact comparisons](cpu-arrivals-data/artifact-rebase.csv),
-[cohort](cpu-arrivals-data/cohort.csv).
+performance comparison. [Artifact comparisons](../../archive/experiments/rt-live/cpu-arrivals-data/artifact-rebase.csv),
+[cohort](../../archive/experiments/rt-live/cpu-arrivals-data/cohort.csv).
 
 The snapshot-sized runner introduced in `74a9739eb` builds both cold endpoints
 from every offered name; no hand-maintained capacity or per-function setup is
@@ -68,12 +68,12 @@ bodies, native boundaries/callees and native caller edges. Root static sizes:
 The 3,036-row instruction catalog includes repeated shared bodies,
 native/execution-image readbacks and unselected siblings. Its total is not
 per-call overhead, and static body sizes are not executed instruction counts.
-[Root sizes](cpu-arrivals-data/new-code-counts.csv),
-[calls](cpu-arrivals-data/new-calls.csv),
-[callers](cpu-arrivals-data/new-native-callers.csv),
-[instructions part 1](cpu-arrivals-data/new-instructions-01.csv).
-[Every thin-wrapper instruction](cpu-arrivals-data/wrapper-instructions.csv)
-and its [category deltas](cpu-arrivals-data/wrapper-delta.csv) distinguish
+[Root sizes](../../archive/experiments/rt-live/cpu-arrivals-data/new-code-counts.csv),
+[calls](../../archive/experiments/rt-live/cpu-arrivals-data/new-calls.csv),
+[callers](../../archive/experiments/rt-live/cpu-arrivals-data/new-native-callers.csv),
+[instructions part 1](../../archive/experiments/rt-live/cpu-arrivals-data/new-instructions-01.csv).
+[Every thin-wrapper instruction](../../archive/experiments/rt-live/cpu-arrivals-data/wrapper-instructions.csv)
+and its [category deltas](../../archive/experiments/rt-live/cpu-arrivals-data/wrapper-delta.csv) distinguish
 landing padding, frame setup, argument preparation, calls/tail jumps and returns.
 Each CFS wrapper adds six landing/frame/return instructions and needs one
 fewer argument-preparation instruction, giving the net five-instruction
@@ -91,7 +91,7 @@ while retaining the same 48 reserved entry sites.
 An initial host-only preparation lost the copied entry reader executable bit;
 restoring its mode reruns the unchanged reader before any replacement is
 activated. This is a driver setup failure, not a verifier refusal.
-[Diagnostic](cpu-arrivals-data/diagnostics.csv).
+[Diagnostic](../../archive/experiments/rt-live/cpu-arrivals-data/diagnostics.csv).
 
 No timing study is run. Individual hits, state differentials and per-call
 median/tail costs remain unmeasured and their cells stay empty. Static source
@@ -132,4 +132,4 @@ observations. All 1076 current artifact/image references remain hash-identical;
 all 6 own/dependency archives pass CRC checks and the three native IR/aggregate
 streams pass gzip checks. Canonical manifests, images, function triples and
 source/input archives remain, with two reusable RT build roots.
-[Retirement inventory](cpu-arrivals-data/retirement.csv).
+[Retirement inventory](../../archive/experiments/rt-live/cpu-arrivals-data/retirement.csv).

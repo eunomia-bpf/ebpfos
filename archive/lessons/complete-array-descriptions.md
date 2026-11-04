@@ -5,7 +5,7 @@ first attachment reported two completed declarations, and a second attachment
 reported one more change even though the resulting IR descriptions were the
 same. The existing idempotence case failed. The full failure and focused
 artifacts are retained under `results/v-l5-mixed-fields/` and recorded in the
-[L5 CSV](../../experiments/v-linking/l5/results.csv).
+[L5 CSV](../experiments/v-linking/l5/results.csv).
 
 Array completion was rebuilding an already-complete source array and
 incrementing its change count. A complete source declaration already states

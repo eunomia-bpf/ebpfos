@@ -50,9 +50,9 @@ windows per group use ordinary syscalls against a shared inode, descriptor
 aliases and mappings. All14 file outputs match native:1,288 checks per arm,
 2,576 combined. Both controllers exit0; both27-command histories end native at
 depth0 with three acknowledged pending recoveries each.
-[Arms](pending-interface-data/arms.csv), [checks](pending-interface-data/checks.csv),
-[commands](pending-interface-data/commands.csv), and
-[bindings](pending-interface-data/bindings.csv).
+[Arms](../../archive/experiments/rt-live/pending-interface-data/arms.csv), [checks](../../archive/experiments/rt-live/pending-interface-data/checks.csv),
+[commands](../../archive/experiments/rt-live/pending-interface-data/commands.csv), and
+[bindings](../../archive/experiments/rt-live/pending-interface-data/bindings.csv).
 
 Across the two groups, six write-only and four frozen controls all load and
 prepare successfully, then return real errno-EPERM at selection/recovery.
@@ -61,9 +61,9 @@ neither forbidden output file exists. All six healthy recoveries preserve the
 last acknowledged binding map and its history depth. Only later ordinary
 rollbacks consume successful history entries. The valid mmap policy is observed
 again after recovery through actual workload PTEs and shared-file visibility.
-[Transport settings](pending-interface-data/transport.csv),
-[refusals](pending-interface-data/refusals.csv), and
-[recoveries](pending-interface-data/recoveries.csv).
+[Transport settings](../../archive/experiments/rt-live/pending-interface-data/transport.csv),
+[refusals](../../archive/experiments/rt-live/pending-interface-data/refusals.csv), and
+[recoveries](../../archive/experiments/rt-live/pending-interface-data/recoveries.csv).
 
 The unreadable-reply ordering follows the retained client and actual map
 permissions, using the same mechanism as the earlier
@@ -79,7 +79,7 @@ loader: five previously linked entries switch5→0→5→0 through `batch`. All 
 compiled workload windows match native,114 deterministic checks combined;
 all25 entry-word readbacks match. The pending-recovery reader preserves the
 existing global settled-transaction checks. No whole-image batch runs.
-[Entry bytes](pending-interface-data/entry-bytes.csv).
+[Entry bytes](../../archive/experiments/rt-live/pending-interface-data/entry-bytes.csv).
 
 Twenty-two host controls pass, including unexpected work during recovery,
 wrong restored bindings, an unknown selection reported known, recovery that
@@ -98,14 +98,14 @@ code physically, discover arbitrary aliases/callbacks or establish two
 independent stateful algorithms. The mapping policies remain same-source
 specializations. PoCs5/6 and the conflicting-policy usefulness result remain
 unaccepted; their closed timebox is not reopened.
-[Compatibility scope](pending-interface-data/compatibility.csv).
+[Compatibility scope](../../archive/experiments/rt-live/pending-interface-data/compatibility.csv).
 
 31 selected exports per group are not31 newly witnessed bodies. The changed
 mmap policy has ordinary-workload evidence; no new counters/timings run and all
 per-call medians/tails remain unavailable in
-[the cost extract](pending-interface-data/per-call-cost.csv).
+[the cost extract](../../archive/experiments/rt-live/pending-interface-data/per-call-cost.csv).
 The frozen committed WK union is3,293, scheduler296 and BusyBox163, RT gain0;
-it is an evidence union, not simultaneous activation. [Headline](pending-interface-data/headline.csv).
+it is an evidence union, not simultaneous activation. [Headline](../../archive/experiments/rt-live/pending-interface-data/headline.csv).
 Exact source, SDK, objects, cold binaries, plans and raw outputs remain in
 untracked checked ZIPs; expanded copies retire only after analysis/CSVs push.
 
@@ -124,6 +124,6 @@ back into temporary scratch reran the actual shared task and batch readers,
 without a surviving build directory:14 file differentials,2,576 task syscall
 checks,10 kernel permission failures,6 acknowledged recoveries,6 blocked execs,
 and25 global entry checks still pass. This is receipt replay, not another
-KVM run. [Archives](pending-interface-data/archives.csv),
-[retirement](pending-interface-data/retirement.csv), [remaining builds](pending-interface-data/remaining-builds.csv),
-and [readback](pending-interface-data/post-retirement-readback.csv).
+KVM run. [Archives](../../archive/experiments/rt-live/pending-interface-data/archives.csv),
+[retirement](../../archive/experiments/rt-live/pending-interface-data/retirement.csv), [remaining builds](../../archive/experiments/rt-live/pending-interface-data/remaining-builds.csv),
+and [readback](../../archive/experiments/rt-live/pending-interface-data/post-retirement-readback.csv).

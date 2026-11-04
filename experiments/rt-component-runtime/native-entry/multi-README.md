@@ -11,9 +11,9 @@ of one component while the other stays published. Seventeen BusyBox outputs
 and the existing file, type, exec and mapping cases match native Linux.
 A fresh standalone eight-entry regression passes 88 checks.
 
-[Analysis](multi-analysis.md), [component objects](multi-data/components.csv),
-[independent switches](multi-data/secondary-trials.csv),
-[removal](multi-data/secondary-removal.csv), [checks](multi-data/checks.csv).
+[Analysis](multi-analysis.md), [component objects](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/components.csv),
+[independent switches](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/secondary-trials.csv),
+[removal](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/secondary-removal.csv), [checks](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/checks.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-multi \

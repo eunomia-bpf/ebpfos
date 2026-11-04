@@ -26,7 +26,7 @@
     "subprograms.so"
   ],
   "raw": "results/u-wave38-20261027/",
-  "report": "experiments/u-imports/wave38-20261027/",
+  "report": "archive/experiments/u-imports/wave38-20261027/",
   "durable_reusable_inputs": "/workspaces/u-inputs/wave38-20261027",
   "active_compiler_artifacts": 44,
   "compiler_snapshot": "results/u-wave38-20261027/compiler.json",

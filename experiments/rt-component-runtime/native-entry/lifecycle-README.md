@@ -14,9 +14,9 @@ files preserve writes completed while the group is absent. The final pair
 passes119 extracted checks; the earlier130 rseq checks are rechecked from
 retained output on the same image.
 
-[Analysis](lifecycle-analysis.md), [71 lifecycle checks](lifecycle-data/lifecycle-checks.csv),
-[48 fresh preceding-group checks](lifecycle-data/prior-checks.csv),
-[trials](lifecycle-data/lifecycles.csv), [timings](lifecycle-data/lifecycle-timings.csv).
+[Analysis](lifecycle-analysis.md), [71 lifecycle checks](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-checks.csv),
+[48 fresh preceding-group checks](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/prior-checks.csv),
+[trials](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycles.csv), [timings](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-timings.csv).
 The source performs no timer/work registrations; this step owns actual runtime
 entry registrations. Shared layouts stay unchanged.
 

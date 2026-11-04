@@ -52,7 +52,7 @@ separate, so an early prepare failure never restores an unvisited population.
 Private Native control storage, lifetimes, valid allocation extents, complete
 populations, converted-output separation and distinct virtual aliases remain
 contracts.
-`results/v-l5-population-spans/` and the [lane CSV](../../experiments/v-linking/l5/results.csv)
+`results/v-l5-population-spans/` and the [lane CSV](../experiments/v-linking/l5/results.csv)
 retain the actual host failure and KVM outcomes; this is not a general alias or
 ownership proof.
 

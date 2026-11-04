@@ -5,18 +5,18 @@ cohort. Two copies of a 108-original scheduler subset now load successfully.** T
 is still the activation baseline. This run prepares WK's newer 178-own-admitted
 scheduler roots, rather than replacing the baseline with a smaller claimed
 success. The cohorts differ: 57 new roots enter and 14 previous roots, including
-13 previously active entries, are absent. Their [complete union](frontier-data/cohort-delta.csv)
+13 previously active entries, are absent. Their [complete union](../../archive/experiments/rt-live/frontier-data/cohort-delta.csv)
 is not a same-input compiler comparison or an aggregate activation count.
 
 Raw evidence is `results/rt-scheduler-frontier-20261015-07/`. The
-[178 requested roots](frontier-data/requested.csv),
-[missing dependencies](frontier-data/missing-dependencies.csv),
-[real KVM load refusals](frontier-data/load-failures.csv),
-[nine initial KVM arms](frontier-data/workloads.csv),
-[native per-call windows](frontier-data/native-per-call.csv),
-[33 host controls](frontier-data/controls.csv),
-[unchecked differentials](frontier-data/differential.csv), and
-[execution identities](frontier-data/identities.csv) keep preparation, native
+[178 requested roots](../../archive/experiments/rt-live/frontier-data/requested.csv),
+[missing dependencies](../../archive/experiments/rt-live/frontier-data/missing-dependencies.csv),
+[real KVM load refusals](../../archive/experiments/rt-live/frontier-data/load-failures.csv),
+[nine initial KVM arms](../../archive/experiments/rt-live/frontier-data/workloads.csv),
+[native per-call windows](../../archive/experiments/rt-live/frontier-data/native-per-call.csv),
+[33 host controls](../../archive/experiments/rt-live/frontier-data/controls.csv),
+[unchecked differentials](../../archive/experiments/rt-live/frontier-data/differential.csv), and
+[execution identities](../../archive/experiments/rt-live/frontier-data/identities.csv) keep preparation, native
 execution, verifier admission and activation separate.
 
 ## Complete linking before publication
@@ -112,7 +112,7 @@ passed. No zero-overhead conclusion follows from a failed load.
 
 `--live-entries-only` additionally propagates register-ABI and native text-site
 refusals through the same direct-call graph. The generated
-[70 refusal records](frontier-data/subset-refusals.csv) leave 108 live-entry
+[70 refusal records](../../archive/experiments/rt-live/frontier-data/subset-refusals.csv) leave 108 live-entry
 roots from the requested 178. This is a preparation subset, not 108 active
 functions. Its first KVM load repeats the static `account_guest_time` failure
 at 312 processed instructions.
@@ -163,19 +163,19 @@ The matching ordinary libbpf fixes the transport failure with the **unchanged**
 108-original ELF and 59-row authority table. Both copies load in KVM, checking
 all 108 originals and 17 support globals at **5,902 processed instructions**
 under the unchanged 1,000,000 limit. The same six `account_guest_time` writes
-now pass independent verification. [Admission extracts](frontier-data/admissions.csv),
-[59 bound records](frontier-data/bound-authority.csv),
-[SDK controls](frontier-data/sdk-controls.csv),
-[follow-up KVM outcomes](frontier-data/follow-up-workloads.csv), and
-[final identities](frontier-data/final-identities.csv) retain the actual result.
+now pass independent verification. [Admission extracts](../../archive/experiments/rt-live/frontier-data/admissions.csv),
+[59 bound records](../../archive/experiments/rt-live/frontier-data/bound-authority.csv),
+[SDK controls](../../archive/experiments/rt-live/frontier-data/sdk-controls.csv),
+[follow-up KVM outcomes](../../archive/experiments/rt-live/frontier-data/follow-up-workloads.csv), and
+[final identities](../../archive/experiments/rt-live/frontier-data/final-identities.csv) retain the actual result.
 The old SDK with the new size check refuses both copies with `EOPNOTSUPP`
 before loading; the complete table is never silently dropped again.
 
 The revised cold controller requires a failed preparation to leave no live
 journal or active version, rather than assuming one diagnostic errno. All
 108 generated single-entry preparation probes return `EOPNOTSUPP`, as does
-the complete set; the [cold journal](frontier-data/cold-journal.csv) and
-[per-function refusals](frontier-data/cold-bindings.csv) retain them. No entry
+the complete set; the [cold journal](../../archive/experiments/rt-live/frontier-data/cold-journal.csv) and
+[per-function refusals](../../archive/experiments/rt-live/frontier-data/cold-bindings.csv) retain them. No entry
 publishes and neither version executes. This is a common L1 program-context
 eligibility refusal, not 108 separate differential failures. The loaded ELF
 contains only standard helper IDs 153 and 154 (23 and five call sites), both
@@ -195,4 +195,4 @@ analysis and CSVs are committed before deleting cited, pushed raw results.
 The active build retains only inputs used by the next context-eligibility run;
 no additional compressed build archive is created for this step.
 
-Cleanup (2026-10-15): removed 197 cited, pushed RT raw outputs and 40 inactive build outputs (18797961216 allocated bytes); retained the one active 912-MB input tree and uncited results; [exact removed paths/citations](frontier-data/cleanup.csv).
+Cleanup (2026-10-15): removed 197 cited, pushed RT raw outputs and 40 inactive build outputs (18797961216 allocated bytes); retained the one active 912-MB input tree and uncited results; [exact removed paths/citations](../../archive/experiments/rt-live/frontier-data/cleanup.csv).

@@ -4,7 +4,7 @@
 LLVMContext. Calling it during source prototype lookup changed serialized
 bitcode even though printed IR and source instructions were identical.
 
-The [assembly-pipeline cleanup](../../experiments/p-compiler/direct-native-emission/analysis.md)
+The [assembly-pipeline cleanup](../experiments/p-compiler/direct-native-emission/analysis.md)
 repeats this with `ebpfos.asm.mc-refusal`: the old optional lifting diagnostic
 registered an unused kind while leaving printed IR and the emitted ELF
 unchanged. The default pipeline omits that redundant diagnostic roundtrip.

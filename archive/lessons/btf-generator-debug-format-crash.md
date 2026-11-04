@@ -93,7 +93,7 @@ repaired DWARF/BTF and enum control remain in the report's raw archive.
 
 ## Native diagnostic object descriptions, 2026-10-15
 
-The [call-cost study](../../experiments/proto/archive/performance/admitted-call-cost/README.md)
+The [call-cost study](../experiments/proto/archive/performance/admitted-call-cost/README.md)
 records a module producer failure with mixed native LLVM/GCC debug input:
 KVM rejects `Trial.cell type_id=0` and module loading returns EINVAL before
 any program admission. Removing unnecessary debug information from the
@@ -124,4 +124,4 @@ record. Failed and corrected commands remain in
 `results/sc-call-registers-20261016/evidence.tar.gz`; ordinary typed native
 interfaces still require their complete descriptions, and no guest ran here.
 
-The [task revocation/CSV](../../experiments/v-linking/task-revocation-20261024/analysis.md) finds two empty-base failures in ordinary zero-argument module kfuncs. Libbpf classified a split BTF with start_id1 as a base, losing its void function prototype during distillation; classify it by its actual base pointer. The host empty-base control then passes while its nonempty-base control stays passed. KVM next maps a real module kfunc id to VOID because the kernel initializes its implicit VOID slot only when a first physical type exists; initialize that slot for an empty distilled base too. The module then loads with unchanged BTF annotations, deduplication, sorting and verifier checks. The unsuccessful restrictions on split canonicalization were removed; raw host backtrace and rejected KVM attempts remain under results/v-task-revocation-20261024/.
+The [task revocation/CSV](../experiments/v-linking/task-revocation-20261024/analysis.md) finds two empty-base failures in ordinary zero-argument module kfuncs. Libbpf classified a split BTF with start_id1 as a base, losing its void function prototype during distillation; classify it by its actual base pointer. The host empty-base control then passes while its nonempty-base control stays passed. KVM next maps a real module kfunc id to VOID because the kernel initializes its implicit VOID slot only when a first physical type exists; initialize that slot for an empty distilled base too. The module then loads with unchanged BTF annotations, deduplication, sorting and verifier checks. The unsuccessful restrictions on split canonicalization were removed; raw host backtrace and rejected KVM attempts remain under results/v-task-revocation-20261024/.

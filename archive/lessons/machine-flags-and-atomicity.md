@@ -24,7 +24,7 @@ Raw failed and corrected runs remain in `results/asm/x87-input-goto-before-kvm/`
 and `results/asm/x87-matching-context-kvm/`; observations are in the report's
 `register-results.csv`.
 
-The [October18 scalar-store comparison](../../experiments/u-imports/store-widths-20261018/analysis.md)
+The [October18 scalar-store comparison](../experiments/u-imports/store-widths-20261018/analysis.md)
 finds the existing source-width repair applied only to argument objects. Native
 global stores were still merged across BTF fields; redundant-byte removal also
 left missing narrow authority rows. Extend width retention to exact symbol
@@ -35,7 +35,7 @@ coverage;100 roots advance5/admit4/lose0,one new name links. Its0 observed
 calls and2,048 private-record matches do not prove original execution or a
 field lifetime invariant.
 
-The [October 17 qualified retry controls](../../experiments/u-imports/qualified-retries-20261017/analysis.md)
+The [October 17 qualified retry controls](../experiments/u-imports/qualified-retries-20261017/analysis.md)
 find eleven incorrect ordinary-memory recoveries through annotated source
 views, explicit debug address spaces and conflicting aliases. A matching
 `atomic_t` layout was insufficient. Check every source view before accepting
@@ -190,7 +190,7 @@ are load-only; no fault or infinite native loop is executed.
 
 ## Core atomic-OR retries, 2026-10-11
 
-The [atomic-OR retry prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+The [atomic-OR retry prototype](../experiments/proto/atomic-or-retry-collapse/analysis.md)
 recurs on preserving the atomic operation's returned observation.
 Two saved WK bodies implement an OR through a volatile read and a
 compare-exchange retry. A C++ diagnostic recognizes their identical
@@ -224,7 +224,7 @@ are separate. The compiler and U own integration under Design P1/P3/P4.
 
 ## Conditional inode retries are not atomic add, 2026-10-11
 
-The [inode-version retry prototype](../../experiments/proto/archive/loops/inode-version-retry-steps/analysis.md)
+The [inode-version retry prototype](../experiments/proto/archive/loops/inode-version-retry-steps/analysis.md)
 tests the contrasting `inode_maybe_inc_iversion` shape. A failed CAS updates
 its expected word; the next source decision can return false when that word
 has lost the queried bit. The initial no-query path has one full barrier and

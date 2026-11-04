@@ -4,8 +4,8 @@
 Canonical BusyBox membership:130/1,012 (+1).** The arrival is the original
 pcpu_block_update graph, previously blocked by a saturated verifier log in the
 completed BusyBox intake. No scheduler name is added by this runtime repair.
-[Modules](log-retry8459-data/modules.csv), [intake](log-retry8459-data/intake.csv),
-[all functions and per-call cost cells](log-retry8459-data/functions.csv).
+[Modules](../../archive/experiments/rt-live/log-retry8459-data/modules.csv), [intake](../../archive/experiments/rt-live/log-retry8459-data/intake.csv),
+[all functions and per-call cost cells](../../archive/experiments/rt-live/log-retry8459-data/functions.csv).
 Per-call median/tail, individual execution hits and per-function differential
 counts remain unmeasured; new timing samples:0 under the operator's stop.
 
@@ -29,8 +29,8 @@ log after checking a subprogram, leaving a short final text even though an
 earlier high-water mark caused ENOSPC. Retry therefore uses the actual program
 load result and nonempty program-only log, rather than requiring the final
 string to occupy capacity minus one. All failed attempts survive beside the
-final verifier log. [Every attempt](log-retry8459-data/all-load-attempts.csv),
-[retries](log-retry8459-data/logging-retries.csv).
+final verifier log. [Every attempt](../../archive/experiments/rt-live/log-retry8459-data/all-load-attempts.csv),
+[retries](../../archive/experiments/rt-live/log-retry8459-data/logging-retries.csv).
 
 Paired cold KVM controls use the same image, objects and authority tables.
 The old loader loads the valid fixture, rejects the invalid fixture at-22 and
@@ -42,7 +42,7 @@ invalid still rejects at512B, and pcpu completes at16,384B. The six new controls
 comprise24 object-load attempts:18 ENOSPC,4 successful loads and2 real verifier
 rejections. All expected results match. Synthetic controls are never invoked,
 linked or counted as replacement functions.
-[Control results](log-retry8459-data/load-controls.csv).
+[Control results](../../archive/experiments/rt-live/log-retry8459-data/load-controls.csv).
 
 The invalid fixture's actual rejection is **invalid global-call arguments**:
 R2 is not a scalar, followed by Caller passes invalid args into randomize_page,
@@ -60,8 +60,8 @@ by native BTF ID and installed281 correctly; the observer read stale addresses,
 reported538 mismatches and restored all281. It aborted before the new arrival.
 No completed339 switch or source semantic failure is inferred from this run.
 The preceding338-success experiment used its fresh prepared sites; its later
-canonical export was stale. [Site corrections](log-retry8459-data/site-refresh.csv),
-[diagnostics](log-retry8459-data/diagnostics.csv).
+canonical export was stale. [Site corrections](../../archive/experiments/rt-live/log-retry8459-data/site-refresh.csv),
+[diagnostics](../../archive/experiments/rt-live/log-retry8459-data/diagnostics.csv).
 
 All338 entry sites are now prepared against the actual current ELF using the
 existing C++ ABI/entry tools. The collector retains those prepared sites even
@@ -70,7 +70,7 @@ Exactly269 sites change; their native BTF IDs stay equal. All338 old object,
 authority and IR paths/bytes remain exact. The arriving pcpu executable and
 authority bytes match the original failed graph. This corrects observation and
 future canonical intake without changing binding resolution or adding a gate.
-[Retained triples](log-retry8459-data/retained-triples.csv).
+[Retained triples](../../archive/experiments/rt-live/log-retry8459-data/retained-triples.csv).
 
 Corrected normal and forced-workload-failure KVM arms both publish281+57+1 at
 the next switch points, reaching339 together in3 journals. Both process339/339
@@ -79,10 +79,10 @@ module. Every339 native entry restores, with0 controller errors, load failures,
 cold refusals or duplicate observations. All **7,104 entry-byte observations**
 match the actual current native locations and dumped compiled exports. Each
 arm's two pcpu loaded copies independently retries its own16MiB shortage and
-loads successfully. [Arms](log-retry8459-data/arms.csv),
-[progress](log-retry8459-data/progress.csv), [journals](log-retry8459-data/journals.csv),
-[receipts](log-retry8459-data/offer-receipts.csv),
-[entry-byte parts](log-retry8459-data/entry-byte-parts.csv).
+loads successfully. [Arms](../../archive/experiments/rt-live/log-retry8459-data/arms.csv),
+[progress](../../archive/experiments/rt-live/log-retry8459-data/progress.csv), [journals](../../archive/experiments/rt-live/log-retry8459-data/journals.csv),
+[receipts](../../archive/experiments/rt-live/log-retry8459-data/offer-receipts.csv),
+[entry-byte parts](../../archive/experiments/rt-live/log-retry8459-data/entry-byte-parts.csv).
 
 Separate native Linux completes2 BusyBox blocks. Corrected normal completes57,
 including2 with339 active; forced failure completes55 plus383 partial tail
@@ -92,8 +92,8 @@ boot made immediately before the stale-site switch attempt; native mode never
 loads sources or reads their entry coordinates. Its image, controller, launch
 and workload bytes remain unchanged, so only the compiled/failure arms rerun
 after the metadata correction. The copied oracle is not a second native boot.
-[Workload](log-retry8459-data/workload.csv),
-[actual runtime inputs](log-retry8459-data/runtime-inputs.csv).
+[Workload](../../archive/experiments/rt-live/log-retry8459-data/workload.csv),
+[actual runtime inputs](../../archive/experiments/rt-live/log-retry8459-data/runtime-inputs.csv).
 These are workload and binding observations, not individual result/state
 proofs, source-hit counts or a measured failed-differential count.
 
@@ -107,12 +107,12 @@ extension plus spill/reload around the two TZCNT instructions account for the
 remaining16. Every saved BPF register has ordinary uses. This root contains no
 native boundary call or global address load to remove. The complete decoded
 root table has225 rows including the duplicate execution-native comparison;
-this is not an execution count. [Code counts](log-retry8459-data/code-counts.csv),
-[instructions](log-retry8459-data/instructions.csv),
-[all root attribution](log-retry8459-data/root-attribution.csv),
-[group comparison](log-retry8459-data/root-comparison.csv),
-[callers](log-retry8459-data/native-callers.csv),
-[register uses](log-retry8459-data/register-mentions.csv).
+this is not an execution count. [Code counts](../../archive/experiments/rt-live/log-retry8459-data/code-counts.csv),
+[instructions](../../archive/experiments/rt-live/log-retry8459-data/instructions.csv),
+[all root attribution](../../archive/experiments/rt-live/log-retry8459-data/root-attribution.csv),
+[group comparison](../../archive/experiments/rt-live/log-retry8459-data/root-comparison.csv),
+[callers](../../archive/experiments/rt-live/log-retry8459-data/native-callers.csv),
+[register uses](../../archive/experiments/rt-live/log-retry8459-data/register-mentions.csv).
 This step removes no hot instruction and establishes no speedup. Binding remains
 a direct JMP resolved once, without a per-call lookup, lock, atomic, controller
 or bpf_prog_run wrapper. Compiler work on these remaining extras stays open.
@@ -121,7 +121,7 @@ All credited control/execution arms use4-vCPU/2GiB KVM and the unchanged actual
 context8459 image:Linux7.1.8 build6,8,459 native interfaces,registration/replacement0/0.
 Final ELF3e8f9bd6039b42ed6ab74fd262930c0e6559782c1f153a1ed4dba92c3b842f7c;
 boot9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d.
-[Registry](log-retry8459-data/registry.csv), [images](log-retry8459-data/images.csv).
+[Registry](../../archive/experiments/rt-live/log-retry8459-data/registry.csv), [images](../../archive/experiments/rt-live/log-retry8459-data/images.csv).
 No kernel/image rebuild occurs. Actual source emission uses the retained
 LLVM18.1.3/BPFv4 compiler/SDK mixture; the manager remains BPFv3,capacity281.
 The inherited2048 subprogram ceiling is unchanged and is not upstream256
@@ -142,8 +142,8 @@ archive retains all339 graph/authority/IR triples, exact old/final controller
 source, actual five control input sets and binaries, fresh338 entry-site metadata,
 manifests and executed recipes. The controller build archive retains409 actual
 header/linked-object/libbpf/BusyBox inputs. Unchanged compiler/SDK tools are
-byte-checked against the retained catalog archive. [Archives](log-retry8459-data/archives.csv),
-[tools](log-retry8459-data/tools.csv), [build inputs](log-retry8459-data/controller-build-inputs.csv).
+byte-checked against the retained catalog archive. [Archives](../../archive/experiments/rt-live/log-retry8459-data/archives.csv),
+[tools](../../archive/experiments/rt-live/log-retry8459-data/tools.csv), [build inputs](../../archive/experiments/rt-live/log-retry8459-data/controller-build-inputs.csv).
 No whole-image batch or new timing study runs. Canonical next intake is
 current-functions.json.gz under this raw root.
 
@@ -154,4 +154,4 @@ triples, five actual cold-control input sets, both reusable runtime binaries,
 409 build inputs and48 archived tool binaries passed readback. All339 durable
 canonical triples, actual unchanged image, reusable controller/manager, raw nine
 boots, failed attempts and code readbacks remain. Two RT build roots remain.
-[Retirement](log-retry8459-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/log-retry8459-data/retirement.csv).

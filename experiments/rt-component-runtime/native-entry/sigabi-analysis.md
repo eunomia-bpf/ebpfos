@@ -7,7 +7,7 @@ The measurement covers replacing a real void-return hook while its caller
 holds a signal lock; it exercises no compatibility-flag mutation.
 Separate native and compiled KVM pass **352 current checks**.
 A fresh preceding native-import/five-component pair passes **709 checks**.
-[Check scopes](sigabi-data/checks-summary.csv) distinguish those fresh tests
+[Check scopes](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/checks-summary.csv) distinguish those fresh tests
 from retained historical tables inside earlier extractors.
 
 ## Selection and the unavailable scheduler interface
@@ -24,11 +24,11 @@ The ELF symbol exists, but its actual machine interface has four arguments:
 the source runqueue's cached root and current entity have become separate
 incoming values, followed by the source entity and virtual runtime. The source
 interface cannot be attached to those registers as though it were unchanged.
-The [interface record](sigabi-data/candidate-interface.csv), original selected
+The [interface record](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/candidate-interface.csv), original selected
 IR and native disassembly retain the evidence. No signature is invented and
 no scheduler replacement credit follows from compilation alone.
 
-The next [selected row](sigabi-data/wk-selection.csv) has an actual retained
+The next [selected row](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/wk-selection.csv) has an actual retained
 two-argument BTF interface. In this image the x86 compatibility override is
 absent; Linux uses the weak definition in `kernel/signal.c`. Native `do_sigaction`
 still directly calls that hook while holding the current task's signal lock.
@@ -47,9 +47,9 @@ optimization can inline and remove this no-op source call; there is no native
 fallback. Diagnostic version markers distinguish whole calls. One BPF object
 per version contains the entry and its helper subprograms. The earlier five
 groups' source modules and ten authority tables remain
-[byte-identical](sigabi-data/source-regression.csv).
+[byte-identical](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/source-regression.csv).
 
-The [new source write set](sigabi-data/source-writes.csv) is empty. The native
+The [new source write set](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/source-writes.csv) is empty. The native
 target is BTF FUNC **58284**, prototype **23760**, returning void with two typed
 pointer arguments. It has no native dependency or source registration. The
 existing product C tracing-set runtime instantiates a sixth journal; loading,
@@ -57,7 +57,7 @@ binding, synchronous update and inverse operations execute in verified compiled
 C. C++ prepares ELF objects, transports commands and observes results; Python
 orchestrates and reports. There is no added policy in L1.
 
-The [two program records](sigabi-data/sigabi-programs.csv) contain
+The [two program records](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/sigabi-programs.csv) contain
 **271/273 BPF slots**, **4 functions**, and **1387/1397 JIT bytes**.
 They process **5405/5408** instructions; the manager processes
 **2967**, under the unchanged **1,000,000** limit. The separate native-only
@@ -73,16 +73,16 @@ group and actual binding UPDATING. The publisher runs on CPU 0, the parent
 observer on CPU 2. Releasing the call sets a separate blocked signal bit in
 the parent, so it does not need the child's held signal lock.
 
-Every [held-call record](sigabi-data/sigabi-trials.csv) has the old version
+Every [held-call record](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/sigabi-trials.csv) has the old version
 before and after the original operation. All eight
-[release records](sigabi-data/sigabi-gates.csv) observe the explicit bit before
+[release records](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/sigabi-gates.csv) observe the explicit bit before
 the diagnostic loop expires, with no bad count. Epochs advance from one to
 nine; all five other publication journals compare unchanged during each update.
 The earlier groups also complete their forty held switches and sixteen
 partial-publication reversals.
 
 Both new versions execute real BusyBox signal calls. After the synchronous
-inverse, [final compiled counters](sigabi-data/sigabi-counts.csv) conserve
+inverse, [final compiled counters](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/sigabi-counts.csv) conserve
 **9,611** entered/completed calls, including **9,472** labeled BusyBox
 calls and all eight held calls. Removal leaves the new journal ABSENT at
 epoch ten and preserves the other five journals. A later BusyBox workload
@@ -94,7 +94,7 @@ establish physical code reclamation.
 The native raw count schema presents the same single observer through both
 version columns inherited from the two-version test interface. These are
 duplicate views, not two native implementations. The
-[unique native stream](sigabi-data/native-observer-counts.csv) retains one view
+[unique native stream](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/native-observer-counts.csv) retains one view
 as version zero; no native totals are summed across the duplicate columns.
 
 ## Signal differential and the libc counterexample
@@ -106,7 +106,7 @@ The original hook is unchanged. The final pair,
 `results/rt-busybox-sigabi-20261014-02/`, explicitly records that observation:
 restoring a default action through libc changes flags **0 → 67,108,864**
 (`SA_RESTORER`), with handler and mask equal. The old whole-record predicate
-is false in both guests. The [observer records](sigabi-data/sigabi-libc-observer.csv)
+is false in both guests. The [observer records](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/sigabi-libc-observer.csv)
 preserve the counterexample rather than crediting the runtime for repairing it.
 
 The corrected differential uses the actual x86-64 `rt_sigaction` wire record
@@ -121,7 +121,7 @@ syscalls through the active hook, not private scalar replays.
 
 ## Timing and scope
 
-[Switch timings](sigabi-data/timings.csv) have median **506.987240 ms** across
+[Switch timings](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/timings.csv) have median **506.987240 ms** across
 eight updates. Removal takes **190.252910 ms**. These include management
 transport, the deliberately held call and L1 grace periods. Instrumented
 batches of four signal-action cases have medians **50.730 us native**
@@ -144,7 +144,7 @@ This retained L1 Linux 7.1.8 image, from generic kernel pin
 `afcb9745d94aecc2c106f8908342d2ff27172d3b`, uses LLVM/LLD 18.1.3 and the previously
 recorded typed-store/global-contract extensions and entry replacement substrate.
 It is **not unmodified stock Linux or the latest WK checker image**.
-[Execution identities](sigabi-data/execution.csv), raw bundles and all failed
+[Execution identities](../../../archive/experiments/rt-component-runtime/native-entry/sigabi-data/execution.csv), raw bundles and all failed
 attempts remain compressed. The build selection spelling was corrected before
 the first hook build; its earlier script snapshot is retained. The first report decoded binary bitcode through its text reader and failed
 with UnicodeDecodeError after the KVM comparisons. Comparing decompressed

@@ -9,8 +9,8 @@ function IDs are 68555/68553, with distinct two-argument/one-argument prototypes
 The LLVM-generated owner projection and original constructor bitcode and
 73-byte object remain byte-identical to the preceding one-slot experiment.
 No Linux-specific cases were added to the compiler.
-[Bindings](component-data/bindings.csv), [tables](component-data/table-preservation.csv),
-[constructor](component-data/projection-lowering.csv).
+[Bindings](../../archive/experiments/pp-process-versions/component-data/bindings.csv), [tables](../../archive/experiments/pp-process-versions/component-data/table-preservation.csv),
+[constructor](../../archive/experiments/pp-process-versions/component-data/projection-lowering.csv).
 
 Separate four-vCPU/2 GiB KVM guests pass native C oracle and compiled policy
 versions. Two UID/GID-1000, capability-free BusyBox groups select versions 1/2,
@@ -24,8 +24,8 @@ requests:24 successful moves and 8 refusals. Moves retain the written data and
 leave the old range unmapped; refusals retain the original data/mapping and
 leave the destination unmapped. Test bytes are distinct across processes and
 objects. Remaps use fresh complete VMAs; later split tests cover retained and
-forked VMAs. [Outcomes](component-data/factory-outcomes.csv),
-[coherence](component-data/component-coherence.csv), [remaps](component-data/component-remaps.csv).
+forked VMAs. [Outcomes](../../archive/experiments/pp-process-versions/component-data/factory-outcomes.csv),
+[coherence](../../archive/experiments/pp-process-versions/component-data/component-coherence.csv), [remaps](../../archive/experiments/pp-process-versions/component-data/component-remaps.csv).
 
 The two compiled graphs verify with 12/32 processed instructions and three
 functions each: two policy exports and the loader entry. The loader's NULL
@@ -36,8 +36,8 @@ both process groups receive `ENOENT` after the first export resolves. Neither
 owner is published. Both graph IDs remain available through forked mappings
 after selectors, files and parent mappings close, and disappear after final
 child VMA release. This observes references, without a physical JIT-free claim.
-[Graphs](component-data/factory-programs.csv), [partial views](component-data/component-refusals.csv),
-[lifetimes](component-data/factory-lifetimes.csv).
+[Graphs](../../archive/experiments/pp-process-versions/component-data/factory-programs.csv), [partial views](../../archive/experiments/pp-process-versions/component-data/component-refusals.csv),
+[lifetimes](../../archive/experiments/pp-process-versions/component-data/factory-lifetimes.csv).
 
 Both ordinary Linux call paths retain their machine bytes: the 60-byte
 `__split_vma` prefix and 27-byte remap callback block in `move_vma`. Each loads
@@ -54,8 +54,8 @@ No compiled cell median is slower in this pair. Maximum window averages are
 Each cell has 16 windows of 1024 calls:2,097,152 timed calls per guest, excluding
 construction/release. Shared-host windows establish no general speedup,
 whole-system-call cost or individual-call tail.
-[Callers](component-data/call-path.csv), [split costs](component-data/factory-costs.csv),
-[remap costs](component-data/component-costs.csv).
+[Callers](../../archive/experiments/pp-process-versions/component-data/call-path.csv), [split costs](../../archive/experiments/pp-process-versions/component-data/factory-costs.csv),
+[remap costs](../../archive/experiments/pp-process-versions/component-data/component-costs.csv).
 
 All 272 retained shared RT bindings, including 230 scheduler functions, restore;
 2,062 entry-byte checks pass and 37 complete compiled BusyBox blocks match
@@ -65,8 +65,8 @@ unchanged. The component views contain the two memory exports; the earlier
 unused private scalar export is not imported here. The shared RT cohort and
 the legacy workload remain. This credits no new admission of original Linux
 bodies, shared-function timing or per-function execution hits; newer RT cohorts
-remain separate. [RT workload](component-data/shared-runtime.csv),
-[reuse](component-data/reuse.csv).
+remain separate. [RT workload](../../archive/experiments/pp-process-versions/component-data/shared-runtime.csv),
+[reuse](../../archive/experiments/pp-process-versions/component-data/reuse.csv).
 
 Raw evidence: `results/pp-component-host-20261017-01/`,
 `results/pp-component-worker-20261017-01/`,
@@ -78,7 +78,7 @@ Initial host builds are unexecuted diagnostics; the final worker uses disjoint
 data bytes. All 36 preceding generated tables reproduce byte-for-byte with the
 updated readers. Exact source, generated C, configured headers, relative
 includes, original LLVM, tools, objects, guest commands/logs and report inputs
-are retained. [Attempts](component-data/attempts.csv).
+are retained. [Attempts](../../archive/experiments/pp-process-versions/component-data/attempts.csv).
 
 Product tools are Clang/LLVM 18.1.3 and libbpf's C API. The verifier is retained
 RT Linux 7.1.8 build 6 with earlier L 1/verifier extensions and its inherited
@@ -93,5 +93,5 @@ After evidence commit `c789f27af` was pushed, all three owned build trees
 were removed with no live process references: 1,102,979,072 allocated regular-file
 bytes (1051.9 MiB), counted by unique inode rather than net filesystem
 reclamation. All 37 generated tables reproduce byte-for-byte after deletion.
-[Build retirement](component-data/build-retirement.csv) retains the path counts;
+[Build retirement](../../archive/experiments/pp-process-versions/component-data/build-retirement.csv) retains the path counts;
 raw runs, borrowed inputs and foreign work remain.

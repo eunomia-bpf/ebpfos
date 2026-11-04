@@ -4,7 +4,7 @@ A matching manifest and exporter cannot establish that the actual compiled calle
 
 ## What happened
 
-SCH's [late native checks/CSVs](../../experiments/sch-file-link/late-null-20261016/analysis.md)
+SCH's [late native checks/CSVs](../experiments/sch-file-link/late-null-20261016/analysis.md)
 finds the same ordering problem in nullable pointer obligations: final native
 rebinding adds stricter consumers after the original NULL-use pass. Replaying
 the existing C++ check pass after the final imports and publication contracts

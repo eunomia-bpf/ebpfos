@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""One command: compile a scalar cohort, run separate KVM arms, and report."""
+import argparse,csv,gzip,importlib.util,json,os,shlex,sys,tarfile,time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-component-runtime'))
+from run_minmax import command,packed,retained_work_members,CANONICAL
+sys.path.insert(0,str(HERE.parent))
+from compiler_inputs import freeze_compiler
+ACTIVE=None
+def main():
+ global ACTIVE
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True)
+ p.add_argument('--compiler',type=Path,default=ROOT/'.build/wk-whole-kernel/20261020T070321Z')
+ p.add_argument('--jobs',type=int,default=4);p.add_argument('--source-ir',type=Path)
+ p.add_argument('--image',type=Path,default=Path('/workspaces/canonical/wk-live-20261017/runtime358/image/arch/x86/boot/bzImage'))
+ p.add_argument('--prior-run',type=Path,action='append',default=[])
+ p.add_argument('--fixture-tools',type=Path,default=ROOT/'results/wk-hook-free-scalars-20261020-06')
+ p.add_argument('--assembly-btf',type=Path,help='BTF for the executing image KOperations; borrowed in place')
+ a=p.parse_args();out=a.out.resolve();out.mkdir();ACTIVE=out;work=out/'work';work.mkdir()
+ a.compiler,identity,census=freeze_compiler(a.compiler,work);stages=identity['lowering_stages']
+ image_btf=a.assembly_btf or (CANONICAL/'vmlinux.btf' if a.image.resolve()==(CANONICAL/'image.bzImage').resolve() else a.image.parents[3]/'vmlinux')
+ packed(out/'context.json.gz',json.dumps(dict(census=str(census),compiler=str(a.compiler),compiler_identity=identity,image=str(a.image),assembly_btf=str(image_btf),scope='separately verified global scalar bodies on the existing runtime image; fixed input recipes, inclusive batch cost; no native-entry bindings'),indent=2).encode())
+ for name in ('driver.cpp','control.cpp','functions.txt','run.py','report.py'):packed(out/(name+'.gz'),(HERE/name).read_bytes())
+ for name,data in retained_work_members(a.fixture_tools,{'prepare.so','export_abi','context_object'}).items():(work/name).write_bytes(data);(work/name).chmod(0o755)
+ flags=shlex.split(command(out,['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','ipo','passes'],'llvm-flags').decode())
+ command(out,['clang++-18',*flags,'-std=c++17','-O2',HERE/'driver.cpp','-o',work/'driver'],'build-driver')
+ if a.source_ir:(work/'source.bc').write_bytes(gzip.decompress(a.source_ir.read_bytes()))
+ else:
+  names=','.join((HERE/'functions.txt').read_text().split())
+  command(out,[a.compiler/'units','--input',CANONICAL/'linked-ir.bc','--out',work/'selected','--select-function='+names],'select')
+  command(out,['llvm-link-18',*sorted((work/'selected').glob('*.bc')),'-o',work/'selected.bc'],'source-link')
+  command(out,[work/'export_abi',work/'selected.bc',work/'source.bc'],'source-abi')
+ packed(out/'source.bc.gz',(work/'source.bc').read_bytes());drivers=work/'drivers';drivers.mkdir()
+ command(out,[work/'driver',work/'source.bc',HERE/'functions.txt',drivers],'generate-drivers')
+ with (drivers/'manifest.csv').open()as stream:rows=list(csv.DictReader(stream))
+ env=dict(os.environ,EBPFOS_TYPE_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_STATIC_CALL_BTF=str(CANONICAL/'vmlinux.btf'),EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'),P_X86_TABLE=str(CANONICAL/'p-source-table.tsv'))
+ for name in ('EBPFOS_NATIVE_SET','EBPFOS_NATIVE_INLINE_IR','EBPFOS_NATIVE_REGISTRY'):env.pop(name,None)
+ def compile(row):
+  if row['status']!='ready':return row
+  directory=work/row['id'];directory.mkdir();current=drivers/(row['id']+'.bc')
+  try:
+   command(directory,[work/'context_object',current,directory/'context.bc',row['entry'],row['function'],'wk_cost_license'],'context');current=directory/'context.bc'
+   for stage,plugins,passes in stages:
+    stage_env=dict(env,EBPFOS_TYPE_BTF=str(image_btf)) if 'ebpfos-koperation-bindings' in passes else env
+    target=directory/(stage+'.bc');command(directory,['opt-18',*['-load-pass-plugin='+str(a.compiler/(name+'.so'))for name in plugins],'-passes='+passes,current,'-o',target],stage,env=stage_env);current=target
+   # Loop outlining can copy a driver's program section onto its helpers.
+   # Normalize ordinary subprogram sections after all new helpers exist.
+   normalized=directory/'sections.bc';command(directory,[work/'context_object',current,normalized,row['entry'],row['function'],'wk_cost_license'],'helper-sections')
+   target=directory/'prepared.bc';command(directory,['opt-18','-mtriple=bpf','-load-pass-plugin='+str(work/'prepare.so'),'-passes=ebpfos-component-elf,verify',normalized,'-o',target],'prepare')
+   command(directory,['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',target,'-o',work/(row['id']+'.o')],'emit')
+   packed(out/(row['id']+'.o.gz'),(work/(row['id']+'.o')).read_bytes());row['reason']=''
+  except RuntimeError as error:row.update(status='compiler_failure',reason=str(error).replace('\n',' ')[:1500])
+  return row
+ with ThreadPoolExecutor(max_workers=a.jobs)as pool:rows=list(pool.map(compile,rows))
+ with (work/'manifest.csv').open('w',newline='')as stream:
+  writer=csv.DictWriter(stream,fieldnames=['id','function','entry','status','reason'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
+ packed(out/'manifest.csv.gz',(work/'manifest.csv').read_bytes())
+ command(out,['clang-18','-O2','-c',drivers/'native.bc','-o',work/'native.o'],'native-source')
+ native_relocations=command(out,['llvm-readelf-18','--relocs',work/('native-source.o' if (work/'native-source.o').exists() else 'native.o')],'native-relocations')
+ if b'__fentry__' in native_relocations:raise RuntimeError('native oracle still contains profiling entry calls')
+ packed(out/'native-no-fentry.json.gz',json.dumps(dict(fentry_relocations=0,scope='removed inherited native fentry-call attribute; source IR instructions unchanged')).encode())
+ includes=['-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include']
+ command(out,['clang++-18','-O2','-Wall','-Wextra','-Werror','-static',*includes,HERE/'control.cpp',work/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',work/'control'],'control')
+ path=ROOT/'archive/experiments/proto/archive/native-abi/percpu-gs-origin/run.py';spec=importlib.util.spec_from_file_location('wk_scalar_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+ for repeat in (1,2):
+  for mode in ('native','compiled'):
+   label=f'{mode}-{repeat}';files={'control':work/'control','manifest.csv':work/'manifest.csv'}
+   if mode=='compiled':files.update({row['id']+'.o':work/(row['id']+'.o')for row in rows if row['status']=='ready'})
+   transport.guest(out,work,a.image,files,f'/control {mode} > /output/stdout 2> /output/stderr\necho $? > /output/control.rc',label)
+   if gzip.decompress((out/label/'control.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError(label+' failed')
+   print(label+' complete',flush=True)
+ # Import by path: the census and this study both have a report.py.
+ spec=importlib.util.spec_from_file_location('wk_scalar_report',HERE/'report.py');report=importlib.util.module_from_spec(spec);spec.loader.exec_module(report);report.report(out,a.prior_run)
+if __name__=='__main__':
+ started=time.monotonic()
+ try:main()
+ finally:
+  if ACTIVE:
+   packed(ACTIVE/'attempt-clock.json.gz',json.dumps(dict(seconds=time.monotonic()-started,failure=sys.exc_info()[0].__name__ if sys.exc_info()[0]else None)).encode())
+   with tarfile.open(ACTIVE/'work.tar.gz','w:gz')as archive:
+    for entry in(ACTIVE/'work').iterdir():
+     if not entry.name.endswith('-guest'):archive.add(entry,arcname='work/'+entry.name)

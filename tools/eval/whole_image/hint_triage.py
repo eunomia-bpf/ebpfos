@@ -223,7 +223,7 @@ def record(row,batch,raw,full_load=False,producer=None):
 def history(current):
  """Supplement only with saved paired changes; never merge their causal cohorts."""
  sequences=[];observed=defaultdict(set)
- base=ROOT/'experiments/proto/archive/typed-memory'
+ base=ROOT/'archive/experiments/proto/archive/typed-memory'
  for path in sorted(base.glob('*/changed-bodies.csv')):
   for row in csv_rows(path):
    name=row.get('function');before=row.get('before_cause','');after=row.get('after_cause','')
@@ -331,7 +331,7 @@ def status_line(text,line):
 def refresh(raw,commit=False):
  with locked(ROOT)as phase:
   out=report_out(raw);snapshot=render(raw,out);status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
-  link=os.path.relpath(out/'analysis.md',ROOT/'experiments/wk-whole-kernel')
+  link=os.path.relpath(out/'analysis.md',ROOT/'archive/experiments/wk-whole-kernel')
   line=f"unverified: hint-able {snapshot['hint_able']:,} / not hint-able {snapshot['not_hint_able']:,} / unknown {snapshot['unknown']:,}; hint ceiling {snapshot['hint_ceiling']:,} additional (conditional upper bound; later stops censored; {snapshot['completed']:,}/20,965 measured). [Classification]({link})."
   status.write_text(status_line(text,line))
   selected=[str(p.relative_to(ROOT))for p in out_files(out)]+['experiments/wk-whole-kernel/STATUS.md']

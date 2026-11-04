@@ -41,7 +41,7 @@ correctly cannot repair extraction at the wrong prototype stage.
 
 ## Configured source selection recurrence, October26
 
-The [mixed inode/socket exec check and CSVs](../../experiments/rt-linking/object-exec-20261026/analysis.md)
+The [mixed inode/socket exec check and CSVs](../experiments/rt-linking/object-exec-20261026/analysis.md)
 initially chose `net/socket.c` for `sock_no_mmap`, which is defined in
 `net/core/sock.c`. Extraction stopped on the wrong unit's `.BTF_ids` assembly
 before any version executed. The existing configured archive source index

@@ -382,7 +382,7 @@
   },
   "diagnostic_readback": {
     "source_commit": "92ce2fb2bd",
-    "source_report": "experiments/u-imports/diagnostic-classes-20261026",
+    "source_report": "archive/experiments/u-imports/diagnostic-classes-20261026",
     "variants": 15331,
     "diagnostic_fields_relabelled": 906,
     "admission_changes": 0,

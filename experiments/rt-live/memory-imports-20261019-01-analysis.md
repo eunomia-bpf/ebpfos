@@ -15,7 +15,7 @@ component, not a whole-image eBPF batch. The added script only reads evidence.
 Seventeen real KVM boots comprise seven source checks, two initial workload
 boots whose joined body was discarded by lowering, and eight accepted workload
 boots on the corrected expanded graphs. Both initial boots remain recorded and
-receive no compiled-helper credit. [Boot census](memory-imports-20261019-01-data/boots.csv).
+receive no compiled-helper credit. [Boot census](../../archive/experiments/rt-live/memory-imports-20261019-01-data/boots.csv).
 
 | Probe-free repetition | Mixed median | Fastest tested uniform median | Reduction | Paired95% interval, mixed/uniform | Mixed wins |
 |---|---:|---:|---:|---:|---:|
@@ -30,9 +30,9 @@ blocks. All six mixed/native/original/eager paired intervals are below parity.
 The worst mixed/original window is **11.54x** in repetition1 and6.72x in2;
 worst mixed/native is11.40x/6.66x. The mixed version also loses individual eager
 windows, up to2.40x/1.43x. No tail trimming or no-loss claim.
-[Every comparison](memory-imports-20261019-01-data/price/comparisons.csv),
-[all windows](memory-imports-20261019-01-data/price/pairs.csv),
-[application distributions](memory-imports-20261019-01-data/price/application-distributions.csv).
+[Every comparison](../../archive/experiments/rt-live/memory-imports-20261019-01-data/price/comparisons.csv),
+[all windows](../../archive/experiments/rt-live/memory-imports-20261019-01-data/price/pairs.csv),
+[application distributions](../../archive/experiments/rt-live/memory-imports-20261019-01-data/price/application-distributions.csv).
 
 The price includes application process/loader/CLI work, validation, query work,
 waiting and result export. Compilation/loading/selection and hashing remain
@@ -44,7 +44,7 @@ comparisons. All650 job pairs overlap. Separate unpriced observation records
 export is observed in both groups and versions. These are application prices,
 not per-call costs. The new image and expanded code differ from the previous
 4.51%/5.40% result, so their difference is not an isolated speedup attribution.
-[Acceptance](memory-imports-20261019-01-data/price/acceptance.csv).
+[Acceptance](../../archive/experiments/rt-live/memory-imports-20261019-01-data/price/acceptance.csv).
 
 A separate writable pair uses the existing contended SQLite workload and its
 8,409,088-byte shared inode. Both guests pass254 worker checks,60 VMA/unmap
@@ -56,10 +56,10 @@ including131 calls in three actual CLI processes. Its22 owner rollbacks include
 inverse refusals and retries, two failed restoration transports and recoveries,
 and two ownership transfers on commit. Final code rollback restores native.
 All actual CLI outputs match the separate native guest.
-[Checks](memory-imports-20261019-01-data/checks.csv),
-[actual entries](memory-imports-20261019-01-data/entry-attribution.csv),
-[inverse graph](memory-imports-20261019-01-data/inverse.csv),
-[compatibility limits](memory-imports-20261019-01-data/compatibility.csv).
+[Checks](../../archive/experiments/rt-live/memory-imports-20261019-01-data/checks.csv),
+[actual entries](../../archive/experiments/rt-live/memory-imports-20261019-01-data/entry-attribution.csv),
+[inverse graph](../../archive/experiments/rt-live/memory-imports-20261019-01-data/inverse.csv),
+[compatibility limits](../../archive/experiments/rt-live/memory-imports-20261019-01-data/compatibility.csv).
 
 ## Two generic framework repairs
 
@@ -70,7 +70,7 @@ all undefined object names with actual native-image code symbols as well as the
 catalogue. The same objects report **7→9 imports**. All four uncatalogued functions
 remain `missing_checked_declaration`; data does not become callable, and discovery
 creates no contract. Three imports are selectable and two projected providers
-are absent from the old image. [Matched discovery](memory-imports-20261019-01-data/native-imports.csv).
+are absent from the old image. [Matched discovery](../../archive/experiments/rt-live/memory-imports-20261019-01-data/native-imports.csv).
 
 The scoped native catalogue supplies all nine actual dependencies through the
 existing original-source ABI exporter. Eleven original interfaces (these nine
@@ -83,8 +83,8 @@ native function bodies/prototypes stay intact. The balanced file-reference
 control admits in KVM; the two leaked-reference variants reject for ownership.
 Double release rejects the invalidated pointer at the second `fput` with the raw
 `btf_prototype` diagnostic. No negative control executes.
-[Interfaces](memory-imports-20261019-01-data/native-interfaces.csv),
-[actual load verdicts](memory-imports-20261019-01-data/source-outcomes.csv).
+[Interfaces](../../archive/experiments/rt-live/memory-imports-20261019-01-data/native-interfaces.csv),
+[actual load verdicts](../../archive/experiments/rt-live/memory-imports-20261019-01-data/source-outcomes.csv).
 
 Second, the source linker used to skip all already-admitted callers. It now
 retries callers that can gain an admitted provider, with dependency-first source
@@ -107,9 +107,9 @@ The complete graphs admit before entry preparation and again through current-
 image runtime loading. Forty-nine focused host controls pass, including failed
 caller-growth preservation, parallel packet-provider selection, old-recipe refusal
 and the actual uncatalogued-import ELF case.
-[Object witnesses](memory-imports-20261019-01-data/body-artifacts.csv),
-[subprogram verdicts](memory-imports-20261019-01-data/subprograms.csv),
-[host controls](memory-imports-20261019-01-data/host-controls.csv).
+[Object witnesses](../../archive/experiments/rt-live/memory-imports-20261019-01-data/body-artifacts.csv),
+[subprogram verdicts](../../archive/experiments/rt-live/memory-imports-20261019-01-data/subprograms.csv),
+[host controls](../../archive/experiments/rt-live/memory-imports-20261019-01-data/host-controls.csv).
 
 The CLI report reader also stops requiring a historical pre-fix host experiment
 for every later failed-open/retry KVM application. Every current refusal and
@@ -125,7 +125,7 @@ and `remove_vma`. These are distinct cuts, not a regressed admission. Standalone
 `ksys_mmap_pgoff` entry preparation still refuses `native_register_limit`.
 Its body executes inside linked syscall callers; it is not linked at its own
 entry and earns no missing-native-entry or own-entry headline credit.
-[Entry outcomes](memory-imports-20261019-01-data/entry-outcomes.csv).
+[Entry outcomes](../../archive/experiments/rt-live/memory-imports-20261019-01-data/entry-outcomes.csv).
 
 The committed51232297b snapshot has3,688 distinct linked names; this step adds0.
 The earlier af1010181 snapshot had3,686. Neither total includes this helper as a
@@ -135,7 +135,7 @@ resource journal and SQLite shared-write undo keep full PoCs5/6 unaccepted.
 The two policy algorithms differ in population work; they are not two independently
 compiled mutable VM implementations. Current representation, locks, lifetime,
 callbacks, in-flight work, migration and rollback bounds remain explicit in
-[compatibility](memory-imports-20261019-01-data/resource-compatibility.csv).
+[compatibility](../../archive/experiments/rt-live/memory-imports-20261019-01-data/resource-compatibility.csv).
 
 The image is pinned kernel28f4a530b0 with FILE_LOCKING=y, SHA256
 `353d4ca3cbd1408864b5ea2d4334862bf906579ec82a4960ff2138ff0789f2b2`.
@@ -147,14 +147,14 @@ plane starts from source snapshotac2cda965 with this step's explicit overlays;
 source forms, including the older and extended borrowed native recipe. The final
 host-only retry-clear change does not change the compiled graphs exercised here.
 Full commands, intermediate objects, BTF, configurations and raw failure logs
-are retained. [Inputs](memory-imports-20261019-01-data/inputs.csv).
+are retained. [Inputs](../../archive/experiments/rt-live/memory-imports-20261019-01-data/inputs.csv).
 
 ```sh
 python3 tools/rt.py source --manifest MANIFEST --component-closure [recorded options]
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH_WORK --out RUN --guest-jobs 1
 python3 experiments/rt-live/memory-imports/analyze.py \
   --raw results/rt-memory-imports-20261019-01 \
-  --out experiments/rt-live/memory-imports-20261019-01-data
+  --out archive/experiments/rt-live/memory-imports-20261019-01-data
 ```
 
 The61 core CSVs total268,276 bytes; each is below1MB. The corrected reader also
@@ -170,7 +170,7 @@ outputs.zip before and after deletion, with zero new compiler/KVM calls.
 inputs.zip retains the scoped source, original/native image inputs, exact tools,
 programs, applications, databases, configurations and plans. source-versions.zip
 retains the initial/corrected-run/final host-checked source variants. Two RT build
-roots remain, each below 3 GB. [Cleanup](memory-imports-20261019-01-data/retirement.csv).
+roots remain, each below 3 GB. [Cleanup](../../archive/experiments/rt-live/memory-imports-20261019-01-data/retirement.csv).
 
 Largest older inactive RT outputs retired first: the pushed register-refresh
 outputs.zip (16,533,633 bytes), after all 17 core CSVs reproduce exactly.
@@ -185,4 +185,4 @@ The analysis, extract, inputs.zip and source-versions.zip remain. Earlier comple
 output-replay statements describe the pre-retirement state;this old outputs.zip
 is no longer present. Selected __vm trust/callback diagnostics remain as older
 next-step inputs in the later run. See its
-[retirement receipt](memory-versions-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-versions-20261019-01-data/retirement.csv).

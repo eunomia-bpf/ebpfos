@@ -3,18 +3,18 @@
 **258 functions linked in place together (+4):216 kernel/sched plus42 across
 11 other source modules.** Canonical BusyBox membership grows65→67/1,012;
 these are linked members, not measured source execution coverage.
-[Functions and cost columns](ready258-data/functions.csv),
-[module counts](ready258-data/modules.csv), [intake](ready258-data/ready-intake.csv).
+[Functions and cost columns](../../archive/experiments/rt-live/ready258-data/functions.csv),
+[module counts](../../archive/experiments/rt-live/ready258-data/modules.csv), [intake](../../archive/experiments/rt-live/ready258-data/ready-intake.csv).
 
-SCH's [complete native-image handoff](../sch-file-link/native-link-20261016/analysis.md)
-and [three new core admissions](../sch-file-link/native-link-20261016/core-results/analysis.md)
+SCH's [complete native-image handoff](../../archive/experiments/sch-file-link/native-link-20261016/analysis.md)
+and [three new core admissions](../../archive/experiments/sch-file-link/native-link-20261016/core-results/analysis.md)
 arrived during RT's resident-preservation cleanup. Four names are new to RT:
 account_system_index_time, ttwu_queue_wakelist, resched_cpu and
 call_function_single_prep_ipi. Every ready arrival enters one journal at the
 next switch point; no per-function activation code or configuration is added.
 The wakeup/IPI helpers ttwu_queue_wakelist and
 call_function_single_prep_ipi are the two new canonical BusyBox members.
-[Exact source files and load outcomes](ready258-data/candidates.csv).
+[Exact source files and load outcomes](../../archive/experiments/rt-live/ready258-data/candidates.csv).
 
 These entries require SCH's complete native boundary image, which appends the
 existing RT entry-link substrate to P's native aggregate. RT copies that exact
@@ -25,8 +25,8 @@ expected-value IR. RT keeps all254 rebased resident triples, without reverting
 to older SCH duplicates, and copies the four new triples into retained raw
 artifacts. No RT compiler, native-body source, verifier, JIT, budget, manager
 capacity or KOperation change is needed.
-[Input preservation](ready258-data/source-preservation.csv),
-[all rebased residents retained](ready258-data/retained-residents.csv).
+[Input preservation](../../archive/experiments/rt-live/ready258-data/source-preservation.csv),
+[all rebased residents retained](../../archive/experiments/rt-live/ready258-data/retained-residents.csv).
 Physical ELF addresses/IDs and owner offsets change with the image; this is
 not a byte-identical cross-image comparison or a new WK admission study.
 
@@ -37,16 +37,16 @@ and restores258. Load refusals, cold errors and controller errors are all zero.
 The existing234-entry per-journal capacity holds the254 initial residents in
 two journals (234+20); all four arrivals share a third. This is scoped on-demand
 intake, not one whole-module journal or a whole-image batch.
-[Arms](ready258-data/arms.csv), [progress](ready258-data/progress.csv),
-[journals](ready258-data/journals.csv).
+[Arms](../../archive/experiments/rt-live/ready258-data/arms.csv), [progress](../../archive/experiments/rt-live/ready258-data/progress.csv),
+[journals](../../archive/experiments/rt-live/ready258-data/journals.csv).
 
 All5,508 entry-byte observations pass: actual direct-JMP targets, invalid-wave
 preservation of earlier residents, version updates, reverse journal rollback
-and native-byte restoration. [Entry bytes](ready258-data/entry-bytes.csv).
+and native-byte restoration. [Entry bytes](../../archive/experiments/rt-live/ready258-data/entry-bytes.csv).
 Native completes two BusyBox blocks. Normal switching completes35 including
 two at258; forced failure completes30 plus279 partial bytes. Every complete
 body equals native; partial output receives no complete-block credit.
-[Workload](ready258-data/workload.csv).
+[Workload](../../archive/experiments/rt-live/ready258-data/workload.csv).
 
 The fixed controller from the [refused-update step](resident-refusal-analysis.md)
 remains in use. No rejection occurs here, so its resident-preservation branch
@@ -56,9 +56,9 @@ claimed optimization. The generic code reader resolves native call addresses
 against the actual execution image and retains separate oracle/L1 body and
 caller dumps. The four new roots and their dumped paths contain1,400 decoded
 instructions, with five aligned static oracle caller edges.
-[Extents](ready258-data/code-counts.csv),
-[every instruction](ready258-data/instructions.csv),
-[transfers](ready258-data/calls.csv), [callers](ready258-data/native-callers.csv).
+[Extents](../../archive/experiments/rt-live/ready258-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/ready258-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/ready258-data/calls.csv), [callers](../../archive/experiments/rt-live/ready258-data/native-callers.csv).
 These are possible paths, not an executed stack or a latency distribution.
 
 Source-function hits, individual return/state differentials, failed individual
@@ -80,6 +80,6 @@ Its258 artifact triples are RT-owned. Active execution image:
 `.build/rt-whole-scheduler-20261016-01/native-complete-image/`; operational
 controller remains `arrivals/controller-resident` in that same RT root.
 
-After this result/CSV push, removed236050991 logical bytes across2632 files: finished ready258 scratch and pushed prior resident-refusal verifier/transport bulk. All258 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](ready258-data/retirement.csv).
+After this result/CSV push, removed236050991 logical bytes across2632 files: finished ready258 scratch and pushed prior resident-refusal verifier/transport bulk. All258 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](../../archive/experiments/rt-live/ready258-data/retirement.csv).
 
-After the [267-entry successor](ready267-analysis.md) pushed, its [inventory](ready267-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.
+After the [267-entry successor](ready267-analysis.md) pushed, its [inventory](../../archive/experiments/rt-live/ready267-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

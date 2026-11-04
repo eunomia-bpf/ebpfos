@@ -5,9 +5,9 @@ plus44 across11 other source modules;72 canonical BusyBox members/1,012.**
 All281 preceding manifest rows and artifact triples remain exact. The new
 scheduler body `replenish_dl_new_period` fully admits in the actual RT replacement
 context, but native entry resolution refuses ENOENT. It receives no binding,
-execution, differential or timing credit. [Bindings/cost columns](period-arrival-data/functions.csv),
-[modules](period-arrival-data/modules.csv), [residents](period-arrival-data/retained-residents.csv),
-[distinct counts](period-arrival-data/intake.csv).
+execution, differential or timing credit. [Bindings/cost columns](../../archive/experiments/rt-live/period-arrival-data/functions.csv),
+[modules](../../archive/experiments/rt-live/period-arrival-data/modules.csv), [residents](../../archive/experiments/rt-live/period-arrival-data/retained-residents.csv),
+[distinct counts](../../archive/experiments/rt-live/period-arrival-data/intake.csv).
 
 Select the sole new own-body gain in WK's committed
 [134827 scheduler comparison](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261016T134827Z/analysis.md).
@@ -36,13 +36,13 @@ This is one logical unavailable entry and two cold requests per arm, not two
 new failures or successful replacements. Cold failures1/offered-cold failures1;
 controller errors0. Both arms switch281 residents in their one journal and
 restore all281. **All2,810 entry-byte checks match** direct targets and native
-restoration. [Arms](period-arrival-data/arms.csv),
-[actual cold receipts/owner](period-arrival-data/entry-refusals.csv),
-[journals](period-arrival-data/journals.csv), [entry checks](period-arrival-data/entry-bytes.csv).
+restoration. [Arms](../../archive/experiments/rt-live/period-arrival-data/arms.csv),
+[actual cold receipts/owner](../../archive/experiments/rt-live/period-arrival-data/entry-refusals.csv),
+[journals](../../archive/experiments/rt-live/period-arrival-data/journals.csv), [entry checks](../../archive/experiments/rt-live/period-arrival-data/entry-bytes.csv).
 
 Native completes two BusyBox blocks; normal43 including two at281; forced38
 plus25 partial tail bytes. Every complete output body equals separate native;
-the partial tail gets no credit. [Workload](period-arrival-data/workload.csv).
+the partial tail gets no credit. [Workload](../../archive/experiments/rt-live/period-arrival-data/workload.csv).
 No individual function-hit, source return/state differential, failed individual
 differential count or per-call median/tail is measured. All cost cells remain
 blank and timing samples0. No timing study or whole-image batch runs.
@@ -55,8 +55,8 @@ refusal counts against the raw load/cold results, and requires refused names
 to be ineligible and absent from actual bindings. All previous journal, byte,
 load-count, ownership/recovery and workload checks remain. Candidate extracts
 now include the actual cold result and eligibility separately from emission.
-[Before/corrected reader](period-arrival-data/reader-control.csv),
-[candidate](period-arrival-data/candidates.csv), [collector](ondemand_collect.py).
+[Before/corrected reader](../../archive/experiments/rt-live/period-arrival-data/reader-control.csv),
+[candidate](../../archive/experiments/rt-live/period-arrival-data/candidates.csv), [collector](ondemand_collect.py).
 This changes reporting, not acceptance or native-entry policy.
 
 The controller now preserves stock JIT/export readback of independently loaded
@@ -66,7 +66,7 @@ option and marks the resulting form **jit-unlinked**. Its first host readback
 looked up that root in the canonical binding manifest and stopped with KeyError;
 the correction follows the actual loaded first-object version/input receipt.
 The root remains absent from the manifest and coverage columns.
-[Readback diagnostic](period-arrival-data/code-reader-diagnostic.csv).
+[Readback diagnostic](../../archive/experiments/rt-live/period-arrival-data/code-reader-diagnostic.csv).
 
 The unlinked JIT root is94 instructions/368B versus native29/116B. All196 decoded
 JIT/native/execution-image instructions and one complete aligned native caller
@@ -76,16 +76,16 @@ landing glue, three null-use checks, guarded pointer/global reads, address
 materialization and call-versus-tail-jump result transport remain. No check,
 body instruction or call-cost reduction is claimed. These are static caller
 relations, not observed stacks or an execution of this compiled root.
-[Body extents](period-arrival-data/code-counts.csv),
-[each instruction](period-arrival-data/instruction-attribution.csv),
-[transfers](period-arrival-data/calls.csv), [caller](period-arrival-data/native-callers.csv).
+[Body extents](../../archive/experiments/rt-live/period-arrival-data/code-counts.csv),
+[each instruction](../../archive/experiments/rt-live/period-arrival-data/instruction-attribution.csv),
+[transfers](../../archive/experiments/rt-live/period-arrival-data/calls.csv), [caller](../../archive/experiments/rt-live/period-arrival-data/native-callers.csv).
 
 The native entry has ENDBR followed by a seven-byte MOV at+4, with no registered
 ftrace patch site. The current L1 function-entry linker requires ftrace_location;
 its ENOENT is before native callable selection. Host C-ABI compatibility plus
 full program admission cannot replace that availability check. RT/SCH own the
 link-substrate or checked entry-instrumentation work. A body prefix is not an
-existing ftrace slot and is not patched here. [Native prefix](period-arrival-data/native-prefix.csv).
+existing ftrace slot and is not patched here. [Native prefix](../../archive/experiments/rt-live/period-arrival-data/native-prefix.csv).
 The existing281 bindings keep their one5-byte entry JMP, resolved at switch time;
 this step adds no per-call manager/program-run wrapper, lock, atomic, lookup,
 ticket, counter or version check. Immutable compiled internal calls keep their
@@ -120,7 +120,7 @@ RT build roots remain.
 After feature `f30d3c45c` and extracts were pushed, removed finished period-arrival
 scratch:1,998 files/403,698,601 logical bytes, plus cited prior BusyBox positive
 verifier/transport bulk:1,128 files/7,770,178 logical bytes. The
-[summary](period-arrival-data/retirement.csv) totals3,126 files/411,468,779 logical
+[summary](../../archive/experiments/rt-live/period-arrival-data/retirement.csv) totals3,126 files/411,468,779 logical
 bytes. Complete per-file inventory preceded deletion. All281 canonical triples,
 promoted tools, actual image, source/producer/fully admitted unlinked-body archive,
 current full KVM and code readback remain. Prior candidate acceptance/refusal

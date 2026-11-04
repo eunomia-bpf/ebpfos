@@ -14,8 +14,8 @@ real compiled `pause`. The derived view retains nine base graphs, imports one
 already verified peer graph and adds original compiled `__x64_sys_munmap`.
 All twenty existing target ELFs are byte-identical; the one additional target is
 rebound from the canonical common cohort with the existing image/field linker.
-[Unchanged bodies](task-derive-data/unchanged-targets.csv),
-[exact eleven bindings](task-derive-data/derived-bindings.csv).
+[Unchanged bodies](../../archive/experiments/rt-live/task-derive-data/unchanged-targets.csv),
+[exact eleven bindings](../../archive/experiments/rt-live/task-derive-data/derived-bindings.csv).
 
 This moves the per-process component demonstration from ten to eleven real
 exports, including mmap and munmap on actual BusyBox execution paths. It adds
@@ -35,10 +35,10 @@ instruction budget. Duplicate detection and sparse merge run in verified BPF;
 only descriptor transport and original ELF loading use the existing native
 bootstrap. Both client and manager use the same fresh16-export request-map
 layout, now with a separate update array. Existing task/kernel data layouts stay
-in place. [Arms](task-derive-data/arms.csv),
-[functional rows](task-derive-data/functional.csv),
-[BusyBox](task-derive-data/busybox.csv),
-[manager admission](task-derive-data/manager-admission.csv).
+in place. [Arms](../../archive/experiments/rt-live/task-derive-data/arms.csv),
+[functional rows](../../archive/experiments/rt-live/task-derive-data/functional.csv),
+[BusyBox](../../archive/experiments/rt-live/task-derive-data/busybox.csv),
+[manager admission](../../archive/experiments/rt-live/task-derive-data/manager-admission.csv).
 
 Two separate process groups use CLONE_FILES to share the actual file table while
 retaining distinct address spaces; memfd mappings alias the same real file/pages.
@@ -57,8 +57,8 @@ Failed derivations leave both original BPF frames asleep. A complete successful
 derivation produces generation901 with eleven actual fdinfo targets exactly
 matching the selected base/peer/new graph addresses. This is an ordinary cold
 view descriptor; it is not an SCM_RIGHTS queued-reference experiment.
-[Sleeping witnesses](task-derive-data/sleeping.csv),
-[admissions](task-derive-data/admission.csv).
+[Sleeping witnesses](../../archive/experiments/rt-live/task-derive-data/sleeping.csv),
+[admissions](../../archive/experiments/rt-live/task-derive-data/admission.csv).
 
 When group0 returns from pause it self-selects the derived view at the native
 bpf syscall boundary. The replaced base export retires, while nine reused base
@@ -68,15 +68,15 @@ view's eleven. Restoring group0 then retires all21 loaded target IDs before the
 tasks exit. There are125 passing graph observations, including five actual BPF
 pause-stack witnesses across initial, post-failure and peer-still-sleeping
 checkpoints. Only ENOENT counts as retirement.
-[Every graph observation](task-derive-data/leases.csv),
-[stage counts](task-derive-data/lifetime-counts.csv).
+[Every graph observation](../../archive/experiments/rt-live/task-derive-data/leases.csv),
+[stage counts](../../archive/experiments/rt-live/task-derive-data/lifetime-counts.csv).
 
 The added munmap executes once at group0's actual syscall entry, observed in the
 new target's compiled-entry counter. Base entry counters are intentionally
 removed before task-only lifetime checks; the retained nine and imported peer
 export are not sampled after derivation. Their actual published addresses and
 functional results are recorded, with this observation limit explicit.
-[All observations](task-derive-data/observed.csv).
+[All observations](../../archive/experiments/rt-live/task-derive-data/observed.csv).
 Both aliases retain exact `AB` bytes through composition and restoration. These
 are committed effects preserved across binding rollback, not inverse/effect undo.
 
@@ -90,9 +90,9 @@ RLIMIT_NOFILE, frees three slots, runs the request, closes fillers and restores
 the limit. The BPF runtime performs no publication until the complete merge is
 available; the kernel checks every resulting callable before creating its view.
 Any failure closes acquired bootstrap descriptors and leaves selected views
-unchanged. [Controls](task-derive-data/controls.csv).
+unchanged. [Controls](../../archive/experiments/rt-live/task-derive-data/controls.csv).
 
-[Compatibility obligations](task-derive-data/compatibility-obligations.csv)
+[Compatibility obligations](../../archive/experiments/rt-live/task-derive-data/compatibility-obligations.csv)
 record representation, synchronization/lock order, ownership, callbacks,
 in-flight frames, migration and rollback separately. Same-source O0/O2 and a
 source export addition do not establish compatibility of two different stateful
@@ -107,8 +107,8 @@ and calls the resolved entry indirectly; the zero-addition target for the whole
 framework remains unmet. Derivation changes no existing target instruction and
 adds no per-call operation. The actual new munmap root has35 instructions/130
 bytes versus native8/30; unchanged native do_syscall_64 has152/616.
-[Decoded code](task-derive-data/instructions.csv),
-[counts](task-derive-data/code-counts.csv). Per-call medians/tails remain unknown.
+[Decoded code](../../archive/experiments/rt-live/task-derive-data/instructions.csv),
+[counts](../../archive/experiments/rt-live/task-derive-data/code-counts.csv). Per-call medians/tails remain unknown.
 
 The first native diagnostic exits7 before target execution because the pinned
 minimal kernel has no networking support, so Unix socketpair transport is
@@ -120,19 +120,19 @@ implementation and both rebuilt request-layout peers. No failed or intermediate
 boot supplies final admission, differential or coverage credit.
 
 Raw: `results/rt-task-derive-20261017-01/`.
-[Archives](task-derive-data/archives.csv) retain actual controller/header closure,
+[Archives](../../archive/experiments/rt-live/task-derive-data/archives.csv) retain actual controller/header closure,
 manager and target objects, field tables, tool binaries, diagnostics, commands,
-KVM outputs and code dumps. [Executed source equality](task-derive-data/source-closure.csv),
-[canonical new target](task-derive-data/canonical-artifacts.csv),
-[reused image](task-derive-data/retained-image.csv) and
-[prior complete compiler closure](task-derive-data/prior-source-closure.csv).
+KVM outputs and code dumps. [Executed source equality](../../archive/experiments/rt-live/task-derive-data/source-closure.csv),
+[canonical new target](../../archive/experiments/rt-live/task-derive-data/canonical-artifacts.csv),
+[reused image](../../archive/experiments/rt-live/task-derive-data/retained-image.csv) and
+[prior complete compiler closure](../../archive/experiments/rt-live/task-derive-data/prior-source-closure.csv).
 The pinned task image is unchanged from the sleeping-frame experiment (kernel
 B63, Linux7.1.8/Clang18.1.3); all costs and common-cohort scopes stay separate.
 Build/raw duplicates retire only after the analysis and extracts are pushed.
 
-After `16dbf159c` and the runtime step were pushed, [retirement](task-derive-data/retirement.csv) removed 458 completed owned files/55,554,048 allocated bytes across 3 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,412 canonical common/repair/prior-task/new-task references and 7,460 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](task-derive-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
+After `16dbf159c` and the runtime step were pushed, [retirement](../../archive/experiments/rt-live/task-derive-data/retirement.csv) removed 458 completed owned files/55,554,048 allocated bytes across 3 build/raw/dump paths. This inventories owned allocated blocks, not net filesystem recovery (some tools were hardlinked). Every expanded raw file was byte-checked against `outputs.zip` before deletion. All 7,412 canonical common/repair/prior-task/new-task references and 7,460 retained paths, including four execution-image pairs and native/replay archives, remain hash-identical. All retained ZIP CRC readbacks pass. [Checks](../../archive/experiments/rt-live/task-derive-data/retirement-checks.csv). No live reader or foreign path was removed. Two reusable RT build roots remain, each below3GiB. Raw directory citations above are historical; exact execution output is retained in the archives.
 
-The initial compiled snapshot also confirms22 explicit calls across20 group/export cells;all prior observer-map counters stay identical after detach,while the new munmap counter records1. [Source routing](task-derive-data/base-routing.csv). Three retained diagnostic executable duplicates were additionally byte-checked against `inputs.zip` and retired. Total completed retirement is now461 files/69,697,536 allocated bytes. These are owned allocated-block inventories,not net filesystem recovery. Exact diagnostic binaries remain in the input archive. The small cold replay also retains report/retirement recipes.
+The initial compiled snapshot also confirms22 explicit calls across20 group/export cells;all prior observer-map counters stay identical after detach,while the new munmap counter records1. [Source routing](../../archive/experiments/rt-live/task-derive-data/base-routing.csv). Three retained diagnostic executable duplicates were additionally byte-checked against `inputs.zip` and retired. Total completed retirement is now461 files/69,697,536 allocated bytes. These are owned allocated-block inventories,not net filesystem recovery. Exact diagnostic binaries remain in the input archive. The small cold replay also retains report/retirement recipes.
 
 ## Current acceptance attempt closed without acceptance
 
@@ -142,7 +142,7 @@ joint queued-descendant,two-layout migration and effect-inverse closure. PoC6
 still lacks two different stateful algorithms with source-derived common writer
 invariants and kernel-worker/IRQ compatibility. Existing functional and graph
 lifetime results above remain bounded evidence;their criteria are unchanged.
-[Disposition](task-derive-data/acceptance-timebox.csv). The next bounded
+[Disposition](../../archive/experiments/rt-live/task-derive-data/acceptance-timebox.csv). The next bounded
 verified-arrival application proceeds independently;no coverage gain is credited
 to an unaccepted compatibility rule. This disposition adds no execution or cost
 claim. Raw decision:`results/rt-image-intake-20261017-01/batch-34/acceptance-disposition.json.gz`.

@@ -15,8 +15,8 @@ the loaded `new->group_info` is an untrusted typed pointer, and its atomic
 reference decrement fails `pointer store: destination is not writable`.
 The source write set does not establish that loaded object's trust, lifetime
 or ownership. No annotation or verifier relaxation supplies those facts.
-[All outcomes](credential-provider-20261019-01-data/outcomes.csv),
-[actual boots](credential-provider-20261019-01-data/boots.csv).
+[All outcomes](../../archive/experiments/rt-live/credential-provider-20261019-01-data/outcomes.csv),
+[actual boots](../../archive/experiments/rt-live/credential-provider-20261019-01-data/boots.csv).
 
 set_current_groups separately fails kernel-storage binding for current_task
 with these original headers. The refcount provider passes load verification
@@ -27,7 +27,7 @@ in the named catalogue. No entry emits, so there is no workload execution,
 native differential or per-call timing claim. **New linked names0; independent
 mutable-writer PoC6 remains unaccepted.** This bounds the constructor attempt;
 the positive SQLite policy catalogue is a separate experiment.
-[Counts and limits](credential-provider-20261019-01-data/summary.csv).
+[Counts and limits](../../archive/experiments/rt-live/credential-provider-20261019-01-data/summary.csv).
 
 The command receipt retains the original Kbuild build/source locations, frozen
 source-aware compiler and image72 inputs. Source checks use Linux7.1.8#6,
@@ -39,7 +39,7 @@ Extract the small CSVs with:
 ```sh
 python3 experiments/rt-live/groups-writers/provider_analyze.py \
   --raw results/rt-credential-provider-20261019-01 \
-  --out experiments/rt-live/credential-provider-20261019-01-data
+  --out archive/experiments/rt-live/credential-provider-20261019-01-data
 ```
 
-After evidence reached origin/main, retired 258 regular files and7 own symlinks (6,181,985 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All3 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](credential-provider-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.
+After evidence reached origin/main, retired 258 regular files and7 own symlinks (6,181,985 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All3 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](../../archive/experiments/rt-live/credential-provider-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.

@@ -3,10 +3,10 @@
 **254 functions linked in place together (+24):212 kernel/sched plus42 across
 11 other source modules.** Canonical BusyBox membership grows60→65/1,012;
 this counts members of the bound set, not measured execution coverage.
-[Every binding and cost columns](ready254-data/functions.csv),
-[module counts](ready254-data/modules.csv).
+[Every binding and cost columns](../../archive/experiments/rt-live/ready254-data/functions.csv),
+[module counts](../../archive/experiments/rt-live/ready254-data/modules.csv).
 
-SCH's completed [254-entry handoff](../sch-file-link/files-descriptor-20261016/analysis.md)
+SCH's completed [254-entry handoff](../../archive/experiments/sch-file-link/files-descriptor-20261016/analysis.md)
 arrived while the preceding compiler correction was being published. The
 normal generic union retains RT's230 residents—including its smaller atomic
 bodies and corrected final IR—and takes every new ready name from that
@@ -15,8 +15,8 @@ new compiler rule, manager capacity, kernel or verifier change is needed.
 The existing per-journal capacity234 accommodates the230 initial set and
 24-entry arrival separately;254 are active together. This is scoped runtime
 intake, not a whole-image batch or24 new WK admissions.
-[Intake](ready254-data/ready-intake.csv),
-[all retained residents](ready254-data/retained-residents.csv).
+[Intake](../../archive/experiments/rt-live/ready254-data/ready-intake.csv),
+[all retained residents](../../archive/experiments/rt-live/ready254-data/retained-residents.csv).
 
 Raw: `results/rt-ready254-20261016-01/`. Three owned four-vCPU/2GB KVM boots
 run native Linux separately, normal switching and forced workload failure.
@@ -25,13 +25,13 @@ cold-link errors and zero controller errors. They keep all230 residents
 while publishing/updating the new24, then restore254 in reverse journal
 order. All3,920 entry-byte checks pass, including actual direct-JMP targets,
 invalid-arrival preservation of the resident set and native restoration.
-[Arms](ready254-data/arms.csv), [progress](ready254-data/progress.csv),
-[journals](ready254-data/journals.csv), [entry bytes](ready254-data/entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/ready254-data/arms.csv), [progress](../../archive/experiments/rt-live/ready254-data/progress.csv),
+[journals](../../archive/experiments/rt-live/ready254-data/journals.csv), [entry bytes](../../archive/experiments/rt-live/ready254-data/entry-bytes.csv).
 
 The positive arm has32 complete BusyBox blocks including two at the full254
 cohort; forced failure has29 plus25 partial bytes; native has two. Every
 complete body equals native. Partial output gets no complete-block credit.
-[Workload](ready254-data/workload.csv). Existing scheduler workers, CPU hotplug,
+[Workload](../../archive/experiments/rt-live/ready254-data/workload.csv). Existing scheduler workers, CPU hotplug,
 file/fork/console/signal operations continue through cold preparation and
 publication. Source scheduling objects and layouts stay in place. Existing
 stop-machine publication and retained old graphs do not establish complete
@@ -50,8 +50,8 @@ The new source entries span six files:
 | kernel/sched/wait_bit.c |2|
 | kernel/sched/syscalls.c |1|
 
-[Exact names and source files](ready254-data/candidates.csv),
-[file counts](ready254-data/new-source-files.csv). This includes schedule,
+[Exact names and source files](../../archive/experiments/rt-live/ready254-data/candidates.csv),
+[file counts](../../archive/experiments/rt-live/ready254-data/new-source-files.csv). This includes schedule,
 preempt_schedule_irq, schedule_idle, the I/O and RT-mutex scheduling entries,
 wait/swait completion paths, sched_balance_trigger and sched_getaffinity.
 It also includes the original instrumentation entry __trace_set_current_state;
@@ -72,9 +72,9 @@ remain native. No typed native contract or source guard is bypassed.
 
 The actual new JIT roots, loaded callees and native bodies contain3,124 decoded
 instructions. Full native caller dumps retain209 aligned static edges,
-including existing scheduler callers. [Extents](ready254-data/code-counts.csv),
-[every instruction](ready254-data/instructions.csv), [calls](ready254-data/calls.csv),
-[native caller edges](ready254-data/native-callers.csv). Static edges are
+including existing scheduler callers. [Extents](../../archive/experiments/rt-live/ready254-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/ready254-data/instructions.csv), [calls](../../archive/experiments/rt-live/ready254-data/calls.csv),
+[native caller edges](../../archive/experiments/rt-live/ready254-data/native-callers.csv). Static edges are
 possible paths, not measured hits or a unique executed stack. Generated read
 helpers have no original native symbol; missing native bodies do not mean
 zero native cost. The generic reader also retains the existing descriptor
@@ -91,6 +91,6 @@ synchronization and compiler checks remain part of the bodies. Independently
 loaded compiled graphs retain their existing imports until explicitly relinked;
 this step does not rewrite their local copies or claim a complete scheduler.
 
-After the254-entry result/CSV push, removed228015335 logical bytes across2492 files: finished ready254 scratch and superseded230 stability-run verifier/transport bulk. All254 current triples, latest complete KVM/code, exact incoming/compiler controls, prior JIT/export dumps and open failure handoffs remain. Two RT build roots remain for active shared inputs. [Removal inventory](ready254-data/retirement.csv).
+After the254-entry result/CSV push, removed228015335 logical bytes across2492 files: finished ready254 scratch and superseded230 stability-run verifier/transport bulk. All254 current triples, latest complete KVM/code, exact incoming/compiler controls, prior JIT/export dumps and open failure handoffs remain. Two RT build roots remain for active shared inputs. [Removal inventory](../../archive/experiments/rt-live/ready254-data/retirement.csv).
 
-After the [resident-preserving successor](resident-refusal-analysis.md) pushed, its [inventory](resident-refusal-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.
+After the [resident-preserving successor](resident-refusal-analysis.md) pushed, its [inventory](../../archive/experiments/rt-live/resident-refusal-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

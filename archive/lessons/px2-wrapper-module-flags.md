@@ -62,7 +62,7 @@ linking diagnostic; the separate KVM differential remains separately recorded.
 
 ## Scheduler tree-removal preflight recurrence, 2026-10-13
 
-The [scheduler removal prototype](../../experiments/proto/archive/loops/fair-dequeue-verified-steps/analysis.md)
+The [scheduler removal prototype](../experiments/proto/archive/loops/fair-dequeue-verified-steps/analysis.md)
 first links its diagnostic reader without `-fshort-wchar` and gets the same
 `wchar_size` conflict. Raw failure:
 `results/proto-fair-dequeue-20261013-preflight/reader-preflight-link.log.gz`.
@@ -84,4 +84,4 @@ corrected commands remain under `results/ev-eval-20261016-07/revision.log.gz`
 and `policy-02.log.gz`; the adjacent evaluation CSV separates this host
 failure from the later KVM loads and executions.
 
-P’s October25 [native result-comparison fixture/CSV](../../experiments/p-asm-files/change-result-predicates-20261025/analysis.md) repeats the native wchar mismatch. Replaying the saved Kbuild C command, including its forced headers and ABI flags, fixes the fixture; GNU __noinline__ spelling also avoids that header’s noinline macro. No conflicting module flag is deleted. Initial and corrected commands remain in `results/p-change-error-results-20261024/`.
+P’s October25 [native result-comparison fixture/CSV](../experiments/p-asm-files/change-result-predicates-20261025/analysis.md) repeats the native wchar mismatch. Replaying the saved Kbuild C command, including its forced headers and ABI flags, fixes the fixture; GNU __noinline__ spelling also avoids that header’s noinline macro. No conflicting module flag is deleted. Initial and corrected commands remain in `results/p-change-error-results-20261024/`.

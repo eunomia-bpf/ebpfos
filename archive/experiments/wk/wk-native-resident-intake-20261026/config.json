@@ -1,5 +1,5 @@
 {
-  "source": "experiments/v-linking/f1-resident-entries-20261026",
+  "source": "archive/experiments/v-linking/f1-resident-entries-20261026",
   "source_commit": "8d46ddb54b0cde4d4badf48060f55506e1f8433a",
   "raw_source": "results/v-f1-resident-entries-20261026",
   "accepted_run": "link02",
@@ -11,7 +11,7 @@
     "-m",
     "runtime.native.native_image_report",
     "--config",
-    "experiments/v-linking/f1-resident-entries-20261026/config.json",
+    "archive/experiments/v-linking/f1-resident-entries-20261026/config.json",
     "--raw",
     "results/v-f1-resident-entries-20261026",
     "--csv",

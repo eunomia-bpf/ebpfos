@@ -47,7 +47,7 @@ retains prior state without a traced exception vector. No FS dereference
 occurs. Both observations require source-faithful instruction/state order;
 neither supplies compiled admission, remote protocol, authority or an
 isolated instruction clock. [PTE report/CSV](../../experiments/proto/archive/native-abi/pte-access-dirty-rearm/README.md),
-[FS report/CSV](../../experiments/proto/archive/native-abi/fsbase-width-faults/README.md).
+[FS report/CSV](../experiments/proto/archive/native-abi/fsbase-width-faults/README.md).
 
 The completed [PTE format-type lesson](../lessons/pte-value-print-format-type.md)
 keeps equal-width C types distinct for variadic format checking. The initial

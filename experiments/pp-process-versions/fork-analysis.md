@@ -6,8 +6,8 @@ and compiled KVM guest,24 children inherit the existing VMA operations,
 then parent and child publish different replacements in their own address
 spaces. All216 fresh split-decision requests,48 independent mm updates,
 24 shared-alias checks and24 private-COW checks pass per guest.
-[Outcomes](fork-data/fork-outcomes.csv), [decisions](fork-data/fork-checks.csv),
-[updates](fork-data/fork-updates.csv), [data](fork-data/fork-data.csv).
+[Outcomes](../../archive/experiments/pp-process-versions/fork-data/fork-outcomes.csv), [decisions](../../archive/experiments/pp-process-versions/fork-data/fork-checks.csv),
+[updates](../../archive/experiments/pp-process-versions/fork-data/fork-updates.csv), [data](../../archive/experiments/pp-process-versions/fork-data/fork-data.csv).
 Raw: `results/pp-fork-20261016-02/`.
 
 For every policy version, shared/private mapping and aligned/unaligned
@@ -44,8 +44,8 @@ concurrent workload,64MiB alias comparison and24 typed-field cases also pass.
 The selected272 shared objects, source bitcode, write tables and native sites
 are byte-identical to the preceding PP run; both guest image hashes match.
 This is the retained272 cohort, not the later RT arrivals or272 observed
-per-function executions. [Shared runtime](fork-data/shared-runtime.csv),
-[reuse](fork-data/reuse.csv), [concurrency](fork-data/three-outcomes.csv).
+per-function executions. [Shared runtime](../../archive/experiments/pp-process-versions/fork-data/shared-runtime.csv),
+[reuse](../../archive/experiments/pp-process-versions/fork-data/reuse.csv), [concurrency](../../archive/experiments/pp-process-versions/fork-data/three-outcomes.csv).
 
 The fork workloads time1,572,864 callback calls per guest. The field policy's
 callback-plus-loop medians are:
@@ -63,8 +63,8 @@ window averages range2.139–3.037ns/call. Publication, descriptor selection
 and mm locking precede the loop. These include loop cost and are not syscall
 latencies, individual-call tails or causal speedups. Other lanes share the
 host. The largest native/compiled window averages are103.567/49.415ns/call;
-all windows remain in [samples](fork-data/fork-samples.csv) and
-[costs](fork-data/fork-costs.csv). The reused image preserves the60-byte
+all windows remain in [samples](../../archive/experiments/pp-process-versions/fork-data/fork-samples.csv) and
+[costs](../../archive/experiments/pp-process-versions/fork-data/fork-costs.csv). The reused image preserves the60-byte
 ordinary caller prefix through its callback, with zero added version-selection
 instructions. No shared scheduler-function timing study is claimed.
 
@@ -75,7 +75,7 @@ correct; the syscall expectation is wrong. The native run stops after four
 complete cases, and the compiled arm does not run. The corrected test uses
 fresh boundaries and passes both guests. Both attempts and their sources
 remain: `results/pp-fork-20261016-01/` and `-02/`.
-[Attempts](fork-data/attempts.csv). The existing
+[Attempts](../../archive/experiments/pp-process-versions/fork-data/attempts.csv). The existing
 [mapping-split lesson](../../archive/lessons/px1-mapping-split-owners.md) records
 the recurrence rather than introducing a new rule.
 
@@ -95,6 +95,6 @@ and general suspended-stack retirement remain open.
 
 After evidence commit `df650a550` was pushed, the two owned build trees
 were removed: 469,274,624 allocated bytes (447.5MiB), with no
-live process references. [Retirement](fork-data/build-retirement.csv) records
+live process references. [Retirement](../../archive/experiments/pp-process-versions/fork-data/build-retirement.csv) records
 the deletion. Raw images, both attempts and source inputs remain; borrowed
 builds and concurrent source edits were untouched.

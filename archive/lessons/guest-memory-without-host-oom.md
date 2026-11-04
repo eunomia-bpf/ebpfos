@@ -34,7 +34,7 @@ Keep guest panic text, loader return, complete result markers and host counters 
 
 ## Complete source contracts exhausted a controller guest, October26
 
-The [RT scheduler group check and CSVs](../../experiments/rt-linking/scheduler-group-20261026/analysis.md)
+The [RT scheduler group check and CSVs](../experiments/rt-linking/scheduler-group-20261026/analysis.md)
 records a 2-GiB guest explicitly OOM-killing its native-link controller after
 eight baseline records. The complete diagnostic archive reports controller
 exit 137 and about 1.7 GiB anonymous RSS; no journal was prepared and no

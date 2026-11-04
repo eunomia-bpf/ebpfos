@@ -4,7 +4,7 @@
 The same 193-source cohort as the [116-entry step](entry-types-analysis.md)
 now links 121 originals and activates two more entries,
 `dl_clear_root_domain` and `rto_next_cpu`. All previous 116 bindings remain.
-The [complete binding delta](timed-group-data/binding-delta.csv) records no
+The [complete binding delta](../../archive/experiments/rt-live/timed-group-data/binding-delta.csv) records no
 loss or pooled historical count. There is no new own-body admission claim.
 
 Two scoped native/compiled/failure KVM comparisons pass: BusyBox with CPU
@@ -18,13 +18,13 @@ No guest reports an Oops or panic. All 236 unobserved direct entry targets and
 
 Raw evidence: `results/rt-scheduler-timed-group-20261015-10/`. `paired/` is
 CPU-hotplug only; `paired-scheduler/` adds round-robin workers. The primary
-[counts](timed-group-data/counts.csv), [bindings](timed-group-data/bindings.csv),
-[preparation](timed-group-data/preparation.csv), [journal](timed-group-data/journal.csv),
-[entry bytes](timed-group-data/entry-code.csv), [admission](timed-group-data/admission.csv),
-and [identities](timed-group-data/identity.csv) describe the latter run.
-The first run's [separate counts](timed-group-data/hotplug-only/counts.csv),
-[timings](timed-group-data/hotplug-only/per-call.csv),
-[sampling](timed-group-data/hotplug-only/sampling.csv) and other adjacent
+[counts](../../archive/experiments/rt-live/timed-group-data/counts.csv), [bindings](../../archive/experiments/rt-live/timed-group-data/bindings.csv),
+[preparation](../../archive/experiments/rt-live/timed-group-data/preparation.csv), [journal](../../archive/experiments/rt-live/timed-group-data/journal.csv),
+[entry bytes](../../archive/experiments/rt-live/timed-group-data/entry-code.csv), [admission](../../archive/experiments/rt-live/timed-group-data/admission.csv),
+and [identities](../../archive/experiments/rt-live/timed-group-data/identity.csv) describe the latter run.
+The first run's [separate counts](../../archive/experiments/rt-live/timed-group-data/hotplug-only/counts.csv),
+[timings](../../archive/experiments/rt-live/timed-group-data/hotplug-only/per-call.csv),
+[sampling](../../archive/experiments/rt-live/timed-group-data/hotplug-only/sampling.csv) and other adjacent
 extracts retain that independent workload rather than mixing its samples.
 
 ## Adopt the cold substrate; retain every stock check
@@ -39,8 +39,8 @@ return/store/context checks do not become function differentials for this run.
 RT relinks the same retained 193 original sources against that image with
 `--without-timed-loops` removed. U's real Linux global/per-CPU lowering stays
 enabled. The emitted-type plan, complete source authority and internal-call
-ABI audit from the preceding step remain. The [193 requests](timed-group-data/requests.csv)
-and [72 refused roots/causes](timed-group-data/selection-refusals.csv) retain
+ABI audit from the preceding step remain. The [193 requests](../../archive/experiments/rt-live/timed-group-data/requests.csv)
+and [72 refused roots/causes](../../archive/experiments/rt-live/timed-group-data/selection-refusals.csv) retain
 missing compiled bodies, the incompatible specialized caller, native ABI and
 live-text limitations. There is no native inside-scheduler fallback, new
 KOperation, source guard removal or per-function setup.
@@ -48,10 +48,10 @@ KOperation, source guard removal or per-function setup.
 Both resident copies independently verify all **121 originals and 19 support
 globals at 17,615 instructions**, under the unchanged 1,000,000 limit. All
 **356 actual source-write rows** bind before each load, separately in both
-versions and both non-native arms: [bound records](timed-group-data/bound-authority.csv).
+versions and both non-native arms: [bound records](../../archive/experiments/rt-live/timed-group-data/bound-authority.csv).
 Read-only attribution of actual translated bytecode resolves all 141 function
 boundaries and finds two stock timed-helper call sites in every loaded copy,
-one in each newly bound original: [all calls](timed-group-data/stock-timed-calls.csv).
+one in each newly bound original: [all calls](../../archive/experiments/rt-live/timed-group-data/stock-timed-calls.csv).
 These are resident instructions, not evidence that those functions executed.
 
 The native image is borrowed in place from
@@ -78,8 +78,8 @@ Both injected-failure arms complete 15 blocks plus partial output and return
 their expected errors after cancelling the complete group. All six final
 CPU snapshots show CPUs0–3 online. This is observed workload state, not a
 promise that version rollback reverses completed CPU or scheduling effects.
-[Workload/readback counts](timed-group-data/scheduler-workload.csv) and
-[actual guest workload identities](timed-group-data/workload-inputs.csv)
+[Workload/readback counts](../../archive/experiments/rt-live/timed-group-data/scheduler-workload.csv) and
+[actual guest workload identities](../../archive/experiments/rt-live/timed-group-data/workload-inputs.csv)
 retain the two workloads independently. Asynchronous block counts do not
 establish equal throughput.
 
@@ -93,7 +93,7 @@ workload**, so their per-call cost remains unavailable.
 
 This limitation has concrete configuration causes. The executed image has
 `CONFIG_CGROUPS=n`, `CONFIG_PREEMPT_RT=n`, `CONFIG_DEBUG_FS=n`, with SMP and
-IRQ work enabled: [configuration extract](timed-group-data/native-configuration.csv).
+IRQ work enabled: [configuration extract](../../archive/experiments/rt-live/timed-group-data/native-configuration.csv).
 `dl_clear_root_domain_cpu`'s caller is the cgroup cpuset accounting rebuild;
 that path is omitted here. In `kernel/kernel/sched/features.h`, non-RT kernels
 default RT_PUSH_IPI off; this image lacks the debugfs feature-control path.
@@ -131,7 +131,7 @@ Primary CPU-hotplug/RR workload, ns; both identical loaded copies are retained:
 | `task_tick_stop` | unavailable | 340 / 370 | unavailable |
 | `vruntime_eligible` | 80 / 530 | 130 / 900 | 70 / 890 |
 
-The [complete per-function table](timed-group-data/per-call.csv) contains
+The [complete per-function table](../../archive/experiments/rt-live/timed-group-data/per-call.csv) contains
 explicit missing cells for every unobserved original, including both new
 timed-loop bindings. Matched-row medians differ by -164.5 to +720 ns. The
 `balance_push_set` second-copy tail is 56,381 ns against 790 ns native;
@@ -145,14 +145,14 @@ The primary first-2,048-per-CPU/function/version windows retain 38,370 native
 and 58,531 compiled spans, omitting 243,716/194,237 later spans. Native has
 78 unpaired events; compiled has none and excludes two task-switch spans.
 Neither records migration or entry-map insertion loss. These quantiles are
-bounded windows, not complete workload tails. [Both sampling arms](timed-group-data/sampling.csv)
+bounded windows, not complete workload tails. [Both sampling arms](../../archive/experiments/rt-live/timed-group-data/sampling.csv)
 and the independent earlier windows preserve their counts.
 
 Two empty-input, no-memory-effect architecture hooks match in both versions:
 two checked functions, four versioned comparisons, zero failed functions.
 **116 active functions lack a function-level differential.**
-[Differentials](timed-group-data/differential.csv) and
-[captured same-input cases](timed-group-data/differential-cases.csv) do not
+[Differentials](../../archive/experiments/rt-live/timed-group-data/differential.csv) and
+[captured same-input cases](../../archive/experiments/rt-live/timed-group-data/differential-cases.csv) do not
 promote worker checksums, CPU readbacks or BusyBox completion to a whole-kernel
 or stateful function proof.
 
@@ -163,4 +163,4 @@ drain. Published graphs remain resident, and physical retirement is open.
 Rollback restores bindings, not completed scheduling effects. Layouts stay
 unchanged; both compiled versions are copies of the same object.
 
-Cleanup (2026-10-15): removed one cited, pushed raw run and 28 inactive build outputs/intermediates (598654976 allocated bytes); retained one active RT input tree, including the native aggregate consumed by P's image archive; [exact paths](timed-group-data/cleanup.csv).
+Cleanup (2026-10-15): removed one cited, pushed raw run and 28 inactive build outputs/intermediates (598654976 allocated bytes); retained one active RT input tree, including the native aggregate consumed by P's image archive; [exact paths](../../archive/experiments/rt-live/timed-group-data/cleanup.csv).

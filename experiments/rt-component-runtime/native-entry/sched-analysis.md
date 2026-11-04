@@ -4,10 +4,10 @@
 runtime's BusyBox group, alongside directory flags, argument-stack limits and
 mapping accounting. Separate native/compiled KVM guests match256 exec results
 (144 success,112 E2BIG),256 file cases,256 type cases and eight32-line BusyBox
-outputs. All68 [checks](sched-data/checks.csv) pass. This adds two distinct
+outputs. All68 [checks](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/checks.csv) pass. This adds two distinct
 executed replacements, without changing WK admission totals or claiming80%.
 
-[Selection](sched-data/selection.csv) uses WK's newly completed scoped
+[Selection](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/selection.csv) uses WK's newly completed scoped
 `163005Z` table. Both new functions admit their own bodies and closures,
 IDs4442/4444; the existing three remain admitted. WK's lost admission is
 `cputime_adjust`, outside this group. The scheduler pair shares live `cfs_rq`
@@ -22,7 +22,7 @@ subprograms. Version2 applies ordinary O3 to the same source. Existing compiler
 passes retain the source's NULL guard on the current scheduling entity and
 lower the signed128-bit eligibility comparison; no weaker pointer contract
 or truncated comparison is introduced. New native BTF targets are34446 and
-63689. [Source authority](sched-data/fields.csv) adds only two eight-byte writes
+63689. [Source authority](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/fields.csv) adds only two eight-byte writes
 by `avg_vruntime`, `cfs_rq.sum_w_vruntime` at32 and `zero_vruntime` at48,
 type39701. Both missing authority and authority assigned only to the adapter
 refuse EACCES. All21 context/authority/epoch/return controls pass.
@@ -33,7 +33,7 @@ Linux separately, then the compiled group. Existing `load.c`, `tracing.c` and
 the same eight-entry journal capacity. The manager is compiled for five
 entries. C++/libbpf still prepares ELF/BTF/maps and field declarations and
 provides observations/syscall transport. Complete preparation after handoff
-remains open. [Source readback](sched-data/source-regression.csv) matches every
+remains open. [Source readback](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/source-regression.csv) matches every
 executed C/C++ source and the runner to the final files.
 
 Eight old exec calls are explicitly held across five-entry publication; every
@@ -46,7 +46,7 @@ retains its immutable direct-call graph. This is compatible publication per
 entry, not an atomic view across five entries or their enclosing native callers.
 
 The new scheduler callbacks remain active on other CPUs during observation.
-Two of32 [active snapshots](sched-data/observations.csv) catch unequal entry/
+Two of32 [active snapshots](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/observations.csv) catch unequal entry/
 exit totals. The test therefore checks final conservation only after the
 synchronous inverse drains all callbacks. All ten final version/entry records
 conserve calls and return classifications, with zero bad readbacks. Averages
@@ -58,7 +58,7 @@ versions. The remaining calls include busy controller workers and kernel
 activity;65.6 million calls are not a BusyBox-only census or a general proof.
 The output differential does not independently establish scheduler fairness.
 
-[Timings](sched-data/timings.csv) include the explicit exec hold and existing
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/timings.csv) include the explicit exec hold and existing
 L1 grace periods:
 
 | Operation | Minimum | Median | Maximum |
@@ -74,7 +74,7 @@ spread. All compiled entries carry diagnostic counters. These measurements
 do not isolate scheduler-call or switching overhead and do not establish zero
 ordinary-call cost.
 
-[Program readback](sched-data/programs.csv): average159 slots/six functions/
+[Program readback](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/programs.csv): average159 slots/six functions/
 1,302 JIT bytes; eligibility207/nine/1,181, identical sizes in both versions.
 Their verifier work is225 and250 processed instructions; manager3,945.
 Every limit remains1,000,000. LLVM18.1.3 component/runtime lowering bundles,
@@ -86,10 +86,10 @@ generic typed replacement substrate and verifier extensions, not an
 unmodified stock kernel or a newer concurrent gitlink. Neither console reports
 a kernel warning, oops or stall.
 
-The [fresh preceding exec regression](sched-data/exec-regression-checks.csv)
+The [fresh preceding exec regression](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/exec-regression-checks.csv)
 runs at `results/rt-sched-exec-regression-20261014-01/`:61 checks pass on the
 final shared harness, with all three source/authority inputs unchanged and the
-same256 exec/file/type cases each and eight outputs. [Run table](sched-data/runs.csv)
+same256 exec/file/type cases each and eight outputs. [Run table](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/runs.csv)
 cites both new raw roots; neither has a failed attempt. Saved119 filesystem
 lifecycle and130 rseq checks are additionally re-extracted, not re-executed.
 All raw output is compressed and retained; canonical IR/BTF/images are neither

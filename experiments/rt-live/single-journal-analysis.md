@@ -3,8 +3,8 @@
 **273 functions linked in place together, under one journal:231 kernel/sched
 plus42 across11 other source modules.** Canonical BusyBox membership stays
 69/1,012. No source name is added and no new execution hit is claimed.
-[Every binding and blank cost column](single-journal-data/functions.csv),
-[modules](single-journal-data/modules.csv), [cohort](single-journal-data/cohort.csv).
+[Every binding and blank cost column](../../archive/experiments/rt-live/single-journal-data/functions.csv),
+[modules](../../archive/experiments/rt-live/single-journal-data/modules.csv), [cohort](../../archive/experiments/rt-live/single-journal-data/cohort.csv).
 
 The preceding controller retained its historical234-entry request capacity.
 Its273 ready functions consequently occupied two initial journals and one
@@ -15,7 +15,7 @@ duplicate resident observations, and refuses an empty selection. Both
 protocol endpoints receive the same273-entry size; no per-function option,
 adapter or source code is added. Six focused host controls pass, including
 the actual273-entry compressed manifest and the unchanged legacy entry-plan
-form. [Capacity controls](single-journal-data/capacity-controls.csv).
+form. [Capacity controls](../../archive/experiments/rt-live/single-journal-data/capacity-controls.csv).
 
 This changes cold request storage and removes the historical split. It does
 not raise a verifier instruction/state/subprogram limit or change L1's
@@ -32,15 +32,15 @@ one descriptor/journal, update the entire set to its second loaded generation,
 and restore all273 through that same journal. Each transition has one following
 stop-machine publication point. Load, offered-cold, selected-cold and controller
 errors are zero. An invalid full-set cold preparation is refused before the
-valid open. [Arms](single-journal-data/arms.csv),
-[journal](single-journal-data/journals.csv), [progress](single-journal-data/progress.csv).
+valid open. [Arms](../../archive/experiments/rt-live/single-journal-data/arms.csv),
+[journal](../../archive/experiments/rt-live/single-journal-data/journals.csv), [progress](../../archive/experiments/rt-live/single-journal-data/progress.csv).
 
 All2,730 entry-byte checks pass: each original entry redirects to the actual
 selected first/second JIT address and restores its captured native bytes.
-[Entry bytes](single-journal-data/entry-bytes.csv). Separate native completes
+[Entry bytes](../../archive/experiments/rt-live/single-journal-data/entry-bytes.csv). Separate native completes
 two BusyBox blocks. Normal completes38, including two at273; forced failure
 completes34 plus25 partial bytes. Every complete body equals native; the
-partial tail receives no complete-block credit. [Workload](single-journal-data/workload.csv).
+partial tail receives no complete-block credit. [Workload](../../archive/experiments/rt-live/single-journal-data/workload.csv).
 This is workload equality and verified installation, not evidence that every
 bound function executes or produces equivalent return/state histories.
 
@@ -53,7 +53,7 @@ transfer destinations and exact exported-function-address literals to their
 resolved names/within-body offsets. Full binary/disassembly readbacks remain in
 raw code/. This comparison is not a semantic proof, native equivalence proof
 or latency attribution. Support extents do not add source-function installation
-credit. [All330 comparisons](single-journal-data/code-preservation.csv).
+credit. [All330 comparisons](../../archive/experiments/rt-live/single-journal-data/code-preservation.csv).
 
 The change adds no manager instruction, lock, atomic, lookup, version check,
 ticket, counter or wrapper to ordinary source calls. Those retain the same
@@ -92,7 +92,7 @@ retained in inputs.zip. The surrounding build scratch retires after publication.
 After feature37c433c3d and its extracts were pushed, retired finished
 single-journal scratch (1,691 files/247,305,337 logical bytes) and the preceding
 ready273 verifier/guest-transport bulk (1,098 files/6,701,573 logical bytes).
-The [retirement inventory](single-journal-data/retirement.csv) totals2,789
+The [retirement inventory](../../archive/experiments/rt-live/single-journal-data/retirement.csv) totals2,789
 files/254,006,910 logical bytes; no net filesystem reclamation is inferred.
 The complete per-file plan preceded deletion. All273 selected triples,
 promoted full-ready controller/manager, actual execution image, frozen source,
@@ -102,7 +102,7 @@ is removed; two RT build roots remain. No result changes.
 After the successor [274-entry intake](ready274-analysis.md) and extracts were
 pushed, retired this run's superseded verifier/guest-transport bulk:1,094 files/
 6,440,691 logical bytes. The complete plan preceded deletion; the successor's
-[inventory](ready274-data/retirement.csv) records it. Selected triples,
+[inventory](../../archive/experiments/rt-live/ready274-data/retirement.csv) records it. Selected triples,
 source/controls, actual JIT/code comparisons and compact KVM receipts remain.
 Latest complete KVM output is `results/rt-ready274-20261016-01/kvm/`; retired
 deep transport replay is unavailable. No earlier result changes.

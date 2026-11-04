@@ -7,9 +7,9 @@ instrumentation roots are outside this scoped run. Seven original bodies emit;
 all seven complete graphs reject in own KVM, with matching first/second-copy
 stops in both normal and forced-failure arms. `preempt_model_str` refuses the
 native result contract before KVM. No rejected function is published.
-[All eight outcomes](pointee-logic-data/class-outcomes.csv),
-[seven current stops and owners](pointee-logic-data/current-stops.csv),
-[28 physical receipts](pointee-logic-data/load-refusals.csv).
+[All eight outcomes](../../archive/experiments/rt-live/pointee-logic-data/class-outcomes.csv),
+[seven current stops and owners](../../archive/experiments/rt-live/pointee-logic-data/current-stops.csv),
+[28 physical receipts](../../archive/experiments/rt-live/pointee-logic-data/load-refusals.csv).
 
 The framework's common collector now writes structured refusals automatically:
 arm, copy, load return code, raw path, last checked global, instruction,
@@ -20,7 +20,7 @@ checked path; absence of checked instructions stays blank. This supplies
 runtime failure evidence without waiting for another lane's breakdown. It is
 postprocessing only: no load, admission, binding, quiescence or rollback policy
 changes. [Common reader](ondemand_collect.py),
-[37 readback controls](pointee-logic-data/reader-controls.csv).
+[37 readback controls](../../archive/experiments/rt-live/pointee-logic-data/reader-controls.csv).
 
 The controls compare all28 actual physical logs against manually read function,
 instruction and operation values. Seven additional controls prefix those real
@@ -53,7 +53,7 @@ exporter pair across all eight roots. Both emit seven and preserve the same
 result refusal. All21 emitted object/IR/authority files are byte-identical:
 that rule supplies no gain for this group. No compiler, verifier, JIT, budget,
 KOperation, registered binding or source annotation changes here.
-[Paired file hashes](pointee-logic-data/packet-rule-control.csv).
+[Paired file hashes](../../archive/experiments/rt-live/pointee-logic-data/packet-rule-control.csv).
 
 Three own four-CPU/2GiB KVM guests run native Linux separately, then the normal
 and forced-failure compiled arms on the unchanged aa83/8518 image. Both compiled
@@ -61,10 +61,10 @@ arms admit, bind, switch generations and restore all364 residents in one journal
 3,640 entry-byte checks pass. Every offered graph is attempted and recorded;
 seven load refusals per compiled arm remain native, with zero cold/runtime
 errors. Every one of the prior364 object/IR/authority triples and entry-site
-rows stays exact. [Arms](pointee-logic-data/arms.csv),
-[journal](pointee-logic-data/journals.csv),
-[all retained triples](pointee-logic-data/retained-triples.csv),
-[module counts](pointee-logic-data/modules.csv).
+rows stays exact. [Arms](../../archive/experiments/rt-live/pointee-logic-data/arms.csv),
+[journal](../../archive/experiments/rt-live/pointee-logic-data/journals.csv),
+[all retained triples](../../archive/experiments/rt-live/pointee-logic-data/retained-triples.csv),
+[module counts](../../archive/experiments/rt-live/pointee-logic-data/modules.csv).
 
 All complete BusyBox output bodies equal the separate native oracle:2 native,
 61 normal and57 forced-failure blocks. Two normal blocks report the full364
@@ -72,7 +72,7 @@ cohort. The injected failure stops the workload and restores the journal;
 its42-byte partial tail receives no differential credit and no full-cohort
 complete failure-arm block is claimed. This checks bounded workload output
 and entry patch restoration, not every function's individual state/effects.
-[Workload extract](pointee-logic-data/workload.csv).
+[Workload extract](../../archive/experiments/rt-live/pointee-logic-data/workload.csv).
 
 Rejected bodies have no JIT output to dump. Raw readback retains actual emitted
 bytecode/IR for all seven and native machine code for roots and stopped native
@@ -80,7 +80,7 @@ boundaries;391 native instructions are extracted. This supports code and failure
 inspection, not executed-instruction counts or a performance claim. No new
 timing study is run. Per-call median/tail, individual hits and source-function
 differentials remain unmeasured; all per-function timing fields stay blank.
-[Native instruction extract](pointee-logic-data/native-instructions.csv).
+[Native instruction extract](../../archive/experiments/rt-live/pointee-logic-data/native-instructions.csv).
 
 Inputs: actual WK selected units from the completed234507Z module-source ZIP,
 whose recorded source snapshot is4dd5ebe17713e491e411b8d9e9d78fa85b36abb5,
@@ -91,11 +91,11 @@ compiler refresh or U's newly landed rule. Original50 real compiled providers
 stay available; missing internal dependencies are never replaced by fake or
 native bodies. Source-producer ELF and authority, all eight source hashes,
 actual tool/runtime hashes and unchanged image hashes are extracted.
-[Source units](pointee-logic-data/source-units.csv),
-[tools](pointee-logic-data/tools.csv),
-[runtime closure](pointee-logic-data/runtime-source.csv),
-[images](pointee-logic-data/images.csv),
-[retained dependencies](pointee-logic-data/dependencies.csv).
+[Source units](../../archive/experiments/rt-live/pointee-logic-data/source-units.csv),
+[tools](../../archive/experiments/rt-live/pointee-logic-data/tools.csv),
+[runtime closure](../../archive/experiments/rt-live/pointee-logic-data/runtime-source.csv),
+[images](../../archive/experiments/rt-live/pointee-logic-data/images.csv),
+[retained dependencies](../../archive/experiments/rt-live/pointee-logic-data/dependencies.csv).
 
 The execution kernel remains Linux7.1.8 build6 with existing L1/typed-pointer
 extensions and its inherited2,048-subprogram ceiling, distinct from upstream256.
@@ -120,4 +120,4 @@ committed extracts retain observations. All1094 current364 artifact/image
 references, its manifest and7 retained archives remain hash-identical; all7
 archives pass CRC. Canonical364 triples and all older referenced artifacts,
 actual images and archives remain, with two reusable RT build roots.
-[Removal inventory](pointee-logic-data/retirement.csv).
+[Removal inventory](../../archive/experiments/rt-live/pointee-logic-data/retirement.csv).

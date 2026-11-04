@@ -4,8 +4,8 @@
 across11 other source modules;72 canonical BusyBox members/1,012.** This step
 repairs dropped version offers and snapshot progress, adding0 distinct names.
 All281 canonical rows and executable/authority/final-IR triples remain exact.
-[Functions and blank cost cells](pending-arrival-data/functions.csv),
-[modules](pending-arrival-data/modules.csv), [intake](pending-arrival-data/intake.csv).
+[Functions and blank cost cells](../../archive/experiments/rt-live/pending-arrival-data/functions.csv),
+[modules](../../archive/experiments/rt-live/pending-arrival-data/modules.csv), [intake](../../archive/experiments/rt-live/pending-arrival-data/intake.csv).
 
 The common controller previously ignored every later offer for a function
 whose first graph was still pending publication. It neither verified the
@@ -37,8 +37,8 @@ reported controller errors, but drops both pending offers, applies0 updates
 and acknowledges only281 of283 distinct tuples. It keeps the initial entity
 copy. This before control uses one final snapshot and completes; it does not
 claim an observed infinite wait. The actual receipt281 is below the feeder's
-required283 threshold. [Before/after](pending-arrival-data/before-after.csv),
-[before bytes](pending-arrival-data/before-entry-bytes.csv).
+required283 threshold. [Before/after](../../archive/experiments/rt-live/pending-arrival-data/before-after.csv),
+[before bytes](../../archive/experiments/rt-live/pending-arrival-data/before-entry-bytes.csv).
 
 Each corrected compiled arm consumes three atomic snapshots, publishes18
 new functions followed by263, reaches281 active together and restores all281
@@ -51,26 +51,26 @@ switch, but receives its receipt. Both arms acknowledge284/284 distinct tuples,
 apply1 of2 attempted updates, retain1 cold update refusal and report0 controller
 errors. All logical first graphs admit; source-body load refusals0, initial
 entry refusals0. Total corrected matched entry-byte observations:**3,026**.
-[Offers](pending-arrival-data/pending-offers.csv),
-[receipt thresholds](pending-arrival-data/offer-receipts.csv),
-[publication groups](pending-arrival-data/progress.csv),
-[journals](pending-arrival-data/journals.csv),
-[entry bytes](pending-arrival-data/entry-bytes.csv).
+[Offers](../../archive/experiments/rt-live/pending-arrival-data/pending-offers.csv),
+[receipt thresholds](../../archive/experiments/rt-live/pending-arrival-data/offer-receipts.csv),
+[publication groups](../../archive/experiments/rt-live/pending-arrival-data/progress.csv),
+[journals](../../archive/experiments/rt-live/pending-arrival-data/journals.csv),
+[entry bytes](../../archive/experiments/rt-live/pending-arrival-data/entry-bytes.csv).
 
 Native completes2 BusyBox blocks; normal completes
 45,including2 at281;
 forced failure completes42 plus
 362 partial tail bytes. Every complete body equals
 the separate native oracle; the before control also matches. A partial block
-receives no completed-work credit. [Workload](pending-arrival-data/workload.csv),
-[before workload](pending-arrival-data/before-workload.csv).
+receives no completed-work credit. [Workload](../../archive/experiments/rt-live/pending-arrival-data/workload.csv),
+[before workload](../../archive/experiments/rt-live/pending-arrival-data/before-workload.csv).
 
 The collector now checks the observed distinct-offer receipt against the
 actual snapshots, unique contiguous update attempt IDs and each load/cold/
 applied counter against the update ledger. These checks catch the observed
 lost offer; no signature or unrelated provenance gate is added. One read-only
 replay on the prior actual cold-choice guests passes, preserving its exact281
-canonical manifest; no extra guest. [Reader controls](pending-arrival-data/reader-controls.csv).
+canonical manifest; no extra guest. [Reader controls](../../archive/experiments/rt-live/pending-arrival-data/reader-controls.csv).
 Three host-only diagnostics are retained: the initial setup assumed two historical
 entity paths differed, but they were already the same canonical path, so the
 control uses an explicit unchanged copy; the report's first syntax check found
@@ -82,12 +82,12 @@ instructions after known call/jump transfer-address normalization. Stock JIT/nat
 caller search finds0 edges; no dynamic caller stack or source-inline replacement
 coverage is inferred. Removed instructions0. The seven compared manager
 executable/relocation/map/data/license/symbol sections are byte-identical.
-[Loaded-body comparison](pending-arrival-data/loaded-code-comparison.csv),
-[all instructions](pending-arrival-data/instructions.csv),
-[extents](pending-arrival-data/code-counts.csv),
-[transfers](pending-arrival-data/calls.csv),
-[whole native callers](pending-arrival-data/native-callers.csv),
-[manager](pending-arrival-data/manager-sections.csv).
+[Loaded-body comparison](../../archive/experiments/rt-live/pending-arrival-data/loaded-code-comparison.csv),
+[all instructions](../../archive/experiments/rt-live/pending-arrival-data/instructions.csv),
+[extents](../../archive/experiments/rt-live/pending-arrival-data/code-counts.csv),
+[transfers](../../archive/experiments/rt-live/pending-arrival-data/calls.csv),
+[whole native callers](../../archive/experiments/rt-live/pending-arrival-data/native-callers.csv),
+[manager](../../archive/experiments/rt-live/pending-arrival-data/manager-sections.csv).
 
 The selected entity root is22 instructions/77B versus native4/18B; its compiled
 vruntime_eligible helper is189/707B versus native32/109B. The root's18 additional
@@ -95,7 +95,7 @@ instructions are4 landing/frame instructions,3 nonnull-check/trap instructions,
 9 native-address range/argument-selection instructions and2 return-frame
 instructions. Its direct call replaces a native tail jump. The framework's
 separate direct entry JMP remains1 instruction. Every root instruction and
-origin is in [the attribution](pending-arrival-data/root-attribution.csv).
+origin is in [the attribution](../../archive/experiments/rt-live/pending-arrival-data/root-attribution.csv).
 The original field read remains; pointer-contract guards are not removed
 without the needed caller capability proof. Nothing in these machine bodies
 is reduced by this cold-path repair.
@@ -134,4 +134,4 @@ pending-arrival scratch:2,342 files/353,836,001 logical bytes.
 The complete per-file inventory preceded deletion. All281 canonical triples,
 actual image, promoted tools, source/controls archive, full current and
 before KVM and code readback remain. Two RT build roots remain.
-[Retirement](pending-arrival-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/pending-arrival-data/retirement.csv).

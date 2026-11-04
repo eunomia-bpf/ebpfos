@@ -5,7 +5,7 @@ across11 other source modules.** This retains every entry from RT's prior185,
 adds SCH's ten published arrivals, and links five more scheduler originals:
 `account_process_tick`, `complete_all`, `complete_with_flags`,
 `cpufreq_this_cpu_can_update` and `swake_up_one`.
-[Module counts](utility-data/modules.csv), [every binding](utility-data/functions.csv).
+[Module counts](../../archive/experiments/rt-live/utility-data/modules.csv), [every binding](../../archive/experiments/rt-live/utility-data/functions.csv).
 Canonical BusyBox membership is56/1,012; this is membership of the bound set,
 not an execution-hit or replacement-coverage measurement.
 
@@ -25,7 +25,7 @@ own-admitted input not already in SCH's192-entry handoff and outside the
 core/fair/rt/deadline files SCH is actively extending:41 candidates across16
 remaining source files. Seven emit; five load/link and two refuse. All34
 preparation refusals and both loader refusals stay native.
-[Exact candidates/stops](utility-data/candidates.csv). WK's source archive,
+[Exact candidates/stops](../../archive/experiments/rt-live/utility-data/candidates.csv). WK's source archive,
 selected units, field authority and image identity are retained in
 `source-inputs.zip`; they are typed derived inputs, not newly compiled
 canonical source.
@@ -48,14 +48,14 @@ promotion or private map replaces Linux objects.
 The initial run passes197 entries, but inspection finds that SCH's handoff
 was forked before `internal_add_timer` joined RT: its192 rows omit that prior
 binding. The initial run is retained as a bounded diagnostic, not the final
-headline. [Initial receipts](utility-initial-data/arms.csv).
+headline. [Initial receipts](../../archive/experiments/rt-live/utility-initial-data/arms.csv).
 The generic `ondemand_merge.py` now unions ready arrivals into the resident
 snapshot, retaining resident objects on repeated names and publishing the
 result atomically. It adds no source-function cases. Explicit replacement
 versions remain the controller's checked version-pair operation. Merging
 RT185, SCH core192 and published fair194 yields195 unique resident entries;
 the seven ready proposals then produce202 candidates and200 actual links.
-[Merge receipts](utility-data/merges.csv). All newly successful candidates
+[Merge receipts](../../archive/experiments/rt-live/utility-data/merges.csv). All newly successful candidates
 publish together in one arrival journal while the195-entry journal remains
 installed. Failure rolls back journals in reverse order.
 
@@ -63,12 +63,12 @@ Final positive and forced-failure guests each independently load/link200,
 update both journals, and restore200. Both have two load refusals, zero cold
 link failures and zero controller errors. All3,170 byte/target observations
 pass, including invalid-wave preservation, both versions, normal restoration
-and forced workload-failure rollback. [Arms](utility-data/arms.csv),
-[journals](utility-data/journals.csv), [entry bytes](utility-data/entry-bytes.csv),
-[progress](utility-data/progress.csv). Native has two complete blocks;
+and forced workload-failure rollback. [Arms](../../archive/experiments/rt-live/utility-data/arms.csv),
+[journals](../../archive/experiments/rt-live/utility-data/journals.csv), [entry bytes](../../archive/experiments/rt-live/utility-data/entry-bytes.csv),
+[progress](../../archive/experiments/rt-live/utility-data/progress.csv). Native has two complete blocks;
 positive26, including two marked with the final200 cohort; failure21 plus25
 partial bytes. Every complete body equals native; the partial tail receives
-no complete-block credit. [Workload comparison](utility-data/workload.csv).
+no complete-block credit. [Workload comparison](../../archive/experiments/rt-live/utility-data/workload.csv).
 
 `ondemand_collect.py` extracts these checks/counts for arbitrary scoped ready
 sets and retains each newly linked ELF, owner table and final IR under
@@ -82,8 +82,8 @@ samples are deliberate; workload equality is not a per-function proof.
 `ondemand_code.py` dumps the actual loaded JIT bodies and their compiled/native
 callees, matching native bodies and complete disassemblies for68 aligned
 native call sites. It records842 instructions, not timed executions.
-[All instructions](utility-data/instructions.csv), [calls](utility-data/calls.csv),
-[native caller edges](utility-data/native-callers.csv). Generated read helpers
+[All instructions](../../archive/experiments/rt-live/utility-data/instructions.csv), [calls](../../archive/experiments/rt-live/utility-data/calls.csv),
+[native caller edges](../../archive/experiments/rt-live/utility-data/native-callers.csv). Generated read helpers
 have no native symbol; their absent native body is not zero-cost native code.
 
 | Newly linked original | JIT instructions / bytes | Native instructions / bytes |
@@ -94,7 +94,7 @@ have no native symbol; their absent native body is not zero-cost native code.
 | cpufreq_this_cpu_can_update |63 /225|16 /59|
 | swake_up_one |25 /70|15 /47|
 
-[All root/callee extents](utility-data/code-counts.csv). The accounting JIT
+[All root/callee extents](../../archive/experiments/rt-live/utility-data/code-counts.csv). The accounting JIT
 uses a direct E8 call into its compiled accounting provider, not BPF program
 invocation. Native accounting uses different inlining, so the root instruction
 count difference alone is not a count of excess executed instructions.
@@ -109,7 +109,7 @@ one five-byte entry JMP directly to the compiled C body.
 The smaller `swake_up_one` gives an exact ten-instruction static excess:
 four JIT padding/frame/second-entry-marker instructions, three checked NULL
 comparison/branch/trap instructions, one argument-register copy, and two
-frame/non-tail-return instructions. [Every extra instruction and origin](utility-data/swake-extra-instructions.csv).
+frame/non-tail-return instructions. [Every extra instruction and origin](../../archive/experiments/rt-live/utility-data/swake-extra-instructions.csv).
 Its native final unlock is a tail jump; compiled uses a direct call followed
 by its return. These remain compiler/stock-JIT work; this step does not claim
 to remove them or reach native cost. The checks are preserved. There is no
@@ -139,7 +139,7 @@ need relinking when an imported provider changes.
 After the analysis/extracts above were pushed, retire **408,507,550 logical
 bytes across8,455 files**: the finished utility build subtree, preceding
 published C-import raw tree and duplicate initial197 compiled/failure raw.
-[Removal record](utility-data/retirement.csv). Keep the final200 KVM pair and
+[Removal record](../../archive/experiments/rt-live/utility-data/retirement.csv). Keep the final200 KVM pair and
 separate native oracle, actual JIT/caller dumps, final200 artifact manifest,
 five retained new artifact triples, compiler source/binaries/reproduction
 receipts, selected source archive and refused-input handoff archive. Initial197

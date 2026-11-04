@@ -5,9 +5,9 @@ other source modules;72 canonical BusyBox members/1,012.** The count and all281
 canonical artifact triples stay unchanged. A paired-version control links280
 before the repair and281 after. This recovers a dropped eligible binding in
 that control, not a new distinct function beyond the published281.
-[Bindings and cost columns](second-arrival-data/functions.csv),
-[modules](second-arrival-data/modules.csv),
-[before/after](second-arrival-data/before-after.csv).
+[Bindings and cost columns](../../archive/experiments/rt-live/second-arrival-data/functions.csv),
+[modules](../../archive/experiments/rt-live/second-arrival-data/modules.csv),
+[before/after](../../archive/experiments/rt-live/second-arrival-data/before-after.csv).
 
 The cold controller previously required the first version to load. Even when
 its second version independently admitted, a failed first load discarded both.
@@ -18,7 +18,7 @@ native entry/prototype/context checks and invalid-batch control remain. No
 failed graph is bound; no per-function case or adapter is added. The existing
 rejected-second policy still retains the admitted first graph. Both failed
 loads remain ineligible; a loaded graph still needs a callable entry.
-[Controller](ondemand_switch.cpp), [actual selection](second-arrival-data/candidates.csv).
+[Controller](ondemand_switch.cpp), [actual selection](../../archive/experiments/rt-live/second-arrival-data/candidates.csv).
 
 The actual first object is the retained rejected mutex-inline candidate from
 `results/rt-native-forwarders-20261016-01/changed-inputs.zip`. Its historical
@@ -29,7 +29,7 @@ The second object is the current unchanged verified sched_domains_mutex_lock,
 which loads0. A host assertion initially expected the historical trust wording;
 its failure and the actual receipt are retained. This is a version-selection
 repair, not a trust, catalog, compiler or verifier fix.
-[Diagnostics](second-arrival-data/diagnostics.csv).
+[Diagnostics](../../archive/experiments/rt-live/second-arrival-data/diagnostics.csv).
 
 Raw:`results/rt-second-arrival-20261016-01/`. Four fresh four-vCPU/2GB KVM boots:
 one before-control compiled boot, then separate original native Linux, corrected
@@ -42,8 +42,8 @@ first-load refusal remains; retained_seconds1, cold failures0, controller errors
 **All2,810 corrected entry-byte checks match**, including actual selected
 JMP targets and restored native bytes. Total including the before control:
 4,210 checks.
-[Arms](second-arrival-data/arms.csv), [journal](second-arrival-data/journals.csv),
-[entry bytes](second-arrival-data/entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/second-arrival-data/arms.csv), [journal](../../archive/experiments/rt-live/second-arrival-data/journals.csv),
+[entry bytes](../../archive/experiments/rt-live/second-arrival-data/entry-bytes.csv).
 
 Native completes2 BusyBox blocks; corrected normal
 45, including2 at281;
@@ -51,7 +51,7 @@ forced failure36 plus341 partial
 tail bytes. Every complete body, including the before control's
 39 blocks, equals separate native Linux.
 Partial output receives no completed-block credit.
-[Workload](second-arrival-data/workload.csv).
+[Workload](../../archive/experiments/rt-live/second-arrival-data/workload.csv).
 
 The collector retains both raw load outcomes, counts either admitted version,
 and separately validates selected-second rows: failed first, successful second,
@@ -64,8 +64,8 @@ bodies/281 linked, ENOENT control still excluded, same281 canonical triples and
 2,810 entry checks. That is a reader replay, not new execution.
 The report helper also had an initial Python spacing/syntax error; its exact
 script remains in raw and the correction ran without another guest.
-[Reader/control receipts](second-arrival-data/diagnostics.csv),
-[all retained triples](second-arrival-data/retained-residents.csv).
+[Reader/control receipts](../../archive/experiments/rt-live/second-arrival-data/diagnostics.csv),
+[all retained triples](../../archive/experiments/rt-live/second-arrival-data/retained-residents.csv).
 
 The code reader includes selected-second bindings automatically and follows the
 actual selected dump. The root remains19 JIT instructions/
@@ -76,14 +76,14 @@ Entry/frame work, global address materialization, argument transport,
 atomic-result comparison and the slow-path forwarding frame remain.
 R13 is saved/restored solely because one existing descriptor payload mentions
 its encoded register nibble; ordinary executable operands never use R13.
-[All28 JIT instructions and their origins](second-arrival-data/instruction-attribution.csv)
+[All28 JIT instructions and their origins](../../archive/experiments/rt-live/second-arrival-data/instruction-attribution.csv)
 separate source work from glue/copies/spills/checks/forwarding. The423-instruction
 native __mutex_lock body is shared source behavior, not framework overhead.
 No body instruction or measured latency reduction is claimed.
-[Body extents](second-arrival-data/code-counts.csv),
-[each decoded instruction](second-arrival-data/instructions.csv),
-[transfers](second-arrival-data/calls.csv),
-[whole native callers](second-arrival-data/native-callers.csv).
+[Body extents](../../archive/experiments/rt-live/second-arrival-data/code-counts.csv),
+[each decoded instruction](../../archive/experiments/rt-live/second-arrival-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/second-arrival-data/calls.csv),
+[whole native callers](../../archive/experiments/rt-live/second-arrival-data/native-callers.csv).
 
 The controller changes only cold preparation. The manager's seven compared
 executable/relocation/map/data/license/symbol sections are identical. Whole
@@ -91,7 +91,7 @@ ELFs differ in source-path debug data; the initial whole-ELF assertion and
 correct section comparison remain in raw. The source entry still adds one
 5-byte direct JMP and no per-call manager, program-run wrapper, lock, atomic,
 lookup, ticket, counter or version check. Source synchronization/checks remain.
-[Manager sections](second-arrival-data/manager-sections.csv).
+[Manager sections](../../archive/experiments/rt-live/second-arrival-data/manager-sections.csv).
 
 Per-function execution hits, return/state differentials, failed individual
 differential count and median/tail per-call costs remain unmeasured. All cost
@@ -123,7 +123,7 @@ second-arrival scratch:2,341 files/354,535,586 logical bytes.
 The complete per-file inventory preceded deletion. All281 canonical triples,
 actual image, promoted tools, source/negative-input archive, full current and
 before KVM and code readback remain. Two RT build roots remain.
-[Retirement](second-arrival-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/second-arrival-data/retirement.csv).
 
 Separately published EV evidence on the same281-entry handoff observes92
 compiled originals (60 scheduler/59 canonical BusyBox members). Its existing

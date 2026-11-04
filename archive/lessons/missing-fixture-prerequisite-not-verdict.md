@@ -2,7 +2,7 @@
 
 A planned negative fixture supplies no safety evidence when its required field or BTF is absent and the verifier never checks the program. A false admission flag alone cannot distinguish that missing test from a real rejection. [Actual missing-field row](../../experiments/u-imports/typed-store-read-facts-20261010.csv).
 
-The [October19 packaged SQLite qualification](../../experiments/eval/sqlite-cli-agent-20261019/analysis.md)
+The [October19 packaged SQLite qualification](../experiments/eval/sqlite-cli-agent-20261019/analysis.md)
 repeats this at two different stages. The retained fdc2 image compiles the real
 mmap wrapper,but libbpf cannot resolve its native mapping boundary;its own body
 is not checked. On aa8331 the complete body admits and an entry object emits,
@@ -37,4 +37,4 @@ For every expected negative, distinguish source/BTF preparation, actual verifier
 
 [Typed-store read facts](typed-store-read-facts.md), [global verdict attribution](global-verification-attribution.md), [partial stock cohorts](partial-stock-cohort-scope.md), [configured BTF layouts](configured-btf-layout-cohort.md).
 
-The [October20 RT private-copy test/CSV](../../experiments/rt-live/shared-cow-views-20261020/analysis.md) first stopped in native Linux at `madvise`, before timed page work. Two later boots on the exact retained image return ENOSYS (38). The final test discards/refills its private page through the selected mmap/munmap entries and passes 13,120 value checks across six workload boots. The earlier failures remain separate from verifier results; no kernel configuration or verifier check changed.
+The [October20 RT private-copy test/CSV](../experiments/rt-live/shared-cow-views-20261020/analysis.md) first stopped in native Linux at `madvise`, before timed page work. Two later boots on the exact retained image return ENOSYS (38). The final test discards/refills its private page through the selected mmap/munmap entries and passes 13,120 value checks across six workload boots. The earlier failures remain separate from verifier results; no kernel configuration or verifier check changed.

@@ -6,12 +6,12 @@ this optimized private call.
 ## What happened
 
 On 2026-10-10, [b3793d4e](https://github.com/eunomia-bpf/ebpfos/commit/b3793d4e3100c684b67973c164c2efd0484b070c)
-published the [one-visit pointer prototype](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md).
+published the [one-visit pointer prototype](../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md).
 LLVM 18.1.3 specialized `static_record` for the caller's constant record-zero
 address. Optimized IR has `static_record()` with zero physical parameters,
 and BPF reads that record through its own global-data relocation. The emitted
 BTF still has one pointer parameter to const/volatile 24-byte `Input`.
-[Signature CSV](../../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/optimized-signature.csv)
+[Signature CSV](../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/optimized-signature.csv)
 retains both descriptions, and code/BTF extracts sit beside the analysis.
 Canonical stock Linux 7.1.8 #10 in one-vCPU KVM admitted the static program at
 3,936 processed instructions; its 32 bounded execution cases match the oracle.
@@ -75,6 +75,6 @@ Thirteen controls include the actual creator; 86 existing groups pass. All
 remains unknown. Raw failures and final scope are compressed in
 `results/sc-greedy-input-maps-20261014/evidence.tar.gz`. No admission or KVM.
 
-The [October24 load-average unit/CSV](../../experiments/v-linking/load-average-unit-20261024/analysis.md) exposes the complementary case: optimization retains both physical callback registers but replaces the unused formal's debug value with poison. Exact source arity/types and an unreferenced physical argument permit that retained position; every consumed argument still requires its original debug binding. Dropped-argument and permutation refusals remain;87 host tests and21 ABI controls cover the change, and KVM switches the getter with both inlined callers across five generations.
+The [October24 load-average unit/CSV](../experiments/v-linking/load-average-unit-20261024/analysis.md) exposes the complementary case: optimization retains both physical callback registers but replaces the unused formal's debug value with poison. Exact source arity/types and an unreferenced physical argument permit that retained position; every consumed argument still requires its original debug binding. Dropped-argument and permutation refusals remain;87 host tests and21 ABI controls cover the change, and KVM switches the getter with both inlined callers across five generations.
 
-The October24 [GUID/ACPI source unit/CSV](../../experiments/v-linking/guid-acpi-unit-20261024/analysis.md) repeats scalar specialization: acpi_osc_handshake retained four fastcc arguments while its source declaration has five. Entry padding could not recover the lost revision formal. Taking selected source-function addresses in llvm.compiler.used before optimization preserves their C ABIs and local linkage; the rebuilt IR and final DWARF retain revision in RDX. Resolve retained typed aliases to their actual bodies before reservation too; otherwise original helper imports correctly refuse their missing ABI reservation. The separate untouched-image baseline calls only public C entries; prepared generation0 and all replacements test the private five-argument entry in its original revision1 context.
+The October24 [GUID/ACPI source unit/CSV](../experiments/v-linking/guid-acpi-unit-20261024/analysis.md) repeats scalar specialization: acpi_osc_handshake retained four fastcc arguments while its source declaration has five. Entry padding could not recover the lost revision formal. Taking selected source-function addresses in llvm.compiler.used before optimization preserves their C ABIs and local linkage; the rebuilt IR and final DWARF retain revision in RDX. Resolve retained typed aliases to their actual bodies before reservation too; otherwise original helper imports correctly refuse their missing ABI reservation. The separate untouched-image baseline calls only public C entries; prepared generation0 and all replacements test the private five-argument entry in its original revision1 context.

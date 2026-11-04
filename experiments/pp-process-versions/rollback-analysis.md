@@ -27,9 +27,9 @@ prevent a split refusal from masking the remap callback. Successful moves
 preserve written bytes and unmap the old range; refusals preserve the original
 data/mapping and leave the destination unmapped. Test bytes are disjoint
 between groups and update trials.
-[Update results](rollback-data/rollback-updates.csv),
-[objects](rollback-data/rollback-objects.csv),
-[method checks](rollback-data/rollback-checks.csv).
+[Update results](../../archive/experiments/pp-process-versions/rollback-data/rollback-updates.csv),
+[objects](../../archive/experiments/pp-process-versions/rollback-data/rollback-objects.csv),
+[method checks](../../archive/experiments/pp-process-versions/rollback-data/rollback-checks.csv).
 
 Separate four-vCPU/2 GiB native and compiled KVM guests pass. Each refuses
 eight incomplete-component updates with `ENOENT`, preserves all selector/flag
@@ -39,9 +39,9 @@ versions: splits allow/refuse16/16, remaps move/refuse24/8. Combined with the
 preceding workloads, each guest passes128 split requests,96 remaps (72 moves,
 24 refusals),48 shared-alias checks and48 private-copy checks. Both compiled
 graph IDs1110/1112 disappear after final child VMA release; no candidate view
-reference leak remains observable. [Totals](rollback-data/factory-outcomes.csv),
-[update outcomes](rollback-data/rollback-outcomes.csv),
-[references](rollback-data/factory-lifetimes.csv).
+reference leak remains observable. [Totals](../../archive/experiments/pp-process-versions/rollback-data/factory-outcomes.csv),
+[update outcomes](../../archive/experiments/pp-process-versions/rollback-data/rollback-outcomes.csv),
+[references](../../archive/experiments/pp-process-versions/rollback-data/factory-lifetimes.csv).
 
 The unchanged60-byte split caller prefix and27-byte remap callback block add
 zero version-selection instructions. Callback-plus-loop cell medians are:
@@ -58,15 +58,15 @@ averages are77.130ns native/31.514ns compiled. Each cell has16 windows of1024
 callbacks:2,621,440 timed callbacks per guest. The new rollback checks execute
 outside these timers. Shared-host observations establish no general speedup,
 whole-system-call cost, update latency or individual-call tail.
-[Callers](rollback-data/call-path.csv), [split cost](rollback-data/factory-costs.csv),
-[retained remap cost](rollback-data/retained-costs.csv).
+[Callers](../../archive/experiments/pp-process-versions/rollback-data/call-path.csv), [split cost](../../archive/experiments/pp-process-versions/rollback-data/factory-costs.csv),
+[retained remap cost](../../archive/experiments/pp-process-versions/rollback-data/retained-costs.csv).
 
 All272 retained shared RT functions (230 scheduler) restore;2,062 entry-byte
 checks pass and38 complete compiled BusyBox blocks match native output.
 Focused re-emission preserves all272 BPF objects, authority tables and native
 sites, plus261 bitcodes; both arms retain the same image. No new shared-function
 timing or per-function execution-hit credit is claimed. Newer RT cohorts are
-separate. [Shared RT](rollback-data/shared-runtime.csv), [reuse](rollback-data/reuse.csv).
+separate. [Shared RT](../../archive/experiments/pp-process-versions/rollback-data/shared-runtime.csv), [reuse](../../archive/experiments/pp-process-versions/rollback-data/reuse.csv).
 
 The partial native oracle uses the existing single-export diagnostic view;
 it accepts only a fixed C callback. The compiled partial view retains the first
@@ -83,7 +83,7 @@ after the common reader update. `results/pp-rollback-kvm-20261017-01/{native,com
 retains the KVM guests, sources, relative header closure, selected objects and
 commands. The unchanged image and native constructor/compiler inputs remain at
 `results/pp-component-image-20261017-01/`; the previous cohort remains at
-`results/pp-retained-kvm-20261017-01/`. [Attempts](rollback-data/attempts.csv).
+`results/pp-retained-kvm-20261017-01/`. [Attempts](../../archive/experiments/pp-process-versions/rollback-data/attempts.csv).
 
 Policies are intentional C source variants compiled by Clang/LLVM 18.1.3 to
 BPF v4. The retained verifier is RT Linux 7.1.8 build 6 with prior L1/verifier
@@ -99,5 +99,5 @@ After evidence commit `db4bff020` was pushed, both owned build trees
 were removed with no live process references: 490,987,520 allocated regular-file
 bytes (468.2 MiB), counted by unique inode rather than net filesystem
 reclamation. All 46 generated tables reproduce byte-for-byte after deletion.
-[Build retirement](rollback-data/build-retirement.csv) retains the path counts;
+[Build retirement](../../archive/experiments/pp-process-versions/rollback-data/build-retirement.csv) retains the path counts;
 raw runs, borrowed inputs and foreign work remain.

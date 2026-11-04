@@ -83,6 +83,6 @@ pending return rather than being deferred into the record. Phase 0 captures,
 three distinct phases resume their own headers, and phase 4 is complete.
 Taken edges return 0 after incoming PHI stores and phase selection; completion
 returns 1; invalid/NULL returns 2. The
-[shared demotion rule](../integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
+[shared demotion rule](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/README.md#exact-compiler-shape-for-u)
 and sixteen-call grouping are unchanged, with no source scan cap. Source
 labels here describe unwrapped canonical bodies; inlining renames copies.

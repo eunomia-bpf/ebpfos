@@ -5,7 +5,7 @@
   "cache_target_bytes": 20000000000,
   "lane_cap_bytes": 40000000000,
   "active_source_run": "results/wk-20261026T031352Z",
-  "native_source": "experiments/v-linking/f1-source-20261026/results.csv",
+  "native_source": "archive/experiments/v-linking/f1-source-20261026/results.csv",
   "native_metric": {
     "section": "native_coverage",
     "cohort": "canonical-20965",

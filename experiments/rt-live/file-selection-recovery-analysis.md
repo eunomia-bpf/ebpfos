@@ -8,7 +8,7 @@ shared inode, page cache and OFD; all four mapped aliases finally match the
 snapshot. No runtime implementation fix was needed. The fixture adds these
 failure controls and the journal comment makes its existing completion rule
 explicit. [Source](file_operations_demo.cpp), [journal](task_view_effects.h),
-[effect checks](file-selection-recovery-data/compiled-effects.csv).
+[effect checks](../../archive/experiments/rt-live/file-selection-recovery-data/compiled-effects.csv).
 
 The first manager has a frozen request map: user update returns−EPERM before
 dispatch. The second loads the unchanged manager with BPF_F_WRONLY on its
@@ -31,9 +31,9 @@ Commit refuses−EOWNERDEAD and close refuses−EBUSY while recovery is pending.
 The inverse callback runs once on the completion attempt, and neither the lost
 reply nor the healthy retry invokes it again. Its four total calls are the
 preceding EFBIG refusal, two O_APPEND refusals and the successful completion.
-[Dispatch controls](file-selection-recovery-data/compiled-pending-selection.csv),
-[graph lifetime](file-selection-recovery-data/compiled-lifetime-counts.csv),
-[probe-free lifetime](file-selection-recovery-data/leases-lifetime-counts.csv).
+[Dispatch controls](../../archive/experiments/rt-live/file-selection-recovery-data/compiled-pending-selection.csv),
+[graph lifetime](../../archive/experiments/rt-live/file-selection-recovery-data/compiled-lifetime-counts.csv),
+[probe-free lifetime](../../archive/experiments/rt-live/file-selection-recovery-data/leases-lifetime-counts.csv).
 
 Three separate four-CPU/2GiB KVM boots—native, observed compiled and probe-free
 compiled—each pass **4,616 child checks and14 supervisor checks**, errors0.
@@ -44,10 +44,10 @@ pause checkpoints run normally through native Linux. The six compiled-only
 merge refusal controls and two supervisor dispatch controls are separate.
 The two compiled boots pass310 target-lease observations. All ten manager
 loads report56,389 processed instructions under the unchanged1,000,000 limit.
-[Arms](file-selection-recovery-data/arms.csv),
-[differential](file-selection-recovery-data/differential.csv),
-[excluded controls](file-selection-recovery-data/control-scope.csv),
-[manager loads](file-selection-recovery-data/manager-verifier.csv).
+[Arms](../../archive/experiments/rt-live/file-selection-recovery-data/arms.csv),
+[differential](../../archive/experiments/rt-live/file-selection-recovery-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-selection-recovery-data/control-scope.csv),
+[manager loads](../../archive/experiments/rt-live/file-selection-recovery-data/manager-verifier.csv).
 
 All32 candidate target objects, their23 field files, manager, observer and
 manifest remain byte-identical to the preceding file-component step. Five
@@ -58,10 +58,10 @@ BusyBox fallocate/fsync/fdatasync calls; the later compiled pause is evidenced
 separately by its stack. No new timing study runs, and median/tail costs remain
 blank. WK's committed status readback is **3,089 whole-image linked names**;
 this scoped step adds zero names and performs no whole-image batch. A named
-union is not one jointly resident set. [Unchanged inputs](file-selection-recovery-data/unchanged-execution-inputs.csv),
-[BusyBox calls](file-selection-recovery-data/busybox-entry-calls.csv),
-[per-call status](file-selection-recovery-data/per-call.csv),
-[headline source](file-selection-recovery-data/headline.csv).
+union is not one jointly resident set. [Unchanged inputs](../../archive/experiments/rt-live/file-selection-recovery-data/unchanged-execution-inputs.csv),
+[BusyBox calls](../../archive/experiments/rt-live/file-selection-recovery-data/busybox-entry-calls.csv),
+[per-call status](../../archive/experiments/rt-live/file-selection-recovery-data/per-call.csv),
+[headline source](../../archive/experiments/rt-live/file-selection-recovery-data/headline.csv).
 
 The oracle boots the same retained L1-enabled **Linux7.1.8#6** image separately,
 with no target programs loaded; it is not a freshly built upstream-stock
@@ -74,9 +74,9 @@ kernel layouts or effects after process death. The eager/demand mmap versions
 still share original allocator/file logic. This does not establish two
 independent replacement stateful algorithms or accept general PoCs5/6; their
 closed timebox and the prior usefulness experiment's limited result remain.
-[Compatibility obligations](file-selection-recovery-data/compatibility.csv),
-[image](file-selection-recovery-data/replay-image.csv),
-[actual versions](file-selection-recovery-data/versions.csv).
+[Compatibility obligations](../../archive/experiments/rt-live/file-selection-recovery-data/compatibility.csv),
+[image](../../archive/experiments/rt-live/file-selection-recovery-data/replay-image.csv),
+[actual versions](../../archive/experiments/rt-live/file-selection-recovery-data/versions.csv).
 
 Raw output: `results/rt-file-selection-recovery-20261018-01/`. CRC-checked
 `inputs.zip` retains the exact controller source/binary, all target objects,
@@ -85,8 +85,8 @@ three KVM commands, serial streams, output archives and extracted receipts,
 including both actual pending stacks. Reproduction uses the retained preceding
 execution image and the installed LLVM18.1.3 userspace toolchain. Expanded
 build/raw duplicates retire only after this analysis and CSVs are pushed.
-[Archives](file-selection-recovery-data/archives.csv),
-[controller compiler](file-selection-recovery-data/compiler.csv).
+[Archives](../../archive/experiments/rt-live/file-selection-recovery-data/archives.csv),
+[controller compiler](../../archive/experiments/rt-live/file-selection-recovery-data/compiler.csv).
 
 After execution commit `27f2325ea` was pushed, cleanup removed **1,940 owned
 files /32,907,264 allocated bytes summed by path** from the completed scoped
@@ -95,7 +95,7 @@ Both replay ZIPs pass CRC and all four retained paths—the ZIPs and reused imag
 pair—keep identical hashes. Post-retirement archive readback recovers all13,848
 passing child checks and both dispatch controls per boot. One RT input/toolkit
 tree remains:289 files,190,100,816 logical bytes/191,172,608 allocated path
-bytes,below the3GB cap. [Removed](file-selection-recovery-data/cleanup.csv),
-[retained](file-selection-recovery-data/retained.csv),
-[readback](file-selection-recovery-data/post-retirement-readback.csv),
-[remaining tree](file-selection-recovery-data/remaining-builds.csv).
+bytes,below the3GB cap. [Removed](../../archive/experiments/rt-live/file-selection-recovery-data/cleanup.csv),
+[retained](../../archive/experiments/rt-live/file-selection-recovery-data/retained.csv),
+[readback](../../archive/experiments/rt-live/file-selection-recovery-data/post-retirement-readback.csv),
+[remaining tree](../../archive/experiments/rt-live/file-selection-recovery-data/remaining-builds.csv).

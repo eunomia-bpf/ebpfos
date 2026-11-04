@@ -125,9 +125,9 @@ def main():
     libs = [CANONICAL/'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd']
     for tool in ['wrapper']:
         run(tool+'-build', ['clang++-18', '-O2', *flags, '-std=c++17',
-                            ROOT/'experiments/proto/atomic-or-retry-collapse'/(tool+'.cpp'), '-o', BUILD/tool])
+                            ROOT/'archive/experiments/proto/atomic-or-retry-collapse'/(tool+'.cpp'), '-o', BUILD/tool])
     common = ['clang++-18', '-O2', '-static', '-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
-    run('loader-build', [*common, ROOT/'experiments/proto/atomic-or-retry-collapse/load.cpp', *libs, '-o', BUILD/'loader'])
+    run('loader-build', [*common, ROOT/'archive/experiments/proto/atomic-or-retry-collapse/load.cpp', *libs, '-o', BUILD/'loader'])
     native = []; rows = []
     for index, name in enumerate(NAMES):
         unit = BUILD/(name+'.bc')

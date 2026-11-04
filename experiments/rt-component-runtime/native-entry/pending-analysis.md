@@ -157,11 +157,11 @@ No zero ordinary-call-overhead result is claimed. The **74 executable sections
 of all preceding sixteen objects** match the fresh preceding pair; all **82
 sections of eighteen objects** match the successful pre-delivery run07. Eight
 original source modules and sixteen authority tables remain byte-identical.
-[Checks](pending-data/checks-summary.csv), [verdicts](pending-data/verifier.csv),
-[signal cases](pending-data/pending-cases.csv),
-[delivery](pending-data/pending-delivery.csv),
-[preparation](pending-data/pending-candidate-history.csv) and
-[switch costs](pending-data/group-switch-timings.csv) retain that scope.
+[Checks](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/checks-summary.csv), [verdicts](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/verifier.csv),
+[signal cases](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/pending-cases.csv),
+[delivery](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/pending-delivery.csv),
+[preparation](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/pending-candidate-history.csv) and
+[switch costs](../../../archive/experiments/rt-component-runtime/native-entry/pending-data/group-switch-timings.csv) retain that scope.
 
 Source layouts are unchanged. Complete source effects, containing allocations
 and callers, every live user/alias, joint type migration and rollback,

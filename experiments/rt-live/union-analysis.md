@@ -5,22 +5,22 @@ other source modules.** The run retains all200 previous RT bindings and adds
 all24 new names available from SCH's completed scheduler handoff in one
 arrival journal. Canonical BusyBox membership grows56→60/1,012; these are
 members of the bound set, not measured source-execution coverage.
-[Every binding](union-data/functions.csv), [module counts](union-data/modules.csv),
-[new names by source file](union-data/new-source-files.csv).
+[Every binding](../../archive/experiments/rt-live/union-data/functions.csv), [module counts](../../archive/experiments/rt-live/union-data/modules.csv),
+[new names by source file](../../archive/experiments/rt-live/union-data/new-source-files.csv).
 
 Raw: `results/rt-sched-union-20261016-01/`. Three owned four-vCPU/2GB KVM
 boots run separate native Linux, normal activation and forced workload
 failure. Both compiled arms independently load224, keep224 active together,
 update both journals and restore224. They have zero load refusals, zero cold
-link failures and zero controller errors. [Arms](union-data/arms.csv),
-[progress](union-data/progress.csv), [journals](union-data/journals.csv).
+link failures and zero controller errors. [Arms](../../archive/experiments/rt-live/union-data/arms.csv),
+[progress](../../archive/experiments/rt-live/union-data/progress.csv), [journals](../../archive/experiments/rt-live/union-data/journals.csv).
 All3,440 byte/target checks pass: every entry's direct JMP reaches the selected
 compiled body, invalid later-wave preparation leaves the earlier200 intact,
-and reverse rollback restores the original prefixes. [Entry bytes](union-data/entry-bytes.csv).
+and reverse rollback restores the original prefixes. [Entry bytes](../../archive/experiments/rt-live/union-data/entry-bytes.csv).
 The positive arm has29 complete workload blocks, including two marked with
 the224 cohort; forced failure has25 plus299 partial bytes. All complete
 bodies equal the separate native arm's two complete bodies. Partial output
-gets no complete-block credit. [Workload](union-data/workload.csv).
+gets no complete-block credit. [Workload](../../archive/experiments/rt-live/union-data/workload.csv).
 
 The existing workload keeps BusyBox fork/file/console/signal operations,
 round-robin workers and CPU hotplug running while the cold linker prepares
@@ -36,8 +36,8 @@ The intake merges RT's200-entry manifest with the completed223-entry SCH
 remaining-files handoff. SCH's handoff still lacks internal_add_timer; the
 normal generic ready-set union keeps it. Five common source artifacts reside
 at different paths but are byte-identical ELF/authority pairs; their resident
-versions remain. [Merge counts](union-data/merges.csv),
-[duplicate readback](union-data/duplicate-artifacts.csv). There are no manual
+versions remain. [Merge counts](../../archive/experiments/rt-live/union-data/merges.csv),
+[duplicate readback](../../archive/experiments/rt-live/union-data/duplicate-artifacts.csv). There are no manual
 function cases or per-entry configuration in activation. All24 new ready
 entries publish together at the next switch point over the200 residents.
 These are new combined-runtime bindings, not24 new WK compilation/admission
@@ -57,7 +57,7 @@ The retained source-file distribution is:
 | stop_task.c |1|
 | pelt.c |1|
 
-The exact originals and original IDs are in [candidate receipts](union-data/candidates.csv).
+The exact originals and original IDs are in [candidate receipts](../../archive/experiments/rt-live/union-data/candidates.csv).
 `arrival-inputs.zip` retains every new ELF/owner-table/final-IR triple and the
 actual cold runner sources. All24 new artifacts are fresh-load checked in
 these guests. Bodies without a successful ready record stay native; this
@@ -74,7 +74,7 @@ requires the executable/authority/final-IR triple and copies the two old
 optional diagnostic reports only when available. The actual consumed native
 entry site is already in the ready manifest; fresh load/cold prototype and
 entry-byte checks remain. All24 successful intakes lack both optional reports.
-[Retained inputs](union-data/retained-inputs.csv). No source/code or kernel
+[Retained inputs](../../archive/experiments/rt-live/union-data/retained-inputs.csv). No source/code or kernel
 check is replaced by a recreated diagnostic report.
 
 Source-function execution hits, individual return/state differentials,
@@ -88,9 +88,9 @@ existing compiler/verifier checks remain part of the compiled bodies.
 
 The actual loaded JIT roots/callees and corresponding native functions have
 3,944 decoded instructions. Full native caller disassemblies retain11 aligned
-static caller edges. [Instruction extents](union-data/code-counts.csv),
-[every instruction](union-data/instructions.csv), [calls](union-data/calls.csv),
-[native callers](union-data/native-callers.csv). Static call sites are possible
+static caller edges. [Instruction extents](../../archive/experiments/rt-live/union-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/union-data/instructions.csv), [calls](../../archive/experiments/rt-live/union-data/calls.csv),
+[native callers](../../archive/experiments/rt-live/union-data/native-callers.csv). Static call sites are possible
 paths, not measured hit counts. Generated protected-read helpers have no native
 symbol; their absent native body is not zero-cost native code. Existing
 loop-progress and NULL checks remain; the code dump supplies no latency claim.
@@ -99,7 +99,7 @@ The complete wrapper is15 instructions/40B against native4/16B. Its eleven
 extra static instructions are all identified: four padding/frame/second-entry
 instructions, three NULL comparison/branch/trap instructions, two R13
 save/restore instructions and two frame/non-tail-return instructions.
-[Exact extra instructions](union-data/complete-extra-instructions.csv).
+[Exact extra instructions](../../archive/experiments/rt-live/union-data/complete-extra-instructions.csv).
 Native tail-jumps complete_with_flags; the JIT calls the same native entry
 (which is also directly bound in this cohort), then returns. The trap is not
 on the successful path; static instruction differences are not cycle counts.
@@ -108,8 +108,8 @@ A generic read-only ELF/JIT census finds the R13 pair in17 new roots,34
 instructions total, with no other R13 use in their decoded JIT bodies and no
 ordinary BPF R7 operand in those root symbols. R7 appears only as the low
 payload nibble of an existing KOperation sidecar. The actual sidecar format
-carries data there. [All callee-register mentions](union-data/register-mentions.csv),
-[exact sidecar bytes](union-data/descriptor-encodings.csv). The code reader now
+carries data there. [All callee-register mentions](../../archive/experiments/rt-live/union-data/register-mentions.csv),
+[exact sidecar bytes](../../archive/experiments/rt-live/union-data/descriptor-encodings.csv). The code reader now
 extracts this census for every newly linked root, without source-name cases.
 No bytecode, operation, verifier decision or native instruction is rewritten.
 
@@ -134,11 +134,11 @@ immutable; changing a provider still requires relinking its dependent graph.
 
 After this analysis and its extracts were pushed, retire **197,452,871 logical
 bytes across4,048 files**: the completed union build subtree and preceding
-published200-entry KVM/code bulk raw. [Removal record](union-data/retirement.csv).
+published200-entry KVM/code bulk raw. [Removal record](../../archive/experiments/rt-live/union-data/retirement.csv).
 Keep this224-entry KVM/native/code evidence, all224 executable/authority/final-IR
 inputs, arrival source archive, current scanner handoff, and the prior typed
 source/refusal archives at their existing paths. Two RT build roots remain
 for active artifacts and the shared borrowed SDK/provider/images. No foreign
 lane build, canonical input or active guest input is removed.
 
-After the230-entry successor pushed, the [descriptor-step removal inventory](descriptor-data/retirement.csv) retires this run's published verifier/transport bulk. Its actual JIT/export dumps, code/source sidecar handoff,224 source triples and committed extracts remain; the successor retains current KVM output.
+After the230-entry successor pushed, the [descriptor-step removal inventory](../../archive/experiments/rt-live/descriptor-data/retirement.csv) retires this run's published verifier/transport bulk. Its actual JIT/export dumps, code/source sidecar handoff,224 source triples and committed extracts remain; the successor retains current KVM output.

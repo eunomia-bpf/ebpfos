@@ -6,9 +6,9 @@ still refuses before code generation. Its live storage failures decrease
 and makes no activation or Linux execution claim.
 
 Raw: `results/rt-whole-scheduler-storage-20261016-03/`.
-[Counts](direct-storage-data/counts.csv), [all 736 added native allocation
-records](direct-storage-data/native-allocations.csv), [remaining bindings](direct-storage-data/remaining.csv)
-and [50 host controls](direct-storage-data/controls.csv) are extracted by
+[Counts](../../archive/experiments/rt-live/direct-storage-data/counts.csv), [all 736 added native allocation
+records](direct-storage-data/native-allocations.csv), [remaining bindings](../../archive/experiments/rt-live/direct-storage-data/remaining.csv)
+and [50 host controls](../../archive/experiments/rt-live/direct-storage-data/controls.csv) are extracted by
 `direct_storage_review.py --run RAW --out EXTRACTS`.
 
 The native metadata encoder previously recovered computed identity scalars
@@ -74,7 +74,7 @@ identical workload output. Each exports its actual running BTF, byte-identical
 to its respective host image. Both retain TSC and neither reports a kernel
 fault. These are native workload regression checks for a metadata image;
 there is no compiled scheduler execution or timing comparison.
-[Guest summary](direct-storage-data/initial-kvm-workload.csv).
+[Guest summary](../../archive/experiments/rt-live/direct-storage-data/initial-kvm-workload.csv).
 
 The generated read-only allocation diagnostics **all refuse before execution**.
 Eight in-bounds reads and one one-past candidate encounter the same earlier
@@ -85,7 +85,7 @@ requires its fixed call-frame ABI and permits writes only in its output
 region. Its word5 store falls in the read-only input region. Thus zero reads
 execute, and the one-past case has not reached the expected allocation-bound
 check. The real refusal and all nine cases are retained in
-[initial probe outcomes](direct-storage-data/initial-kvm-reads.csv),
+[initial probe outcomes](../../archive/experiments/rt-live/direct-storage-data/initial-kvm-reads.csv),
 `direct-updated/read-*.verifier.gz` and the failed console receipt.
 This does not establish a flag-array verifier rejection or successful read.
 

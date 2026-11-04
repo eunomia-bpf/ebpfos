@@ -9,9 +9,9 @@ four leave on this preparation route. This is a linking count, not evidence
 that every bound function was exercised.
 
 Raw: `results/rt-ondemand-20261016-01/`.
-[Module counts](ondemand-data/modules.csv), [all234 source outcomes and per-function
-cost cells](ondemand-data/functions.csv), [guest outcomes](ondemand-data/arms.csv),
-[complete journals](ondemand-data/journals.csv) and [three real load failures](ondemand-data/unresolved-loads.csv)
+[Module counts](../../archive/experiments/rt-live/ondemand-data/modules.csv), [all234 source outcomes and per-function
+cost cells](ondemand-data/functions.csv), [guest outcomes](../../archive/experiments/rt-live/ondemand-data/arms.csv),
+[complete journals](../../archive/experiments/rt-live/ondemand-data/journals.csv) and [three real load failures](../../archive/experiments/rt-live/ondemand-data/unresolved-loads.csv)
 are extracted by `ondemand_review.py --run RAW --out EXTRACTS`.
 
 The operator superseded whole-module gating with on-demand linking. The seven
@@ -62,7 +62,7 @@ objects, caller ABI requirements and field tables are generated from the
 source/BTF, not hand-written adapters. The emitter now publishes an atomic
 ready snapshot after each completed unit, allowing a consumer to proceed
 while unrelated preparation continues. Two final collector controls reproduce the preceding executable sections and
-field tables exactly ([CSV](ondemand-data/stream-controls.csv)).
+field tables exactly ([CSV](../../archive/experiments/rt-live/ondemand-data/stream-controls.csv)).
 The diagnostic controller validates
 one ready snapshot and restores bindings after its workload; a permanent
 runtime watch loop is not claimed by this experiment.
@@ -119,14 +119,14 @@ NATIVE_IMPORT_PLUGIN --storage-pass STORAGE_PLUGIN --work WORK --out RAW`.
 `entry_build.py --independent --sites functions.json` builds the common cold
 manager/controller, deriving capacity from that manifest. Its executable
 sections match the KVM-tested binaries byte for byte
-([CLI controls](ondemand-data/cli-controls.csv)). The raw `sources/` directory retains the actual native build, controller build
+([CLI controls](../../archive/experiments/rt-live/ondemand-data/cli-controls.csv)). The raw `sources/` directory retains the actual native build, controller build
 and KVM transport commands. The complete234-unit preparation uses the recorded
 pre-streaming collector; its emitted objects are the KVM inputs. No whole-image
 eBPF batch, verifier change, raised budget or new KOperation is involved.
 
 After publication, retire1,535,153,264 logical bytes of completed RT build
 intermediates/guest staging and the two preceding storage raw roots, whose
-analyses/extracts were already pushed ([retirement](ondemand-data/retirement.csv)).
+analyses/extracts were already pushed ([retirement](../../archive/experiments/rt-live/ondemand-data/retirement.csv)).
 Retain the current running-image inputs,138 emitted objects/IR/authority tables
 (including three refusal cases for triage), current JIT/verifier output, the
 shared SDK/source pool and P's borrowed `provider-native.bc`. Two owned build

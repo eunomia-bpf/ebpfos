@@ -8,9 +8,9 @@ one freshly linked L1 image. The shared named service offers all23 together;
 The lone refusal is `__x64_sys_sync_file_range2`:its native symbol exists,but
 this image has no actual x64 syscall-table entry. Keep that cold-link -ENOENT;
 a symbol alone cannot authorize task selection.
-[Outcomes](task-catalog-20261018-01-data/outcomes.csv),
-[new names](task-catalog-20261018-01-data/new-links.csv),
-[refusal](task-catalog-20261018-01-data/refusals.csv).
+[Outcomes](../../archive/experiments/rt-live/task-catalog-20261018-01-data/outcomes.csv),
+[new names](../../archive/experiments/rt-live/task-catalog-20261018-01-data/new-links.csv),
+[refusal](../../archive/experiments/rt-live/task-catalog-20261018-01-data/refusals.csv).
 
 The previous task image lacked13 declared native callees needed by16 wrappers;
 the larger native-catalog image lacked the task-view service. The existing
@@ -23,8 +23,8 @@ checked_dispatch,function_entries,function_views andtask_views. Linux's LTO,
 objtool,per-object initcall ordering,fresh pahole1.31 BTF,typed-storage completion,
 final allocation coordinates and boot packaging all complete. No new kernel
 patch,verifier rule or budget,new KOperation,interpreter,JIT or code cache.
-[Image build](task-catalog-20261018-01-data/image-build.csv),
-[headers](task-catalog-20261018-01-data/changed-headers.csv).
+[Image build](../../archive/experiments/rt-live/task-catalog-20261018-01-data/image-build.csv),
+[headers](../../archive/experiments/rt-live/task-catalog-20261018-01-data/changed-headers.csv).
 
 The scoped23-source import list selects20 existing native declarations,with
 all argument contracts and context flags retained from the published catalog.
@@ -33,7 +33,7 @@ The actual linked ELF registration set contains all20 IDs and flags. The
 original native code. This is a scoped native-image integration,not a
 whole-image eBPF batch. Retarget every original source from its source-image
 BTF,compile,verify and prepare again against the new image;no admission from a
-different image is reused. [Native readback](task-catalog-20261018-01-data/native-registry.csv).
+different image is reused. [Native readback](../../archive/experiments/rt-live/task-catalog-20261018-01-data/native-registry.csv).
 
 Three real KVM boots run:one23-object admission guest,and the independent
 native/compiled pair through `tools/rt.py run --guest-jobs 2`. Two process groups
@@ -42,9 +42,9 @@ native. All six compiled-guest workload outputs match the separate native boot
 byte for byte. Seven windows pass176 checks each,1,232 checks total. These are
 ordinary userspace syscalls,including credential no-ops,unmapped memory and
 invalid-fd operations;applications receive no BPF program handles or test-entry
-API. [Boots](task-catalog-20261018-01-data/boots.csv),
-[windows](task-catalog-20261018-01-data/windows.csv),
-[differentials](task-catalog-20261018-01-data/live/task-differentials.csv).
+API. [Boots](../../archive/experiments/rt-live/task-catalog-20261018-01-data/boots.csv),
+[windows](../../archive/experiments/rt-live/task-catalog-20261018-01-data/windows.csv),
+[differentials](../../archive/experiments/rt-live/task-catalog-20261018-01-data/live/task-differentials.csv).
 
 The removable count observer records354 compiled entries. Every positive count
 belongs to one of the two actual exec PIDs whose selected view contains that
@@ -52,8 +52,8 @@ function. There are no hits from the four unselected workload PIDs. Twenty-one
 functions have16 calls each;mprotect has18. Its two additional calls are in the
 same selected exec PIDs;attribution to startup is an inference,not a separate
 traced measurement. The ordinary workload explicitly requests16 mprotect calls.
-[Per-function counts](task-catalog-20261018-01-data/live/functions.csv),
-[PID counts](task-catalog-20261018-01-data/live/task-counts.csv).
+[Per-function counts](../../archive/experiments/rt-live/task-catalog-20261018-01-data/live/functions.csv),
+[PID counts](../../archive/experiments/rt-live/task-catalog-20261018-01-data/live/task-counts.csv).
 
 A16-slot observer-plan restriction was found before the runtime boots. Count-only
 plans now support32 entries per version,using a64-entry counter map and checking
@@ -64,8 +64,8 @@ diagnostics. The real22-entry run validates the larger count plan. The shared
 observer attachments,selected-PID hits and native hashes,then emits the same
 named cohort tables consumed by the batch coverage reader. No experiment-specific
 coverage reader is added. Six new host controls and22 existing named protocol
-controls pass. [Readback](task-catalog-20261018-01-data/live/readback.csv),
-[controls](task-catalog-20261018-01-data/controls.csv),
+controls pass. [Readback](../../archive/experiments/rt-live/task-catalog-20261018-01-data/live/readback.csv),
+[controls](../../archive/experiments/rt-live/task-catalog-20261018-01-data/controls.csv),
 [command](../rt-component-runtime/README.md).
 
 The independent pair's guest staging,boot,execution and export take14.867s:
@@ -76,7 +76,7 @@ admitted entries are offered at one switch point;the workload differential is
 joint rather than a serial per-function experiment. Every function still gets
 fresh complete admission and the runtime's current-image load/entry checks.
 Per-function equivalence and per-call median/tail costs remain unmeasured.
-[Throughput scope](task-catalog-20261018-01-data/throughput.csv).
+[Throughput scope](../../archive/experiments/rt-live/task-catalog-20261018-01-data/throughput.csv).
 
 This is same-source selection and code-binding rollback with unchanged layouts.
 It does not establish two different compatible algorithms,a usefulness win,
@@ -84,13 +84,13 @@ field-level invariants under arbitrary interleaving,layout migration or joint
 state/effect rollback. PoCs5/6 remain unaccepted with their timeboxes closed.
 The whole-image number remains a historical union across scoped images,not
 simultaneous execution of that union in one guest. The new simultaneous cohort
-is22. [Counts](task-catalog-20261018-01-data/counts.csv),
-[image/compiler identities](task-catalog-20261018-01-data/identities.csv).
+is22. [Counts](../../archive/experiments/rt-live/task-catalog-20261018-01-data/counts.csv),
+[image/compiler identities](../../archive/experiments/rt-live/task-catalog-20261018-01-data/identities.csv).
 
 The existing shared coverage reader accepts these named task tables without a
 WK-specific reader change. Its readback is**3,418 linked/260 witnessed**,up16
 in both counts from the frozen baseline. Scheduler299,VFS198 andBusyBox165 are
-intersections of that union. [Current union](task-catalog-20261018-01-data/current-union.csv).
+intersections of that union. [Current union](../../archive/experiments/rt-live/task-catalog-20261018-01-data/current-union.csv).
 
 After evidence commit`5c5e4e290` was pushed,retirement removed the complete owned
 build and raw roots:17,081 files/824,463,360 summed allocated path bytes,not a
@@ -101,6 +101,6 @@ Older RT results roots already contain only shared execution-image inputs;
 there is no older bulky RT raw run to retire. RT build trees are0. Re-reading
 the pushed compact named tables after retirement still yields22 selected
 functions/354 compiled entries and a3,418-name/260-witness source union.
-[Retirement](task-catalog-20261018-01-data/retirement.csv),
-[retained inputs](task-catalog-20261018-01-data/retained-inputs.csv),
-[post-retirement check](task-catalog-20261018-01-data/post-retirement.csv).
+[Retirement](../../archive/experiments/rt-live/task-catalog-20261018-01-data/retirement.csv),
+[retained inputs](../../archive/experiments/rt-live/task-catalog-20261018-01-data/retained-inputs.csv),
+[post-retirement check](../../archive/experiments/rt-live/task-catalog-20261018-01-data/post-retirement.csv).

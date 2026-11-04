@@ -9,7 +9,7 @@ compiler and verifier image. No memory-copy question or carried-state
 encoding is repeated.
 
 Ranks and overlapping compiled-caller counts come from the retained WK
-`20261011T175901Z` [twenty-root priority table](../integer-parser-verified-steps/priority.csv).
+`20261011T175901Z` [twenty-root priority table](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv).
 They are recorded graph reach, not predicted isolated admission gains. WK's
 later `20261012T115821Z` report has 190 infinite-loop and 179 jump-complexity
 failures. These later totals do not update the earlier per-name ranking.
@@ -50,13 +50,13 @@ Outlining scalar blocks alone did not admit `__zone_watermark_ok` or
 [analysis](analysis.md). Unfolding the proven three-visit inner allocation
 loop also leaves the outer rejection. A caller-supplied 0–10 order admits
 only a static, caller-checked body in the
-[call-boundary control](../../native-abi/zone-order-call-boundary/README.md); that range
+[call-boundary control](../../../../../archive/experiments/proto/archive/native-abi/zone-order-call-boundary/README.md); that range
 does not survive independent global verification and is not an all-caller
 source fact. The original `hrtimer_active` and marked XArray outlining
 controls also remain rejected. These are measured limitations, not remaining
 reasons to rerun those same questions.
 
-RT's [entry-count scaling](../../runtime/entry-drain-scaling/README.md) is measured:
+RT's [entry-count scaling](../../../../../archive/experiments/proto/archive/runtime/entry-drain-scaling/README.md) is measured:
 compiled idle close/inspection/reopen totals are 510/1,740/6,620 ns for
 8/32/128 bindings. The [later handoff](handoff.md) reproduces these timings
 from retained compressed KVM output and distinguishes later WK blockers

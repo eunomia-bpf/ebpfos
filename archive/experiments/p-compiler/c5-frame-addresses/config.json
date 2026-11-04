@@ -1,0 +1,30 @@
+{
+  "question": "Emit residual frame and return-address intrinsics through the existing native BPF frame mapping",
+  "feedback": "/workspaces/IMAGE-inputs/01-minimal/compiled/compilation.json",
+  "feedback_examples": {
+    "perf_trace_initcall_start": "codegen: LLVM ERROR: unimplemented opcode: 22; lowered depth-zero return/frame intrinsics",
+    "perf_callchain_kernel": "codegen: LLVM ERROR: unimplemented opcode: 21; lowered depth-zero frame intrinsic"
+  },
+  "compiler": "/workspaces/asm-inputs/build/bpf-codegen",
+  "upstream": "LLVM BPF target 18.1.3 against installed LLVM 18.1 development libraries",
+  "patch": "tools/componentizer/whole_kernel/llvm_bpf/backend-errors.patch",
+  "source": "runtime/tests/fixtures/inlineasm_cases.h:inlineasm_case_frame_addresses",
+  "kernel_build": "/workspaces/asmjit-inputs/build",
+  "image": "/workspaces/asm-inputs/transport/alignstack.bzImage",
+  "guest": "Linux 7.1.8+ #10 SMP PREEMPT Fri Oct 30 14:56:54 UTC 2026 x86_64; shared dirty source build, not changed in this step",
+  "unit_command": "WK_NATIVE_SEQUENCE_CODEGEN=/workspaces/asm-inputs/build/bpf-codegen /workspaces/u-inputs/test-venv/bin/python -m pytest --noconftest -q tools/componentizer/whole_kernel/test_native_sequences.py tools/componentizer/whole_kernel/test_native_sequence_inputs.py runtime/tests/test_native_sequence_format.py",
+  "kvm_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/frame-intrinsics-kvm --csv archive/experiments/p-compiler/c5-frame-addresses/results.csv",
+  "before": "results/asm/frame-intrinsics-before-unit.log",
+  "build": "results/asm/frame-intrinsics-patch-build.log",
+  "unit": "results/asm/frame-intrinsics-unit.log",
+  "kvm": "results/asm/frame-intrinsics-kvm/run/",
+  "tier": "Trusted execution checked by actual loaded program info and nonempty JIT output",
+  "execution_scope": "Depth-zero frame/return addresses and frameaddress(1) saved-slot observation; 32-byte aligned local, complete context memory and caller state. Native/JIT and direct native/AOT comparison.",
+  "limits": "Deeper frame reads and nonzero-depth return addresses object-only; no arbitrary caller frame chain, pointer authority, private-stack proof, whole-kernel boot or coverage claim. Follow-up changes only the existing shared source control.",
+  "build_cleanup": "One existing compiler build under /workspaces/asm-inputs; no superseded build directory or raw result removed",
+  "followup_unit": "results/asm/frame-chain-unit.log",
+  "followup_jit": "results/asm/frame-chain-export-kvm",
+  "followup_aot": "results/asm/frame-chain-aot-kvm",
+  "followup_jit_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/kvm-control --output results/asm/frame-chain-export-kvm --csv archive/experiments/p-compiler/c5-frame-addresses/results.csv",
+  "followup_aot_command": "python3 -m tools.componentizer.whole_kernel.native_sequence_kvm --compiler /workspaces/asm-inputs/build/bpf-codegen --kernel-build /workspaces/asmjit-inputs/build --image /workspaces/asm-inputs/transport/alignstack.bzImage --inputs /workspaces/asm-inputs/codegen-kvm --work /workspaces/asm-inputs/build/aot-module --output results/asm/frame-chain-aot-kvm --csv archive/experiments/p-compiler/c5-frame-addresses/results.csv --exported results/asm/frame-chain-export-kvm"
+}

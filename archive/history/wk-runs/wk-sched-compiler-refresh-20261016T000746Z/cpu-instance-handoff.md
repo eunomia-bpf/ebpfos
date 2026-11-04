@@ -1,6 +1,6 @@
 # Permanent per-CPU producer image for serialized successors
 
-WK independently boots P's pushed7,321-ID image with four CPUs/4GiB: registration0/replacement0, guest/host BTF identical, exit0. One metadata helper parses the actual definition; zero BPF compiles or loads and zero admissions/entries/timings. [Counts/identities](cpu-instance-handoff.csv), [P primary controls](../../../../experiments/p-asm-files/cpu-instances-20261016/analysis.md).
+WK independently boots P's pushed7,321-ID image with four CPUs/4GiB: registration0/replacement0, guest/host BTF identical, exit0. One metadata helper parses the actual definition; zero BPF compiles or loads and zero admissions/entries/timings. [Counts/identities](cpu-instance-handoff.csv), [P primary controls](../../../experiments/p-asm-files/cpu-instances-20261016/analysis.md).
 
 P adds103 permanent typed per-CPU producers while retaining7,218 previous prototype graphs/tags and all234 native storage addresses/sizes. Its nullable CPU-bounded producer permits a checked native lock-boundary PoC; this is not an original scheduler admission. Current per-function failures and whole-module storage obligations still need measured replay.
 

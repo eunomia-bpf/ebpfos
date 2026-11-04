@@ -119,7 +119,7 @@ def resume(args):
     # Keep the compiled plugins and pass recipe frozen. The repaired batch
     # controller can resume compilation as well as load preparation.
     controller = build/'resume-controller'
-    shutil.copytree(ROOT/'experiments/wk-whole-kernel', controller,
+    shutil.copytree(ROOT/'archive/experiments/wk-whole-kernel', controller,
                     ignore=shutil.ignore_patterns('__pycache__'), dirs_exist_ok=True)
     with tarfile.open(run/('resume-controller-'+datetime.now(timezone.utc).strftime('%H%M%S%f')+'.tar.gz'), 'w:gz') as archive:
         archive.add(controller, arcname='wk-whole-kernel')
@@ -184,8 +184,8 @@ def main():
     run.mkdir(parents=True); build.mkdir(parents=True)
     snapshot = build/'source'
     shutil.copytree(ROOT/'tools', snapshot/'tools')
-    shutil.copytree(ROOT/'experiments/wk-whole-kernel',
-                    snapshot/'experiments/wk-whole-kernel',
+    shutil.copytree(ROOT/'archive/experiments/wk-whole-kernel',
+                    snapshot/'archive/experiments/wk-whole-kernel',
                     ignore=shutil.ignore_patterns('__pycache__'))
     (snapshot/'kernel').symlink_to(ROOT/'kernel', target_is_directory=True)
     sys.path.insert(0, str(snapshot/'tools/eval/whole_image'))

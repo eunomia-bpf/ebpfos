@@ -13,8 +13,8 @@ The input file names common SDK, static libraries and source dependencies;
 there are no function names or manual capacity values in it. Relative paths
 resolve beside that file. The existing explicit controller/manager pair remains
 available. The run stores actual builder inputs, capacity and commands alongside
-its KVM results. [Capacity controls](cohort-capacity-data/capacity-controls.csv),
-[exact selected inputs](cohort-capacity-data/inputs.csv).
+its KVM results. [Capacity controls](../../archive/experiments/rt-live/cohort-capacity-data/capacity-controls.csv),
+[exact selected inputs](../../archive/experiments/rt-live/cohort-capacity-data/inputs.csv).
 
 Three fresh four-vCPU, 2-GiB KVM guests run native Linux separately, normal
 activation and forced workload failure on the same retained image. Every
@@ -24,18 +24,18 @@ under one descriptor/journal, with one following stop-machine publication
 point per transition. Both loaded generations are checked and selected in
 turn. No load, cold-link or runtime errors occur. All 3,540 entry-byte
 checks pass, including direct destinations and restored original bytes.
-[Arms](cohort-capacity-data/arms.csv),
-[journal](cohort-capacity-data/journals.csv),
-[publication progress](cohort-capacity-data/progress.csv),
-[entry bytes](cohort-capacity-data/entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/cohort-capacity-data/arms.csv),
+[journal](../../archive/experiments/rt-live/cohort-capacity-data/journals.csv),
+[publication progress](../../archive/experiments/rt-live/cohort-capacity-data/progress.csv),
+[entry bytes](../../archive/experiments/rt-live/cohort-capacity-data/entry-bytes.csv).
 
 Native completes 2 BusyBox blocks; normal completes
 57, including 2 with all 354 installed; forced failure
 completes 53 plus 119 partial-tail bytes. All complete bodies equal
 native. The intentional workload failure triggers successful rollback and
 receives no successful-workload credit. Partial bytes receive no complete-block
-credit. [Workload](cohort-capacity-data/workload.csv),
-[actual image readbacks](cohort-capacity-data/images.csv).
+credit. [Workload](../../archive/experiments/rt-live/cohort-capacity-data/workload.csv),
+[actual image readbacks](../../archive/experiments/rt-live/cohort-capacity-data/images.csv).
 
 
 The cold manager still has 147 decoded BPF instructions. Comparing every
@@ -44,8 +44,8 @@ the two count-bound immediates become 353 instead of 280 (the compiler's
 count-minus-one form). No manager instruction is added or removed. Its map
 request value grows with the entry array; this is cold transport storage,
 not a verifier instruction/state/subprogram budget. The manager never runs
-on ordinary source calls. [Counts](cohort-capacity-data/manager-code.csv),
-[all instruction pairs](cohort-capacity-data/manager-instructions.csv).
+on ordinary source calls. [Counts](../../archive/experiments/rt-live/cohort-capacity-data/manager-code.csv),
+[all instruction pairs](../../archive/experiments/rt-live/cohort-capacity-data/manager-instructions.csv).
 
 All 354 object, IR and field-authority inputs retain their exact canonical
 paths and hashes. The ELF/bzImage also remain exact. The compiler emits no
@@ -88,4 +88,4 @@ build and guest/code outputs: 4 paths, 7945 regular files,
 retired output; the committed extracts preserve observations. All 1067 retained
 input hashes remain exact, the source/runtime ZIP passes CRC checks, and the
 354-name selection plus canonical image/function triples stay retained.
-Two reusable RT build roots remain. [Inventory](cohort-capacity-data/retirement.csv).
+Two reusable RT build roots remain. [Inventory](../../archive/experiments/rt-live/cohort-capacity-data/retirement.csv).

@@ -7,7 +7,7 @@
   "effects_source_snapshot": "results/u-callback-returns-20261026/source-preparation.json",
   "reader": "results/u-callback-returns-20261026/before-reader.gz",
   "checker": "results/u-callback-returns-20261026/checker.gz",
-  "native_report": "experiments/v-linking/f1-table-types-20261026/results.csv",
+  "native_report": "archive/experiments/v-linking/f1-table-types-20261026/results.csv",
   "native_source_commit": "111d089856",
   "scope": "join existing completed effects replay and native KVM output; no compiler or KVM rerun",
   "compiler_identity": "results/wk-change-rerun-20261026/readback.json.gz",

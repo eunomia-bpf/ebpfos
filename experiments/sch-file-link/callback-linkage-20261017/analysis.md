@@ -4,7 +4,7 @@
 rt5/42, deadline17/76; [all23 file counts](files.csv). One generic linker rule
 removes ten first stops, with **zero complete admissions and zero new links**.
 RT has no new entry-ready arrival. The preceding343-function runtime set
-remains [separate execution evidence](../cpu-offset-joins-20261017/entry-analysis.md).
+remains [separate execution evidence](../../../archive/experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md).
 
 Reading the saved WK221501 scheduler verdicts directly finds nine
 `callback function not static` failures: fair_server_init, four rt.c roots,

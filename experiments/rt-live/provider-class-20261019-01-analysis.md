@@ -7,9 +7,9 @@ The frozen checked union moves **3,551→3,552**. Its 16,672 observed calls are
 new execution evidence, giving 261 witnessed names on the frozen baseline.
 `cr4_update_irqsoff` is separately covered as a compiled provider inside that
 caller; it has no patchable entry and is not added to the own-entry headline.
-[Outcomes](provider-class-20261019-01-data/outcomes.csv),
-[headline](provider-class-20261019-01-data/headline.csv),
-[caller coverage](provider-class-20261019-01-data/covered-through-callers.csv).
+[Outcomes](../../archive/experiments/rt-live/provider-class-20261019-01-data/outcomes.csv),
+[headline](../../archive/experiments/rt-live/provider-class-20261019-01-data/headline.csv),
+[caller coverage](../../archive/experiments/rt-live/provider-class-20261019-01-data/covered-through-callers.csv).
 
 Raw evidence: `results/rt-provider-class-20261019-01/`. This resumes verification
 of the actual original-source products from the preceding
@@ -34,9 +34,9 @@ relocation. No pointer bound, permission, ABI or native-forwarding body is
 invented. A newly admitted provider can unblock the next round; failed
 attempts retain their receipts and cannot displace an admitted caller.
 Default source mode retains independent own-body measurement.
-[Separate verdict scopes](provider-class-20261019-01-data/source-comparison.csv),
-[load fields](provider-class-20261019-01-data/component-fields.csv),
-[entry fields](provider-class-20261019-01-data/entry-fields.csv).
+[Separate verdict scopes](../../archive/experiments/rt-live/provider-class-20261019-01-data/source-comparison.csv),
+[load fields](../../archive/experiments/rt-live/provider-class-20261019-01-data/component-fields.csv),
+[entry fields](../../archive/experiments/rt-live/provider-class-20261019-01-data/entry-fields.csv).
 
 Both `disable_TSC` and `enable_lass` now pass complete-graph verification with
 the real compiled `cr4_update_irqsoff` body. `enable_lass` still refuses its own
@@ -45,13 +45,13 @@ entry because it has no trace patch site. The common entry service settles
 destinations, zero controller errors and six native-equal BusyBox windows.
 The three entries are `disable_TSC`, `unwind_deferred_request` and
 `perf_sample_event_took`; the last two have zero observed calls.
-[Switch journal](provider-class-20261019-01-data/live/readback.csv),
-[per-function observations](provider-class-20261019-01-data/live/functions.csv).
+[Switch journal](../../archive/experiments/rt-live/provider-class-20261019-01-data/live/readback.csv),
+[per-function observations](../../archive/experiments/rt-live/provider-class-20261019-01-data/live/functions.csv).
 Fourteen own-entry refusals remain: nine unavailable checked native imports,
 four patch sites, and one actual sleepable-program context. The provider is
 included in those four own-entry refusals while its caller coverage is reported
 separately. No refusal is waived.
-[Refusal classes](provider-class-20261019-01-data/refusal-classes.csv).
+[Refusal classes](../../archive/experiments/rt-live/provider-class-20261019-01-data/refusal-classes.csv).
 
 Two ordinary processes share CPU1 while BusyBox and the switch service run.
 One alternates PR_SET_TSC(SIGSEGV/ENABLE), verifies PR_GET_TSC, yields, and
@@ -63,7 +63,7 @@ zero failures**. This exercises real task flags and CPU scheduling state under
 interleaving. It is global same-source replacement, not simultaneous
 per-process selection of two algorithms. It is not acceptance of mutable
 PoC6, the complete pipe path, or the complete allocation path.
-[Process checks](provider-class-20261019-01-data/process-state-checks.csv).
+[Process checks](../../archive/experiments/rt-live/provider-class-20261019-01-data/process-state-checks.csv).
 
 Native `set_tsc_mode` calls the original `disable_TSC` entry. The actual patched
 entry points directly at that function's loaded JIT export rather than its
@@ -73,8 +73,8 @@ the native provider. The existing native instruction boundaries remain checked.
 Raw `disassembly/` records the native caller, both native bodies, the loaded
 wrapper and both loaded bodies, split using their actual export offsets and
 addresses. The wrapper is outside the patched call path.
-[Resolved compiled edge](provider-class-20261019-01-data/compiled-edges.csv),
-[static instruction counts](provider-class-20261019-01-data/code-shape.csv).
+[Resolved compiled edge](../../archive/experiments/rt-live/provider-class-20261019-01-data/compiled-edges.csv),
+[static instruction counts](../../archive/experiments/rt-live/provider-class-20261019-01-data/code-shape.csv).
 
 These dumps still show compiler/JIT overhead: 48 instructions in the compiled
 root versus 26 native, and 31 in its provider versus 11 native. Native Linux
@@ -93,11 +93,11 @@ graphs, and preservation of an admitted caller after a failed join. Actual
 admission and switching claims above come from KVM, not those fixtures.
 The complete scoped replay takes70.551 seconds, or51.0 new entry links/hour
 for this one run; it is neither sustained throughput nor per-call cost.
-[Controls](provider-class-20261019-01-data/controls.csv),
-[interval](provider-class-20261019-01-data/intervals.csv).
+[Controls](../../archive/experiments/rt-live/provider-class-20261019-01-data/controls.csv),
+[interval](../../archive/experiments/rt-live/provider-class-20261019-01-data/intervals.csv).
 
 Disk: after38785dce2 was confirmed pushed, retire57 completed image/link files
 and pushed raw archives, **362,585,942 bytes**. Keep the actual images, SDK,
 compiler tools and selected source products needed by the active run. There
 remain two RT build roots, each below3GiB.
-[Removed paths](provider-class-20261019-01-data/retirement.csv).
+[Removed paths](../../archive/experiments/rt-live/provider-class-20261019-01-data/retirement.csv).

@@ -42,7 +42,7 @@ def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/named-file-costs-current.json').read_text());raw=Path(state['raw']);records=[]
  (raw/'retirement-helper.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
  if args.old_only:
-  source=ROOT/'experiments/eval/framework-task-resident-cost';checked=pushed(source)
+  source=ROOT/'archive/experiments/eval/framework-task-resident-cost';checked=pushed(source)
   old=ROOT/'results/wk-framework-task-resident-cost-20261018T123622Z'
   record=remove(old,'older published full scoped raw')
   if record:records.append(record)

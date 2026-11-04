@@ -8,9 +8,9 @@ errors0,and the native prefix restores. Six foreground workload windows match
 the separately booted native Linux output. Continuous BusyBox process/procfs
 checks pass in both guests. This is a scoped arrival check,not a whole-image
 batch or a new per-call timing study.
-[Function/cost status](scheduler-arrivals-20261019-01-data/live/functions.csv),
-[restoration](scheduler-arrivals-20261019-01-data/live/readback.csv),
-[background](scheduler-arrivals-20261019-01-data/background-summary.csv).
+[Function/cost status](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/live/functions.csv),
+[restoration](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/live/readback.csv),
+[background](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/background-summary.csv).
 
 **Frozen WK checked union3,700→3,701 (+1)**,with one new scheduler and BusyBox-path
 name. This is a union across scoped receipts,not3,701 simultaneous activations.
@@ -18,7 +18,7 @@ The function's positive counter establishes real-entry execution;aggregate
 workload comparisons do not establish its individual return/state differential.
 Per-call median/tail remain unmeasured. The removable counter is not an ordinary
 binding operation and is not used to claim zero measured overhead.
-[Headline](scheduler-arrivals-20261019-01-data/headline.csv).
+[Headline](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/headline.csv).
 
 The first check takes all4 new scheduler admissions outside the frozen gap plus
 BusyBox choose_new_asid. All5 refuse preparation:three unsupported lock-context
@@ -26,7 +26,7 @@ transfers,double_rq_lock/raw_spin_rq_lock_nested/raw_spin_rq_trylock;dequeue_tas
 native callback target set is not established;choose_new_asid's constant source
 has unresolved native alternatives. Keeping the context tags unchanged matters:
 equal lock-transfer declarations are not proof that a replacement implements
-them. None of these five executes. [Every initial outcome](scheduler-arrivals-20261019-01-data/scheduler-new-offers.csv).
+them. None of these five executes. [Every initial outcome](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/scheduler-new-offers.csv).
 
 The second check takes all4 then-available unlinked BusyBox-path offers plus
 sigprocmask/set_user_sigmask and the just-published in_group_p:7 originals.
@@ -35,15 +35,15 @@ Actual WK final units and owning field tables enter through `tools/rt.py intake`
 Only __accumulate_pelt_segments emits. Two objects retain source-field layout
 refusals,two retain unmatched task_struct storage types andtwo retain unresolved
 native-text alternatives. No type/lifetime/context obligation is relaxed.
-[All7 outcomes](scheduler-arrivals-20261019-01-data/outcomes.csv),
-[refusal classes](scheduler-arrivals-20261019-01-data/refusal-classes.csv).
+[All7 outcomes](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/outcomes.csv),
+[refusal classes](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/refusal-classes.csv).
 
 Shared `tools/rt.py batch --interface named --guest-jobs 2 --sample-size 1
 --count-only` loads the one emitted member in KVM and reports every refusal.
 Both guests use4GiB and4 vCPUs. Guest staging/boot/execution/export takes27.388s,
 131.45 new links/hour for that bounded interval;host snapshot/preparation and
 report readback are excluded. This is not sustained lane throughput.
-[Interval](scheduler-arrivals-20261019-01-data/throughput.csv).
+[Interval](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/throughput.csv).
 
 Producer BTF is WK runtime358,a323c042d7afb2d1f84a81f98e74b64f79b7d4db9cecf95b3394dfcab11645b0.
 Execution uses retained kernel bb9c7a44d/Linux7.1.8 and the same image in both
@@ -71,7 +71,7 @@ identical to kernel bb9c7a44d's original;its SHA256 is
 The table's selected-unit hashes name individual extracted LLVM units,not that
 shared C file. This repairs the stale final-unit image binding for the source
 attempt;it is not a matched compiler-rule admission delta.
-[Source outcomes](scheduler-arrivals-20261019-01-data/credential-sources.csv).
+[Source outcomes](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/credential-sources.csv).
 
 The initial source command names a retired optional native-registry path;LLVM
 refuses that missing input before codegen. The existing source command resumes
@@ -84,7 +84,7 @@ merge replaces the stale row with the expressly selected fresh source row.
 The shared reader initially catches the duplicate andthen a missing synthetic
 manifest id;the corrected9-name reporting manifest changes no executable or
 KVM receipt. All diagnostic outputs remain raw.
-[Source attempts](scheduler-arrivals-20261019-01-data/credential-attempts.csv).
+[Source attempts](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/credential-attempts.csv).
 
 The corrected native/compiled pair offers every member of that9-name catalog.
 It revalidates andlinks groups_search plus the earlier PELT entry together,
@@ -94,8 +94,8 @@ already counted. PELT records5,797 calls;groups_search records0. Native LTO
 inlining is a possible reason for the absent groups_search calls,butthis run
 cannot establish that attribution. No caller de-inlining or test-entry call is
 introduced to manufacture coverage.
-[Readback](scheduler-arrivals-20261019-01-data/groups-final/live/readback.csv),
-[actual calls/cost status](scheduler-arrivals-20261019-01-data/groups-final/live/functions.csv).
+[Readback](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/groups-final/live/readback.csv),
+[actual calls/cost status](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/groups-final/live/functions.csv).
 
 Both newly prepared current-credential functions actually load andverify in the
 replacement guest,but their cold binding returns EOPNOTSUPP/execution_context.
@@ -107,7 +107,7 @@ subreason,so this is a code-based attribution rather than an observed auxiliary
 flag. The early probe-helper hypothesis is not retained:the final read helper
 contains a direct BPF load,not a probe_read_kernel call. No helper exception,
 RCU waiver,extra per-call scope wrapper or verifier change is made.
-[Every corrected refusal](scheduler-arrivals-20261019-01-data/groups-final/outcomes.csv).
+[Every corrected refusal](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/groups-final/outcomes.csv).
 
 An ordinary static launcher creates three files with primary,supplementary and
 denied group permissions. The launcher starts two unprivileged BusyBox shells before waiting for either;
@@ -118,7 +118,7 @@ All12,020 checks pass in the final pair(1,140 native,10,880 compiled). An earlie
 pair passes13,248 checks without the extra procfs path. These are real filesystem
 permission operations,notindividual replacement-function differentials;the two
 new credential functions remain native. This does not extend the per-process
-algorithm or usefulness claim. [Checks](scheduler-arrivals-20261019-01-data/credential-checks.csv).
+algorithm or usefulness claim. [Checks](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/credential-checks.csv).
 
 There are7 KVM boots in this complete step:the first PELT pair,one3-object source
 admission boot,the initial partial-catalog pair andthe corrected pair. All source
@@ -127,8 +127,8 @@ BusyBox163→164 relative to the frozen WK baseline. Per-call distribution remai
 unmeasured,andfull PoCs5/6 remain unaccepted. The next substantive credential
 barrier is a checked native invocation/lifetime scope,not another wrapper or an
 unverified claim that source admission implies safe ordinary-entry execution.
-[Summary](scheduler-arrivals-20261019-01-data/summary.csv),
-[boot census](scheduler-arrivals-20261019-01-data/boots.csv).
+[Summary](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/summary.csv),
+[boot census](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/boots.csv).
 
 Replay the entire extract without new compiler or KVM calls:
 
@@ -156,4 +156,4 @@ andpublication receipts remain. The output-only replay commands above now
 require the retired bundles anddescribe the pre-retirement state;no complete
 historical output replay remains for either run. Both RT roots remain below3GB.
 No borrowed SDK,compiler,image orother lane's tree is removed.
-[Retirement](scheduler-arrivals-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/retirement.csv).

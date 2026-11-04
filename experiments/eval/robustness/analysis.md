@@ -48,7 +48,7 @@ The healthy version and two corrected controls all load: the array control
 uses index 3, and the pointer control adds a NULL check. This distinguishes
 the deliberate mistakes from a general inability to load changed versions.
 [Positive controls](controls.csv). The existing linked-function evidence is
-also retained in the [mprotect path experiment](../mprotect-path-cost-20261019/analysis.md).
+also retained in the [mprotect path experiment](../../../archive/experiments/eval/mprotect-path-cost-20261019/analysis.md).
 
 Both guests run **L1 Linux 7.1.8 #6**, image `012ea508f1f5`, with four vCPUs
 and 2 GiB RAM. LLVM is **18.1.3**, faulty replacements use **BPFv4**, and the

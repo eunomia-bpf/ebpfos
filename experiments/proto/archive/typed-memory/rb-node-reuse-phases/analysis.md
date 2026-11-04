@@ -77,8 +77,8 @@ tree establishes its current backlinks, not continued traversal semantics
 for the detached node. U owns inference, checked annotations and the store
 rule. This native result adds no universal writer fact, BPF admission, compiler
 transformation, machine-state result, timing claim or WK gain. It extends the
-[earlier linked-field study](../list-tree-writer-phases/README.md) with reuse
-states and keeps the [RCU unlinked-list warning](../rcu-unlinked-node-phases/README.md)
+[earlier linked-field study](../../../../../archive/experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md) with reuse
+states and keeps the [RCU unlinked-list warning](../../../../../archive/experiments/proto/archive/typed-memory/rcu-unlinked-node-phases/README.md)
 separate from this exclusively owned tree setup.
 
 ## Execution and retained raw

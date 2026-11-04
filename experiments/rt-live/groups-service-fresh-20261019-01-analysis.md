@@ -8,8 +8,8 @@ source compiler, contracts, controller and matching ed435a749 native image as
 [the preceding service checkpoint](groups-service-20261019-01-analysis.md).
 The checkout kernel pin remains bb9c7a44d. No verifier, budget, permission,
 component algorithm, native registration or ordinary-call routing is changed.
-[Executable inputs](groups-service-fresh-20261019-01-data/identities.csv),
-[run results and invocation walls](groups-service-fresh-20261019-01-data/attempts.csv).
+[Executable inputs](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/identities.csv),
+[run results and invocation walls](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/attempts.csv).
 
 Code review found a weakness in the preceding service client: its user output
 buffer retained the preceding good group list. Checking every value could
@@ -33,10 +33,10 @@ warmup-child calls. Versions1/2/3 have distinct counters, and both algorithms
 observe one shared nonzero Linux group_info object. Every measured window in
 both arms of both pairs has positive overlap. The scalar-copy control is a
 third resident copy of the same function, not another algorithm or linked name.
-[Summary](groups-service-fresh-20261019-01-data/summary.csv),
-[calls](groups-service-fresh-20261019-01-data/counts.csv),
-[shared object](groups-service-fresh-20261019-01-data/objects.csv),
-[overlap](groups-service-fresh-20261019-01-data/overlap.csv).
+[Summary](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/summary.csv),
+[calls](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/counts.csv),
+[shared object](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/objects.csv),
+[overlap](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/overlap.csv).
 
 The bounded compatibility obligations remain: identical group/credential
 layouts; good versions have no kernel field-write authority; immutable shared
@@ -46,8 +46,8 @@ the peer selection stays active. Count, negative/short/larger arrays, invalid
 address and255/256-GID fault prefixes match native. The offered incompatible
 ngroups writer still fails actual verification; the require-all selection
 refuses without changing bindings/history. All final rollback histories drain.
-[Checks](groups-service-fresh-20261019-01-data/checks.csv),
-[selection/refusal/rollback commands](groups-service-fresh-20261019-01-data/commands.csv).
+[Checks](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/checks.csv),
+[selection/refusal/rollback commands](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/commands.csv).
 Code rollback does not undo already completed user copies. Mutable competing
 kernel writers, layout migration and worker/IRQ routing remain unaccepted.
 
@@ -65,8 +65,8 @@ Uniform paired selection has median matched-native request ratios
 inventory client is1.00095 and scalar authorization peer1.41419. Reversing the
 assignment yields1.40412/0.99719. Uniform scalar is1.39548/1.41256. The complete
 median/p95/p99/max table retains all windows and tails.
-[Distributions](groups-service-fresh-20261019-01-data/distributions.csv),
-[matched request ratios](groups-service-fresh-20261019-01-data/contrasts.csv).
+[Distributions](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/distributions.csv),
+[matched request ratios](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/contrasts.csv).
 
 Mixed joint completion ratios are **1.32521 and1.40011**; reversed assignment
 1.33032 and1.35082. Uniform paired joint ratios disagree in direction,
@@ -76,7 +76,7 @@ win. The preceding checkpoint's roughly6.7% request improvement is **not
 confirmed** by this stricter repeat. Both clients perform full queries; these
 algorithms do not provide conflicting best policies. The scalar regression
 remains visible and must not be described as plain-call or zero overhead.
-[Every joint interval](groups-service-fresh-20261019-01-data/batch-contrasts.csv).
+[Every joint interval](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/batch-contrasts.csv).
 
 The simultaneous two-implementation read-only demonstration, observed shared
 object, compatibility refusal and rollback pass this bounded run. **Measured
@@ -105,13 +105,13 @@ After fc1ef1fc5 is confirmed pushed,retire2230 inactive pushed raw/build files
 results/rt-provider-wave-20261019-01/retired-pipeline-run.tar.gz with every member
 read back;failed initial guest initramfs is removed,keeping original diagnostic
 serials. Current fresh raw,source/component/controller inputs and native images
-remain. [Retirement summary](groups-service-fresh-20261019-01-data/build-retirement.csv);
+remain. [Retirement summary](../../archive/experiments/rt-live/groups-service-fresh-20261019-01-data/build-retirement.csv);
 full inventory is raw fresh-retirement.json.gz. Logical bytes are not net disk
 savings;the retained archive has9168020 bytes.
 
 After its pushed extract is retained,the duplicate fresh-extract/jobs-*.csv
 files are retired. Original compressed per-arm request samples remain andthe
-common reader regenerates full extracts. [Retirement record](groups-inline-20261019-01-data/sample-retirement.csv).
+common reader regenerates full extracts. [Retirement record](../../archive/experiments/rt-live/groups-inline-20261019-01-data/sample-retirement.csv).
 The [conversion-inline follow-up](groups-inline-20261019-01-analysis.md) now
 shows a repeated per-service benefit with unchanged buffer-poison validation;
 it does not establish conflicting best policies or mixed beats uniform.

@@ -119,7 +119,7 @@ records**, unique index entries/summaries, every source-boundary lesson,
 local links/anchors and parent commits/exact historical paths. Later H1/H2
 entries participate in index/link checks without a claim of their complete
 section review here. A guessed runner link failed the focused check and was
-corrected to its actual `experiments/v-verifier` path; full checks then pass.
+corrected to its actual `archive/experiments/v-verifier` path; full checks then pass.
 Read-only scan metadata and check output are compressed under
 `results/lessons-registration-review-20261010/`.
 

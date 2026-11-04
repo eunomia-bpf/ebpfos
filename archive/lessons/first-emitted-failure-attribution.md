@@ -21,7 +21,7 @@ verdicts and PCs. This is reporting/ownership repair,with0 compiler/KVM calls,
 
 ## What happened
 
-The [October22 hidden-link refusal report/CSV](../../experiments/p-asm-files/hidden-link-refusals-20261022/analysis.md) finds 141 duplicate-data failures hidden by buffered progress emitted after stderr. Unbuffering linker progress restores order; recognizing every component-unit error also repairs retained logs. A real independent-strong-state rejection and all 141 retained diagnostics pass. The generic data-linkage repair then gains two complete closures; diagnostic relabeling alone establishes no admission.
+The [October22 hidden-link refusal report/CSV](../experiments/p-asm-files/hidden-link-refusals-20261022/analysis.md) finds 141 duplicate-data failures hidden by buffered progress emitted after stderr. Unbuffering linker progress restores order; recognizing every component-unit error also repairs retained logs. A real independent-strong-state rejection and all 141 retained diagnostics pass. The generic data-linkage repair then gains two complete closures; diagnostic relabeling alone establishes no admission.
 
 On 2026-10-10 [895fe045](https://github.com/eunomia-bpf/ebpfos/commit/895fe045)
 found WK's report searched all assembly diagnostics for exception recovery
@@ -119,7 +119,7 @@ The following BusyBox publisher also exposed a reporting-only launch issue: `pyt
 
 ## A load failure is not an observed own-body requirement, 2026-10-26
 
-The [U scope-stop reporting repair/CSVs](../../experiments/u-imports/scope-stops-20261026/analysis.md)
+The [U scope-stop reporting repair/CSVs](../experiments/u-imports/scope-stops-20261026/analysis.md)
 finds two historical field-authority load-entry failures duplicated as own-body
 option observations, although `own_body_verdict` is `not_checked`. The class
 table already kept them under body-not-checked; only the observed-option

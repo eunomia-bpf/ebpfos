@@ -19,14 +19,14 @@ No guest reports an Oops or kernel panic.
 
 Raw evidence is `results/rt-scheduler-switch-20261015-06/`, with separate
 native, compiled and failure arms under `paired/`. The complete scope is in
-[counts](entry-callback-data/counts.csv),
-[all 135 verdicts](entry-callback-data/bindings.csv),
-[changes from the 87-entry run](entry-callback-data/delta.csv),
-[admissions](entry-callback-data/admission.csv),
-[journal](entry-callback-data/journal.csv),
-[entry bytes](entry-callback-data/entry-code.csv),
-[workloads](entry-callback-data/workloads.csv), and
-[identities](entry-callback-data/identity.csv).
+[counts](../../archive/experiments/rt-live/entry-callback-data/counts.csv),
+[all 135 verdicts](../../archive/experiments/rt-live/entry-callback-data/bindings.csv),
+[changes from the 87-entry run](../../archive/experiments/rt-live/entry-callback-data/delta.csv),
+[admissions](../../archive/experiments/rt-live/entry-callback-data/admission.csv),
+[journal](../../archive/experiments/rt-live/entry-callback-data/journal.csv),
+[entry bytes](../../archive/experiments/rt-live/entry-callback-data/entry-code.csv),
+[workloads](../../archive/experiments/rt-live/entry-callback-data/workloads.csv), and
+[identities](../../archive/experiments/rt-live/entry-callback-data/identity.csv).
 
 ## Same framework, larger checked set
 
@@ -89,7 +89,7 @@ cycle counts or an isolated price for the activation jump.
 | `set_next_task_stop` | unavailable | 460 / 590 | 125 / 570 |
 | `task_tick_stop` | unavailable | 165 / 240 | 300 / 320 |
 
-[Per-call CSV](entry-callback-data/per-call.csv) retains counts and empty cells
+[Per-call CSV](../../archive/experiments/rt-live/entry-callback-data/per-call.csv) retains counts and empty cells
 for every unobserved original. The last three rows have only 8/4, 8/4 and 2/2
 compiled samples, respectively, and no native samples; they supply no native
 cost comparison. Unpaired inputs, code placement and observation effects
@@ -100,7 +100,7 @@ native and 80,062 compiled spans. They omit 291,997 and 221,668 later spans,
 respectively, so these quantiles are **bounded observation windows**, not the
 complete workload distribution. Native has 303 unmatched events and one
 task-switch exclusion; compiled has none. Neither arm records migration or
-entry-map insertion loss. [All sampling counters](entry-callback-data/sampling.csv)
+entry-map insertion loss. [All sampling counters](../../archive/experiments/rt-live/entry-callback-data/sampling.csv)
 include native omissions, which the earlier per-call extract did not expose.
 Pure-result records omit no events at their separate capacity.
 
@@ -117,8 +117,8 @@ All **208 unique shared input cases** match across the two checked functions:
 There are 235 versioned comparisons and zero failures among these checked
 cases. **108 active functions lack a function-level differential**. The void
 hook checks no memory effect; workload success does not substitute for a
-stateful scheduling oracle. [Coverage](entry-callback-data/differential.csv)
-and [every shared case](entry-callback-data/differential-cases.csv) preserve
+stateful scheduling oracle. [Coverage](../../archive/experiments/rt-live/entry-callback-data/differential.csv)
+and [every shared case](../../archive/experiments/rt-live/entry-callback-data/differential-cases.csv) preserve
 unmatched inputs and the narrow result scope.
 
 `entry_extract.py` now derives cohort counts from the selection, ABI report
@@ -127,7 +127,7 @@ and successful group journal rather than assuming 87 accepted entries. Its
 the original run reproduces all ten previous CSVs byte for byte. A host
 control flips one captured PELT result bit: extraction emits a failed-function
 count and case CSV before exiting 3. This deliberately edited record is a
-reporting control, not a KVM differential failure. [Controls](entry-callback-data/controls.csv).
+reporting control, not a KVM differential failure. [Controls](../../archive/experiments/rt-live/entry-callback-data/controls.csv).
 New execution counters also
 distinguish observed entries from calls with usable timing samples.
 
@@ -135,7 +135,7 @@ distinguish observed entries from calls with usable timing samples.
 python3 experiments/rt-live/entry_extract.py \
   --raw results/rt-scheduler-switch-20261015-06 \
   --pair results/rt-scheduler-switch-20261015-06/paired \
-  --out experiments/rt-live/entry-callback-data
+  --out archive/experiments/rt-live/entry-callback-data
 ```
 
 Exact commands, restored binaries, the reporting control and the owned guest

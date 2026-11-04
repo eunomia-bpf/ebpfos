@@ -18,7 +18,7 @@ layouts stay unchanged. Their different complete BTF graphs stay in separate
 compilation/object contexts; grouping grants neither additional authority nor
 new pointer facts.
 
-[Objects and journals](multi-data/components.csv): `component1.o/2.o` contain
+[Objects and journals](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/components.csv): `component1.o/2.o` contain
 the eight entries, `component3.o/4.o` the three filesystem entries, one object
 per component/version. The manager instantiates the existing product
 `ebpfos_tracing_set` twice. A checked cold request selects its journal; each
@@ -30,7 +30,7 @@ second native binding or rollback policy. Ordinary source calls read no
 journal or component selector.
 
 Both original source modules and all four per-function field tables are
-[byte-identical](multi-data/source-regression.csv) to the preceding separate
+[byte-identical](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/source-regression.csv) to the preceding separate
 runs. `build_secondary.py` invokes the retained C++ source-ABI, field-authority,
 context, LLVM lowering and BPF emission tools. The filesystem adapter adds
 BusyBox attribution to the existing diagnostic counters. No original Linux
@@ -54,12 +54,12 @@ after a valid first update. Compiled recovery restores that prefix and the
 set's published binding graph. It preserves binding history and completed
 source work; no journal or data snapshot is restored. The sixteen successful
 updates and sixteen partial-update reversals all pass. The filesystem
-component's eight [histories](multi-data/secondary-trials.csv) also confirm that
+component's eight [histories](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/secondary-trials.csv) also confirm that
 its update/recovery sequence leaves every byte of the primary registration
 journal unchanged. This is independent compatible publication, not an atomic
 transaction across the two components.
 
-Final filesystem observations in [counts](multi-data/secondary-counts.csv):
+Final filesystem observations in [counts](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/secondary-counts.csv):
 
 | Original / version | Completed calls | BusyBox calls |
 | --- | ---: | ---: |
@@ -94,7 +94,7 @@ filesystem verifier-limit checks and 44 independent-component checks. Saved
 119 filesystem lifecycle and 130 rseq checks are separately re-extracted;
 they are not fresh execution in this step.
 
-[Timings](multi-data/timings.csv) include diagnostics, held calls and L1 grace
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/timings.csv) include diagnostics, held calls and L1 grace
 periods, with eight samples per switch/refusal and one removal sample:
 
 | Operation | Median |
@@ -115,7 +115,7 @@ BPF lengths, function counts and JIT lengths are retained in the program tables.
 
 `results/rt-multi-vma-regression-20261014-01/` freshly runs the standalone
 eight-entry group with the final common manager/adapter/controller sources.
-All [88 checks](multi-data/fresh-vma-checks.csv) pass, and its source and field
+All [88 checks](../../../archive/experiments/rt-component-runtime/native-entry/multi-data/fresh-vma-checks.csv) pass, and its source and field
 tables remain unchanged. This also exercises the old request ABI, where the
 second-journal selector is absent.
 

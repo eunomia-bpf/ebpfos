@@ -8,15 +8,15 @@ scheduler functions. The rebuilt image requires their per-CPU bindings to be
 emitted again before the next whole-component load.
 
 Raw evidence is `results/rt-scheduler-transport-20261015-03/`.
-[Counts](transport-data/counts.csv), [KVM controls](transport-data/transport.csv),
-[native workloads](transport-data/native.csv),
-[storage controls](transport-data/layout-controls.csv),
-[layout refusal](transport-data/storage-layout.csv) and
-[every selected function](transport-data/functions.csv) are committed.
+[Counts](../../archive/experiments/rt-live/transport-data/counts.csv), [KVM controls](../../archive/experiments/rt-live/transport-data/transport.csv),
+[native workloads](../../archive/experiments/rt-live/transport-data/native.csv),
+[storage controls](../../archive/experiments/rt-live/transport-data/layout-controls.csv),
+[layout refusal](../../archive/experiments/rt-live/transport-data/storage-layout.csv) and
+[every selected function](../../archive/experiments/rt-live/transport-data/functions.csv) are committed.
 Regenerate with `transport_extract.py --raw
 results/rt-scheduler-transport-20261015-03 --selection
 results/rt-scheduler-publication-20261015-02/preparation/selection.json.gz
---out experiments/rt-live/transport-data`.
+--out archive/experiments/rt-live/transport-data`.
 
 ## Loader change and actual KVM results
 

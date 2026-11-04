@@ -8,8 +8,8 @@ VFS and rollback journal. In the final separate-native/compiled KVM pair,
 aborted transactions across the two boots. The compiled guest records94 actual
 mmap entry calls:39 in each CLI child and16 in the owners. Both selected child
 versions are witnessed; both producer journals restore after complete drain.
-[Summary](mutable-cli-20261019-01-data/summary.csv),
-[actual attribution](mutable-cli-20261019-01-data/entry-attribution.csv).
+[Summary](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/summary.csv),
+[actual attribution](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/entry-attribution.csv).
 
 This extends the existing policy demonstration to live mutable file state.
 It remains a bounded compatibility check of demand/eager mapping policies;
@@ -30,8 +30,8 @@ clock_nanosleep syscall while retrying. F_GETLK identifies the held lock's
 owner as the expected CLI PID. Both owners then begin the other offered view,
 map the existing inode and roll back their trials **before releasing the held
 writer**. The independently selected child versions remain unchanged.
-[Locks](mutable-cli-20261019-01-data/locks.csv),
-[pending syscalls](mutable-cli-20261019-01-data/waits.csv).
+[Locks](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/locks.csv),
+[pending syscalls](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/waits.csv).
 
 The holding writer commits and the pending writer completes. Both children
 then perform a second update that SQL explicitly rolls back. After every
@@ -43,11 +43,11 @@ then exit successfully; all mappings/fds drain and the reserved lock is free.
 Each group has43 checks per boot. All declared native/compiled table columns
 and stdout match. These are bounded aggregate state comparisons, not individual
 mmap return/state differentials or storage-device durability measurements.
-[Checks](mutable-cli-20261019-01-data/checks.csv),
-[same-inode identities](mutable-cli-20261019-01-data/objects.csv),
-[shared receipts](mutable-cli-20261019-01-data/live/named-commands.csv).
+[Checks](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/checks.csv),
+[same-inode identities](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/objects.csv),
+[shared receipts](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/live/named-commands.csv).
 
-The [compatibility obligations](mutable-cli-20261019-01-data/compatibility.csv)
+The [compatibility obligations](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/compatibility.csv)
 separate what is checked from what remains open. Layouts and native lock
 algorithms remain unchanged. The live objects are real file descriptors,VMAs,
 one inode and its page cache, rather than copied stand-ins. Synchronous native
@@ -72,7 +72,7 @@ The first pair failed at the prerequisite: the older retained image disables
 FILE_LOCKING, so normal SQLite VFS reads fail with database-is-locked errors.
 Both versions had linked, but that failed application gets no compatibility
 credit. A fresh native base changes exactly CONFIG_FILE_LOCKING from n to y
-([configuration extract](mutable-cli-20261019-01-data/configuration.csv)).
+([configuration extract](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/configuration.csv)).
 That is a boot-time configuration change,not a live data-layout transition.
 The common image builder refreshes its substrate at kernel28f4a530b0 and exports
 the existing checked six-argument mmap helper. An initial native-only control
@@ -88,11 +88,11 @@ original/configured C and the previously authored eager policy against the
 new image; both independently admit in KVM and emit. They are reverified again
 by the live named service before selection. One source admission is the
 canonical original,one is the policy variant, not two new WK original names.
-[Source admissions](mutable-cli-20261019-01-data/source-admissions.csv).
+[Source admissions](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/source-admissions.csv).
 
 Ten KVM boots occur:two failed prerequisite,two failed wait observations,two
 successful native-only controls,two fresh source checks,and the final two-boot
-pair. All attempts remain in [the table](mutable-cli-20261019-01-data/attempts.csv)
+pair. All attempts remain in [the table](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/attempts.csv)
 and raw receipts. The final pair uses the same L1-enabled Linux7.1.8#1 image,
 Clang/LLD18.1.3,four CPUs,4GiB and TSC. Native is a separate boot without target
 programs,not a new upstream-stock build. The substrate pin names the refreshed
@@ -100,22 +100,22 @@ L1/header objects; the native base comes from the retained configured source.
 Inherited verifier settings,including the previously disclosed2,048-subprogram
 cap versus upstream256,remain unchanged. The packaged CLI bytes match the prior
 case; executed image/controller/manager/component identities are captured before
-the final launch. [Inputs](mutable-cli-20261019-01-data/inputs.csv).
+the final launch. [Inputs](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/inputs.csv).
 
-Use the documented [command-data generator](sqlite-named/README.md) and common
+Use the documented [command-data generator](../../archive/experiments/rt-live/sqlite-named/README.md) and common
 runner. Extract all evidence with:
 
 ```sh
 python3 experiments/rt-live/sqlite-named/mutable_analyze.py \
   --raw results/rt-mutable-cli-20261019-01 \
-  --out experiments/rt-live/mutable-cli-20261019-01-data
+  --out archive/experiments/rt-live/mutable-cli-20261019-01-data
 ```
 
 Completed owned builds/raw outputs retire only after this analysis and CSVs
 reach origin/main. Exact runtime inputs,configuration/command records and
 compressed outputs remain for replay; borrowed SDK/source trees stay intact.
 
-After c640bef31 and dc6d1a5a5 reached origin/main, retired17,945 regular files/1,548,418,923 logical bytes and62 own symlinks. All22 evidence CSVs reproduce byte for byte from the CRC/SHA-checked output archive after expanded-original removal,with0 new compiler/KVM calls. inputs.zip retains the executed kernels,component/controller/CLI bytes,source snapshots and configuration/command inputs;5,279 rebuildable native build files are discarded instead of archived. The native base can be rebuilt from the retained configured source and captured commands/configuration. Both RT roots remain below3GB;borrowed SDK/source trees and prior result archives are unchanged. [Retirement/readback](mutable-cli-20261019-01-data/retirement.csv).
+After c640bef31 and dc6d1a5a5 reached origin/main, retired17,945 regular files/1,548,418,923 logical bytes and62 own symlinks. All22 evidence CSVs reproduce byte for byte from the CRC/SHA-checked output archive after expanded-original removal,with0 new compiler/KVM calls. inputs.zip retains the executed kernels,component/controller/CLI bytes,source snapshots and configuration/command inputs;5,279 rebuildable native build files are discarded instead of archived. The native base can be rebuilt from the retained configured source and captured commands/configuration. Both RT roots remain below3GB;borrowed SDK/source trees and prior result archives are unchanged. [Retirement/readback](../../archive/experiments/rt-live/mutable-cli-20261019-01-data/retirement.csv).
 
 Restore outputs.zip at the repository root before offline extraction. Restore inputs.zip with unzip,which preserves executable/symlink modes,for a fresh runtime replay;use a new work/output directory with the captured final plan. Rebuilding an image requires rebuilding its native base,not relinking the discarded thin-archive members.
 

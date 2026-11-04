@@ -9,9 +9,9 @@ native/observed/probe-free primary arms and eight in a probe-free repeat.
 **Coverage remains31 exports/group,23 witnessed names,41 target graphs.**
 The latest frozen whole-image ledger is **3,282;this step adds0 names**.
 Scheduler292/827,VFS186/1,684 and BusyBox163/1,012 likewise gain0 here.
-[Handover receipts](file-handover-data/handover-receipts.csv),
-[headline](file-handover-data/headline.csv),
-[canonical cuts](file-handover-data/canonical-cuts.csv).
+[Handover receipts](../../archive/experiments/rt-live/file-handover-data/handover-receipts.csv),
+[headline](../../archive/experiments/rt-live/file-handover-data/headline.csv),
+[canonical cuts](../../archive/experiments/rt-live/file-handover-data/canonical-cuts.csv).
 
 The workload pins the candidate view before closing producer descriptors.
 At each trial a new helper inherits the old selection and blocks in the real
@@ -24,7 +24,7 @@ stack is unmapped. No per-function adapter, kernel, compiler, verifier/budget,
 KOperation, native helper or ordinary-call-path change is made. All78 previous
 target objects/field files/manager/observer/manifest inputs are byte-identical.
 [Workload](file_handover.h),
-[unchanged inputs](file-handover-data/unchanged-execution-inputs.csv).
+[unchanged inputs](../../archive/experiments/rt-live/file-handover-data/unchanged-execution-inputs.csv).
 
 Selection is **per calling task**, not an atomic thread-group broadcast.
 Clone inherits its own immutable view lease; switching the main thread does
@@ -35,8 +35,8 @@ IRQ or arbitrary internal-entry quiescence. Both process groups still use
 the original shared inode/page cache, with per-process mm and sibling-shared
 mm respectively. The compatibility table distinguishes checked observations
 from assumed original Linux locking/lifetime contracts.
-[Obligations](file-handover-data/compatibility.csv),
-[bound entries](file-handover-data/compiled-bindings.csv).
+[Obligations](../../archive/experiments/rt-live/file-handover-data/compatibility.csv),
+[bound entries](../../archive/experiments/rt-live/file-handover-data/compiled-bindings.csv).
 
 The existing eager version may add MAP_POPULATE only to a PROT_READ,
 MAP_SHARED mmap call; the demand version leaves flags alone. The probe reads
@@ -49,8 +49,8 @@ also has exactly four witnessed mmap calls to the opposite version and five
 old-version pause calls, including its initial main pause. Counters key TGIDs;
 thread attribution comes from the synchronized main/helper receipts and PTE
 observations, not from a per-thread observer counter.
-[Routing](file-handover-data/handover-routing.csv),
-[all handover checks](file-handover-data/handover-checks.csv).
+[Routing](../../archive/experiments/rt-live/file-handover-data/handover-routing.csv),
+[all handover checks](../../archive/experiments/rt-live/file-handover-data/handover-checks.csv).
 
 The native oracle boots the same retained L1-enabled Linux7.1.8#6 separately
 with no target programs loaded. It explicitly supplies MAP_POPULATE at the
@@ -66,11 +66,11 @@ are excluded. Six merge negatives and four supervisor dispatch controls per
 compiled primary remain separate. The probe-free repeat matches the complete
 ordered native child table as well. The128 final exit lifecycle receipts now
 retain raw wait statuses and signals;all expected statuses pass,signals0.
-[Arms](file-handover-data/arms.csv),
-[differential](file-handover-data/differential.csv),
-[excluded controls](file-handover-data/control-scope.csv),
-[repeat](file-handover-data/repeat-summary.csv),
-[lifecycle](file-handover-data/lifecycle-with-wait-status.csv).
+[Arms](../../archive/experiments/rt-live/file-handover-data/arms.csv),
+[differential](../../archive/experiments/rt-live/file-handover-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-handover-data/control-scope.csv),
+[repeat](../../archive/experiments/rt-live/file-handover-data/repeat-summary.csv),
+[lifecycle](../../archive/experiments/rt-live/file-handover-data/lifecycle-with-wait-status.csv).
 
 The observed primary records **3,516 compiled calls**. Both primary compiled
 boots retain41 graphs through pending restoration and then release41→31→0;
@@ -80,10 +80,10 @@ instructions. The unchanged canonical resident-view reader covers only the
 three primary arms:31 exports,3,516 calls,410 graph checks. Its fixed diagnostic
 field describes its supported immediate-observer arm, not this run's separate
 initial/repeat tables. No timing study runs;median/tail costs stay unmeasured.
-[Per-function calls](file-handover-data/per-call.csv),
-[lifetimes](file-handover-data/compiled-lifetime-counts.csv),
-[repeat graph checks](file-handover-data/repeat-leases.csv),
-[canonical readback](file-handover-data/canonical-reader.csv).
+[Per-function calls](../../archive/experiments/rt-live/file-handover-data/per-call.csv),
+[lifetimes](../../archive/experiments/rt-live/file-handover-data/compiled-lifetime-counts.csv),
+[repeat graph checks](../../archive/experiments/rt-live/file-handover-data/repeat-leases.csv),
+[canonical readback](../../archive/experiments/rt-live/file-handover-data/canonical-reader.csv).
 
 An initial three-boot cohort used default pthread stacks. All24 handover cases
 passed and native/observed boots had0 errors, but the probe-free boot had eight
@@ -97,9 +97,9 @@ causal fix or a general pthread-stack-cache correctness claim**. The entire
 initial cohort,exact source/binary/build receipt and crash disassembly remain
 retained with0 primary comparison credit. The unresolved failure remains a
 limitation of this result.
-[Initial cohort](file-handover-data/initial-diagnostic.csv),
-[raw failed checks](file-handover-data/initial-failures.csv),
-[crash identity](file-handover-data/initial-crash.csv).
+[Initial cohort](../../archive/experiments/rt-live/file-handover-data/initial-diagnostic.csv),
+[raw failed checks](../../archive/experiments/rt-live/file-handover-data/initial-failures.csv),
+[crash identity](../../archive/experiments/rt-live/file-handover-data/initial-crash.csv).
 
 These are policy specializations on original shared Linux memory/file
 algorithms, not two independently replaced stateful algorithms. Code rollback
@@ -113,9 +113,9 @@ final inputs/SDK/source/tools,all seven actual guest outputs and the initial
 cohort's differing source/binary. The execution image and the three inherited
 component triples remain at their cited prior retained paths. Expanded owned
 build/guest/code duplicates retire only after this evidence is pushed.
-[Archives](file-handover-data/archives.csv),
-[image](file-handover-data/replay-image.csv),
-[inherited triples](file-handover-data/artifacts.csv).
+[Archives](../../archive/experiments/rt-live/file-handover-data/archives.csv),
+[image](../../archive/experiments/rt-live/file-handover-data/replay-image.csv),
+[inherited triples](../../archive/experiments/rt-live/file-handover-data/artifacts.csv).
 
 After execution commit `356ed97e9` pushed, cleanup removed **2,900 owned
 expanded files /49,184,768 allocated bytes summed by path** from this scoped
@@ -127,8 +127,8 @@ with its eight failed child checks intact. The canonical primary reader still
 accepts31 exports,3,516 calls and410 graph checks. One RT input/toolkit root
 remains289 files,190,100,816 logical bytes/191,172,608 allocated path bytes,
 under3GB.
-[Removed](file-handover-data/cleanup.csv),
-[retained](file-handover-data/retained.csv),
-[final readback](file-handover-data/post-retirement-readback.csv),
-[initial failure readback](file-handover-data/initial-post-retirement-readback.csv),
-[remaining tree](file-handover-data/remaining-builds.csv).
+[Removed](../../archive/experiments/rt-live/file-handover-data/cleanup.csv),
+[retained](../../archive/experiments/rt-live/file-handover-data/retained.csv),
+[final readback](../../archive/experiments/rt-live/file-handover-data/post-retirement-readback.csv),
+[initial failure readback](../../archive/experiments/rt-live/file-handover-data/initial-post-retirement-readback.csv),
+[remaining tree](../../archive/experiments/rt-live/file-handover-data/remaining-builds.csv).

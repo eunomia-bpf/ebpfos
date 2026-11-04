@@ -64,7 +64,7 @@ The existing source command compiles function units in separate processes, cache
 A subsequent compiler follow-up removes the extractor's eager fallback for
 function-alias modules through the existing per-unit value mapper. Focused
 unit/host memory and split-product KVM controls pass; the
-[follow-up report](../p-compiler/lazy-function-aliases/analysis.md) retains its
+[follow-up report](../../archive/experiments/p-compiler/lazy-function-aliases/analysis.md) retains its
 limits and the pinned producer path. It does not establish the cause or
 recovery of the filesystem/isolation SIGKILLs. The active measurement producer
 and inputs were left intact; future producer snapshots can include this change.
@@ -74,7 +74,7 @@ that extractor and the generic header-snapshot repair (`0079bbe44a`); its
 [snapshot report](../aot/a3d/rung1/compiler-snapshot/analysis.md) supplies focused
 unit and real KVM evidence. The current source driver also retains the first
 extractor exit while attempting later independent modules (`2979174d95`). Its
-[PoC](../p-compiler/module-extraction-isolation/analysis.md) preserves incomplete
+[PoC](../../archive/experiments/p-compiler/module-extraction-isolation/analysis.md) preserves incomplete
 status and cache semantics and executes the later module's compiled programs
 in KVM. The [current handoff](../p-compiler/measure-handoff.md) distinguishes the
 source compiler profile from the packager profile. Neither repair attributes

@@ -17,7 +17,7 @@ change native-call permission, replace the call with a stub, or accept its
 body without the ordinary compiler, complete verifier and source/ABI join.
 Admitted records, foreign callers and compiler-only diagnostic strings remain
 outside the discovery. Discovery stays one finite saved wave, with no recursive
-pipeline growth or whole-image eBPF batch. [Requests and next stops](manifest-providers-20261019-01-data/providers.csv).
+pipeline growth or whole-image eBPF batch. [Requests and next stops](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/providers.csv).
 
 ## Scoped execution
 
@@ -39,8 +39,8 @@ named switch. **76 selected, 47 compiled, 13 complete admissions, 8 prepared,
 6 linked**. All13 prior complete admissions retain. alloc_fd exposes a real
 “R1 must be referenced or trusted” obligation; folio_wait_bit_common next lacks
 __trace_set_current_state. Those bodies are not promoted to linked successes.
-[All paired outcomes](manifest-providers-20261019-01-data/comparison.csv),
-[complete refusal classes](manifest-providers-20261019-01-data/refusal-classes.csv).
+[All paired outcomes](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/comparison.csv),
+[complete refusal classes](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/refusal-classes.csv).
 
 Separate native and compiled KVM guests run ordinary BusyBox FIFO traffic
 while the same six eligible entries settle **6→0→6→0**. Thirty entry-word
@@ -49,9 +49,9 @@ windows pass. Background checks pass: 297 native/2490 compiled.
 The removable observer records **1786 compiled pipe_unlock calls**; the other
 five entries have zero observed calls. There is no per-function differential
 or per-call median/tail claim, and no new timing study.
-[Readback](manifest-providers-20261019-01-data/live/readback.csv),
-[actual function observations](manifest-providers-20261019-01-data/live/functions.csv),
-[background checks](manifest-providers-20261019-01-data/background.csv).
+[Readback](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/live/readback.csv),
+[actual function observations](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/live/functions.csv),
+[background checks](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/background.csv).
 
 **New linked names0**, frozen3552-name baseline unchanged; this is not a
 current whole-image recount or simultaneous activation claim. New-link rate
@@ -59,8 +59,8 @@ is0/hour across141.429s of source-through-runtime work. Complete pipe
 and allocation replacement and mutable PoC6 remain unaccepted. The preceding
 getgroups service's measured per-client benefit and adverse joint tails are
 unchanged; this framework step supplies no new application-benefit credit.
-[Guest revalidation rate](manifest-providers-20261019-01-data/throughput.csv),
-[full interval](manifest-providers-20261019-01-data/interval.csv).
+[Guest revalidation rate](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/throughput.csv),
+[full interval](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/interval.csv).
 
 ## Controls and remaining work
 
@@ -70,7 +70,7 @@ well as source paths. A targeted relative-path control and the full36-control
 suite pass after that repair. All73 actual absolute source/build rows are
 identical before/after normalization, so that path repair changes no input
 or command in the completed KVM replay. These host controls are diagnostics,
-not extra guest evidence. [Controls](manifest-providers-20261019-01-data/controls.csv).
+not extra guest evidence. [Controls](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/controls.csv).
 
 The source-prototype refusal for round_pipe_size_ul remains. Reading the
 actual extracted caller shows a function-address declaration without source
@@ -95,5 +95,5 @@ source selection/provider requests andsummary, plus the current76-row build/raw.
 The actual callback caller/provider IR andoriginal callback definition remain
 compressed in this run's metadata-diagnostic/ for the next compiler repair.
 Earlier full raw-output extraction is now historical;its committed analysis/CSVs
-remain. [Retirement](manifest-providers-20261019-01-data/retirement.csv);full inventory
+remain. [Retirement](../../archive/experiments/rt-live/manifest-providers-20261019-01-data/retirement.csv);full inventory
 is raw retirement.json.gz. Two RT roots remain below3GiB.

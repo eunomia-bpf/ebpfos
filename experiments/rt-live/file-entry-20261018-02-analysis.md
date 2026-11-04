@@ -27,9 +27,9 @@ The baseline links38 of112;the repaired arm links41 together. The only new
 names are read_null,write_full andwrite_null,raising the checked whole-image
 union **3,381→3,384**. Both arms unlink,roll back to their selected cohort,and
 roll back to native. All190 baseline and205 repaired entry-byte checks match.
-[Before](file-entry-20261018-02-data/before/headline.csv),
-[after](file-entry-20261018-02-data/after/headline.csv),
-[paired source/object/admission results](file-entry-20261018-02-data/paired.csv).
+[Before](../../archive/experiments/rt-live/file-entry-20261018-02-data/before/headline.csv),
+[after](../../archive/experiments/rt-live/file-entry-20261018-02-data/after/headline.csv),
+[paired source/object/admission results](../../archive/experiments/rt-live/file-entry-20261018-02-data/paired.csv).
 The union is across scoped runs,not3,384 simultaneous activations.
 
 Each workload window performs536 file/pipe/memfd/copy checks and48 additional
@@ -38,9 +38,9 @@ BusyBox /dev/null and/dev/full checks. Both final pairs pass3,504 checks each,
 on the three changed entries record32 ordinary BusyBox calls each,96 total.
 The other38 linked entries get no new individual witness. All per-call timing
 and individual function differential cells remain unmeasured;no new timing
-study runs. [Observed calls/cost cells](file-entry-20261018-02-data/observed.csv),
-[41 bindings](file-entry-20261018-02-data/after/live/functions.csv),
-[current common union](file-entry-20261018-02-data/current-union.csv).
+study runs. [Observed calls/cost cells](../../archive/experiments/rt-live/file-entry-20261018-02-data/observed.csv),
+[41 bindings](../../archive/experiments/rt-live/file-entry-20261018-02-data/after/live/functions.csv),
+[current common union](../../archive/experiments/rt-live/file-entry-20261018-02-data/current-union.csv).
 
 The shared report previously parsed the successful candidate verifier log as
 if it explained a subsequent L1 refusal,producing cold_link:no_diagnostic and
@@ -49,15 +49,15 @@ only for actual program-load admission failures. A later cold ABI refusal
 retains its acknowledged entry_check reason and errno-EPROTOTYPE. The fresh
 baseline reproduces all3 such refusals;the repaired arm removes all3. Both
 arms retain the same71 actual program-load refusals,fully classified.
-[Baseline refusals](file-entry-20261018-02-data/before/refusal-classes.csv),
-[repaired refusals](file-entry-20261018-02-data/after/refusal-classes.csv).
+[Baseline refusals](../../archive/experiments/rt-live/file-entry-20261018-02-data/before/refusal-classes.csv),
+[repaired refusals](../../archive/experiments/rt-live/file-entry-20261018-02-data/after/refusal-classes.csv).
 No successful load is relabeled a verifier stop.
 
 The argument suite passes27 positive/41 excluded shapes,including the new
 unused-address acceptance,observed-address refusal and unused-context refusal.
 The before-plugin suite also passes with the new address case excluded:
 26 positive/42 excluded. All11 shared source/cohort/report reader controls
-pass. [Controls](file-entry-20261018-02-data/controls.csv). Caller effects,
+pass. [Controls](../../archive/experiments/rt-live/file-entry-20261018-02-data/controls.csv). Caller effects,
 logical prototype preservation,escaped-callable refusals,body rechecks and
 repeat lowering remain in the full suite.
 
@@ -70,7 +70,7 @@ writing to/dev/full on this build. An exact host control reproduces it,while
 BusyBox dd returns1 and reports the write failure. Change this fixture to dd,
 retain the failed native outputs,and rerun both complete native/compiled pairs.
 No failed attempt gets link or differential credit.
-[All8 actual KVM boots and the host failure](file-entry-20261018-02-data/attempts.csv).
+[All8 actual KVM boots and the host failure](../../archive/experiments/rt-live/file-entry-20261018-02-data/attempts.csv).
 
 All guests use the retained L1-capable Linux7.1.8#6 image,
 bzImage SHA256`3d95e1249585bbca18e57c969cce8fa9687302404af4ab69c64b2ad4f2d15f2b`,
@@ -81,7 +81,7 @@ The functions keep their original algorithms and state layout;this establishes
 no layout migration,joint state/effect rollback,arbitrary in-flight retirement,
 or different shared-state per-process algorithms. PoCs5/6 stay unaccepted.
 
-The [largest-first published-raw retirement](raw-retirement-20261018/analysis.md)
+The [largest-first published-raw retirement](../../archive/experiments/rt-live/raw-retirement-20261018/analysis.md)
 was pushed as `1a1911ba7`;its historical raw archives are no longer available.
 This active step retained its exact112 inputs before retirement. Under the
 operator's keep-only-active-inputs instruction,its own build and expanded raw
@@ -96,5 +96,5 @@ No large replay archive is retained,and the raw path cited above is now
 unavailable. The committed paired/admission/refusal/workload/entry/counter
 extracts remain the execution records. Common coverage readback still has
 exactly3,384 linked names and243 witnesses after deletion. RT build trees:0.
-[Retirement](file-entry-20261018-02-data/retirement.csv),
-[post-deletion readback](file-entry-20261018-02-data/post-retirement.csv).
+[Retirement](../../archive/experiments/rt-live/file-entry-20261018-02-data/retirement.csv),
+[post-deletion readback](../../archive/experiments/rt-live/file-entry-20261018-02-data/post-retirement.csv).

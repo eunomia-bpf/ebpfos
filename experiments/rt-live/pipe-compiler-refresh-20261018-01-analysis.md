@@ -10,16 +10,16 @@ that snapshot; runtime entry-preparation binaries, configured Linux source,
 comparison used3ec4cbcff plus0acf73a4a and87c8ccea6; this is a multi-rule refresh,
 not an isolated causal test of one compiler patch. Kernel remains ed435a749;
 no kernel change, new KOperation or verifier/budget change.
-[Identities](pipe-compiler-refresh-20261018-01-data/identities.csv),
-[actual compiler binaries](pipe-compiler-refresh-20261018-01-data/compiler-tools.csv).
+[Identities](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/identities.csv),
+[actual compiler binaries](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/compiler-tools.csv).
 
 Two scoped KVM admission guests preserve every previous result: pipe25 compiled,
 8 complete-object admissions and6 prepared entries; allocation-related18 compiled,
 4 complete-object admissions and1 prepared entry. No compile/admission loss and
 no gain. The12 storage-identity and8 indirect-target refusals remain on this
 image. This is not the whole-image census or a complete allocation-path replay.
-[Every root](pipe-compiler-refresh-20261018-01-data/source-comparison.csv),
-[counts](pipe-compiler-refresh-20261018-01-data/source-counts.csv).
+[Every root](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/source-comparison.csv),
+[counts](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/source-counts.csv).
 
 A separate native/compiled KVM pair uses the common named pipeline with ordinary
 BusyBox FIFO traffic on CPU1. Five helpers link together5→0→5→0,25 entry-byte
@@ -30,18 +30,18 @@ Other four entries are unobserved. Per-entry journals/quiescence remain; this
 is not one atomic component transaction, individual state/effect equivalence,
 layout migration or deliberately held old frames. Counters add work, so
 per-call median/tail remain unmeasured.
-[Readback](pipe-compiler-refresh-20261018-01-data/baseline/live/readback.csv),
-[CPU counts](pipe-compiler-refresh-20261018-01-data/baseline/call-counts-cpu.csv),
-[payload checks](pipe-compiler-refresh-20261018-01-data/baseline/background-checks.csv).
+[Readback](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/live/readback.csv),
+[CPU counts](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/call-counts-cpu.csv),
+[payload checks](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/background-checks.csv).
 
 This adds0 names. The checked read-only coverage snapshot is3,572 linked/274
 witnessed (four names above the preceding RT3,568 snapshot are concurrent work,
 not RT credit);scheduler299/74,VFS206/29,BusyBox173/147. Largest refusal groups
 remain20 missing imports,12 unbound storage identities and8 indirect target sets.
-[All65 outcomes](pipe-compiler-refresh-20261018-01-data/baseline/outcomes.csv),
-[classes](pipe-compiler-refresh-20261018-01-data/baseline/refusal-classes.csv),
-[headline](pipe-compiler-refresh-20261018-01-data/baseline/headline.csv),
-[bounded guest throughput](pipe-compiler-refresh-20261018-01-data/baseline/throughput.csv).
+[All65 outcomes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/outcomes.csv),
+[classes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/refusal-classes.csv),
+[headline](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/headline.csv),
+[bounded guest throughput](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/baseline/throughput.csv).
 
 ## One image request sees imports after the first failed extern
 
@@ -55,8 +55,8 @@ fails preparation rather than silently reporting no imports. Nothing here
 admits or authorizes a call: every resulting graph still needs actual-image
 prototype matching, verification and entry/context checks.
 [Command](../rt-component-runtime/README.md),
-[complete selection/refusals](pipe-compiler-refresh-20261018-01-data/import-plan.csv),
-[selected71-declaration input](pipe-compiler-refresh-20261018-01-data/native-set71.def).
+[complete selection/refusals](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/import-plan.csv),
+[selected71-declaration input](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/native-set71.def).
 
 The scan also finds alloc_pipe_info,free_pipe_info,put_pipe_info and the absent
 round_pipe_size_ul inside the requested pipe component. Its source membership
@@ -70,12 +70,12 @@ import is invisible in the first load error,metadata retention,component-member
 refusal and an unreadable-object error. Initial host-test collection hit an
 indentation NameError;the corrected tests pass and the preparation diagnostic
 is retained separately. These are host controls,not KVM execution.
-[Controls](pipe-compiler-refresh-20261018-01-data/host-controls.csv).
+[Controls](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/host-controls.csv).
 
 Disk: old pushed pipe/import source/runtime scratch and both previous raw
 runtime pairs are retired after9c3d96c90;current inputs remain in two RT build
 roots. The exact removed file/logical-byte totals are in the
-[retirement extract](pipe-compiler-refresh-20261018-01-data/retirement.csv).
+[retirement extract](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/retirement.csv).
 Neither complete functional unit nor the broad mutable-state PoC6 is accepted.
 
 ## Completed71-declaration image: the later barriers remain
@@ -91,9 +91,9 @@ real warn_alloc/_printk source-versus-image ABI checks. bad_page,already not
 compiled before,also reaches that boundary check. No rejection is waived and
 the18→16 compile decrease is reported,not credited as progress or as fixed
 storage identities.
-[Every paired source result](pipe-compiler-refresh-20261018-01-data/imports71/source-comparison.csv),
-[counts](pipe-compiler-refresh-20261018-01-data/imports71/source-counts.csv),
-[actual image/BTF hashes](pipe-compiler-refresh-20261018-01-data/imports71/identities.csv).
+[Every paired source result](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/source-comparison.csv),
+[counts](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/source-counts.csv),
+[actual image/BTF hashes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/identities.csv).
 
 The common named service again links5 together→0→5→0 with25 matching entry-byte
 checks and all original prefixes restored. All302 native and2,436 compiled
@@ -104,11 +104,11 @@ checked union**3,572/274**;this is the same union snapshot,not extra RT credit f
 concurrent arrivals. The guest pair takes21.8596s,823 repeated activations/hour
 and0 new names/hour;that interval excludes compilation/image building.
 Per-call median/tail and individual state/effect equivalence remain unmeasured.
-[Checked bindings](pipe-compiler-refresh-20261018-01-data/imports71/live/readback.csv),
-[CPU counts](pipe-compiler-refresh-20261018-01-data/imports71/call-counts-cpu.csv),
-[PID counts](pipe-compiler-refresh-20261018-01-data/imports71/call-counts-pid.csv),
-[payload checks](pipe-compiler-refresh-20261018-01-data/imports71/background-checks.csv),
-[throughput](pipe-compiler-refresh-20261018-01-data/imports71/throughput.csv).
+[Checked bindings](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/live/readback.csv),
+[CPU counts](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/call-counts-cpu.csv),
+[PID counts](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/call-counts-pid.csv),
+[payload checks](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/background-checks.csv),
+[throughput](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/throughput.csv).
 
 Every65-name outcome remains reported:5 links/60 refusals. Missing-import
 stops20→17,storage stops12→11,indirect targets8 unchanged. The lower storage
@@ -116,9 +116,9 @@ count is an earlier ABI stop masking warn_alloc's old storage failure,not a
 storage repair. Other stops are5 pointer-provenance,5 entry emission,3 native
 ABI,2 codegen,2 prototype,2 assembly,one ownership,one ordinary program context,
 one cold entry context,one field-store metadata andone other.
-[All classes](pipe-compiler-refresh-20261018-01-data/imports71/refusal-classes.csv),
-[all detailed outcomes](pipe-compiler-refresh-20261018-01-data/imports71/outcomes.csv),
-[changed causes](pipe-compiler-refresh-20261018-01-data/imports71/cause-changes.csv).
+[All classes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/refusal-classes.csv),
+[all detailed outcomes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/outcomes.csv),
+[changed causes](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/cause-changes.csv).
 
 The real pipe_fasync path now passes its earlier missing fasync_helper import
 and reaches instruction35: file.private_data produces rdonly_untrusted_mem(sz=0),
@@ -145,8 +145,8 @@ pair and45-declaration image after1e2a325cb;the active71 image and source/runtim
 inputs remain. Also removed16,062 unused duplicate historical CSV/Markdown
 reports from the new compiler snapshot,retaining every program source/header.
 These are logical file bytes,not a claimed physical filesystem saving.
-[Baseline retirement](pipe-compiler-refresh-20261018-01-data/imports71/retirement.csv),
-[snapshot retirement](pipe-compiler-refresh-20261018-01-data/snapshot-prune.csv).
+[Baseline retirement](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/imports71/retirement.csv),
+[snapshot retirement](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/snapshot-prune.csv).
 
 
 Publication:framework1e2a325cb,actual image71 KVM e9685e23a are pushed.
@@ -154,5 +154,5 @@ Afterwards,the six largest inactive old RT image/source raw subtrees are
 retired;active source lists,catalog,71-image inputs and its runtime/refusal
 logs remain. The common compact reader still validates both5-entry/25-check
 cohorts after retirement. This host readback is not additional KVM execution.
-[Raw retirement](pipe-compiler-refresh-20261018-01-data/raw-retirement.csv),
-[post-retirement readback](pipe-compiler-refresh-20261018-01-data/post-retirement-readback.csv).
+[Raw retirement](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/raw-retirement.csv),
+[post-retirement readback](../../archive/experiments/rt-live/pipe-compiler-refresh-20261018-01-data/post-retirement-readback.csv).

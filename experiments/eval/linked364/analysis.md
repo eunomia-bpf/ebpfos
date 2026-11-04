@@ -12,4 +12,4 @@ Raw `results/wk-linked364-20261017T050549Z/` retains actual command/image hash,c
 
 After the analysis andextracts werepushed andthe executed-tools archive readback matched,retired this completed build andfrozen runner withno open file users. [Inventory](retirement.csv). Allocated totals include hardlinks anddo not claimphysical savings. Compressed raw/runtime evidence andcanonical inputs remain.
 
-The later [successful-file retirement](../task-file-success-costs/historical-retirement.csv) removes this older raw after exact origin/main analysis/key-data readback and no active process references. The current ledger continues to read the committed function/count/cost extracts;canonical inputs and the two newest scoped raw runs remain.
+The later [successful-file retirement](../../../archive/experiments/eval/task-file-success-costs/historical-retirement.csv) removes this older raw after exact origin/main analysis/key-data readback and no active process references. The current ledger continues to read the committed function/count/cost extracts;canonical inputs and the two newest scoped raw runs remain.

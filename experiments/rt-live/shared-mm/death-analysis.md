@@ -5,8 +5,8 @@ Six separately booted native/compiled KVM guests pass **84 functional checks,
 Each guest runs two process groups over one actual CLONE_VM address space.
 The first triplet selects unchanged-source O0/O2 memory components;the second
 selects size-aligned/page-rounded address-hint policies. Each immutable view
-contains both mmap and munmap. [Summary](kill-data/summary.csv),
-[checks](kill-data/checks.csv),[routing](kill-data/routing.csv).
+contains both mmap and munmap. [Summary](../../../archive/experiments/rt-live/shared-mm/kill-data/summary.csv),
+[checks](../../../archive/experiments/rt-live/shared-mm/kill-data/checks.csv),[routing](../../../archive/experiments/rt-live/shared-mm/kill-data/routing.csv).
 
 Both groups select their own version,close inherited source,producer,probe and
 other-manager descriptors,and create shared memfd mappings. The controller
@@ -16,7 +16,7 @@ creator blocks on a native pipe read;the controller samples its actual
 It removes both creator observer links and objects before checking both roots
 still exist. Then a real SIGKILL terminates the creator with wait signal9,
 without userspace cleanup or selection restoration. All six guests retain
-these receipts. [Deaths](kill-data/death.csv),[groups](kill-data/groups.csv).
+these receipts. [Deaths](../../../archive/experiments/rt-live/shared-mm/kill-data/death.csv),[groups](../../../archive/experiments/rt-live/shared-mm/kill-data/groups.csv).
 
 Both creator program IDs then become absent while both peer IDs remain live.
 The peer reads the creator's marker,splits and restores a page's protection,
@@ -26,7 +26,7 @@ not the dead task's component version,owns committed VMA state. The controller
 also remains an owner of that mm. Program-ID absence requires ENOENT;this does
 not measure RCU-delayed physical code-page reclamation. In the unobserved arm,
 no attachment can stand in for task ownership at any stage.
-[Lifetime receipts](kill-data/leases.csv).
+[Lifetime receipts](../../../archive/experiments/rt-live/shared-mm/kill-data/leases.csv).
 
 The existing [lease controller](lease_demo.cpp) and
 [native stimulus](lease_worker.c) gain optional abrupt-death and specialization
@@ -36,18 +36,18 @@ or ordinary dispatch change is made. All16 executable section records for the
 eight memory bodies are byte-identical to the preceding exec experiment.
 **Zero additional instructions in selected memory bodies and zero new timing
 samples.** Existing per-task syscall-table loading/indexed indirect dispatch
-remain;zero total binding overhead is not established. [Code](kill-data/code.csv).
+remain;zero total binding overhead is not established. [Code](../../../archive/experiments/rt-live/shared-mm/kill-data/code.csv).
 
 Four compiled guests additionally retain16 EPROTOTYPE refusals for invalid
 second exports after a valid first export. A fresh separately booted exec
 regression triplet passes51 functional/44 graph-lifetime checks and nine exact
 compiled calls. The unchanged historical reader reproduces all nine published
 final exec functional tables byte-for-byte from their retained archive.
-[Construction refusals](kill-data/view-refusals.csv),
-[fresh regression](kill-data/regression/summary.csv),
-[readback](kill-data/regressions.csv).
+[Construction refusals](../../../archive/experiments/rt-live/shared-mm/kill-data/view-refusals.csv),
+[fresh regression](../../../archive/experiments/rt-live/shared-mm/kill-data/regression/summary.csv),
+[readback](../../../archive/experiments/rt-live/shared-mm/kill-data/regressions.csv).
 
-[Explicit compatibility obligations](kill-data/compatibility.csv) distinguish
+[Explicit compatibility obligations](../../../archive/experiments/rt-live/shared-mm/kill-data/compatibility.csv) distinguish
 representation,synchronization/lock order,ownership/lifetimes,callbacks,
 in-flight calls,migration/rollback and algorithmic compatibility. Actual native
 and compiled BTF callable checks,source-policy restrictions and unchanged
@@ -74,13 +74,13 @@ existing bindings clears those stops. The final preparation still refuses
 **missing compiled dependency ksys_read**. No missing native registration or
 compiled dependency is silently substituted. These are host preparation
 results,not verifier admissions,KVM selected-read execution or linked functions.
-[Exact refusal extract](kill-data/sleeping-preparation.csv).
+[Exact refusal extract](../../../archive/experiments/rt-live/shared-mm/kill-data/sleeping-preparation.csv).
 
 Two host setup failures remain separate:the first frozen controller build
 omitted a relative field-authority header;the existing sibling idioms tree
 repairs its source snapshot. The first binding-plugin link uses non-PIC static
 SDK libbpf;the existing shared SDK library repairs that diagnostic build.
-Neither failure reached KVM. [Setup failures](kill-data/preparation-errors.csv).
+Neither failure reached KVM. [Setup failures](../../../archive/experiments/rt-live/shared-mm/kill-data/preparation-errors.csv).
 
 **Whole image linked in place remains2,337 together,kernel/sched268,
 canonical BusyBox144/1,012** at this step. These are versions of two already
@@ -94,13 +94,13 @@ compiler/admission batch is run here.
 Raw:`results/rt-mm-kill-20261017-01/{kvm,regression/kvm}/`;sleeping-call
 preparation:`results/rt-mm-sleep-20261017-01/`. All nine boots use4 vCPUs/2GiB,
 with TSC selected and read back before/after. Native Linux boots separately.
-[Actual image hashes/versions](kill-data/images.csv),
-[regression images](kill-data/regression/images.csv) identify the retained
+[Actual image hashes/versions](../../../archive/experiments/rt-live/shared-mm/kill-data/images.csv),
+[regression images](../../../archive/experiments/rt-live/shared-mm/kill-data/regression/images.csv) identify the retained
 execution images rather than the later kernel gitlink. LLVM18.1.3,existing L1
 extensions,the inherited2,048-subprogram ceiling and1,000,000 processed-instruction
 limit remain unchanged;this is not upstream-stock whole-kernel admission.
 
-[Input and observation archives](kill-data/archives.csv) pass full CRC readback.
+[Input and observation archives](../../../archive/experiments/rt-live/shared-mm/kill-data/archives.csv) pass full CRC readback.
 They preserve the frozen source tree,original/policy IR,policy obligations,
 authorities,eight objects,controllers/probes,all nine guest observations,
 commands,host failures and exact sleeping-call preparation diagnostics. Existing
@@ -108,4 +108,4 @@ shared SDK and execution images remain retained inputs. Completed owned scratch
 and duplicate raw retire only after this analysis and extracts are pushed;
 two reusable RT build roots stay below3GiB.
 
-After `20b30ea94` was pushed,[retirement](kill-data/retirement.csv) removed 1,521 completed files/74,866,688 allocated bytes across six owned build/raw paths. Raw directory citations above are historical. All7,014 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and eight component/exec/death replay archives remain hash-identical. Compact observations reproduce18 functional CSVs byte-for-byte,keeping abrupt-death and exec scope distinct. [Readback](kill-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
+After `20b30ea94` was pushed,[retirement](../../../archive/experiments/rt-live/shared-mm/kill-data/retirement.csv) removed 1,521 completed files/74,866,688 allocated bytes across six owned build/raw paths. Raw directory citations above are historical. All7,014 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and eight component/exec/death replay archives remain hash-identical. Compact observations reproduce18 functional CSVs byte-for-byte,keeping abrupt-death and exec scope distinct. [Readback](../../../archive/experiments/rt-live/shared-mm/kill-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.

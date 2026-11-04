@@ -7,7 +7,7 @@ A host counterexample using retained KVM receipts changed the session of
 48 real getgroups calls, preserving their PID, version and total. The old
 reader incorrectly accepted them; the fixed reader refuses. This is a
 reporting correction, not evidence of a bad kernel selection or a new verifier
-failure. [Counterexample](session-ownership-20261019-01-data/counterexample.csv).
+failure. [Counterexample](../../archive/experiments/rt-live/session-ownership-20261019-01-data/counterexample.csv).
 
 Raw: `results/rt-session-ownership-20261019-01/`. Its `run/` contains one new
 separate-native/compiled KVM pair, executed through the common `tools/rt.py run`
@@ -37,27 +37,27 @@ separately. All count rows have one actual call, and none is excluded as an
 unowned positive call. Each producer executes two rollbacks and returns to
 native; all four workers also close their own selection owners.
 
-- [Shared named receipts](session-ownership-20261019-01-data/live/named-commands.csv)
-- [Counts and scope](session-ownership-20261019-01-data/live/readback.csv)
-- [Per-job version joins](session-ownership-20261019-01-data/job-engagement.csv)
-- [Diagnostic counts](session-ownership-20261019-01-data/diagnostic-counts.csv)
-- [Native output comparisons](session-ownership-20261019-01-data/differentials.csv)
-- [All application jobs](session-ownership-20261019-01-data/jobs.csv)
+- [Shared named receipts](../../archive/experiments/rt-live/session-ownership-20261019-01-data/live/named-commands.csv)
+- [Counts and scope](../../archive/experiments/rt-live/session-ownership-20261019-01-data/live/readback.csv)
+- [Per-job version joins](../../archive/experiments/rt-live/session-ownership-20261019-01-data/job-engagement.csv)
+- [Diagnostic counts](../../archive/experiments/rt-live/session-ownership-20261019-01-data/diagnostic-counts.csv)
+- [Native output comparisons](../../archive/experiments/rt-live/session-ownership-20261019-01-data/differentials.csv)
+- [All application jobs](../../archive/experiments/rt-live/session-ownership-20261019-01-data/jobs.csv)
 
 Every phase's two worker intervals overlap in this pair; all signed intervals
-remain in [worker-overlap.csv](session-ownership-20261019-01-data/worker-overlap.csv).
+remain in [worker-overlap.csv](../../archive/experiments/rt-live/session-ownership-20261019-01-data/worker-overlap.csv).
 The two independent sessions also overlap for 2.980 s native and 1.105 s compiled
 within their recorded workload spans. These intervals establish bounded
 co-running work, not continuous simultaneous kernel execution or a performance
-comparison. [Session intervals](session-ownership-20261019-01-data/sessions.csv),
-[cross-session overlap](session-ownership-20261019-01-data/session-overlap.csv).
+comparison. [Session intervals](../../archive/experiments/rt-live/session-ownership-20261019-01-data/sessions.csv),
+[cross-session overlap](../../archive/experiments/rt-live/session-ownership-20261019-01-data/session-overlap.csv).
 
 All four worker pairs, across the two boots, witness their own common nonzero
 original PFN and zero initially exclusive pages. Eager diagnostic locking makes
 all 4,096 pages exclusive and changes the first PFN; deferred locking leaves
 the original PFN and zero exclusive pages. SHA256 outputs, every page's checked
 word, accounting, unlock and child completion agree with native policy oracles.
-[Processes and page effects](session-ownership-20261019-01-data/processes.csv).
+[Processes and page effects](../../archive/experiments/rt-live/session-ownership-20261019-01-data/processes.csv).
 
 The compatibility scope remains unchanged: layouts stay native, selected
 wrappers use their existing checked imports, native do_mlock/COW/fault machinery
@@ -85,7 +85,7 @@ Image SHA256:
 Component objects, fields, controller, managers and observer are restored
 byte-identically from the previous pushed input ZIP; catalogs only rebase their
 owned file paths. The application is rebuilt with Clang 18.1.3 and the existing
-static OpenSSL 3.0.13 library. [Actual inputs](session-ownership-20261019-01-data/inputs.csv).
+static OpenSSL 3.0.13 library. [Actual inputs](../../archive/experiments/rt-live/session-ownership-20261019-01-data/inputs.csv).
 There is no kernel, verifier, JIT, budget, native registration or ordinary-call
 binding change. The inherited image limits remain 1M instructions and 2,048
 subprograms, versus the upstream 256-subprogram cap.
@@ -104,7 +104,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/s
   --out results/rt-session-replay --guest-jobs 1
 python3 experiments/rt-live/session-ownership/analyze.py \
   --run results/rt-session-ownership-20261019-01/run \
-  --out experiments/rt-live/session-ownership-20261019-01-data
+  --out archive/experiments/rt-live/session-ownership-20261019-01-data
 ```
 
 After `ffbf7384f` and its extracted tables reached origin/main, retired 122 own build/raw files (16,145,052 logical bytes), largest directories first. The input/output ZIPs passed CRC and exact member SHA256 readback before removal. Borrowed canonical inputs remain; both RT build roots stay below 3 GiB.

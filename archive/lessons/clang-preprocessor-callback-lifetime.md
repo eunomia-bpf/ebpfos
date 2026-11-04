@@ -1,6 +1,6 @@
 # Preprocessor callback state must outlive the plugin action
 
-The [source-context contract step/CSVs](../../experiments/p-asm-files/native-context-contracts-20261017/analysis.md)
+The [source-context contract step/CSVs](../experiments/p-asm-files/native-context-contracts-20261017/analysis.md)
 initially stores capture state inside a Clang18 `PluginASTAction` and gives its
 preprocessor callback a reference to that state. Real configured-source
 capture segfaults in `MacroExpands`. The consumer and preprocessor callback

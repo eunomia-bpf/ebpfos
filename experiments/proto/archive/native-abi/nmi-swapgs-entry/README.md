@@ -60,7 +60,7 @@ interruption within the indivisible SWAPGS instruction. The two middle
 boundaries deliberately test the same active state. There is no actual
 user-to-kernel privilege transition, Linux paranoid entry, CR3 change, IST
 stack, nested NMI, private BPF stack or timing comparison. The result extends
-the earlier [non-interrupted GS control](../swapgs-entry-state/README.md).
+the earlier [non-interrupted GS control](../../../../../archive/experiments/proto/archive/native-abi/swapgs-entry-state/README.md).
 
 Raw: `results/px3-nmi-swapgs-entry-20261010-01/` retains compressed guest ELF,
 flat guest binary, KVM host executable, build/disassembly and execution logs,

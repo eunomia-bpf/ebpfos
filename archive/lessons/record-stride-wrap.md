@@ -4,7 +4,7 @@ Selecting a table row independently is unsafe when multiplication by its record 
 
 ## What happened
 
-SCH's [one-word bounds rule/CSVs](../../experiments/sch-file-link/global-bounds-20261016/analysis.md)
+SCH's [one-word bounds rule/CSVs](../experiments/sch-file-link/global-bounds-20261016/analysis.md)
 repeats the modular-address trap on a power-of-two stride: non-inbounds i64
 index2^61 multiplied by8 addresses byte zero in64-bit GEP arithmetic. A raw
 `index != 0` guard returns -ERANGE for the retained native read0. The product

@@ -121,10 +121,10 @@ and remainder uses read its scalar address through stock helper 35. This
 applies to both P's helper fallback and bound MC-generated current-task
 KOperation. The two representations come from the same current task; there
 is no scalar-to-pointer recovery or new kernel/verifier operation. See
-[interface.md](../../experiments/p-planner/kop-pointer-tags/interface.md) and [task-address/README.md](../../experiments/p-planner/kop-pointer-tags/task-address/README.md).
+[interface.md](../../experiments/p-planner/kop-pointer-tags/interface.md) and [task-address/README.md](../experiments/p-planner/kop-pointer-tags/task-address/README.md).
 
 The original matching-image IR has five root bodies with direct current-task
-OR uses. [task-address/cut-rank.tsv](../../experiments/p-planner/kop-pointer-tags/task-address/cut-rank.tsv) joins them to
+OR uses. [task-address/cut-rank.tsv](../experiments/p-planner/kop-pointer-tags/task-address/cut-rank.tsv) joins them to
 the same retained 891-object cut admission/source-presence tables used above:
 **zero existing admissions and zero source-bearing admissions**. This is a
 confirmed current-address idiom; the broader mask inventory above remains a

@@ -10,13 +10,13 @@ no new timing studies were run.
 
 Raw: `results/rt-refresh-20261016-01/`. Extract using
 `refresh_review.py --run RAW --out EXTRACTS`.
-[Module counts](refresh-data/modules.csv), [all139 linked names and empty per-call
-cost cells](refresh-data/functions.csv), [123 candidate source outcomes](refresh-data/candidates.csv),
-[preparation counts](refresh-data/preparation-counts.csv), [guest outcomes](refresh-data/arms.csv),
-[progress](refresh-data/progress.csv), [entry-byte observations](refresh-data/entry-bytes.csv),
-[journals](refresh-data/journals.csv), [bounded BusyBox comparisons](refresh-data/workload.csv),
-[actual JIT root extents](refresh-data/jit-roots.csv) and
-[field controls](refresh-data/field-controls.csv) retain the observations.
+[Module counts](../../archive/experiments/rt-live/refresh-data/modules.csv), [all139 linked names and empty per-call
+cost cells](refresh-data/functions.csv), [123 candidate source outcomes](../../archive/experiments/rt-live/refresh-data/candidates.csv),
+[preparation counts](../../archive/experiments/rt-live/refresh-data/preparation-counts.csv), [guest outcomes](../../archive/experiments/rt-live/refresh-data/arms.csv),
+[progress](../../archive/experiments/rt-live/refresh-data/progress.csv), [entry-byte observations](../../archive/experiments/rt-live/refresh-data/entry-bytes.csv),
+[journals](../../archive/experiments/rt-live/refresh-data/journals.csv), [bounded BusyBox comparisons](../../archive/experiments/rt-live/refresh-data/workload.csv),
+[actual JIT root extents](../../archive/experiments/rt-live/refresh-data/jit-roots.csv) and
+[field controls](../../archive/experiments/rt-live/refresh-data/field-controls.csv) retain the observations.
 
 WK's [retained source handoff](../../archive/history/wk-runs/wk-on-demand-link-20261016T0345Z/analysis.md)
 identifies123 own-body admissions absent from its preceding RT join. Consume
@@ -107,7 +107,7 @@ changes, raised budgets or whole-image eBPF batch are involved.
 
 After the preceding step was pushed, remove six completed stream guest staging
 directories (233,917,245 logical bytes), retaining their cited raw outputs and
-extracts ([retirement](stream-data/retirement.csv)). Current inputs remain under
+extracts ([retirement](../../archive/experiments/rt-live/stream-data/retirement.csv)). Current inputs remain under
 the same two owned build roots; P's borrowed provider IR is untouched.
 
 The raw `command.json.gz`, `sources/`, per-source `prepare/` logs and `metadata/`
@@ -120,7 +120,7 @@ ready snapshots into the unchanged streaming controller with
 After this analysis/extracts were pushed as868f853a7, retire436,123,990 logical
 bytes of completed growth guests, failed preparation/intermediates, duplicate
 source/authority controls and the two older on-demand/stream raw roots
-([retirement](refresh-data/retirement.csv)). Their analyses/CSVs were pushed
+([retirement](../../archive/experiments/rt-live/refresh-data/retirement.csv)). Their analyses/CSVs were pushed
 before deletion. Keep the current139-entry KVM/JIT/refusal evidence for the
 active code/contract audit, all emitted object/IR/field inputs, native images,
 shared SDK/source pool and borrowed provider IR. Two owned build roots remain.

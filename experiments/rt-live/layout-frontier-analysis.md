@@ -7,7 +7,7 @@ They are the original no-op/constant-return implementations in the
 !CONFIG_RT_GROUP_SCHED branch of kernel/sched/rt.c. This gains bindings for
 configuration-disabled task-group bodies; it establishes no execution of
 real task-group scheduling logic and no new BusyBox-path member.
-[Functions](layout-frontier-data/functions.csv),[modules](layout-frontier-data/modules.csv).
+[Functions](../../archive/experiments/rt-live/layout-frontier-data/functions.csv),[modules](../../archive/experiments/rt-live/layout-frontier-data/modules.csv).
 
 RT takes the complete three-function logical_argument_layout class from its
 preceding13-function ABI cut,with cpu_idle_poll as the unchanged result-ABI
@@ -41,10 +41,10 @@ Thirteen typed LLVM control modules yield26 matching before/after results,
 including two alias positives and ten preserved negative boundaries. Controls
 never link or execute. The final stricter forward-declaration guards reproduce
 all nine actual object/IR/authority files sent to KVM byte-for-byte.
-[Paired real audits](layout-frontier-data/paired-checker.csv),
-[controls](layout-frontier-data/controls.csv),
-[same-header comparison](layout-frontier-data/compiler-sources.csv),
-[final artifacts](layout-frontier-data/final-artifacts.csv).
+[Paired real audits](../../archive/experiments/rt-live/layout-frontier-data/paired-checker.csv),
+[controls](../../archive/experiments/rt-live/layout-frontier-data/controls.csv),
+[same-header comparison](../../archive/experiments/rt-live/layout-frontier-data/compiler-sources.csv),
+[final artifacts](../../archive/experiments/rt-live/layout-frontier-data/final-artifacts.csv).
 
 Separate native,normal and forced-workload-failure four-CPU/2GiB KVM guests pass.
 Both compiled arms freshly admit,link,update and restore362 functions with
@@ -56,17 +56,17 @@ All new roots independently verify:alloc processes9 instructions,the two void
 functions6 each,under the unchanged1,000,000 limit,in both separately loaded
 copies and both compiled arms. This runtime intake claims zero new source
 own-body/closure admissions;these originals were already admitted by WK.
-[Arms](layout-frontier-data/arms.csv),[journals](layout-frontier-data/journals.csv),
-[progress](layout-frontier-data/progress.csv),[entry bytes](layout-frontier-data/entry-bytes.csv),
-[arrival loads](layout-frontier-data/arrival-loads.csv),
-[retained triples](layout-frontier-data/retained-triples.csv),
-[class outcomes](layout-frontier-data/class-outcomes.csv).
+[Arms](../../archive/experiments/rt-live/layout-frontier-data/arms.csv),[journals](../../archive/experiments/rt-live/layout-frontier-data/journals.csv),
+[progress](../../archive/experiments/rt-live/layout-frontier-data/progress.csv),[entry bytes](../../archive/experiments/rt-live/layout-frontier-data/entry-bytes.csv),
+[arrival loads](../../archive/experiments/rt-live/layout-frontier-data/arrival-loads.csv),
+[retained triples](../../archive/experiments/rt-live/layout-frontier-data/retained-triples.csv),
+[class outcomes](../../archive/experiments/rt-live/layout-frontier-data/class-outcomes.csv).
 
 Native completes2 BusyBox blocks,normal60 including2 at362 active,and forced
 failure58 plus179 partial-tail bytes. All complete bodies equal the separate
 native oracle. Partial tails receive no complete-block credit;the injected
 failure triggers successful rollback and receives no successful-workload credit.
-[Workload](layout-frontier-data/workload.csv). These are binding/workload checks,
+[Workload](../../archive/experiments/rt-live/layout-frontier-data/workload.csv). These are binding/workload checks,
 not individual source result/state differentials or observed hits at the three
 new entries. Per-function hits,differential-failure counts and median/tail prices
 remain unmeasured;no new timing study runs.
@@ -82,10 +82,10 @@ is listed with its origin;no calls,argument copies,spills,bounds checks,boundary
 calls or global loads occur in these no-op bodies. The stock JIT's extra frame
 and landing work remains;this cold audit fix removes no hot instruction and
 establishes no within-few-nanoseconds performance claim.
-[Sizes](layout-frontier-data/code-summary.csv),
-[all instructions/origins](layout-frontier-data/instruction-origins.csv),
-[transfers](layout-frontier-data/code-calls.csv),
-[caller readback](layout-frontier-data/code-native-callers.csv).
+[Sizes](../../archive/experiments/rt-live/layout-frontier-data/code-summary.csv),
+[all instructions/origins](../../archive/experiments/rt-live/layout-frontier-data/instruction-origins.csv),
+[transfers](../../archive/experiments/rt-live/layout-frontier-data/code-calls.csv),
+[caller readback](../../archive/experiments/rt-live/layout-frontier-data/code-native-callers.csv).
 
 Existing or compiled callers use a switch-time-resolved direct jump. Ordinary
 calls add no framework lookup,lock,atomic,counter,argument adapter or
@@ -104,15 +104,15 @@ verifier semantics,budget,JIT,interpreter,cache or KOperation change or
 whole-image batch is introduced. Preparation keeps the explicitly retained
 mixed catalog SDK/source producer;the checker alone is rebuilt from the same
 current header snapshot. Source units are WK234507's retained originals.
-[Image identities](layout-frontier-data/images.csv),
-[actual tools](layout-frontier-data/tools.csv),
-[dependencies](layout-frontier-data/dependencies.csv).
+[Image identities](../../archive/experiments/rt-live/layout-frontier-data/images.csv),
+[actual tools](../../archive/experiments/rt-live/layout-frontier-data/tools.csv),
+[dependencies](../../archive/experiments/rt-live/layout-frontier-data/dependencies.csv).
 
 The first host control launch found the copied baseline checker lacked execute
 permission. Its PermissionError is retained;marking that owned binary executable
 and running against the same-header baseline yields all13 final controls.
 No guest,program or verdict changes for this setup correction.
-[Diagnostic](layout-frontier-data/diagnostics.csv).
+[Diagnostic](../../archive/experiments/rt-live/layout-frontier-data/diagnostics.csv).
 
 Raw:results/rt-layout-frontier-20261017-01/,with before/,after/,final/ preparation,
 paired-checker/ same-IR audits,kvm/ guest output,and code/ plus code-focus/
@@ -132,4 +132,4 @@ artifact/image references and its manifest remain hash-identical. All4 retained
 source/runtime/SDK dependency archives pass CRC; inputs.zip also retains the
 actual JIT/native assembly/binary readback. Canonical362 triples, current image,
 manifest and all input archives remain, with two reusable RT build roots.
-[Removal inventory](layout-frontier-data/retirement.csv).
+[Removal inventory](../../archive/experiments/rt-live/layout-frontier-data/retirement.csv).

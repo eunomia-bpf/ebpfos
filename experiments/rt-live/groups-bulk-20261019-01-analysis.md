@@ -20,7 +20,7 @@ co-running local IPC services implemented by the fixture, not third-party
 production applications. They share one immutable kernel group_info, not just
 equal values. The changed wire workload is not a causal comparison with the
 [previous service workload](groups-aggregate-20261019-01-analysis.md).
-[Declared inputs](groups-bulk-20261019-01-data/workload.csv).
+[Declared inputs](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/workload.csv).
 
 ## Implementations and shared framework
 
@@ -43,7 +43,7 @@ bounded tail into its own helper admits. Final batch/adaptive graphs have
 under the unchanged 1,000,000-instruction limit. These are authored algorithm
 changes, not bytecode rewriting, loop truncation or verifier changes. All
 five source attempts and their actual failures remain in the raw outputs.
-[Source attempts](groups-bulk-20261019-01-data/source-attempts.csv).
+[Source attempts](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/source-attempts.csv).
 
 Both source graphs use the common `tools/rt.py source` compile/field-authority/
 verify/prepare pipeline. `application_plan.py` only describes commands for the
@@ -55,7 +55,7 @@ Invalid names and adaptive-name collisions refuse before launch. The strict
 reader now checks actual offered versions and unique observation slots for
 four resident copies. It also fixes a loop-variable reuse that previously
 omitted uniform-policy contrasts for the second client.
-[Command](shared-groups/README.md), [controls](groups-bulk-20261019-01-data/controls.csv).
+[Command](../../archive/experiments/rt-live/shared-groups/README.md), [controls](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/controls.csv).
 
 Execution uses the retained matching **ed435a749** L1 image, configured source
 SDK and its existing 34-entry native boundary. Native and compiled workloads
@@ -68,7 +68,7 @@ real L1 verifier. Tool, source, image, manager and object hashes are extracted;
 the source-attempt digest is the selected LLVM unit, while identities.csv
 separately records authored C. No native registration, KOperation, verifier
 budget/semantics, routing operation or kernel policy was added.
-[Executable identities](groups-bulk-20261019-01-data/identities.csv).
+[Executable identities](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/identities.csv).
 
 ## Execution and compatibility
 
@@ -81,13 +81,13 @@ group_info and all four resident version/slot identities execute. The observed
 pair is reused for both extracts and is counted only once in these totals.
 An earlier two-algorithm observed pair also passes 24 comparisons and is retained
 separately; it supplies no observer-free cost credit.
-[First extract](groups-bulk-20261019-01-data/first/summary.csv),
-[repeat](groups-bulk-20261019-01-data/repeat/summary.csv),
-[calls](groups-bulk-20261019-01-data/first/counts.csv),
-[objects](groups-bulk-20261019-01-data/first/objects.csv),
-[overlap](groups-bulk-20261019-01-data/repeat/overlap.csv).
+[First extract](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/summary.csv),
+[repeat](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/repeat/summary.csv),
+[calls](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/counts.csv),
+[objects](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/objects.csv),
+[overlap](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/repeat/overlap.csv).
 
-The [existing compatibility obligations](shared-groups/README.md) remain:
+The [existing compatibility obligations](../../archive/experiments/rt-live/shared-groups/README.md) remain:
 unchanged group/credential representation; no good-version direct kernel-field
 write authority; immutable shared storage retained by native credential
 references; synchronous helper calls; task leases retained until children drain;
@@ -97,8 +97,8 @@ The eight earlier count/size/address/fault cases now include nine additional
 byte-prefix faults at 1/2/3/31/32/33/1021/1022/1023 writable bytes. Exact stdout
 comparisons include the entire writable-prefix hash, not merely EFAULT or
 complete GIDs. All 17 checks pass in every final native/compiled window.
-[Checks](groups-bulk-20261019-01-data/first/checks.csv),
-[offers, refusals and rollback](groups-bulk-20261019-01-data/first/commands.csv).
+[Checks](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/checks.csv),
+[offers, refusals and rollback](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/commands.csv).
 These bounded tests do not prove all mapping races, mutable competing writers,
 layout migration, worker/IRQ routing or undo of completed user copies.
 
@@ -116,9 +116,9 @@ Across both cost pairs, uniform bulk inventory request medians are
 For packed authorization, bulk regresses to 1.132–1.223 times native, while
 paired measures 0.827–0.890. Thus the two fixed choices conflict in both
 repetitions. Adaptive authorization measures 0.765–0.845 times native.
-[First distributions](groups-bulk-20261019-01-data/first/distributions.csv),
-[repeat distributions](groups-bulk-20261019-01-data/repeat/distributions.csv),
-[contrasts for both clients](groups-bulk-20261019-01-data/repeat/contrasts.csv).
+[First distributions](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/distributions.csv),
+[repeat distributions](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/repeat/distributions.csv),
+[contrasts for both clients](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/repeat/contrasts.csv).
 
 | Cost pair/window | Mixed ms | Matched native ms | Uniform paired ms | Uniform bulk ms | Uniform adaptive ms |
 |---|---:|---:|---:|---:|---:|
@@ -137,9 +137,9 @@ Native sham joint ratios range 0.506–1.825 in the first pair and 0.887–0.961
 in the repeat, so sequential windows and host variation limit causal claims.
 Every maximum and p95/p99 is retained, including mixed request maxima above
 1ms in the repeat; no favorable-only repeat or discarded tail is used.
-[Joint comparisons](groups-bulk-20261019-01-data/joint.csv),
-[all first windows](groups-bulk-20261019-01-data/first/batch-contrasts.csv),
-[all repeat windows](groups-bulk-20261019-01-data/repeat/batch-contrasts.csv).
+[Joint comparisons](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/joint.csv),
+[all first windows](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/first/batch-contrasts.csv),
+[all repeat windows](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/repeat/batch-contrasts.csv).
 
 The bounded two-implementation case now has concurrent real IPC, conflicting
 fixed policies, repeated measured improvement against native and both fixed
@@ -157,4 +157,4 @@ outputs whose compact verdicts, counts and complete distributions are already
 pushed. The two retained roots remain below3GiB each; active matching images,
 SDKs, source/controller tools and prepared candidate objects remain. Current
 prepared catalogs, source snapshots and command/publication receipts survive
-in the raw root. [Retirement inventory](groups-bulk-20261019-01-data/retirement.csv).
+in the raw root. [Retirement inventory](../../archive/experiments/rt-live/groups-bulk-20261019-01-data/retirement.csv).

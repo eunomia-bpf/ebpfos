@@ -2,7 +2,7 @@
 
 Moved off `experiments/u-imports/STATUS.md` on 2026-10-11 so that page
 keeps the current result, rule table, open problems and links. Relative
-links below (`*.md`, `*.csv`) resolve inside `experiments/u-imports/`.
+links below (`*.md`, `*.csv`) resolve inside `archive/experiments/u-imports/`.
 
 ## Round detail
 
@@ -41,7 +41,7 @@ Parser omitted !read_ok; fix: 49 host tests, no admission change. CSV retains em
 
 ## Archived narrative (before the 2026-10-12 condense)
 
-Relative links below (`*.md`, `*.csv`) resolve inside `experiments/u-imports/`.
+Relative links below (`*.md`, `*.csv`) resolve inside `archive/experiments/u-imports/`.
 
 WK alone runs the whole image. Completed `175901Z`: **17,638 compiled /
 3,012 own-body admitted / 2,784 closure-complete** of 20,965, with no losses.

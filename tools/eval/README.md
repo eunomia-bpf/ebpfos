@@ -94,7 +94,7 @@ replays and bounded diagnostics retain their existing formats.
 
 `python3 -m tools.eval link-census` schedules compilation and checks in-place
 bindings through the shared runtime. Reports and small extracts remain under
-`experiments/wk-whole-kernel/`; raw evidence remains under `results/`.
+`archive/experiments/wk-whole-kernel/`; raw evidence remains under `results/`.
 
 The change study uses `change_study.py`, `change_study_bindings.py` and
 `change_study_update.py`. `evaluate_changes.py`, `native_change_study.py` and

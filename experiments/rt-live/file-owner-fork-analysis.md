@@ -8,9 +8,9 @@ One pre-fix KVM boot records **four lost descriptors,two failed rollbacks and
 ten failed checks**. Each final compiled boot instead records **four EXDEV
 refusals,two successful fresh child-owned lifecycles,no lost descriptors and
 no diagnostic repair**. The parent retains normal rollback.
-[Before/after cases](file-owner-fork-data/owner-fork-cases.csv),
-[summary](file-owner-fork-data/owner-fork-summary.csv),
-[raw failures](file-owner-fork-data/before-failures.csv).
+[Before/after cases](../../archive/experiments/rt-live/file-owner-fork-data/owner-fork-cases.csv),
+[summary](../../archive/experiments/rt-live/file-owner-fork-data/owner-fork-summary.csv),
+[raw failures](../../archive/experiments/rt-live/file-owner-fork-data/before-failures.csv).
 
 The [owner API](task_view_trial.h) uses the existing initialized word for0 or
 the creating TID. Its layout stays20 bytes;ordinary component calls never
@@ -21,8 +21,8 @@ namespace. This protects cooperating API callers against an accidental copied
 owner;it is not a security boundary against forged user records or arbitrary
 close/dup operations outside the API. A child can initialize its own fresh
 owner and use independently duplicated leases in the same shared FD table.
-[Representation](file-owner-fork-data/owner-representation.csv),
-[checked obligations](file-owner-fork-data/compatibility.csv).
+[Representation](../../archive/experiments/rt-live/file-owner-fork-data/owner-representation.csv),
+[checked obligations](../../archive/experiments/rt-live/file-owner-fork-data/compatibility.csv).
 
 This is a source-rebuilt bootstrap change with fresh records. Old live0/1
 journal records must drain rather than be reused with the new encoding.
@@ -34,7 +34,7 @@ in its configured independent-object mode. This is not a new SQLite KVM run.
 An initial host syntax invocation omitted that mode and the retained SQLite
 header;its actual refusal stays separate from the corrected host checks and
 receives no verifier/execution credit.
-[Host preparation](file-owner-fork-data/host-preparation.csv).
+[Host preparation](../../archive/experiments/rt-live/file-owner-fork-data/host-preparation.csv).
 
 The new [runtime exercise](file_owner_fork.h) runs in both existing process
 groups with their31-export file/memory views. One child closes a copied idle
@@ -56,11 +56,11 @@ Six merge negatives and four supervisor dispatch controls per compiled boot
 remain separate. All24 old-helper/main-policy handovers,96 exit/GS lifecycle
 cases,BusyBox file-app workloads,partial file inverses,EFBIG/O_APPEND and
 lost-selection-reply recovery checks pass in the final three boots.
-[Arms](file-owner-fork-data/arms.csv),
-[differential](file-owner-fork-data/differential.csv),
-[excluded controls](file-owner-fork-data/control-scope.csv),
-[handover](file-owner-fork-data/handover-receipts.csv),
-[lifecycle](file-owner-fork-data/exit-receipts.csv).
+[Arms](../../archive/experiments/rt-live/file-owner-fork-data/arms.csv),
+[differential](../../archive/experiments/rt-live/file-owner-fork-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-owner-fork-data/control-scope.csv),
+[handover](../../archive/experiments/rt-live/file-owner-fork-data/handover-receipts.csv),
+[lifecycle](../../archive/experiments/rt-live/file-owner-fork-data/exit-receipts.csv).
 
 Coverage stays **31 exports/group,23 witnessed names,41 retained graphs and
 62 bindings**. The observed boot records3,518 actual compiled calls;410 graph
@@ -73,11 +73,11 @@ accepts31 exports,3,518 calls and410 graph checks. The latest frozen global
 ledger is **3,287 linked names;this step adds0**. Its scheduler/VFS/BusyBox
 cuts likewise gain0 here. No whole-image batch or timing study runs;median/tail
 costs remain unmeasured.
-[Unchanged inputs](file-owner-fork-data/unchanged-execution-inputs.csv),
-[per-function calls](file-owner-fork-data/per-call.csv),
-[canonical readback](file-owner-fork-data/canonical-reader.csv),
-[headline](file-owner-fork-data/headline.csv),
-[cuts](file-owner-fork-data/canonical-cuts.csv).
+[Unchanged inputs](../../archive/experiments/rt-live/file-owner-fork-data/unchanged-execution-inputs.csv),
+[per-function calls](../../archive/experiments/rt-live/file-owner-fork-data/per-call.csv),
+[canonical readback](../../archive/experiments/rt-live/file-owner-fork-data/canonical-reader.csv),
+[headline](../../archive/experiments/rt-live/file-owner-fork-data/headline.csv),
+[cuts](../../archive/experiments/rt-live/file-owner-fork-data/canonical-cuts.csv).
 
 The native oracle is the same retained L1-enabled Linux7.1.8#6 booted separately
 with no target programs loaded,not a new upstream-stock image. The mmap probe
@@ -95,15 +95,15 @@ final input/source/SDK/tool and legacy-client dependency closures,all four
 actual guest outputs,and the differing pre-fix source/binary/build receipt.
 The execution image and inherited canonical component triples remain at their
 cited retained paths. Expanded owned build/guest duplicates retire after this
-evidence is pushed. [Archives](file-owner-fork-data/archives.csv),
-[image](file-owner-fork-data/replay-image.csv),
-[inherited triples](file-owner-fork-data/artifacts.csv).
+evidence is pushed. [Archives](../../archive/experiments/rt-live/file-owner-fork-data/archives.csv),
+[image](../../archive/experiments/rt-live/file-owner-fork-data/replay-image.csv),
+[inherited triples](../../archive/experiments/rt-live/file-owner-fork-data/artifacts.csv).
 
 The preceding diagnostic execution59ca0db9a is pushed and its expanded build
 and five guest outputs are retired:3,031 owned files/43,950,080 allocated bytes
 summed by path. Its three CRC replay ZIPs and image remain hash-identical;
 608 lifecycle receipts read back. This cleanup is committed with this step.
-[Diagnostic retirement](file-fork-debug-data/cleanup.csv).
+[Diagnostic retirement](../../archive/experiments/rt-live/file-fork-debug-data/cleanup.csv).
 
 After owner-fix execution commit `b54b2b324` pushed,cleanup removed **2,379
 owned expanded files /40,275,968 allocated bytes summed by path** from this
@@ -115,8 +115,8 @@ preserved. The unchanged canonical reader still accepts31 exports,3,518 calls
 and410 graph checks. Together with the preceding diagnostic retirement,this
 turn pruned5,410 owned files. One RT input/toolkit root remains289 files,
 190,100,816 logical bytes/191,172,608 allocated path bytes,under3GB.
-[Removed](file-owner-fork-data/cleanup.csv),
-[retained](file-owner-fork-data/retained.csv),
-[final readback](file-owner-fork-data/post-retirement-readback.csv),
-[pre-fix failure readback](file-owner-fork-data/before-post-retirement-failures.csv),
-[remaining tree](file-owner-fork-data/remaining-builds.csv).
+[Removed](../../archive/experiments/rt-live/file-owner-fork-data/cleanup.csv),
+[retained](../../archive/experiments/rt-live/file-owner-fork-data/retained.csv),
+[final readback](../../archive/experiments/rt-live/file-owner-fork-data/post-retirement-readback.csv),
+[pre-fix failure readback](../../archive/experiments/rt-live/file-owner-fork-data/before-post-retirement-failures.csv),
+[remaining tree](../../archive/experiments/rt-live/file-owner-fork-data/remaining-builds.csv).

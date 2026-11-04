@@ -9,7 +9,7 @@ wrapper replaces their old load-only entries with private map storage for the
 records, zone/list data or XArray/cursor data. Six objects admit on canonical
 stock Linux in KVM. The existing NET-enabled test image executes them; results
 are compared with the separate native guest records already published by the
-[watermark](../zone-compiled-steps/README.md) and
+[watermark](../../../../../archive/experiments/proto/archive/loops/zone-compiled-steps/README.md) and
 [XArray](../xarray-compiled-steps/README.md) prototypes.
 
 **Result:** All **45,864 watermark** and **4,320 XArray** completions match.

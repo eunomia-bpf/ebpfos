@@ -9,7 +9,7 @@ paths**, with an instruction-limit failure and own body `not_checked`.
 This is a hypothetical rank assuming the top three blockers admit, not 846
 new admissions. [priority.csv](priority.csv) preserves that distinction.
 
-The earlier [descriptor-table prototype](../fdtable-size-verified-steps/README.md)
+The earlier [descriptor-table prototype](../../../../../archive/experiments/proto/archive/loops/fdtable-size-verified-steps/README.md)
 inlined two scans beneath a caller with a 32-bit count. It did not measure
 this standalone interface. No carried-state encoding is changed here.
 

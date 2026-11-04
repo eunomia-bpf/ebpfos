@@ -10,8 +10,8 @@ other components published and does not restore completed source work.
 Separate native/compiled KVM runs pass 181 checks, including 64 complete state
 comparisons against actual native allocator calls. A fresh prior candidate
 cleanup run passes 161 checks. [Analysis](allocator-analysis.md),
-[checks](allocator-data/checks.csv), [switches](allocator-data/allocator-trials.csv),
-[fields](allocator-data/fields.csv), [timings](allocator-data/timings.csv).
+[checks](../../../archive/experiments/rt-component-runtime/native-entry/allocator-data/checks.csv), [switches](../../../archive/experiments/rt-component-runtime/native-entry/allocator-data/allocator-trials.csv),
+[fields](../../../archive/experiments/rt-component-runtime/native-entry/allocator-data/fields.csv), [timings](../../../archive/experiments/rt-component-runtime/native-entry/allocator-data/timings.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-allocator \

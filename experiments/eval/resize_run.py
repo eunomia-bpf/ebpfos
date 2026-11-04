@@ -10,7 +10,7 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'experiments/rt-live'))
+sys.path.insert(0, str(ROOT / 'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 
@@ -41,9 +41,9 @@ def main():
                 dest.write_bytes(t.extractfile(m).read())
     for name in ['usefulness/sodium_resize.c', 'usefulness/sodium_pool.c',
                  'coverage/resize_hits.bpf.c']:
-        dest = source / 'experiments/eval' / name
+        dest = source / 'archive/experiments/eval' / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes((ROOT / 'experiments/eval' / name).read_bytes())
+        dest.write_bytes((ROOT / 'archive/experiments/eval' / name).read_bytes())
     sdk = a.sdk.resolve()
     includes = ['-I' + str(sdk / d) for d in ['include/uapi', 'tools/include', 'tools/lib']]
     builds = [

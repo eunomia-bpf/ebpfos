@@ -9,7 +9,7 @@ prevented the typed selection and left valid source assembly unlowered.
 The [production compiler and KVM test](../../experiments/p-compiler/c1/analysis.md)
 covers defined and external offset slots without introducing a helper call.
 
-The [October17 core/fair check](../../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
+The [October17 core/fair check](../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
 finds five offset PHI/select expressions in three of290 compiled/unlinked
 source units. The single-load matcher misses those joins. Preserve the
 source CPU indices and join edges, require the existing actual immutable
@@ -18,7 +18,7 @@ Paired KVM admits update_rq_clock and cpu_util as complete programs;
 update_group_capacity retains its earlier write-destination refusal. This is
 two admissions, not an in-place link claim. Retained raw WK logs and both
 actual KVM arms distinguish the source match from its later obligations. The subsequent
-[RT entry check](../../experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md)
+[RT entry check](../experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md)
 links update_rq_clock in place, raising scheduler239→240/827; both normal
 and forced-failure arms restore all343 native entries. cpu_util remains
 at its separate register-entry ABI refusal, despite complete admission.
@@ -51,7 +51,7 @@ Check whether a machine result is an address, offset or slot containing another 
 
 ## GS observations under the landed store rule
 
-The [2026-10-11 GS-origin prototype](../../experiments/proto/archive/native-abi/percpu-gs-origin/analysis.md),
+The [2026-10-11 GS-origin prototype](../experiments/proto/archive/native-abi/percpu-gs-origin/analysis.md),
 raw `results/proto-percpu-gs-origin-20261011/`, records 64 native KVM cases
 on four CPUs. GS base, RDGSBASE and `this_cpu_off` agree with the relocation
 delta. Template plus delta selects the private Linux per-CPU slot; a
@@ -97,10 +97,10 @@ all-writer or allocation-lifetime proof. No annotation or KVM gain follows.
 
 ## Select the template before its field offset, 2026-10-15
 
-The [three-regression compiler comparison/CSVs](../../experiments/u-imports/percpu-selection-order-20261015/analysis.md) finds that generated callers applied a155776-byte original-layout offset before stock `this_cpu_ptr`, which refuses a modified template. The existing core address exposure now selects the whole original CPU area first, then applies only the source's constant in-bounds field displacement. It adds no helper, allocation, scalar-to-pointer authority or verifier relaxation.205 host assertions keep dynamic/negative/out-of-object/nullable selections outside the new reordering. Twelve final KVM loads retain three controls: advanced3/admitted2/lost0; the third caller reaches the independent native write-contract check. Two initial attempts omitted the standard native-boundary pass and are retained separately. No original execution or per-call cost is measured. Raw: `results/u-percpu-selection-20261015/`.
+The [three-regression compiler comparison/CSVs](../experiments/u-imports/percpu-selection-order-20261015/analysis.md) finds that generated callers applied a155776-byte original-layout offset before stock `this_cpu_ptr`, which refuses a modified template. The existing core address exposure now selects the whole original CPU area first, then applies only the source's constant in-bounds field displacement. It adds no helper, allocation, scalar-to-pointer authority or verifier relaxation.205 host assertions keep dynamic/negative/out-of-object/nullable selections outside the new reordering. Twelve final KVM loads retain three controls: advanced3/admitted2/lost0; the third caller reaches the independent native write-contract check. Two initial attempts omitted the standard native-boundary pass and are retained separately. No original execution or per-call cost is measured. Raw: `results/u-percpu-selection-20261015/`.
 
 
-The [checked scheduler counter prototype/CSVs](../../experiments/proto/archive/typed-memory/sched-percpu-array-checks/README.md) repeats this ordering requirement on October16. A checked0–9 index still leaves a forbidden variable template offset; ten constant template offsets then reject as modified per-CPU pointers. Keeping the original template and selecting149408+8×index in the existing instruction descriptor reaches the independent source-write check. The frozen source-write compiler derives ten exact counter-element rows before load; identical ELF bytes reject without them and admit with them(141 processed instructions,unchanged1,000,000 limit). The original task write remains. Numeric bounds supply neither a new helper ABI nor field permission; no source execution or runtime cost is measured. Raw: `results/proto-sched-percpu-array-checks-20261016-01/`.
+The [checked scheduler counter prototype/CSVs](../experiments/proto/archive/typed-memory/sched-percpu-array-checks/README.md) repeats this ordering requirement on October16. A checked0–9 index still leaves a forbidden variable template offset; ten constant template offsets then reject as modified per-CPU pointers. Keeping the original template and selecting149408+8×index in the existing instruction descriptor reaches the independent source-write check. The frozen source-write compiler derives ten exact counter-element rows before load; identical ELF bytes reject without them and admit with them(141 processed instructions,unchanged1,000,000 limit). The original task write remains. Numeric bounds supply neither a new helper ABI nor field permission; no source execution or runtime cost is measured. Raw: `results/proto-sched-percpu-array-checks-20261016-01/`.
 
 ## WK per-CPU layout readback, 2026-10-16
 

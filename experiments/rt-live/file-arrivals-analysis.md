@@ -10,8 +10,8 @@ runs. A generic source-image correction restores19 complete-load admissions
 and produces three new real-entry links: `folio_mark_dirty_lock`, `pipe_lock`
 and `pipe_unlock`. Their scoped sequence is3→0→3→0 with15 matching entry-word
 checks and five compiled workload windows equal to separately booted native.
-[Intake](file-arrivals-data/intake.csv), [checked named receipts](file-arrivals-data/live/functions.csv),
-[workloads](file-arrivals-data/live/named-workload.csv).
+[Intake](../../archive/experiments/rt-live/file-arrivals-data/intake.csv), [checked named receipts](../../archive/experiments/rt-live/file-arrivals-data/live/functions.csv),
+[workloads](../../archive/experiments/rt-live/file-arrivals-data/live/named-workload.csv).
 
 The controlled final workload uses ordinary file, descriptor-alias, mapping,
 pipe, memfd/seal and page-crossing vmsplice syscalls under BusyBox. Each of its
@@ -20,8 +20,8 @@ record32 real-entry calls each to `pipe_lock` and `pipe_unlock`,64 combined.
 `folio_mark_dirty_lock` is linked but has zero observed calls. The two pipe
 functions are exercised through Linux's existing vmsplice callers, not a BPF
 test entry. No timing study runs; individual per-call medians/tails remain
-unmeasured. [Checks](file-arrivals-data/checks.csv), [calls](file-arrivals-data/live/call-counts.csv),
-[cost scope](file-arrivals-data/per-call-cost.csv).
+unmeasured. [Checks](../../archive/experiments/rt-live/file-arrivals-data/checks.csv), [calls](../../archive/experiments/rt-live/file-arrivals-data/live/call-counts.csv),
+[cost scope](../../archive/experiments/rt-live/file-arrivals-data/per-call-cost.csv).
 
 ## Generic repair and remaining refusals
 
@@ -53,8 +53,8 @@ contract, and one unestablished destructive-dispatch target set. These remain
 entry checks/runtime refusals; admission alone does not authorize linking.
 The live named catalog's generic refusal is retained alongside the earlier
 precise preparation reason. No native fallback is credited as compiled work.
-[Every refusal](file-arrivals-data/entry-refusals.csv),
-[classes](file-arrivals-data/entry-classes.csv).
+[Every refusal](../../archive/experiments/rt-live/file-arrivals-data/entry-refusals.csv),
+[classes](../../archive/experiments/rt-live/file-arrivals-data/entry-classes.csv).
 
 ## Workload failure and diagnostic export
 
@@ -83,7 +83,7 @@ the complete raw export records both workload status7 and controller status0.
 The shared reader correctly rejects this incomplete/failing workload rather
 than awarding cohort credit. This is a workload-exit control, not an injected
 component error or a general rollback proof.
-[Failure-export control](file-arrivals-data/failure-export.csv).
+[Failure-export control](../../archive/experiments/rt-live/file-arrivals-data/failure-export.csv).
 
 ## Scope, headline and retention
 
@@ -105,7 +105,7 @@ simultaneous activations. Two newly linked functions have positive execution
 witnesses; one is unobserved. The shared checked-cohort reader accepts the
 same CSV schema and WK's collector now discovers RT named source cohorts at
 `*-data/live`, so publication does not wait on another lane's run.
-[Headline](file-arrivals-data/headline.csv).
+[Headline](../../archive/experiments/rt-live/file-arrivals-data/headline.csv).
 
 Linux pipe/page-cache layouts, ownership and locking stay in place. This step
 adds no per-call selection operation, but establishes no zero-overhead claim.
@@ -130,6 +130,6 @@ Post-deletion readback reproduces every evidence CSV from `outputs.zip`,
 recovers the actual workload binaries and original source-image input, and
 checks both unchanged archive hashes. The common collector again rejects the
 intentional exit7 workload. All14 serial streams, including the two incomplete
-compiled starts, remain readable. [Archive inventory](file-arrivals-data/archives.csv),
-[retirement](file-arrivals-data/retirement.csv),
-[readback](file-arrivals-data/archive-readback.csv).
+compiled starts, remain readable. [Archive inventory](../../archive/experiments/rt-live/file-arrivals-data/archives.csv),
+[retirement](../../archive/experiments/rt-live/file-arrivals-data/retirement.csv),
+[readback](../../archive/experiments/rt-live/file-arrivals-data/archive-readback.csv).

@@ -2,7 +2,7 @@
 
 A function's successful BPF emission does not guarantee that a load contains every body required to check it. A callee can be compiled in the inventory yet absent from a selected open load group, so a libbpf failure must not be reported as the caller's verifier rejection or as proof that the immediate callee never compiled.
 
-The [October20 memory overlap rerun](../../experiments/p-asm-files/memory-20261020/analysis.md)
+The [October20 memory overlap rerun](../experiments/p-asm-files/memory-20261020/analysis.md)
 initially lifts `memset_orig` but omits the separately called `memset` entry.
 KVM stops in libbpf before verification. Selecting both original symbols from
 the same assembled object supplies the complete fixture closure and admits

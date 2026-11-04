@@ -3,8 +3,8 @@
 **267 functions linked in place together:225 kernel/sched plus42 across11
 other source modules;68/1,012 canonical BusyBox members.** No new name or
 source body is added. The same offered update leaves266 active with the old
-controller and267 with the fix. [Functions and cost columns](cold-resident-data/functions.csv),
-[modules](cold-resident-data/modules.csv), [before/after and negative controls](cold-resident-data/refusal-controls.csv).
+controller and267 with the fix. [Functions and cost columns](../../archive/experiments/rt-live/cold-resident-data/functions.csv),
+[modules](../../archive/experiments/rt-live/cold-resident-data/modules.csv), [before/after and negative controls](../../archive/experiments/rt-live/cold-resident-data/refusal-controls.csv).
 
 The earlier [load-refusal repair](resident-refusal-analysis.md) preserved a
 resident only when the offered graph failed loading. If both graphs loaded
@@ -21,7 +21,7 @@ activation code or configuration is added.
 The diagnostic reverses complete LLVM definition order before ordinary llc
 emission. It changes no body, function type, source write authority or native
 import. All three emitted function bodies are byte-identical, including the
-load entry and native forwarding body. [Body comparison](cold-resident-data/unchanged-bodies.csv).
+load entry and native forwarding body. [Body comparison](../../archive/experiments/rt-live/cold-resident-data/unchanged-bodies.csv).
 The mutex export's BTF ordinal changes2→63. The current L1 pair interface
 accepts only one compiled ordinal, so the old controller refuses `-95` and
 links266 despite both loads succeeding. The fixed controller records that
@@ -40,38 +40,38 @@ compiled arms freshly admit267 pairs, retain one resident, keep267 active
 together and restore267. Both report one offered cold refusal, zero selected
 cold failures, zero load failures and zero controller errors. Two journals
 hold234+33 entries from the ready snapshot; no module completion or
-whole-image batch is awaited. [Arms](cold-resident-data/arms.csv),
-[progress](cold-resident-data/progress.csv), [journals](cold-resident-data/journals.csv).
+whole-image batch is awaited. [Arms](../../archive/experiments/rt-live/cold-resident-data/arms.csv),
+[progress](../../archive/experiments/rt-live/cold-resident-data/progress.csv), [journals](../../archive/experiments/rt-live/cold-resident-data/journals.csv).
 
 All4,074 entry-byte checks pass: actual E9 targets, invalid-wave preservation,
 both selected versions, reverse rollback and native-byte restoration.
-[Entry checks](cold-resident-data/entry-bytes.csv). Separate native completes
+[Entry checks](../../archive/experiments/rt-live/cold-resident-data/entry-bytes.csv). Separate native completes
 two BusyBox blocks. Normal switching completes35, including two at267;
 forced failure completes32 plus362 partial bytes. Every complete body equals
 native; the partial tail gets no complete-block credit.
-[Workload](cold-resident-data/workload.csv). The old control restores266 with
+[Workload](../../archive/experiments/rt-live/cold-resident-data/workload.csv). The old control restores266 with
 zero controller errors. The negative control presents a loaded graph without
 the requested schedule export: both loads succeed, both cold attempts refuse
 `-2`, and it stays ineligible while the one valid control binding switches
 and restores. This verifies that retry does not promote an unchecked first
-graph. [Old control](cold-resident-data/before-control-arm.csv),
-[negative control](cold-resident-data/negative-control-arm.csv),
-[control workload and byte checks](cold-resident-data/control-workload.csv).
+graph. [Old control](../../archive/experiments/rt-live/cold-resident-data/before-control-arm.csv),
+[negative control](../../archive/experiments/rt-live/cold-resident-data/negative-control-arm.csv),
+[control workload and byte checks](../../archive/experiments/rt-live/cold-resident-data/control-workload.csv).
 
 All267 selected ELF/authority/final-IR triples and the ready manifest are
 unchanged from [the267-entry intake](ready267-analysis.md).
-[Resident triples](cold-resident-data/resident-triples.csv). Membership flags
+[Resident triples](../../archive/experiments/rt-live/cold-resident-data/resident-triples.csv). Membership flags
 come from that committed cohort; no new BusyBox path census is inferred.
 The actual retained mutex JIT, native bodies, loaded callees and static caller
 paths are dumped again with execution-image address resolution:898 decoded
 instructions and two aligned static oracle caller edges. The retained root
 stays17 instructions/66B against native9/44B; its slow-path forwarding body
-stays nine instructions/27B. The [prior instruction attribution](resident-refusal-data/remaining-instructions.csv)
+stays nine instructions/27B. The [prior instruction attribution](../../archive/experiments/rt-live/resident-refusal-data/remaining-instructions.csv)
 still applies; native __mutex_lock contributes423 static instructions in each
 image, not423 instructions of framework overhead.
-[Code extents](cold-resident-data/code-counts.csv),
-[every instruction](cold-resident-data/instructions.csv),
-[transfers](cold-resident-data/calls.csv), [callers](cold-resident-data/native-callers.csv).
+[Code extents](../../archive/experiments/rt-live/cold-resident-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/cold-resident-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/cold-resident-data/calls.csv), [callers](../../archive/experiments/rt-live/cold-resident-data/native-callers.csv).
 This cold-path repair removes no body instruction. Source entries still use
 one direct JMP; it adds no per-call lock, atomic, lookup, version check,
 ticket, counter, argument adapter or eBPF program-run wrapper. Existing
@@ -90,6 +90,6 @@ its historical2,048-subprogram cap, not pristine upstream256 evidence.
 Already-seen names in later snapshots remain deduplicated; this repair covers
 paired preparation, not a general later-snapshot version-update protocol.
 
-After the result/CSV push, removed352159929 logical bytes across3309 files: finished cold-refusal scratch and pushed prior ready267 verifier/transport bulk. All267 selected triples, exact offered inputs/source/controllers, actual JIT/export/code and the latest complete KVM output remain. Operational controller:`.build/rt-whole-scheduler-20261016-01/arrivals/controller-cold-resident`; selected manifest:`results/rt-cold-resident-20261016-01/current-functions.json.gz`. Two RT roots remain. [Inventory](cold-resident-data/retirement.csv).
+After the result/CSV push, removed352159929 logical bytes across3309 files: finished cold-refusal scratch and pushed prior ready267 verifier/transport bulk. All267 selected triples, exact offered inputs/source/controllers, actual JIT/export/code and the latest complete KVM output remain. Operational controller:`.build/rt-whole-scheduler-20261016-01/arrivals/controller-cold-resident`; selected manifest:`results/rt-cold-resident-20261016-01/current-functions.json.gz`. Two RT roots remain. [Inventory](../../archive/experiments/rt-live/cold-resident-data/retirement.csv).
 
-After the [independent-export successor](export-symbol-analysis.md) pushed, its [inventory](export-symbol-data/retirement.csv) retires superseded verifier/transport bulk here. Actual JIT/export/code, exact source/controls, every artifact triple and original mutex loaded/refused logs remain; the successor retains the latest complete KVM output. An interrupted inventory leaves exact prior deletion totals unknown.
+After the [independent-export successor](export-symbol-analysis.md) pushed, its [inventory](../../archive/experiments/rt-live/export-symbol-data/retirement.csv) retires superseded verifier/transport bulk here. Actual JIT/export/code, exact source/controls, every artifact triple and original mutex loaded/refused logs remain; the successor retains the latest complete KVM output. An interrupted inventory leaves exact prior deletion totals unknown.

@@ -19,7 +19,7 @@ old/new controller closures is `task_view_trial.h`; both use the same compiler,
 Linux image, database, libraries, manager and compiled roots. This is an actual
 old-header KVM regression, separate from the deliberately unjournaled control
 also retained in the final controller.
-[Regression](close-data/regression.csv), [prior failing rows](close-data/prior-failures.csv).
+[Regression](../../../archive/experiments/rt-live/policy-conflict/close-data/regression.csv), [prior failing rows](../../../archive/experiments/rt-live/policy-conflict/close-data/prior-failures.csv).
 
 The post-dispatch error uses an ordinary BPF_F_WRONLY userspace request map.
 The unchanged verified manager executes native selection, then userspace reply
@@ -29,8 +29,8 @@ refuses EBUSY. Recovery through the previously frozen private manager refuses
 EPERM and keeps that journal and lease. A healthy manager restores eager
 selection; a subsequent healthy close and reinitialization both succeed.
 No simulated selection, injected bytecode, verifier change or new kernel
-mechanism is used. [Checks](close-data/checks.csv),
-[real manager loads](close-data/write-only-manager.csv).
+mechanism is used. [Checks](../../../archive/experiments/rt-live/policy-conflict/close-data/checks.csv),
+[real manager loads](../../../archive/experiments/rt-live/policy-conflict/close-data/write-only-manager.csv).
 
 Three final KVM boots pass **384 checks**, including 80 common observations
 identical to the separate native oracle, and 24 probe-free graph-lifetime
@@ -42,9 +42,9 @@ probe-free requests, with fresh progress fully contained in every phase.
 Retained SQLite connections and file aliases remain valid through selection,
 failed recovery, protection split/restore and cleanup. Database SHA256 stays
 unchanged in all four boots, including the failing old-header regression.
-[Summary](close-data/summary.csv), [phases](close-data/phases.csv),
-[groups](close-data/groups.csv), [peer jobs](close-data/peer-jobs.csv),
-[overlap](close-data/switch-overlap.csv).
+[Summary](../../../archive/experiments/rt-live/policy-conflict/close-data/summary.csv), [phases](../../../archive/experiments/rt-live/policy-conflict/close-data/phases.csv),
+[groups](../../../archive/experiments/rt-live/policy-conflict/close-data/groups.csv), [peer jobs](../../../archive/experiments/rt-live/policy-conflict/close-data/peer-jobs.csv),
+[overlap](../../../archive/experiments/rt-live/policy-conflict/close-data/switch-overlap.csv).
 
 In the traced final guest, all 128 planned compiled lookup calls reach only the
 expected root. The two earlier lost-begin-reply probes make two eager calls.
@@ -58,8 +58,8 @@ backup-only old-graph survival and retirement on commit while the peer remains;
 all four loaded root instances across the two final compiled boots eventually
 retire. Close itself retains the descriptor, but its eager graph is also held
 by the peer, so this is not an exclusive-backup graph-lifetime proof for close.
-[Routing](close-data/routing.csv), [leases](close-data/leases.csv),
-[final release](close-data/released.csv), [admissions](close-data/admissions.csv).
+[Routing](../../../archive/experiments/rt-live/policy-conflict/close-data/routing.csv), [leases](../../../archive/experiments/rt-live/policy-conflict/close-data/leases.csv),
+[final release](../../../archive/experiments/rt-live/policy-conflict/close-data/released.csv), [admissions](../../../archive/experiments/rt-live/policy-conflict/close-data/admissions.csv).
 
 This is a generic cold native-bootstrap control fix for all task-view owners;
 ordinary calls never read the owner. Both compiled policy objects, declarations,
@@ -70,8 +70,8 @@ separate boot of the same L1-enabled Linux 7.1.8 image with original mmap and no
 views loaded, rather than a separately built stock kernel. Actual image hashes
 and versions are retained. No new timing study, hot instruction, layout,
 compiler rule, kernel, verifier, JIT, budget or KOperation change occurs.
-[Unchanged inputs](close-data/unchanged-inputs.csv),
-[header clients](close-data/client-syntax.csv), [images](close-data/images.csv).
+[Unchanged inputs](../../../archive/experiments/rt-live/policy-conflict/close-data/unchanged-inputs.csv),
+[header clients](../../../archive/experiments/rt-live/policy-conflict/close-data/client-syntax.csv), [images](../../../archive/experiments/rt-live/policy-conflict/close-data/images.csv).
 
 The source contract still requires a private owner per task, serialized control,
 a live manager and no cancellation, signal-handler writers, fork/exec or
@@ -82,7 +82,7 @@ stateful algorithms, workers/IRQ and automatic semantic compatibility are not
 established. Existing task-table load/indirect dispatch remains; total per-call
 cost is unisolated. Earlier usefulness gains 5.58%/6.35% retain their separate
 scope. General PoCs #5/#6 remain unaccepted and their closed timebox is unchanged.
-This fix adds zero linked names; the [frozen headline readback](close-data/linked-headline.csv)
+This fix adds zero linked names; the [frozen headline readback](../../../archive/experiments/rt-live/policy-conflict/close-data/linked-headline.csv)
 is not one jointly resident image. No whole-image batch ran and no lane was
 awaited.
 
@@ -95,8 +95,8 @@ and the corrected reader reproduced the new directory from unchanged raw. No
 KVM rerun or result reclassification followed that destination repair. Raw:
 `results/rt-policy-close-20261017-01/`, final boots at
 `kvm/{native-final,observed-final,lease-final}` and failing diagnostic `kvm/pre-fix`.
-[Replay archives](close-data/archives.csv) retain exact source closures,
+[Replay archives](../../../archive/experiments/rt-live/policy-conflict/close-data/archives.csv) retain exact source closures,
 controllers, inputs, commands and all observations. Expanded owned raw/build
 files retire after this evidence is pushed; two reusable RT roots remain.
 
-After `d78071ae1` was pushed,[retirement](close-data/retirement.csv) removed 246 completed raw/build files and 122,068,992 allocated bytes. Inventory and retained hashes were persisted before deletion and after each removal. No active reader or foreign path was removed. All12 retained paths remain SHA256-identical,including four canonical component artifacts,two image files and six CRC-checked replay archives. [Readback checks](close-data/retirement-checks.csv). Raw directory citations above are now historical;the complete policy-close subtree is gone and two reusable RT roots remain below3GiB.
+After `d78071ae1` was pushed,[retirement](../../../archive/experiments/rt-live/policy-conflict/close-data/retirement.csv) removed 246 completed raw/build files and 122,068,992 allocated bytes. Inventory and retained hashes were persisted before deletion and after each removal. No active reader or foreign path was removed. All12 retained paths remain SHA256-identical,including four canonical component artifacts,two image files and six CRC-checked replay archives. [Readback checks](../../../archive/experiments/rt-live/policy-conflict/close-data/retirement-checks.csv). Raw directory citations above are now historical;the complete policy-close subtree is gone and two reusable RT roots remain below3GiB.

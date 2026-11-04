@@ -6,21 +6,21 @@ verify and 76 publish/switch. Peak simultaneous replacement is one. 63 published
 entries receive no calls. This round increases preparation coverage and repairs
 the execution image; it does not establish the operator's simultaneous batch
 or direct-call target. The preceding image exercised 17 functions/four scheduler
-entries. [Execution changes](matching-data/execution-change.csv) retain the four
+entries. [Execution changes](../../archive/experiments/rt-live/matching-data/execution-change.csv) retain the four
 losses here: two verifier refusals, one stale instruction binding and one
 published timer entry without calls. Inputs and execution images differ.
 
-[Counts](matching-data/counts.csv), [per-function outcomes](matching-data/functions.csv),
-[scope coverage](matching-data/scope-coverage.csv),
-[preparation stops](matching-data/first-stops.csv),
-[load stops](matching-data/admission-stops.csv),
-[owned source artifacts](matching-data/source-inputs.csv),
-[call costs](matching-data/costs.csv), [call distributions](matching-data/calls.csv),
-[protocol checks](matching-data/protocols.csv), [requests](matching-data/operations.csv),
-[guests](matching-data/guest-identity.csv),
-[counterexamples](matching-data/counterexamples.csv),
-[native dependencies](matching-data/native-dependencies.csv) and
-[runner checks](matching-data/orchestration-checks.csv) retain the evidence.
+[Counts](../../archive/experiments/rt-live/matching-data/counts.csv), [per-function outcomes](../../archive/experiments/rt-live/matching-data/functions.csv),
+[scope coverage](../../archive/experiments/rt-live/matching-data/scope-coverage.csv),
+[preparation stops](../../archive/experiments/rt-live/matching-data/first-stops.csv),
+[load stops](../../archive/experiments/rt-live/matching-data/admission-stops.csv),
+[owned source artifacts](../../archive/experiments/rt-live/matching-data/source-inputs.csv),
+[call costs](../../archive/experiments/rt-live/matching-data/costs.csv), [call distributions](../../archive/experiments/rt-live/matching-data/calls.csv),
+[protocol checks](../../archive/experiments/rt-live/matching-data/protocols.csv), [requests](../../archive/experiments/rt-live/matching-data/operations.csv),
+[guests](../../archive/experiments/rt-live/matching-data/guest-identity.csv),
+[counterexamples](../../archive/experiments/rt-live/matching-data/counterexamples.csv),
+[native dependencies](../../archive/experiments/rt-live/matching-data/native-dependencies.csv) and
+[runner checks](../../archive/experiments/rt-live/matching-data/orchestration-checks.csv) retain the evidence.
 
 The input is the earlier union of WK's 139 admitted scheduler names and
 98 BusyBox names, 232 distinct names. Scheduler module membership also includes
@@ -100,7 +100,7 @@ by themselves invalidate the instrumented durations. The run did not retain
 a same-TSC contract for both observation paths, so `cost_established=0`
 means unestablished for that requested cost comparison. Raw medians/tails
 and the +270 ns instrumented aggregate remain in
-[the observations](matching-data/unestablished-cost-distribution.csv).
+[the observations](../../archive/experiments/rt-live/matching-data/unestablished-cost-distribution.csv).
 tracefs_d_revalidate has only one sample per arm, from observer boundaries.
 The shared host was not CPU-isolated.
 

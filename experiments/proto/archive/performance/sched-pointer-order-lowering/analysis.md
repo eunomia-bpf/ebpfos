@@ -4,7 +4,7 @@ No timing study was started. The prior checkpoint and machine-path result
 were already pushed (`9a9991184`, `20d0a9e63`, cleanup `3c09f0058`). The
 question here is generic eligibility and composition in the linked object;
 the named pointer-order shape and its path-dependent timings were already
-measured in [sched-lock-body-cost](../sched-lock-body-cost/README.md).
+measured in [sched-lock-body-cost](../../../../../archive/experiments/proto/archive/performance/sched-lock-body-cost/README.md).
 
 Raw `results/proto-sched-pointer-order-lowering-20261016-01/` contains the
 build/lowering commands, compressed controls, source snapshot, verifier and
@@ -90,7 +90,7 @@ optimization. Stock entry/frame conventions and the current instruction ABI
 remain. The two native E8 calls name the same source lock function; no
 additional native algorithm call is added. There is no external loop state
 in this body. Complete native caller setup and the earlier before-call graph
-remain in [sched-machine-path](../sched-machine-path/README.md).
+remain in [sched-machine-path](../../../../../archive/experiments/proto/archive/performance/sched-machine-path/README.md).
 
 The composed object retains prior bit-search results and RT's constant
 quotient improvement. Relative to the historical original 24,581-byte JIT,

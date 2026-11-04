@@ -49,9 +49,9 @@ healthy; candidate bytes and ABI checks are unchanged. An error after dispatch
 can hide a changed selection, so the logical last-acknowledged bindings are
 not credited as a known physical state. No direct pending-kernel-stack or
 physical-lease-count observation is claimed in this run.
-[Transport preparation](file-recovery-20261019-01-data/transports.csv),
-[full commands/replies](file-recovery-20261019-01-data/application/commands.csv),
-[failed automatic attempts](file-recovery-20261019-01-data/application/rollbacks.csv).
+[Transport preparation](../../archive/experiments/rt-live/file-recovery-20261019-01-data/transports.csv),
+[full commands/replies](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/commands.csv),
+[failed automatic attempts](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/rollbacks.csv).
 
 The owner already arms its journal before selection and retains both descriptor
 leases on error. Its execution barrier returns -130 before spawning another
@@ -61,10 +61,10 @@ the history undo the caller originally requested. A second healthy rollback
 then consumes history and selects version1 at depth1. Both final session
 histories end native at depth0. These distinct transitions are checked by the
 shared reader, including actual binding identities and `recovered_pending`.
-[Recovery protocol](file-recovery-20261019-01-data/protocol.csv),
-[acknowledged recoveries](file-recovery-20261019-01-data/application/recoveries.csv),
-[frozen execution readback](file-recovery-20261019-01-data/frozen-live/readback.csv),
-[write-only execution readback](file-recovery-20261019-01-data/write-only-live/readback.csv).
+[Recovery protocol](../../archive/experiments/rt-live/file-recovery-20261019-01-data/protocol.csv),
+[acknowledged recoveries](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/recoveries.csv),
+[frozen execution readback](../../archive/experiments/rt-live/file-recovery-20261019-01-data/frozen-live/readback.csv),
+[write-only execution readback](../../archive/experiments/rt-live/file-recovery-20261019-01-data/write-only-live/readback.csv).
 
 `expect_failure_rollback_errno:-1` and `expect_recovery_pending:true` are host
 expectations for this deliberate control, not runtime instructions to hide an
@@ -85,9 +85,9 @@ gaps/duplicates. An application directory lock serializes the multi-syscall
 transaction; unchanged native VFS helpers retain their kernel synchronization.
 Group0's failed trial executes version2; the next selected worker really
 executes version1 while group1 stays on version2.
-[Every transaction](file-recovery-20261019-01-data/application/jobs.csv),
-[objects/processes](file-recovery-20261019-01-data/application/processes.csv),
-[overlap/order](file-recovery-20261019-01-data/application/windows.csv).
+[Every transaction](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/jobs.csv),
+[objects/processes](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/processes.csv),
+[overlap/order](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/windows.csv).
 
 Completed file effects remain committed through both recovery operations.
 No inverse is replayed, because this experiment requests no data inverse.
@@ -113,9 +113,9 @@ neither isolated binding prices nor causal algorithm benefits.
 | write-only/after |13.883|10.961|0.790|
 | write-only/native restored |14.826|11.417|0.770|
 
-[Exact windows](file-recovery-20261019-01-data/costs.csv),
-[median/p95/p99/max transaction latency](file-recovery-20261019-01-data/application/distributions.csv),
-[all captured oracle/output bytes](file-recovery-20261019-01-data/oracles.csv).
+[Exact windows](../../archive/experiments/rt-live/file-recovery-20261019-01-data/costs.csv),
+[median/p95/p99/max transaction latency](../../archive/experiments/rt-live/file-recovery-20261019-01-data/application/distributions.csv),
+[all captured oracle/output bytes](../../archive/experiments/rt-live/file-recovery-20261019-01-data/oracles.csv).
 
 ## Remaining component and refusal barriers
 
@@ -132,15 +132,15 @@ whose native void pointee would need a96-byte bpf_raw_tp_link,141 without
 patch sites and26 with sites. Accepting that mismatch would need actual
 registration-to-invocation data/lifetime/context contracts, not erased types.
 The other saved domains remain visible. No new entry-class run, generic ABI
-repair or linked gain is claimed here. [Existing failure-domain extract](file-recovery-20261019-01-data/entry-domain-barriers.csv).
+repair or linked gain is claimed here. [Existing failure-domain extract](../../archive/experiments/rt-live/file-recovery-20261019-01-data/entry-domain-barriers.csv).
 
 Execution uses the retained task-catalog Linux7.1.8#6 image, Clang/LLD18.1.3,
 with TSC before/after: bzImage SHA256
 `c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf`,
 vmlinux SHA256 `5320f468cbedeea50395264ebe1c18f9070db6eaa93a3d8db844a0238ed83af3`.
 It differs from the current shared kernel gitlink. Native Linux runs in a
-separate boot with no selected replacement. [Input hashes](file-recovery-20261019-01-data/identities.csv),
-[clock/version readback](file-recovery-20261019-01-data/clocks.csv).
+separate boot with no selected replacement. [Input hashes](../../archive/experiments/rt-live/file-recovery-20261019-01-data/identities.csv),
+[clock/version readback](../../archive/experiments/rt-live/file-recovery-20261019-01-data/clocks.csv).
 Exact argv and frozen source snapshots remain raw. The common command is
 [documented here](../rt-component-runtime/README.md); generate file plan data
 with `--native-oracle mismatch --rollback-transport frozen` or `write-only`,
@@ -149,7 +149,7 @@ then use `tools/rt.py run`. Re-extract with:
 ```sh
 python3 experiments/rt-live/file_trial_analyze.py \
   --raw results/rt-file-recovery-20261019-01 --runs frozen write-only \
-  --out experiments/rt-live/file-recovery-20261019-01-data/application
+  --out archive/experiments/rt-live/file-recovery-20261019-01-data/application
 python3 -m unittest runtime.tests.test_failure_rollback runtime.tests.test_native_oracle runtime.tests.test_task_workload
 ```
 
@@ -162,4 +162,4 @@ Current controller, original objects/fields, application, observer, matching
 image/SDK, source archives, input/build/run receipts and original plan data
 remain. Both RT roots stay below3GiB. Raw arm paths above are historical;
 all36 host controls and both compact named readbacks still pass after cleanup.
-[Retirement inventory](file-recovery-20261019-01-data/retirement.csv).
+[Retirement inventory](../../archive/experiments/rt-live/file-recovery-20261019-01-data/retirement.csv).

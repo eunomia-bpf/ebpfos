@@ -2,20 +2,20 @@
 
 An admitted BPF object may lack a usable execution method on the configured guest. Load success followed by an unsupported test-run is not a function execution result.
 
-The [October20 file-assembly memory rerun](../../experiments/p-asm-files/memory-20261020/analysis.md)
+The [October20 file-assembly memory rerun](../experiments/p-asm-files/memory-20261020/analysis.md)
 repeats this distinction: canonical stock admits all three lifted memory bodies
 at 369,038 processed instructions, then test-run returns `-524`. The unchanged
 object executes on the existing L1 test-run image; 1,024 separate-native pairs
 and the independent full-buffer model match. Stock admission and different-image
 execution remain separate evidence; no kernel change or whole-image gain follows.
 
-The [October19 address-word entry application](../../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/analysis.md)
+The [October19 address-word entry application](../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/analysis.md)
 adds 3 checked links but records 0 new-target calls. Address-based disassembly,
 including aliases,finds 0 direct calls/jumps to the retained RCU/Intel entries
 and 3 to page validation;indirect calls are outside that count. Source-level
 references therefore do not establish an exercised out-of-line native entry.
 The existing VT control separately records 130 compiled calls and 384 matching
-state checks. [Per-function counts](../../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/functions.csv)
+state checks. [Per-function counts](../experiments/v-verifier/ENTRY-ADDRESS-OFFSETS-20261019/functions.csv)
 keep that representative ABI differential separate from the three unexecuted
 bodies. Raw:`results/v-entry-offsets-20261019/`.
 
@@ -111,7 +111,7 @@ kernel change or claim that the canonical body executed.
 
 ## Atomic-OR comparison attempts, 2026-10-11
 
-The [core atomic-OR prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+The [core atomic-OR prototype](../experiments/proto/atomic-or-retry-collapse/analysis.md)
 repeats the configured-API boundary. Stock admits both collapsed globals,
 but its first comparison helper exits on absent fixture DATASEC metadata.
 After fixing that lookup, helpers fail test-run with `repeat=1` and no
@@ -123,8 +123,8 @@ configured facility. None of those canonical attempts executes a BPF entry.
 The identical BPF objects execute on the existing L1 image, matching 8,192
 sequential inputs and 64 concurrent-round outcomes against separately built
 native original bodies. Stock admission and that different-image execution
-remain separate in the [attempts](../../experiments/proto/atomic-or-retry-collapse/attempts.csv)
-and [guests](../../experiments/proto/atomic-or-retry-collapse/guests.csv).
+remain separate in the [attempts](../experiments/proto/atomic-or-retry-collapse/attempts.csv)
+and [guests](../experiments/proto/atomic-or-retry-collapse/guests.csv).
 The initial transport's completion text did not check the helper rc;
 publication now requires the actual helper success. A guest's final marker
 proves transport completion, not source entry execution. Raw
@@ -154,7 +154,7 @@ The October15 [NULL-use PoC/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES
 
 ## Atomic bounds diagnostic, October16
 
-The [scheduler atomic-word prototype](../../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
+The [scheduler atomic-word prototype](../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
 first loads six two-function programs and then receives EPERM before its
 first timing window. The configured `bpf_prog_test_run` refuses a program with
 `kop_terminal_effect`; none of those invocations is execution evidence.
@@ -168,7 +168,7 @@ The [October16 destructive-dispatch controls](../../experiments/p-asm-files/nati
 
 ## October 17: an unreachable terminal trap still marked the program
 
-The [field-storage replay/CSVs](../../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+The [field-storage replay/CSVs](../experiments/u-imports/field-storage-layout-20261017/analysis.md)
 admits its private period fixture, then records actual `rc=-1,errno=1` at
 test-run. `bpf_prog_test_run` refuses `kop_terminal_effect` programs before
 invocation, even when this caller's non-NULL private objects make the source
@@ -179,4 +179,4 @@ The failed invocation remains unexecuted evidence, and a larger serial export
 that timed out supplies no completed comparison. Production source bodies
 and the32 in-place links retain their ordinary checks.
 
-The October20 [RT BTF batch/CSV](../../experiments/rt-live/array-query-batches-20261020/analysis.md) repeats this exact boundary: the separately linked type-count body loads, then test-run returns -1/EPERM on input0 in both original and restored arms. All compiled-body execution counts remain0; the named publication transaction and its five workload controls pass separately.
+The October20 [RT BTF batch/CSV](../experiments/rt-live/array-query-batches-20261020/analysis.md) repeats this exact boundary: the separately linked type-count body loads, then test-run returns -1/EPERM on input0 in both original and restored arms. All compiled-body execution counts remain0; the named publication transaction and its five workload controls pass separately.

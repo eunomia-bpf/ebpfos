@@ -11,7 +11,7 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'experiments/rt-live'))
+sys.path.insert(0, str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 

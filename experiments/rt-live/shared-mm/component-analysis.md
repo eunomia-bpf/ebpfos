@@ -6,8 +6,8 @@ in **four immutable views of two exports**. The observed guest records **eight
 expected/eight actual compiled calls:four mmap and four munmap** from three PIDs.
 Two process groups select page-rounded and size-segregated mmap implementations
 alongside unchanged-source munmap over one actual mm/VMA tree.
-[Summary](component-data/summary.csv), [routing](component-data/routing.csv),
-[admission](component-data/admission.csv), [leases](component-data/leases.csv).
+[Summary](../../../archive/experiments/rt-live/shared-mm/component-data/summary.csv), [routing](../../../archive/experiments/rt-live/shared-mm/component-data/routing.csv),
+[admission](../../../archive/experiments/rt-live/shared-mm/component-data/admission.csv), [leases](../../../archive/experiments/rt-live/shared-mm/component-data/leases.csv).
 
 ## Generic cold component loading
 
@@ -27,7 +27,7 @@ versions. Existing mmap policies are freshly recomposed with the unchanged
 LLVM pure-policy checker. Their eight executable sections stay byte-identical
 to the previous fixed policies. Munmap is unchanged Linux-derived logic;
 its eight section records are first measurements of these component copies,
-not an instruction-reduction comparison. [Code](component-data/code.csv).
+not an instruction-reduction comparison. [Code](../../../archive/experiments/rt-live/shared-mm/component-data/code.csv).
 
 At view construction,a negative control deliberately invalidates the second
 compiled function ID after supplying a valid first export. All **eight actual
@@ -35,7 +35,7 @@ controls** (four per compiled guest) refuse with EPROTOTYPE/-91. A failed view
 never yields a descriptor. The unused views' mmap and munmap graph IDs then
 both disappear after all producers close,catching a leaked first-export lease.
 This is failed-preparation cleanup,not rollback of published memory effects.
-[Refusals](component-data/view-refusals.csv).
+[Refusals](../../../archive/experiments/rt-live/shared-mm/component-data/view-refusals.csv).
 
 ## Shared-state and code ownership
 
@@ -52,8 +52,8 @@ Group1 reads and protects/restores the creator's VMA,uses its own mmap/munmap
 pair,then removes both persistent mappings. It restores native selection and
 exits;both remaining export IDs disappear. The unchanged native mmap/unmap
 locking and file/VMA ownership enforce these finite shared-state transitions.
-[Individual checks](component-data/checks.csv), [groups](component-data/groups.csv),
-[compatibility obligations](component-data/compatibility.csv).
+[Individual checks](../../../archive/experiments/rt-live/shared-mm/component-data/checks.csv), [groups](../../../archive/experiments/rt-live/shared-mm/component-data/groups.csv),
+[compatibility obligations](../../../archive/experiments/rt-live/shared-mm/component-data/compatibility.csv).
 
 The uninstrumented compiled arm establishes task-only retention. In the observed
 arm,both fentry links and their observer objects are detached before each
@@ -78,15 +78,15 @@ checks,not a new per-call gate.
 Three additional fresh native/compiled guests pass the preceding single-export
 case:45 functional/18 lifecycle checks,four actual observed compiled calls.
 The reader also reproduces all seven historical lease tables byte-for-byte
-from the prior compact observations. [Regression](component-data/regression.csv),
-[fresh single-export results](component-data/single/summary.csv).
+from the prior compact observations. [Regression](../../../archive/experiments/rt-live/shared-mm/component-data/regression.csv),
+[fresh single-export results](../../../archive/experiments/rt-live/shared-mm/component-data/single/summary.csv).
 All six guests pass,with90 functional/54 lifecycle checks total;the component
 and regression call counts are kept separate.
 
 Scoped source inspection found admitted flock/epoll_wait candidates were actual
 configuration-disabled ENOSYS bodies. They were excluded as sleeping-call
 experiments and earn no new execution credit.
-[Actual final-IR diagnostics](component-data/candidate-diagnostics.csv).
+[Actual final-IR diagnostics](../../../archive/experiments/rt-live/shared-mm/component-data/candidate-diagnostics.csv).
 A sleeping selected frame,kernel workers/interrupts,arbitrary internal-function
 routing,automatic invariant inference,two stateful allocator/scheduler algorithms,
 autonomous agent evolution and complete compiled runtime remain open. The hint
@@ -102,17 +102,17 @@ No whole-image compilation or verification batch is run by RT.
 Raw: `results/rt-mm-component-20261017-01/kvm/` and `single/kvm/` underneath
 that result directory. All six use4 vCPUs/2GiB,TSC selected and read back before
 and after. Native Linux is booted separately. Actual
-[component image hashes/versions](component-data/images.csv) and
-[regression image hashes/versions](component-data/single/images.csv),not the
+[component image hashes/versions](../../../archive/experiments/rt-live/shared-mm/component-data/images.csv) and
+[regression image hashes/versions](../../../archive/experiments/rt-live/shared-mm/component-data/single/images.csv),not the
 later repository kernel gitlink,identify execution. LLVM18.1.3,the inherited
 2,048-subprogram ceiling and1,000,000 processed-instruction limit stay unchanged;
 this is L1 admission,not upstream-stock whole-kernel verification.
 
-[Exact archives](component-data/archives.csv) retain compiler include dependencies,
+[Exact archives](../../../archive/experiments/rt-live/shared-mm/component-data/archives.csv) retain compiler include dependencies,
 original/changed IR and obligations,prepared metadata,all bodies/probes/controllers,
 commands/build logs,and all six real guest observations. Both archives pass full
 CRC readback. Shared images,SDK and preceding source replays remain retained
 inputs. Completed scratch/raw copies retire after these extracts are pushed;
 two reusable RT build roots remain below3GiB.
 
-After `63e746749` was pushed, [retirement](component-data/retirement.csv) removed 276 completed files / 15,597,568 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,918 current canonical references, both manifests, both image pairs and two exact replay archives remain hash-identical. Fifteen functional CSVs reproduce byte-for-byte from extracted six-guest observations. [Readback](component-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.
+After `63e746749` was pushed, [retirement](../../../archive/experiments/rt-live/shared-mm/component-data/retirement.csv) removed 276 completed files / 15,597,568 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,918 current canonical references, both manifests, both image pairs and two exact replay archives remain hash-identical. Fifteen functional CSVs reproduce byte-for-byte from extracted six-guest observations. [Readback](../../../archive/experiments/rt-live/shared-mm/component-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.

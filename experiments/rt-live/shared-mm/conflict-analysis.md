@@ -6,8 +6,8 @@ Two independent process groups select unchanged-source O0/O2 and two different
 mmap hint policies through the existing task-entry framework. The observation
 arm records **130 expected /130 actual compiled calls** and all eight final
 loaded graph instances disappear after their owners release them.
-[Summary](conflict-data/summary.csv), [routing](conflict-data/routing.csv),
-[individual checks](conflict-data/checks.csv).
+[Summary](../../../archive/experiments/rt-live/shared-mm/conflict-data/summary.csv), [routing](../../../archive/experiments/rt-live/shared-mm/conflict-data/routing.csv),
+[individual checks](../../../archive/experiments/rt-live/shared-mm/conflict-data/checks.csv).
 
 The next shared-state experiment found and repaired a real compatibility gap:
 both hint algorithms preserved `MAP_FIXED` but transformed
@@ -24,8 +24,8 @@ returning `EINVAL`; six joint claim checks fail because the policies choose
 different addresses for the same exact interval. Both groups exit nonzero;
 the controller summary is13, including those two exits. Unexpected successful
 allocations are explicitly reaped, without rollback credit.
-[Retained failures](conflict-data/before-failures.csv),
-[all attempts](conflict-data/attempts.csv). The first host attempt missed the
+[Retained failures](../../../archive/experiments/rt-live/shared-mm/conflict-data/before-failures.csv),
+[all attempts](../../../archive/experiments/rt-live/shared-mm/conflict-data/attempts.csv). The first host attempt missed the
 frozen source tree's replay-directory dependency and made no KVM call; the
 corrected dependency link precedes all four boots.
 
@@ -50,13 +50,13 @@ nondeterministic: extraction checks the joint outcome rather than comparing
 which group won against another guest. Deterministic rows match the native
 oracle. Across the three guests,36 unaligned refusals,36 peer collision
 refusals,36 competing claims,36 cross-version removals and18 remaps pass.
-[Per-round outcomes](conflict-data/conflicts.csv).
+[Per-round outcomes](../../../archive/experiments/rt-live/shared-mm/conflict-data/conflicts.csv).
 
 The preceding peer read/split/restore checks, retained mappings through view
 switches,36 fork inheritances and three actual pidfd descriptor transfers
-remain exercised. [Groups](conflict-data/groups.csv),
-[admission](conflict-data/admission.csv), [release](conflict-data/released.csv).
-[Compatibility obligations](conflict-data/compatibility.csv) distinguish
+remain exercised. [Groups](../../../archive/experiments/rt-live/shared-mm/conflict-data/groups.csv),
+[admission](../../../archive/experiments/rt-live/shared-mm/conflict-data/admission.csv), [release](../../../archive/experiments/rt-live/shared-mm/conflict-data/released.csv).
+[Compatibility obligations](../../../archive/experiments/rt-live/shared-mm/conflict-data/compatibility.csv) distinguish
 representation, synchronization/lock order, ownership/lifetimes, callbacks,
 in-flight calls, migration and rollback. Existing native mmap locking and
 state transitions enforce this bounded result; the pure-policy checker does
@@ -66,8 +66,8 @@ No new timing study ran. Actual BPF bodies retain28/55 instructions; each
 changes only the immediate of its existing AND instruction. Loaded root JITs
 retain96/125 instructions and grow three bytes each because that immediate
 needs a wider encoding. Same-source O0/O2 BPF sections are byte-identical.
-[JIT instructions](conflict-data/jit-instructions.csv),
-[counts](conflict-data/jit-counts.csv), [BPF sections](conflict-data/code.csv).
+[JIT instructions](../../../archive/experiments/rt-live/shared-mm/conflict-data/jit-instructions.csv),
+[counts](../../../archive/experiments/rt-live/shared-mm/conflict-data/jit-counts.csv), [BPF sections](../../../archive/experiments/rt-live/shared-mm/conflict-data/code.csv).
 The task-entry table load and indirect call remain; zero total call overhead
 is not established. Previous workload samples are historical, not fresh costs
 for these two changed bodies.
@@ -84,15 +84,15 @@ at the start of this step; these versions add no unique-function coverage.
 
 Raw: `results/rt-mm-conflicts-20261017-01/{before,after}/kvm/`.
 All four boots use4 vCPUs/2GiB with TSC selected and read back.
-[Actual image hashes and Linux versions](conflict-data/images.csv) distinguish
+[Actual image hashes and Linux versions](../../../archive/experiments/rt-live/shared-mm/conflict-data/images.csv) distinguish
 the original native oracle and existing task-entry substrate. LLVM18.1.3 BPF,
 existing L1 extensions and the inherited2,048-subprogram ceiling are unchanged;
 processed-instruction limit remains1,000,000. This is not upstream-stock
-whole-kernel admission. [Checked replay archives](conflict-data/archives.csv)
+whole-kernel admission. [Checked replay archives](../../../archive/experiments/rt-live/shared-mm/conflict-data/archives.csv)
 retain actual objects, original/fixed source snapshots, LLVM obligations,
 controllers/managers, build logs, commands and all four guest observations;
 the preceding placement/task-view replay archives, SDK and execution images
 remain shared inputs. Completed raw/build copies retire only after these
 extracts and analysis are pushed. Two RT build roots remain under3GiB each.
 
-After `54d3c8043` was pushed, [retirement](conflict-data/retirement.csv) removed 1,647 completed files / 28,450,816 allocated bytes across three owned paths: both raw arms and their build/source tree. Those raw directory citations are now historical. Both exact archives and all 6,690 current canonical object/authority/final-IR references remain hash-identical; no live reader referenced the removed paths. The compact observation archive reproduces all 10 functional CSVs byte-for-byte after extraction. [Readback](conflict-data/retirement-checks.csv). Two reusable RT roots remain; the separate bounded arrival batch is active.
+After `54d3c8043` was pushed, [retirement](../../../archive/experiments/rt-live/shared-mm/conflict-data/retirement.csv) removed 1,647 completed files / 28,450,816 allocated bytes across three owned paths: both raw arms and their build/source tree. Those raw directory citations are now historical. Both exact archives and all 6,690 current canonical object/authority/final-IR references remain hash-identical; no live reader referenced the removed paths. The compact observation archive reproduces all 10 functional CSVs byte-for-byte after extraction. [Readback](../../../archive/experiments/rt-live/shared-mm/conflict-data/retirement-checks.csv). Two reusable RT roots remain; the separate bounded arrival batch is active.

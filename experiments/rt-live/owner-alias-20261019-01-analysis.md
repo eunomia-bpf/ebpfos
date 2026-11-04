@@ -6,7 +6,7 @@ original owner's descriptors. This fixes a real rollback failure on the existing
 two-process-group SQLite workload. **New linked names0; existing exports2;
 per-call median/tail unmeasured.** Full PoCs5/6 remain unaccepted. The earlier
 4.88%/5.37% application benefit is a separate measurement, not remeasured here.
-[Summary](owner-alias-20261019-01-data/summary.csv).
+[Summary](../../archive/experiments/rt-live/owner-alias-20261019-01-data/summary.csv).
 
 Raw: `results/rt-owner-alias-20261019-01/`. Four KVM boots form a failed diagnostic
 native/compiled pair and an accepted repaired pair. Both pairs use the identical
@@ -27,9 +27,9 @@ uncertain journal. The workload exits99 and the shared checker rejects the run;
 cleanup/drain is not execution acceptance. Actual source offers subsequently
 report EPIPE and ENOTCONN; the owned process tree drains and all eight final
 root IDs become absent. The host control independently reproduces the premature
-close. [Actual failures and repaired controls](owner-alias-20261019-01-data/aliases.csv),
-[host comparison](owner-alias-20261019-01-data/host-aliases.csv),
-[all boots](owner-alias-20261019-01-data/boots.csv).
+close. [Actual failures and repaired controls](../../archive/experiments/rt-live/owner-alias-20261019-01-data/aliases.csv),
+[host comparison](../../archive/experiments/rt-live/owner-alias-20261019-01-data/host-aliases.csv),
+[all boots](../../archive/experiments/rt-live/owner-alias-20261019-01-data/boots.csv).
 
 `rt_task_view_owner` now binds its record address at successful initialization,
 in addition to the existing creator TID. All public journal operations check
@@ -64,11 +64,11 @@ one actual shared67,268,608-byte read-only inode and its aliases. The observed
 guest records1,208 compiled calls, including1,136 CLI/loader calls through the
 fresh versions, with both exports witnessed in both groups under both versions.
 All eight candidate IDs are absent after final descendant drain and probe detach.
-[Applications](owner-alias-20261019-01-data/applications.csv),
-[checks](owner-alias-20261019-01-data/checks.csv),
-[entry attribution](owner-alias-20261019-01-data/entry-attribution.csv),
-[named commands](owner-alias-20261019-01-data/live/named-commands.csv),
-[lifetimes](owner-alias-20261019-01-data/lifetimes.csv).
+[Applications](../../archive/experiments/rt-live/owner-alias-20261019-01-data/applications.csv),
+[checks](../../archive/experiments/rt-live/owner-alias-20261019-01-data/checks.csv),
+[entry attribution](../../archive/experiments/rt-live/owner-alias-20261019-01-data/entry-attribution.csv),
+[named commands](../../archive/experiments/rt-live/owner-alias-20261019-01-data/live/named-commands.csv),
+[lifetimes](../../archive/experiments/rt-live/owner-alias-20261019-01-data/lifetimes.csv).
 
 Compatibility obligations retain their bounded scope: unchanged kernel
 representation; native lower-VM synchronization and lock order; native file/mm
@@ -94,7 +94,7 @@ Read the evidence without new compiler or KVM calls:
 ```sh
 python3 experiments/rt-live/owner-alias/analyze.py \
   --raw results/rt-owner-alias-20261019-01 \
-  --out experiments/rt-live/owner-alias-20261019-01-data
+  --out archive/experiments/rt-live/owner-alias-20261019-01-data
 ```
 
 Landed runtime/evidence: `346d12a52`. After push, retired 7,588
@@ -105,4 +105,4 @@ two RT roots remain, each below 3GB. The largest inactive RT output archive,
 prior named-source outputs.zip (1,727,687 bytes), was
 also retired after 22 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain; complete prior raw-output replay is no longer available.
-[Retirement](owner-alias-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/owner-alias-20261019-01-data/retirement.csv).

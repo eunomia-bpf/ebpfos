@@ -5,16 +5,16 @@ The scheduler retains140;41 new entries span11 other source modules. Canonical
 BusyBox-path membership grows8→49/1,012 (4.84%). These are installed entry
 bindings, not49 captured source executions. Per-function state/result
 comparisons and per-call median/tail costs remain unmeasured; no new timing
-study runs. [Module counts](busybox-link-data/modules.csv),
-[scope](busybox-link-data/scope.csv), [all181 entries and cost cells](busybox-link-data/functions.csv).
+study runs. [Module counts](../../archive/experiments/rt-live/busybox-link-data/modules.csv),
+[scope](../../archive/experiments/rt-live/busybox-link-data/scope.csv), [all181 entries and cost cells](../../archive/experiments/rt-live/busybox-link-data/functions.csv).
 
 Raw: `results/rt-busybox-link-20261016-01/`. Extract with
 `python3 experiments/rt-live/busybox_link_review.py --run RAW --out EXTRACTS`.
-[Guest outcomes](busybox-link-data/arms.csv), [progress](busybox-link-data/progress.csv),
-[journals](busybox-link-data/journals.csv), [entry bytes](busybox-link-data/entry-bytes.csv),
-[BusyBox blocks](busybox-link-data/workload.csv), [actual JIT extents](busybox-link-data/jit-roots.csv),
-[95 candidate outcomes](busybox-link-data/candidates.csv) and
-[raw refusal extracts](busybox-link-data/refusals.csv) retain the distinctions.
+[Guest outcomes](../../archive/experiments/rt-live/busybox-link-data/arms.csv), [progress](../../archive/experiments/rt-live/busybox-link-data/progress.csv),
+[journals](../../archive/experiments/rt-live/busybox-link-data/journals.csv), [entry bytes](../../archive/experiments/rt-live/busybox-link-data/entry-bytes.csv),
+[BusyBox blocks](../../archive/experiments/rt-live/busybox-link-data/workload.csv), [actual JIT extents](../../archive/experiments/rt-live/busybox-link-data/jit-roots.csv),
+[95 candidate outcomes](../../archive/experiments/rt-live/busybox-link-data/candidates.csv) and
+[raw refusal extracts](../../archive/experiments/rt-live/busybox-link-data/refusals.csv) retain the distinctions.
 
 Inputs are the completed WK BusyBox open-boundary table, compiler c7ed97a6e,
 image7619d6a242d9, and its retained typed sources under
@@ -41,9 +41,9 @@ The first attempt reaches inherited **RLIMIT_NOFILE1024** while holding both
 copies of the140 resident objects and preparing arrivals. Actual loads and cold
 opens return `-EMFILE`; the new wave's manager cannot load. It publishes no new
 entries and restores140; this is a failed controller arm, not growth.
-[Trial](busybox-link-data/fd-limit-trial.csv). The generic cold controller now
+[Trial](../../archive/experiments/rt-live/busybox-link-data/fd-limit-trial.csv). The generic cold controller now
 raises its soft limit to its existing hard limit before loading, measured
-1024→4096 in both final guests. [Readbacks](busybox-link-data/fd-limits.csv).
+1024→4096 in both final guests. [Readbacks](../../archive/experiments/rt-live/busybox-link-data/fd-limits.csv).
 No hard limit, verifier limit or source-call instruction changes. The first
 controller rebuild omitted the L1 UAPI include and fails; the corrected build
 uses the existing SDK interface and static LLVM support linkage. A launcher
@@ -55,7 +55,7 @@ With descriptors available, the initially emitted cohort **faults at the real
 `bpf_prog_c51735a41a7fe093_d_lru_del+0x8e/0x90`, an invalid-op path. The serial
 retains instruction bytes and the later recursive fault; there is no complete
 guest result or successful rollback from this arm. It receives no successful
-activation count. [Failed execution](busybox-link-data/failed-execution.csv).
+activation count. [Failed execution](../../archive/experiments/rt-live/busybox-link-data/failed-execution.csv).
 The host terminates this owned faulted VM; subsequent transport watches for
 an existing Oops/panic marker and terminates early rather than waiting240s.
 
@@ -77,14 +77,14 @@ and noundef call arguments before emission. Existing caller-closure selection
 propagates these failures without changing source instructions, arguments or
 verifier semantics. Both `d_lru_add` and `d_lru_del` refuse; their native entries
 stay installed in the final arm. All140 baseline objects pass the same audit.
-[Baseline audit](busybox-link-data/baseline-undefined-audit.csv),
-[seven compiler controls](busybox-link-data/undefined-controls.csv).
+[Baseline audit](../../archive/experiments/rt-live/busybox-link-data/baseline-undefined-audit.csv),
+[seven compiler controls](../../archive/experiments/rt-live/busybox-link-data/undefined-controls.csv).
 Defined variable branches, optional arguments and overwritten aggregate poison
 fields remain accepted controls. The first host test build missed Module's
 complete definition; its failure and corrected build are retained. This finite
 sink audit is a diagnostic, not a general absence-of-UB proof. All50 surviving
 ELFs and field tables are byte-identical to their original preparation.
-[Unchanged executables](busybox-link-data/unchanged-executables.csv).
+[Unchanged executables](../../archive/experiments/rt-live/busybox-link-data/unchanged-executables.csv).
 
 The final four-vCPU/2GB KVM compiled arm publishes140, then every41 eligible
 arrival together at the next switch point. An invalid final export preserves
@@ -113,7 +113,7 @@ code retirement, all-function execution, or reversal of source effects.
 
 After `42f6664dd` is pushed, retire **527,578,462 logical bytes** from completed
 BusyBox guest/preparation builds, duplicate selected sources and the preceding
-published `rt-register-20261016-01` raw root. [Retirement extract](busybox-link-data/retirement.csv).
+published `rt-register-20261016-01` raw root. [Retirement extract](../../archive/experiments/rt-live/busybox-link-data/retirement.csv).
 The current raw retains the actual fault serial, both rejected typed inputs,
 small preceding code-audit handoff and181-entry JIT exports for the active
 compiler/call-path follow-up. Keep50 final arrival objects/IR/fields and all140

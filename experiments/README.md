@@ -25,7 +25,7 @@ The [reorganization record](reorg-20261103/analysis.md) and
 | [conform/](conform/) | Compiler and native/JIT conformance evidence. |
 | [e1-carrier/](e1-carrier/) | Current or shared lane records; directory path retained. |
 | [e2-ownership/](e2-ownership/) | Current or shared lane records; directory path retained. |
-| [eval/](eval/) | Evaluation and agent experiment records. |
+| [eval/](../archive/experiments/eval/) | Evaluation and agent experiment records. |
 | [f-per-function/](f-per-function/) | Current or shared lane records; directory path retained. |
 | [formal-f1/](formal-f1/) | Multi-part or incomplete report area; retained pending its owner. |
 | [formal-f2/](formal-f2/) | Multi-part or incomplete report area; retained pending its owner. |
@@ -43,51 +43,51 @@ The [reorganization record](reorg-20261103/analysis.md) and
 | [kfifo-memcpy-lowering/](kfifo-memcpy-lowering/) | Current or shared lane records; directory path retained. |
 | [kfifo-source-closure/](kfifo-source-closure/) | Current or shared lane records; directory path retained. |
 | [lk-component-linker/](lk-component-linker/) | Current or shared lane records; directory path retained. |
-| [m2-busybox-set/](m2-busybox-set/) | Current or shared lane records; directory path retained. |
+| [m2-busybox-set/](../archive/experiments/m2-busybox-set/) | Current or shared lane records; directory path retained. |
 | [m3-busybox-set/](m3-busybox-set/) | Current or shared lane records; directory path retained. |
 | [m3-components/](m3-components/) | Current or shared lane records; directory path retained. |
 | [measure/](measure/) | Current measurement configurations and rung results. |
 | [modules/](modules/) | Current or shared lane records; directory path retained. |
 | [contributor-differential/](omp-differential/) | Current or shared lane records; directory path retained. |
 | [onecode/](onecode/) | Shared-module inventory and deduplication records. |
-| [org-20261025/](org-20261025/) | Multi-part or incomplete report area; retained pending its owner. |
+| [org-20261025/](../archive/experiments/org-20261025/) | Multi-part or incomplete report area; retained pending its owner. |
 | [org-20261027/](org-20261027/) | Multi-part or incomplete report area; retained pending its owner. |
-| [p-asm-files/](p-asm-files/) | Multi-part or incomplete report area; retained pending its owner. |
-| [p-compiler/](p-compiler/) | Retained: uncommitted changes. |
+| [p-asm-files/](../archive/experiments/p-asm-files/) | Multi-part or incomplete report area; retained pending its owner. |
+| [p-compiler/](../archive/experiments/p-compiler/) | Retained: uncommitted changes. |
 | [p-inline-asm/](p-inline-asm/) | Multi-part or incomplete report area; retained pending its owner. |
 | [p-native-record-20261028/](p-native-record-20261028/) | Retained: reader/protected reference: experiments/p-compiler/c5-varargs/config.json. |
 | [p-native-whole-20261028/](p-native-whole-20261028/) | Retained: reader/protected reference: experiments/p-native-record-20261028/config.json. |
-| [p-planner/](p-planner/) | Multi-part or incomplete report area; retained pending its owner. |
-| [p-unblock-callers-20261027/](p-unblock-callers-20261027/) | Multi-part or incomplete report area; retained pending its owner. |
+| [p-planner/](../archive/experiments/p-planner/) | Multi-part or incomplete report area; retained pending its owner. |
+| [p-unblock-callers-20261027/](../archive/experiments/p-unblock-callers-20261027/) | Multi-part or incomplete report area; retained pending its owner. |
 | [pctx-program-context/](pctx-program-context/) | Current or shared lane records; directory path retained. |
 | [perf/](perf/) | Current performance workloads and results. |
-| [pp-process-versions/](pp-process-versions/) | Current or shared lane records; directory path retained. |
-| [proto/](proto/) | Current or shared lane records; directory path retained. |
+| [pp-process-versions/](../archive/experiments/pp-process-versions/) | Current or shared lane records; directory path retained. |
+| [proto/](../archive/experiments/proto/) | Current or shared lane records; directory path retained. |
 | [refusals/](refusals/) | Current refusal inventory and class repairs. |
 | [reorg-20261103/](reorg-20261103/) | This reorganization: decisions, input cleanup and proposed code moves. |
 | [results-archive/](results-archive/) | Current or shared lane records; directory path retained. |
-| [rt-component-runtime/](rt-component-runtime/) | Current or shared lane records; directory path retained. |
-| [rt-linking/](rt-linking/) | Current or shared lane records; directory path retained. |
-| [rt-live/](rt-live/) | Current or shared lane records; directory path retained. |
+| [rt-component-runtime/](../archive/experiments/rt-component-runtime/) | Current or shared lane records; directory path retained. |
+| [rt-linking/](../archive/experiments/rt-linking/) | Current or shared lane records; directory path retained. |
+| [rt-live/](../archive/experiments/rt-live/) | Current or shared lane records; directory path retained. |
 | [s-composed-perf/](s-composed-perf/) | Current or shared lane records; directory path retained. |
 | [sc-static-calls/](sc-static-calls/) | Current or shared lane records; directory path retained. |
-| [sch-file-link/](sch-file-link/) | Current or shared lane records; directory path retained. |
+| [sch-file-link/](../archive/experiments/sch-file-link/) | Current or shared lane records; directory path retained. |
 | [shared-state-methods/](shared-state-methods/) | Current or shared lane records; directory path retained. |
 | [testclean/](testclean/) | Current test-suite cleanup and accounting. |
-| [u-imports/](u-imports/) | Current or shared lane records; directory path retained. |
-| [u-linking/](u-linking/) | Current or shared lane records; directory path retained. |
-| [u-verifier/](u-verifier/) | Current or shared lane records; directory path retained. |
+| [u-imports/](../archive/experiments/u-imports/) | Current or shared lane records; directory path retained. |
+| [u-linking/](../archive/experiments/u-linking/) | Current or shared lane records; directory path retained. |
+| [u-verifier/](../archive/experiments/u-verifier/) | Current or shared lane records; directory path retained. |
 | [units/](units/) | Source-unit compiler work. |
 | [usecases/](usecases/) | Current application and workload use cases. |
-| [v-linking/](v-linking/) | Current or shared lane records; directory path retained. |
-| [v-verifier/](v-verifier/) | Current or shared lane records; directory path retained. |
+| [v-linking/](../archive/experiments/v-linking/) | Current or shared lane records; directory path retained. |
+| [v-verifier/](../archive/experiments/v-verifier/) | Current or shared lane records; directory path retained. |
 | [verifier/](verifier/) | Current verifier work. |
 | [verifier-call-boundary/](verifier-call-boundary/) | Current or shared lane records; directory path retained. |
 | [verifier-context-domains/](verifier-context-domains/) | Current or shared lane records; directory path retained. |
 | [verifier-program-families/](verifier-program-families/) | Current or shared lane records; directory path retained. |
 | [verifier-sleepable-context-slots/](verifier-sleepable-context-slots/) | Current or shared lane records; directory path retained. |
 | [verifier-sleepable-load-contexts/](verifier-sleepable-load-contexts/) | Current or shared lane records; directory path retained. |
-| [vpointer/](vpointer/) | Current pointer-verification work. |
+| [vpointer/](../archive/experiments/vpointer/) | Current pointer-verification work. |
 | [w-blocking/](w-blocking/) | Current or shared lane records; directory path retained. |
 | [wk-busybox-open/](wk-busybox-open/) | Multi-part or incomplete report area; retained pending its owner. |
 | [wk-busybox-worklist/](wk-busybox-worklist/) | Multi-part or incomplete report area; retained pending its owner. |
@@ -99,6 +99,6 @@ The [reorganization record](reorg-20261103/analysis.md) and
 | [wk-cpu-offset-rule/](wk-cpu-offset-rule/) | Multi-part or incomplete report area; retained pending its owner. |
 | [wk-link-regression-20261025/](wk-link-regression-20261025/) | Retained: reader/protected reference: experiments/p-asm-files/binding-regression-20261025/config.json. |
 | [wk-module-cut/](wk-module-cut/) | Multi-part or incomplete report area; retained pending its owner. |
-| [wk-whole-kernel/](wk-whole-kernel/) | Retained: uncommitted changes. |
+| [wk-whole-kernel/](../archive/experiments/wk-whole-kernel/) | Retained: uncommitted changes. |
 | [y-core-design/](y-core-design/) | Current or shared lane records; directory path retained. |
 | [z-componentizer/](z-componentizer/) | Current or shared lane records; directory path retained. |

@@ -2,7 +2,7 @@
 
 The experimental C++ LLVM consumer types **489 reads across 133 cuts**, but
 adds **zero verifier admissions or composed functions**. It is retained under
-`experiments/v-verifier/` in `89d9b53a`; the trial additions to the product
+`archive/experiments/v-verifier/` in `89d9b53a`; the trial additions to the product
 pass have been removed. The stock checker and verifier limits are unchanged.
 
 ## Generic rule and exclusions

@@ -25,15 +25,15 @@ passes3,216 deterministic file/pipe/memfd/copy checks,9,648 across the three
 pairs. The frozen union is not3,364 simultaneous activations. A subsequent checked
 readback includes14 concurrent P/SC additions, making the current whole-image
 union **3,378**;all contributing tables were already committed.
-[Concurrent additions](gap-data/concurrent.csv), [current readback](gap-data/current-headline.csv). These unobserved,
+[Concurrent additions](../../archive/experiments/rt-live/gap-data/concurrent.csv), [current readback](../../archive/experiments/rt-live/gap-data/current-headline.csv). These unobserved,
 probe-free runs establish named publication and whole-workload equality;
 individual calls, function differentials and per-call costs remain unmeasured.
-[First batch](gap-data/batch-01/headline.csv), [second](gap-data/batch-02/headline.csv),
-[whole gap](gap-data/all/headline.csv), [42 checked names](gap-data/all/live/functions.csv).
+[First batch](../../archive/experiments/rt-live/gap-data/batch-01/headline.csv), [second](../../archive/experiments/rt-live/gap-data/batch-02/headline.csv),
+[whole gap](../../archive/experiments/rt-live/gap-data/all/headline.csv), [42 checked names](../../archive/experiments/rt-live/gap-data/all/live/functions.csv).
 
 All1,453 names have one final outcome:42 linked,1,282 preparation refusals,
-124 fresh-load refusals and5 cold-link refusals. [Every outcome](gap-data/all/outcomes.csv)
-and [every class](gap-data/all/refusal-classes.csv) preserve the actual reasons.
+124 fresh-load refusals and5 cold-link refusals. [Every outcome](../../archive/experiments/rt-live/gap-data/all/outcomes.csv)
+and [every class](../../archive/experiments/rt-live/gap-data/all/refusal-classes.csv) preserve the actual reasons.
 The leading preparation classes are233 emitted argument-zero contracts,
 183 entries outside live core text,165 unsupported pointer/nonscalar results,
 148 register-ABI limits and114 missing trace sites. All9 load failures from the
@@ -82,4 +82,4 @@ expanded files/994,234,368 summed allocated path bytes (not measured net freed
 space). Both archives retain their SHA256 values. Post-deletion shared report
 readback reproduces every CSV for both initial batches and the complete gap,
 and all6 serial streams remain readable. The old gap build is gone;only the
-separate unused-input repair build remains. [Retirement](gap-data/retirement.csv).
+separate unused-input repair build remains. [Retirement](../../archive/experiments/rt-live/gap-data/retirement.csv).

@@ -46,7 +46,7 @@ The retained before/after control and final idempotence checks pass without
 removing prototype debug information. Raw:
 `results/sc-native-inline-cr4-20261012/idempotence-before-after.log.gz`.
 
-The [October 14 period-counter prototype/CSV](../../experiments/proto/archive/loops/perf-period-verified-steps/analysis.md)
+The [October 14 period-counter prototype/CSV](../experiments/proto/archive/loops/perf-period-verified-steps/analysis.md)
 repeats the declaration-to-definition failure before KVM: defining the private
 adapter for an already emitted operation retained Clang's declaration scope.
 LLVM refuses `function definition may only have a distinct !dbg attachment`.
@@ -56,7 +56,7 @@ definitions. Raw `results/proto-perf-period-20261014-01/` retains the refusal;
 `-04/` contains the repaired separate KVM pair,1332 originals/2664 compiled
 comparisons with zero errors. No operation or verifier rule is added.
 
-The [October 14 literal-name control/CSV](../../experiments/u-imports/literal-native-imports-20261014/analysis.md)
+The [October 14 literal-name control/CSV](../experiments/u-imports/literal-native-imports-20261014/analysis.md)
 repeats the distinct-declaration refusal while renaming native imports. Create
 a uniqued declaration scope and preserve its empty retained-node list when
 there are no parameters; remap populated parameter scopes without changing

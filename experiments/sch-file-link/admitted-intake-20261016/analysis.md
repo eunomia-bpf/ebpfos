@@ -8,7 +8,7 @@ Both initial and final KVM pairs preserve278 prior bindings and link/restore
 279 across all modules. The sole new binding already emits before the compiler
 change below; it is an intake gain, not a causal admission gain from that rule.
 
-Following the preceding [42-entry contract audit](../body-providers-20261016/analysis.md),
+Following the preceding [42-entry contract audit](../../../archive/experiments/sch-file-link/body-providers-20261016/analysis.md),
 whose arguments are all used, this step takes WK's next SCH-owned class:
 15 own-body-admitted functions with missing runtime providers, plus9 admitted
 functions without a fresh entry verdict. All24 are prepared in scheduler file

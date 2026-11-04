@@ -10,7 +10,7 @@ both controller returns zero. Frozen sources, the reused cut, selected IR,
 objects, native disassembly, stack sizes, complete sample/read streams,
 verifier logs, commands and serial output remain compressed.
 
-The [fixed priority list](../integer-parser-verified-steps/priority.csv) ranks
+The [fixed priority list](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv) ranks
 `acpi_pm_read_verified` seventeenth: WK `20261011T175901Z`, ID 20259,
 loop-bound rejection, 12,263 overlapping compiled callers. Other blockers
 remain, so there is no predicted isolated admission gain. Existing prototype

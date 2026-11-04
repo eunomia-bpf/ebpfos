@@ -17,7 +17,7 @@ source/native image,compiler0d3c5f9ab with NULL64391e131,contracts,authority,
 controller,poisoned-buffer application,workload phases and reader stay fixed.
 The checkout kernel pin remains bb9c7a44d. No new registration,KOperation,
 verifier/permission/budget change,per-function runtime branch or second runner.
-[Executable inputs](groups-inline-20261019-01-data/identities.csv).
+[Executable inputs](../../archive/experiments/rt-live/groups-inline-20261019-01-data/identities.csv).
 
 ## Loaded code and remaining cost
 
@@ -32,9 +32,9 @@ The entry wrapper stays201bytes/51 instructions;two existing bounded group
 functions and field-read helpers remain. Native __x64_sys_getgroups is127bytes/
 40 instructions;groups_to_user has no separate native symbol in this image.
 Existing native user-access wrappers remain25/26bytes plus Linux primitives.
-[Loaded/native counts](groups-inline-20261019-01-data/code-counts.csv),
-[every decoded instruction](groups-inline-20261019-01-data/instructions.csv),
-[resolved compiled calls](groups-inline-20261019-01-data/calls.csv).
+[Loaded/native counts](../../archive/experiments/rt-live/groups-inline-20261019-01-data/code-counts.csv),
+[every decoded instruction](../../archive/experiments/rt-live/groups-inline-20261019-01-data/instructions.csv),
+[resolved compiled calls](../../archive/experiments/rt-live/groups-inline-20261019-01-data/calls.csv).
 Raw code/ holds actual JIT slices,disassemblies and native-image dumps.
 These snapshots expose remaining bounded-loop,field-read and native-boundary
 work;they neither prove plain-call overhead nor measure isolated binding cost.
@@ -55,10 +55,10 @@ output comparisons**. All native/compiled windows overlap. Version1/2/3
 counters remain distinct;18,558 compiled calls are attributed to selected
 servers and216 warmup-child calls excluded. One shared nonzero group_info is
 observed in both groups and both mixed directions.
-[Summary](groups-inline-20261019-01-data/summary.csv),
-[per-version calls](groups-inline-20261019-01-data/counts.csv),
-[shared objects](groups-inline-20261019-01-data/objects.csv),
-[overlap](groups-inline-20261019-01-data/overlap.csv).
+[Summary](../../archive/experiments/rt-live/groups-inline-20261019-01-data/summary.csv),
+[per-version calls](../../archive/experiments/rt-live/groups-inline-20261019-01-data/counts.csv),
+[shared objects](../../archive/experiments/rt-live/groups-inline-20261019-01-data/objects.csv),
+[overlap](../../archive/experiments/rt-live/groups-inline-20261019-01-data/overlap.csv).
 
 Compatibility obligations remain explicit:unchanged native layouts,no good
 version kernel-write authority,immutable group state retained by normal Linux
@@ -70,8 +70,8 @@ verification;its require-all offer refuses and leaves selection/history intact.
 All rollback journals finally drain. These bounded checks do not establish
 mutable competing writers,layout migration,worker/IRQ routing,or an inverse
 for already completed user copies.
-[Checks](groups-inline-20261019-01-data/checks.csv),
-[complete commands/refusals/rollback](groups-inline-20261019-01-data/commands.csv).
+[Checks](../../archive/experiments/rt-live/groups-inline-20261019-01-data/checks.csv),
+[complete commands/refusals/rollback](../../archive/experiments/rt-live/groups-inline-20261019-01-data/commands.csv).
 
 ## Measured benefit and open acceptance
 
@@ -90,9 +90,9 @@ about19.3%/22.8% shorter. **Mixed joint completion still loses:1.27868/1.28314**
 reversed1.27074/1.09748. Native-sham joint ratios1.00321/0.61176/0.95649 retain
 substantial chronology/tail variation. All request medians,p95,p99,maxima,
 matched ratios and individual joint intervals are retained,without subtraction.
-[Distributions](groups-inline-20261019-01-data/distributions.csv),
-[ratios](groups-inline-20261019-01-data/contrasts.csv),
-[joint intervals](groups-inline-20261019-01-data/batch-contrasts.csv).
+[Distributions](../../archive/experiments/rt-live/groups-inline-20261019-01-data/distributions.csv),
+[ratios](../../archive/experiments/rt-live/groups-inline-20261019-01-data/contrasts.csv),
+[joint intervals](../../archive/experiments/rt-live/groups-inline-20261019-01-data/batch-contrasts.csv).
 
 This run supplies an observed per-service benefit while a genuinely different
 peer version shares state,plus a uniform-paired whole-batch benefit. It does
@@ -118,7 +118,7 @@ same strict reader reuses the original observed pair only for its version and
 shared-object witness. It does not establish another observed-call population.
 Six distinct workload boots now pass **147,456 requests,1,152 compatibility
 checks and72 native-equal output comparisons**;the18,558 witnessed compiled
-calls are counted once. [Unique-run accounting](groups-inline-20261019-01-data/unique-runs.csv).
+calls are counted once. [Unique-run accounting](../../archive/experiments/rt-live/groups-inline-20261019-01-data/unique-runs.csv).
 The complete source-verification KVM receipt remains separate from these
 application-boot counts.
 
@@ -129,9 +129,9 @@ service is0.83593 and,with assignments reversed,paired authorization0.82232
 joint completion is0.85334/0.87097 (14.7%/12.9% shorter). Thus the paired-service
 benefit appears again,including while scalar is active on the shared object.
 This is bounded repeat evidence,not a production performance guarantee.
-[Repeat distributions](groups-inline-20261019-01-data/repeat/distributions.csv),
-[repeat ratios](groups-inline-20261019-01-data/repeat/contrasts.csv),
-[all joint intervals](groups-inline-20261019-01-data/repeat/batch-contrasts.csv).
+[Repeat distributions](../../archive/experiments/rt-live/groups-inline-20261019-01-data/repeat/distributions.csv),
+[repeat ratios](../../archive/experiments/rt-live/groups-inline-20261019-01-data/repeat/contrasts.csv),
+[all joint intervals](../../archive/experiments/rt-live/groups-inline-20261019-01-data/repeat/batch-contrasts.csv).
 
 Mixed repeat joint ratios reverse direction:0.69786/1.30766;opposite
 0.71462/1.29686. The favorable first ratios accompany native joint windows
@@ -146,7 +146,7 @@ Disk:after25da4486c andfc1ef1fc5 are confirmed pushed,retire19 duplicate expande
 jobs CSVs totaling17,588,121 logical bytes. Original compressed per-arm request
 rows andall current component/source/controller inputs remain;the common reader
 can regenerate these derived extracts. Do not treat a repeated extraction as
-another guest or observation. [Retirement](groups-inline-20261019-01-data/sample-retirement.csv);
+another guest or observation. [Retirement](../../archive/experiments/rt-live/groups-inline-20261019-01-data/sample-retirement.csv);
 full path/hash inventory is raw sample-retirement.json.gz. Two RT roots remain
 below3GiB each.
 

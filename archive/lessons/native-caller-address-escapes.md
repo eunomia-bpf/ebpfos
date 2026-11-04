@@ -28,7 +28,7 @@ Include assembly-installed data pointers and address materialization in negative
 
 ## Supplied IR address uses and callback returns, 2026-10-26
 
-The [U callback-return repair/CSVs](../../experiments/u-imports/callback-returns-20261026/analysis.md)
+The [U callback-return repair/CSVs](../experiments/u-imports/callback-returns-20261026/analysis.md)
 finds a related omission in the source-effects checker: following operands
 from the selected body missed its address in a global ops initializer and
 another function's registration. Both synthetic return changes were allowed

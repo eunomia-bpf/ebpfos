@@ -1,0 +1,20 @@
+{
+  "tool": "tools/rt.py check-native-objects",
+  "function": "drivers/char/mem.c:null_lseek",
+  "mode": "native-comparison",
+  "versions": [
+    "same source",
+    "return 7; same file-position write",
+    "write 17; refused",
+    "wrong return ABI; refused"
+  ],
+  "rounds": 10,
+  "source_effects": "tools/componentizer/effects",
+  "compiler": "Clang/LLVM 18",
+  "verifier_limits": "unchanged",
+  "native_raw": "results/rt-native-object-20261024-04/check",
+  "entry_regression": "results/rt-native-object-20261024-06/run",
+  "verified_regression": "results/rt-native-object-20261024-08/check",
+  "diagnostics": "results/rt-native-object-20261024-{01,02,03,05,07}",
+  "report": "python3 -m runtime.measure.measurement results/rt-native-object-20261024-04/check results/rt-native-object-20261024-08/check results/rt-native-object-20261024-06/run --kind native-objects --out archive/experiments/rt-linking/native-file-objects-20261024"
+}

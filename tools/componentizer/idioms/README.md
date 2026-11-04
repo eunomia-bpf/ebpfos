@@ -346,7 +346,7 @@ inlining, admission or an executed-call measurement. No code is produced.
 python3 experiments/m2-busybox-set/inline-owners.py \
   --out results/m2-inline-owners-20261007 \
   --structure /path/to/recorded/structure.json --publish
-python3 -m unittest discover -s experiments/m2-busybox-set \
+python3 -m unittest discover -s archive/experiments/m2-busybox-set \
   -p 'test_inline_owners.py'
 ```
 
@@ -464,7 +464,7 @@ or production code generation occurs.
 ```sh
 python3 experiments/m2-busybox-set/local-layouts.py \
   --out results/m2-local-layouts-20261007 --publish
-python3 -m unittest discover -s experiments/m2-busybox-set \
+python3 -m unittest discover -s archive/experiments/m2-busybox-set \
   -p 'test_local_layouts.py'
 ```
 

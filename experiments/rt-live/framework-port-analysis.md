@@ -16,7 +16,7 @@ binaries, plans and command lists; `outputs.zip` retains all sixteen boot
 exports, initial failures and host receipts. The final eight successful arms
 are native/compiled pairs for `task-final`, `task-observed-final`, `batch`,
 and `file-regression`. Archives and small key extracts live alongside this
-analysis in [framework-port-data](framework-port-data/arms.csv). Raw output
+analysis in [framework-port-data](../../archive/experiments/rt-live/framework-port-data/arms.csv). Raw output
 is untracked; archives remain after expanded duplicates are retired.
 
 The native oracle boots separately on the retained L1-capable Linux7.1.8#6
@@ -43,9 +43,9 @@ The same-source policy is made explicit in the separate native oracle.
 
 Both the counter-free and counter-observed task pairs pass all eight phase
 byte comparisons and736 workload checks per arm (2,944 checks across four
-arms). [Commands](framework-port-data/commands.csv),
-[checks](framework-port-data/checks.csv) and
-[differentials](framework-port-data/differential.csv) retain the readback.
+arms). [Commands](../../archive/experiments/rt-live/framework-port-data/commands.csv),
+[checks](../../archive/experiments/rt-live/framework-port-data/checks.csv) and
+[differentials](../../archive/experiments/rt-live/framework-port-data/differential.csv) retain the readback.
 The removable observer records22 actual calls total across `mmap`, `munmap`,
 `ftruncate`, and `sched_get_priority_max`,11 per group; it attaches successfully
 to all four requested exports in each session. The other linked exports are
@@ -64,13 +64,13 @@ classification preserves these results; the earlier pair exports remain under
 `batch-before-refusal-labels` and `task-observed-before-refusal-labels`. The existing alias inverse, handover,
 fork ownership and snapshot checks remain successful.
 
-The [cost table](framework-port-data/sampled-cost.csv) reports every linked
+The [cost table](../../archive/experiments/rt-live/framework-port-data/sampled-cost.csv) reports every linked
 name in these cuts with timings unavailable. This is a counter-only step;
 no new timing study ran. Selection and child draining occur on the cold
 path. The port adds no instruction to ordinary component calls, but does
 not establish zero total overhead or a native-cost distribution.
 
-The [frozen committed WK union](framework-port-data/headline.csv) is3,283
+The [frozen committed WK union](../../archive/experiments/rt-live/framework-port-data/headline.csv) is3,283
 functions; RT gain is0. This is a metadata union of prior checked cuts,
 not3,283 simultaneous entries or a whole-image execution claim. No whole-image
 batch ran. The interface migration advances the requested framework, while
@@ -82,7 +82,7 @@ The first `task` pair has two failed `initial-ptes` checks: the fixture
 requested writable mappings although the retained eager specialization
 requires exactly read-only shared mappings. Disassembly shows the protection
 and flag predicates. Only the fixture was corrected; all failed outputs remain
-in the raw archive and [failure extract](framework-port-data/initial-failures.csv).
+in the raw archive and [failure extract](../../archive/experiments/rt-live/framework-port-data/initial-failures.csv).
 The first observed pair (`task-observed`) supplies an incomplete observer
 plan. Both controllers return2 before target publication; no workload or
 execution credit is assigned. The final plan includes the existing required
@@ -95,7 +95,7 @@ constructor returning errno-1 and the native-selection descriptor-1. Failed
 construction must never publish native selection as if it had succeeded.
 This was found before KVM and is not claimed as an observed injected failure.
 
-[Compatibility obligations](framework-port-data/compatibility.csv) are checked
+[Compatibility obligations](../../archive/experiments/rt-live/framework-port-data/compatibility.csv) are checked
 only for this bounded shared-inode fixture and unchanged layouts. The global
 adapter retains independent per-function L1 journals/visibility points; a
 named list is not an atomic whole-module cutover. The task adapter composes
@@ -116,6 +116,6 @@ build/expanded-raw files (166,898,214 logical bytes;179,486,720 summed allocated
 path bytes). No RT build tree remains. Both retained archives pass CRC/SHA256
 readback unchanged, and the22 sampled calls,2,944 task checks,8,142 file
 differential rows and25 entry-byte checks remain readable.
-[Removal](framework-port-data/cleanup.csv),
-[remaining builds](framework-port-data/remaining-builds.csv), and
-[archive readback](framework-port-data/post-retirement-readback.csv) record this.
+[Removal](../../archive/experiments/rt-live/framework-port-data/cleanup.csv),
+[remaining builds](../../archive/experiments/rt-live/framework-port-data/remaining-builds.csv), and
+[archive readback](../../archive/experiments/rt-live/framework-port-data/post-retirement-readback.csv) record this.

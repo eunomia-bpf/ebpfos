@@ -15,7 +15,7 @@ remain in `results/v-constant-index-arguments-20261011/raw.tar.gz`.
 
 On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 784-object original cut. The symbols lacked executable relocations; DCE and the C++ unused-extern pass removed 21. Three retained IR uses until instcombine removed a tautological-assumption load and unreachable/dead constant users were pruned. All 24 reported relocations then disappeared, but two four-vCPU KVM rounds each admitted zero of 24 and exposed later faults/variables/container access. The full cohort was not rerun. Raw: results/u-unused-extern-20261005/ and results/u-unused-extern-2-20261005/. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
-The October 13 [unsorted frequency-table prototype](../../experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/analysis.md)
+The October 13 [unsorted frequency-table prototype](../experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/analysis.md)
 hit the same declaration-retention problem during the native host link:
 its selected leaf still carried unused hidden kernel externs, and LLD refused
 `__tracepoint_amd_pstate_cppc_req2`. Ordinary LLVM `globaldce` removes the
@@ -59,7 +59,7 @@ Compare executable and BTF/debug relocations, then inspect actual reachable IR u
 
 ## Unused initializer graphs after outlining a count region, October 14
 
-The [rwsem count-region prototype/CSVs](../../experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md)
+The [rwsem count-region prototype/CSVs](../experiments/proto/archive/native-abi/rwsem-count-acquisition-steps/README.md)
 removes the full caller from its isolated module, but hidden task/global
 initializer graphs remain external roots. They introduce native-link imports
 for init_stack, init_top_pgt and scheduling symbols even though the selected
@@ -123,4 +123,4 @@ pointer registers. Native width conversion also matters: the fixture's initial
 assumed overflow refusal was wrong in both native phase-zero guests and is
 retained before the corrected native-equal replay.
 
-The [October26 multi-file scheduler module/CSVs](../../experiments/rt-linking/scheduler-imports-20261026/analysis.md) repeats the distinction before optimization: a header's external data declaration belongs to another translation unit's definition, so it cannot satisfy that unit's source-storage ownership check. Partial native preparation leaves the declaration at its original name and checks aliases at their actual definitions. A reachable declaration remains an ordinary original-symbol dependency; it is not silently renamed or dropped. A host control keeps that live relocation and retains the full-unit refusal, while the complete twelve-method build checks four original allocations in their owning units.
+The [October26 multi-file scheduler module/CSVs](../experiments/rt-linking/scheduler-imports-20261026/analysis.md) repeats the distinction before optimization: a header's external data declaration belongs to another translation unit's definition, so it cannot satisfy that unit's source-storage ownership check. Partial native preparation leaves the declaration at its original name and checks aliases at their actual definitions. A reachable declaration remains an ordinary original-symbol dependency; it is not silently renamed or dropped. A host control keeps that live relocation and retains the full-unit refusal, while the complete twelve-method build checks four original allocations in their owning units.

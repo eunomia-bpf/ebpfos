@@ -20,6 +20,6 @@ exact mapped-initializer equality. Equivalent physical shapes can continue
 to receive a conservative refusal when their mapped constants differ. The
 rule adds no storage, pointer, lifetime or write permission.
 
-The [scheduler replay](../../../experiments/sch-file-link/physical-types-20261016/analysis.md)
+The [scheduler replay](../../experiments/sch-file-link/physical-types-20261016/analysis.md)
 records the observed false refusal, compiler controls and actual verifier stops.
 Joining and emitting a graph establish neither admission nor an entry switch.

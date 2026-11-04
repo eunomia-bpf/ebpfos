@@ -13,7 +13,7 @@ import tarfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'experiments/rt-live'))
+sys.path.insert(0, str(ROOT / 'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 
@@ -144,12 +144,12 @@ def main():
     (inputs / 'workload').write_bytes((source / 'experiments/rt-live/workload.sh').read_bytes())
     own = ['cohort_policy_control.cpp', 'bench.c', 'invalid.bpf.c', 'coverage/exec_hits.bpf.c',
            'usefulness/sodium_exec.c', 'usefulness/sodium_pool.c']
-    own += [str(p.relative_to(ROOT / 'experiments/eval'))
-            for p in sorted((ROOT / 'experiments/eval').rglob('*.h'))]
+    own += [str(p.relative_to(ROOT / 'archive/experiments/eval'))
+            for p in sorted((ROOT / 'archive/experiments/eval').rglob('*.h'))]
     for name in own:
-        dest = source / 'experiments/eval' / name
+        dest = source / 'archive/experiments/eval' / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes((ROOT / 'experiments/eval' / name).read_bytes())
+        dest.write_bytes((ROOT / 'archive/experiments/eval' / name).read_bytes())
     (source / 'experiments/rt-live/function_entries_observe.h').write_bytes(
         (ROOT / 'experiments/rt-live/function_entries_observe.h').read_bytes())
     sdk = a.sdk.resolve()

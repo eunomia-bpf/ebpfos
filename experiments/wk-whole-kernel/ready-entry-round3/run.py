@@ -10,7 +10,7 @@ def packed(p,v):p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(gzip.co
 def runtime_failure_index(raw,committed=None):
  # Use the existing exact-object filter for observed execution failures.
  # Its committed extract survives retirement of the producer's raw tree.
- committed=committed or ROOT/'experiments/rt-live/image-intake-data/runtime-failures.csv'
+ committed=committed or ROOT/'archive/experiments/rt-live/image-intake-data/runtime-failures.csv'
  path=raw/'runtime-failures.json.gz'
  with committed.open()as source:rows=list(csv.DictReader(source))
  if path.exists():rows.extend(json.loads(gzip.decompress(path.read_bytes())))
@@ -50,7 +50,7 @@ def prepare(selection):
     p=w/n.removeprefix('build/');p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(z.read(n))
  (w/'compiled-imports').chmod(0o755)
  # A committed tree,not foreign dirty runtime work,defines this measurement.
- paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live'],cwd=ROOT,text=True).splitlines()
+ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','archive/experiments/rt-live'],cwd=ROOT,text=True).splitlines()
  for path in paths:
   if Path(path).suffix not in ['.py','.cpp','.h','.c','.sh']:continue
   p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',pin+':'+path],cwd=ROOT))

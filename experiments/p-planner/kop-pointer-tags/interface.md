@@ -48,7 +48,7 @@ needs its own static pointer proof. This does not recover a pointer from a
 tagged word loaded from memory, or establish a writer/lifetime contract.
 
 The source change and four-vCPU fixture are described in
-[task-address/README.md](task-address/README.md). The fixture checks both the
+[task-address/README.md](../../../archive/experiments/p-planner/kop-pointer-tags/task-address/README.md). The fixture checks both the
 helper fallback and bound MC-generated current-task read, including a typed
 PID access alongside numeric OR uses. It measures bounded executions; it does
 not establish source admission or composed BusyBox execution.

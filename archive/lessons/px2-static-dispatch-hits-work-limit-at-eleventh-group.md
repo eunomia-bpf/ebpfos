@@ -8,7 +8,7 @@ callees use caller-context versus independent global verification.
 On 2026-10-10, [ad0fb6e5](https://github.com/eunomia-bpf/ebpfos/commit/ad0fb6e5d90636df39ddabf297b998aa59fe84f5)
 published these adjacent-bound controls.
 
-The [eleventh-group prototype](../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/README.md)
+The [eleventh-group prototype](../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/README.md)
 tests static/global noinline dispatch at adjacent bounds 43 and 44. Only guard
 bounds and private dispatcher names change from the preceding bound-40 setup.
 One real KVM guest runs stock Linux 7.1.8 #10 verifier/JIT/budgets unchanged;
@@ -18,7 +18,7 @@ Static 43 admits at 919,704 work instructions, total states 41,760, peak 1,732,
 maximum per instruction 68. Static 44 rejects at 1,000,001 against 1,000,000,
 total 45,431, peak 1,661, maximum 67. Global admits both: 7,018/7,660 work,
 total 177/199, peak 142/150, maximum seven. All mark_read counters are zero.
-[The six-row series](../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/bound-series.csv)
+[The six-row series](../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/bound-series.csv)
 includes the preceding bound 40; each linkage's 43 counters reproduce 40.
 Guards 41/42 are not separately compiled. The adjacent 43/44 boundary applies
 to this fixture/compiler/verifier pair, not Linux generally.
@@ -40,7 +40,7 @@ load, not a reported unbounded loop or stack overflow. These are selected states
 not a proof of one pruning mechanism. Successful logs contain only final
 statistics and the last recurrence's safe message.
 
-[Compiler text](../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/control.csv)
+[Compiler text](../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/control.csv)
 changes only guard bytes 76/84 relative to the preceding bound 40; relocations
 agree within each linkage. Within each bound entry bytes match across linkages,
 as do all dispatcher bytes. Entry target relocation names and BTF linkage
@@ -57,7 +57,7 @@ retain much more measured headroom at the cost of an argument contract;
 static callees can retain caller facts. Both have identical compiler frames
 and the same emitted call structure here. Moving pointer facts across such
 a boundary requires further compiler analysis; no generic pointer rule or
-runtime cost is established. [Measured alternatives](../../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/README.md),
+runtime cost is established. [Measured alternatives](../experiments/proto/archive/loops/bpf-loop-four-eleventh-group/README.md),
 [Design Compilation/Verification](../../docs/design.md).
 
 Global 44 adds only 642 completed work instructions, 22 total states and eight
@@ -107,7 +107,7 @@ admission from instruction size or peak states.
 
 ## What happened
 
-The [bounds 41–44 prototype](../../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
+The [bounds 41–44 prototype](../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
 ran four static pointer-dispatch entries on stock Linux 7.1.8 #10 in one-vCPU
 KVM. Bounds 41, 42 and 43 admitted with identical aggregate counters:
 889,951 processed instructions, 42,774 total states, 1,741 peak states and
@@ -176,7 +176,7 @@ proof, Linux lowering, lane-U decision or WK admission gain follows.
 
 Faithful compilation, termination and unchanged stock budgets remain in
 [design](../../docs/design.md) and [AGENTS.md](../../AGENTS.md).
-The [prototype and CSVs](../../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
+The [prototype and CSVs](../experiments/proto/archive/loops/bpf-loop-record-static-eleventh-group/README.md)
 own this adjacent-bound evidence; no Linux compiler rule was chosen by it.
 
 <a id="px2-static-pointer-dispatch-eleventh-group-limit-related-lessons"></a>

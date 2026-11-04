@@ -6,7 +6,7 @@ Raw attempts: `results/proto-continuation-bounded-handoffs-20261012-01/`,
 selected IR, objects, full read streams, commands and guest/verifier logs remain
 compressed. Private scratch is archived and checked before removal, after
 publication. This answers the next question in
-[compiled handoff](../continuation-compiled-handoff/README.md); earlier authored
+[compiled handoff](../../../../../archive/experiments/proto/archive/loops/continuation-compiled-handoff/README.md); earlier authored
 command-loop prototypes did not repeatedly move this cut Linux record.
 
 Only `strpbrk` is extracted from canonical `linked-ir.bc`, read in place.

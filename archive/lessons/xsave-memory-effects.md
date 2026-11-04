@@ -6,17 +6,17 @@ These related records were merged on 2026-10-27. Each section retains the origin
 <a id="xsave-zero-mask-still-needs-header-memory--a-zero-xsave-mask-still-needs-aligned-header-memory"></a>
 # A zero XSAVE mask still needs aligned header memory
 
-An empty requested-state mask does not make a machine instruction effect-free. Removing a save because its successful destination bytes do not change can lose alignment checks, header accesses and faults. The [native XSAVE analysis](../../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) separates those effects from selected payload writes.
+An empty requested-state mask does not make a machine instruction effect-free. Removing a save because its successful destination bytes do not change can lose alignment checks, header accesses and faults. The [native XSAVE analysis](../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) separates those effects from selected payload writes.
 
 <a id="xsave-zero-mask-still-needs-header-memory--what-happened"></a>
 ## What happened
 
-On 2026-10-10, GCC 13.3 first failed to build because `vmalloc_to_page` lacked its declaring header; that attempt ran no guest. The repaired probe used QEMU 8.2.2 and native Linux 7.1.8-b809cfaaf37b-dirty #63 in four-vCPU AMD/KVM. Both attempts and their actual commands remain in the [analysis and CSV](../../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md).
+On 2026-10-10, GCC 13.3 first failed to build because `vmalloc_to_page` lacked its declaring header; that attempt ran no guest. The repaired probe used QEMU 8.2.2 and native Linux 7.1.8-b809cfaaf37b-dirty #63 in four-vCPU AMD/KVM. Both attempts and their actual commands remain in the [analysis and CSV](../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md).
 
-The [native XSAVE64 prototype](../../experiments/proto/archive/native-abi/xsave-fault-memory/README.md)
+The [native XSAVE64 prototype](../experiments/proto/archive/native-abi/xsave-fault-memory/README.md)
 ran 640 calls in one four-vCPU KVM guest, including 320 hard timers. Its
 README analyzes `results/px3-xsave-fault-memory-20261010-02/`; adjacent
-[measurements.csv](../../experiments/proto/archive/native-abi/xsave-fault-memory/measurements.csv)
+[measurements.csv](../experiments/proto/archive/native-abi/xsave-fault-memory/measurements.csv)
 retains the cases, full register results, destination counts and one
 clock-watchdog notice. Raw changed-byte maps independently match all counts.
 
@@ -52,7 +52,7 @@ No compiler pass, verifier rule, BPF admission or boot handoff was tested.
 <a id="xsave-zero-mask-still-needs-header-memory--root-cause"></a>
 ## Root cause
 
-The mistaken abstraction equates no selected payload with no memory or exception effect. The [zero-mask controls](../../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) show unchanged bytes on success alongside faults for unmapped or misaligned destinations. Faulting canary preservation remains a bounded observation, not an all-or-nothing save contract.
+The mistaken abstraction equates no selected payload with no memory or exception effect. The [zero-mask controls](../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) show unchanged bytes on success alongside faults for unmapped or misaligned destinations. Faulting canary preservation remains a bounded observation, not an all-or-nothing save contract.
 
 <a id="xsave-zero-mask-still-needs-header-memory--options-and-trade-offs"></a>
 ## Options and trade-offs
@@ -62,12 +62,12 @@ Dropping zero-mask operations is cheap but loses measured Linux machine effects.
 <a id="xsave-zero-mask-still-needs-header-memory--decision-and-rule-location"></a>
 ## Decision and rule location
 
-No lowering was introduced. [Design Architecture](../../docs/design.md#architecture) owns instruction fidelity; the [producer](../../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) retains the controlled timer's limited FPU scope rather than defining a generic interrupt API.
+No lowering was introduced. [Design Architecture](../../docs/design.md#architecture) owns instruction fidelity; the [producer](../experiments/proto/archive/native-abi/xsave-fault-memory/analysis.md) retains the controlled timer's limited FPU scope rather than defining a generic interrupt API.
 
 <a id="xsave-zero-mask-still-needs-header-memory--notice-it-early"></a>
 ## Notice it early
 
-Test zero masks with mapped, misaligned and unmapped headers, compare full destination canaries, and retain exception registers separately from write counts. A saved image must satisfy restore obligations before it is ever used for XRSTOR. The [647-row CSV](../../experiments/proto/archive/native-abi/xsave-fault-memory/measurements.csv) also retains the initial host failure.
+Test zero masks with mapped, misaligned and unmapped headers, compare full destination canaries, and retain exception registers separately from write counts. A saved image must satisfy restore obligations before it is ever used for XRSTOR. The [647-row CSV](../experiments/proto/archive/native-abi/xsave-fault-memory/measurements.csv) also retains the initial host failure.
 
 <a id="xsave-zero-mask-still-needs-header-memory--related-lessons"></a>
 ## Related lessons

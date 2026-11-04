@@ -12,7 +12,7 @@ decoded symbols remain equal; the boot images are byte-identical. An already
 normalized active BPF object happens to remain byte-identical, so one unchanged
 small fixture does not establish that the command is read-only. Explicitly
 supplying a separate output ELF keeps both actual inputs unchanged and extracts
-the same section bytes. [Four controls](../../experiments/rt-live/export-symbol-data/section-readback.csv).
+the same section bytes. [Four controls](../experiments/rt-live/export-symbol-data/section-readback.csv).
 Raw: `results/rt-export-symbol-20261016-01/{container-rewrite.json.gz,section-readback.json.gz,readonly-diagnostics.zip}`.
 
 Use a reader or a distinct output ELF for diagnostic extraction. The corrected

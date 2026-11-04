@@ -7,8 +7,8 @@ and eager mmap versions. The accepted separate-native/compiled KVM pair passes
 one writer after observing uncommitted database bytes and a synchronized
 rollback-journal header. The waiting writer recovers and commits; both groups
 read counters `4,5,9`, the complete restored8MiB zero payload and `quick_check=ok`.
-[Summary](crash-cli-20261019-01-data/summary.csv),
-[journal observations](crash-cli-20261019-01-data/crashes.csv).
+[Summary](../../archive/experiments/rt-live/crash-cli-20261019-01-data/summary.csv),
+[journal observations](../../archive/experiments/rt-live/crash-cli-20261019-01-data/crashes.csv).
 
 This extends the [orderly writable case](mutable-cli-20261019-01-analysis.md)
 with process failure and hot-journal recovery. It exercises **one existing real
@@ -18,7 +18,7 @@ CLI,36 in the replacement CLI,and18 in the owners. The observer excludes five
 producer calls outside the cooperative workload. Each child has its owner's
 expected version and observed ancestry. These whole-lifetime counts include
 the dynamic loader; they do not isolate recovery-phase mmap calls or price
-the per-call path. [Attribution](crash-cli-20261019-01-data/entry-attribution.csv).
+the per-call path. [Attribution](../../archive/experiments/rt-live/crash-cli-20261019-01-data/entry-attribution.csv).
 
 After the original four held-writer/SQL-abort rounds,group0's CLI begins a new
 transaction,adds1000 to its own/shared counters and replaces the8MiB payload
@@ -40,9 +40,9 @@ the same inode. The rollback journal disappears. Finally the owners select
 native and close their managers while both clients remain alive. Both still
 query sum18,then all children,mappings and fds drain and the write lock is free.
 Across the accepted pair there are18 commits,16 explicit SQL aborts and two
-killed uncommitted transactions. [Worker checks](crash-cli-20261019-01-data/checks.csv),
-[pending syscalls](crash-cli-20261019-01-data/waits.csv),
-[object identities](crash-cli-20261019-01-data/objects.csv).
+killed uncommitted transactions. [Worker checks](../../archive/experiments/rt-live/crash-cli-20261019-01-data/checks.csv),
+[pending syscalls](../../archive/experiments/rt-live/crash-cli-20261019-01-data/waits.csv),
+[object identities](../../archive/experiments/rt-live/crash-cli-20261019-01-data/objects.csv).
 
 All declared stdout and table-column differentials match the separate native
 boot. The native arm uses the same L1-enabled image without target programs;
@@ -53,8 +53,8 @@ are restored byte-for-byte from the pushed writable case,and the named service
 rechecks each on the current image before linking. No fresh source compilation
 or source-admission boot is claimed here. Both producer replacement journals
 restore successfully after complete descendant drain.
-[Inputs](crash-cli-20261019-01-data/inputs.csv),
-[shared live receipts](crash-cli-20261019-01-data/live/named-commands.csv).
+[Inputs](../../archive/experiments/rt-live/crash-cli-20261019-01-data/inputs.csv),
+[shared live receipts](../../archive/experiments/rt-live/crash-cli-20261019-01-data/live/named-commands.csv).
 
 Six KVM boots occur. The first two pairs stop at an observation failure before
 SIGKILL: the chosen table-root page remains unchanged even though the journal
@@ -64,20 +64,20 @@ observation; the final pair passes. Those four failed boots get no recovery
 credit. Two earlier host setup failures launch no guest: a missing libbpf
 include path,and reuse of a partial guest filesystem. The retained build
 command restores the existing headers/library and a fresh work directory.
-[Attempts](crash-cli-20261019-01-data/attempts.csv).
+[Attempts](../../archive/experiments/rt-live/crash-cli-20261019-01-data/attempts.csv).
 
 The plan generator adds only command data for `tools/rt.py run --guest-jobs 2`.
 The C application uses the public cooperative API; no private loader,switch
 runner,per-function routing,verifier change or per-call instruction is added.
-See the [documented command](sqlite-named/README.md) and extract with:
+See the [documented command](../../archive/experiments/rt-live/sqlite-named/README.md) and extract with:
 
 ```sh
 python3 experiments/rt-live/sqlite-named/crash_analyze.py \
   --raw results/rt-crash-cli-20261019-01 \
-  --out experiments/rt-live/crash-cli-20261019-01-data
+  --out archive/experiments/rt-live/crash-cli-20261019-01-data
 ```
 
-The [compatibility table](crash-cli-20261019-01-data/compatibility.csv) keeps
+The [compatibility table](../../archive/experiments/rt-live/crash-cli-20261019-01-data/compatibility.csv) keeps
 the acceptance limits explicit. Linux and SQLite still implement the mutable
 allocation,locking,writing and recovery algorithms. The compiled variants are
 mmap policies. SQLite's hot-journal recovery inverts its own transaction;
@@ -103,7 +103,7 @@ outputs,host setup records,build commands and source snapshots.
 checked. All21 core CSVs replay byte-exact both before and after retirement,
 with zero compiler/KVM calls. The adjacent retirement CSV is additional.
 The two retained RT build roots remain763MiB and about1.2GiB;this step's
-nested build is gone. [Retirement](crash-cli-20261019-01-data/retirement.csv).
+nested build is gone. [Retirement](../../archive/experiments/rt-live/crash-cli-20261019-01-data/retirement.csv).
 
 Restore runtime inputs with `unzip results/rt-crash-cli-20261019-01/inputs.zip`
 from the repository root;it preserves executable and symlink modes. Use a

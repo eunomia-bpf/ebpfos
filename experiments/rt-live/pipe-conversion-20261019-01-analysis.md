@@ -6,8 +6,8 @@ linked entries**. The new composed graph, `do_proc_uint_conv_pipe_maxsz`, runs
 pipe-size sysctl. **New whole-image names: 0**: both selected entries already
 appear in the committed 3,603-name union at `40c9c034a`. This is new composed
 source execution evidence, not another whole-image count or independent WK
-own-body admission. [Counts](pipe-conversion-20261019-01-data/summary.csv),
-[headline](pipe-conversion-20261019-01-data/headline.csv).
+own-body admission. [Counts](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/summary.csv),
+[headline](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/headline.csv).
 
 Raw output: `results/rt-pipe-conversion-20261019-01/`. Eight names from the
 existing pipe/allocation refusal cut select only configured `fs/pipe.c` and
@@ -38,7 +38,7 @@ parameter annotations remain excluded; the strict source comparer is unchanged.
 The existing LLVM pass consumes and removes the compile-time witnesses before
 lowering. Real O0/O2/Os controls check preserved source types, continued tag
 refusals, identical executable IR bodies and identical native instructions.
-[Controls](pipe-conversion-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/controls.csv).
 
 Fresh compilation with that witness repair makes all three selected source
 joins pass. The new graph includes actual `proc_uint_conv`,
@@ -46,8 +46,8 @@ joins pass. The new graph includes actual `proc_uint_conv`,
 `u2k_pipe_maxsz` source bodies. All three earlier complete admissions retain.
 The full graph admits on the unchanged image and passes native-entry checks;
 no partial graph is promoted to a complete component.
-[All eight outcomes](pipe-conversion-20261019-01-data/comparison.csv),
-[join receipts](pipe-conversion-20261019-01-data/retained-joins.csv).
+[All eight outcomes](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/comparison.csv),
+[join receipts](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/retained-joins.csv).
 
 ## Real call path and state checks
 
@@ -69,17 +69,17 @@ record **192 compiled callback calls**, with zero calls to the other linked
 entry `proc_uint_k2u_conv` (its code is also composed inside the callback).
 The final native/compiled FIFO checks are 32/701, all correct. The preceding
 three pairs are retained separately; they do not add callback-specific cases.
-[Callback checks](pipe-conversion-20261019-01-data/callback-checks.csv),
-[entry readback](pipe-conversion-20261019-01-data/callback-checked-run/live/readback.csv),
-[calls](pipe-conversion-20261019-01-data/callback-checked-run/live/functions.csv),
-[background checks](pipe-conversion-20261019-01-data/background.csv).
+[Callback checks](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/callback-checks.csv),
+[entry readback](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/callback-checked-run/live/readback.csv),
+[calls](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/callback-checked-run/live/functions.csv),
+[background checks](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/background.csv).
 
 The first callback pair fails during phase zero in both guests: the fixture
 incorrectly expects `4294967296` to refuse. Original Linux converts the callback's
 ulong argument to `round_pipe_size`'s unsigned int, then rounds zero to 4096.
 The corrected fixture explicitly expects that native behavior. Both failed
 guests and their outputs remain; they had not switched an entry.
-[Retained failure](pipe-conversion-20261019-01-data/retained-failures.csv).
+[Retained failure](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/retained-failures.csv).
 An initial resume also lacked the copied named manifest and starts no guest;
 its traceback is retained. An initial declaration control executed the old
 plugin before its rebuild finished and reproduces the missing-callback failure;
@@ -109,8 +109,8 @@ Execution uses retained image72, the frozen `0d3c5f9ab` compiler plus the earlie
 NULL/source-closure additions, Clang/LLVM18.1.3 and the actual L1 verifier;
 it does not measure the current kernel gitlink. The exact tools, source and
 image hashes are extracted beside the analysis.
-[Identities](pipe-conversion-20261019-01-data/identities.csv),
-[actual intervals](pipe-conversion-20261019-01-data/interval.csv).
+[Identities](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/identities.csv),
+[actual intervals](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/interval.csv).
 
 After analysis/CSV commit `552547886` was pushed, exact archive-to-file checks
 preceded retirement of1,544 own files/28 symlinks/46,121,910 logical bytes from
@@ -118,12 +118,12 @@ the step's build subtree and eight expanded result directories. Borrowed
 images/compiler inputs and the two active RT SDK roots remain. Both ZIPs and
 top-level logs/commands/publication records remain. Restore outputs.zip from
 the repository root before re-extraction; inputs.zip retains the selected
-source/build products. [Archives](pipe-conversion-20261019-01-data/archives.csv),
-[retirement](pipe-conversion-20261019-01-data/retirement.csv).
+source/build products. [Archives](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/archives.csv),
+[retirement](../../archive/experiments/rt-live/pipe-conversion-20261019-01-data/retirement.csv).
 
 On the subsequent controller-unlink step `7ffa3113e`, retired this run's
 pushed outputs.zip (3,067,069 bytes), the largest inactive
 RT output archive, after44 core reader CSVs reproduced byte-for-byte. inputs.zip,
 analysis and committed extracts remain;earlier full output-replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](memory-retirement-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-retirement-20261019-01-data/retirement.csv).

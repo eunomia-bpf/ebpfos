@@ -3,9 +3,9 @@
   "study": "results/wk-change-rerun-20261026/compile/study",
   "effects": "results/wk-change-rerun-20261026/effects/replay/pairs.csv",
   "baseline_reports": [
-    "experiments/eval/call-baselines-20261026",
-    "experiments/eval/tty-baselines-20261026",
-    "experiments/eval/sched-ext-baseline-20261026"
+    "archive/experiments/eval/call-baselines-20261026",
+    "archive/experiments/eval/tty-baselines-20261026",
+    "archive/experiments/eval/sched-ext-baseline-20261026"
   ],
   "raw": "results/wk-continuation-20261026T0145",
   "new_compiler_calls": 0,

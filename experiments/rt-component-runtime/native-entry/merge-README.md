@@ -13,9 +13,9 @@ and misaligned-address errors. Eight switches with an old call in flight,
 eight partial-update reversals and eight final inverses pass. A fresh six-entry
 initial-publication regression passes 83 checks.
 
-[Analysis](merge-analysis.md), [checks](merge-data/checks.csv),
-[mapping differential](merge-data/merge-cases.csv), [timings](merge-data/timings.csv),
-[run scope](merge-data/runs.csv).
+[Analysis](merge-analysis.md), [checks](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/checks.csv),
+[mapping differential](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/merge-cases.csv), [timings](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/timings.csv),
+[run scope](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/runs.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-merge \

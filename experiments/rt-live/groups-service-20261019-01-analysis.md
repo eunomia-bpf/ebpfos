@@ -9,7 +9,7 @@ transport andtools/rt.py run executes it. The retained matching ed435a749
 image-imports71 supplies both separate native and compiled kernels;checkout
 pin bb9c7a44d is untouched. No component source,verifier,permission,budget,
 KOperation or ordinary-call routing operation changes in this step.
-[Exact executable inputs](groups-service-20261019-01-data/identities.csv).
+[Exact executable inputs](../../archive/experiments/rt-live/groups-service-20261019-01-data/identities.csv).
 
 ## Actual workload and simultaneous versions
 
@@ -30,8 +30,8 @@ original Linux entry with ordinary syscall callers. Scalar does32-bit copies;
 paired does64-bit pair copies plus an odd tail and ordered scalar fault retry.
 Uniform selections and a separately loaded scalar control remain in the plan.
 Uniform here applies to these two groups,not every process in the kernel.
-[Public command](shared-groups/README.md),
-[actual bindings/requests](groups-service-20261019-01-data/commands.csv).
+[Public command](../../archive/experiments/rt-live/shared-groups/README.md),
+[actual bindings/requests](../../archive/experiments/rt-live/groups-service-20261019-01-data/commands.csv).
 
 Final four workload KVM boots pass **98,304 complete IPC requests,768
 compatibility checks and48 native-equal output comparisons**. All final
@@ -39,10 +39,10 @@ windows overlap. The observed pair attributes **18,558 compiled calls** to
 the actual selected servers,with216 warmup-child calls excluded. Version1/2/3
 probes use distinct slots,including the scalar-copy control. Both algorithms
 and both process groups observe the same nonzero group_info identity.
-[Calls](groups-service-20261019-01-data/counts.csv),
-[objects](groups-service-20261019-01-data/objects.csv),
-[overlap](groups-service-20261019-01-data/overlap.csv),
-[summary](groups-service-20261019-01-data/summary.csv).
+[Calls](../../archive/experiments/rt-live/groups-service-20261019-01-data/counts.csv),
+[objects](../../archive/experiments/rt-live/groups-service-20261019-01-data/objects.csv),
+[overlap](../../archive/experiments/rt-live/groups-service-20261019-01-data/overlap.csv),
+[summary](../../archive/experiments/rt-live/groups-service-20261019-01-data/summary.csv).
 
 The existing compatibility obligations are unchanged:fixed group/credential
 layouts;zero kernel write rights in the good versions;immutable shared state
@@ -74,9 +74,9 @@ simultaneously,the paired inventory server has ratios0.93464 and0.98604
 (6.54% and1.40% shorter),while the unchanged scalar authorization server has
 ratios1.32146 and1.39125 (32.15% and39.12% longer). **The mixed assignment loses
 jointly:1.24676/1.31610**,about25–32% longer to finish both clients.
-[Every request distribution](groups-service-20261019-01-data/distributions.csv),
-[matched ratios](groups-service-20261019-01-data/contrasts.csv),
-[actual joint makespans](groups-service-20261019-01-data/batch-contrasts.csv).
+[Every request distribution](../../archive/experiments/rt-live/groups-service-20261019-01-data/distributions.csv),
+[matched ratios](../../archive/experiments/rt-live/groups-service-20261019-01-data/contrasts.csv),
+[actual joint makespans](../../archive/experiments/rt-live/groups-service-20261019-01-data/batch-contrasts.csv).
 
 This establishes a bounded observed benefit for the paired implementation,
 including while its peer uses the scalar version. It does **not** establish
@@ -105,8 +105,8 @@ remain diagnostic. The final observed repeat uses1,024 requests per client and
 passes the unchanged actual-overlap check;the already valid1,024-request cost
 pair is retained without a needless rerun. No failed attempt supplies final
 compatibility or benefit credit.
-[Attempts](groups-service-20261019-01-data/attempts.csv),
-[short-window failures](groups-service-20261019-01-data/short-overlap-failures.csv).
+[Attempts](../../archive/experiments/rt-live/groups-service-20261019-01-data/attempts.csv),
+[short-window failures](../../archive/experiments/rt-live/groups-service-20261019-01-data/short-overlap-failures.csv).
 
 The analysis supports parameterized observed/cost runs and derives sample
 counts from actual process tables. Actual request GIDs/decisions are now in

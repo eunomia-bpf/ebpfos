@@ -1,6 +1,6 @@
 # A cached stage output was not yet a file
 
-The [late native-import replay/CSV](../../experiments/p-asm-files/native-reconcile-20261016/analysis.md)
+The [late native-import replay/CSV](../experiments/p-asm-files/native-reconcile-20261016/analysis.md)
 first read `loop-checks.bc` in a completed-stage callback and raised
 `FileNotFoundError`, although the stage succeeded. WK's cache can retain a
 successful output in memory until another compiler process consumes it.

@@ -17,8 +17,8 @@ creation refuse while recovery is pending. Fresh-manager recovery succeeds,
 and deliberately reused fd numbers remain open,showing that completed cleanup
 is not replayed. Two additional trials commit and transfer their fd/two aliases
 to the caller,which explicitly drains them.
-[Summary](effect-cli-20261019-01-data/summary.csv),
-[resource checks](effect-cli-20261019-01-data/effects.csv).
+[Summary](../../archive/experiments/rt-live/effect-cli-20261019-01-data/summary.csv),
+[resource checks](../../archive/experiments/rt-live/effect-cli-20261019-01-data/effects.csv).
 
 The common `tools/rt.py run` command runs both boots,links the existing admitted
 original/eager objects,replaces the producer view,launches one cooperative
@@ -30,8 +30,8 @@ the other waits,the first is killed,and native SQLite recovery restores the
 complete zero payload before the waiting writer commits. Both clients see
 counters `4,5,9` and `quick_check=ok`. Both owners close while the surviving and
 replacement clients continue querying,then all children and aliases drain.
-[Worker checks](effect-cli-20261019-01-data/checks.csv),
-[journal checks](effect-cli-20261019-01-data/crashes.csv).
+[Worker checks](../../archive/experiments/rt-live/effect-cli-20261019-01-data/checks.csv),
+[journal checks](../../archive/experiments/rt-live/effect-cli-20261019-01-data/crashes.csv).
 
 The pair passes230 worker checks,8 SQLite journal checks and8 lock-owner checks.
 The resource tables contain240 rows:120 exercised compiled-arm controls,
@@ -40,8 +40,8 @@ transport controls. Native uses ordinary fd duplication,mmap,munmap and close;
 it does not fabricate a compiled-view owner or pretend to freeze a BPF map.
 All declared stdout/table-column differentials match. This is aggregate
 workload/state comparison,not individual function return/state differentials.
-[Control coverage](effect-cli-20261019-01-data/resource-check-coverage.csv),
-[differentials](effect-cli-20261019-01-data/differentials.csv).
+[Control coverage](../../archive/experiments/rt-live/effect-cli-20261019-01-data/resource-check-coverage.csv),
+[differentials](../../archive/experiments/rt-live/effect-cli-20261019-01-data/differentials.csv).
 
 The compiled guest witnesses161 actual mmap-entry calls,including117 in the
 three packaged CLI processes:41 in the killed child,40 in the survivor and36
@@ -51,7 +51,7 @@ and version match the owner selections;whole-lifetime counts include loader
 work and do not isolate the new journal's calls. **One existing real entry,
 two versions,new entry names0. Per-call median/tail and benefit are unmeasured.**
 The previous immutable7.05%/7.35% median policy benefit stays separate with its
-recorded losing tails. [Attribution](effect-cli-20261019-01-data/entry-attribution.csv).
+recorded losing tails. [Attribution](../../archive/experiments/rt-live/effect-cli-20261019-01-data/entry-attribution.csv).
 
 The journal reserves a caller-provided slot before each resource-creating
 syscall. Capacity exhaustion refuses before creation,and MAP_FIXED refuses
@@ -87,8 +87,8 @@ admission is claimed. Image SHA:
 Native runs separately on this same L1-enabled image without target programs,
 not on a newly built upstream-stock kernel. Its previously disclosed inherited
 verifier settings,including the2,048-subprogram cap versus upstream256,are
-unchanged. [Inputs](effect-cli-20261019-01-data/inputs.csv),
-[arms](effect-cli-20261019-01-data/arms.csv).
+unchanged. [Inputs](../../archive/experiments/rt-live/effect-cli-20261019-01-data/inputs.csv),
+[arms](../../archive/experiments/rt-live/effect-cli-20261019-01-data/arms.csv).
 
 The [public framework command](../rt-component-runtime/README.md) remains
 `tools/rt.py run --plan PLAN --work WORK --out RUN --guest-jobs 2`. Generate this
@@ -98,10 +98,10 @@ and the existing input/application/database/output arguments. Extract with:
 ```sh
 python3 experiments/rt-live/sqlite-named/crash_analyze.py --effect-trials \
   --raw results/rt-effect-cli-20261019-01 \
-  --out experiments/rt-live/effect-cli-20261019-01-data
+  --out archive/experiments/rt-live/effect-cli-20261019-01-data
 ```
 
-The [resource compatibility obligations](effect-cli-20261019-01-data/resource-compatibility.csv)
+The [resource compatibility obligations](../../archive/experiments/rt-live/effect-cli-20261019-01-data/resource-compatibility.csv)
 remain bounded. The new journal is native C bootstrap code using the existing
 verified view manager;it is not itself a newly admitted eBPF runtime body.
 It owns only explicitly created private handles/mappings. It does not reverse
@@ -124,7 +124,7 @@ SHA/length/type;CRC and every member hash pass. All24 core CSVs replay
 byte-exact both before and after removal,with zero compiler/KVM calls.
 The adjacent retirement CSV is additional. The nested step build is gone;
 the two retained RT roots remain763MiB/about1.2GiB.
-[Retirement](effect-cli-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/effect-cli-20261019-01-data/retirement.csv).
 
 From the repository root,`unzip results/rt-effect-cli-20261019-01/inputs.zip`
 restores runtime input paths and executable/link modes. Replay the saved plan

@@ -5,8 +5,8 @@ other source modules.** `dequeue_task_stop` is the arrival. Canonical BusyBox
 membership stays49/1,012. These are installed real-entry bindings, not182
 observed executions. Execution hits, per-function return/state differentials
 and per-call median/tail costs remain unmeasured; no new timing study runs.
-[Modules](arrivals-data/modules.csv), [every linked function](arrivals-data/functions.csv),
-[nine candidates and refusals](arrivals-data/candidates.csv).
+[Modules](../../archive/experiments/rt-live/arrivals-data/modules.csv), [every linked function](../../archive/experiments/rt-live/arrivals-data/functions.csv),
+[nine candidates and refusals](../../archive/experiments/rt-live/arrivals-data/candidates.csv).
 
 Raw: `results/rt-scheduler-arrivals-20261016-01/`. Extract with
 `python3 experiments/rt-live/arrivals_review.py --run RAW --out EXTRACTS
@@ -35,7 +35,7 @@ The framework resolves the named export in both BTF objects. The current L1
 pair interface carries one compiled BTF ordinal for both program references;
 different ordinals therefore refuse with EOPNOTSUPP rather than binding an
 unrelated second export. All actual pairs here have matching ordinals.
-[Version artifacts and ordinals](arrivals-data/versions.csv).
+[Version artifacts and ordinals](../../archive/experiments/rt-live/arrivals-data/versions.csv).
 
 The cold retry key includes both objects and field tables. The guest packager
 copies/deduplicates both artifacts by resource kind and host path. No Linux
@@ -54,7 +54,7 @@ arrivals together:one loads and binds, while three load refusals retain native
 entries. Its own journal covers the new member. Peak occupancy is182; both
 journals update and restore in reverse order. This is two arrival waves, not
 one182-member publication or a switch of the complete scheduler module.
-[Progress](arrivals-data/progress.csv), [journals](arrivals-data/journals.csv).
+[Progress](../../archive/experiments/rt-live/arrivals-data/progress.csv), [journals](../../archive/experiments/rt-live/arrivals-data/journals.csv).
 
 The three load refusals are `__pick_last_entity` (replacement requires scalar
 or void result), `__trace_set_need_resched` and
@@ -77,9 +77,9 @@ and `sd_degenerate`61→45 (185→149). The earlier
 native caller paths and why read helpers remain. Here the entry-byte checks
 confirm that live version1 selects the old target and version2 selects the
 optimized target. The two versions run in one guest, not separate experiments.
-[Counts](arrivals-data/code-counts.csv), [instructions including native bodies](arrivals-data/jit-instructions.csv),
-[sequence differences](arrivals-data/instruction-diffs.csv),
-[JIT exports](arrivals-data/jit-roots.csv), [entry bytes](arrivals-data/entry-bytes.csv).
+[Counts](../../archive/experiments/rt-live/arrivals-data/code-counts.csv), [instructions including native bodies](../../archive/experiments/rt-live/arrivals-data/jit-instructions.csv),
+[sequence differences](../../archive/experiments/rt-live/arrivals-data/instruction-diffs.csv),
+[JIT exports](../../archive/experiments/rt-live/arrivals-data/jit-roots.csv), [entry bytes](../../archive/experiments/rt-live/arrivals-data/entry-bytes.csv).
 
 The new `dequeue_task_stop` root has44 JIT instructions versus12 in its native
 body. Its dump shows the unchanged entry/frame/save sequence, explicit NULL
@@ -101,7 +101,7 @@ credit. Both compiled arms restore182 native entry prefixes, with zero
 controller errors and no kernel fault. CPU hotplug, eight RR workers, nine
 interval checks and the shared file/console/process/signal workload are
 unchanged. TSC readbacks remain in raw; no timing samples are collected.
-[Arms](arrivals-data/arms.csv), [bounded workload differential](arrivals-data/workload.csv).
+[Arms](../../archive/experiments/rt-live/arrivals-data/arms.csv), [bounded workload differential](../../archive/experiments/rt-live/arrivals-data/workload.csv).
 
 A fourth KVM control publishes the181-entry first wave, then receives a
 manifest with a second ELF but no second field table. The controller rejects
@@ -122,7 +122,7 @@ generic L1 pair-interface change.
 
 After publication, retire **260,817,479 logical bytes** from completed arrival
 guest/preparation builds and the preceding published private-argument raw.
-[Retirement](arrivals-data/retirement.csv). Keep the182 current ELF/field-table
+[Retirement](../../archive/experiments/rt-live/arrivals-data/retirement.csv). Keep the182 current ELF/field-table
 artifacts in `arrivals/current-functions.json`, current raw JIT/serial/refusal
 evidence, nine compressed source inputs and prepared IR in
 `inspected-inputs.zip`, the earlier `prior-poison/` handoff and complete native
@@ -136,4 +136,4 @@ small source/fault and native-caller handoff moved to
 `results/rt-provider-closure-20261016-01/prior-poison/` and
 `prior-native-callers/`. Distinct-version machine-code dumps and retained
 inputs move to that run's `prior-arrival-code/` and `prior-arrival-inputs.zip`.
-The successor's [retirement CSV](provider-data/retirement.csv) records removal.
+The successor's [retirement CSV](../../archive/experiments/rt-live/provider-data/retirement.csv) records removal.

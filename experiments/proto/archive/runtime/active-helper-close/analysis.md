@@ -1,6 +1,6 @@
 # Handle closure with live caller and replacement frames
 
-The measured question differs from [active helper rebinding](../active-helper-rebind/README.md):
+The measured question differs from [active helper rebinding](../../../../../archive/experiments/proto/archive/runtime/active-helper-rebind/README.md):
 that run paused between helper calls and kept both code objects loaded. This
 run pauses **inside** the replacement, destroys its link, and closes its
 program object. A fresh admitted replacement is loaded for each of 32 trials.

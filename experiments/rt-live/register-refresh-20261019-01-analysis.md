@@ -8,8 +8,8 @@ errno and eligibility checks remain unchanged. This fixes an observed reporting
 bug: **eight actual ABI refusals appeared only as `emit: 1`**. Their retained
 register reports already explained the failures;the top-level result and live
 reply were losing that explanation. ABI-selection JSON was also discarded.
-[Eight changes](register-refresh-20261019-01-data/diagnostic-changes.csv),
-[all outcomes](register-refresh-20261019-01-data/outcomes.csv).
+[Eight changes](../../archive/experiments/rt-live/register-refresh-20261019-01-data/diagnostic-changes.csv),
+[all outcomes](../../archive/experiments/rt-live/register-refresh-20261019-01-data/outcomes.csv).
 
 The complete frozen43-name remaining `native_register_limit` class is refreshed
 from configured original C through `tools/rt.py source`. **41 compile,9 driver
@@ -19,7 +19,7 @@ Two sysctl conversion functions stop at unresolved indirect calls;one remaining
 load rejects a possibly NULL pointer passed to trusted arg4. Those earlier
 stops censor entry checks and do not count as advances of the historical class.
 This is a fresh scoped application,not a matched WK body-admission comparison.
-[Stage counts](register-refresh-20261019-01-data/refusal-stages.csv).
+[Stage counts](../../archive/experiments/rt-live/register-refresh-20261019-01-data/refusal-stages.csv).
 
 Among the nine admitted drivers,seven still need more native argument registers
 than the supported compiled entry form can supply. bpf_link_init_sleepable
@@ -29,12 +29,12 @@ patch site. No marker,argument check or context refusal is removed,and the
 eight before/after preparation eligibility decisions stay native. The reporting
 repair exposes seven `native_register_limit` reasons and one
 `source_prototype_layout`;it does not make those functions replaceable.
-[Entry refusals](register-refresh-20261019-01-data/entry-refusals.csv),
-[actual register reports](register-refresh-20261019-01-data/register-reports.csv).
+[Entry refusals](../../archive/experiments/rt-live/register-refresh-20261019-01-data/entry-refusals.csv),
+[actual register reports](../../archive/experiments/rt-live/register-refresh-20261019-01-data/register-reports.csv).
 
 The dominant argument-zero group remains a separate caller-contract obligation:
 native `void *` does not establish the stronger compiled callback object domain,
-extent or lifetime. The [existing full-class investigation](../p-asm-files/argzero-current-20261019/analysis.md)
+extent or lifetime. The [existing full-class investigation](../../archive/experiments/p-asm-files/argzero-current-20261019/analysis.md)
 already records that boundary. This step leaves it intact and records the full
 next43-name class rather than weakening its ABI constraints. A missing patch
 site also receives no execution-through-callers credit without such evidence.
@@ -47,7 +47,7 @@ Every refusal carries its actual preparation text and stage. Status confirms
 the unchanged selection;unlink and two rollback commands then produce:
 `1 → 1(refused batch) → 1(status) → 0 → 1 → 0`.
 All5 entry-byte checks match and final native code is restored.
-[Full replies](register-refresh-20261019-01-data/live/named-commands.csv).
+[Full replies](../../archive/experiments/rt-live/register-refresh-20261019-01-data/live/named-commands.csv).
 
 The native boot and all seven compiled-guest BusyBox windows match byte for
 byte. Each window mounts/unmounts ramfs while retaining aliases and checking
@@ -58,8 +58,8 @@ the new diagnostic fields are descriptive strings,not certificates or authority
 to load. Both global and task services carry them through the common interface;
 this KVM case exercises global selection. Task helper behavior is host-checked,
 not a new per-process KVM execution claim.
-[Control calls](register-refresh-20261019-01-data/live/functions.csv),
-[workload comparisons](register-refresh-20261019-01-data/live/named-workload.csv).
+[Control calls](../../archive/experiments/rt-live/register-refresh-20261019-01-data/live/functions.csv),
+[workload comparisons](../../archive/experiments/rt-live/register-refresh-20261019-01-data/live/named-workload.csv).
 
 There are **four KVM boots**:one43-name source check,one source-control check,
 and the separate native/compiled workload pair. Both source guest receipts
@@ -71,7 +71,7 @@ and entry-ABI tools are rebuilt from landed source. This applies existing
 unused-tail rules;RT claims no new compiler lowering or body-admission gain.
 Inherited verifier semantics/settings,including the disclosed2,048-subprogram
 cap versus upstream256,are unchanged.
-[Boots and image identity](register-refresh-20261019-01-data/boots.csv).
+[Boots and image identity](../../archive/experiments/rt-live/register-refresh-20261019-01-data/boots.csv).
 
 One initial host setup assumption referenced a retired borrowed native-set file;
 the matching committed readonly-import catalogue replaces that path. The first
@@ -95,7 +95,7 @@ the [framework README](../rt-component-runtime/README.md). Extract with:
 ```sh
 python3 experiments/rt-live/register_class_analyze.py \
   --raw results/rt-register-refresh-20261019-01 \
-  --out experiments/rt-live/register-refresh-20261019-01-data
+  --out archive/experiments/rt-live/register-refresh-20261019-01-data
 ```
 
 **Headline gain0;one existing entry active;32 observed control calls;per-call
@@ -103,8 +103,8 @@ median/tail unmeasured.** The guest pair takes14.673s for staging,boot,execution
 and export,excluding compilation,preparation and report readback. New links per
 guest-hour are0 here;this reporting fix is not a throughput or coverage gain.
 The frozen linked union stays3,681 under this step's own delta.
-[Headline](register-refresh-20261019-01-data/headline.csv),
-[summary](register-refresh-20261019-01-data/summary.csv).
+[Headline](../../archive/experiments/rt-live/register-refresh-20261019-01-data/headline.csv),
+[summary](../../archive/experiments/rt-live/register-refresh-20261019-01-data/summary.csv).
 
 The bounded journal/per-process checks remain available,but full PoCs5/6 are
 unaccepted:private fd/map cleanup in native bootstrap code is not an admitted
@@ -131,7 +131,7 @@ expanded receipts were retired:3,818 regular files,32 symlinks and107,271,782
 logical bytes,including1,736 earlier/collision-directory regular files. These
 are logical removed bytes,not a net disk-space claim. Borrowed SDK/image inputs
 are untouched;the two remaining RT build roots are below3GB each.
-[Retirement](register-refresh-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/register-refresh-20261019-01-data/retirement.csv).
 
 The raw directory retains `inputs.zip`,`outputs.zip`,the earlier-receipt archive,
 member SHA256/kind manifest `archives.json.gz`,and `retirement.json.gz`.
@@ -149,4 +149,4 @@ outputs.zip (16,533,633 bytes) after all 17 core CSVs reproduced byte-for-byte.
 The analysis, extract, inputs.zip and earlier-and-collision-receipts.zip remain.
 Earlier statements about complete output replay describe the pre-retirement
 state;this old outputs.zip is no longer present. See the later
-[retirement receipt](memory-imports-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-imports-20261019-01-data/retirement.csv).

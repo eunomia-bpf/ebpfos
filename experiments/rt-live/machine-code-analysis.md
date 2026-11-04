@@ -14,18 +14,18 @@ translated BPF, then closes both objects before opening the publication
 manager. No source function, observer or workload is invoked. It captures
 156 JIT globals and 24,581 machine-code bytes per copy. Native disassembly uses
 the same execution image's ELF, not an independently rebuilt native fixture.
-[Identity](machine-code-data/identity.csv) retains both image and object hashes;
+[Identity](../../archive/experiments/rt-live/machine-code-data/identity.csv) retains both image and object hashes;
 the compiler/linked-source history is in the
 [135-entry cohort report](cohort-analysis.md). New builds use Clang/LLVM 18 and
 the existing x86 BPF JIT; no kernel, JIT or verifier changes are made here.
 
-[Every instruction](machine-code-data/instructions.csv) records address,
+[Every instruction](../../archive/experiments/rt-live/machine-code-data/instructions.csv) records address,
 bytes, mnemonic, origin, native correspondence and disposition: 1,462 rows,
 including the complete native `do_task_stat` caller and native boundary
-bodies. [Ranges](machine-code-data/regions.csv),
-[origin counts](machine-code-data/origins.csv),
-[call edges](machine-code-data/calls.csv) and
-[sizes](machine-code-data/code-size.csv) make the grouped attribution readable.
+bodies. [Ranges](../../archive/experiments/rt-live/machine-code-data/regions.csv),
+[origin counts](../../archive/experiments/rt-live/machine-code-data/origins.csv),
+[call edges](../../archive/experiments/rt-live/machine-code-data/calls.csv) and
+[sizes](../../archive/experiments/rt-live/machine-code-data/code-size.csv) make the grouped attribution readable.
 Arithmetic regions correspond to one native instruction rather than an
 artificial one-to-one register mapping. Source/data-flow rows remain source
 work or register-allocation differences; they are not all removable extras.
@@ -45,8 +45,8 @@ either observation into an instruction cost or pool those different cohorts.
 The previously expensive `cpupri_find` and `__pick_last_entity` diagnostic
 bodies are absent from this published 135-entry object. Their retired raw
 JITs are not represented as newly recovered code here; existing
-[priority](../proto/archive/performance/sched-priority-loop-cost/handoff.md) and
-[selector](../proto/archive/performance/sched-selector-body-cost/handoff.md) reports retain their
+[priority](../../archive/experiments/proto/archive/performance/sched-priority-loop-cost/handoff.md) and
+[selector](../../archive/experiments/proto/archive/performance/sched-selector-body-cost/handoff.md) reports retain their
 separate comparisons.
 
 The actual stat path is `do_task_stat` → `cputime_adjust` → native
@@ -56,7 +56,7 @@ including a real stack `task_cputime` and the task/signal's existing previous
 cputime object. Its normal E8 calls the original entry. The already-published
 binding adds one direct entry JMP to JIT code; it performs no lock, atomic,
 lookup, counter or ticket operation per call. This load-only review does not
-reinstall that JMP; the prior [entry-byte extract](timing-context-data/entry-code.csv)
+reinstall that JMP; the prior [entry-byte extract](../../archive/experiments/rt-live/timing-context-data/entry-code.csv)
 owns that evidence. Both complete native C wrappers are also dumped, even
 though the stat caller has inlined their setup.
 
@@ -102,7 +102,7 @@ names or entry configuration:
   zero-extended word operands both fit u32. Their exact product then fits
   u64. It freezes the source words before extending, uses one ordinary low
   multiply, and keeps the original general limb calculation otherwise.
-  [Product instructions](machine-code-data/product-instructions.csv) show
+  [Product instructions](../../archive/experiments/rt-live/machine-code-data/product-instructions.csv) show
   the non-NULL narrow control path falling from 51 to 26 executed
   instructions. The complete helper grows from 161 to 188 bytes and the wide
   path gains six instructions; this is a guarded short-path tradeoff, not a
@@ -128,8 +128,8 @@ names or entry configuration:
   SHR, exactly the native arithmetic shape. Each shrinks seven bytes; total
   JIT bytes become 24,567. The other 153 globals have identical bytes after
   masking E8 displacement relocation; the load-only driver also has relocated
-  map addresses. [All body changes](machine-code-data/component-changes.csv)
-  and [after code](machine-code-data/after-instructions.csv) remain explicit.
+  map addresses. [All body changes](../../archive/experiments/rt-live/machine-code-data/component-changes.csv)
+  and [after code](../../archive/experiments/rt-live/machine-code-data/after-instructions.csv) remain explicit.
 
 The two lock forwarding bodies each contain nine instructions / 27 bytes.
 Removing them would bypass an additional BPF CALL/frame/return before the
@@ -151,9 +151,9 @@ need its declared, registered native prototype before it could replace that
 loop through the existing boundary; this review adds neither a native
 substitute nor a new KOperation.
 
-[Loads](machine-code-data/loads.csv),
-[checks](machine-code-data/checks.csv) and the
-[100 edge-pair extract](machine-code-data/product-checks.csv) retain the key
+[Loads](../../archive/experiments/rt-live/machine-code-data/loads.csv),
+[checks](../../archive/experiments/rt-live/machine-code-data/checks.csv) and the
+[100 edge-pair extract](../../archive/experiments/rt-live/machine-code-data/product-checks.csv) retain the key
 numbers. All 2,100 raw product pairs were collected in `wide-kvm-4/`. Earlier
 controls were also retained before the pushed cleanup below: the first two socket-type attempts stop before instruction
 verification on the minimal execution image; switching to its supported
@@ -175,4 +175,4 @@ libbpf paths. These are bounded arithmetic/admission checks. No source-state
 differential for the scheduler, new BusyBox switch, nanosecond saving or
 complete removal of the listed overhead follows from this review.
 
-After `6fa6faefd` and the earlier union checkpoint were pushed, removed the two cited raw result trees and 15 review build outputs (260907008 allocated bytes); [cleanup receipt](machine-code-data/cleanup.csv) retains exact paths. Shared native/provider inputs and retained source libraries remain available; one RT build root remains.
+After `6fa6faefd` and the earlier union checkpoint were pushed, removed the two cited raw result trees and 15 review build outputs (260907008 allocated bytes); [cleanup receipt](../../archive/experiments/rt-live/machine-code-data/cleanup.csv) retains exact paths. Shared native/provider inputs and retained source libraries remain available; one RT build root remains.

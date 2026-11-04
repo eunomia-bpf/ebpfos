@@ -1,7 +1,7 @@
 {
-  "source_report": "experiments/v-linking/f1-resolved-20261026/results.csv",
+  "source_report": "archive/experiments/v-linking/f1-resolved-20261026/results.csv",
   "source_commit": "98e12f2114091ba0a9f3b4ab3da914be4cb87095",
-  "previous_report": "experiments/v-linking/f1-source-20261026/results.csv",
+  "previous_report": "archive/experiments/v-linking/f1-source-20261026/results.csv",
   "source_raw": "results/v-f1-resolved-20261026",
   "raw": "results/wk-native-intake-20261026",
   "census_source": "results/wk-20261026T031352Z",

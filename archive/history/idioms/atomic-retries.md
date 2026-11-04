@@ -18,7 +18,7 @@ field permission or lifetime. L1 checks literal NULL as well as nullable
 pointer states at a non-null global argument. There is no function-name rule
 or new safety annotation.
 
-The [qualified-source repair](../../../experiments/u-imports/qualified-retries-20261017/analysis.md)
+The [qualified-source repair](../../experiments/u-imports/qualified-retries-20261017/analysis.md)
 checks annotations on every matching variable, pointer, typedef, record and
 member, and rejects explicit debug address spaces. A first ordinary alias
 cannot hide a later qualified view. The scalar writable ABI keeps the same

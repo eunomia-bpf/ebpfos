@@ -29,7 +29,7 @@ Check filesystem identity when retaining a small control artifact, and identify 
 The Native49 AOT frame repair repeated this failure in the shared backend
 builder: its final `cp` rewrote an output inode held by the active IMAGE and
 compiler profiles. The observed backend hash changed while binding was
-running. The [backend-publication PoC](../../experiments/p-compiler/backend-publication/analysis.md)
+running. The [backend-publication PoC](../experiments/p-compiler/backend-publication/analysis.md)
 records the cancelled continuation, old-writer reproduction and real KVM
 controls. The existing `build-native-backend.sh` now copies to a fresh sibling
 and atomically replaces its output name, preserving executable mode and prior

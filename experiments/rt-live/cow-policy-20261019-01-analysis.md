@@ -7,9 +7,9 @@ the already linked `__x64_sys_mlock2` component. **The fixed usefulness criterio
 fails:** six probe-free mixed windows take **344.652–357.652 ms**, while the
 fastest of thirty retained native/compiled uniform windows takes **330.687 ms**.
 Worst mixed / best uniform is **1.081543**. No job mix, sample or threshold is
-changed after this result. [Benefit](cow-policy-20261019-01-data/benefit.csv),
-[every window](cow-policy-20261019-01-data/windows.csv),
-[all uniform contrasts](cow-policy-20261019-01-data/uniform-comparisons.csv).
+changed after this result. [Benefit](../../archive/experiments/rt-live/cow-policy-20261019-01-data/benefit.csv),
+[every window](../../archive/experiments/rt-live/cow-policy-20261019-01-data/windows.csv),
+[all uniform contrasts](../../archive/experiments/rt-live/cow-policy-20261019-01-data/uniform-comparisons.csv).
 
 The four full eligible native/compiled pairs pass **17,408 complete jobs**
 (2,176 per guest), every SHA256/datum check, four exact stdout comparisons
@@ -18,13 +18,13 @@ calls**: every one of **1,904 timed compiled jobs** plus fourteen separate
 pre-timing diagnostic calls. The 272 native-selection timed jobs have zero
 compiled entries. The same entry has two real verified versions; **new linked
 names0**, and individual function per-call median/tail remain unmeasured.
-[Execution](cow-policy-20261019-01-data/live/readback.csv),
-[each job's version](cow-policy-20261019-01-data/job-engagement.csv),
-[counted jobs](cow-policy-20261019-01-data/jobs-observed-counted.csv),
-[first priced jobs](cow-policy-20261019-01-data/jobs-observed-fixed.csv),
-[second priced jobs](cow-policy-20261019-01-data/jobs-cost.csv),
-[third priced jobs](cow-policy-20261019-01-data/jobs-default-final.csv),
-[distributions](cow-policy-20261019-01-data/distributions.csv).
+[Execution](../../archive/experiments/rt-live/cow-policy-20261019-01-data/live/readback.csv),
+[each job's version](../../archive/experiments/rt-live/cow-policy-20261019-01-data/job-engagement.csv),
+[counted jobs](../../archive/experiments/rt-live/cow-policy-20261019-01-data/jobs-observed-counted.csv),
+[first priced jobs](../../archive/experiments/rt-live/cow-policy-20261019-01-data/jobs-observed-fixed.csv),
+[second priced jobs](../../archive/experiments/rt-live/cow-policy-20261019-01-data/jobs-cost.csv),
+[third priced jobs](../../archive/experiments/rt-live/cow-policy-20261019-01-data/jobs-default-final.csv),
+[distributions](../../archive/experiments/rt-live/cow-policy-20261019-01-data/distributions.csv).
 
 Raw is `results/rt-cow-policy-20261019-01/`. Counted `observed-counted/` and
 probe-free `observed-fixed/` / `cost/` / `default-final/` are separate populations. Their actual
@@ -100,7 +100,7 @@ before data access and changes the first PFN; deferred locking retains zero
 exclusive pages and the original PFN. Both account16MiB VmLck; munlock returns
 it to zero. The original worker snapshot remains unchanged after each child.
 The image has THP and KSM disabled;4,096-byte pages are checked.
-[Per-process/page observations](cow-policy-20261019-01-data/processes.csv).
+[Per-process/page observations](../../archive/experiments/rt-live/cow-policy-20261019-01-data/processes.csv).
 
 | Obligation | This execution checks | Limit |
 |---|---|---|
@@ -176,7 +176,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/c
   --work .build/rt-distinct-components-image-20261018-01/cow-policy/replay \
   --out results/rt-cow-replay --guest-jobs 1
 python3 experiments/rt-live/cow-policy/analyze.py --raw results/rt-cow-policy-20261019-01 \
-  --out experiments/rt-live/cow-policy-20261019-01-data
+  --out archive/experiments/rt-live/cow-policy-20261019-01-data
 ```
 
 After7d0042254 and the extracted CSVs were pushed,retired 2,508 own build/raw files (51,131,702 logical bytes),largest paths first. inputs.zip/outputs.zip passed CRC and exact member/hash readback before removal. Both RT build roots remain below3GiB;borrowed canonical kernel/candidate inputs are unchanged. Raw retirement.json.gz records each path.

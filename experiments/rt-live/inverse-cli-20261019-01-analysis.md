@@ -9,8 +9,8 @@ transport recovery refuses with `EBUSY`. After resource-limit repair,abort
 retries successfully without unmapping a deliberately reused address or the
 pre-existing neighboring aliases. The separate native boot reaches the same
 Linux failure twice and completes ordinary cleanup.
-[Inverse records](inverse-cli-20261019-01-data/inverse.csv),
-[summary](inverse-cli-20261019-01-data/summary.csv).
+[Inverse records](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/inverse.csv),
+[summary](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/summary.csv).
 
 This extends [the prior successful-cleanup/failed-restoration case](effect-cli-20261019-01-analysis.md).
 No runtime/kernel/verifier change is needed:the landed journal's remaining
@@ -42,7 +42,7 @@ and duplicate fd are removed;the old code view restores. The guard still has
 its marker bytes,and both native neighbors match their original data. The
 external owner then drains those three mappings. Native uses ordinary Linux
 dup/mmap/munmap/close with the same failure and retry;it does not fabricate a
-view owner. [Coverage](inverse-cli-20261019-01-data/inverse-check-coverage.csv).
+view owner. [Coverage](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/inverse-check-coverage.csv).
 
 Both compiled partial-inverse cases pass17 checks each. Native executes26
 corresponding resource checks and marks8 view-only controls unexercised;the
@@ -63,8 +63,8 @@ differentials match. Each boot still kills a spilled SQL writer and recovers
 the full8MiB payload and counters `4,5,9`;surviving/replacement children query
 after owner close and then drain. These are aggregate workload/data comparisons,
 not per-function internal return/state differentials.
-[Worker checks](inverse-cli-20261019-01-data/checks.csv),
-[differentials](inverse-cli-20261019-01-data/differentials.csv).
+[Worker checks](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/checks.csv),
+[differentials](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/differentials.csv).
 
 The observer witnesses173 compiled mmap-entry calls,including117 in the three
 packaged CLI children and56 owner/workload setup calls;five producer calls
@@ -73,7 +73,7 @@ pass,including replacement inheritance. Counts include whole-process loader
 work. **One existing real entry,two versions,new names0. Per-call median/tail
 and this workload's benefit remain unmeasured.** The earlier immutable policy
 benefit7.05%/7.35% remains a separate result with its recorded losing tails.
-[Attribution](inverse-cli-20261019-01-data/entry-attribution.csv).
+[Attribution](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/entry-attribution.csv).
 
 There are exactly two KVM boots and no failed guest or host setup attempt in
 this step. Inputs are restored from the pushed writable case;the live named
@@ -85,7 +85,7 @@ not a new upstream-stock image. Inherited verifier settings,including the
 previously disclosed2,048-subprogram cap versus upstream256,are unchanged.
 The test changes only a guest VMA resource setting and restores its prior
 text;it does not change kernel source,verifier semantics or budgets.
-[Inputs](inverse-cli-20261019-01-data/inputs.csv).
+[Inputs](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/inputs.csv).
 
 The shared entry remains `tools/rt.py run --plan PLAN --work WORK --out RUN
 --guest-jobs 2`;there is no separate loader/switch runner. Generate the command
@@ -96,11 +96,11 @@ and the existing input/application/database/output arguments. Extract with:
 python3 experiments/rt-live/sqlite-named/crash_analyze.py \
   --effect-trials --inverse-failures \
   --raw results/rt-inverse-cli-20261019-01 \
-  --out experiments/rt-live/inverse-cli-20261019-01-data
+  --out archive/experiments/rt-live/inverse-cli-20261019-01-data
 ```
 
 The extractor replays all45 prior crash/resource core CSVs byte-for-byte with
-zero compiler/KVM calls. The [compatibility obligations](inverse-cli-20261019-01-data/resource-compatibility.csv)
+zero compiler/KVM calls. The [compatibility obligations](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/resource-compatibility.csv)
 retain the limits:private resource cleanup in native bootstrap code is not a
 newly admitted runtime body or generic inversion of shared writes. SQLite
 supplies its own transaction recovery. Independent compiled mutable algorithms,
@@ -120,7 +120,7 @@ are recorded in `archives.json.gz`;CRC and every member hash pass. All26 core
 CSVs replay byte-exact before and after removal,with zero compiler/KVM calls.
 The retirement CSV is additional. This nested build is gone;the two retained
 RT roots remain763MiB/about1.2GiB.
-[Retirement](inverse-cli-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/inverse-cli-20261019-01-data/retirement.csv).
 
 Restore runtime paths and executable/link modes with
 `unzip results/rt-inverse-cli-20261019-01/inputs.zip` from the repository root;

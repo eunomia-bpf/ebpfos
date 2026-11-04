@@ -21,8 +21,8 @@ and the original file byte, matching separate native and distinguishing the
 original policy from eager population. A late ACK establishes no successful
 handoff;the shared reader permits only that checked source's *possible* version,
 and actual observed entries provide execution evidence.
-[All late receipts](late-offer-20261019-01-data/late-receive.csv),
-[named journal](late-offer-20261019-01-data/live/named-commands.csv).
+[All late receipts](../../archive/experiments/rt-live/late-offer-20261019-01-data/late-receive.csv),
+[named journal](../../archive/experiments/rt-live/late-offer-20261019-01-data/live/named-commands.csv).
 
 There are eight boots: one initial fixture-error pair, one corrected old-controller
 failure pair, and two accepted fixed-controller pairs, observed and probe-free.
@@ -33,8 +33,8 @@ application binary, database, image and common candidate inputs match across
 old/fixed runs;only controller changes. No timeout was shortened or return value
 injected. KVM records the retirement/reload barrier;exact numeric fd reuse is
 forced by the host controls, not independently traced in these guests. The two fixed pairs share identical common inputs.
-[Boots](late-offer-20261019-01-data/boots.csv),
-[input hashes](late-offer-20261019-01-data/inputs.csv).
+[Boots](../../archive/experiments/rt-live/late-offer-20261019-01-data/boots.csv),
+[input hashes](../../archive/experiments/rt-live/late-offer-20261019-01-data/inputs.csv).
 
 Across the four accepted boots, two persistent process groups complete **40 CLI
 batches/2,160 query results**,128 compatibility checks,72 VMA/unmap checks,
@@ -43,9 +43,9 @@ comparisons. All20 paired application windows overlap. Both groups share the
 same67,268,608-byte read-only inode;query outputs and database hashes match
 separate native Linux. Their independent owners trial/restore received original
 and retained eager views while keeping file aliases valid.
-[Summary](late-offer-20261019-01-data/summary.csv),
-[checks](late-offer-20261019-01-data/checks.csv),
-[application results](late-offer-20261019-01-data/applications.csv).
+[Summary](../../archive/experiments/rt-live/late-offer-20261019-01-data/summary.csv),
+[checks](../../archive/experiments/rt-live/late-offer-20261019-01-data/checks.csv),
+[application results](../../archive/experiments/rt-live/late-offer-20261019-01-data/applications.csv).
 
 The observed guest records **1,210 compiled workload calls**, including1,136
 ordinary CLI/loader calls through original version3 and eager version2, with both
@@ -54,7 +54,7 @@ late original view. Slots3/4 and application labels1/2 are distinguished from
 actual component versions3/2. Version4 is loaded and retired to exercise producer
 reuse, but gains no workload execution credit. The probe-free guest provides
 lifetime/control evidence, not fabricated call counts or per-call timings.
-[Actual entry attribution](late-offer-20261019-01-data/entry-attribution.csv).
+[Actual entry attribution](../../archive/experiments/rt-live/late-offer-20261019-01-data/entry-attribution.csv).
 
 In each fixed compiled guest, the timeout receipt retains one source lease;
 `join` releases it only after complete descendant drain and reports zero left.
@@ -65,9 +65,9 @@ probes before final lookup. This observes reference release, not physical JIT
 page reclamation. Host controls additionally force source-fd reuse to a different
 file and retain a private source lease across leader exit until a detached
 child drains. **94 host controls pass;one archived-manager fixture skips**.
-[Leases](late-offer-20261019-01-data/offer-leases.csv),
-[lifetimes](late-offer-20261019-01-data/lifetime.csv),
-[host controls](late-offer-20261019-01-data/host-controls.csv).
+[Leases](../../archive/experiments/rt-live/late-offer-20261019-01-data/offer-leases.csv),
+[lifetimes](../../archive/experiments/rt-live/late-offer-20261019-01-data/lifetime.csv),
+[host controls](../../archive/experiments/rt-live/late-offer-20261019-01-data/host-controls.csv).
 
 Two existing syscall export names;**new linked names0**. The referenced72c8ca0cd
 ledger remains a frozen3,696-name baseline, not a new whole-image census.
@@ -109,11 +109,11 @@ two RT roots remain,each below3GB. The largest inactive RT output archive,
 prior live-delegation outputs.zip (4,775,160 bytes), was
 also retired after33 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain;complete prior raw-output replay is no longer available.
-[Retirement](late-offer-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/late-offer-20261019-01-data/retirement.csv).
 
 
 After the scheduler/credential follow-up `5bc173cfa`,this run's pushed
 outputs.zip(1,686,408 bytes) is retired after22 core
 reader CSVs reproduce exactly. Its inputs.zip,analysis andextract remain;
 older full-output replay statements describe the state before retirement.
-[Receipt](scheduler-arrivals-20261019-01-data/retirement.csv).
+[Receipt](../../archive/experiments/rt-live/scheduler-arrivals-20261019-01-data/retirement.csv).

@@ -13,9 +13,9 @@ probes: four retired roots remain available while the two groups hold their
 views, then all six retired root IDs become ENOENT after drain, including two
 fresh reloads. **Actual exports2; new linked names0; per-call cost unmeasured;
 full PoCs5/6 remain unaccepted.**
-[Summary](memory-release-20261019-01-data/summary.csv),
-[calls](memory-release-20261019-01-data/post-retirement-calls.csv),
-[lifetime readbacks](memory-release-20261019-01-data/lifetimes.csv).
+[Summary](../../archive/experiments/rt-live/memory-release-20261019-01-data/summary.csv),
+[calls](../../archive/experiments/rt-live/memory-release-20261019-01-data/post-retirement-calls.csv),
+[lifetime readbacks](../../archive/experiments/rt-live/memory-release-20261019-01-data/lifetimes.csv).
 
 Raw: `results/rt-memory-release-20261019-01/`. Eight scoped KVM boots comprise
 four initial boots with immediate-only lifetime reads and four final boots with
@@ -25,7 +25,7 @@ separate guests using the same retained L1 image, SHA256
 The native arm selects no replacements. Linux reports7.1.8/Clang18.1.3; the
 inherited verifier limits, including its previously reported2048-subprogram cap,
 are unchanged. No compiler, kernel, verifier, native declaration, KOperation or
-whole-image batch is added. [Boots](memory-release-20261019-01-data/boots.csv).
+whole-image batch is added. [Boots](../../archive/experiments/rt-live/memory-release-20261019-01-data/boots.csv).
 
 ## What changes in the framework
 
@@ -44,8 +44,8 @@ entry, prototype, fields and context. Global entry retirement explicitly refuses
 task-file leases do not prove arbitrary global-frame quiescence. Common
 transaction readback rejects retirement of current/history candidates,
 reference drops on a refusal and later selection of retired handles.
-[Actual refusals](memory-release-20261019-01-data/refusals.csv),
-[retirement replies](memory-release-20261019-01-data/retirements.csv).
+[Actual refusals](../../archive/experiments/rt-live/memory-release-20261019-01-data/refusals.csv),
+[retirement replies](../../archive/experiments/rt-live/memory-release-20261019-01-data/retirements.csv).
 
 Observers can themselves keep programs resident. Default retirement detaches
 matching probes while retaining cumulative counter maps and final probe reports.
@@ -111,9 +111,9 @@ guest retains22 owner rollbacks,24 reversed mappings/12 descriptors, two real
 partial inverse retries, two failed restoration recoveries and two commit
 ownership transfers. Native/compiled stdout and selected state tables agree.
 The probe-free pair repeats the state and resource checks without counter
-references. [State checks](memory-release-20261019-01-data/checks.csv),
-[observed inverses](memory-release-20261019-01-data/observed/inverse.csv),
-[compatibility obligations](memory-release-20261019-01-data/compatibility.csv).
+references. [State checks](../../archive/experiments/rt-live/memory-release-20261019-01-data/checks.csv),
+[observed inverses](../../archive/experiments/rt-live/memory-release-20261019-01-data/observed/inverse.csv),
+[compatibility obligations](../../archive/experiments/rt-live/memory-release-20261019-01-data/compatibility.csv).
 
 Seventy-nine of80 focused host controls pass; one historical-manager layout
 control skips because that old build was retired. The controller is built from
@@ -124,14 +124,14 @@ image, headers and authority objects are retained inputs of the prior
 objects are freshly loaded by the named service. Both mmap versions retain
 compiled original ksys; munmap still uses checked native __vm_munmap. The new
 cold-read loop changes no component object or application binary.
-[Host controls](memory-release-20261019-01-data/host-controls.csv).
+[Host controls](../../archive/experiments/rt-live/memory-release-20261019-01-data/host-controls.csv).
 
 The frozen whole-image count stays3695, with own gain0. No performance study
 runs; the earlier policy benefits and bad tail are not remeasured here. Native
 Linux still mutates VM state, SQLite performs shared-write undo, and the resource
 journal is native bootstrap C. Independent compiled mutable algorithms, generic
 shared-object effect inversion, migration and arbitrary-entry task routing
-remain open. [Headline](memory-release-20261019-01-data/headline.csv).
+remain open. [Headline](../../archive/experiments/rt-live/memory-release-20261019-01-data/headline.csv).
 
 Restore the compressed output archive, then extract without compiling or KVM:
 
@@ -153,4 +153,4 @@ archives remain. Two RT roots remain, each below3GB. The largest inactive RT
 output archive, prior memory-source outputs.zip (2,928,918
 bytes), was also retired after31 core CSVs reproduced exactly. Its analysis,
 extract and inputs.zip remain;complete old output replay is no longer available.
-[Retirement](memory-release-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/memory-release-20261019-01-data/retirement.csv).

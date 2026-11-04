@@ -16,20 +16,20 @@ Workload success is not substituted for those missing checks.
 
 Raw evidence is `results/rt-scheduler-switch-20261015-05/`. Final arms are
 `entry-kvm-04-native/`, `entry-kvm-04-compiled/` and `entry-kvm-04-failure/`.
-[Counts](entry-data/counts.csv), [all 135 entry verdicts](entry-data/bindings.csv),
-[per-call distributions](entry-data/per-call.csv),
-[differential coverage](entry-data/differential.csv),
-[every shared case](entry-data/differential-cases.csv),
-[publication/rollback journal](entry-data/journal.csv),
-[actual entry bytes](entry-data/entry-code.csv),
-[complete admissions](entry-data/admission.csv),
-[workloads](entry-data/workloads.csv) and [binary identities](entry-data/identity.csv)
+[Counts](../../archive/experiments/rt-live/entry-data/counts.csv), [all 135 entry verdicts](../../archive/experiments/rt-live/entry-data/bindings.csv),
+[per-call distributions](../../archive/experiments/rt-live/entry-data/per-call.csv),
+[differential coverage](../../archive/experiments/rt-live/entry-data/differential.csv),
+[every shared case](../../archive/experiments/rt-live/entry-data/differential-cases.csv),
+[publication/rollback journal](../../archive/experiments/rt-live/entry-data/journal.csv),
+[actual entry bytes](../../archive/experiments/rt-live/entry-data/entry-code.csv),
+[complete admissions](../../archive/experiments/rt-live/entry-data/admission.csv),
+[workloads](../../archive/experiments/rt-live/entry-data/workloads.csv) and [binary identities](../../archive/experiments/rt-live/entry-data/identity.csv)
 are committed. Regenerate with:
 
 ```
 python3 experiments/rt-live/entry_extract.py \
   --raw results/rt-scheduler-switch-20261015-05 \
-  --out experiments/rt-live/entry-data
+  --out archive/experiments/rt-live/entry-data
 ```
 
 ## One linked component and one publication journal

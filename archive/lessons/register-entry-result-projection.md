@@ -1,6 +1,6 @@
 # C-view projection is separate from the native assembly entry
 
-The [October 31 fixture](../../experiments/p-compiler/register-entry-preservation/analysis.md)
+The [October 31 fixture](../experiments/p-compiler/register-entry-preservation/analysis.md)
 exposed two different questions. Projecting unchanged stack outputs and
 constant results gives a smaller C-callable view. Emitting the original
 assembly register entry would require its original convention and machine

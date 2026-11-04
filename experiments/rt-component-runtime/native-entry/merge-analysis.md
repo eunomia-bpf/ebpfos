@@ -3,12 +3,12 @@
 The component runtime now publishes and switches original Linux
 `can_vma_merge_left` and `can_vma_merge_right` alongside the previous six
 entries. Real BusyBox callers execute both compiled versions. Separate native
-and compiled KVM runs pass all 88 [checks](merge-data/checks.csv); a fresh
+and compiled KVM runs pass all 88 [checks](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/checks.csv); a fresh
 six-entry initialization regression passes 83. This adds two published
 original entries, with their shared original helper inside the component.
 It changes neither a Linux body nor the runtime's publication algorithm.
 
-The [selection](merge-data/selection.csv) comes from WK's completed
+The [selection](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/selection.csv) comes from WK's completed
 `wk-busybox-open-scope-20261014T163005Z` measurement. Both predicates and
 `is_mergeable_anon_vma` admit their own bodies and closures there. They are
 small decisions on real address-space objects, called while mmap/mprotect
@@ -21,14 +21,14 @@ Original bodies are extracted from
 `/var/tmp/sc-native-inline-cr4-20261012/image/mm/vma.o`, together with the
 previous selected source units. Roots sharing a source unit are extracted
 once, so their common helper is defined once. The component's two recorded
-[source edges](merge-data/source-edges.csv) call `is_mergeable_anon_vma`
+[source edges](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/source-edges.csv) call `is_mergeable_anon_vma`
 directly. Source ABI preparation, compiler passes, admission and each program's
 actual entry context remain required. Each version is one BPF object; member
 calls stay local to that version. These additional read-only predicates grant
-no new write permissions: both [field tables](merge-data/source-regression.csv)
+no new write permissions: both [field tables](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/source-regression.csv)
 are byte-identical to the preceding six-entry run.
 
-Three preparation failures remain in the [run table](merge-data/runs.csv):
+Three preparation failures remain in the [run table](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/runs.csv):
 
 - `results/rt-busybox-vma-20261014-01/`: recursively extracting the two roots
   separately duplicates their helper definition; the ordinary linker refuses.
@@ -57,7 +57,7 @@ set epoch and binding graph. Final synchronous removal completes eight inverses;
 post-removal observations conserve every entered/completed/result count, and
 ordinary workloads after each switch do not enter its retired version.
 
-The new predicates execute as follows, from [final counts](merge-data/final-counts.csv):
+The new predicates execute as follows, from [final counts](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/final-counts.csv):
 
 | Original / version | Calls | BusyBox calls | False / true |
 | --- | ---: | ---: | ---: |
@@ -66,7 +66,7 @@ The new predicates execute as follows, from [final counts](merge-data/final-coun
 | Right / 1 | 4,993 | 3,712 | 4,353 / 640 |
 | Right / 2 | 4,994 | 3,712 | 4,354 / 640 |
 
-The [mapping differential](merge-data/merge-cases.csv) adds 256 real anonymous
+The [mapping differential](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/merge-cases.csv) adds 256 real anonymous
 mapping cases in each guest. Each writes six page markers, protects an interior
 one/two-page range read-only or inaccessible, restores read/write permission,
 checks the source EINVAL result for an unaligned address, verifies every marker
@@ -76,7 +76,7 @@ BusyBox outputs. Both compiled load calculations match all 512 recorded native
 scalar results each. Counters and finite tests do not prove every possible
 VMA invariant or execution interleaving.
 
-[Timings](merge-data/timings.csv), including diagnostics and L1 grace periods:
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/timings.csv), including diagnostics and L1 grace periods:
 
 | Measurement | Result |
 | --- | ---: |
@@ -95,8 +95,8 @@ manager processes 3,935. Every recorded verifier limit stays 1,000,000.
 six-entry component through the same final controller/runner: actual EMFILE
 prefix reversal, restored descriptor slot, complete retry and stale inverse
 rejection all pass, as do its workloads and eight held switches. All
-[83 checks](merge-data/fresh-bootstrap-checks.csv) pass; its source and both
-[field tables](merge-data/fresh-bootstrap-source.csv) match the preceding run.
+[83 checks](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/fresh-bootstrap-checks.csv) pass; its source and both
+[field tables](../../../archive/experiments/rt-component-runtime/native-entry/merge-data/fresh-bootstrap-source.csv) match the preceding run.
 The 119 filesystem lifecycle checks and 130 rseq checks are re-extracted from
 saved runs, not freshly executed here. They retain their distinct scope.
 

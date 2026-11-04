@@ -55,7 +55,7 @@ Compare bounds at every memory access before and after a loop rewrite. Test back
 
 ## A diagnostic record selector was reloaded after its check, 2026-10-12
 
-Attempt 02 of the [local-output relocation prototype](../../experiments/proto/archive/loops/continuation-local-output-relocation/analysis.md)
+Attempt 02 of the [local-output relocation prototype](../experiments/proto/archive/loops/continuation-local-output-relocation/analysis.md)
 checks a two-slot selector, then LLVM reloads it after stores to diagnostic
 memory. The second load has no inherited scalar range; the first BPF object
 rejects the observer's address arithmetic at 302 processed instructions under
@@ -104,7 +104,7 @@ check alone cannot justify a different load after a call.
 
 ## Spilling a completed prefix lost its source bound, 2026-10-14
 
-The [trackpoint ID prototype](../../experiments/proto/archive/loops/trackpoint-id-verified-steps/analysis.md)
+The [trackpoint ID prototype](../experiments/proto/archive/loops/trackpoint-id-verified-steps/analysis.md)
 retains three loops whose source maxima ScalarEvolution proves as 10/7/7,
 and cuts only an unbounded string-length scan. Its first KVM pair in
 `results/proto-trackpoint-id-20261014-01/` matches all 162 native originals,
@@ -125,4 +125,4 @@ compiler liveness proof or live typed-object admission. Keep induction outside
 continuation storage when it is not live across the cut; use proper LLVM
 liveness and preserve PHI-edge semantics when folding the shape into a rule.
 
-The [RT BTF-name batch and CSV](../../experiments/rt-live/type-name-batches-20261020/analysis.md) reaches another loss after checked address lowering: LLVM proves at most 510 source backedges, but the emitted pointer comparison reaches the unchanged 8,193-jump rejection after 50,616 processed instructions. Exact-loop lowering now retains a constant maximum for pointer loops with early exits as an additional integer counter; all original conditions and effects remain. The repaired object admits after 98,659 processed instructions and executes 6,288 actual published calls with matching BTF decisions before and after rollback. Unknown maxima remain unchanged; this adds no guessed work cap or verifier exception.
+The [RT BTF-name batch and CSV](../experiments/rt-live/type-name-batches-20261020/analysis.md) reaches another loss after checked address lowering: LLVM proves at most 510 source backedges, but the emitted pointer comparison reaches the unchanged 8,193-jump rejection after 50,616 processed instructions. Exact-loop lowering now retains a constant maximum for pointer loops with early exits as an additional integer counter; all original conditions and effects remain. The repaired object admits after 98,659 processed instructions and executes 6,288 actual published calls with matching BTF decisions before and after rollback. Unknown maxima remain unchanged; this adds no guessed work cap or verifier exception.

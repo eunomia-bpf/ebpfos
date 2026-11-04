@@ -36,7 +36,7 @@ in-place bindings. An early replay skipped x86 inputs because the pass is BPF
 only; explicit diagnostic retargeting now records that distinction and does
 not claim a complete compiler replay.
 
-The [October 20 WK witnessed-call fixture/CSV](../../experiments/eval/witnessed-pure-20261020/analysis.md)
+The [October 20 WK witnessed-call fixture/CSV](../experiments/eval/witnessed-pure-20261020/analysis.md)
 repeats this during separate caller/body compilation: deleting a definition
 also clears its source/transport metadata, while reusing definition-only
 `AllCallsDescribed` on a declaration invalidates debug info. The fixture
@@ -45,7 +45,7 @@ imports still refuse the one incomplete source contract; no check is bypassed.
 
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
-The [October 20 SHA layout migration](../../experiments/rt-component-runtime/sha-init/layout-analysis.md)
+The [October 20 SHA layout migration](../experiments/rt-component-runtime/sha-init/layout-analysis.md)
 exposes the same metadata-graph obligation in a retained source contract.
 Relayout updated the instruction debug type while a distinct
 `ebpfos.source.value-abi` record still named the old layout; the typed import
@@ -124,7 +124,7 @@ Both failed readbacks remain beside the successful controls, with no guest.
 
 ## What happened
 
-The [October22 short-loop fixtures/CSV](../../experiments/p-asm-files/short-source-loops-20261022/analysis.md) repeat incomplete entry metadata after normal caller ABI lowering changes an unused context parameter to an integer. A separate test entry calls that unused parameter with zero, supplies its own named pointer parameter, and reuses the existing BTF function naming helper after renaming the generated caller. Initial ABI/BTF refusals are retained separately; they establish no kernel-function execution. The final separate KVM runs compare 4,096 cases for each unchanged Linux body.
+The [October22 short-loop fixtures/CSV](../experiments/p-asm-files/short-source-loops-20261022/analysis.md) repeat incomplete entry metadata after normal caller ABI lowering changes an unused context parameter to an integer. A separate test entry calls that unused parameter with zero, supplies its own named pointer parameter, and reuses the existing BTF function naming helper after renaming the generated caller. Initial ABI/BTF refusals are retained separately; they establish no kernel-function execution. The final separate KVM runs compare 4,096 cases for each unchanged Linux body.
 
 On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
@@ -136,7 +136,7 @@ The dated record locates retained tuple ownership, not source instruction semant
 
 ## Options and trade-offs
 
-Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. The [October20 CRC component/CSV](../../experiments/eval/git-crc-agent-20261020/analysis.md) repeats this when an already-internal loop helper retains a public debug scope: libbpf drops its unmatched global FUNC and emits function-info type ID zero. Applying the existing scope normalizer after context internalization preserves instruction bytes and exposes subsequent pointer/loop failures honestly. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. The [October20 CRC component/CSV](../experiments/eval/git-crc-agent-20261020/analysis.md) repeats this when an already-internal loop helper retains a public debug scope: libbpf drops its unmatched global FUNC and emits function-info type ID zero. Applying the existing scope normalizer after context internalization preserves instruction bytes and exposes subsequent pointer/loop failures honestly. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Decision and rule location
 
@@ -154,7 +154,7 @@ The current source transformation is [3061e803](https://github.com/eunomia-bpf/e
 
 On 2026-10-10, replacing only the subprogram and instruction locations of an LLVM CodeExtractor predicate left inlined variables and loop locations owned by its earlier scope. LLVM verification rejected the ACPI extraction. The existing `rebaseDebugSubprogram` remaps the full ownership graph and preserves the source debug inventory with the physical helper prototype. Bare-IR host controls also exposed a missing Debug Info Version flag; generating that flag keeps the new prototype from being discarded on re-read. Final host checks retain metadata and are idempotent; the real KVM control independently admits its outlined predicate. Evidence: `results/v-acpi-regression-20261010.tar.gz`, `outline-retry-0.log`, `record-test-outlining/fixed-object.log`, `record-test-final/` and `differential-complete/stock-verifier.log`; [analysis and CSV](../../experiments/v-verifier/ACPI-REGRESSION-20261010.md).
 
-The [finite-recursion follow-up/CSV](../../experiments/p-asm-files/finite-recursion-20261020/analysis.md) hits both wrong-owner locations and an unlisted compile unit when LLVM prunes a cloned body. Use local-change metadata mapping, then rebase retained original and cloned locations into one private subprogram while preserving compile-unit identity. LLVM verifies the full prepared image and final objects retain BTF;17 recursion refusals move to later stops, with no admission gain. Initial failures remain in `results/p-recursion-20261020/`.
+The [finite-recursion follow-up/CSV](../experiments/p-asm-files/finite-recursion-20261020/analysis.md) hits both wrong-owner locations and an unlisted compile unit when LLVM prunes a cloned body. Use local-change metadata mapping, then rebase retained original and cloned locations into one private subprogram while preserving compile-unit identity. LLVM verifies the full prepared image and final objects retain BTF;17 recursion refusals move to later stops, with no admission gain. Initial failures remain in `results/p-recursion-20261020/`.
 
 ## SHA diagnostic compile-unit identity
 
@@ -204,7 +204,7 @@ The [October 5 returned-import archive](../history/data/lk-import-returned-20261
 
 ## Allocation diagnostic linkage, 2026-10-11
 
-The [allocation-order boundary prototype](../../experiments/proto/archive/native-abi/zone-order-call-boundary/analysis.md)
+The [allocation-order boundary prototype](../experiments/proto/archive/native-abi/zone-order-call-boundary/analysis.md)
 reencountered this graph-ownership trap when changing only a diagnostic
 root's linkage. Replacing all uses of its permanent `DISubprogram` asserted
 `Expected temporary/replaceable node`; assigning a pointer directly to the
@@ -221,7 +221,7 @@ global/static FUNC linkage, and their first four emitted bodies are equal.
 One canonical stock KVM run makes five loads, admitting two in caller context;
 neither global root admits, and no entry executes. Repairing debug ownership
 is separate from establishing the source contract or admission.
-[Attempts CSV](../../experiments/proto/archive/native-abi/zone-order-call-boundary/attempts.csv),
+[Attempts CSV](../experiments/proto/archive/native-abi/zone-order-call-boundary/attempts.csv),
 raw `results/proto-zone-order-call-boundary-20261011/`, including the failed
 `2-shape.log.gz`, `retry/shape-build.log.gz`, `final/2-shape.log.gz` and successful
 `final-corrected/` build/load output.
@@ -273,7 +273,7 @@ no location. The final named last-bit admission and a location-stripped host
 control verify that repair; the failed module and compiler diagnostics remain
 compressed in raw. This changes debug metadata, no pointer or budget contract.
 
-The [scheduler priority-loop prototype](../../experiments/proto/archive/performance/sched-priority-loop-cost/analysis.md) repeats the callback-scope trap on October15: an inserted direct callback call has no location, so InlineFunction leaves cloned argument variables without an inlined-at owner and LLVM reports conflicting debug arguments. Preserve the original call location, or construct a location in the actual caller subprogram when the generated helper call has none, before cloning. LLVM verification and normal BPF emission/load then pass without stripping metadata. The rejected host form, corrected C++ source, shape controls and exact-object replay remain under results/proto-sched-priority-loop-cost-20261015-01/.
+The [scheduler priority-loop prototype](../experiments/proto/archive/performance/sched-priority-loop-cost/analysis.md) repeats the callback-scope trap on October15: an inserted direct callback call has no location, so InlineFunction leaves cloned argument variables without an inlined-at owner and LLVM reports conflicting debug arguments. Preserve the original call location, or construct a location in the actual caller subprogram when the generated helper call has none, before cloning. LLVM verification and normal BPF emission/load then pass without stripping metadata. The rejected host form, corrected C++ source, shape controls and exact-object replay remain under results/proto-sched-priority-loop-cost-20261015-01/.
 
 The October16 [runtime allocation diagnostic](../../experiments/rt-live/direct-storage-analysis.md)
 finds a related source-unit registration failure: a generated leaf reads an
@@ -286,15 +286,15 @@ at its incompatible fixed context result write, executes zero reads, and is not 
 admission recovery claim. The first CU error remains raw.
 
 
-The October16 [erased callback export](../../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) repeats the unlocated-call failure after stripping cloned debug information and assigning a new native scope. Give cloned instructions that generated scope's location, and remove the old logical signature/constant-map metadata from the newly projected entry. The compressed initial rejection and final normalized-position controls are retained in the cited raw run.
+The October16 [erased callback export](../experiments/p-asm-files/native-erased-callbacks-20261016/analysis.md) repeats the unlocated-call failure after stripping cloned debug information and assigning a new native scope. Give cloned instructions that generated scope's location, and remove the old logical signature/constant-map metadata from the newly projected entry. The compressed initial rejection and final normalized-position controls are retained in the cited raw run.
 
 The [2026-10-17 ABI replacement/CSVs](../../experiments/p-asm-files/code-address-abi-20261017/analysis.md) also needs the generated inline call's debug location to belong to its new subprogram scope; the initial omitted location produced LLVM wrong-subprogram/conflicting-argument diagnostics during development. Those initial terminal diagnostics were not captured as raw files and supply no independent negative-control credit. The corrected16-control family passes LLVM verification and BTF emission, retaining unaffected formal annotations in their physical owner. Native-entry definitions remain excluded from this compiled-body ABI change.
 
 The [October17 chosen-process agent loop](../../experiments/eval/agent-evolution/analysis.md) initially inlines original/proposed source bodies into one router without call-site debug locations. LLVM rejects foreign subprogram attachments and conflicting argument variables. Giving each inlining call its real caller location retains the distinct source scopes and emits valid BTF;no debug stripping is used. Two routed graphs then load in real KVM. Complete source/native-layout checks precede inlining,and the checked final tool reproduces the exact executed ELF bytes. The failed source and LLVM diagnostics remain under `results/wk-agent-evolution-20261017T072943Z/`;[actual attempts](../../experiments/eval/agent-evolution/attempts.csv) keep host rejection separate from later runtime eligibility.
 
-RT sleeping-frame follow-up (2026-10-17): a callable ELF wrapper can inherit its inlined zero-argument callee DISubprogram, so pahole omits the wrapper FUNC even when the physical wrapper still accepts an unused register frame. Recover the missing interface from the retained actual homogeneous table VAR/FUNC_PROTO only after checking live ELF cell, physical ABI and unused pointer arguments; append IDs without changing existing types/flags. Table metadata alone grants no admission or activation. The paired cold/actual-frame evidence is in `experiments/rt-live/task-sleeping-analysis.md`. The [October25 scheduler/file composition](../../experiments/rt-linking/scheduler-file-20261025/analysis.md) repeats the missing-FUNC stop when reusing a file-only image: selecting its actual syscall-table callable type is an image prerequisite, not permission to bind an unchecked target.
+RT sleeping-frame follow-up (2026-10-17): a callable ELF wrapper can inherit its inlined zero-argument callee DISubprogram, so pahole omits the wrapper FUNC even when the physical wrapper still accepts an unused register frame. Recover the missing interface from the retained actual homogeneous table VAR/FUNC_PROTO only after checking live ELF cell, physical ABI and unused pointer arguments; append IDs without changing existing types/flags. Table metadata alone grants no admission or activation. The paired cold/actual-frame evidence is in `experiments/rt-live/task-sleeping-analysis.md`. The [October25 scheduler/file composition](../experiments/rt-linking/scheduler-file-20261025/analysis.md) repeats the missing-FUNC stop when reusing a file-only image: selecting its actual syscall-table callable type is an image prerequisite, not permission to bind an unchecked target.
 
 
-The October19 [variadic boundary follow-on/CSVs](../../experiments/p-asm-files/variadic-bindings-20261019/analysis.md) retains distinct clone scope objects but still loses four original native FUNC records:the private va_state prototype and the genuine C prototype share the same DWARF function name. Native ELF instructions remain present. Rebase the disposable clone’s debug name,linkage and retained variables before changing its ABI. Allfour complete original graphs return;all114 prior interface graphs/flags retain,and137 native bodies are byte-identical. Sixteen family controls and12,288 KVM return/store pairs pass. Metadata identity affects interface availability;it supplies no caller locking or lifetime proof.
+The October19 [variadic boundary follow-on/CSVs](../experiments/p-asm-files/variadic-bindings-20261019/analysis.md) retains distinct clone scope objects but still loses four original native FUNC records:the private va_state prototype and the genuine C prototype share the same DWARF function name. Native ELF instructions remain present. Rebase the disposable clone’s debug name,linkage and retained variables before changing its ABI. Allfour complete original graphs return;all114 prior interface graphs/flags retain,and137 native bodies are byte-identical. Sixteen family controls and12,288 KVM return/store pairs pass. Metadata identity affects interface availability;it supplies no caller locking or lifetime proof.
 
 The [V cgroup-entry intake and CSVs](../../experiments/v-linking/cgroup-entry-20261027/analysis.md) repeat the missing zero-argument syscall-wrapper FUNC in a freshly linked Clang/LLD 18.1.3 image: getpid/getppid exist in ELF but have no BTF FUNC records. The first KVM guest stops at intake before creating a link. L6 repeats this in `results/latebind-l6/kvm-{6,7}/`: converting libbpf's negative lookup to an unsigned ID before testing it hid the intake error until link creation. Test the signed lookup result before using it as an ID. The final interface controls use getpgid/getsid, whose actual FUNC and register-frame prototypes are retained. No prototype is guessed, no record is appended, and no missing-alias coverage gain is claimed; the existing generic table-entry completion route remains the appropriate image preparation step.

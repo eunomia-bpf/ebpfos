@@ -41,16 +41,16 @@ aliases. The eager/demand mmap policy changes, restores, becomes native, and
 restores again while the active count follows31→31→30→31→0. All12 final file
 outputs match their native counterparts:1,104 checks per arm,2,208 combined.
 Both final controller exits succeed and all histories end native at depth0.
-[Arms](shared-readback-data/arms.csv), [commands](shared-readback-data/commands.csv),
-[binding history](shared-readback-data/bindings.csv), and
-[checks](shared-readback-data/checks.csv).
+[Arms](../../archive/experiments/rt-live/shared-readback-data/arms.csv), [commands](../../archive/experiments/rt-live/shared-readback-data/commands.csv),
+[binding history](../../archive/experiments/rt-live/shared-readback-data/bindings.csv), and
+[checks](../../archive/experiments/rt-live/shared-readback-data/checks.csv).
 
 The pre-fix compiled boot completes the same workload but incorrectly returns
 `not_owned`,errno0 for an absent-symbol unlink in both groups. The final boot
 returns `missing_native_entry`,errno-2 and `partial:true`, preserving all31
 bindings and rollback history. Missing catalogs still return top-level errno-2;
 a real object with the wrong named export still returns per-name errno-91.
-Neither changes a selected version. [Refusals](shared-readback-data/refusals.csv).
+Neither changes a selected version. [Refusals](../../archive/experiments/rt-live/shared-readback-data/refusals.csv).
 
 A host-only replay control changes one restored mmap candidate in the final
 receipt while preserving names and actual workload outputs. The previous plan
@@ -60,8 +60,8 @@ host controls cover ordinary protocol/differential failures, logical rollback,
 task candidate index0, child drain, duplicate names/bindings and truncated
 transcripts. The common reader also accepts both14-command global histories
 from the preceding archived KVM run; that is receipt readback, not new guest
-execution. [Reader control](shared-readback-data/reader-control.csv) and
-[global readback](shared-readback-data/global-readback.csv).
+execution. [Reader control](../../archive/experiments/rt-live/shared-readback-data/reader-control.csv) and
+[global readback](../../archive/experiments/rt-live/shared-readback-data/global-readback.csv).
 
 The first host staging attempt referenced a retired absolute path inside the
 bad-export catalog and stopped before starting a guest; it was restored from
@@ -89,7 +89,7 @@ timebox is not reopened.
 31 selected bindings per group are not31 newly witnessed executions. PTE policy
 provides direct workload evidence for the changed mmap body. There are no new
 counter or timing samples; per-name median/tail costs stay unavailable in
-[the cost extract](shared-readback-data/per-call-cost.csv). The archived source,
+[the cost extract](../../archive/experiments/rt-live/shared-readback-data/per-call-cost.csv). The archived source,
 plans, exact objects/cold binaries and all raw outputs remain untracked;
 analysis and small CSVs are committed before expanded copies retire.
 
@@ -107,6 +107,6 @@ Both archives passed CRC and unchanged-SHA checks after deletion. A temporary
 readback from the output ZIP ran the actual shared `check` implementation with
 only exported requests/results:12 differentials,2,208 syscall workload checks,
 two16-command histories ending native at depth0, and both absent-symbol
-refusals still pass. No guest ran during this replay. [Archive inventory](shared-readback-data/archives.csv),
-[removal](shared-readback-data/retirement.csv), [remaining builds](shared-readback-data/remaining-builds.csv)
-and [post-retirement readback](shared-readback-data/post-retirement-readback.csv).
+refusals still pass. No guest ran during this replay. [Archive inventory](../../archive/experiments/rt-live/shared-readback-data/archives.csv),
+[removal](../../archive/experiments/rt-live/shared-readback-data/retirement.csv), [remaining builds](../../archive/experiments/rt-live/shared-readback-data/remaining-builds.csv)
+and [post-retirement readback](../../archive/experiments/rt-live/shared-readback-data/post-retirement-readback.csv).

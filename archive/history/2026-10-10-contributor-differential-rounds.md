@@ -84,7 +84,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot refcount32 \
 <a id="status-2026-10-08-type-closure-differential-sweep-and-two-admission-regressions"></a>
 ## 2026-10-08 type-closure differential sweep and two admission regressions
 
-All 18 `experiments/v-verifier` type-closure fixtures run against a separate
+All 18 `archive/experiments/v-verifier` type-closure fixtures run against a separate
 four-vCPU native Linux guest on the same logical inputs, compared value-by-
 value and byte-by-byte, and reloaded with the stock verifier in a real KVM
 guest: **18/18 match native, 0 differences each.** Raw runs are
@@ -162,7 +162,7 @@ only to `tree_closure_driver.c`, `rcu_callback_list_driver.c` and
 <a id="status-whole-image-batch"></a>
 ### Whole-image batch
 
-`experiments/wk-whole-kernel` has now completed a whole-image run
+`archive/experiments/wk-whole-kernel` has now completed a whole-image run
 (`results/wk-20261008T002802Z`): compiled 13,778/20,965, own-body admitted
 1,056, closure-complete 989. The differential fixtures cross-check against it:
 all 30 fixture functions appear in that denominator, but only

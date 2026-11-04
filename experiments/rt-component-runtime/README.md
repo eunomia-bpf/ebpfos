@@ -2754,8 +2754,8 @@ python3 experiments/rt-component-runtime/run_fileref.py --out results/NEW-FILERE
 python3 experiments/rt-component-runtime/extract_fileref_layout.py --run results/NEW-FILEREF-LAYOUT --regression results/NEW-FILEREF-REGRESSION
 ```
 
-The [first real BusyBox entry](rseq-entry/README.md), with
-[analysis and seven CSVs](rseq-entry/analysis.md), connects original
+The [first real BusyBox entry](../../archive/experiments/rt-component-runtime/rseq-entry/README.md), with
+[analysis and seven CSVs](../../archive/experiments/rt-component-runtime/rseq-entry/analysis.md), connects original
 `__x64_sys_rseq` to65 actual BusyBox startup calls plus64 explicit calls through
 Linux's existing tracing attachment. Compiled C owns load, registration and its
 inverse; a separate-native KVM oracle matches all outputs. Both missing and
@@ -2767,12 +2767,12 @@ tracing result ABI; it does not route the private file-reference objects into
 Linux or establish a stateful two-version switch. The previous layout result
 and all broader switching obligations retain their stated scope.
 
-The [real-entry switching step](rseq-entry/switch-README.md) adds a second
+The [real-entry switching step](../../archive/experiments/rt-component-runtime/rseq-entry/switch-README.md) adds a second
 compiled version of that same original. Eight KVM switches publish new calls
 while an old callback is held, and return after its release and grace periods.
 Compiled C commits its epoch after quiescence; forty refused updates retain
 the binding. Separate native Linux matches512 explicit cases and eight BusyBox
-workloads. [Analysis and twelve CSVs](rseq-entry/switch-analysis.md) distinguish
+workloads. [Analysis and twelve CSVs](../../archive/experiments/rt-component-runtime/rseq-entry/switch-analysis.md) distinguish
 2.052 ms median observed publication from258.813 ms synchronous return and
 retain the fresh earlier-loading regression. L1 adds generic non-sleepable
 tracing-link update through the existing syscall BPF helper, with no verifier
@@ -2780,14 +2780,14 @@ change or new KOperation. This remains one stateless original; stateful
 BusyBox groups, source effect integration, all-user migration and physical
 reclamation remain open.
 
-The [real-entry registration inverse](rseq-entry/remove-README.md) now stops
+The [real-entry registration inverse](../../archive/experiments/rt-component-runtime/rseq-entry/remove-README.md) now stops
 new callbacks independently of link-descriptor lifetime and waits for old
 callbacks before compiled C closes its descriptor. Eight held removals and
 eight monotonic-epoch rebindings retain version markers; stale inverses refuse
 and retained descriptors cannot reactivate detached links. Separate native/eBPF
 KVM matches1,024 explicit cases and16 BusyBox workloads, with130 checks,
 including the complete preceding-switch replay and unchanged source executables.
-[Analysis/eighteen CSVs](rseq-entry/remove-analysis.md) distinguish1.040 ms
+[Analysis/eighteen CSVs](../../archive/experiments/rt-component-runtime/rseq-entry/remove-analysis.md) distinguish1.040 ms
 median observed entry removal from249.686 ms full inverse completion. The
 preceding image's-22 refusal retains BOUND epoch9. The actual loader rejects
 inode return modification; stateful filesystem groups remain the routing
@@ -3208,7 +3208,7 @@ repository root before re-extracting the committed evidence with:
 ```sh
 python3 experiments/rt-live/pipe-conversion/analyze.py \
   --raw results/rt-pipe-conversion-20261019-01 \
-  --out experiments/rt-live/pipe-conversion-20261019-01-data
+  --out archive/experiments/rt-live/pipe-conversion-20261019-01-data
 ```
 
 

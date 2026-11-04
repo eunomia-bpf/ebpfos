@@ -20,7 +20,7 @@ supplementary GIDs once before the controllers fork;they then read only.
 These are two clients of one BusyBox applet,not two independently sourced
 third-party applications. Jobs include fork,exec,pipe transport,wait and full
 output validation. Process groups are pinned to guest CPUs1/2.
-[Application](shared-groups/application.c),[plan command](shared-groups/README.md).
+[Application](shared-groups/application.c),[plan command](../../archive/experiments/rt-live/shared-groups/README.md).
 
 ## Real counter collision repaired in the shared framework
 
@@ -44,9 +44,9 @@ link/unlink/refusal/rollback receipt and drains exec children before changing
 that session's selection. The application extractor joins direct child PIDs
 and their reported process groups to the selected client's actual exec PID;
 it does not silently count unselected children as selected.
-[Attachments](groups-demo-20261019-01-data/attachments.csv),
-[bindings/commands](groups-demo-20261019-01-data/commands.csv),
-[attributed calls](groups-demo-20261019-01-data/counts.csv).
+[Attachments](../../archive/experiments/rt-live/groups-demo-20261019-01-data/attachments.csv),
+[bindings/commands](../../archive/experiments/rt-live/groups-demo-20261019-01-data/commands.csv),
+[attributed calls](../../archive/experiments/rt-live/groups-demo-20261019-01-data/counts.csv).
 
 ## Compatibility and functional result
 
@@ -58,10 +58,10 @@ The observed run has **558 attributed compiled calls**,with216 warmup-child
 calls excluded from attribution. Observed group_info identities from both
 groups and both algorithms are the same nonzero address. User output arrays
 remain separate;shared user-buffer races are not claimed.
-[Jobs/processes and tails](groups-demo-20261019-01-data/distributions.csv),
-[object observations](groups-demo-20261019-01-data/objects.csv),
-[overlap](groups-demo-20261019-01-data/overlap.csv),
-[checks](groups-demo-20261019-01-data/checks.csv).
+[Jobs/processes and tails](../../archive/experiments/rt-live/groups-demo-20261019-01-data/distributions.csv),
+[object observations](../../archive/experiments/rt-live/groups-demo-20261019-01-data/objects.csv),
+[overlap](../../archive/experiments/rt-live/groups-demo-20261019-01-data/overlap.csv),
+[checks](../../archive/experiments/rt-live/groups-demo-20261019-01-data/checks.csv).
 
 Representation and field invariants are unchanged. Both good versions have
 zero kernel field-write authority;the incompatible ngroups writer has eight subspan
@@ -74,7 +74,7 @@ version. Scalar and paired fault-prefix behavior matches native at both255
 and256 valid GIDs before the protected page. Rollback restores code selection;
 it does not invert already completed user copies. Layout migration,mutable
 writer compatibility,worker/IRQ routing and physical code reclamation remain
-outside this demonstration. [Admission and refusal](groups-demo-20261019-01-data/source-admission.csv).
+outside this demonstration. [Admission and refusal](../../archive/experiments/rt-live/groups-demo-20261019-01-data/source-admission.csv).
 
 ## Application benefit is not established
 
@@ -95,8 +95,8 @@ causal algorithm benefits from this run. All per-job samples,p95/p99/max tails,
 matched native windows and scalar-copy controls remain in the extracts.
 The measured workload is dominated by BusyBox process creation/output work;
 a small getgroups-loop difference is not an application speedup.
-[All matched ratios](groups-demo-20261019-01-data/contrasts.csv),
-[full distributions](groups-demo-20261019-01-data/distributions.csv).
+[All matched ratios](../../archive/experiments/rt-live/groups-demo-20261019-01-data/contrasts.csv),
+[full distributions](../../archive/experiments/rt-live/groups-demo-20261019-01-data/distributions.csv).
 
 **New linked names0.** The original getgroups entry was already linked.
 No per-call median/tail is measured here. The functional demonstration and
@@ -127,5 +127,5 @@ After857aa1dc7 is confirmed pushed,retire12,768 duplicate committed CSV/staging
 entries totaling1,728,036,495 bytes from this lane’s frozen build snapshot and
 failed guest staging. Keep original serial logs,all active code/image/source
 inputs,and the raw application evidence. Both RT roots are746MiB/877MiB.
-[Retirement summary](groups-demo-20261019-01-data/build-retirement.csv);full
+[Retirement summary](../../archive/experiments/rt-live/groups-demo-20261019-01-data/build-retirement.csv);full
 inventory is raw build-retirement.json.gz. No new execution is claimed.

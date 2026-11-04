@@ -18,8 +18,8 @@ Six entries emit, load and link together: `vfs_setpos`, `generic_file_open`,
 The first workload has424 checks/window; the extended copy workload has536.
 Across two separate-native/compiled pairs, all5,760 checks match. A further
 scoped admission guest makes5 KVM starts total. Native loads no target objects.
-[Functions and every stop](file-abi-data/functions.csv), [source files](file-abi-data/sources.csv),
-[workload checks](file-abi-data/checks.csv), [shared receipts](file-abi-data/live/functions.csv).
+[Functions and every stop](../../archive/experiments/rt-live/file-abi-data/functions.csv), [source files](../../archive/experiments/rt-live/file-abi-data/sources.csv),
+[workload checks](../../archive/experiments/rt-live/file-abi-data/checks.csv), [shared receipts](../../archive/experiments/rt-live/file-abi-data/live/functions.csv).
 
 The first workload observes only the two pipe helpers. Native disassembly shows
 an ordinary direct call from `vfs_copy_file_range` to `generic_file_rw_checks`.
@@ -30,7 +30,7 @@ shared descriptor cursors and a read-only-output refusal. In the final pair,
 inline caller code is not credited as execution of their replacement. These
 are whole-workload differentials, not isolated per-function equivalence.
 No timing study runs; all per-call costs remain unmeasured.
-[Calls](file-abi-data/live/call-counts.csv), [cost scope](file-abi-data/cost.csv).
+[Calls](../../archive/experiments/rt-live/file-abi-data/live/call-counts.csv), [cost scope](../../archive/experiments/rt-live/file-abi-data/cost.csv).
 
 The source recipe also exposes10 earlier stops rather than preserving all19
 old admissions: six unresolved native imports, two trusted/null verifier
@@ -42,7 +42,7 @@ Older successfully linked cohorts remain separately scoped; this experiment
 withdraws no previous record.
 
 Four names are new to the checked evidence union. The exact reference and
-result are in [headline.csv](file-abi-data/headline.csv); the union combines
+result are in [headline.csv](../../archive/experiments/rt-live/file-abi-data/headline.csv); the union combines
 separate checked cohorts and is not simultaneous whole-image activation.
 The existing WK collector discovers the shared named receipts automatically.
 The same public compile/verify/prepare/link pipeline, resident commands and
@@ -66,4 +66,4 @@ After `0efcd68b5` pushed the evidence, retirement removes the one old build
 and two expanded raw trees:2,850 files/131,907,584 summed allocated path bytes
 (not measured net freed space). Both archives retain unchanged hashes and
 reproduce all evidence tables;all5 KVM serial streams remain readable. Only
-the new whole-gap build remains. [Retirement](file-abi-data/retirement.csv).
+the new whole-gap build remains. [Retirement](../../archive/experiments/rt-live/file-abi-data/retirement.csv).

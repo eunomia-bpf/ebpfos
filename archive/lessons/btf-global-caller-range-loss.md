@@ -19,7 +19,7 @@ and `-03/` retain actual logs and byte comparisons. Source symbol visibility
 is not automatically the new adapter's verification contract. This establishes
 no live BPF port operation, device authority or whole-image gain.
 
-The [literal-table comparison/CSVs](../../experiments/proto/archive/loops/constant-table-source-peeling/analysis.md)
+The [literal-table comparison/CSVs](../experiments/proto/archive/loops/constant-table-source-peeling/analysis.md)
 reencounters the hidden-visibility clone in `lookup_constant` adapters.
 The first native/BPF pair completes 2,184/4,368 comparisons correctly, but
 its steps have no named independent success. Restoring default visibility
@@ -89,7 +89,7 @@ claiming those callers load. The list's enum sentinel also describes an index
 boundary, not an argument bound: the native zone update now receives a checked
 maximum of `NR_VM_ZONE_STAT_ITEMS - 1`, resolved from its actual image BTF.
 
-The [October20 group-reader counterexample](../../experiments/rt-live/group-query-batches-20261020/analysis.md) retains three source-body admissions but no live reader binding. Balancing the native entry's RCU interval required bringing generated checked-read failure paths into that interval; the resulting complete object exposes `ptr_group_info invalid variable offset` on its flexible array. The attempt is withdrawn. Re-outlining that access to hide the refusal would not establish the missing container/range obligation. Native-fallback permission checks and diagnostic host controls earn no compiled-entry credit; the raw replacement failures remain available to the compiler lane.
+The [October20 group-reader counterexample](../experiments/rt-live/group-query-batches-20261020/analysis.md) retains three source-body admissions but no live reader binding. Balancing the native entry's RCU interval required bringing generated checked-read failure paths into that interval; the resulting complete object exposes `ptr_group_info invalid variable offset` on its flexible array. The attempt is withdrawn. Re-outlining that access to hide the refusal would not establish the missing container/range obligation. Native-fallback permission checks and diagnostic host controls earn no compiled-entry credit; the raw replacement failures remain available to the compiler lane.
 
 
 The October27 [low-level native link PoC](../../experiments/u-linking/low-level-20261027/analysis.md) encounters the same inherited hidden visibility when making named native program bodies. Native ELF binding and BTF function linkage are separate: after the versions become global ELF symbols, pahole still emits static BTF functions. The existing source-prototype completion pass therefore matches each version’s BTF linkage to its one actual global ELF body, after the source-body and ABI comparison. On the earlier image it changes six global bodies and leaves all six local bodies unchanged. The loader trace, initial failed assertion about those bindings, corrected per-symbol comparison and guest outcomes stay in the experiment’s raw evidence; metadata preparation alone is not execution.

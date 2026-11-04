@@ -46,7 +46,7 @@ instruction prices. The retained 71-byte prefix of `__split_vma`, through its
 indirect policy call and return-value branch, is byte-identical to the prior
 image. Binding adds zero per-call version-selection instructions; the stock
 JIT's function prologue remains. This is not a zero-cycle-overhead or speedup
-claim. [Costs](file-data/costs.csv), [caller comparison](file-data/call-path.csv).
+claim. [Costs](../../archive/experiments/pp-process-versions/file-data/costs.csv), [caller comparison](../../archive/experiments/pp-process-versions/file-data/call-path.csv).
 
 Anonymous mappings use a null operations pointer as their classification;
 shmem also relies on operations-table identity. Both refuse this attachment,
@@ -75,15 +75,15 @@ objects, tool snapshot, disassembly, policy objects, verifier output, commands,
 guest output and host compiler versions are compressed under the cited roots.
 The unchanged matching SDK is retained at
 `results/pp-rt-image-20261016-04/native-sdk.tar.gz`.
-[Outcomes](file-data/outcomes.csv), [phases](file-data/phases.csv),
-[COW](file-data/cow.csv), [sharing](file-data/sharing.csv),
-[lifetime](file-data/lifetime.csv), [refusals](file-data/refusals.csv),
-[RT journal](file-data/rt-integration.csv), [requests](file-data/requests.csv)
-and [attempts](file-data/attempts.csv) are reproduced by `file_report.py`.
+[Outcomes](../../archive/experiments/pp-process-versions/file-data/outcomes.csv), [phases](../../archive/experiments/pp-process-versions/file-data/phases.csv),
+[COW](../../archive/experiments/pp-process-versions/file-data/cow.csv), [sharing](../../archive/experiments/pp-process-versions/file-data/sharing.csv),
+[lifetime](../../archive/experiments/pp-process-versions/file-data/lifetime.csv), [refusals](../../archive/experiments/pp-process-versions/file-data/refusals.csv),
+[RT journal](../../archive/experiments/pp-process-versions/file-data/rt-integration.csv), [requests](../../archive/experiments/pp-process-versions/file-data/requests.csv)
+and [attempts](../../archive/experiments/pp-process-versions/file-data/attempts.csv) are reproduced by `file_report.py`.
 
 After evidence commit `c2ef8505e` reached origin/main, the owned build tree was
 removed with no live cwd/file/mapping references. The
-[retirement extract](file-data/build-retirement.csv) records 504,147,968
+[retirement extract](../../archive/experiments/pp-process-versions/file-data/build-retirement.csv) records 504,147,968
 allocated bytes of removed outputs. Exact image/raw evidence and borrowed
 inputs remain; there are no `.build/pp-*` trees. Raw retirement record:
 `results/pp-file-views-20261016-02/build-retirement.json.gz`.

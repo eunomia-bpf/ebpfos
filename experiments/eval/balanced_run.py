@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tarfile
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest,packed
 
 
@@ -30,9 +30,9 @@ def main():
         for name in ['experiments/rt-live/ondemand_switch.cpp','experiments/rt-live/function_entries.h','tools/componentizer/idioms/field_authority.h']:
             ms=[m for m in t if m.isfile()and m.name.endswith('/'+name)];assert len(ms)==1
             path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(t.extractfile(ms[0]).read())
-    own=['controller.cpp']+[str(p.relative_to(ROOT/'experiments/eval'))for p in (ROOT/'experiments/eval').rglob('*.h')]
+    own=['controller.cpp']+[str(p.relative_to(ROOT/'archive/experiments/eval'))for p in (ROOT/'archive/experiments/eval').rglob('*.h')]
     for name in own:
-        path=source/'experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'experiments/eval'/name).read_bytes())
+        path=source/'archive/experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'archive/experiments/eval'/name).read_bytes())
     (source/'experiments/rt-live/function_entries_observe.h').write_bytes((ROOT/'experiments/rt-live/function_entries_observe.h').read_bytes())
     sdk=a.sdk.resolve();inc=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
     llvm=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))

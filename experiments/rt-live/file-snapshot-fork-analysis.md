@@ -7,9 +7,9 @@ EBADF: **eight failed checks**. With the fix,each final boot refuses both
 foreign restores with EXDEV,leaves both parent pins and shared bytes intact,
 and permits two fresh child-owned snapshot lifecycles. Parent inverses restore
 both aliases without diagnostic repair.
-[Before/after cases](file-snapshot-fork-data/snapshot-fork-cases.csv),
-[summary](file-snapshot-fork-data/snapshot-fork-summary.csv),
-[raw failed checks](file-snapshot-fork-data/before-failures.csv).
+[Before/after cases](../../archive/experiments/rt-live/file-snapshot-fork-data/snapshot-fork-cases.csv),
+[summary](../../archive/experiments/rt-live/file-snapshot-fork-data/snapshot-fork-summary.csv),
+[raw failed checks](../../archive/experiments/rt-live/file-snapshot-fork-data/before-failures.csv).
 
 The [snapshot API](file_snapshot.h) records the capturing TID,checks it before
 restore/recapture,and closes its pin only from the capturing task. These are
@@ -22,7 +22,7 @@ until exec/exit;this avoids guessing whether a fork shared the descriptor table.
 Cooperating callers serialize journal/flag operations,quiesce all aliases and
 writers,and keep a completed inverse prefix stable across retries. Arbitrary
 external FD mutation and process-death recovery remain outside the contract.
-[Checked compatibility obligations](file-snapshot-fork-data/compatibility.csv).
+[Checked compatibility obligations](../../archive/experiments/rt-live/file-snapshot-fork-data/compatibility.csv).
 
 The [regression exercise](file_snapshot_fork.h) runs in both existing process
 groups under their31-export component views. Each case has its own regular
@@ -44,11 +44,11 @@ in total. Six compiled merge negatives and four supervisor dispatch controls
 remain separate. The previous24 helper/main-policy handovers,96 exit/GS
 lifecycles,18 code-owner fork cases,BusyBox file workloads,real partial inverse
 EFBIG/O_APPEND refusals,and lost-selection-reply recovery still pass.
-[Arms](file-snapshot-fork-data/arms.csv),
-[differential](file-snapshot-fork-data/differential.csv),
-[excluded controls](file-snapshot-fork-data/control-scope.csv),
-[handover](file-snapshot-fork-data/handover-receipts.csv),
-[lifecycle](file-snapshot-fork-data/exit-receipts.csv).
+[Arms](../../archive/experiments/rt-live/file-snapshot-fork-data/arms.csv),
+[differential](../../archive/experiments/rt-live/file-snapshot-fork-data/differential.csv),
+[excluded controls](../../archive/experiments/rt-live/file-snapshot-fork-data/control-scope.csv),
+[handover](../../archive/experiments/rt-live/file-snapshot-fork-data/handover-receipts.csv),
+[lifecycle](../../archive/experiments/rt-live/file-snapshot-fork-data/exit-receipts.csv).
 
 Coverage stays **31 exports/group,62 bindings,41 retained graphs and23 witnessed
 names**. The observed boot records3,554 actual compiled calls;410 graph checks
@@ -57,9 +57,9 @@ target/field/manager/observer/manifest inputs are byte-identical. Ten manager
 loads remain56,389/1,000,000 processed instructions. The unchanged canonical
 resident-view reader accepts31 exports,3,554 calls and410 graph checks. No
 kernel,compiler,verifier/budget,KOperation,native helper or hot dispatch changes.
-[Unchanged inputs](file-snapshot-fork-data/unchanged-execution-inputs.csv),
-[per-function calls](file-snapshot-fork-data/per-call.csv),
-[canonical reader](file-snapshot-fork-data/canonical-reader.csv).
+[Unchanged inputs](../../archive/experiments/rt-live/file-snapshot-fork-data/unchanged-execution-inputs.csv),
+[per-function calls](../../archive/experiments/rt-live/file-snapshot-fork-data/per-call.csv),
+[canonical reader](../../archive/experiments/rt-live/file-snapshot-fork-data/canonical-reader.csv).
 
 The newly frozen committed WK ledger contains **3,239 distinct linked names;
 this RT step adds0**. WK's cbf2037e4 reconciliation changed that ledger from the
@@ -73,9 +73,9 @@ medians/tails remain unmeasured. The two mmap policies remain same-source
 specializations,not independent stateful algorithms;generalPoCs5/6 stay
 unaccepted and their closed timebox is not reopened. The earlier userspace
 memcpy fault remains unresolved and is not explained by this snapshot bug.
-[Headline](file-snapshot-fork-data/headline.csv),
-[cuts](file-snapshot-fork-data/canonical-cuts.csv),
-[candidate screen](file-snapshot-fork-data/arrival-screen.csv).
+[Headline](../../archive/experiments/rt-live/file-snapshot-fork-data/headline.csv),
+[cuts](../../archive/experiments/rt-live/file-snapshot-fork-data/canonical-cuts.csv),
+[candidate screen](../../archive/experiments/rt-live/file-snapshot-fork-data/arrival-screen.csv).
 
 The oracle is the same retained L1-enabled Linux7.1.8#6 booted separately with
 no targets loaded,not a new upstream-stock image. Matching native mmap flags
@@ -88,9 +88,9 @@ pre-fix input ZIPs retain the source/SDK/tool closure,all four actual guest
 outputs,the differing pre-fix binary/header,and replay recipes. Images and
 inherited canonical triples remain at their cited retained paths. Expanded
 owned build/guest duplicates retire only after this evidence is pushed.
-[Archives](file-snapshot-fork-data/archives.csv),
-[image](file-snapshot-fork-data/replay-image.csv),
-[inherited triples](file-snapshot-fork-data/artifacts.csv).
+[Archives](../../archive/experiments/rt-live/file-snapshot-fork-data/archives.csv),
+[image](../../archive/experiments/rt-live/file-snapshot-fork-data/replay-image.csv),
+[inherited triples](../../archive/experiments/rt-live/file-snapshot-fork-data/artifacts.csv).
 
 After execution commit `13f3cc9d9` reached origin/main,cleanup removed **2,386
 owned expanded files /39,657,472 allocated bytes summed by path** from this
@@ -101,8 +101,8 @@ checks,18 snapshot-fork receipts and96 exit lifecycles,with all eight pre-fix
 failed checks preserved. The canonical reader still accepts31 exports,3,554
 calls and410 graph checks. One RT toolkit/input root remains289 files,
 190,100,816 logical bytes/191,172,608 allocated path bytes,under3GB.
-[Removed](file-snapshot-fork-data/cleanup.csv),
-[retained](file-snapshot-fork-data/retained.csv),
-[archive readback](file-snapshot-fork-data/post-retirement-readback.csv),
-[pre-fix readback](file-snapshot-fork-data/before-post-retirement-failures.csv),
-[remaining tree](file-snapshot-fork-data/remaining-builds.csv).
+[Removed](../../archive/experiments/rt-live/file-snapshot-fork-data/cleanup.csv),
+[retained](../../archive/experiments/rt-live/file-snapshot-fork-data/retained.csv),
+[archive readback](../../archive/experiments/rt-live/file-snapshot-fork-data/post-retirement-readback.csv),
+[pre-fix readback](../../archive/experiments/rt-live/file-snapshot-fork-data/before-post-retirement-failures.csv),
+[remaining tree](../../archive/experiments/rt-live/file-snapshot-fork-data/remaining-builds.csv).

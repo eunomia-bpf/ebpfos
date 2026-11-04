@@ -6,8 +6,8 @@ page-rounded and size-segregated verified `__x64_sys_mmap` versions on one
 actual `mm_struct`. A fork descendant uses its inherited version after its
 creator exits and every producer view descriptor has closed. The observation
 arm records **four expected /four actual compiled calls** from three PIDs.
-[Checks](lease-data/checks.csv), [leases](lease-data/leases.csv),
-[routing](lease-data/routing.csv), [summary](lease-data/summary.csv).
+[Checks](../../../archive/experiments/rt-live/shared-mm/lease-data/checks.csv), [leases](../../../archive/experiments/rt-live/shared-mm/lease-data/leases.csv),
+[routing](../../../archive/experiments/rt-live/shared-mm/lease-data/routing.csv), [summary](../../../archive/experiments/rt-live/shared-mm/lease-data/summary.csv).
 
 The preceding fork fixture kept producer view descriptors in the controller.
 It demonstrated inherited execution, but those independent references also
@@ -31,8 +31,8 @@ protects/restores an interior page of group0's original VMA, calls its own
 compiled mmap version again and removes both original mappings from the
 common mm. It restores future selection to native, exits, and its graph also
 disappears. These committed mappings belong to the mm and remain usable after
-the creating task/code graph retires. [Groups](lease-data/groups.csv),
-[obligations](lease-data/compatibility.csv).
+the creating task/code graph retires. [Groups](../../../archive/experiments/rt-live/shared-mm/lease-data/groups.csv),
+[obligations](../../../archive/experiments/rt-live/shared-mm/lease-data/compatibility.csv).
 
 The controller never holds an object lock across ordinary mmap calls. Cold
 stage rendezvous enforces this finite lifetime schedule; it does not prove
@@ -72,7 +72,7 @@ guest. The original unmodified Linux-derived O0/O2 bodies are retained; the two
 hint algorithms are recomposed by the existing generic LLVM pure-policy
 checker. All eight executable sections are byte-identical to the preceding
 fixed shared-mm experiment. Its MAP_FIXED_NOREPLACE correction is retained.
-[Admission](lease-data/admission.csv), [code](lease-data/code.csv).
+[Admission](../../../archive/experiments/rt-live/shared-mm/lease-data/admission.csv), [code](../../../archive/experiments/rt-live/shared-mm/lease-data/code.csv).
 No kernel, verifier, JIT, budget, KOperation, ordinary-entry selector or runtime
 ownership implementation changes. The runner accepts a diagnostic controller
 and stimulus source, reusing the same source compilation and guest transport.
@@ -97,11 +97,11 @@ repository kernel gitlink is not execution provenance. LLVM18.1.3, inherited
 2,048-subprogram ceiling and1,000,000 processed-instruction limit stay unchanged;
 this is not upstream-stock whole-kernel admission.
 
-[Replay archives](lease-data/archives.csv) retain actual compiler include
+[Replay archives](../../../archive/experiments/rt-live/shared-mm/lease-data/archives.csv) retain actual compiler include
 dependencies, source/IR/obligation tables, objects, probes, controllers, commands,
 build logs and all six actual guest observations. Every archive passes full
 CRC readback. Shared SDK, images and preceding source archives remain retained
 dependencies. Completed scratch/raw copies retire only after this analysis
 and extracts are pushed; two reusable RT roots remain below3GiB.
 
-After `770aa7d72` was pushed, [retirement](lease-data/retirement.csv) removed 230 completed files / 15,360,000 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,855 current canonical references, both manifests, both image pairs and four exact replay archives remain hash-identical. Seven functional CSVs reproduce byte-for-byte from extracted final observations. [Readback](lease-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.
+After `770aa7d72` was pushed, [retirement](../../../archive/experiments/rt-live/shared-mm/lease-data/retirement.csv) removed 230 completed files / 15,360,000 allocated bytes across four owned build/raw paths. Raw directory citations above are now historical. All6,855 current canonical references, both manifests, both image pairs and four exact replay archives remain hash-identical. Seven functional CSVs reproduce byte-for-byte from extracted final observations. [Readback](../../../archive/experiments/rt-live/shared-mm/lease-data/retirement-checks.csv). No live reader referenced the removed paths;no foreign path was removed. Two reusable RT roots remain below3GiB,with the independent bounded arrival run still active.

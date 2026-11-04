@@ -44,7 +44,7 @@ Test push/pop section sequences, nested directives and metadata-only blocks. Che
 
 ## Existing section interpretation before a loop prototype
 
-The [xstate-size prototype](../../experiments/proto/archive/loops/xstate-size-verified-steps/README.md)
+The [xstate-size prototype](../experiments/proto/archive/loops/xstate-size-verified-steps/README.md)
 retains an instruction-only preflight in
 `results/proto-xstate-size-20261014-preflight/`: changed2/unmapped1 leaves the
 actual auxiliary feature `callbr` unresolved. Running the existing section
@@ -58,4 +58,4 @@ control. An unresolved section branch is not evidence that a new instruction
 implementation is needed.
 
 
-The October16 [native bitfield boundary audit](../../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) finds four primary jumps printed near _einittext even though their targets belong to executable .altinstr_aux. The function symbol covers60 instructions; four three-instruction auxiliary paths bring the scoped graph to72. Compare all auxiliary branches back to hot offsets and all eight .altinstructions feature/length/replacement records. Both original and C export match, including replacement targets, after relocation; symbol extent alone would omit12 instructions. No section or branch bytes are rewritten by this diagnostic.
+The October16 [native bitfield boundary audit](../experiments/p-asm-files/native-bitfield-results-20261016/analysis.md) finds four primary jumps printed near _einittext even though their targets belong to executable .altinstr_aux. The function symbol covers60 instructions; four three-instruction auxiliary paths bring the scoped graph to72. Compare all auxiliary branches back to hot offsets and all eight .altinstructions feature/length/replacement records. Both original and C export match, including replacement targets, after relocation; symbol extent alone would omit12 instructions. No section or branch bytes are rewritten by this diagnostic.

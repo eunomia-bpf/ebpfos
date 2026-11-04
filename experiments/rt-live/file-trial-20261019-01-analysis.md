@@ -36,7 +36,7 @@ field tables and entry/native prototypes are checked normally. The wrappers
 still invoke the declared native `ksys_ftruncate`, `ksys_fallocate` and `do_fsync`;
 the state-changing VFS logic below those boundaries remains native. This is not
 a complete compiled file/allocation subsystem or two distinct algorithms.
-[Loads](file-trial-20261019-01-data/source-loads.csv).
+[Loads](../../archive/experiments/rt-live/file-trial-20261019-01-data/source-loads.csv).
 
 Execution uses the retained task-catalog image, bzImage SHA256
 `c5ec1ded983fae6dc74b500b824256fdce331130281470aa0bf5378afa99acaf`,
@@ -45,8 +45,8 @@ Actual guest version is Linux7.1.8, Clang/LLD18.1.3, #6 SMP PREEMPT Oct12.
 It differs from both the getgroups ed435 image and the current shared checkout's
 kernel gitlink. The controller uses the retained SDK; real image admission and
 entry checks run again instead of importing the old22-entry verdicts.
-[Inputs](file-trial-20261019-01-data/identities.csv),
-[clock/version readback](file-trial-20261019-01-data/clocks.csv).
+[Inputs](../../archive/experiments/rt-live/file-trial-20261019-01-data/identities.csv),
+[clock/version readback](../../archive/experiments/rt-live/file-trial-20261019-01-data/clocks.csv).
 
 ## Mutable alias graph and compatibility obligations
 
@@ -78,9 +78,9 @@ intervals remain in the table and receive no request-overlap credit. The
 observed compiled after-rollback phase has139 owner changes with the two
 versions active together. Inode identity is scoped to one guest, not compared
 as an object identity across native and compiled kernels.
-[Complete histories](file-trial-20261019-01-data/application/jobs.csv),
-[window order/overlap](file-trial-20261019-01-data/application/windows.csv),
-[object and process records](file-trial-20261019-01-data/application/processes.csv).
+[Complete histories](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/jobs.csv),
+[window order/overlap](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/windows.csv),
+[object and process records](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/processes.csv).
 
 The failure is injected **after** the worker completes valid transactions,
 releases its application lock, closes its duplicate and emits its checked
@@ -90,10 +90,10 @@ the successful peer remains on version2. Counts for the failed PID are credited
 to its version at birth, before applying the nested restoration to later PIDs.
 All final journals end native with zero history. A failed or unacknowledged
 restoration receives no success credit from the reader.
-[All final commands](file-trial-20261019-01-data/application/commands.csv),
-[rollback receipts](file-trial-20261019-01-data/application/rollbacks.csv),
-[generic named readback](file-trial-20261019-01-data/live/readback.csv),
-[per-entry execution](file-trial-20261019-01-data/live/functions.csv).
+[All final commands](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/commands.csv),
+[rollback receipts](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/rollbacks.csv),
+[generic named readback](../../archive/experiments/rt-live/file-trial-20261019-01-data/live/readback.csv),
+[per-entry execution](../../archive/experiments/rt-live/file-trial-20261019-01-data/live/functions.csv).
 
 This does not undo data effects: the trial's committed sequence increments,
 file changes and bytes remain and are checked by the next workers. It is not
@@ -120,23 +120,23 @@ checks and ordinary file syscalls, and exclude cold compilation/linking,
 rollback and final child exit. They establish neither binding price nor a
 causal policy benefit. Full per-process median/p95/p99/maximum transaction
 latencies are exported; per-call binding median/tail remain unmeasured.
-[All costs](file-trial-20261019-01-data/cost-batches.csv),
-[distributions](file-trial-20261019-01-data/application/distributions.csv).
+[All costs](../../archive/experiments/rt-live/file-trial-20261019-01-data/cost-batches.csv),
+[distributions](../../archive/experiments/rt-live/file-trial-20261019-01-data/application/distributions.csv).
 
 Eleven KVM boots occurred:one source-admission guest and five native/compiled
 pairs. The first pair fails because the fixture passed `int -1` as a variadic
 64-bit length/offset: native and compiled both received positive4294967295,
 producing two failed checks per transaction. Native disassembly confirms32-bit
 EDX/ECX setup before and64-bit RDX/RCX setup after the correction.
-[Argument setup](file-trial-20261019-01-data/native-argument-width.csv).
+[Argument setup](../../archive/experiments/rt-live/file-trial-20261019-01-data/native-argument-width.csv).
 The native launcher stopped after
 its first phase. That pair receives no acceptance/timing credit. Corrected
 full-width signed arguments and explicit process-group creation pass two
 intermediate pairs. The final two pairs add transaction-sequence export so
 interleaving is observed rather than inferred; intermediate timing is not
 pooled into the final numbers. All actual clocks are retained.
-[All attempts](file-trial-20261019-01-data/attempts.csv),
-[initial failed checks](file-trial-20261019-01-data/initial-errors.csv).
+[All attempts](../../archive/experiments/rt-live/file-trial-20261019-01-data/attempts.csv),
+[initial failed checks](../../archive/experiments/rt-live/file-trial-20261019-01-data/initial-errors.csv).
 
 An initial host snapshot followed the SDK symlink and refused dangling non-x86
 header links; preserving symlinks repaired that copy before any build/guest.
@@ -144,7 +144,7 @@ Twenty-two host controls pass, including historical354-call and16,992-call
 readbacks, missing/wrong rollback, undrained trees, failed restoration, unexpected
 undo after success, global refusal, and counterfactual relabeling of the failed
 trial or its restored successor. These are host diagnostics, distinct from KVM.
-[Controls](file-trial-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/file-trial-20261019-01-data/controls.csv).
 
 The generic command is documented in
 [the framework README](../rt-component-runtime/README.md).
@@ -155,7 +155,7 @@ before-launch hashes remain under the raw root. Re-extract with:
 ```sh
 python3 experiments/rt-live/file_trial_analyze.py \
   --raw results/rt-file-trial-20261019-01 \
-  --out experiments/rt-live/file-trial-20261019-01-data/application
+  --out archive/experiments/rt-live/file-trial-20261019-01-data/application
 python3 tools/rt.py report-task \
   --run results/rt-file-trial-20261019-01/observed-history --out LIVE
 python3 -m unittest runtime.tests.test_failure_rollback runtime.tests.test_task_workload
@@ -178,4 +178,4 @@ remain. Both RT build roots are below3GiB. Raw guest-arm and intermediate build
 paths above are now historical. Replaying the pushed named tables after cleanup
 still yields3 functions/4,608 compiled calls/one observed failed workload; all
 four final session histories restore native, and all10,240 transaction rows and
-212,608 checks remain readable. [Inventory](file-trial-20261019-01-data/retirement.csv).
+212,608 checks remain readable. [Inventory](../../archive/experiments/rt-live/file-trial-20261019-01-data/retirement.csv).

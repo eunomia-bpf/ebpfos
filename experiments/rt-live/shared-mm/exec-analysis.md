@@ -5,8 +5,8 @@ checks and44 graph-lifetime checks**,with zero failures. The observation arm
 records **nine expected/nine actual compiled calls:five mmap and four munmap**.
 After the creator exits,its descendant execs a fresh native stimulus and uses
 both exports of its inherited size-aligned memory component. The peer keeps
-its page-rounded version. [Summary](exec-data/summary.csv),
-[routing](exec-data/routing.csv), [checks](exec-data/checks.csv).
+its page-rounded version. [Summary](../../../archive/experiments/rt-live/shared-mm/exec-data/summary.csv),
+[routing](../../../archive/experiments/rt-live/shared-mm/exec-data/routing.csv), [checks](../../../archive/experiments/rt-live/shared-mm/exec-data/checks.csv).
 
 ## The task keeps the code lease across a new executable
 
@@ -45,7 +45,7 @@ read while its selected view owns both memory roots. Creator observers are
 removed,including their loaded objects,before both graph IDs are checked live.
 The uninstrumented compiled guest establishes ownership without any observer;
 in the observed guest,the peer observer remains until its later calls finish.
-[Actual exec/read receipts](exec-data/exec.csv), [leases](exec-data/leases.csv).
+[Actual exec/read receipts](../../../archive/experiments/rt-live/shared-mm/exec-data/exec.csv), [leases](../../../archive/experiments/rt-live/shared-mm/exec-data/leases.csv).
 This is a sleeping native read with a resident selected table,not a sleeping
 invocation of a selected memory export.
 
@@ -65,12 +65,12 @@ native helper;default non-exec behavior remains. The task-view kernel and generi
 component loader are unchanged. All16 executable section records for the eight
 memory bodies are byte-identical to the preceding component experiment.
 **Zero new per-call instructions or timing samples** are introduced.
-[Code comparison](exec-data/code.csv). Existing syscall-table pointer loading
+[Code comparison](../../../archive/experiments/rt-live/shared-mm/exec-data/code.csv). Existing syscall-table pointer loading
 and indexed indirect dispatch remain;total binding overhead stays unisolated.
 The last whole-image sample distribution belongs to Batch19,not a fresh memory
 component cost estimate.
 
-[Compatibility obligations](exec-data/compatibility.csv) explicitly cover
+[Compatibility obligations](../../../archive/experiments/rt-live/shared-mm/exec-data/compatibility.csv) explicitly cover
 representation,synchronization/lock order,ownership/lifetimes,callbacks,
 in-flight calls and migration/rollback. Linux mm/VMA/file layouts and native
 allocator/unmapper locking remain unchanged. Only native fixture control storage
@@ -88,11 +88,11 @@ layout/effect inverse recovery is not enlarged.
 Three fresh non-exec two-export guests pass **45 functional/36 lifetime checks**
 and eight actual compiled calls. The final reader reproduces all15 historical
 two-export/single-export lease tables byte-for-byte.
-[Fresh regression](exec-data/legacy/summary.csv), [readback](exec-data/regression.csv).
+[Fresh regression](../../../archive/experiments/rt-live/shared-mm/exec-data/legacy/summary.csv), [readback](../../../archive/experiments/rt-live/shared-mm/exec-data/regression.csv).
 The first exec triplet had51/44/nine passing observations too,but did not sample
 the blocked read's process state. It is retained separately and excluded from
 the stronger blocked-read acceptance. Its historical extraction does not invent
-new state columns. [Attempts](exec-data/attempts.csv), [initial observations](exec-data/initial/summary.csv).
+new state columns. [Attempts](../../../archive/experiments/rt-live/shared-mm/exec-data/attempts.csv), [initial observations](../../../archive/experiments/rt-live/shared-mm/exec-data/initial/summary.csv).
 All nine boots complete with zero reported failures;the three cohorts' counts
 remain separate.
 
@@ -103,7 +103,7 @@ produces **zero live-entry objects**. Five retain absent entry trace sites:
 `native_entry_abi/missing_source_or_native_entry` diagnostics;the first also
 records `native_entry_identity`. No ambiguous source/native identity is guessed,
 non-traced entry is patched ad hoc or check relaxed. Actual logs,source units,
-authorities and command are archived. [Preparation](exec-data/arrival-preparation.csv).
+authorities and command are archived. [Preparation](../../../archive/experiments/rt-live/shared-mm/exec-data/arrival-preparation.csv).
 No zero-gain whole-cohort runtime replay or whole-image compiler/admission batch
 is run. **Whole image linked in place remains2,334 together,kernel/sched268,
 canonical BusyBox144/1,012.**
@@ -111,14 +111,14 @@ canonical BusyBox144/1,012.**
 Raw final:`results/rt-mm-exec-20261017-01/checked/kvm/`;non-exec regression:
 `legacy/kvm/` under that result directory;initial exec:`kvm/`. All nine use
 4 vCPUs/2GiB,TSC selected/read back before and after. Native Linux is booted
-separately. [Final actual image hashes/versions](exec-data/images.csv),
-[legacy images](exec-data/legacy/images.csv),[initial images](exec-data/initial/images.csv)
+separately. [Final actual image hashes/versions](../../../archive/experiments/rt-live/shared-mm/exec-data/images.csv),
+[legacy images](../../../archive/experiments/rt-live/shared-mm/exec-data/legacy/images.csv),[initial images](../../../archive/experiments/rt-live/shared-mm/exec-data/initial/images.csv)
 identify the retained task-entry L1 and native images,not the later kernel
 gitlink. LLVM18.1.3,existing L1 extensions,inherited2,048-subprogram ceiling and
 1,000,000 processed-instruction limit stay unchanged. No kernel,verifier,JIT,
 KOperation or ordinary dispatch change;no upstream-stock whole-kernel claim.
 
-[Checked archives](exec-data/archives.csv) retain both actual frozen source
+[Checked archives](../../../archive/experiments/rt-live/shared-mm/exec-data/archives.csv) retain both actual frozen source
 snapshots,original/policy IR,scalar-policy obligations,all memory objects,
 controllers/probes/fresh executable,prepared metadata,commands/build logs,
 final and historical extraction,and nine complete guest observations. Both
@@ -126,4 +126,4 @@ pass full CRC readback. Shared SDK,images and earlier source replay archives
 remain inputs. Completed owned build/raw copies retire after this analysis
 and extracts are pushed;two reusable RT build roots stay below3GiB.
 
-After `ceea76ec5` was pushed,[retirement](exec-data/retirement.csv) removed 995 completed files/26,411,008 allocated bytes across seven owned build/raw/preparation paths. Raw directory citations above are historical. All7,005 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and six component/exec replay archives remain hash-identical. Compact observations reproduce26 functional CSVs byte-for-byte,keeping initial and checked scope distinct. [Readback](exec-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.
+After `ceea76ec5` was pushed,[retirement](../../../archive/experiments/rt-live/shared-mm/exec-data/retirement.csv) removed 995 completed files/26,411,008 allocated bytes across seven owned build/raw/preparation paths. Raw directory citations above are historical. All7,005 canonical cohort/repair object-authority-final-IR references,both manifests,runtime quarantine,both image pairs,and six component/exec replay archives remain hash-identical. Compact observations reproduce26 functional CSVs byte-for-byte,keeping initial and checked scope distinct. [Readback](../../../archive/experiments/rt-live/shared-mm/exec-data/retirement-checks.csv). No live reader or foreign path was removed;two reusable RT roots remain below3GiB.

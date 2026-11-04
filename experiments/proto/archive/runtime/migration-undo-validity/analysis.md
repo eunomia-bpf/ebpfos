@@ -4,7 +4,7 @@ The preceding [progress window](../migration-progress-window/README.md)
 showed why reservation is needed before an overlapping prefix changes fields.
 Its owner always finished. This prototype asks whether that same reserved
 phase establishes that an undo value exists after an ordinary error return.
-The earlier [native population rollback](../migration-rollback/README.md)
+The earlier [native population rollback](../../../../../archive/experiments/proto/archive/runtime/migration-rollback/README.md)
 compared shadow storage with partial in-place writes, rather than the validity
 of an individual reserved migration's journal.
 

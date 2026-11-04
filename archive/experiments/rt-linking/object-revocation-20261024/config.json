@@ -1,0 +1,22 @@
+{
+  "tool": "tools/rt.py check-object-views",
+  "revocation": true,
+  "mode": "verified-comparison",
+  "functions": [
+    "noop_llseek",
+    "noop_fsync"
+  ],
+  "compiler": "clang-18 / LLVM 18",
+  "verifier": "repository verifier; unchanged limits",
+  "native_import_catalog": "empty; no native calls in callback fixture",
+  "kernel_cflags": "-Wno-error=ignored-attributes",
+  "build_warning_overrides": "recorded in raw kernel-build-boot.log",
+  "source_effects": "tools/componentizer/effects",
+  "report": "python3 -m runtime.measure.measurement results/rt-object-revoke-20261024-02/check results/rt-object-revoke-20261024-03/check --kind object-retirement --out archive/experiments/rt-linking/object-revocation-20261024",
+  "raw": [
+    "results/rt-object-revoke-20261024-01",
+    "results/rt-object-revoke-20261024-02/check",
+    "results/rt-object-revoke-20261024-03/check"
+  ],
+  "guarantee": "controller-triggered future object dispatch rollback; no compiler guard or shared-write undo"
+}

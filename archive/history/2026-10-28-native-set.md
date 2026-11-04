@@ -1237,4 +1237,4 @@ existing original-body/native-ABI builder retains the exact C body and prototype
 this is a declared native dependency,not a new KOperation or compiled writer.
 The existing ksys_mmap_pgoff scalar-tail boundary remains. Both syscall wrappers
 are freshly checked on the resulting image;full VMA ownership logic remains
-native. [Declaration input](../../experiments/rt-live/memory-component/native-abi.def).
+native. [Declaration input](../experiments/rt-live/memory-component/native-abi.def).

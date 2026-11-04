@@ -27,7 +27,7 @@ Its removal callback sleeps while the same module mutex protects `ready` and
 `results/v-l5-lifetime/guest-sysfs-lock/` records that attempt. Invoking the
 absent-ID removal through a procfs diagnostic avoids the parameter mutex while
 keeping the real old removal frame available to the journal's stack check.
-The [lane CSV](../../experiments/v-linking/l5/results.csv) records the final
+The [lane CSV](../experiments/v-linking/l5/results.csv) records the final
 Native/verified pair separately; this does not prove general concurrent free.
 
 Before making a test callback sleep, inspect the locks held by its caller and

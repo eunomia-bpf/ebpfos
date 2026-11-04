@@ -6,14 +6,14 @@ Linux's child-wait callback on actual wait options and task objects. Both
 compiled versions run from BusyBox child exits, including false matches for
 unselected children. Separate native and compiled four-vCPU KVM runs pass
 **230 current checks**; a fresh preceding twelve-entry run passes **181**.
-[87 CSVs](wait-data/checks-summary.csv) retain the checks, programs, native
+[87 CSVs](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/checks-summary.csv) retain the checks, programs, native
 results, timings and unsuccessful attempts. This adds one actual entry, not
 a new WK admission or an 80% BusyBox completion claim.
 
 ## Selection, compilation and publication
 
 WK's completed open-boundary `20261014T181433Z` admits this function and its
-closure; [the selected row](wait-data/wk-selection.csv) is retained. It is a
+closure; [the selected row](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wk-selection.csv) is retained. It is a
 small leaf without external source callees, assembly, writes or registration
 operations. BusyBox and the selector differential supply real Linux callers.
 It extends the process lifecycle coverage beside the existing filesystem,
@@ -30,11 +30,11 @@ prototype, argument trust or verifier rule is changed. The leaf needs no
 native import; other current-stage dependencies retain their declared-set
 rules. Python only orchestrates and reports.
 
-[Four components](wait-data/components.csv) use eight objects, one per
+[Four components](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/components.csv) use eight objects, one per
 component/version, with members as direct BPF subprogram calls. Their 26
 published programs bind actual typed entries. The new native BTF function is
 53902, prototype 22566; the original source has
-[zero write spans](wait-data/source-writes.csv). The actual source call uses
+[zero write spans](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/source-writes.csv). The actual source call uses
 its entry pointers directly. Neither a private substitute object nor a call
 to the native predicate implements its result.
 
@@ -43,11 +43,11 @@ a fourth time and accepts group 3. Its existing load, initial bind, update,
 quiescent wait and inverse perform all policy. C++ prepares and transports
 objects, drives workloads and observes state. The request layout and the
 other groups remain intact. The preceding original modules and six authority
-tables are [byte-identical](wait-data/source-regression.csv).
+tables are [byte-identical](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/source-regression.csv).
 
-[Actual program records](wait-data/wait-programs.csv) retain IDs 37/39, target
+[Actual program records](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-programs.csv) retain IDs 37/39, target
 53902, 375/376 BPF slots, nine function records and 2,051/2,061 JIT bytes.
-[Verification](wait-data/verifier.csv) processes 7,112/7,120 instructions for
+[Verification](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/verifier.csv) processes 7,112/7,120 instructions for
 the instrumented entries and 4,223 for the manager, with the unchanged
 1,000,000 limit. Both direct attempts to write the owned observation maps
 return EPERM and leave their bytes unchanged. No ownership guard is relaxed.
@@ -56,7 +56,7 @@ return EPERM and leave their bytes unchanged. No ownership guard is relaxed.
 
 The existing three groups retain their eight held switches each, sixteen
 partial-update reversals and file/type/exec/mapping differentials. The new
-[wait histories](wait-data/wait-trials.csv) add eight held switches. Every
+[wait histories](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-trials.csv) add eight held switches. Every
 old call records the same version before its diagnostic hold and after the
 complete original predicate. Every update reaches the next epoch, 2 through 9,
 and leaves all three other journals unchanged.
@@ -65,8 +65,8 @@ The held child belongs to an independent waiting process. All such families
 are forked before experiment threads. The publisher is created before the
 child is released. The final diagnostic assigns publisher CPU 0, held child
 CPU 1, observer CPU 2 and waiting parent CPU 3. The actual
-[CPU records](wait-data/wait-publication.csv) and
-[release records](wait-data/wait-gate.csv) check those roles. A separate
+[CPU records](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-publication.csv) and
+[release records](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-gate.csv) check those roles. A separate
 blocked real-time signal bit in the controller releases each old call only
 after the observer sees the compiled journal in UPDATING. Immutable masks
 are initialized before load; owned component maps stay protected.
@@ -88,10 +88,10 @@ with the patching thread left all eight gates expired in attempt 12. Splitting
 observer and publisher CPUs passes attempt 13; the final run additionally pins
 and records the waiting parent. These are context and test-progress repairs,
 not a verifier or kernel change. Raw failed records remain in the
-[publication history](wait-data/publication-history.csv) and
-[gate history](wait-data/gate-history.csv).
+[publication history](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/publication-history.csv) and
+[gate history](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/gate-history.csv).
 
-After all workloads, [counts](wait-data/wait-counts.csv) conserve 4,051
+After all workloads, [counts](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-counts.csv) conserve 4,051
 completed wait calls: 2,052/1,999 by version, including 3,783 BusyBox calls.
 Both versions produce true and false predicate results; 134 false results are
 observed in total. Eight held calls finish, four per version. Each retired
@@ -109,7 +109,7 @@ state is restored from an earlier snapshot.
 Both guests pass 256 child-state cases covering PID, process-group and all-child
 selection, four exit statuses, WNOWAIT observation, subsequent single reaping
 and ECHILD on another attempt. PID/group cases also reap an unselected child
-in a separate group. All [result tuples](wait-data/wait-cases.csv) match
+in a separate group. All [result tuples](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/wait-cases.csv) match
 native Linux. Nine sixteen-line BusyBox wait outputs, including the absence
 workload, match. The previous allocator contributes 64 complete native-state
 replays, and the earlier groups retain their 1,024 scalar comparisons and
@@ -121,7 +121,7 @@ budget records. A fresh preceding mode passes 98+44+39=181, with its old
 request ABI. Historical 119 filesystem and 130 rseq checks copied from committed
 extracts remain labeled historical; they are not fresh execution.
 
-[Measured latency](wait-data/timings.csv): eight wait switches range
+[Measured latency](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/timings.csv): eight wait switches range
 222.705–445.169ms, median 427.849ms. One removal takes 147.119ms. These include
 the diagnostic hold, publication and grace periods. The 256 ordinary
 fork/exec/status-observation/reaping intervals have native/compiled medians
@@ -135,7 +135,7 @@ controls. This establishes no zero-overhead or close-to-native claim.
 Final raw: `results/rt-busybox-wait-20261014-14/`. Fresh prior raw:
 `results/rt-wait-allocator-regression-20261014-01/`. Both retain compiler,
 source, object, authority, command, verifier, serial and differential outputs.
-[Execution identity](wait-data/execution.csv) records the reused L1 image:
+[Execution identity](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/execution.csv) records the reused L1 image:
 Linux 7.1.8 #6, Clang/LLD 18.1.3, four vCPUs, 1 GiB, bzImage
 `a97dc24dffb5fd5e71d5ea08705c36aeb427b4544efc8cda1046dc99734d15f7`.
 It has the existing generic verifier extensions and exclusive synchronous
@@ -144,7 +144,7 @@ It is not an unmodified stock kernel or the current WK image. No new
 compiler/kernel rule, KOperation, native registration or whole-image batch
 is introduced. WK owns the wider current-checker measurement.
 
-[Every attempt](wait-data/attempts.csv) has its own retained raw root:
+[Every attempt](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/attempts.csv) has its own retained raw root:
 
 | Raw root under `results/` | Outcome |
 |---|---|
@@ -165,7 +165,7 @@ is introduced. WK owns the wider current-checker measurement.
 | `rt-wait-allocator-regression-20261014-01/` | Fresh preceding pair; 181 checks. |
 
 Raw outputs are compressed. Four completed owned build trees are removed
-after checking their retained archives; [the retirement extract](wait-data/build-retirement.csv)
+after checking their retained archives; [the retirement extract](../../../archive/experiments/rt-component-runtime/native-entry/wait-data/build-retirement.csv)
 records their published references. Only the active L1 input tree remains.
 Canonical IR, BTF and images are not copied or deleted.
 

@@ -1,6 +1,6 @@
 {
   "source_commit": "3fb975479aceabc526e7e4a8fbcc3e89897e0dd1",
-  "source_report": "experiments/v-linking/f1-init-lifetime-20261026",
+  "source_report": "archive/experiments/v-linking/f1-init-lifetime-20261026",
   "primary_raw": "results/v-f1-init-lifetime-20261026",
   "execution": "results/v-f1-init-lifetime-20261026/run04",
   "generic_rows": 87,

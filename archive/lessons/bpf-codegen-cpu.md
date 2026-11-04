@@ -11,7 +11,7 @@ Changing the compiler target needs no JIT or verifier patch. Freeze the actual
 CPU alongside the recipe and include it in the existing offline compilation
 key; legacy receipts and resumptions retain v3 rather than changing silently.
 
-[Signed-load family and original-body evidence](../../experiments/p-asm-files/bpf-v4-signed-20261016/analysis.md):
+[Signed-load family and original-body evidence](../experiments/p-asm-files/bpf-v4-signed-20261016/analysis.md):
 65,542 inputs /131,084 real KVM BPF/native comparisons match, including all
 byte/halfword bit patterns and sampled/edge word values. The family JIT drops
 22→16 instructions and83→60 bytes. Both ISAs reject a scalar-derived memory

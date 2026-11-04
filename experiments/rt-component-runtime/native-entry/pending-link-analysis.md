@@ -19,9 +19,9 @@ Raw evidence is compressed under:
   native/compiled pair for the preceding eight groups on the rebuilt L1.
 
 The [README](pending-link-README.md) gives the runner. The
-[coverage](pending-link-data/coverage.csv), [programs](pending-link-data/programs.csv),
-[verifier](pending-link-data/verifier.csv), [switches](pending-link-data/trials.csv)
-and [checks](pending-link-data/checks.csv) are extracted from those actual runs.
+[coverage](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/coverage.csv), [programs](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/programs.csv),
+[verifier](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/verifier.csv), [switches](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/trials.csv)
+and [checks](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/checks.csv) are extracted from those actual runs.
 
 The only L1 source change permits the already registered byte/halfword atomic
 family in non-sleepable component replacement entries. Its instruction
@@ -48,7 +48,7 @@ with EACCES after 109 instructions at the proof's byte store, naming the
 missing authority for function 3, offset 0, size 1. Loading the same writer as
 an ordinary tracing observer retains ENOENT at zero instructions because the
 operation is unavailable in that context. Neither refused program executes.
-[Controls](pending-link-data/controls.csv), [fields](pending-link-data/fields.csv).
+[Controls](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/controls.csv), [fields](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/fields.csv).
 
 Eight old signal calls on CPU 1 remain in flight until the compiled manager
 on CPU 0 has started publication. The observer on CPU 2 explicitly releases
@@ -71,8 +71,8 @@ BusyBox calls each. Total compiled calls after removal are 45,558, all complete;
 there are 42,976 BusyBox calls before removal in both guests. The native
 observer continues through the absent-entry workload and ends at 45,314 calls
 and 43,104 BusyBox calls; these unrelated total counts are not equated.
-[Queue cases](pending-link-data/cases.csv), [deliveries](pending-link-data/delivery.csv),
-[counts](pending-link-data/counts.csv), [flag checks](pending-link-data/kinds.csv).
+[Queue cases](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/cases.csv), [deliveries](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/delivery.csv),
+[counts](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/counts.csv), [flag checks](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/kinds.csv).
 
 All 103 new report checks pass, along with 85 direct-member, 95 timestamp,
 75 lifetime and 428 current/424 fresh inherited checks. Scopes overlap. The
@@ -92,8 +92,8 @@ BPF headers then produced conflicting `x86_pmu` BTF graphs; the unchanged
 prototype resolver refused EEXIST. Replaying their recorded `e6c841aa0` header
 version, while retaining the four replacement-substrate objects, restores
 strict linking. Original C bodies and existing export transformations remain.
-The [39 recovered inputs](pending-link-data/recovered-inputs.csv) and
-[image record](pending-link-data/image.csv) identify the final inputs. Canonical
+The [39 recovered inputs](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/recovered-inputs.csv) and
+[image record](../../../archive/experiments/rt-component-runtime/native-entry/pending-link-data/image.csv) identify the final inputs. Canonical
 IR/BTF/images were borrowed in place; no whole-image eBPF batch ran.
 
 Report extraction also exposed historical image assumptions: authority tables

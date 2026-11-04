@@ -6,7 +6,7 @@ An address at byte offset zero can still describe a specific nested member. Stri
 
 On 2026-10-05, 01006605 changed exact E2 matching to strip pointer casts only. Stored-pointer forwarding, escapes and instrumentation retained explicit first-member paths. Host controls reproduced old failures for direct, atomic, nested and cast/store/reload accesses; an unused member GEP could not justify another base access. The canonical optimized IR had no affected records, so reusable TSV, manifest, field table and scalar inputs were byte-identical; all six E2 and four discovery tests passed, with zero census or admission gain. Raw: results/m3-first-field-20261005/. [Whole M3 exact first-field record](../history/toolchain-before-end-state/retired-takeover/experiments/m3-components/README.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/01006605).
 
-The [October 26 socket-binding step](../../experiments/rt-linking/sockets-20261026/analysis.md)
+The [October 26 socket-binding step](../experiments/rt-linking/sockets-20261026/analysis.md)
 repeats this during read-only table address analysis. Clang removes a zero-field
 GEP before a method load; rejecting that plain first-field read initially
 refused valid dispatch. Accepted socket inheritance also stores through a byte
@@ -19,7 +19,7 @@ alias completeness, lifetime or verifier pointer authority. The initial canonica
 49-table inventory is refused; four socket tables are eligible only in
 the separate configured image. A subsequent literal-comparison refinement
 admits 28 canonical inode tables by address-use analysis, with publication
-still pending. [Ranked classes and controls](../../experiments/rt-linking/sockets-20261026/classes.csv).
+still pending. [Ranked classes and controls](../experiments/rt-linking/sockets-20261026/classes.csv).
 
 ## Root cause
 

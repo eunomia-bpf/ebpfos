@@ -6,10 +6,10 @@ Raw: `results/rt-entry-classes-20261018-02/`.
 These are unions of scoped KVM cohorts, not one jointly active whole image.
 The first 23-link result landed in `34b9bfd07`. The later shared readback is
 **3,545**, including 33 separate P-lane additions from `9b98522b4`; RT adds 34.
-[Current scopes](entry-classes-20261018-02-data/current-scopes.csv),
-[concurrent additions](entry-classes-20261018-02-data/concurrent-additions.csv).
+[Current scopes](../../archive/experiments/rt-live/entry-classes-20261018-02-data/current-scopes.csv),
+[concurrent additions](../../archive/experiments/rt-live/entry-classes-20261018-02-data/concurrent-additions.csv).
 No whole-image compilation or
-admission batch runs here. [Class rounds](entry-classes-20261018-02-data/class-rounds.csv).
+admission batch runs here. [Class rounds](../../archive/experiments/rt-live/entry-classes-20261018-02-data/class-rounds.csv).
 
 | Original refusal class | Offered | Compiled | Admitted | Prepared | Linked together | New links | Union |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,9 +23,9 @@ pointer. Register width equality cannot supply those facts. The next 83
 register-limit cases are independently under P's current rule; RT proceeds
 without waiting to both complete layout classes. After the RT and concurrent P
 steps, 596 names from that frozen entry-refusal set remain unlinked.
-Their [original reasons](entry-classes-20261018-02-data/entry-refusal-groups-after.csv)
-stay distinct from the [latest measured source attempts](entry-classes-20261018-02-data/remaining-entry-names.csv). [All entry reasons](entry-classes-20261018-02-data/entry-refusal-groups.csv),
-[all frozen classes](entry-classes-20261018-02-data/current-classes.csv).
+Their [original reasons](../../archive/experiments/rt-live/entry-classes-20261018-02-data/entry-refusal-groups-after.csv)
+stay distinct from the [latest measured source attempts](../../archive/experiments/rt-live/entry-classes-20261018-02-data/remaining-entry-names.csv). [All entry reasons](../../archive/experiments/rt-live/entry-classes-20261018-02-data/entry-refusal-groups.csv),
+[all frozen classes](../../archive/experiments/rt-live/entry-classes-20261018-02-data/current-classes.csv).
 
 The generic repair is the existing `tools/rt.py source --through run` factory:
 replay unmodified, configured C with this execution image's committed source
@@ -37,8 +37,8 @@ producer layouts are not forced to match a different image. The source repair
 landed in `c57073389`, `6bf1f4f3b`, `149ac5d67` and `6e42c0680`; these two runs
 apply it to every name in the selected classes.
 
-[Configured first sources](entry-classes-20261018-02-data/source-inputs.csv),
-[configured second sources](entry-classes-20261018-02-data/logical/source-inputs.csv).
+[Configured first sources](../../archive/experiments/rt-live/entry-classes-20261018-02-data/source-inputs.csv),
+[configured second sources](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/source-inputs.csv).
 The system Clang/opt frontend is LLVM 18.1.3; BPF lowering uses the retained
 componentizer bpf-codegen, not a claimed stock llc.
 
@@ -47,8 +47,8 @@ and the retained rt-source-refresh image. Framework code is frozen from
 `f896b6425e8bbc67a41a1c3d21868a93d477308f`, with entry tools rebuilt from that
 committed snapshot; concurrent uncommitted entry-ABI changes are excluded.
 The original 55 names resolve to 24 configured TUs, the next 50 to 20.
-[First selection](entry-classes-20261018-02-data/class-selection.csv),
-[second selection](entry-classes-20261018-02-data/logical/selection.csv).
+[First selection](../../archive/experiments/rt-live/entry-classes-20261018-02-data/class-selection.csv),
+[second selection](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/selection.csv).
 
 The first named switch performs 23→0→23→0, with 115 matching entry-byte checks,
 46 decoded replacement targets and all normal entries restored. The second
@@ -58,17 +58,17 @@ run; generic_llseek_cookie refuses at cold link with execution_context/-95.
 Each run has six separate-native/replacement BusyBox windows with identical
 425-byte output. The legacy four-column workload counter extracts zero rows
 from this text workload; the six exact-output comparisons are the differential
-evidence. [First readback](entry-classes-20261018-02-data/live/readback.csv),
-[second readback](entry-classes-20261018-02-data/logical/live/readback.csv),
-[first workload](entry-classes-20261018-02-data/live/named-workload.csv),
-[second workload](entry-classes-20261018-02-data/logical/live/named-workload.csv).
+evidence. [First readback](../../archive/experiments/rt-live/entry-classes-20261018-02-data/live/readback.csv),
+[second readback](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/live/readback.csv),
+[first workload](../../archive/experiments/rt-live/entry-classes-20261018-02-data/live/named-workload.csv),
+[second workload](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/live/named-workload.csv).
 
 Sixteen first-run temporary counters sample actual callers: rw_verify_area
 executes 13,365 compiled calls; the other 15 have zero calls. All 11 sampled,
 linked second-run entries have zero calls. A link is distinct from execution
 or an individual differential. Per-call cost remains unmeasured for every new
-entry. [First sampled calls](entry-classes-20261018-02-data/sample-coverage.csv),
-[second sampled calls](entry-classes-20261018-02-data/logical/sample-coverage.csv).
+entry. [First sampled calls](../../archive/experiments/rt-live/entry-classes-20261018-02-data/sample-coverage.csv),
+[second sampled calls](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/sample-coverage.csv).
 
 The first class retains 32 refusals: 13 missing registered callees, 11 pointer
 or nonscalar results, two pointer-store authority failures, and one each missing
@@ -81,10 +81,10 @@ header, pointer result, missing source/native entry, logical argument layout
 and execution context. The remaining tty_port_link_wq layout check stays in
 force; generic_setlease has missing_source_or_native_entry. All outcomes and
 raw failures stay explicit; earlier own-body admissions are not reclassified
-by this changed compilation context. [First outcomes](entry-classes-20261018-02-data/outcomes.csv),
-[first normalized refusals](entry-classes-20261018-02-data/normalized-refusals.csv),
-[second outcomes](entry-classes-20261018-02-data/logical/outcomes.csv),
-[second normalized refusals](entry-classes-20261018-02-data/logical/normalized-refusals.csv).
+by this changed compilation context. [First outcomes](../../archive/experiments/rt-live/entry-classes-20261018-02-data/outcomes.csv),
+[first normalized refusals](../../archive/experiments/rt-live/entry-classes-20261018-02-data/normalized-refusals.csv),
+[second outcomes](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/outcomes.csv),
+[second normalized refusals](../../archive/experiments/rt-live/entry-classes-20261018-02-data/logical/normalized-refusals.csv).
 
 The first pair of 4-GiB guests takes 28.92 seconds (2,863 new links/hour for
 staging, boot, execution and export); compile through guest completion takes
@@ -111,6 +111,6 @@ diagnostics; the KVM receipts above supply the execution evidence.
 
 After `5c848f34a` was pushed, the remaining completed RT build tree and
 raw run directory were retired: 13,509 files / 234,020,585 logical bytes.
-[Retirement record](entry-classes-20261018-02-data/retirement.csv). Both compact
+[Retirement record](../../archive/experiments/rt-live/entry-classes-20261018-02-data/retirement.csv). Both compact
 receipt sets still validate 34 links and 170 entry checks after retirement.
 No RT build tree or active run from this step remains.

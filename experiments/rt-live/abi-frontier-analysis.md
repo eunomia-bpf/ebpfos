@@ -4,7 +4,7 @@
 functions;134/1,012 canonical BusyBox members unchanged.** cpupri_find passes
 full-graph verification and links at the next switch point. All358 prior names
 remain, with their artifact triples and entry sites unchanged.
-[Functions](abi-frontier-data/functions.csv),[modules](abi-frontier-data/modules.csv).
+[Functions](../../archive/experiments/rt-live/abi-frontier-data/functions.csv),[modules](../../archive/experiments/rt-live/abi-frontier-data/modules.csv).
 
 RT selects all13 own-admitted scheduler functions in the completed WK234507
 ABI/emission classes:12 native-entry ABI selection refusals and cpupri_find's
@@ -25,8 +25,8 @@ Seven host reader controls pass. The final13-root rerun emits1/refuses12;11 form
 opaque refusals now include structured compiler details, and the twelfth already
 names its native result-contract refusal. The accepted object, field table and
 IR are byte-identical before/after the diagnostic-reader change.
-[Preparation](abi-frontier-data/preparation.csv),
-[reporting controls](abi-frontier-data/diagnostic-controls.csv).
+[Preparation](../../archive/experiments/rt-live/abi-frontier-data/preparation.csv),
+[reporting controls](../../archive/experiments/rt-live/abi-frontier-data/diagnostic-controls.csv).
 
 The remaining12 stop at native register limit2, missing/ambiguous native
 identity4, logical argument layout3, used-pointer/scalar transport1, physical
@@ -44,11 +44,11 @@ Native completes2 BusyBox blocks, normal62 including2 at359 active, and forced
 failure57 plus42 partial-tail bytes. All complete bodies equal native; partial
 tails receive no complete-block credit. The injected failure triggers successful
 rollback and receives no successful-workload credit.
-[Arms](abi-frontier-data/arms.csv),[journals](abi-frontier-data/journals.csv),
-[progress](abi-frontier-data/progress.csv),[entry bytes](abi-frontier-data/entry-bytes.csv),
-[workload](abi-frontier-data/workload.csv),
-[every358 retained triple](abi-frontier-data/retained-triples.csv),
-[arrival loads](abi-frontier-data/arrival-loads.csv).
+[Arms](../../archive/experiments/rt-live/abi-frontier-data/arms.csv),[journals](../../archive/experiments/rt-live/abi-frontier-data/journals.csv),
+[progress](../../archive/experiments/rt-live/abi-frontier-data/progress.csv),[entry bytes](../../archive/experiments/rt-live/abi-frontier-data/entry-bytes.csv),
+[workload](../../archive/experiments/rt-live/abi-frontier-data/workload.csv),
+[every358 retained triple](../../archive/experiments/rt-live/abi-frontier-data/retained-triples.csv),
+[arrival loads](../../archive/experiments/rt-live/abi-frontier-data/arrival-loads.csv).
 
 All358 resident object/IR/field triples and entry sites remain exact. Both copies
 of cpupri_find pass full-graph replacement-context verification at686 processed
@@ -75,12 +75,12 @@ state/spills; readonly helper NULL checks and stock probe-memory address filters
 These categories identify the remaining work but are not an exhaustive
 one-to-one equivalence proof or an exact split of source versus additional
 instructions inside the shared step body. No instruction is reported removed.
-[Graph sizes](abi-frontier-data/code-summary.csv),
-[every body](abi-frontier-data/code-code-counts.csv),
-[all instructions](abi-frontier-data/code-instructions.csv),
-[origins](abi-frontier-data/instruction-origins.csv),
-[transfers](abi-frontier-data/code-calls.csv),
-[caller readback](abi-frontier-data/code-native-callers.csv).
+[Graph sizes](../../archive/experiments/rt-live/abi-frontier-data/code-summary.csv),
+[every body](../../archive/experiments/rt-live/abi-frontier-data/code-code-counts.csv),
+[all instructions](../../archive/experiments/rt-live/abi-frontier-data/code-instructions.csv),
+[origins](../../archive/experiments/rt-live/abi-frontier-data/instruction-origins.csv),
+[transfers](../../archive/experiments/rt-live/abi-frontier-data/code-calls.csv),
+[caller readback](../../archive/experiments/rt-live/abi-frontier-data/code-native-callers.csv).
 
 No timing study runs. Per-function execution hits, result/state differential
 counts and median/tail costs remain unmeasured; cells stay empty. Equal complete
@@ -98,10 +98,10 @@ catalog SDK, current entry reader/exporter and archived source-producing ELF
 2c41a879a1ea; the source units come from the completed4dd5/aeda WK census.
 This is not a claim all preparation tools come from latest main. The runtime
 and oracle share the same actual Linux image, launched separately.
-[Images](abi-frontier-data/images.csv),
-[input identities](abi-frontier-data/input-identities.csv),
-[tools](abi-frontier-data/tools.csv),
-[retained dependencies](abi-frontier-data/dependencies.csv).
+[Images](../../archive/experiments/rt-live/abi-frontier-data/images.csv),
+[input identities](../../archive/experiments/rt-live/abi-frontier-data/input-identities.csv),
+[tools](../../archive/experiments/rt-live/abi-frontier-data/tools.csv),
+[retained dependencies](../../archive/experiments/rt-live/abi-frontier-data/dependencies.csv).
 
 Publication keeps the existing text-poke/ftrace CPU synchronization followed by
 stop-machine publication per journal transition. Text writes do not all happen
@@ -117,7 +117,7 @@ preparation repeat reused a non-idempotent source-unit symlink directory and
 raised FileExistsError before emission for all13 rows. Those are setup failures,
 not new compiler/verifier refusals. A fresh owned directory reproduces1 emission
 and12 actual refusals with the same accepted triple.
-[Diagnostic](abi-frontier-data/diagnostics.csv).
+[Diagnostic](../../archive/experiments/rt-live/abi-frontier-data/diagnostics.csv).
 
 Raw:results/rt-abi-frontier-20261017-01/, with prepare/,packet-prepare/ and
 final-prepare-2/ retaining initial/corrected compiler reports; the failed
@@ -139,4 +139,4 @@ artifact/image references and its manifest remain hash-identical. All6 retained
 source/runtime/SDK dependency archives pass CRC; inputs.zip also retains the
 actual JIT/native assembly/binary readback. Canonical359 triples, current image,
 manifest and all input archives remain, with two reusable RT build roots.
-[Removal inventory](abi-frontier-data/retirement.csv).
+[Removal inventory](../../archive/experiments/rt-live/abi-frontier-data/retirement.csv).

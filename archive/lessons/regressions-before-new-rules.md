@@ -12,7 +12,7 @@ source types and literal NULL. Raw repair evidence is in
 `results/extract/writer-contract-completion.log`; it is a compiler metadata
 regression repair, not a new whole-image admission measurement.
 
-The [additional October26 paired replay and CSVs](../../experiments/u-imports/more-loss-inputs-20261026/analysis.md)
+The [additional October26 paired replay and CSVs](../experiments/u-imports/more-loss-inputs-20261026/analysis.md)
 reproduces ten more selected losses with nineteen fresh loads: nine baseline
 objects admit, eight A and two B objects reject. Five A failures concern
 untrusted write destinations before field permission lookup; three concern
@@ -36,7 +36,7 @@ headers stop eighteen objects before verification. Only the corrected
 full-table replay establishes the matched outcomes. No Linux body runs,
 and these selected results supply no whole-image gain or causal compiler commit.
 
-The [October 19 scheduler loss readback](../../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) locates actual pointer poison at three callers' checked native boundaries: `switch_mm_irqs_off` argument 0 and `pick_task_fair` argument 1. Debug-only poison is excluded from its [three source-unit extracts](../../experiments/wk-whole-kernel/scheduler-loss-refresh/native-undefined-operands.csv). An unobserved source formal does not satisfy the selected native BTF contract; removing the undefined-pointer refusal or filling an arbitrary address is not recovery. Real callee composition must also satisfy the callee's own storage and global pointer-return obligations. The readback adds no compiler/KVM verdict; the independently frozen four-name scoped check reports its actual result separately. These are admission losses, not evidence that four live links were removed.
+The [October 19 scheduler loss readback](../experiments/wk-whole-kernel/scheduler-loss-refresh/analysis.md) locates actual pointer poison at three callers' checked native boundaries: `switch_mm_irqs_off` argument 0 and `pick_task_fair` argument 1. Debug-only poison is excluded from its [three source-unit extracts](../experiments/wk-whole-kernel/scheduler-loss-refresh/native-undefined-operands.csv). An unobserved source formal does not satisfy the selected native BTF contract; removing the undefined-pointer refusal or filling an arbitrary address is not recovery. Real callee composition must also satisfy the callee's own storage and global pointer-return obligations. The readback adds no compiler/KVM verdict; the independently frozen four-name scoped check reports its actual result separately. These are admission losses, not evidence that four live links were removed.
 
 The [October 15 walk-interface readback/CSV](../history/wk-runs/wk-walk-admission-regressions-20261015.md)
 finds two lost own-body admissions while the closure total stays 78. Actual

@@ -14,8 +14,8 @@ Separate four-vCPU/2 GiB native and compiled KVM guests pass in
 without capabilities, exercising six faults apiece before normal version requests.
 The raw-write controls reproduce the former transport's SIGPIPE termination in
 two diagnostic children per guest; both corrected requester processes survive.
-[Controls](recovery-data/recovery-controls.csv),
-[faults](recovery-data/recovery-faults.csv).
+[Controls](../../archive/experiments/pp-process-versions/recovery-data/recovery-controls.csv),
+[faults](../../archive/experiments/pp-process-versions/recovery-data/recovery-faults.csv).
 
 | Fault, in each group | Result | Retained state |
 |---|---|---|
@@ -35,8 +35,8 @@ granularity preclude a hard wall-clock bound. The healthy resolver connection
 then completes eight requests per guest: four applied updates, two stock-verifier
 refusals and two callback refusals. This tests recovery through another connection,
 not automatic restart of a failed resolver daemon.
-[Requests](recovery-data/resolve-requests.csv),
-[outcomes](recovery-data/resolve-outcomes.csv).
+[Requests](../../archive/experiments/pp-process-versions/recovery-data/resolve-requests.csv),
+[outcomes](../../archive/experiments/pp-process-versions/recovery-data/resolve-outcomes.csv).
 
 The groups hold different selected policies at all four rendezvous: versions 1/2,
 then 2/1. All 32 subsequent real split requests, 16 shared-alias and 16 private-COW
@@ -45,9 +45,9 @@ retained rather than called through this view. Initial, replaced and unused
 policy graphs retire at their expected barriers; all eight compiled policy/shared
 graph IDs disappear after worker exit. Successful graphs still verify at 6/8/18
 instructions, scheduler 14 and composer 21. No verifier, JIT, kernel or budget change.
-[Programs](recovery-data/resolve-programs.csv),
-[lifetimes](recovery-data/resolve-lifetimes.csv),
-[refusals](recovery-data/resolve-refusals.csv).
+[Programs](../../archive/experiments/pp-process-versions/recovery-data/resolve-programs.csv),
+[lifetimes](../../archive/experiments/pp-process-versions/recovery-data/resolve-lifetimes.csv),
+[refusals](../../archive/experiments/pp-process-versions/recovery-data/resolve-refusals.csv).
 
 Callback-plus-loop cell medians span 2.148–3.066 ns compiled versus
 3.037–3.340 ns native. None of the 32 compiled medians exceeds its native
@@ -56,22 +56,22 @@ with 1,048,576 timed calls per guest; graph IDs keep loaded copies separate.
 Maximum window averages are 145.013/52.335 ns compiled/native. These shared-host
 window averages include the callback loop, exclude resolution/update work and
 are neither syscall costs nor individual-call tails.
-[Costs](recovery-data/resolve-costs.csv), [samples](recovery-data/resolve-samples.csv).
+[Costs](../../archive/experiments/pp-process-versions/recovery-data/resolve-costs.csv), [samples](../../archive/experiments/pp-process-versions/recovery-data/resolve-samples.csv).
 
 All 272 retained RT bindings (230 scheduler) restore, 2,062 entry-byte checks pass,
 and all 36 complete compiled BusyBox blocks match native. The execution image,
 272 objects/bitcode/field tables/sites and the 60-byte ordinary `__split_vma` caller
 prefix remain identical: zero added version-selection instructions per call.
 This reuses the prepared ready set, with no Linux rebuild or whole-image batch.
-[Shared runtime](recovery-data/shared-runtime.csv), [reuse](recovery-data/reuse.csv),
-[caller](recovery-data/call-path.csv).
+[Shared runtime](../../archive/experiments/pp-process-versions/recovery-data/shared-runtime.csv), [reuse](../../archive/experiments/pp-process-versions/recovery-data/reuse.csv),
+[caller](../../archive/experiments/pp-process-versions/recovery-data/call-path.csv).
 
 Two earlier pairs also pass at `results/pp-recovery-20261016-01/` and
 `results/pp-recovery-20261016-02/`:
 the first stalls before any offer, the second stalls after four bytes and enables
 successful-request deadlines. The final pair normalizes remaining nanoseconds
 before rounding to poll milliseconds across a second boundary.
-[Attempts](recovery-data/attempts.csv). Sources, build commands, binaries, raw
+[Attempts](../../archive/experiments/pp-process-versions/recovery-data/attempts.csv). Sources, build commands, binaries, raw
 verifier output and the actually executed reporters remain in each raw run.
 GCC 13.3, LLVM 18.1.3, QEMU 8.2.2 and retained Linux 7.1.8 #6 are unchanged.
 `recovery_report.py` reproduces 16 small tables.
@@ -86,5 +86,5 @@ After evidence commit `6ae5e6f1d` was pushed, all three owned build trees
 were removed with no live process references: 866,955,264 allocated regular-file
 bytes (826.8 MiB), counted by unique inode rather than net filesystem
 reclamation. All 16 generated tables reproduce byte-for-byte after deletion.
-[Build retirement](recovery-data/build-retirement.csv) retains the path counts;
+[Build retirement](../../archive/experiments/pp-process-versions/recovery-data/build-retirement.csv) retains the path counts;
 raw runs, borrowed inputs and foreign work remain.

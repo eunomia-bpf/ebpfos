@@ -74,7 +74,7 @@ idempotent; the executed control's prepared IR is unchanged.
 
 ## Native read observers invalidate more than readonly, 2026-10-11
 
-The [bitmap search prototype](../../experiments/proto/archive/loops/bitmap-search-verified-steps/analysis.md)
+The [bitmap search prototype](../experiments/proto/archive/loops/bitmap-search-verified-steps/analysis.md)
 reviews its passing `results/proto-bitmap-search-verified-steps-20261011-04/`:
 the native observation clone drops its original memory-effect promise but
 still inherits `nofree`. Recording reads in a vector can reallocate and free
@@ -87,7 +87,7 @@ of its own; dropping only readonly does not validate the remaining promises.
 
 ## A late bounds failure did not restore a folded return, October16
 
-The [atomic-word hedge](../../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
+The [atomic-word hedge](../experiments/proto/archive/typed-memory/sched-atomic-word-checks/analysis.md)
 adds an error return after Clang has folded its fixture worker's original
 constant-zero return into the caller. Valid timed windows execute, but the
 executed out-of-range control observes the caller's old constant instead of

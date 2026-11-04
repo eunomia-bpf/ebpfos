@@ -10,8 +10,8 @@ binds, the second returns EMFILE, and the group inverse refuses EBUSY. The
 fixed six-entry group reverses the prefix, restores the descriptor slot,
 retries successfully and rejects an inverse from the temporary incarnation.
 All83 checks and a fresh119-check filesystem lifecycle regression pass.
-[Analysis](bootstrap-analysis.md), [counterexample](bootstrap-data/counterexample.csv),
-[fixed history](bootstrap-data/bootstrap.csv), [timings](bootstrap-data/timings.csv).
+[Analysis](bootstrap-analysis.md), [counterexample](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/counterexample.csv),
+[fixed history](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/bootstrap.csv), [timings](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/timings.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-bootstrap \

@@ -40,7 +40,7 @@ The [narrow-import repair/CSVs](../../experiments/sc-static-calls/NARROW-IMPORTS
 
 ## Ordinary C imports, October16
 
-The [SCH C-import follow-up/CSVs](../../experiments/sch-file-link/c-input-extensions-20261016/analysis.md)
+The [SCH C-import follow-up/CSVs](../experiments/sch-file-link/c-input-extensions-20261016/analysis.md)
 finds the same missed reconciliation in seven ordinary Fast-to-C imports,
 after the packet path already uses the rule. Reuse its one-way narrow-input
 proof after complete source and direct-call checks; keep actual caller

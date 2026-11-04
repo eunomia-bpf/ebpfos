@@ -74,10 +74,10 @@ pahole 1.31 build; exact source, binary/libraries, build output and version
 are retained with the image. The builder now requires its encoder path.
 The unchanged SDK remains in `results/pp-rt-image-20261016-04/native-sdk.tar.gz`.
 
-[Outcomes](aligned-data/aligned-outcomes.csv), [phases](aligned-data/aligned-phases.csv),
-[policy results](aligned-data/aligned-policies.csv), [costs](aligned-data/aligned-costs.csv),
-[programs](aligned-data/aligned-programs.csv), [lifetimes](aligned-data/aligned-lifetime.csv),
-[RT journal](aligned-data/rt-integration.csv) and [requests](aligned-data/requests.csv)
+[Outcomes](../../archive/experiments/pp-process-versions/aligned-data/aligned-outcomes.csv), [phases](../../archive/experiments/pp-process-versions/aligned-data/aligned-phases.csv),
+[policy results](../../archive/experiments/pp-process-versions/aligned-data/aligned-policies.csv), [costs](../../archive/experiments/pp-process-versions/aligned-data/aligned-costs.csv),
+[programs](../../archive/experiments/pp-process-versions/aligned-data/aligned-programs.csv), [lifetimes](../../archive/experiments/pp-process-versions/aligned-data/aligned-lifetime.csv),
+[RT journal](../../archive/experiments/pp-process-versions/aligned-data/rt-integration.csv) and [requests](../../archive/experiments/pp-process-versions/aligned-data/requests.csv)
 reproduce through `aligned_report.py --run results/pp-aligned-20261016-01
 --image-run results/pp-aligned-image-20261016-01 --out <directory>`.
 `rt_run.py --aligned-mappings` rebuilds the focused controllers/worker and
@@ -86,7 +86,7 @@ original-caller CSVs still reproduce with the extended reporter.
 
 After evidence commit `c717288ec` reached origin/main, the owned build tree
 was removed with no live cwd/file/mapping references. The
-[retirement extract](aligned-data/build-retirement.csv) records 495,083,520
+[retirement extract](../../archive/experiments/pp-process-versions/aligned-data/build-retirement.csv) records 495,083,520
 allocated bytes removed. Exact image, encoder source/tools and execution
 inputs/output remain compressed; no `.build/pp-*` tree remains. Raw record:
 `results/pp-aligned-20261016-01/build-retirement.json.gz`.

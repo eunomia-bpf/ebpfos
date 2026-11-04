@@ -34,7 +34,7 @@ def main():
   invoke(out,['clang++-18','-O2','-std=c++17','-static',HERE / 'native.cpp',*native,'-o',w/'executor'],'native-build');invoke(out,['objdump','-dr',w/'executor'],'executor-disassembly')
   common=['clang++-18','-O2','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include'];libs=[CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd']
   for name in ['load','btf']:
-   src=ROOT/'experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),src.read_bytes());invoke(out,[*common,src,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
+   src=ROOT/'archive/experiments/proto/archive/native-abi/memcmp-length-proof'/(name+'.cpp');packed(out/(name+'.cpp.gz'),src.read_bytes());invoke(out,[*common,src,*libs,'-o',w/('loader' if name=='load' else name)],name+'-build')
   invoke(out,[driver,'--input',w/'unit.bc','--entry','iter_div_u64_rem','--btf',CANONICAL/'vmlinux.btf','--out',w/'driver.bc'],'driver')
   configurations=[('original','global','unrestricted'),('original','static','64'),('original','static','4096'),('collapse','global','unrestricted'),('collapse','global','positive'),('collapse','static','positive')];variants=[]
   for i,(shape,mode,bound) in enumerate(configurations):
@@ -42,7 +42,7 @@ def main():
    packed(out/f'{i}.bc.gz',bc.read_bytes());packed(out/f'{i}.o.gz',obj.read_bytes());packed(out/f'{i}.ll.gz',invoke(out,['llvm-dis-18',bc,'-o','-'],f'{i}-ir'));invoke(out,['llvm-objdump-18','-dr',obj],f'{i}-disassembly');invoke(out,['llvm-readobj-18','--stack-sizes',obj],f'{i}-stack');packed(out/f'{i}-btf.csv.gz',invoke(out,[w/'btf',obj],f'{i}-btf'))
    variants.append(dict(object=i,shape=shape,linkage=mode,caller=bound))
   packed(out/'variants.json.gz',json.dumps(variants).encode())
-  path=ROOT/'experiments/proto/atomic-or-retry-collapse/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('division_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'archive/experiments/proto/atomic-or-retry-collapse/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('division_transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   dispatch=w/'dispatch';dispatch.write_text('#!/bin/busybox sh\n/executor\n');dispatch.chmod(0o755)
   for name,b in transport.guest(out,w,ids=[0],execute=dispatch,label='native').items():packed(out/'native'/(name+'.gz'),b)
   if gzip.decompress((out/'native/0.rc.gz').read_bytes()).strip()!=b'0':raise RuntimeError('native mismatch')

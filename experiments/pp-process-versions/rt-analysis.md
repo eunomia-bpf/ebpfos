@@ -7,7 +7,7 @@ publisher. Build RT with `entry_build.py --process-views` to enable it. The
 default entry program remains byte-identical: 1,104 bytes / 138 instructions.
 This opt-in leaves existing images usable without the new view service.
 The independent-object variant also host-compiles with process views enabled
-at capacity 230; [build scopes](rt-data/manager-builds.csv) distinguish that
+at capacity 230; [build scopes](../../archive/experiments/pp-process-versions/rt-data/manager-builds.csv) distinguish that
 check from the single-entry pair-manager KVM execution here.
 
 Two separate four-CPU, 2-GB KVM guests run native and compiled memory-policy
@@ -50,8 +50,8 @@ Binding copies the selected pointer into the ordinary memory object's
 `vm_operations_struct.may_split` slot at object creation. Linux's existing
 `__split_vma` caller uses that slot; there is no additional version selection
 instruction per call. This structural statement is narrower than a measured
-zero-cycle claim. [Costs](rt-data/costs.csv) and
-[896 full-syscall samples per arm, summarized](rt-data/operation-costs.csv)
+zero-cycle claim. [Costs](../../archive/experiments/pp-process-versions/rt-data/costs.csv) and
+[896 full-syscall samples per arm, summarized](../../archive/experiments/pp-process-versions/rt-data/operation-costs.csv)
 retain distributions and outliers; creation and linking costs remain real.
 There is no causal speedup claim or comparison with the older GCC-built image.
 
@@ -69,11 +69,11 @@ for publication; `-05/` uses the actual live instance. Module regressions are
 Focused native image construction and
 its failures are `results/pp-rt-image-20261016-{01,02,03,04}/`; runtime build /
 setup failures are `results/pp-rt-combined-20261016-{01,02}/`.
-[All attempts](rt-data/attempts.csv), [outcomes](rt-data/outcomes.csv),
-[phases](rt-data/phases.csv), [entry journal](rt-data/rt-integration.csv),
-[manager programs](rt-data/manager-programs.csv), [requests](rt-data/requests.csv),
-[lifetime](rt-data/lifetime.csv), [default compatibility](rt-data/compatibility.csv)
-and [regression](rt-data/regression.csv) are extracted by `rt_report.py`.
+[All attempts](../../archive/experiments/pp-process-versions/rt-data/attempts.csv), [outcomes](../../archive/experiments/pp-process-versions/rt-data/outcomes.csv),
+[phases](../../archive/experiments/pp-process-versions/rt-data/phases.csv), [entry journal](../../archive/experiments/pp-process-versions/rt-data/rt-integration.csv),
+[manager programs](../../archive/experiments/pp-process-versions/rt-data/manager-programs.csv), [requests](../../archive/experiments/pp-process-versions/rt-data/requests.csv),
+[lifetime](../../archive/experiments/pp-process-versions/rt-data/lifetime.csv), [default compatibility](../../archive/experiments/pp-process-versions/rt-data/compatibility.csv)
+and [regression](../../archive/experiments/pp-process-versions/rt-data/regression.csv) are extracted by `rt_report.py`.
 
 The focused image appends two native C objects (view service and diagnostic
 owner) to RT's retained native aggregate, using its matching frozen headers and
@@ -94,7 +94,7 @@ and native oracle are experimental carriers, not new product KOperations.
 
 After evidence commit `d30bc603e` reached origin/main, both owned PP build
 trees were removed with zero live file/cwd references. The
-[retirement extract](rt-data/build-retirement.csv) records 756,883,456 allocated
+[retirement extract](../../archive/experiments/pp-process-versions/rt-data/build-retirement.csv) records 756,883,456 allocated
 bytes released. Raw image/SDK and execution evidence remain; borrowed trees
 were untouched and no `.build/pp-*` tree remains. The raw retirement record is
 `results/pp-rt-combined-20261016-05/build-retirement.json.gz`.

@@ -14,8 +14,8 @@ stay4→4;runtime exports stay2;new whole-image linked names0**. The newly compi
 `__vm_munmap` now reaches its real next contract failure: `current->mm` is
 untrusted at native `__mmap_lock_do_trace_start_locking`. It is never linked or
 executed. The full allocator path and PoCs5/6 remain unaccepted.
-[All source outcomes](memory-writer-20261019-01-data/sources.csv),
-[summary](memory-writer-20261019-01-data/summary.csv).
+[All source outcomes](../../archive/experiments/rt-live/memory-writer-20261019-01-data/sources.csv),
+[summary](../../archive/experiments/rt-live/memory-writer-20261019-01-data/summary.csv).
 
 ## Matched source repair and honest load failures
 
@@ -35,7 +35,7 @@ current-task read producer then binds,while its source initializer still fails
 the stronger writable-storage obligation. Both storage metadata fields remain
 absent. No prefix-layout exemption, pointer-trust annotation, initializer waiver,
 new KOperation or verifier change is introduced.
-[Layout controls](memory-writer-20261019-01-data/source-layout.csv).
+[Layout controls](../../archive/experiments/rt-live/memory-writer-20261019-01-data/source-layout.csv).
 
 All three original C units (`mm/vma.c`, `mm/mmap.c`,
 `arch/x86/kernel/sys_x86_64.c`) have equal hashes in the saved/selected trees;
@@ -45,7 +45,7 @@ sibling roots, a missing source link, a misleading source link and refusal when
 neither the saved Kbuild pair nor an existing anchor identifies the old root.
 The old implementation reproduces two failed test cases;all57 final shared
 source tests pass. These host tests include orchestration diagnostics,not host
-BPF execution. [Source hashes](memory-writer-20261019-01-data/source-comparison.csv).
+BPF execution. [Source hashes](../../archive/experiments/rt-live/memory-writer-20261019-01-data/source-comparison.csv).
 
 The first setup accidentally selected `__vm_munmap` from mmap.c rather than its
 actual vma.c, and borrowed the earlier3384ad26e image. That root stops at source
@@ -58,8 +58,8 @@ The loader is rebuilt with the matching82ce3bf1 library;each initial compiled
 JSON/object set is consumed unchanged by `--from-phase verify` in fresh work/output
 directories. These recoveries are loader packaging,not a compiler/verifier gain.
 Both loaders,library hashes and all initial attempts remain.
-[Identities](memory-writer-20261019-01-data/identities.csv),
-[boot census](memory-writer-20261019-01-data/boots.csv).
+[Identities](../../archive/experiments/rt-live/memory-writer-20261019-01-data/identities.csv),
+[boot census](../../archive/experiments/rt-live/memory-writer-20261019-01-data/boots.csv).
 
 There are **12 real KVM boots**:two initial input/image diagnostics,four short
 load-options diagnostics,four proper source-admission boots and the final
@@ -93,7 +93,7 @@ original body is composed within the mmap graph through the existing checked
 provider path. `vm_munmap` has native BTF/ELF but no supported per-task syscall
 entry. These are separate preparation/routing failures,not missing native bodies
 or extra covered-through-linked-caller names.
-[Every preparation outcome](memory-writer-20261019-01-data/preparation.csv).
+[Every preparation outcome](../../archive/experiments/rt-live/memory-writer-20261019-01-data/preparation.csv).
 
 ## Shared named runtime and two real application groups
 
@@ -102,8 +102,8 @@ A require_all request for all five originals returns ECANCELED. It preserves the
 previous active bindings,candidate/version identities,history depth2,known
 selection and clear recovery state. The otherwise-valid refreshed syscall
 members remain unapplied. No incomplete writer graph is published.
-[Per-member refusal](memory-writer-20261019-01-data/upgrade-refusals.csv),
-[complete journal](memory-writer-20261019-01-data/live/named-commands.csv).
+[Per-member refusal](../../archive/experiments/rt-live/memory-writer-20261019-01-data/upgrade-refusals.csv),
+[complete journal](../../archive/experiments/rt-live/memory-writer-20261019-01-data/live/named-commands.csv).
 
 The pipeline then links fresh whole two-export views,offers them after launch,
 and delegates them to both persistent SQLite process groups. It unlinks,commits
@@ -122,9 +122,9 @@ and both groups. The two version3 candidates prepared during the refused upgrade
 receive no application execution credit. Final join drains the owned tree,
 all ten candidate roots retire,and every final program-ID lookup returns ENOENT.
 This observes reference release,not physical JIT-page reclamation.
-[Checks](memory-writer-20261019-01-data/checks.csv),
-[actual entry attribution](memory-writer-20261019-01-data/entry-attribution.csv),
-[lifetimes](memory-writer-20261019-01-data/lifetimes.csv).
+[Checks](../../archive/experiments/rt-live/memory-writer-20261019-01-data/checks.csv),
+[actual entry attribution](../../archive/experiments/rt-live/memory-writer-20261019-01-data/entry-attribution.csv),
+[lifetimes](../../archive/experiments/rt-live/memory-writer-20261019-01-data/lifetimes.csv).
 
 Representation is unchanged and checked against the actual image. Native lower
 VM code still supplies mutable-state synchronization,lock order,ownership,
@@ -163,11 +163,11 @@ two RT roots remain, each below 3GB. The largest inactive RT output archive,
 prior memory-generation outputs.zip (2,929,649 bytes), was
 also retired after 41 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain; complete prior raw-output replay is no longer available.
-[Retirement](memory-writer-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/memory-writer-20261019-01-data/retirement.csv).
 
 On subsequent name-only discovery repair `2bbadc11c`, this run's pushed
 outputs.zip (5,812,965 bytes), the largest inactive RT
 output archive, was retired after 24 core CSVs reproduced byte-for-byte. The
 analysis,extract and inputs.zip remain; earlier full-output replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](named-source-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/named-source-20261019-01-data/retirement.csv).

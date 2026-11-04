@@ -81,13 +81,13 @@ Native attachment/rebinding remains diagnostic; publication and policy bodies
 are verified eBPF. General direct-call routing, VMA-field-reading policies and
 full current RT workload integration remain open.
 
-[IDs/capabilities](delegated-data/delegated-credentials.csv),
-[permission results](delegated-data/delegated-permissions.csv),
-[source-process lifetime](delegated-data/delegated-owners.csv),
-[outcomes](delegated-data/delegated-outcomes.csv),
-[attempts](delegated-data/delegated-attempts.csv),
-[progress](delegated-data/late-progress.csv) and
-[costs](delegated-data/aligned-costs.csv) reproduce with
+[IDs/capabilities](../../archive/experiments/pp-process-versions/delegated-data/delegated-credentials.csv),
+[permission results](../../archive/experiments/pp-process-versions/delegated-data/delegated-permissions.csv),
+[source-process lifetime](../../archive/experiments/pp-process-versions/delegated-data/delegated-owners.csv),
+[outcomes](../../archive/experiments/pp-process-versions/delegated-data/delegated-outcomes.csv),
+[attempts](../../archive/experiments/pp-process-versions/delegated-data/delegated-attempts.csv),
+[progress](../../archive/experiments/pp-process-versions/delegated-data/late-progress.csv) and
+[costs](../../archive/experiments/pp-process-versions/delegated-data/aligned-costs.csv) reproduce with
 `delegated_report.py --run results/pp-delegated-20261016-03 --failed-run
 results/pp-delegated-20261016-01 --pre-exec-run results/pp-delegated-20261016-02
 --out <directory>`.
@@ -96,7 +96,7 @@ controllers and small BPF objects, then uses the saved image.
 
 After evidence commit `42ddb8c61` was pushed, the three owned build trees
 were removed: 104,202,240 allocated bytes (99.4 MiB), with no live process
-references and no remaining PP build trees. The [retirement CSV](delegated-data/build-retirement.csv)
+references and no remaining PP build trees. The [retirement CSV](../../archive/experiments/pp-process-versions/delegated-data/build-retirement.csv)
 and `results/pp-delegated-20261016-03/build-retirement.json.gz` record this
 cleanup. All three raw attempts, compressed sources/binaries and borrowed
 kernel/SDK inputs remain available.

@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT/'experiments/rt-live'))
+sys.path.insert(0, str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest, packed
 
 CASES = ['compiled-plain', 'compiled-counted', 'native-base-plain', 'native-original-plain', 'native-revised-plain', 'native-original-counted', 'native-revised-counted']

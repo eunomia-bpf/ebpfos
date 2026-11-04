@@ -3,12 +3,12 @@
 Linux's original `__accumulate_pelt_segments` now executes and switches with
 the five preceding scheduler/setup entries. Separate native/compiled KVM
 matches256 exec results (144 success/112 E2BIG),256 file cases,256 type cases
-and eight32-line BusyBox outputs. All77 [checks](load-data/checks.csv) pass,
+and eight32-line BusyBox outputs. All77 [checks](../../../archive/experiments/rt-component-runtime/native-entry/load-data/checks.csv) pass,
 including eight held exec switches, eight partial-update reversals and six
 final registration inverses. This adds one executed runtime original; WK's
 admission totals and the80% target are unchanged.
 
-[Selection](load-data/selection.csv) uses WK's completed scoped `163005Z`
+[Selection](../../../archive/experiments/rt-component-runtime/native-entry/load-data/selection.csv) uses WK's completed scoped `163005Z`
 table. The new function, ID4603, admits its own body and closure. It computes
 decayed scheduler-load contributions using scalar inputs and the original
 immutable32-entry `runnable_avg_yN_inv` table. Its native unit is
@@ -23,7 +23,7 @@ per-function write declarations are unchanged. Actual body loading,
 publication, reversal and inverse execute in the unchanged compiled C
 `load.c`, `tracing.c` and `tracing_set.c`; the manager selects six entries
 within its existing eight-entry capacity. C++/libbpf still prepares ELF/BTF/maps
-and field declarations. [Source readback](load-data/source-regression.csv)
+and field declarations. [Source readback](../../../archive/experiments/rt-component-runtime/native-entry/load-data/source-regression.csv)
 matches the executed C/C++ sources, header and runner to the final files.
 
 Raw final execution: `results/rt-busybox-load-20261014-03/`. Each separate KVM
@@ -36,7 +36,7 @@ average/accounting/argument-bound readbacks remain checked. Each entry's
 direct-call graph is immutable; publication remains per entry with unchanged
 layouts, not an atomic six-entry caller view.
 
-The [scalar differential](load-data/pelt-replay.csv) observes completed native
+The [scalar differential](../../../archive/experiments/rt-component-runtime/native-entry/load-data/pelt-replay.csv) observes completed native
 Linux calls in the native guest using an admitted read-only exit observer.
 No compiled source replacement is installed there. It records the first512
 BusyBox-attributed input/return tuples, marking each record complete after its
@@ -46,7 +46,7 @@ scalar replay entry in each compiled version. All1,024 results match native
 Linux exactly, retaining input order and multiplicity. The actual published
 entries are measured separately; replay adds no entry-execution credit.
 
-[Observed domain](load-data/oracle-domain.csv):271 distinct tuples, periods1–2,
+[Observed domain](../../../archive/experiments/rt-component-runtime/native-entry/load-data/oracle-domain.csv):271 distinct tuples, periods1–2,
 512 nonzero native returns. This checks this finite native input set and the
 retained table, not all possible periods/arguments or scheduler fairness.
 Diagnostic replay uses another loading of each same component ELF and libbpf
@@ -55,7 +55,7 @@ processes57 verifier instructions and both replay programs321. Actual load-decay
 entries have291 slots, three functions and1,626 JIT bytes in each version;
 their verifier work is404. Manager remains3,945, every limit1,000,000.
 
-[Timings](load-data/timings.csv) include the held exec and L1 grace periods:
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/load-data/timings.csv) include the held exec and L1 grace periods:
 
 | Operation | Minimum | Median | Maximum |
 | --- | ---: | ---: | ---: |
@@ -71,11 +71,11 @@ broad spread. These costs do not isolate switching or load-decay call overhead
 and do not establish zero ordinary-call cost. Ordinary source calls inspect
 no runtime journal.
 
-[Run history](load-data/runs.csv) retains four raw roots. Run01's seven-entry
+[Run history](../../../archive/experiments/rt-component-runtime/native-entry/load-data/runs.csv) retains four raw roots. Run01's seven-entry
 candidate completes native Linux, then stops before publication: `entity_lag`
 has an ELF machine-code symbol but BTF lookup returns ENOENT(-2). Only the
 first five version1 programs load; no replacement is attached and no compiled
-workload is credited. [Entry evidence](load-data/candidate-entry.csv) and raw
+workload is credited. [Entry evidence](../../../archive/experiments/rt-component-runtime/native-entry/load-data/candidate-entry.csv) and raw
 `candidate-btf.log.gz`/`candidate-elf.log.gz` distinguish missing callable type
 metadata from a verifier rejection. WK own-body admission does not supply a
 native attachment prototype. The final controller names a missing symbol and

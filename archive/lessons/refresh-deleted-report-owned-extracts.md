@@ -10,7 +10,7 @@ list or a named admission-and-closure change table.
 On 2026-10-10, the retained-raw refresh in
 [8116d85a](https://github.com/eunomia-bpf/ebpfos/commit/8116d85ae)
 deleted `CORE-035509.csv`, `STATUS-035509-counts.csv` and
-`STATUS-035509-changes.csv` under `experiments/m2-busybox-set/`. CORE and STATUS
+`STATUS-035509-changes.csv` under `archive/experiments/m2-busybox-set/`. CORE and STATUS
 still linked those files. [159a3115](https://github.com/eunomia-bpf/ebpfos/commit/159a3115)
 restored their exact preceding committed bytes while M2 joined the next
 completed WK run. The [retained historical reports](../history/2026-10-10-m2-busybox-set-rounds.md)

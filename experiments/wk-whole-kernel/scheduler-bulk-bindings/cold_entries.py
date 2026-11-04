@@ -18,7 +18,7 @@ def prepare():
   q=csv.DictWriter(f,fieldnames=list(identities[0]),lineterminator='\n');q.writeheader();q.writerows(identities)
  with(HERE/'analysis.md').open('a')as f:f.write('\nA separate same-image cold-attribution guest is prepared for the18 existing P entry sites. Each submits a one-member unpublished journal through the unchanged common controller in `prepare` mode,and closes successful journals. This distinguishes one blocking member from an unsupported complete set;no entry switches or source workload executions occur in this diagnostic. The two real component copies load afresh for each actual attachment target. [Retained small derived inputs](cold-inputs.csv);output will be under this raw run\'s `cold-entries/`. Results are pending;no linked-name or execution credit.\n')
 def run():
- s=json.loads(STATE.read_text());w=Path(s['build'])/'cold-entries';raw=Path(s['raw']);rows=json.loads((w/'plans.json').read_text());sys.path.insert(0,str(ROOT/'tools'));sys.path.insert(0,str(ROOT/'experiments/rt-live'));from component_run import guest
+ s=json.loads(STATE.read_text());w=Path(s['build'])/'cold-entries';raw=Path(s['raw']);rows=json.loads((w/'plans.json').read_text());sys.path.insert(0,str(ROOT/'tools'));sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'));from component_run import guest
  files={n:w/n for n in ['controller','component.o','fields.tsv','manager.o','observer.o']};files.update({'plan-'+str(i)+'.json':w/('plan-'+str(i)+'.json')for i in range(len(rows))})
  launch=''
  for i in range(len(rows)):

@@ -61,7 +61,7 @@ help this source shape, while smaller functions alone leave its loop unresolved.
 
 ## Actual allocation loops become acyclic steps, 2026-10-11
 
-The [compiled zone-watermark prototype](../../experiments/proto/archive/loops/zone-compiled-steps/analysis.md),
+The [compiled zone-watermark prototype](../experiments/proto/archive/loops/zone-compiled-steps/analysis.md),
 raw `results/proto-zone-compiled-steps-20261011/`, cuts both actual source
 backedges rather than imposing the earlier caller's 0–10 order premise.
 Stock Linux 7.1.8 #10 rejects the saved original at 8,193 jumps after 323,447
@@ -92,7 +92,7 @@ runtime, source pointer lifetime/authority and legal same-context completion.
 
 ## Caller-only cuts leave the child's cycles, 2026-10-11
 
-The [real caller/callee prototype](../../experiments/proto/archive/native-abi/pgdat-inlined-steps/analysis.md)
+The [real caller/callee prototype](../experiments/proto/archive/native-abi/pgdat-inlined-steps/analysis.md)
 extends allocation-loop cuts to saved `pgdat_balanced` and its actual
 `__zone_watermark_ok` closure. Original and caller-only cuts both hit
 8,193 jumps, at 143,376 and 324,061 processed instructions. Cutting the

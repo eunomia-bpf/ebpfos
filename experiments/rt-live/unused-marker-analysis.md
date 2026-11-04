@@ -81,12 +81,12 @@ and restores native bytes. The checked union becomes **3,380→3,381**,with only
 the repaired HID entry new. All190 entry-byte checks and3,216 deterministic
 workload checks match the separately booted native oracle. A body cannot be
 credited with an individual executed differential merely because the workload
-matches. [Paired stages](unused-marker-data/stages.csv),
-[changed object](unused-marker-data/changed.csv),
-[all404 final outcomes](unused-marker-data/outcomes.csv),
-[all366 refusal classes](unused-marker-data/refusal-classes.csv),
-[headline](unused-marker-data/headline.csv),
-[38 checked bindings](unused-marker-data/live/functions.csv).
+matches. [Paired stages](../../archive/experiments/rt-live/unused-marker-data/stages.csv),
+[changed object](../../archive/experiments/rt-live/unused-marker-data/changed.csv),
+[all404 final outcomes](../../archive/experiments/rt-live/unused-marker-data/outcomes.csv),
+[all366 refusal classes](../../archive/experiments/rt-live/unused-marker-data/refusal-classes.csv),
+[headline](../../archive/experiments/rt-live/unused-marker-data/headline.csv),
+[38 checked bindings](../../archive/experiments/rt-live/unused-marker-data/live/functions.csv).
 
 The leading current preparation refusal is224 incoming argument-zero
 contracts. The fresh recipe retains60 native-boundary compiler stops,
@@ -101,21 +101,21 @@ links remain scoped to their actual earlier inputs and contexts.
 The later45 batch was pushed as `38755c98a` before removing2,028 expanded
 files/19,587,072 summed allocated path bytes;archive replay reproduces every
 shared report table after deletion. This is not measured net disk reclamation.
-[Earlier-batch retirement](latest-arrivals-data/retirement.csv). The remaining
+[Earlier-batch retirement](../../archive/experiments/rt-live/latest-arrivals-data/retirement.csv). The remaining
 active RT build stays below3GiB and will retire after this step's analysis,
 CSVs and CRC-checked archives are pushed.
 
 The20 actual admission boots retain1,333 complete loader triplets across
 initial attempts,repeated batch attempts and individual retries;this is not
-1,333 distinct admitted functions. [Every attempt](unused-marker-data/admission-attempts.csv).
+1,333 distinct admitted functions. [Every attempt](../../archive/experiments/rt-live/unused-marker-data/admission-attempts.csv).
 The common coverage reader confirms3,381 names after both batches,with299
 scheduler,198 VFS and165 BusyBox members;witness counts stay unchanged.
-[Union readback](unused-marker-data/current-union.csv).
+[Union readback](../../archive/experiments/rt-live/unused-marker-data/current-union.csv).
 
 Exact tools,source units,terminal objects,authority,host controls and framework
 sources are archived in `results/rt-unused-marker-20261018-01/inputs.zip`
 (19,056 members) and `outputs.zip` (40,720 members). Every member passes CRC
-readback;[sizes and SHA256 values](unused-marker-data/archives.csv) are retained.
+readback;[sizes and SHA256 values](../../archive/experiments/rt-live/unused-marker-data/archives.csv) are retained.
 The two separate arrivals archives were already checked and pushed with their
 analysis. No foreign or canonical build/raw inputs are retirement targets.
 
@@ -125,6 +125,6 @@ After `7fbcbb4a0` pushed the repair and complete evidence,retirement removes
 net reclaimed space. Both archive SHA256 values remain unchanged. Shared
 report replay from the archives reproduces all18 generated CSVs after deletion;
 all22 admission/runtime serial streams remain readable. The checked3,381-name
-union is unchanged. [Retirement receipt](unused-marker-data/retirement.csv).
+union is unchanged. [Retirement receipt](../../archive/experiments/rt-live/unused-marker-data/retirement.csv).
 Remaining RT build trees:0. Canonical images and other lanes' inputs stay in
 place.

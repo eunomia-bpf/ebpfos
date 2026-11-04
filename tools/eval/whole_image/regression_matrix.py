@@ -57,7 +57,7 @@ def recipe(source,image,native):
           'run.NATIVE_SET=Path(sys.argv[3]) if sys.argv[3] else None;'
           'print(json.dumps(run.stages(None,None,None)))')
     return json.loads(subprocess.check_output([sys.executable,'-c',code,
-        str(source/('tools/eval/whole_image' if (source/'tools/eval/whole_image/run.py').exists() else 'experiments/wk-whole-kernel')),str(image),str(native or '')],cwd=ROOT))
+        str(source/('tools/eval/whole_image' if (source/'tools/eval/whole_image/run.py').exists() else 'archive/experiments/wk-whole-kernel')),str(image),str(native or '')],cwd=ROOT))
 
 
 def snapshot(base,destination,source,image,native,unit_prelude=()):
@@ -109,10 +109,10 @@ def archived_orchestration(name):
     text = text.replace('tools.eval.whole_image', 'tools.whole_image')
     for helper in ('function_selection.py', 'scratch_space.py', 'cache_budget.py'):
         text = text.replace('tools/eval/whole_image/' + helper, 'tools/whole_image/' + helper)
-    text = text.replace('tools/eval/whole_image', 'experiments/wk-whole-kernel')
+    text = text.replace('tools/eval/whole_image', 'archive/experiments/wk-whole-kernel')
     text = text.replace('Path(__file__).resolve().parents[3]',
                         'Path(__file__).resolve().parents[2]')
-    text = text.replace("HERE = ROOT / 'experiments/wk-whole-kernel'",
+    text = text.replace("HERE = ROOT / 'archive/experiments/wk-whole-kernel'",
                         'HERE = Path(__file__).resolve().parent')
     if Path(name).name == 'run.py':
         text = text.replace("sys.path.insert(0, str(ROOT / 'tools'))",
@@ -148,8 +148,8 @@ def framework(config,work):
             if not p.exists():p.symlink_to(source,target_is_directory=True)
         # Assembly catalog data are compiler inputs, borrowed from the common
         # repository just as by the retained runs; no canonical image/IR copies.
-        p=target/'experiments/p-asm-files'
-        if not p.exists():p.symlink_to(ROOT/'experiments/p-asm-files',target_is_directory=True)
+        p=target/'archive/experiments/p-asm-files'
+        if not p.exists():p.symlink_to(ROOT/'archive/experiments/p-asm-files',target_is_directory=True)
         p=target/'kernel';p.mkdir(exist_ok=True)
         for name in ['include','arch','scripts']:
             q=p/name

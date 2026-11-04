@@ -17,7 +17,7 @@ def evaluation_caption():
     if not rows:
         return ''
     row = rows[0]
-    link = os.path.relpath(root/row['analysis'], root/'experiments/wk-whole-kernel')
+    link = os.path.relpath(root/row['analysis'], root/'archive/experiments/wk-whole-kernel')
     return row['caption'] + f' [Evaluation/CSV]({link}). '
 
 

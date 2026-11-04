@@ -37,7 +37,7 @@ def main():
         work.mkdir(parents=True, exist_ok=True)
         prepared = args.prepared.resolve() if args.prepared else out/'prepare'
         if args.prepared is None:
-            run('prepare', [sys.executable, ROOT/'experiments/eval/stable-tty-intake-20261024/run.py',
+            run('prepare', [sys.executable, ROOT/'archive/experiments/eval/stable-tty-intake-20261024/run.py',
                 '--work', work/'prepare', '--out', prepared])
         rows = json.loads(gzip.decompress((prepared/'pipeline/prepared.json.gz').read_bytes()))
         catalogs = {}

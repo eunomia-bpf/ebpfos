@@ -95,7 +95,7 @@ def render(before,after):
     busybox={r['function']for r in csv.DictReader((ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')}
     scheduler={r['function']for r in csv.DictReader((ROOT/'experiments/wk-module-cut/large-members.csv').open())if r['module']=='kernel/sched'}
     joined,counts,advances=compare(prior,current,busybox,scheduler)
-    out=ROOT/'experiments/wk-whole-kernel/open-image'/after.name/'delta'
+    out=ROOT/'archive/experiments/wk-whole-kernel/open-image'/after.name/'delta'
     out.mkdir(exist_ok=True)
     raw=after/'delta';raw.mkdir(exist_ok=True)
     causes=Counter()

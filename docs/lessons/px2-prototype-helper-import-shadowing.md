@@ -2,12 +2,12 @@
 
 The [October27 completed WK census and CSVs](../../experiments/wk-whole-kernel/link-census/20261026T031352Z/analysis.md) repeats this after all 3,000 entry attempts: a cached private tools package redirects the final headline reader to a snapshot with no current.csv. The worker exits1 after retaining 1,997 checked bindings and both frozen tables. Explicit source-file loading for the tier projector and headline helper repairs reporting without repeating a guest. The ten existing tier tables stay byte-identical over all 20,965 originals and both complete 3,707/1,465 frozen lists. A poisoned-module host control reproduces the old failure and passes the selected repair; the original traceback and host recovery remain raw, separate from the three actual runtime failures.
 
-The [October19 Git policy study](../../experiments/eval/git-mmap-agent-20261019/analysis.md)
+The [October19 Git policy study](../../archive/experiments/eval/git-mmap-agent-20261019/analysis.md)
 repeats the basename collision after one successful counted KVM boot. Adding
 WK helpers to sys.path makes `from report import readback` select the census
 report.py,which has no such reader. An explicit file-scoped import repairs
 the saved-archive readback without repeating the guest or changing either
-loaded graph. [Setup refusals](../../experiments/eval/git-mmap-agent-20261019/setup-refusals.csv)
+loaded graph. [Setup refusals](../../archive/experiments/eval/git-mmap-agent-20261019/setup-refusals.csv)
 retain both this post-KVM host error and earlier backend CLI output-option
 refusals;those host failures are not verifier rejections oradditional boots.
 
@@ -51,7 +51,7 @@ frozen preparation and stage caches. The failed import adds no compiler or
 caller KVM verdict. Raw startup log and corrected launch command remain under
 `results/wk-busybox-open-scope-20261014/`.
 
-The [October14 embedded-storage check/CSV](../../experiments/u-imports/member-storage-20261014/analysis.md) repeats the same collision in a private commit helper beside `types.so`. The import fails before staging; `python3 -P` publishes the already verified change successfully. No compiler or guest is rerun for that host recovery. `results/u-member-storage-20261014/host-publication.json.gz` records both commands and outcomes.
+The [October14 embedded-storage check/CSV](../../archive/experiments/u-imports/member-storage-20261014/analysis.md) repeats the same collision in a private commit helper beside `types.so`. The import fails before staging; `python3 -P` publishes the already verified change successfully. No compiler or guest is rerun for that host recovery. `results/u-member-storage-20261014/host-publication.json.gz` records both commands and outcomes.
 
 The [ignored scalar return check/CSVs](../../experiments/p-asm-files/discarded-native-result-20261014.md)
 repeats `PyInit_types` when its family runner sits beside `types.so`. The failure
@@ -173,7 +173,7 @@ The [October15 constant/packet check](../../experiments/p-asm-files/constant-pac
 
 The [bound object-consumer group/CSVs](../../experiments/u-imports/bound-object-consumers-20261015/analysis.md) repeats PyInit_types when the final scoped controller shares its directory with a diagnostic LLVM types.so. The import stops before any KVM boot. Renaming that diagnostic plugin and launching the unchanged controller with python3 -P repairs lookup; only the subsequent complete guest supplies final ODR-form verdicts. Raw initial import and final commands remain under results/u-native-members-20261015/.
 
-The [module-boundary publication/CSVs](../../experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
+The [module-boundary publication/CSVs](../../archive/experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
 repeats `PyInit_types` on October16 before staging. The private commit helper
 sits beside its LLVM `types.so`; `python3 -P` removes that unsafe search entry.
 Raw `results/p-module-native-boundary-20261016/publication-import.log.gz`
@@ -200,17 +200,17 @@ results/wk-vfs-core-once-20261016T063735Z/rt-arrivals-readback/.
 WK's [184-entry provider replay](../../archive/history/wk-runs/wk-runtime-progress-20261015/provider-readback.md) initially runs the frozen reader from a private `.build/` location. Its `__file__.parents[2]` lookup then seeks the cohort under `.build/docs/history/` and fails before extraction; `python3 -P` alone cannot preserve relative resource roots. `results/wk-vfs-core-once-20261016T063735Z/rt-provider-readback/initial-depth-primary-replay.log.gz` retains the failure. Executing the same archived bytes with their original filename context and an explicit sibling-helper search path reproduces42 published-column tables (41 byte-identical; one adds two columns). The frozen reader uses saved native disassemblies, not an assumed matching current ELF; no dirty live reader is executed and no compiler or guest reruns. Preserve both import paths and filename-relative resource context when relocating orchestration code.
 
 
-The October16 [bulk scalar-load publication](../../experiments/p-asm-files/native-field-bulk-20261016/diagnostics.csv) repeats `PyInit_types` before staging because its private helper sits beside LLVM `types.so`. `python3 -P` publishes the already verified step; no compiler or guest is rerun. Both host publication logs are compressed under `results/p-native-field-bulk-20261016/`.
+The October16 [bulk scalar-load publication](../../archive/experiments/p-asm-files/native-field-bulk-20261016/diagnostics.csv) repeats `PyInit_types` before staging because its private helper sits beside LLVM `types.so`. `python3 -P` publishes the already verified step; no compiler or guest is rerun. Both host publication logs are compressed under `results/p-native-field-bulk-20261016/`.
 
 The [October18 scheduled WK epoch](../../experiments/wk-whole-kernel/open-image/wk-open-image-20261018T152115Z/analysis.md) repeats the converse safe-path trap:the adopted supervisor spends twelve hours without importing its sibling publisher,then python -P omits that helper directory at the first scheduled launch. It disappears after the initial manifest/analysis but before a controller PID;the original traceback is unavailable. A fresh safe-path frozen-source reproducer fails with ModuleNotFoundError(publication),while the explicit trusted repository helper path passes. Eleven controls include a fresh interpreter rather than unittest discovery alone. Resume the same recorded epoch andargv;do not create a second census or rerun an existing guest. Keep generated compiler/plugin directories excluded from Python import paths.
 
-The October19 [pointer-entry controls/CSV](../../experiments/v-verifier/ENTRY-PROTOTYPES-20261019/setup.csv) repeat PyInit_types when a temporary host helper runs beside types.so. Moving that helper to /tmp restores the same20 CLI controls/4096 native-state pairs. The failed import precedes tests and adds no KVM verdict;raw transport-shadowing.log.gz remains separate.
+The October19 [pointer-entry controls/CSV](../../archive/experiments/v-verifier/ENTRY-PROTOTYPES-20261019/setup.csv) repeat PyInit_types when a temporary host helper runs beside types.so. Moving that helper to /tmp restores the same20 CLI controls/4096 native-state pairs. The failed import precedes tests and adds no KVM verdict;raw transport-shadowing.log.gz remains separate.
 
-The [October19 RQ2 initializer report](../../experiments/eval/overhead/scale-reg-not-init/analysis.md)
+The [October19 RQ2 initializer report](../../archive/experiments/eval/overhead/scale-reg-not-init/analysis.md)
 repeats the exact `types.so`/`PyInit_types` collision when a finalizer sits beside
 its LLVM pass. The eight completed KVM runs are unaffected. `python3 -P`
 replays all14 report tables and eight decoded roots from the same raw data;
-[the setup extract](../../experiments/eval/overhead/scale-reg-not-init/setup-refusals.csv)
+[the setup extract](../../archive/experiments/eval/overhead/scale-reg-not-init/setup-refusals.csv)
 and compressed import failure remain separate from verifier outcomes.
 
 The October24 result-register replay repeated the `run.py` collision after a preparation refusal inserted RT helpers ahead of WK. Loading the census instruction counter and classifier from their explicit source files binds the intended helpers even when a caller has already cached an RT module by basename. The failed host traceback remains in `results/p-record-result-20261024/after.log`; no guest verdict is inferred from that attempt.

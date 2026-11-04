@@ -23,10 +23,10 @@ of runs reduces this guest wall interval19.1% and raises repeat-activation
 throughput23.7%. The interval includes staging,boot,execution and export;
 it excludes compilation,preparation and differential readback. This is a
 single comparison,not a throughput distribution or a per-call timing study.
-[Serial throughput](guest-throughput-20261018-01-data/serial/throughput.csv),
-[parallel throughput](guest-throughput-20261018-01-data/parallel/throughput.csv),
-[guest intervals](guest-throughput-20261018-01-data/guests.csv),
-[identical outcomes](guest-throughput-20261018-01-data/comparison.csv).
+[Serial throughput](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/serial/throughput.csv),
+[parallel throughput](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/parallel/throughput.csv),
+[guest intervals](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/guests.csv),
+[identical outcomes](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/comparison.csv).
 
 All264 names already occur in the frozen3,401-name source union. After each
 batch the union remains**3,401 (+0)**. The17 names above RT's preceding3,384
@@ -34,8 +34,8 @@ readback are other published sources,not this change. Neither rate counts
 revalidation as new coverage. These are264 simultaneous bindings in this
 scope,not3,401 simultaneous activations. Individual calls,function
 differentials and per-call costs remain unmeasured;no observer is installed.
-[Headline](guest-throughput-20261018-01-data/parallel/headline.csv),
-[all bindings](guest-throughput-20261018-01-data/parallel/live/functions.csv).
+[Headline](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/parallel/headline.csv),
+[all bindings](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/parallel/live/functions.csv).
 
 The shared batch and global/task plan frontends now use the same independent
 guest pool. `--guest-jobs 2` starts native/compiled guests concurrently;
@@ -54,8 +54,8 @@ refusals,7 KOperation registration,5 BTF prototype,2 cold ABI,2 result ABI,and
 one each offset bounds,pointer-type mismatch and ownership. The shared diagnostic
 reader now preserves the explicit scalar/void replacement-result refusal rather
 than reporting its processed-instruction statistic. No refusal is bypassed.
-[Every outcome](guest-throughput-20261018-01-data/parallel/outcomes.csv),
-[classes](guest-throughput-20261018-01-data/parallel/refusal-classes.csv).
+[Every outcome](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/parallel/outcomes.csv),
+[classes](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/parallel/refusal-classes.csv).
 
 The249-entry leading class is an execution-domain obligation,not a queue-size
 limit. Of these,23 are actual x64 syscall exports;the existing task-scoped
@@ -72,8 +72,8 @@ No kernel,verifier,budget,KOperation,ordinary-call-path or algorithm changes.
 The19 host controls pass;an initial frozen host-test run omitted its two
 committed CSV fixture directories,then passes after capturing those fixtures.
 No KVM failure or execution credit is inferred from that host setup failure.
-[Controls](guest-throughput-20261018-01-data/controls.csv),
-[inputs](guest-throughput-20261018-01-data/inputs.csv).
+[Controls](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/controls.csv),
+[inputs](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/inputs.csv).
 PoCs5/6 remain unaccepted and their timeboxes closed.
 
 After `9c93ad1ef` pushed the evidence,retirement removes both owned build/raw
@@ -82,5 +82,5 @@ space). Active23-entry task inputs already live in a separate30MiB owned tree;
 no replay archive is retained. The common reader still accepts both264-entry
 cohorts after raw deletion. Its current source union is3,402/244 witnessed,
 including one additional other-lane publication after the frozen3,401 baseline.
-[Retirement](guest-throughput-20261018-01-data/retirement.csv),
-[post-deletion readback](guest-throughput-20261018-01-data/post-retirement.csv).
+[Retirement](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/retirement.csv),
+[post-deletion readback](../../archive/experiments/rt-live/guest-throughput-20261018-01-data/post-retirement.csv).

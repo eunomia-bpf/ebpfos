@@ -15,7 +15,7 @@ def selection(out,archive_path):
   flags=next(json.loads(line) for line in gzip.decompress(archive.extractfile('per-function.jsonl.gz').read()).splitlines() if json.loads(line)['function']=='hrtimer_active')
  executed=next(row for row in csv.DictReader((ROOT/'experiments/m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t') if row['function']=='hrtimer_active')
  blocker=next(row for row in summary['busybox']['blocking_callees'] if row['callee']=='hrtimer_active')
- previous=[str(path) for path in (ROOT / 'experiments/proto').rglob('README.md') if path.parent!=HERE and '`hrtimer_active`' in path.read_text()]
+ previous=[str(path) for path in (ROOT / 'archive/experiments/proto').rglob('README.md') if path.parent!=HERE and '`hrtimer_active`' in path.read_text()]
  if not int(executed['events']) or not blocker['cause'].startswith(('loop_bound:','verifier_limit:')):raise RuntimeError('Selected source has no recorded BusyBox loop/limit failure')
  packed(out/'selection.json.gz',json.dumps(dict(wk_run=archive_path.name.removesuffix('.tar.gz'),per_function=flags,blocker=blocker,busybox=executed,previous_measured_readmes=previous,new_operations=0)).encode())
 def main():
@@ -47,7 +47,7 @@ def main():
   packed(out/'native.bc.gz',(w/'native.bc').read_bytes());packed(out/'native.o.gz',(w/'native.o').read_bytes())
   command(out,['clang++-18','-O2','-std=c++17','-Wall','-Wextra','-Werror','-static','-I',ROOT/'kernel/tools/lib','-I',ROOT/'kernel/tools/include',source/'control.cpp',w/'native.o',CANONICAL/'libbpf-current-cc0b.a','-lelf','-lz','-lzstd','-o',w/'control'],'control-build')
   packed(out/'control.gz',(w/'control').read_bytes())
-  path=ROOT/'experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
+  path=ROOT/'archive/experiments/proto/archive/native-abi/percpu-gs-origin/run.py';packed(out/'transport.py.gz',path.read_bytes());spec=importlib.util.spec_from_file_location('transport',path);transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
   image=ROOT/'.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage'
   packed(out/'context.json.gz',json.dumps(dict(image=str(image),image_sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source=str(a.source),function='hrtimer_active',native_plan='docs/native-set.md',native_set_wk_measurement='pending',scope='Timer loop-step JIT execution gap: scheduled base/sequence reads and separate original stable controls; no new operation or full batch')).encode())
   if a.reuse_native:

@@ -26,7 +26,7 @@ Count every value live across the boundary and inspect generated spills/JIT stac
 
 [px2 jit zero stack frames](px2-jit-zero-stack-frames.md), [assembly stack and vectors](assembly-stack-and-vectors.md), [performance attribution](performance-attribution.md).
 
-The October 16 [scheduler arithmetic composition](../../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
+The October 16 [scheduler arithmetic composition](../experiments/proto/archive/performance/sched-composed-word-arithmetic/analysis.md)
 shows the same allocation issue without a new call: early MOV32 selection
 shrinks cputime's composed body 362→354 instructions but grows nine→ten spill
 slots and 20→23 stack accesses. Selecting only adjacent physical-register pairs

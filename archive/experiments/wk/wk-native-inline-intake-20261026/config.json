@@ -1,5 +1,5 @@
 {
-  "source": "experiments/v-linking/f1-inlining-records-20261026",
+  "source": "archive/experiments/v-linking/f1-inlining-records-20261026",
   "source_commit": "e9e5e7d22c0b41df11853147a9193dd3e61513e4",
   "source_csv_sha256": "39cbf6620c8ce641d19d4116fa1deb4204f31245e7d4c4404be12b9a8cde44dc",
   "raw_source": "results/v-f1-source-types-20261026",
@@ -14,7 +14,7 @@
     "-m",
     "runtime.native.native_image_report",
     "--config",
-    "experiments/v-linking/f1-inlining-records-20261026/config.json",
+    "archive/experiments/v-linking/f1-inlining-records-20261026/config.json",
     "--raw",
     "results/v-f1-source-types-20261026",
     "--csv",

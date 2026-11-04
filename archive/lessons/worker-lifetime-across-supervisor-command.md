@@ -32,7 +32,7 @@ A worker that ceases producing actual progress without a completion event needs 
 
 ## Selected verifier guest recovery, 2026-10-11
 
-The [memcmp prototype](../../experiments/proto/archive/native-abi/memcmp-length-proof/analysis.md)
+The [memcmp prototype](../experiments/proto/archive/native-abi/memcmp-length-proof/analysis.md)
 recurs with an experiment runner rather than a compiler agent. Two attached
 runners and their QEMU processes disappear without a completion bundle: one
 after guest uname, one during compressed result transfer. Continuation messages
@@ -65,7 +65,7 @@ Raw `results/v-linked-call-abi-20261011.tar.gz` retains the launch observation,
 missing-output failure and completed retry logs. A launch PID is not a build
 result; this is no evidence about Linux execution or general process durability.
 
-The October 24 WK census repeated this lifetime gap: the recorded supervisor was gone while its original compiler worker remained alive with pipe-backed stdout. The termination cause was not recovered. The shared tools/eval/whole_image controller now has a detached launch and can adopt the existing worker and pipe without restarting compilation; generated compressed inputs are retained alongside it. Real process readback and three host controls distinguish continued work from completed admission: an orphan exit status remains unavailable, and incomplete results cannot begin entry checks. [Census analysis/CSV](../../experiments/wk-whole-kernel/link-census/20261024T054906Z/analysis.md) cites the compressed recovery record.
+The October 24 WK census repeated this lifetime gap: the recorded supervisor was gone while its original compiler worker remained alive with pipe-backed stdout. The termination cause was not recovered. The shared tools/eval/whole_image controller now has a detached launch and can adopt the existing worker and pipe without restarting compilation; generated compressed inputs are retained alongside it. Real process readback and three host controls distinguish continued work from completed admission: an orphan exit status remains unavailable, and incomplete results cannot begin entry checks. [Census analysis/CSV](../experiments/wk-whole-kernel/link-census/20261024T054906Z/analysis.md) cites the compressed recovery record.
 
 The operator-reported October 24 07:11 pod eviction subsequently lost both processes and the borrowed /var/tmp image; the workspace retained generated compressed compiler inputs. Detached launch prevents terminal coupling, not pod eviction. The same census analysis/CSV records the restart, missing image and unchanged headline; new WK build defaults use the workspace volume.
 

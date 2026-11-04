@@ -16,12 +16,12 @@ The component remains SHA-256
 with its complete 842-row source-write declaration table. Root execution is
 never requested. All instruction/state budgets remain unchanged.
 
-[Every ABI verdict](native-context-data/abi.csv),
-[typed cell candidates](native-context-data/cells.csv),
-[KVM failures](native-context-data/loads.csv) and
-[counts](native-context-data/counts.csv) are extracted by
+[Every ABI verdict](../../archive/experiments/rt-live/native-context-data/abi.csv),
+[typed cell candidates](../../archive/experiments/rt-live/native-context-data/cells.csv),
+[KVM failures](../../archive/experiments/rt-live/native-context-data/loads.csv) and
+[counts](../../archive/experiments/rt-live/native-context-data/counts.csv) are extracted by
 `native_context_extract.py --raw results/rt-scheduler-switch-20261015-05
---out experiments/rt-live/native-context-data`.
+--out archive/experiments/rt-live/native-context-data`.
 
 ## Binding preparation
 
@@ -67,7 +67,7 @@ prove all suspended old frames or copied callbacks have drained. Published code
 must retain references while such aliases remain. Physical retirement remains
 open. Kernel binding and context-filter drafts are not verified by this report.
 
-PX2 separately [measured 63 scalar globals](../proto/archive/performance/sched-linked-body-cost/analysis.md)
+PX2 separately [measured 63 scalar globals](../../archive/experiments/proto/archive/performance/sched-linked-body-cost/analysis.md)
 from this exact full object. Those diagnostic callers establish body costs,
 not real Linux entry execution or BusyBox call-path costs. This report adds no
 per-call timing claim and does not mix those measurements with native-context

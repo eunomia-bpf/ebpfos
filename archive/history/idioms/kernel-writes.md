@@ -68,7 +68,7 @@ fallback withhold that GEP's nominal type. This includes pointer joins and
 possible real source casts; the optimized evidence does not distinguish
 them. Independent argument and global bindings remain available. No new
 nominal type or field is inferred by this filter. The
-[whole-source comparison and controls](../../../experiments/u-imports/wave17-20261027/analysis.md)
+[whole-source comparison and controls](../../experiments/u-imports/wave17-20261027/analysis.md)
 record the conservative losses and distinguish canonical source tables from
 the prepared and terminal tables actually supplied to the loader.
 
@@ -106,11 +106,11 @@ and typed-pointer cases, forged/partial pointers, and unrelated owners/types.
 No F program executes in that run. The source cases show two expanded
 permissions that the differential contract still refuses. These controls
 are not a whole-image gain or a proof of all store forms. The
-[state review and evidence CSVs](../../../experiments/u-imports/loop-state-20261026/analysis.md)
+[state review and evidence CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
 map these existing observations to the argument; matched post-A–D whole-image
 admissions and frozen-name binding results remain pending.
 
-The [contained-type continuation and CSVs](../../../experiments/u-imports/scope-embeddings-20261026/analysis.md)
+The [contained-type continuation and CSVs](../../experiments/u-imports/scope-embeddings-20261026/analysis.md)
 find two source-written records inside the verifier's per-CPU layout and
 grant two requested spans, retaining every original row and both frozen name
 sets. The exact original objects then reject at the existing per-CPU offset
@@ -120,7 +120,7 @@ admission or whole-image acceptance. Actual C/LLVM controls also show that a
 new field of the contained record can receive F permission while still
 failing the independent differential effects contract.
 
-The [helper and selector continuation](../../../experiments/u-imports/helper-closure-20261026/analysis.md)
+The [helper and selector continuation](../../experiments/u-imports/helper-closure-20261026/analysis.md)
 finds that the hrtimer source IR already has separate byte stores and exact
 one-byte permissions. The backend merges them because the existing width
 pass lacks a layout root for the stock per-CPU selector result. An optional

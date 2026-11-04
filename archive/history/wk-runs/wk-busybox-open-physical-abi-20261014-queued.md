@@ -46,7 +46,7 @@ Actual membership readback and six controls remain in the compressed handoff.
 The queued compiler refresh includes U `ca6cc33e9`, whose focused 29-function
 comparison reported zero own-body or full-load gains: eleven objects gained
 fourteen required contracts and rejected untyped measurement callers.
-[U's evidence/CSV](../../../experiments/u-imports/native-trust-contracts-20261014/analysis.md).
+[U's evidence/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md).
 SC's completed 222-root symbol readback reports two admissions against the
 older WK scope on another image; its initializer repair is already in the
 active compiler. [SC's evidence/CSV](../../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md).

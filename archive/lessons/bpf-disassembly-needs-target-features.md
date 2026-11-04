@@ -5,7 +5,7 @@ an invalid instruction. Select the emitted ISA when inspecting its bytes.
 
 ## What happened
 
-The [kobject reference prototype](../../experiments/proto/archive/loops/kobject-get-verified-steps/README.md)
+The [kobject reference prototype](../experiments/proto/archive/loops/kobject-get-verified-steps/README.md)
 compiled with LLVM 18.1.3, BPF v3, and passed 504 native / 1,008 compiled KVM
 comparisons. Its stock checker independently admitted the step and accessor,
 but the first report asserted that its default `llvm-objdump-18 --disassemble`

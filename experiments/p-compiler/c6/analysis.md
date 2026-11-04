@@ -642,7 +642,7 @@ are in [operand-results.csv](operand-results.csv), using the existing runner's
 CSV option; the earlier [results.csv](results.csv) stays below its file-size
 rule. Superseded compiler-source and old memory-control build outputs under
 this lane's input directory were removed; cited raw results remain intact.
-The [backend-outcome PoC](../c5-backend-outcomes/analysis.md) also records the
+The [backend-outcome PoC](../../../archive/experiments/p-compiler/c5-backend-outcomes/analysis.md) also records the
 repaired ordinary rejection of unsupported custom operations.
 
 The coordinator owns full repository verification under the operator's updated

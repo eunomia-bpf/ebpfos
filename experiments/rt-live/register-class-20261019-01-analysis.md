@@ -7,8 +7,8 @@ complete-admission offers;shared prepare uses the same7637663b8 compiler,
 ed435a749 kernel and71-declaration native image as the
 [preceding214-name replay](erased-entry-20261018-01-analysis.md),landed df47772b5.
 No whole-image compile or new native declaration is built.
-[Inputs](register-class-20261019-01-data/identities.csv),
-[every preparation](register-class-20261019-01-data/preparation.csv).
+[Inputs](../../archive/experiments/rt-live/register-class-20261019-01-data/identities.csv),
+[every preparation](../../archive/experiments/rt-live/register-class-20261019-01-data/preparation.csv).
 
 None prepares. Earlier image linking now exposes31 missing native packet
 exports and2 missing checked destructive-status exports. Fourteen reach the
@@ -16,8 +16,8 @@ retained register-ABI refusal;one has executable poison,one lacks an entry
 trace site andone fails source-field relocation. These are actual current
 stops,not evidence that the historical register limit was repaired.
 Packet loads/checks and stronger pointer contracts are preserved.
-[Detailed classes](register-class-20261019-01-data/preparation-classes.csv),
-[all50 final outcomes](register-class-20261019-01-data/outcomes.csv).
+[Detailed classes](../../archive/experiments/rt-live/register-class-20261019-01-data/preparation-classes.csv),
+[all50 final outcomes](../../archive/experiments/rt-live/register-class-20261019-01-data/outcomes.csv).
 
 The first batch invocation fails before KVM with `empty link selection`:
 capacity planning discards refused rows before building the controller. The
@@ -29,7 +29,7 @@ CSV schemas for empty binding/patch tables and checks exact recorded requests
 and replies before accepting an all-refused session. Missing/lost rollback
 history is still an error;genuine empty rollback keeps -ENOENT.
 [Public command](../rt-component-runtime/README.md),
-[25 host/regression controls](register-class-20261019-01-data/controls.csv).
+[25 host/regression controls](../../archive/experiments/rt-live/register-class-20261019-01-data/controls.csv).
 
 A real separate native/replacement KVM pair now completes the common named
 sequence. All50 offers return catalog refusals,the active set stays empty
@@ -39,16 +39,16 @@ including all compiled phases0…4. There are0 entry patches,0 loaded candidates
 and0 new bindings. No source execution,differential equivalence or per-call
 cost is claimed. The repair makes failure reporting usable;it does not improve
 admission. Checked union remains3,540/260 witnessed after the preceding+4.
-[Command receipts](register-class-20261019-01-data/live/named-commands.csv),
-[checked readback](register-class-20261019-01-data/live/readback.csv),
-[process checks](register-class-20261019-01-data/background-summary.csv),
-[headline](register-class-20261019-01-data/headline.csv),
-[bounded guest interval20.176s,0 new links/hour](register-class-20261019-01-data/throughput.csv).
+[Command receipts](../../archive/experiments/rt-live/register-class-20261019-01-data/live/named-commands.csv),
+[checked readback](../../archive/experiments/rt-live/register-class-20261019-01-data/live/readback.csv),
+[process checks](../../archive/experiments/rt-live/register-class-20261019-01-data/background-summary.csv),
+[headline](../../archive/experiments/rt-live/register-class-20261019-01-data/headline.csv),
+[bounded guest interval20.176s,0 new links/hour](../../archive/experiments/rt-live/register-class-20261019-01-data/throughput.csv).
 
 After df47772b5 and its extracts were pushed,19,503 inactive own raw/build files
 were retired,329,630,922 logical bytes,largest first. The current source image,
 entry tools and both active class inputs stay in two build roots below3GB.
-[Exact retirement](register-class-20261019-01-data/retirement.csv).
+[Exact retirement](../../archive/experiments/rt-live/register-class-20261019-01-data/retirement.csv).
 PoC5,broad mutable-state PoC6 andcomplete pipe/allocation units remain open;
 this class replay changes none of their acceptance criteria.
 

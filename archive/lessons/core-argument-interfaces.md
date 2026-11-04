@@ -1,6 +1,6 @@
 # CO-RE access descriptions and native argument interfaces differ
 
-The [L5 meaning-conversion CSV](../../experiments/v-linking/l5/results.csv)
+The [L5 meaning-conversion CSV](../experiments/v-linking/l5/results.csv)
 retains a same-type, same-hash enum conversion that structural preparation
 previously treated as unchanged even with a supplied fallback epoch. BTF
 layout equality establishes no semantic equality. `epoch.meaning_changes`
@@ -15,7 +15,7 @@ selection could finish. Such scopes now retain their candidate IR, including
 an opaque Native component in the same live transaction. This does not skip
 classification or satisfy a missing declared meaning change.
 
-The [L5 first-access object CSV](../../experiments/v-linking/l5/results.csv)
+The [L5 first-access object CSV](../experiments/v-linking/l5/results.csv)
 keeps a version tag separate from payload storage. A tag is neither a lifetime
 lease nor proof that old aliases drained; the Native owner establishes both
 before conversion. Undo readiness must be reset before APPLY can fail: otherwise
@@ -69,7 +69,7 @@ forwarding tests also exposed order dependence: a callee's debug signature was
 already rebased when its caller was analyzed. Collect call bindings before
 rebasing any signature. The failed preparation/host cases, corrected host
 comparisons and Native KVM runs are retained under `results/v-l5-native-offsets/`
-and in the [L5 CSV](../../experiments/v-linking/l5/results.csv). Source closure,
+and in the [L5 CSV](../experiments/v-linking/l5/results.csv). Source closure,
 exclusion, lifetime and pointer trust remain separate obligations.
 
 The first pointer-argument KVM attempt compiled and relocated a module-defined
@@ -186,11 +186,11 @@ a completed rewrite, or the source scope needs the owned epoch. Existing raw
 opaque users and complete source/population intake remain owner contracts. This
 check protects shared layout compatibility and makes no program-tier decision.
 
-The [lane CSV](../../experiments/v-linking/l5/results.csv) retains these failures,
+The [lane CSV](../experiments/v-linking/l5/results.csv) retains these failures,
 the final Native/verified KVM pair and the scoped compiler controls. This is
 field-offset relocation, not a general population, migration or alias proof.
 
-The [automatic data-view composition PoC](../../experiments/v-linking/l9/data-mappings/analysis.md)
+The [automatic data-view composition PoC](../experiments/v-linking/l9/data-mappings/analysis.md)
 also required a complete Native argument interface for its scalar syscall
 probe. An integer placeholder failed ordinary global-call verification; a
 forward-only `pt_regs` pointer passed that stage but failed the Native ABI

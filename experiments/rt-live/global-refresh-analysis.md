@@ -16,7 +16,7 @@ the candidates, authority tables, SDK, each cold binary, source, plans and
 command lists. `outputs.zip` retains all eighteen KVM boot exports, including
 the failed first report and initial peer-shutdown readback. Final cohorts are
 `ordinary-final`, `observed-final`, `conflict-final`, and `conflict-clean`; earlier runs remain
-diagnostics. Small [CSV extracts](global-refresh-data/arms.csv) are committed;
+diagnostics. Small [CSV extracts](../../archive/experiments/rt-live/global-refresh-data/arms.csv) are committed;
 raw is untracked. Host controls/managers use Ubuntu Clang18.1.3 and the retained
 libbpf/image headers. Source bodies are retained Linux-derived v0/v1 artifacts
 from the previous catalog step, not newly invented kernel implementations.
@@ -47,9 +47,9 @@ rollbacks restore3→2→1, then the initial link rolls back to native for all f
 Versions2 and1 require four acknowledged inactive-slot preparations during
 rollback because newer versions displaced their physical slots. Actual entry
 checks observe at least five distinct targets for the max query and four for
-min. [Binding history](global-refresh-data/bindings.csv),
-[rollback preparation](global-refresh-data/rollback-restages.csv), and
-[entry bytes](global-refresh-data/entry-bytes.csv) retain this evidence.
+min. [Binding history](../../archive/experiments/rt-live/global-refresh-data/bindings.csv),
+[rollback preparation](../../archive/experiments/rt-live/global-refresh-data/rollback-restages.csv), and
+[entry bytes](../../archive/experiments/rt-live/global-refresh-data/entry-bytes.csv) retain this evidence.
 
 Both the unobserved and counter-observed compiled arms pass all15 workload
 windows against their native reference. Each window contains19 deterministic
@@ -63,7 +63,7 @@ The final removable observer records238 calls:66 max,78 min,13 pause,
 13 restart,68 unmap. Counts aggregate loaded versions and include selected
 cold-controller calls. The13 pause/restart hits correspond to the13 enabled
 workload windows; disabled/native windows are not credited. All five routed
-names execute at their real Linux entries. [Per-name cost](global-refresh-data/per-call-cost.csv)
+names execute at their real Linux entries. [Per-name cost](../../archive/experiments/rt-live/global-refresh-data/per-call-cost.csv)
 keeps median and tail costs unavailable: no timing study ran.
 
 ## Late conflict, recovery and ownership scope
@@ -82,7 +82,7 @@ multi-function publication or arbitrary concurrent-owner proof.
 The first conflict run restores its prefix correctly but returns1 at primary
 shutdown: its never-published cold journal compares a site against a peer's
 old jump after the peer legally unlinked. The failed byte row remains in
-[initial readback](global-refresh-data/initial-conflict-readback.csv). The
+[initial readback](../../archive/experiments/rt-live/global-refresh-data/initial-conflict-readback.csv). The
 controller now avoids asserting ownership of a never-published native site,
 and refreshes that unowned baseline before a later first publication attempt.
 The final no-retry pair checks clean shutdown after refusal; the separate
@@ -112,7 +112,7 @@ layout migration, arbitrary effect inversion, mixed worker/IRQ compatibility,
 two different compatible stateful algorithms and the conflicting-policy
 usefulness result remain open. PoCs5/6 remain unaccepted.
 
-The frozen [committed WK evidence union](global-refresh-data/headline.csv)
+The frozen [committed WK evidence union](../../archive/experiments/rt-live/global-refresh-data/headline.csv)
 is3,287 (four higher than the previous snapshot through other work); RT gain
 is0. This union is not one simultaneous activation. No whole-image batch ran.
 
@@ -123,13 +123,13 @@ extracts reached `origin/main`, the owned expanded build and twelve raw-output
 directories were removed:2,882 files,74,942,228 logical bytes and83,603,456
 summed path-allocated bytes. The latter is an inventory, not a measurement of
 physical disk space freed. No RT build tree remains; shared images and other
-lanes' files were untouched. [Retirement](global-refresh-data/retirement.csv)
-and [remaining builds](global-refresh-data/remaining-builds.csv) record this.
+lanes' files were untouched. [Retirement](../../archive/experiments/rt-live/global-refresh-data/retirement.csv)
+and [remaining builds](../../archive/experiments/rt-live/global-refresh-data/remaining-builds.csv) record this.
 
 Both ZIPs passed CRC and unchanged-SHA checks after deletion. Reading directly
 from the retained output archive rechecked both logical-version sequences,
 722 differential syscall checks,91 matching owned-entry byte rows,238 sampled
 calls in20 unique function/version/CPU rows, and both final two-client recovery
-cases. [Archive inventory](global-refresh-data/archives.csv) and
-[post-retirement readback](global-refresh-data/post-retirement-readback.csv)
+cases. [Archive inventory](../../archive/experiments/rt-live/global-refresh-data/archives.csv) and
+[post-retirement readback](../../archive/experiments/rt-live/global-refresh-data/post-retirement-readback.csv)
 retain the results. This is evidence readback, not another guest run.

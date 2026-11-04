@@ -20,7 +20,7 @@ def analysis_limitation_text(text):
         url = urlsplit(match['target'])
         if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
             return match.group(0)
-        target = posixpath.normpath(posixpath.join('experiments/wk-whole-kernel', url.path))
+        target = posixpath.normpath(posixpath.join('archive/experiments/wk-whole-kernel', url.path))
         path = posixpath.relpath(target, 'archive/history/wk-runs')
         destination = urlunsplit(('', '', path, url.query, url.fragment))
         return match['prefix']+destination+')'

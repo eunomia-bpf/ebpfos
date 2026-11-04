@@ -5,7 +5,7 @@ Compressed evidence retains frozen sources and the shared C++ cut, selected
 IR, assembly/bit-count plugins, objects, disassembly, stack sizes, native
 access streams, complete verifier logs, guest commands and serial output.
 
-The [priority CSV](../integer-parser-verified-steps/priority.csv) ranks
+The [priority CSV](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv) ranks
 `pcpu_chunk_refresh_hint` fourteenth: WK `175901`, load ID 11683,
 loop-bound rejection, 12,264 overlapping compiled callers. Other blockers
 remain in those closures; this predicts no isolated admission gain. Existing

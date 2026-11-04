@@ -4,7 +4,7 @@ import argparse,gzip,json,shlex,subprocess,sys,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest,packed
 
 def main():
@@ -58,7 +58,7 @@ def main():
   if proc.returncode:raise RuntimeError(proc.stderr.decode(errors='replace')[-2500:])
  libs=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
  with tarfile.open(o/'executed-source.tar.gz','w:gz')as archive:
-  sources=[*HERE.rglob('*.cpp'),*HERE.rglob('*.c'),*HERE.rglob('*.h'),*HERE.rglob('*.patch'),HERE/'run.py']+[ROOT/'experiments/rt-live'/name for name in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','function_entries_observe.h','function_entries_observe.bpf.c','component_run.py','workload.sh','scheduler_load.c']]
+  sources=[*HERE.rglob('*.cpp'),*HERE.rglob('*.c'),*HERE.rglob('*.h'),*HERE.rglob('*.patch'),HERE/'run.py']+[ROOT/'archive/experiments/rt-live'/name for name in ['ondemand_switch.cpp','function_entries.h','function_entries.bpf.c','function_entries_observe.h','function_entries_observe.bpf.c','component_run.py','workload.sh','scheduler_load.c']]
   for path in sources:archive.add(path,arcname=str(path.relative_to(ROOT)),recursive=False)
  build('controller',['clang++-18','-static','-O2','-std=c++17',*defines,*inc,'-I/usr/lib/llvm-18/include',HERE/'controller.cpp',a.authority.resolve(),a.authority_load.resolve(),a.libbpf.resolve(),*libs,'-lelf','-lz','-lzstd','-o',w/'controller'])
  build('bench',['gcc','-static','-O2','-Wall','-Wextra',HERE/'bench.c','-o',w/'bench'])

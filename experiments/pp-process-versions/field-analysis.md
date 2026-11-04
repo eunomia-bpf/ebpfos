@@ -4,8 +4,8 @@ Two capability-free UID1000 BusyBox-launched process groups now use a
 verified memory policy that reads the real VMA, while all272 functions of
 the selected RT ready set remain linked. Separate native/compiled KVM guests
 pass and restore all272 shared bindings, including230 scheduler functions.
-Raw: `results/pp-field-20261016-03/`; [shared runtime](field-data/shared-runtime.csv),
-[field checks](field-data/field-cases.csv), [costs](field-data/field-costs.csv).
+Raw: `results/pp-field-20261016-03/`; [shared runtime](../../archive/experiments/pp-process-versions/field-data/shared-runtime.csv),
+[field checks](../../archive/experiments/pp-process-versions/field-data/field-cases.csv), [costs](../../archive/experiments/pp-process-versions/field-data/field-costs.csv).
 
 The intentional third policy reads `vm_flags`: permit64-KiB-aligned splits
 of shared mappings, and refuse splits of private mappings. Original-source
@@ -38,8 +38,8 @@ writes remain private; shared writes reach the alias and are restored before
 unmap. These checks follow the retained six-phase and four-thread concurrent
 update workloads:96 updates,776 requests,392 settled checks,384 racing checks,
 and64MiB of alias reads pass per guest.128 race results per guest match both
-versions and remain ambiguous. [Outcomes](field-data/field-outcomes.csv),
-[concurrent outcomes](field-data/three-outcomes.csv). Earlier object/fork
+versions and remain ambiguous. [Outcomes](../../archive/experiments/pp-process-versions/field-data/field-outcomes.csv),
+[concurrent outcomes](../../archive/experiments/pp-process-versions/field-data/three-outcomes.csv). Earlier object/fork
 regressions outside these workloads are not rerun or credited here.
 
 The third policy's callback-plus-loop medians are:
@@ -61,7 +61,7 @@ existing indirect callback call is byte-identical to the previous image:
 no additional version selector, manager call or accounting instruction.
 The field/null/alignment tests belong to the policy body itself.
 
-The separate [contract KVM](field-data/field-controls.csv), raw
+The separate [contract KVM](../../archive/experiments/pp-process-versions/field-data/field-controls.csv), raw
 `results/pp-field-controls-20261016-01/`, admits the valid policy but rejects
 a forged address at4 processed instructions and an unchecked nullable
 dereference at6. A shortened same-name VMA record verifies at23 instructions,
@@ -80,9 +80,9 @@ view service adds6 more. All74,648 old records remain identical in the seed,
 including24,678 FUNCs. Final linking changes four old DATASEC coordinates and
 adds9 storage records. Both final guests register7,374 native IDs with
 return0. All272 selected executable sections, source-write tables and native
-IDs remain identical after rebase. [Image types](field-data/image-types.csv),
-[rebase](field-data/rebase.csv), [registration](field-data/field-native-registry.csv),
-[host controls](field-data/btf-controls.csv), [all nine attempts](field-data/attempts.csv).
+IDs remain identical after rebase. [Image types](../../archive/experiments/pp-process-versions/field-data/image-types.csv),
+[rebase](../../archive/experiments/pp-process-versions/field-data/rebase.csv), [registration](../../archive/experiments/pp-process-versions/field-data/field-native-registry.csv),
+[host controls](../../archive/experiments/pp-process-versions/field-data/btf-controls.csv), [all nine attempts](../../archive/experiments/pp-process-versions/field-data/attempts.csv).
 
 Final image raw: `results/pp-field-image-20261016-03/`; original aggregate
 retained once at `results/pp-field-image-20261016-02/native-machine.o.gz`.
@@ -103,6 +103,6 @@ migration remain open; no full per-task kernel or new global coverage claim.
 
 After evidence commit `b73c14d77` was pushed, all nine owned build trees
 were removed: 2,184,769,536 allocated bytes (2083.6MiB), with no
-live process references. [Retirement](field-data/build-retirement.csv) records
+live process references. [Retirement](../../archive/experiments/pp-process-versions/field-data/build-retirement.csv) records
 the deletion; exact compressed images, inputs and raw failures remain. Borrowed
 builds were untouched.

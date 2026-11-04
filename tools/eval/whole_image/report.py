@@ -12,7 +12,7 @@ from retention import RawDirectory, load_records
 from native_dependencies import ebpf_callees
 
 ROOT = Path(__file__).resolve().parents[3]
-HERE = ROOT / 'experiments/wk-whole-kernel'
+HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 
 
 from tools.eval.cli import command as evaluation_command

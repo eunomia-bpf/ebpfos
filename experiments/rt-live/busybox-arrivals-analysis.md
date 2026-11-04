@@ -5,9 +5,9 @@ other source modules;72 canonical BusyBox members/1,012 (+2).** The new bindings
 are `get_next_ino` (fs:5→6) and `has_pid_permissions` (fs/proc:1→2). All279
 preceding RT manifest rows and artifact triples remain exact. Scheduler count
 stays237; no newer ready scheduler handoff was available at selection.
-[Functions and cost columns](busybox-arrivals-data/functions.csv),
-[modules](busybox-arrivals-data/modules.csv), [retained residents](busybox-arrivals-data/retained-residents.csv),
-[intake](busybox-arrivals-data/ready-intake.csv).
+[Functions and cost columns](../../archive/experiments/rt-live/busybox-arrivals-data/functions.csv),
+[modules](../../archive/experiments/rt-live/busybox-arrivals-data/modules.csv), [retained residents](../../archive/experiments/rt-live/busybox-arrivals-data/retained-residents.csv),
+[intake](../../archive/experiments/rt-live/busybox-arrivals-data/ready-intake.csv).
 
 WK's committed [latest completed BusyBox scope](../../archive/history/wk-runs/wk-busybox-open-scope-20261016T113039Z-result/analysis.md)
 reports eleven new own-body admissions. Two names already reside in RT. Prepare
@@ -19,8 +19,8 @@ accept both newly verified candidates without waiting for another function,
 a scheduler module or the pending WK image rerun. Own-body admission is not
 reused as a full replacement-context verdict. The40 imported SCH providers
 remain compiled-only, not additional verified entries.
-[All nine candidates](busybox-arrivals-data/candidates.csv),
-[host stops/owners](busybox-arrivals-data/host-refusals.csv).
+[All nine candidates](../../archive/experiments/rt-live/busybox-arrivals-data/candidates.csv),
+[host stops/owners](../../archive/experiments/rt-live/busybox-arrivals-data/host-refusals.csv).
 
 Raw:`results/rt-busybox-arrivals-20261016-01/`. Three fresh four-vCPU/2GB KVM
 boots run original native Linux separately, normal switching, and forced
@@ -30,14 +30,14 @@ reach281 active together and restore281 through two journals. Two other offered
 names fail loading; cold-link/controller errors0. All279 duplicate resident
 observations preserve the prior bindings. **All4,484 entry-byte checks match**
 selected direct targets, invalid/stale preparation preservation and native
-restoration. [Arms](busybox-arrivals-data/arms.csv),
-[switch points](busybox-arrivals-data/progress.csv), [journals](busybox-arrivals-data/journals.csv),
-[entry checks](busybox-arrivals-data/entry-byte-parts.csv).
+restoration. [Arms](../../archive/experiments/rt-live/busybox-arrivals-data/arms.csv),
+[switch points](../../archive/experiments/rt-live/busybox-arrivals-data/progress.csv), [journals](../../archive/experiments/rt-live/busybox-arrivals-data/journals.csv),
+[entry checks](../../archive/experiments/rt-live/busybox-arrivals-data/entry-byte-parts.csv).
 
 Native completes two BusyBox blocks; normal38 including two after the281-entry
 publication; forced39 plus25 partial tail bytes. Every complete output body
 equals separate native Linux; the partial tail gets no credit.
-[Workload](busybox-arrivals-data/workload.csv). These are installed bindings and
+[Workload](../../archive/experiments/rt-live/busybox-arrivals-data/workload.csv). These are installed bindings and
 canonical path membership, not observed function hits or individual return/state
 equivalence. Per-function hits/differentials/current median/tail costs remain
 unmeasured. Timing samples0; no new timing study or whole-image batch runs.
@@ -48,7 +48,7 @@ equal physical register counts do not discharge that check (U/V). `set_task_cpu`
 cannot rebase source storage type5003 onto this retained image (U/V). `__mmdrop`
 retains two executable undefined/poison controls and a missing compiled
 mm_free_global_asid provider (U/P/SC). None is emitted or assigned runtime credit.
-[Host stops](busybox-arrivals-data/host-refusals.csv); exact source/IR/audit/native
+[Host stops](../../archive/experiments/rt-live/busybox-arrivals-data/host-refusals.csv); exact source/IR/audit/native
 ABI/closure-selection receipts remain in raw prepare/ and inputs.zip.
 
 Two emitted candidates reject before instruction analysis in the non-sleepable
@@ -59,8 +59,8 @@ copies reject in both compiled arms, with0 processed instructions and the
 unchanged1,000,000 limit. This is two logical failed candidates per arm, not
 four successful or partially admitted replacements. Their native versions stay.
 P owns existing instruction/context registration; this step builds no new
-KOperation and substitutes no new native body. [Load refusals](busybox-arrivals-data/load-refusals.csv),
-[actual BTF names](busybox-arrivals-data/instruction-refusal-names.csv).
+KOperation and substitutes no new native body. [Load refusals](../../archive/experiments/rt-live/busybox-arrivals-data/load-refusals.csv),
+[actual BTF names](../../archive/experiments/rt-live/busybox-arrivals-data/instruction-refusal-names.csv).
 Raw kvm/{compiled,failure}/*-first.verifier.gz and *-second.verifier.gz retain
 these actual failures, distinct from the five earlier host stops.
 
@@ -77,9 +77,9 @@ source's per-CPU preemption updates and conditional atomic counter operation;
 these are source behavior, not framework-added counters. Read guards and these
 body/code-generation differences remain. No instruction-removal, few-nanosecond
 or speedup claim follows from activation. Static caller relations are not
-observed stacks. [Body extents](busybox-arrivals-data/code-counts.csv),
-[each instruction](busybox-arrivals-data/instruction-attribution.csv),
-[transfers](busybox-arrivals-data/calls.csv), [callers](busybox-arrivals-data/native-callers.csv).
+observed stacks. [Body extents](../../archive/experiments/rt-live/busybox-arrivals-data/code-counts.csv),
+[each instruction](../../archive/experiments/rt-live/busybox-arrivals-data/instruction-attribution.csv),
+[transfers](../../archive/experiments/rt-live/busybox-arrivals-data/calls.csv), [callers](../../archive/experiments/rt-live/busybox-arrivals-data/native-callers.csv).
 The binding itself is the existing5-byte native-entry JMP, resolved once; the
 framework adds no per-call manager/program-run wrapper, lock, atomic, lookup,
 ticket, counter or version check. Existing immutable compiled internal calls
@@ -90,7 +90,7 @@ kernel-src source-root component. This removed a real kernel/ path segment and
 left other labels absolute. Correct labels from the exact retained DIFile
 filenames and existing module-prefix groups before any guest. No source IR,
 object, field table or entry address changes; initial labels and the corrected
-manifest remain in raw and inputs.zip. [Diagnostic](busybox-arrivals-data/setup-diagnostics.csv).
+manifest remain in raw and inputs.zip. [Diagnostic](../../archive/experiments/rt-live/busybox-arrivals-data/setup-diagnostics.csv).
 
 The actual execution image remains
 `results/rt-rebind-20261016-01/execution-image/`: frozen Linux7.1.8 build6 native
@@ -126,7 +126,7 @@ build roots remain.
 After feature `c35d435fc` and extracts were pushed, removed finished
 busybox-arrivals scratch:2,214 files/461,706,450 logical bytes, plus cited prior
 admitted279 positive verifier/transport bulk:1,124 files/7,732,449 logical bytes.
-The [summary](busybox-arrivals-data/retirement.csv) totals3,338 files/469,438,899
+The [summary](../../archive/experiments/rt-live/busybox-arrivals-data/retirement.csv) totals3,338 files/469,438,899
 logical bytes. The complete per-file inventory was durable before deletion.
 All281 stable artifact triples, promoted tools, actual image, exact source/tools/
 producer/failed-object archive and full current KVM evidence remain. The fresh
@@ -137,7 +137,7 @@ roots remain; no execution, count or cost result changes.
 After the successor [cold-entry check](period-arrival-analysis.md) and extracts
 were pushed as `f30d3c45c`, removed this run's superseded positive verifier/
 transport bulk:1,128 files/7,770,178 logical bytes. Complete pre-deletion inventory
-and [extract](period-arrival-data/retirement.csv) are retained with the successor.
+and [extract](../../archive/experiments/rt-live/period-arrival-data/retirement.csv) are retained with the successor.
 All nine candidate-specific acceptance/refusal logs, canonical artifacts,
 source/producer/tools archive, workload/entry journals and selected code remain.
 No result changes.

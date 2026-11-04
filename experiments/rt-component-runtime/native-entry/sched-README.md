@@ -9,8 +9,8 @@ Separate native/compiled four-vCPU KVM guests match256 exec results,256 file
 cases,256 directory/symlink cases and eight BusyBox outputs. Eight held exec
 calls span publication, eight partial updates reverse, and five final
 registration inverses complete. All68 checks pass; a fresh preceding exec
-regression passes61. [Analysis](sched-analysis.md), [checks](sched-data/checks.csv),
-[post-removal counts](sched-data/final-counts.csv), [timings](sched-data/timings.csv).
+regression passes61. [Analysis](sched-analysis.md), [checks](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/checks.csv),
+[post-removal counts](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/final-counts.csv), [timings](../../../archive/experiments/rt-component-runtime/native-entry/sched-data/timings.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-sched \

@@ -82,7 +82,7 @@ guard or changing the population count. Native and verified KVM runs then
 passed, including empty populations and a failed reverse conversion in the
 last nested array element. This is callback evidence, not a Linux whole-image
 gain or a performance claim. Raw: `results/v-l5-nested/{guest,guest02}/`;
-[lane CSV](../../experiments/v-linking/l5/results.csv),
+[lane CSV](../experiments/v-linking/l5/results.csv),
 [builder](../../runtime/link/component_version.py).
 
 ## Options and trade-offs

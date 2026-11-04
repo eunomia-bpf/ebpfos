@@ -4,7 +4,7 @@ Linux static-call trampolines are small assembly stubs whose targets change at r
 
 ## What happened
 
-The [October 20 SHA component binding differential](../../experiments/rt-component-runtime/sha-init/bound-analysis.md)
+The [October 20 SHA component binding differential](../experiments/rt-component-runtime/sha-init/bound-analysis.md)
 finds a caller assumption surviving a successful BPF-to-BPF replacement.
 Both implementations verify and attach, but LLVM has propagated the initial
 body's constant result across a noinline call. All128 replacement requests
@@ -183,4 +183,4 @@ The [28-binding scheduler check/CSVs](../../experiments/sc-static-calls/SCHEDULE
 The [complete scheduler state-field check/CSVs](../../experiments/sc-static-calls/SCHEDULER-STATIC-STATES-20261016.md) removes56 remaining generated code addresses from28 publication records. Initial/selected states need typed references just like entries/candidate arrays; actual source keys and runtime users keep their stored-address obligations. Convert states after trampoline replacement so chained bindings retain their binding identity. Keep an opaque literal's exact source value in metadata and its publication refused; typed NULL carries the binding prototype. LLVM canonicalizes the opaque all-zero descriptor to ConstantAggregateZero, so readers use aggregate elements. Six state controls,12 publication-state checks,32 unchanged function bodies and unchanged30 live-initializer call records support the rule. Raw `results/sc-binding-states-20261016/`; no KVM/admission claim.
 
 
-The [October18 bulk native prototype check/CSVs](../../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) finds three non-NULL keys whose initial target is generic __static_call_return0:its long(void) does not describe DECLARE_STATIC_CALL’s interface. Stop ELF-only selection before KVM;require retained source trampoline/initializer ABI agreement as well as the live ELF key,target and complete original BTF witness. All374 trampolines yield138 additions,222 existing and14 refusals,including11 NULL initializers. This preserves native mutability and supplies no closed callback-data,lifetime or synchronization proof.31 controls include a generic RET0 mismatch.
+The [October18 bulk native prototype check/CSVs](../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) finds three non-NULL keys whose initial target is generic __static_call_return0:its long(void) does not describe DECLARE_STATIC_CALL’s interface. Stop ELF-only selection before KVM;require retained source trampoline/initializer ABI agreement as well as the live ELF key,target and complete original BTF witness. All374 trampolines yield138 additions,222 existing and14 refusals,including11 NULL initializers. This preserves native mutability and supplies no closed callback-data,lifetime or synchronization proof.31 controls include a generic RET0 mismatch.

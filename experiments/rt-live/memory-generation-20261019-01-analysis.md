@@ -15,9 +15,9 @@ checks. The observed compiled guest records **297 workload entries**, including
 after producer retirement**. The workload root receives the fresh accepted
 view through the existing capability channel and executes one mmap and one
 munmap against the same writable inode. Worker and CLI versions stay unchanged.
-[Summary](memory-generation-20261019-01-data/summary.csv),
-[actual calls](memory-generation-20261019-01-data/observed/entry-attribution.csv),
-[post-retirement counts](memory-generation-20261019-01-data/post-retirement-calls.csv).
+[Summary](../../archive/experiments/rt-live/memory-generation-20261019-01-data/summary.csv),
+[actual calls](../../archive/experiments/rt-live/memory-generation-20261019-01-data/observed/entry-attribution.csv),
+[post-retirement counts](../../archive/experiments/rt-live/memory-generation-20261019-01-data/post-retirement-calls.csv).
 
 **Two existing exports; new linked names0.** The frozen committed source
 snapshot6458ea716 has3,695 linked names; this step does not change that union.
@@ -26,8 +26,8 @@ mmap policy price is not a measurement of these lifecycle operations. Full
 PoCs5/6 remain unaccepted: the lower VM writer, bootstrap journal and SQLite
 shared-write undo remain native. These are still original/eager population
 policies, not independently compiled mutable VM algorithms.
-[Headline](memory-generation-20261019-01-data/headline.csv),
-[compatibility bounds](memory-generation-20261019-01-data/compatibility.csv).
+[Headline](../../archive/experiments/rt-live/memory-generation-20261019-01-data/headline.csv),
+[compatibility bounds](../../archive/experiments/rt-live/memory-generation-20261019-01-data/compatibility.csv).
 
 The raw root is `results/rt-memory-generation-20261019-01/`. All six KVM boots
 are retained: two initial diagnostic boots and four accepted boots. The only
@@ -52,7 +52,7 @@ candidates6/7, and restore4/5. A real write-only restoration transport returns
 EPERM and leaves the trial uncertain; commit returns EOWNERDEAD without dropping
 history. Ordinary recovery first restores the pre-attempt selection; the next
 rollback restores the accepted4/5 binding. The existing pending-state reader
-checks those distinct operations. [Commit receipts](memory-generation-20261019-01-data/commits.csv).
+checks those distinct operations. [Commit receipts](../../archive/experiments/rt-live/memory-generation-20261019-01-data/commits.csv).
 
 `retire` accepts the same function-to-resident-handle map used by linking.
 Without that map it retains the previous all-generations behavior. Exact maps
@@ -62,8 +62,8 @@ broadening the request. A mixed request for obsolete handle0 and active handle5
 refuses atomically. Active and history-pinned candidates remain protected, and
 the all-generations request still refuses while4/5 are selected. Every root's
 resident/lookup snapshot is identical across the refusal sequence. Stale handles
-cannot be relinked. [All refusals](memory-generation-20261019-01-data/refusals.csv),
-[retirement receipts](memory-generation-20261019-01-data/retired.csv).
+cannot be relinked. [All refusals](../../archive/experiments/rt-live/memory-generation-20261019-01-data/refusals.csv),
+[retirement receipts](../../archive/experiments/rt-live/memory-generation-20261019-01-data/retired.csv).
 
 Six obsolete producer handles0/1,2/3,6/7 retire while4/5 stay selected. The four
 worker-held roots remain findable. In the probe-free guest, unused6/7 already
@@ -74,7 +74,7 @@ selected. The bounded cold read takes five polls without probes and four with
 probes. Later unlink creates a rollback reference to4/5, so their retirement
 still refuses until explicit commit releases that history. Final retirement
 leaves all eight IDs absent in each final compiled guest.
-[Complete lifetime table](memory-generation-20261019-01-data/lifetimes.csv).
+[Complete lifetime table](../../archive/experiments/rt-live/memory-generation-20261019-01-data/lifetimes.csv).
 Program-ID exhaustion observes reference release, not physical JIT-page freeing.
 
 ## Shared state and remaining scope
@@ -85,7 +85,7 @@ reserved-byte lock while the other is observed in its retry sleep. That lock
 and wait persist across controller acceptance/retirement and the root's fresh
 view handoff. The root maps/unmaps the inode before closing its owner. This is
 cooperative cold selection, not remote retargeting of either child.
-[Root barrier](memory-generation-20261019-01-data/barriers.csv).
+[Root barrier](../../archive/experiments/rt-live/memory-generation-20261019-01-data/barriers.csv).
 
 Each guest commits9 transactions, aborts8 and kills one spilled writer. The
 survivor recovers the actual hot journal and checks restored payload/counters.
@@ -97,8 +97,8 @@ retain explicit bounded obligations in the compatibility table. Native VM/file
 locks and SQL transaction undo are not promoted to compiled implementation or
 generic shared-object rollback credit. Arbitrary kernel-stack quiescence,
 layout migration and queued compiled callbacks remain open.
-[Checks](memory-generation-20261019-01-data/checks.csv),
-[resource inverses](memory-generation-20261019-01-data/observed/inverse.csv).
+[Checks](../../archive/experiments/rt-live/memory-generation-20261019-01-data/checks.csv),
+[resource inverses](../../archive/experiments/rt-live/memory-generation-20261019-01-data/observed/inverse.csv).
 
 ## Inputs, diagnostics and reproduction
 
@@ -110,7 +110,7 @@ control-plane code starts from committed6458ea716 with this step's explicit
 owned overlays; raw source snapshots, binaries, commands, actual program and
 input hashes are retained. Candidates are the previously compiled source graphs,
 loaded and checked again on the current image before publication. Trial-only
-version4 has no workload execution credit. [Inputs](memory-generation-20261019-01-data/inputs.csv).
+version4 has no workload execution credit. [Inputs](../../archive/experiments/rt-live/memory-generation-20261019-01-data/inputs.csv).
 
 The first application was accidentally linked dynamically without staging
 libelf/libzstd. Native exits127; the compiled launcher finishes, but no paired
@@ -120,14 +120,14 @@ Both initial and fixed binaries and commands remain. Final guests use fixed
 static application inputs with recorded hashes. A reader setup first referenced
 an already-retired expanded headline file; it was repaired using the actual
 committed source-pin ledger, with no new guest calls.
-[All boots](memory-generation-20261019-01-data/boots.csv).
+[All boots](../../archive/experiments/rt-live/memory-generation-20261019-01-data/boots.csv).
 
 **85 host controls pass and one historical-manager control skips**,86 total.
 These cover accepted-generation rollback, exact-handle retirement, preserving
 active bindings, forbidden uncertain/global commit, malformed handle receipts,
 resident selection, recovery, resource inverses, workload ownership and ordinary
 cooperative handoff regressions. Host tests are separate from KVM evidence.
-[Controls](memory-generation-20261019-01-data/host-controls.csv).
+[Controls](../../archive/experiments/rt-live/memory-generation-20261019-01-data/host-controls.csv).
 
 ```sh
 python3 experiments/rt-live/sqlite-named/mutable_plan.py \
@@ -138,7 +138,7 @@ python3 experiments/rt-live/sqlite-named/mutable_plan.py \
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH --out RUN --guest-jobs 2
 python3 experiments/rt-live/memory-generation/analyze.py \
   --raw results/rt-memory-generation-20261019-01 \
-  --out experiments/rt-live/memory-generation-20261019-01-data
+  --out archive/experiments/rt-live/memory-generation-20261019-01-data
 ```
 
 For the separate observed pair replace `--no-observer` with
@@ -152,11 +152,11 @@ archives remain. Two RT roots remain, each below3GB. The largest inactive RT
 output archive, prior unused-entry outputs.zip (2,598,454
 bytes), was also retired after25 core CSVs reproduced exactly. Its analysis,
 extract and inputs.zip remain;complete old output replay is no longer available.
-[Retirement](memory-generation-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/memory-generation-20261019-01-data/retirement.csv).
 
 On subsequent source-header repair `1f111e42f`, this run's pushed
 outputs.zip (2,929,649 bytes), the largest inactive RT
 output archive, was retired after 41 core CSVs reproduced byte-for-byte. The
 analysis,extract and inputs.zip remain; earlier full-output replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](memory-writer-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-writer-20261019-01-data/retirement.csv).

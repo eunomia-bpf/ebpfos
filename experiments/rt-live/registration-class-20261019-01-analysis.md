@@ -13,7 +13,7 @@ native_save_fl,flags0. Four callers reference it;three first stop at its
 registration. All prior declarations/contracts remain,with exactlyone parsed
 addition. Missing checked declarations forfour other providers remain refused;
 cr4_update_irqsoff stays an internal component-body obligation.
-[Catalog](registration-class-20261019-01-data/catalog-comparison.csv).
+[Catalog](../../archive/experiments/rt-live/registration-class-20261019-01-data/catalog-comparison.csv).
 
 The first isolated build incorrectly resolves the kernel Git revision through
 the SDK;this host setup failure isretained andthe private framework link is
@@ -25,7 +25,7 @@ preserving annotation string literals. Bare native definitions keep their
 spelling,andall parsed contract values areunchanged. The original failed
 output remains;the fixed shared command resumes the successful native objects
 andproduces a fresh72-declaration image. No body/prototype/flag isinvented.
-[All attempts](registration-class-20261019-01-data/image-attempts.csv).
+[All attempts](../../archive/experiments/rt-live/registration-class-20261019-01-data/image-attempts.csv).
 
 The old71-image KVM pair validates the newordinary process-ABI workload.
 Two processes shareCPU1 while BusyBox runs andthe common service switches.
@@ -42,8 +42,8 @@ thepositive control. The shared two-guest4GiB KVM run settles2→0→2→0,with1
 matching entry-byte checks,4 decoded destinations,0 controller errors and6
 native-equal BusyBox windows. The old-image pair settles1→0→1→0 with5 checks
 andsix equalwindows. Both workloads drain successfully.
-[Source comparison](registration-class-20261019-01-data/source-comparison.csv),
-[Current journal](registration-class-20261019-01-data/live/readback.csv).
+[Source comparison](../../archive/experiments/rt-live/registration-class-20261019-01-data/source-comparison.csv),
+[Current journal](../../archive/experiments/rt-live/registration-class-20261019-01-data/live/readback.csv).
 
 **Linked union3,550→3,551 (+1),witnessed260 unchanged.** Both linked bodies
 have0 observed calls;individual differential andper-call cost remain unmeasured.
@@ -52,17 +52,17 @@ body now stops atcr4_update_irqsoff. Its successful state/fault checks establish
 traffic andnative behavior,not execution ofthat unreplaced body. All15 remaining
 refusals persist:9 missing imports,2 call permissions,3 entry sites,1 sleepable
 program context. Native prototypes,field authority andcontext checks are kept.
-[Every outcome](registration-class-20261019-01-data/outcomes.csv),
-[Per-function cost status](registration-class-20261019-01-data/live/functions.csv),
-[Process checks](registration-class-20261019-01-data/process-state-checks.csv).
+[Every outcome](../../archive/experiments/rt-live/registration-class-20261019-01-data/outcomes.csv),
+[Per-function cost status](../../archive/experiments/rt-live/registration-class-20261019-01-data/live/functions.csv),
+[Process checks](../../archive/experiments/rt-live/registration-class-20261019-01-data/process-state-checks.csv).
 
 The source+KVM interval is98.905seconds,
 36.4 newlinks/hour excluding image construction.
 The image attempts andguest-only rate remain separate;this isnot sustained
 throughput orper-call timing. 23 host controls pass,including actual C macro
 compilation ofquoted names/flags/contracts andretained refusal cases.
-[Intervals](registration-class-20261019-01-data/intervals.csv),
-[Controls](registration-class-20261019-01-data/controls.csv).
+[Intervals](../../archive/experiments/rt-live/registration-class-20261019-01-data/intervals.csv),
+[Controls](../../archive/experiments/rt-live/registration-class-20261019-01-data/controls.csv).
 
 The existing C++ compiled-import checker already joins disable_TSC tothe
 independently verified cr4_update_irqsoff inahost-only diagnostic. The next

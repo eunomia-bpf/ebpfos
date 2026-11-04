@@ -19,7 +19,7 @@ No compiler, verifier, kernel, registration or KOperation rule changes.
 
 Both `kernfs_active` and `calc_wheel_index` admit in WK's completed
 `20261014T163005Z` open-boundary measurement; their exact rows are in
-[wk-candidates.csv](prepare-data/wk-candidates.csv). They are small originals on
+[wk-candidates.csv](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/wk-candidates.csv). They are small originals on
 BusyBox paths. The first tests active-state acquisition at kernfs operations;
 the second places timer expirations and returns a bucket expiration through
 its caller's output pointer. The timer can be exercised without network or
@@ -64,7 +64,7 @@ The load and release routines retain checked local array cursors across helper
 calls. Earlier versions reloaded externally stored counts after load or close,
 losing the verifier's bound. They were rejected at 992 and 1041, processing 3,609
 and 3,869 instructions. The final manager admits at 4,848 with the unchanged
-1,000,000 limit. [Verifier extracts](prepare-data/failure-verifier.csv) retain
+1,000,000 limit. [Verifier extracts](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/failure-verifier.csv) retain
 both failures and the final results; no verifier analysis is changed.
 
 Writable maps retain independent ownership. Duplicating an already loaded
@@ -77,7 +77,7 @@ establish retirement. The final retry prepares another fresh object without
 waiting for an assumed reclamation delay. BTF, maps and buffers stay owned by
 object preparation and are closed there after the program journal is empty.
 
-The final [history](prepare-data/preparation.csv), with the primary eight-entry
+The final [history](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/preparation.csv), with the primary eight-entry
 component already published at epoch one, is:
 
 | Operation | Result and owned state |
@@ -101,7 +101,7 @@ physical reclamation.
 `results/rt-candidate-cleanup-20261014-06/` is the final run. The two existing
 components retain their original eleven entries and two compiled versions,
 one object per component/version. The primary source module and all four field
-authority tables remain [byte-identical](prepare-data/source-regression.csv).
+authority tables remain [byte-identical](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/source-regression.csv).
 The filesystem module additionally contains the diagnostic timer body; its
 old whole-module identity is therefore not claimed. Member calls remain BPF
 subprogram calls; ordinary source calls read no new preparation journal.
@@ -125,8 +125,8 @@ times are not expected to be identical. The native boot records 32 actual
 BusyBox timer input/index/output tuples. Both compiled timer versions replay
 all 32 through a known writable syscall packet and match all 64. Those packets
 admit at 117 processed instructions; they do not repair or admit the actual
-replacement entry. [Terminal cases](prepare-data/terminal-cases.csv),
-[recorded inputs](prepare-data/wheel-samples.csv), [replay](prepare-data/wheel-replay.csv).
+replacement entry. [Terminal cases](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/terminal-cases.csv),
+[recorded inputs](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/wheel-samples.csv), [replay](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/wheel-replay.csv).
 
 The 161 current checks comprise 102 primary checks, including all reached
 verifier limits and the expected ownership/pointer refusals, plus 59 component,
@@ -138,8 +138,8 @@ and 130 rseq checks are re-extracted separately; they are not fresh executions.
 
 ## Timing, failures and scope
 
-[Preparation and filesystem timings](prepare-data/timings.csv) and
-[primary timings](prepare-data/primary-timings.csv):
+[Preparation and filesystem timings](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/timings.csv) and
+[primary timings](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/primary-timings.csv):
 
 | Operation | Median | Samples |
 | --- | ---: | ---: |
@@ -158,7 +158,7 @@ are 1.398/1.627 ms. These measurements do not isolate switching overhead or prov
 zero overhead. Real program IDs, BTF targets, lengths and JIT lengths remain
 in the program tables. No verifier budget is raised.
 
-All nine raw roots are retained in [runs.csv](prepare-data/runs.csv):
+All nine raw roots are retained in [runs.csv](../../../archive/experiments/rt-component-runtime/native-entry/prepare-data/runs.csv):
 
 - `results/rt-busybox-kernfs-20261014-01/`: host source-preparation refusal; no guest.
 - `results/rt-busybox-wheel-20261014-01/`: native completes; actual timer entry refuses in compiled KVM.

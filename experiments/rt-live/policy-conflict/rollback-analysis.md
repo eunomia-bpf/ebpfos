@@ -9,7 +9,7 @@ probe-free graph-lifetime checks and528 planned lookup requests. All80 common
 native observations match both compiled guests. This adds local recovery to the
 [accepted usefulness case](analysis.md),with zero new linked function names.
 [Owner API](../task_view_trial.h), [controller](rollback.cpp),
-[summary](rollback-data/summary.csv), [checks](rollback-data/checks.csv).
+[summary](../../../archive/experiments/rt-live/policy-conflict/rollback-data/summary.csv), [checks](../../../archive/experiments/rt-live/policy-conflict/rollback-data/checks.csv).
 
 The calling task initializes the owner under native selection. Choosing a view
 privately duplicates its incoming descriptor;the source cannot become valid
@@ -42,9 +42,9 @@ verifier or simulated selection is used. The write-only-map manager loads under
 the existing verifier with map flag16. The initial protocol's successful boots
 are diagnostic only;they did not cover lost replies and retain their exact
 older source/binary separately.
-[Control observations](rollback-data/checks.csv),
-[actual manager loads](rollback-data/write-only-manager.csv),
-[replay archives](rollback-data/archives.csv).
+[Control observations](../../../archive/experiments/rt-live/policy-conflict/rollback-data/checks.csv),
+[actual manager loads](../../../archive/experiments/rt-live/policy-conflict/rollback-data/write-only-manager.csv),
+[replay archives](../../../archive/experiments/rt-live/policy-conflict/rollback-data/archives.csv).
 
 The second real failure occurs during rollback:a separately loaded manager's
 private request map is frozen. Its update refuses EPERM before dispatch. The
@@ -71,8 +71,8 @@ selection/rollback actions. The lookup and scan processes have distinct process
 groups and remain pinned to guest CPUs2 and1. This is observed interval overlap
 and progress at native control boundaries,not proof that arbitrary suspended
 compiled kernel stacks can switch.
-[Phase receipts](rollback-data/phases.csv), [peer jobs](rollback-data/peer-jobs.csv),
-[overlap](rollback-data/switch-overlap.csv), [groups](rollback-data/groups.csv).
+[Phase receipts](../../../archive/experiments/rt-live/policy-conflict/rollback-data/phases.csv), [peer jobs](../../../archive/experiments/rt-live/policy-conflict/rollback-data/peer-jobs.csv),
+[overlap](../../../archive/experiments/rt-live/policy-conflict/rollback-data/switch-overlap.csv), [groups](../../../archive/experiments/rt-live/policy-conflict/rollback-data/groups.csv).
 
 The traced guest observes128 planned lookup mmap calls through the expected
 compiled root,zero through the other root,and zero compiled calls in native
@@ -80,7 +80,7 @@ phases. Two additional eager calls prove the lost-reply cases. The peer makes
 45 eager calls and zero old-root calls,matching its45 request records. Thus175
 actual compiled entry calls are observed;native-mode request counts are not
 promoted to compiled execution. Tracing is excluded from the lease-only guest.
-[Routing](rollback-data/routing.csv), [lost-reply counters](rollback-data/checks.csv).
+[Routing](../../../archive/experiments/rt-live/policy-conflict/rollback-data/routing.csv), [lost-reply counters](../../../archive/experiments/rt-live/policy-conflict/rollback-data/checks.csv).
 
 Both clients retain a SQLite connection and a real file-mapping alias across
 all phases. Exact query values,shared inode/read-only mode,header bytes and
@@ -98,8 +98,8 @@ while the eager peer keeps scanning. After the subject exits,the eager graph
 still belongs to the peer;after peer shutdown it retires too. All four loaded
 root instances across the two final compiled guests retire. A failed lookup
 other than ENOENT is not counted as retirement.
-[Lease observations](rollback-data/leases.csv), [final retirement](rollback-data/released.csv),
-[real root admissions](rollback-data/admissions.csv).
+[Lease observations](../../../archive/experiments/rt-live/policy-conflict/rollback-data/leases.csv), [final retirement](../../../archive/experiments/rt-live/policy-conflict/rollback-data/released.csv),
+[real root admissions](../../../archive/experiments/rt-live/policy-conflict/rollback-data/admissions.csv).
 
 ## Obligations and measurement limits
 
@@ -123,8 +123,8 @@ only its ordinary userspace map-access flag at load. Clang/LLVM18.1.3 builds
 the new native controller;C and C++ header clients pass with the recorded SDK
 includes. The first bare syntax diagnostic omitted those include paths and
 failed to locate bpf/bpf.h;the corrected recorded clients are the claimed checks.
-[Unchanged inputs](rollback-data/unchanged-inputs.csv),
-[actual images](rollback-data/images.csv), [client checks](rollback-data/client-syntax.csv).
+[Unchanged inputs](../../../archive/experiments/rt-live/policy-conflict/rollback-data/unchanged-inputs.csv),
+[actual images](../../../archive/experiments/rt-live/policy-conflict/rollback-data/images.csv), [client checks](../../../archive/experiments/rt-live/policy-conflict/rollback-data/client-syntax.csv).
 
 No kernel,verifier,JIT,budget,KOperation or compiled function change occurs.
 The existing task-table load/indirect dispatch remains;this cold helper adds no
@@ -132,7 +132,7 @@ framework instruction to ordinary calls. No new per-call cost distribution or
 application speedup is measured here. The earlier5.58%/6.35% usefulness result
 remains separately scoped. The demonstration gains a verified local trial/
 recovery protocol;linked-name gain is0. The named whole-image union readback is
-[retained with its source commit](rollback-data/linked-headline.csv),not one
+[retained with its source commit](../../../archive/experiments/rt-live/policy-conflict/rollback-data/linked-headline.csv),not one
 jointly resident set or coverage attributed to this change.
 
 Raw:results/rt-policy-rollback-20261017-01/. Primary boots are kvm/native-final,
@@ -150,6 +150,6 @@ KVM raw tree were retired:244 files,121,671,680 allocated bytes. The inventory
 was persisted before deletion and after each completed removal. No active reader
 was found. All10 retained archive/base-input/execution-image paths remain
 hash-identical,and all four retained ZIPs pass CRC readback.
-[Retirement inventory](rollback-data/retirement.csv).
+[Retirement inventory](../../../archive/experiments/rt-live/policy-conflict/rollback-data/retirement.csv).
 Expanded raw/build citations are historical;exact source,binaries and receipts
 remain in the archives. The reusable RT roots are704MiB and107MiB,below3GiB each.

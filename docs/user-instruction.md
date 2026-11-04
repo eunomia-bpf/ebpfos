@@ -442,7 +442,7 @@ Improved plan (fixed north star, no more metric changes): on one running Linux k
 > 是不是先做各种 poc, 然后在推进正式系统? 我们的 poc 做的怎样了? 能不能分析整理一下完整的记录, 包括之前做的很多的 poc? — repo 里面的内容也需要整理
 
 Coordinator plan:
-- A one-time assistant task (PR) reviews every prototype (about 717 under experiments/proto/ plus the evaluation and runtime experiments) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
+- A one-time assistant task (PR) reviews every prototype (about 717 under archive/experiments/proto/ plus the evaluation and runtime experiments) in docs/poc-review-2026-10-17.md. For each prototype it records the question, the result and the status (adopted, superseded or not adopted), groups them by theme, lists the gaps, and names the next PoCs to run before building into the formal system.
 - A second one-time task (RO) starts after PR finishes and organizes the repository: docs/repo-layout.md, archiving superseded prototypes with every reference updated, an index of prototypes, lesson consolidation, and moving bulky uncited data out of git.
 
 ---

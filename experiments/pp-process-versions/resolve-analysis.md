@@ -13,8 +13,8 @@ capabilities request policies independently. The compiled resolver initially loa
 denial and the unchanged scheduler export; each candidate load follows its
 request. Every accepted compiled request loads a fresh copy, without a private
 code cache. The native oracle composes native views, except for the deliberate
-invalid input which both verifiers refuse. [Requests](resolve-data/resolve-requests.csv),
-[programs](resolve-data/resolve-programs.csv).
+invalid input which both verifiers refuse. [Requests](../../archive/experiments/pp-process-versions/resolve-data/resolve-requests.csv),
+[programs](../../archive/experiments/pp-process-versions/resolve-data/resolve-programs.csv).
 
 | Phase, per guest | Selected versions | Committed updates | Refusals |
 |---|---|---:|---|
@@ -26,8 +26,8 @@ invalid input which both verifiers refuse. [Requests](resolve-data/resolve-reque
 Both groups rendezvous with different versions after every phase. All 32 real
 split requests,16 shared-alias and 16 private-COW checks pass, with 1,048,576
 timed calls per guest. Generation, close-on-exec flags and apply-call counts
-match each outcome. [Outcomes](resolve-data/resolve-outcomes.csv),
-[decisions](resolve-data/resolve-checks.csv).
+match each outcome. [Outcomes](../../archive/experiments/pp-process-versions/resolve-data/resolve-outcomes.csv),
+[decisions](../../archive/experiments/pp-process-versions/resolve-data/resolve-checks.csv).
 
 The deliberately invalid source is rejected with EACCES after two processed
 instructions: a scalar is used as a memory address. Both raw verifier logs
@@ -39,8 +39,8 @@ candidate graphs after replacement, and both unused callback-refused graphs
 immediately. All eight compiled policy/shared graph IDs are absent after
 workers exit. The unchanged `to_ratio` program ID stays shared throughout;
 that private export is retained rather than invoked.
-[Refusals](resolve-data/resolve-refusals.csv),
-[lifetimes](resolve-data/resolve-lifetimes.csv).
+[Refusals](../../archive/experiments/pp-process-versions/resolve-data/resolve-refusals.csv),
+[lifetimes](../../archive/experiments/pp-process-versions/resolve-data/resolve-lifetimes.csv).
 
 Pipes carry requests and offers; process descriptors copy file references
 under Linux's normal ptrace permissions. Each courier execs before dropping
@@ -48,9 +48,9 @@ credentials, discarding the privileged parent's address space, and retains
 only the view and two coordination pipes. All six couriers per guest exit
 after acknowledgement. Workers cannot copy the privileged supervisor's
 descriptors; invalid source descriptors and short pipe messages also fail
-without leaking local descriptors. [Couriers](resolve-data/resolve-couriers.csv),
-[permission/transport controls](resolve-data/resolve-protocol.csv),
-[worker identities](resolve-data/resolve-identities.csv).
+without leaking local descriptors. [Couriers](../../archive/experiments/pp-process-versions/resolve-data/resolve-couriers.csv),
+[permission/transport controls](../../archive/experiments/pp-process-versions/resolve-data/resolve-protocol.csv),
+[worker identities](../../archive/experiments/pp-process-versions/resolve-data/resolve-identities.csv).
 
 Callback-plus-loop medians span 2.178–4.053 ns/call compiled versus
 3.037–4.199 ns native. Allowance cells span 2.178–3.164 versus 3.037–3.057;
@@ -63,7 +63,7 @@ window averages on a shared host, not individual-call tails or syscall costs.
 Resolution, courier work, selection and rebinding precede the timer. The
 timed input has the same shared flag and 64 KiB address residue as the fresh
 split request; later requests use new boundaries.
-[Costs](resolve-data/resolve-costs.csv), [samples](resolve-data/resolve-samples.csv).
+[Costs](../../archive/experiments/pp-process-versions/resolve-data/resolve-costs.csv), [samples](../../archive/experiments/pp-process-versions/resolve-data/resolve-samples.csv).
 
 Successful policy graphs verify at 6/8/18 instructions, the unchanged scheduler
 graph at 14, all with two functions; the composition manager at 21/one function.
@@ -74,14 +74,14 @@ compiled BusyBox blocks match native. The 60-byte ordinary `__split_vma`
 caller prefix remains unchanged: zero additional per-call selection
 instructions. No kernel, verifier, JIT, budget, Linux recompilation or
 whole-image batch. RT's later 281-function cold-selection run is separate.
-[Shared runtime](resolve-data/shared-runtime.csv), [reuse](resolve-data/reuse.csv),
-[caller](resolve-data/call-path.csv).
+[Shared runtime](../../archive/experiments/pp-process-versions/resolve-data/shared-runtime.csv), [reuse](../../archive/experiments/pp-process-versions/resolve-data/reuse.csv),
+[caller](../../archive/experiments/pp-process-versions/resolve-data/call-path.csv).
 
 The initial native run, `results/pp-resolve-20261016-01/`, stops at socketpair:
 ENOSYS on the retained CONFIG_NET=n image, before resolver requests or worker launch. Its
 compiled arm is unexecuted. The corrected transport uses existing pidfd and
 pipe support on the same image, with no configuration change.
-[Attempts](resolve-data/attempts.csv). Both raw runs retain sources, commands,
+[Attempts](../../archive/experiments/pp-process-versions/resolve-data/attempts.csv). Both raw runs retain sources, commands,
 binaries and failures. Tools remain GCC 13.3, Clang/LLVM 18.1.3 and Linux 7.1.8 #6
 with inherited verifier limits. `resolve_report.py` reproduces 14 tables.
 
@@ -95,6 +95,6 @@ arbitrary-object rollback and recovery of a failed resolver remain open.
 After evidence commit `89c822eb8` was pushed, both owned build trees were
 removed with no live process references: 478,580,736 allocated regular-file
 bytes (456.4 MiB), counted by unique inode rather than net filesystem
-reclamation. [Build retirement](resolve-data/build-retirement.csv) records
+reclamation. [Build retirement](../../archive/experiments/pp-process-versions/resolve-data/build-retirement.csv) records
 both paths. All 14 generated tables reproduce byte-for-byte after deletion;
 raw results, borrowed inputs and foreign changes remain.

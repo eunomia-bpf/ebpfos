@@ -1,6 +1,6 @@
 # A child error must leave the source call pending
 
-The recorded next question in the [caller/callee prototype](../../../continuation-caller-callee/README.md)
+The recorded next question in the [caller/callee prototype](../../../../../archive/experiments/proto/continuation-caller-callee/README.md)
 was its unexecuted generated child-failure branch. This prototype exercises that
 branch; the earlier replacement-failure tests did not translate suspended Linux
 calls into separate compiler steps. No whole-image batch or product change.

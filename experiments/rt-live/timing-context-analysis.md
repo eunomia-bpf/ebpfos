@@ -3,7 +3,7 @@
 **Functions active together:135; compiled functions observed/timed:22/22.**
 This follows the [135-entry scheduler step](cohort-analysis.md) without changing
 its component, field authority, entry plan, controller, manager, native image,
-libbpf or workload. The [controlled inputs](timing-context-data/controlled-inputs.csv)
+libbpf or workload. The [controlled inputs](../../archive/experiments/rt-live/timing-context-data/controlled-inputs.csv)
 record the identical artifacts and changed removable observer. No new source
 admission or installation growth is claimed; no per-function setup is added.
 Raw: `results/rt-scheduler-timing-context-20261015-12/`.
@@ -25,7 +25,7 @@ still need their reported accounting; this is not a complete pairing proof.
 
 Fresh separate-native/compiled KVM pairs315/315 native lock calls and360/360
 compiled calls (244 first-copy,116 second-copy), all with zero unpaired returns
-for that function. The complete [before/after pairing table](timing-context-data/pairing.csv)
+for that function. The complete [before/after pairing table](../../archive/experiments/rt-live/timing-context-data/pairing.csv)
 retains every function and version, rather than replacing missing durations
 with zero. No source test entry is called. This repairs the observed missing
 measurement, not the source computation.
@@ -39,9 +39,9 @@ journal. Both complete copies switch, cancel, reactivate and roll back. The
 forced workload failure restores the complete set before close. Normal arms
 exit0/errors0; intentional failure exits1/errors2. No guest faults. All270
 unobserved native direct-JMP targets and270 JIT prefixes match.
-[Counts](timing-context-data/counts.csv), [binding/execution rows](timing-context-data/bindings.csv),
-[admissions](timing-context-data/admission.csv), [actual authority](timing-context-data/bound-authority.csv),
-[journal](timing-context-data/journal.csv), [entry bytes](timing-context-data/entry-code.csv).
+[Counts](../../archive/experiments/rt-live/timing-context-data/counts.csv), [binding/execution rows](../../archive/experiments/rt-live/timing-context-data/bindings.csv),
+[admissions](../../archive/experiments/rt-live/timing-context-data/admission.csv), [actual authority](../../archive/experiments/rt-live/timing-context-data/bound-authority.csv),
+[journal](../../archive/experiments/rt-live/timing-context-data/journal.csv), [entry bytes](../../archive/experiments/rt-live/timing-context-data/entry-code.csv).
 The preceding malformed-member control and checked-dispatch failure remain
 in the earlier report; they are not rerun or relabelled as new controls.
 
@@ -50,8 +50,8 @@ cycles,408/400 RR workers and459/450 scheduler interval queries. The failure
 arm completes14 blocks plus22 lines,120 workers/135 queries before group
 cancellation. Both sides execute the same helper and script, including the
 ordinary proc-stat read. Counts are asynchronous and do not prove throughput.
-[Workload checks](timing-context-data/scheduler-workload.csv),
-[block contents](timing-context-data/workloads.csv).
+[Workload checks](../../archive/experiments/rt-live/timing-context-data/scheduler-workload.csv),
+[block contents](../../archive/experiments/rt-live/timing-context-data/workloads.csv).
 
 ## Timing includes large tails and an explicit observation boundary
 
@@ -91,7 +91,7 @@ Median/p99, ns; independent copies are retained:
 | `task_tick_stop` | 660 / 720 | 495.0 / 125803 | unavailable / unavailable |
 | `vruntime_eligible` | 90.0 / 730 | 100.0 / 500 | 80 / 510 |
 
-The [per-function table](timing-context-data/per-call.csv) includes explicit
+The [per-function table](../../archive/experiments/rt-live/timing-context-data/per-call.csv) includes explicit
 missing cells for every unobserved entry. Matched medians differ by-170 to
 +845ns. For the newly measurable lock function, native is470/44,401ns,
 first copy640/197,704ns and second325/48,421ns. These include contention and
@@ -106,14 +106,14 @@ compiled spans, omitting295,985/216,748 later spans. Native has69 unpaired event
 compiled has zero and one task-switch exclusion. Neither records migration or
 entry-map insertion loss. These are bounded observation windows, not complete
 workload tails or proof of all-context execution.
-[Sampling counters](timing-context-data/sampling.csv).
+[Sampling counters](../../archive/experiments/rt-live/timing-context-data/sampling.csv).
 
 Two empty-input/no-effect hooks match in both versions: four comparisons,
 zero failed functions among those checks. **133 active functions still lack a
 function-level differential.** This observer fix adds timing coverage, not
 source state/output comparisons. The earlier136-entry workload fault remains
-separate from these limited [differentials](timing-context-data/differential.csv)
-and [captured cases](timing-context-data/differential-cases.csv).
+separate from these limited [differentials](../../archive/experiments/rt-live/timing-context-data/differential.csv)
+and [captured cases](../../archive/experiments/rt-live/timing-context-data/differential-cases.csv).
 
 All [published protocol limits](cohort-analysis.md) remain: stock text-sync
 followed by a stop-machine rendezvous, retained old graphs, binding-only
@@ -121,4 +121,4 @@ rollback and unchanged data layouts. This does not establish all-CPU stopped
 text publication, NMI atomicity, suspended-frame retirement, arbitrary-version
 migration or reversal of completed source effects.
 
-Cleanup (2026-10-15): removed both cited/pushed raw runs and 73 inactive build outputs/intermediates (3190755328 allocated bytes); retained one active RT input tree, the current object/image/SDK and the native aggregate consumed by P's image; [exact paths](timing-context-data/cleanup.csv).
+Cleanup (2026-10-15): removed both cited/pushed raw runs and 73 inactive build outputs/intermediates (3190755328 allocated bytes); retained one active RT input tree, the current object/image/SDK and the native aggregate consumed by P's image; [exact paths](../../archive/experiments/rt-live/timing-context-data/cleanup.csv).

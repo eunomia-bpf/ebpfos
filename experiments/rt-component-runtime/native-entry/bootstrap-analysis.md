@@ -4,7 +4,7 @@ Initial BusyBox group publication now uses the same compiled registration
 journal as reactivation. Real descriptor exhaustion previously left one
 published member that the group inverse could not remove. The repaired path
 reverses that prefix, retains its binding history, returns to ABSENT and
-successfully retries. All83 [checks](bootstrap-data/checks.csv) pass in separate
+successfully retries. All83 [checks](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/checks.csv) pass in separate
 native/compiled KVM runs. A fresh full filesystem lifecycle passes119 checks.
 This repairs the existing six-entry runtime; it adds no new Linux admission.
 
@@ -14,7 +14,7 @@ test temporarily sets the process's soft descriptor limit to256, fills its
 available slots, then frees exactly one. The first compiled individual bind
 returns descriptor255. The second returns actual kernel EMFILE(-24), after
 the first registration has published. `set_remove_begin` returns EBUSY(-16):
-it requires every member BOUND. The [snapshot](bootstrap-data/counterexample.csv)
+it requires every member BOUND. The [snapshot](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/counterexample.csv)
 is IDLE, applied0, one BOUND member and five EMPTY members. Initial publication
 has bypassed the cursor used by group activation/recovery.
 
@@ -37,7 +37,7 @@ layout and its eight-member capacity do not change.
 
 Final raw: `results/rt-bootstrap-ledger-20261014-02/`. Under the same shortage,
 compiled activation returns EMFILE after its first registration. Compiled
-recovery synchronously removes/closes that prefix. [Readback](bootstrap-data/bootstrap.csv)
+recovery synchronously removes/closes that prefix. [Readback](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/bootstrap.csv)
 shows ABSENT, epoch0, applied0, retained failure-24 and all six bindings EMPTY
 with zero link/program descriptors. The first binding retains epoch1. A real
 descriptor duplication succeeds once and the next returns EMFILE, confirming
@@ -57,11 +57,11 @@ results,256 file cases,256 type cases and eight32-line BusyBox outputs. Eight
 held exec switches, eight wrong-target partial-update reversals, six final
 registration inverses and21 existing refusal controls pass. Both compiled load
 calculations also match all512 recorded native scalar input/returns each.
-[Source regression](bootstrap-data/source-regression.csv) confirms source
+[Source regression](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/source-regression.csv) confirms source
 bitcode and both field tables match the preceding load-decay run03. Ordinary
 calls gain no journal lookup. Shared layouts remain unchanged.
 
-[Timings](bootstrap-data/timings.csv):
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/timings.csv):
 
 | Operation | Result |
 | --- | ---: |
@@ -83,7 +83,7 @@ three-entry filesystem lifecycle on this initial group-bind path:119 checks,
 512 file cases and24 BusyBox outputs pass. Its source and authority tables
 remain unchanged. The reactivation timing extractor now selects trials100–107
 so the newly journaled initial bind is not counted as a ninth reactivation.
-Saved130 rseq checks are additionally re-extracted, not rerun. The [run table](bootstrap-data/runs.csv)
+Saved130 rseq checks are additionally re-extracted, not rerun. The [run table](../../../archive/experiments/rt-component-runtime/native-entry/bootstrap-data/runs.csv)
 cites all three raw roots, including the pre-fix failure.
 
 The reused four-vCPU/1-GiB KVM image has source commit

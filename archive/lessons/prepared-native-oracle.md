@@ -47,7 +47,7 @@ still rejects, so its native outputs are explicitly unmatched.
 
 Check prepared retries after changing a fixture initializer and compare the pre-operation state as well as final effects. The cited mismatch was resolved by a rebuild, not by rerunning unchanged candidate compilation or discarding failing rows.
 
-The [October 20 string-helper batch](../../experiments/rt-live/string-batches-20261020/analysis.md) caught another oracle-fixture error before publication: its independent expected result used byte subtraction (−76), while original Linux `strncmp` returns −1/0/+1. Correcting that expectation gave 24,576 exact native/compiled results and the same number of observed published-entry calls. The first native failure remains in the raw output and CSV; no compiler change or sign-only output comparison was needed.
+The [October 20 string-helper batch](../experiments/rt-live/string-batches-20261020/analysis.md) caught another oracle-fixture error before publication: its independent expected result used byte subtraction (−76), while original Linux `strncmp` returns −1/0/+1. Correcting that expectation gave 24,576 exact native/compiled results and the same number of observed published-entry calls. The first native failure remains in the raw output and CSV; no compiler change or sign-only output comparison was needed.
 
 ## Related lessons
 

@@ -29,7 +29,7 @@ Inspect symbol offsets as well as map size; test one known value in each field b
 
 ## A WK fixture allocation had no BTF DATASEC, 2026-10-11
 
-The [atomic-OR prototype](../../experiments/proto/atomic-or-retry-collapse/analysis.md)
+The [atomic-OR prototype](../experiments/proto/atomic-or-retry-collapse/analysis.md)
 reencounters the distinction between the emitted allocation and assumed
 metadata. The saved WK driver emits one internal `__wk_arg_0` byte array,
 with no global debug metadata; libbpf creates its .bss map, while lookup of
@@ -45,7 +45,7 @@ the known single allocation; it does not justify guessing offsets for
 multiple independent globals or arbitrary kernel objects. Source/ELF/BTF
 layout and actual map allocation are distinct pieces of evidence. Raw
 `results/proto-atomic-or-retry-collapse-20261011/` and the adjacent
-[attempt extract](../../experiments/proto/atomic-or-retry-collapse/attempts.csv)
+[attempt extract](../experiments/proto/atomic-or-retry-collapse/attempts.csv)
 retain the initial failure and later configured-API failures separately.
 
 ## RT's separately linked component globals, 2026-10-12
@@ -61,7 +61,7 @@ regrouped or arbitrary map offset inferred from declaration order.
 
 ## Unused seek branches retained unrelated map data, 2026-10-14
 
-The [SEEK_DATA latch prototype](../../experiments/proto/archive/loops/devkmsg-latch-verified-steps/analysis.md)
+The [SEEK_DATA latch prototype](../experiments/proto/archive/loops/devkmsg-latch-verified-steps/analysis.md)
 folds a known whence=3 call site in both native and BPF, leaving the offset
 variable. In `results/proto-devkmsg-latch-20261014-02/`, all 330 native calls
 pass and the step independently verifies, but the controller cannot find its

@@ -64,7 +64,7 @@ so NULL alone is not a pending/absence/completion protocol.
 
 ## Interval-tree parent-walk phases, 2026-10-11
 
-The [native interval-tree prototype](../../experiments/proto/archive/native-abi/interval-tree-search-steps/analysis.md)
+The [native interval-tree prototype](../experiments/proto/archive/native-abi/interval-tree-search-steps/analysis.md)
 recurs on the same problem: the current node is insufficient without the
 source control position. Linux's augmented-tree macro and an independent
 linear overlap scan agree with the relocated 32-byte stepped state in all
@@ -94,7 +94,7 @@ annotation, source guard, loop cap or verifier exception.
 
 ## Nested sentinel scans need both reset boundaries, 2026-10-11
 
-The [strcspn prototype](../../experiments/proto/archive/native-abi/strcspn-nested-steps/analysis.md)
+The [strcspn prototype](../experiments/proto/archive/native-abi/strcspn-nested-steps/analysis.md)
 recurs on the same control-position problem. In two completed stock KVM
 guests, the selected real Linux function rejects as global and static with
 `infinite loop detected at insn 29`, while private map-backed steps of one,
@@ -126,7 +126,7 @@ maximum safe quantum, WK gain or new verifier exception is claimed.
 
 ## Radix lookup restarts reset output state, 2026-10-11
 
-The [radix retry prototype](../../experiments/proto/archive/native-abi/radix-retry-ranking/analysis.md)
+The [radix retry prototype](../experiments/proto/archive/native-abi/radix-retry-ranking/analysis.md)
 recurs on source control position. Native compilation of the saved Linux
 lookup IR, instrumented at its three volatile pointer-read sites, matches
 complete pointer-read arrays and final answers/output pointers against a
@@ -185,7 +185,7 @@ execution-context re-entry unproved. No BPF entry executes or WK gain is counted
 
 ## The ordinary load also writes its public cursor, 2026-10-12
 
-The [actual `xas_load` cut](../../experiments/proto/archive/loops/xas-load-verified-steps/analysis.md)
+The [actual `xas_load` cut](../experiments/proto/archive/loops/xas-load-verified-steps/analysis.md)
 inlines its real start helper and cuts the emitted ordinary descent loop.
 It has no marked-search `advance` local; its entry PHI and other live values
 remain in 192 bytes of adapter/spill storage beside the 56-byte cursor.

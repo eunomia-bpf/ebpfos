@@ -5,7 +5,7 @@ helper emitted by an older plugin loaded first. C++ inline functions may
 appear as exported weak ELF symbols; source changes in the later plugin
 therefore need not determine the executed helper.
 
-The [October 20 SHA policy evaluation/CSV](../../experiments/eval/agent-sha-cost-20261020/analysis.md) retains a test-only recurrence: a native ctypes differential test used a synthetic helper named `step`, also exported weakly by libc as `step@GLIBC_2.2.5`, and exited with SIGSEGV. Symbol interposition is the inferred cause; renaming the helper `wk_round_step` passes 132 result comparisons and selected-loop checks. The failed source/log and symbol readback remain compressed. No compiler policy, application object or KVM result changes.
+The [October 20 SHA policy evaluation/CSV](../experiments/eval/agent-sha-cost-20261020/analysis.md) retains a test-only recurrence: a native ctypes differential test used a synthetic helper named `step`, also exported weakly by libc as `step@GLIBC_2.2.5`, and exited with SIGSEGV. Symbol interposition is the inferred cause; renaming the helper `wk_round_step` passes 132 result comparisons and selected-loop checks. The failed source/log and symbol readback remain compressed. No compiler policy, application object or KVM result changes.
 
 ## What happened
 

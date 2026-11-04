@@ -31,7 +31,7 @@ def main():
    except subprocess.CalledProcessError as error:errors.append(dict(clock=clock,error=str(error)))
    child=record(out/clock/'state.json.gz');state['KVM_boots']+=child['KVM_boots'];packed(out/'state.json.gz',state)
    if not child['complete']:errors.append(dict(clock=clock,error=child.get('error','incomplete')))
-  sys.path.insert(0,str(ROOT/'experiments/rt-component-runtime'));from run_minmax import retained_work_members
+  sys.path.insert(0,str(ROOT/'archive/experiments/rt-component-runtime'));from run_minmax import retained_work_members
   names={'faultspace-control','faultspace.o','faultspace/native.o','faultspace/native-source.o'};left=retained_work_members(out/'tsc',names);right=retained_work_members(out/'hpet',names);checks=[dict(artifact=name,bytes=len(left[name]),byte_equal=left[name]==right[name])for name in sorted(names)];packed(out/'clock-input-readback.json.gz',checks)
   if not all(r['byte_equal']for r in checks):errors.append(dict(error='clock classes did not reuse exact binaries'))
   state.update(complete=not errors,errors=errors,phase='complete'if not errors else'reported actual refusal')

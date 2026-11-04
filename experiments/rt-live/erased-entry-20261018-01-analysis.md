@@ -8,8 +8,8 @@ entry checks,actual-image stock verification and the ordinary switch journal.
 The producer is WK runtime358;the complete compiler/header snapshot is7637663b8,
 LLVM18.1.3,and the separate native/replacement KVM guests boot the existing
 71-declaration image at kernel ed435a749. No kernel/verifier/budget change.
-[Input snapshot](erased-entry-20261018-01-data/refusal-snapshot.csv),
-[identities](erased-entry-20261018-01-data/identities.csv).
+[Input snapshot](../../archive/experiments/rt-live/erased-entry-20261018-01-data/refusal-snapshot.csv),
+[identities](../../archive/experiments/rt-live/erased-entry-20261018-01-data/identities.csv).
 
 Fresh source/native pointee recovery,using the existing checked generic rule,
 prepares12 entries before the host repair. Four actually link:
@@ -18,7 +18,7 @@ fail actual memory bounds,one exceeds the existing verifier work limit,and
 maximum_alignment reaches L1's cold entry_check refusal(-91). Its emitted
 argument1 adds `arg:max:65535` absent from the native declaration. Matching
 register types alone cannot justify publishing that stronger interface.
-[Every before outcome](erased-entry-20261018-01-data/before/outcomes.csv).
+[Every before outcome](../../archive/experiments/rt-live/erased-entry-20261018-01-data/before/outcomes.csv).
 
 The host entry matcher now mirrors the existing L1 argument-requirement matcher:
 additional bounds/size contracts must already hold at the native interface;
@@ -30,17 +30,17 @@ that pinned kernel header;all pass. Thirty-five existing native-pointee controls
 also pass. Paired real-object checks change only maximum_alignment's decision;
 all11 retained candidate executable sections and field-authority tables are
 byte-identical. A complete current-HEAD host build retains all11 decisions.
-[Controls](erased-entry-20261018-01-data/controls.csv),
-[entry decisions](erased-entry-20261018-01-data/entry-contract-comparison.csv),
-[object comparisons](erased-entry-20261018-01-data/real-object-comparison.csv).
+[Controls](../../archive/experiments/rt-live/erased-entry-20261018-01-data/controls.csv),
+[entry decisions](../../archive/experiments/rt-live/erased-entry-20261018-01-data/entry-contract-comparison.csv),
+[object comparisons](../../archive/experiments/rt-live/erased-entry-20261018-01-data/real-object-comparison.csv).
 
 The complete214-name replay now prepares11 and refuses203 before the guest.
 The remaining preparation classes are178 argument-zero type mismatches,16
 register-ABI lowering refusals,6 image-link failures,1 source-field failure,
 1 absent trace site and the1 added argument requirement. Pointer-contract
 mismatches remain refusals;they are not erased to obtain a count.
-[Every preparation](erased-entry-20261018-01-data/preparation.csv),
-[classes](erased-entry-20261018-01-data/preparation-classes.csv).
+[Every preparation](../../archive/experiments/rt-live/erased-entry-20261018-01-data/preparation.csv),
+[classes](../../archive/experiments/rt-live/erased-entry-20261018-01-data/preparation-classes.csv).
 
 A separate native/replacement KVM pair repeats **4→0→4→0**,with20 entry-byte
 checks and every original prefix restored. Six foreground workload windows
@@ -50,10 +50,10 @@ pass;the earlier pair passes3,234. All four linked entries have sampled calls0.
 This establishes bindings and workload stability,not witnessed execution,
 individual function equivalence,an atomic four-entry transaction or effect
 rollback. Per-call median/tail are unmeasured.
-[Bindings/readback](erased-entry-20261018-01-data/after/live/readback.csv),
-[actual CPU counters](erased-entry-20261018-01-data/after/call-counts-cpu.csv),
-[workload summary](erased-entry-20261018-01-data/background-summary.csv),
-[phase coverage](erased-entry-20261018-01-data/background-phases.csv).
+[Bindings/readback](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/live/readback.csv),
+[actual CPU counters](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/call-counts-cpu.csv),
+[workload summary](../../archive/experiments/rt-live/erased-entry-20261018-01-data/background-summary.csv),
+[phase coverage](../../archive/experiments/rt-live/erased-entry-20261018-01-data/background-phases.csv).
 
 **New own-entry links4;checked union3,536→3,540;witnessed260 unchanged.** This is
 a union of scoped bindings,not simultaneous whole-image activation. Its baseline
@@ -66,10 +66,10 @@ bounds,1 verifier limit and1 field authority. Guest staging/boot/execution/expor
 takes32.652s,or441 new bindings/hour within that bounded interval;compilation,
 preparation and differential readback are excluded,so this is not sustained
 throughput.
-[Headline](erased-entry-20261018-01-data/after/headline.csv),
-[all outcomes](erased-entry-20261018-01-data/after/outcomes.csv),
-[refusals](erased-entry-20261018-01-data/after/refusal-classes.csv),
-[throughput](erased-entry-20261018-01-data/after/throughput.csv).
+[Headline](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/headline.csv),
+[all outcomes](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/outcomes.csv),
+[refusals](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/refusal-classes.csv),
+[throughput](../../archive/experiments/rt-live/erased-entry-20261018-01-data/after/throughput.csv).
 
 Initial host build setup failed first because relative kernel headers were
 flattened,then because inherited LLVM flags disabled exceptions used by the

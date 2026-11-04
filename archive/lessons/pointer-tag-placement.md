@@ -22,7 +22,7 @@ its other failures retained in the [analysis](../../experiments/proto/archive/ru
 An initial host check assumed C++ could not emit the tag; the observed one-tag
 result disproved that assumption and prompted the four controls.
 
-The [numeric-record controls/CSV](../../experiments/p-asm-files/numeric-record-reads-20261020/analysis.md) repeat this with an RCU record field: the after-asterisk spelling emits no tag in either LLVM debug metadata or BTF, while the before-asterisk spelling retains it in both. The corrected tagged-slot regression uses the actual emitted qualifier and remains excluded from numeric reads. Source, compiler commands, IR and objects stay in `results/p-numeric-record-reads-20261020/tag-placement/`.
+The [numeric-record controls/CSV](../experiments/p-asm-files/numeric-record-reads-20261020/analysis.md) repeat this with an RCU record field: the after-asterisk spelling emits no tag in either LLVM debug metadata or BTF, while the before-asterisk spelling retains it in both. The corrected tagged-slot regression uses the actual emitted qualifier and remains excluded from numeric reads. Source, compiler commands, IR and objects stay in `results/p-numeric-record-reads-20261020/tag-placement/`.
 
 Inspect emitted BTF at a pointer interface rather than inferring it from
 spelling or warnings. This is one compiler-version/declaration control, not a

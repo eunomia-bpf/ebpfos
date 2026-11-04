@@ -72,17 +72,17 @@ policy bodies execute as verified eBPF. General direct-call routing and
 adoption in RT's full current workload remain open. No whole-image batch or
 verifier/budget change was performed.
 
-[Outcomes](split-data/split-outcomes.csv), [every update](split-data/split-updates.csv),
-[callers](split-data/split-callers.csv), [shared data](split-data/split-shared.csv),
-[callback costs](split-data/costs.csv), [prior phase outcomes](split-data/outcomes.csv),
-[lifetimes](split-data/lifetime.csv) and [RT journal](split-data/rt-integration.csv)
+[Outcomes](../../archive/experiments/pp-process-versions/split-data/split-outcomes.csv), [every update](../../archive/experiments/pp-process-versions/split-data/split-updates.csv),
+[callers](../../archive/experiments/pp-process-versions/split-data/split-callers.csv), [shared data](../../archive/experiments/pp-process-versions/split-data/split-shared.csv),
+[callback costs](../../archive/experiments/pp-process-versions/split-data/costs.csv), [prior phase outcomes](../../archive/experiments/pp-process-versions/split-data/outcomes.csv),
+[lifetimes](../../archive/experiments/pp-process-versions/split-data/lifetime.csv) and [RT journal](../../archive/experiments/pp-process-versions/split-data/rt-integration.csv)
 reproduce with `split_report.py --run results/pp-split-20261016-01 --out <directory>`.
 `concurrent_run.py --mprotect-callers` reuses the image/runtime and builds only
 the GCC 13.3 C caller worker with pthreads.
 
 After evidence commit `7470af992` reached origin/main, the owned build was
 removed with no live cwd/file/mapping references. The
-[retirement extract](split-data/build-retirement.csv) records 47,411,200
+[retirement extract](../../archive/experiments/pp-process-versions/split-data/build-retirement.csv) records 47,411,200
 allocated bytes removed. Exact compressed inputs/output and the reused
 image remain; no `.build/pp-*` tree remains. Raw retirement record:
 `results/pp-split-20261016-01/build-retirement.json.gz`.

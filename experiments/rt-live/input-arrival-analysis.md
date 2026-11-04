@@ -2,8 +2,8 @@
 
 **281 functions linked in place together:237 kernel/sched plus44
 across11 other source modules;72 canonical BusyBox members/1,012.**
-[Bindings/cost columns](input-arrival-data/functions.csv),
-[modules](input-arrival-data/modules.csv), [intake](input-arrival-data/intake.csv).
+[Bindings/cost columns](../../archive/experiments/rt-live/input-arrival-data/functions.csv),
+[modules](../../archive/experiments/rt-live/input-arrival-data/modules.csv), [intake](../../archive/experiments/rt-live/input-arrival-data/intake.csv).
 
 Select the sole newly own-admitted BusyBox function, i8042_command, from WK's
 committed [180014 comparison](../../archive/history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/analysis.md).
@@ -27,11 +27,11 @@ plan cannot supply that object-lifetime fact. U/V/P retain the persistent-object
 lifetime and lock context obligation; later native calls remain unchecked.
 U's landed native-global outlining explicitly excludes these context-acquire/
 release interfaces, so its read-lock fixture success is no repair for this
-spin-lock case. [All4 exact refusals/owners](input-arrival-data/refusals.csv).
+spin-lock case. [All4 exact refusals/owners](../../archive/experiments/rt-live/input-arrival-data/refusals.csv).
 
-[Actual first/second receipts](input-arrival-data/arrival.csv),
-[retained281](input-arrival-data/retained-residents.csv),
-[candidate](input-arrival-data/candidates.csv).
+[Actual first/second receipts](../../archive/experiments/rt-live/input-arrival-data/arrival.csv),
+[retained281](../../archive/experiments/rt-live/input-arrival-data/retained-residents.csv),
+[candidate](../../archive/experiments/rt-live/input-arrival-data/candidates.csv).
 
 Raw:`results/rt-input-arrival-20261016-01/`. Three fresh four-vCPU/2GB KVM
 boots run separate original native Linux, normal activation and injected
@@ -41,15 +41,15 @@ newly eligible function publishes at that next switch point. Both compiled
 arms bind/restore281 through1 journals apiece, with
 cold failures0, load failures1 and
 controller errors0. **All2,810 entry-byte checks match** direct targets and
-native restoration. [Arms](input-arrival-data/arms.csv),
-[journals](input-arrival-data/journals.csv),
-[entry bytes](input-arrival-data/entry-bytes.csv).
+native restoration. [Arms](../../archive/experiments/rt-live/input-arrival-data/arms.csv),
+[journals](../../archive/experiments/rt-live/input-arrival-data/journals.csv),
+[entry bytes](../../archive/experiments/rt-live/input-arrival-data/entry-bytes.csv).
 
 Native completes2 BusyBox blocks; normal
 42 including2 at281;
 forced failure38 plus179 partial
 tail bytes. All complete output bodies match native; partial tail gets no
-completed-block credit. [Workload](input-arrival-data/workload.csv).
+completed-block credit. [Workload](../../archive/experiments/rt-live/input-arrival-data/workload.csv).
 
 The failed object has no stock JIT output. Raw retains the actual emitted BPF
 and native root disassembly as diagnostics. They are not execution or a JIT
@@ -96,11 +96,11 @@ readback matches the exact retained gain row and i8042_command IR SHA256
 to that committed source table. Original metadata remains under
 source-revision-before-WK-publication.json.gz and the corrected record names
 the actual report commit. No input or guest/result changes and no extra
-execution credit. [Readback](input-arrival-data/handoff-readback.csv).
+execution credit. [Readback](../../archive/experiments/rt-live/input-arrival-data/handoff-readback.csv).
 
 After feature `5948cbc1a` and extracts were pushed, removed the finished
 input-arrival scratch:1,996 files/396,941,465 logical bytes.
 The complete per-file inventory preceded deletion. All281 canonical triples,
 actual image, promoted tools, source/negative-input archive, full current KVM and
 failed-body/native code diagnostics remain. Two RT build roots remain.
-[Retirement](input-arrival-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/input-arrival-data/retirement.csv).

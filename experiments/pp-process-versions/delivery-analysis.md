@@ -6,7 +6,7 @@ cases**, retaining **32 successful file descriptors and 32 failed-construction
 errors**. No successful object is left without a published result. The matched
 return-only controls leave 32 successful files open without a published result;
 their explicit diagnostic reap receives no API delivery credit.
-[Cases](delivery-data/cases.csv), [outcomes](delivery-data/outcomes.csv).
+[Cases](../../archive/experiments/pp-process-versions/delivery-data/cases.csv), [outcomes](../../archive/experiments/pp-process-versions/delivery-data/outcomes.csv).
 
 Four first complete KVM boots pass: return-only and delivered APIs, each with
 separate native and compiled guests. There are 128 new cases in total. Each
@@ -39,8 +39,8 @@ The native owner remains 88 bytes with the selected descriptor at offset 40.
 The separate result is eight bytes. No allocated owner or Linux kernel layout
 changes, and no migration is required for this source-compatible API addition.
 Five existing C/C++ clients compile unchanged.
-[Layout](delivery-data/owner-layout.csv),
-[client builds](delivery-data/client-compatibility.csv).
+[Layout](../../archive/experiments/pp-process-versions/delivery-data/owner-layout.csv),
+[client builds](../../archive/experiments/pp-process-versions/delivery-data/client-compatibility.csv).
 
 ## Actual cancellation and object ownership
 
@@ -71,20 +71,20 @@ its inherited duplicate, checks both methods after that handoff, then closes
 it. Shared/private mappings in these checks execute actual split/remap calls.
 The native and compiled methods match for every source argument and result;
 the compiled files carry the expected program IDs for both exports.
-[Bindings](delivery-data/objects.csv), [methods](delivery-data/methods.csv).
+[Bindings](../../archive/experiments/pp-process-versions/delivery-data/objects.csv), [methods](../../archive/experiments/pp-process-versions/delivery-data/methods.csv).
 
 Every case preserves the selected view, its descriptor flags and its final
 descriptor count. Each final guest also checks eight real pending-selector
 refusals and four NULL-delivery controls before constructor execution.
-[Controls](delivery-data/controls.csv). The previous 48 effect cases, eight
+[Controls](../../archive/experiments/pp-process-versions/delivery-data/controls.csv). The previous 48 effect cases, eight
 two-thread cancellation cases, eight selector-restore faults and eight successful
 update exec probes pass per guest. Final totals are **576 splits/544 remaps**
 per guest, including the unchanged **512/480** checks.
-[Retained regressions](delivery-data/after-regression/outcomes.csv).
+[Retained regressions](../../archive/experiments/pp-process-versions/delivery-data/after-regression/outcomes.csv).
 
 ## Compatibility obligations and limits
 
-The [explicit obligations](delivery-data/compatibility.csv) distinguish the
+The [explicit obligations](../../archive/experiments/pp-process-versions/delivery-data/compatibility.csv) distinguish the
 unchanged representation, existing owner/lock order, persistent result lifetime,
 constructor partial-failure cleanup, inherited child ownership and pending-view
 rollback. The fixture supplies surviving storage and object membership; this
@@ -98,7 +98,7 @@ Only cold construction/result publication changes. Four executable policy ELF
 sections are byte-identical before/after. Ordinary component calls gain no
 instructions, locks, atomics or lookups from this change. No new timing samples
 or isolated per-call overhead result is claimed.
-[Policy code](delivery-data/policy-code.csv).
+[Policy code](../../archive/experiments/pp-process-versions/delivery-data/policy-code.csv).
 
 ## Execution and replay
 
@@ -115,16 +115,16 @@ BusyBox bodies match their separate native controls. Existing graph IDs disappea
 after final child VMA owners release; no physical JIT-memory reclamation is
 claimed. This step adds zero source-function coverage; the separate whole-image
 headline was 2,210 at this step's start.
-[Runtime](delivery-data/after-regression/retained-regression/shared-runtime.csv),
-[image identities](delivery-data/after-regression/retained-regression/images.csv),
-[original artifacts](delivery-data/retained-artifacts.csv).
+[Runtime](../../archive/experiments/pp-process-versions/delivery-data/after-regression/retained-regression/shared-runtime.csv),
+[image identities](../../archive/experiments/pp-process-versions/delivery-data/after-regression/retained-regression/images.csv),
+[original artifacts](../../archive/experiments/pp-process-versions/delivery-data/retained-artifacts.csv).
 
 The compact archive retains exact before/after sources, actual workers,
 controllers, managers, policies, generated work-record migration, commands and
 build logs. The checked 835-member PP bundle supplies the actual execution image
 and all 816 byte-identical original object/authority/final-IR files.
-[Replay](delivery-data/archive.csv). Completed raw and rebuildable scratch retire
+[Replay](../../archive/experiments/pp-process-versions/delivery-data/archive.csv). Completed raw and rebuildable scratch retire
 only after this analysis and its small CSVs are pushed. Two reusable RT build
 roots remain below 3 GiB each.
 
-After `a8f861f32` was pushed, [retirement](delivery-data/retirement.csv) removed 8,760 completed files / 941,731,840 allocated file bytes across three owned build/raw paths. The raw directories cited above are now historical. [Compact execution receipts](delivery-data/retained-observations.csv), exact source/executable replay, the shared PP bundle and all 6,630 current whole-image artifact references remain hash-identical. [Readback](delivery-data/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT build roots remain, with the bounded arrival batch still active.
+After `a8f861f32` was pushed, [retirement](../../archive/experiments/pp-process-versions/delivery-data/retirement.csv) removed 8,760 completed files / 941,731,840 allocated file bytes across three owned build/raw paths. The raw directories cited above are now historical. [Compact execution receipts](../../archive/experiments/pp-process-versions/delivery-data/retained-observations.csv), exact source/executable replay, the shared PP bundle and all 6,630 current whole-image artifact references remain hash-identical. [Readback](../../archive/experiments/pp-process-versions/delivery-data/retirement-checks.csv). No live process referenced a removed path; no foreign path was removed. Two reusable RT build roots remain, with the bounded arrival batch still active.

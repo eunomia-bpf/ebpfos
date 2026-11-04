@@ -83,7 +83,7 @@ python3 tools/componentizer/plan/plan.py \
   --modules-order results/p-planner-20261001/build/modules.order \
   --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
   --solver results/p-planner-20261001/mincut \
-  --out experiments/p-planner \
+  --out archive/experiments/p-planner \
   --raw-out results/p-planner-20261001/plan
 ```
 

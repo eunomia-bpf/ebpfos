@@ -7,9 +7,9 @@ pass **320 cancelled recovery attempts**, preserving **160 persistent results**:
 return-only controls leave the caller's sink unchanged,as their existing API
 contract permits. All64 complete scenarios preserve the consumer's exact
 `AuvBC` history and finish with descriptor balance.
-[Attempts](recovery-delivery-data/attempts.csv),
-[cases](recovery-delivery-data/cases.csv),
-[outcomes](recovery-delivery-data/outcomes.csv).
+[Attempts](../../archive/experiments/pp-process-versions/recovery-delivery-data/attempts.csv),
+[cases](../../archive/experiments/pp-process-versions/recovery-delivery-data/cases.csv),
+[outcomes](../../archive/experiments/pp-process-versions/recovery-delivery-data/outcomes.csv).
 
 ## One completion rule through inverse and selector recovery
 
@@ -58,7 +58,7 @@ nor erases the peer's observations. All320 bytes across64 scenarios equal
 records**,aliased through duplicated real policy-file descriptors and shared
 mappings;it does not change Linux VMA/file layouts. Complete fixture membership
 and source-specific inverse callbacks remain supplied.
-[Compatibility obligations](recovery-delivery-data/compatibility.csv).
+[Compatibility obligations](../../archive/experiments/pp-process-versions/recovery-delivery-data/compatibility.csv).
 
 Existing objects execute both methods during every pending/completed state;
 fresh construction after recovery obtains the restored version. All method
@@ -66,8 +66,8 @@ results and actual program IDs match their expected generation and the separate
 native oracle. Each guest adds384 split and384 remap checks,totaling
 **992 split/960 remap checks per guest**. Callback/program graphs disappear at
 the retained final release checks;no physical code-page reclamation timing is
-inferred. [Methods](recovery-delivery-data/methods.csv),
-[objects](recovery-delivery-data/objects.csv).
+inferred. [Methods](../../archive/experiments/pp-process-versions/recovery-delivery-data/methods.csv),
+[objects](../../archive/experiments/pp-process-versions/recovery-delivery-data/objects.csv).
 
 ## Regression,code and actual execution identity
 
@@ -76,9 +76,9 @@ compile. Four BPF policy executable sections are byte-identical to the preceding
 update-delivery run;**zero new timing samples** are taken. This changes cold
 native bootstrap completion only. Ordinary methods gain no lock,lookup or
 selector instruction;total binding overhead remains unisolated here.
-[Layout](recovery-delivery-data/owner-layout.csv),
-[clients](recovery-delivery-data/client-compatibility.csv),
-[policy code](recovery-delivery-data/policy-code.csv).
+[Layout](../../archive/experiments/pp-process-versions/recovery-delivery-data/owner-layout.csv),
+[clients](../../archive/experiments/pp-process-versions/recovery-delivery-data/client-compatibility.csv),
+[policy code](../../archive/experiments/pp-process-versions/recovery-delivery-data/policy-code.csv).
 
 All preceding constructor,update-delivery,selector,effect and inverse-cancel
 cases pass again. The old effect reader's broad `factory-recovery-*` predicate
@@ -88,8 +88,8 @@ The update reader accepts a requested stage and derives its summary from the
 rows present. All37 tables from the preceding four-guest compact observations
 still reproduce byte-for-byte. Its historical subset totals remain distinct
 from this run's992/960 actual full totals.
-[Regression](recovery-delivery-data/reader-regression.csv),
-[retained cases](recovery-delivery-data/regression/outcomes.csv).
+[Regression](../../archive/experiments/pp-process-versions/recovery-delivery-data/reader-regression.csv),
+[retained cases](../../archive/experiments/pp-process-versions/recovery-delivery-data/regression/outcomes.csv).
 An early host read before compiled export finished is also retained as a
 FileNotFoundError,not a guest failure. No extra guest was run for either reader
 repair.
@@ -103,9 +103,9 @@ versions identify this scope rather than a later repository kernel gitlink.
 LLVM18.1.3 BPF,GCC13.3.0 native stimulus,existing L1 extensions,inherited
 2,048-subprogram ceiling and1,000,000 processed-instruction budget remain.
 No kernel,verifier,JIT,budget or KOperation change.
-[Runtime](recovery-delivery-data/shared-runtime.csv),
-[images](recovery-delivery-data/images.csv),
-[retained artifacts](recovery-delivery-data/retained-artifacts.csv).
+[Runtime](../../archive/experiments/pp-process-versions/recovery-delivery-data/shared-runtime.csv),
+[images](../../archive/experiments/pp-process-versions/recovery-delivery-data/images.csv),
+[retained artifacts](../../archive/experiments/pp-process-versions/recovery-delivery-data/retained-artifacts.csv).
 
 **Whole image linked in place remains2,334 together,kernel/sched268,canonical
 BusyBox144/1,012.** An independent bounded arrival cut checks14 offers:10 fresh
@@ -115,7 +115,7 @@ sites,two native result/argument contracts and one missing native entry identity
 No zero-gain whole-cohort runtime replay or whole-image compiler/admission batch
 runs. The completed offers include already-linked `set_user_nice`,but no
 admitted scheduler-policy syscall setter for the current task-entry mechanism.
-[Exact arrival rows](recovery-delivery-data/arrival-preparation.csv).
+[Exact arrival rows](../../archive/experiments/pp-process-versions/recovery-delivery-data/arrival-preparation.csv).
 
 This advances PoC5's recovery ownership. Automatic shared-state invariant
 inference,two stateful scheduler algorithms,kernel worker/IRQ propagation,
@@ -125,11 +125,11 @@ allocator/locking semantics;these results do not establish general PoC6
 compatibility.
 
 Raw:`results/rt-pp-recovery-delivery-20261017-01/checked/{native,compiled}/`.
-[Exact archives](recovery-delivery-data/archives.csv) retain actual frozen
+[Exact archives](../../archive/experiments/pp-process-versions/recovery-delivery-data/archives.csv) retain actual frozen
 sources,binaries,generated migrations,all guest observations,commands,reader
 diagnostics and arrival input/failure records. Both new ZIPs pass full CRC;
 the shared835-member PP bundle remains a replay dependency. Guest staging is
 retired after each boot;owned completed raw/build paths retire only after this
 analysis and CSVs are pushed. Two reusable RT roots remain below3GiB.
 
-After `2566bc9ac` was pushed, [retirement](recovery-delivery-data/retirement.csv) removed 4,348 completed files/434,929,664 allocated bytes across seven owned build/raw/reader/preparation paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 27 recovery and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](recovery-delivery-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.
+After `2566bc9ac` was pushed, [retirement](../../archive/experiments/pp-process-versions/recovery-delivery-data/retirement.csv) removed 4,348 completed files/434,929,664 allocated bytes across seven owned build/raw/reader/preparation paths. The inventory was persisted before deletion and each completion retained. Raw directory citations above are historical. All 7,005 canonical cohort/repair object-authority-final-IR references, both manifests, runtime quarantine, both image pairs, the shared PP input bundle and preceding PP/shared-memory archives remain hash-identical. Compact observations reproduce 27 recovery and retained regression CSVs byte-for-byte, preserving earlier subset scopes. Both exact new archives pass CRC and SHA256. [Readback](../../archive/experiments/pp-process-versions/recovery-delivery-data/retirement-checks.csv). No live reader or foreign path was removed; two reusable RT roots remain below3GiB.

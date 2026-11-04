@@ -5,14 +5,14 @@ buffers. A `__sz` parameter describes only the immediately preceding buffer;
 it does not suppress the other object requirements. Source-derived forwarding
 keeps the buffer's memory role and checks each separate object's contract at
 every caller. It grants no field-read or loaded-pointer lifetime fact.
-[Scheduler class comparison and controls](../../../experiments/u-imports/sized-object-contracts-20261017/analysis.md).
+[Scheduler class comparison and controls](../../experiments/u-imports/sized-object-contracts-20261017/analysis.md).
 A compiled storage-call forwarder may capture a positive constant native
 byte count and give its packet an exact writable span, independently of the
 object requirement. Caller checks still reject NULL, short, read-only and
 typed-object buffers; the native call checks the captured count again.
-[Mixed-call comparison and controls](../../../experiments/u-imports/mixed-storage-calls-20261017/analysis.md).
+[Mixed-call comparison and controls](../../experiments/u-imports/mixed-storage-calls-20261017/analysis.md).
 
-The [original-caller retention check/CSV](../../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
+The [original-caller retention check/CSV](../../experiments/u-imports/boundary-nullability-20261014/analysis.md)
 computes all-caller nullability before native bodies are replaced. A compiler
 fact survives subsequent extraction until late BTF emission checks each BPF
 caller; it is not an LLVM optimization promise. Exact source guards may refine
@@ -30,7 +30,7 @@ declaration while naming the same checked image function and prototype.
 Object-requirement forwarding uses the existing checked-call resolver for
 that comparison, preserving its ABI and inconsistent-record refusals. It
 adds a caller obligation and grants no loaded-pointer or field fact.
-[Two regression recoveries and controls](../../../experiments/u-imports/checked-alias-contracts-20261019/analysis.md).
+[Two regression recoveries and controls](../../experiments/u-imports/checked-alias-contracts-20261019/analysis.md).
 
 The [private construction source check/CSV](../../../experiments/u-imports/private-construction-20261013.md)
 distinguishes self-links from publication using an existing guarded source
@@ -56,14 +56,14 @@ image VAR, persistent allocation, complete layout and contract checks before
 becoming a reference to the real kernel object. No private initializer remains;
 unsupported assembly still needs its own lowering and verifier checks. This
 representation establishes no field nullability, bound, trust or lifetime.
-[Complete storage comparison](../../../experiments/u-imports/opaque-storage-20261018/analysis.md).
+[Complete storage comparison](../../experiments/u-imports/opaque-storage-20261018/analysis.md).
 
 A scalar linker alias may refer to the same complete real allocation through
 its existing BTF VAR. The compiler requires a strong zero-sized ELF alias at
 the exact base of one persistent object, matching integer width/signedness,
 alignment and const storage. It preserves the source accesses and ordinary
 write checks; it supplies no field invariant or pointer capability.
-[Alias controls and scoped results](../../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md).
+[Alias controls and scoped results](../../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md).
 
 Kernel code loads pointers from objects and writes through them. Stock
 `PTR_TO_MEM` loads return scalars; supported BTF walks retain pointee types.
@@ -91,7 +91,7 @@ and writers. Non-null requires every writer to store a verified non-null
 pointee. Initializers, partial/bulk/assembly writes and unresolved aliases must
 be included; an unverified writer makes the field nullable. A replaceable alias
 stays an unresolved writer even when its current local body is available;
-the compiler checks the binding before following it. [Alias controls](../../../experiments/u-imports/writer-aliases-20261018/analysis.md).
+the compiler checks the binding before following it. [Alias controls](../../experiments/u-imports/writer-aliases-20261018/analysis.md).
 NULL or maybe-NULL
 cannot enter a published non-null field. A nullable reload stays maybe-NULL.
 A dominating source check can discharge the NULL obligation; otherwise V's
@@ -114,7 +114,7 @@ facts. Fault-recovering memory operations retain their source failure paths.
 Fresh, exclusively owned, unpublished objects may contain NULL during
 construction; publication requires every non-null field initialized and
 modeled lifetime intact. Source nonzero/poison addresses are never pointee
-proofs. PX2's [phase control](../../../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
+proofs. PX2's [phase control](../../experiments/proto/archive/typed-memory/list-tree-writer-phases/README.md)
 observes NULL sort links/hlist terminators/tree children and poisoned deleted
 links. Stronger linked/mutation-phase facts require checked obligations, not
 blanket list annotations. Switches preserve those facts or quiesce, migrate
@@ -147,7 +147,7 @@ original gains 0, annotations added 0 / total 1. Containing WK1c60a5f0ffb5
 checks13 real units on9534c876d19e with fixed-hub delta0/0/0 and no diagnostic
 changes; zone/ring nullable rejections remain, without isolated attribution.
 
-The [memory inlining repair/CSV](../../../experiments/u-imports/memory-contract-inlining-20261017/analysis.md)
+The [memory inlining repair/CSV](../../experiments/u-imports/memory-contract-inlining-20261017/analysis.md)
 checks every explicit callee contract before exposing its body. Source NULL
 proofs can discharge non-null memory requirements; otherwise the existing
 matching-image terminal check is required, or the call remains. Inferred
@@ -288,7 +288,7 @@ neither a non-null pointer field nor allocation lifetime.
 emit actual untrusted global BTF contracts; canonical reads match 64/64
 separate-native results. Loaded task pointers pass the untrusted `task_prio`
 contract; typed writers still meet conservative destination restrictions.
-[Private pointer spills](../../../experiments/u-imports/private-pointer-spills-20261016/analysis.md)
+[Private pointer spills](../../experiments/u-imports/private-pointer-spills-20261016/analysis.md)
 retain that typed read interface when a source pointer is saved in a complete
 pointer slot of a fixed local argument frame. The frame may link to other
 local frames and reach checked native calls; IR reloads, external publication,
@@ -403,11 +403,11 @@ supplies no padding permission. These declarations supply destination authority
 only; member access remains a separate verifier check. Every actual store
 still passes L1's type, value, nullability, address
 space and lifetime checks; no field read is promoted. The
-[complete three-function check/CSV](../../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
+[complete three-function check/CSV](../../experiments/u-imports/scalar-storage-authority-20261014/analysis.md)
 gains two independent bodies/full loads with unchanged ELFs and2,048 matching
 separate-native records; containing WK acceptance remains pending. Annotations+0.
 
-[Embedded helper writes/CSV](../../../experiments/sch-file-link/embedded-writes-20261016/analysis.md)
+[Embedded helper writes/CSV](../../experiments/sch-file-link/embedded-writes-20261016/analysis.md)
 also retain the coordinates of a containing object across a direct compiled
 call. The compiler translates only the helper's actual written span when the
 call's constant argument identifies that exact complete embedded BTF record.
@@ -438,19 +438,19 @@ table may describe another machine width only when every byte is already in
 that function's source write set for that exact native type. Padding, pointer
 slots, unsupported bitfields/unions and coverage gaps remain excluded; ordinary
 writer/nullability tables do not consume these width descriptions. The
-[complete width comparison](../../../experiments/u-imports/store-widths-20261018/analysis.md)
+[complete width comparison](../../experiments/u-imports/store-widths-20261018/analysis.md)
 checks100 saved authority failures, advances5/admitted4/lost0 and links one new
-original, without strengthening a field read. The [complete source-write check/CSVs](../../../experiments/u-imports/source-write-completion-20261014/analysis.md)
+original, without strengthening a field read. The [complete source-write check/CSVs](../../experiments/u-imports/source-write-completion-20261014/analysis.md)
 records the original narrow-store repair and its remaining obligations.
 Short constant nonvolatile fills also retain known scalar boundaries before
 machine store selection. Only complete literal-zero union words whose every
 pointer alternative is fully covered become explicit representation stores;
 partial/packed pointer words stay opaque. This describes the source bytes,
 not a field-nullability or stored-pointer fact. Existing L1 value and per-function
-write checks still apply. [Bulk-initializer comparison/CSV](../../../experiments/eval/overhead/typed-bulk-initializers/analysis.md)
+write checks still apply. [Bulk-initializer comparison/CSV](../../experiments/eval/overhead/typed-bulk-initializers/analysis.md)
 records matched0/2→2/2 body admissions and separate-native entry/workload checks;
 whole-image acceptance remains pending, with zero annotations.
-The [returned-storage check/CSVs](../../../experiments/u-imports/source-return-storage-20261014/analysis.md)
+The [returned-storage check/CSVs](../../experiments/u-imports/source-return-storage-20261014/analysis.md)
 clears one additional write stop in that seven-function group, with zero new
 admissions: the original global function then rejects its typed pointer return.
 
@@ -466,13 +466,13 @@ registered as real kfuncs. The bulk copy in `_copy_from_user` and
 with a `dst, src, len__sz` contract. Like the typed-store rule, it only adds
 checks, is generic and upstreamable, and changes no verifier budget.
 
-[Required typed native inputs/CSV](../../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) carry an unchanged formal’s unconditional native consumer requirement into checked global `arg:trusted` contracts and through global forwarders. [Source NULL contracts/CSV](../../../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) retain `arg:nullable` when all uses are closed forwarding/NULL comparisons and every required non-null use has the source’s dominating non-null edge. Every caller supplies a matching trusted pointer or NULL; this is a checked precondition, not all-caller trust inference. Native synchronization annotations/calls remain unchanged and grant no context or lifetime. [Checked embedded inputs/CSV](../../../experiments/u-imports/embedded-native-arguments-20261014/analysis.md) retain the complete enclosing description when the native consumer receives an ordinary embedded structure at a checked constant nonnegative byte offset. The source formal selects only its ordinary pointer description; RCU/per-CPU qualifiers remain separate. These are caller obligations, not inferred caller trust or stored-field lifetimes. At checked nullable calls, pointer selection uses branches and a private spill so code generation retains each existing capability. Address-only opaque inputs receive the actual native description; fields, qualified/optional native inputs and explicit contracts retain their checks. Kernel215e4ffe8 rejects nonzero scalar typed arguments and retains precision on NULL acceptance, correcting an observed invalid-caller execution; later invalid controls are load-only. The complete29-function group still gains0 with its untyped callers; original dput admits under a valid NULL test caller, and2,048 mixed NULL/current-task records match separate native Linux. Safety annotations+0/total1; actual caller, field/phase and modeled transfer proofs remain open.
+[Required typed native inputs/CSV](../../experiments/u-imports/native-trust-contracts-20261014/analysis.md) carry an unchanged formal’s unconditional native consumer requirement into checked global `arg:trusted` contracts and through global forwarders. [Source NULL contracts/CSV](../../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) retain `arg:nullable` when all uses are closed forwarding/NULL comparisons and every required non-null use has the source’s dominating non-null edge. Every caller supplies a matching trusted pointer or NULL; this is a checked precondition, not all-caller trust inference. Native synchronization annotations/calls remain unchanged and grant no context or lifetime. [Checked embedded inputs/CSV](../../../experiments/u-imports/embedded-native-arguments-20261014/analysis.md) retain the complete enclosing description when the native consumer receives an ordinary embedded structure at a checked constant nonnegative byte offset. The source formal selects only its ordinary pointer description; RCU/per-CPU qualifiers remain separate. These are caller obligations, not inferred caller trust or stored-field lifetimes. At checked nullable calls, pointer selection uses branches and a private spill so code generation retains each existing capability. Address-only opaque inputs receive the actual native description; fields, qualified/optional native inputs and explicit contracts retain their checks. Kernel215e4ffe8 rejects nonzero scalar typed arguments and retains precision on NULL acceptance, correcting an observed invalid-caller execution; later invalid controls are load-only. The complete29-function group still gains0 with its untyped callers; original dput admits under a valid NULL test caller, and2,048 mixed NULL/current-task records match separate native Linux. Safety annotations+0/total1; actual caller, field/phase and modeled transfer proofs remain open.
 
-[Direct CPU native calls/CSV](../../../experiments/u-imports/cpu-storage-calls-20261015/analysis.md) place the unchanged native call behind a checked compiled global input only when every pointer argument comes directly from original-layout typed CPU storage through constant nonnegative offsets. The caller supplies the exact BTF record/member; the native consumer is checked independently. Loaded pointers, incoming formals, maps, special native contracts and KOperations stay excluded. The complete current ownership17 pair gains mlock_drain_local (new1/lost0); perf_event_task_tick clears its direct CPU argument but still rejects a loaded pointer. No new native registration, kernel rule, annotation or execution claim. [Call-attribute isolation/CSV](../../../experiments/u-imports/cpu-call-attributes-20261015/analysis.md) shares a compiled native forwarder only for the same target and complete call-site attribute list; different callers retain separate bodies and their own promises. The complete17 pair retains1 admission, new0/lost0; the old compiler fails the distinct-attribute host counterexample.
+[Direct CPU native calls/CSV](../../experiments/u-imports/cpu-storage-calls-20261015/analysis.md) place the unchanged native call behind a checked compiled global input only when every pointer argument comes directly from original-layout typed CPU storage through constant nonnegative offsets. The caller supplies the exact BTF record/member; the native consumer is checked independently. Loaded pointers, incoming formals, maps, special native contracts and KOperations stay excluded. The complete current ownership17 pair gains mlock_drain_local (new1/lost0); perf_event_task_tick clears its direct CPU argument but still rejects a loaded pointer. No new native registration, kernel rule, annotation or execution claim. [Call-attribute isolation/CSV](../../experiments/u-imports/cpu-call-attributes-20261015/analysis.md) shares a compiled native forwarder only for the same target and complete call-site attribute list; different callers retain separate bodies and their own promises. The complete17 pair retains1 admission, new0/lost0; the old compiler fails the distinct-attribute host counterexample.
 
-The [storage argument composition/CSVs](../../../experiments/u-imports/ownership-extension-20261017/analysis.md) extends that checked interface to a direct global formal beside permanent kernel storage when its complete source/native pointer layout and all retained arg:trusted descriptions agree. Nullable entry contracts retain their source use guards;other roles,loaded pointers,interior values,local functions and inconsistent descriptions remain excluded. Both compiled interfaces and the native call are independently checked. This adds no field trust/lifetime fact or write permission. The complete740-body scoped comparison advances16/admitted15/lost0,retaining17 admissions;four normal-pipeline pairs also gain admission. Generated hints/read promotions remain0.
+The [storage argument composition/CSVs](../../experiments/u-imports/ownership-extension-20261017/analysis.md) extends that checked interface to a direct global formal beside permanent kernel storage when its complete source/native pointer layout and all retained arg:trusted descriptions agree. Nullable entry contracts retain their source use guards;other roles,loaded pointers,interior values,local functions and inconsistent descriptions remain excluded. Both compiled interfaces and the native call are independently checked. This adds no field trust/lifetime fact or write permission. The complete740-body scoped comparison advances16/admitted15/lost0,retaining17 admissions;four normal-pipeline pairs also gain admission. Generated hints/read promotions remain0.
 
-The [embedded-lock requirement comparison/CSVs](../../../experiments/u-imports/native-forwarding-20261015/analysis.md)
+The [embedded-lock requirement comparison/CSVs](../../experiments/u-imports/native-forwarding-20261015/analysis.md)
 extends this allocation-requirement analysis through pointer-free union
 storage for scalar-only native consumers. Every union alternative must be
 pointer-free. This derives a stronger checked contract on the complete
@@ -488,7 +488,7 @@ reload. All17 source operations, complete machine bodies and writer tables
 match. Sixty-five host controls, three invalid caller refusals and512 separate
 native/BPF lock observations pass; source link phases remain open.
 
-The [scheduler guarded-consumer replay](../../../experiments/sch-file-link/forward-contracts-20261016/analysis.md)
+The [scheduler guarded-consumer replay](../../experiments/sch-file-link/forward-contracts-20261016/analysis.md)
 composes these same requirements after native/provider binding. Guarded uses
 may compare addresses and pass a fixed embedded member, provided the shared
 source-edge proof establishes the original input's non-NULL edge at every
@@ -501,7 +501,7 @@ link, all267 residents remain unchanged, and source BPF instructions and owner
 rows are preserved. Two remaining callers still refuse their callback/key
 contracts. No kernel rule, field annotation, budget or runtime check is added.
 
-The [checked provider replay](../../../experiments/sch-file-link/provider-abi-20261016/analysis.md)
+The [checked provider replay](../../experiments/sch-file-link/provider-abi-20261016/analysis.md)
 also composes existing compiled globals' exact trusted/nullable profiles through
 complete matching objects or fixed members. Their real callers acquire the
 same checked requirement. Private argument packets are reconstructed from their
@@ -615,17 +615,17 @@ its older image; the new kernel pair remains separately measured.
 
 [Checked enclosing arguments/CSV](../../../experiments/v-verifier/CONTAINER-ARGUMENTS-20261012.md) extend ordinary trusted global pointer contracts with `arg:offset:N`: every caller must supply the declared enclosing BTF object at that exact constant interior offset. The independent callee retains that object and offset; ordinary access bounds, trust and lifetime checks still apply. Source embedded-member relationships and matching image layouts supply the compiler description, without executable casts. Callback/freplace contracts and incompatible images are excluded. Three rejected rotate callbacks have six source candidates; original admission remains pending WK. The generic KVM protocol matches 2,048 separate-native cases and invalid offset/context/type controls reject; a specialized scalar control rejects direct memory access.
 
-[Compiled interior argument composition/CSVs](../../../experiments/u-imports/interior-object-contracts-20261017/analysis.md) subtracts an existing consumer's checked enclosing offset from the caller's constant source member offset, then reuses the complete incoming-object layout comparison. Resolve one ordinary native record from its parameter storage layout; unused stored-pointer target definitions add no incoming offsets. Only real compiled definitions supply this requirement. Every caller must satisfy the resulting checked input; loaded pointers, dynamic/negative addresses, ambiguous records, incompatible qualifiers and special contracts remain unresolved. Source instructions, NULL guards and field authority remain; no lifetime is inferred for a field. The55-root scheduler comparison changes13 input contracts, recovers one own-body admission and advances eight caller graphs with zero losses/new links.
+[Compiled interior argument composition/CSVs](../../experiments/u-imports/interior-object-contracts-20261017/analysis.md) subtracts an existing consumer's checked enclosing offset from the caller's constant source member offset, then reuses the complete incoming-object layout comparison. Resolve one ordinary native record from its parameter storage layout; unused stored-pointer target definitions add no incoming offsets. Only real compiled definitions supply this requirement. Every caller must satisfy the resulting checked input; loaded pointers, dynamic/negative addresses, ambiguous records, incompatible qualifiers and special contracts remain unresolved. Source instructions, NULL guards and field authority remain; no lifetime is inferred for a field. The55-root scheduler comparison changes13 input contracts, recovers one own-body admission and advances eight caller graphs with zero losses/new links.
 
-[Retained fixed-memory calls/CSVs](../../../experiments/u-imports/required-memory-inlining-20261017/analysis.md) extend ordinary typed-storage writer inlining to retained minimum-memory extents. Compose checked input requirements before this late inlining, then reconcile exposed original operations; early linking keeps its prior behavior. Preserve actual addresses and existing source write declarations, including native embedded-object coordinates. The full29-root scheduler class advances10 and gains one own-body admission with zero losses; its new body already runs in RT's separate graph, so new links remain0. NULL accesses, stored-value lifetime, return types and remaining consumer contracts still reject normally. The [loaded-storage extension/CSVs](../../../experiments/u-imports/loaded-storage-calls-20261017/analysis.md) also selects the actual helper for described loaded/returned/merged pointer values, or the default ordinary memory interface of a complete unannotated C pointee when no explicit extent exists. Descriptions choose inlining only; they add no verifier pointer fact. Explicit parameter/type/function contracts and invalid/zero extents retain their boundaries. Its complete29-root replay advances2/admitted0/lost0, preserves all8 own-body admissions and adds0 links;2,048 separate-native private-storage cases match.
+[Retained fixed-memory calls/CSVs](../../experiments/u-imports/required-memory-inlining-20261017/analysis.md) extend ordinary typed-storage writer inlining to retained minimum-memory extents. Compose checked input requirements before this late inlining, then reconcile exposed original operations; early linking keeps its prior behavior. Preserve actual addresses and existing source write declarations, including native embedded-object coordinates. The full29-root scheduler class advances10 and gains one own-body admission with zero losses; its new body already runs in RT's separate graph, so new links remain0. NULL accesses, stored-value lifetime, return types and remaining consumer contracts still reject normally. The [loaded-storage extension/CSVs](../../../experiments/u-imports/loaded-storage-calls-20261017/analysis.md) also selects the actual helper for described loaded/returned/merged pointer values, or the default ordinary memory interface of a complete unannotated C pointee when no explicit extent exists. Descriptions choose inlining only; they add no verifier pointer fact. Explicit parameter/type/function contracts and invalid/zero extents retain their boundaries. Its complete29-root replay advances2/admitted0/lost0, preserves all8 own-body admissions and adds0 links;2,048 separate-native private-storage cases match.
 
-The [inferred input repair/CSVs](../../../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) composes a scalar-member native consumer with an already inferred pointer-bearing parent interface. A retained byte extent cannot substitute for that checked nominal input. Ordinary scalar buffers and explicit source contracts keep their existing roles; every caller must meet the resulting object requirement. The two unlock copies recover admission with identical source bodies, executable sections and authority. No field read or lifetime fact follows, and native entry delivery still refuses.
+The [inferred input repair/CSVs](../../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) composes a scalar-member native consumer with an already inferred pointer-bearing parent interface. A retained byte extent cannot substitute for that checked nominal input. Ordinary scalar buffers and explicit source contracts keep their existing roles; every caller must meet the resulting object requirement. The two unlock copies recover admission with identical source bodies, executable sections and authority. No field read or lifetime fact follows, and native entry delivery still refuses.
 
-The [scalar-record continuation/CSVs](../../../experiments/u-imports/nominal-read-inputs-20261018/analysis.md) also composes a selected nominal read interface for a pointer-free record when it has no bounded-memory role. Conditional forwarding or a preceding call cannot erase the native consumer's object requirement. A retained scalar byte window and an explicit source read contract remain distinct. Every compiled caller is checked against the resulting trusted-or-NULL input; the source NULL checks and all loaded-field obligations remain. This recovers two lost original admissions without changing their bodies or write authority; it establishes no new field invariant.
+The [scalar-record continuation/CSVs](../../experiments/u-imports/nominal-read-inputs-20261018/analysis.md) also composes a selected nominal read interface for a pointer-free record when it has no bounded-memory role. Conditional forwarding or a preceding call cannot erase the native consumer's object requirement. A retained scalar byte window and an explicit source read contract remain distinct. Every compiled caller is checked against the resulting trusted-or-NULL input; the source NULL checks and all loaded-field obligations remain. This recovers two lost original admissions without changing their bodies or write authority; it establishes no new field invariant.
 
 ### Retained CPU-instance NULL comparisons, October16
 
-The [scheduler comparison repair and controls](../../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md)
+The [scheduler comparison repair and controls](../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md)
 reuse an existing checked original-CPU producer in Linux's scoped cleanup test.
 LLVM may retain `offset[cpu] == -ptrtoint(template)` after replacing the actual
 address uses with a typed producer. The compiler now expresses that equality
@@ -651,7 +651,7 @@ Early storage binding and late native reconciliation share these allocation
 checks. Late reconciliation can reuse a producer only after the existing
 source-use checks have supplied the required non-NULL branch; it rechecks the
 actual immutable offset allocation rather than trusting retained annotations.
-[The paired scheduler check](../../../experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md)
+[The paired scheduler check](../../experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md)
 removes `sched_balance_softirq`'s offset stop and exposes its unchanged write
 permission refusal: zero complete graph admissions/new links. Forty compiler
 controls and69,120 bounded host pairs preserve return/call/cleanup effects.
@@ -670,6 +670,6 @@ can be exposed as its ordinary accesses at a loaded actual argument. The
 compiler preserves the inferred role separately; composition with an explicit
 source non-NULL requirement keeps that requirement at the call. Source tags,
 qualifiers, every write and modeled lifetime still undergo their normal checks.
-The [33-root scheduler comparison](../../../experiments/u-imports/field-readers-20261018/analysis.md)
+The [33-root scheduler comparison](../../experiments/u-imports/field-readers-20261018/analysis.md)
 advances two linked-source boundaries and admits no new function; it enables
 no field hint or trusted reload.

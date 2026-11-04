@@ -4,7 +4,7 @@ An array view, LLVM’s inbounds flag, or a masked index does not establish the 
 
 ## What happened
 
-The [October18 complete-global pointer check/CSVs](../../experiments/u-imports/record-pointer-choices-20261018/analysis.md) selects actual reads across the complete mutable record allocation, including trailing fields, signed offsets and wrapped full-width indices. A declared pointer-array prefix does not cut off the rest of the object. All19 saved scheduler offset functions are measured together:4 advance,0 admit,0 regress;all33 broader authority pairs remain identical.24 host shapes/185 comparisons and2,048 separate-native/BPF KVM records retain NULL and tail observations. This is a restricted constant-address lowering, not a general dynamic bound, stored-field lifetime proof or accepted hint.
+The [October18 complete-global pointer check/CSVs](../experiments/u-imports/record-pointer-choices-20261018/analysis.md) selects actual reads across the complete mutable record allocation, including trailing fields, signed offsets and wrapped full-width indices. A declared pointer-array prefix does not cut off the rest of the object. All19 saved scheduler offset functions are measured together:4 advance,0 admit,0 regress;all33 broader authority pairs remain identical.24 host shapes/185 comparisons and2,048 separate-native/BPF KVM records retain NULL and tail observations. This is a restricted constant-address lowering, not a general dynamic bound, stored-field lifetime proof or accepted hint.
 
 The [October 13 selected-record ABI/CSV](../../experiments/v-verifier/INDEXED-RECORD-ARGUMENTS-20261013.md)
 keeps the original index calculation at each closed private call, rather than
@@ -79,7 +79,7 @@ proof or admission result; the report's CSV and compressed raw retain it.
 
 [callable storage derived pointers](callable-storage-derived-pointers.md), [nested table modular addresses](nested-table-modular-addresses.md), [indirect callx](indirect-callx.md).
 
-The [initialized flexible-array holder repair](../../experiments/v-linking/l9/flexible-initializers/analysis.md)
+The [initialized flexible-array holder repair](../experiments/v-linking/l9/flexible-initializers/analysis.md)
 finds the reverse discovery mistake: an unknown Source array bound hid exact
 callback cells in a complete initializer. The global's actual allocated extent
 recovers those cells, but extent alone also assigns a later callback field to

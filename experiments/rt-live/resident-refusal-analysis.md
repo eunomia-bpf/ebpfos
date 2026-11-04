@@ -4,9 +4,9 @@
 other source modules;65/1,012 canonical BusyBox members.** No new function
 name is added. The fix recovers the one resident lost in the
 [253-entry rejected-update control](native-forwarder-refusal-analysis.md).
-[Functions and cost columns](resident-refusal-data/functions.csv),
-[modules](resident-refusal-data/modules.csv),
-[before/after policy](resident-refusal-data/selection-policy.csv).
+[Functions and cost columns](../../archive/experiments/rt-live/resident-refusal-data/functions.csv),
+[modules](../../archive/experiments/rt-live/resident-refusal-data/modules.csv),
+[before/after policy](../../archive/experiments/rt-live/resident-refusal-data/selection-policy.csv).
 
 The old cold controller required both prepared versions to load before binding
 either. A refused second version therefore discarded its independently admitted
@@ -26,8 +26,8 @@ The collector selects the retained first artifact, marks the offered update
 unaccepted, and never exports rejected code as current. Every one of the254
 ELF/authority/final-IR triples remains identical to the prior ready manifest,
 including the13-instruction atomic reduction and operand-stability correction.
-[Refusal and actual selection](resident-refusal-data/refused-update.csv),
-[all retained triples](resident-refusal-data/retained-triples.csv).
+[Refusal and actual selection](../../archive/experiments/rt-live/resident-refusal-data/refused-update.csv),
+[all retained triples](../../archive/experiments/rt-live/resident-refusal-data/retained-triples.csv).
 
 Raw: `results/rt-resident-refusal-20261016-01/`. Three fresh owned four-vCPU/2GB
 KVM boots run native Linux separately, normal switching and forced failure.
@@ -37,13 +37,13 @@ zero controller errors. Two journals hold230 initial entries and24 arrivals;
 this is not one whole-module journal or complete scheduler replacement.
 All3,920 entry-byte checks pass: direct JMP targets, invalid-wave preservation,
 version updates, reverse rollback and native-byte restoration.
-[Arms](resident-refusal-data/arms.csv), [journals](resident-refusal-data/journals.csv),
-[entry bytes](resident-refusal-data/entry-bytes.csv).
+[Arms](../../archive/experiments/rt-live/resident-refusal-data/arms.csv), [journals](../../archive/experiments/rt-live/resident-refusal-data/journals.csv),
+[entry bytes](../../archive/experiments/rt-live/resident-refusal-data/entry-bytes.csv).
 
 Native completes two BusyBox blocks. The normal arm completes29, including
 two at254; forced failure completes24 plus279 partial bytes. Every complete
 body matches separate native Linux; partial output gets no complete-block
-credit. [Workload](resident-refusal-data/workload.csv). Source scheduling data
+credit. [Workload](../../archive/experiments/rt-live/resident-refusal-data/workload.csv). Source scheduling data
 and layouts remain in place. Existing stop-machine publication and retained
 old graphs do not establish whole scheduler-stack drain, physical retirement,
 source-effect undo or layout migration. The historical image still has its
@@ -58,14 +58,14 @@ jumps are decoded too, and straight-line forwarding chains lead to their real
 body. Actual source callers are dumped from both images. There are898 decoded
 instructions and two aligned oracle caller edges; these are possible static
 paths, not an observed stack or execution of every instruction.
-[Body extents](resident-refusal-data/code-counts.csv),
-[every instruction](resident-refusal-data/instructions.csv),
-[transfers](resident-refusal-data/calls.csv),
-[callers](resident-refusal-data/native-callers.csv).
+[Body extents](../../archive/experiments/rt-live/resident-refusal-data/code-counts.csv),
+[every instruction](../../archive/experiments/rt-live/resident-refusal-data/instructions.csv),
+[transfers](../../archive/experiments/rt-live/resident-refusal-data/calls.csv),
+[callers](../../archive/experiments/rt-live/resident-refusal-data/native-callers.csv).
 
 The retained mutex root is17 instructions/66B against native9/44B. Its slow
 path still has the nine-instruction/27B independently checked forwarding body.
-[Every remaining extra/glue instruction](resident-refusal-data/remaining-instructions.csv)
+[Every remaining extra/glue instruction](../../archive/experiments/rt-live/resident-refusal-data/remaining-instructions.csv)
 identifies entry landing/padding/frame work, the argument copy, absolute global
 load, explicit atomic-result test, frame teardown, forwarding instructions and
 the source-entry JMP. The table includes the duplicated landing after the
@@ -91,6 +91,6 @@ An initial host extraction used WK's expanded1,057-member source list and
 reported66 members; it was discarded and rerun with the frozen canonical1,012
 path cohort, restoring65. This was extraction drift, not new execution coverage.
 
-After this result/CSV push, removed532737565 logical bytes across5670 files: both finished RT scratch leaves and pushed prior ready254/rejected-inline verifier/transport bulk. All254 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](resident-refusal-data/retirement.csv).
+After this result/CSV push, removed532737565 logical bytes across5670 files: both finished RT scratch leaves and pushed prior ready254/rejected-inline verifier/transport bulk. All254 current triples, operational fixed controller, latest full KVM output, actual JIT/export/code, exact source/controls and open mutex refusal remain. Two RT build roots remain. [Inventory](../../archive/experiments/rt-live/resident-refusal-data/retirement.csv).
 
-After the [258-entry successor](ready258-analysis.md) pushed, its [inventory](ready258-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.
+After the [258-entry successor](ready258-analysis.md) pushed, its [inventory](../../archive/experiments/rt-live/ready258-data/retirement.csv) retires this run's superseded verifier/transport bulk. Actual JIT/export/code and exact inputs remain; the rejected-inline run also retains both original and refused mutex verifier logs. Latest complete KVM output belongs to that successor.

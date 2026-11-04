@@ -8,7 +8,7 @@ restarted or changed by COMPILER.
   Eager/lazy/default selected outputs remain byte-identical in focused
   controls, and split-product KVM execution passes. This selected-root
   improvement does not establish a complete-rung memory bound or explain
-  the reported SIGKILLs. [PoC](lazy-function-aliases/analysis.md).
+  the reported SIGKILLs. [PoC](../../archive/experiments/p-compiler/lazy-function-aliases/analysis.md).
 - IMAGE `0079bbe44a` supplies the frozen producer at
   `/workspaces/IMAGE-inputs/compiler-20261031-lazy`, including the repaired
   kernel-header snapshot and the alias-aware extractor. Its focused unit and
@@ -19,7 +19,7 @@ restarted or changed by COMPILER.
   incomplete splits are not cached, and no successful final manifest is
   published for the incomplete source set. Controlled child-exit/SIGKILL
   controls and actual later-module BPF execution pass; the latter uses real
-  LLVM input errors, not memory pressure. [PoC](module-extraction-isolation/analysis.md).
+  LLVM input errors, not memory pressure. [PoC](../../archive/experiments/p-compiler/module-extraction-isolation/analysis.md).
 
 Older unfinished source recipes select
 `/workspaces/UNITS-inputs/compiler`; their packaging commands select the

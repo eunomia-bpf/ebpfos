@@ -12,8 +12,8 @@ admissions**. These are the same four admissions reached by the preceding
 hand-written manifest: **new admissions relative to that step 0, new linked names
 0, existing runtime exports 2, per-call cost unmeasured**. The real
 `current->mm` ownership boundary remains. Full PoCs 5/6 remain unaccepted.
-[Source outcomes](named-source-20261019-01-data/sources.csv),
-[summary](named-source-20261019-01-data/summary.csv).
+[Source outcomes](../../archive/experiments/rt-live/named-source-20261019-01-data/sources.csv),
+[summary](../../archive/experiments/rt-live/named-source-20261019-01-data/summary.csv).
 
 ## One named interface, one saved-root rule
 
@@ -32,8 +32,8 @@ retained three original native objects serve only as that ownership index;
 they are never loaded as replacements. Their existing `.cmd` recipes and the
 selected original C files enter the ordinary source pipeline. A scoped thin
 archive contains precisely those three objects, not a whole-image compilation
-or admission batch. [Index inputs](named-source-20261019-01-data/native-archive-inputs.csv),
-[automatically generated selection](named-source-20261019-01-data/selection.csv).
+or admission batch. [Index inputs](../../archive/experiments/rt-live/named-source-20261019-01-data/native-archive-inputs.csv),
+[automatically generated selection](../../archive/experiments/rt-live/named-source-20261019-01-data/selection.csv).
 
 The old discovery code resolved every source declaration against the nonexistent
 `BUILD/source` path. All five therefore reported `no configured C source recipe`
@@ -75,8 +75,8 @@ original/eager memory-policy views. A require-all request for all five names
 returns ECANCELED with no applied members. Active bindings, candidate/version
 identities, history depth 2, known selection and clear recovery state remain
 unchanged. The two valid syscall exports also remain unapplied in that failed
-upgrade. [Every refusal](named-source-20261019-01-data/upgrade-refusals.csv),
-[shared command journal](named-source-20261019-01-data/live/named-commands.csv).
+upgrade. [Every refusal](../../archive/experiments/rt-live/named-source-20261019-01-data/upgrade-refusals.csv),
+[shared command journal](../../archive/experiments/rt-live/named-source-20261019-01-data/live/named-commands.csv).
 
 Fresh whole-component views are then linked after worker launch and offered to
 two persistent SQLite process groups. Both guests use the same 67,268,608-byte
@@ -93,9 +93,9 @@ CLI/loader calls**, through both exports, both groups and actual versions 4/5.
 Prepared-but-unselected version 3 receives no application credit. Final join
 drains the owned process tree and all ten program-ID lookups return ENOENT.
 This observes reference release, not physical JIT-page reclamation.
-[Application checks](named-source-20261019-01-data/checks.csv),
-[entry attribution](named-source-20261019-01-data/entry-attribution.csv),
-[lifetimes](named-source-20261019-01-data/lifetimes.csv).
+[Application checks](../../archive/experiments/rt-live/named-source-20261019-01-data/checks.csv),
+[entry attribution](../../archive/experiments/rt-live/named-source-20261019-01-data/entry-attribution.csv),
+[lifetimes](../../archive/experiments/rt-live/named-source-20261019-01-data/lifetimes.csv).
 
 There are **four KVM boots total**. No new price or per-call timing study is
 performed. The earlier bounded 4.88%/5.37% application benefit remains a separate
@@ -103,7 +103,7 @@ cohort. Native lower VM code still supplies mutable representation, locking,
 ownership, callbacks and final-reference handling. Worker selection remains a
 cooperative cold boundary. Layout migration, arbitrary in-flight quiescence,
 joint shared-write inversion and two independent compiled mutable algorithms
-remain unaccepted. [Boot census](named-source-20261019-01-data/boots.csv).
+remain unaccepted. [Boot census](../../archive/experiments/rt-live/named-source-20261019-01-data/boots.csv).
 
 ## Identity and replay
 
@@ -137,11 +137,11 @@ two RT roots remain, each below 3GB. The largest inactive RT output archive,
 prior memory-writer outputs.zip (5,812,965 bytes), was
 also retired after 24 exact core CSV readbacks. Its inputs.zip,analysis and
 extract remain; complete prior raw-output replay is no longer available.
-[Retirement](named-source-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/named-source-20261019-01-data/retirement.csv).
 
 On subsequent copied-journal lease repair `346d12a52`, this run's pushed
 outputs.zip (1,727,687 bytes), the largest inactive RT
 output archive, was retired after 22 core CSVs reproduced byte-for-byte. The
 analysis,extract and inputs.zip remain; earlier full-output replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](owner-alias-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/owner-alias-20261019-01-data/retirement.csv).

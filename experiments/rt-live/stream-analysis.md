@@ -9,12 +9,12 @@ remain unmeasured; the operator stopped new timing studies.
 
 Raw: `results/rt-stream-20261016-01/`. Extract with
 `stream_review.py --run RAW --out EXTRACTS`.
-[Module counts](stream-data/modules.csv), [per-function outcomes and empty cost
-cells](stream-data/functions.csv), [guest outcomes](stream-data/arms.csv),
-[publication progress](stream-data/progress.csv), [entry bytes](stream-data/entry-bytes.csv),
-[cold journals](stream-data/journals.csv), [BusyBox comparisons](stream-data/workload.csv),
-[actual JIT root extents](stream-data/jit-roots.csv), and
-[producer control](stream-data/producer.csv) retain the key observations.
+[Module counts](../../archive/experiments/rt-live/stream-data/modules.csv), [per-function outcomes and empty cost
+cells](stream-data/functions.csv), [guest outcomes](../../archive/experiments/rt-live/stream-data/arms.csv),
+[publication progress](../../archive/experiments/rt-live/stream-data/progress.csv), [entry bytes](../../archive/experiments/rt-live/stream-data/entry-bytes.csv),
+[cold journals](../../archive/experiments/rt-live/stream-data/journals.csv), [BusyBox comparisons](../../archive/experiments/rt-live/stream-data/workload.csv),
+[actual JIT root extents](../../archive/experiments/rt-live/stream-data/jit-roots.csv), and
+[producer control](../../archive/experiments/rt-live/stream-data/producer.csv) retain the key observations.
 
 The preceding controller consumed one ready snapshot and ended. It now accepts
 `--complete=PATH`, watches atomic snapshots until the producer completes, and

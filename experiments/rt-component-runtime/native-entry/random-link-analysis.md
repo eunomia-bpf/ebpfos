@@ -32,7 +32,7 @@ unrelated RNG ID. The arithmetic filter had the same unconditional context
 check in its source. Both now test membership in their own ID sets before
 applying that check. Their allowed contexts, instruction implementations,
 memory proofs and budgets are unchanged; no new KOperation was built.
-[Filter decisions](random-link-data/filter-decisions.csv) retain the observed
+[Filter decisions](../../../archive/experiments/rt-component-runtime/native-entry/random-link-data/filter-decisions.csv) retain the observed
 failure. Twelve final load-only controls check store, register-store and add:
 marked raw and syscall contexts reach the ordinary rejection of a deliberately
 invalid per-CPU template; unmarked raw and ordinary observers still refuse the
@@ -57,7 +57,7 @@ trace sees 27,459 calls and stores its first 8,192; all selected source samples
 are within that retained window. No equality between independent guests' random
 words is assumed. BusyBox output agrees for every trial and the absence workload.
 
-The [timings](random-link-data/timings.csv) give the new held-switch latency:
+The [timings](../../../archive/experiments/rt-component-runtime/native-entry/random-link-data/timings.csv) give the new held-switch latency:
 minimum 220.300 ms, median **434.745 ms**, maximum 441.088 ms. This includes the
 diagnostic hold, quiescence, publication and transport. Instrumented source-call
 medians are **0.340 µs native, 37.495 µs compiled v1 and 37.640 µs compiled v2**.

@@ -9,9 +9,9 @@ for131 calls,including14 munmaps. This extends the two-export component to the
 writable shared-inode workload and its resource inverse failures;the earlier
 inverse workload selected only mmap. **New whole-image linked names0**;the
 frozen committed union is3,683. Per-call median/tail remain unmeasured.
-[Per function](memory-helper-20261019-01-data/function-calls.csv),
-[attribution](memory-helper-20261019-01-data/entry-attribution.csv),
-[headline](memory-helper-20261019-01-data/headline.csv).
+[Per function](../../archive/experiments/rt-live/memory-helper-20261019-01-data/function-calls.csv),
+[attribution](../../archive/experiments/rt-live/memory-helper-20261019-01-data/entry-attribution.csv),
+[headline](../../archive/experiments/rt-live/memory-helper-20261019-01-data/headline.csv).
 
 The common source,image and named-link/switch pipeline remains the entry point.
 Both whole-version catalogues derive their member list with the existing shared
@@ -32,9 +32,9 @@ and commits;the replacement child inherits its group's version. Counters4/5/9,
 zero payload,aliases and completed effects match native. Native and compiled
 outputs and declared state tables compare equal. These are bounded workload
 state checks,not an individual-call differential proof.
-[Shared receipts](memory-helper-20261019-01-data/live/named-commands.csv),
-[checks](memory-helper-20261019-01-data/checks.csv),
-[unmaps](memory-helper-20261019-01-data/unmap-state.csv).
+[Shared receipts](../../archive/experiments/rt-live/memory-helper-20261019-01-data/live/named-commands.csv),
+[checks](../../archive/experiments/rt-live/memory-helper-20261019-01-data/checks.csv),
+[unmaps](../../archive/experiments/rt-live/memory-helper-20261019-01-data/unmap-state.csv).
 
 The existing C bootstrap resource journal reverses24 mappings and12 fd
 duplicates in the compiled boot. Two real middle-unmap ENOMEM refusals now
@@ -48,9 +48,9 @@ The resource table contains240 rows:120 compiled and64 native exercised
 checks,plus56 unexercised native view-only rows. The inverse table has68 rows:
 34 compiled controls,26 exercised native controls and8 unexercised native
 view-only rows,including four actual ENOMEM observations (two in each boot). These counts are not all independent invariants.
-[Effects](memory-helper-20261019-01-data/effects.csv),
-[inverses](memory-helper-20261019-01-data/inverse.csv),
-[compatibility and limits](memory-helper-20261019-01-data/compatibility.csv).
+[Effects](../../archive/experiments/rt-live/memory-helper-20261019-01-data/effects.csv),
+[inverses](../../archive/experiments/rt-live/memory-helper-20261019-01-data/inverse.csv),
+[compatibility and limits](../../archive/experiments/rt-live/memory-helper-20261019-01-data/compatibility.csv).
 
 The newer two-export image had been rebuilt from the older native base with
 FILE_LOCKING disabled. Its preceding read-only workload did not detect that
@@ -63,8 +63,8 @@ support and exact original native interfaces. Source compilation uses this
 matching configured native build,and all candidate graphs are freshly rebuilt
 for the new image. This is a boot-time configuration repair,not live layout
 migration or a new whole-image eBPF batch.
-[Configuration](memory-helper-20261019-01-data/configuration.csv),
-[failed pair](memory-helper-20261019-01-data/failed-locking.csv).
+[Configuration](../../archive/experiments/rt-live/memory-helper-20261019-01-data/configuration.csv),
+[failed pair](../../archive/experiments/rt-live/memory-helper-20261019-01-data/failed-locking.csv).
 
 The deeper four-name C cut compiles/admits/prepares three roots:the two syscall
 exports and vm_munmap. The original __vm_munmap implementation still refuses
@@ -73,8 +73,8 @@ producer does not clear this inline-source obligation;no pointer trust or
 storage right is invented. A first host intake had used a borrowed extractor
 without --direct-call-closure;using RT's compatible retained extractor repairs
 that setup failure. All actual compiler binaries and these failures remain.
-[Source stages](memory-helper-20261019-01-data/source-outcomes.csv),
-[actual identities](memory-helper-20261019-01-data/identities.csv).
+[Source stages](../../archive/experiments/rt-live/memory-helper-20261019-01-data/source-outcomes.csv),
+[actual identities](../../archive/experiments/rt-live/memory-helper-20261019-01-data/identities.csv).
 
 The attempted three-export require_all selection refuses vm_munmap at cold
 link with ENOENT/missing_native_entry. Neither valid syscall graph partially
@@ -88,8 +88,8 @@ the observed ELF-loading callers call __vm_munmap after wrapper inlining.
 This run adds **no vm_munmap execution credit and no covered-through-linked-
 caller credit**. The accepted two-export catalogues are an explicitly smaller
 component derived from the retained live refusal;require_all remains enabled.
-[Refused component](memory-helper-20261019-01-data/missing-entry.csv),
-[native callers](memory-helper-20261019-01-data/native-callers.csv).
+[Refused component](../../archive/experiments/rt-live/memory-helper-20261019-01-data/missing-entry.csv),
+[native callers](../../archive/experiments/rt-live/memory-helper-20261019-01-data/native-callers.csv).
 
 There are **nine KVM boots**:three source-admission boots,the failed locking
 pair,the refused three-export pair (its native arm succeeds alone),and the
@@ -120,7 +120,7 @@ python3 experiments/rt-live/sqlite-named/mutable_plan.py \
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH_BUILD --out RUN --guest-jobs 2
 python3 experiments/rt-live/memory-helper/analyze.py \
   --raw results/rt-memory-helper-20261019-01 \
-  --out experiments/rt-live/memory-helper-20261019-01-data
+  --out archive/experiments/rt-live/memory-helper-20261019-01-data
 ```
 
 The final host attribution/ownership controls and offline prior-run readbacks
@@ -145,12 +145,12 @@ after its pushed26-CSV readback. Its input archive and all committed analyses/
 extracts remain;complete historical output replay is retired. Combined removal
 is20,495 regular files/46 symlinks and
 1,680,528,977 logical bytes,not net physical disk savings.
-Both remaining RT roots are below3GB. [Step cleanup](memory-helper-20261019-01-data/retirement.csv),
-[older output](memory-helper-20261019-01-data/older-output-retirement.csv).
+Both remaining RT roots are below3GB. [Step cleanup](../../archive/experiments/rt-live/memory-helper-20261019-01-data/retirement.csv),
+[older output](../../archive/experiments/rt-live/memory-helper-20261019-01-data/older-output-retirement.csv).
 
 On the later complete-policy step `aa461de22`, retired this run's pushed
 outputs.zip (55,608,678 bytes) after all 38 core CSVs reproduced byte-for-byte.
 The analysis and extract remain committed;inputs.zip remains. Earlier statements
 about retained complete raw-output replay describe the pre-retirement state:
 this old output archive is no longer present. See the later
-[retirement receipt](memory-source-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/memory-source-20261019-01-data/retirement.csv).

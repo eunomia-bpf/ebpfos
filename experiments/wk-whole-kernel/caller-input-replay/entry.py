@@ -23,7 +23,7 @@ def prepare(s,w,raw):
  s['entry_source_pin']=pin;STATE.write_text(json.dumps(s))
  # Only committed runtime sources enter this scoped run. The compiler tools
  # are the retained published RT tool suite, borrowed in place.
- paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','experiments/rt-live','tools/eval/whole_image/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
+ paths=subprocess.check_output(['git','ls-tree','-r','--name-only',pin,'--','archive/experiments/rt-live','tools/eval/whole_image/pipeline.py','tools/kvm_guest.py','tools/componentizer/idioms/field_authority.h'],text=True).splitlines()
  for path in paths:
   if Path(path).suffix not in ['.py','.cpp','.h','.c','.sh']:continue
   p=w/'source'/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show',pin+':'+path]))
@@ -83,7 +83,7 @@ def runtime(s,w,raw):
  sdk=ROOT/'.build/rt-scheduler-frontier-20261015-07';source=w/'source/experiments/rt-live'
  inputs=dict(sdk=str(sdk/'kernel-source'),libbpf=str(sdk/'libbpf/libbpf.a'),authority=str(sdk/'tools/field_authority.o'),authority_load=str(sdk/'tools/field_authority_load.o'),source=str(source))
  (w/'runtime-inputs.json').write_text(json.dumps(inputs))
- failures=list(csv.DictReader((ROOT/'experiments/rt-live/image-intake-data/runtime-failures.csv').open()));packed(raw/'runtime-failures.json.gz',failures)
+ failures=list(csv.DictReader((ROOT/'archive/experiments/rt-live/image-intake-data/runtime-failures.csv').open()));packed(raw/'runtime-failures.json.gz',failures)
  cmd=[sys.executable,source/'ondemand_run.py','--work',w/'runtime','--out',raw/'runtime','--native-image',IMAGE/'arch/x86/boot/bzImage','--image',IMAGE/'arch/x86/boot/bzImage','--scheduler-load',sdk/'scheduler-load','--build-inputs',w/'runtime-inputs.json','--snapshot',w/'ready.json','--batch-size',str(s['entry_offers']),'--sample-size','4','--sample-new','--count-only','--retire-staging','--runtime-failures',raw/'runtime-failures.json.gz']
  command(raw,'runtime-result',cmd);s['entry_phase']='three shared-runner arms complete; collection pending';STATE.write_text(json.dumps(s))
 

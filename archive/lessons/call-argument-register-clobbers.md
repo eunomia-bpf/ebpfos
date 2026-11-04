@@ -19,7 +19,7 @@ On 2026-10-03 [b1db47dd](https://github.com/eunomia-bpf/ebpfos/commit/b1db47dd) 
 
 ## Existing instruction inputs, 2026-10-16
 
-The [bit-update input contract and CSVs](../../experiments/p-asm-files/bit-argument-preservation-20261016/analysis.md)
+The [bit-update input contract and CSVs](../experiments/p-asm-files/bit-argument-preservation-20261016/analysis.md)
 find the opposite overstatement for existing inline bit instructions: their
 expanded proofs and native recipes both preserve R1/R2. The compiler now
 retains those inputs for all seven update recipes; ordinary calls and other
@@ -34,7 +34,7 @@ survives neither LLVM cleanup nor paired codegen, so that candidate is
 removed. Raw `results/p-loop-counter-reuse-20261016/` retains both diagnoses;
 original scheduler admission remains WK's measurement.
 
-The [TZCNT input check/CSVs](../../experiments/p-asm-files/tzcnt-input-preservation-20261016/analysis.md)
+The [TZCNT input check/CSVs](../experiments/p-asm-files/tzcnt-input-preservation-20261016/analysis.md)
 extends input preservation to the existing unary TZCNT proof/native pair.
 R1 remains untouched; all scratch clobbers remain. One family matches32,780
 KVM/native results and removes four copies plus a save/restore (64→58 JIT

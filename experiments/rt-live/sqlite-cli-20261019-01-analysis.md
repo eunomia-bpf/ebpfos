@@ -32,9 +32,9 @@ remain in the tables. Order rotates across32 blocks and CPU1/2 assignments
 swap each block. The mixed/uniform-unchanged worst paired ratios are1.080× and
 **7.068×**. The second repetition's worst mixed/native ratio is7.037×. These
 outliers are retained, with no rerun, trimming or no-loss claim.
-[Every contrast](sqlite-cli-20261019-01-data/comparisons.csv),
-[all windows](sqlite-cli-20261019-01-data/pairs.csv),
-[application tails](sqlite-cli-20261019-01-data/application-distributions.csv).
+[Every contrast](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/comparisons.csv),
+[all windows](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/pairs.csv),
+[application tails](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/application-distributions.csv).
 
 The fixed workloads preserve the previous catalogue's eight fresh-connection
 full scans versus100 fresh-connection indexed lookups per batch. Here the real
@@ -47,7 +47,7 @@ connections use read-only immutable `unix-none`: this is RAM-backed read traffic
 not SQLite writer locking, durability or device throughput. It differs from
 WK's packaged-CLI global study, whose indexed batch uses one connection; these
 results neither replace that study nor give a causal runtime comparison.
-[Consumed files](sqlite-cli-20261019-01-data/inputs.csv).
+[Consumed files](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/inputs.csv).
 
 Six KVM boots consist of one observed native/compiled pair plus two independent
 probe-free native/compiled pairs. They pass **1,300 measured CLI batches,
@@ -57,9 +57,9 @@ compatibility probes are additional, unpriced work. Both process groups see the
 same database inode. Existing mappings and connections remain usable after
 version changes; invalid fd, unaligned offset and zero length retain native
 errors. The final database hash is unchanged.
-[Counts](sqlite-cli-20261019-01-data/acceptance.csv),
-[objects](sqlite-cli-20261019-01-data/objects.csv),
-[checks](sqlite-cli-20261019-01-data/checks.csv).
+[Counts](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/acceptance.csv),
+[objects](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/objects.csv),
+[checks](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/checks.csv).
 
 The observed pair records **742 compiled real mmap entries**:704 in eight CLI
 descendants,20 in worker compatibility probes and18 in root setup. Both actual
@@ -71,8 +71,8 @@ priced plans contain no entry observer. Each of the three compiled runs freshly
 passes the ordinary current-image load/entry checks and ends native with all
 exec descendants drained. No new own-entry name or per-function differential
 is inferred from aggregate application checks.
-[Execution attribution](sqlite-cli-20261019-01-data/entry-attribution.csv),
-[shared receipts](sqlite-cli-20261019-01-data/live/named-commands.csv).
+[Execution attribution](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/entry-attribution.csv),
+[shared receipts](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/live/named-commands.csv).
 
 Compatibility remains bounded. Representation/layout and input ABI stay the
 same; both policies invoke the checked original Linux mapping primitive.
@@ -111,13 +111,13 @@ all actual outputs:
 python3 tools/rt.py run --plan PLAN/plan.json --work FRESH_BUILD --out RUN --guest-jobs 1
 python3 experiments/rt-live/sqlite-named/cli_analyze.py \
   --raw results/rt-sqlite-cli-20261019-01 \
-  --out experiments/rt-live/sqlite-cli-20261019-01-data
+  --out archive/experiments/rt-live/sqlite-cli-20261019-01-data
 ```
 
 Each extracted CSV stays below1MB. Exact scoped inputs and raw results remain
 until this analysis and its extracts are pushed; completed staging is then
 retired while compressed replay inputs/outputs are retained.
 
-After evidence reached origin/main, retired 379 regular files and1 own symlinks (278,089,824 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All21 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](sqlite-cli-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.
+After evidence reached origin/main, retired 379 regular files and1 own symlinks (278,089,824 logical bytes). CRC/SHA-checked `inputs.zip` and `outputs.zip` retain the exact scoped replay material; `archives.json.gz` records every member. All21 prior CSVs reproduce byte-for-byte from archived outputs after expanded-original removal, with0 new compiler/KVM calls. [Retirement/readback](../../archive/experiments/rt-live/sqlite-cli-20261019-01-data/retirement.csv). Two RT build roots remain, each below3GB.
 
 For replay, restore the preceding SQLite inputs archive and this run's inputs.zip/outputs.zip at the repository root with `unzip` (preserving executable and symlink modes). Extra packaged-CLI shared libraries are captured under this run's `external-inputs/`; rebase those three plan file values to the captured copies when the host library bytes differ. Use a fresh build/output directory. The initial archive attempt follows a dangling packaged documentation symlink and fails before CLI deletion; the corrected archive preserves its link text. Original raw data is removed only after successful complete member readback.

@@ -8,7 +8,7 @@ three each run a native KVM guest and a separate BPF KVM guest. Final native
 and compiled controllers return zero. Expanded scratch is archived and
 stream-byte checked before removal, after analysis and CSVs are pushed.
 
-The [recorded priority list](../integer-parser-verified-steps/priority.csv)
+The [recorded priority list](../../../../../archive/experiments/proto/archive/loops/integer-parser-verified-steps/priority.csv)
 ranks `strpbrk` twentieth: WK `20261011T175901Z`, ID 20731, loop-bound
 cluster, 12,263 overlapping compiled callers. No previous prototype README
 measured this root. Earlier `strcspn` prototypes measured analogous nested

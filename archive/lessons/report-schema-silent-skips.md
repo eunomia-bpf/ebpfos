@@ -8,7 +8,7 @@ On 2026-10-03 [7e5b265e](https://github.com/eunomia-bpf/ebpfos/commit/7e5b265e) 
 
 ## Signed constants in saved-state reports
 
-The [attribute-handler prototype](../../experiments/proto/archive/loops/xattr-resolve-verified-steps/analysis.md)
+The [attribute-handler prototype](../experiments/proto/archive/loops/xattr-resolve-verified-steps/analysis.md)
 finds a related omission during state-table review: a store-value pattern
 accepts unsigned tokens but silently skips `store i64 -22` and `-95`.
 All 302 native originals and 604 compiled comparisons already pass. The
@@ -47,7 +47,7 @@ The initial reader and tool-returned diagnostic remain in
 completed guest outcomes or supplies admission/execution credit.
 
 
-The [October19 numeric-entry differential/CSVs](../../experiments/v-verifier/INFERRED-NUMERIC-REGRESSIONS-20261019/analysis.md) records a loud schema failure after successful KVM execution:the shared report mistook four-column stat output for assertion rows andrequired the file-size column tobe1. The generic report now has an explicit bytes mode,which compares every window byte-for-byte with the native reference andrequires successful exit status. Existing assertion-row mode retains its checks. Sixteen host report tests retain changed-byte andnonzero-status refusals,plus binary output;the saved KVM pair re-extracts without a rerun. Output equality remains distinct from execution:768 sampled calls witness one compiled target,while the other linked body has0 sampled calls.
+The [October19 numeric-entry differential/CSVs](../experiments/v-verifier/INFERRED-NUMERIC-REGRESSIONS-20261019/analysis.md) records a loud schema failure after successful KVM execution:the shared report mistook four-column stat output for assertion rows andrequired the file-size column tobe1. The generic report now has an explicit bytes mode,which compares every window byte-for-byte with the native reference andrequires successful exit status. Existing assertion-row mode retains its checks. Sixteen host report tests retain changed-byte andnonzero-status refusals,plus binary output;the saved KVM pair re-extracts without a rerun. Output equality remains distinct from execution:768 sampled calls witness one compiled target,while the other linked body has0 sampled calls.
 
 The [October27 V repeated-switch run/CSVs](../../experiments/v-linking/repeated-scale-20261027/analysis.md) finds five earlier F1 extracts with a mountinfo row in place of their six-column header. The scratch extractor reused its header variable for split mount fields, then rewrote the final table with that value. All data rows still have six columns. Replacing only the first line restores section/cohort/metric/value/unit/detail, and every data row compares unchanged; raw KVM outputs remain in their original result directories, and the prior malformed CSVs are saved under results/v-repeated-scale-20261027/header-repair/. The new extractor keeps the output header separate and reads back all CSV row widths. This is a report repair, with no new guest, function admission or changed execution count attributed to it.
 

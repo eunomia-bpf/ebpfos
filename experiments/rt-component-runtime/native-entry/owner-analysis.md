@@ -11,7 +11,7 @@ No new original is counted toward the 1,012-function BusyBox denominator.
 
 ## Selection and actual contract
 
-WK's [completed selected row](owner-data/wk-selection.csv) admits the original
+WK's [completed selected row](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/wk-selection.csv) admits the original
 body and closure under its scoped measurement. RT uses the matching retained
 execution image's unmodified `fs/tracefs/inode.o`, rather than copying canonical
 IR or substituting a function. This small writer is reached by tracefs
@@ -21,7 +21,7 @@ existing tracefs workload from a directory predicate to live inode state.
 
 The source has one pointer parameter and a void result. Actual BTF FUNC
 **57836**, prototype **18893**, supplies an `inode` pointer. The source's
-[authority tables](owner-data/writer-fields.csv) permit exactly four bytes at
+[authority tables](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/writer-fields.csv) permit exactly four bytes at
 offset eight and four at offset twelve for the original writer. The compiled
 loader installs these tables before verification. Authority over those two
 fields supplies no authority or allocation extent for the containing type.
@@ -34,7 +34,7 @@ allocation and its lifetime before this body could use that contract.
 
 ## Measured preparation and reversal
 
-The [eight transition rows](owner-data/candidate-history.csv) are real KVM
+The [eight transition rows](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/candidate-history.csv) are real KVM
 requests to the compiled C `ebpfos_program_batch` implementation:
 
 1. The first writer load refuses with EACCES, leaving an empty journal at
@@ -66,7 +66,7 @@ inverse, not another replaceable source entry or a source-effect ledger.
 ## Native comparison and retained BusyBox work
 
 Both guests observe the **original native** tracefs ownership writer. Each
-runs 48 [ownership cases](owner-data/owner-cases.csv): root inheritance, an
+runs 48 [ownership cases](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/owner-cases.csv): root inheritance, an
 explicit UID, changed root ownership, an explicit GID, and preservation of
 both explicit fields under further root changes. Device/inode identity stays
 constant within each boot. All field results match between guests. The first
@@ -77,15 +77,15 @@ executed compiled-writer differential**. Every count row says
 `original_native`. BusyBox performs stat and access checks in all eight phases.
 
 All eight previously admitted source modules and sixteen authority tables
-remain [byte-identical to the fresh preceding pair](owner-data/source-regression.csv).
+remain [byte-identical to the fresh preceding pair](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/source-regression.csv).
 The inherited reports check the actual original entries, in-flight switches,
 partial-publication reversals, eventfs deletion/recreation, timestamp writes,
 retired counters and registration inverses against separate native Linux.
 The new preparation refusal leaves these publications available.
 
-[Check scopes](owner-data/checks-summary.csv), [verifier outcomes](owner-data/verifier.csv),
-[prepared programs](owner-data/prepared-programs.csv) and
-[timings](owner-data/timings.csv) retain their distinct meanings. The inherited
+[Check scopes](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/checks-summary.csv), [verifier outcomes](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/verifier.csv),
+[prepared programs](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/prepared-programs.csv) and
+[timings](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/timings.csv) retain their distinct meanings. The inherited
 budget checks include failed load logs; they do not turn a refusal into an
 admission. The reports contain **83 candidate checks**, **95 timestamp checks**,
 **75 lifetime checks**, **430 inherited current checks** and **424 fresh
@@ -94,7 +94,7 @@ processed instructions; each final writer refuses at **97**, and valid
 prefix roots admit at **5,683/5,681**. The read-only native observer admits
 at **23**. Budget remains 1,000,000 for both success and refusal.
 
-The [64 held-call histories](owner-data/existing-group-switches.csv) contain
+The [64 held-call histories](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/existing-group-switches.csv) contain
 eight switches in each existing group. Median switch times range from
 **353.629 ms** for the fault-address group to **3,637.076 ms** for the primary
 eight-entry group, including deliberate holds, publication and transport.
@@ -108,7 +108,7 @@ ordinary-call overhead or zero-cost switching claim follows.
 
 ## Failed attempts and execution identity
 
-[Run history](owner-data/run-history.csv) cites every raw directory:
+[Run history](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/run-history.csv) cites every raw directory:
 
 - `results/rt-busybox-owner-20261015-01/` and `-02/` stop before KVM on an
   unnecessary ambiguous `dentry` header request. Requesting only the adapter's
@@ -133,7 +133,7 @@ ordinary-call overhead or zero-cost switching claim follows.
   eight-component native/compiled pair; its timestamp, lifetime and earlier
   reports pass independently.
 
-The [execution table](owner-data/execution.csv) records four-vCPU, 1,024-MiB
+The [execution table](../../../archive/experiments/rt-component-runtime/native-entry/owner-data/execution.csv) records four-vCPU, 1,024-MiB
 KVM guests using the same retained L1 image, SHA256
 `a97dc24dffb5fd5e71d5ea08705c36aeb427b4544efc8cda1046dc99734d15f7`.
 It contains the recorded generic typed-store/global-contract extensions and

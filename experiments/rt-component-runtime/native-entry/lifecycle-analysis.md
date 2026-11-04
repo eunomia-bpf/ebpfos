@@ -20,7 +20,7 @@ open-boundary measurement still admits all three selected roots with closure
 This step completes registration ownership for the existing group rather
 than adding another BusyBox function. The80% target remains open.
 
-[Source regression](lifecycle-data/lifecycle-source-regression.csv) confirms
+[Source regression](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-source-regression.csv) confirms
 that the selected four-body source bitcode and both per-function write tables
 are byte-identical to the previous group run14. Live objects are still the
 execution image's configured inode/dentry/file objects; the earlier160/168-byte
@@ -80,7 +80,7 @@ retained L1 image runs four vCPUs and1 GiB per guest, once with all native
 bodies and once with the compiled group. The first portion freshly replays
 the previous eight switches, eight wrong-target update rollbacks,256 file
 cases, eight BusyBox workloads and19 refusal/return controls. These are
-[the prefixed preceding-group tables](lifecycle-data/prior-checks.csv).
+[the prefixed preceding-group tables](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/prior-checks.csv).
 
 The new portion performs eight alternating removal/reactivation cycles. Each
 cycle holds an old shmem callback using a worker TID initialized before load.
@@ -122,8 +122,8 @@ reactivation. All eight retained-file checks pass in both guests. This tests
 that the registration lifecycle preserves completed file contents and object
 identity; it does not establish complete file/alias ownership for relayout.
 
-[The64 lifecycle guards](lifecycle-data/lifecycle-guards.csv) cover partial
-removal, stale steps and old-incarnation commands. [All144 counter snapshots](lifecycle-data/lifecycle-counts.csv)
+[The64 lifecycle guards](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-guards.csv) cover partial
+removal, stale steps and old-incarnation commands. [All144 counter snapshots](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-counts.csv)
 conserve entries/completions with zero bad file-mode readbacks. These are
 snapshots, not an independent whole-kernel call census. Source timers/work are
 not registered by these bodies; this is their actual runtime entry ledger,
@@ -131,7 +131,7 @@ not automatic discovery of general Linux source registration effects.
 
 ## Cost, verifier work and failure
 
-[Timings](lifecycle-data/lifecycle-timings.csv) distinguish waiting from activation:
+[Timings](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/lifecycle-timings.csv) distinguish waiting from activation:
 
 | Operation | Minimum | Median | Maximum |
 | --- | ---: | ---: | ---: |
@@ -148,7 +148,7 @@ The fresh ordinary open/close batches measure496.8 ns median native versus
 matching, and do not establish zero overhead or isolate journal machinery.
 No ordinary-call journal lookup or new switching counter is added.
 
-[Program readback](lifecycle-data/prior-programs.csv) remains10/62/210 slots
+[Program readback](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/prior-programs.csv) remains10/62/210 slots
 and10/62/212, with JIT bytes67/376/1,259 and67/376/1,269. The expanded compiled
 manager verifies at3,945 processed instructions. Final shmem programs verify
 at390/408, proc at71 and drop at9; every limit stays1,000,000. Frozen
@@ -159,7 +159,7 @@ KVM commands/consoles remain in raw output. Kernel image source remains
 `.build/rt-native-entry-20261014-01/image-final`. No image is rebuilt/copied;
 newer concurrent gitlinks do not identify this executed image.
 
-[Attempts](lifecycle-data/attempts.csv) retains both new raw roots. Run01's
+[Attempts](../../../archive/experiments/rt-component-runtime/native-entry/lifecycle-data/attempts.csv) retains both new raw roots. Run01's
 native oracle completes; the compiled manager admits at3,945, but expanding
 the diagnostic worker list from8 to16 makes accumulated equality paths exhaust
 the shmem program's verifier budget at1,000,001 (16,333 total states, peak66).

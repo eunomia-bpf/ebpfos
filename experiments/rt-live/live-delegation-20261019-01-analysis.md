@@ -24,9 +24,9 @@ or no-loss claim is made. These are application windows, including CLI creation,
 loader, queries, validation and wait; they exclude compilation/loading and cold
 selection. They do not measure per-call binding overhead. Chronological placement
 and unrelated host guests remain potential sources of variation.
-[Comparisons](live-delegation-20261019-01-data/price/comparisons.csv),
-[all windows](live-delegation-20261019-01-data/price/pairs.csv),
-[application tails](live-delegation-20261019-01-data/price/application-distributions.csv).
+[Comparisons](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/comparisons.csv),
+[all windows](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/pairs.csv),
+[application tails](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/application-distributions.csv).
 
 For the policy-conflict control, keep lookup-original fixed and compare scan-eager
 in mixed placement with scan-original in uniform-original placement. Scan median
@@ -34,16 +34,16 @@ falls5.66%/5.45%, with paired intervals below parity. Keep scan-eager fixed and
 compare lookup-original in mixed placement with lookup-eager in uniform-eager
 placement: lookup median falls92.73%/93.49%, again with paired intervals below
 parity. This tests the two declared policies in this shared workload, not every
-possible adaptive implementation. [Held-peer comparisons](live-delegation-20261019-01-data/price/policy-conflict.csv).
+possible adaptive implementation. [Held-peer comparisons](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/policy-conflict.csv).
 
 **Two existing export names; new linked names0.** The frozen committed72c8ca0cd
 ledger contains3,696 linked names and is unchanged by this step. Per-call cost
 remains unmeasured. Full PoCs5/6 remain unaccepted: original/eager population
 policies still call the native lower VM writer, and this read-only experiment
 does not supply independent compiled mutable algorithms, layout migration or
-joint shared-write inversion. [Summary](live-delegation-20261019-01-data/summary.csv),
-[headline](live-delegation-20261019-01-data/headline.csv),
-[explicit compatibility limits](live-delegation-20261019-01-data/compatibility.csv).
+joint shared-write inversion. [Summary](../../archive/experiments/rt-live/live-delegation-20261019-01-data/summary.csv),
+[headline](../../archive/experiments/rt-live/live-delegation-20261019-01-data/headline.csv),
+[explicit compatibility limits](../../archive/experiments/rt-live/live-delegation-20261019-01-data/compatibility.csv).
 
 ## Actual routing and shared-state checks
 
@@ -56,9 +56,9 @@ retain the same67,268,608-byte read-only inode; every result and the before/afte
 whole database hash agree with native. Each stable worker PID imports two fresh
 views and trials/restores them at its idle boundary. A retained shared-file alias
 matches its original bytes before, during and after both trials.
-[Checks and counts](live-delegation-20261019-01-data/price/acceptance.csv),
-[worker trials](live-delegation-20261019-01-data/worker-trials.csv),
-[delegation records](live-delegation-20261019-01-data/price/delegations.csv).
+[Checks and counts](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/acceptance.csv),
+[worker trials](../../archive/experiments/rt-live/live-delegation-20261019-01-data/worker-trials.csv),
+[delegation records](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/delegations.csv).
 
 The observed compiled guest records **1,208 workload entries**, including
 **1,136 CLI calls through fresh versions3/4**, with both exports witnessed under
@@ -69,16 +69,16 @@ records. New graphs are loaded after the actual worker-launch receipt, and the
 named offer receipts identify their candidate bindings independently of the
 application's labels. Old versions1/2 only supply setup/compatibility work here.
 The unobserved guests do not earn a fabricated per-call count.
-[Actual entries](live-delegation-20261019-01-data/price/entry-attribution.csv),
-[named receipts](live-delegation-20261019-01-data/price/live/named-commands.csv),
-[offers](live-delegation-20261019-01-data/offers.csv).
+[Actual entries](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/entry-attribution.csv),
+[named receipts](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/live/named-commands.csv),
+[offers](../../archive/experiments/rt-live/live-delegation-20261019-01-data/offers.csv).
 
 Every final compiled guest retires eight resident candidates, drains its complete
 owned process tree, and reads ENOENT for all eight root program IDs. The observed
 arm explicitly detaches its eight removable probes after join. Task-only leases
 supply retention in the two probe-free guests. Program-ID exhaustion observes
 reference release rather than physical JIT-page reclamation.
-[Lifetime readback](live-delegation-20261019-01-data/lifetimes.csv).
+[Lifetime readback](../../archive/experiments/rt-live/live-delegation-20261019-01-data/lifetimes.csv).
 
 ## Generic cooperative transfer
 
@@ -103,7 +103,7 @@ SIGPIPE. **79 distinct host controls pass and one historical-manager case skips*
 The changed descriptor-reuse case and its six companion controls pass again after
 that refinement; these are80 distinct cases, not87. Actual positive pidfd/view
 transfer is established by KVM rather than inferred from host diagnostics.
-[Controls](live-delegation-20261019-01-data/controls.csv).
+[Controls](../../archive/experiments/rt-live/live-delegation-20261019-01-data/controls.csv).
 
 There is one loader/switch entry, `tools/rt.py run`; the existing SQLite plan
 emits the ordinary named commands. This adds no per-function runtime handling,
@@ -124,7 +124,7 @@ setup/workload without changing the image. The socket diagnosis follows from tha
 configuration, exit point and code comparison; its raw syscall errno was not
 recorded. Both initial binaries and source are retained in socket-attempt.zip;
 that pair receives no execution or benefit credit.
-[Every boot](live-delegation-20261019-01-data/boots.csv).
+[Every boot](../../archive/experiments/rt-live/live-delegation-20261019-01-data/boots.csv).
 
 Before those boots, a host build lacked sqlite3.h. The matching retained3.45.1
 header and library repair the build without installing packages. The application
@@ -141,7 +141,7 @@ FILE_LOCKING=y, SHA256
 Its inherited2,048-subprogram ceiling versus upstream256 is unchanged. The control
 plane source snapshot is72c8ca0cd with owned overlays; compiler/kernel/input
 identity and source snapshots remain in the raw archives. Before-launch hashes
-match across all final application runs. [Inputs](live-delegation-20261019-01-data/price/inputs.csv).
+match across all final application runs. [Inputs](../../archive/experiments/rt-live/live-delegation-20261019-01-data/price/inputs.csv).
 
 Use the existing `plan.py --live-offers --sqlite-cli PATH --catalog-index INDEX`,
 with one observed block and two fixed32-block plans, through `tools/rt.py run`.
@@ -151,7 +151,7 @@ argv/native command data and matching staged libraries. Extract without new gues
 ```sh
 python3 experiments/rt-live/live-delegation/analyze.py \
   --raw results/rt-live-delegation-20261019-01 \
-  --out experiments/rt-live/live-delegation-20261019-01-data
+  --out archive/experiments/rt-live/live-delegation-20261019-01-data
 ```
 
 The33 core CSVs total242,136 bytes; each is below1MB. Native protocol rows
@@ -166,11 +166,11 @@ archives remain. Two RT roots remain, each below3GB. The largest inactive RT
 output archive, prior memory-versions outputs.zip (2,177,255
 bytes), was also retired after58 core CSVs reproduced exactly. Its analysis,
 extract and inputs.zip remain;complete old output replay is no longer available.
-[Retirement](live-delegation-20261019-01-data/retirement.csv).
+[Retirement](../../archive/experiments/rt-live/live-delegation-20261019-01-data/retirement.csv).
 
 On subsequent late-offer repair `4799e7234`, this run's pushed
 outputs.zip (4,775,160 bytes), the largest inactive RT
 output archive, was retired after33 core CSVs reproduced byte-for-byte. The
 analysis,extract and inputs.zip remain;earlier full-output replay statements
 describe the pre-retirement state. See the later
-[retirement receipt](late-offer-20261019-01-data/retirement.csv).
+[retirement receipt](../../archive/experiments/rt-live/late-offer-20261019-01-data/retirement.csv).

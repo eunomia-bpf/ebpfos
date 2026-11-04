@@ -9,8 +9,8 @@ Separate native/compiled KVM guests match256 file cases,256 directory/symlink
 cases and eight32-line BusyBox outputs. Eight held calls and eight failed
 partial updates pass48 checks. A fresh earlier-filesystem lifecycle replay
 passes119 checks on the same image. [Analysis](setup-analysis.md),
-[checks](setup-data/checks.csv), [counts](setup-data/counts.csv),
-[timings](setup-data/timings.csv), [attempts](setup-data/attempts.csv).
+[checks](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/checks.csv), [counts](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/counts.csv),
+[timings](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/timings.csv), [attempts](../../../archive/experiments/rt-component-runtime/native-entry/setup-data/attempts.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-setup \

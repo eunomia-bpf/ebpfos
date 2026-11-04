@@ -2,7 +2,7 @@
 
 Fixing each new rejection with a bespoke pointer or loop rule can accumulate compiler exceptions without a coherent account of the underlying Linux idiom.
 
-The [October22 qualified-reader report/CSV](../../experiments/p-asm-files/qualified-reader-objects-20261022/analysis.md) catches a census omission: a standalone 281-function eligibility scan missed a read-only contract revealed by composed callees. Scanning physical and retained source prototypes expands paired relinks from 325 to 983. Eligibility is not gain: the result is one newly admitted body, zero complete closures, and a remaining check_ids field-span refusal; execution controls cover two existing readers, not that blocked closure.
+The [October22 qualified-reader report/CSV](../experiments/p-asm-files/qualified-reader-objects-20261022/analysis.md) catches a census omission: a standalone 281-function eligibility scan missed a read-only contract revealed by composed callees. Scanning physical and retained source prototypes expands paired relinks from 325 to 983. Eligibility is not gain: the result is one newly admitted body, zero complete closures, and a remaining check_ids field-span refusal; execution controls cover two existing readers, not that blocked closure.
 
 ## What happened
 

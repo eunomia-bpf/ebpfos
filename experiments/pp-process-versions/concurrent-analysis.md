@@ -59,20 +59,20 @@ are verified eBPF, while page-cache/COW algorithms remain native Linux.
 General direct-call routing and integration into RT's full current workload
 remain open.
 
-[Concurrency summary](concurrent-data/concurrent-summary.csv),
-[thread observations](concurrent-data/concurrent-callers.csv),
-[updates](concurrent-data/concurrent-updates.csv),
-[costs](concurrent-data/costs.csv),
-[prior phase outcomes](concurrent-data/outcomes.csv),
-[lifetimes](concurrent-data/lifetime.csv), and
-[RT journal](concurrent-data/rt-integration.csv) reproduce with
+[Concurrency summary](../../archive/experiments/pp-process-versions/concurrent-data/concurrent-summary.csv),
+[thread observations](../../archive/experiments/pp-process-versions/concurrent-data/concurrent-callers.csv),
+[updates](../../archive/experiments/pp-process-versions/concurrent-data/concurrent-updates.csv),
+[costs](../../archive/experiments/pp-process-versions/concurrent-data/costs.csv),
+[prior phase outcomes](../../archive/experiments/pp-process-versions/concurrent-data/outcomes.csv),
+[lifetimes](../../archive/experiments/pp-process-versions/concurrent-data/lifetime.csv), and
+[RT journal](../../archive/experiments/pp-process-versions/concurrent-data/rt-integration.csv) reproduce with
 `concurrent_report.py --run results/pp-concurrent-20261016-01 --out <directory>`.
 `concurrent_run.py` reconstructs the guest with the retained image/runtime
 and builds only the C caller worker with GCC 13.3 and pthreads.
 
 After evidence commit `aacb0c625` reached origin/main, the owned build tree
 was removed with no live cwd/file/mapping references. The
-[retirement extract](concurrent-data/build-retirement.csv) records 47,345,664
+[retirement extract](../../archive/experiments/pp-process-versions/concurrent-data/build-retirement.csv) records 47,345,664
 allocated bytes removed. Exact compressed execution inputs and the reused
 image remain; no `.build/pp-*` tree remains. Raw retirement record:
 `results/pp-concurrent-20261016-01/build-retirement.json.gz`.

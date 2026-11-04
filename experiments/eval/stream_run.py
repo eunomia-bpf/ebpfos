@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tarfile
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'experiments/rt-live'))
+sys.path.insert(0,str(ROOT/'archive/experiments/rt-live'))
 from component_run import guest,packed
 
 
@@ -28,7 +28,7 @@ def main():
             ms=[m for m in t if m.isfile()and m.name.endswith('/source/'+name)];assert len(ms)==1
             path=source/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(t.extractfile(ms[0]).read())
     for name in ['stream_control.cpp','usefulness/protected_stream.c','usefulness/protected_stream.h','usefulness/lifecycle.h','usefulness/sodium_pool.c']:
-        path=source/'experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'experiments/eval'/name).read_bytes())
+        path=source/'archive/experiments/eval'/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((ROOT/'archive/experiments/eval'/name).read_bytes())
     sdk=a.sdk.resolve();includes=['-I'+str(sdk/'include/uapi'),'-I'+str(sdk/'tools/include'),'-I'+str(sdk/'tools/lib')]
     llvm=shlex.split(subprocess.check_output(['llvm-config-18','--link-static','--ldflags','--system-libs','--libs','support'],text=True))
     builds=[('controller',['clang++-18','-static','-O2','-std=c++17','-DRT_ENTRY_CAPACITY=272','-DRT_INDEPENDENT_OBJECTS',*includes,'-I/usr/lib/llvm-18/include',str(source/'experiments/eval/stream_control.cpp'),str(inputs/'field_authority.o'),str(inputs/'field_authority_load.o'),str(a.libbpf.resolve()),*llvm,'-lelf','-lz','-lzstd']),('stream-worker',['gcc','-O2','-Wall','-Wextra','-I'+str(work/'include'),str(source/'experiments/eval/usefulness/protected_stream.c'),str(inputs/'libsodium.so.23'),'-Wl,-rpath,/'])]

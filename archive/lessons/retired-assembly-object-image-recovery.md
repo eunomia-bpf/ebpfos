@@ -68,7 +68,7 @@ whole-image comparison; [AGENTS.md](../../AGENTS.md) owns honest scope and
 shared-disk handling. A corrupt existing object retains its error rather
 than silently selecting another source.
 
-The October 23 [bitmap comparison](../../experiments/p-asm-files/loop-state-refresh-20261023/analysis.md)
+The October 23 [bitmap comparison](../experiments/p-asm-files/loop-state-refresh-20261023/analysis.md)
 also needed original assembly in its separate native oracle. Its LLVM IR
 calls `__sw_hweight64` only inside inline assembly, so IR extraction supplies
 no helper body and the first native link fails. Linking the canonical

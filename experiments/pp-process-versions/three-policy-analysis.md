@@ -78,11 +78,11 @@ policy functions execute as verified eBPF. General per-process direct-call
 routing, VMA-field-reading policies and adoption in RT's current 272-function
 workload remain open; these tests add no globally linked functions.
 
-[Outcomes](three-policy-data/three-outcomes.csv),
-[every request](three-policy-data/three-calls.csv),
-[every update](three-policy-data/three-updates.csv),
-[callers](three-policy-data/three-callers.csv),
-[cost windows](three-policy-data/aligned-costs.csv) and the earlier regression
+[Outcomes](../../archive/experiments/pp-process-versions/three-policy-data/three-outcomes.csv),
+[every request](../../archive/experiments/pp-process-versions/three-policy-data/three-calls.csv),
+[every update](../../archive/experiments/pp-process-versions/three-policy-data/three-updates.csv),
+[callers](../../archive/experiments/pp-process-versions/three-policy-data/three-callers.csv),
+[cost windows](../../archive/experiments/pp-process-versions/three-policy-data/aligned-costs.csv) and the earlier regression
 tables reproduce with `three_policy_report.py --run
 results/pp-three-policy-20261016-01 --out <directory>` (31 CSVs).
 `rt_run.py --three-policy-callers` builds the focused C/C++ callers,
@@ -91,6 +91,6 @@ also uses the retained `call-prefix-comparison.json.gz` for that image.
 
 After evidence commit `eff1f5278` was pushed, the one owned build tree
 was removed: 53,096,448 allocated bytes (50.6 MiB), with no live process
-references and no remaining PP build trees. The [retirement CSV](three-policy-data/build-retirement.csv)
+references and no remaining PP build trees. The [retirement CSV](../../archive/experiments/pp-process-versions/three-policy-data/build-retirement.csv)
 and raw `build-retirement.json.gz` retain the record. All raw execution inputs
 and borrowed kernel/SDK inputs remain available.

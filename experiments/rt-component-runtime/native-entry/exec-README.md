@@ -10,8 +10,8 @@ Separate native/compiled four-vCPU KVM runs match256 file cases,256 type cases,
 256 real exec results and eight BusyBox outputs. Eight old exec calls are held
 across switches; eight partial updates reverse. All61 checks pass. A fresh
 preceding two-entry setup regression passes48 checks. [Analysis](exec-analysis.md),
-[checks](exec-data/checks.csv), [exec results](exec-data/exec-cases.csv),
-[timings](exec-data/timings.csv), [runs](exec-data/attempts.csv).
+[checks](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/checks.csv), [exec results](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/exec-cases.csv),
+[timings](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/timings.csv), [runs](../../../archive/experiments/rt-component-runtime/native-entry/exec-data/attempts.csv).
 
 ```sh
 python3 experiments/rt-component-runtime/native-entry/run.py --busybox-exec \

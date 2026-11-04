@@ -14,8 +14,8 @@ mmap versions. This is not a whole-image batch. The original/eager component
 graphs, native image, SQLite library and database are recovered byte-for-byte
 from the previous pushed replay bundle. No new source admission is claimed;
 the named service performs their ordinary current-image loads and entry checks
-again. [Inputs](sqlite-threads-20261019-01-data/inputs.csv),
-[commands and replies](sqlite-threads-20261019-01-data/live/named-commands.csv).
+again. [Inputs](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/inputs.csv),
+[commands and replies](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/live/named-commands.csv).
 
 ## The real reporting failure and generic repair
 
@@ -25,8 +25,8 @@ from the lower TID and required `TID == TGID`. With the real threaded run,
 `report-task` succeeded but discarded every SQLite worker counter as unrelated.
 It reported 18 setup calls. Its complete output and compact pre-repair tables
 are retained; these are actual readbacks, not fabricated fixture failures.
-[Before counts](sqlite-threads-20261019-01-data/before-functions.csv),
-[discarded threads](sqlite-threads-20261019-01-data/before-excluded.csv).
+[Before counts](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/before-functions.csv),
+[discarded threads](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/before-excluded.csv).
 
 The shared collector and checked-table reader now resolve the kernel-observed
 TGID to the session's actual exec receipt and optional cooperative ancestry.
@@ -38,7 +38,7 @@ pair reads back as 470 calls. Six new real-table regression controls and the
 existing ancestry/session/capability controls run 50 tests: **49 pass, one
 existing manager-layout control skips because its historical build was retired**.
 These are host readbacks and transport controls, not additional KVM boots.
-[Correct counts](sqlite-threads-20261019-01-data/live/task-counts.csv).
+[Correct counts](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/live/task-counts.csv).
 
 ## Actual thread selection and shared-state obligations
 
@@ -61,9 +61,9 @@ The actual 452 worker hits split 21/21 between scan versions and 205/205 between
 lookup versions, including five diagnostic mappings per worker/version.
 The other 432 hits are ordinary SQLite request mappings. Counts are aggregate
 per worker/version; no per-cell execution attribution is inferred.
-[Tasks and requests](sqlite-threads-20261019-01-data/applications.csv),
-[native sibling controls](sqlite-threads-20261019-01-data/leaders.csv),
-[worker counts](sqlite-threads-20261019-01-data/worker-counts.csv).
+[Tasks and requests](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/applications.csv),
+[native sibling controls](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/leaders.csv),
+[worker counts](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/worker-counts.csv).
 
 Representation is unchanged. Both compiled wrappers reuse the existing typed
 native mapping boundary and add no direct mutable kernel-field algorithm.
@@ -75,9 +75,9 @@ only at its own idle boundary. Thread join and the named exec receipt drain the
 work before producer rollback. The test does not reclaim arbitrary suspended
 kernel stacks or asynchronous callbacks. Layout migration and joint undo of
 completed mapping effects are not exercised.
-[Checks](sqlite-threads-20261019-01-data/checks.csv),
-[shared inode](sqlite-threads-20261019-01-data/objects.csv),
-[drain/rollback readback](sqlite-threads-20261019-01-data/live/readback.csv).
+[Checks](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/checks.csv),
+[shared inode](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/objects.csv),
+[drain/rollback readback](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/live/readback.csv).
 
 This establishes calling-task selection, including native siblings sharing the
 same mm. It does not establish a process-wide atomic switch of all threads or
@@ -108,7 +108,7 @@ python3 tools/rt.py run --plan .build/rt-distinct-components-image-20261018-01/s
   --out results/rt-sqlite-threads-replay --guest-jobs 1
 python3 experiments/rt-live/sqlite-named/thread_analyze.py \
   --raw results/rt-sqlite-threads-20261019-01 \
-  --out experiments/rt-live/sqlite-threads-20261019-01-data
+  --out archive/experiments/rt-live/sqlite-threads-20261019-01-data
 ```
 
 The prior compact replay ZIP supplies unchanged source/image inputs; this run's
@@ -125,5 +125,5 @@ before removing their directories. A replay after expanded-original retirement
 reproduces all **20 guest-data CSVs byte-for-byte**, with zero compiler or KVM
 calls. Two additional CSVs retain host-control and retirement counts. Both RT
 build roots remain below3GiB (763MiB and1.2GiB), with no threaded-run tree left.
-[Retirement/readback](sqlite-threads-20261019-01-data/retirement.csv),
-[host controls](sqlite-threads-20261019-01-data/host-controls.csv).
+[Retirement/readback](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/retirement.csv),
+[host controls](../../archive/experiments/rt-live/sqlite-threads-20261019-01-data/host-controls.csv).
