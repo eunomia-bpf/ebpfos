@@ -622,3 +622,91 @@ was changed. Raw attempts and commands are retained under
 | `futex_wait` | trusted | native_call_contract: native function futex_setup_timer requires a complete memory contract |
 | `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
 | `folio_mark_accessed` | trusted | field_authority: pointer store: field authority missing for func#0 type=53156 off=0 size=1 |
+
+
+### Current-main KOperation-on E9: af979c7ee0 / b14c38b30d
+
+The final replay freezes compiler main `af979c7ee0` and its recorded kernel
+`b14c38b30d`. KOperation is enabled; `CONFIG_EBPFOS_VERIFIER_ABLATION` is unset
+and no ablation boot parameter is supplied. The current committed BTF completer
+was rebuilt too. These are ordinary production-verifier load results.
+
+All five batches completed: **271 unique real loads**, comprising the unchanged
+250-function sample and 21 configured paper targets; four targets are absent.
+The sample is **3 verified, 219 trusted, 28 unresolved bindings**. The verified
+set remains `is_hpet_enabled`, `lpit_read_residency_count_address`, and
+`test_ti_thread_flag`: **zero newly verified and zero lost** versus `7a66854c8d`.
+First `native_sequence` rejections fall **10 to 5** in the sample and **1 to 0**
+among present targets. This is barrier removal, with no new admission gain.
+All 21 present targets remain trusted: 9 next require Native-callee memory
+contracts, 10 pointer provenance, 1 KOperation registration, and 1 field
+write authority. The whole 4,956-function class was not freshly replayed.
+
+`cp_new_stat` now reaches KOperation registration (BTF id 44115), following its
+real translated `rep_movs_alternative` body. The remaining sample
+`native_sequence` roots are `icl_update_topdown_event`,
+`bio_alloc_irq_cache_splice`, `amd_e400_c1e_apic_setup`,
+`fred_sysvec_error_interrupt`, and `__sbitmap_queue_get_batch`. Source diagnostics
+identify RDPMC, CLI/STI, IRQ-stack POP, and locked AND respectively. Registering
+legacy compound descriptors wholesale is not justified by this result.
+
+Against the fixed older-image control `74b6e0b3ba`, one binding failure advances:
+`bpf_validate_kop_proof_seq` now loads in the trusted tier and next stops at
+`callx requires a non-NULL trusted BTF function pointer`. This is a composed-main
+measurement; it does not isolate KOPS changes from other lanes' landed work.
+
+The exact-main image retained 22,355 real LLVM function definitions in its
+144,165,220-byte paired source module. Assembly input selection uses the
+21,233 actual function definitions in the retained Native49 cohort and actual
+current ELF text extents. `llvm-nm` on bitcode also enumerates module assembly
+symbols, so it was unsuitable as a source-body inventory: that preliminary
+catalog was corrected before any canonical load. The final 1,805 candidates
+produce 35 translated native functions through the existing preparation pass.
+These are input/preparation statistics, not verifier acceptance counts.
+The refreshed committed completer produced byte-identical BTF on this image;
+its provenance was nevertheless checked against the frozen main source.
+
+Existing host extraction/DF controls pass, and the extracted protected-CALL
+fixture has 1,024 paired native/BPF executions with zero differences on the
+recorded 1891ea03 kernel. Actual native fault delivery remains untested.
+This step changes compiler transport; no new opcode descriptor was added and
+no new single-opcode conformance claim is made for a legacy descriptor.
+The unsound intermediate alias-declaration change `fa9343068a` was corrected
+forward by `a1259a3772`; final inputs use the correction. Use of that intermediate
+commit by other lanes is unknown.
+
+Raw commands and complete load rows are under
+`results/kops-e9-main-kernel-20261104/`. Actual object/IR load inputs are retained
+under `/workspaces/kops-inputs/e9-call-main-kernel-20261104/loaded-inputs`.
+The three owned scratch trees and superseded extraction/preparation outputs
+were deleted after all owned jobs ended; no other lane's path was removed.
+`e9-call-main-results.csv` gives every function's next barrier and
+`e9-call-main-config.json` records versions, all five receipts and cleanup.
+
+| Paper target | Result | Next barrier |
+|---|---|---|
+| `vfs_read` | trusted | native_call_contract: native function rw_verify_area requires a complete memory contract |
+| `vfs_write` | trusted | native_call_contract: native function rw_verify_area requires a complete memory contract |
+| `ksys_read` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `ksys_write` | trusted | native_call_contract: native function fdget_pos requires a complete memory contract |
+| `rw_verify_area` | trusted | pointer_provenance: R2 invalid mem access 'untrusted_ptr_or_null_' |
+| `vfs_fstatat` | trusted | native_call_contract: native function do_getname requires a complete memory contract |
+| `vfs_statx` | trusted | native_call_contract: native function filename_lookup requires a complete memory contract |
+| `cp_new_stat` | trusted | koperation_registration: kfunc btf_id 44115 is not registered as a KOperation |
+| `vfs_getattr` | trusted | native_call_contract: native function vfs_getattr_nosec requires a complete memory contract |
+| `page_cache_sync_ra` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_async_ra` | trusted | pointer_provenance: R7 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_ra_order` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_read` | trusted | pointer_provenance: R5 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_get_pages` | trusted | pointer_provenance: R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first |
+| `generic_file_read_iter` | trusted | pointer_provenance: R7 invalid mem access 'trusted_ptr_or_null_' |
+| `ext4_file_read_iter` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `anon_pipe_read` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `anon_pipe_write` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `unix_stream_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_sendmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `tcp_recvmsg` | not_in_configuration | not_in_configuration: No source definition in retained Native49 rung-1 linked IR |
+| `futex_wake` | trusted | native_call_contract: native function get_futex_key requires a complete memory contract |
+| `futex_wait` | trusted | native_call_contract: native function futex_setup_timer requires a complete memory contract |
+| `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `folio_mark_accessed` | trusted | field_authority: pointer store: field authority missing for func#0 type=53156 off=0 size=1 |
