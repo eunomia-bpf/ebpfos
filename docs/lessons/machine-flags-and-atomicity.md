@@ -2,6 +2,17 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
+The [November 4 fault-store record and CSV](../../experiments/koperation/2026-11-04/analysis.md)
+finds five emitted instructions behind descriptors named for one MOV. Inspect
+actual emitter bytes before treating an existing descriptor as one operation.
+Ordinary MOV stores already have BPF meaning; source exception metadata can
+emit zero bytes while retaining the ordinary store and both verifier paths.
+When the JIT emits no MAY_GOTO timeout counter, its fault edge must supply no
+eventual-exit witness either: stock analysis must still reject unbounded loops.
+Sixty-four load controls, sixteen JIT-length pairs and 3,072 normal-execution
+native/BPF pairs match. None of these controls induces page-fault dispatch.
+
+
 The [October 30 native-assembly comparison](../../experiments/p-compiler/c6/analysis.md)
 also exposes a test-state trap. Native Clang and the BPF producer both leave
 an x87 input on a taken asm-goto edge. Sequential oracle calls in one FPU
