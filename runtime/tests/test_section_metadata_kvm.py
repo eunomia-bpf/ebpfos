@@ -1135,9 +1135,9 @@ int main(void) {
 def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen = os.environ.get('WK_NATIVE_CODEGEN')
-    compiler = os.environ.get('SECTION_CENSUS_COMPILER')
-    if not supplied or not codegen or not compiler:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_CENSUS_COMPILER')
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or build('../aot/census_unit.cpp')
     source, load, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
     source.write_text('target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
         'target triple = "bpf"\n'
@@ -1175,10 +1175,9 @@ def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
 def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     codegen = os.environ.get('WK_NATIVE_CODEGEN')
-    compiler = os.environ.get('SECTION_CENSUS_COMPILER')
-    if not supplied or not codegen or not compiler:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_CENSUS_COMPILER')
-    from tests.toolchain import build
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or build('../aot/census_unit.cpp')
     _, provider, providers, native_names, resolved = prepare_source_constant_import(tmp_path)
     source_c, source = tmp_path/'root.c', tmp_path/'root-debug.ll'
     source_c.write_text('extern const unsigned char literal[4] __attribute__((section(".ksyms")));\n'

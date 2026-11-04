@@ -281,7 +281,9 @@
   "test_environment": {
     "EBPFOS_TEST_TOOLS": "/var/tmp/section-test-tools",
     "SECTION_EXPORT_DRIVER": "/workspaces/SECTION-inputs/build/section-export/image_export",
-    "SECTION_SOURCE_COMPILER": "/workspaces/SECTION-inputs/source-refresh-compiler/census-unit"
+    "SECTION_SOURCE_COMPILER": "/workspaces/SECTION-inputs/source-refresh-compiler/census-unit",
+    "SECTION_SYMBOL_EXPORT_DRIVER": "/workspaces/SECTION-inputs/build/section-export/image_export",
+    "WK_NATIVE_CODEGEN": "/workspaces/SECTION-inputs/source-refresh-compiler/bpf-codegen"
   },
   "test_runner": "pytest 9.2.0 with pytest-xdist 3.8.0 in a temporary environment; repository test selection is unchanged.",
   "native_ir": [
