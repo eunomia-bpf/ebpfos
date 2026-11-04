@@ -113,7 +113,7 @@
     "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
     "export_kernel_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "export_kernel_scope": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json",
-    "phase": "Source0 and full corpus preparation complete; canonical A binds pools/KOperations, then matched engine44 KVM export; MEASURE comparison and B pending",
+    "phase": "Source0, corpus preparation and pool/target binding complete; full matched-engine44 KVM admission/export active; MEASURE pre-B comparison and B pending",
     "extractor_pid": null,
     "source_environment_interruption": "results/rung4-isolation/full-source/source-environment-interruption.json",
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
@@ -131,7 +131,10 @@
     "source_complete": true,
     "A_owner": "results/rung4-isolation/full-source/A-owner.json",
     "A_interruption": "results/rung4-isolation/full-source/native-entry-metadata-recovery/A-interruption-20261104T0826.json",
-    "preparation_status": "results/rung4-isolation/full-source/compile-04-isolation/1-status.json"
+    "preparation_status": "results/rung4-isolation/full-source/compile-04-isolation/1-status.json",
+    "binding_status": "results/rung4-isolation/full-source/compile-04-isolation/3-status.json",
+    "export_memory": "results/rung4-isolation/full-source/compile-04-isolation/4-memory.txt",
+    "export_run": "results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
