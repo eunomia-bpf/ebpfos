@@ -67,6 +67,8 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_me
     if resume and status_path.exists() and same_command:
         status = json.loads(status_path.read_text())
         if not status['returncode']:
+            from tools.eval.function_table import observe
+            observe('stage', stage=stage, raw=str(raw), input_use='retained')
             return
     if any((raw/(stage+suffix)).exists() for suffix in ('.log', '-status.json', '-command.json')):
         # Keep failed or interrupted attempts and replaced commands, including
@@ -93,6 +95,8 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_me
         result = subprocess.run(argv, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
     status = dict(returncode=result.returncode, seconds=time.monotonic()-before)
     (raw/(stage+'-status.json')).write_text(json.dumps(status)+'\n')
+    from tools.eval.function_table import observe
+    observe('stage', stage=stage, raw=str(raw), input_use='fresh', **status)
     if result.returncode:
         raise RuntimeError(f'{stage} exited {result.returncode}; see {raw / (stage+".log")}')
 
@@ -918,6 +922,8 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                    definition_image=definition_image,
                    step_seconds=seconds,
                    completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
+    from tools.eval.function_table import measurement_identity
+    receipt.update(measurement_identity())
     runtime_receipt = report/'stages/runtime/result.json'
     if (config.get('runtime') or config.get('live')) and runtime_receipt.exists():
         receipt['runtime_status'] = json.loads(runtime_receipt.read_text())['status']
@@ -949,10 +955,27 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                   'The completed stages are published; unavailable later stages remain unknown.')
     lines += ['', 'Conclusion: '+conclusion, '']
     (report/'analysis.md').write_text('\n'.join(line.rstrip() for line in lines))
+    from tools.eval.function_table import refresh_after_receipt
+    refresh_after_receipt(ROOT)
     return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' and receipt.get('live_status') != 'failed' else 1
 
 
 def main(argv=None):
+    from tools.eval.function_table import ACTIVE, git_state, refresh_after_receipt
+    try:
+        repository = git_state(ROOT)
+    except Exception:
+        repository = {}
+    state = dict(repository=repository, observations=[])
+    token = ACTIVE.set(state)
+    try:
+        return measurement_main(argv)
+    finally:
+        ACTIVE.reset(token)
+        refresh_after_receipt(ROOT)
+
+
+def measurement_main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path)
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')

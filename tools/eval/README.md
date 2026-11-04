@@ -1,5 +1,23 @@
 # Evaluation tools
 
+`python3 -m tools.eval function-table` writes [the generated function table](../../docs/function-status.md)
+from TEST's `function_check` receipts and the existing `measure` outputs.
+It runs no check, compiler or guest and imposes no acceptance threshold.
+TEST's existing pytest runner records each marked test automatically under
+`results/function-checks/` and refreshes the page on completion; `measure`
+also refreshes it after writing its result. `--watch` observes receipts from
+already-running older producers. The documented test node IDs in
+`docs/testing.md` declare rows, not verdicts. Missing receipts say `no receipt`;
+missing identity/freshness fields say `unrecorded`. Saved legacy A/B command
+and status pairs are read without executing them, and never supply an invented
+commit or execution date. A skipped or interrupted test is not a pass.
+The receipt retains setup/call/teardown, the first failure, runner HEAD and
+draft paths, actual guest image paths/versions and fresh/retained stage use.
+The kernel commit is unrecorded when the input image has no build receipt;
+the current kernel checkout is never substituted for a retained guest's commit.
+The page is a local generated publication; commit its changed rows through
+the normal explicit-path Git workflow, without editing the results by hand.
+
 `python3 -m tools.eval measure` measures the AOT image under
 [docs/measurement.md](../../docs/measurement.md). Component census, W2
 transactions and per-function census are diagnostics; their source, entry

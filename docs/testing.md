@@ -143,8 +143,11 @@ make kvm-test GUEST_CONFIG=/workspaces/TEST-inputs/guest-cases.json
 
 Use the prepared Python environment with `PYTHON` when needed. Advance to the
 next rung only after both results pass, replacing `1` with that rung number.
-The per-rung status and actual errors are in
-`/workspaces/.agent-state/full-test/functions.md`.
+The per-rung status and actual errors are in the
+[generated function table](function-status.md). Run
+`python3 -m tools.eval function-table` to regenerate it from receipts.
+The existing pytest runner records marked checks and refreshes this page
+automatically; TEST runs checks rather than writing verdicts into Markdown.
 
 The canonical rung 1 case uses the matching Native49 source/oracle and v6
 backend for preparation and binding. Its native inputs, final export manifest
@@ -265,8 +268,8 @@ collection filter. Seven direct lit wrappers duplicated pytest discovery; their
 unchanged tests now run once through pytest, with the keep entries updated.
 Shared-checkout additions must still follow the 300-item
 pytest-plus-lit budget in [AGENTS.md](../AGENTS.md). All KVM function checks
-and their imported fixtures remain; their actual execution status stays in
-`/workspaces/.agent-state/full-test/functions.md`. See the
+and their imported fixtures remain; their actual execution status stays in the
+[generated function table](function-status.md). See the
 [cleanup results and limits](../experiments/testclean/applied/analysis.md).
 
 The AOT container case uses its own image profile. Run it through the same
@@ -296,8 +299,11 @@ option and boot its newly packaged AOT image.
 
 TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
 and its exit status in `<UTC timestamp>.rc`. The latest result of each function
-is in `/workspaces/.agent-state/full-test/functions.md`, including the tested
-commit, time, failing case and evidence limits. Focused host checks do not
+is generated in [function-status.md](function-status.md) from its marked test
+receipt, including the tested commit, time, failing case and raw path.
+Receipts are under `results/function-checks/`; `measure` outputs supply the
+verified shares. Missing receipts and unrecorded metadata remain explicit.
+The old agent-state table is a pointer to this page. Focused host checks do not
 replace a function's last KVM result. The existing Makefile lock serializes
 TEST's function checks, focused checks and full suite. A full suite runs when
 a change affects many modules or a schedule item finishes.

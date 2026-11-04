@@ -1,9 +1,9 @@
 # Current implementation work
 
 This is the current schedule, checked on 2026-11-03 against the
-[results index](results-index.md) and the owning Workspace's A/B table at
-`/workspaces/.agent-state/full-test/functions.md`. That table owns live job
-state. The [design index](design/README.md), [formal design](../formal/design.md)
+[results index](results-index.md). The [generated function table](function-status.md)
+owns receipt-backed results; this file records assignments and next work.
+The [design index](design/README.md), [formal design](../formal/design.md)
 and [AGENTS.md](../AGENTS.md) retain their authority.
 
 Completed detail, earlier failures, old assignments and the original schedule
@@ -18,14 +18,12 @@ A means the configured compiled corpus loads/exports in real KVM. B means the
 resulting AOT image boots and matches the same native workloads. Source or
 composition completion alone passes neither check.
 
-| Rung | A | B | Evidence and next step |
-|---|---|---|---|
-| 1 minimal | **Done** | **Done** | Native49/AOT51, complete v6 export and matching BusyBox, virtio block and console; [report](../experiments/aot/a3d/rung1/analysis.md) |
-| 2 network | **Done** | **Done** | Native42/AOT45, complete callback-repaired export and matching network plus preceding workloads; [report](../experiments/aot/a3d/rung2/analysis.md) |
-| 3 filesystems | **Done** | **Done** | Native36/AOT50: complete matched-JIT export, production AOT link, and matching BusyBox, virtio/block, TCP/Unix, filesystem and console output. Earlier capture/AOT46/AOT47 failures remain retained; [completed acceptance](../experiments/aot/a3d/rung3/analysis.md) |
-| 4 isolation | **Done** | **Done** | Native37/global-VAR Source and matched engine44 complete canonical A; production full-manifest AOT link and paired B pass after generic pool binding698f925af7. MEASUREbec2cc2e8a comparison checked before B. BusyBox, console/block, network, filesystems and cgroup/namespaces match; [completed report](../experiments/aot/a3d/rung4/analysis.md). Raw results/rung4-isolation/full-source/rung4-acceptance.json |
-| 5 BPF subsystem | **Pending** | **Pending** | No completed priority-sequence A/B result |
-| 6 full configuration | **Pending** | **Pending** | Finite build/boot smoke controls do not replace the full-source A/B checks |
+Current A/B verdicts, full-configuration execution, verified shares, runtime,
+replacement/rollback, scoped versions and performance come from the
+[generated function table](function-status.md). Regenerate with
+`python3 -m tools.eval function-table`; do not hand-write verdicts here.
+Historical reports retain their original cohorts; Native49/AOT51 remains the
+canonical rung1 record. An absent imported receipt does not revoke that history.
 
 The old WK prepared-image tiers and init pilots remain historical populations.
 Do not combine their counts with the configured source ladder. Coverage is
@@ -35,19 +33,15 @@ published by the existing measurement path, not estimated from these statuses.
 
 | Work | Owner / status | Remaining acceptance |
 |---|---|---|
-| A3d: configured source ladder | IMAGE rung4 A/B complete; RUNG2 prepares shared-cohort rung5 | Rungs1-4 complete A/B pass. Rung5 complete acceptance remains pending. Share UNITS extraction/cache and keep each matching native oracle; later-rung preparation is not acceptance |
-| Runtime component publication | LINK alone; MEASURE owns numbers after runtime passes | Kernel28d294236 repairs non-rejecting optional exception decoding;05a9c680c also preserves first-instruction KOperation annotations. Actual decoder host controls pass, including the reproduced first-instruction regression. Refreshed matching Native1-derived ftrace capture and selected UNITS composition pass. Global seq_putc KVM passes compiled execution/native outputs and independent original-entry byte restoration; global state publication, native workload parity and synchronous detach pass separately. The sole complete runtime continuation is running without the test lock per operator, after12GiB preflight, using shared Source compiler concurrency; no complete result or inline-holder qualification yet. Earlier ENOENT/JIT failures remain historical. Partial-selection linker lifetime repair is qualified. LIVE owns AOT live replacement |
-| AOT live replacement | LIVE; repaired full-rung attempt completed with a target-binding failure | Matching Native2/AOT4 boot parity passed; the full entry check loaded its corpus, then `entry_prepare` resolution failed with ENOENT before publication. Full replacement/restoration remain unproved; [current attempt and limits](../experiments/aot/liveaot/current-rungs/analysis.md#whole-repaired-rung-1-load-reaches-target-binding) |
+| A3d: configured source ladder | IMAGE / RUNG2 | Share UNITS extraction/cache and keep each matching native oracle; later-rung preparation is not acceptance. Results come from the [generated table](function-status.md). |
+| Runtime component publication | LINK; MEASURE owns numbers | Continue the sole matching runtime composition and inline-holder closure. Keep the operator-authorized unlocked continuation and shared Source concurrency. Results come from the [generated table](function-status.md). LIVE owns AOT live replacement. |
+| AOT live replacement | LIVE | Complete matching publication and rollback; results come from the [generated table](function-status.md). [Input scope and history](../experiments/aot/liveaot/current-rungs/analysis.md). |
 | C4 and verifier causes | VERIFIER; native ABI/call-boundary and typed pointer evidence | Focused Native/component/callx controls pass; broader caller-context and typed-tail contracts remain. Take actual current-cohort failures; F8 and unassigned verifier work wait; [report](../experiments/verifier-call-boundary/analysis.md) |
 | Pointer/storage verifier classes | Active verifier/vpointer investigations | Preserve original normal-verifier refusals and the trusted tier; promote only the actual compiler/verifier/JIT result; [verifier reports](../experiments/verifier/2026-11-02/analysis.md) |
-| M1 / staged measurement | MEASURE | Rungs1/2, original rung3 and corrected rung4 compilation/admission/AOT boot published; rung4 definitions/compiled/running27953, verified2811, native0, live unknown; corrected rung3 and runtime/live wait for matching receipts; [rung4 six numbers](../experiments/measure/rungs/04-isolation/2026-11-04-02/analysis.md) |
-| M5 / performance | PERF; network-cohort follow-up | Rung1 paired timings are supporting results, with shared-host/PCID limits; rung2 study is ongoing; [rung1 report](../experiments/perf/2026-11-02-rung1/analysis.md) |
+| M1 / staged measurement | MEASURE | Maintain the [receipt-generated table](function-status.md). When NORULE reports done, publish the whole-image six numbers and all failure classes, largest first, through `tools.eval measure`. Runtime/live numbers require matching LINK/LIVE inputs. [Published rung4 measurement](../experiments/measure/rungs/04-isolation/2026-11-04-02/analysis.md). |
+| M5 / performance | PERF | Run matched-cohort studies; the [generated table](function-status.md) records the function check. [Rung1 study and limits](../experiments/perf/2026-11-02-rung1/analysis.md). |
 | Fresh-source reproduction | REPRO; queued-input durability repair and focused checks | Latest Source attempt ended on a missing queued scratch input, with no complete Source manifest or A/B result. Retain ready inputs before queue submission, then complete its own matching A/B receipts; [attempt and limits](../experiments/aot/a3d/repro/analysis.md#sixth-invocation-failed-on-queued-scratch-lifetime) |
-| Central validation | TEST maintains real KVM verdicts and current input state | Production protocol passes with actual diagnostic arm0; finite Native1 import closure, component/container and experimental task checks pass separately. Real AOT5 original and compact packed entry replacement passes; per-view fails Native2 configuration prerequisites. Corrected rung3 is coordinator-paused for disk space; sole rung4 A continues. Restore all IMAGE completed-IR archives before any full rung4 stage1 retry; exact Source0 resumes without replay. Complete runtime/live work stays held. LIVE retired the held Native9 capture, so future supported full-source scope needs a new coherent capture. TESTCUT owns host-unit cleanup. |
-
-The live table still records the rung3 state at 18:14 UTC. The newer committed
-rung4 config at 18:39 UTC and its active Source command establish preparation
-only; the earlier rung4 report remains a native-input control.
+| Central validation | TEST runs real function checks | Run the documented checks; the runner writes receipts and refreshes the [generated table](function-status.md). TESTCUT owns host-unit cleanup. Reuse active producer runs and retained input restoration instructions. |
 
 Job PIDs, partial batch failures and source/profile handovers belong in the
 live rung table and raw status receipts, rather than accumulating in this

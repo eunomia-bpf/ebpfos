@@ -376,13 +376,85 @@ class Measurement(unittest.TestCase):
             self.assertEqual(failed_function['live_replaceable'],'')
             self.assertIn('target_binding_error:-2',failed_function['live_cause'])
 
-    def test_missing_image_placement_keeps_running_and_native_totals_unknown(self):
+    def test_unknown_placement_and_receipt_only_function_publication(self):
         rows = list(measure.definition_rows([dict(id='0',function='f')],
                     dict(f=dict(compiled=True)), [], {}, booted=True))
         self.assertEqual(rows[0]['tier'], 'unknown')
         summary = {r['metric']:r['value'] for r in measure.summary_rows(rows,'passed')}
         for name in ('running_ebpf_from_boot','verified','native'):
             self.assertEqual(summary[name], '')
+        from tools.eval import function_table as functions
+        from tools.eval import function_receipts
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'docs').mkdir()
+            (root/'docs/testing.md').write_text(
+                '| Function | Marked KVM test | Scope |\n'
+                '| Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | corpus |\n'
+                '| Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | live |\n')
+            output = root/'docs/function-status.md'
+            functions.refresh(root)
+            self.assertIn('Rung 1 A | no receipt', output.read_text())
+            self.assertIn('Runtime path | no receipt', output.read_text())
+            raw = root/'results/rung4-isolation/full-source'
+            raw.mkdir(parents=True)
+            (raw/'A-command.json').write_text(json.dumps(['python', '-c',
+                'from tools.aot.test_rung import test_rung_source_compiles_and_loads; '
+                'test_rung_source_compiles_and_loads(work, arguments, 4)']))
+            (raw/'A-status.json').write_text(json.dumps(dict(returncode=0, seconds=4)))
+            (raw/'unrelated-status.json').write_text(json.dumps(dict(returncode=0)))
+            functions.refresh(root)
+            self.assertIn('Rung 4 A | passed | unrecorded', output.read_text())
+            self.assertIn('Runtime path | no receipt', output.read_text())
+            config = SimpleNamespace(getoption=lambda *args, **kwargs: str(raw))
+            item = SimpleNamespace(config=config, nodeid='tools/aot/test_rung.py::test_rung_source_compiles_and_loads[4]')
+            state = dict(producer='pytest:function_check', nodeid=item.nodeid,
+                         timestamp='2026-11-05T00:00:00+00:00',
+                         repository=dict(commit='tested', drafts='pending.py'),
+                         observations=[dict(kind='stage', input_use='retained')],
+                         phases=[dict(when='setup', outcome='passed', failure=''),
+                                 dict(when='call', outcome='failed', failure='first real failure'),
+                                 dict(when='teardown', outcome='failed', failure='later failure')])
+            with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value=dict(commit='tested')):
+                function_receipts.finish(item, state, 0)
+            functions.refresh(root)
+            text = output.read_text()
+            self.assertIn('Rung 4 A | failed', text)
+            self.assertIn('first real failure', text)
+            self.assertNotIn('later failure', text)
+            self.assertIn('tested + drafts (receipt)', text)
+            self.assertIn('retained', text)
+            state['phases'] = [dict(when='setup', outcome='skipped', failure='')]
+            state['timestamp'] = '2026-11-06T00:00:00+00:00'
+            with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value={}):
+                function_receipts.finish(item, state, 0)
+            functions.refresh(root)
+            self.assertIn('Rung 4 A | skipped', output.read_text())
+            # Repeated refreshes do not manufacture a new update or verdict.
+            before = output.read_bytes()
+            functions.refresh(root)
+            self.assertEqual(output.read_bytes(), before)
+            junit = root/'results/other-run/junit.xml'
+            junit.parent.mkdir(parents=True)
+            junit.write_text('<testsuites><testsuite timestamp="2026-11-07T00:00:00+00:00">'
+                '<testcase classname="runtime.tests.test_aot_live_kvm" '
+                'name="test_source_live_replace[runtime-view]" time="3">'
+                '<failure message="actual publication error" />'
+                '</testcase></testsuite></testsuites>')
+            functions.refresh(root)
+            self.assertIn('Runtime path | failed', output.read_text())
+            self.assertIn('actual publication error', output.read_text())
+            # Measurement summaries, rather than component/export row counts,
+            # supply the share, including a measured zero.
+            measured = root/'experiments/measure/rungs/01-minimal/today'
+            measured.mkdir(parents=True)
+            (measured/'result.json').write_text(json.dumps(dict(status='passed',
+                stage='verification', definition_image='native', raw=str(raw), timestamp='2026-11-07T00:00:00+00:00')))
+            (measured/'config.json').write_text(json.dumps(dict(measurement_rung='01-minimal')))
+            (measured.parent/'today.csv').write_text('record,metric,value,cause\nsummary,definitions,2,\nsummary,verified,0,\n')
+            functions.refresh(root)
+            self.assertIn('Rung 1 verified share | passed; 0/2', output.read_text())
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

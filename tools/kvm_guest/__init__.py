@@ -256,6 +256,9 @@ fi
 
 
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,block_inputs=False):
+    from tools.eval.function_table import observe
+    observe('guest', image=str(image), raw=str(out), label=label,
+            input_use='retained' if Path(image).is_file() else 'unrecorded')
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)

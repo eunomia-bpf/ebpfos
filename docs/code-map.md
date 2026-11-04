@@ -41,6 +41,7 @@ than a second source of module ownership.
 | Export verifier/JIT output for AOT linking | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
+| Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 
@@ -1944,6 +1945,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Run census and evaluation subcommands with python3 -m tools.eval. | [__main__.py](../tools/eval/__main__.py) |
 | Census and evaluation command; calculation and orchestration live in libraries. | [cli.py](../tools/eval/cli.py) |
 | Library handlers exposed by the evaluation command. | [commands.py](../tools/eval/commands.py) |
+| Generate the documented function table from receipts without executing checks. | [function_table.py](../tools/eval/function_table.py) |
+| Record existing pytest function checks and refresh the generated table. | [function_receipts.py](../tools/eval/function_receipts.py) |
 | Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
 | Measure one AOT image; compiler and loading decisions belong to AOTALL. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |

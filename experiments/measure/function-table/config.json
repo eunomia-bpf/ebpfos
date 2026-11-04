@@ -1,0 +1,7 @@
+{
+  "command": ["python3", "-m", "tools.eval", "function-table", "--extract", "experiments/measure/function-table/results.csv"],
+  "output": "docs/function-status.md",
+  "row_declarations": "docs/testing.md",
+  "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json"],
+  "runs_compiler_or_guest": false
+}

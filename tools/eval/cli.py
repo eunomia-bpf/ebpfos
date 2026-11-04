@@ -25,8 +25,11 @@ def _select(argv, registry, prog, description):
 
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
-    name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None},
+    name, args = _select(args, {**CENSUS, 'baseline': None, 'measure': None, 'function-table': None},
                          'python3 -m tools.eval', __doc__)
+    if name == 'function-table':
+        from tools.eval.function_table import main as function_table
+        return function_table(args)
     if name == 'measure':
         from tools.eval.measure import main as measure
         return measure(args)

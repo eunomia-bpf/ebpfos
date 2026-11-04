@@ -1,0 +1,36 @@
+# Receipt-generated function results
+
+Question: can the current function results be reproduced without hand-written
+verdicts or a second evaluation pipeline?
+
+Setup: `tools.eval function-table` reads the function-check node IDs in
+`docs/testing.md`, TEST's pytest receipts, saved JUnit and rung command/status
+pairs, and MEASURE's existing per-definition summaries. The configuration is
+in [config.json](config.json). It invokes no compiler, verifier or guest.
+Its receipt inventory is [results.csv](results.csv); the short current view is
+[docs/function-status.md](../../../docs/function-status.md).
+
+Validation uses the existing measurement test item budget, replacing the
+placement-only item with placement plus receipt-publication controls. The raw
+focused test result is
+[host-junit.xml](../../../results/measure-function-table/host-junit.xml).
+It covers missing receipts, real saved command/status intake, first failure,
+setup skips, later failed attempts, preserved draft identity, deterministic
+refresh, JUnit intake and a measured zero verified share. Existing measurement
+controls exercise the unchanged six-number pipeline. No new KVM execution is
+claimed for this reporting change; existing KVM receipts are inputs, not a
+replayed test. TEST retains ownership of actual function-check execution.
+
+Limits: older receipts often omit tested commits, execution dates or freshness.
+Those fields remain unrecorded; current Git HEAD never fills a historical
+guest identity. Archives without an available per-check receipt are not read
+as hand-written acceptance summaries. Latest attempts and their raw paths do
+not supersede the canonical Native49/AOT51 historical cohort. Finite function
+checks do not establish full-image runtime publication. A compilation-only
+measurement cannot supply a verified share. This table adds no acceptance
+condition and reporting errors do not change a test's outcome.
+
+Conclusion: TEST writes receipts and MEASURE publishes their generated view;
+the implementation schedule and former agent-state table link to it. Future
+whole-image six-number measurements and failure-class reporting remain with
+`tools.eval measure` after NORULE reports completion.
