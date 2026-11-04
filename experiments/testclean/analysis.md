@@ -1377,3 +1377,56 @@ compiler snapshots; no duplicate Source or AOT boot is started.
 
 Conclusion: current production source tools retain the protocol rejection,
 verified load and native-equivalent execution behavior on the real guest.
+
+## Cross-module host regression and recovered epoch inputs, November 4
+
+Question: after the source-compiler and verifier ABI updates, does the retained
+host/lit suite still run, and which actual causes explain its failures?
+
+Setup: one `make test` runs from the shared checkout, under the Makefile's
+existing lock, following the real current-source KVM verification pass. This
+is a working-tree regression, not a clean frozen-source proof. The documented
+`RT_COMPONENT_EPOCH_INPUTS` directory existed but was empty. TEST reconstructs
+the actual current library and original pre-epoch library from runtime commit
+`85862476d829be3e3f4dff7674a5c18ee9d1740f`, with historical SDK
+`dd63794408383f2a271afeaceff0c5d4d4438e72`, through their existing
+`build_library()` functions. Original native descriptor objects come from
+`component_epoch_versions.bpf.c`, with and without `CALLBACKS`. No mock library,
+runtime implementation change or test deletion is used.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full `make test` | Host phase fails; lit not reached; outer1892.3709s | `results/test-20261104T000557Z/` and central log/rc2 |
+| Original epoch input state | Required libraries absent | `epoch-input-state.json` in that run |
+| Initial historical SDK reconstruction | Stops before preparation: missing original `scripts/bpf_doc.py` | `results/test-20261104T001734Z/` |
+| Same SDK with its original helper restored | Real current/old libraries and original descriptors retained | `results/test-20261104T001953Z/` |
+| Existing focused epoch host cases | Pass; outer14.9033s, pytest5.86s | `results/test-20261104T004357Z/` |
+| Global-write, NULL-result and typed-readonly harnesses | Reproduce SIGABRT on their stripped-IR text assertions | `results/test-20261104T004010Z/` |
+| Same production passes, shared header before `bb86fb9528` | Stripped IR remains equal | `results/test-20261104T004840Z/` |
+| Current shared header | Text differs only through `ebpfos.source.scopes`; removing that metadata restores equality | Same matched diagnostic, saved IR/diffs and `failure-summary.json` |
+
+The epoch failures are missing-input errors, not runtime regressions; the
+remover or introducing commit is unknown. The restored durable bundle remains
+at `/workspaces/TEST-inputs/testcut-epoch-host`. These host checks open real
+ELF descriptors and libraries; their native placeholders are never executed.
+
+The other failures share LIVE commit `bb86fb9528`: `rebaseDebugSubprogram()`
+now preserves ordinary source owners as non-debug function metadata. LLVM's
+`StripDebugInfo()` leaves it in the cloned module, so comparisons of the whole
+printed module are no longer comparisons of executable code alone. The
+matched diagnostic changes only that shared header in its before arm and
+retains the failing fixture bitcode. The current production source is left
+untouched. The failure and exact focused rerun are handed to LIVE through the
+commit/lane record so its fix can preserve both provenance and the executable
+invariant.
+
+Limits: the full run failed and did not execute lit. Its optional native
+encoder/word-memory inputs were not configured. The matched IR and epoch
+checks are host diagnostics, not KVM migration or whole-rung results. Actual
+KVM verification remains passed at `20261104T000220Z`; rung4 and full Native1
+runtime still have no terminal acceptance receipts. No full-suite pass is
+claimed, and no foreign source or test draft is overwritten.
+
+Conclusion: the missing epoch preparation is recovered and its focused cases
+pass. The remaining host assertion failures are attributed to source-origin
+metadata retention in LIVE's shared helper and remain assigned to that lane.
