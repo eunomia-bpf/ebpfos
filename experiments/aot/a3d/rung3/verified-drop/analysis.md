@@ -126,3 +126,32 @@ control as the cohort. The exact original1448 lost identities are retained in
 raw lost-baseline.csv; their full recovery result is not available yet.
 The original published744 is untouched. Rung5 follows this repaired cohort work
 when IMAGE's corrected export and image exist.
+
+## Continuation and disk headroom (2026-11-04)
+
+The same coherent Source901604/controller891552 continues; no second full producer
+or guest was started. The current census source-object option remains supported
+by the already-qualified shared packager. Repaired export/image remain absent.
+
+The completed old prepared Source BPF export payloads were superseded by the
+accepted JIT manifest and image and are not consumed by the repaired recipe.
+After checking current commands, open descriptors and diagnostic file maps,
+their program.o payloads were retired. All current diagnostic inputs were
+discovered from their file maps and preserved, together with the original
+accepted JIT objects/manifest, AOT50, native oracle/full IR, metadata, frame tables,
+logs and result receipts. The old metadata directories remain. New repaired
+Source/prepared paths were untouched. This retired26878885888 allocated bytes
+this turn in369.212639 seconds, with the candidate paths and preservation set
+in superseded-prepared-candidates.json and superseded-prepared-retirement.json.
+The Workspace volume then had47929540608 bytes available. This turn's cleanup
+is separate from the7249715200 bytes reclaimed in the preceding turn.
+
+During the check, Coder transport failed and the direct management path observed
+will Ready=Unknown (kubelet stopped posting status; Lease04:46:17Z). The node
+renewed its Lease again at04:48:18.911081Z and became Ready; real commands in
+the same Workspace succeeded. The cgroup OOM-kill counter rose4->5; its victim
+is unconfirmed. The same controller, Source and extractor survived, with no
+earlier-stage pipeline error observed. No power, host/container/agent restart,
+credential change or foreign-workload action was performed. The event is not a
+new compiler/verifier or A/B verdict. Raw infrastructure-interruption-20261104T0447.json
+retains timestamps and evidence.

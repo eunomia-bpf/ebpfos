@@ -121,5 +121,29 @@
       "allocated_bytes": 65536,
       "active_readers": []
     }
+  },
+  "continuation_20261104T0441": {
+    "raw": "results/rung3-filesystems/verified-drop/rebuild",
+    "source_pid": 901604,
+    "controller_pid": 891552,
+    "cleanup": {
+      "allocated_bytes_reclaimed": 26878885888,
+      "logical_bytes": 26784026976,
+      "seconds": 369.2126393318176,
+      "root": "/workspaces/rung3-inputs/build/prepared",
+      "protected": [
+        "/workspaces/rung3-inputs/build/prepared/0_1151/program.o",
+        "/workspaces/rung3-inputs/build/prepared/0_11787/program.o",
+        "/workspaces/rung3-inputs/build/prepared/0_26727/program.o",
+        "/workspaces/rung3-inputs/build/prepared/0_996/program.o",
+        "/workspaces/rung3-inputs/build/prepared/0_997/program.o"
+      ],
+      "skipped": [],
+      "source_list": "results/rung3-filesystems/verified-drop/rebuild/superseded-prepared-candidates.json",
+      "retained": "original accepted JIT objects/manifest, AOT50, native oracle/full IR, metadata/frame tables/logs and all current diagnostic Source BPF inputs",
+      "scope": "Superseded completed old Source BPF export inputs only; repaired Source/prepared directories untouched"
+    },
+    "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T0447.json",
+    "status": "same coherent Source remains running; full regenerated A/B pending"
   }
 }
