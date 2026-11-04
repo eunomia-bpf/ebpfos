@@ -19,9 +19,9 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "coherent complete Source running; full regenerated A and B pending",
+    "status": "Source0 complete; preparation resumed after Workspace OOM; complete A/B pending",
     "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
-    "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner.json",
+    "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner-after-oom-20261104T0819.json",
     "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv",
     "native_features": "/workspaces/rung3-inputs/build/verified-drop/feature-bits.tsv",
     "feature_capture": "results/rung3-filesystems/verified-drop/rebuild/features-status.json",
@@ -38,7 +38,8 @@
       "source_compiler_profile_unchanged": true,
       "bpf_backend_unchanged": true,
       "scope": "Rebuild existing shared packaging tool for already-published census source-object option; original accepted image/object/export artifacts unchanged"
-    }
+    },
+    "source_completion": "results/rung3-filesystems/verified-drop/rebuild/compile-03-filesystems/0-status.json"
   },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
@@ -153,10 +154,18 @@
     "available_workspace_bytes": 51641794560
   },
   "latest_continuation": {
-    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T071032Z.json",
-    "controller_pid": 891552,
-    "source_pid": 901604,
-    "memory_pressure_observation": "results/rung3-filesystems/verified-drop/rebuild/memory-pressure-observation-20261104T0723.json",
-    "status": "same Source running; repaired export/A/B and recovery comparison pending"
-  }
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T074818Z.json",
+    "controller_pid": 9108,
+    "source_status": "complete: returncode0; 14673.569983s",
+    "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T081328Z.json",
+    "status": "preparation resumed from retained Source0; complete regenerated A/B pending"
+  },
+  "latest_source_emission_retirement": {
+    "utc": "2026-11-04T08:01:23.675378+00:00",
+    "seconds": 70.82821841537952,
+    "allocated_bytes_reclaimed": 3348643840,
+    "candidate_receipt": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-candidates-20261104T0759.json",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-retirement-20261104T0759.json"
+  },
+  "completed_source_scratch_retirement": "results/rung3-filesystems/verified-drop/rebuild/completed-source-scratch-retirement.json"
 }

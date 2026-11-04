@@ -227,3 +227,33 @@ with19GiB memory available. Active metadata scratch
 IMAGE corrected rung4 manifest/image remain absent; full repaired A/B,1448
 recovery, MEASURE handoff and rung5 remain pending. Original accepted A/B and
 published measurement remain unchanged.
+
+The subsequent completed-emission retirement at 2026-11-04 08:01:23 UTC
+reclaimed an additional 3348643840 allocated bytes in 70.828218s, using the
+same existing retirement helper and flushed successful Source records.
+Candidate inode/link metadata and excluded active/diagnostic references are
+retained in rebuild/completed-source-object-candidates-20261104T0759.json;
+the matching retirement receipt records the removed paths. All source/lowered
+IR, queued inputs, logs, receipts, original accepted export/image and foreign
+scratch remain. The continuing Source producer was not restarted.
+
+Corrected Source completed with returncode0 in 14673.569983s. Its durable
+compilation manifest and Source0 receipt are retained; this is host completion,
+not KVM A or B. The now-completed private Source scratch had no active
+references and was removed (22142976 allocated bytes removed); cache and
+current IR remain.
+
+At 08:13:28 UTC Kubernetes records the Workspace container OOMKilled, exit1,
+restart count2. Preparation1648132 and controller891552 were interrupted
+without a preparation/A terminal receipt; no compiler or verifier verdict
+is inferred. The interrupted preparation preflight recorded11GiB. The old
+A interpreter predates the current per-stage12GiB memory check. After the
+existing automatic package bootstrap completed, the existing venv and retained
+compiler libraries were available again. The same canonical controller command
+resumed as9108 with26GiB available, reusing the successful Source0 receipt;
+its fresh A interpreter uses the current per-stage memory check. No Workspace
+restart, host reset, new configuration, duplicate Source or foreign workload
+mutation was performed by this lane. Raw infrastructure-interruption-20261104T081328Z.json,
+owner-after-oom-20261104T0819.json and the archived interrupted stage logs
+retain this recovery. Complete regenerated export/A, link/B, exact1448
+recovery and MEASURE handoff remain pending.
