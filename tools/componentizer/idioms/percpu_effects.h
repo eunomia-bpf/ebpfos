@@ -62,20 +62,21 @@ inline GlobalVariable *cpuTemplate(GlobalVariable &source) {
   debug.finalize();return root;
 }
 
-inline void exposeCpuSymbol(GlobalVariable &global) {
-  if (global.getSection()==".ksyms")return;
-  ebpfos::retainCpuInitializer(global);
-  // Native storage remains in the original image. An LLVM alias cannot name
-  // its declaration, so retain each alias as its own native symbol import.
+inline bool exposeCpuSymbol(GlobalVariable &global) {
+  if (global.getSection()==".ksyms")return true;
   SmallVector<GlobalAlias *,4> aliases;
   for (GlobalAlias &alias:global.getParent()->aliases())
     if (alias.getAliaseeObject()==&global) aliases.push_back(&alias);
+  // A replaceable symbol may denote another allocation in the linked image.
+  // Keep that source intact until its binding is known; do not guess an alias.
+  if (!aliases.empty() && (global.isInterposable() ||
+      llvm::any_of(aliases,[](GlobalAlias *alias){return alias->isInterposable();})))
+    return false;
+  ebpfos::retainCpuInitializer(global);
   for (GlobalAlias *alias:aliases) {
-    auto *symbol=new GlobalVariable(*global.getParent(),alias->getValueType(),
-        global.isConstant(),GlobalValue::ExternalLinkage,nullptr,"",nullptr,
-        global.getThreadLocalMode(),alias->getAddressSpace());
-    symbol->takeName(alias);symbol->setSection(".ksyms");
-    alias->replaceAllUsesWith(symbol);alias->eraseFromParent();
+    // Preserve the exact address expression, including offsets and chains.
+    // Separate imported globals would let LLVM assume distinct allocations.
+    alias->replaceAllUsesWith(alias->getAliasee());alias->eraseFromParent();
   }
   global.setInitializer(nullptr);
   global.setLinkage(GlobalValue::ExternalLinkage);
@@ -90,7 +91,7 @@ inline void exposeCpuSymbol(GlobalVariable &global) {
         v->getLinkageName(),v->getFile(),v->getLine(),v->getType(),false,false,
         description->getExpression(),nullptr,nullptr,v->getAlignInBits()));
   }
-  debug.finalize();
+  debug.finalize();return true;
 }
 
 // After GS instructions have consumed their source operands, ordinary address
@@ -109,8 +110,8 @@ inline unsigned exposeCpuTemplateAddresses(Module &module) {
     auto size=module.getDataLayout().getTypeAllocSize(source->getValueType());
     unsigned offset=cpuAreaNumber(*source,2),extent=cpuAreaNumber(*source,3);
     if (size.isScalable() || offset>extent || size.getFixedValue()>extent-offset)continue;
+    if (!exposeCpuSymbol(*source))continue;
     auto *root=cpuTemplate(*source);if (!root)continue;
-    exposeCpuSymbol(*source);
     // Stock this_cpu_ptr requires the unmodified template, even when the
     // source symbol denotes a member of the original whole CPU area. Select
     // that same CPU instance first; only the selected pointer takes the field
@@ -162,7 +163,7 @@ inline Value *cpuPointerRead(IRBuilder<> &builder, Value *address, unsigned bits
   auto *id=metadata && metadata->getNumOperands()==1 ?
       mdconst::dyn_extract<ConstantInt>(metadata->getOperand(0)) : nullptr;
   if (!id || !id->getType()->isIntegerTy(32) || !id->getZExtValue())return nullptr;
-  exposeCpuSymbol(*field->global);
+  if (!exposeCpuSymbol(*field->global))return nullptr;
   return koperation_data::emitKoperation(builder,id->getZExtValue(),id->getZExtValue(),{},64,true);
 }
 
@@ -227,7 +228,7 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
     if (!condition)condition=builder.CreateICmpEQ(index,
         ConstantInt::get(index->getType(),values[1].sextOrTrunc(index->getType()->getIntegerBitWidth())));
   }
-  exposeCpuSymbol(*field->global);
+  if (!exposeCpuSymbol(*field->global))return nullptr;
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
     auto *read=koperation_data::emitKoperation(at,descriptor,
@@ -278,8 +279,8 @@ inline std::optional<CpuPointerOperand> cpuStorePointerOperand(
   // terms in its operand. Nonzero/unknown terms still need a source proof.
   constant+=APInt(64,cpuAreaNumber(*global,2));
   if (constant.isNegative() || constant.getActiveBits()>payloadBits)return {};
+  if (!exposeCpuSymbol(*global))return {};
   auto *root=cpuTemplate(*global);if (!root)return {};
-  exposeCpuSymbol(*global);
   Value *index=builder.getInt64(0);
   for (auto &[value,scale]:terms) {
     auto *term=builder.CreateSExtOrTrunc(value,builder.getInt64Ty());
@@ -319,7 +320,7 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
   unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_store":"percpu_store")+std::to_string(bits));
   if (!id)return false;
   uint64_t word=immediate.zextOrTrunc(32).getZExtValue();
-  exposeCpuSymbol(*field->global);
+  if (!exposeCpuSymbol(*field->global))return false;
   auto *root=cpuTemplate(*field->global);if (!root)return false;
   unsigned offset=field->first+cpuAreaNumber(*field->global,2);
   auto *result=koperation_data::emitKoperation(builder,id,(word<<(area?20:16))|offset,
@@ -366,7 +367,7 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
   bool area=cpuAreaBound(*field->global);
   unsigned id=koperation_data::descriptorId(*module,(area?"percpu_area_regstore":"percpu_regstore")+std::to_string(bits));
   if (!id)return false;
-  exposeCpuSymbol(*field->global);
+  if (!exposeCpuSymbol(*field->global))return false;
   auto *root=cpuTemplate(*field->global);if (!root)return false;
   unsigned offset=field->first+cpuAreaNumber(*field->global,2);
   auto *result=koperation_data::emitKoperation(builder,id,offset,
@@ -424,7 +425,7 @@ inline Value *cpuNativeCompare(CallInst &source,Value *address,unsigned bits,
     if (!cpuAreaBound(*field->global) ||
         !field->global->getMetadata("ebpfos.percpu.symbol") ||
         field->last+cpuAreaNumber(*field->global,2)>0xffffff)return nullptr;
-    exposeCpuSymbol(*field->global);root=cpuTemplate(*field->global);
+    if (!exposeCpuSymbol(*field->global))return nullptr;root=cpuTemplate(*field->global);
     offset=field->first+cpuAreaNumber(*field->global,2);
   } else {
     auto operand=cpuPointerOperand(address,module->getDataLayout());
@@ -536,7 +537,7 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     choice=choose(index,scale);
     if (!choice)return pointerArithmetic();
   }
-  exposeCpuSymbol(*field->global);
+  if (!exposeCpuSymbol(*field->global))return nullptr;
   auto *root=cpuTemplate(*field->global);if (!root)return nullptr;
   auto emit=[&](Instruction *point,uint64_t offset)->Value * {
     uint64_t sourceOffset=offset;
@@ -623,7 +624,7 @@ inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
   // unresolved; selection alone grants neither atomicity nor field authority.
   if (access!=CpuAccess::Read)return nullptr;
   auto *global=field->global;
-  exposeCpuSymbol(*global);
+  if (!exposeCpuSymbol(*global))return nullptr;
   auto *root=cpuTemplate(*global);if (!root)return nullptr;
   auto *helper=ConstantExpr::getIntToPtr(builder.getInt64(154),builder.getPtrTy());
   auto *selected=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),

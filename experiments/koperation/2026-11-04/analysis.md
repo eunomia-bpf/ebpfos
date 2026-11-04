@@ -453,6 +453,8 @@ admission and next barriers remain separate from this bounded control.
 
 ## Preserve per-CPU aliases when importing native storage
 
+**The declaration-based transport in this first repair is superseded by the address-identity correction below.** Its recorded tests passed but did not cover alias/base equality.
+
 The complete assembly preparation reached a real compiler failure after
 1,234.550 s: `Alias must point to a definition`, naming `__pi_gdt_page`.
 The untouched Native49 input passes LLVM verification. Its original hidden
@@ -492,3 +494,42 @@ main between that capture and this repair. Peer working edits are excluded.
 The complete source preparation and E9 admission must now run with this fix;
 no verified-function or native-sequence delta is inferred from the host or
 bounded KVM controls above.
+
+
+## Forward correction: retain alias address identity
+
+The first alias repair (`fa9343068a`) was not sound for address comparisons.
+I converted an alias and its original storage into distinct imported LLVM
+globals. InstCombine then folds their equality to false even though the
+native alias denotes the original allocation. A separate native host control
+reproduces the error: the original alias reports `same=1`, while the imported
+declarations report `same=0`. The earlier structural/KVM controls did not
+exercise that equality and therefore did not establish this property.
+
+Only this lane's preparation/replay processes were stopped, and their
+intermediate inputs and logs were retained. No canonical E9 load receipt had
+been produced. No native image, Workspace, credential, peer process or peer
+working edit was changed. Whether a peer used this intermediate source
+commit is not established here; the forward correction replaces it on main.
+
+The existing per-CPU module now replaces each non-interposable alias with
+its exact original address expression before importing the storage. Offset
+and chained relations are retained rather than replaced by separate objects.
+A replaceable alias or base is left unchanged until its actual binding is
+known; existing callers propagate the ordinary unavailable-lowering result.
+That is a compile-time semantics precondition, not a runtime condition or a
+new function-specific admission rule. No new native storage, KOperation,
+helper or runtime check is introduced.
+
+The existing host case now checks reference/equality identity, offset and
+chain forms, repeated exposure, and unchanged replaceable-alias IR. Its
+226 checks pass. The existing per-CPU KVM check passes again in 43.52 s:
+512 comparisons, zero failures, and GS/no-CALL JIT checks in the two existing
+storage modes. Those execution cases test the per-CPU paths; source alias
+identity is established by the focused LLVM controls, not by claiming an
+unrun arbitrary-alias KVM comparison. See
+[percpu-alias-identity.csv](percpu-alias-identity.csv) for the counterexample
+and corrected controls. The original declaration-transport results remain
+historical in the preceding section and CSV; they are not counted as proof
+of the corrected identity rule. No E9 result from the discarded intermediate
+IR is credited.

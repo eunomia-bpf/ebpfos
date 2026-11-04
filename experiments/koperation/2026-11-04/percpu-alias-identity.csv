@@ -1,0 +1,9 @@
+control,verdict,checks,comparisons,observed,detail,raw_receipt
+original_native_alias,pass,1,0,same=1,Native host control; alias and original allocation have equal addresses,results/kops-e9-call-prepared-20261104/alias-equality-native-controls.json
+separate_imported_declarations,miscompile_reproduced,1,0,same=0,Native host execution after LLVM folds the imported alias/base equality false,results/kops-e9-call-prepared-20261104/alias-equality-native-controls.json
+corrected_alias_source_effects,pass,226,0,strong alias identity retained; replaceable source unchanged,Existing host controls and LLVM verification; no new test function,results/kops-e9-call-prepared-20261104/alias-identity-host.log
+defined_existing,pass,1,128,failures=0,Real KVM per-CPU execution; JIT contains GS accesses and no CALL,results/kops-e9-call-prepared-20261104/alias-identity-guest/percpu/defined/results.csv.gz
+defined_selected,pass,1,128,failures=0,Real KVM per-CPU execution; JIT contains GS accesses and no CALL,results/kops-e9-call-prepared-20261104/alias-identity-guest/percpu/defined/results.csv.gz
+external_existing,pass,1,128,failures=0,Real KVM per-CPU execution; JIT contains GS accesses and no CALL,results/kops-e9-call-prepared-20261104/alias-identity-guest/percpu/external/results.csv.gz
+external_selected,pass,1,128,failures=0,Real KVM per-CPU execution; JIT contains GS accesses and no CALL,results/kops-e9-call-prepared-20261104/alias-identity-guest/percpu/external/results.csv.gz
+discarded_intermediate_E9,stopped,0,0,canonical loads=0,Own producer/replay stopped before canonical load receipts; no admission credited,results/kops-e9-call-prepared-20261104/alias-equality-stop.json

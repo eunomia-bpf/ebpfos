@@ -199,7 +199,7 @@ int main() {
     expect(!verifyModule(m,&errs()));
   }
   // Importing original per-CPU storage must not leave aliases pointing at
-  // a declaration. Keep names, offset aliases and interposable identities.
+  // a declaration. Preserve exact address identity; leave replaceable aliases.
   for (unsigned mode=0;mode<4;++mode) {
     LLVMContext c;Module m("CPU source alias",c);
     auto *word=Type::getInt64Ty(c);auto *array=ArrayType::get(word,2);
@@ -217,14 +217,19 @@ int main() {
         "source_alias_chain",alias,&m);
     auto *reference=new GlobalVariable(m,PointerType::get(c,0),false,
         GlobalValue::ExternalLinkage,alias,"reference");
-    x86_effects::exposeCpuSymbol(*g);
-    auto *import=m.getGlobalVariable(mode==3?"source_alias_chain":"source_alias");
-    expect(import && import->isDeclaration() && import->getSection()==".ksyms");
-    expect(reference->getInitializer()==import && m.alias_empty());
-    expect(import->getValueType()==valueType);
+    bool exposed=x86_effects::exposeCpuSymbol(*g);
+    if(mode==1) {
+      expect(!exposed && g->hasInitializer() && !m.alias_empty());
+      expect(reference->getInitializer()==alias && !g->getMetadata("ebpfos.percpu.initializer"));
+      expect(!verifyModule(m,&errs()));continue;
+    }
+    expect(exposed && m.alias_empty());
+    expect(reference->getInitializer()==address);
+    auto *same=ConstantExpr::getICmp(CmpInst::ICMP_EQ,reference->getInitializer(),address);
+    expect(isa<ConstantInt>(same) && cast<ConstantInt>(same)->isOne());
     expect(!g->hasInitializer() && g->getMetadata("ebpfos.percpu.initializer"));
     expect(!verifyModule(m,&errs()));
-    x86_effects::exposeCpuSymbol(*g);expect(!verifyModule(m,&errs()));
+    expect(x86_effects::exposeCpuSymbol(*g) && !verifyModule(m,&errs()));
   }
   DataLayout layout("e-p:64:64-i64:64-n8:16:32:64-S128");
   auto *record = StructType::get(context, {Type::getInt64Ty(context), PointerType::get(context, 0)});
