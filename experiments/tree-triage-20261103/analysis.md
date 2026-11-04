@@ -1197,3 +1197,48 @@ own jobs are terminal; only /var/tmp/tree-review066 was removed, with bytes and
 path-user check recorded in cleanup.json. Raw commands, inputs, tool locations,
 compiler logs and guest receipts remain under
 results/tree-triage-20261103/review066/.
+
+
+### REVIEW-068: derive the native-sequence inverse register map
+
+The row still held in the clean assigned patch: bpfRegister and nativeFromBPF
+stated forward and inverse copies. HEAD's actual inverse has 15 entries, not
+16: 13 derive from the forward table, with two extra aliases, R10 local frame
+to x86 RBP and R13 outgoing argument stack to x86 RSP. R14 incoming frame
+already derives from native RBP; R15 is out of range. The approved row's
+R10/R13/R15 alias description was inaccurate, so the implementation preserves
+HEAD's actual behavior. The existing nativeFromBPF now initializes its map
+once from bpfRegister and explicit named-field alias data. Its existing bound
+and diagnostic remain unchanged. No source function, runtime call, fixture or
+registration changes. Actual backend source grows 10 lines in one existing
+patch; its new-file hunk length updates from 1200 to 1210.
+
+Both builds use the maintained build-native-backend auto route: pinned upstream
+LLVM 18.1.3 BPF target with the installed LLVM18 SDK, default two build jobs,
+private source/build cache. Baseline completes 47 steps and current 43. A remote
+transport disconnect left the current build running; reconnect observes the
+original process through completion, final link and newly published compiler,
+without restart. Extracted actual old/current functions give identical results
+for all 16 forward entries, 15 inverse entries and the R15 refusal. The existing
+complete native_sequence_kvm.build fixture compiles before/after; native and
+retargeted bitcode plus the entire 99,440-byte BPF/native ELF are byte-identical
+across 46 entries. Independent exact frozen-patch review passes, including
+hunk length, two aliases and the unchanged refusal.
+
+The existing full native_sequence_kvm.run uses the retained matching
+/workspaces/asmjit-inputs/build and
+/workspaces/asm-inputs/transport/alignstack.bzImage. It passes 368 comparisons of
+return values, memory, saved registers and IRQ state. Module/check/native-frame
+negative/unload/launch status receipts are zero. It covers the existing named
+stack/frame registers, mapped GPRs, aligned frames and vector/x87 cases. This
+is the existing trusted native-sequence execution path: ordinary-tier refusals
+remain, and no whole-image result, new static admission or arbitrary Linux
+workload result is claimed. KVM waited inside the turn while shared available
+memory was below 12 GB and starts after a 14 GB observation; another lane's
+large guest and scratch were left untouched.
+
+Fresh final collection remains 232 host pytest plus 58 lit, total 290. This row
+adds zero registered cases. All own jobs are terminal; only this row's private
+scratch was removed, with bytes and users in cleanup.json. Raw source, mapping
+controls, compiler/fixture logs, bitcode/objects, memory observations, commands
+and guest receipts remain in results/tree-triage-20261103/review068/.

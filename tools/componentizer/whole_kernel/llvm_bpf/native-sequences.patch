@@ -136,7 +136,7 @@
    OutOps.push_back(Op1);
 --- /dev/null
 +++ b/llvm/lib/Target/BPF/BPFNativeSequence.cpp
-@@ -0,0 +1,1200 @@
+@@ -0,0 +1,1210 @@
 +//===-- BPFNativeSequence.cpp - x86 inline assembly transport --------------===//
 +// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
 +// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
@@ -228,7 +228,17 @@
 +         Name.equals_insensitive("{ch}") || Name.equals_insensitive("{dh}");
 +}
 +unsigned nativeFromBPF(unsigned BPFReg) {
-+  static const unsigned Map[] = {0,7,6,2,1,8,3,13,14,15,5,4,9,4,5};
++  static const auto Map = [] {
++    std::array<unsigned,15> Result{};
++    for (unsigned Native=0;Native<16;++Native)
++      if (int BPF=bpfRegister(Native);BPF>=0) Result[BPF]=Native;
++    constexpr struct { unsigned BPF, Native; } Aliases[] = {
++      {10,5}, // Local frame uses x86 RBP.
++      {13,4}  // Outgoing argument stack uses x86 RSP.
++    };
++    for (auto Alias:Aliases) Result[Alias.BPF]=Alias.Native;
++    return Result;
++  }();
 +  if (BPFReg>=std::size(Map)) fail("unmapped BPF register");
 +  return Map[BPFReg];
 +}
