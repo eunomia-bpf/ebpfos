@@ -10,14 +10,17 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import re
 
 from tools.aot.elf import ELF, RELA
 from tools.aot.x86 import branch_relocations
 
 
-TEXT_FAMILIES = ('.init.text.nofill', '.init.text', '.exit.text', '.ref.text',
-                '.noinstr.text', '.sched.text', '.spinlock.text', '.cpuidle.text',
-                '.entry.text', '.irqentry.text', '.softirqentry.text', '.text')
+# The compiler owns the standard family table and its order. Python restores
+# placement from the same declarations instead of maintaining a second list.
+TEXT_FAMILIES = tuple(re.findall(r'"([^\"]+)"',
+    (Path(__file__).resolve().parents[1]/'componentizer/sections/native_sections.h')
+    .read_text().partition('NativeTextFamilies[] = {')[2].partition('};')[0]))
 
 
 def section_family(section):

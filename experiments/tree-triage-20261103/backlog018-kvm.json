@@ -1,0 +1,29 @@
+{
+  "question": "Do the existing section-placement tests' before/after static linked executables retain their native result after sharing the compiler family table?",
+  "scope": "Focused placement execution only; no BPF load or whole-image A/B claim.",
+  "files": {
+    "before-0": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex0/check",
+    "before-1": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex1/check",
+    "before-2": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex2/check",
+    "before-3": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex3/check",
+    "before-4": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex4/check",
+    "before-5": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex5/check",
+    "before-6": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex6/check",
+    "before-7": "/var/tmp/tree-backlog018/before/test_source_family_survives_ex7/check",
+    "after-0": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex0/check",
+    "after-1": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex1/check",
+    "after-2": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex2/check",
+    "after-3": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex3/check",
+    "after-4": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex4/check",
+    "after-5": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex5/check",
+    "after-6": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex6/check",
+    "after-7": "/var/tmp/tree-backlog018/after/test_source_family_survives_ex7/check"
+  },
+  "launch": [
+    "set -e",
+    "/before-0", "/before-1", "/before-2", "/before-3",
+    "/before-4", "/before-5", "/before-6", "/before-7",
+    "/after-0", "/after-1", "/after-2", "/after-3",
+    "/after-4", "/after-5", "/after-6", "/after-7"
+  ]
+}
