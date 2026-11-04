@@ -696,5 +696,99 @@
     "returncode": 0,
     "stderr": "",
     "memory": "               total        used        free      shared  buff/cache   available\nMem:              31           7          12           0          12          24\nSwap:              0           0           0\n"
+  },
+  "common_source_completion": {
+    "start": "2026-11-04T12:56:09.564500+00:00",
+    "reason": "Completed source controller and archive are closed. Full archive contains every actual final lowered unit and the matching manifest; native-proof inventories and original source modules retained. Superseded recovery archives and source cache are rebuildable and no active descriptor/mapping uses them.",
+    "paths": [
+      {
+        "path": "/workspaces/uc1-inputs/codegen/source-cache",
+        "reclaimed_allocated_bytes": 5287731200,
+        "shared_link_bytes_not_claimed": 0,
+        "files": 63567,
+        "directories": 517
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/common-interrupted.tar.gz",
+        "reclaimed_allocated_bytes": 1963261952,
+        "shared_link_bytes_not_claimed": 0,
+        "files": 1,
+        "directories": 0
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/common-remaining-interrupted.tar.gz",
+        "reclaimed_allocated_bytes": 1558007808,
+        "shared_link_bytes_not_claimed": 0,
+        "files": 1,
+        "directories": 0
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/common-tail-source.tar.gz",
+        "reclaimed_allocated_bytes": 249741312,
+        "shared_link_bytes_not_claimed": 0,
+        "files": 1,
+        "directories": 0
+      }
+    ],
+    "scratch_reclaimed_allocated_bytes": 9667121152,
+    "persistent_reclaimed_allocated_bytes": 9058742272,
+    "total_reclaimed_allocated_bytes": 18725863424,
+    "end": "2026-11-04T12:58:59.466680+00:00",
+    "retained_archive_bytes": 4618485981,
+    "input_allocated_bytes_before_canonical_restore": 10690134016
+  },
+  "common_census_storage_observation": {
+    "start": "2026-11-04T13:27:18.019364+00:00",
+    "scope": "Concurrent during census preparation; separate traversals are not an atomic snapshot.",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          11          10           0          10          19\nSwap:              0           0           0\n",
+    "du_output": "4816891904\t/var/tmp/uc1-codegen-prepared\n19074174976\t/workspaces/uc1-inputs\n",
+    "du_returncode": 0,
+    "du_stderr": "",
+    "end": "2026-11-04T13:31:15.190756+00:00"
+  },
+  "common_census_placement_checkpoint": {
+    "time": "2026-11-04T14:00:25.618115+00:00",
+    "placement": {
+      "pid": 638961,
+      "start": "2026-11-04T13:54:01.957187+00:00",
+      "state": "running",
+      "phase": "following-preparation",
+      "moved_load_bytes": 6973026304,
+      "retired_source_bytes": 7245725696,
+      "retired_compiled_bytes": 0,
+      "moved_units": 19000,
+      "retired_compiled_objects": 0,
+      "compiler_pid": 531864,
+      "resumed": "2026-11-04T13:59:11.663386+00:00"
+    },
+    "pause": {
+      "time": "2026-11-04T13:48:25.274667+00:00",
+      "pid": 531864,
+      "reason": "Prepared scratch approaches requested15GB cap; pause only owned group while retiring completed intermediate IR; preserve queued objects and active inputs.",
+      "scratch_allocated_bytes": 14099447808,
+      "resumed": "2026-11-04T13:54:55.471959+00:00",
+      "resume_reason": "At least1GiB of closed load IR moved to retained inputs; bounded cleanup continues while compiler runs."
+    },
+    "census": {
+      "start": "2026-11-04T13:15:38.337088+00:00",
+      "pid": 531864,
+      "phase": "census",
+      "state": "running",
+      "canonical": "/workspaces/uc1-inputs/codegen/common-lowered",
+      "output": "/var/tmp/uc1-codegen-prepared",
+      "restored": 21236,
+      "workers": 4,
+      "compiler": "/workspaces/verify-inputs/native-sequence-current/profile-after/census-unit",
+      "codegen": "/workspaces/uc1-inputs/codegen/bpf-codegen",
+      "sdk": "/workspaces/uc1-inputs/codegen/compiler-sdk",
+      "native": "/workspaces/uc1-inputs/codegen/native-proof/native.o",
+      "reason": "Correct census ET_REL input; reuse all restored IR after invocation failed before any body was packaged.",
+      "census_memory_before": "               total        used        free      shared  buff/cache   available\nMem:              31           6           0           0          24          24\nSwap:              0           0           0\n"
+    },
+    "post_placement_scratch_observation": {
+      "recorded": "2026-11-04T14:01:39.713011+00:00",
+      "allocated_bytes": 9292693504,
+      "scope": "Concurrent scratch-only du after placement; not an atomic snapshot with the earlier input traversal."
+    }
   }
 }
