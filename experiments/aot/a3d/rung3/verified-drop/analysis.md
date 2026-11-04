@@ -192,3 +192,23 @@ remain. Workspace free space is 31014539264 bytes; memory available
 Raw rebuild/continuation-20261104T055852Z.json and failed-boot-payload-retirement.json retain
 the evidence. Original A/B remains accepted; repaired A/B, exact1448 recovery,
 MEASURE handoff and rung5 remain pending.
+
+Continuation 06:32:14-07:02:14 UTC lasted 1800.068300 seconds. Controller891552
+and Source901604 remain active; the extractor process has exited, with no
+separate successful full Source receipt yet. Compiler children and the partial
+journal continue advancing. Source/A/B terminal receipts and repaired export/image
+remain absent; no per-unit preparation error appears in that journal.
+
+Following IMAGE5a129aeefa, the existing measure.retire_build_outputs helper
+retired only original emission program.o copies selected from flushed successful
+Source records. Actual active references and diagnostic JSON inputs were excluded.
+Census consumes retained source.bc/lowered.bc and emits its own packaged objects;
+all IR, logs, receipts, exported objects/images and queued inputs remain.
+The candidate snapshot and completed-source-object-retirement.json retain the
+exact file set and link accounting. Reclaimed 7988899840 allocated bytes in
+369.110720s; no Source restart, new build/guest, compiler change or
+measurement was performed. Metadata scratch (22106112 bytes) remains preserved
+while Source is active. Workspace free space is 37289402368 bytes, with
+20GiB memory available. IMAGE corrected rung4 manifest/image
+remain absent at the unchanged published paths. Repaired A/B, exact1448 recovery,
+MEASURE handoff and rung5 remain pending; original accepted A/B is unchanged.
