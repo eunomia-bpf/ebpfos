@@ -51,7 +51,7 @@ listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-file
 | Indirect calls | `indirect_calls/` | Compile indirect-call representations using the shared interfaces. |
 | Link compatibility | `link_compat/` | Check source, type and component compatibility before linking. |
 | Migration | `migrate/` | Discover owned objects and layout users; prepare in-place layout transactions. |
-| Native source integration | `native_set/` | Export native source bodies, records, registers and imports; own program/side-storage roles and scalar storage-expression interfaces. |
+| Native source integration | `native_set/` | Export native source bodies, records, registers and imports; own program/side-storage roles, scalar storage-expression interfaces and opt-in diagnostic direct-native BTF contracts. |
 | Object packaging | `package/` | Package compiled objects and their metadata for the common loader. |
 | Planning | `plan/` | Construct component and source preparation plans. |
 | Verification scope | `scope/` | Derive typed argument, context and verifier-scope metadata. |

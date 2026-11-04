@@ -19,8 +19,8 @@ def test_source_and_image_member_layout(tmp_path):
         source_layout(source, image)
 
 
-@pytest.mark.parametrize('error,tier', [('7', '1'), ('0', '9'), ('0', '1')])
-def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier):
+@pytest.mark.parametrize('error,tier,load_tier', [('7', '1', 'trusted'), ('0', '1', 'diagnostic_pass'), ('0', '1', 'trusted')])
+def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier, load_tier):
     import gzip
     import json
     from runtime.link.pipeline import PipelineBug
@@ -33,7 +33,7 @@ def test_export_errors_raise_recorded_pipeline_bugs(tmp_path, error, tier):
     objects = tmp_path/'raw/run/objects'
     objects.mkdir(parents=True)
     (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
-    (objects/'loads.csv.gz').write_bytes(gzip.compress(b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(f'function,tier,load_error,verified_error\nbody,{load_tier},0,-13\n'.encode()))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
         f'program,index,function,tier,error,file,bytes\nentry,0,body,{tier},{error},body.o,3\n'.encode()))
     (objects/'body.o.gz').write_bytes(gzip.compress(b'bad'))

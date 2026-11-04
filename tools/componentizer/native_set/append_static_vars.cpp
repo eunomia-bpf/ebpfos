@@ -14,10 +14,13 @@ using namespace llvm;
 using ebpfos::ImageTypes;
 using ebpfos::Address;
 #include "../btf/btf_storage_types.h"
+#include "diagnostic_native_contracts.h"
 using namespace ebpfos;
 struct Cell { std::string name; unsigned value,bytes,offset,id,linkage=BTF_VAR_STATIC; bool encoded=false;
   std::vector<ebpfos::native_set::SourceStorageType> shape; std::string encodedSource; };
 int main(int argc,char **argv) {
+  if(argc==4 && StringRef(argv[1])=="--diagnostic-native-contracts")
+    return diagnosticNativeContracts(argv[2],argv[3]);
   bool freshStorage=argc>=5 && llvm::StringRef(argv[4])=="--fresh-storage";
   bool retainedStorage=argc>=5 && llvm::StringRef(argv[4])=="--retained-storage";
   llvm::StringRef sourceStorage=argc==6?argv[5]:"";

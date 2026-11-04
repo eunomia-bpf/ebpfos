@@ -9,6 +9,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "diagnostic_native_contracts.h"
 struct Object { std::string section; unsigned offset,size; };
 static void save(btf *types,const char *path) {
   unsigned n;auto *raw=btf__raw_data(types,&n);FILE *out=fopen(path,"wb");
@@ -16,6 +17,36 @@ static void save(btf *types,const char *path) {
 }
 int main(int argc,char **argv) {
   if(argc!=5)return 2;
+  if(std::string(argv[2])=="diagnostic") {
+    btf *types=btf__new_empty();
+    unsigned word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,word);
+    for(const char *name:{"reader","reader_alias","caller","read_forward","external"}) {
+      unsigned prototype=btf__add_func_proto(types,word);
+      btf__add_func_param(types,"pointer",pointer);
+      btf__add_func(types,name,BTF_FUNC_GLOBAL,prototype);
+    }
+    save(types,argv[3]);btf__free(types);
+    if(diagnosticNativeContracts(argv[1],argv[3]))return 10;
+    types=btf__parse(argv[3],nullptr);std::map<std::string,std::vector<std::string>> tags;
+    for(unsigned id=1;id<btf__type_cnt(types);++id) {
+      auto *tag=btf__type_by_id(types,id);if(!btf_is_decl_tag(tag))continue;
+      auto *owner=btf__type_by_id(types,tag->type);
+      tags[btf__name_by_offset(types,owner->name_off)].push_back(btf__name_by_offset(types,tag->name_off));
+    }
+    auto has=[&](const char *name,const char *tag) {
+      auto &values=tags[name];return std::find(values.begin(),values.end(),tag)!=values.end();
+    };
+    bool valid=has("reader","ablation:direct-contract") &&
+      has("reader","ablation:arg:bytes:32") &&
+      has("reader_alias","ablation:direct-contract") &&
+      has("reader_alias","ablation:arg:bytes:32") &&
+      has("caller","ablation:direct-contract") &&
+      !has("caller","ablation:arg:bytes:32") &&
+      has("read_forward","ablation:direct-contract") &&
+      !has("read_forward","ablation:arg:readonly") && tags["external"].empty();
+    btf__free(types);return valid?0:11;
+  }
+
   elf_version(EV_CURRENT);int fd=open(argv[1],O_RDONLY);Elf *elf=elf_begin(fd,ELF_C_READ,nullptr);
   size_t strings;if(!elf || elf_getshdrstrndx(elf,&strings))return 3;
   std::map<std::string,Object> objects;std::map<std::string,unsigned> areas;
