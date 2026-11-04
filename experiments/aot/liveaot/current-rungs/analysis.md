@@ -1133,3 +1133,41 @@ and ABI-refusal evidence. After terminal validation, LIVE retired only its
 completed `/var/tmp/live-owner-exit-*` scratch: **4,096 allocated regular-file
 node bytes reclaimed; 0 PVC bytes**. Durable finite inputs and foreign scratch
 remain. No complete transaction or >8 GiB guest was launched.
+
+
+### 2026-11-04: finite overlapping-owner publication conflict
+
+Corrected rung3/rung4 terminal A receipts remain absent; the whole-image and
+>8 GiB guest hold stayed in force. One **2 GiB AOT5** guest reuses the same
+compact 33-object Linux-source cohort, current fixture/loader and original
+BusyBox/virtio workloads. While the first owner holds its actual publication,
+its workload starts a second existing `image-link` over the identical plan.
+No program or target is filtered before the compiler/verifier/JIT; no new
+product lock, gate, owner wrapper or kernel code is added. A disposable
+pytest diagnostic plugin inserts this nested command into the existing
+`test_source_live_replace[aot-entry]` workload.
+
+Both owners load all 33 programs (8 verified, 25 trusted each). The contender
+reaches actual kernel publication, which returns **-16 (`EBUSY`)**. Its receipt
+records publication_attempted=true, zero linked/restored entries, no restoration
+error and zero pipeline bugs; bound-copy publication flags are false. Its
+proposed workload never runs. Snapshots of the active hex entry immediately
+before and after contender cleanup equal the first owner's published entry.
+This proves preservation of that independently observed entry, not a separate
+byte snapshot of every target.
+
+The first owner's existing continuous observer and all 256-result/workload
+checks pass. Its own terminal receipt records **31 entries published and
+31 restored in one transaction**, publication/restoration errors 0 and pipeline
+bugs 0. The two retired-init programs remain unbound. Supervised elapsed is
+19.210777 seconds (pytest 18.81 seconds). This is a finite physical transaction
+and conflicting-owner failure check, not 66 distinct running definitions or
+the complete M4 C-definition result. No six-number measurement was invoked.
+
+Exact diagnostic plugin, command, unchanged inputs, both live-owner receipts,
+entry snapshots, worker stream and terminal status remain under
+`results/live-scope/current-rungs/finite-aot5-owner-conflict/`. The check found
+no new blocker in this finite overlap path. After terminal validation, LIVE
+removed only its own completed `/var/tmp/live-owner-conflict-*` scratch,
+reclaiming **12,288 allocated regular-file node bytes; 0 PVC bytes**. Durable
+finite inputs and foreign scratch were preserved; no full transaction started.
