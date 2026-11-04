@@ -3803,3 +3803,67 @@ Conclusion: canonical rung4 A is terminal and ready for MEASURE's pre-B
 comparison. B and full runtime remain open; the Native1 global entry check
 is explicitly failed in functions.md. This intake changes no foreign input
 or running job and supplies no unexecuted boot/publication claim.
+
+
+## Scalar callback control and fresh-Source native ABI failure, November 4
+
+Question: does the extended scalar-record callback contract retain checked
+callers, and does the freshly lowered original Source finite cohort publish
+against its captured native interfaces?
+
+Setup: TEST uses the existing required-callback KVM check, immutable paired
+scalar-record frontends and their matched0b258056ca kernel/BTF. LIVE's separate
+completed test uses original Native2 modules, current shared lowering and
+packaging, the unchanged finite selection and AOT5. Both use2048MiB guests.
+No full Source/kernel replay or duplicate failing guest is started by TEST.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Scalar callback-record caller/refusal and zero-count execution | Pass,20.384377s outer/20.08s pytest | results/test-20261104T182257Z/receipt-summary.json |
+| Fresh original-Source finite AOT replacement | Fail,92.789981s; EPROTOTYPE(-91) before publication | results/live-scope/current-rungs/fresh-source-roots/ |
+| KOPS composed ordinary-store replay after producer dispatch repair | Actual trusted load reaches separate REP registration refusal | TEST182257Z/kops-composed-owner.json |
+| Required rung4 pre-B comparison | Published by MEASUREbec2cc2e8a | experiments/measure/rungs/04-isolation/2026-11-04/ |
+
+VABI5ca99202e0 retains exact complete scalar-record data ABI independently of
+pointer-bearing storage. Expected typed/scalar/prototype/role/nullable-
+forwarding results pass, and zero-count callers return0. No Native callback
+executes. This supplies no effect, lifetime, field-write, target closure or
+canonical admission claim. The fixed paired frontend/common-kernel scope is
+not a full current-main kernel composition.
+
+LIVE6c2becbf2d's fresh original Source corrects its old root-owner evidence.
+Its bodies load, but the actual transaction refuses incompatible native
+interfaces before publication. For the diagnosed cell_native_prefix, original
+and fresh LLVM plus Native2 machine code use a scalar32 third argument;
+resident Native2 BTF and the older passing replacement describe a pointer.
+Fresh scalar metadata must not be changed back to the old pointer merely to
+pass. Generic physical-ABI metadata/entry binding needs repair; the other
+logged interface names have no individually inferred cause. No new breaking
+compiler/verifier commit is isolated from this changed input and old capture.
+
+There is no publication, workload-through-replacement or restoration pass
+for that fresh cohort. Earlier retained-input workload passes remain their
+own evidence and do not qualify this input or correct its resident Native
+ABI. Original optimization witnesses and other holder gaps remain separate.
+The exact durable failed plan and original command, with the necessary
+replacement of retired node paths for rerun, are retained in
+TEST182257Z/fresh-source-live-failure.json. The central owner-failure intake
+is recorded there. This commit record routes the ABI blocker to LIVE and
+the existing native ABI/binding owners, without inventing a private prototype.
+
+KOPSb2dbb1de49 now supplies the formerly pending composed load replay after
+the bpf.asm producer fix. cp_new_stat loads as trusted and its normal first
+refusal advances from retired fault_store64 to fault_rep_movsq registration.
+That is not new canonical verification or changed-body execution. Existing
+unresolved-symbol failures, actual page-fault dispatch and NTSTORE limitations
+remain; the whole replay is not promoted to a passing full cohort.
+
+Rung4 canonical A remains terminal with its matched full export, and MEASURE's
+required comparison is now published. TEST repeats no counts or measurement.
+IMAGE still owns B; no boot pass is inferred. Native1 GLOBAL publication
+ENOENT, corrected3 and full runtime/per-view source acceptance remain open.
+
+Conclusion: the scalar caller control passes; the fresh Source live cohort
+is explicitly failed before publication. The function table keeps these
+inputs and outcomes separate. Commands, compiler controls, failure evidence
+and summaries are durable, and own jobs/scratch are terminal/removed.

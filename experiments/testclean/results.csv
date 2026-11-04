@@ -358,3 +358,7 @@ test-20261104T175105Z,ordinary MOV/CALL normal-flow native/BPF and load controls
 test-20261104T175105Z,retained shared-preparer replay; owner KVM,pass,8.716918,results/link-runtime-replay-20261104/final-kvm-status.json,LINKd64ab18440
 test-20261104T181313Z,rung4 canonical production compile and full matched KVM export A,pass,34707.120312,results/test-20261104T181313Z/rung4-A-receipt.json,IMAGE; ready for MEASURE pre-B comparison
 test-20261104T181313Z,Native1 GLOBAL entry-link publication after body load,fail-publication-ENOENT,13.801098,results/test-20261104T181313Z/global-runtime-failure.json,LINKe7976c2f61; captured Native1 global patch substrate
+test-20261104T182257Z,scalar callback-record caller and zero-count KVM,pass,20.384377,results/test-20261104T182257Z/receipt-summary.json,TEST after VABI5ca99202e0
+test-20261104T182257Z,fresh original-Source AOT native-interface publication,fail-EPROTOTYPE,92.789981,results/test-20261104T182257Z/fresh-source-live-failure.json,LIVE6c2becbf2d; native physical ABI/binding owners
+test-20261104T182257Z,composed MOV-store body load after producer fix; next REP refusal,pass-trusted-load-only,,results/test-20261104T182257Z/kops-composed-owner.json,KOPSb2dbb1de49
+test-20261104T182257Z,required rung4 pre-B per-definition comparison,published-no-TEST-measurement,,experiments/measure/rungs/04-isolation/2026-11-04/analysis.md,MEASUREbec2cc2e8a
