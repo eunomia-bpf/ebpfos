@@ -1087,3 +1087,21 @@ runtime/tests/inlineasm_codegen_check.c,normal native sequence,test required pri
 runtime/tests/native_sequence_check.c,normal native sequence,test required privileged-tier rejection,19446abc1a04d8bb242d969a0e4a694670e89c7b,native_tier_koperation
 kernel/bpf/verifier.c,native_record_pointer_check,Native record pointer type/extent preflight,3837fba93fb087fb75d28ce899072238b8e71c33,
 kernel/bpf/verifier.c,check_native_prototype_call,Native argument-contract preflight error propagation,3837fba93fb087fb75d28ce899072238b8e71c33,compiled_argument_contract
+arch/x86/net/bpf_jit_aot.h,aot_validate_operand,"symbolic AOT operand value, type-id and addend equality preflight",6fa7839fe8060742636fb92c9491059b21355bb4,
+arch/x86/net/bpf_jit_comp.c,detect_reg_usage,KOperation instantiated proof exceeds max_insn_cnt,6fa7839fe8060742636fb92c9491059b21355bb4,native_tier_koperation
+kernel/bpf/check_btf.c,check_protocol_loop_contract,invalid or duplicate loop contract,6fa7839fe8060742636fb92c9491059b21355bb4,kernel_protocol_loop
+kernel/bpf/btf.c,btf_native_record_ro_size,pointer result requires a nonzero bounded ret:record-ro annotation,6fa7839fe8060742636fb92c9491059b21355bb4,
+kernel/bpf/btf.c,btf_argument_result,return and source argument must both be pointer typed and in range,6fa7839fe8060742636fb92c9491059b21355bb4,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,invalid argument-derived result contract,6fa7839fe8060742636fb92c9491059b21355bb4,compiled_argument_contract
+kernel/bpf/verifier.c,kfunc_mem_arg_tag,empty unique argument tag requirement,6fa7839fe8060742636fb92c9491059b21355bb4,compiled_argument_contract
+kernel/bpf/verifier.c,kfunc_arg_size_index,unique argument byte-count tag requirement,6fa7839fe8060742636fb92c9491059b21355bb4,compiled_argument_contract
+kernel/bpf/verifier.c,check_kfunc_args,"argument size, nullability, address and readonly tag preflight",6fa7839fe8060742636fb92c9491059b21355bb4,compiled_argument_contract
+kernel/bpf/verifier.c,check_ptr_to_btf_access,component pointer-field store-layout check error propagation,6fa7839fe8060742636fb92c9491059b21355bb4,
+kernel/ebpfos/function_entries.c,entry_release_work,poisoned generation forbids retirement,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_entries.c,bpf_entry_link_create,side field identity must match between generations,6fa7839fe8060742636fb92c9491059b21355bb4,
+kernel/ebpfos/function_entry_side.h,entry_side_program,side-map before identity mismatch,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_entry_side.h,entry_side_program,side-map after or migration identity mismatch,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_apply,rollback status poisons and rejects epoch publication,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_lifetime.h,ebpfos_stack_walk,reliable stack scan refuses live or uninspectable stacks,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_lifetime.h,ebpfos_code_quiescent,running and sleeping task scan forbids retirement,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
+kernel/ebpfos/function_lifetime.h,ebpfos_code_stopped,stopped task and idle stack scan forbids transaction,6fa7839fe8060742636fb92c9491059b21355bb4,switching_protocol
