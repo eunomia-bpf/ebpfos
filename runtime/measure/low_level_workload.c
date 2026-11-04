@@ -70,6 +70,39 @@ static uint64_t syscall_cost(uint64_t *elapsed)
  require(sched_setaffinity(0, sizeof(allowed), &allowed) == 0, "restore timing affinity");
  return calls;
 }
+static uint64_t fork_syscall_cost(uint64_t *elapsed)
+{
+ const unsigned calls = 1024;
+ volatile struct { uint64_t end; long pid; } *result = mmap(NULL, sizeof(*result),
+     PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+ require(result != MAP_FAILED, "fork timing mapping");
+ *elapsed = 0;
+ for (unsigned i = 0; i < calls; ++i) {
+  result->end = 0; result->pid = 0;
+  uint64_t start = now();
+  /* Raw fork avoids libc child hooks before getpid. Time runs from the
+   * parent's pre-fork clock read to the child's post-getpid clock read;
+   * result stores, exit, wait completion and post-wait checks follow it. */
+  long child = syscall(SYS_fork);
+  if (!child) {
+   long identity = syscall(SYS_getpid);
+   struct timespec ts;
+   if (clock_gettime(CLOCK_MONOTONIC, &ts)) _exit(3);
+   result->end = (uint64_t)ts.tv_sec * 1000000000 + ts.tv_nsec;
+   result->pid = identity;
+   _exit(0);
+  }
+  if (child < 0) require(0, "timed fork");
+  int status; pid_t waited;
+  do { waited = waitpid((pid_t)child, &status, 0); } while (waited < 0 && errno == EINTR);
+  require(waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0,
+          "timed fork child exit");
+  require(result->pid == child && result->end >= start, "fork first syscall identity/time");
+  *elapsed += result->end - start;
+ }
+ require(munmap((void *)result, sizeof(*result)) == 0, "fork timing unmap");
+ return calls;
+}
 static uint64_t file_cost(const char *operation, uint64_t *elapsed)
 {
  const unsigned calls = 1048576;
@@ -274,6 +307,7 @@ int main(int argc, char **argv)
  uint64_t start = now(), value, elapsed;
  int timed = 0;
  if (!strcmp(argv[1], "syscall-cost")) { value = syscall_cost(&elapsed); timed = 1; }
+ else if (!strcmp(argv[1], "fork-syscall-cost")) { value = fork_syscall_cost(&elapsed); timed = 1; }
  else if (!strcmp(argv[1], "file-read") || !strcmp(argv[1], "file-write") ||
           !strcmp(argv[1], "file-stat")) { value = file_cost(argv[1], &elapsed); timed = 1; }
  else if (!strcmp(argv[1], "syscall")) value = syscalls();
