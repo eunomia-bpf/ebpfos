@@ -1972,3 +1972,60 @@ After process-reference checks, all own test/header/compiler scratch was
 removed:129495040 allocated regular-file node bytes reclaimed, PVC0bytes.
 The earlier failing compact input and original Source/native inputs remain;
 no foreign or queued scratch was removed.
+
+
+## Verified load warnings versus actual publication blockers
+
+The previous native-producer report left six other incompatible interfaces
+undiagnosed. The retained fresh257 receipt shows each failed its verified load
+attempt with EPROTOTYPE, then loaded successfully in the existing trusted tier.
+A kernel warning from that first attempt does not establish that the resulting
+trusted entry cannot publish. No compatibility rule or tier policy was changed.
+
+This step tested all six interfaces named in those warnings together:
+ebpfos_core_match.11153, ebpfos_core_match.11198, ebpfos_core_match.11248,
+operations_next, operations_program_lookup and rule_func_proto. The finite plan
+also includes entry_switch and the existing hex_to_bin execution target. It
+reuses their complete fresh Source objects, provider closures, compiler frames
+and unchanged source-copy metadata from fresh-source-roots/runtime; it does not
+remove a failing member inside an object, relower code or force a tier. This is
+a finite transaction on the actual full AOT5 image, not a complete-image
+transaction or a measurement cohort.
+
+The existing2GiB real-KVM source-live-replace[aot-entry] check passes7.4016098s
+outer/7.11s pytest. Its one transaction loads1verified/7trusted programs,
+publishes all8physical entries, then restores all8; publication/restoration
+errors and pipeline-bug count are0. Each of the six interfaces still has
+verified_error=-91 and is actually published and restored as trusted. The
+continuing worker observes the original NOP, installed JMP and restored original
+bytes, and all256 source outputs agree. Configured BusyBox and virtio/block
+outputs agree before/during/after. These eight physical entries are not eight
+proven running C definitions: complete required-holder/baseline evidence remains
+outside this finite check, and full M4 stays unknown.
+
+The first seven-entry diagnostic already published/restored all7, but its
+function check failed the instruction-change assertion because this step omitted
+hex_to_bin, the fixture's actual execution target. It is not recorded as a
+passing function check. Adding that original target exposed a disposable
+symlink-reuse setup error before a second guest could start; correcting only
+that setup produced the qualified eight-entry pass above. All failures, exact
+commands, plan selection, actual guest output and per-target receipts remain in
+results/live-scope/current-rungs/interface-fallback/.
+
+Thus the six warnings are verified-load/native-call-contract failures with a
+working publication fallback, not six additional outstanding publication
+blockers. The fresh257 bulk abort remains the observed cell_native_prefix
+physical scalar versus resident-pointer BTF mismatch. Producer repair1d7c47093f
+is qualified, but not incorporated into the already-built Native2/AOT5 pair.
+Next regenerate a coherent pair through that producer before replaying the
+retained failed cohort; subsequent bulk blockers remain unknown. Do not weaken
+pointer contracts or invent metadata for the old image to bypass this failure.
+
+Corrected rung4 has terminal A/B receipts; corrected rung3 A is still pending
+at this step's ledger observation. No complete transaction or guest above8GiB
+was started. Retained full-attempt sparse memory-phase observations and unknown
+true peaks are unchanged; this finite result makes no full peak-memory claim.
+All own jobs are terminal. After /proc command/cwd/exe/fd reference checks, this
+step's entire own scratch was deleted:184320 allocated regular-file node bytes
+reclaimed, PVC0bytes; observed node net free change225280bytes is not substituted
+for owned-byte accounting. Original inputs and foreign/queued scratch remain.
