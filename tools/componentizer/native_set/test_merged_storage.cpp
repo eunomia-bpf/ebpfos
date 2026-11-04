@@ -51,6 +51,8 @@ int main(int argc,char **argv)
    checkedConflict=true;break;
   }
   if(!checkedConflict)return 4;
+  // Match extraction: original C-local identity survives LLVM promotion.
+  global.setLinkage(GlobalValue::WeakODRLinkage);
   global.setName("__compiler_merged_"+std::to_string(found++));
  }
  if(found!=1||verifyModule(*module,&errs()))return 5;

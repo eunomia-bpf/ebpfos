@@ -278,7 +278,9 @@ public:
     DenseMap<GlobalVariable *,std::string> targets,originals;
     std::map<std::string,unsigned> claims;
     for(GlobalVariable &global:module.globals())
-      if(global.hasLocalLinkage() && eligible(global))
+      // Extraction can promote C statics to weak/ODR linkage. The source
+      // declaration and unique native allocation, not LLVM linkage, bind them.
+      if(eligible(global))
         if(auto native=find(global,/*matchExtent=*/false);native && *native!=global.getName()) {
           targets[&global]=*native;++claims[*native];
         }

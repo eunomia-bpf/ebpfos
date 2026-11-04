@@ -1,0 +1,227 @@
+{
+  "scope": "The 29 frozen-sample original/native binding failures; focused G replay, not E9 or a whole-class census",
+  "base": {
+    "base": "/workspaces/vpointer-inputs/composed-20261104T092025Z",
+    "snapshot": {
+      "main": "927c92925af5d062e95127437ac73262fb41d424",
+      "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+      "prior_main": "a2ea613b9c73fb60f3ee7e291eebfd658160c3f4",
+      "changed_sdk_files": [
+        "tools/componentizer/effects/field_writes.cpp",
+        "tools/componentizer/plan/asm_lifter.h"
+      ],
+      "uncommitted_G_E_excluded": true,
+      "kernel_reused_from": "/workspaces/vpointer-inputs/composed-20261104T084707Z"
+    }
+  },
+  "repair_paths": [
+    "tools/componentizer/native_set/source_static_variables.h",
+    "tools/componentizer/native_set/test_merged_storage.cpp"
+  ],
+  "mechanism": "Original C-local debug declaration survives weak/ODR LLVM linkage promotion; native source identity/uniqueness and existing typed allocation checks retained",
+  "summary": {
+    "before_target_rejections": 29,
+    "after_target_rejections": 28,
+    "verified_before": 0,
+    "verified_after": 0,
+    "tiers": {
+      "pipeline_bug": 28,
+      "trusted": 1
+    },
+    "barriers": {
+      "unresolved_symbol": 28,
+      "native_call_contract": 1
+    },
+    "changed": [
+      {
+        "function": "acpi_ex_add_table",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '_acpi_module_name.19054'; load_error=-3",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function acpi_ut_allocate_object_desc_dbg requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-promoted-20261104T100748Z/batch-000/run/objects/loads.csv.gz",
+        "before_unresolved_symbol": "_acpi_module_name.19054"
+      }
+    ],
+    "remaining_anonymous_bindings": 28
+  },
+  "host_unit": {
+    "result": "pass",
+    "arms": [
+      {
+        "arm": "before",
+        "typed_bindings": 1
+      },
+      {
+        "arm": "after",
+        "typed_bindings": 2
+      }
+    ],
+    "regression": "Original C-local identity retained across weak_odr promotion",
+    "existing_cpp_controls": "anonymous-only identity rejected; conflicting declaration rejected; mutable/expressed debug declarations retained"
+  },
+  "guest_test": {
+    "node": "tools/componentizer/native_set/test_named_alias_guest.py::test_named_alias",
+    "result": "1 passed",
+    "comparisons": 4096,
+    "errors": 0,
+    "log": "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/guest-test.log",
+    "config": "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/guest-config.json",
+    "raw": "/workspaces/repository/results/vpointer-g-promoted-20261104T100748Z/named-alias/named-alias"
+  },
+  "compiler_commands": {
+    "kernel-globals.so": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/kernel/tools/include",
+      "-shared",
+      "-fPIC",
+      "-Wl,-z,defs",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/tools/componentizer/native_set/kernel_global_storage_pass.cpp",
+      "-l:libbpf.so.1",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/compiler/kernel-globals.so"
+    ],
+    "field-tool": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/kernel/tools/include",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/tools/componentizer/idioms/field_write_table.cpp",
+      "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/compiler/field-tool"
+    ]
+  },
+  "receipts": [
+    {
+      "batch": "batch-000",
+      "roots": [
+        "acpi_ex_add_table",
+        "trace_probe_print_args",
+        "acpi_ut_repair_name",
+        "btf_type_str",
+        "adr_show",
+        "acpi_ut_get_region_name",
+        "param_get_ulong",
+        "acpi_ds_eval_buffer_field_operands",
+        "container_dev_init",
+        "acpi_set_gpe_wake_mask",
+        "trace_event_raw_event_sched_prepare_exec",
+        "print_other_cpu_stall",
+        "alloc_pci_root_info",
+        "msi_setup_device_data",
+        "trace_raw_output_iomap_readpage_class",
+        "module_remove_driver",
+        "entry_prepare",
+        "bpf_validate_kop_proof_seq",
+        "pm_profile_show",
+        "acpi_get_madt_revision",
+        "idle_threads_init",
+        "trace_raw_output_pstate_sample",
+        "acpi_ds_exec_end_op",
+        "rcu_tasks_bootup_oddness",
+        "queue_max_wzeroes_unmap_sectors_show",
+        "trace_set_options",
+        "tsx_parse_cmdline",
+        "trace_raw_output_percpu_alloc_percpu",
+        "devt_from_partuuid"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "tools.aot.export",
+        "--files",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/batch-000/export/files.json",
+        "--constant-pools",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/batch-000/export/pools.json",
+        "--driver",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/exporter/image_export",
+        "--kernel-image",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/kernel/native.bzImage",
+        "--run",
+        "/workspaces/repository/results/vpointer-g-promoted-20261104T100748Z/batch-000",
+        "--output",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/batch-000-export",
+        "--native",
+        "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+        "--objtool",
+        "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+        "--config",
+        "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/kernel/kernel.config",
+        "--source-config",
+        "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+        "--memory-mib",
+        "2048",
+        "--cache",
+        "/var/tmp/vpointer-g-promoted-20261104T100748Z-cache"
+      ],
+      "returncode": 1,
+      "raw": "/workspaces/repository/results/vpointer-g-promoted-20261104T100748Z/batch-000",
+      "output": "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/batch-000-export"
+    }
+  ],
+  "source_before": "/workspaces/vpointer-inputs/composed-20261104T092025Z/compiler-inputs/tools/componentizer/native_set/source_static_variables.h",
+  "raw_root": "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z",
+  "cleanup": {
+    "allocated_bytes_reclaimed": 69357568,
+    "immutable_input_dedup_bytes": 36462592,
+    "immutable_files_deduplicated": {
+      "source.bc": 29,
+      "lowered.bc": 21,
+      "load.bc": 22,
+      "program.o": 22
+    },
+    "finished_cache_bytes": 32894976,
+    "finished_cache_paths": [
+      "/var/tmp/vpointer-g-promoted-tools",
+      "/var/tmp/vpointer-g-pydeps",
+      "/var/tmp/vpointer-g-promoted-20261104T100748Z-cache"
+    ],
+    "earlier_completed_pre_steering_run_cleanup_bytes": 595783680,
+    "total_this_turn_bytes": 665141248
+  },
+  "finished_utc": "2026-11-04T10:18:50.631245+00:00",
+  "e9_policy": "Stopped by operator; refresh only after own G/E code lands, at most once per six hours; none triggered for this step",
+  "source_after": "/workspaces/vpointer-inputs/g-promoted-20261104T100748Z/sdk/tools/componentizer/native_set/source_static_variables.h"
+}
