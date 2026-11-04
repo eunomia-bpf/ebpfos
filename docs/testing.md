@@ -330,3 +330,20 @@ acknowledgements and is distinct from the update round trip. Immediate default
 snapshots can precede final stub retirement. Module unload is observed with a
 bounded wait and final diagnostics; the scalar control does not establish
 general Linux workload speed or deliberately held in-flight retirement.
+
+
+The same entry-version function check accepts the held-caller inputs via
+`EBPFOS_PLT_HELD=1`. Prepare `body-hold.o` from
+`kernel_rule_plt_versions.bpf.c` with `L6_PLT_HOLD`, plus `body-18.o` and
+the common probe/controller. It uses five guest CPUs: four held verified
+callers and one controller. The component-owned state map is read through
+the normal BPF lookup syscall; Linux's per-thread comm interface releases
+the bounded polls. Its 64 rounds separate in-link switch/rollback from
+held graph retirement, retain ID timelines, and capture unpatched/stubbed
+ftrace controls and interrupted BPF caller stacks. For example:
+
+```sh
+EBPFOS_KERNEL_RULE_INPUTS=/workspaces/plt-inputs/retire EBPFOS_PLT_HELD=1 \
+  python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
+  -q runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions
+```

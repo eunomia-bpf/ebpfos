@@ -2,6 +2,9 @@
 /* Direct calls through the same source entry in task, timer and kthread
  * contexts. This extends the rule fixture; it installs no binding system. */
 #include <linux/kthread.h>
+#include <linux/stacktrace.h>
+#include <linux/smp.h>
+#include <linux/vmalloc.h>
 long l6_plt_target(long value);
 BODY long l6_plt_target(long value) { return value + 10; }
 long l6_plt_unrelated(long value);
@@ -19,6 +22,23 @@ static u32 l6_plt_token(void)
 #else
  return 0;
 #endif
+}
+static void l6_plt_cpu_stack(void *opaque)
+{
+ unsigned long entries[32];unsigned cpu=smp_processor_id();
+ if(cpu>=L6_PLT_STACK_BYTES/4096)return;
+ char *text=(char *)opaque+cpu*4096;
+ int used=scnprintf(text,4096,"cpu=%u pid=%d comm=%s\n",cpu,current->pid,current->comm);
+ unsigned count=stack_trace_save(entries,ARRAY_SIZE(entries),0);
+ for(unsigned i=0;i<count && used<4096;++i)
+  used+=scnprintf(text+used,4096-used,"%px %pS\n",(void *)entries[i],(void *)entries[i]);
+}
+static long l6_plt_stacks(unsigned long argument)
+{
+ char *text=kvzalloc(L6_PLT_STACK_BYTES,GFP_KERNEL);if(!text)return -ENOMEM;
+ on_each_cpu(l6_plt_cpu_stack,text,1);
+ long error=copy_to_user((void __user *)argument,text,L6_PLT_STACK_BYTES)?-EFAULT:0;
+ kvfree(text);return error;
 }
 static long l6_plt_read_code(unsigned long argument)
 {
@@ -70,8 +90,10 @@ BODY static u64 l6_plt_unrelated_timed(u64 iterations)
 static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
 {
  struct l6_plt_sample s;
+ if (number == L6_PLT_STACK) return l6_plt_stacks(argument);
  if (number == L6_PLT_CODE) return l6_plt_read_code(argument);
  if (number == L6_PLT_INFO) return l6_plt_pages(argument);
+ if (number == L6_PLT_HOLD) return l6_plt_target(argument);
  if (number == L6_PLT_CALL) return l6_plt_target(7);
  if (copy_from_user(&s, (void __user *)argument, sizeof(s))) return -EFAULT;
  if (!s.iterations) return -EINVAL;

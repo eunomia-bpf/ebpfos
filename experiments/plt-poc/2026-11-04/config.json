@@ -234,5 +234,27 @@
       "Immediate module unload failed after successful current samples; observed-retirement cleanup succeeds, failure retained separately."
     ],
     "control_plane_samples": "32 switch and 32 rollback round trips per version count per boot; million-update stress is not measured. Million iterations apply to the function-call cells."
+  },
+  "held_update_retirement": {
+    "raw": "results/plt-poc-2026-11-04/held-update-retirement-final",
+    "boots": 5,
+    "cpus": 5,
+    "rounds_per_boot": 64,
+    "held_threads": 4,
+    "total_held_calls": 1280,
+    "in_link_updates": 160,
+    "retirement_sequences": 160,
+    "zero_wrong": true,
+    "notes": [
+      "In-link update/rollback observed before detaching the link; first subsequent target call is immediately after held ioctl returns.",
+      "Retirement drops old body FD/link while all four BPF callers remain entered and have not left; ID survives; replacement/default observed at first return; old ID later disappears with ENOENT.",
+      "Retained task/scope leases participate in safety; this does not isolate stack-scanner engagement or deterministic suspension in the stub.",
+      "Each timeout unconditionally records expiry; pre-release and final gates must show no expiry; only ENOENT counts as ID disappearance.",
+      "Publication intervals include assertion I/O and are not C5 API timing; retirement endpoint is ENOENT, not direct allocator-free timestamp.",
+      "64 control-plane operations per boot, not million-update stress. Performance million-iteration matrices are separate.",
+      "ftrace native100/stubbed0 is a compatibility miss; IPI stacks unwind four held BPF bodies through native command and syscall; kprobe not measured because matched image lacks CONFIG_KPROBES.",
+      "Provisional predecessor runs and CSV-format failure retained; final run uses tightened lifetime oracle."
+    ],
+    "independent_review": "All83 extracted summary rows exactly recomputed from five raw boots. Full kernel logs including cleanup also had no BUG/Oops/WARNING/panic. Publication intervals explicitly include harness assertion I/O."
   }
 }

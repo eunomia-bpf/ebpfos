@@ -158,7 +158,10 @@ def test_task_entry_versions(request, tmp_path):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     assert image and output
-    files = {name: inputs / name for name in ('controller', 'fixture.ko', 'body-101.o', 'body-201.o')}
+    held = os.environ.get('EBPFOS_PLT_HELD') == '1'
+    names = ('controller', 'fixture.ko', 'body-hold.o', 'body-18.o') if held else (
+        'controller', 'fixture.ko', 'body-101.o', 'body-201.o')
+    files = {name: inputs / name for name in names}
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
 rc=$?
@@ -180,8 +183,10 @@ done
 echo "$rc" > /output/rmmod.rc
 exit "$rc"
 '''
+    if held:
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1')
     guest(tmp_path, output, image, files, launch, 'task-entries', memory_mib=2048,
-          timeout_seconds=1200, retire_staging=True,
+          timeout_seconds=1200, retire_staging=True, cpus=5 if held else 4,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
 
     def read(name):
@@ -191,6 +196,16 @@ exit "$rc"
         assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
     checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed'] == '1' for row in checks)
+    if held:
+        rows = list(csv.DictReader(io.StringIO(read('held-retirement.csv'))))
+        assert len(rows) == 64 and {row['mode'] for row in rows} == {'in_link', 'retirement'}
+        assert {row['operation'] for row in rows} == {'switch', 'rollback'}
+        assert all(row['held_callers'] == '4'
+            and row['alive_before_release'] == row['reclaimed'] == '1'
+            and row['expired'] == row['first_return_wrong'] == '0' for row in rows)
+        assert not any(marker in read('dmesg') for marker in
+                       ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+        return
     threads = list(csv.DictReader(io.StringIO(read('threads.csv'))))
     assert len(threads) == 4 and len({row['tid'] for row in threads}) == 4
     assert all(int(row['strict_calls']) == 1_000_000 and int(row['load_calls']) >= 1_000_000
