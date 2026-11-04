@@ -106,10 +106,12 @@ static void emittedContractIsNotSource() {
 }
 
 static void callbackRequirement(StringRef name,StringRef body,bool expected,
-    bool callbackType=true,unsigned addressSpace=0) {
+    bool callbackType=true,unsigned addressSpace=0,unsigned countBits=0,
+    bool unsignedCount=true) {
   LLVMContext context;SMDiagnostic error;
+  std::string countType=countBits ? "i"+std::to_string(countBits):"i1";
   auto module=parseAssemblyString("declare void @escape(ptr)\n"
-      "define i64 @entry(ptr %cb,i1 %c) null_pointer_is_valid {\n"+
+      "define i64 @entry(ptr %cb,"+countType+" %c) null_pointer_is_valid {\n"+
       body.str()+"\n}\n",error,context);
   if(!module){error.print("callback",errs());std::exit(20);}
   module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
@@ -120,23 +122,33 @@ static void callbackRequirement(StringRef name,StringRef body,bool expected,
   auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({word}));
   auto *pointer=debug.createPointerType(callbackType ? static_cast<DIType *>(prototype) : word,
       64,0,addressSpace ? std::optional<unsigned>(addressSpace) : std::nullopt);
-  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer,word}));
+  auto *countTypeSource=countBits ? debug.createBasicType("count",countBits,
+      unsignedCount ? dwarf::DW_ATE_unsigned:dwarf::DW_ATE_signed):word;
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer,countTypeSource}));
   auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
       DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
   function->setSubprogram(scope);
   debug.createParameterVariable(scope,"cb",1,file,1,pointer,true);
   debug.finalize();
   unsigned before=0;for(auto &i:instructions(*function))++before;
-  bool required=ebpfos::requiresIncomingCallback(*function->getArg(0));
+  bool required=ebpfos::requiresIncomingCallback(*function->getArg(0),
+      countBits ? function->getArg(1):nullptr);
   unsigned count=ebpfos::describeRequiredCallbackArguments(*module);
   unsigned after=0;for(auto &i:instructions(*function))++after;
   if(required!=expected || count!=unsigned(expected) || before!=after ||
       function->getArg(0)->hasNonNullAttr() || verifyModule(*module,&errs()) ||
       ebpfos::describeRequiredCallbackArguments(*module) ||
-      (expected && (!ebpfos::checkedNonnullArgument(*function->getArg(0)) ||
+      (expected && ((!countBits && !ebpfos::checkedNonnullArgument(*function->getArg(0))) ||
                     ebpfos::sourceNonnullArgument(*function->getArg(0))))) {
     errs()<<"callback requirement mismatch "<<name<<" required="<<required<<" count="<<count<<'\n';
     std::exit(21);
+  }
+  if(expected && countBits) {
+    bool tagged=false;
+    for(auto *node:scope->getRetainedNodes())if(auto *v=dyn_cast<DILocalVariable>(node))
+      for(auto &a:v->getAnnotations()->operands())
+        tagged|=cast<MDString>(cast<MDNode>(a)->getOperand(1))->getString()=="arg:nonnull-if-count:1";
+    if(!tagged)std::exit(22);
   }
   ++cases;
 }
@@ -423,6 +435,57 @@ int main() {
   callbackRequirement("qualified pointer","%v=call i64 %cb()\nret i64 %v",false,true,1);
   callbackRequirement("bundle","%v=call i64 %cb() [ \"deopt\"(i64 1) ]\nret i64 %v",false);
   callbackRequirement("multiple returns","%v=call i64 %cb()\nbr i1 %c,label %a,label %b\na: ret i64 %v\nb: ret i64 0",true);
+  const std::string counted=R"(
+    %zero=icmp eq i32 %c,0
+    br i1 %zero,label %done,label %call
+  call: %v=call i64 %cb()
+    ret i64 %v
+  done: ret i64 0
+  )";
+  callbackRequirement("counted callback",counted,true,true,0,32);
+  auto wide=counted;for(size_t pos=0;(pos=wide.find("i32",pos))!=std::string::npos;pos+=3)
+    wide.replace(pos,3,"i64");
+  callbackRequirement("wide counted callback",wide,true,true,0,64);
+  auto shortCount=counted;for(size_t pos=0;(pos=shortCount.find("i32",pos))!=std::string::npos;pos+=3)
+    shortCount.replace(pos,3,"i16");
+  callbackRequirement("unsupported short count",shortCount,false,true,0,16);
+  callbackRequirement("signed count",counted,false,true,0,32,false);
+  callbackRequirement("erased counted target",counted,false,false,0,32);
+  callbackRequirement("qualified counted target",counted,false,true,1,32);
+  auto partial=counted;auto pos=partial.find("eq i32 %c,0");
+  partial.replace(pos,strlen("eq i32 %c,0"),"ult i32 %c,2");
+  callbackRequirement("one is not zero",partial,false,true,0,32);
+  auto zeroOnly=counted;pos=zeroOnly.find("label %done,label %call");
+  zeroOnly.replace(pos,strlen("label %done,label %call"),"label %call,label %done");
+  callbackRequirement("zero-only callback",zeroOnly,false,true,0,32);
+  callbackRequirement("counted callback union",R"(
+    %zero=icmp eq i32 %c,0
+    br i1 %zero,label %done,label %which
+  which: %b=icmp eq i32 %c,7
+    br i1 %b,label %first,label %second
+  first: %one=call i64 %cb()
+    ret i64 %one
+  second: %two=call i64 %cb()
+    ret i64 %two
+  done: ret i64 0
+  )",true,true,0,32);
+  callbackRequirement("nonzero optional callback",R"(
+    %zero=icmp eq i32 %c,0
+    br i1 %zero,label %done,label %which
+  which: %b=icmp eq i32 %c,7
+    br i1 %b,label %first,label %done
+  first: %one=call i64 %cb()
+    ret i64 %one
+  done: ret i64 0
+  )",false,true,0,32);
+  callbackRequirement("counted callback loop",R"(
+    %zero=icmp eq i32 %c,0
+    br i1 %zero,label %done,label %loop
+  loop: %v=call i64 %cb()
+    %b=icmp eq i32 %c,7
+    br i1 %b,label %loop,label %done
+  done: ret i64 0
+  )",true,true,0,32);
   emittedContractIsNotSource();
   control("fixed", {}, false, true);
   control("untrusted old", {"arg:untrusted"}, false, false);

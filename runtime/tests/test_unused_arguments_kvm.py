@@ -343,6 +343,7 @@ def test_required_callback_arguments(request, tmp_path):
     baseline = os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
     if not candidate or not baseline:
         pytest.skip('set paired production callback codegens')
+    count_protocol=bool(os.environ.get('EBPFOS_CALLBACK_COUNT'))
     output = request.config.getoption('--guest-results') / 'required-callback'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
@@ -364,6 +365,9 @@ def test_required_callback_arguments(request, tmp_path):
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 extern unsigned long long sched_clock(void) __ksym;
+#define CAT_(a,b) a##b
+#define CAT(a,b) CAT_(a,b)
+#define observed CAT(observed_,CASE)
 unsigned observed;
 __attribute__((noinline)) unsigned long long invoke(unsigned long long (*callback)(void)) {
 #if CASE == 1
@@ -371,8 +375,111 @@ __attribute__((noinline)) unsigned long long invoke(unsigned long long (*callbac
 #endif
   return callback();
 }
+#if CASE >= 24 && CASE <= 28
+#if CASE == 24
+#define COUNT_TYPE int
+#define COUNT_INDEX "1"
+#elif CASE == 25
+#define COUNT_TYPE unsigned
+#define COUNT_INDEX "9"
+#elif CASE == 28
+#define COUNT_TYPE unsigned short
+#define COUNT_INDEX "1"
+#else
+#define COUNT_TYPE unsigned
+#define COUNT_INDEX "1"
+#endif
+#if CASE == 26
+__attribute__((noinline)) unsigned long long malformed(void *callback
+    __attribute__((btf_decl_tag("arg:nonnull-if-count:" COUNT_INDEX))), COUNT_TYPE n) {
+  if(n) ((unsigned long long (*)(void))callback)();
+  return 0;
+}
+#else
+__attribute__((noinline)) unsigned long long malformed(unsigned long long (*callback)(void)
+    __attribute__((btf_decl_tag("arg:nonnull-if-count:" COUNT_INDEX))), COUNT_TYPE n) {
+#if CASE == 27
+  return callback();
+#else
+  if(n) callback();
+  return 0;
+#endif
+}
+#endif
+#endif
+#if CASE >= 4
+__attribute__((noinline)) unsigned long long counted(unsigned long long (*callback)(void),
+    unsigned n, unsigned m) {
+  if(n) callback();
+  if(m) callback();
+  return 0;
+}
+__attribute__((noinline)) unsigned long long wide(unsigned long long (*callback)(void),
+    unsigned long long n) {
+  if(n) callback();
+  return 0;
+}
+__attribute__((noinline)) unsigned long long pair(unsigned long long (*first)(void),
+    unsigned n, unsigned long long (*second)(void), unsigned m) {
+  if(n) first();
+  if(m) second();
+  return 0;
+}
+__attribute__((noinline)) unsigned long long stacked(unsigned p0,unsigned p1,unsigned p2,
+    unsigned p3,unsigned p4,unsigned p5,unsigned long long (*callback)(void),unsigned n) {
+  if(n) callback();
+  return 0;
+}
+#endif
 SEC("syscall") int control(void *ctx) {
-#if CASE == 1 || CASE == 2
+#if CASE == 8 || CASE == 10 || CASE == 13
+  unsigned a=bpf_get_prandom_u32(),b=bpf_get_prandom_u32();
+#endif
+#if CASE == 4
+  return counted(sched_clock,1,0);
+#elif CASE == 5
+  return counted(0,0,0);
+#elif CASE == 6
+  return counted(0,1,0);
+#elif CASE == 7
+  return counted(0,0,1);
+#elif CASE == 8
+  return counted(0,a,0);
+#elif CASE == 9
+  return counted((unsigned long long (*)(void))&observed,0,0);
+#elif CASE == 10
+  return counted(sched_clock,a,b);
+#elif CASE == 11
+  return wide(0,0);
+#elif CASE == 12
+  return wide(0,1);
+#elif CASE == 13
+  return wide(sched_clock,a);
+#elif CASE == 14
+  return pair(sched_clock,1,sched_clock,1);
+#elif CASE == 15
+  return pair(0,0,0,0);
+#elif CASE == 16
+  return pair(0,0,0,1);
+#elif CASE == 17
+  return pair(0,1,sched_clock,0);
+#elif CASE == 18
+  return stacked(0,0,0,0,0,0,sched_clock,1);
+#elif CASE == 19
+  return stacked(0,0,0,0,0,0,0,0);
+#elif CASE == 20
+  return stacked(0,0,0,0,0,0,0,1);
+#elif CASE == 21
+  return counted(sched_clock,0,1);
+#elif CASE == 22
+  return counted(0,(unsigned)0x100000000ULL,0);
+#elif CASE == 23
+  return counted(0,(unsigned)0x100000001ULL,0);
+#elif CASE >= 24 && CASE <= 28
+  return malformed(sched_clock,0);
+#elif CASE == 29
+  return wide(0,0x100000000ULL);
+#elif CASE == 1 || CASE == 2
   return invoke(0);
 #elif CASE == 3
   return invoke((unsigned long long (*)(void))&observed);
@@ -383,7 +490,8 @@ SEC("syscall") int control(void *ctx) {
 char LICENSE[] SEC("license") = "GPL";
 """)
     files = {'driver':driver}
-    for case in range(4):
+    cases=range(30 if count_protocol else 4)
+    for case in cases:
         bc = tmp_path/f'case-{case}.bc'
         original = tmp_path/f'original-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',*includes,
@@ -395,11 +503,15 @@ char LICENSE[] SEC("license") = "GPL";
             files[obj.name] = obj
     launch = ''
     for arm in ['before','after']:
-        launch += '/driver '+' '.join(f'/{arm}-{case}.o'for case in range(4))
+        launch += '/driver '+' '.join(f'/{arm}-{case}.o'for case in cases)
         launch += f' > /output/{arm}.csv 2> /output/{arm}.log\n'
         launch += f'echo $? > /output/{arm}.rc\n'
-        for case in range(4):
+        for case in cases:
             launch += f'mv /output/control-{case}.verifier /output/{arm}-{case}.verifier\n'
+    if count_protocol:
+        launch+='/driver --execute '+' '.join(f'/after-{case}.o'for case in [5,11,15,19,22])
+        launch+=' > /output/execution.csv 2> /output/execution.log\n'
+        launch+='echo $? > /output/execution.rc\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
           files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     raw = output/'candidate'
@@ -408,11 +520,27 @@ char LICENSE[] SEC("license") = "GPL";
     rows = {arm:list(csv.DictReader(io.StringIO(read(arm+'.csv'))))
             for arm in ['before','after']}
     assert all(read(arm+'.rc').strip()=='0'for arm in rows),rows
-    assert [r['loaded']for r in rows['before']]==['0','1','0','0'],rows
-    assert [r['loaded']for r in rows['after']]==['1','1','0','0'],rows
-    assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier')
+    before_expected=['1','1','0','0']+['0']*26 if count_protocol else ['0','1','0','0']
+    assert [r['loaded']for r in rows['before']]==before_expected,rows
+    positives={4,5,10,11,13,14,15,18,19,21,22}
+    after_expected=['1','1','0','0']+['1' if case in positives else '0'for case in range(4,30)] if count_protocol else ['1','1','0','0']
+    assert [r['loaded']for r in rows['after']]==after_expected,rows
+    if not count_protocol:
+        assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier')
+    else:
+        assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-4.verifier')
+        for case in [6,7,8,12,16,17,20,23,29]:
+            assert 'callback requires non-NULL when count' in read(f'after-{case}.verifier')
     assert 'matching typed native callback'in read('after-2.verifier')
     assert 'matching typed native callback'in read('after-3.verifier')
+
+    if count_protocol:
+        assert read('execution.rc').strip()=='0'
+        execution=list(csv.DictReader(io.StringIO(read('execution.csv'))))
+        assert len(execution)==5 and all(r['loaded']=='1' and r['error']=='0'for r in execution)
+        for index,r in enumerate(execution):
+            values=list(csv.DictReader(io.StringIO(read(f'run-{index}.csv'))))
+            assert len(values)==int(r['runs']) and all(int(v['result'])==0 for v in values)
 
 
 @pytest.mark.guest

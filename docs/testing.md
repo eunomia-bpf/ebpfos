@@ -397,3 +397,13 @@ The descriptor preserves nullable typed data; it adds no instructions and
 does not establish callback effects, target sets or component publication.
 The existing host harness also checks erased/different/scalar-only formals,
 read-only roles and LLVM non-NULL promises without increasing the test count.
+
+Conditional callback/count protocols use the existing required-callback check.
+EBPFOS_CALLBACK_COUNT=1 offers 60 paired loads: unsigned 32/64-bit counts,
+independent callback/count pairs, multiple counts for one callback, stack
+arguments, NULL with zero/nonzero/unknown counts, scalar addresses and malformed
+tags. Five zero-count callers also execute 256 inputs each without invoking a
+Native callback. The existing host harness covers the source CFG derivation,
+including loops, call-path unions, signed/short counts and partial conditions.
+The compiler emits checked BTF preconditions only; the verifier partitions
+entry states and checks ordinary callers, without inserting runtime branches.

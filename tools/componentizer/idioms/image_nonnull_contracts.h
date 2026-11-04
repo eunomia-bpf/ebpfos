@@ -5,6 +5,7 @@
 #include "../btf_image.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/CFG.h"
+#include "llvm/IR/ConstantRange.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 
@@ -74,7 +75,9 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
           } else {
             untrusted |= tag=="arg:untrusted";
             if (tag.starts_with("arg:") && tag!="arg:untrusted" &&
-                tag!="arg:readonly" && !tag.starts_with("arg:sz:")) blocked=true;
+                tag!="arg:readonly" && !tag.starts_with("arg:sz:") &&
+                !(contract.starts_with("arg:nonnull-if-count:") &&
+                  tag.starts_with("arg:nonnull-if-count:") && tag!=contract)) blocked=true;
           }
         }
       if (blocked || (untrusted && !untrustedSupported)) return variable;
@@ -91,7 +94,8 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
           variable->getAlignInBits(), MDTuple::get(module.getContext(), annotations));
       argument->addAttr(Attribute::get(module.getContext(),InferredMemoryContractAttribute));
       replacements[variable] = replacement;
-      if (owner) ebpfos::scope::record(function,"B");
+      if (owner || contract.starts_with("arg:nonnull-if-count:"))
+        ebpfos::scope::record(function,"B");
       ++count;
       return replacement;
     };
@@ -113,7 +117,7 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
 // Only an original, exact callback formal used as a mandatory call target
 // supplies this entry requirement. It grants neither a target set nor effects.
 // NULL-sensitive, escaping, cast and optional callbacks retain their ABI.
-inline bool requiresIncomingCallback(llvm::Argument &argument) {
+inline bool requiresIncomingCallback(llvm::Argument &argument, llvm::Argument *count=nullptr) {
   using namespace llvm;
   Function &function=*argument.getParent();auto *scope=function.getSubprogram();
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
@@ -135,6 +139,14 @@ inline bool requiresIncomingCallback(llvm::Argument &argument) {
       !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
       !isa_and_nonnull<DISubroutineType>(ordinary(pointer->getBaseType())))return false;
+  if(count) {
+    if(count->getParent()!=&function || !count->getType()->isIntegerTy())return false;
+    auto *word=dyn_cast_or_null<DIBasicType>(ordinary(
+        dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[count->getArgNo()+1])));
+    if(!word || word->getEncoding()!=dwarf::DW_ATE_unsigned ||
+        (word->getSizeInBits()!=32 && word->getSizeInBits()!=64) ||
+        word->getSizeInBits()!=count->getType()->getIntegerBitWidth())return false;
+  }
   SmallVector<CallInst *,4> calls;
   for(Use &use:argument.uses()) {
     if(isa<DbgInfoIntrinsic>(use.getUser()))continue;
@@ -145,6 +157,45 @@ inline bool requiresIncomingCallback(llvm::Argument &argument) {
     calls.push_back(call);
   }
   if(calls.empty())return false;
+  if(count) {
+    unsigned width=count->getType()->getIntegerBitWidth();
+    ConstantRange nonzero(APInt(width,1),APInt(width,0));
+    SmallVector<std::pair<BasicBlock *,bool>,16> paths{{&function.getEntryBlock(),false}};
+    DenseMap<BasicBlock *,unsigned> visited;bool returns=false;
+    while(!paths.empty()) {
+      auto [block,called]=paths.pop_back_val();unsigned bit=called ? 2:1;
+      if(visited[block]&bit)continue;
+      visited[block]|=bit;
+      for(Instruction &instruction:*block)called|=is_contained(calls,&instruction);
+      auto *terminator=block->getTerminator();
+      if(isa<ReturnInst>(terminator)) {
+        if(!called)return false;
+        returns=true;continue;
+      }
+      if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional())
+        if(auto *compare=dyn_cast<ICmpInst>(branch->getCondition())) {
+          Value *value=compare->getOperand(0);
+          auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
+          auto predicate=compare->getPredicate();
+          if(!constant) {
+            value=compare->getOperand(1);
+            constant=dyn_cast<ConstantInt>(compare->getOperand(0));
+            predicate=CmpInst::getSwappedPredicate(predicate);
+          }
+          if(value==count && constant) {
+            auto allowed=ConstantRange::makeExactICmpRegion(predicate,constant->getValue());
+            if(allowed.contains(nonzero)) {
+              paths.push_back({branch->getSuccessor(0),called});continue;
+            }
+            if(allowed.intersectWith(nonzero).isEmptySet()) {
+              paths.push_back({branch->getSuccessor(1),called});continue;
+            }
+          }
+        }
+      for(BasicBlock *successor:successors(block))paths.push_back({successor,called});
+    }
+    return returns;
+  }
   DominatorTree dominance(function);SmallVector<ReturnInst *,4> returns;
   for(BasicBlock &block:function)
     if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
@@ -169,7 +220,21 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
   });
 }
 inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
-  return describeNonnullArguments(module,false,requiresIncomingCallback);
+  unsigned described=describeNonnullArguments(module,false,
+      [](llvm::Argument &argument){return requiresIncomingCallback(argument);});
+  llvm::DenseMap<unsigned,llvm::SmallPtrSet<llvm::Argument *,4>> conditional;
+  for(llvm::Function &function:module)if(!function.isDeclaration())
+    for(llvm::Argument &callback:function.args())
+      if(!requiresIncomingCallback(callback))
+        for(llvm::Argument &count:function.args())
+          if(requiresIncomingCallback(callback,&count))
+            conditional[count.getArgNo()].insert(&callback);
+  for(auto &entry:conditional) {
+    std::string tag="arg:nonnull-if-count:"+std::to_string(entry.first);
+    described+=describeNonnullArguments(module,false,
+        [&](llvm::Argument &argument){return entry.second.contains(&argument);},tag);
+  }
+  return described;
 }
 
 // A byte view cannot retain a callback field's prototype. Require the exact
