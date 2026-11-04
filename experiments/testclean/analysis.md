@@ -1336,6 +1336,7 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 | First invocation | Fails during pytest scratch setup, before a guest; TEST's parent directory was absent | `results/test-20261103T234237Z/status.json` |
 | Same existing KVM item after parent creation | Pass; outer191.3248s, pytest190.28s including current tool builds | `results/test-20261103T234333Z/status.json` |
 | Same item on VABI argument-result candidate kernel after `333ade69fc` | Pass; outer53.7386s, pytest53.42s | `results/test-20261103T235408Z/receipt-summary.json` |
+| Current checkout after enclosing source-argument inference `d21e827f75` | Pass; outer132.3123s, pytest131.22s including tool rebuild | `results/test-20261104T000220Z/receipt-summary.json` |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
 | Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
@@ -1358,6 +1359,16 @@ and match native return7 with the expected protocol mapping. Central
 verification function, separate from VABI's published argument-result fixture
 qualification. Different tool rebuilds, kernels and shared-host windows prevent
 a performance comparison between these functional-check timings.
+
+The November4 current-checkout follow-up includes VPOINTER `d21e827f75`'s
+source-argument inference. The same existing KVM function item rebuilds the
+current compiler tools on checkout `d5834564fb` and passes again on the
+prepared VABI candidate: untagged loading rejects, native and verified tagged
+execution return7, and caller/function protocol mapping holds. Central
+`20261104T000220Z.{log,rc}` is0. This is not an enclosing-pointer class result.
+A separate full host/lit regression is running at
+`20261104T000557Z.log` after the cross-module compiler/verifier changes; its
+verdict remains open until that command terminates.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an
