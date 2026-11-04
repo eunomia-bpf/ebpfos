@@ -1365,6 +1365,8 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 | Later VABI returned-subobject candidate `c63427644c`, kernel `b9f8b0f379` | Owner real KVM argument-result control passes27.42s; expected accepted executions and negative refusals | TEST receipt adoption `results/test-20261104T010542Z/receipt-summary.json`; original focused guest output retained |
 | Current production protocol check on the later VABI returned-subobject candidate | Pass; outer52.0433s, pytest46.34s; untagged rejects, native and verified tagged return7 | `results/test-20261104T012824Z/receipt-summary.json`, central log/rc0 |
 | Current production protocol check on corrected matched Native37 export engine44 | Pass; outer8.8007s, pytest8.40s; untagged rejects, native and verified tagged return7 | `results/test-20261104T020909Z/receipt-summary.json`, central log/rc0 |
+| Current production protocol after logical Boolean return emission `904a17fd5e` | Pass; outer125.7362s, pytest123.78s; untagged rejects, native and verified tagged return7 | `results/test-20261104T032042Z/receipt-summary.json`, central log/rc0 |
+| Existing focused Boolean-result KVM control with that same current producer | Pass; outer42.3825s, pytest41.94s; accepted programs execute with logical results0/1 | `results/test-20261104T032542Z/receipt-summary.json`, central log/rc0 |
 | Existing orchestration control for the unapplied corrected rung4 recipe | Pass; outer0.5143s, pytest0.23s; host only | `results/test-20261104T020139Z/host-recipe-status.json` |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
@@ -1436,6 +1438,27 @@ Its existing host orchestration control passes. The candidate remains under
 modules, shared cache and output chain retained. Canonical adoption still
 needs alignment with IMAGE's actual fresh Source command; TEST starts no
 duplicate Source, link or full export. Corrected whole-rung A/B remain pending.
+
+After VABI `904a17fd5e` changes common BPF codegen to materialize logical
+Boolean results, TEST integrates the upstream daily report while preserving
+shared edits and checks current checkout `010b30eb90`. The existing marked
+production protocol KVM item rebuilds the changed current producer and passes
+on the retained VABI `b9f8b0f379` image: untagged loading refuses, native and
+verified tagged execution return7, and protocol/caller mappings hold.
+
+TEST then takes that actual producer path from the completed build commands
+and runs the existing focused Boolean-result case through `make kvm-test`.
+The actual verifier accepts its programs; execution produces the required
+logical0/1 values without run errors. Both jobs check available memory before
+starting and finish under the existing shared test lock. Exact commands,
+producer, guest version, loader CSVs and compiler artifacts remain in their
+raw directories. The prepared kernel still has the peer-edit context recorded
+in the VABI report; no new clean kernel reconstruction is claimed.
+
+These are finite current-code qualifications. TEST does not replay VABI's
+class population or run the measurement command. The active rung4 Source
+still names its frozen qualified producer; TEST does not replace that producer
+or credit its pending whole-rung A/B with this newer codegen change.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an

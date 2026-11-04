@@ -219,3 +219,5 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T020139Z,rung4-corrected-recipe-host-control,pass,0.5143163315951824,results/test-20261104T020139Z/host-recipe-status.json,TEST-unapplied-candidate
 20261104T020909Z,source-protocol-kvm-on-corrected-rung4-engine,pass,8.800742062740028,results/test-20261104T020909Z/receipt-summary.json,IMAGE-native37-engine44/published953-f71
 20261104T022541Z,rung4-corrected-canonical-recipe-host-control,pass,1.2638749862089753,results/test-20261104T022541Z/canonical-adoption.json,IMAGE02dc7045e0/TEST-alignment
+20261104T032042Z,source-protocol-kvm-after-boolean-emission,pass,125.73622518684715,results/test-20261104T032042Z/receipt-summary.json,VABI904a17fd5e
+20261104T032542Z,logical-boolean-result-kvm-execution,pass,42.38247083220631,results/test-20261104T032542Z/receipt-summary.json,VABI904a17fd5e
