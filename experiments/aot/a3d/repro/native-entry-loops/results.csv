@@ -1,0 +1,3 @@
+case,exit,evidence
+ordinary_native_before_existing_LINK_fix,1,native-before.log.gz; native-before-status.json
+current_real_Kbuild_target,0,object-argv.json; object-after.log.gz; object-after-status.json; existing valid incremental object

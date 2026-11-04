@@ -1,0 +1,12 @@
+[
+  "make",
+  "-C",
+  "/workspaces/repository/kernel",
+  "O=/workspaces/repro-inputs/build",
+  "LLVM=-18",
+  "-j2",
+  "PAHOLE=/workspaces/repository/scripts/pahole-globals.sh",
+  "KCFLAGS=-ffunction-sections -save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline -Xclang -load -Xclang /workspaces/repro-inputs/source-declarations.so -Xclang -add-plugin -Xclang ebpfos-source-declarations -Xclang -plugin-arg-ebpfos-source-declarations -Xclang abi-types -fpass-plugin=/workspaces/repro-inputs/init-sections.so",
+  "LD=/workspaces/repository/tools/aot/ld.py",
+  "kernel/ebpfos/function_entries.o"
+]
