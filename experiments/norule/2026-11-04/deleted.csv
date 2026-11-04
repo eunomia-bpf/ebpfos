@@ -508,3 +508,7 @@ kernel/ebpfos/function_lifetime.h,ebpfos_code_quiescent,"if (!IS_ENABLED(CONFIG_
 kernel/ebpfos/function_lifetime.h,ebpfos_code_stopped,if (!IS_ENABLED(CONFIG_HAVE_RELIABLE_STACKTRACE)),4bcde2f7a8a47f9f3db1d7479d86943c73edb9af
 kernel/ebpfos/invalid_opcode.c,ud2_proof,if (!insns || !ud2_valid(payload)),cbf9c4ab6ec34a7b48a6fbe8e99894ff1fab1d52
 kernel/ebpfos/invalid_opcode.c,ud2_emit,if (!offset || (emit && !image) || !ud2_valid(payload)),cbf9c4ab6ec34a7b48a6fbe8e99894ff1fab1d52
+kernel/ebpfos/kernel_rule.c,rule_update,if (!rule_program_allowed(program)),ffcc0821f4ecc2bf17324c0241bad95f77f795ce
+kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,if (!capable(CAP_SYS_ADMIN)),ffcc0821f4ecc2bf17324c0241bad95f77f795ce
+kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,"if (attr->link_create.flags || !count ||
+     count > BPF_KERNEL_RULE_MAX_VERSIONS || attr->link_create.kernel_rule.reserved)",ffcc0821f4ecc2bf17324c0241bad95f77f795ce
