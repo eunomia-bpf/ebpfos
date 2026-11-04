@@ -988,3 +988,35 @@ runtime/tests/test_native_build.py,test_native_pointer_record_layout_change_refu
 runtime/tests/test_native_build.py,test_native_pointer_record_layout_change_refuses,test asserted a removed refusal,48eca7073f7f35631e0dd63eff7deb12473cdddf,
 runtime/tests/test_component_version.py,test_unsupported_scope_never_falls_back_to_global,test asserted a removed refusal,48eca7073f7f35631e0dd63eff7deb12473cdddf,
 runtime/tests/test_component_version.py,test_unsupported_scope_never_falls_back_to_global,test asserted a removed refusal,48eca7073f7f35631e0dd63eff7deb12473cdddf,
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,kop proof sequence cannot contain sidecar pseudo-insns\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,kop proof sequence cannot contain calls or exits\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,kop proof sequence cannot contain indirect jumps\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,kop proof jump leaves its region from %u to %lld\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,kop proof sequence cannot contain pseudo ldimm64\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_single_entry,programs containing KOperations cannot use indirect jumps\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/fixups.c,bpf_validate_kop_single_entry,jump from insn %u bypasses KOperation sidecar at insn %lld\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/bpf/syscall.c,bpf_native_prog_load,if (!capable(CAP_SYS_ADMIN)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,
+kernel/bpf/syscall.c,bpf_prog_load,if (!capable(CAP_SYS_ADMIN)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,
+kernel/bpf/verifier.c,check_pseudo_btf_id,non-kernel BTF cannot describe a native extern\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!is_global),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!is_global),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,invalid read-only result contract\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,read-only result requires a complete scalar object\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!is_global),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!is_global),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,"if (kstrtou32(tag + 17, 10, &index) || index >= nargs || index == i || 				    sub->args[i].callback_count_mask & BIT_ULL(index))",1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d has invalid scalar maximum\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,arg#%d has invalid byte-count argument\n,1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,"if (has_btf_offset || kstrtou32(tag + 7, 10, &btf_offset) || 				    btf_offset > S32_MAX)",1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf.c,btf_prepare_func_arg_info,if (!is_global),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,compiled_argument_contract
+kernel/bpf/btf_field_range.h,btf_scalar_field_max,"if (!field || !btf_type_is_int(field) || btf_int_encoding(field) & BTF_INT_SIGNED || 	    !bytes || bytes > 8 || !is_power_of_2(bytes) || 	    btf_member_bitfield_size(record, member) || 	    btf_member_bit_offset(record, member) % 8 || kstrtou64(tag, 10, maximum) || 	    (bytes < 8 && *maximum >= (1ULL << (bytes * 8))))",1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,typed_pointer_write_authority
+kernel/ebpfos/koperation.c,ebpfos_kop_bind_typed_proof,if (!insns || ebpfos_kprog_##name##_ids.cnt != 1 || \ 	    ebpfos_kprog_##name##_service_ids.cnt != 1 || \ 	    payload != ebpfos_kprog_##name##_ids.pairs[0].id),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kop_bind_typed_proof,if (!capability_mask || !effect_mask || !semantic_sha256 || \ 	    ebpfos_kprog_##name##_ids.cnt != 1 || \ 	    payload != ebpfos_kprog_##name##_ids.pairs[0].id),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kop_bind_typed_proof,if (!offset || (emit && !image) || ebpfos_kprog_##name##_ids.cnt != 1 || \ 	    payload != ebpfos_kprog_##name##_ids.pairs[0].id),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_emit_x86,if (!insns || !ebpfos_kop_local_add##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_emit_x86,if (!capability_mask || !effect_mask || !semantic_sha256 || \ 	    !ebpfos_kop_local_add##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_emit_x86,if (!offset || (emit && !image) || !ebpfos_kop_local_add##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_read_cr##number##_service_ids.cnt != 1),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation_local_cmpxchg.h,,if (!insns || !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation_local_cmpxchg.h,,if (!capability_mask || !effect_mask || !semantic_sha256 || \ 	    !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
+kernel/ebpfos/koperation_local_cmpxchg.h,,if (!offset || (emit && !image) || !ebpfos_kop_local_cmpxchg##width##_payload(payload)),1ecb1ed8d1ceb6c379205878fa6b768b58d9c9ec,native_tier_koperation
