@@ -1,4 +1,4 @@
-"""QEMU physical-memory result export; no guest disk or network driver.
+"""QEMU memory and virtio-port result export without a guest result disk.
 
 The shared launcher's fresh process also upgrades retained guest controllers.
 Only their export script changes; all loader inputs and the kernel stay intact.
@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import selectors
 import shlex
+import shutil
 import socket
 import stat
 import subprocess
@@ -34,7 +35,21 @@ def ram_export(archive, framing='RT_COMPONENT_RESULTS'):
             f'/wk-export {path} "${{rt_export_hash%% *}}"\n')
     # Include preparation in the attempt: retained PID1 scripts can use -e,
     # and a kernel without pagemap may already have /proc mounted.
-    return '{\n'+attempt+'} || {\n'+serial_export(archive, framing)+'}\n' if framing else attempt
+    fallback = '''rt_export_port=
+for rt_export_candidate in /sys/class/virtio-ports/*; do
+ case "$(/bin/busybox cat "$rt_export_candidate/name" 2>/dev/null)" in
+  ebpfos-results) rt_export_port=/dev/${rt_export_candidate##*/} ;;
+ esac
+done
+if [ -n "$rt_export_port" ]; then
+'''+f' echo RT_VIRTIO_BEGIN $(/bin/busybox wc -c < {path})\n'+f' if /bin/busybox cat {path} > "$rt_export_port"; then\n'+'''  echo RT_VIRTIO_END
+  read -r rt_export_reply < /dev/console
+ else
+'''+serial_export(archive, framing)+''' fi
+else
+'''+serial_export(archive, framing)+'''fi
+'''
+    return '{\n'+attempt+'} || {\n'+fallback+'}\n' if framing else attempt
 
 
 def cpio_entry(name, data, mode=0o100755):
@@ -93,6 +108,11 @@ def prepare(argv):
     with updated.open('wb') as stream:
         stream.write(initrd.read_bytes());stream.write(gzip.compress(appended,mtime=0))
     command = list(argv);command[command.index('-initrd')+1] = str(updated)
+    stream = initrd.parent/'virtio-export.bin'
+    stream.unlink(missing_ok=True)
+    command += ['-device', 'virtio-serial-pci,id=wk-export-bus',
+                '-chardev', 'file,id=wk-export-stream,path='+str(stream).replace(',', ',,'),
+                '-device', 'virtserialport,bus=wk-export-bus.0,chardev=wk-export-stream,name=ebpfos-results']
     return command, initrd, framing
 
 
@@ -181,6 +201,21 @@ def supervise(prepared):
                                     archive=str(destination),elapsed_seconds=time.monotonic()-started)
                                 receipt.write_text(json.dumps(metadata));(folder/'receipt.json').write_text(json.dumps(metadata))
                                 child.stdin.write(b'RT_RAM_OK\n');child.stdin.flush()
+                            elif line.startswith(b'RT_VIRTIO_BEGIN '):
+                                size=int(line.split()[1]);begin=time.monotonic()
+                            elif line==b'RT_VIRTIO_END':
+                                stream=initrd.parent/'virtio-export.bin'
+                                # The guest's final write can still be queued.
+                                # Keep it alive on the existing console ACK
+                                # until the announced archive has arrived.
+                                while stream.stat().st_size<size:time.sleep(.01)
+                                destination=folder/'archive.bin'
+                                shutil.copyfile(stream,destination)
+                                metadata.update(channel='virtio-serial-file',bytes=size,
+                                    export_seconds=time.monotonic()-begin,archive=str(destination),
+                                    elapsed_seconds=time.monotonic()-started)
+                                receipt.write_text(json.dumps(metadata));(folder/'receipt.json').write_text(json.dumps(metadata))
+                                child.stdin.write(b'RT_RAM_OK\n');child.stdin.flush()
                             if line in (b'RT_COMPONENT_RESULTS_BEGIN',b'WK_RESULTS_BEGIN'):serial_begin=time.monotonic()
                             if line in (b'RT_COMPONENT_RESULTS_END',b'WK_RESULTS_END')and serial_begin is not None:
                                 metadata['serial_export_seconds']=time.monotonic()-serial_begin
@@ -220,3 +255,4 @@ def supervise(prepared):
             # helper. Original inputs and raw exports remain with the caller.
             (initrd.parent/'fast-initramfs.gz').unlink(missing_ok=True)
             (initrd.parent/'wk-export').unlink(missing_ok=True)
+            (initrd.parent/'virtio-export.bin').unlink(missing_ok=True)
