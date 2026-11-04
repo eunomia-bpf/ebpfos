@@ -1455,3 +1455,7 @@ Recorded 2026-11-04. The hourly check gains a circling and way-of-working review
 > 为啥新增? 如何阻止新增?
 
 Recorded 2026-11-04. NORULE lane started to delete every rejection added since stock v7.1.8. AGENTS.md no longer lets a lane add a verifier rule, and the hourly audit counts added rejections.
+
+> 禁止增加非设计要求的任何 verifier / 运行时检查/编译器检查规则. 需要增加的话需要我明确批准. 可以放宽, 不能增加. 改
+
+Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. The hourly audit lists added checks in the verifier, JIT, loader, runtime and compiler tools.
