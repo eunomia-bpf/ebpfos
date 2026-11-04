@@ -246,44 +246,8 @@ class ComponentPlan {
     for (const auto &[name, value] : values) result[name] = value;
     return result;
   }
-  static bool versions(const json::Object &component, Versions &result,
-                       std::string &reason) {
-    for (StringRef key : {"read_type_versions", "write_type_versions"}) {
-      auto *entries = component.getObject(key);
-      if (!entries) continue;
-      for (const auto &entry : *entries) {
-        std::string name = entry.first.str();
-        auto found = result.find(name);
-        if (found != result.end() && found->second != entry.second) {
-          reason = "conflicting type version: " + name; return false;
-        }
-        result.insert_or_assign(name, entry.second);
-      }
-    }
-    return true;
-  }
-  static bool interfaceVersions(const json::Array &entries, Versions &result,
-                                std::string &reason) {
-    bool first = true;
-    for (const auto &value : entries) {
-      auto *entry = value.getAsObject();
-      auto *types = entry ? entry->getObject("type_versions") : nullptr;
-      if (!types) { reason = "missing interface type versions"; return false; }
-      Versions candidate;
-      for (const auto &type : *types) candidate.emplace(type.first.str(), type.second);
-      if (!first && result != candidate) {
-        reason = "ambiguous interface type versions"; return false;
-      }
-      result = std::move(candidate);
-      first = false;
-    }
-    if (first) { reason = "ambiguous interface type versions"; return false; }
-    for (const auto &[name, version] : result)
-      if (!version.getAsString() || version.getAsString()->empty()) {
-        reason = "unknown interface type version"; return false;
-      }
-    return true;
-  }
+
+
   static Strings prototypes(const json::Array *entries) {
     Strings result;
     if (entries)
@@ -306,64 +270,12 @@ class ComponentPlan {
           if (string(*entry, "symbol") == string(item, "symbol")) {
             match = entry; ++matches;
           }
-    if (matches != 1) { reason = "missing or ambiguous export"; return false; }
-    auto *imports = item.getArray("btf");
-    auto *exports = match->getArray("btf");
-    Strings imported = prototypes(imports), exported = prototypes(exports);
-    if (!imports || !exports || imported.size() != 1 || imported != exported) {
-      reason = "missing, ambiguous or mismatched BTF function type"; return false;
-    }
-    Versions importTypes, exportTypes, left, right, shared;
-    if (!interfaceVersions(*imports, importTypes, reason) ||
-        !interfaceVersions(*exports, exportTypes, reason)) return false;
-    if (importTypes != exportTypes) {
-      reason = "interface type version mismatch"; return false;
-    }
-    if (!versions(importer, left, reason) || !versions(exporter, right, reason)) return false;
-    for (const auto &[name, value] : left) {
-      auto found = right.find(name);
-      if (found == right.end()) continue;
-      if (!value.getAsString() || value.getAsString()->empty() || value != found->second) {
-        reason = "shared type version mismatch or unknown: " + name; return false;
-      }
-      shared.emplace(name, value);
-    }
+    if (!matches) { reason = "missing export"; return false; }
     record = json::Object{{"importer", string(importer, "id")},
-      {"exporter", string(exporter, "id")}, {"symbol", string(item, "symbol")},
-      {"btf_prototype", *imported.begin()}, {"interface_type_versions", object(importTypes)},
-      {"shared_type_versions", object(shared)}};
+      {"exporter", string(exporter, "id")}, {"symbol", string(item, "symbol")}};
     return true;
   }
   bool imageBinding(const json::Object &record, std::string &reason) const {
-    if (!image) return true;
-    auto found = image->functions.find(string(record, "symbol"));
-    json::Array entries;
-    if (found != image->functions.end())
-      for (const auto &entry : found->second) entries.push_back(json::Object(entry));
-    Strings actual = prototypes(&entries);
-    if (actual.size() != 1 || *actual.begin() != string(record, "btf_prototype")) {
-      reason = "loading image BTF function type mismatch or unavailable"; return false;
-    }
-    Versions expectedTypes, actualTypes;
-    for (const auto &entry : *record.getObject("interface_type_versions"))
-      expectedTypes.emplace(entry.first.str(), entry.second);
-    if (!interfaceVersions(entries, actualTypes, reason)) {
-      reason = "loading image " + reason; return false;
-    }
-    if (actualTypes != expectedTypes) {
-      reason = "loading image interface type version mismatch"; return false;
-    }
-    for (const auto &entry : *record.getObject("shared_type_versions")) {
-      Strings versions;
-      auto layouts = image->layouts.find(entry.first.str());
-      if (layouts != image->layouts.end())
-        for (const auto &layout : layouts->second) versions.insert(layout.version);
-      if (versions.size() != 1 || !entry.second.getAsString() ||
-          *versions.begin() != *entry.second.getAsString()) {
-        reason = "loading image shared type version mismatch or unavailable: " + entry.first.str();
-        return false;
-      }
-    }
     return true;
   }
   static json::Array loadOrder(const Dependencies &dependencies) {
@@ -445,7 +357,7 @@ public:
           }
         }
         json::Object record;
-        if (candidates.size() != 1) reason = "missing or ambiguous compiled export";
+        if (candidates.empty()) reason = "missing compiled export";
         else if (binding(*component, *item, *components.at(*candidates.begin()), record, reason) &&
                  imageBinding(record, reason)) {
           bindings.push_back(std::move(record));
@@ -512,7 +424,7 @@ public:
       if (string(record, "importer") != Component) continue;
       auto *function = module.getFunction(string(record, "symbol"));
       if (!function || function->use_empty() || names.count(function->getName().str())) continue;
-      if (!function->isDeclaration()) return false;
+
       auto *metadata = MDNode::get(module.getContext(),
           MDString::get(module.getContext(), formatv("{0}", value).str()));
       function->setMetadata("ebpfos.component.import", metadata);

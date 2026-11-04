@@ -49,8 +49,6 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     receipt=dict(status='preparing',strategy=None,versions=[],attempts=[])
     def save():
         (work/'layout-update.json').write_text(json.dumps(receipt,indent=2)+'\n')
-    def refuse(reason):
-        receipt.update(status='refused',reason=reason);save();raise ValueError(reason)
     changes={};requires_epoch=bool(meaning)
     for index,version in enumerate(versions):
         folder=work/str(index);folder.mkdir(exist_ok=True)

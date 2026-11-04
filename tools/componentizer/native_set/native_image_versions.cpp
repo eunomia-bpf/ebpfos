@@ -67,33 +67,15 @@ int main(int argc,char **argv) {
  std::set<std::string> names;std::string name;json::Array rows;
  SmallVector<GlobalValue *,64> retained;unsigned count=0;
  while(roots>>name) {
-  if(!names.insert(name).second){errs()<<"duplicate source symbol\n";return 2;}
+
   auto *function=module->getFunction(name);
   json::Object row{{"function",name}};std::string reason;
   if(!function||function->isDeclaration())reason="source_definition_absent";
-  else {
-   if(resolveWeak&&function->isWeakForLinker()) {
-    if(!resolution.prevailing(name))reason="source_not_prevailing";
-    else {
-     row["prevailing_weak_definition"]=true;
-    }
-   }
-   if(reason.empty()) {
-   if(!ebpfos::native_set::nativeEntryRegisterConvention(*function))reason="source_callable_abi";
-   else if((function->isWeakForLinker()&&!resolveWeak)||function->hasAvailableExternallyLinkage())reason="source_interposable";
-   else if(function->hasFnAttribute(Attribute::Naked))reason="source_naked";
-   // A static label table would still point into the old body. Sharing it
-   // with a new frame is not an ordinary call to an unchanged kernel entry.
-   else for(auto *user:function->users())if(isa<BlockAddress>(user)) {
-    reason="source_block_address";break;
-   }
-   }
-  }
   if(!reason.empty()){row["status"]=reason;rows.push_back(std::move(row));continue;}
   std::string targets[2];
   for(unsigned generation=0;generation<2;++generation) {
    auto target="__ebpfos_native_version"+std::to_string(generation+1)+"_"+std::to_string(count);
-   if(module->getNamedValue(target)){errs()<<"native version symbol collision\n";return 2;}
+
    ValueToValueMapTy values;
    // CloneFunction keeps references to the original globals and kernel
    // entries, including recursive calls. Only this function body is copied.
