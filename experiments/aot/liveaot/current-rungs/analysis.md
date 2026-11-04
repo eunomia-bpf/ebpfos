@@ -2207,3 +2207,35 @@ results/live-scope/current-rungs/owner-death/. All own jobs finished. After
 process-reference checks, the entire own scratch and temporary monitor socket
 were removed:110592 allocated regular-file node bytes reclaimed, PVC0bytes.
 Original inputs and foreign/queued scratch were preserved.
+
+
+## Complete retained Native2 producer and matching native oracle (November 4)
+
+The committed AOT native producer repair6347fe2dfe now reaches the complete
+retained Native2 main LTO input, rather than only the seven-interface control.
+Both actual LTO arms and native BTF encoders finish. All5,708,137 allocated bytes
+in27,715 sections and174,539 normalized allocated relocations agree. The resident
+cell_native_prefix third formal changes from a pointer description to the actual
+four-byte __ebpfos_bits32 integer. Upstream llvm-diff18 crashes with SIGSEGV on
+these complete inputs; this is explicitly not a complete LLVM instruction
+comparison pass. Preprocessed producer inputs, actual allocated-byte/relocation
+models, BTFs, commands and the crash remain under
+results/live-scope/current-rungs/native-all-formals/.
+
+A current native-only rebuild through tools.aot.build also succeeds in496.478s,
+with largest-child RSS3,618,396KiB. Its own BTF reports the same corrected third
+formal. The matching existing test_source_live_replace[native] oracle passes in
+24.43s in real KVM: all256 byte observations and configured BusyBox/virtio outputs
+agree before/during/after. Outer477.073s includes lock waiting and observer-module
+setup; two earlier fixture-build failures remain raw and started no guest.
+The successful fixture uses modules_prepare and the actual vmlinux.symvers,
+without a modpost warning bypass. Native command/config/source observations,
+formal record, fixture and actual guest output are retained under
+results/live-scope/current-rungs/coherent-abi/ and its durable native input root.
+
+This finishes whole-native producer/output qualification for the ABI repair.
+The retained-LTO byte comparison excludes non-LTO arch inputs; the new native
+build captures those as separate Source modules. The native control publishes
+no AOT replacement. No new full-image publication/restoration receipt or M4
+number follows from these results; the matching AOT and finite transaction
+remain necessary.
