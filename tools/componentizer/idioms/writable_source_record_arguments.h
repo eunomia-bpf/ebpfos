@@ -114,7 +114,7 @@ inline llvm::DICompositeType *sourceRecordArgumentType(llvm::Argument &argument,
   return record;
 }
 inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
-  return sourceRecordArgumentType(argument,source,false);
+  return sourceRecordArgumentType(argument,source,false,true);
 }
 inline llvm::DICompositeType *readonlySourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
   return sourceRecordArgumentType(argument,source,true);

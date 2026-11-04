@@ -1,0 +1,56 @@
+{
+  "question": "E6: Does admission separate bugs from fixes in real Linux code?",
+  "mechanism": "Reuse valid ABI alignment metadata in existing scalar storage and checked writer type readers",
+  "source": {
+    "revision": "f24867c02d031540170f6e6c6d186152282eb010",
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31           5           1           0          24          25\nSwap:              0           0           0\n",
+    "started": 1793793444.1765187,
+    "sdk": "/var/tmp/uc2-w-writable/sdk",
+    "profile": "/var/tmp/uc2-w-writable/profile",
+    "jobs": 2
+  },
+  "product_paths": [
+    "tools/componentizer/idioms/scalar_source_storage.h",
+    "tools/componentizer/idioms/writable_source_record_arguments.h"
+  ],
+  "class_population": {
+    "selection": "all memory_write_authority roots after normalized verifier_failure in results/uc2/w-copy-05/class-after-roots.json",
+    "roots": 5,
+    "parent_population": 4887,
+    "fresh_both_arms": true,
+    "context": "fixed Native49/AOT51",
+    "btf": "/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux",
+    "image": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+    "original_ir": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+    "reader_input": "/workspaces/verify-inputs/native-call-current/reader-bodies.bc",
+    "feature_capture": "results/uc2/w-writable-06/class-feature-bits.tsv",
+    "authorities": "original Native49 source per arm",
+    "no_current_whole_image_share": true
+  },
+  "e6": {
+    "pairs": 103,
+    "versions": 206,
+    "source_c_fresh_both_arms": true,
+    "context": "fixed Native48",
+    "original": "/workspaces/uc2-inputs/validator-current",
+    "native_body_import": "established source-C recipe, no cross-image reader import",
+    "authority": "97 original Native bodies and their freshly compiled original lowerings per arm; no proposed body supplies original authority",
+    "bug_kinds": "retained classification in w-union-copy/e6-pair-results.csv",
+    "forward_effects": "old -> fixed",
+    "controls": "four existing upstream negatives on Native48, no execution/publication"
+  },
+  "resources": {
+    "memory_min_gib": 12,
+    "scratch_root": "/var/tmp/uc2-w-writable",
+    "scratch_max_bytes": 15000000000,
+    "input_max_bytes": 20000000000
+  },
+  "raw": "results/uc2/w-writable-06",
+  "threat_model": "admission catches bugs, not malice",
+  "limitations": [
+    "Logic errors and unmodeled locking/lifetime bugs may remain admitted",
+    "No change to authority, provenance, stored-value, ownership or verifier rules",
+    "Current-main compiler capture against fixed kernel/verifier contexts",
+    "Static admission only: no changed body executed or published"
+  ]
+}

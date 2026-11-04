@@ -1,0 +1,11 @@
+arm,function,stage,outcome,failure_class,diagnostic
+before,vmstat_show,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+before,__seq_puts,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+before,cmdline_proc_show,packaged,verifier_refused,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+before,queue_wc_store,packaged,verifier_refused,memory_write_authority,pointer store: destination is not writable
+before,seq_buf_puts,packaged,verifier_refused,memory_write_authority,R5 cannot write into rdonly_untrusted_mem
+after,vmstat_show,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+after,__seq_puts,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+after,cmdline_proc_show,packaged,verifier_refused,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+after,queue_wc_store,packaged,verifier_refused,map_ownership,map is exclusively owned by another BPF program
+after,seq_buf_puts,packaged,verifier_refused,memory_write_authority,R5 cannot write into rdonly_untrusted_mem

@@ -1,9 +1,12 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "source_pointer_storage.h"
+#include "../btf_image_types.h"
 #include <algorithm>
 
 namespace ebpfos {
+// Valid ABI-alignment tags describe layout, not memory authority. Keep all
+// other annotations and const qualifications in the source storage proof.
 // Source layouts provide byte extents, not native BTF identity. Retain const
 // and annotated views as separate contracts; neither can grant mutable bytes.
 inline bool scalarSourceStorage(llvm::DIType *type) {
@@ -16,7 +19,7 @@ inline bool scalarSourceStorage(llvm::DIType *type) {
         encoding==dwarf::DW_ATE_boolean;
   }
   auto *record=dyn_cast_or_null<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(!record || record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record))return false;
   if(record->getTag()==dwarf::DW_TAG_enumeration_type)return record->getSizeInBits()!=0;
   if(record->getTag()==dwarf::DW_TAG_array_type)return scalarSourceStorage(record->getBaseType());
   if(record->getTag()!=dwarf::DW_TAG_structure_type && record->getTag()!=dwarf::DW_TAG_union_type)return false;
@@ -40,7 +43,7 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   // still require the exact member proofs below.
   if(scalarSourceStorage(type))return true;
   auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(!record || record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record))return false;
   if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
   if(record->getTag()==dwarf::DW_TAG_array_type) {
     auto *element=mutableStorageType(record->getBaseType());uint64_t width=element ? element->getSizeInBits() : 0;
