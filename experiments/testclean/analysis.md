@@ -1652,3 +1652,48 @@ full rung3/rung4 and runtime/live transaction owners retain their separate
 pending acceptance checks. LIVE2904af5c26's shared provider-index change also
 has its existing constant-pool KVM receipt adopted at040510Z (40.1731s,
 native/JIT output agreement); this does not qualify TypeRecovery reuse.
+
+## Existing large-guest launch rule, November 4
+
+Question: does the existing QEMU launch path recheck the operator's memory
+minimum after staging, while preserving smaller guest behavior?
+
+Setup: LIVE published853d085bc9 in the existing `tools/kvm_guest` module.
+It reads initial RAM from the real QEMU argv passed by GuestProcess and
+the fresh exec launcher, including nested retained commands. Initial RAM
+over8GiB requires12GiB available; smaller guests keep6GiB. TEST changes
+no product code, foreign `needs_guest_memory` draft or running owner job.
+The focused host lifecycle test uses the shared working tree with those
+foreign drafts declared. A separate host diagnostic uses the exact published
+module, the existing controlled-MemAvailable technique and a marker executable
+in place of QEMU; it allocates no guest RAM. LIVE's existing real512MiB
+AOT5 poweroff receipt supplies the KVM execution qualification.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Existing focused lifecycle host test | Pass;4.3383s outer,3.94s pytest | `results/test-20261104T041418Z/status.json` |
+| Published warm launcher,16GiB command | Waits at11GiB for longer than its guest timeout; starts at12GiB | `results/test-20261104T041507Z/status.json`; host diagnostic only |
+| Published warm launcher,2GiB command | Starts at6GiB without requiring12GiB | Same host diagnostic;2.8836s complete |
+| Existing real small-guest KVM | Pass; poweroff0, ready observed, no forced reclamation;9.299s guest lifecycle | Same run's `owner-kvm-receipt.json`; owner outer18.6775s |
+
+The01:26:54 UTC node global OOM killed the earlier Workspace QEMU; the
+full Native2/AOT5 supervisor records-9 without a transaction result.
+The04:01:30 UTC node global OOM instead names `source-units-fr`, host
+PID4130004, anonRSS7660332KiB in the same Workspace container. It is not
+the current LIVE QEMU893367. Its source lane and causal code commit are
+unknown; infrastructure SIGKILL supplies no compiler or verifier rejection.
+The exact later node extract and receipt are retained at
+`results/test-20261104T041418Z/node-oom-followup.{txt,json}` and the owner's
+`results/live-scope/native2/corrected-direct-full/aot-entry/`. TEST observes
+pytest836993 and QEMU893367 stopped intact; it sends no signal.
+
+Limits: controlled host launch diagnostics are not real large-QEMU execution.
+The real KVM receipt covers the existing small guest. A launch-time reading
+cannot guarantee memory throughout shared work, and neither check completes
+full-image publication or rollback. Own diagnostic scratch is cleaned.
+
+Conclusion: published main contains the requested existing-path repair;
+threshold and warm-launch checks pass without a blanket12GiB small-guest
+requirement. No duplicate edit, new full guest or change to preserved jobs
+is needed. The central function table keeps both OOM victims and the pending
+full transaction distinct.

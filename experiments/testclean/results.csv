@@ -227,3 +227,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T040510Z,source-provider-index-kvm-owner-receipt,pass,40.173056532628834,results/test-20261104T040510Z/owner-receipt.json,LIVE2904af5c26
 20261104T040706Z,native-aot-direct-input-syscall-baseline,pass,59.97523169592023,results/test-20261104T040706Z/receipt-summary.json,LIVE51e6e7d055/TEST-qualified-pair
 20261104T040956Z,syscall-baseline-timing-comparator-host,pass,5.288369594141841,results/test-20261104T040956Z/status.json,TEST
+20261104T041418Z,large-guest-existing-host-lifecycle,pass,4.338335030712187,results/test-20261104T041418Z/status.json,LIVE853d085bc9/current-foreign-drafts-declared
+20261104T041507Z,published-warm-launcher-large-small-thresholds-host,pass,2.8836316913366318,results/test-20261104T041507Z/status.json,LIVE853d085bc9
+20261104T041611Z,large-guest-small-kvm-owner-receipt,pass,18.67745373211801,results/test-20261104T041507Z/owner-kvm-receipt.json,LIVE853d085bc9
