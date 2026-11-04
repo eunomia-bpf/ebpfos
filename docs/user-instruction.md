@@ -1428,3 +1428,14 @@ Recorded 2026-11-04. Temporary local lane PLT runs a proof of concept: a PLT onl
 > 过线标准（我定这个也要好好搞吧?
 
 Recorded 2026-11-04. Coordinator's response: the "complete memory contract" requirement is not in the design (verifier rule eeb888c70 from 2026-10-29, and the coordinator's own task wording). A barrier-removal experiment on the 250-function sample was dispatched to VERIFY, with diagnostic switches default off and never published as verified. VABI went back from returned values to callbacks. The PLT lane received numeric pass criteria. The production rule for callee contracts awaits the operator's decision on the experiment's result.
+
+> 是不是在绕圈和做无意义的事情
+
+> 第 1 级 2,042/21,236（9.6%）；第 2 级 2,179/25,877（8.4%）；第 3 级 744/27,387（2.7%，已知偏低）；第 4 级 2,811/27,953（10.1%，开机前）一二为啥没修? 进展为啥这么慢? 卡了几天了? 几天做了啥? 运行时路径	整镜像未通过；小规模全局发布还是 ENOENT	无
+活替换和回滚	整镜像未通过；新的小规模源码下，发布卡在 ABI 不一致，0 个入口发布	暴露新问题 ????? PLT 是啥? 为啥要我决定? 现在分工合理吗?
+
+> 有没有被自己设置的什么卡住? 或者因为项目目录和文档不清晰导致重复无意义?
+
+> 性能啥的之前都有结果啊? 运行时路径?
+
+Recorded 2026-11-04. Coordinator's changes: verifier lanes now work by verified functions among the 21 configured paper targets; the native contract rule stops at the direct callee (eeb888c70's "complete" requirement is not in the design); PLT continues on its fix list; the BACKLOG review stops; TEST and other lanes stop committing waits and disk cleanup.
