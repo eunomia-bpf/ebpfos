@@ -2655,3 +2655,54 @@ separate. Durations describe qualification work, not performance acceptance.
 Conclusion: the task protocol passes its real KVM regression check. The table
 and central terminal receipts are updated, with primary per-scope limitations
 preserved. All guest evidence remains and completed TEST scratch is cleaned.
+
+## Finite compact packed replacement and current storage inputs, November 4
+
+Question: does the existing generic DWARF-free packed-object preparation still
+publish, execute the observer/workloads and restore original entries on the
+real AOT5 image?
+
+Setup: TEST adopts LIVEbf02edd35b's completed existing aot-entry KVM check,
+without replaying a guest. It uses the same original-plan finite payload and
+live hex observer on the actual Native2/AOT5 image, now passed through the
+landed packed-object preparer. Original compiler frame and opaque producer
+source-copy records are retained; object names are renumbered consistently.
+The existing BusyBox/virtio and continuing observer run in a 2 GiB guest.
+Current durable input roots are LIVEAOT-inputs/native2-live/finite-packed and
+finite-original. Exact original setup and command corrections remain in the
+owner raw directory; no deleted full-image alias is treated as current input.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing finite compact-packed aot-entry KVM | Pass;27.0368s supervised,25.03s pytest | results/test-20261104T112907Z/owner-receipts.json |
+| Actual publication/workload/restore | Continuing observer and BusyBox/virtio agree before/during/after; published entries restore without transaction errors | Original finite-aot5-33-packed/guests/aot-entry/run/ |
+| Durable regression inputs | Both finite input roots retain plan, fixture and loader | Owner bf02edd35b retention record |
+
+Limits: this is finite real-image replacement, not whole-image acceptance,
+complete source-copy accounting or a full-transaction memory-peak result. The
+Native2 per-view configuration prerequisite failure remains unchanged; the
+updated reproducible input root is the durable finite-original case, not the
+retired scratch folder in the historical command. TEST does not run that
+failure again or infer a configuration repair.
+
+LIVE intentionally retired held complete Native2 aliases and the unfinished
+Native9 capture. Native2 retains Native/lowered inputs for fresh census and
+preparation. Native9 needs a new coherent capture and Source compile after the
+hold; its incomplete journal cannot resume alone. The owner's committed
+regeneration instructions use existing configure/build/compiler entry points.
+Never reuse old success receipts for missing outputs, deleted provider files
+or retired reuse-prepared paths. This retirement is not a compiler refusal.
+
+Corrected rung3 is separately coordinator-paused for disk space, with rung4
+first; TEST sends no resume signal. Rung4's completed-IR archival is also
+separate: before any full census stage1 retry after failure/restart, restore
+all of IMAGE's completed durable archives under its exact receipt commands,
+then resume exact completed Source0 without Source replay. Current A binding
+and export retain their required load IR and objects. No full producer,
+configuration, foreign job or queued input is changed by TEST.
+
+Conclusion: compact packed replacement has real-image finite KVM qualification.
+The function table and owned coordinator row now distinguish retained finite
+inputs, retired full inputs, regeneration requirements and the separate rung4
+restore prerequisite. Full runtime/live work remains held and full A3/A4
+acceptance remains pending.

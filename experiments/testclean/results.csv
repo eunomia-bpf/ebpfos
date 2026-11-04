@@ -283,3 +283,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T105425Z,finite-real-aot-view-owner-kvm,fail,8.608482060953975,results/test-20261104T105425Z/finite-aot-view-failure.json,LIVEfec1e52119/Native2-configuration-prerequisite
 20261104T110532Z,production-protocol-e10-actual-diagnostic-arm-zero-kvm,pass,116.7961499216035,results/test-20261104T110532Z/receipt-summary.json,VERIFY3fb30f9f5c/TEST-existing-function-assertion
 20261104T110952Z,current-experimental-task-entry-regression-kvm,pass,9.68492548726499,results/test-20261104T110952Z/receipt-summary.json,PLT292813c9af/retained-matching-experimental-inputs
+20261104T112907Z,finite-compact-packed-real-aot-replacement-owner-kvm,pass,27.036819144152105,results/test-20261104T112907Z/owner-receipts.json,LIVEbf02edd35b/durable-finite-inputs
