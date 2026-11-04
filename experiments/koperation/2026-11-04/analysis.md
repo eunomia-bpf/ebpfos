@@ -249,8 +249,9 @@ cells inside its `ro_after_init` allocation.
 
 `NativeSource` now leaves the existing capture intact when the current LTO
 module has no function definitions. The data-only native object still links;
-no native object, kernel instruction, JIT rule, descriptor or verifier rule is
-changed. The predicate covers every data-only module, including modules which
+no emitted native instruction, kernel runtime check, JIT rule, descriptor or
+verifier rule is changed. Retained source can now complete missing BTF storage
+views. The predicate covers every data-only module, including modules which
 retain external function declarations, without selecting a function or symbol.
 
 The existing native-record-extent guest test now performs that final data-only
@@ -262,3 +263,119 @@ existing test; no test function was added. The two controls are recorded in
 [source-capture-controls.csv](source-capture-controls.csv); raw commands and
 logs are under `results/kops-e9-capture-20261104/extent-before/` and `extent-after-isolated/`.
 The full E9 replay after this producer repair remains a separate result below.
+
+
+## E9 with native boot captures and the repaired source producer
+
+This run answers the next concrete barrier exposed by the prior KOPS replay:
+the native image must provide the existing, boot-patched capture cells before
+its compiled consumers can bind. It uses the existing `build-source-image`
+producer and existing E9 lowering/export/load recipe, without a new descriptor,
+per-function lowering, runtime check or alternate implementation.
+
+The final compiler snapshot is main `e1be059af7`, with kernel
+`1891ea03e9` and KOperations enabled. The native producer is the earlier frozen
+producer plus the four-line repair committed in `746eaa0900`; its relevant
+source matches the committed producer at the replay snapshot. The same retained
+Native49 function definitions supply E9's 250 sample and 25 named targets.
+Twenty-one targets are present; four remain absent from this configuration.
+The restored source artifact has 144,145,224 bytes and 22,355 LLVM function
+blocks, rather than the timestamp-only zero-function module. That artifact
+count is not a coverage measurement. All seven native capture cells lie inside
+the image's `ro_after_init` allocation.
+
+| Real load result | Prior KOPS | Correct capture image, before source repair | Final main replay |
+| --- | ---: | ---: | ---: |
+| Sample verified | 3 | 2 | 3 |
+| Sample trusted | 205 | 219 | 218 |
+| Sample binding/pipeline failures | 42 | 29 | 29 |
+| Sample first `native_sequence` | 5 | 10 | 10 |
+| Present targets verified | 0 | 0 | 0 |
+| Present targets trusted | 18 | 21 | 21 |
+| Target binding/pipeline failures | 3 | 0 | 0 |
+| Target first `native_sequence` | 0 | 1 | 1 |
+
+The final run makes 271 canonical load attempts in five fresh KVM batches,
+with no extra preflight or reused verdict. Lowering plus loads took 905.500 s;
+the five exporter invocations took 109.022 s, separately from image and tool
+preparation. The retained verified sample is exactly `is_hpet_enabled`,
+`lpit_read_residency_count_address` and `test_ti_thread_flag`: zero newly
+verified and zero lost versus the earlier KOPS replay. The initially lost
+`is_hpet_enabled` stopped on a scalar access because its boolean image VAR
+was missing. After preserving the real source module, the existing storage
+binder again supplies its typed view and the real load is verified.
+
+All nine earlier capture-symbol binding failures are gone: six sample members
+and `vfs_read`, `vfs_write`, `cp_new_stat`. The first two targets now stop at
+`rw_verify_area`'s missing complete memory contract; `cp_new_stat` reaches an
+inline native sequence. Total binding failures fall by 13 in the sample and
+by three in the targets. The rise from five to ten sample native-sequence
+barriers is fully explained by five functions whose old first barrier was
+binding: `devkmsg_read`, `put_timespec64`, `amd_e400_c1e_apic_setup`,
+`environ_read`, `futex_wait_multiple_setup`. The original five survive too.
+The target increase is the newly exposed `cp_new_stat`. These are deeper
+barriers, not newly introduced assembly. The coordinator's earlier KOP-off
+E9 reference was 71 sample and 13 target native-sequence barriers; that is a
+historical checkpoint, not a controlled estimate of one patch's effect.
+
+### Every paper target after the repaired replay
+
+| Target | Tier | Next barrier |
+| --- | --- | --- |
+| `vfs_read` | trusted | rw_verify_area: complete memory contract |
+| `vfs_write` | trusted | rw_verify_area: complete memory contract |
+| `ksys_read` | trusted | fdget_pos: complete memory contract |
+| `ksys_write` | trusted | fdget_pos: complete memory contract |
+| `rw_verify_area` | trusted | pointer_provenance: R2 invalid mem access 'untrusted_ptr_or_null_' |
+| `vfs_fstatat` | trusted | do_getname: complete memory contract |
+| `vfs_statx` | trusted | filename_lookup: complete memory contract |
+| `cp_new_stat` | trusted | native_sequence: inline bytes remain trusted |
+| `vfs_getattr` | trusted | vfs_getattr_nosec: complete memory contract |
+| `page_cache_sync_ra` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_async_ra` | trusted | pointer_provenance: R7 invalid mem access 'untrusted_ptr_or_null_' |
+| `page_cache_ra_order` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_read` | trusted | pointer_provenance: R5 invalid mem access 'untrusted_ptr_or_null_' |
+| `filemap_get_pages` | trusted | pointer provenance: R3 arithmetic on an untrusted nullable pointer |
+| `generic_file_read_iter` | trusted | pointer_provenance: R7 invalid mem access 'trusted_ptr_or_null_' |
+| `ext4_file_read_iter` | not_in_configuration | absent from retained rung-1 source |
+| `anon_pipe_read` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `anon_pipe_write` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `unix_stream_sendmsg` | not_in_configuration | absent from retained rung-1 source |
+| `tcp_sendmsg` | not_in_configuration | absent from retained rung-1 source |
+| `tcp_recvmsg` | not_in_configuration | absent from retained rung-1 source |
+| `futex_wake` | trusted | get_futex_key: complete memory contract |
+| `futex_wait` | trusted | futex_setup_timer: complete memory contract |
+| `balance_dirty_pages` | trusted | pointer_provenance: R1 invalid mem access 'untrusted_ptr_or_null_' |
+| `folio_mark_accessed` | trusted | field authority: pointer store, offset 0, size 1 |
+
+The per-function rows, including remaining diagnostics, are in
+[e9-capture-results.csv](e9-capture-results.csv). The first 271-load result,
+including the recovered admission regression, remains in
+[e9-capture-before-results.csv](e9-capture-before-results.csv).
+[e9-capture-config.json](e9-capture-config.json) records the snapshots, batch
+receipts, timing, tier totals and exposed-barrier lists.
+
+### Preparation failures and limits
+
+Before any KVM load, the frozen SDK needed its generated `unifdef` and
+`bpf_helper_defs.h` prerequisites. A replay alias loop also shadowed the entry
+dictionary; it was corrected, retaining the completed lowering IR. These
+preparation failures are excluded from the load totals. The shared Workspace
+was OOM-killed at 08:13:28 UTC while the KOPS link had already been paused
+since 08:10:46 UTC. The volatile scratch disappeared; source, compiler and
+logs survived. Existing Workspace bootstrap restored the same LLVM 18.1.3.
+Recovery used standard Kbuild and retained completed native link inputs; no
+Workspace, credential or other lane was restarted by KOPS.
+
+A concurrent, uncommitted native-contract hook appeared in the shared producer
+file while the fix was being prepared. Its working edits were left intact.
+Only the four owned lines were committed; the isolated producer test and
+final image exclude that hook. GitHub twice returned an Internal Server
+Error during publication, then the existing `ws.sh` route pushed successfully.
+
+This is an admission replay of E9's retained source, not execution equivalence
+for every target or a replay of all 4,956 native-sequence functions. It does
+not establish single-opcode conformance or per-operation soundness for every
+legacy KOperation. No new operation or descriptor was added. Source, image
+and compiler identities differ from the previous KOPS checkpoint, so the
+report does not assign every changed barrier to the source-capture repair.

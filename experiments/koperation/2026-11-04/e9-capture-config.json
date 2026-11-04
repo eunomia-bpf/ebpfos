@@ -1,0 +1,231 @@
+{
+  "run_id": "20261104-kops-capture-fixed",
+  "cohort": {
+    "sample": "experiments/verifier/2026-11-03-reachable/sample.csv",
+    "targets": "docs/paper/experiments.md#target-functions",
+    "selected": 275,
+    "present": 271,
+    "source_ir": "/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc",
+    "source_identity": "retained Native49 rung-1 definitions; same named E9 cohort"
+  },
+  "compiler_main": "e1be059af7430510817468f30ac92ffb438333a3",
+  "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+  "native_producer": {
+    "input_base": "3819d3fff55c841baa9d930c526748b975c72f6a",
+    "owned_patch_commit": "746eaa09009d5cefb0d961b0037df1c8f5000b30",
+    "concurrent_uncommitted_contract_hook_excluded": true,
+    "config": "CONFIG_EBPFOS_KOPERATION=y; CONFIG_EBPFOS_PLT disabled",
+    "source_bytes": 144145224,
+    "source_function_definitions": 22355,
+    "artifact_count_is_not_coverage": true,
+    "capture_cells": 7,
+    "all_capture_cells_in_ro_after_init": true
+  },
+  "validation": {
+    "existing_guest_test": "tools/componentizer/whole_kernel/test_native_record_extent_guest.py::test_native_record_extent_guest",
+    "old_producer": "fails source-preservation assertion after data-only LTO",
+    "isolated_repair": "KVM pass; verified; independent=yes",
+    "new_test_functions": 0
+  },
+  "actual": {
+    "sample_tiers": {
+      "pipeline_bug": 29,
+      "trusted": 218,
+      "verified": 3
+    },
+    "sample_barriers": {
+      "unresolved_symbol": 29,
+      "memory_write_authority": 7,
+      "native_call_contract": 93,
+      "pointer_provenance": 50,
+      "btf_metadata": 7,
+      "field_authority": 27,
+      "btf_prototype": 8,
+      "program_context": 1,
+      "native_sequence": 10,
+      "other": 2,
+      "memory_bounds": 5,
+      "register_initialization": 1,
+      "no_diagnostic": 1,
+      "koperation_registration": 1,
+      "offset_bounds": 3,
+      "return_abi": 1,
+      "verifier_limit": 1
+    },
+    "target_tiers": {
+      "trusted": 21,
+      "not_in_configuration": 4
+    },
+    "target_barriers": {
+      "native_call_contract": 9,
+      "pointer_provenance": 10,
+      "native_sequence": 1,
+      "field_authority": 1
+    }
+  },
+  "initial_unrepaired_image": {
+    "sample_tiers": {
+      "pipeline_bug": 29,
+      "trusted": 219,
+      "verified": 2
+    },
+    "sample_barriers": {
+      "unresolved_symbol": 29,
+      "memory_write_authority": 7,
+      "native_call_contract": 93,
+      "pointer_provenance": 52,
+      "btf_metadata": 7,
+      "field_authority": 26,
+      "btf_prototype": 8,
+      "program_context": 1,
+      "native_sequence": 10,
+      "other": 2,
+      "memory_bounds": 5,
+      "register_initialization": 1,
+      "no_diagnostic": 1,
+      "koperation_registration": 1,
+      "offset_bounds": 3,
+      "return_abi": 1,
+      "verifier_limit": 1
+    },
+    "target_tiers": {
+      "trusted": 21,
+      "not_in_configuration": 4
+    },
+    "target_barriers": {
+      "native_call_contract": 9,
+      "pointer_provenance": 10,
+      "native_sequence": 1,
+      "field_authority": 1
+    }
+  },
+  "prior_kops_image": {
+    "sample_tiers": {
+      "pipeline_bug": 42,
+      "trusted": 205,
+      "verified": 3
+    },
+    "sample_barriers": {
+      "unresolved_symbol": 42,
+      "memory_write_authority": 7,
+      "native_call_contract": 89,
+      "pointer_provenance": 48,
+      "btf_metadata": 7,
+      "field_authority": 26,
+      "btf_prototype": 7,
+      "program_context": 1,
+      "native_sequence": 5,
+      "other": 2,
+      "memory_bounds": 5,
+      "register_initialization": 1,
+      "no_diagnostic": 1,
+      "koperation_registration": 1,
+      "offset_bounds": 3,
+      "return_abi": 1,
+      "verifier_limit": 1
+    },
+    "target_tiers": {
+      "pipeline_bug": 3,
+      "trusted": 18,
+      "not_in_configuration": 4
+    },
+    "target_barriers": {
+      "native_call_contract": 7,
+      "pointer_provenance": 10,
+      "field_authority": 1
+    }
+  },
+  "newly_verified_vs_prior": [],
+  "lost_vs_prior": [],
+  "resolved_capture_binding_failures": [
+    "devkmsg_read",
+    "put_timespec64",
+    "copy_compat_iovec_from_user",
+    "blk_rq_map_user",
+    "environ_read",
+    "futex_wait_multiple_setup",
+    "vfs_read",
+    "vfs_write",
+    "cp_new_stat"
+  ],
+  "newly_exposed_native_sequence_from_binding_failure": [
+    "devkmsg_read",
+    "put_timespec64",
+    "amd_e400_c1e_apic_setup",
+    "environ_read",
+    "futex_wait_multiple_setup",
+    "cp_new_stat"
+  ],
+  "canonical_load_attempts": 271,
+  "preflight_load_attempts": 0,
+  "timing": {
+    "lowering_and_load_seconds": 905.5000466387719,
+    "export_calls_seconds": 109.02174038998783
+  },
+  "batches": [
+    {
+      "batch": "batch-000",
+      "roots": 64,
+      "returncode": 1,
+      "seconds": 16.068253508768976,
+      "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104/batch-000"
+    },
+    {
+      "batch": "batch-001",
+      "roots": 64,
+      "returncode": 1,
+      "seconds": 13.579278953373432,
+      "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104/batch-001"
+    },
+    {
+      "batch": "batch-002",
+      "roots": 64,
+      "returncode": 1,
+      "seconds": 16.022217488847673,
+      "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104/batch-002"
+    },
+    {
+      "batch": "batch-003",
+      "roots": 64,
+      "returncode": 1,
+      "seconds": 14.440613102167845,
+      "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104/batch-003"
+    },
+    {
+      "batch": "batch-004",
+      "roots": 15,
+      "returncode": 0,
+      "seconds": 10.869410281069577,
+      "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104/batch-004"
+    }
+  ],
+  "resources": {
+    "workspace_oom_utc": "2026-11-04T08:13:28Z",
+    "own_link_paused_utc": "2026-11-04T08:10:46Z",
+    "first_scratch_lost": true,
+    "recovery_build": {
+      "returncode": 0,
+      "seconds": 904.3609842127189,
+      "max_child_rss_kib": 3672168,
+      "recovered_from_oom": true,
+      "checkpoint": "/workspaces/kops-inputs/e9-capture-20261104/native-link-inputs.tar.gz",
+      "native_jobs": 4
+    },
+    "fixed_relink": {
+      "returncode": 0,
+      "seconds": 580.4973366064951,
+      "max_child_rss_kib": 3676792,
+      "kernel": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+      "producer_base_main": "3819d3fff55c841baa9d930c526748b975c72f6a",
+      "candidate_patch": "/workspaces/repository/results/kops-e9-capture-20261104/owned-native-source.patch"
+    },
+    "retention": "own scratch retired after result publication; matching native/IR/compiler inputs retained under /workspaces/kops-inputs"
+  },
+  "limits": [
+    "No full replay of the 4956-function native_sequence class",
+    "Admissions only; no differential execution of each paper target",
+    "No new descriptors or operation lowering; legacy descriptor opcode conformance and per-operation soundness not re-proved",
+    "Compiler and kernel differ from the earlier KOPS run; do not attribute all movements to one change"
+  ],
+  "raw": "/workspaces/repository/results/kops-e9-capture-fixed-20261104"
+}
