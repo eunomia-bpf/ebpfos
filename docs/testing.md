@@ -103,9 +103,15 @@ With EBPFOS_CALLBACK_OPTIONAL_OWNER, EBPFOS_CALLBACK_INPUT adds guarded
 pointer-bearing callback data-argument contracts; scalar-only buffers keep
 their ABI. It runs 16 Native-entry and 14 compiled-caller load controls. Explicit untrusted inputs,
 scalar addresses, NULL data and incompatible callback prototypes remain
-negative. Current-task callers clear the typed input boundary, then retain
-the exact program/kernel BTF-identity refusal at the callback. They remain
-load-only; only the preceding NULL/early-return fixture executes.
+negative. Current-task callers clear the typed input boundary. The paired
+EBPFOS_CALLBACK_NAMESPACE=before/after check compiles with the kernel's unsigned
+plain-char ABI and distinguishes the preceding BTF-identity refusal from the
+complete-object layout check. Equal record names or sizes cannot substitute
+for member layout, qualifiers and nominal pointer targets. The two valid
+current-task callers load after the repair; scalar, NULL-data and incompatible
+callback inputs remain rejected. Data callers remain load-only; component
+publication and Native target execution are separate checks. Only the preceding
+NULL/early-return fixture executes.
 
 ## Function checks
 

@@ -37,6 +37,33 @@ int main(int argc,char **argv) {
   btf__free(native);btf__free(compiled);return 0;
  }
 
+ // Callback data compares the whole passed object across BTF namespaces.
+ // Equal names or sizes alone do not preserve member layout or qualifiers.
+ for(unsigned mode=0;mode<11;++mode) {
+  auto make=[&](bool changed) {
+   auto *types=btf__new_empty();assert(types);
+   int word=btf__add_int(types,"word",4,changed && mode==6 ? BTF_INT_SIGNED:0);
+   int pointee=btf__add_struct(types,changed && mode==4 ? "different_target":"target",4);
+   assert(!btf__add_field(types,"value",word,0,0));
+   int pointer=btf__add_ptr(types,pointee);
+   int member=changed && mode==5 ? btf__add_const(types,pointer):pointer;
+   if(mode==8)member=btf__add_array(types,word,word,changed ? 1:2);
+   int record=changed && mode==9 ? btf__add_fwd(types,"object",BTF_FWD_STRUCT):
+    changed && mode==7 ? btf__add_union(types,"object",16):
+    btf__add_struct(types,changed && mode==1 ? "different_object":"object",16);
+   if(!(changed && mode==9)) {
+    assert(!btf__add_field(types,changed && mode==2 ? "renamed":"value",word,
+                          changed && mode==3 ? 32:0,changed && mode==10 ? 16:0));
+    assert(!btf__add_field(types,"next",member,changed && mode==7 ? 0:64,0));
+   }
+   return std::pair<btf *,unsigned>(types,record);
+  };
+  auto [a,ai]=make(false);auto [b,bi]=make(true);
+  assert(a!=b);
+  assert(cell_layout(a,ai,b,bi,0,false)==(mode==0));
+  btf__free(a);btf__free(b);
+ }
+ std::puts("callback object layouts: 11 cross-namespace controls passed");
  // Equal record members do not imply equal by-value stack alignment.
  for(unsigned left:{0u,8u,16u})for(unsigned right:{0u,8u,16u}) {
   auto make=[](unsigned alignment) {

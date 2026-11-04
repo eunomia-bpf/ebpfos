@@ -426,6 +426,7 @@ def test_callback_owner_arguments(request, tmp_path):
     supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
     optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
     callback_input=bool(os.environ.get('EBPFOS_CALLBACK_INPUT'))
+    callback_namespace=os.environ.get('EBPFOS_CALLBACK_NAMESPACE')
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'
@@ -585,7 +586,8 @@ char LICENSE[] SEC("license")="GPL";
         for case in range(5):
             original=tmp_path/f'data-original-{case}.bc';bc=tmp_path/f'data-{case}.bc'
             run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
-                 *includes,f'-DINPUT_CASE={case}','-emit-llvm','-c',data_caller,'-o',original])
+                 *includes,*(['-funsigned-char'] if callback_namespace else []),
+                 f'-DINPUT_CASE={case}','-emit-llvm','-c',data_caller,'-o',original])
             run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
             for arm,codegen in [('before',baseline),('after',candidate)]:
                 obj=tmp_path/f'{arm}-data-{case}.o';run([codegen,bc,'-o',obj])
@@ -595,8 +597,8 @@ char LICENSE[] SEC("license")="GPL";
             launch+=f' > /output/{arm}-data.csv 2> /output/{arm}-data.log\n'
             for case in range(5):
                 launch+=f'mv /output/control-{case}.verifier /output/{arm}-data-{case}.verifier\n'
-        # These callers remain load-only. The exact callback parameter's
-        # program/kernel BTF namespace check is a separate retained barrier.
+        # These callers remain load-only; component publication and Native
+        # callback execution require separate checks.
     for arm in ['before','after']:
         launch+=f'/call-check /{arm}-caller-0.o /{arm}-caller-1.o > /output/{arm}-callers.csv 2> /output/{arm}-callers.log\n'
         for case in range(2):
@@ -664,9 +666,16 @@ char LICENSE[] SEC("license")="GPL";
               for arm in ['before','after']}
         (output/'data-verdicts.json').write_text(json.dumps(data,indent=2)+'\n')
         assert [r['loaded'] for r in data['before']]==['0']*5,data
-        assert [r['loaded'] for r in data['after']]==['0']*5,data
+        expected=['1','1','0','0','0'] if callback_namespace=='after' else ['0']*5
+        assert [r['loaded'] for r in data['after']]==expected,data
         for case in [0,1]:
             assert 'fixed memory cannot erase typed write authority' in caller_read(f'before-data-{case}.verifier')
-            assert 'expected pointer to STRUCT task_struct but R1 has a pointer to STRUCT task_struct' in caller_read(f'after-data-{case}.verifier')
+            diagnostic=caller_read(f'after-data-{case}.verifier')
+            if callback_namespace=='after':
+                assert 'expected pointer to STRUCT task_struct' not in diagnostic
+                # Ordinary program loading is not component publication or execution.
+                assert data['after'][case]['loaded']=='1' and data['after'][case]['error']=='0',data
+            else:
+                assert 'expected pointer to STRUCT task_struct but R1 has a pointer to STRUCT task_struct' in diagnostic
         assert 'typed pointer requires a pointer or literal NULL' in caller_read('after-data-2.verifier')
         assert 'matching typed native callback' in caller_read('after-data-3.verifier')

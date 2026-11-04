@@ -1,0 +1,286 @@
+{
+  "question": "Can a bare typed callback consume an already typed exact-layout object from a different BTF namespace without granting a target or publication contract?",
+  "direct_C_scope": "Own-body indirect calls and callbacks passed to direct callees; no deeper target-chain traversal.",
+  "root_main": "07390a26304c52ee4cb982d985590a2db19cd044",
+  "kernel_base": "b14c38b30d099a7c3ff996fab1f9483f1c9dbe79",
+  "kernel_shared_overlay": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/shared-kernel.patch",
+  "baseline": {
+    "image": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/before.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/before.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/before.config",
+    "captured_verifier": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/verifier-before.i.gz"
+  },
+  "candidate": {
+    "image": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.config",
+    "captured_verifier": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/verifier-after.i.gz"
+  },
+  "baseline_build": "Current shared kernel source and captured common drafts, established E9 custom encoder/completer, normal native Kbuild; no BPF whole-image build.",
+  "candidate_isolation": "Only the verifier C translation unit receives the repair, using captured baseline preprocessing. Other source compilation is unchanged; Kbuild also regenerates its standard version timestamp during the native relink.",
+  "btf_encoder": "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole",
+  "original_storage_tools": [
+    "/workspaces/vpointer-inputs/composed-20261104/prepare-global-vars",
+    "/workspaces/vpointer-inputs/composed-20261104/complete-global-vars"
+  ],
+  "frontend": {
+    "binary": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/codegen",
+    "recipe": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/build-frontend.py",
+    "sdk": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/sdk",
+    "preprocessing": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/frontend.ii.gz"
+  },
+  "cohort": {
+    "roots": 310,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "unsized_roots": 212,
+    "target_roots": 98
+  },
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-namespace-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-namespace-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "recipes": {
+    "focused": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/focused.py",
+    "e9": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/replay-e9.py",
+    "whole_C": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/replay-class.py",
+    "collector": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/collect-class.py"
+  },
+  "primary_target": "Cross-namespace record-identity refusal at a bare callback; focused valid current-task producer controls distinguish this from other expected-pointer failures.",
+  "qualification": "No original C310 root had this deciding diagnostic in the preceding replay. Focused control progress is not a new verified definition.",
+  "excluded": [
+    "Native declarations and registered kfuncs",
+    "nonzero/unknown object offsets",
+    "scalar-to-pointer recovery",
+    "target/effect grants",
+    "field authority or typed-store changes",
+    "ablation",
+    "ordinary-path instructions",
+    "T",
+    "variadic work"
+  ],
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 73,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 4,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 73,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 73,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 4,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 73,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [],
+    "cleared_input_buffer": []
+  },
+  "focused": {
+    "load_controls": 90,
+    "synthetic_null_early_return_executions": 768,
+    "namespace_refusals_valid_producers_before": 2,
+    "namespace_refusals_valid_producers_after": 0,
+    "valid_ordinary_caller_loads_before": 0,
+    "valid_ordinary_caller_loads_after": 2,
+    "wrong_layout_valid_producer_refusals": 2,
+    "native_target_executions": 0,
+    "component_publication_proven": false
+  },
+  "cleanup": {
+    "initial_deduplication_bytes": 207360000,
+    "finished_scratch_bytes": 4061224960,
+    "total_reclaimed_allocated_bytes": 4268584960,
+    "active_owned_jobs": [],
+    "external_hardlinks_not_credited": 0,
+    "retained_inputs_at_cleanup_bytes": 14179598336
+  },
+  "emission": {
+    "roots": 310,
+    "identical_objects": 310,
+    "identical_executable_sections": 310
+  },
+  "later_main_at_report": "866e503ec02b042c37cd9b4bbd0e423ee1b5dcd7",
+  "next_C": "Original binding/writer protocols for direct callx targets; no T or variadic work.",
+  "published_kernel": "b063a45c7b0abc37ace80972539d859928209745"
+}
