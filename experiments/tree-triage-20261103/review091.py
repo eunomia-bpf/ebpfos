@@ -6,7 +6,6 @@ This is metadata execution, not a BPF load or a whole-image qualification.
 import argparse
 import gzip
 import json
-import os
 from pathlib import Path
 import re
 import subprocess
@@ -29,8 +28,11 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     built = {}
+    # task_routes.cpp has no current build/test/command caller and still
+    # includes source_effects_core.h, moved into verifier by NORULE e86f963212.
+    # Do not restore that checker to make a retired source build again.
     for source in ('component_link/export_abi.cpp', 'component_link/private_arguments.cpp',
-                   'component_link/task_routes.cpp', 'component_link/link_units.cpp',
+                   'component_link/link_units.cpp',
                    'whole_kernel/batch_units.cpp'):
         print('BUILD ' + source, flush=True)
         built[source] = str(build(source))
@@ -66,6 +68,8 @@ def main():
     for name, wanted in expected.items():
         assert gzip.decompress((output/'reader'/(name+'.out.gz')).read_bytes()) == wanted, name
     summary = dict(passed=True, callers_built=list(built), host_cases=len(cases),
+                   retired_caller='component_link/task_routes.cpp',
+                   retired_build_failure='NORULE-disconnected source_effects_core.h',
                    guest_cases=len(cases), retained_inventory=str(args.inventory),
                    inventory_names=len(expected['case-4'].splitlines()),
                    available_gib=available, seconds=time.monotonic()-started)
