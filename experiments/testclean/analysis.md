@@ -2015,3 +2015,50 @@ baseline check now exercises configured repeated/named arms without adding a
 host test item or a second runner. No new product failure needs a lane handoff.
 All completed TEST scratch is retired; deciding inputs and raw output remain
 under the run directories. TESTCUT retains ownership of unit cleanup.
+
+## Retained rung workloads and experimental task versions, November 4
+
+Question: do the retained rung1/2 full-image workloads still agree with native
+through the changed shared runner, and does the newly published task-version
+function check pass on its matching prepared inputs?
+
+Setup: TEST reuses existing make kvm-test/function_check items under the shared
+Makefile lock. The current runner is qualified with Native49/AOT51 and
+Native42/AOT45 and their original BusyBox, console, block and network recipes.
+The raw function config explicitly omits AOT build commands: no Source producer
+or kernel link is repeated. Actual guest versions are retained in the receipts.
+PLT3454f2f9e5 supplies the existing experimental task-entry check, matching PLT
+AOT image, controller, fixture module and verified BPF bodies under
+/workspaces/plt-inputs/thread-control. Fresh memory preflights satisfy the
+operator rule; own scratch stays under the lane allowance.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Retained rung1 B workloads | Pass; Native49/AOT51 BusyBox, virtio console/block agree | results/test-20261104T063438Z/receipt-summary.json |
+| Retained rung2 B workloads | Pass; Native42/AOT45 also agrees for virtio-net, TCP and Unix sockets | Same combined run;71.7395s outer,71.26s pytest |
+| Experimental task-entry KVM | Pass;20.2480s outer,19.89s pytest | results/test-20261104T063626Z/receipt-summary.json |
+
+Both rung pairs emit exactly EBPFOS-VIRTIO-CONSOLE on the captured virtio
+console. Functional stdout/stderr comparisons pass. The task check validates
+independent thread choices through switch/rollback and resume boundaries,
+default non-task behavior in softirq/kthread contexts, and retirement of the
+verified JIT replacements after detach. Module insertion, controller execution
+and unload succeed; the test's kernel-warning assertions pass.
+
+Limits: retained-image workload execution does not establish regenerated
+Source acceptance or a fresh production link. The experimental task protocol
+is distinct from production architecture, complete-image replacement and the
+prototype's remaining cost/in-flight-retirement criteria. No class counts,
+performance improvement or whole-image verification result is inferred.
+The current full rung3/rung4, Native1 runtime and shared-RAM replacement owners
+remain active without terminal receipts at the saved observation. No duplicate
+full job is started. Progress-only RUNG2fe04659916 changes no production path.
+
+The function table also corrects stale commit/time cells from the already
+retained command receipts, keeping their newer evidence and scope intact.
+This metadata correction triggers no unchanged test replay. All completed
+TEST scratch is retired; raw deciding output and input recipes remain.
+
+Conclusion: current retained rung workloads and the new experimental task
+check pass. No product failure needs a causal-commit handoff. Fresh full
+acceptance remains pending with the existing owners; TESTCUT owns unit cleanup.

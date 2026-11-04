@@ -256,3 +256,5 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T062314Z,current-protocol-after-mandatory-callback-requirement,pass,57.33532690163702,results/test-20261104T062314Z/receipt-summary.json,VABI657161a60d
 20261104T062558Z,retained-ir-pool-interrupt-retry-export-execution-kvm,pass,53.83477550186217,results/test-20261104T062558Z/receipt-summary.json,LIVE180ec63583
 20261104T062718Z,canonical-single-aot-baseline-after-paired-runner-change,pass,23.58641578350216,results/test-20261104T062718Z/receipt-summary.json,CODEGEN11bac35204
+20261104T063438Z,retained-rung1-rung2-full-workload-boots-current-runner,pass,71.73954927083105,results/test-20261104T063438Z/receipt-summary.json,CODEGEN11bac35204/retained-pairs
+20261104T063626Z,experimental-task-entry-version-switch-rollback-contexts,pass,20.24802398867905,results/test-20261104T063626Z/receipt-summary.json,PLT3454f2f9e5/matching-prepared-inputs
