@@ -381,3 +381,34 @@ kernel/bpf/native_abi.h,bpf_native_abi_plan,if (alignment > MAX_BPF_STACK),839ba
 kernel/bpf/native_abi.h,bpf_native_abi_plan,if (size > MAX_BPF_STACK - abi->stack_size),839baa43316dc47f3a2db5e4c58c1aecd154eccf
 kernel/bpf/native_abi.h,bpf_native_abi_tail,if (count == ~0U),839baa43316dc47f3a2db5e4c58c1aecd154eccf
 kernel/bpf/native_abi.h,bpf_native_abi_tail,if (overflow > (MAX_BPF_STACK - abi->stack_size) / 8),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/syscall.c,bpf_native_prog_load,"if (memcmp(&allowed, attr, sizeof(allowed)) ||
+     attr->expected_attach_type != BPF_TRACE_ENTRY)",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,if (uattr.is_kernel),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if (type == BPF_PROG_TYPE_KERNEL_RULE &&
+	    (attr->prog_flags || attr->expected_attach_type != BPF_KERNEL_RULE))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if (!(attr->prog_flags & BPF_F_EBPFOS_COMPONENT) ||
+		    attr->prog_flags & BPF_F_TOKEN_FD || attr->prog_ifindex)",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,if (attr->trusted_stack_sizes || attr->trusted_stack_size_cnt),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,if (!!attr->ebpfos_field_accesses != !!attr->ebpfos_field_access_cnt),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if (attr->ebpfos_field_access_cnt &&
+	    (!(attr->prog_flags & BPF_F_EBPFOS_COMPONENT) ||
+	     !capable(CAP_SYS_ADMIN)))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if (check_mul_overflow((size_t)attr->ebpfos_field_access_cnt,
+			       sizeof(struct bpf_ebpfos_field_access),
+			       &field_access_bytes))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if ((attr->prog_flags & BPF_F_EBPFOS_COMPONENT) &&
+	    !IS_ENABLED(CONFIG_EBPFOS))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_load,"if (type == BPF_PROG_TYPE_TRACING &&
+	    attr->expected_attach_type == BPF_TRACE_REPLACE &&
+	    (!(attr->prog_flags & BPF_F_EBPFOS_COMPONENT) ||
+	     !capable(CAP_SYS_ADMIN)))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_tracing_link_detach,if (tr_link->tgt_prog && link->prog->type != BPF_PROG_TYPE_EXT),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_get_info_by_fd,if (!bpf_dump_raw_ok(file->f_cred)),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_get_info_by_fd,"if (copy_from_user(&request, u64_to_user_ptr(info.aot_request), sizeof(request)))",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,link_create,if (attr->link_create.attach_type == BPF_CGROUP_ENTRY),19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_test_run_syscall,"if (kattr->test.data_in || kattr->test.data_out ||
+	    kattr->test.ctx_out || kattr->test.duration ||
+	    kattr->test.repeat || kattr->test.flags ||
+	    kattr->test.batch_size)",19b1db021360dd0d6940be33e4ed3ca77fba494e
+kernel/bpf/syscall.c,bpf_prog_test_run_syscall,"if (ctx_size_in < prog->aux->max_ctx_offset ||
+	    ctx_size_in > U16_MAX)",19b1db021360dd0d6940be33e4ed3ca77fba494e
