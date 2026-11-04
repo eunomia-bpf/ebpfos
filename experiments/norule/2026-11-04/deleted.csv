@@ -204,3 +204,39 @@ arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (!address || operand->addend 
 arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (operand->type != R_X86_64_32 || operand->addend),4c1b2fba8b3400d92c149f5b870661258ff94d91
 arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (IS_ERR_OR_NULL(btf)),4c1b2fba8b3400d92c149f5b870661258ff94d91
 arch/x86/net/bpf_jit_aot.h,aot_build_elf,if (cursor > U32_MAX - NR_SECS * sizeof(Elf64_Shdr)),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (!kop || !kop->emit_x86),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (kop->max_emit_bytes > BPF_MAX_INSN_SIZE),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (ret != off || ret > kop->max_emit_bytes),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (kop->num_exentries && !kop->exception_entry),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (*excnt >= bpf_prog->aux->num_exentries),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (!is_simm32(insn_delta) || !is_simm32(fixup_delta)),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (!kop->x86_reloc),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_kop_desc_call,if (reloc.offset > off || reloc.size > off - reloc.offset),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_aot_imm64,if (*binding),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_aot_imm64,"if (strscpy(name, symbol, sizeof(name)) < 0)",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,emit_aot_imm64,if (type != R_X86_64_64 && type != R_X86_64_32),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,detect_reg_usage,if (!seq),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,detect_reg_usage,if (!kop || !kop->instantiate_insn || !kop->max_insn_cnt),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,if (priv_frame_ptr || imm32 < BPF_REG_0 || (imm32 >= BPF_REG_FP && imm32 != BPF_REG_ARG6)),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,"if (priv_frame_ptr || tail_call_reachable ||
+				    IS_ENABLED(CONFIG_CALL_THUNKS))",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,"if (!insn->dst_reg && insn[1].code == (BPF_JMP | BPF_CALL) &&
+			    (priv_frame_ptr || tail_call_reachable ||
+			     IS_ENABLED(CONFIG_CALL_THUNKS)))",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,if (ctx->aot),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,if (excnt >= bpf_prog->aux->num_exentries),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,if (!is_simm32(insn_delta) || !is_simm32(fixup_delta)),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,__do_jit,if (ilen < 0 || proglen > INT_MAX - ilen),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,"if (request->func_index >= count || request->nr_relocs > root->len ||
+	    request->reserved || request->flags & ~BPF_AOT_F_PATCHABLE_JUMPS)",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,if (!IS_ERR(register_entry)),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,if (!name || !*name),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,"if (!source->jited || source->blinded || source->aux->priv_stack_ptr ||
+	    source->aux->exception_boundary || source->aux->exception_cb ||
+	    bpf_arena_get_kern_vm_start(source->aux->arena) ||
+	    cfi_mode != CFI_OFF)",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,LOAD_TRAMP_TAIL_CALL_CNT_PTR,if (save_ret && m->ret_size > 8),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,arch_prepare_bpf_call,"if (!m || !callback || !fallback || size < 512 ||
+	    m->nr_args > MAX_BPF_FUNC_ARGS || m->ret_size > 16 ||
+	    (m->ret_size > 8 && !(m->ret_flags & BTF_FMODEL_STRUCT_ARG)))",68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_comp.c,arch_prepare_bpf_call,if (words > MAX_BPF_FUNC_ARGS),68cf6920a4f771a765bd045d535540d8912b2f9c
