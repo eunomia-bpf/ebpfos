@@ -8,18 +8,41 @@
 #include "llvm/Linker/Linker.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/Transforms/IPO/ExtractGV.h"
 #include <set>
 
 namespace aot {
 // A generated callee absent from native Linux is supplied by its retained
 // compiler output. Close these dependencies before native import spelling;
 // the verifier and JIT then see the actual bodies and ordinary call ABI.
-inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &providers,
+inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *providers,
                               const std::set<std::string> &native,
-                              bool *imported = nullptr) {
+                              bool *imported = nullptr, llvm::StringRef objectSource = {}) {
   using namespace llvm;
   auto *module = &target;
   SMDiagnostic diagnostic;
+  std::unique_ptr<Module> objects;
+  if (!objectSource.empty()) {
+    objects = parseIRFile(objectSource, diagnostic, target.getContext());
+    if (!objects) { diagnostic.print("AOT source objects", errs()); return false; }
+    // This is the same globals-only LLVM extraction used by the census.
+    // Keep the original source file authoritative for the actual definition.
+    std::vector<GlobalValue *> functions;
+    for (Function &function : *objects) functions.push_back(&function);
+    ModuleAnalysisManager analyses;
+    ExtractGVPass(functions, true).run(*objects, analyses);
+    bool definitions = false;
+    for (GlobalValue &value : objects->global_values())
+      definitions |= !isa<Function>(value) && !value.isDeclarationForLinker();
+    if (!definitions) objects.reset();
+  }
+  if (!providers && !objects) return true;
+  auto provider = [&](StringRef name) -> std::optional<StringRef> {
+    if (objects)
+      if (auto *value = objects->getNamedValue(name))
+        if (!isa<Function>(value) && !value->isDeclarationForLinker()) return objectSource;
+    return providers ? providers->getString(name) : std::nullopt;
+  };
   std::set<std::string> attempted;
   bool progress = true;
   while (progress) {
@@ -27,14 +50,14 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
     SmallVector<std::string, 16> constants;
     for (GlobalVariable &global : module->globals())
       if (global.isDeclaration() && !global.use_empty() &&
-          providers.getString(global.getName()) &&
+          provider(global.getName()) &&
           !attempted.count(global.getName().str()))
         constants.push_back(global.getName().str());
     for (auto &name : constants) {
       attempted.insert(name);
       auto *declaration = module->getGlobalVariable(name, true);
       if (!declaration || !declaration->isDeclaration()) continue;
-      auto source = parseIRFile(*providers.getString(name), diagnostic, module->getContext());
+      auto source = parseIRFile(*provider(name), diagnostic, module->getContext());
       if (!source) { diagnostic.print("AOT source constants", errs()); return false; }
       auto *definition = source->getGlobalVariable(name, true);
       // Only the original LLVM definition can permit another allocation.
@@ -97,10 +120,10 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object &pr
       auto *declaration = module->getFunction(name);
       if (declaration && !declaration->isDeclaration()) continue;
       StringRef essential = name;
-      auto path = providers.getString(essential);
+      auto path = provider(essential);
       if (!path) {
         essential = ebpfos::nativeEssentialName(name);
-        path = providers.getString(essential);
+        path = provider(essential);
       }
       if (!path) continue;
       auto source = parseIRFile(*path, diagnostic, module->getContext());

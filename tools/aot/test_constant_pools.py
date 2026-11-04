@@ -41,14 +41,39 @@ def prepare_source_constant_pool(folder, *, control=False):
     unit.mkdir(parents=True)
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
                     source, '-o', unit/'lowered.bc'], check=True)
+    # Keep actual original data definitions separate from lowered imports.
+    # The shared provider index deliberately offers a different definition;
+    # the existing root-local source authority must still win.
+    (unit/'source.bc').hardlink_to(unit/'lowered.bc')
+    ir = subprocess.check_output(['llvm-dis-18', unit/'lowered.bc', '-o', '-'], text=True)
+    declaration = '@values = external constant [4 x i64], section ".ksyms"'
+    import re
+    ir, replaced = re.subn(r'^@values =[^\n]*', declaration, ir, count=1, flags=re.M)
+    assert replaced == 1
+    lowered = unit/'lowered.ll'; lowered.write_text(ir)
+    subprocess.run(['llvm-as-18', lowered, '-o', unit/'imported.bc'], check=True)
+    (unit/'imported.bc').replace(unit/'lowered.bc')
+    other_source = folder/'other-values.c'
+    other_source.write_text('static const unsigned long values[]={99,101,103,107};\n'
+        'unsigned long other_values(unsigned long n){return values[n&3];}\n')
+    other_ir = folder/'other-values.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
+                    other_source, '-o', other_ir], check=True)
+    providers = folder/'providers.json'
+    providers.write_text(json.dumps({'values': str(other_ir)}))
+    provider_bytes = providers.read_bytes()
     rows = [dict(id='7', function='root', stage='compiled')]
     if control:
         other = census/'6'
         other.mkdir()
         (other/'lowered.bc').hardlink_to(unit/'lowered.bc')
+        (other/'source.bc').hardlink_to(unit/'source.bc')
         rows.insert(0, dict(id='6', function='control', stage='compiled'))
     (census/'compilation.json').write_text(json.dumps(rows))
     prepared = folder/'constant-inputs'
-    package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1)
+    package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1,
+            providers=providers)
+    assert providers.read_bytes() == provider_bytes
+    assert not list(prepared.glob('*/providers.json'))
     bind(prepared, build('../aot/constant_names.cpp'), {}, jobs=1, codegen=pool_codegen())
     return native, prepared

@@ -11,5 +11,17 @@
   "kernel_compile_output": "/var/tmp/live-core-noinstr-79ug1vxy/function_entries.o",
   "kernel_execution": "pending; frozen Native2/AOT4 and Source7 captures predate this change",
   "rung_control": "tools/aot/test_rung.py::test_source_rebuild_keeps_one_cohort_and_valid_tool_cache",
-  "full_native2_receipts": "results/live-aot-native2-holder-intake-20261103"
+  "full_native2_receipts": "results/live-aot-native2-holder-intake-20261103",
+  "provider_index_reuse": {
+    "raw": "results/live-scope/scoped-rung2-recorded/provider-index-reuse",
+    "host": "existing retained-source-provider modes and actual constant-data override fixture",
+    "kvm": "runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link",
+    "result": "PASS40.17s; native/JIT/export rc0;shared index unchanged;no per-root provider JSON",
+    "modules": [
+      "tools/aot/census.py",
+      "tools/aot/census_unit.cpp",
+      "tools/aot/source_imports.h",
+      "tools/aot/source_imports.cpp"
+    ]
+  }
 }

@@ -114,16 +114,24 @@ static Function *retainRegisterEntries(Module &module, Function &root, bool nati
 int main(int argc, char **argv) {
   std::optional<json::Value> providers;
   std::set<std::string> native;
+  std::string nativeNames, objectSource;
   if (argc >= 7 && StringRef(argv[1]) == "--imports") {
     auto input = MemoryBuffer::getFile(argv[2]);
     if (!input) return 2;
     auto parsed = json::parse((*input)->getBuffer());
     if (!parsed || !parsed->getAsObject()) return 2;
     providers = std::move(*parsed);
-    std::ifstream names(argv[3]);
+    nativeNames = argv[3];
+    argc -= 3; argv += 3;
+  }
+  if (argc >= 7 && StringRef(argv[1]) == "--source-objects") {
+    objectSource = argv[2]; nativeNames = argv[3];
+    argc -= 3; argv += 3;
+  }
+  if (!nativeNames.empty()) {
+    std::ifstream names(nativeNames);
     if (!names) return 2;
     for (std::string name; std::getline(names, name);) native.insert(name);
-    argc -= 3; argv += 3;
   }
   bool nativeEntry = argc > 1 && StringRef(argv[1]) == "--native-entry";
   std::string nativeSection;
@@ -233,7 +241,8 @@ int main(int argc, char **argv) {
     }
   root = module->getFunction(argv[2]);
   bool imported = false;
-  if (providers && !aot::linkSourceImports(*module, *providers->getAsObject(), native, &imported)) return 1;
+  if (!aot::linkSourceImports(*module, providers ? providers->getAsObject() : nullptr,
+                              native, &imported, objectSource)) return 1;
   if (refreshImports && !imported) return 3;
   retainPositionIndependence(*module);
   root = retainRegisterEntries(*module, *root, nativeEntry);

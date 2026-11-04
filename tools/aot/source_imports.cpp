@@ -27,7 +27,7 @@ int main(int argc, char **argv) {
   SMDiagnostic diagnostic;
   auto module = parseIRFile(argv[1], diagnostic, context);
   if (!module) { diagnostic.print(argv[0], errs()); return 2; }
-  if (!aot::linkSourceImports(*module, *providers, native)) return 1;
+  if (!aot::linkSourceImports(*module, providers, native)) return 1;
   if (verifyModule(*module, &errs())) return 1;
   std::error_code error;
   raw_fd_ostream output(argv[2], error);

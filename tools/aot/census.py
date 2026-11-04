@@ -69,6 +69,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 (selection is None or row['function'] in selection) and
                 (not init_only or any(section.startswith('.init.text')
                                      for section in functions.get(row['function'], [])))]
+    default_symbols = output/'native-symbols.txt'
+    if native_symbols is None:
+        default_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
 
     def package(row, standalone=False):
@@ -78,26 +81,10 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         source, load, obj = (folder/n for n in ('source.bc', 'load.bc', 'program.o'))
         record = dict(id=index, function=name, native_sections=';'.join(functions.get(name, [])),
                       status='', error='')
-        source_providers, source_symbols = providers, native_symbols
+        source_providers = providers
+        source_symbols = native_symbols or default_symbols
         original = census/str(index)/'source.bc'
-        if original.is_file():
-            available = json.loads(Path(providers).read_text()) if providers else {}
-            # LLVM's bitcode symbol class W can mean either a function or
-            # data. Remove function definitions with LLVM's own extractor;
-            # discover objects without parsing IR or guessing from names.
-            objects = folder/'source-objects.bc'
-            run(folder, 'source-objects', ['llvm-extract-18', '--delete', '--rfunc=.*',
-                                         original, '-o', objects])
-            symbols = subprocess.check_output(['llvm-nm-18', '--format=just-symbols',
-                                              '--defined-only', str(objects)], text=True)
-            objects.unlink()
-            available.update({name: str(original.resolve()) for name in symbols.splitlines()})
-            if available:
-                source_providers = folder/'providers.json'
-                source_providers.write_text(json.dumps(available)+'\n')
-                if not source_symbols:
-                    source_symbols = folder/'native-symbols.txt'
-                    source_symbols.write_text(''.join(name+'\n' for name in sorted(native_functions)))
+        source_imports = bool(source_providers) or original.is_file()
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
         # A supplied source closure changes the compiler input even when the
         # root's retained package succeeded. Reuse its source, then link those
@@ -107,7 +94,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             if source != previous_source:
                 source.unlink(missing_ok=True)
                 source.symlink_to(previous_source)
-            if not refresh_symbols and not source_providers:
+            if not refresh_symbols and not source_imports:
                 previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                 if load != previous_load:
                     load.unlink(missing_ok=True)
@@ -128,20 +115,21 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             else:
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
         try:
-            if not (reusable and not refresh_symbols and not source_providers):
+            if not (reusable and not refresh_symbols and not source_imports):
                 # Providers read each other's canonical load.bc. Publish a
                 # completed module atomically, including an in-place refresh.
                 next_load = folder/'load.tmp.bc'
                 next_load.unlink(missing_ok=True)
                 command = [compiler,
                            *(['--imports', source_providers, source_symbols] if source_providers else []),
+                           *(['--source-objects', original, source_symbols] if original.is_file() else []),
                            *(['--native-entry', functions[name][0]
                               if len(set(functions[name])) == 1 else ''] if name in functions else []),
-                           *(['--refresh-imports'] if reusable and source_providers else []),
-                           *(['--refresh-symbols'] if reusable and refresh_symbols and not source_providers else []),
+                           *(['--refresh-imports'] if reusable and source_imports else []),
+                           *(['--refresh-symbols'] if reusable and refresh_symbols and not source_imports else []),
                            source, name, next_load]
                 rc = run(folder, 'package', command, environment={'TMPDIR': '/var/tmp'},
-                         success_codes=(0, 3) if reusable and (refresh_symbols or source_providers) else (0,))
+                         success_codes=(0, 3) if reusable and (refresh_symbols or source_imports) else (0,))
                 if rc == 3:
                     previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                     if load != previous_load:
@@ -191,8 +179,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
                                              for row in selected}, indent=2)+'\n')
             if native_symbols is None:
-                native_symbols = output/'native-symbols.txt'
-                native_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
+                native_symbols = default_symbols
         results = list(pool.map(package, selected))
     records = [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
