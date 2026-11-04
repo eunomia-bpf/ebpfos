@@ -1475,3 +1475,7 @@ Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. NOR
 > 验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面
 
 Recorded 2026-11-04. Top-level `verifier/` created with this rule; AGENTS.md and docs/design.md updated. The repository had 12 tracked top-level folders and no verifier folder.
+
+> 目录和文件结构也需要整理
+
+Recorded 2026-11-04. Temporary lane LAYOUT started on the operator's word.
