@@ -233,3 +233,14 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T041916Z,source-protocol-kvm-after-nullable-result-change,pass,30.182048832066357,results/test-20261104T041916Z/receipt-summary.json,VABI428eb08062
 20261104T042030Z,nullable-result-kvm-current-production-execution,pass,26.41181485261768,results/test-20261104T042030Z/receipt-summary.json,VABI428eb08062
 20261104T042111Z,explicit-qemu-ram-small-kvm-owner-receipt,pass,4.8018531911075115,results/test-20261104T042111Z/owner-receipt.json,LIVE23316668c5
+20261104T043801Z,repaired-rung3-current-packager-kvm-owner-receipt,pass,29.129591854289174,results/test-20261104T043801Z/owner-receipt.json,RUNG2-7e5dfbbdfc/LIVE2904af5c26
+20261104T044302Z,exact-shared-packager-native49-kvm,pass,56.35967877879739,results/test-20261104T044302Z/receipt-summary.json,TEST-input-repair
+20261104T044852Z,native42-selected-check-canary-collection,fail,13.343718249350786,results/test-20261104T044852Z/collection-diagnosis.json,uncommitted-draft-writer-unknown
+20261104T045329Z,legacy-packager-source-object-cli,fail,,results/test-20261104T043801Z/older-packager-diagnostics.json,LIVE2904af5c26/retained-inputs
+20261104T045449Z,exact-shared-packager-native42-focused-kvm,pass,74.16736183408648,results/test-20261104T045449Z/receipt-summary.json,TEST-input-repair
+20261104T045805Z,canonical-packager-recipe-host,pass,1.3320920448750257,results/test-20261104T045805Z/status.json,TEST
+20261104T050034Z,broad-function-marker-collection-repaired-draft,pass,2.223493756726384,results/test-20261104T050034Z/status.json,no-TEST-canary-source-edit
+20261104T050147Z,current-per-scope-retained-component-aot-kvm,pass,97.69378684367985,results/test-20261104T050147Z/receipt-summary.json,current-shared-context
+20261104T051522Z,full-native1-composition-owner-terminal,fail,21582.934396315366,results/test-20261104T051522Z/owner-receipts.json,LINK-ae1b5ec07d/resource-signal
+20261104T051522Z,native1-private-callee-current-resource-path-kvm,pass,117.31362190749496,results/test-20261104T051522Z/owner-receipts.json,LINK-ae1b5ec07d
+20261104T051522Z,source-runtime-capture-kvm-owner-receipt,pass,32.887908935546875,results/test-20261104T051522Z/owner-receipts.json,KOPS-df0bf1db1d

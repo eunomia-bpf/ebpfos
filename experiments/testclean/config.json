@@ -36,7 +36,7 @@
             "--output",
             "{work}/prepared",
             "--compiler",
-            "/workspaces/VERIFIER-inputs/rung1-current/compiler/census-unit",
+            "/workspaces/rung2-inputs/build/census-unit",
             "--codegen",
             "/workspaces/IMAGE-inputs/build/frame-memory-bpf-codegen-14cafa4f78b1f069",
             "--jobs",
@@ -155,7 +155,7 @@
             "--output",
             "{work}/prepared",
             "--compiler",
-            "/workspaces/asm-inputs/build/rung2-compiler-global-types/census-unit",
+            "/workspaces/rung2-inputs/build/census-unit",
             "--codegen",
             "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen"
           ],

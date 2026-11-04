@@ -1534,3 +1534,5 @@ helper from the published fix, preserving other producer identities and old
 receipts. The [same integration report](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
 keeps the missing-record unit failure, corrected repackaging and real KVM
 caller-join execution separate from complete configured-image proof.
+
+The [November4 shared packager input refresh](../../experiments/testclean/analysis.md#shared-packager-input-refresh-november-4) repeats the companion-tool mismatch: the current census passes `--source-objects`, while frozen rung1/rung2 executables exit2 with legacy usage. RUNG2 refreshes the existing shared packager and qualifies its actual output on the matched engine. TEST runs that same deployed executable in the existing Native49/Native42 source-constant-pool KVM checks and aligns the canonical preparation paths while retaining Source/backend profiles. The fixture uses the existing `SECTION_CENSUS_COMPILER` selector so another freshly built helper cannot silently replace the deployed input under test. These are finite execution qualifications, not new complete rung A/B results.

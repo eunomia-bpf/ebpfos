@@ -71,7 +71,8 @@ def prepare_source_constant_pool(folder, *, control=False):
         rows.insert(0, dict(id='6', function='control', stage='compiled'))
     (census/'compilation.json').write_text(json.dumps(rows))
     prepared = folder/'constant-inputs'
-    package(census, native, prepared, build('../aot/census_unit.cpp'), '/usr/bin/llc-18', jobs=1,
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or build('../aot/census_unit.cpp')
+    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1,
             providers=providers)
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))

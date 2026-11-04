@@ -135,6 +135,8 @@ The retained KVM check
 exports and links the selected source body, retires its compiler scratch, and
 compares its constant-table results with native execution. This check guards
 the data needed by A and B; it does not establish a completed rung.
+Set `SECTION_CENSUS_COMPILER` to the deployed `census-unit` when qualifying
+a retained recipe; the existing fixture otherwise builds the current source.
 
 The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
 singleton function-address and direct recursive-call relocations, including

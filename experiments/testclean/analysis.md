@@ -1735,3 +1735,90 @@ receipts. Per-scope and baseline controls keep their earlier passing scope.
 Conclusion: current production protocol and nullable capability behavior pass
 on the qualified image. No new failing test needs a lane handoff, and no
 full job, producer policy or another lane's inputs are changed.
+
+## Shared packager input refresh, November 4
+
+Question: can current rung preparation consume the published source-object
+interface through the shared retained packaging tool?
+
+Setup: LIVE2904af5c26 already supplies `--source-objects` through the census.
+RUNG2 preflight finds that the retained Nov1 executable lacks that option.
+RUNG2 7e5dfbbdfc rebuilds the existing census_unit.cpp implementation,
+qualifies it on fresh HPET Source output, and refreshes the existing
+`/workspaces/rung2-inputs/build/census-unit` path. The exact prior executable
+is retained. TEST confirms that both canonical rung3 and rung4 census commands
+already consume this shared path; neither recipe nor Source/compiler profile
+changes. TEST adopts that owner's load receipt without duplicating its guest.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Fresh Source HPET packaging with source-object support | Pass;3.0878s | Owner `packager-current-host-status.json` |
+| Qualified unchanged BPF v4 backend emission | Pass;0.0602s | Owner `packager-current-codegen-status.json` |
+| Actual matched-engine load/export | Pass;29.1296s; HPET and retained PCI/no-op/scalar controls load verified without load errors | Owner `packager-current-kvm/run/objects/loads.csv.gz` |
+| Canonical rung3/rung4 input path | Both already name the refreshed shared packager | TEST adoption's `owner-receipt.json` |
+
+Owner raw data is under
+`results/rung3-filesystems/verified-drop/rebuild/`. TEST's central adoption
+and raw summary use 20261104T043801Z. The actual guest is matched Native52, with
+its full version retained in the summary. This fixes an executable/input
+mismatch after a published interface change; it adds no compiler exception,
+new implementation or per-function production rule.
+
+Lower-rung follow-up: the retained canonical rung1/rung2 executables also
+reject the current interface with exit2 and legacy usage. The exact commands
+and errors are retained at043801Z/older-packager-diagnostics.json; central
+045329Z records the failed host input diagnosis. This follows the published
+LIVE2904af5c26 caller-interface change, not a verifier or backend regression.
+
+The existing source-constant-pool fixture now honors the existing
+`SECTION_CENSUS_COMPILER` selector, using the deployed executable when supplied
+and retaining its current-source build default otherwise. TEST qualifies that
+exact shared packager with the unchanged BPF v4 backend and retained Native49
+and Native42 images. Each workload exports and links the compiled body, retires
+preparation scratch, and compares native/JIT results against original local
+constant data. After both passes, canonical rung1/rung2 preparation paths are
+aligned to the shared tool. Source profiles, backends and accepted images stay
+as recorded; no archived full result is relabelled as a new complete run.
+
+| Lower-rung and collection check | Result | Evidence |
+|---|---|---|
+| Shared packager on Native49 | Pass;56.3597s outer,53.61s pytest; native/JIT results agree | `results/test-20261104T044302Z/receipt-summary.json` |
+| First Native42 invocation | Fails during collection before guest; unrelated uncommitted canary literal contains raw NUL | `results/test-20261104T044852Z/collection-diagnosis.json` |
+| Focused Native42 invocation | Pass;74.1674s outer,50.21s pytest; native/JIT results agree | `results/test-20261104T045449Z/receipt-summary.json` |
+| Existing recipe host control | Pass;1.3321s outer,0.68s pytest | `results/test-20261104T045805Z/status.json` |
+| Broad function-check collection after external draft repair | Pass without ignores;2.2235s; no guest execution | `results/test-20261104T050034Z/status.json` |
+| Current retained component-AOT per-scope KVM | Pass;97.6938s outer,96.61s pytest; shared data, concurrent versions and physical publication/restoration hold | `results/test-20261104T050147Z/receipt-summary.json` |
+
+The committed canary file parses. TEST saves the failing draft and committed
+version and sends a preserved custodian message, without overwriting the draft
+or inventing a breaking commit. The focused Native42 retry excludes only that
+unrelated file from collection; it does not close the broader failure. The
+draft is subsequently repaired without a TEST edit, and broad collection plus
+real per-scope KVM pass. The failed receipt and later resolution remain.
+
+Fresh memory preflights and exact images are in the execution commands. Own
+completed scratch is cleaned; deciding source, emitted objects and guest
+exports remain. The existing test fixture is extended; no test node is added.
+
+Limits: the HPET control verifies loads/exports without invoking that body;
+the lower-image controls execute their own source-constant-pool body. None
+establishes complete regenerated A1/B1, A2/B2 or A3/B3. The engine52 control does not establish full A4
+on its distinct matched engine44. Full Source and acceptance jobs remain
+with their existing owners; original complete A/B passes remain separate.
+No measurement or new unit test is added.
+
+Conclusion: canonical rung1-4 preparation has its qualified shared executable,
+and the canonical paths already consume it. The function table records this
+input change and finite load evidence while keeping complete acceptance pending.
+
+Separate owner-receipt intake at `results/test-20261104T051522Z/owner-receipts.json`
+records full Native1 composition exit1 after21582.9344s: component22 was
+SIGKILLed, then its already-running successor was deliberately retired.
+The kill cause and a breaking code commit are not established by cumulative
+OOM counters. [LINK's existing report](../aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
+records the exact command/error and its resource-path repair. Matching Native1
+private-callee KVM passes117.3136s; complete runtime publication/restoration
+remains open. [KOPS's existing report](../koperation/2026-11-04/analysis.md#step-3a-retain-original-runtime-patch-dependencies-2026-11-04)
+and the same intake retain its real Source boot-capture KVM pass32.8879s,
+with native/compiled reader agreement and normal verifier prototype checks.
+TEST adopts those controls without duplicate guests or measurement claims.
