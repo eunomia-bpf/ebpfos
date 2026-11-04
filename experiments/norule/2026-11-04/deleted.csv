@@ -1327,3 +1327,21 @@ tools/componentizer/scope/compare_records.cpp,module,standalone comparison modul
 tools/componentizer/scope/build_compare_records.sh,module,standalone comparison module moved into verifier/,a183ee0b6323b407bb6be319d10fabe615cf7dac,
 tools/componentizer/idioms/compare_load_sections.cpp,module,standalone comparison module moved into verifier/,a183ee0b6323b407bb6be319d10fabe615cf7dac,
 tools/componentizer/plan/service_btf_compare.py,module,standalone comparison module moved into verifier/,a183ee0b6323b407bb6be319d10fabe615cf7dac,
+tools/componentizer/component_link/call_argument_policy.cpp,main,policy result and arguments must be integer typed,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/component_link/call_argument_policy.cpp,main,policy body must have acyclic control flow,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/component_link/call_argument_policy.cpp,main,policy instruction and operand effect whitelist,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/component_link/call_argument_policy.cpp,main,policy outputs must fit bounded constant mask,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/component_link/call_argument_policy.cpp,main,policy call boundary uniqueness and nonzero mask,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/native_set/native_version_btf.cpp,main,source/native physical ABI and argument attribute equality,91e0e30e0969118b86bf6399fff5903618114635,compiled_argument_contract
+tools/componentizer/native_set/native_version_btf.cpp,main,native source-body differential equality before BTF publication,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/native_set/native_version_btf.cpp,main,native callable BTF name uniqueness and prototype collision,91e0e30e0969118b86bf6399fff5903618114635,link_type_context
+tools/componentizer/native_set/native_image_versions.cpp,main,duplicate source root and generated version symbol uniqueness,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/native_set/native_image_versions.cpp,main,"source prevailing, callable ABI, interposition, naked and block-address requirements",91e0e30e0969118b86bf6399fff5903618114635,link_type_context
+tools/componentizer/component_link/link.cpp,LoadPlan::versions,conflicting read/write type versions,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::interfaceVersions,"missing, ambiguous or unknown interface type versions",91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::binding,unique export and equal BTF prototype requirement,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::binding,interface and shared type-version equality,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::imageBinding,loading-image BTF and type-version equality,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::annotate,component import must be declaration only,91e0e30e0969118b86bf6399fff5903618114635,
+tools/componentizer/component_link/link.cpp,LoadPlan::build,compiled export owner uniqueness,91e0e30e0969118b86bf6399fff5903618114635,
+runtime/link/layout_update.py,refuse,disconnected layout update refusal function,91e0e30e0969118b86bf6399fff5903618114635,
