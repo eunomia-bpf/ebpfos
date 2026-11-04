@@ -1,0 +1,9 @@
+population,metric,before,after,newly_verified,lost_verified
+class_4887,verified,14,14,0,0
+class_4887,field_authority_refusals,1,1,,
+E6_post_103,verified_and_forward_effects,1,1,0,0
+E6_versions_206,field_authority_refusals,1,1,,
+E6_pre_103,established_defect_caused_verifier_refusals,0,0,,
+focused_prior_objects_2,GS_field_refusals,2,0,0,0
+existing_upstream_negatives_4,actual_verifier_refused,,4,,
+owned_rebuildable_outputs,reclaimed_allocated_bytes,0,3144179712,,

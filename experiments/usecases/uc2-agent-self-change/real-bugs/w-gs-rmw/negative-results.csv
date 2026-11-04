@@ -1,0 +1,5 @@
+control,rc,actual_verifier_refused,diagnostic
+negative-read_invalid_register,1,True,R15 is invalid
+negative-read_uninitialized_register,1,True,R2 !read_ok
+negative-stack_out_of_bounds,1,True,invalid write to stack R10 off=8 size=8
+negative-t_init_r0_before_exit,1,True,R0 !read_ok

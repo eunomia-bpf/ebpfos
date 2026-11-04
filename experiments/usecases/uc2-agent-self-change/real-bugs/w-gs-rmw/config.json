@@ -1,0 +1,135 @@
+{
+  "revision": "de4f9c146b6f1713da23ae8109399cac9d54f48c",
+  "target": "source GS RMW original write authority",
+  "pairs": 103,
+  "class_roots": 4887,
+  "native48_image": "/workspaces/uc2-inputs/validator-current",
+  "native49_image": "/workspaces/VERIFIER-inputs/rung1-current",
+  "threat_model": "bugs not malice",
+  "scratch": "/var/tmp/uc2-w-scope",
+  "class_summary": {
+    "roots": 4887,
+    "verified_before": 14,
+    "verified_after": 14,
+    "newly_verified": [],
+    "lost_verified": [],
+    "field_before": 1,
+    "field_after": 1,
+    "cache": {
+      "before": {
+        "aot_verdict_reused": 4887
+      },
+      "after": {
+        "aot_verdict_executed": 4887
+      }
+    }
+  },
+  "source_table_delta": {
+    "class": {
+      "before_rows": 1853423,
+      "after_rows": 1884496,
+      "added_rows": 31073,
+      "removed_rows": 0,
+      "functions_adding": 1862
+    },
+    "e6": {
+      "before_rows": 4255,
+      "after_rows": 4460,
+      "added_rows": 205,
+      "removed_rows": 0,
+      "functions_adding": 5
+    }
+  },
+  "original_native_roots": 97,
+  "current_lowered_roots": 86,
+  "original_type_pipeline_timeouts": 11,
+  "cleanup_so_far_allocated_bytes": 683192320,
+  "scope": "current compiler snapshot plus GS query on fixed Native48 image; class fixed Native49 objects/kernel/driver; no current-main verifier composition",
+  "interruption": {
+    "utc": "2026-11-04T08:13Z",
+    "frontend_records": 206,
+    "selected_roots": 185,
+    "partial_compile_records": 35,
+    "root_cause": "not established",
+    "scratch_loss_cleanup_credit": 0
+  },
+  "e7_eligibility": {
+    "receipt": "/workspaces/vpointer-inputs/composed-20261104T080446Z/record/results.csv",
+    "verified_targets": 0,
+    "targets": 25,
+    "observed_utc": "2026-11-04T08:39:22Z"
+  },
+  "restored_replay": {
+    "compiler_revision": "de4f9c146b6f1713da23ae8109399cac9d54f48c",
+    "kernel_headers_revision": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+    "original_separate_header_receipt": false,
+    "interrupted_lowering_identities_reused": 0,
+    "selected_roots": 185,
+    "compiled": 183,
+    "codegen_failed": 2,
+    "workers": 16,
+    "peak_compile_job_rss_bytes": 20893392896
+  },
+  "historical_e6_field_refusals": 6,
+  "historical_post_joint": 1,
+  "e6": {
+    "summary": {
+      "before": {
+        "post": {
+          "C_frontend_or_extraction_failed": 10,
+          "verifier_refused": 86,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "pre": {
+          "C_frontend_or_extraction_failed": 11,
+          "verifier_refused": 85,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "post_joint": 1,
+        "pre_defect_attributed": 0,
+        "field_authority": 1
+      },
+      "after": {
+        "post": {
+          "C_frontend_or_extraction_failed": 10,
+          "verifier_refused": 86,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "pre": {
+          "C_frontend_or_extraction_failed": 11,
+          "verifier_refused": 85,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "post_joint": 1,
+        "pre_defect_attributed": 0,
+        "field_authority": 1
+      }
+    },
+    "asymmetries": []
+  },
+  "e6_negative_controls": 4,
+  "e6_benchmark_loads_per_arm": 183,
+  "e6_existing_positive_controls_excluded": 2,
+  "storage_inputs_upper_bound_allocated_bytes": 17791541248,
+  "storage_inputs_upper_bound_basis": "prior step conservative 16978153472 plus complete current input directories 813387776; no subtraction for deleted old outputs",
+  "scratch_removed": true,
+  "cleanup": {
+    "workspace_allocated_bytes": 683192320,
+    "node_allocated_bytes": 2460987392,
+    "total_allocated_bytes": 3144179712,
+    "receipts": [
+      "cleanup.json",
+      "cleanup-old-builds.json",
+      "cleanup-final.json"
+    ],
+    "prior_turn_and_eviction_loss_excluded": true
+  }
+}

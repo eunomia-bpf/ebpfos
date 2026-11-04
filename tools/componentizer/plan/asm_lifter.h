@@ -951,6 +951,7 @@ static bool liftWideDivide(CallBase *call, InlineAsm *assembly,
 struct AtomicWriteFootprint {
   Value *memory; unsigned bytes; bool locked;
   Value *conditionalValue = nullptr;
+  bool gs = false;
 };
 static bool liftCmpxchg(CallBase *call, InlineAsm *assembly,
                         std::string *liftedOpcode = nullptr,
@@ -1699,12 +1700,11 @@ static bool liftMemoryRmw(CallBase *call, InlineAsm *assembly,
       return false;
     }
   }
-  // Query the exact decoded original destination without requiring an
-  // emission binding or changing IR. CPU-instance selection is not carried
-  // by this footprint, so GS remains outside this query's contract.
+  // Query the exact decoded original destination without changing IR.
+  // A GS tag names template addressing, not a selected-instance capability;
+  // consumers must prove the source CPU template and destination binding.
   if (footprint) {
-    if (gs) return false;
-    *footprint = {memory, bits / 8, locked};
+    *footprint = {memory, bits / 8, locked, nullptr, gs};
     return true;
   }
   std::string descriptor = nativeArithmetic ? "atomic" + std::to_string(bits) :

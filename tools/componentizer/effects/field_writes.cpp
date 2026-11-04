@@ -107,14 +107,17 @@ static std::optional<asm_lifter::LockedBitWriteFootprint> sourceLockedBitStore(I
   return result;
 }
 static std::optional<asm_lifter::AtomicWriteFootprint> sourceAtomicStore(Instruction &instruction,
-    std::shared_ptr<GetElementPtrInst> &address) {
+    const ebpfos::BTF &image,std::shared_ptr<GetElementPtrInst> &address) {
   auto *call=dyn_cast<CallInst>(&instruction);
   auto *assembly=call ? dyn_cast<InlineAsm>(call->getCalledOperand()) : nullptr;
   asm_lifter::AtomicWriteFootprint result{};
   if(!assembly)return {};
   if(asm_lifter::liftCmpxchg(call,assembly,nullptr,nullptr,&result) ||
       asm_lifter::liftXadd(call,assembly,nullptr,nullptr,&result) ||
-      asm_lifter::liftMemoryRmw(call,assembly,nullptr,nullptr,&result))return result;
+      asm_lifter::liftMemoryRmw(call,assembly,nullptr,nullptr,&result)) {
+    if(result.gs && !sourceCpuTemplate(result.memory,*call->getFunction(),image))return {};
+    return result;
+  }
   asm_lifter::IntegerWord word;
   if(!asm_lifter::liftNarrowLockedBits(call,assembly,&word))return {};
   address.reset(GetElementPtrInst::Create(Type::getInt8Ty(call->getContext()),
@@ -1393,9 +1396,9 @@ static int pointerFacts(Module &module,const ebpfos::BTF &image) {
       } else if (auto *rmw=dyn_cast<AtomicRMWInst>(&instruction)) {
         destination=rmw->getPointerOperand();value=rmw->getValOperand();
         storedOperation=ebpfos::sourceAtomicStoredOperation(*rmw);
-      } else if (auto source=sourceAtomicStore(instruction,atomicAddress)) {
+      } else if (auto source=sourceAtomicStore(instruction,image,atomicAddress)) {
         // Use the same strict MC query as destination authority. The query
-        // accepts one complete non-GS instruction and does not rewrite IR.
+        // accepts one complete instruction, checks CPU templates and does not rewrite IR.
         destination=source->memory;bytes=source->bytes;
         value=source->conditionalValue;
         conditionalWrite=value!=nullptr;
@@ -1968,7 +1971,7 @@ int main(int argc,char **argv) {
         destination=source->memory;value=source->value;sourceBytes=source->bytes;isVolatile=true;
       } else if(auto source=sourceLockedBitStore(instruction)) {
         destination=source->memory;sourceBytes=source->bytes;atomic=true;isVolatile=true;
-      } else if(auto source=sourceAtomicStore(instruction,atomicAddress)) {
+      } else if(auto source=sourceAtomicStore(instruction,image,atomicAddress)) {
         destination=source->memory;sourceBytes=source->bytes;
         atomic=source->locked;
         auto *assembly=cast<InlineAsm>(cast<CallInst>(&instruction)->getCalledOperand());
