@@ -1,0 +1,23 @@
+stage,function,binding,engine,tier,verified_error,cause,raw
+matched-original,prot_none_test,address-only,frozen49,verified,0,,results/rung3-filesystems/verified-drop/matched-original-driver/run/objects/loads.csv.gz
+matched-original,__UNIQUE_ID_force_disable_hpet_msi_408,address-only,frozen49,trusted,-13,R1 invalid mem access 'scalar',results/rung3-filesystems/verified-drop/matched-original-driver/run/objects/loads.csv.gz
+matched-original,__UNIQUE_ID_pci_fixup_latency_425,address-only,frozen49,trusted,-13,R1 invalid mem access 'scalar',results/rung3-filesystems/verified-drop/matched-original-driver/run/objects/loads.csv.gz
+cross-rung1,prot_none_test,address-only,rung1,verified,0,,results/rung3-filesystems/verified-drop/cross-rung1/run/objects/loads.csv.gz
+cross-rung1,__UNIQUE_ID_force_disable_hpet_msi_408,address-only,rung1,trusted,-13,R1 invalid mem access 'scalar',results/rung3-filesystems/verified-drop/cross-rung1/run/objects/loads.csv.gz
+cross-rung1,__UNIQUE_ID_pci_fixup_latency_425,address-only,rung1,trusted,-13,R1 invalid mem access 'scalar',results/rung3-filesystems/verified-drop/cross-rung1/run/objects/loads.csv.gz
+cross-rung1-rebound,prot_none_test,typed,rung1,verified,0,,results/rung3-filesystems/verified-drop/cross-rung1-rebound/run/objects/loads.csv.gz
+cross-rung1-rebound,__UNIQUE_ID_force_disable_hpet_msi_408,typed,rung1,verified,0,,results/rung3-filesystems/verified-drop/cross-rung1-rebound/run/objects/loads.csv.gz
+cross-rung1-rebound,__UNIQUE_ID_pci_fixup_latency_425,typed,rung1,verified,0,,results/rung3-filesystems/verified-drop/cross-rung1-rebound/run/objects/loads.csv.gz
+one-rebound,prot_none_test,hpet typed; pci address-only,frozen49,verified,0,,results/rung3-filesystems/verified-drop/one-rebound-original-engine/run/objects/loads.csv.gz
+one-rebound,__UNIQUE_ID_force_disable_hpet_msi_408,hpet typed; pci address-only,frozen49,trusted,-13,source BTF native extern requires the trusted tier,results/rung3-filesystems/verified-drop/one-rebound-original-engine/run/objects/loads.csv.gz
+one-rebound,__UNIQUE_ID_pci_fixup_latency_425,hpet typed; pci address-only,frozen49,trusted,-13,R1 invalid mem access 'scalar',results/rung3-filesystems/verified-drop/one-rebound-original-engine/run/objects/loads.csv.gz
+matched-rebound,prot_none_test,typed,frozen51-global-vars,verified,0,,results/rung3-filesystems/verified-drop/matched-rebound/run/objects/loads.csv.gz
+matched-rebound,__UNIQUE_ID_force_disable_hpet_msi_408,typed,frozen51-global-vars,trusted,-13,R0 !read_ok,results/rung3-filesystems/verified-drop/matched-rebound/run/objects/loads.csv.gz
+matched-rebound,__UNIQUE_ID_pci_fixup_latency_425,typed,frozen51-global-vars,trusted,-13,R0 !read_ok,results/rung3-filesystems/verified-drop/matched-rebound/run/objects/loads.csv.gz
+original-full-export,x86_init_noop,unchanged; no global imports,frozen49,trusted,-13,R0 !read_ok,/workspaces/repository/results/rung3-filesystems/full-source/compile-03-filesystems/verification-kvm-matched-jit/batch-013/run/export.stderr.gz
+original-full-export,x86_init_uint_noop,unchanged; no global imports,frozen49,trusted,-13,R0 !read_ok,/workspaces/repository/results/rung3-filesystems/full-source/compile-03-filesystems/verification-kvm-matched-jit/batch-013/run/export.stderr.gz
+matched-final,x86_init_uint_noop,original object unchanged,frozen-source+953da4cd20+global_var,verified,0,,results/rung3-filesystems/verified-drop/matched-final/run/objects/loads.csv.gz
+matched-final,x86_init_noop,original object unchanged,frozen-source+953da4cd20+global_var,verified,0,,results/rung3-filesystems/verified-drop/matched-final/run/objects/loads.csv.gz
+matched-final,prot_none_test,original object unchanged,frozen-source+953da4cd20+global_var,verified,0,,results/rung3-filesystems/verified-drop/matched-final/run/objects/loads.csv.gz
+matched-final,__UNIQUE_ID_force_disable_hpet_msi_408,typed; instructions unchanged,frozen-source+953da4cd20+global_var,verified,0,,results/rung3-filesystems/verified-drop/matched-final/run/objects/loads.csv.gz
+matched-final,__UNIQUE_ID_pci_fixup_latency_425,typed; instructions unchanged,frozen-source+953da4cd20+global_var,verified,0,,results/rung3-filesystems/verified-drop/matched-final/run/objects/loads.csv.gz

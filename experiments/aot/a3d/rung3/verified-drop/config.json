@@ -1,0 +1,51 @@
+{
+  "question": "Why did rung 3 lose previously verified definitions?",
+  "raw": "results/rung3-filesystems/verified-drop",
+  "source_native": "/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched",
+  "original_engine": "/workspaces/rung3-inputs/export-kernel-matched",
+  "global_vars_engine": "/workspaces/rung3-inputs/export-kernel-global-vars",
+  "direct_entry_engine": "/workspaces/rung3-inputs/export-kernel-direct-entry",
+  "source_binding_plugin": "/workspaces/rung3-inputs/build/verified-drop/kernel-globals-current.so",
+  "backend": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
+  "driver": "/workspaces/rung2-inputs/build/exporter/image_export",
+  "native_entry_commit": "953da4cd2008ec28e3f56af89fba2a53941c5c8e",
+  "whole_export_rerun": false,
+  "MEASURE_numbers_edited": false,
+  "kernel_btf_fix": "f71bc1cf9",
+  "passing_rung2_config": "/workspaces/IMAGE-inputs/02-network-current-v6/kernel.config",
+  "cleanup": {
+    "earlier": {
+      "removed": "/var/tmp/rung2-verified-drop-tools",
+      "allocated_bytes_released": 9465856,
+      "logical_file_bytes": 9316342,
+      "retained_plugin": "/workspaces/rung3-inputs/build/verified-drop/kernel-globals-current.so",
+      "scope": "own completed plugin-build scratch only"
+    },
+    "additional_removed": [
+      "/var/tmp/rung2-verified-drop-cache",
+      "/var/tmp/rung2-verified-drop-rebound-cache",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux.nm-sort",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux0.kallsyms.S",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux0.kallsyms.o",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux0.syms",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1.BTF_ids",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1.btf.o",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1.kallsyms.S",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1.kallsyms.o",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux1.syms",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux2",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux2.kallsyms.S",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux2.kallsyms.o",
+      "/workspaces/rung3-inputs/build/kbuild/.tmp_vmlinux2.syms"
+    ],
+    "additional_allocated_bytes_released": 183246848,
+    "total_allocated_bytes_released": 192712704
+  },
+  "matched_final": {
+    "returncode": 0,
+    "seconds": 30.711111440323293,
+    "verdict": "all diagnostic programs verified",
+    "kernel": "/workspaces/rung3-inputs/export-kernel-direct-entry/native.bzImage"
+  }
+}
