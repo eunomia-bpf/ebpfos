@@ -362,3 +362,6 @@ test-20261104T182257Z,scalar callback-record caller and zero-count KVM,pass,20.3
 test-20261104T182257Z,fresh original-Source AOT native-interface publication,fail-EPROTOTYPE,92.789981,results/test-20261104T182257Z/fresh-source-live-failure.json,LIVE6c2becbf2d; native physical ABI/binding owners
 test-20261104T182257Z,composed MOV-store body load after producer fix; next REP refusal,pass-trusted-load-only,,results/test-20261104T182257Z/kops-composed-owner.json,KOPSb2dbb1de49
 test-20261104T182257Z,required rung4 pre-B per-definition comparison,published-no-TEST-measurement,,experiments/measure/rungs/04-isolation/2026-11-04/analysis.md,MEASUREbec2cc2e8a
+test-20261104T184051Z,corrected rung4 production AOT link; owner receipt,pass,294.139568,results/test-20261104T184051Z/rung4-B-receipt.json,IMAGE698f925af7
+test-20261104T184051Z,corrected rung4 real native/AOT functional B; owner receipt,pass,308.088780,results/test-20261104T184051Z/rung4-B-receipt.json,IMAGE; MEASURE pre-B comparison published
+test-20261104T184051Z,post-LTO native ABI metadata and layout KVM; owner receipt,pass,77.721000,results/test-20261104T184051Z/native-abi-owner-receipt.json,LIVE1d7c47093f; resident finite ABI failure unchanged

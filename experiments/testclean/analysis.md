@@ -3867,3 +3867,45 @@ Conclusion: the scalar caller control passes; the fresh Source live cohort
 is explicitly failed before publication. The function table keeps these
 inputs and outcomes separate. Commands, compiler controls, failure evidence
 and summaries are durable, and own jobs/scratch are terminal/removed.
+
+
+## Corrected rung4 AOT boot and native ABI producer control, November 4
+
+Question: does the completed rung4 compilation produce an AOT image that
+boots with the native functional outputs, and does the shared native producer
+describe promoted private formals using their physical scalar ABI?
+
+Setup: adopt IMAGE's sole existing production B retry after the published
+MEASURE pre-B comparison and pool-binding repair698f925af7. The retained
+Native37/global-VAR Source, qualified compiler and matched export remain
+unchanged. Actual native/AOT KVM guests use2048MiB and identical BusyBox,
+virtio console/block, network, filesystem and isolation workloads. Separately,
+LIVE1d7c47093f runs the existing native-record-extent KVM control with1024MiB,
+including before/after private-formal BTF assertions and actual native/BPF
+layout-expression execution. TEST starts no duplicate guest or full producer.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Corrected rung4 production link | Pass,294.139568s | results/rung4-isolation/full-source/link-04-isolation/0-status.json |
+| Corrected rung4 B | Pass,308.088780s; native/AOT functional outputs match | results/test-20261104T184051Z/rung4-B-receipt.json |
+| Shared native ABI producer control | Pass,77.721000s; physical scalar BTF and verified execution | results/test-20261104T184051Z/native-abi-owner-receipt.json |
+
+BusyBox, console bytes, block data, virtio-net/TCP/Unix, ext4/overlay/proc/sysfs
+and cgroup/namespace stdout/stderr and exit statuses agree. Initial rung4
+B final-link failure remains retained separately; its normal production retry
+now passes after the generic existing pool-binding repair. Completed A remains
+unchanged. Current functions.md records both A and B as passing for this
+retained cohort. No coverage or new all-verified claim is made.
+
+Limits: these are exact retained inputs, not regenerated current-main kernels.
+The native producer fix changes metadata through existing private-parameter
+normalization, not ordinary-call instructions or stale ABI compatibility.
+Native2/AOT5 resident BTF remains unchanged: the fresh-Source EPROTOTYPE
+publication attempt still fails. Native1 global entry ENOENT and corrected
+rung3's incomplete replay remain separate. No full runtime/replacement/rollback
+acceptance follows from focused layout execution or rung4 boot.
+
+Conclusion: corrected rung4 A/B now pass. The native ABI producer control
+passes while coherent native/AOT regeneration and remaining live binding
+failures stay open with their existing owners. Own TEST jobs are terminal,
+scratch empty; TESTCUT and foreign drafts are untouched.
