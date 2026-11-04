@@ -578,3 +578,220 @@ kernel/ebpfos/koperation.c,ebpfos_kprog_register,"if (ebpfos_kprog_clflushopt_se
 kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_invlpg_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
 kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_prefetcht0_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
 kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_prefetchw_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,err = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,err = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+arch/x86/net/bpf_jit_comp.c,bpf_jit_aot,err = -EAGAIN;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/bpf_iter.c,prepare_seq_file,err = -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf.c,btf_populate_kfunc_set,ret = -EOVERFLOW;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf.c,btf_populate_kfunc_set,ret = -E2BIG;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf.c,__register_btf_kfunc_id_set,ret = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf_field_range.h,btf_field_ranges,goto invalid;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf_field_range.h,btf_field_ranges,goto invalid;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/btf_field_range.h,btf_field_ranges,scalar field store does not preserve field:umax contract\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/map_iter.c,bpf_iter_attach_map,err = -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_abi.h,bpf_native_classes,if (!t || depth > 32) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_abi.h,bpf_native_classes,if (!btf_type_is_struct(t)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_abi.h,native_pointer_word,if (!t || depth > 32) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_abi.h,native_pointer_word,if (!btf_type_is_struct(t)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_call_resources.h,check_native_call_resources,err = -EFAULT;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_call_resources.h,check_native_call_resources,global function %s cannot call native code with modeled resources held\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/native_call_resources.h,check_native_call_resources,global function %s cannot call native code with modeled resources held\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,bpf_map_mmap,err = -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,bpf_prog_load,err = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,bpf_tracing_prog_attach,err = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,bpf_prog_test_run,ret = -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,link_update,ret = -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,link_update,ret = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,bpf_prog_bind_map,ret = -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/syscall.c,kern_sys_bpf,return -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/trampoline.c,bpf_trampoline_update_link,err = -ENOENT;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/trampoline.c,bpf_trampoline_update_link,err = -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/trampoline.c,bpf_trampoline_update_link,err = -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,kfunc btf_id %u is not registered as a KOperation\n KOperation btf_id %u has no proof expansion\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,kfunc btf_id %u is not registered as a KOperation\n KOperation btf_id %u has no proof expansion\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,err = -ENAMETOOLONG;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,bpf_add_kfunc_desc,source BTF extern is not a built-in symbol\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,lower_kop_proof_regions,no-return KOperation proof must end in a non-branch instruction\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,lower_kop_proof_regions,too many KOperation proof regions\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_ebpfos_component_ctx_range,goto denied;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_ebpfos_component_ctx_range,goto denied;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_ebpfos_component_ctx_range,goto denied;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_ebpfos_component_ctx_range,eBPFOS component context range crosses a forbidden or differently-permissioned region\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: NULL violates read-side nonnull field\n pointer store: stored value is not a BTF %s\n function pointer pointer,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_btf_pointer_store,pointer store: NULL violates read-side nonnull field\n pointer store: stored value is not a BTF %s\n function pointer pointer,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_component_field_authority,func#%u relies on verifier option F; name='%s'\n pointer store: field authority missing for func#%u type=%u off=%d size=%d\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_mem_access,R%d access %s memory\n user percpu,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,native_record_arg,else if (cur_regs(env)[regno].type != SCALAR_VALUE) err = -EACCES;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,kfunc_arg_size_index,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_kfunc_scalar_max,arg:max:,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_kfunc_scalar_alignment,arg:align:,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_kfunc_address_arg,arg#%d expects an address value\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,native_call_named_args,"if (!cell_function_parameters(prototype, &count, &variadic)) return -EINVAL;",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_kfunc_args,ablation:arg:bytes: arg:readonly,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_native_prototype_call,callx return type is not a scalar or pointer\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_stable_readonly_result,read-only result overlaps typed or managed fields\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_global_subprog_return_code,result must retain its declared input pointer and offset\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_global_subprog_return_code,typed read-only result requires its permanent core object or NULL\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_indirect_jump,E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,check_native_frames,%u:%u:%u:%u,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,argument result contracts are unsupported for callbacks\n NULL result contracts are unsupported for callbacks\n read-only result contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,argument result contracts are unsupported for callbacks\n NULL result contracts are unsupported for callbacks\n read-only result contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,argument result contracts are unsupported for callbacks\n NULL result contracts are unsupported for callbacks\n read-only result contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,conditional input contracts are unsupported for helper callbacks\n scalar maximum contracts are unsupported for callbacks\n interior pointer contracts are unsupported for callbacks\n byte-count/address contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,conditional input contracts are unsupported for helper callbacks\n scalar maximum contracts are unsupported for callbacks\n interior pointer contracts are unsupported for callbacks\n byte-count/address contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,conditional input contracts are unsupported for helper callbacks\n scalar maximum contracts are unsupported for callbacks\n interior pointer contracts are unsupported for callbacks\n byte-count/address contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,conditional input contracts are unsupported for helper callbacks\n scalar maximum contracts are unsupported for callbacks\n interior pointer contracts are unsupported for callbacks\n byte-count/address contracts are unsupported for callbacks\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,ret = -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,ret = -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/bpf/verifier.c,do_check_common,argument result requires a typed pointer input\n,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/fault_rep.c,rep_proof,if (!insns || !service) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/fault_rep.c,repq_proof,if (!insns || !service) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_ownership,if (set->poisoned) return -EUCLEAN;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_switch,if (set->poisoned) return -EUCLEAN;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,if (!set->source_module) {error = -ENOENT;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,if (!address) {error = -ENOENT;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,if (!source) {error = -ENOENT;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,if (!task && target == address) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,"!entry_module_noinstr(program->aux->mod, target)) {error = -EOPNOTSUPP;goto fail;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,entry_prepare,"if (!entry_native_jump(ip, target, instruction)) {error = -ERANGE;goto fail;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_native_prog_init,if (!module) {btf_put(btf);return -EINVAL;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_native_prog_init,module_put(module);btf_put(btf);return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_native_prog_init,module_put(module);btf_put(btf);return -ENOENT;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_entry_link_create,if (!capable(CAP_SYS_ADMIN)) return -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (!capable(CAP_SYS_ADMIN)) return -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (migration == reverse) {error = -EINVAL;goto out;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_calls.h,entry_call_scan,if (error || !instruction.length) {error = -EILSEQ;goto out;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_calls.h,entry_call_scan,error = -EOPNOTSUPP;goto out;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_calls.h,entry_call_scan,if (*count >= capacity) {error = -EOVERFLOW;goto out;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,"if (!entry_native_instruction(&slot, entry->image ? 1 : 0, pairs[i].before)) {error = -ERANGE;goto fail;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,"if (!entry_native_instruction(&slot, entry->next ? 1 : 0, pairs[i].after)) {error = -ERANGE;goto fail;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,if (plt_next_id == U32_MAX) {kfree(scope);error = -EOVERFLOW;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,if (!ip) {error = -EOPNOTSUPP;goto free_scope;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,for (j = 0; j < i; ++j) if (bindings[j].native_address == bindings[i].native_address) {error = -ENOTUNIQ;goto free_scope;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,if (owner->slots[j].ip == ip) {error = -EBUSY;goto free_scope;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,"if (copy_from_kernel_nofault(before, (void *)ip, 5)) {kfree(entry);error = -EFAULT;goto free_scope;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_plt.h,list_for_each_entry,"else if (!entry_native_instruction(&entry->slot, 0, expected) || memcmp(before, expected, 5)) {kfree(entry);error = -EBUSY;goto free_scope;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_entry_slots.h,entry_native_pairs,if (old[i].ip != next[i].ip) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/kernel_rule.c,rule_update,if (!link->attached) {error = -ENOLINK;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/kernel_rule.c,rule_update,if (old && old != before->program) {error = -EPERM;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,if (!rule_program_allowed(program)) {bpf_prog_put(program);kfree(versions);return -EINVAL;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,if (!cgroup_on_dfl(generation->scope)) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,error = -EINVAL;goto fail;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_bit64_instantiate,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_bit64_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_bit64_emit_x86,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_instantiate,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic32_emit_x86,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic64_instantiate,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic64_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kop_atomic64_emit_x86,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_##name##_service_ids.cnt != 1) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_##name##_service_ids.cnt != 1) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_control_write.h,,if (!IS_ENABLED(CONFIG_X86_64)) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_frame_addresses.h,__attribute__,if (!insns || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_frame_addresses.h,__attribute__,if (!cap || !effects || !semantic_sha256 || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_frame_addresses.h,__attribute__,if (!prog || !prog->aux || prog->aux->tail_call_reachable || prog->aux->exception_cb) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_frame_addresses.h,__attribute__,if (!offset || (emit && !image) || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_idtr.h,bpf_ebpfos_x86_lidt64,if (!IS_ENABLED(CONFIG_X86_64)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_idtr.h,bpf_ebpfos_x86_sidt64,if (!IS_ENABLED(CONFIG_X86_64)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_idtr.h,bpf_ebpfos_x86_sgdt64,if (!IS_ENABLED(CONFIG_X86_64)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_idtr.h,bpf_ebpfos_x86_lgdt64,if (!IS_ENABLED(CONFIG_X86_64)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_local_bits.h,,if (!insns || !ebpfos_kop_local_##op##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_local_bits.h,,if (!cap || !effects || !semantic_sha256 || !ebpfos_kop_local_##op##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_local_bits.h,,if (!offset || (emit && !image) || !ebpfos_kop_local_##op##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (!insns || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (!cap || !effects || !semantic_sha256 || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,IS_ENABLED(CONFIG_FINEIBT)) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (!offset || (emit && !image) || !ebpfos_kop_##name##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (capture != U32_MAX) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,} else if (capture == U32_MAX) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (capture == U32_MAX) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_arguments.h,__attribute__,if (i > capture && (s64)i + 1 + displacement <= capture) return -EOPNOTSUPP; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_results.h,ebpfos_result2_instantiate,if (!insns || !ebpfos_result2_payload(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_results.h,ebpfos_result2_requirements,if (!cap || !effects || !semantic_sha256 || !ebpfos_result2_payload(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_results.h,ebpfos_result2_emit_x86,!ebpfos_result2_returns(prog)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_native_results.h,ebpfos_result2_emit_x86,if (!offset || (emit && !image) || !ebpfos_result2_payload(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_percpu_reads.h,EBPFOS_PERCPU_READ_ROWS,if (!insns || !ebpfos_kop_##prefix##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_percpu_reads.h,EBPFOS_PERCPU_READ_ROWS,if (!cap || !effects || !semantic_sha256 || !ebpfos_kop_##prefix##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/koperation_percpu_reads.h,EBPFOS_PERCPU_READ_ROWS,if (!offset || (emit && !image) || !ebpfos_kop_##prefix##width##_payload(payload)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_bits.c,LOCKED_DECL,if (!insns || !locked_##op##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_bits.c,LOCKED_DECL,if (!cap || !effects || !d || !locked_##op##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_bits.c,LOCKED_DECL,if (!offset || (emit && !image) || !locked_##op##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_xchg.c,XCHG_DECL,if (!insns || !xchg##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_xchg.c,XCHG_DECL,if (!cap || !effects || !d || !xchg##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/locked_xchg.c,XCHG_DECL,if (!offset || (emit && !image) || !xchg##width##_payload(p)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_fields,if (!type || offset > size) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_fields,if (sizeof(void *) > size - offset || *count == U32_MAX) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_fields,if ((u64)elements * stride > size - offset) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_alloc_check,if (!capable(CAP_SYS_ADMIN)) return -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_alloc_check,if (!IS_ENABLED(CONFIG_HAVE_RELIABLE_STACKTRACE) || !IS_ENABLED(CONFIG_TASKS_RCU)) return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_alloc_check,attr->btf_fd || attr->btf_key_type_id || attr->btf_value_type_id) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_alloc,if (!address) {error = -ENOENT;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_update,if (!capable(CAP_SYS_ADMIN)) return -EPERM;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_update,if (*(u32 *)key || (flags != BPF_ANY && flags != BPF_NOEXIST)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_update,error = -ENOENT;goto free;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_update,if (original && (!name || offset)) {error = -ENOENT;goto free;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,operations_next,if (key && !*(u32 *)key) return -ENOENT;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_prepare,if (set->maps[i]->map_type != BPF_MAP_TYPE_OPERATIONS) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_prepare,if (!smp_load_acquire(&ops->ready)) {error = -ENODATA;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/operations.c,bpf_operations_prepare,error = -ENOTUNIQ;goto fail;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_arithmetic.c,arithmetic_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_arithmetic.c,arithmetic_proof,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_arithmetic.c,arithmetic_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_cmpxchg.c,compare_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_cmpxchg.c,compare_proof,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_cmpxchg.c,compare_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,store_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,store_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,store_emit,"if (!insns || !store_payload(payload, width, area)) return -EINVAL; \",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,regstore_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,regstore_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_stores.c,regstore_emit,if (!insns || payload > (area ? 0xffffff : S16_MAX)) return -EINVAL; \,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_xadd.c,xadd_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_xadd.c,xadd_proof,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/percpu_xadd.c,xadd_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/pointer_tag.c,ptr_tag_instantiate,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/pointer_tag.c,ptr_tag_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/pointer_tag.c,ptr_tag_emit_x86,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_pointer_change,if (end < address) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_pointer_change,return -EOPNOTSUPP;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_prepare,if (address < PAGE_OFFSET || !changes[i].size || changes[i].size > PAGE_SIZE - offset) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_prepare,if (!pte || level != PG_LEVEL_4K || !pte_present(*pte)) {error = -EINVAL;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_bind,if (!mm) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/ptview.c,ebpfos_ptview_bind,if (atomic_read(&mm->mm_users) != 1) {error = -EBUSY;goto out;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_proof,if (!insns || !rdmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_exception,if (!entry || index || !rdmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_requirements,if (!capability || !effect || !sha || !rdmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_emit,if (!offset || (emit && !image) || !rdmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_unchecked_proof,if (!insns || !rdmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_unchecked_exception,if (!entry || index || !rdmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_unchecked_requirements,if (!capability || !effect || !sha || !rdmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/rdmsr.c,rdmsr_unchecked_emit,if (!offset || (emit && !image) || !rdmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/sfence.c,sfence_proof,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/sfence.c,sfence_requirements,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/sfence.c,sfence_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/user_access_window.c,BTF_KFUNCS_START,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/user_access_window.c,window_close_proof,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/user_access_window.c,window_open_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/user_access_window.c,window_close_emit,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_slot,if (nr == NR_syscalls) return -ENOENT;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_slot,if (nr == __NR_bpf) return -EBUSY;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_slot,if ((unsigned long)original[j] == address) return -ENOTUNIQ;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_slot,"if (test_and_set_bit(nr, used)) return -ENOTUNIQ;",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_prepare,error = -EOPNOTSUPP;goto fail;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_prepare,if (program->sleepable && !(IS_ENABLED(CONFIG_EBPFOS_PLT) && syscall_entry)) {error = -EOPNOTSUPP;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_prepare,if (view->text[j].ip == ip) {error = -ENOTUNIQ;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_prepare,"if (!IS_ENABLED(CONFIG_EBPFOS_PLT) && !entry_native_jump(ip, sources[i].address, entry->bytes)) {error = -ERANGE;goto fail;}",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_prepare,if (!roots && !operations) {error = -EOPNOTSUPP;goto fail;},47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_data_change,if (end < address) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/views.c,task_view_data_change,"(nr == __NR_bpf || (view && test_bit(nr, view->selected)))) return -EBUSY;",47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_proof,if (!insns || !wrmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_exception,if (!entry || index || !wrmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_requirements,if (!capability || !effect || !sha || !wrmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_emit,if (!offset || (emit && !image) || !wrmsr_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_unchecked_proof,if (!insns || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_unchecked_exception,if (!entry || index || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_unchecked_requirements,if (!capability || !effect || !sha || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/wrmsr.c,wrmsr_unchecked_emit,if (!offset || (emit && !image) || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+include/linux/bpf_native_seq.h,bpf_native_seq_clone_records,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
