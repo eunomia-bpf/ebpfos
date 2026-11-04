@@ -1,0 +1,8 @@
+control,kind,verdict,checks,comparisons,failures,detail,raw_receipt
+original_Native49,host_verifier,pass,1,0,0,Original complete source passes ordinary LLVM verification,results/kops-e9-call-prepared-20261104/original-source-verify.log
+whole_assembly_before,host_verifier,rejected,1,0,1,Alias must point to a definition: __pi_gdt_page; batch changed gdt_page to an external declaration,results/kops-e9-call-prepared-20261104/assembly-before-alias.log
+percpu_effects,host_controls,pass,229,0,0,"Existing source effects plus strong, weak, offset and chained aliases; repeated exposure verifies",results/kops-e9-call-prepared-20261104/alias-host.log
+defined_existing,KVM_execution,pass,1,128,0,Four guest CPUs; existing and selected per-CPU paths; JIT retains GS and contains no CALL,results/kops-e9-call-prepared-20261104/alias-guest/percpu/defined/results.csv.gz
+defined_selected,KVM_execution,pass,1,128,0,Four guest CPUs; existing and selected per-CPU paths; JIT retains GS and contains no CALL,results/kops-e9-call-prepared-20261104/alias-guest/percpu/defined/results.csv.gz
+external_existing,KVM_execution,pass,1,128,0,Four guest CPUs; existing and selected per-CPU paths; JIT retains GS and contains no CALL,results/kops-e9-call-prepared-20261104/alias-guest/percpu/external/results.csv.gz
+external_selected,KVM_execution,pass,1,128,0,Four guest CPUs; existing and selected per-CPU paths; JIT retains GS and contains no CALL,results/kops-e9-call-prepared-20261104/alias-guest/percpu/external/results.csv.gz

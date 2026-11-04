@@ -12,6 +12,7 @@
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/InlineAsm.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Operator.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "llvm/Transforms/Utils/BasicBlockUtils.h"
@@ -64,6 +65,18 @@ inline GlobalVariable *cpuTemplate(GlobalVariable &source) {
 inline void exposeCpuSymbol(GlobalVariable &global) {
   if (global.getSection()==".ksyms")return;
   ebpfos::retainCpuInitializer(global);
+  // Native storage remains in the original image. An LLVM alias cannot name
+  // its declaration, so retain each alias as its own native symbol import.
+  SmallVector<GlobalAlias *,4> aliases;
+  for (GlobalAlias &alias:global.getParent()->aliases())
+    if (alias.getAliaseeObject()==&global) aliases.push_back(&alias);
+  for (GlobalAlias *alias:aliases) {
+    auto *symbol=new GlobalVariable(*global.getParent(),alias->getValueType(),
+        global.isConstant(),GlobalValue::ExternalLinkage,nullptr,"",nullptr,
+        global.getThreadLocalMode(),alias->getAddressSpace());
+    symbol->takeName(alias);symbol->setSection(".ksyms");
+    alias->replaceAllUsesWith(symbol);alias->eraseFromParent();
+  }
   global.setInitializer(nullptr);
   global.setLinkage(GlobalValue::ExternalLinkage);
   global.setVisibility(GlobalValue::DefaultVisibility);

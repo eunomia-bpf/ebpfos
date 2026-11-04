@@ -7,6 +7,9 @@
 #endif
 int cpu_number __attribute__((section(".data..percpu")));
 STORAGE unsigned long this_cpu_off __attribute__((section(".data..percpu")));
+#ifndef EXTERNAL_OFFSET
+extern unsigned long original_offset_alias __attribute__((alias("this_cpu_off")));
+#endif
 
 SEC("syscall") int existing(void *ctx)
 {

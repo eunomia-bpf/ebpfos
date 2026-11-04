@@ -449,3 +449,46 @@ The differential deliberately does not fault a native CALL or native stack.
 It therefore does not prove actual fault delivery, arbitrary user-memory
 access, or execution of every original copy consumer. The real-caller E9
 admission and next barriers remain separate from this bounded control.
+
+
+## Preserve per-CPU aliases when importing native storage
+
+The complete assembly preparation reached a real compiler failure after
+1,234.550 s: `Alias must point to a definition`, naming `__pi_gdt_page`.
+The untouched Native49 input passes LLVM verification. Its original hidden
+alias points to the real initialized `gdt_page`; the existing per-CPU
+`exposeCpuSymbol` then clears that initializer to import the original native
+allocation. Leaving a `GlobalAlias` pointing to that declaration produces
+invalid LLVM IR and stops the batch. This is not a verifier admission result,
+a configuration failure or evidence that the source input was already invalid.
+No E9 root was loaded in that failed preparation.
+
+The same existing `idioms/percpu_effects.h` module now converts each affected
+alias to an external native-symbol declaration with its original name, address
+space and value type before exposing the storage. This is thirteen added
+implementation lines, including the required LLVM alias header. It preserves
+strong, weak/interposable, offset and chained alias identities instead of
+replacing them with a possibly different base symbol. No new runtime storage,
+instruction, helper, descriptor, type capability or check is emitted. Native
+symbol resolution and the ordinary verifier retain all later identity, type,
+address, field and memory obligations. Unknown bindings are not granted a
+permission merely because they were source aliases.
+
+The existing `test_percpu_effects.cpp` now includes those four alias forms
+and repeated exposure: 229 checks pass, with LLVM verification after each
+case. The existing per-CPU guest source also includes an original alias in
+its defined-storage arm, reproducing the dangling-alias form without adding
+a test function. Its existing KVM test passes in 46.85 s: defined/external
+storage and existing/selected paths total 512 comparisons, zero failures,
+across four guest CPUs. The test also disassembles each JIT result and requires
+GS accesses with no CALL. [percpu-alias-controls.csv](percpu-alias-controls.csv)
+records these controls and the failing complete batch. This validates the
+compiler representation repair, not arbitrary new alias memory authority or
+a new single-opcode KOperation.
+
+The focused build uses committed `fec1e52119` plus the owned per-CPU repair
+and fixture changes; none of those three source paths changed in committed
+main between that capture and this repair. Peer working edits are excluded.
+The complete source preparation and E9 admission must now run with this fix;
+no verified-function or native-sequence delta is inferred from the host or
+bounded KVM controls above.
