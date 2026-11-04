@@ -216,3 +216,5 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T011315Z,scope-loop-matched-causal-diagnostic,pass,15.851020353846252,results/test-20261104T011315Z/failure-summary.json,LIVEbb86fb9528
 20261104T012824Z,source-protocol-kvm-on-subobject-candidate,pass,52.04333657678217,results/test-20261104T012824Z/receipt-summary.json,VABIc63427644c/kernel-b9f8b0f379
 20261104T014020Z,full-native2-aot5-live-owner-receipt,fail,4981.57,results/test-20261104T014020Z/failure-summary.json,LIVE-input-owner/no-code-regression-established
+20261104T020139Z,rung4-corrected-recipe-host-control,pass,0.5143163315951824,results/test-20261104T020139Z/host-recipe-status.json,TEST-unapplied-candidate
+20261104T020909Z,source-protocol-kvm-on-corrected-rung4-engine,pass,8.800742062740028,results/test-20261104T020909Z/receipt-summary.json,IMAGE-native37-engine44/published953-f71

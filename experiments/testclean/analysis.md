@@ -1339,6 +1339,8 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 | Current checkout after enclosing source-argument inference `d21e827f75` | Pass; outer132.3123s, pytest131.22s including tool rebuild | `results/test-20261104T000220Z/receipt-summary.json` |
 | Later VABI returned-subobject candidate `c63427644c`, kernel `b9f8b0f379` | Owner real KVM argument-result control passes27.42s; expected accepted executions and negative refusals | TEST receipt adoption `results/test-20261104T010542Z/receipt-summary.json`; original focused guest output retained |
 | Current production protocol check on the later VABI returned-subobject candidate | Pass; outer52.0433s, pytest46.34s; untagged rejects, native and verified tagged return7 | `results/test-20261104T012824Z/receipt-summary.json`, central log/rc0 |
+| Current production protocol check on corrected matched Native37 export engine44 | Pass; outer8.8007s, pytest8.40s; untagged rejects, native and verified tagged return7 | `results/test-20261104T020909Z/receipt-summary.json`, central log/rc0 |
+| Existing orchestration control for the unapplied corrected rung4 recipe | Pass; outer0.5143s, pytest0.23s; host only | `results/test-20261104T020139Z/host-recipe-status.json` |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
 | Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
@@ -1391,6 +1393,24 @@ retains identical replay bitcode and actual native Linux sort/ctype KVM
 execution; that native control does not establish eBPF load or AOT acceptance.
 Small owner observations are retained beside the new TEST receipt, without
 duplicating the original rung4 Source or runtime composition.
+
+IMAGE then rebuilds its matched Native37 export engine from the frozen
+source/configuration with the published native-entry `953da4cd20` and global-VAR
+BTF `f71bc1cf9` route. The sole owner build exits0 in540.2982s and produces
+engine44. TEST runs the same existing marked KVM function check against that
+actual new image with current compiler tools at checkout `04a09fa46e`.
+Untagged loading refuses, native and verified tagged execution return7, and
+the protocol/caller assertions pass. The raw guest version, command, build
+receipt and loader results identify the tested frozen-source/overlay engine;
+this is not the current main kernel or complete rung4 acceptance.
+
+TEST also prepares an unapplied rung4 recipe candidate using corrected native
+BTF, fresh lowering instead of backend-only re-emission, and the new engine.
+Its existing host orchestration control passes. The candidate remains under
+`results/test-20261104T020139Z/rung4-candidate.json`, with the original source
+modules, shared cache and output chain retained. Canonical adoption still
+needs alignment with IMAGE's actual fresh Source command; TEST starts no
+duplicate Source, link or full export. Corrected whole-rung A/B remain pending.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an
