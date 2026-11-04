@@ -1068,3 +1068,20 @@ tools/componentizer/migrate/value_relayout.cpp,layout preparation,object passed 
 runtime/link/entry_bpf.c,entry loading,expected entry/table count publication refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
 runtime/link/component_version.c,entry loading,unlisted or non-entry program pre-load refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
 runtime/tests/test_component_version.py,entry loading,test expected an extra-program E2BIG refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
+runtime/tests/test_native_call_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read(f'negative-{index}.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read('negative-11.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read('negative-12.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read('negative-16.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read('positive-0.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read(f'negative-{index}.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read('negative-15.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_native_memory_contracts_kvm.py,refusal assertion,assert 'requires a complete memory contract' in read(f'negative-{index}.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,
+runtime/tests/test_typed_result_kvm.py,refusal assertion,assert 'pointer store: read-only permission would be erased'in read('control-9.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,typed_pointer_write_authority
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,"assert all('callx requires'in rows[arm,1]['rejection']for arm in ['before','after']),rows",19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,"assert 'callx requires'in rows['before',5]['rejection'],rows",19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requires'in caller_read('before-caller-0.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-4.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requires a non-NULL trusted BTF function pointer' in read(f'before-{case}.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
+runtime/tests/inlineasm_codegen_check.c,normal native sequence,test required privileged-tier rejection,19446abc1a04d8bb242d969a0e4a694670e89c7b,native_tier_koperation
+runtime/tests/native_sequence_check.c,normal native sequence,test required privileged-tier rejection,19446abc1a04d8bb242d969a0e4a694670e89c7b,native_tier_koperation
