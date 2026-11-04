@@ -795,3 +795,29 @@ kernel/ebpfos/wrmsr.c,wrmsr_unchecked_exception,if (!entry || index || !wrmsr_un
 kernel/ebpfos/wrmsr.c,wrmsr_unchecked_requirements,if (!capability || !effect || !sha || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
 kernel/ebpfos/wrmsr.c,wrmsr_unchecked_emit,if (!offset || (emit && !image) || !wrmsr_unchecked_valid(payload)) return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
 include/linux/bpf_native_seq.h,bpf_native_seq_clone_records,return -EINVAL;,47d312674ab6dfb3744d35be23be4a1c03f799ab
+kernel/ebpfos/function_contract.h,cell_callable_proto,if (!n || !btf_type_is_func_proto(n)) return false;,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (native_id <= 0 || btf_type_by_id(native, native_id) != native_function) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,if (native_proto_id < 0) return false;,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (index >= aux->func_cnt || index >= aux->func_info_cnt ||
+     (!trusted && (!aux->func_info_aux[index].verified || aux->func_info_aux[index].unreliable))) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!function || !btf_type_is_func(function) || btf_func_linkage(function) != BTF_FUNC_GLOBAL ||
+     !aux->func[index]->jited || !cell_export_name(native_name, aux->btf, id, true)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,if (!prototype || !btf_type_is_func_proto(prototype)) return false;,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!cell_variadic_tail_compatible(native, native_function, aux->btf, function)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!trusted && !cell_context_requirements(native, native_function, aux->btf, function))
+  return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,if (native_proto_id != native_type) return false;,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,if (!kernel_result) return false;,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (type && btf_type_is_struct(value) && !btf_native_scalar_storage(aux->btf, type, 0) &&
+        !btf_native_record_entry_contract(aux->btf, type)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!trusted && !cell_argument_requirements(native, native_function, n, aux->btf, id)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!trusted || !x || !y || !btf_type_is_ptr(x) ||
+      !((btf_type_is_ptr(y) && cell_layout(native, x->type, aux->btf, y->type, 0, false)) ||
+        (btf_type_is_int(y) && y->size == sizeof(void *)))) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!IS_ENABLED(CONFIG_X86_64) || !cell_native_prefix(native,n,prototype)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!a[i].type || !b[i].type ||
+      (!cell_register_type(native, a[i].type, aux->btf, b[i].type, true) &&
+       !cell_untrusted_address_input(native, a[i].type, aux->btf, b[i].type, id, i))) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!trusted && !cell_argument_requirements(native, native_function, n, aux->btf, id)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_entries.c,entry_program_address,native entry context typing refusal,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/bpf/btf_field_range.h,btf_field_ranges,scalar field write range contract,69e449c6564c6528ac3d00b4d3a6e903173e788e
