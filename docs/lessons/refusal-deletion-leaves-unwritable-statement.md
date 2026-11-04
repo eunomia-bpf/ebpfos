@@ -1,0 +1,33 @@
+# Deleting a refusal body can leave no statement to compile
+
+A check removal that takes the whole body of a `for`, `if` or `while` leaves a
+control header whose next token is a closing brace, and a terminating `#endif`
+typed `##endif` never closes its guard. Both stop Clang before the verifier or
+JIT sees anything: `error: expected statement` at the closing brace, or
+`error: unterminated conditional directive`. Neither is a verifier rejection, a
+JIT refusal, a resource pause or a failed KVM verdict, and neither shows up in a
+rung whose configuration does not compile that translation unit.
+
+Three occurrences share this mechanism in the refusal-deletion campaign:
+`kernel/bpf/verifier.c` (kernel `ff8a800de`, [analysis](../../experiments/aot/a3d/repro/native-verifier-loop/analysis.md)),
+`kernel/ebpfos/function_entries.c` (kernel `3ed558e8e`,
+[analysis](../../experiments/aot/a3d/repro/native-entry-loops/analysis.md)), and
+`kernel/ebpfos/koperation.c`, where `fab85d877` left `##endif` inside
+`#ifndef CONFIG_X86` (kernel `102ae46c6`,
+[analysis](../../experiments/aot/a3d/repro/native-current-task-guard/analysis.md)).
+The first two reached a native build; the third stayed hidden because the rung1
+configuration leaves `CONFIG_EBPFOS_KOPERATION` off, and it fails at the first
+KOperations object under every configuration in `configs/ebpfos.config`,
+`experiments/aot/section/kernel.config` and
+`experiments/measure/ladder/06-full.config`.
+
+The rule: after deleting any check, the owning lane compiles every object it
+touched with that object's own configuration gate active before calling the
+change complete. A skipped Kbuild target is not a compile. The cheap generic
+sweep for the whole class is two text scans over the files a campaign touched —
+a control header followed only by `}`, and a malformed or unbalanced
+preprocessor directive — validated by running them against the committed bytes
+before the fix, where each must report exactly the known break. Forcing every
+config symbol on at once to compile everything manufactures false redefinition
+errors (`ebpfos_ptview_text_poke`, `ebpfos_prog_native_result2`), because a
+declaration may be gated in a header; gate one object at a time.

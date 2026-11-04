@@ -1,0 +1,20 @@
+[
+  "/workspaces/.agent-state/full-test/venv/bin/python",
+  "-m",
+  "tools.aot.build",
+  "--kernel-source",
+  "/workspaces/repository/kernel",
+  "--work",
+  "/workspaces/repro-inputs/build",
+  "--inputs",
+  "/workspaces/repro-inputs",
+  "--config",
+  "/workspaces/repro-inputs/kernel.config",
+  "--native-ir",
+  "/workspaces/repro-inputs/linked-ir.bc",
+  "--pahole",
+  "/workspaces/repository/scripts/pahole-globals.sh",
+  "--native-only",
+  "--jobs",
+  "8"
+]

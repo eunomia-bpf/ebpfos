@@ -1,0 +1,5 @@
+case,exit,evidence
+ordinary_native_before,1,native-before-status.json; native-command.json
+objects_before_campaign_batch,1,objects-before.log.gz
+actual_Kbuild_koperation_after,0,object-after-argv.json; object-after.log.gz; object-after-status absent: Kbuild skips the object under the rung1 config
+production_native_after,0,native-after.log.gz; native-after-status.json.gz

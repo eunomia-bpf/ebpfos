@@ -32,6 +32,7 @@ Start with these lessons for the current work. The grouped catalog below is a re
 - [Complete compiler snapshots](lessons/frozen-compiler-header-layout.md) — Infrastructure: capture relative dependencies and directory layout without mixing archived and live headers. [Fresh caller-build recurrence](../experiments/wk-whole-kernel/caller-input-replay/analysis.md) retains a stale helper-arity refusal and the checked image argument repair.
 - [Shared disk pressure](lessons/disk-pressure.md) — Infrastructure: reuse canonical inputs and compress raw outputs, retaining evidence until analysis and CSV are pushed.
 - [Workspace OOM scope](lessons/workspace-group-oom.md) — Infrastructure: distinguish process loss and group kills from compiler or verifier rejection.
+- [Refusal deletion leaves no statement](lessons/refusal-deletion-leaves-unwritable-statement.md) — Compilation: deleting a check body or its `#endif` stops Clang before the verifier, and a skipped Kbuild target is not a compile.
 
 One section per trap or learned fact; related records share a topic file. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 
