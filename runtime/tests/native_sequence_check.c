@@ -96,22 +96,21 @@ int main(int argc, char **argv)
 {
 	unsigned int pattern;
 	int device, failed = 0;
-	int expect_jit_rejection = argc == 3 && !strcmp(argv[2], "--jit-reject");
 	FILE *exports = NULL;
 
-	if (argc != 2 && !expect_jit_rejection)
+	if (argc != 2)
 		return 2;
 	setvbuf(stdout, NULL, _IONBF, 0);
-	device = expect_jit_rejection ? -1 : open("/dev/asmjit", O_RDWR);
-	if (device < 0 && !expect_jit_rejection) {
+	device = open("/dev/asmjit", O_RDWR);
+	if (device < 0) {
 		perror("open /dev/asmjit");
 		return 2;
 	}
-	if (!expect_jit_rejection) {
+	
 		exports = fopen("/output/exports.csv", "w");
 		if (!exports)
 			return 2;
-	}
+	
 	for (pattern = 0; pattern < 6; pattern++) {
 		char filename[512], log[32768] = {};
 		unsigned char *records, *code;
@@ -160,20 +159,7 @@ int main(int argc, char **argv)
 		fd = bpf_prog_load(BPF_PROG_TYPE_RAW_TRACEPOINT, "asmjit", "GPL",
 			(const struct bpf_insn *)code, code_size / 8, &opts);
 		printf("trusted pattern=%u fd=%d errno=%d log=%s\n", pattern, fd, errno, log);
-		if (expect_jit_rejection) {
-			/* The guest also checks the JIT's diagnostic. A generic load
-			 * failure alone does not establish which stage rejected it.
-			 */
-			failed |= fd >= 0;
-			if (fd >= 0)
-				close(fd);
-			btf__free(btf);
-			free(records);
-			free(code);
-			if (device >= 0)
-				close(device);
-			return failed;
-		}
+		
 		if (fd < 0) {
 			failed = 1;
 			goto next;

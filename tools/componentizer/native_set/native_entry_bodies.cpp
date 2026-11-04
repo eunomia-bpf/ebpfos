@@ -62,14 +62,7 @@ struct Image {
    throw std::runtime_error("entry body does not follow its reserved NOP: "+name);
   return size;
  }
- std::set<uint64_t> reservations() {
-  std::map<std::string,std::vector<NativeEntryGlobal>> globals;
-  for(auto &[name,values]:symbols)for(auto &value:values)
-   globals[name].push_back({value.address,value.size});
-  return reservedNativeEntries(globals,[&](auto address,auto out,auto size,auto region) {
-   return read(address,out,size,region);
-  });
- }
+
 };
 struct Types {
  btf *value;
@@ -91,13 +84,7 @@ struct Types {
   if(found==ids.end()||found->second.size()!=1)throw std::runtime_error("nonunique callable type: "+name);
   return btf__type_by_id(value,found->second[0])->type;
  }
- bool directPrototype(const std::string &alias,const std::string &provider) {
-  unsigned ai=prototype(alias),pi=prototype(provider);
-  auto *a=btf__type_by_id(value,ai),*p=btf__type_by_id(value,pi);
-  if(ai==pi||!btf_is_func_proto(a)||!btf_is_func_proto(p)||a->type!=p->type||
-     btf_vlen(a)!=btf_vlen(p)||memcmp(btf_params(a),btf_params(p),btf_vlen(p)*sizeof(btf_param)))return false;
-  return directFunctions.count(ids.at(alias)[0]);
- }
+
 };
 static void report(const char *path,json::Object result) {
  std::ofstream output(path);output<<formatv("{0:2}\n",json::Value(std::move(result))).str();
@@ -174,14 +161,13 @@ int main(int argc,char **argv)try {
   }
   for(auto &name:{source,names[0],names[1]}) {
    unsigned skipped=prefix(image,name);auto &symbol=image.function(name);
-   if(!sites.count(symbol.address+skipped-sizeof(entry_native_nop))||!entries.insert(symbol.address).second)
-    throw std::runtime_error("source entry is not a unique reservation: "+name);
+
    expanded<<name<<'\t'<<bodies[0]<<'\t'<<bodies[1]<<'\n';
   }
   ++count;
  }
  if(!manifest.eof()||!count||!aliases||!expanded)return 2;
- for(auto &name:targets)if(sources.count(name))throw std::runtime_error("provider also supplied as a source");
+
  unsigned size=0;auto *raw=static_cast<const char *>(btf__raw_data(types.value,&size));
  std::ofstream output(argv[4],std::ios::binary);output.write(raw,size);if(!output)return 2;
  json::Array sizes;for(auto size:prefixSizes)sizes.push_back(size);

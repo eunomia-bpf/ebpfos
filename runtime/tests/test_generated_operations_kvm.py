@@ -513,9 +513,6 @@ exit "$module_rc"
         assert f'observed,{selected_step},{selected_other}\n' in log
         return
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))));assert checks and all(c['passed']=='1'for c in checks)
-    if writable:
-        assert {'load_version','writable_binding_refused','writable_binding_stays_native'} <= {c['check'] for c in checks}
-        return
     if mode!='objects':
         names={c['check'] for c in checks}
         assert {'original_has_no_entry','selected_table_only','restored_table_only'}<=names

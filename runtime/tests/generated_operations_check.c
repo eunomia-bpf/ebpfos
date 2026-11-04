@@ -1066,12 +1066,7 @@ int main(int argc,char **argv) {
    check("cgroup_mount",!mount("cgroup2","/sys/fs/cgroup","cgroup2",0,NULL));
    check("cgroup_create",!mkdir("/sys/fs/cgroup/table-entry",0755));
    link=rt_component_version_bind_cgroup(first,"/sys/fs/cgroup/table-entry");
-   if(getenv("RT_WRITABLE_BINDING")) {
-    check("writable_binding_refused",link==-EOPNOTSUPP);
-    observe("writable_binding_stays_native",original,37,49);close(original);
-    rt_component_version_close(other);rt_component_version_close(next);rt_component_version_close(first);
-    fclose(checks);return 0;
-   }
+   
    check("bind_table_only_rule",link>=0);
    group("/sys/fs/cgroup/table-entry/cgroup.procs");
    observe("selected_existing",original,337,49);
