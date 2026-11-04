@@ -205,6 +205,30 @@ The recovery passed the old interruption point. Both formerly timed-out bodies n
 
 After the thirty-minute blocking check, the observation at 2026-11-04T08:57:12.143459+00:00 finds source controller 30797 still running, 12840 successful terminal records and no final common manifest. No failed stage is observed in this incomplete attempt. The checkpoint is oom-resume-wait-check.json; it is setup progress only. Next remains the complete common manifest, both REVIEW-063 exports/image links and five paired frame boots, followed by E1 and E2.
 
+## E1 configuration preparation (no execution result)
+
+**Question.** Can the later stock/native/AOT E1 comparison hold ordinary Linux configuration options equal, instead of comparing the earlier size-optimized/GUESS native image with an O2/ORC stock image?
+
+**Setup.** Kconfig resolves the retained upstream v7.1.8 source and the shared fork source with LLVM 18.1.3. The configuration receipts retain resolution times and the observed shared source identity; the final E1 build source is still to be captured. The existing AOTDEMO container/filesystem configuration supplies the common platform, with the optimization choice changed to O2. e1-common.config retains the resolved upstream configuration. The existing AOT build's pahole 1.31 is used in both resolutions. The two-line e1-support.config selects EBPFOS and PTVIEW; the existing merge_config.sh plus olddefconfig resolves the support configuration without changing any stock option. No kernel image was built in this preparation.
+
+| Configuration control | Stock | Support native/AOT |
+|---|---|---|
+| Optimization | O2 | O2 |
+| Full Clang LTO | enabled | enabled |
+| ORC unwinder | enabled | enabled |
+| Pahole version | 1.31 | 1.31 |
+| Cgroups, namespaces, ext4, overlayfs | enabled | enabled |
+| PGTABLE_LEVELS | 5 | 5 |
+| Differences among ordinary resolved options | none | none |
+
+Every stock option remains present with the same value in the resolved fork configuration. e1-config.csv records the common controls and the complete extra-symbol difference: BPF_STACK_SHIFT=13; EBPFOS, BUILD, KOPERATION, ENTRY_LINK, PTVIEW and AUTOBIND enabled; PLT disabled. The earlier VERIFIER_ABLATION=n symbol is absent in the final shared-source resolution; no verifier-tier conclusion is drawn from that difference. The overlay names only the two required choices; Kconfig derives the other support options. The raw make logs, resolved support configuration and common-overlay-pahole131-check.json are retained under /workspaces/uc1-inputs/codegen/e1-config.
+
+The first resolution used the system pahole 1.25, leaving CONFIG_PAHOLE_VERSION as the sole difference from the retained stock configuration. Re-resolving with the existing AOT builder's pahole 1.31 makes every resolved option match that retained stock build; common-overlay-pahole131-check.json records the comparison. The old stock image is therefore a reuse candidate, subject to its exact source/compiler/link flags and final runtime-condition comparison. Preserve it rather than rebuilding it without need.
+
+**Limits and next step.** These are configuration-generation observations, not E1 kernels, workload results or evidence that a scoped mapping is active. Both builds are five-level-capable; effective guest paging and prototype CPU conditions still have to be matched and recorded. The exact source/build/flags cohort must be captured when E1 starts after the five frame pairs. Re-resolve the common configuration and overlay on that captured source and retain any differences. Then measure null syscall, fork plus first syscall, read/stat and the application set on stock, support native and AOT; attribute the two gaps separately. This preparation removes the known configuration mismatch without claiming a support cost or speedup.
+
+Closed Kconfig host outputs from both tool-version resolutions reclaimed 4198400 allocated bytes; 1302 completed source/object pairs reclaimed 1124069376 bytes; obsolete stock-link temporaries reclaimed 193400832 bytes. Total deliberate reclamation in this step is 1321668608 allocated bytes; the common/overlay files, resolved configuration and logs remain. No whole-kernel build or E1 guest ran, and the running frame-source job remains unchanged.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.

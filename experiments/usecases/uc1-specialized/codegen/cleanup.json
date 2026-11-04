@@ -479,5 +479,111 @@
       "stderr": ""
     },
     "end": "2026-11-04T08:47:51.485806+00:00"
+  },
+  "e1_kconfig_host_outputs": {
+    "time": "2026-11-04T09:14:00.638330+00:00",
+    "path": "/var/tmp/uc1-e1-config",
+    "reclaimed_allocated_bytes": 2101248,
+    "scope": "Closed Kconfig host outputs only; common/overlay/resolved configuration and make logs retained; no kernel image built."
+  },
+  "oom_resume_terminal_raw_20261104T092403": {
+    "time": "2026-11-04T09:24:03.274311+00:00",
+    "pid": 30797,
+    "completed_records": 13697,
+    "journal_bytes": 2145165,
+    "files": {
+      "source.bc": 1302,
+      "program.o": 1302
+    },
+    "allocated_bytes_by_name": {
+      "source.bc": 520757248,
+      "program.o": 603312128
+    },
+    "reclaimed_allocated_bytes": 1124069376,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/oom-resume-raw-retirement-20261104T092403Z.jsonl.gz",
+    "reason": "New successful terminal source/object copies since previous post-OOM retirement; all lowered IR/logs, source archives, cache and unfinished/failed inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "e1_pahole131_kconfig_host_outputs": {
+    "time": "2026-11-04T10:00:21.847012+00:00",
+    "path": "/var/tmp/uc1-e1-config-pahole131",
+    "reclaimed_allocated_bytes": 2097152,
+    "scope": "Closed pahole1.31 Kconfig host outputs; generated configuration/logs retained; no kernel image built."
+  },
+  "e1_closed_stock_link_temporaries": {
+    "time": "2026-11-04T09:44:48.402337+00:00",
+    "root": "/workspaces/uc1-inputs/stock-build",
+    "files": [
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux2",
+        "allocated_bytes": 25784320,
+        "size": 30442960
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux1",
+        "allocated_bytes": 129196032,
+        "size": 133827008
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux0.syms",
+        "allocated_bytes": 0,
+        "size": 0
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux2.kallsyms.S",
+        "allocated_bytes": 14299136,
+        "size": 14291588
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux.nm-sort",
+        "allocated_bytes": 4530176,
+        "size": 4525278
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux1.BTF_ids",
+        "allocated_bytes": 4096,
+        "size": 2268
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux1.syms",
+        "allocated_bytes": 2641920,
+        "size": 2640692
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux1.kallsyms.S",
+        "allocated_bytes": 14295040,
+        "size": 14291588
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux2.syms",
+        "allocated_bytes": 2641920,
+        "size": 2640692
+      },
+      {
+        "path": "/workspaces/uc1-inputs/stock-build/.tmp_vmlinux0.kallsyms.S",
+        "allocated_bytes": 8192,
+        "size": 6214
+      }
+    ],
+    "reclaimed_allocated_bytes": 193400832,
+    "reason": "Closed superseded stock Kbuild link/kallsyms temporaries; no active build or open/map users. Final stock image/vmlinux/config/source retained; E1 needs a new matched build."
+  },
+  "e1_config_preparation_storage_observation": {
+    "start": "2026-11-04T09:32:03.144739+00:00",
+    "scope": "Concurrent storage observation during active frame source preparation; not an atomic snapshot",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          11           1           0          18          19\nSwap:              0           0           0\n",
+    "scratch": {
+      "path": "/var/tmp/uc1-codegen-lowering",
+      "allocated_bytes": 8595296256,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "inputs": {
+      "path": "/workspaces/uc1-inputs",
+      "allocated_bytes": 12785639424,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "end": "2026-11-04T09:53:12.619365+00:00"
   }
 }

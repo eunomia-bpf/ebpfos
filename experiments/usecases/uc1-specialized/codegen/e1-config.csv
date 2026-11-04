@@ -1,0 +1,19 @@
+kind,option,stock,support
+common control,CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE,y,y
+common control,CONFIG_CC_OPTIMIZE_FOR_SIZE,n,n
+common control,CONFIG_LTO_CLANG_FULL,y,y
+common control,CONFIG_UNWINDER_ORC,y,y
+common control,CONFIG_PAHOLE_VERSION,131,131
+common control,CONFIG_CGROUPS,y,y
+common control,CONFIG_NAMESPACES,y,y
+common control,CONFIG_EXT4_FS,y,y
+common control,CONFIG_OVERLAY_FS,y,y
+common control,CONFIG_PGTABLE_LEVELS,5,5
+fork-only symbol,CONFIG_BPF_STACK_SHIFT,absent,13
+fork-only symbol,CONFIG_EBPFOS,absent,y
+fork-only symbol,CONFIG_EBPFOS_AUTOBIND,absent,y
+fork-only symbol,CONFIG_EBPFOS_BUILD,absent,y
+fork-only symbol,CONFIG_EBPFOS_ENTRY_LINK,absent,y
+fork-only symbol,CONFIG_EBPFOS_KOPERATION,absent,y
+fork-only symbol,CONFIG_EBPFOS_PLT,absent,n
+fork-only symbol,CONFIG_EBPFOS_PTVIEW,absent,y
