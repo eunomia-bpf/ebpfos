@@ -16,7 +16,7 @@
 \newcommand{\tier}[1]{\textsf{#1}}
 \input{numbers}
 
-\title{\sys{}: Compiling Unmodified Linux to eBPF for\\Per-Scope Kernel Code over Shared Objects}
+\title{\sys{}: Per-Process Kernels over Shared Objects,\\from Unmodified Linux}
 \author{Anonymous Authors}
 \date{}
 
@@ -26,9 +26,9 @@
 \noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{AI-generated working draft.} The human authors must rewrite this text before submission. Remove this box only after that rewrite. Every \todo{...} marks a result that does not exist yet or a fact the authors must check.}}
 
 \begin{abstract}
-Linux runs the same kernel code for every process, file and request. Letting that code differ per scope needs ordinary kernel functions to run in several versions at once, directly on shared kernel objects, and no existing extension interface offers this. We ask whether unmodified Linux can itself become a set of eBPF programs: compiled automatically, checked by the verifier where possible, and selected per scope, with nothing added to ordinary calls.
+Linux runs the same kernel code for every process, file and request. We want each of them to be able to have its own kernel functions, for performance, and we want a process, including a coding agent, to be able to change its own kernel code safely. Both need ordinary kernel functions to run in several versions at once, directly on shared kernel objects, and no existing extension interface offers this.
 
-\sys{} compiles every C function of a configured Linux image to eBPF, runs the upstream verifier and JIT at build time, and links their machine code in place of the native bodies. A function the verifier rejects still runs, in a separate trusted tier, so the kernel boots first and proof coverage grows afterwards. In KVM, minimal, network and filesystem configurations install all \RoneDefinitions{}, \RtwoDefinitions{} and \RthreeDefinitions{} C functions as eBPF and match native Linux on our workloads. The verifier accepts only \RoneVerifiedShare{}, \RtwoVerifiedShare{} and \RthreeVerifiedShare{} of them \todo{explain or repair the rung 3 drop}, and a uniform sample of rejected functions shows why: most need several independent mechanisms before any one of them helps. Two containers can already run different versions of a real function over shared pages, switching and rolling back while they run. Whole-image live replacement and the benefit of our two motivating uses remain open, and we report where each stands.
+\sys{} makes the kernel's own functions eBPF programs. It compiles unmodified Linux C to eBPF, runs the verifier and JIT at build time, and boots the result, so a new version of any function is another program: the same verifier judges it and a link publishes it for one scope. Two containers already run different versions of a real function over the same page frames, switching and rolling back while they run. A process can propose a change to a system call and have it verified and scoped to itself in about 5 seconds, while its neighbour stays correct; admission catches bugs, not malice. \todo{the measured gain on real workloads, from specialization, per-process PGO and an agent's own change}. In KVM, minimal, network and filesystem configurations run all \RoneDefinitions{}, \RtwoDefinitions{} and \RthreeDefinitions{} C functions as eBPF and match native Linux on our workloads. The verifier accepts \RoneVerifiedShare{}, \RtwoVerifiedShare{} and \RthreeVerifiedShare{} of them \todo{rung 3 is being repaired}, and functions rejected today show why: most need several independent mechanisms at once. Complete-image live replacement remains open.
 \end{abstract}
 
 \input{sections/intro}
