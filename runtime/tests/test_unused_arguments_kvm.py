@@ -108,7 +108,7 @@ def test_native_opaque_arguments(request,tmp_path,kind):
     if not codegen:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')
-    library=libbpf();packager=build('../aot/census_unit.cpp')
+    library=libbpf();packager=os.environ.get('EBPFOS_UNUSED_ARGUMENT_PACKAGER')or build('../aot/census_unit.cpp')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi')]
     exporter=tmp_path/'exporter'
@@ -144,11 +144,11 @@ void klist_init(struct klist *k,void (*get)(struct klist_node *),void (*put)(str
  k->get=0;
 #elif CASE == 22
  accept_known((void (*)(const struct klist_node *))klist_del);
-#elif CASE == 18
+#elif CASE == 18 || CASE == 27
  accept_known(klist_del);
-#elif CASE == 19
+#elif CASE == 19 || CASE == 28
  accept_known((void (*)(struct klist_node *))fput);
-#elif CASE == 20
+#elif CASE == 20 || CASE == 29
  observed=*(volatile unsigned char *)klist_del;
 #else
  observed=(unsigned long)klist_del;
@@ -240,7 +240,7 @@ void bpf_map_area_free(void *p) {
 #endif
 ''')
     files={'exporter':exporter};launch=''
-    cases=list(range(4)if kind=='opaque'else [*range(4,12),*([18,19,20,21,22,24,25,26]if callback_targets else[])]if kind=='callable'else[12,13,14,15,17])
+    cases=list(range(4)if kind=='opaque'else [*range(4,12),*([18,19,20,21,22,24,25,26,27,28,29,30]if callback_targets else[])]if kind=='callable'else[12,13,14,15,17])
     original_sources={}
     for case in cases:
         bc=tmp_path/f'opaque-{case}.bc';load=tmp_path/f'load-{case}.bc';obj=tmp_path/f'opaque-{case}.o'
@@ -248,7 +248,7 @@ void bpf_map_area_free(void *p) {
                         '-emit-llvm','-c',source,'-o',bc],check=True)
         original_sources[case]=bc
         name='klist_init'if case>=18 else'fput'if case==17 else'bpf_dynptr_size'if case>=12 else'klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
-        if case>=18:
+        if 18<=case<27:
             types=os.environ.get('EBPFOS_UNUSED_ARGUMENT_TYPES')or str(build('btf_type_pass.cpp',plugin=True))
             selection=tmp_path/'native-selection.def'
             selection.write_text('NATIVE_FUNCTION(klist_del,klist_del,0)\nNATIVE_FUNCTION(fput,fput,0)\n')
@@ -261,7 +261,8 @@ void bpf_map_area_free(void *p) {
                 subprocess.run(['opt-18','-load-pass-plugin='+types,'-passes=ebpfos-btf-object-types,verify',bound,'-o',typed],
                                env=dict(os.environ,EBPFOS_TYPE_BTF=supplied),check=True)
                 bc=typed
-        subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],check=True)
+        subprocess.run([packager,'--native-entry','.text.'+name,bc,name,load],
+                       env=dict(os.environ,**({'EBPFOS_TYPE_BTF':supplied}if supplied else{})),check=True)
         subprocess.run([codegen,'-mtriple=bpf','-mcpu=v4','-filetype=obj','-stack-size-section',load,'-o',obj],check=True)
         frame=tmp_path/f'opaque-{case}.frames'
         frame.write_text(''.join(f'{name}\t{size}\n'for name,size in frames(obj).items()))
@@ -312,8 +313,9 @@ void bpf_map_area_free(void *p) {
         for case in cases:
             assert read(f'rc-{case}').strip()=='0',read(f'stderr-{case}')
             rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
-        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False,*([True,False,False,True,False,True,False,True]if callback_targets else[])]if kind=='callable'else[True,True,False,False,False])
+        expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False,*([True,False,False,True,False,True,False,True,True,False,False,True]if callback_targets else[])]if kind=='callable'else[True,True,False,False,False])
         if arm=='callback-baseline'and callback_targets:expected[8]=False;expected[13]=False
+        if callback_targets and os.environ.get('EBPFOS_CALLBACK_ADDRESS_BASELINE'):expected[16]=False
         assert len(rows)==len(cases),rows
         assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm!='baseline'else['trusted']*len(cases)),rows
         assert all(r['load_error']=='0'for r in rows),rows

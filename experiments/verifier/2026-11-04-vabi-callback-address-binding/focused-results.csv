@@ -1,0 +1,148 @@
+arm,case,function,tier,load_error,verified_error,rejection,receipt
+baseline,4,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-4/loads.csv.gz
+baseline,5,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 258 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-5/loads.csv.gz
+baseline,6,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 350 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-6/loads.csv.gz
+baseline,7,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 148 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-7/loads.csv.gz
+baseline,8,klist_init,trusted,0,-13,"R1 invalid mem access 'trusted_btf_func'
+verification time 381 usec
+stack depth 0+0
+processed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-8/loads.csv.gz
+baseline,9,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-9/loads.csv.gz
+baseline,10,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-10/loads.csv.gz
+baseline,11,klist_init,trusted,0,-13,"arg#6 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 984 usec
+stack depth 0+0
+processed 9 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-11/loads.csv.gz
+baseline,18,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-18/loads.csv.gz
+baseline,19,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 1453 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-19/loads.csv.gz
+baseline,20,klist_init,trusted,0,-13,"R1 invalid mem access 'btf_func'
+verification time 136 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-20/loads.csv.gz
+baseline,21,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-21/loads.csv.gz
+baseline,22,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 326 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-22/loads.csv.gz
+baseline,24,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-24/loads.csv.gz
+baseline,25,klist_init,trusted,0,-13,"pointer store: incompatible BTF pointee
+verification time 375 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-25/loads.csv.gz
+baseline,26,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-26/loads.csv.gz
+baseline,27,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 169 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-27/loads.csv.gz
+baseline,28,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 396 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-28/loads.csv.gz
+baseline,29,klist_init,trusted,0,-13,"R1 invalid mem access 'scalar'
+verification time 129 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-29/loads.csv.gz
+baseline,30,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/baseline/native-callable-candidate/export-30/loads.csv.gz
+candidate,4,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-4/loads.csv.gz
+candidate,5,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 327 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-5/loads.csv.gz
+candidate,6,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 143 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-6/loads.csv.gz
+candidate,7,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 140 usec
+stack depth 0+0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-7/loads.csv.gz
+candidate,8,klist_init,trusted,0,-13,"R1 invalid mem access 'trusted_btf_func'
+verification time 176 usec
+stack depth 0+0
+processed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-8/loads.csv.gz
+candidate,9,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-9/loads.csv.gz
+candidate,10,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-10/loads.csv.gz
+candidate,11,klist_init,trusted,0,-13,"arg#6 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_cb')
+verification time 412 usec
+stack depth 0+0
+processed 9 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-11/loads.csv.gz
+candidate,18,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-18/loads.csv.gz
+candidate,19,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 1019 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-19/loads.csv.gz
+candidate,20,klist_init,trusted,0,-13,"R1 invalid mem access 'btf_func'
+verification time 133 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-20/loads.csv.gz
+candidate,21,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-21/loads.csv.gz
+candidate,22,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 798 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-22/loads.csv.gz
+candidate,24,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-24/loads.csv.gz
+candidate,25,klist_init,trusted,0,-13,"pointer store: incompatible BTF pointee
+verification time 370 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-25/loads.csv.gz
+candidate,26,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-26/loads.csv.gz
+candidate,27,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-27/loads.csv.gz
+candidate,28,klist_init,trusted,0,-13,"arg#0 requires a matching typed native callback
+Caller passes invalid args into func#1 ('accept_known')
+verification time 434 usec
+stack depth 0+8
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-28/loads.csv.gz
+candidate,29,klist_init,trusted,0,-13,"R1 invalid mem access 'btf_func'
+verification time 137 usec
+stack depth 0
+processed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0
+",results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-29/loads.csv.gz
+candidate,30,klist_init,verified,0,0,,results/vabi-callback-address-binding-2026-11-04/candidate/native-callable-candidate/export-30/loads.csv.gz

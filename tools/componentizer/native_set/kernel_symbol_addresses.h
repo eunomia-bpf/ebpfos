@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../btf_image.h"
+#include "compiler_imports.h"
 #include "../native_import_names.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/GlobalAlias.h"
@@ -70,8 +71,8 @@ inline void normalizeNativeFunctionAddressNames(llvm::Module &module) {
   }
 }
 
-// NativeSet-bound function pointers retain their callable identity. Explicit
-// integer addresses and functions without a source/BTF binding use scalar
+// NativeSet-bound or exact image/source-matched declarations retain callable
+// identity. Explicit integer addresses and functions without that binding use scalar
 // symbol relocations. An original entry keeps its native symbol even when its
 // translated definition is present; compiler-private definitions retain local
 // BPF function references. Direct calls keep their existing operands.
@@ -80,6 +81,9 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
   using namespace llvm;
   DIBuilder debug(module,true);auto *file=debug.createFile("native-function-addresses","/");
   DICompileUnit *unit=nullptr;
+  std::unique_ptr<ImageTypes> addressTypes;
+  if (const char *path=std::getenv("EBPFOS_TYPE_BTF"))
+    addressTypes=std::make_unique<ImageTypes>(path,module.getDataLayout());
   SmallVector<Function *,16> functions;
   for (Function &function:module) functions.push_back(&function);
   for (Function *item:functions) {
@@ -108,6 +112,15 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
       auto *call=dyn_cast<CallBase>(use.getUser());
       return !call || !call->isCallee(&use);
     };
+    if (!binding && addressTypes && any_of(spellings,[&](GlobalValue *spelling) {
+          return any_of(spelling->uses(),[&](Use &use) {return isAddress(use) && !integerAddress(use);});
+        })) {
+      if (auto *record=compilerImportBinding(function,*addressTypes)) {
+        function.setMetadata("ebpfos.native.entry",record);
+        module.getOrInsertNamedMetadata("ebpfos.native.entries")->addOperand(record);
+        binding=record;callable=true;
+      }
+    }
     if (callable && any_of(spellings,[&](GlobalValue *spelling) {
           return any_of(spelling->uses(),[&](Use &use) {return isAddress(use) && !integerAddress(use);});
         })) {

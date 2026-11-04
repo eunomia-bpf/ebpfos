@@ -1,0 +1,103 @@
+{
+  "input_directory": "/workspaces/vabi-inputs/callback-address-binding-2026-11-04",
+  "source_main": "059472d5e038566a01246de6655ce1ccee4be3f8",
+  "comparison": "Current-main paired packaging of fixed pre-address-conversion IR; common published codegen and common retained kernel. Only callback address binding differs.",
+  "class_selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+  "class_roots": 310,
+  "class_attempts": 620,
+  "e9_selection": "/workspaces/vabi-inputs/e9-direct-c-2026-11-04/compilation.json",
+  "e9_sample": 250,
+  "e9_emission_records": 275,
+  "e9_load_attempts_per_arm": 271,
+  "kernel": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.bzImage",
+  "image_btf": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.vmlinux",
+  "kernel_base": "97d8c2151ef7407231e11df88e3fb2f3a234fde4",
+  "codegen": "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/codegen",
+  "packagers": [
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/baseline-packager",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/candidate-packager"
+  ],
+  "recipes": [
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/build.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/focused.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/repackage.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/replay-e9.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/replay-class.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/collect-class.py",
+    "/workspaces/vabi-inputs/callback-address-binding-2026-11-04/cleanup.py"
+  ],
+  "raw_results": "/workspaces/repository/results/vabi-callback-address-binding-2026-11-04",
+  "host_log": "/workspaces/repository/results/vabi-callback-address-binding-host.log",
+  "scope": "C direct body/address uses and callback arguments to direct callees. No new callee-target traversal, Native effect repair, T or variadic work.",
+  "results": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 58,
+        "native_call_contract": 120,
+        "btf_metadata": 71,
+        "pipeline_bug": 35,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 71,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 58,
+        "native_call_contract": 121,
+        "btf_metadata": 70,
+        "pipeline_bug": 35,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 70,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [
+      {
+        "function": "irq_create_affinity_masks",
+        "next_class": "native_call_contract",
+        "next_cause": "native function __kmalloc_noprof requires a complete memory contract",
+        "next_tier": "trusted"
+      }
+    ],
+    "cleared_input_buffer": []
+  },
+  "cleanup": {
+    "allocated_bytes_reclaimed": 548478976,
+    "dedup_allocated_bytes": 437739520,
+    "dedup_paths_preserved": 1119,
+    "scratch_allocated_bytes": 110739456,
+    "scratch_removed": "/var/tmp/vabi-callback-address-binding",
+    "initial_cleanup": "No own superseded unreferenced scratch or running job existed at turn start. Historical named inputs preserved."
+  }
+}
