@@ -1,0 +1,30 @@
+# Read-only offline cache reuse
+
+## Question
+
+Can the corrected rung 4 lowering reuse the completed Source cache without adding another result set to node storage, while cache misses still produce real outputs?
+
+## Setup
+
+The existing Cache class already bypasses optional writes after capacity exhaustion. Its existing policy environment now also exposes that bypass as `EBPFOS_WK_CACHE_POLICY=read-only`. Reads and primary outputs outside the cache retain the same implementation. No compiler, verifier or JIT eligibility rule changes.
+
+The existing host cache test now checks warm reuse and repeated cold producer calls with primary outputs. The existing KVM verdict-cache control uses Clang 18 BPF syscall fixtures, the retained Native49 image and the current production exporter built through tools.aot.build_export. config.json records exact image/driver hashes and raw receipts. Existing test functions were extended; no host test was added.
+
+## Results
+
+| Check | Result |
+| --- | --- |
+| Focused host cache control | Pass, 0.11 s |
+| Read-only warm KVM export reuse | Cached relocatable code and actual rejection records preserved |
+| Read-only cold KVM verifier/JIT export | Pass; tier/error decisions match the ordinary producer and no cache payload receipts are published |
+| Complete focused KVM control | Exit 0, 60.770810 s |
+
+Initial controls stopped before read-only mode because they required a verbose instruction trace. LIVE commit 07e44e8b93 deliberately removed the AOT-only verbosity override; current production defaults yield statistics-only logs. The test now checks the actual verifier error and preserves rejection text/level through cache reuse, retaining the same programs and tier/JIT checks. The older retained exporter also omitted the rejection text; its failed attempt and subsequent current-exporter attempts remain under the raw run. No preceding passing baseline or breaking cache-policy commit is inferred from those attempts.
+
+## Limits
+
+The host producer is a unit fixture. The KVM control loads and JIT-exports fixed programs; it does not invoke their bodies. It does not establish full corrected Native37 Source completion, all-body loading, AOT boot equivalence or a new verified-definition total. The exporter was built from the shared checkout; no clean-source snapshot is claimed. Read-only policy suppresses optional payload publication, while cache lease/pin bookkeeping and primary run receipts remain necessary.
+
+## Conclusion
+
+The shared offline cache can reuse existing data and produce cold verifier/JIT outputs without growing its payload store. Rung 4 can use this policy for its corrected pipeline while retaining primary outputs on Workspace storage. Its A/B verdicts remain separate pending work.

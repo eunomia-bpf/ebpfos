@@ -360,12 +360,11 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         'units_log_rejection':'trusted'}
     rejected = next(r for r in loads if r['function'] == 'units_second')
     long_rejection = next(r for r in loads if r['function'] == 'units_log_rejection')
-    assert len(long_rejection['rejection']) > 128*1024
     assert int(long_rejection['verified_error']) == -13
-    assert verifier_failure(long_rejection['rejection'])[1] >= 140000
-    assert rejected['function'] == 'units_second' and rejected['verifier_log_level'] == '5'
-    cause, instruction = verifier_failure(rejected['rejection'])
-    assert 'invalid mem access' in cause and instruction is not None
+    assert 'invalid mem access' in long_rejection['rejection']
+    assert rejected['function'] == 'units_second'
+    cause, _ = verifier_failure(rejected['rejection'])
+    assert 'invalid mem access' in cause
     cold = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert cold
     for data in cold.values():
@@ -376,6 +375,32 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     assert len(boots) == 1
     warm = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert sorted(cold.values()) == sorted(warm.values())
+    # Shared loader defaults need not request an instruction trace. Preserve
+    # its actual rejection text and verdicts, including statistics-only logs.
+    def retained_logs(folder):
+        rows = csv.DictReader(io.StringIO(gzip.decompress(
+            (folder/'run/objects/loads.csv.gz').read_bytes()).decode()))
+        return {r['function']:tuple(r[k] for k in ('tier','load_error','verified_error',
+                                                 'verifier_log_level','rejection')) for r in rows}
+    assert retained_logs(output/'cold') == retained_logs(args.run)
     metrics = json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))
     assert metrics['operations']['aot_verdict_reused'] == 4
     assert list((args.run/'run').glob('cached-*-export.stderr.gz'))
+    monkeypatch.setenv('EBPFOS_WK_CACHE_POLICY', 'read-only')
+    args.run = output/'read-only-warm';args.run.mkdir()
+    export.export_units(files, args, False)
+    assert len(boots) == 1
+    reused = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
+    assert sorted(cold.values()) == sorted(reused.values())
+    assert retained_logs(output/'cold') == retained_logs(args.run)
+    args.cache = tmp_path/'read-only-cache'
+    args.run = output/'read-only-cold';args.run.mkdir()
+    export.export_units(files, args, False)
+    assert len(boots) == 2
+    emitted = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
+    assert emitted and all(list(ELF(data).functions()) for data in emitted.values())
+    fresh_loads = list(csv.DictReader(io.StringIO(gzip.decompress(
+        (args.run/'run/objects/loads.csv.gz').read_bytes()).decode())))
+    decisions = lambda rows: {r['function']:(r['tier'],r['load_error'],r['verified_error']) for r in rows}
+    assert decisions(fresh_loads) == decisions(loads)
+    assert not list((args.cache/'records').glob('*/*.zip'))

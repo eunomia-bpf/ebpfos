@@ -97,9 +97,9 @@
   "console_native_control": "results/rung1-minimal/console-native-ladder/rung4",
   "priority_run": {
     "raw": "results/rung4-isolation/full-source",
-    "source_command": "results/rung4-isolation/full-source/source-journal-resume-command.json",
+    "source_command": "results/rung4-isolation/full-source/native-entry-metadata-recovery/source-command.json",
     "source_status": "results/rung4-isolation/full-source/compile-04-isolation/0-status.json",
-    "source_pid": 46554,
+    "source_pid": 614921,
     "shared_cache": "/var/tmp/ebpfos-source-cache",
     "build": "/workspaces/IMAGE-inputs/build",
     "scratch": "Only regenerable extraction/cache under /var/tmp; Source and prepared reusable products are Workspace directories",
@@ -113,17 +113,18 @@
     "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
     "export_kernel_status": "results/rung4-isolation/full-source/export-kernel-matched-status.json",
     "export_kernel_scope": "results/rung4-isolation/full-source/export-kernel-matched-scope.json",
-    "phase": "Detached existing journal-keyed Source resume active; full A/B pending",
-    "extractor_pid": 46575,
+    "phase": "Corrected full Source lowering active against authoritative global BTF with read-only cache; engine44 host build complete; A/B and verified comparison pending",
+    "extractor_pid": null,
     "source_environment_interruption": "results/rung4-isolation/full-source/source-environment-interruption.json",
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
-    "resume_owner": 46551,
-    "source_owner": "results/rung4-isolation/full-source/source-journal-resume-owner.json",
+    "resume_owner": 614915,
+    "source_owner": "results/rung4-isolation/full-source/native-entry-metadata-recovery/source-owner.json",
     "scratch_budget_gb": 15,
     "cache_maintenance_pause": "results/rung4-isolation/full-source/extractor-cache-maintenance-pause.json",
     "cache_maintenance_resume": "results/rung4-isolation/full-source/extractor-cache-maintenance-resume.json",
     "backend_cache_retirement": "results/rung4-isolation/full-source/completed-backend-cache-copy-retirement.jsonl",
-    "pre_boot_review": "After actual verifier/export result, compare rung4 verified tiers with rung2 and consult experiments/aot/a3d/rung3/verified-drop before B; pending export."
+    "pre_boot_review": "After actual verifier/export result, compare rung4 verified tiers with rung2 and consult experiments/aot/a3d/rung3/verified-drop before B; pending export.",
+    "original_source_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/step-status.json"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
@@ -136,5 +137,18 @@
     "extract": "results/rung4-isolation/full-source/native-oracle-extract.json",
     "host_status": "results/rung4-isolation/full-source/native-oracle-status.json",
     "scope": "Native37 guest workloads and console pass; native-only host comparison collector fails after guest; no AOT execution"
-  }
+  },
+  "native_entry_metadata_recovery": {
+    "setup": "results/rung4-isolation/full-source/native-entry-metadata-recovery/setup.json",
+    "original_btf": "results/rung4-isolation/full-source/native-entry-metadata-recovery/btf-before.json",
+    "qualified_report": "experiments/aot/a3d/rung3/verified-drop/analysis.md",
+    "scope": "Native37 and engine43 omit the witnessed global VARs. Current Source finishes unchanged; corrected native metadata, published native-entry engine and fresh Source lowering are required before A/export and the requested comparison. Backend-only reemit cannot repair old typeless imports. No repaired rung4 count or A/B verdict yet.",
+    "native_btf_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-proof.json",
+    "native_btf_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-status.json",
+    "status": "Engine44 host build0 and global VAR/config proof pass; corrected Source614921 active; full export and A/B pending.",
+    "engine_owner": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-owner.json",
+    "engine_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
+    "engine_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json"
+  },
+  "cache_policy_report": "experiments/aot/a3d/rung4/cache-readonly/analysis.md"
 }

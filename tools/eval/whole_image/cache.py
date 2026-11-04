@@ -309,7 +309,7 @@ class Cache:
             if backing.is_symlink() and not backing.exists():
                 backing.unlink()
         self.budget = Budget(self.root)
-        self.writes_disabled = False
+        self.writes_disabled = os.environ.get('EBPFOS_WK_CACHE_POLICY') == 'read-only'
         self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
         self.retained_commands = set()
 

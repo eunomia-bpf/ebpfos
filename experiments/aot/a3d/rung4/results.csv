@@ -8,3 +8,7 @@ matched singleton-JIT export kernel build,pass: host build only; configuration e
 current Native37 guest workload control,pass: BusyBox block network filesystems isolation; guest return codes zero and stderr empty,results/rung4-isolation/full-source/native-oracle-kvm/00-native
 current Native37 console control,pass: exact expected stream,results/rung4-isolation/full-source/native-oracle-kvm/00-native-chardev-rungconsole.bytes
 native-only host collection,failed after successful guest: empty comparison arm map unsupported by CSV writer,results/rung4-isolation/full-source/native-oracle-status.json
+original Native37 Source completion,exit0; complete=true; no pre-backend failure; original global metadata remains untyped and verification pending,results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/step-status.json
+Native37 global VAR metadata repair,pass host: global VARs restored; executable sections byte-identical; corrected lowering and export pending,results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-proof.json
+offline cache recovery focused unit,pass host: corrupted optional output reexecutes producer,results/rung4-isolation/full-source/cache-retention-focused/focused-status.json
+native-entry global-BTF engine44 build,exit0; exact Native37 config and global VARs present; host build only,results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json

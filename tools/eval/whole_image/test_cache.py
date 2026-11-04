@@ -68,6 +68,19 @@ class Caching(unittest.TestCase):
         source.write_bytes(b'changed body');stage('new')
         self.assertEqual(len(calls),3)
         self.assertEqual((self.root/'output').read_bytes(),b'changed body')
+        with patch.dict('os.environ', {'EBPFOS_WK_CACHE_POLICY': 'read-only'}):
+            reader = Cache(self.cache.root, self.root/'reader')
+        self.addCleanup(reader.close)
+        with patch.object(self, 'cache', reader):
+            (self.root/'output').unlink()
+            stage('new')
+            self.assertEqual(len(calls),3)
+            self.assertEqual((self.root/'output').read_bytes(),b'changed body')
+            stage('uncached');stage('uncached')
+            self.assertEqual(len(calls),5)
+            self.assertEqual((self.root/'output').read_bytes(),b'changed body')
+        stage('uncached')
+        self.assertEqual(len(calls),6)
 
 
 

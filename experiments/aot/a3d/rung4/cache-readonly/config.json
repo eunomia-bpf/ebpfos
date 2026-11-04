@@ -1,0 +1,13 @@
+{
+  "question": "Can the offline cache reuse warm data and emit real cold outputs without publishing new cache payloads?",
+  "policy": "EBPFOS_WK_CACHE_POLICY=read-only",
+  "raw": "results/rung4-isolation/full-source/cache-readonly",
+  "kernel": "/workspaces/VERIFIER-inputs/rung1-current/native.bzImage",
+  "exporter": "/workspaces/IMAGE-inputs/build/exporter-current/image_export",
+  "kernel_sha256": "3d855e976a2a05f65fb58673d6e3102e2fc20b2766ac595d648286d03e22110f",
+  "exporter_sha256": "9c9b6b55c50380fc8ca97e6264cad2d19bb97580f070104fd4465ed3518a2877",
+  "host": "results/rung4-isolation/full-source/cache-readonly/host-status.json",
+  "kvm": "results/rung4-isolation/full-source/cache-readonly/kvm-status.json",
+  "superseded_logging_override": "07e44e8b934f02f8ef9397a1fe9291c2d0ab2c4a",
+  "scope": "Cache policy and fixed verifier/JIT controls only; corrected rung4 Source/A/B and its verified comparison remain pending."
+}
