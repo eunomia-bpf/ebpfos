@@ -1697,3 +1697,41 @@ threshold and warm-launch checks pass without a blanket12GiB small-guest
 requirement. No duplicate edit, new full guest or change to preserved jobs
 is needed. The central function table keeps both OOM victims and the pending
 full transaction distinct.
+
+## Current nullable-result protocol execution, November 4
+
+Question: does the production source protocol still verify and execute after
+VABI428eb08062, and do nullable input-relative results preserve their caller
+capabilities on the qualified kernel?
+
+Setup: run the existing source-protocol function check through `make kvm-test`
+on `/workspaces/vabi-inputs/return-nullable-2026-11-04/after.bzImage`, then
+run the existing focused nullable-result KVM item using the exact current
+producer recorded by that first check. The retained kernel is e8dbdd6d1
+with the common peer edits declared in the VABI config; the shared test and
+compiler working tree is not claimed to be a clean source snapshot. Guests
+use 2 GiB, fresh preflights report 19/18 GiB available, and the shared Makefile
+lock serializes the checks. Frozen active rung3/rung4 producers are untouched.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Production source protocol | Pass;30.1820s outer,29.34s pytest | `results/test-20261104T041916Z/receipt-summary.json` |
+| Untagged and tagged behavior | Untagged rejects; native and verified tagged execution both return7; runtime scope mappings hold | Same receipt and retained verifier log |
+| Nullable borrowed-result execution | Pass;26.4118s outer,25.68s pytest; accepted input/NULL alternatives return7/8 | `results/test-20261104T042030Z/receipt-summary.json` |
+| Capability refusal controls | Origin, displacement, conflicting contracts, unchecked NULL, write authority, bounds and unsupported interior result retain refusals | Same run's candidate verifier logs |
+| Explicit-RAM resource follow-up | Existing real small-guest poweroff passes4.8019s; owner receipt adopted without duplicate guest | `results/test-20261104T042111Z/owner-receipt.json`, LIVE23316668c5 |
+
+Central logs and exit receipts use the same timestamps. Deciding emitted
+bitcode/objects remain in each TEST run's compiled-control directory; own
+completed scratch is removed. No new unit test is added.
+
+Limits: these are finite protocol and execution controls, not a full-source
+AOT cohort, a verifier proof, a class replay or a measurement. The shared
+image contains declared peer kernel context. Original rungs1-3 complete A/B
+passes remain retained; corrected rung3, rung4, full Native1 runtime and
+Native2/AOT5 live acceptance still await their existing owners' terminal
+receipts. Per-scope and baseline controls keep their earlier passing scope.
+
+Conclusion: current production protocol and nullable capability behavior pass
+on the qualified image. No new failing test needs a lane handoff, and no
+full job, producer policy or another lane's inputs are changed.

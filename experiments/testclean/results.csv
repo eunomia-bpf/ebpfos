@@ -230,3 +230,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T041418Z,large-guest-existing-host-lifecycle,pass,4.338335030712187,results/test-20261104T041418Z/status.json,LIVE853d085bc9/current-foreign-drafts-declared
 20261104T041507Z,published-warm-launcher-large-small-thresholds-host,pass,2.8836316913366318,results/test-20261104T041507Z/status.json,LIVE853d085bc9
 20261104T041611Z,large-guest-small-kvm-owner-receipt,pass,18.67745373211801,results/test-20261104T041507Z/owner-kvm-receipt.json,LIVE853d085bc9
+20261104T041916Z,source-protocol-kvm-after-nullable-result-change,pass,30.182048832066357,results/test-20261104T041916Z/receipt-summary.json,VABI428eb08062
+20261104T042030Z,nullable-result-kvm-current-production-execution,pass,26.41181485261768,results/test-20261104T042030Z/receipt-summary.json,VABI428eb08062
+20261104T042111Z,explicit-qemu-ram-small-kvm-owner-receipt,pass,4.8018531911075115,results/test-20261104T042111Z/owner-receipt.json,LIVE23316668c5
