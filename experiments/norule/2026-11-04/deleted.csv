@@ -443,3 +443,9 @@ kernel/ebpfos/fault_prefetch.c,prefetch_proof,if (!insns || !service),9e1fc6e5ed
 kernel/ebpfos/fault_prefetch.c,prefetch_exception,if (!entry || index || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
 kernel/ebpfos/fault_prefetch.c,prefetch_requirements,if (!capability || !effect || !sha || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
 kernel/ebpfos/fault_prefetch.c,prefetch_emit,if (!offset || (emit && !image) || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
+kernel/ebpfos/fault_rep.c,rep_exception,if (!entry || index || !rep_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_rep.c,rep_requirements,if (!capability || !effect || !sha || !rep_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_rep.c,rep_emit,if (!offset || (emit && !image) || !rep_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_rep.c,repq_exception,if (!entry || index || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_rep.c,repq_requirements,if (!capability || !effect || !sha || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
+kernel/ebpfos/fault_rep.c,repq_emit,if (!offset || (emit && !image) || !repq_valid(payload)),b074112d72083afa408bfca43a7ac425ce96f481
