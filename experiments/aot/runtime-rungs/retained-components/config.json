@@ -227,5 +227,14 @@
     "net_owned_allocation_reduction_bytes": 15567523840,
     "observed_available_gain_bytes": 15579230208,
     "scope": "Owned obsolete repaired-native preparation output retired; current runtime-native and finite inputs preserved. Original lowered units retained, rebuild needed before old preparation receipts can be reused. No runtime execution or coverage claim."
+  },
+  "finite_ftrace_callable_20261104": {
+    "raw": "results/link-runtime-ftrace-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-ftrace",
+    "config": "/workspaces/nums-inputs/build/runtime-ftrace/initramfs-run.json",
+    "guest_memory_mib": 2048,
+    "mechanism": "entry_link",
+    "keep_native": false,
+    "scope": "Separate retained matching SECTION native/IR capture; selected callable component only, trusted load succeeds, publication EPROTOTYPE; no full holder closure or actual Source invocation/restoration acceptance."
   }
 }

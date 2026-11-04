@@ -123,3 +123,11 @@ retained-replay-metadata-before,fail_old_producer_write,0.43473896011710167,resu
 retained-replay-final-native1-kvm,pass,8.716918466612697,results/link-runtime-replay-20261104/final-kvm-status.json
 finite-native1-global-entry,publication_ENOENT_after_body_load,13.80109771899879,results/link-runtime-global-entry-20261104/transaction-extract.json
 retired-old-repaired-preparation,released_owned_output_only,22.97774143330753,results/link-retired-cohort-inputs-20261104/retirement.json
+finite-ftrace-extract,pass,11.644801857881248,results/link-runtime-ftrace-20261104/extract-status.json
+finite-ftrace-source,pass,2.2387535721063614,results/link-runtime-ftrace-20261104/source-status.json
+finite-ftrace-compose-setup,fail,11.427520264871418,results/link-runtime-ftrace-20261104/compose-status.json
+finite-ftrace-compose,pass,7.156773142516613,results/link-runtime-ftrace-20261104/finite-compose-status.json
+finite-ftrace-block-input-setup,fail,55.70139260124415,results/link-runtime-ftrace-20261104/kvm-status.json
+finite-ftrace-global-publication,fail,25.583970547653735,results/link-runtime-ftrace-20261104/initramfs-kvm-status.json
+finite-ftrace-intake-replay,identical object,,results/link-runtime-ftrace-20261104/intake-replay-status.json
+finite-ftrace-observer-sdk,missing original source; no compilation,,results/link-runtime-ftrace-20261104/observer-build-status.json

@@ -514,3 +514,31 @@ The historical function-check recipe and original preparation/export manifests a
 | Deletion | Completes,22.9777s | same terminal receipt |
 
 Limits and conclusion: this is disk recovery, not a runtime/compiler/verifier qualification. Externally linked Source data is retained; it is excluded from the released-allocation estimate. Shared concurrent writes can change the filesystem free-space delta, so that delta is kept separate from net allocation across the retired output, retained metadata and marker. No KVM or production code changes need requalification. The matching Native1 global entry publication blocker remains `ENOENT`; its separate finite cgroup syscall-view passes are unchanged. Complete runtime rebuild/publication still awaits corrected rung3/rung4 terminal A receipts or coordinator second-machine confirmation, and the separate40GiB shared-headroom condition remains active.
+
+
+## Finite callable on a retained ftrace capture, 2026-11-04
+
+Question: does an already built matching native/Source capture with existing ftrace locations allow the global transaction to proceed, without rebuilding a complete Native image during the resource hold?
+
+Setup: copies of SECTION's `matched-native-opt.bc`, `matched-native.vmlinux`, `matched-native.bzImage` and `kernel.config`, retained under `/workspaces/nums-inputs/build/runtime-ftrace`. This Linux7.1.8 image uses Clang/LLD18.1.3 and has FUNCTION_TRACER/DYNAMIC_FTRACE enabled. It is a separate diagnostic cohort, **not Native1** or a replacement canonical rung receipt. The UNITS extractor selects actual `seq_putc` Source, the regular global-types compiler profile emits it, and the shared retained-unit linker/driver/packager prepares its callable component. Global publication uses the existing current loader, no cgroup selection and no native fallback. Both guests use2048MiB after the existing12GiB memory preflight. No kernel rebuild, whole-image link, complete runtime composition or AOT live-replacement run starts.
+
+| Check | Result | Evidence under `results/link-runtime-ftrace-20261104/` |
+|---|---|---|
+| Actual Source extraction | Pass,11.6448s | `extract-status.json`, `extract-command.json` |
+| UNITS Source compile | Pass,2.2388s | `source-status.json`, `source-command.json` |
+| First composition setup | Fails: selected-unit list was paired with full native catalog, which also requires unrelated missing units | `compose-status.json`, `compose.log` |
+| Selected callable-component composition | Pass,7.1568s | `finite-compose-status.json`, `finite-compose-command.json` |
+| Existing independent text-byte observer build | Cannot start: captured SDK references retired `/workspaces/aotall-inputs/source` | `observer-build-status.json`, `observer-build.log` |
+| First KVM transport setup | Native init reports unavailable input disk; own halted guest stopped before BPF load | `kvm-status.json`, `kvm/native-serial.log.gz` |
+| Existing initramfs transport, native arm | Workload completes | `initramfs-kvm/native/` |
+| Verifier-first load | Normal tier rejects native argument access as tracing-context access; trusted/JIT retry succeeds | `transaction-extract.json`, `initramfs-kvm/linked/owner.stderr.gz` |
+| Actual target binding | Succeeds | `transaction-extract.json` |
+| Global publication | Attempted, rejects EPROTOTYPE(-91), kernel reports compiled callable incompatible | `transaction-extract.json`, `initramfs-kvm/linked/kernel.log.gz` |
+| Final KVM runner | Terminal failure,25.5840s | `initramfs-kvm-status.json` |
+| Saved composition/driver/packager/codegen replay | Byte-identical emitted object; direct native arguments and compiler frame tag retained | `intake-replay-status.json`, `*-disassembly.txt`, `*-debug.ll.gz` |
+
+The finite catalog deliberately selects only the callable component; native inline holders are not rebuilt or qualified. The initial full-catalog mismatch is an input-setup error, not a compiler refusal, and does not establish a complete composition attempt. The extraction-table filename setup diagnostic is also retained separately. The missing observer SDK is not repaired by borrowing changing checkout headers. The corrected guest recipe uses the runner's existing initramfs transport because this capture lacks the input block driver.
+
+The normal-tier raw refusal is `func 'seq_putc' doesn't have 4-th argument; invalid bpf_context access off=24 size=8`. The actual body reads its native `seq_file` argument; it is not a synthetic tracing-context wrapper. Trusted loading succeeds, followed by the separate cold callable-publication rejection. A suspected entry-driver generation mismatch is not supported: replay gives the identical object, including `component.entry/seq_putc` and `bpf:stack-args:0:0:0:8`. The exact failing branch within this older capture's callable contract has not been instrumented. The compiler/verifier handoff is this retained object plus the raw normal-tier and publication diagnostics; neither a Source backend failure nor a safety admission is inferred from the publication error.
+
+Limits and conclusion: existing ftrace locations alone do not make this retained cohort an accepted runtime path. This finite run reaches trusted body loading and target binding but stops at callable publication. It supplies no linked workload, independent entry-byte restoration, actual Source invocation, all-holder closure or complete-rung acceptance. Native1's separate global ENOENT failure remains unresolved. No production rule, wrapper, padding, policy or kernel code changes are landed. MEASURE owns the six numbers; LIVE owns AOT live replacement. Complete runtime work remains subject to the coordinator's standing hold.
