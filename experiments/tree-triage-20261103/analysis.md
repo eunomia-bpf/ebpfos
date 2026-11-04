@@ -1367,3 +1367,43 @@ Corrected rung3 A is still stopped/pending and rung4 A is active. Their shared
 census/export/source_imports/whole_image/runtime-aot producer paths are left
 unchanged under the operator's freeze. Next candidates remain the approved
 missing-check rows083-086, followed by092/093 and duplicates when eligible.
+
+## REVIEW-086: register the live assembly-effect and union-span checks
+
+The approved row's two soundness checks remain missing, while
+sourceAssemblyPreservesValues and unionRepresentationWrite still feed the
+shared production memory/effect analysis. Restore the two historical C++
+harnesses byte-for-byte from19767b802d^ and register both RUN directives in
+one focused tests/compiler/source-representation-effects.test. The existing
+maintained tests.toolchain builder compiles the actual production headers;
+no second implementation or production behavior is introduced.
+
+Direct host runs pass152 assembly value-effect controls and15 BTF union-span
+controls. The actual registered lit case passes. The same binaries run in real
+KVM on retained ptview bzImage with default guest resources, starting after a
+fresh free-g observation of20GiB available. Both zero return codes, stdout and
+stderr match the host; guest-serialized union BTF is byte-identical. The assembly
+checks use LLVM MC effect analysis and preserve IR; they do not execute the
+represented instruction streams or establish BPF admission. No whole-image,
+measurement, protected producer-code or foreign draft edits are made.
+
+Collection passes232 host pytest plus59 lit, total291; this adds one lit case
+and restores128 harness lines plus2 RUN lines, with zero production-code growth.
+The local count parser initially read pytest's deselected denominator529;
+the retained successful collection says232/529 and the corrected extraction
+uses232. No suite failure was suppressed or test excluded beyond the existing
+compiler-case ownership list.
+
+This step restores precisely the two checks proposed by REVIEW-086. It does
+not declare the separately deleted instruction-reader and source-normal-return
+harnesses dead or unnecessary; those remain absent and are returned for an
+explicit follow-up assessment rather than silently certified as covered.
+REVIEW-083 needs its historical input drivers;084/085 are larger restorations.
+Rung3 corrected A remains pending and rung4 A remains active, so the protected
+census/export/source_imports/whole_image/runtime-aot code stays deferred.
+
+Content restoration checks, test registration, host/guest results and diff
+self-review pass. Private raw logs and guest receipts stay only under
+/var/tmp/tree-review086 and the exact lit execution directory until this
+report/CSV extract is pushed, then are retired. No large raw output is copied
+to the near-full /workspaces volume and no foreign scratch is removed.

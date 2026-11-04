@@ -1,0 +1,2 @@
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_source_assembly_value_effects.cpp'))],check=True)"
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_union_representation_writes.cpp')),r'%t.btf'],check=True)"
