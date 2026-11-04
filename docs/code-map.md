@@ -83,7 +83,7 @@ from source compilation to native-section replacement.
 | Process integration | `runtime/process/` | Existing process-side runtime support. |
 | Workload observations | `runtime/measure/` | Native observations, workload controls and CSV handling. |
 | Struct-ops controls | `runtime/structops-eval/` | Existing struct-ops evaluation fixtures. |
-| Runtime controls | `runtime/tests/` | Host fixtures and real KVM function checks for existing links, rules and object ownership. The common PLT probe/controller covers per-thread versions, default non-task execution, held-call retirement, paired syscall/fork/function costs, mapping observations, process/file operations selection and tracing coexistence. |
+| Runtime controls | `runtime/tests/` | Host fixtures and real KVM function checks for existing links, rules and object ownership; AOT section, constant-pool and source-import fixtures live with `test_section_metadata_kvm.py`. The common PLT probe/controller covers per-thread versions, default non-task execution, held-call retirement, paired syscall/fork/function costs, mapping observations, process/file operations selection and tracing coexistence. |
 
 ## Evaluation, guests and kernel
 

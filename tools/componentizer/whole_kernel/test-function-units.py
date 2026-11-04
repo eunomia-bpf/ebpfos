@@ -87,7 +87,7 @@ def main():
                                           'int main(void){return chosen(17)!=18;}')
         run('clang', work/'subset-driver.c', work/'selected.bc', '-o', work/'subset-execute')
         run(work/'subset-execute')
-        from tools.aot.test_source_imports import prepare_opaque_source_units
+        from runtime.tests.test_section_metadata_kvm import prepare_opaque_source_units
         opaque = work/'opaque';opaque.mkdir()
         _, manifest = prepare_opaque_source_units(opaque)
         products = json.loads(manifest.read_text())
