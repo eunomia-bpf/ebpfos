@@ -154,3 +154,10 @@ rung-2 AOT publication, scoped selection and whole-running-image measurement
 remain separate unfinished work. The focused module cases do not establish an
 AOT live-replaceable count. The completed code review found no blocking issue;
 pre-publication errors are intentionally not attributed to individual targets.
+
+
+2026-11-04 retirement status: this four-site prototype recipe is historical;
+current finite real-image work uses [current-rungs](current-rungs/analysis.md).
+Its referenced `build/lib/hexdump.o` is a retired rebuildable Kbuild object.
+Rebuild through the recorded source/config before any explicit replay; no
+replay is queued. Retained historical results are unchanged.

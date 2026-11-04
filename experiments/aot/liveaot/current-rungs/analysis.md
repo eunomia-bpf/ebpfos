@@ -1268,3 +1268,61 @@ After all jobs completed, LIVE retired its three own baseline/candidate scratch
 roots: **8,024,064 allocated regular-file node bytes reclaimed; 0 PVC bytes**.
 Shared toolchain cache and foreign scratch remain. Corrected rung3/rung4 A
 receipts remain pending, so no complete transaction or >8 GiB guest was started.
+
+
+### 2026-11-04: remaining obsolete Source7/build derivatives and reader inputs
+
+With corrected rung3/rung4 A still pending and PVC free space falling below
+16 GB, LIVE retired 53,133 unused regular-file derivatives: obsolete Source7
+compiled/compiler/tool/cache outputs, and Kbuild `.o`/`.a` files outside the
+protected helper/SDK directories. Actual active FD/maps checks found no reader
+of the selected files. Source7 Native image/object/BTF, all original Source
+modules, config and the exact `compiled/0_34/{source.bc,lowered.bc,program.o}`
+witness remain. SDK headers, configuration, Module.symvers, runnable helpers,
+frontend BC/YAML/command records, all current boot images and both durable
+33-object finite input cohorts remain. No foreign directory was selected.
+
+The retirement releases **953,262,080 allocated regular-file PVC bytes**.
+A lossless archive of 239 Source7 audit/source/config records occupies 2,449,408
+allocated PVC bytes. Released file blocks minus that archive are 950,812,672
+bytes, before small receipt costs and concurrent writes; actual volume free
+space rose from 13,370,298,368 to 13,985,947,648 bytes (**615,649,280 bytes**).
+These are distinct observations, not all attributed to LIVE. The completed
+node archive scratch released another **2,453,504 allocated file bytes** and
+was removed. The exact inode/link accounting and selection are in
+`results/live-scope/current-rungs/superseded-source7-build-retirement/receipt.json`.
+
+Two existing Source7 `cohort-resume`/`scoped-configuration` configs remain as
+historical replay recipes; neither has a current ledger owner or tracked
+script caller. The legacy four-site `liveaot/config.json` also names the now
+retired `build/lib/hexdump.o`. Their reports now explicitly mark these
+superseded recipes. No current finite recipe names a removed object; both
+finite cohorts' loader/fixture/plan/object/frame dependencies pass read checks.
+Configuration parameters and recorded historical results were not rewritten.
+
+For a later Source7 diagnostic, restore its records with
+`tar -xzf results/live-scope/current-rungs/superseded-source7-build-retirement/source7-records.tar.gz -C /workspaces/LIVEAOT-inputs/scoped-rung1`.
+That archive restores records/source, not compiled binaries or all derivatives.
+Rebuild the existing compiler tools from the recorded revision/SDK through
+`hub_sources.snapshot`/`hub_sources.build_all`, then regenerate Source products
+from the preserved Native and `source-modules.json` through the existing
+`tools/compiler.py whole-kernel compile-source` path. The retained rung rebuild
+recipes describe the owning stages; deleted outputs must be regenerated rather
+than skipped using historical success receipts. Kbuild products are rebuilt
+through the existing kernel build and retained `.config`/`.cmd` dependencies
+(the legacy object target is `lib/hexdump.o`). Changed source/SDK requires a new
+coherent capture and validation, not pairing regenerated files with an old
+AOT receipt. None of these rebuilds was started during the priority hold.
+
+A separate read-only check sharpened REVIEW-045's remaining qualification:
+`single-entry-table/aot.vmlinux` has the real common entry table, whereas
+canonical AOT51 `/workspaces/VERIFIER-inputs/rung1-current/aot-inputs/aot.vmlinux`
+has only the old AOT-specific table and undefined weak common globals. Actual
+symbol output is retained in `entry-table-qualification-inputs.json`. Independent
+inspection also decoded the table records. Neither examined image contains
+the pending `function_entry_slots.h` draft, so the common-only reader cannot
+be qualified by silently pairing it with canonical old-table-only AOT51.
+The prior AOT5 finite runs remain evidence for their actual deployed reader;
+the draft stays uncommitted pending a coherent new AOT product. No compatibility
+shim, fabricated table, new build or guest was introduced. Full M4 and true
+full-transaction peak memory remain unknown.

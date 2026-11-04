@@ -39,3 +39,10 @@ The original scoped Source attempt later terminated nonzero at 17:43 UTC: a queu
 Exact cache assessment found all three extraction manifests reusable but zero current terminal-recipe matches for those 4,145 outcomes. The running process had imported the pre-12:07 REPRO environment and used canonical feature/static-call inputs. The existing matching-image capture stage was added after that process started. Actual Native7 feature capture passed in KVM (142.47 s); bit 122 differs from the canonical feature table. The corrected owning compile invocation resumed on the same Native7/IR/frozen compiler at 18:15 UTC after a fresh 20 GiB-available observation, using the cached extraction and only genuinely matching compilation cache records. The old outer parent remains held and cannot advance its stale preparation. This is a pending full compilation, not an AOT/transaction result.
 
 A bounded actual lowered-output check found the old frozen Source7 scalar helper in `0_34/start_kernel`: its later type pass retained a valid formal, but its original source-owner metadata is absent. A newly built census cannot reconstruct that lost identity. The all-copy witness therefore retains this limitation; no frozen binary was overwritten or old result promoted. The recorded network Source compiler will use the qualified current creator.
+
+
+2026-11-04 retirement status: this is a historical Source7 replay recipe, with
+no queued continuation. Its derived outputs have been retired while original
+inputs and the recorded witness remain. See the dated retirement and rebuild
+record in [current-rungs analysis](../current-rungs/analysis.md); historical
+receipts do not establish that deleted outputs are available for resume.

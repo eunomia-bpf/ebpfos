@@ -34,3 +34,10 @@ The full-image acceptance remains a separate unfinished result.
 Resume also reuses the completed `source-tools-built-*/source-state.json` phase record, preserving the compiler binaries captured for that cohort instead of rebuilding them unconditionally. The existing cohort control now refuses any compiler rebuild during resume. Pending preparation receives the actual native BTF callable namespace via existing `native_functions.c` and `--native-symbols`; this prevents compiler-private/no-BTF native roots from becoming independent public entry targets. The BTF reader is independent of the frozen source compiler. It is built only if needed for an older retained cohort. The existing test passes (1, 0.53 s), and the actual reader parsed scoped Native7 successfully using its existing libbpf SDK. No native or Source compilation was replayed by this qualification.
 
 The currently active scoped Source process predates this change and its intentionally stopped parent imported the old rung function. The pending prepare phase must be resumed through current code after real Source completion, preserving the captured compiler and real completion receipt. This change alone does not mutate that running Python function or claim that post-Source handoff occurred.
+
+
+2026-11-04 retirement status: this is a historical Source7 replay recipe, with
+no queued continuation. Its derived outputs have been retired while original
+inputs and the recorded witness remain. See the dated retirement and rebuild
+record in [current-rungs analysis](../current-rungs/analysis.md); historical
+receipts do not establish that deleted outputs are available for resume.
