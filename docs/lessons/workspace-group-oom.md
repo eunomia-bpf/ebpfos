@@ -9,6 +9,10 @@ now accepts an explicit host-job minimum, and runtime compilation rechecks12GB
 before each actual component. Completed same-run results skip that wait and
 launch no compiler. Focused host and matching Native1 KVM controls pass. A
 start-time sample does not reserve memory against later peer growth.
+The same-input retry retains completed results, then another linker receives
+SIGKILL despite that prerequisite. Preserve its actual terminal failure and
+retire only its identified speculative successor; the global OOM counter
+increase still supplies no per-victim attribution.
 
 The [October31 independent-source extraction control](../../experiments/p-compiler/module-extraction-isolation/analysis.md)
 finds that the source driver raised immediately after one extractor exit,

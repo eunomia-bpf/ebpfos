@@ -98,6 +98,11 @@
     "minimum_available_gib": 12,
     "helper": "tools.kvm_guest.wait_for_guest_memory(minimum=12)",
     "intake": "runtime/link/image_source.py:compile_one",
-    "scope": "Same operator prerequisite sampled before each actual component compile; completed results reuse without a compiler or memory wait. No memory reservation and no claim that later peer growth cannot cause OOM."
+    "scope": "Same operator prerequisite sampled before each actual component compile; completed results reuse without a compiler or memory wait. No memory reservation and no claim that later peer growth cannot cause OOM.",
+    "follow_up": {
+      "raw": "results/link-runtime-takeover-20261103/resource-20261104T072455",
+      "returncode": 1,
+      "scope": "Same unchanged inputs and compiler tools. Completed retained components survive; a later linker receives SIGKILL before a complete runtime plan. Exact successor retired; parent ended and own scratch absent. Global OOM counters alone do not identify a victim. Full runtime KVM publication/parity/restoration remain pending."
+    }
   }
 }

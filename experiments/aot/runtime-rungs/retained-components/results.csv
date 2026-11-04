@@ -61,3 +61,4 @@ runtime-resumable-composition-session-loss,interrupted,,results/link-runtime-tak
 runtime-resumable-composition-sigkill,killed-not-native,21582.934396315366,results/link-runtime-takeover-20261103/resource-20261104T0442/composition-status.json
 runtime-per-component-memory-host,pass,81.36419744696468,results/link-runtime-takeover-20261103/resource-20261104T0442/host-status.json
 runtime-per-component-memory-kvm,pass,117.31362190749496,results/link-runtime-takeover-20261103/resource-20261104T0442/kvm-status.json
+runtime-memory-prerequisite-full-retry,killed-not-native,8333.94823256135,results/link-runtime-takeover-20261103/resource-20261104T072455/composition-status.json
