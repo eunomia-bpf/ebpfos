@@ -670,5 +670,31 @@
       "memory": "               total        used        free      shared  buff/cache   available\nMem:              31           6           2           0          22          24\nSwap:              0           0           0\n"
     },
     "scope": "Concurrent observations during active source compilation; separate traversals are not an atomic snapshot."
+  },
+  "oom_resume_terminal_raw_20261104T123024": {
+    "time": "2026-11-04T12:30:24.539413+00:00",
+    "pid": 30797,
+    "completed_records": 20859,
+    "journal_bytes": 3278973,
+    "files": {
+      "source.bc": 1660,
+      "program.o": 1660
+    },
+    "allocated_bytes_by_name": {
+      "source.bc": 549523456,
+      "program.o": 770473984
+    },
+    "reclaimed_allocated_bytes": 1319997440,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/oom-resume-raw-retirement-20261104T123024Z.jsonl.gz",
+    "reason": "New successful terminal source/object copies; final lowered IR/logs, original source archives, active cache and unfinished/failed inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "source_progress_scratch_observation_20261104T1230": {
+    "time": "2026-11-04T12:30:37.339891+00:00",
+    "scope": "Concurrent post-retirement scratch-only traversal; source controller remains active.",
+    "scratch_allocated_bytes": 9568698368,
+    "returncode": 0,
+    "stderr": "",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31           7          12           0          12          24\nSwap:              0           0           0\n"
   }
 }
