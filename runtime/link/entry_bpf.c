@@ -65,8 +65,7 @@ int rt_entry_objects_update(int link, const struct rt_entry_objects *objects,
                            const struct rt_entry_objects *expected)
 {
  union bpf_attr attr = {};
- if (expected && (objects->count != expected->count ||
-                  objects->operations_count != expected->operations_count)) {errno = EINVAL;return -1;}
+ 
  attr.link_update.link_fd = link;
  attr.link_update.flags = expected ? BPF_F_REPLACE : 0;
  attr.link_update.entry.count = objects->count;

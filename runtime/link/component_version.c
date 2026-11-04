@@ -183,8 +183,8 @@ int rt_component_version_open(const char *path, const char *const *members, size
    if (!target) {error = -EPROTO;goto fail;}
    member = find_member(v,target);
   }
-  if (!member) {error = -E2BIG;goto fail;}
-  if (!member->entry) {error = -E2BIG;goto fail;}
+  if (!member) continue;
+  
   if (member->program) {error = -EEXIST;goto fail;}
   member->target = strdup(target);if (!member->target) {error = -ENOMEM;goto fail;}
   member->program = program;

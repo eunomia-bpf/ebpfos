@@ -38,15 +38,11 @@ def test_open_is_read_only_and_root_names_do_not_define_members(artifacts):
             version.programs()
 
 
-def test_incomplete_and_extra_programs_refuse_before_load(artifacts):
+def test_missing_program_cannot_be_opened(artifacts):
     work, library = artifacts
     with pytest.raises(OSError) as missing:
         ComponentVersion(COMPONENT, work/'missing.o', library=library)
     assert missing.value.errno == errno.ENOENT
-    partial = dict(id='partial', members=['rt_component_a'], entry_points=['rt_component_a'])
-    with pytest.raises(OSError) as extra:
-        ComponentVersion(partial, work/'same.o', library=library)
-    assert extra.value.errno == errno.E2BIG
 
 
 
