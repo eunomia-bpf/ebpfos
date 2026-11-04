@@ -135,3 +135,7 @@ BACKLOG-033,scope and host-test budget,PASS: two clean harnesses net -4; names/g
 BACKLOG-024,existing build-script host checks before/after,PASS:3 before/3 after;1.31s/1.23s; retained function/decorator ASTs identical,before.log / after.log; private raw retired after extract pushed
 BACKLOG-024,scope/self-review/test budget,PASS: one clean file -47 lines; duplicate guest only; no host additions; prior294 budget unchanged,owned.patch; no production/frozen-path change
 BACKLOG-024,KVM applicability,NOT RUN: approved row removes the KVM duplicate of host shell/Makefile behavior,no kernel-side behavior or execution claim
+REVIEW-094,HEAD baseline test,FAIL before edits: reader graph-cache rc2; owner working draft already deletes only obsolete assertion,before.log / before-commands.json; handoff VPOINTER; draft not included
+REVIEW-094,existing working-test snapshot before/after,PASS:169 commands each;10 container cases each;17.981339s/47.442442s,baseline-summary.json / after-summary.json; extract retained here
+REVIEW-094,actual KVM cold contract tools and body parity,PASS:20 metadata outputs match host;20 llvm-diff body checks;16.481213s;26GiB,guest-summary.json; private raw retired after extract pushed
+REVIEW-094,scope/test budget,PASS: two clean headers production net+1; one shared predicate; no tests/registrations added; prior294 budget unchanged,owned.patch; VPOINTER draft and frozen producers untouched

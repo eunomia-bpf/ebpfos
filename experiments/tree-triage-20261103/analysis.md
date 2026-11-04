@@ -1811,3 +1811,50 @@ pytest fixture outputs remain under /var/tmp/tree-backlog024 until this
 analysis and CSV extract are pushed, then are retired. Own jobs are terminal,
 private scratch below15GiB; no large /workspaces output or foreign cleanup.
 Next is the smallest eligible remaining approved row.
+
+
+## REVIEW-094 — one source/native alignment agreement predicate
+
+The approved duplication holds at f7d3b07c82. Both nominated implementation
+headers were clean. Extract the existing alignment agreement into
+ImageTypes::alignmentAgrees and call it from describesImpl and containerObject.
+Preserve the same unknown (~0u), untagged (0), mismatch and alias behavior;
+only one expression now owns that rule. All existing graph, contract and
+layout predicates remain in place. REVIEW-095's independent annotation flag
+is unchanged. No ordinary Linux call path or admission policy changes.
+
+The initial HEAD scalar-fragment test fails before these edits because it
+invokes test_encoded_storage graph-cache, which the current clean reader
+returns2 for. The current dirty test removes exactly that obsolete assertion.
+Recent test/reader history identifies VPOINTER (d21e827f75/3141033415), correcting
+an initial Native-contract-based VABI ownership inference. Leave that draft
+untouched and return the diagnostic through this commit. Do not claim the
+HEAD test passed or include its pending deletion in TREE's commit.
+
+Use an exact private snapshot of the existing working test, preserving the
+owner's single deletion. Its complete test_scalar_fragment_read_contract
+passes before/after:169 actual tool commands each, 17.981339s/47.442442s, with10
+container vocabulary cases each. They include positive enclosing and inline
+views, wrong record offset/alignment, unknown contracts, wrong/dynamic member
+displacement, source protocol annotations and retained inferred signatures.
+All old/new container verdicts agree. This qualifies the same current shared
+source/test snapshot, not a claim that the owner's test change is landed.
+
+Actual KVM executes both sets of10 container tool invocations on their real
+BTF/LLVM inputs, then llvm-diff on every resulting module. All20 outputs match
+host outcomes; all20 body comparisons pass. Guest 16.481213s; preflight26GiB.
+This is actual cold compiler/contract-tool execution, not kernel program load,
+publication, a full rung or measurement. No full make test or full-image run.
+
+Focused diff-check and scope self-review pass. Production net +1 line: the
+shared predicate replaces both local expressions with calls. No test source
+or registration changes; no new host case and prior observed budget294 is
+not increased. Only the two clean headers and TREE's existing records are
+submitted. Corrected rung3 A remains pending in the observed functions.md,
+so protected producer rows stay deferred; other lanes' drafts are preserved.
+
+Private failed/passing diagnostics, built tools and guest receipts remain
+under /var/tmp/tree-review094 until this analysis and CSV extract are pushed,
+then are removed. All own jobs terminal; private scratch below15GiB, no large
+/workspaces output or foreign cleanup. Next is the smallest eligible
+remaining approved row.

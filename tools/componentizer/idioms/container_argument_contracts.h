@@ -151,8 +151,7 @@ inline std::optional<ContainerArgument> containerArgument(llvm::Argument &argume
 inline unsigned containerObject(ImageTypes &types,ContainerArgument view) {
   unsigned id=types.one(BTF_KIND_STRUCT,view.record->getName(),view.record->getSizeInBits());
   if(!id || types.declarationTags.count(id) || !objectParameterLayout(types,id,view.record))return 0;
-  unsigned native=types.abiAlignment(id),source=ImageTypes::sourceAlignment(view.record);
-  return native!=~0u && source!=~0u && (!native || !source || native==source) ? id : 0;
+  return types.alignmentAgrees(id,view.record) ? id : 0;
 }
 // Keep the physical address equal to the original member pointer. The enclosing
 // pointee plus arg:offset describes its verifier state; no cast or rebasing code

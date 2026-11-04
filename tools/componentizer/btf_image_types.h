@@ -107,6 +107,13 @@ public:
     } else if(raw && other)*other=true;
     return result;
   }
+  bool alignmentAgrees(unsigned id,DIType *source) {
+    unsigned alignment=abiAlignment(id),described=sourceAlignment(source);
+    // Untagged aliases inherit their base alignment; the base comparison
+    // below retains that contract rather than requiring a duplicate tag.
+    return alignment!=~0u && described!=~0u &&
+        (!alignment || !described || alignment==described);
+  }
   static bool hasOtherTypeAnnotations(DIType *type) {
     bool other=false;
     return sourceAlignment(type,&other)==~0u || other;
@@ -231,13 +238,8 @@ public:
     auto *native=image.type(id);
     auto *derived=dyn_cast<DIDerivedType>(source);
     unsigned tag=source->getTag();
-    if(btf_is_struct(native) || btf_is_union(native) || btf_is_typedef(native)) {
-      unsigned alignment=abiAlignment(id),described=sourceAlignment(source);
-      if(alignment==~0u || described==~0u)return false;
-      // Untagged aliases inherit their base alignment; the base comparison
-      // below retains that contract rather than requiring a duplicate tag.
-      if(alignment && described && alignment!=described)return false;
-    }
+    if((btf_is_struct(native) || btf_is_union(native) || btf_is_typedef(native)) &&
+        !alignmentAgrees(id,source))return false;
     if (btf_is_ptr(native)) {
       if (!derived || tag!=dwarf::DW_TAG_pointer_type ||
           source->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
