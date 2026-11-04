@@ -63,3 +63,4 @@ RUNG2 AOT44 guest setup recovery,pre-guest FileExistsError on ended boots scratc
 RUNG2 final complete AOT boot B,pass: Native42/AOT45 BusyBox virtio network stdout/stderr and console match; B220.019208s,results/rung2-network/current-v6/function-check-function-address/B-status.json
 RUNG2 final complete compiled body check A,pass: canonical A0 after complete callback-repaired KVM export;5.933695s,results/rung2-network/current-v6/function-check-function-address/A-status.json
 Consumed rung2 and historical rung3 payload retirement,39712686080 allocated bytes released; net available gain 38127026176; retained tools and boot metadata unchanged; no new A/B,results/rung2-storage-retirement-20261104/retirement.json
+Committed-tree rung2 relink and KVM boot,pass: committed afab12c6e8 plus kernel4e3588f862; retained Native42 bodies; new AOT46; all rung2 workloads and console match; no failure,results/rung2-post-norule/afab12c6e8/boot/comparison.csv
