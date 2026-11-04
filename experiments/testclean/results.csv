@@ -372,3 +372,5 @@ test-20261104T192053Z,current coalesced-field and readonly argument KVM,pass,39.
 test-20261104T192053Z,real AOT rollback after workload exit7 and SIGTERM; owner KVM,pass,17.393210,results/test-20261104T192053Z/owner-receipts.json,LIVE04aae4788c
 test-20261104T192053Z,native/AOT producer physical-formal KVM; owner receipt,pass,99.68,results/test-20261104T192053Z/owner-receipts.json,LIVE6347fe2dfe
 test-20261104T192053Z,matched REP normal/load and fault instruction controls; owner receipts,pass-scoped,,results/test-20261104T192053Z/owner-receipts.json,KOPSb52bec9a69; injected faults bypass verification
+test-20261104T192832Z,real AOT owner SIGKILL physical rollback and independent retry; owner KVM,pass,10.225884,results/test-20261104T192832Z/owner-receipts.json,LIVE68f49c5f4d
+test-20261104T192832Z,source-matched callback address paired load/refusal; owner KVM,pass,20.76,results/test-20261104T192832Z/owner-receipts.json,VABI9087e2094e; baseline82.81s

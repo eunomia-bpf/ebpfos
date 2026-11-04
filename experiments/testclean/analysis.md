@@ -4006,3 +4006,39 @@ continuation has no terminal A/B yet. Per-scope code/inputs are unchanged, so
 its matched component pass is retained. No new failure handoff, canonical
 measurement or duplicate full run is needed. Own jobs finished and scratch
 removed; TESTCUT and all foreign edits are untouched.
+
+
+## Finite owner-death rollback and callback-address receipt intake, November 4
+
+Question: does actual AOT entry-close rollback survive owner death after
+publication, and does source-matched callback-address packaging preserve its
+checked boundaries?
+
+Setup: adopt completed LIVE68f49c5f4d real AOT5 KVM with the unchanged
+finite original-object plan, continuing workload/worker and read-only QMP
+physical text snapshots. Separately adopt VABI9087e2094e paired production
+packager KVM on matched retained BTF/kernel. No TEST guest is duplicated.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Owner SIGKILL after completed AOT publication, physical restoration and independent retry | Pass,10.225884s | results/live-scope/current-rungs/owner-death/ |
+| Callback-address paired load/refusal control | Pass,baseline82.81s/candidate20.76s | results/vabi-callback-address-binding-2026-11-04/ |
+
+The killed owner exits137 and writes no final receipt. QMP before/during/
+after physical snapshots show the installed JMP and exact original-byte
+restoration; loaded-program/fdinfo records match. Continuing source results
+and configured workloads agree. A separate later owner writes its genuine
+successful publication/restoration receipt. No synthetic killed-owner M4
+receipt is created. This tests entry-close rollback after publication, not
+every interruption point, complete running C-copy replacement or escaped-code
+reclamation. Snapshot pauses preclude a performance comparison.
+
+The packaging control matches original declarations to actual image BTF
+function/prototype records, preserving typed caller, prototype and qualifier
+refusals. No Native callback executes or Native effect permission expands.
+
+Conclusion: these finite controls pass and close their stated questions.
+The retained bulk native ABI mismatch and Native1 global-publication failure
+remain open. functions.md records these limits. Raw TEST adoption evidence
+is results/test-20261104T192832Z/owner-receipts.json; central20261104T192832Z.log/.rc0.
+All owner jobs are terminal; TEST starts no new job or cleanup.
