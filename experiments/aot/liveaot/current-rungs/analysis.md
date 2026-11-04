@@ -1786,3 +1786,69 @@ its next export guest; neither has a terminal corrected A receipt. No complete
 transaction or guest above8GiB was started. Full M4 and true full-transaction
 peak memory remain unknown. Next is the finite check carrying actual required-
 holder records and its existing measurement causes, while the hold remains.
+
+## Execute the finite required-holder receipt and diagnose stale owners (2026-11-04)
+
+The prepared holder-coverage input is now executed in real AOT5/2048-MiB
+KVM, rather than joined onto an older receipt after execution. It preserves
+the same deterministic 257 roots and includes the actual catalog's required-
+holder records. The first run passes in 77.279177 seconds. The final focused
+function check additionally requires every supplied source-copy scope and
+reason to survive the guest receipt with exact multiplicity and target-aware
+binding. That check passes in 156.737253 seconds: **243 physical entries
+published and 243 restored in one transaction**, 25 verified/232 trusted
+program loads, and zero publication/restoration/pipeline errors. The continuing
+source observer, all 256 source outputs, BusyBox and virtio workload outputs
+agree before/during/after replacement. Separate repeated checks over these
+same inputs do not enlarge the set of replaceable definitions.
+
+All 1030 supplied copy records are present and equal to their input records.
+The existing function test gains this check without a new test item or
+production module. It streams `functions.tsv`, keeps references to already-
+parsed receipt copies, and consumes one expected scope at a time. It does
+not retain another serialized full metadata payload. Independent read-only
+review passes the final check, including legacy rows and repeated-copy
+handling. This proves faithful transport of source evidence, not validity
+of historical C provenance or a full-image coverage number.
+
+The existing shared `publication_outcome(..., require_copy_coverage=True)`
+predicate diagnoses the actual completed receipt. Definition credit remains
+unknown. Its causes include `missing_baseline_optimization_inputs`,
+`missing_emitted_source_copy`, `required_holder_copy_mismatch`, missing
+emitted holders outside this finite input, incomplete emitted source locations,
+and missing native holder bindings. These are evidence gaps, not compiler/
+verifier/JIT refusals or proof that the definitions must remain native. No
+six-number measurement command, denominator or parallel report generator is
+introduced. Detailed raw per-member diagnostics are retained compressed;
+the physical publication count is not substituted for M4.
+
+The root-owner mismatch is stale producer input, not a new defect in the
+current preservation mechanism. In the original Native2 `linked-ir.bc`,
+`entry_switch` has its correct C name/linkage and line285. Both original
+`repaired-compiled/0_10087/lowered.bc` and `repaired-prepared/0_10087/source.bc`
+already rename that scope to `__wk_btf_656e7472795f737769746368` and contain
+no `ebpfos.source.scopes` on the definition. Current repackaging can only
+retain that already-mangled owner. Inlined owners often still match, while
+the root's own copy fails the source identity join. `bb86fb952875` already
+added retention before debug rebasing; current `nameBtfFunctions` uses it.
+Decoding a BTF spelling or blindly renaming old metadata would fabricate
+historical C identity and is not a repair. Next is fresh finite Source
+lowering from the original native IR through the existing numeric-selection
+splitter and current shared compiler, with IDs derived from the original-
+input inventory. The full original optimization-input witness remains absent.
+
+Corrected A3 is still externally stopped/pending and A4 has only completed
+individual export batches at the final ledger observation. No complete
+transaction or guest above8GiB was started. Full all-copy M4 and true full-
+transaction peak memory remain unknown; the earlier retained phase samples
+remain lower bounds. No full-memory gain is inferred from this finite run.
+
+All own jobs are terminal. Own scratch was removed after process-reference
+checks: **7348224 allocated regular-file node bytes reclaimed**. Compressed
+raw diagnostics and the actual receipt were retained; retiring their
+rebuildable uncompressed duplicates reclaimed **1912832 PVC file bytes**.
+These are explicit file reclamations, not attributed global free-space
+changes. Original native/NUMS inputs, the exact next finite baseline, and all
+foreign/queued scratch remain untouched. Commands, completed receipts,
+source-identity evidence, compressed diagnostics, review, cleanup and rebuild
+notes are in `results/live-scope/current-rungs/finite-holder-receipts/`.

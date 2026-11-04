@@ -1,4 +1,5 @@
 """Replace original Linux-source bodies through L1 and unpadded view mappings."""
+from collections import defaultdict
 import gzip
 import json
 import os
@@ -231,6 +232,32 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
         if mode == 'runtime-view':
             assert before[offset:offset+5] != b'\x0f\x1f\x44\x00\x00'
         receipt = json.loads(read('transaction.json'))
+        # Required-holder witnesses and source gaps must come from this
+        # transaction's actual input, including repeated copies of a member.
+        metadata = plan.parent/'functions.tsv'
+        if metadata.is_file():
+            actual_scopes = defaultdict(list)
+            for function in receipt['functions']:
+                for copy in function['copies']:
+                    if 'load' in copy:
+                        actual_scopes[(function['function'], copy['load']['program'],
+                                       copy.get('reason', ''))].append(copy)
+            # Stream large witnesses; keep references to the receipt's parsed
+            # values instead of another serialized copy of every scope.
+            with metadata.open() as stream:
+                for line in stream:
+                    row = line.rstrip('\r\n').split('\t')
+                    if row[1] == '-':
+                        continue
+                    key = row[0], row[2], row[3]
+                    scope = json.loads(row[-1])
+                    copies = actual_scopes[key]
+                    match = next((i for i, copy in enumerate(copies)
+                                  if (len(row) == 5 or copy['load']['target'] == row[4]) and
+                                  copy.get('scope_record') == scope), None)
+                    assert match is not None, ('transaction source-copy metadata differs', key)
+                    copies.pop(match)
+            assert not any(actual_scopes.values()), 'unexpected transaction source-copy records'
         for function in receipt['functions']:
             for copy in function['copies']:
                 load = copy['load']
