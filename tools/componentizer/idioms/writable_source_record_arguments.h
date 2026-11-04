@@ -81,8 +81,7 @@ inline bool scalarBitfieldStorageSpan(llvm::DIType *type,uint64_t offset,uint64_
   }
   return covered;
 }
-inline llvm::DICompositeType *sourceRecordArgumentType(llvm::Argument &argument,llvm::DIType *source,bool readOnly,
-    bool layoutAlignment=false) {
+inline llvm::DICompositeType *sourceRecordArgumentType(llvm::Argument &argument,llvm::DIType *source,bool readOnly) {
   using namespace llvm;
   if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
       argument.hasByValAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())return nullptr;
@@ -101,20 +100,19 @@ inline llvm::DICompositeType *sourceRecordArgumentType(llvm::Argument &argument,
   };
   auto *pointer=dyn_cast_or_null<DIDerivedType>(storage(source));
   if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type || !pointer->getAnnotations().empty() ||
-      (layoutAlignment && pointer->getDWARFAddressSpace()) ||
+      pointer->getDWARFAddressSpace() ||
       pointer->getSizeInBits()!=argument.getParent()->getParent()->getDataLayout().getPointerSizeInBits(0))return nullptr;
   auto *record=dyn_cast_or_null<DICompositeType>(storage(pointer->getBaseType()));
   // Structs and unions use the same complete-object ABI. The access walk
   // still checks every intersecting union alternative and source qualifier.
   if(!record || (record->getTag()!=dwarf::DW_TAG_structure_type &&
       record->getTag()!=dwarf::DW_TAG_union_type) || record->isForwardDecl() ||
-      (layoutAlignment ? (ImageTypes::hasOtherTypeAnnotations(record) ||
-          ImageTypes::sourceAlignment(record)==~0u) : !record->getAnnotations().empty()) ||
+      ImageTypes::hasOtherTypeAnnotations(record) || ImageTypes::sourceAlignment(record)==~0u ||
       !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
   return record;
 }
 inline llvm::DICompositeType *writableSourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
-  return sourceRecordArgumentType(argument,source,false,true);
+  return sourceRecordArgumentType(argument,source,false);
 }
 inline llvm::DICompositeType *readonlySourceRecordType(llvm::Argument &argument,llvm::DIType *source) {
   return sourceRecordArgumentType(argument,source,true);
@@ -123,13 +121,12 @@ inline llvm::DICompositeType *readonlySourceRecordType(llvm::Argument &argument,
 // No cast to a different layout, union alternative, pointer indirection or
 // access into padding may establish a forwarded writer view.
 inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
-                                   llvm::DICompositeType *wanted,bool layoutAlignment=false) {
+                                   llvm::DICompositeType *wanted) {
   using namespace llvm;
   type=mutableStorageType(type);
   auto *record=dyn_cast_or_null<DICompositeType>(type);
   if(!record || record->isForwardDecl() ||
-      (layoutAlignment ? (ImageTypes::hasOtherTypeAnnotations(record) ||
-          ImageTypes::sourceAlignment(record)==~0u) : !record->getAnnotations().empty()) ||
+      ImageTypes::hasOtherTypeAnnotations(record) || ImageTypes::sourceAlignment(record)==~0u ||
       !record->getSizeInBits() || record->getSizeInBits()%8 ||
       offset>=record->getSizeInBits()/8 ||
       wanted->getSizeInBits()/8>record->getSizeInBits()/8-offset)return false;
@@ -140,7 +137,7 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
   if(record->getTag()==dwarf::DW_TAG_array_type) {
     auto *element=mutableStorageType(record->getBaseType());
     uint64_t bits=element ? element->getSizeInBits() : 0;
-    return bits && !(bits%8) && mutableRecordSubobject(element,offset%(bits/8),wanted,layoutAlignment);
+    return bits && !(bits%8) && mutableRecordSubobject(element,offset%(bits/8),wanted);
   }
   if(record->getTag()!=dwarf::DW_TAG_structure_type)return false;
   for(DINode *node:record->getElements()) {
@@ -151,7 +148,7 @@ inline bool mutableRecordSubobject(llvm::DIType *type,uint64_t offset,
     uint64_t start=member->getOffsetInBits()/8,size=member->getSizeInBits()/8;
     if(offset>=start && offset-start<size &&
         wanted->getSizeInBits()/8<=size-(offset-start) &&
-        mutableRecordSubobject(member->getBaseType(),offset-start,wanted,layoutAlignment))return true;
+        mutableRecordSubobject(member->getBaseType(),offset-start,wanted))return true;
   }
   return false;
 }
@@ -301,9 +298,9 @@ inline std::optional<int64_t> sourceViewDisplacement(llvm::DIExpression *express
   return offset;
 }
 inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
-    llvm::Argument &argument,llvm::DIType *source,bool layoutAlignment=false) {
+    llvm::Argument &argument,llvm::DIType *source) {
   using namespace llvm;
-  auto *member=sourceRecordArgumentType(argument,source,false,layoutAlignment);if(!member)return std::nullopt;
+  auto *member=sourceRecordArgumentType(argument,source,false);if(!member)return std::nullopt;
   auto *scope=argument.getParent()->getSubprogram();
   const auto &layout=argument.getParent()->getParent()->getDataLayout();
   std::optional<EnclosingWriterView> found;bool conflict=false;
@@ -322,7 +319,7 @@ inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
       while(location->getInlinedAt())location=location->getInlinedAt();
       if(location->getScope()->getSubprogram()!=scope)return;
     }
-    auto *record=sourceRecordArgumentType(argument,variable->getType(),false,layoutAlignment);
+    auto *record=sourceRecordArgumentType(argument,variable->getType(),false);
     if(!record || record==member || record->getSizeInBits()/8>UINT32_MAX)return;
     auto displacement=sourceViewDisplacement(expression);if(!displacement)return;
     int64_t offset=0;
@@ -330,7 +327,7 @@ inline std::optional<EnclosingWriterView> sourceEnclosingWriterView(
         GetPointerBaseWithConstantOffset(value,offset,layout)!=&argument ||
         __builtin_add_overflow(offset,*displacement,&offset) || offset>0 || offset==INT64_MIN)return;
     uint64_t start=uint64_t(-offset);
-    if(!mutableRecordSubobject(record,start,member,layoutAlignment) ||
+    if(!mutableRecordSubobject(record,start,member) ||
         record->getSizeInBits()/8-start<=member->getSizeInBits()/8)return;
     if(found && (found->record!=record || found->memberOffset!=start))conflict=true;
     else found=EnclosingWriterView{record,start};

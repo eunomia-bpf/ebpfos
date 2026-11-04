@@ -139,3 +139,7 @@ REVIEW-094,HEAD baseline test,FAIL before edits: reader graph-cache rc2; owner w
 REVIEW-094,existing working-test snapshot before/after,PASS:169 commands each;10 container cases each;17.981339s/47.442442s,baseline-summary.json / after-summary.json; extract retained here
 REVIEW-094,actual KVM cold contract tools and body parity,PASS:20 metadata outputs match host;20 llvm-diff body checks;16.481213s;26GiB,guest-summary.json; private raw retired after extract pushed
 REVIEW-094,scope/test budget,PASS: two clean headers production net+1; one shared predicate; no tests/registrations added; prior294 budget unchanged,owned.patch; VPOINTER draft and frozen producers untouched
+REVIEW-095,actual source-view metadata before/after,PASS: valid aligned readonly/writer/enclosing/member agree after;const write and wrong offsets remain refused;malformed/unknown refuse,before-views.json / after-views.json; 4 real clang-source variants
+REVIEW-095,existing working-test snapshot before/after,PASS:169 commands and10 container cases each;50.952124s/25.872614s; owner graph-cache draft untouched,before-summary.json / after-summary.json; working snapshot scope retained
+REVIEW-095,actual KVM cold metadata and function-body checks,PASS:28 outputs match host;20 llvm-diff body checks;21.800299s;23GiB,guest-summary.json; private raw retired after extract pushed
+REVIEW-095,scope/test budget,PASS:two clean headers net -3;all layoutAlignment forks removed;no registered-test change;prior294 budget not increased,owned.patch; frozen paths/foreign drafts untouched

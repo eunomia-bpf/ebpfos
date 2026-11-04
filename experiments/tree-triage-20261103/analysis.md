@@ -1858,3 +1858,50 @@ under /var/tmp/tree-review094 until this analysis and CSV extract are pushed,
 then are removed. All own jobs terminal; private scratch below15GiB, no large
 /workspaces output or foreign cleanup. Next is the smallest eligible
 remaining approved row.
+
+
+## REVIEW-095 — one layout-annotation rule across source views
+
+The approved row holds at05caceaa38; both nominated headers are clean.
+Remove layoutAlignment from sourceRecordArgumentType, mutableRecordSubobject,
+sourceEnclosingWriterView and their callers/recursive walks. Apply the existing
+layout-only annotation predicate uniformly, including readonlySourceRecordType.
+Preserve the old strict form's DWARF-address-space exclusion unconditionally;
+const read views still cannot establish writable source types. Record extent,
+member/qualifier/offset, explicit protocol and source read/write graph checks
+remain unchanged. No new permission, runtime path or per-function exception.
+
+A private C/LLVM diagnostic uses actual clang-generated debug graphs for
+plain, valid bpf:abi-align:8, malformed bpf:abi-align:3 and unknown-protocol
+records. Before, the valid aligned type yields readonly0/writer1/enclosing0
+and its exact nested member fails the default subobject walk. After, all
+three nonconst views and that exact member agree; const read remains readonly
+with writer0, and wrong/out-of-range member offsets still refuse. Malformed
+and unknown tags refuse in every view. The unannotated case is unchanged.
+These are type-description queries, not granted read/write permissions. The
+private diagnostic is not added as a repository helper or new registered test.
+
+The complete existing test_scalar_fragment_read_contract working snapshot
+also passes before/after:169 actual tool commands and10 container-vocabulary
+cases each, 50.952124s/25.872614s. As recorded in094, that exact VPOINTER-owned test
+snapshot contains its pending obsolete graph-cache assertion deletion. The
+live test bytes are unchanged and excluded from TREE's commit; these results
+do not claim the unmodified HEAD test passes before its owner lands that fix.
+
+Actual KVM on /workspaces/ptview-inputs/bzImage executes all20 old/new existing
+container cases and8 source-view diagnostics. All28 outputs match the host,
+and20 llvm-diff comparisons confirm unchanged function bodies. Guest 21.800299s;
+preflight23GiB. This is actual cold metadata/compiler-tool execution, not a
+kernel program-load/publication result, full rung or new measurement number.
+
+Focused scope review/diff-check pass; no layoutAlignment reference remains
+under tools/runtime/tests. Production net -3 lines, no test/registration change
+and prior observed host budget294 is not increased. Only the two clean
+nominated headers and TREE's existing records are submitted. Corrected rung3
+A remains pending in the observed functions.md; protected producer rows and
+other lanes' dirty files remain deferred.
+
+All own jobs terminal. Private diagnostics, snapshots, tool outputs and guest
+receipts remain under /var/tmp/tree-review095 until this analysis and CSV
+extract are pushed, then are retired. Scratch below15GiB, no large /workspaces
+output and no foreign cleanup. Next is the smallest eligible approved row.

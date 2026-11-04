@@ -74,7 +74,7 @@ inline unsigned markContainerArguments(llvm::Module &module) {
       if(!source && (attributes.hasParamAttr(index,"ebpfos.inferred.memory.contract") ||
           attributes.hasParamAttr(index,"ebpfos.inferred.read.object")))
         source=containerArgumentSource(argument);
-      auto view=sourceEnclosingWriterView(argument,source,true);
+      auto view=sourceEnclosingWriterView(argument,source);
       if(!view || view->memberOffset>INT32_MAX || view->record->getSizeInBits()/8>INT32_MAX)continue;
       // A closed ordinary reader checks each load without claiming the
       // enclosing allocation's native identity. Keep that existing ABI;
