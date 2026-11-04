@@ -146,5 +146,17 @@
     "guest_memory_mib": 2048,
     "state_run": "/workspaces/nums-inputs/build/runtime-finite-state/leaf-run.json",
     "scope": "Optional fresh-image feature input repaired. Actual state body loads after verifier rejection/trusted retry; publication fails because this ordinary Native1 entry has no patch location. No complete runtime, new native-entry mechanism or measurement."
+  },
+  "historical_link_root_retirement_20261104": {
+    "expanded_root": "/workspaces/link-inputs",
+    "expanded_allocated_before": 5275418624,
+    "expanded_allocated_after": 8192,
+    "archive": "/workspaces/nums-inputs/build/retired-link-inputs-20261104.tar.gz",
+    "archive_allocated_bytes": 1402146816,
+    "allocation_reduction_bytes": 3873263616,
+    "raw": "results/link-input-retirement-20261104",
+    "path_bytes": "retired-inputs-20261104.csv",
+    "restore_note": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/retired-link-inputs.md",
+    "scope": "Historical LINK expanded inputs only. Current matching Native1 inputs remain retained. No complete runtime or heavy stage started."
   }
 }

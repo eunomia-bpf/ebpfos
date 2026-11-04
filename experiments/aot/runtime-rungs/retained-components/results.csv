@@ -85,3 +85,6 @@ runtime-state-entry-diagnostic,publication-failed-2-no-patch-location,12.4584150
 runtime-state-matching-wire-diagnostic,publication-failed-95,16.35173981823027,results/link-runtime-finite-state-20261104/leaf-native1-wire-kvm-status.json
 runtime-build-only-compatibility,pass,15.432817732915282,results/link-runtime-finite-state-20261104/build-only-kvm-status.json
 runtime-old-module-fixture,setup-failed-missing-module-btf,15.348667004145682,results/link-runtime-finite-state-20261104/tier-context-kvm-status.json
+historical-link-input-archive,pass,945.933109395206,results/link-input-retirement-20261104/archive-status.json
+historical-link-input-archive-integrity,pass,49.48487301915884,results/link-input-retirement-20261104/archive-integrity-status.json
+historical-link-expanded-input-retirement,pass,32.000669470988214,results/link-input-retirement-20261104/cleanup-status.json
