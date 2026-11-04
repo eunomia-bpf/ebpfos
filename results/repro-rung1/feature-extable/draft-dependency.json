@@ -1,0 +1,15 @@
+{
+  "kernel_head": "389bbc8bf525038d266e3135b61dfd1fbfd6cbfa",
+  "draft": "foreign-classification-draft.patch.gz",
+  "old_native_inputs": "/workspaces/repro-inputs/features-extable-before",
+  "classification": "existing live foreign repair; no edit or staging by REPRO",
+  "failed_pair_classifier": "actual preserved Native binary lacks -ENOENT classification; end snapshot patch presence is not consumption proof",
+  "failed_start_snapshot": "source-start-1793828857373582210",
+  "failed_native_built_snapshot": "source-native-built-1793829447278968682",
+  "ordering": "exact edit versus compile ordering unknown; runtime image and later source observations differ",
+  "validation": "matching Native rebuild rc0 and actual feature KVM capture rc0; all24 unique words/768 bits accepted",
+  "owning_kernel_commit": "28d294236c08267248f163085ae01908e74f6693",
+  "ownership": "AUTOBIND live draft later published by LINK; no REPRO source edit or staging",
+  "failed_pair_credit": "none; preserved failed pair lacks repaired classifier",
+  "new_binary_evidence": "classifier-after.disassembly; guest-after.log.gz"
+}

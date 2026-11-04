@@ -1,0 +1,4 @@
+case,result,evidence
+failed_matching_guest_boot,QEMU0 helper1,guest-before.log.gz; qemu-before-exit.txt; features-before-status.json
+optional_annotation_classification,existing repair adopted,foreign-classification-draft.patch.gz; classifier-before/after.disassembly.gz; owning28d294236
+rebuilt_matching_feature_capture,passed,native-after-status.json; features-after-status.json; guest-after.log.gz; feature-bits-after.tsv.gz
