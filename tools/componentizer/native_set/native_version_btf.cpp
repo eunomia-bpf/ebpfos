@@ -38,9 +38,6 @@ int main(int argc,char **argv) {
    }
   }
  }
- LLVMContext context;SMDiagnostic diagnostic;
- auto module=parseIRFile(argv[1],diagnostic,context);
- if(!module){diagnostic.print(argv[0],errs());return 1;}
  auto *types=btf__parse(argv[2],nullptr);
  if(libbpf_get_error(types))return 1;
  std::map<std::string,std::vector<unsigned>> ids;
@@ -61,10 +58,10 @@ int main(int argc,char **argv) {
   auto *original=btf__type_by_id(types,ids[source][0]);
   for(auto &name:names){
    auto *target=ids[name].empty()?nullptr:btf__type_by_id(types,ids[name][0]);
-   bool exported=live[name]==1&&globals[name]==1;
+   bool exported=live[name]&&globals[name];
    bool globalize=target&&exported&&BTF_INFO_VLEN(target->info)!=BTF_FUNC_GLOBAL;
    if(target&&original->type==target->type&&!globalize)continue;
-   if(!target&&live[name]!=1){errs()<<"missing native version code: "<<name<<'\n';return 1;}
+   if(!target&&!live[name]){errs()<<"missing native version code: "<<name<<'\n';return 1;}
    if(target){
     auto offset=header->hdr_len+header->type_off+
      (reinterpret_cast<const char *>(target)-first)+offsetof(btf_type,type);
