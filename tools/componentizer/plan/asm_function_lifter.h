@@ -1189,6 +1189,7 @@ public:
             auto *assembly=InlineAsm::get(signature,body,constraints+",!i,~{memory}",true);
             auto *branch=builder.CreateCallBr(signature,assembly,
                 blocks[instructions[i+1].offset],{blocks[*item.recovery]},arguments);
+            branch->addFnAttr(Attribute::get(function.getContext(),"bpf.asm"));
             branch->setMetadata("ebpfos.asm.protected-store",MDNode::get(function.getContext(),{}));
             ebpfos::describeKoperationMemory(*branch,0,width/8,true);
             break;

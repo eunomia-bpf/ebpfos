@@ -918,3 +918,16 @@ callee cleanup and malformed annotation controls retain their expected result.
 Fifteen host write-footprint controls and nine source extraction/DF controls
 also pass. See `fault-store-checks.csv` and `fault-store-config.json`;
 raw logs are under `results/kops-fault-store-20261104/`.
+
+The first composed replay of this family exposed a producer-dispatch defect
+before guest loading: `devkmsg_read`, `put_timespec64`, `environ_read` and
+`cp_new_stat` failed full code generation with `unsupported fixed-register
+operand {r1}`. The focused family driver used a different backend entry.
+The ordinary-store producer now declares the existing `bpf.asm` attribute,
+so the full frontend retains its BPF instruction words instead of sending
+them to the x86 native-sequence encoder. No backend exception, opcode-text
+heuristic or function case was added. The registered extraction control passes.
+With the real modified frontend, the generated store emits successfully;
+removing only that producer marker reproduces body error 8. See
+`fault-store-producer-checks.csv`. This invalid replay was stopped before
+any guest loads; its four failures and compilation log remain in the raw run.

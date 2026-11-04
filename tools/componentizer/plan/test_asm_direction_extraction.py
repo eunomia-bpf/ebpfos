@@ -151,6 +151,7 @@ define i32 @protected_store_source(ptr %destination, i64 %value) {
         '-o',out/'store-lifted.ll'],env)
     stores=(out/'store-lifted.ll').read_text()
     assert 'ebpfos.asm.protected-store' in stores,stores
+    assert '"bpf.asm"' in stores,stores
     assert 'ebpfos.koperation.memory' in stores,stores
     assert 'fault_store' not in stores,stores
     assert '.8byte 5 | (1 << 16)' not in stores,stores
