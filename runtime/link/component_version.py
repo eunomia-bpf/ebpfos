@@ -514,12 +514,12 @@ class ComponentVersion:
                 return program['fd']
         raise OSError(errno.ENOENT, 'component member is absent: '+member)
 
-    def link(self, *, module=None, epoch=False):
+    def link(self, *, module=None, epoch=False, context_contract=None):
         function = (_epoch_function(self.lib, 'rt_component_version_link_epoch')
                     if epoch else self.lib.rt_component_version_link)
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
-    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False):
+    def bind(self, *, scope='global', module=None, cgroup=None, epoch=False, state_families=(), context_contract=None):
         if epoch and scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
@@ -549,13 +549,13 @@ class ComponentEpoch:
     def _handles(self):
         return (C.c_void_p * len(self.versions))(*[version._open().value for version in self.versions.values()])
 
-    def link(self, *, module):
+    def link(self, *, module, context_contract=None):
         function = _epoch_function(self.lib, 'rt_component_versions_link_epoch')
         function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_char_p]
         function.restype = C.c_int
         return ComponentLink(_check(function(self._handles(), len(self.versions), _text(module))), self.lib)
 
-    def update(self, link, *, expected=None, migration, reverse):
+    def update(self, link, *, expected=None, migration, reverse, context_contract=None):
         function = _epoch_function(self.lib, 'rt_component_versions_update_epoch')
         function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_int,
                              C.POINTER(C.c_void_p), C.c_size_t, C.c_int, C.c_int]
@@ -596,7 +596,7 @@ class ComponentLink:
         _check(self.lib.rt_component_link_pin(self.fd, _text(path)))
         return self
 
-    def update(self, version, *, expected=None, migration=None, reverse=None):
+    def update(self, version, *, expected=None, migration=None, reverse=None, state_families=(), context_contract=None):
         previous = expected._open() if expected else None
         if migration is not None or reverse is not None:
             function = _epoch_function(self.lib, 'rt_component_version_update_epoch')
