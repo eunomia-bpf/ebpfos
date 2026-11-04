@@ -212,21 +212,14 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     component_link::describePrivateSubprogram(*function);
   }
   {
-    std::map<std::string,SmallVector<Metadata *,4>> tags;
+    std::map<std::string,SmallVector<std::string,4>> tags;
     std::set<std::pair<std::string,std::string>> seen;
     // Retain each load root's exact source callable even when the original
     // field is NULL and supplies no resident native symbol to look up.
     for(auto &[name,root]:roots) {
       if(nativeEntries.count(name))continue;
       auto *scope=root->getSubprogram();if(!scope)continue;
-      std::string value="component.entry/"+name;bool present=false;
-      if(scope->getAnnotations())for(const MDOperand &annotation:scope->getAnnotations()->operands()) {
-        auto *node=dyn_cast<MDNode>(annotation.get());if(!node||node->getNumOperands()!=2)continue;
-        auto *kind=dyn_cast<MDString>(node->getOperand(0)),*text=dyn_cast<MDString>(node->getOperand(1));
-        if(kind&&text&&kind->getString()=="btf_decl_tag"&&text->getString()==value)present=true;
-      }
-      if(!present)tags[root->getName().str()].push_back(MDNode::get(context,
-        {MDString::get(context,"btf_decl_tag"),MDString::get(context,value)}));
+      tags[root->getName().str()].push_back("component.entry/"+name);
     }
     for(auto key:{"entry_bindings","callable_bindings"})
     if(auto *bindings=component->getArray(key))for(auto &value:*bindings) {
@@ -234,21 +227,12 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       auto name=text(*binding,"function"),target=text(*binding,"target");
       if(!entries.count(name)){errs()<<"target binding is not an entry\n";return 2;}
       if(name==target||nativeEntries.count(name)||!seen.emplace(name,target).second)continue;
-      tags[name].push_back(MDNode::get(context,{MDString::get(context,"btf_decl_tag"),
-        MDString::get(context,"component.target/"+target)}));
+      tags[name].push_back("component.target/"+target);
     }
     for(auto &[name,added]:tags) {
       auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
       if(!scope){errs()<<"entry binding needs source BTF\n";return 2;}
-      SmallVector<Metadata *,8> annotations;
-      if(scope->getAnnotations())for(const MDOperand &annotation:scope->getAnnotations()->operands())
-        annotations.push_back(annotation.get());
-      annotations.append(added.begin(),added.end());
-      auto *replacement=DISubprogram::getDistinct(context,scope->getScope(),scope->getName(),scope->getLinkageName(),
-        scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
-        scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),scope->getTemplateParams(),scope->getDeclaration(),
-        scope->getRetainedNodes(),scope->getThrownTypes(),MDTuple::get(context,annotations),scope->getTargetFuncName());
-      ebpfos::rebaseDebugSubprogram(*function,replacement);
+      ebpfos::declareDebugTags(*function,"btf_decl_tag",added);
     }
   }
   if (auto *tables=component->getArray("operations_tables");tables&&!tables->empty()) {

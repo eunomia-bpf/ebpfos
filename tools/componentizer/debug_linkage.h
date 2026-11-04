@@ -173,6 +173,35 @@ inline void rebaseDebugSubprogram(llvm::Function &function,
   function.setSubprogram(revised);
 }
 
+// Append declarations once and rebase the source scope once for the batch.
+inline void declareDebugTags(llvm::Function &function, llvm::StringRef kind,
+    llvm::ArrayRef<std::string> values) {
+  using namespace llvm;
+  auto *scope=function.getSubprogram();if(!scope)return;
+  auto &context=function.getContext();
+  SmallVector<Metadata *,8> annotations;
+  if(scope->getAnnotations())for(const MDOperand &annotation:scope->getAnnotations()->operands())
+    annotations.push_back(annotation.get());
+  auto previous=annotations.size();
+  for(StringRef value:values) {
+    bool present=false;
+    for(Metadata *annotation:annotations) {
+      auto *node=dyn_cast_or_null<MDNode>(annotation);
+      auto *name=node && node->getNumOperands()==2 ? dyn_cast<MDString>(node->getOperand(0)):nullptr;
+      auto *text=node && node->getNumOperands()==2 ? dyn_cast<MDString>(node->getOperand(1)):nullptr;
+      present |= name && text && name->getString()==kind && text->getString()==value;
+    }
+    if(!present)annotations.push_back(MDTuple::get(context,
+      {MDString::get(context,kind),MDString::get(context,value)}));
+  }
+  if(annotations.size()==previous)return;
+  auto *replacement=DISubprogram::getDistinct(context,scope->getScope(),scope->getName(),scope->getLinkageName(),
+    scope->getFile(),scope->getLine(),scope->getType(),scope->getScopeLine(),scope->getContainingType(),scope->getVirtualIndex(),
+    scope->getThisAdjustment(),scope->getFlags(),scope->getSPFlags(),scope->getUnit(),scope->getTemplateParams(),scope->getDeclaration(),
+    scope->getRetainedNodes(),scope->getThrownTypes(),MDTuple::get(context,annotations),scope->getTargetFuncName());
+  rebaseDebugSubprogram(function,replacement);
+}
+
 inline bool normalizeDebugLinkage(llvm::Function &function) {
   using namespace llvm;
   auto *scope = function.getSubprogram();

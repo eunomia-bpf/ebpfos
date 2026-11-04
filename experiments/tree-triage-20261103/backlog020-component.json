@@ -1,0 +1,9 @@
+{
+  "members": ["root", "helper"],
+  "entry_points": ["root"],
+  "entry_bindings": [
+    {"function": "root", "target": "root_version_one"},
+    {"function": "root", "target": "root_version_two"},
+    {"function": "root", "target": "root_version_one"}
+  ]
+}
