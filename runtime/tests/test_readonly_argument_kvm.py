@@ -47,9 +47,21 @@ def test_readonly_argument(request,tmp_path):
         ('changed-access','struct child { word extra,value; };','',True,False),
         ('changed-owner','struct child;','word prefix;',False,False),
         ('indirect','struct child;','',False,True),
-        ('call-target','struct child;','',False,False)):
+        ('call-target','struct child;','',False,False),
+        ('phi','struct child;','',False,True),
+        ('select','struct child;','',False,True),
+        ('joined-target','struct child;','',False,False),
+        ('joined-changed-access','struct child { word extra,value; };','',False,False)):
         expression=('consumer(p)' if label=='indirect' else '((word (*)(void))p)()' if label=='call-target' else 'p->middle->next ? p->middle->next->value : 0' if access else 'p->middle->next != 0')
-        fixture.write_text('typedef unsigned long word; '+child+' struct middle { struct child *next; }; struct holder { '+prefix+' struct middle *middle; word spare; }; extern word (*consumer)(const struct holder *); word profile(const struct holder *p) { return '+expression+'; }')
+        declarations='extern word (*consumer)(const struct holder *); extern word consume_child(const struct child *); extern void observe(const struct child *),touch(void); extern word choose; extern struct child *other;'
+        prefix_body=''
+        if label in ('phi','joined-target','joined-changed-access'):
+            prefix_body='struct child *next=p->middle->next; observe(next); if(choose) {touch(); next=p->middle->next;} '
+            expression='((word (*)(void))next)()' if label=='joined-target' else '*(const word *)next' if label=='joined-changed-access' else 'consume_child(next)'
+        if label=='select':
+            prefix_body='struct child *next=*(struct child *volatile *)&p->middle->next; '
+            expression='consume_child(choose ? next : other)'
+        fixture.write_text('typedef unsigned long word; '+child+' struct middle { struct child *next; }; struct holder { '+prefix+' struct middle *middle; word spare; }; '+declarations+' word profile(const struct holder *p) { '+prefix_body+'return '+expression+'; }')
         original=tmp_path/(label+'.bc');typed=tmp_path/(label+'-typed.bc')
         run(['clang-18','-target','bpf','-O2','-g','-fstandalone-debug','-fno-delete-null-pointer-checks','-emit-llvm','-c',fixture,'-o',original])
         if label=='opaque':
@@ -61,6 +73,29 @@ def test_readonly_argument(request,tmp_path):
         ir=run(['llvm-dis-18',typed,'-o','-'])
         definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@profile(' in line)
         assert ('"ebpfos.typed.object"' in definition)==nominal,(label,definition)
+        if label in ('phi','joined-target','joined-changed-access'):assert 'phi ptr' in ir,(label,ir)
+        if label=='select':assert 'select i1' in ir and ', ptr ' in ir,(label,ir)
+    # Adjacent scalar bitfields may be one LLVM load but several BTF members.
+    records='typedef unsigned long word; struct child {word value;}; struct middle {struct child *next;}; '
+    shape='struct bit_holder {struct middle *middle; unsigned low:32,flags:16,high:1;}; '
+    expression='p->flags+(p->middle->next!=0)'
+    fixture.write_text(records+shape+'word profile(struct bit_holder *p) {return '+expression+';} struct middle native_middle; struct child native_child; struct bit_holder native_holder;')
+    run([*native_flags,tmp_path/'bitfield-native.o'])
+    for label,fields,value,nominal in (
+        ('bitfield',shape,expression,True),
+        ('changed-bitfield',shape.replace('low:32,flags:16','low:31,flags:17'),expression,False),
+        ('past-bitfield',shape,'*(word *)((char *)p+12)+(p->middle->next!=0)',False)):
+        fixture.write_text(records+fields+'word profile(struct bit_holder *p) {return '+value+';}')
+        original=tmp_path/(label+'.bc');typed=tmp_path/(label+'-typed.bc')
+        run(['clang-18','-target','bpf','-O2','-g','-fstandalone-debug','-fno-delete-null-pointer-checks','-emit-llvm','-c',fixture,'-o',original])
+        run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-native-object-arguments,verify',original,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(tmp_path/'bitfield-native.o')))
+        run(['llvm-diff-18',original,typed])
+        ir=run(['llvm-dis-18',typed,'-o','-'])
+        definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@profile(' in line)
+        assert ('"ebpfos.typed.object"' in definition)==nominal,(label,definition)
+        if label=='bitfield':
+            description=next(line for line in ir.splitlines() if 'name: "flags"' in line and 'DW_TAG_member' in line)
+            assert 'offset: 96' in description and 'extraData: i64 64' in description,description
     baseline=os.environ.get('BPF_READONLY_ARGUMENT_BASELINE')
     for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'

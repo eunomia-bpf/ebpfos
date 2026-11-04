@@ -3,6 +3,7 @@
 #include "source_pointer_storage.h"
 #include "../btf_image_types.h"
 #include <algorithm>
+#include <map>
 
 namespace ebpfos {
 // Valid ABI-alignment tags describe layout, not memory authority. Keep all
@@ -89,6 +90,16 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
   // intersected member independently: padding cannot grant access to a
   // pointer representation, qualified storage or an unknown/overlapping view.
   uint64_t begin=offset*8,end=begin+bytes*8;
+  std::map<uint64_t,uint64_t> bitfieldEnds;
+  for(DINode *node:record->getElements()) {
+    auto *member=dyn_cast<DIDerivedType>(node);
+    if(!member || !member->isBitField())continue;
+    auto *storage=dyn_cast_or_null<ConstantInt>(member->getStorageOffsetInBits());
+    uint64_t start=member->getOffsetInBits(),size=member->getSizeInBits();
+    if(!storage || storage->getValue().getActiveBits()>64 || start>bits || size>bits-start)continue;
+    uint64_t unit=storage->getZExtValue();if(unit>start)continue;
+    bitfieldEnds[unit]=std::max(bitfieldEnds[unit],start+size);
+  }
   for(DINode *node:record->getElements()) {
     auto *member=dyn_cast<DIDerivedType>(node);
     if(!member || member->getTag()!=dwarf::DW_TAG_member)return false;
@@ -105,9 +116,12 @@ inline bool scalarSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes) 
       if(!storage || storage->getValue().getActiveBits()>64 || !size ||
           (width!=8 && width!=16 && width!=32 && width!=64))return false;
       uint64_t unit=storage->getZExtValue();
-      if(unit>bits || unit%8)return false;
-      width=std::min(width,bits-unit);
-      if(start<unit || start-unit>=width || size>width-(start-unit))return false;
+      if(unit>bits || unit%8 || size>width || start<unit || start>=bits || size>bits-start)return false;
+      // Clang may give consecutive bitfields one coalesced storage base,
+      // wider than each field's C integer type. Include the whole group;
+      // every intersected member still has its independent scalar/qualifier
+      // check below, and the complete object's bounds remain authoritative.
+      width=std::min(std::max(width,bitfieldEnds.at(unit)-unit),bits-unit);
       if(unit>=end || begin>=unit+width)continue;
       if(!member->getAnnotations().empty() || !scalarSourceStorage(base))return false;
       continue;

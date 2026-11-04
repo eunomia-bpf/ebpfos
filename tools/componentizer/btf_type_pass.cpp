@@ -1275,6 +1275,10 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
     return enter(value,record && btf_is_struct(record) ? object : 0,debug->getBaseType(),0,layout);
   };
   if (!pointee(&argument,pointer,source,true))return false;
+  auto forwarded=[](CallBase &call,Value *value) {
+    return call.getCalledOperand()!=value && (call.getCalledFunction() ||
+        (!call.isInlineAsm() && any_of(call.args(),[&](const Use &use){return use.get()==value;})));
+  };
   for (unsigned i=0;i<work.size();++i) {
     auto state=work[i];
     for (User *user:state.value->users()) {
@@ -1292,6 +1296,11 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         auto width=types.layout.getTypeStoreSize(load->getType());
         if (width.isScalable())return false;
         auto field=types.field(state.object,state.offset,width.getFixedValue());
+        // Coalesced integer bitfield units need not name one BTF member.
+        // The full layout above and the existing numeric span proof exclude
+        // pointer/qualified storage and extra bytes. Accesses remain checked.
+        if (!field && load->getType()->isIntegerTy() &&
+            ebpfos::scalarSourceSpan(state.source,state.offset,width.getFixedValue()))continue;
         if (!field)return false;
         auto *native=types.image.type(types.image.strip(*field,false));
         if (btf_is_ptr(native)) {
@@ -1366,9 +1375,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
         if (!native || btf_is_ptr(native)!=store->getValueOperand()->getType()->isPointerTy())return false;
         writer=true;
       } else if (isa<PHINode>(instruction) || isa<SelectInst>(instruction)) {
-        // A choice of scalar field addresses need not have one nominal base.
-        // Check this origin's reads against its own layout; the other origins
-        // and all memory bounds still have their ordinary verifier checks.
+        // A choice of field addresses need not have one nominal base.
+        // Check scalar reads against this origin's layout and forwarded
+        // arguments at the call. Other origins and bounds stay independent.
         SmallVector<Value *,8> choices{instruction};SmallPtrSet<Value *,16> visited;
         while(!choices.empty()) {
           Value *choice=choices.pop_back_val();if(!visited.insert(choice).second)continue;
@@ -1377,8 +1386,9 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
             if(isa<PHINode>(use) || isa<SelectInst>(use)) {
               choices.push_back(cast<Value>(use));continue;
             }
+            if(auto *call=dyn_cast<CallBase>(use);call && forwarded(*call,choice))continue;
             auto *load=dyn_cast<LoadInst>(use);
-            if(!load || load->getPointerOperand()!=choice || !load->getType()->isIntegerTy())return false;
+            if(!state.layout || !load || load->getPointerOperand()!=choice || !load->getType()->isIntegerTy())return false;
             auto width=types.layout.getTypeStoreSize(load->getType());
             auto field=width.isScalable() ? std::nullopt :
                 types.field(state.object,state.offset,width.getFixedValue());
@@ -1389,9 +1399,7 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
         // Comparisons add no source object offsets.
       } else if (auto *call=dyn_cast<CallBase>(instruction)) {
-        if (call->getCalledOperand()==state.value ||
-            (!call->getCalledFunction() && (call->isInlineAsm() ||
-             !any_of(call->args(),[&](const Use &use){return use.get()==state.value;}))))return false;
+        if (!forwarded(*call,state.value))return false;
         // Direct and indirect calls independently check the actual argument
         // contract. Forwarding an object does not make it a callable pointer.
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "image_nonnull_contracts.h"
+#include "scalar_source_storage.h"
 #include "llvm/AsmParser/Parser.h"
 #include "llvm/Bitcode/BitcodeReader.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -41,7 +42,39 @@ static void test(StringRef name, StringRef source, std::set<std::string> expecte
   if (replay.inferred != report.inferred) std::exit(5);
   ++cases;
 }
+static void coalescedScalarStorage() {
+  LLVMContext context;Module module("coalesced storage",context);DIBuilder debug(module);
+  auto *file=debug.createFile("bitfields.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,"control",false,"",0);
+  auto *word=debug.createBasicType("unsigned",32,dwarf::DW_ATE_unsigned);
+  auto *pointer=debug.createPointerType(word,64);
+  auto annotations=debug.getOrCreateArray({MDTuple::get(context,{
+      MDString::get(context,"btf_decl_tag"),MDString::get(context,"readonly")})});
+  auto make=[&](bool qualified,bool overlap,unsigned width=16) {
+    SmallVector<Metadata *,5> fields{
+      debug.createMemberType(file,"pointer",file,1,64,64,0,DINode::FlagZero,pointer),
+      debug.createBitFieldMemberType(file,"low",file,1,32,64,64,DINode::FlagZero,word,
+          qualified ? annotations : DINodeArray()),
+      debug.createBitFieldMemberType(file,"flags",file,1,width,96,64,DINode::FlagZero,word),
+      debug.createBitFieldMemberType(file,"high",file,1,1,112,64,DINode::FlagZero,word)};
+    if(overlap)fields.push_back(debug.createMemberType(file,"overlap",file,1,64,64,96,DINode::FlagZero,pointer));
+    return debug.createStructType(file,"record",file,1,overlap || width>32 ? 192:128,
+        64,DINode::FlagZero,nullptr,debug.getOrCreateArray(fields));
+  };
+  auto *plain=make(false,false),*qualified=make(true,false),*overlap=make(false,true),*wide=make(false,false,33);
+  debug.finalize();
+  auto check=[&](DIType *type,uint64_t offset,uint64_t bytes,bool expected) {
+    if(ebpfos::scalarSourceSpan(type,offset,bytes)!=expected)std::exit(90);
+    ++cases;
+  };
+  check(plain,8,8,true); // Logical flags extend past their 32-bit type in one storage group.
+  check(plain,0,8,false);check(plain,12,8,false);
+  check(qualified,8,8,false);check(qualified,12,4,false);
+  check(overlap,8,8,false);check(wide,8,8,false);
+}
+
 int main() {
+  coalescedScalarStorage();
   auto required=[&](StringRef name,StringRef body,uint64_t bytes,bool expected,StringRef callees="",StringRef tag="",bool inferred=false) {
     LLVMContext context;SMDiagnostic diagnostic;
     auto module=parseAssemblyString("define i64 @entry(ptr %p,i1 %c) null_pointer_is_valid {\n"+
