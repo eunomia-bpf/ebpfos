@@ -834,5 +834,41 @@
     },
     "write_estimate": "/workspaces/uc1-inputs/codegen/input15-remaining-write-estimate.json",
     "scope": "This input15 step only; excludes earlier partial placement-worker retirement totals to avoid double counting. Remaining-write zero refers to completed common preparation, not future image export/link jobs."
+  },
+  "source_binding_retirement": {
+    "time": "2026-11-04T15:40:06.803782+00:00",
+    "reason": "Closed source/native producer mismatch; existing generic source recovery passes real Linux-body export. Matched cached native/source capture now supersedes failed old queued cohort. No live job reads retired roots; current inputs/config no longer queue them. Original modules and failed-run logs retained.",
+    "retired": [
+      {
+        "path": "/workspaces/uc1-inputs/codegen/common-prepared.tar.gz",
+        "allocated_bytes": 2605211648
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/export-before-stale-driver",
+        "allocated_bytes": 4931584
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/export-before",
+        "allocated_bytes": 4931584
+      },
+      {
+        "path": "/var/tmp/uc1-codegen-prepared",
+        "allocated_bytes": 8777945088
+      },
+      {
+        "path": "/var/tmp/uc1-codegen-source-recovery",
+        "allocated_bytes": 4657152
+      }
+    ],
+    "persistent_reclaimed_allocated_bytes": 2615074816,
+    "scratch_reclaimed_allocated_bytes": 8782602240,
+    "remaining_running_compilation_writes_bytes": 0,
+    "matched_captured_bytes": 330271328,
+    "scope": "Does not include unmeasured linker automatic temporary cleanup or earlier15GB retirement totals",
+    "final_storage": {
+      "time": "2026-11-04T15:40:58.672695+00:00",
+      "du_output": "6418567168\t/workspaces/uc1-inputs\n",
+      "returncode": 0
+    }
   }
 }

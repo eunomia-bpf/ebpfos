@@ -153,17 +153,17 @@
   "memory_mib": 2048,
   "timeout_seconds": 1800,
   "cycles": 5,
-  "product_config": "/workspaces/uc1-inputs/codegen/native-proof/kernel.config",
+  "product_config": "/workspaces/uc1-inputs/codegen/matched-native/kernel.config",
   "same_bpf_inputs": true,
   "abi_controls_separate": true,
-  "status": "planned; no product timing result yet",
+  "status": "matched cached native/source recaptured after original exporter producer mismatch; regenerate common BPF then export both arms; no timing result",
   "setup": [
     "/bin/busybox cp /hello /tmp/hello",
     "/bin/busybox printf \"Hello world\\n\" > /tmp/hello.expected",
     "/tmp/hello > /tmp/hello.actual",
     "/bin/busybox cmp /tmp/hello.expected /tmp/hello.actual"
   ],
-  "native_image": "/workspaces/perf-inputs/2026-11-02-rung1/native.bzImage",
+  "native_image": "/workspaces/uc1-inputs/codegen/matched-native/native.bzImage",
   "aot_images": {
     "before": "/workspaces/uc1-inputs/codegen/image-before/aot.bzImage",
     "after": "/workspaces/uc1-inputs/codegen/image-after/aot.bzImage"
