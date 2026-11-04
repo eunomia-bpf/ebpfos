@@ -1459,3 +1459,9 @@ Recorded 2026-11-04. NORULE lane started to delete every rejection added since s
 > 禁止增加非设计要求的任何 verifier / 运行时检查/编译器检查规则. 需要增加的话需要我明确批准. 可以放宽, 不能增加. 改
 
 Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. The hourly audit lists added checks in the verifier, JIT, loader, runtime and compiler tools.
+
+> 我们真正设计里面, 论文里面要有的检查是什么? 你想想?
+
+> 我只是问你, 不是让你增加?
+
+Recorded 2026-11-04. The question changed nothing. The coordinator's hold on part of the NORULE deletion was withdrawn, nothing is restored, and the operator's order to delete stands.
