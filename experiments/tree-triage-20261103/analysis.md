@@ -1950,3 +1950,56 @@ Own jobs are terminal. Private sources, logs, captured tools and guest receipts
 stay under /var/tmp/tree-review089 until this analysis and CSV extract are
 pushed, then are retired. Own scratch below15GiB; no large /workspaces output
 or foreign cleanup. Next is the smallest eligible remaining approved row.
+
+### REVIEW-091 — one callable-inventory reader (2026-11-04)
+
+The approved row still had five independent name-list readers. Extend the
+existing name owner, `tools/componentizer/native_import_names.h`, with
+`readNameList(std::istream&)`; export-abi, private-arguments, task-routes,
+link-units and batch-units now call it. Each line is one complete symbol:
+trim transport whitespace at its edges, preserve internal whitespace, ignore
+blank lines and retain the existing set semantics. No new module, verifier
+integration, program refusal or test registration is introduced.
+
+Trimming must not turn a previously accepted whitespace-only line into a new
+empty-list rejection. The three line-based consumers therefore drop their
+empty-set refusal; their existing stream-error handling remains. This is a
+relaxation under the operator's no-new-check direction. The disconnected
+`task_routes.cpp` source uses the same reader, but is not certified buildable:
+its pre-existing include of `effects/source_effects_core.h` fails after NORULE
+moved that checker into `verifier/` in e86f963212. No build, test or current
+command under tools/, runtime/ or tests/ names task-routes. Do not restore its
+checker or connect verifier/ to repair that retired source.
+
+Code and the experiment-only driver/fixtures were committed before execution
+(a9d4d365f5, 3a1688b7d2 and d6a893598d); the retry uses the committed
+`review091.py`, `review091.cpp` and `review091.ll` beside this analysis.
+Generated outputs stayed under the lane's `/var/tmp/tree-review091` data root.
+The shared builder `tests.toolchain.build` built the actual callers; no private
+compiler recipe or inline experiment job was used.
+
+| Focused result | Observation |
+|---|---|
+| Current caller builds | export-abi, private-arguments, link-units and batch-units pass |
+| Host executions | 15 pass: shared reader plus both actual compiler CLIs over five inventories |
+| Actual KVM executions | The same 15 calls pass on `/workspaces/ptview-inputs/bzImage`; 23 GiB available before launch |
+| Real inventory input | `/workspaces/LIVEAOT-inputs/coherent-abi/native/native-callable-symbols.txt`, 20,762 unique names |
+| Other inventory inputs | Duplicates; CRLF and edge whitespace; whitespace-only lines; names with internal spaces |
+| Total successful-driver elapsed time | 48.116692 seconds |
+
+The first build's missing retired header is retained as a real diagnostic,
+not a passing caller. The next experiment-driver attempt supplied a list to
+the maintained guest launch string API and stopped before QEMU; d6a893598d
+corrects that setup and is committed before the successful retry. Neither
+failed attempt is claimed as KVM execution. One concurrent HEAD move also
+refused a commit before the path-limited retry; no foreign index entry was
+resolved or overwritten.
+
+The LLVM fixture deliberately has no eligible ABI rewrite: the actual CLI
+runs establish successful empty-inventory handling and valid bitcode, not a
+new ABI transformation result. The KVM run executes metadata/compiler tools;
+it is not a BPF load, kernel publication, whole-image A/B result or measurement.
+No registered pytest/lit case was added. Other lanes' drafts, protected AOT
+producer paths, design files and NORULE deletions remain untouched. Raw outputs
+may retire after this extract is published; the committed driver reproduces
+the focused check through the existing builders and guest module.
