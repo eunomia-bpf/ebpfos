@@ -362,3 +362,22 @@ kernel/bpf/fixups.c,bpf_do_misc_fixups,"if ((!insn->dst_reg && i + 1 >= insn_cnt
 kernel/bpf/fixups.c,bpf_do_misc_fixups,orphan KOperation payload sidecar\n,e4c933c28022eb4a6739c7d4ebf822738bf87a3b
 kernel/bpf/map_in_map.c,bpf_map_fd_get_ptr,"if (!inner_map_meta->ops->map_meta_equal(inner_map_meta, inner_map))",54ab0ebef504ea9b6c4e76322ced35a58178f21b
 kernel/bpf/map_in_map.c,bpf_map_fd_get_ptr,if (!bpf_ebpfos_map_external_get(inner_map)),54ab0ebef504ea9b6c4e76322ced35a58178f21b
+kernel/bpf/native_abi.h,bpf_native_classes,if (!size || size > 16 || !is_power_of_2(size)),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_classes,if (IS_ERR(element) || (a->nelems && (!size || size > 16 / a->nelems))),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_classes,"if (!leaf || (!btf_type_is_int(leaf) && !btf_is_any_enum(leaf)) ||
+       offset * 8 + bits >= 128 || width > 128 - offset * 8 - bits)",839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_classify,if (!t),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_classify,if (classes[i] == BPF_NC_SSE),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,native_pointer_word,if (offset),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,native_pointer_word,if (*pointer && *pointer != id),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,native_pointer_word,if (i * size > offset),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,native_pointer_word,if (bit % 8 || bit / 8 > offset),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,native_pointer_word,if ((BTF_INFO_KIND(t->info) == BTF_KIND_UNION) && (*pointer || before)),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (variadic && !IS_ENABLED(CONFIG_X86_64)),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (nargs > MAX_BPF_FUNC_ARGS && !trusted_native),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (!params[i].type),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (alignment == ~0U),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (alignment > MAX_BPF_STACK),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_plan,if (size > MAX_BPF_STACK - abi->stack_size),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_tail,if (count == ~0U),839baa43316dc47f3a2db5e4c58c1aecd154eccf
+kernel/bpf/native_abi.h,bpf_native_abi_tail,if (overflow > (MAX_BPF_STACK - abi->stack_size) / 8),839baa43316dc47f3a2db5e4c58c1aecd154eccf
