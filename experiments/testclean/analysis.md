@@ -2289,3 +2289,35 @@ Conclusion: the resource option and completed-stage reuse pass their focused
 host and actual KVM checks. The existing module and existing test item are
 extended; no parallel runner or new test case is added. Deciding raw outputs
 and compiled controls remain retained; completed TEST scratch is cleaned.
+
+## Current integration after GS write-footprint query, November 4
+
+Question: does current production compile/load/run integration retain its
+behavior after ADMIT927c92925a extends the original GS write-footprint query?
+
+Setup: TEST reuses the existing finite protocol function check through make
+kvm-test and the explicit stage memory option. The guest uses the declared
+retained KOPS-enabled E9 image and current producer/extractor. No new full
+Source cohort, A recovery or B job starts. Fresh memory satisfies the operator
+prerequisite. The query records a GS template tag; its consumer must prove the
+original source CPU template and destination binding. It grants no selected-
+instance capability by the tag alone and changes no emitted instruction here.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current production compile/load/run integration | Pass;64.5207s outer,45.18s pytest | results/test-20261104T093926Z/receipt-summary.json |
+| Normal verifier and execution behavior | Untagged refuses; native and verified tagged return7; scope mappings hold | Same raw guest output and original test assertions |
+| Owner fixed Native48 upstream negatives | Invalid/uninitialized registers and stack writes remain refused; no unsafe execution | Same run's owner-refusal-receipts.json and copied negative-results.csv |
+
+Limits: this finite integration fixture does not itself exercise GS-specific
+source authority or the CPU-template proof. The owner's original-source query
+and fixed-image comparisons remain bounded separate evidence. No current-main
+kernel composition, E6/class totals, new verification share, full A3/A4 result
+or B acceptance is inferred. The existing A recoveries remain with their sole
+owners. IMAGE owns B after MEASURE's per-definition comparison.
+
+Conclusion: the current production integration passes and the owner's
+refusal controls remain separately recorded. No new product failure needs a
+lane handoff. Deciding compiled controls and guest output remain retained;
+completed TEST node scratch is cleaned. TEST's durable inputs are retained
+because they remain reusable; no foreign or queued input is retired.
