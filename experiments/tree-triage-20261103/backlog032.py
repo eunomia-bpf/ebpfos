@@ -1,0 +1,69 @@
+"""Run the two existing section checks with their committed recipe environment.
+
+The narrow pytest options avoid the unrelated shared autouse tool build and
+TEST's pending receipt-writer plugin. No new test is registered.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+import pytest
+from tools.kvm_guest import wait_for_guest_memory
+
+
+class GuestOptions:
+    def __init__(self, mode):
+        self.mode = mode
+        self.calls = []
+
+    def pytest_addoption(self, parser):
+        parser.addoption('--kernel-image', type=Path)
+        parser.addoption('--guest-results', type=Path)
+
+    def pytest_runtest_setup(self, item):
+        if self.mode == 'after':
+            subprocess.run(['free', '-g'], check=True)
+            wait_for_guest_memory('TREE BACKLOG-032', minimum=12)
+
+    def pytest_runtest_logreport(self, report):
+        if report.when == 'call':
+            self.calls.append(dict(test=report.nodeid, outcome=report.outcome))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--mode', choices=('before', 'after'), required=True)
+    args = parser.parse_args()
+    out = args.output.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    recipe = json.loads((ROOT/'experiments/aot/section/config.json').read_text())
+    # Qualify what the recipe supplies, without accidental ambient tools.
+    for name in ('SECTION_SYMBOL_EXPORT_DRIVER', 'WK_NATIVE_CODEGEN', 'SECTION_CENSUS_COMPILER'):
+        os.environ.pop(name, None)
+    os.environ.update(recipe['test_environment'])
+    os.environ['EBPFOS_TEST_TOOLS'] = str(out/'tools')
+    options = GuestOptions(args.mode)
+    tests = ('test_no_source_debug_info_exports_btf_and_calls_native',
+             'test_guest_constant_import_executes_original_initializer')
+    arguments = ['--noconftest', '-o', 'addopts=--import-mode=importlib --tb=short -ra',
+                 '-q', '-s', '--kernel-image', recipe['kernel_image'],
+                 '--guest-results', str(out/('raw-'+args.mode)),
+                 '--basetemp='+str(out/('pytest-'+args.mode))]
+    arguments += ['runtime/tests/test_section_metadata_kvm.py::'+test for test in tests]
+    rc = pytest.main(arguments, plugins=[options])
+    summary = dict(mode=args.mode, pytest_exit=int(rc), calls=options.calls,
+                   recipe_environment=recipe['test_environment'],
+                   census_override=os.environ.get('SECTION_CENSUS_COMPILER'))
+    (out/(args.mode+'-summary.json')).write_text(json.dumps(summary, indent=2)+'\n')
+    wanted = 'skipped' if args.mode == 'before' else 'passed'
+    assert rc == 0 and [row['outcome'] for row in options.calls] == [wanted, wanted], summary
+
+
+if __name__ == '__main__':
+    main()
