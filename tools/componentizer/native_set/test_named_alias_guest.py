@@ -4,6 +4,7 @@ import csv
 import gzip
 import io
 import json
+import re
 from pathlib import Path
 import subprocess
 import pytest
@@ -51,8 +52,26 @@ def test_named_alias(guest_arguments):
     for index in [1, 2]:
         run('source-extra-' + str(index), [*source_flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-o', work / ('source-extra-' + str(index) + '.bc')])
     run('source', ['llvm-link-18', work / 'source-main.bc', work / 'source-extra-1.bc', work / 'source-extra-2.bc', '-o', work / 'source.bc'])
-    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_again,literal_wide', work / 'source.bc', '-o', work / 'merged.bc'])
+    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_again,literal_wide,literal_extent', work / 'source.bc', '-o', work / 'merged.bc'])
     merger = build('native_set/test_merged_storage.cpp')
+    # An unknown Native array bound cannot remove a same-position candidate.
+    native_ir = run('native-opaque-ir', ['llvm-dis-18', work / 'native-named.bc', '-o', '-']).stdout.decode()
+    peer = next(line for line in native_ir.splitlines() if line.startswith('@') and 'c"a different extent' in line)
+    expression = re.search(r'!dbg !(\d+)', peer).group(1)
+    metadata = dict(re.findall(r'^!(\d+) = (.*)$', native_ir, re.M))
+    variable = re.search(r'var: !(\d+)', metadata[expression]).group(1)
+    array = re.search(r'type: !(\d+)', metadata[variable]).group(1)
+    element = re.search(r'baseType: !(\d+)', metadata[array]).group(1)
+    fresh = max(map(int, metadata)) + 1
+    opaque = re.sub(r'type: !\d+', 'type: !' + str(fresh), metadata[variable], count=1)
+    native_ir = native_ir.replace('!' + variable + ' = ' + metadata[variable], '!' + variable + ' = ' + opaque)
+    native_ir += '\n!' + str(fresh) + ' = !DICompositeType(tag: DW_TAG_array_type, baseType: !' + element + ', elements: !' + str(fresh + 1) + ')\n'
+    native_ir += '!' + str(fresh + 1) + ' = !{!' + str(fresh + 2) + '}\n!' + str(fresh + 2) + ' = !DISubrange(count: -1)\n'
+    (work / 'native-opaque.ll').write_text(native_ir)
+    opaque_build = run('native-opaque', [*flags, '-no-pie', work / 'native-opaque.ll', '-o', work / 'native-opaque'])
+    assert b'ignoring invalid debug info' not in opaque_build.stderr
+    missing_type = run('opaque-refusal', [merger, work / 'merged.bc', work / 'opaque.bc', work / 'native-opaque'], failed=True)
+    assert missing_type.returncode == 10 and not (work / 'opaque.bc').exists()
     run('rename', [merger, work / 'merged.bc', work / 'renamed.bc', work / 'image'])
     if args.before:
         before = run('before', [args.before.resolve(), work / 'renamed.bc', work / 'image', work / 'before.bc', '--require-bound'], failed=True)

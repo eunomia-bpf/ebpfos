@@ -34,7 +34,8 @@ private:
   struct Declaration {
     std::map<std::string,std::set<llvm::object::SectionedAddress>> instances;
     std::map<std::string,std::set<std::string>> linkageNames;
-    std::set<std::string> unresolved;
+    std::set<std::string> unresolved,unknownArrayTypes;
+    std::map<std::string,std::map<llvm::object::SectionedAddress,std::set<std::string>>> arrayTypes;
   };
   std::map<Key,Declaration> addresses;
   std::set<std::string> nativeUnits;
@@ -102,10 +103,76 @@ private:
     }
     return result.value_or("");
   }
+  // A source position may contain several anonymous arrays. Their declared
+  // bounds and primitive element type distinguish them before byte validation.
+  static std::optional<std::string> arrayIdentity(uint64_t count,uint64_t bits,
+      uint64_t encoding,llvm::StringRef name) {
+    if(!count || !bits || bits%8 || count>UINT64_MAX/bits || !encoding || name.empty())return {};
+    return "array:"+std::to_string(count)+":"+std::to_string(bits)+":"+
+        std::to_string(encoding)+":"+name.str();
+  }
+  static std::optional<std::string> sourceArrayIdentity(llvm::DIType *type) {
+    using namespace llvm;
+    auto *array=dyn_cast_or_null<DICompositeType>(type);
+    if(!array || array->getTag()!=dwarf::DW_TAG_array_type || (array->getFlags()&DINode::FlagVector) ||
+        !array->getAnnotations().empty() || array->getElements().size()!=1)return {};
+    auto *element=dyn_cast_or_null<DIBasicType>(array->getBaseType());
+    auto *range=dyn_cast<DISubrange>(array->getElements()[0]);
+    if(!element || !range || range->getRawUpperBound() || range->getRawStride())return {};
+    auto *count=mdconst::dyn_extract_or_null<ConstantInt>(range->getRawCountNode());
+    auto *lower=mdconst::dyn_extract_or_null<ConstantInt>(range->getRawLowerBound());
+    if(!count || count->isNegative() || (range->getRawLowerBound() && (!lower || !lower->isZero())))return {};
+    auto n=count->getLimitedValue(),bits=element->getSizeInBits();
+    auto key=arrayIdentity(n,bits,element->getEncoding(),element->getName());
+    return key && array->getSizeInBits()==n*bits?key:std::nullopt;
+  }
+  static bool distinctArrayType(unsigned tag) {
+    using namespace llvm;
+    return tag==dwarf::DW_TAG_const_type || tag==dwarf::DW_TAG_volatile_type ||
+          tag==dwarf::DW_TAG_restrict_type || tag==dwarf::DW_TAG_pointer_type ||
+          tag==dwarf::DW_TAG_reference_type || tag==dwarf::DW_TAG_rvalue_reference_type ||
+          tag==dwarf::DW_TAG_structure_type || tag==dwarf::DW_TAG_union_type ||
+          tag==dwarf::DW_TAG_class_type || tag==dwarf::DW_TAG_enumeration_type;
+  }
+  static std::optional<std::string> nativeArrayIdentity(llvm::DWARFDie type) {
+    using namespace llvm;
+    if(!type)return {};
+    // These explicit type constructors cannot be the unqualified primitive
+    // array being sought. Missing/opaque types remain unknown, never absent.
+    if(type.getTag()!=dwarf::DW_TAG_array_type)
+      return distinctArrayType(type.getTag()) || type.getTag()==dwarf::DW_TAG_base_type?
+          std::optional<std::string>("nonarray"):std::nullopt;
+    if(auto vector=type.find(dwarf::DW_AT_GNU_vector))
+      return dwarf::toUnsigned(vector)==std::optional<uint64_t>(1)?
+          std::optional<std::string>("vector"):std::nullopt;
+    if(type.find(dwarf::DW_AT_byte_stride) || type.find(dwarf::DW_AT_bit_stride))return {};
+    auto element=type.getAttributeValueAsReferencedDie(dwarf::DW_AT_type);
+    if(element && distinctArrayType(element.getTag()))return "nonprimitive-element";
+    if(!element || element.getTag()!=dwarf::DW_TAG_base_type || element.hasChildren())return {};
+    auto bytes=dwarf::toUnsigned(element.find(dwarf::DW_AT_byte_size));
+    auto encoding=dwarf::toUnsigned(element.find(dwarf::DW_AT_encoding));
+    auto *name=element.getName(DINameKind::ShortName);
+    if(!bytes || *bytes>UINT64_MAX/8 || !encoding || !name)return {};
+    std::optional<uint64_t> count;
+    for(auto range:type.children()) {
+      if(count || range.getTag()!=dwarf::DW_TAG_subrange_type || range.hasChildren() ||
+          range.find(dwarf::DW_AT_byte_stride) || range.find(dwarf::DW_AT_bit_stride))return {};
+      auto lower=range.find(dwarf::DW_AT_lower_bound);
+      if(lower && dwarf::toUnsigned(lower)!=std::optional<uint64_t>(0))return {};
+      auto size=range.find(dwarf::DW_AT_count);auto upper=range.find(dwarf::DW_AT_upper_bound);
+      if(size)count=dwarf::toUnsigned(size);
+      else if(auto bound=dwarf::toUnsigned(upper);bound && *bound<UINT64_MAX)count=*bound+1;
+      if(!count || (upper && dwarf::toUnsigned(upper)!=std::optional<uint64_t>(*count-1)))return {};
+    }
+    if(!count)return {};
+    auto key=arrayIdentity(*count,*bytes*8,*encoding,name);
+    auto size=type.find(dwarf::DW_AT_byte_size);
+    return key && (!size || dwarf::toUnsigned(size)==std::optional<uint64_t>((*count)*(*bytes)))?key:std::nullopt;
+  }
   // Every recorded origin of a pooled anonymous constant must resolve to
   // the same original native object. Equal bytes cannot select an origin.
   using Origin=std::pair<Key,std::string>;
-  static std::set<Origin> anonymousOrigins(llvm::GlobalVariable &global,bool pathIdentity) {
+  static std::set<Origin> anonymousOrigins(llvm::GlobalVariable &global,bool pathIdentity,bool arrayType=false) {
     using namespace llvm;
     if(!global.isConstant() || !global.hasInitializer() || global.isInterposable() ||
         !global.hasGlobalUnnamedAddr() || global.getAddressSpace() || global.isThreadLocal() ||
@@ -128,7 +195,12 @@ private:
             unit=std::move(current);
           }
         }
-      result.emplace(Key{*identity,variable->getLine(),"",""},unit.value_or(""));
+      std::string shape;
+      if(arrayType) {
+        auto type=sourceArrayIdentity(variable->getType());if(!type)return {};
+        shape=*type;
+      }
+      result.emplace(Key{*identity,variable->getLine(),"",shape},unit.value_or(""));
     }
     return result;
   }
@@ -154,21 +226,40 @@ private:
     return false;
   }
   std::optional<std::string> findAnonymous(llvm::GlobalVariable &global,bool matchExtent,
-      std::optional<StaticAllocation> *storage) {
-    auto origins=anonymousOrigins(global,false);
-    auto paths=matchExtent?std::set<Origin>{}:anonymousOrigins(global,true);
+      std::optional<StaticAllocation> *storage,bool arrayType=false) {
+    auto origins=anonymousOrigins(global,false,arrayType);
+    auto paths=matchExtent?std::set<Origin>{}:anonymousOrigins(global,true,arrayType);
     if(origins.empty() && paths.empty())return {};
     if(!loaded)load(*global.getParent());
     if(!matchExtent && (origins.empty() || llvm::any_of(origins,[&](auto &origin) {
-      return !addresses.count(origin.first);
+      auto key=origin.first;if(arrayType)std::get<3>(key).clear();
+      return !addresses.count(key);
     })))origins=std::move(paths);
     if(origins.empty())return {};
     // Several literals can share a macro expansion's file and line. Their
     // complete origin sets distinguish them; identical sets still conflict.
     for(auto &other:global.getParent()->globals())if(&other!=&global)
       for(bool pathIdentity:{false,true}) {
-        auto otherOrigins=anonymousOrigins(other,pathIdentity);
-        if(otherOrigins.size()==origins.size() && llvm::all_of(origins,[&](auto &origin) {
+        auto otherOrigins=anonymousOrigins(other,pathIdentity,arrayType);
+        auto compared=origins;
+        if(arrayType && otherOrigins.empty()) {
+          llvm::SmallVector<llvm::DIGlobalVariableExpression *,2> descriptions;
+          ebpfos::sourceGlobalDebug(other,descriptions);
+          bool distinct=llvm::all_of(descriptions,[](auto *description) {
+            auto *type=description->getVariable()->getType();if(!type)return false;
+            if(auto *array=llvm::dyn_cast<llvm::DICompositeType>(type);
+                array && array->getTag()==llvm::dwarf::DW_TAG_array_type)type=array->getBaseType();
+            return type && distinctArrayType(type->getTag());
+          });
+          if(!distinct) {
+            otherOrigins=anonymousOrigins(other,pathIdentity);
+            compared.clear();
+            for(auto origin:origins) {
+              std::get<3>(origin.first).clear();compared.insert(std::move(origin));
+            }
+          }
+        }
+        if(otherOrigins.size()==compared.size() && llvm::all_of(compared,[&](auto &origin) {
           return llvm::any_of(otherOrigins,[&](auto &otherOrigin) {
             return origin.first==otherOrigin.first && (origin.second.empty() ||
                 otherOrigin.second.empty() || origin.second==otherOrigin.second);
@@ -177,16 +268,28 @@ private:
       }
     std::optional<std::set<llvm::object::SectionedAddress>> candidates;
     for(auto &[key,unit]:origins) {
-      auto found=addresses.find(key);if(found==addresses.end())return {};
+      auto locationKey=key;if(arrayType)std::get<3>(locationKey).clear();
+      auto found=addresses.find(locationKey);if(found==addresses.end())return {};
       auto &declaration=found->second;auto instance=declaration.instances.find(unit);
       if(instance==declaration.instances.end()) {
         if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
         instance=declaration.instances.begin();
       }
       if(instance->second.empty() || declaration.unresolved.count(instance->first))return {};
-      if(!candidates)candidates=instance->second;
+      auto locations=instance->second;
+      if(arrayType) {
+        if(declaration.unknownArrayTypes.count(instance->first))return {};
+        auto types=declaration.arrayTypes.find(instance->first);
+        if(types==declaration.arrayTypes.end())return {};
+        for(auto at=locations.begin();at!=locations.end();) {
+          auto shapes=types->second.find(*at);
+          if(shapes==types->second.end() || !shapes->second.count(std::get<3>(key)))at=locations.erase(at);
+          else ++at;
+        }
+      }
+      if(!candidates)candidates=std::move(locations);
       else for(auto at=candidates->begin();at!=candidates->end();)
-        if(!instance->second.count(*at))at=candidates->erase(at);else ++at;
+        if(!locations.count(*at))at=candidates->erase(at);else ++at;
       if(candidates->empty())return {};
     }
     // Uniqueness follows from every source origin, before inspecting bytes.
@@ -311,6 +414,11 @@ private:
             // not disappear and leave another unit's allocation as a match.
             auto &declaration=addresses[*key];
             auto &instance=declaration.instances[unitIdentity];
+            std::optional<std::string> arrayShape;
+            if(std::get<2>(*key).empty()) {
+              arrayShape=nativeArrayIdentity(die.getAttributeValueAsReferencedDie(dwarf::DW_AT_type));
+              if(!arrayShape)declaration.unknownArrayTypes.insert(unitIdentity);
+            }
             auto linkage=dwarf::toString(die.findRecursively(
                 {dwarf::DW_AT_linkage_name,dwarf::DW_AT_MIPS_linkage_name}));
             if(linkage && *linkage && **linkage)
@@ -350,6 +458,7 @@ private:
               if(failure)consumeError(std::move(failure));
               else if(address && cursor.tell()==bytes.size()) {
                 instance.insert(*address);exact=true;
+                if(arrayShape)declaration.arrayTypes[unitIdentity][*address].insert(*arrayShape);
               }
             }
             if(!exact)declaration.unresolved.insert(unitIdentity);
@@ -423,7 +532,10 @@ public:
         !global.getValueType()->isSized()))return {};
     auto key=sourceKey(global,!matchExtent);
     auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,true,true);
-    if(!key && !pathKey)return findAnonymous(global,matchExtent,storage);
+    if(!key && !pathKey) {
+      if(auto name=findAnonymous(global,matchExtent,storage))return name;
+      return findAnonymous(global,matchExtent,storage,/*arrayType=*/true);
+    }
     if(!loaded)load(*global.getParent());
     // DWARF 4 has no file digests. Its recorded absolute source path and C
     // scope can still recover an ordinary symbol. This supplies no typed

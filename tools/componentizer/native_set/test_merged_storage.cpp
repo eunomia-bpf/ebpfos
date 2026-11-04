@@ -73,7 +73,17 @@ int main(int argc,char **argv)
         GlobalValue::InternalLinkage,initializer,"duplicate_source_location");
     duplicate->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
     for(auto *description:descriptions)duplicate->addDebugInfo(description);
-    if(bindings.find(global,false))return 14;duplicate->eraseFromParent();
+    if(bindings.find(global,false))return 14;
+    duplicate->eraseMetadata(LLVMContext::MD_dbg);
+    for(auto *description:descriptions) {
+     auto *v=description->getVariable();
+     auto *unknown=DIBasicType::get(context,dwarf::DW_TAG_unspecified_type,"opaque storage type");
+     auto *opaque=DIGlobalVariable::getDistinct(context,v->getScope(),v->getName(),v->getLinkageName(),
+         v->getFile(),v->getLine(),unknown,true,true,v->getStaticDataMemberDeclaration(),
+         v->getTemplateParams(),v->getAlignInBits(),v->getAnnotations());
+     duplicate->addDebugInfo(DIGlobalVariableExpression::get(context,opaque,description->getExpression()));
+    }
+    if(bindings.find(global,false))return 20;duplicate->eraseFromParent();
     // Equal bytes at a different recorded location cannot recover identity.
     auto *v=descriptions.front()->getVariable();
     auto *wrong=DIGlobalVariable::getDistinct(context,v->getScope(),v->getName(),v->getLinkageName(),
@@ -121,7 +131,7 @@ int main(int argc,char **argv)
   global.setLinkage(GlobalValue::WeakODRLinkage);
   global.setName("__compiler_merged_"+std::to_string(found++));
  }
- if(found!=1 || (argc==4 && (anonymousFound!=2 || pooledFound!=1)) || verifyModule(*module,&errs()))return 5;
+ if(found!=1 || (argc==4 && (anonymousFound!=3 || pooledFound!=1)) || verifyModule(*module,&errs()))return 5;
  std::error_code ec;raw_fd_ostream out(argv[2],ec);if(ec)return 6;
  WriteBitcodeToFile(*module,out);return 0;
 }
