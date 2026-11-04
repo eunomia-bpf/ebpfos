@@ -26,7 +26,7 @@ int main(int argc,char **argv)
  auto module=parseIRFile(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  std::set<std::string> selected;
- if(direct){std::ifstream input(argv[4]);selected=ebpfos::readNameList(input);if(!input.eof()||selected.empty())return 1;}
+ if(direct){std::ifstream input(argv[4]);selected=ebpfos::readNameList(input);if(!input.eof())return 1;}
  std::vector<Function *> exports;
  for(auto &function:*module)if(!function.isDeclaration() &&
     (direct ? selected.count(function.getName().str()) &&

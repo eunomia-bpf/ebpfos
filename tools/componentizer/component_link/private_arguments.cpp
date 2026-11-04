@@ -26,7 +26,7 @@ int main(int argc,char **argv){
  if(!module){error.print(argv[0],errs());return 3;}
  std::ifstream input(argv[2]);
  auto selected=ebpfos::readNameList(input);
- if(!input.eof()||selected.empty())return 4;
+ if(!input.eof())return 4;
  SmallVector<Function *,16> candidates;json::Array report;
  for(auto &function:*module){
   if(function.isDeclaration()||selected.count(function.getName().str())||!function.hasLinkOnceODRLinkage()||function.isVarArg()||function.use_empty())continue;

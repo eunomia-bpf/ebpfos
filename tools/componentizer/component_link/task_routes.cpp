@@ -25,7 +25,7 @@ using Names=std::set<std::string>;
 static Names names(const char *file) {
  std::ifstream input(file);
  auto result=ebpfos::readNameList(input);
- if(!input.eof()||result.empty())throw std::runtime_error("empty or unreadable name list");return result;
+ if(!input.eof())throw std::runtime_error("unreadable name list");return result;
 }
 struct Route {
  Names members,roots,failures;
