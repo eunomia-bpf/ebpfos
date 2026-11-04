@@ -1,0 +1,9 @@
+{
+  "retained": "/workspaces/uc1-inputs/codegen/matched-compiled",
+  "standalone": "/var/tmp/uc1-codegen-matched/providers",
+  "output": "/var/tmp/uc1-codegen-matched/prepared",
+  "native": "/workspaces/uc1-inputs/codegen/native-data-binding/native.o",
+  "compiler": "/workspaces/uc1-inputs/codegen/current-tools/census-unit",
+  "codegen": "/workspaces/uc1-inputs/codegen/bpf-codegen",
+  "libbpf": "/workspaces/VERIFIER-inputs/rung1-current/exporter/libbpf/libbpf.a"
+}
