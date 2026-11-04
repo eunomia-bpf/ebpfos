@@ -12,6 +12,18 @@ int main(int argc,char **argv)
  if(argc!=3 && argc!=4)return 2;
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module)return 3;
+ GlobalVariable *shared=nullptr;
+ if(auto *function=module->getFunction("header_one"))
+  shared=dyn_cast<GlobalVariable>(cast<ReturnInst>(function->back().getTerminator())->getReturnValue()->stripPointerCasts());
+ if(argc==4 && !shared)return 25;
+ if(shared) {
+  SmallVector<DIGlobalVariableExpression *,2> info;shared->getDebugInfo(info);
+  for(auto *node:module->getNamedMetadata("llvm.dbg.cu")->operands()) {
+   auto *unit=cast<DICompileUnit>(node);SmallVector<Metadata *,16> retained;
+   for(auto *item:unit->getGlobalVariables())if(!llvm::is_contained(info,item))retained.push_back(item);
+   unit->replaceGlobalVariables(MDTuple::get(context,retained));
+  }
+ }
  unsigned found=0,anonymousFound=0,pooledFound=0;
  ebpfos::native_set::StaticDataIdentities allocations(argc==4?argv[3]:nullptr);
  ebpfos::native_set::SourceStaticVariables bindings(argc==4?argv[3]:nullptr,allocations);
@@ -28,8 +40,37 @@ int main(int argc,char **argv)
    global.setLinkage(GlobalValue::WeakODRLinkage);
    if(argc==4) {
     auto original=bindings.find(global,false);if(!original)return 10;
+    if(auto *table=module->getGlobalVariable("literal_table",true)) {
+     auto *init=table->getInitializer();
+     auto *first=init->getAggregateElement(0u);auto *second=init->getAggregateElement(1u);
+     if(first->stripPointerCasts()==&global || second->stripPointerCasts()==&global) {
+      table->setInitializer(ConstantArray::get(cast<ArrayType>(table->getValueType()),{second,first}));
+      if(bindings.find(global,false))return 21;
+      table->setInitializer(init);if(bindings.find(global,false)!=original)return 22;
+      auto *unmapped=new GlobalVariable(*module,table->getValueType(),false,
+          GlobalValue::InternalLinkage,init,"unmapped_initializer");
+      SmallVector<DIGlobalVariableExpression *,1> tableInfo;table->getDebugInfo(tableInfo);
+      auto *v=tableInfo.front()->getVariable();
+      auto *unknown=DIGlobalVariable::getDistinct(context,v->getScope(),"unmapped_initializer",
+          "unmapped_initializer",v->getFile(),v->getLine()+1000000,v->getType(),true,true,
+          v->getStaticDataMemberDeclaration(),v->getTemplateParams(),v->getAlignInBits(),v->getAnnotations());
+      unmapped->addDebugInfo(DIGlobalVariableExpression::get(context,unknown,DIExpression::get(context,{})));
+      if(bindings.find(global,false))return 23;
+      unmapped->eraseFromParent();if(bindings.find(global,false)!=original)return 24;
+     }
+    }
     pooledFound+=descriptions.size()>1;
-    if(descriptions.size()>1) {
+    if(&global==shared) {
+     auto *unit=module->getFunction("alias_step")->getSubprogram()->getUnit();
+     SmallVector<Metadata *,16> saved,claimed;
+     for(auto *item:unit->getGlobalVariables())saved.push_back(item);
+     claimed=saved;claimed.append(descriptions.begin(),descriptions.end());
+     unit->replaceGlobalVariables(MDTuple::get(context,claimed));
+     if(bindings.find(global,false))return 26;
+     unit->replaceGlobalVariables(MDTuple::get(context,saved));
+     if(bindings.find(global,false)!=original)return 27;
+    }
+    if(descriptions.size()>1 && &global!=shared) {
      unsigned unique=0,ambiguous=0;
      for(auto *description:descriptions) {
       global.eraseMetadata(LLVMContext::MD_dbg);global.addDebugInfo(description);
@@ -131,7 +172,7 @@ int main(int argc,char **argv)
   global.setLinkage(GlobalValue::WeakODRLinkage);
   global.setName("__compiler_merged_"+std::to_string(found++));
  }
- if(found!=1 || (argc==4 && (anonymousFound!=3 || pooledFound!=1)) || verifyModule(*module,&errs()))return 5;
+ if(found!=1 || (argc==4 && (anonymousFound!=6 || pooledFound!=2)) || verifyModule(*module,&errs()))return 5;
  std::error_code ec;raw_fd_ostream out(argv[2],ec);if(ec)return 6;
  WriteBitcodeToFile(*module,out);return 0;
 }

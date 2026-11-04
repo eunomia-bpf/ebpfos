@@ -1,0 +1,237 @@
+{
+  "question": "Can exact named source-initializer slots and convergence of all compatible native CU instances bind ambiguous anonymous storage without content-based selection?",
+  "cohort": "28 G regression roots: 3 remaining storage failures and 25 previous trusted loads; not an E9, whole-class or whole-image run.",
+  "base": {
+    "base": "/workspaces/vpointer-inputs/g-array-type-20261104T121713Z/publish",
+    "main": "ad64203336a05f1b5cab5f4044e36fbee3753dea"
+  },
+  "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+  "kernel": "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel",
+  "sdk": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk",
+  "selection": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/selection.json",
+  "original_inputs": "/workspaces/vpointer-inputs/composed-20261104T092025Z/extracted",
+  "build_commands": {
+    "kernel-globals.so": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/kernel/tools/include",
+      "-shared",
+      "-fPIC",
+      "-Wl,-z,defs",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/tools/componentizer/native_set/kernel_global_storage_pass.cpp",
+      "-l:libbpf.so.1",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/compiler/kernel-globals.so"
+    ],
+    "field-tool": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/kernel/tools/include",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk/tools/componentizer/idioms/field_write_table.cpp",
+      "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/compiler/field-tool"
+    ]
+  },
+  "replay_command": [
+    "python3",
+    "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/replay.py"
+  ],
+  "receipts": [
+    {
+      "batch": "batch-000",
+      "roots": [
+        "devt_from_partuuid",
+        "trace_raw_output_percpu_alloc_percpu",
+        "tsx_parse_cmdline",
+        "trace_set_options",
+        "queue_max_wzeroes_unmap_sectors_show",
+        "rcu_tasks_bootup_oddness",
+        "acpi_ds_exec_end_op",
+        "trace_raw_output_pstate_sample",
+        "idle_threads_init",
+        "acpi_get_madt_revision",
+        "pm_profile_show",
+        "bpf_validate_kop_proof_seq",
+        "entry_prepare",
+        "module_remove_driver",
+        "trace_raw_output_iomap_readpage_class",
+        "msi_setup_device_data",
+        "alloc_pci_root_info",
+        "print_other_cpu_stall",
+        "trace_event_raw_event_sched_prepare_exec",
+        "acpi_set_gpe_wake_mask",
+        "container_dev_init",
+        "acpi_ds_eval_buffer_field_operands",
+        "param_get_ulong",
+        "acpi_ut_get_region_name",
+        "adr_show",
+        "btf_type_str",
+        "acpi_ut_repair_name",
+        "trace_probe_print_args"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "tools.aot.export",
+        "--files",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/batch-000/export/files.json",
+        "--constant-pools",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/batch-000/export/pools.json",
+        "--driver",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/exporter/image_export",
+        "--kernel-image",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/kernel/native.bzImage",
+        "--run",
+        "/workspaces/repository/results/vpointer-g-initializer-20261104T134942Z-final/batch-000",
+        "--output",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/batch-000-export",
+        "--native",
+        "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+        "--objtool",
+        "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+        "--config",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/kernel/kernel.config",
+        "--source-config",
+        "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+        "--memory-mib",
+        "2048",
+        "--cache",
+        "/var/tmp/vpointer-g-initializer-20261104T134942Z-final-cache"
+      ],
+      "returncode": 1,
+      "raw": "/workspaces/repository/results/vpointer-g-initializer-20261104T134942Z-final/batch-000",
+      "output": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/batch-000-export"
+    }
+  ],
+  "before": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/before.json",
+  "summary": {
+    "before_target_rejections": 3,
+    "after_target_rejections": 2,
+    "verified_before": 0,
+    "verified_after": 0,
+    "tiers": {
+      "trusted": 26,
+      "pipeline_bug": 2
+    },
+    "barriers": {
+      "pointer_provenance": 7,
+      "native_call_contract": 12,
+      "return_abi": 2,
+      "native_sequence": 4,
+      "unresolved_symbol": 2,
+      "btf_metadata": 1
+    },
+    "changed": [
+      {
+        "function": "trace_set_options",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.100.7538'",
+        "after_tier": "pipeline_bug",
+        "after_barrier_class": "unresolved_symbol",
+        "after_barrier": "Unresolved original/native extern '.str.17.22309'",
+        "after_unresolved_symbol": ".str.17.22309",
+        "verified_error": "0",
+        "load_error": "-3",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-initializer-20261104T134942Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "tsx_parse_cmdline",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.5.22545'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function strcmp requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-initializer-20261104T134942Z-final/batch-000/run/objects/loads.csv.gz"
+      }
+    ]
+  },
+  "focused_test": {
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "--guest",
+      "--guest-config",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/guest-config.json",
+      "-q",
+      "tools/componentizer/native_set/test_named_alias_guest.py"
+    ],
+    "working_directory": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/sdk",
+    "guest_config": {
+      "tools/componentizer/native_set": [
+        "--work",
+        "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/fixture",
+        "--out",
+        "/workspaces/repository/results/vpointer-g-initializer-20261104T134942Z-final/named-alias",
+        "--image",
+        "/workspaces/vpointer-inputs/composed-20261104T092025Z/kernel/native.bzImage",
+        "--codegen",
+        "/workspaces/vpointer-inputs/composed-20261104T092025Z/compiler/bpf-codegen",
+        "--pahole",
+        "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole"
+      ]
+    },
+    "log": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/guest-test.log",
+    "result": "1 passed, 1 existing marker warning in 118.09 seconds",
+    "comparisons": 4096,
+    "errors": 0,
+    "execution_scope": "Independent map-backed alias_step differential control; host binder controls cover anonymous storage identity, not in-place native/Linux execution."
+  },
+  "initial_trial": {
+    "path": "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z",
+    "result": "G 3 -> 3: table literals bound, next string still unresolved; CU convergence added afterward."
+  },
+  "e9_refreshed": false,
+  "recorded_utc": "2026-11-04T14:50:25.015598+00:00",
+  "cleanup": {
+    "allocated_bytes_reclaimed": 49426432,
+    "removed": [
+      "/var/tmp/vpointer-initializer-tools",
+      "/var/tmp/vpointer-initializer-pydeps",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/fixture/guest",
+      "/workspaces/vpointer-inputs/g-initializer-20261104T134942Z/final/fixture/guest"
+    ]
+  }
+}

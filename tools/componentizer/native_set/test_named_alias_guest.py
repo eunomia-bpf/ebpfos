@@ -35,7 +35,8 @@ def test_named_alias(guest_arguments):
     flags = ['clang-18', '-O0', '-fsigned-char', '-g', '-gdwarf-5']
     run('native-ir', [*flags, '-DNAMED_ALIAS_EXECUTABLE', '-emit-llvm', '-c', source, '-o', work / 'native-source.bc'])
     for index in [1, 2]:
-        run('native-extra-' + str(index), [*flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-emit-llvm', '-c', source, '-o', work / ('native-extra-' + str(index) + '.bc')])
+        (work / ('extra-' + str(index) + '.c')).write_text('#include "' + str(source) + '"\n')
+        run('native-extra-' + str(index), [*flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-emit-llvm', '-c', work / ('extra-' + str(index) + '.c'), '-o', work / ('native-extra-' + str(index) + '.bc')])
     run('native-pool', ['llvm-link-18', work / 'native-extra-1.bc', work / 'native-extra-2.bc', '-o', work / 'native-pool.bc'])
     run('native-merge', ['opt-18', '-passes=constmerge', work / 'native-pool.bc', '-o', work / 'native-pooled.bc'])
     run('native-link', ['llvm-link-18', work / 'native-source.bc', work / 'native-pooled.bc', '-o', work / 'native-linked.bc'])
@@ -50,9 +51,9 @@ def test_named_alias(guest_arguments):
     source_flags = ['clang-18', '-O1', '-Xclang', '-disable-llvm-passes', '-fsigned-char', '-g', '-gdwarf-5', '-target', 'bpf', '-emit-llvm', '-c', source]
     run('source-main', [*source_flags, '-o', work / 'source-main.bc'])
     for index in [1, 2]:
-        run('source-extra-' + str(index), [*source_flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-o', work / ('source-extra-' + str(index) + '.bc')])
+        run('source-extra-' + str(index), [*source_flags[:-1], work / ('extra-' + str(index) + '.c'), '-DNAMED_ALIAS_EXTRA=' + str(index), '-o', work / ('source-extra-' + str(index) + '.bc')])
     run('source', ['llvm-link-18', work / 'source-main.bc', work / 'source-extra-1.bc', work / 'source-extra-2.bc', '-o', work / 'source.bc'])
-    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_again,literal_wide,literal_extent', work / 'source.bc', '-o', work / 'merged.bc'])
+    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_again,literal_wide,literal_extent,literal_index,header_one,header_two', work / 'source.bc', '-o', work / 'merged.bc'])
     merger = build('native_set/test_merged_storage.cpp')
     # An unknown Native array bound cannot remove a same-position candidate.
     native_ir = run('native-opaque-ir', ['llvm-dis-18', work / 'native-named.bc', '-o', '-']).stdout.decode()
@@ -72,13 +73,28 @@ def test_named_alias(guest_arguments):
     assert b'ignoring invalid debug info' not in opaque_build.stderr
     missing_type = run('opaque-refusal', [merger, work / 'merged.bc', work / 'opaque.bc', work / 'native-opaque'], failed=True)
     assert missing_type.returncode == 10 and not (work / 'opaque.bc').exists()
+    # Compatible CUs must identify one allocation; two same-valued objects
+    # with the same source origin cannot be selected by their contents.
+    pool = run('separate-ir', ['llvm-dis-18', work / 'native-pool.bc', '-o', '-']).stdout.decode()
+    lines = pool.splitlines()
+    selected = [i for i, line in enumerate(lines) if line.startswith('@') and 'c"shared source' in line]
+    assert len(selected) == 2
+    for index in selected:
+        lines[index] = lines[index].replace('unnamed_addr ', '')
+    (work / 'native-separate-pool.ll').write_text('\n'.join(lines) + '\n')
+    run('separate-merge', ['opt-18', '-passes=constmerge', work / 'native-separate-pool.ll', '-o', work / 'native-separate-pool.bc'])
+    run('separate-link', ['llvm-link-18', work / 'native-source.bc', work / 'native-separate-pool.bc', '-o', work / 'native-separate-linked.bc'])
+    run('separate-names', ['opt-18', '-load-pass-plugin=' + str(names), '-passes=wk-native-symbol-names,verify', work / 'native-separate-linked.bc', '-o', work / 'native-separate.bc'])
+    run('separate-native', [*flags, '-no-pie', work / 'native-separate.bc', '-o', work / 'native-separate'])
+    separate = run('separate-refusal', [merger, work / 'merged.bc', work / 'separate-out.bc', work / 'native-separate'], failed=True)
+    assert separate.returncode == 10 and not (work / 'separate-out.bc').exists()
     run('rename', [merger, work / 'merged.bc', work / 'renamed.bc', work / 'image'])
     if args.before:
         before = run('before', [args.before.resolve(), work / 'renamed.bc', work / 'image', work / 'before.bc', '--require-bound'], failed=True)
         assert before.returncode == 6 and not (work / 'before.bc').exists()
     binder = build('native_set/typed_kernel_globals.cpp')
     bindings = json.loads(run('bind', [binder, work / 'renamed.bc', work / 'image', work / 'bound.bc', '--require-bound']).stdout)
-    assert sum(row['status'] == 'typed kernel symbol' for row in bindings) == 2
+    assert {'states', 'extra'} <= {row['symbol'] for row in bindings if row['status'] == 'typed kernel symbol'}
     # Anonymous addresses are recovered on the complete host module. The
     # execution control below retains only alias_step's original named arrays.
     bound_ir = run('bound-ir', ['llvm-dis-18', work / 'bound.bc', '-o', '-']).stdout.decode()

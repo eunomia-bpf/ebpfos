@@ -7,6 +7,7 @@
 #include "llvm/DebugInfo/DWARF/DWARFDie.h"
 #include "llvm/DebugInfo/DWARF/DWARFDataExtractor.h"
 #include "llvm/IR/Constants.h"
+#include "llvm/IR/GlobalAlias.h"
 #include "llvm/IR/Instructions.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Operator.h"
@@ -35,6 +36,7 @@ private:
     std::map<std::string,std::set<llvm::object::SectionedAddress>> instances;
     std::map<std::string,std::set<std::string>> linkageNames;
     std::set<std::string> unresolved,unknownArrayTypes;
+    std::map<std::string,std::set<std::string>> unresolvedTypes;
     std::map<std::string,std::map<llvm::object::SectionedAddress,std::set<std::string>>> arrayTypes;
   };
   std::map<Key,Declaration> addresses;
@@ -103,6 +105,12 @@ private:
     }
     return result.value_or("");
   }
+  static std::optional<Key> bindingKey(llvm::GlobalVariable &global,bool expression,
+      bool pathIdentity,bool external=false) {
+    llvm::SmallVector<llvm::DIGlobalVariableExpression *,2> descriptions;
+    ebpfos::sourceGlobalDebug(global,descriptions);
+    return sourceKey(descriptions,expression,external?global.getName():llvm::StringRef{},pathIdentity);
+  }
   // A source position may contain several anonymous arrays. Their declared
   // bounds and primitive element type distinguish them before byte validation.
   static std::optional<std::string> arrayIdentity(uint64_t count,uint64_t bits,
@@ -111,19 +119,24 @@ private:
     return "array:"+std::to_string(count)+":"+std::to_string(bits)+":"+
         std::to_string(encoding)+":"+name.str();
   }
-  static std::optional<std::string> sourceArrayIdentity(llvm::DIType *type) {
+  static std::optional<std::string> sourceArrayIdentity(llvm::DIType *type,bool pointerArray=false) {
     using namespace llvm;
     auto *array=dyn_cast_or_null<DICompositeType>(type);
     if(!array || array->getTag()!=dwarf::DW_TAG_array_type || (array->getFlags()&DINode::FlagVector) ||
         !array->getAnnotations().empty() || array->getElements().size()!=1)return {};
     auto *element=dyn_cast_or_null<DIBasicType>(array->getBaseType());
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(array->getBaseType());
+    bool pointerType=pointer && pointer->getTag()==dwarf::DW_TAG_pointer_type &&
+        !pointer->getDWARFAddressSpace() && pointer->getAnnotations().empty();
     auto *range=dyn_cast<DISubrange>(array->getElements()[0]);
-    if(!element || !range || range->getRawUpperBound() || range->getRawStride())return {};
+    if((pointerArray?!pointerType:!element) || !range || range->getRawUpperBound() || range->getRawStride())return {};
     auto *count=mdconst::dyn_extract_or_null<ConstantInt>(range->getRawCountNode());
     auto *lower=mdconst::dyn_extract_or_null<ConstantInt>(range->getRawLowerBound());
     if(!count || count->isNegative() || (range->getRawLowerBound() && (!lower || !lower->isZero())))return {};
-    auto n=count->getLimitedValue(),bits=element->getSizeInBits();
-    auto key=arrayIdentity(n,bits,element->getEncoding(),element->getName());
+    auto n=count->getLimitedValue(),bits=pointerArray?pointer->getSizeInBits():element->getSizeInBits();
+    auto key=arrayIdentity(n,bits,pointerArray?dwarf::DW_ATE_address:element->getEncoding(),
+        pointerArray?llvm::StringRef("pointer"):element->getName());
+    if(key && pointerArray)*key="pointer:"+*key;
     return key && array->getSizeInBits()==n*bits?key:std::nullopt;
   }
   static bool distinctArrayType(unsigned tag) {
@@ -147,11 +160,15 @@ private:
           std::optional<std::string>("vector"):std::nullopt;
     if(type.find(dwarf::DW_AT_byte_stride) || type.find(dwarf::DW_AT_bit_stride))return {};
     auto element=type.getAttributeValueAsReferencedDie(dwarf::DW_AT_type);
-    if(element && distinctArrayType(element.getTag()))return "nonprimitive-element";
-    if(!element || element.getTag()!=dwarf::DW_TAG_base_type || element.hasChildren())return {};
+    bool pointer=element && element.getTag()==dwarf::DW_TAG_pointer_type;
+    if(element && distinctArrayType(element.getTag()) && !pointer)return "nonprimitive-element";
+    if(!element || (!pointer && element.getTag()!=dwarf::DW_TAG_base_type) || element.hasChildren())return {};
+    if(pointer && element.find(dwarf::DW_AT_address_class))return {};
     auto bytes=dwarf::toUnsigned(element.find(dwarf::DW_AT_byte_size));
-    auto encoding=dwarf::toUnsigned(element.find(dwarf::DW_AT_encoding));
-    auto *name=element.getName(DINameKind::ShortName);
+    if(pointer && !bytes)bytes=element.getDwarfUnit()->getAddressByteSize();
+    auto encoding=pointer?std::optional<uint64_t>(dwarf::DW_ATE_address):
+        dwarf::toUnsigned(element.find(dwarf::DW_AT_encoding));
+    auto *name=pointer?"pointer":element.getName(DINameKind::ShortName);
     if(!bytes || *bytes>UINT64_MAX/8 || !encoding || !name)return {};
     std::optional<uint64_t> count;
     for(auto range:type.children()) {
@@ -166,6 +183,7 @@ private:
     }
     if(!count)return {};
     auto key=arrayIdentity(*count,*bytes*8,*encoding,name);
+    if(key && pointer)*key="pointer:"+*key;
     auto size=type.find(dwarf::DW_AT_byte_size);
     return key && (!size || dwarf::toUnsigned(size)==std::optional<uint64_t>((*count)*(*bytes)))?key:std::nullopt;
   }
@@ -225,8 +243,94 @@ private:
     }
     return false;
   }
+  // A named C initializer supplies a binding point, not a live pointer read.
+  // Resolve its exact original/native allocation and pointer-array layout,
+  // then use the same source slot in the linked ELF initializer. Validate the
+  // complete table's values only after those coordinates establish identity.
+  std::optional<llvm::object::SectionedAddress> initializerReference(llvm::GlobalVariable &target) {
+    using namespace llvm;
+    if(anonymousOrigins(target,true).empty())return {};
+    auto image=object::ObjectFile::createObjectFile(path);
+    if(!image){consumeError(image.takeError());return {};}
+    auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
+    auto &layout=target.getParent()->getDataLayout();auto pointerBytes=layout.getPointerSize();
+    if(!elf || elf->getEType()!=ELF::ET_EXEC || pointerBytes!=elf->getBytesInAddress() ||
+        layout.isLittleEndian()!=elf->isLittleEndian())return {};
+    std::set<object::SectionedAddress> references;
+    for(auto &root:target.getParent()->globals()) {
+      if(&root==&target || !root.hasInitializer())continue;
+      SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceGlobalDebug(root,descriptions);
+      if(descriptions.empty())continue;
+      SmallVector<Constant *,16> pending{root.getInitializer()};SmallPtrSet<Constant *,32> seen;
+      bool refers=false;
+      while(!pending.empty()) {
+        auto *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+        if(value==&target){refers=true;break;}
+        if(auto *alias=dyn_cast<GlobalAlias>(value))pending.push_back(alias->getAliasee());
+        else if(!isa<GlobalValue>(value))for(auto &operand:value->operands())
+          if(auto *constant=dyn_cast<Constant>(operand))pending.push_back(constant);
+      }
+      if(!refers)continue;
+      auto *array=dyn_cast<ArrayType>(root.getValueType());
+      if(!array || !array->getElementType()->isPointerTy() || array->getElementType()->getPointerAddressSpace() ||
+          root.isInterposable() || root.getAddressSpace() || root.isThreadLocal() || root.isExternallyInitialized() ||
+          (!bindingKey(root,false,false,true) && !bindingKey(root,false,true,true)))return {};
+      auto expected=arrayIdentity(array->getNumElements(),pointerBytes*8,dwarf::DW_ATE_address,"pointer");
+      if(!expected)return {};
+      *expected="pointer:"+*expected;
+      for(auto *description:descriptions)
+        if(!description->getVariable()->isDefinition() || description->getExpression()->getNumElements() ||
+            !description->getVariable()->getAnnotations().empty() ||
+            sourceArrayIdentity(description->getVariable()->getType(),true)!=expected)return {};
+      std::optional<StaticAllocation> storage;
+      if(!find(root,false,&storage,/*external=*/true) || !storage)return {};
+      auto bytes=layout.getTypeAllocSize(root.getValueType());
+      if(bytes.isScalable() || storage->bytes!=bytes.getFixedValue() ||
+          !allocations.namedAllocation(storage->name,storage->bytes))return {};
+      auto key=bindingKey(root,true,false,true);
+      if(!key || !addresses.count(*key))key=bindingKey(root,true,true,true);
+      if(!key || !addresses.count(*key))return {};
+      auto &declaration=addresses.at(*key);auto unit=sourceUnit(root);
+      auto instance=declaration.instances.find(unit);
+      if(instance==declaration.instances.end()) {
+        if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
+        instance=declaration.instances.begin();
+      }
+      if(instance->second.size()!=1 || declaration.unknownArrayTypes.count(instance->first))return {};
+      auto types=declaration.arrayTypes.find(instance->first);if(types==declaration.arrayTypes.end())return {};
+      auto shapes=types->second.find(*instance->second.begin());
+      if(shapes==types->second.end() || !shapes->second.count(*expected))return {};
+      std::optional<StringRef> contents;
+      for(auto section:elf->sections()) {
+        auto name=section.getName();if(!name){consumeError(name.takeError());return {};}
+        if(*name!=storage->section)continue;
+        if(contents)return {};
+        auto data=section.getContents();if(!data){consumeError(data.takeError());return {};}
+        if(section.getAddress()+storage->offset!=instance->second.begin()->Address)return {};
+        contents=*data;
+      }
+      if(!contents || storage->offset>contents->size() || storage->bytes>contents->size()-storage->offset)return {};
+      DataExtractor data(*contents,elf->isLittleEndian(),pointerBytes);uint64_t at=storage->offset;
+      for(uint64_t i=0;i<array->getNumElements();++i) {
+        auto *element=root.getInitializer()->getAggregateElement(unsigned(i));if(!element)return {};
+        auto value=data.getAddress(&at);
+        if(isa<ConstantPointerNull>(element)){if(value)return {};continue;}
+        auto *leaf=dyn_cast<GlobalVariable>(element->stripPointerCasts());
+        if(!leaf || !leaf->isConstant() || !leaf->hasInitializer() || leaf->isInterposable() ||
+            leaf->isThreadLocal() || leaf->getAddressSpace() || leaf->isExternallyInitialized() ||
+            !isa<ConstantDataSequential>(leaf->getInitializer()))return {};
+        auto size=layout.getTypeAllocSize(leaf->getValueType());if(size.isScalable())return {};
+        object::SectionedAddress address{value};
+        auto object=allocations.allocationAt(address,size.getFixedValue());
+        if(!object || !anonymousRepresentation(*leaf,*object))return {};
+        if(leaf==&target)references.insert(address);
+      }
+    }
+    return references.size()==1?std::optional<object::SectionedAddress>(*references.begin()):std::nullopt;
+  }
   std::optional<std::string> findAnonymous(llvm::GlobalVariable &global,bool matchExtent,
-      std::optional<StaticAllocation> *storage,bool arrayType=false) {
+      std::optional<StaticAllocation> *storage,bool arrayType=false,
+      std::optional<llvm::object::SectionedAddress> reference={}) {
     auto origins=anonymousOrigins(global,false,arrayType);
     auto paths=matchExtent?std::set<Origin>{}:anonymousOrigins(global,true,arrayType);
     if(origins.empty() && paths.empty())return {};
@@ -264,35 +368,59 @@ private:
             return origin.first==otherOrigin.first && (origin.second.empty() ||
                 otherOrigin.second.empty() || origin.second==otherOrigin.second);
           });
-        }))return {};
+        })) {
+          auto otherReference=reference?initializerReference(other):std::nullopt;
+          if(!otherReference || (otherReference->Address==reference->Address &&
+              otherReference->SectionIndex==reference->SectionIndex))return {};
+        }
       }
     std::optional<std::set<llvm::object::SectionedAddress>> candidates;
     for(auto &[key,unit]:origins) {
       auto locationKey=key;if(arrayType)std::get<3>(locationKey).clear();
       auto found=addresses.find(locationKey);if(found==addresses.end())return {};
       auto &declaration=found->second;auto instance=declaration.instances.find(unit);
-      if(instance==declaration.instances.end()) {
-        if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
-        instance=declaration.instances.begin();
-      }
-      if(instance->second.empty() || declaration.unresolved.count(instance->first))return {};
-      auto locations=instance->second;
-      if(arrayType) {
-        if(declaration.unknownArrayTypes.count(instance->first))return {};
-        auto types=declaration.arrayTypes.find(instance->first);
-        if(types==declaration.arrayTypes.end())return {};
-        for(auto at=locations.begin();at!=locations.end();) {
-          auto shapes=types->second.find(*at);
-          if(shapes==types->second.end() || !shapes->second.count(std::get<3>(key)))at=locations.erase(at);
-          else ++at;
-        }
-      }
+      bool unknownUnit=instance==declaration.instances.end();
+      if(unknownUnit && !unit.empty() && nativeUnits.count(unit))return {};
+      std::optional<std::set<llvm::object::SectionedAddress>> agreed;
+      auto collect=[&](auto &entry) {
+        auto &nativeUnit=entry.first;auto locations=entry.second;
+        if(arrayType) {
+          if(declaration.unknownArrayTypes.count(nativeUnit) ||
+              declaration.unresolvedTypes[nativeUnit].count(std::get<3>(key)))return false;
+          auto types=declaration.arrayTypes.find(nativeUnit);
+          for(auto at=locations.begin();at!=locations.end();) {
+            auto shapes=types==declaration.arrayTypes.end()?nullptr:&types->second;
+            if(!shapes || !shapes->count(*at) || !shapes->at(*at).count(std::get<3>(key)))at=locations.erase(at);
+            else ++at;
+          }
+          // A fully described different type is not this declaration.
+          if(unknownUnit && locations.empty())return true;
+        } else if(declaration.unresolved.count(nativeUnit))return false;
+        if(locations.empty())return false;
+        if(!agreed)agreed=std::move(locations);
+        else if(agreed->size()!=locations.size() || !llvm::all_of(locations,[&](auto address) {
+          return agreed->count(address);
+        }))return false;
+        return true;
+      };
+      if(unknownUnit) {
+        // Lost CU membership cannot choose one header instance. Every
+        // compatible native unit must describe the same complete locations.
+        for(auto &entry:declaration.instances)if(!collect(entry))return {};
+      } else if(!collect(*instance))return {};
+      if(!agreed)return {};
+      auto locations=std::move(*agreed);
       if(!candidates)candidates=std::move(locations);
       else for(auto at=candidates->begin();at!=candidates->end();)
         if(!locations.count(*at))at=candidates->erase(at);else ++at;
       if(candidates->empty())return {};
     }
-    // Uniqueness follows from every source origin, before inspecting bytes.
+    // An independently proved C initializer can distinguish tied origins.
+    if(reference) {
+      if(!candidates->count(*reference))return {};
+      candidates=std::set<llvm::object::SectionedAddress>{*reference};
+    }
+    // Uniqueness follows from source evidence, before inspecting bytes.
     if(candidates->size()!=1)return {};
     auto bytes=llvm::cast<llvm::ConstantDataSequential>(global.getInitializer())->getRawDataValues().size();
     auto object=allocations.allocationAt(*candidates->begin(),bytes);
@@ -391,7 +519,7 @@ private:
     // locals in the image must not populate a whole-kernel location cache.
     std::set<Key> requested;
     for(auto &global:module.globals())for(bool pathIdentity:{false,true})
-      if(auto key=sourceKey(global,true,pathIdentity))requested.insert(*key);
+      if(auto key=bindingKey(global,true,pathIdentity,true))requested.insert(*key);
       else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))requested.insert(key);
     for(auto &unit:context->compile_units()) {
       const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
@@ -415,10 +543,8 @@ private:
             auto &declaration=addresses[*key];
             auto &instance=declaration.instances[unitIdentity];
             std::optional<std::string> arrayShape;
-            if(std::get<2>(*key).empty()) {
-              arrayShape=nativeArrayIdentity(die.getAttributeValueAsReferencedDie(dwarf::DW_AT_type));
-              if(!arrayShape)declaration.unknownArrayTypes.insert(unitIdentity);
-            }
+            arrayShape=nativeArrayIdentity(die.getAttributeValueAsReferencedDie(dwarf::DW_AT_type));
+            if(!arrayShape)declaration.unknownArrayTypes.insert(unitIdentity);
             auto linkage=dwarf::toString(die.findRecursively(
                 {dwarf::DW_AT_linkage_name,dwarf::DW_AT_MIPS_linkage_name}));
             if(linkage && *linkage && **linkage)
@@ -461,7 +587,10 @@ private:
                 if(arrayShape)declaration.arrayTypes[unitIdentity][*address].insert(*arrayShape);
               }
             }
-            if(!exact)declaration.unresolved.insert(unitIdentity);
+            if(!exact) {
+              declaration.unresolved.insert(unitIdentity);
+              if(arrayShape)declaration.unresolvedTypes[unitIdentity].insert(*arrayShape);
+            }
         }
         for(auto child:die.children())visit(child,depth+1);
       };
@@ -527,14 +656,19 @@ public:
     return originals;
   }
   std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true,
-      std::optional<StaticAllocation> *storage=nullptr) {
+      std::optional<StaticAllocation> *storage=nullptr,bool external=false) {
     if(matchExtent && (global.getAddressSpace() || global.isThreadLocal() ||
         !global.getValueType()->isSized()))return {};
-    auto key=sourceKey(global,!matchExtent);
-    auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,true,true);
+    auto key=bindingKey(global,!matchExtent,false,external);
+    auto pathKey=matchExtent?std::optional<Key>{}:bindingKey(global,true,true,external);
     if(!key && !pathKey) {
       if(auto name=findAnonymous(global,matchExtent,storage))return name;
-      return findAnonymous(global,matchExtent,storage,/*arrayType=*/true);
+      if(auto name=findAnonymous(global,matchExtent,storage,/*arrayType=*/true))return name;
+      if(auto reference=initializerReference(global)) {
+        if(auto name=findAnonymous(global,matchExtent,storage,false,reference))return name;
+        return findAnonymous(global,matchExtent,storage,true,reference);
+      }
+      return {};
     }
     if(!loaded)load(*global.getParent());
     // DWARF 4 has no file digests. Its recorded absolute source path and C
@@ -544,8 +678,8 @@ public:
     if(!key)return {};
     auto unit=sourceUnit(global);
     for(auto &other:global.getParent()->globals())
-      if(&other!=&global && (sourceKey(other,!matchExtent)==key ||
-          (!matchExtent && sourceKey(other,true,true)==key))) {
+      if(&other!=&global && (bindingKey(other,!matchExtent,false,external)==key ||
+          (!matchExtent && bindingKey(other,true,true,external)==key))) {
         auto otherUnit=sourceUnit(other);
         if(unit.empty() || otherUnit.empty() || unit==otherUnit)return {};
       }
