@@ -1,0 +1,121 @@
+# KOperations: instruction-family census, 2026-11-04
+
+## Question and scope
+
+Which original inline-assembly instruction families occur in the paper targets and the passing rung-1 Native49/AOT51 `native_sequence` class, and which already have implementation modules?
+
+**The census covers all 4,956 original class members and all 25 targets.** Its ranking is distinct **blocked-function source incidence**: a function belongs to the original `native_sequence` rejection class and contains that family in its own original source body. Families overlap. This is neither a causal per-opcode rejection count nor a count of functions newly verifiable after fixing one family. The original verifier rejects the opaque native sequence; it does not attribute that rejection to an individual x86 opcode. Earlier successful lowering can remove some source instances. Unknown later barriers remain conjunctive.
+
+The CSV has one ranked source-family row per family, one row per target, and an explicit undecoded-encoding row. `functions` on a family row counts distinct class members, not instruction sites. `target_names` crosses that family with the 25 target bodies, taking the earliest retained rung containing each target. Exact MC opcodes retain widths/forms; family names use the existing inventory's leading alphabetic MC opcode prefix. Thus `XSHA256` groups as `XSHA`, and `PREFETCHT0` as `PREFETCHT`. This grouping is diagnostic, never a lowering rule.
+
+## Setup and method
+
+- Original rejection authority: `/workspaces/verify-inputs/passing-recorded/classified.json.gz`, 19,194 trusted definitions, including 4,956 `native_sequence` rows. This census reuses those observations; it does not publish a new image share.
+- Accepted rung 1 source: `/workspaces/VERIFIER-inputs/rung1-current/linked-ir.bc` plus the two PI modules in its `source-modules.json`. The main module has 21,233 definitions; the PI modules supply the remaining three, including the exact `__pi_` names. They must not be silently dropped.
+- Network-only targets: `/workspaces/IMAGE-inputs/02-network-current-v6/linked-ir.bc` (Native42). Ext4-only target: `/workspaces/IMAGE-inputs/03-filesystems-dynamic-matched/linked-ir.bc` (Native36). These target observations do not enlarge the rung-1 class denominator.
+- Reused `p-x86-inline-mc-inventory` from `tools/componentizer/plan/asm_inline_inventory.h`. It expands LLVM operand constraints and decodes through LLVM MC. The existing `p-x86-koperation-data` pass supplies `btf-bindings.tsv` and `opcode-manifest.tsv`; kernel descriptor source supplies operations not enumerated there. No product scanner, decoder, report generator, gate, test, or alternate implementation was added.
+- Executed plugin: `/var/tmp/orgt-test-tools/content/plan-x86_ir_pass/85d2ac06b34278306d2193aaf81bdaeff81967ddb9e782eb09ac0bed4a3af77d/plan-x86_ir_pass.so`. Entry repository revision `33f94b281b`; main advanced concurrently during inspection. Existing plugin and retained sources are declared explicitly rather than presented as a clean current-main compilation.
+- Main-module MC inventory exits 0 in 30.421 s, peak RSS 1,363,820 KiB. It sees 32,401 sites, 32,362 decoded sites, 31 MC parse failures and 8 empty-template indirect-constraint failures. PI and extracted network/filesystem target inventories also exit 0. Streaming original-IR collection and target extraction peak at 1,980,840 KiB; the target/PI MC runs peak at 164,652 KiB. These are host diagnostics, not KVM acceptance.
+- Exact asm/constraint strings join the raw inventory and source owners. Validation caught LLVM's escaped backslashes in exception-table macros; the join was corrected, and every one of the seven literal-byte failure forms now matches its exact reported site count.
+
+Raw receipts: `results/kops-20261104-census/` (`inputs.json`, `mc-status.json`, `mc.stderr`, `catalog.*`, `lower-status.json`, `lower.stderr`). Compact reusable data: `/workspaces/kops-inputs/` (`native49-source-mc.json`, `pi-*-mc.json`, `rung*-targets-mc.json`, `literal-mc.json`, `source-sites-*.json.gz`, `definitions.json`, `target-source-bodies.json`, `census-data.json`, `existing-family-map.json`). Original source modules are reused in place. Own generated target BC and scratch are retired after publication; no other lane input is removed.
+
+## Largest families in the rejected class
+
+| Rank | MC family | Rejected functions containing it | Existing implementation evidence |
+| ---: | --- | ---: | --- |
+| 1 | MOV | 2905 | bpf_ebpfos_kop_read_cr0; bpf_ebpfos_kop_read_cr2; bpf_ebpfos_kop_read_cr3; bpf_ebpfos_kop_read_cr4; bpf_ebpfos_kop_read_selector_cs; bpf_ebpfos_kop_read_selector_ds; bpf_ebpfos_kop_read_selector_es; bpf_ebpfos_kop_read_selector_fs; bpf_ebpfos_kop_read_selector_gs; bpf_ebpfos_kop_read_selector_ss; bpf_ebpfos_kop_reload_cr3; bpf_ebpfos_kop_write_cr0; bpf_ebpfos_kop_write_cr4; percpu_read{8,16,32,64};percpu_area_read*;percpu_store*;fault_load*;fault_store*;buffer_*;read_cr* |
+| 2 | DEC | 1532 | percpu_dec{8,16,32,64};percpu_area_dec*;atomic{32,64} legacy variants |
+| 3 | INC | 1472 | percpu_inc{8,16,32,64};percpu_area_inc*;atomic{32,64} legacy variants |
+| 4 | CALL | 1443 | No descriptor found in inspected catalog/modules |
+| 5 | CMPXCHG | 984 | atomic{32,64};local_cmpxchg{32,64};percpu_cmpxchg* |
+| 6 | XADD | 433 | xadd64;local_add{32,64};percpu_xadd* |
+| 7 | TRAP | 386 | ud2_terminal (conditional on BUG/CFI/FRED configuration) |
+| 8 | ADD | 280 | percpu_add*;local_add*;atomic{32,64} legacy variants |
+| 9 | POP | 275 | No descriptor found in inspected catalog/modules |
+| 10 | PUSHF | 261 | bpf_ebpfos_kop_pushf64 |
+| 11 | STI | 231 | bpf_ebpfos_kop_sti_restore |
+| 12 | CLI | 230 | bpf_ebpfos_kop_cli_save |
+| 13 | TZCNT | 177 | No descriptor found in inspected catalog/modules |
+| 14 | BTS | 174 | bit64;local_bit64_carry |
+| 15 | OR | 147 | percpu_or*;locked_or{8,16};atomic{32,64} legacy variants |
+| 16 | CLAC | 143 | user_access_close (legacy user-window recipe) |
+| 17 | STAC | 143 | user_access_open (legacy user-window recipe) |
+| 18 | BT | 132 | No descriptor found in inspected catalog/modules |
+| 19 | AND | 124 | bpf_ebpfos_kop_ptr_tag_parts; percpu_and*;locked_and{8,16};atomic{32,64} legacy variants |
+| 20 | PAUSE | 120 | No descriptor found in inspected catalog/modules |
+| 21 | MOVSB | 119 | fault_rep*;buffer_mov* (legacy checked sequences) |
+| 22 | JCC | 114 | No descriptor found in inspected catalog/modules |
+| 23 | TEST | 113 | No descriptor found in inspected catalog/modules |
+| 24 | JMP | 112 | No descriptor found in inspected catalog/modules |
+| 25 | OUT | 112 | bpf_ebpfos_kop_out16; bpf_ebpfos_kop_out32; bpf_ebpfos_kop_out8 |
+
+All 114 ranked families and exact MC opcode names are in [census.csv](census.csv). All 4,956 class members have at least one decoded instruction after including the PI modules; that does **not** mean every site in each function decoded.
+
+Additional overlapping source-form indicators within the class: **3,478 functions / 7,810 sites** contain explicit `%gs:` addressing; **1,900 functions / 4,110 sites** contain the literal `lock ` spelling; **174 functions / 212 sites** carry `runtime_ptr_` or `runtime_shift_` patch records. These are source-form indicators, not a second semantic classifier or guaranteed gain. Empty compiler statements occur in 1,751 class functions / 4,324 sites and must not become artificial KOperations.
+
+Literal-byte follow-up uses `llvm-mc-18 --disassemble --show-inst --triple=x86_64-pc-linux-gnu`, not guessed instruction spellings. It identifies INVLPGB (7 sites / 3 class functions), TLBSYNC (6 / 3), SERIALIZE (5 / 5), TPAUSE (1 / 1), XSHA256 (1 / 1), and TILERELEASE (1 site, no class member). The remaining `f2 0f 00 f7` has 10 sites across six source functions; LLVM 18 reports an invalid encoding. Its owners are recorded explicitly in the raw JSON and the class intersection in the CSV. No opcode semantics or descriptor coverage is credited to that undecoded form. The eight empty-template constraint failures contain no opcode to assign.
+
+## Every paper target
+
+The first rejection below is the **original Native49 observation**, not a current-main replay result. Four targets are outside rung 1; their first rejection is not inferred from a different source cohort. A blank family means no decoded machine instruction in the own-body asm sites; it does not imply the function or its callees verify.
+
+| Target | Source rung | Own asm sites | Own MC families | Original rung-1 first rejection |
+| --- | ---: | ---: | --- | --- |
+| `vfs_read` | 1 | 5 | MOV, TRAP | native_sequence |
+| `vfs_write` | 1 | 19 | ADD, CALL, DEC, INC, MOV, TRAP | native_sequence |
+| `ksys_read` | 1 | 2 | CMPXCHG, MOV | native_sequence |
+| `ksys_write` | 1 | 2 | CMPXCHG, MOV | native_sequence |
+| `rw_verify_area` | 1 | 0 | none | pointer_provenance |
+| `vfs_fstatat` | 1 | 0 | none | native_call_contract |
+| `vfs_statx` | 1 | 0 | none | native_call_contract |
+| `cp_new_stat` | 1 | 4 | CALL, CLAC, MOV, MOVSB, STAC | native_sequence |
+| `vfs_getattr` | 1 | 0 | none | native_call_contract |
+| `page_cache_sync_ra` | 1 | 6 | BSR, CALL, DEC, INC | native_sequence |
+| `page_cache_async_ra` | 1 | 7 | AND, BSF, CALL, DEC, INC | native_sequence |
+| `page_cache_ra_order` | 1 | 1 | none | pointer_provenance |
+| `filemap_read` | 1 | 5 | BTS, DEC, XOR | pointer_provenance |
+| `filemap_get_pages` | 1 | 11 | BTS, DEC, MOV, OR, XOR | native_sequence |
+| `generic_file_read_iter` | 1 | 1 | none | pointer_provenance |
+| `ext4_file_read_iter` | 3 | 0 | none | not_in_rung1 |
+| `anon_pipe_read` | 1 | 6 | CMPXCHG, MOV | native_sequence |
+| `anon_pipe_write` | 1 | 5 | CMPXCHG, MOV | native_sequence |
+| `unix_stream_sendmsg` | 2 | 2 | MOV, XADD | not_in_rung1 |
+| `tcp_sendmsg` | 2 | 0 | none | not_in_rung1 |
+| `tcp_recvmsg` | 2 | 1 | MOV | not_in_rung1 |
+| `futex_wake` | 1 | 1 | ADD | native_call_contract |
+| `futex_wait` | 1 | 2 | MOV, PAUSE | native_sequence |
+| `balance_dirty_pages` | 1 | 10 | BSR, MOV | native_sequence |
+| `folio_mark_accessed` | 1 | 10 | AND, CALL, DEC, INC, MOV, OR | native_sequence |
+
+Target-family incidence, independently of first rejection: MOV 13, DEC 6, CALL 5, CMPXCHG 4, INC 4, ADD 2, AND 2, BSR 2, BTS 2, OR 2, TRAP 2, XOR 2, BSF 1, CLAC 1, MOVSB 1, PAUSE 1, STAC 1, XADD 1.
+
+Thirteen targets originally first reject on `native_sequence`; four first reject on pointer provenance, four on native-callee contracts, and four are absent from rung 1. Fixing own assembly can therefore advance a target without immediately admitting it. `rw_verify_area`, `vfs_fstatat`, `vfs_statx`, `vfs_getattr`, `ext4_file_read_iter`, and `tcp_sendmsg` have no own inline-asm sites in their selected original source. `page_cache_ra_order` and `generic_file_read_iter` each have one empty compiler statement. Their current work is not justified by inventing an opcode.
+
+`vfs_read` and `vfs_write` both contain the patched `runtime_ptr_USER_PTR_MAX` MOV and GS reads; `vfs_read` also contains UD2, while `vfs_write` contains preemption-counter INC/DEC and `preempt_schedule_thunk`. The compiler already has `tools/componentizer/indirect/runtime_constants.h` and runtime-capture binding. A missing captured value or a missed supported MOV form belongs there; ordinary MOV semantics do not require a new machine-effect operation. Page-cache and folio bodies additionally expose GS arithmetic, locked BTS/OR/XOR/DEC, and bit scans. The existing per-CPU and atomic modules are the implementation starting points.
+
+## Existing KOperations are not automatically complete coverage
+
+`census.csv` records source existence and exact module locations, not a per-instance soundness verdict. Width, operand ABI, flags, atomicity, memory/field authority, context, CPU feature, exception continuation, and real image BTF binding remain separate obligations.
+
+- `kernel/kernel/ebpfos/koperation_percpu_reads.h` emits one GS load, including the selected original field offset; `percpu_arithmetic.c`, `percpu_stores.c`, `percpu_xadd.c`, and `percpu_cmpxchg.c` already provide the adjacent families. Extend those modules; do not create a new per-function implementation.
+- `koperation.c`, `locked_bits.c`, and `locked_xchg.c` already cover selected atomic/bit widths and results. Many older `atomic32/64`, XADD and flag-return recipes include argument/result bookkeeping instructions. A family name or descriptor match does not establish the operator's one-emitted-opcode requirement.
+- `irq_restore_if` emits MOV/TEST/JE/STI (12 bytes); the buffer MOV recipes emit 43-49 bytes including dynamic bounds checks and LFENCE. They cannot be credited as compliant single-instruction KOperations merely because they have that name. `opcode-manifest.tsv` separately exposes source-instruction bytes and emitted native recipes; PUSHF, CLI, STI, CPUID and other recipes also need operation-by-operation review before reuse.
+- A normal or patched CALL belongs to existing typed-call, static-call binding and machine-context lowering. An opaque universal CALL KOperation would not establish its callee protocol. Existing `fault_call` exception annotation is a separate mechanism.
+- Pure bit scans/arithmetic/ordinary memory operations with an eBPF meaning should use the existing compiler. Only effects without that meaning need the per-opcode KOperation proof. Native source bytes remain valid trusted-tier fallback, and normal verifier rejection must preserve that tier.
+
+## Configuration discovery and limits of the attempted residual check
+
+Rung configuration uses `tinyconfig`, fragments, then `allnoconfig`. The fragments enable EBPFOS/BPF/JIT but omit EBPFOS_KOPERATION, suppressing its default-y-if-EBPFOS. Retained rung 1-4 configs disable it; accepted Native49 has zero `bpf_ebpfos_kop_*` symbols. Step 1 enabled it in an own disposable minimal build: `make ... LLVM=-18 -j1 kernel/ebpfos/` exits 0, 31 objects. Final link, BTF registration, boot and KOperation execution were not established. The earlier memory shortage is historical evidence, not a claim that memory is still unavailable.
+
+To distinguish source incidence from actual residual lowering, a diagnostic ran existing `p-x86-lower,p-x86-inline-mc-inventory` directly on the original whole module. It stops with **`x86 module assembly requires MC object preparation before BPF retargeting`**, exit -6, 21.140 s, peak RSS 1,364,832 KiB. This attempted shortcut supplied neither the production unit preparation nor configured machine/capture metadata. No residual census is claimed from it. Module asm was not erased and no preparation requirement was bypassed. The original full-class prepared/lowered replay products have been retired; their surviving directories contain logs only. A formal replay must use the normal shared compiler and its MC preparation.
+
+Consequently the CSV gives an auditable source census of the real rejected class, including existing-operation coverage, but does not pretend to identify the independently causal opcode or an exact post-lowering residual count. That attribution and admission delta require the Step 3 production lowering and Step 4 current-main replay. No new KVM acceptance, verified-function gain, full-image `native_sequence` count, or six-number measurement is asserted here. No `tools.eval measure` was run.
+
+## Implementation order and lane separation
+
+1. Start vertically with the targets: reuse runtime-constant capture/binding for the patched MOV; bring up existing matching-image operation bindings and audit the GS load/arithmetic families. Their large overlapping class incidence makes them higher value than isolated system opcodes. The census does not require a new per-function annotation or inserted check.
+2. Continue through existing exact-width locked/atomic and UD2 modules as their soundness records and native-vs-KVM tests establish the emitted single instruction. Ordinary bit/branch/arithmetic lowering and native CALL contracts retain their existing modules.
+3. After a family lands, run the authorized current-main class/target replay and report actual native_sequence refusals, newly verified bodies, and the next barrier per target. Source incidences are not promised gains.
+
+Checked VERIFY's source-contract/current-task and sample work (`4c7e314986`, `6b34155724`, `f571ae57a4`), VPOINTER's enclosing/storage changes (`d21e827f75`, `3141033415`) and active composed replay inputs, and ADMIT's original write-scope changes (`c12b1f3236`, `6cf9df8171`). Their existing work remains in place. This commit changes only this analysis and its static CSV; no compiler, verifier, JIT, kernel config, design file or other lane edit is included. It is the requested census-first commit before implementation.
