@@ -29,6 +29,14 @@
 #define L6_PLT_HOLD 0x626
 #define L6_PLT_STACK 0x627
 #define L6_PLT_FILE 0x628
+#define L6_PLT_WORK 0x629
+#define L6_PLT_WORK_STATS 0x62a
+struct l6_plt_work {
+ __u64 iterations, calls, wrong, flags, token, ns, execution;
+ __u64 instructions, enabled, running, native_calls, selected_calls, other_calls;
+ __s32 expected; __u32 kind; __s32 perf_error;
+};
+struct l6_plt_work_payload { __u64 iterations; __s32 expected; __u32 kind; };
 struct l6_plt_file {
  __s32 fd; __u32 token;
  __u64 method_offset, identity, table, method, binding, inode, device, file_bytes;

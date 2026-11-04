@@ -396,6 +396,30 @@ EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/timing/plt/aot.vmlinux \
   -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image
 ```
 
+The PLT continuation worker measurement enables `CONFIG_IO_URING`,
+`CONFIG_KPROBES` and `CONFIG_KPROBE_EVENTS` in the same small image. It adds
+no production worker policy. `kernel_rule_plt_workers.h` counts native,
+selected and other results from deferred fput, inline io_uring, SQPOLL,
+io-wq, and normal/local io_uring task_work. Five phases include workers
+created by a selected task and those same workers retained across detach.
+Each context executes one million calls inside a callback/request; this
+is not one million separate requests. Non-default deferred results are
+recorded as limits rather than rejected by the test. PF_IO_WORKER and
+PF_USER_WORKER bits are recorded separately; a combined flag observation
+does not establish a USER_WORKER-only path. Hardware instruction counters
+cover the timed loop and surrounding counter reads, not a pure stub delta.
+
+The committed experiment runner reuses the existing AOT builder and KVM
+function check; its external module uses `runtime/tests/Kbuild` with a
+separate Kbuild output directory. Run its `build`, `prepare`, then `boots`
+steps with the full-test Python environment:
+
+```sh
+python experiments/plt-poc/2026-11-04/run.py build
+python experiments/plt-poc/2026-11-04/run.py prepare
+python experiments/plt-poc/2026-11-04/run.py boots
+```
+
 Forwarding-only callback data uses the same source-derived nominal protocol.
 EBPFOS_CALLBACK_FORWARD=1 in the existing callback-owner KVM check removes
 the independent data read, retains the original task and callback NULL guards,

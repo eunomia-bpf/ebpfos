@@ -108,7 +108,7 @@ from source compilation to native-section replacement.
 | Link host support | `runtime/link/host/` | Host-side support for the shared link implementation. |
 | Native versions | `runtime/native/` | Build whole-source native versions, source imports and entry preparation. |
 | Workload observations | `runtime/measure/` | Native observations, workload controls and CSV handling. Finished-experiment execution and preparation scripts live beside their reports in `archive/experiments/v-linking/` and `archive/experiments/u-imports/`. |
-| Runtime controls | `runtime/tests/` | Host fixtures and real KVM function checks for existing links, rules and object ownership; AOT section, constant-pool and source-import fixtures live with `test_section_metadata_kvm.py`. The common PLT probe/controller covers per-thread versions, default non-task execution, held-call retirement, paired syscall/fork/function costs, mapping observations, process/file operations selection and tracing coexistence. |
+| Runtime controls | `runtime/tests/` | Host fixtures and real KVM function checks for existing links, rules and object ownership; AOT section, constant-pool and source-import fixtures live with `test_section_metadata_kvm.py`. The common PLT probe/controller covers per-thread versions, default non-task execution, held-call retirement, paired syscall/fork/function costs, mapping observations, process/file operations selection and tracing coexistence. PLT worker-context observations reuse these fixtures and `runtime/tests/Kbuild`; the dated experiment runner prepares the small image and paired worker boots. |
 
 ## Evaluation, guests and kernel
 

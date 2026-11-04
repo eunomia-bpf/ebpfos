@@ -159,8 +159,11 @@ def test_task_entry_versions(request, tmp_path):
     output = request.config.getoption('--guest-results')
     assert image and output
     held = os.environ.get('EBPFOS_PLT_HELD') == '1'
+    workers = os.environ.get('EBPFOS_PLT_WORKERS') == '1'
     names = ('controller', 'fixture.ko', 'body-hold.o', 'body-18.o') if held else (
         'controller', 'fixture.ko', 'body-101.o', 'body-201.o')
+    if workers:
+        names = ('controller', 'fixture.ko', 'body-101.o')
     files = {name: inputs / name for name in names}
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -185,6 +188,8 @@ exit "$rc"
 '''
     if held:
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1')
+    if workers:
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_WORKERS=1')
     guest(tmp_path, output, image, files, launch, 'task-entries', memory_mib=2048,
           timeout_seconds=1200, retire_staging=True, cpus=5 if held else 4,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
@@ -196,6 +201,18 @@ exit "$rc"
         assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
     checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed'] == '1' for row in checks)
+    if workers:
+        rows = list(csv.DictReader(io.StringIO(read('workers.csv'))))
+        assert len(rows) == 30
+        assert {row['phase'] for row in rows} == {
+            'no_rule', 'selected', 'rollback', 'reselected', 'detached_inherited_workers'}
+        assert {row['case'] for row in rows} == {
+            'inline', 'fput_task_work', 'io_worker', 'sqpoll',
+            'uring_task_work', 'uring_local_work'}
+        assert all(row['calls'] == '1000000' and row['other_calls'] == '0' for row in rows)
+        assert not any(marker in read('dmesg') for marker in
+                       ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+        return
     if held:
         rows = list(csv.DictReader(io.StringIO(read('held-retirement.csv'))))
         assert len(rows) == 64 and {row['mode'] for row in rows} == {'in_link', 'retirement'}

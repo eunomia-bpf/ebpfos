@@ -24,6 +24,7 @@ static u32 l6_plt_token(void)
  return 0;
 #endif
 }
+#include "kernel_rule_plt_workers.h"
 static void l6_plt_cpu_stack(void *opaque)
 {
  unsigned long entries[32];unsigned cpu=smp_processor_id();
@@ -108,6 +109,7 @@ BODY static u64 l6_plt_unrelated_timed(u64 iterations)
 static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
 {
  struct l6_plt_sample s;
+ if (number == L6_PLT_WORK || number == L6_PLT_WORK_STATS) return l6_work_command(number,argument);
  if (number == L6_PLT_FILE) return l6_plt_file_info(argument);
  if (number == L6_PLT_STACK) return l6_plt_stacks(argument);
  if (number == L6_PLT_CODE) return l6_plt_read_code(argument);

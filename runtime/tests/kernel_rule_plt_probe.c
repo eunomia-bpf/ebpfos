@@ -15,10 +15,14 @@ struct l6_object;
 #include "kernel_rule_plt_fixture.h"
 static long command(struct file *file, unsigned number, unsigned long argument)
 {
- if (number < L6_PLT_CALL || number > L6_PLT_FILE) return -EINVAL;
+ if (number < L6_PLT_CALL || number > L6_PLT_WORK_STATS) return -EINVAL;
  return l6_plt_command(NULL, number, argument);
 }
-static const struct file_operations l6_files = {.owner=THIS_MODULE,.unlocked_ioctl=command};
+static const struct file_operations l6_files = {.owner=THIS_MODULE,.unlocked_ioctl=command,
+#ifdef CONFIG_IO_URING
+ .uring_cmd=l6_uring_command,
+#endif
+};
 static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name="l6-rules",.fops=&l6_files};
 static int __init start(void) { return misc_register(&device); }
 static void __exit finish(void) { misc_deregister(&device); }

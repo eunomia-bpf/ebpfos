@@ -299,7 +299,7 @@ static long command(struct file *file, unsigned int number, unsigned long argume
 {
  struct l6_object *object = file->private_data;
  long result = 0;
- if (number >= L6_PLT_CALL && number <= L6_PLT_FILE)
+ if (number >= L6_PLT_CALL && number <= L6_PLT_WORK_STATS)
   return l6_plt_command(object, number, argument);
  mutex_lock(&object->lock);
  if (number == L6_ID) {result = object->identity;goto out;}
@@ -417,6 +417,9 @@ out:
 }
 static const struct file_operations l6_files = {
  .owner=THIS_MODULE,.open=open_object,.release=close_object,.unlocked_ioctl=command,
+#ifdef CONFIG_IO_URING
+ .uring_cmd=l6_uring_command,
+#endif
 };
 static struct miscdevice device = {.minor=MISC_DYNAMIC_MINOR,.name="l6-rules",.fops=&l6_files};
 static int __init start(void)

@@ -1,0 +1,2 @@
+obj-m += kernel_rule_fixture.o
+kernel_rule_fixture-y := kernel_rule_plt_probe.o
